@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E25C-1BFD-5593-0FA5
+// uses-cert: stamp-file GOLD 1610-46B2-F46A-C99D
 /// @file
 /// The fs task in the heartbeat monitor of the board.
 #pragma once
@@ -11,11 +11,11 @@ namespace storage_shell {
 
 /// Turns a sign of life of the storage into a beat of the fs task, which
 /// the periodic task registers when it starts.
-// uses-cert: stamp GOLD 8CB5-B21F-BCE5-187C
+// uses-cert: stamp GOLD 7BBE-C761-5C45-B8CC
 class MonitorHeartbeat final : public storage::IHeartbeat {
 public:
     /// The monitor and the clock must outlive this one.
-    // uses-cert: stamp GOLD 0D54-F85D-BD7C-DD50
+    // uses-cert: stamp GOLD 3EA5-D8DE-A8C6-C91F
     MonitorHeartbeat(boot::HeartbeatMonitor& monitor,
                      const core::IMonotonicClock& clock) noexcept
         : monitor_{monitor}, clock_{clock}

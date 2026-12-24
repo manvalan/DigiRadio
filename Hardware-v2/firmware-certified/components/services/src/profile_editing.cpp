@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 032A-3A80-343F-5E9E
+// uses-cert: stamp-file GOLD 3E24-39D9-C100-EB66
 /// @file
 /// Changes to the profile of the source in use.
 
@@ -9,7 +9,7 @@ namespace svc {
 namespace {
 
 /// What a failure of the sink is to who asked for the change.
-// uses-cert: stamp GOLD 8641-04D5-E6EE-5298
+// uses-cert: stamp GOLD 9357-06DF-0893-8FAE
 ProfileEditError editErrorOf(SinkError error)
 {
     switch (error) {
@@ -29,14 +29,14 @@ ProfileEditError editErrorOf(SinkError error)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2E4D-AC65-F710-D95D
+// uses-cert: stamp GOLD 469E-4B8C-AD44-2B41
 ProfileEditing::ProfileEditing(ProfileBook& book, ISoundProfileSink& sink,
                                ISourceHold& source, const IMillisClock& clock)
     : book_(book), sink_(sink), source_(source), clock_(clock)
 {
 }
 
-// uses-cert: stamp GOLD 354D-1D78-699E-3046
+// uses-cert: stamp GOLD C8D5-D709-FB8A-860F
 ActiveProfile ProfileEditing::read() const
 {
     const SourceHold held = source_.hold();
@@ -47,7 +47,7 @@ ActiveProfile ProfileEditing::read() const
     return {source, book_.profileOf(source)};
 }
 
-// uses-cert: stamp GOLD 0107-FC26-0A4B-6E49
+// uses-cert: stamp GOLD D4E3-16E0-AB87-B33A
 std::expected<void, ProfileEditError> ProfileEditing::change(
     const ProfilePatch& patch)
 {
@@ -62,7 +62,7 @@ std::expected<void, ProfileEditError> ProfileEditing::change(
     return changeHeld(*source, patch);
 }
 
-// uses-cert: stamp GOLD E669-07DE-7428-1A4E
+// uses-cert: stamp GOLD 7376-E28B-1914-D1F0
 std::expected<void, ProfileEditError> ProfileEditing::changeHeld(
     ProfiledSource source, const ProfilePatch& patch)
 {
@@ -77,7 +77,7 @@ std::expected<void, ProfileEditError> ProfileEditing::changeHeld(
     return writeThrough(source, old, *next);
 }
 
-// uses-cert: stamp GOLD 4489-A1A5-C34C-1E6D
+// uses-cert: stamp GOLD 26A5-1CC0-D737-77E3
 std::expected<void, ProfileEditError> ProfileEditing::writeThrough(
     ProfiledSource source, const core::SoundProfile& old,
     const core::SoundProfile& next)

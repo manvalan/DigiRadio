@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6859-305B-5EE0-67B7
+// uses-cert: stamp-file GOLD 6720-F631-A9F2-7253
 /// @file
 /// The ordered switch-off: mute, a short wait on the tick, then the
 /// analog off command. Nothing here blocks the wait.
@@ -21,7 +21,7 @@ namespace composition {
 enum class PlayCount : std::uint32_t {};
 
 /// A switch-off asked of the sequence.
-// uses-cert: stamp GOLD 87C5-9679-9A73-64D2
+// uses-cert: stamp GOLD EC05-4F32-8F91-4B14
 struct OffRequest {
     /// Person, Sleep or Idle.
     power::OffCause cause;
@@ -32,7 +32,7 @@ struct OffRequest {
 };
 
 /// What the sequence acts through. All of it outlives the sequence.
-// uses-cert: stamp GOLD 5702-F7FE-92C0-AFFE
+// uses-cert: stamp GOLD 91FF-CE47-7789-CEEB
 struct QuietPorts {
     /// The standby every actor uses: it mutes through the output gate.
     compose::StandbyLedger& output;
@@ -43,7 +43,7 @@ struct QuietPorts {
 };
 
 /// Idle, or muting until kQuietSettle has passed. Any task may call it.
-// uses-cert: stamp GOLD 56F7-8F60-5D07-5713
+// uses-cert: stamp GOLD 1768-58F8-7084-6D06
 class QuietSequence final : public core::IPeriodic {
 public:
     /// Takes the ports; touches nothing.
@@ -74,7 +74,7 @@ public:
 
 private:
     /// A request muting since an instant.
-    // uses-cert: stamp GOLD FEC3-4013-881F-A821
+    // uses-cert: stamp GOLD 64D3-D1C6-C80C-3384
     struct Muting {
         OffRequest request;
         core::Instant<core::ms> since;

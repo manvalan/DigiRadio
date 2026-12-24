@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7A8-EDFA-BAD7-231D
+// uses-cert: stamp-file GOLD 4144-3532-C362-A90C
 /// @file
 /// The wanted equalizer as part of the DSP start-up.
 #pragma once
@@ -13,11 +13,11 @@ namespace dsp {
 
 /// Completes the program with another setup first and then writes the wanted
 /// equalizer into it, so that the chip is Running only with both in.
-// uses-cert: stamp GOLD 5414-ABCA-A5E1-AEEC
+// uses-cert: stamp GOLD 0C6F-1F40-DDB7-F3FC
 class SoundRestoringSetup final : public IProgramSetup {
 public:
     /// Both must outlive this object.
-    // uses-cert: stamp GOLD 4DDE-7EE4-D285-3E5C
+    // uses-cert: stamp GOLD 94A7-D7C8-4EDD-D771
     SoundRestoringSetup(IProgramSetup& first,
                         FeatureApplier& features) noexcept
         : first_(first), features_(features) {}

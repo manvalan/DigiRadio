@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC52-442F-270D-D903
+// uses-cert: stamp-file GOLD 8BDB-31EF-1338-8735
 /// @file
 /// The readings of a station.
 
@@ -13,13 +13,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD A0CB-7825-CA12-D9DF
+// uses-cert: stamp GOLD 1B83-662D-8373-46E3
 OffsetSampler::OffsetSampler(RadioDesk& desk, IDelay& delay) noexcept
     : desk_(desk), delay_(delay)
 {
 }
 
-// uses-cert: stamp GOLD 7AA9-8EFE-E179-A09E
+// uses-cert: stamp GOLD BB31-9194-59B4-5EC4
 OffsetResult OffsetSampler::sample(const FmFrequency& station)
 {
     if (!desk_.tune(station)) {

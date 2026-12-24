@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4765-8D2F-E730-72F7
+// uses-cert: stamp-file GOLD 3A86-5C36-56D2-9EF7
 /// @file
 /// Health section of the confirmation.
 
@@ -9,20 +9,20 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 4111-05F1-D344-1309
+// uses-cert: stamp GOLD B30E-3972-3A19-B099
 ConfirmSection::ConfirmSection(ConfirmReadings readings,
                                const core::IMonotonicClock& clock) noexcept
     : readings_(readings), clock_(clock)
 {
 }
 
-// uses-cert: stamp GOLD 14E0-036D-180D-3AA8
+// uses-cert: stamp GOLD 529B-2DBF-21A3-7047
 SectionName ConfirmSection::name() const
 {
     return SectionName::fixed(kJsonConfirmField);
 }
 
-// uses-cert: stamp GOLD ECAE-051F-31C9-E62F
+// uses-cert: stamp GOLD D936-1B07-CBBF-3610
 std::optional<SectionValue> ConfirmSection::renderValue() const
 {
     const core::Delay<core::s> matured = readings_.window.matured(clock_.now());

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E253-3C9D-56FA-81FE
+// uses-cert: stamp-file GOLD 73A1-C7A0-3E5E-2846
 /// @file
 /// Values of the tests of the radio checks. This file holds values only.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F576-A8B9-0AE2-E66F
+// uses-cert: stamp-file GOLD AAA2-093A-A3D6-E932
 /// @file
 /// Host tests of the core functions and of the flash regions.
 
@@ -26,7 +26,7 @@ static_assert(
     !std::is_constructible_v<FlashRegion, FlashOffset, Size<bytes>>);
 
 /// The region of the sample length that starts at this many bytes.
-// uses-cert: stamp GOLD D814-CF42-3A90-04AF
+// uses-cert: stamp GOLD 55AB-6989-5D69-B17B
 FlashRegion regionAt(std::int64_t start)
 {
     return FlashRegion::make(FlashOffset{Size<bytes>{start}},
@@ -34,7 +34,7 @@ FlashRegion regionAt(std::int64_t start)
         .value();
 }
 
-// uses-cert: stamp GOLD 62F0-8164-C34B-8906
+// uses-cert: stamp GOLD 8D76-E3EB-892E-6752
 TEST(Shifted, AddsTheGainToThePowerLevel)
 {
     const Level<dBm> threshold{kThreshold};
@@ -44,14 +44,14 @@ TEST(Shifted, AddsTheGainToThePowerLevel)
               Level<dBm>{kLoweredThreshold});
 }
 
-// uses-cert: stamp GOLD C769-0E3E-B35B-FDDC
+// uses-cert: stamp GOLD 639D-68FF-CD85-82F9
 TEST(SizeOf, CountsTheBytesOfATextAndOfNothing)
 {
     EXPECT_EQ(sizeOf(kSampleText), Size<bytes>{kSampleTextBytes});
     EXPECT_EQ(sizeOf({}), Size<bytes>{0});
 }
 
-// uses-cert: stamp GOLD 2FE6-5C11-32F0-320C
+// uses-cert: stamp GOLD E7BB-89A6-74F8-B0B4
 TEST(ParseEui64, KeepsTheBytesOfAnIdentifier)
 {
     const auto identifier = parseEui64(kSampleEui);
@@ -59,14 +59,14 @@ TEST(ParseEui64, KeepsTheBytesOfAnIdentifier)
     EXPECT_TRUE(std::ranges::equal(identifier->bytes(), kSampleEui));
 }
 
-// uses-cert: stamp GOLD 30C6-E796-C1C6-A454
+// uses-cert: stamp GOLD E17B-F391-0A2C-EF20
 TEST(ParseEui64, RefusesABlankRead)
 {
     EXPECT_EQ(parseEui64(kZeroEui).error(), IdError::Blank);
     EXPECT_EQ(parseEui64(kErasedEui).error(), IdError::Blank);
 }
 
-// uses-cert: stamp GOLD 5EE4-D83D-CE8A-8124
+// uses-cert: stamp GOLD 7FCB-CE36-63DA-8959
 TEST(FlashRegion, RefusesAnEmptyOrNegativeLength)
 {
     const FlashOffset start{Size<bytes>{kRegionStart}};
@@ -76,7 +76,7 @@ TEST(FlashRegion, RefusesAnEmptyOrNegativeLength)
               RangeError::BelowMin);
 }
 
-// uses-cert: stamp GOLD 4AE5-D326-E15F-5480
+// uses-cert: stamp GOLD 8515-2ADE-D681-BF95
 TEST(FlashRegion, ReportsItsStartLengthAndEnd)
 {
     const FlashRegion region = regionAt(kRegionStart);
@@ -85,7 +85,7 @@ TEST(FlashRegion, ReportsItsStartLengthAndEnd)
     EXPECT_EQ(region.end() - region.start(), region.length());
 }
 
-// uses-cert: stamp GOLD 95FF-D69B-81B5-3732
+// uses-cert: stamp GOLD 89E1-673B-5FC7-E8B9
 TEST(FlashRegion, ContainsItsFirstAndLastByteOnly)
 {
     const FlashRegion region = regionAt(kRegionStart);
@@ -96,7 +96,7 @@ TEST(FlashRegion, ContainsItsFirstAndLastByteOnly)
     EXPECT_FALSE(region.contains(region.end()));
 }
 
-// uses-cert: stamp GOLD 4001-3F2C-F0F2-D1CF
+// uses-cert: stamp GOLD 34AD-8281-9EF0-C416
 TEST(FlashRegion, OverlapsOnlyWhenAByteIsShared)
 {
     const FlashRegion region = regionAt(kRegionStart);

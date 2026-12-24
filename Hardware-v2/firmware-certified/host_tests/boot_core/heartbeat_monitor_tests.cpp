@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E85-25B3-E6C4-9ABD
+// uses-cert: stamp-file GOLD 197D-46E7-9704-9231
 /// @file
 /// Host tests of the heartbeat monitor that watches the boot tasks.
 
@@ -26,7 +26,7 @@ using Delay = core::Delay<core::ms>;
 constexpr core::Delay<core::ms> kRegisteredAt = boot::kHeartbeatTimeout;
 
 /// Identity of the task at the given position of the supervision table.
-// uses-cert: stamp GOLD DA63-7E74-069D-6CCD
+// uses-cert: stamp GOLD 753F-6893-35E1-4002
 boot::TaskId taskAt(std::size_t position)
 {
     return static_cast<boot::TaskId>(position);
@@ -35,33 +35,33 @@ boot::TaskId taskAt(std::size_t position)
 }  // namespace
 
 /// Fixture with an empty monitor.
-// uses-cert: stamp GOLD CFE0-1F88-9192-6342
+// uses-cert: stamp GOLD B25E-6031-E91C-75CE
 class HeartbeatMonitorTest : public ::testing::Test {
 protected:
     boot::HeartbeatMonitor monitor_;
 };
 
-// uses-cert: stamp GOLD 84EE-3FE6-71EF-9A8F
+// uses-cert: stamp GOLD A6D2-9375-5FF0-F3BA
 TEST_F(HeartbeatMonitorTest, NoTaskSupervisedIsNeverStuck)
 {
     EXPECT_FALSE(monitor_.anyStuck(at(boot::kHeartbeatTimeout * 2)));
 }
 
-// uses-cert: stamp GOLD B447-6D34-916E-2A4C
+// uses-cert: stamp GOLD ECB5-A69C-F5EC-5BCF
 TEST_F(HeartbeatMonitorTest, SilentTaskIsNotStuckAtTheTimeout)
 {
     ASSERT_TRUE(monitor_.registerTask(taskAt(0), at(Delay{0})).has_value());
     EXPECT_FALSE(monitor_.anyStuck(at(boot::kHeartbeatTimeout)));
 }
 
-// uses-cert: stamp GOLD 5F45-5495-79A3-BEAA
+// uses-cert: stamp GOLD AE5D-5304-A4BA-43C7
 TEST_F(HeartbeatMonitorTest, SilentTaskIsStuckOneMillisecondPastTheTimeout)
 {
     ASSERT_TRUE(monitor_.registerTask(taskAt(0), at(Delay{0})).has_value());
     EXPECT_TRUE(monitor_.anyStuck(at(boot::kHeartbeatTimeout + Delay{1})));
 }
 
-// uses-cert: stamp GOLD 5B12-54CF-3E3A-1F51
+// uses-cert: stamp GOLD 5B09-1419-07FB-8021
 TEST_F(HeartbeatMonitorTest, NeverBeatenTaskCountsFromItsRegistration)
 {
     ASSERT_TRUE(
@@ -72,7 +72,7 @@ TEST_F(HeartbeatMonitorTest, NeverBeatenTaskCountsFromItsRegistration)
     EXPECT_TRUE(monitor_.anyStuck(at(timeoutEnd + Delay{1})));
 }
 
-// uses-cert: stamp GOLD 36C5-1823-CBDE-4522
+// uses-cert: stamp GOLD AE4A-FB7F-3A6C-E5BE
 TEST_F(HeartbeatMonitorTest, BeatRestartsTheTimeout)
 {
     ASSERT_TRUE(monitor_.registerTask(taskAt(0), at(Delay{0})).has_value());
@@ -82,7 +82,7 @@ TEST_F(HeartbeatMonitorTest, BeatRestartsTheTimeout)
     EXPECT_FALSE(monitor_.anyStuck(at(boot::kHeartbeatTimeout + Delay{1})));
 }
 
-// uses-cert: stamp GOLD A68D-93BD-85C3-1186
+// uses-cert: stamp GOLD E813-49E3-4AEF-2E0D
 TEST_F(HeartbeatMonitorTest, OneSilentTaskIsStuckAmongBeatingOnes)
 {
     ASSERT_TRUE(monitor_.registerTask(taskAt(0), at(Delay{0})).has_value());
@@ -92,7 +92,7 @@ TEST_F(HeartbeatMonitorTest, OneSilentTaskIsStuckAmongBeatingOnes)
     EXPECT_TRUE(monitor_.anyStuck(at(boot::kHeartbeatTimeout + Delay{1})));
 }
 
-// uses-cert: stamp GOLD 0C94-4B12-B645-E732
+// uses-cert: stamp GOLD 590E-506E-6133-961F
 TEST_F(HeartbeatMonitorTest, StuckTaskRecoversWhenItBeatsAgain)
 {
     ASSERT_TRUE(monitor_.registerTask(taskAt(0), at(Delay{0})).has_value());
@@ -104,7 +104,7 @@ TEST_F(HeartbeatMonitorTest, StuckTaskRecoversWhenItBeatsAgain)
     EXPECT_FALSE(monitor_.anyStuck(at(boot::kHeartbeatTimeout + Delay{1})));
 }
 
-// uses-cert: stamp GOLD 1FD7-FD58-1C69-6037
+// uses-cert: stamp GOLD 86F5-7B04-A428-556F
 TEST_F(HeartbeatMonitorTest, BeatOfUnknownTaskIsRefused)
 {
     const auto beaten = monitor_.beat(taskAt(0), at(Delay{0}));
@@ -112,7 +112,7 @@ TEST_F(HeartbeatMonitorTest, BeatOfUnknownTaskIsRefused)
     EXPECT_EQ(beaten.error(), boot::MonitorError::UnknownTask);
 }
 
-// uses-cert: stamp GOLD 1C59-C7D0-F1F2-3DC5
+// uses-cert: stamp GOLD C6CF-566C-07D2-6A98
 TEST_F(HeartbeatMonitorTest, SameTaskCannotBeRegisteredTwice)
 {
     ASSERT_TRUE(monitor_.registerTask(taskAt(0), at(Delay{0})).has_value());
@@ -121,7 +121,7 @@ TEST_F(HeartbeatMonitorTest, SameTaskCannotBeRegisteredTwice)
     EXPECT_EQ(again.error(), boot::MonitorError::AlreadyRegistered);
 }
 
-// uses-cert: stamp GOLD C65A-7605-14D1-6BA4
+// uses-cert: stamp GOLD 2045-EB5C-1C79-4FFB
 TEST_F(HeartbeatMonitorTest, RegistersUpToTheLimitThenRefuses)
 {
     for (std::size_t position = 0; position < boot::kMaxSupervisedTasks;
@@ -136,7 +136,7 @@ TEST_F(HeartbeatMonitorTest, RegistersUpToTheLimitThenRefuses)
 }
 
 /// The table holds ten tasks: an eleventh one is refused.
-// uses-cert: stamp GOLD A708-D61C-3F75-4771
+// uses-cert: stamp GOLD D1F0-9521-3151-E985
 TEST_F(HeartbeatMonitorTest, TenTasksRegisterAndTheEleventhIsRefused)
 {
     for (std::size_t position = 0;
@@ -151,7 +151,7 @@ TEST_F(HeartbeatMonitorTest, TenTasksRegisterAndTheEleventhIsRefused)
 }
 
 /// Every named place is inside the table, and all of them register together.
-// uses-cert: stamp GOLD 9DCB-3A1A-42E8-F403
+// uses-cert: stamp GOLD 4832-326F-165A-5B38
 TEST_F(HeartbeatMonitorTest, EveryNamedTaskHasAPlaceInTheTable)
 {
     using boot::TaskId;
@@ -168,7 +168,7 @@ TEST_F(HeartbeatMonitorTest, EveryNamedTaskHasAPlaceInTheTable)
 }
 
 /// Each name keeps the place decided for it.
-// uses-cert: stamp GOLD C229-2A31-A8F8-6D76
+// uses-cert: stamp GOLD 63B9-278E-052C-F8BA
 TEST_F(HeartbeatMonitorTest, NamedTasksHaveTheDecidedPlaces)
 {
     using boot::TaskId;
@@ -184,7 +184,7 @@ TEST_F(HeartbeatMonitorTest, NamedTasksHaveTheDecidedPlaces)
 
 /// Publishes one beat per round: the beat is recorded first, then the round
 /// number is published to the watching thread.
-// uses-cert: stamp GOLD 31C8-FA0E-A5EA-4F54
+// uses-cert: stamp GOLD 0B86-7B75-1CE1-BCEA
 void beatRounds(boot::HeartbeatMonitor& monitor,
                 std::atomic<std::uint32_t>& published)
 {
@@ -197,7 +197,7 @@ void beatRounds(boot::HeartbeatMonitor& monitor,
 
 /// Queries the stuck state at each published round, and notes any answer
 /// that reports a stuck task.
-// uses-cert: stamp GOLD FDD6-840F-DF06-F684
+// uses-cert: stamp GOLD EE9E-333A-5349-B581
 void watchPublished(const boot::HeartbeatMonitor& monitor,
                     const std::atomic<std::uint32_t>& published,
                     std::atomic<bool>& stuckSeen)
@@ -215,7 +215,7 @@ void watchPublished(const boot::HeartbeatMonitor& monitor,
 /// The monitor is shared by the task that beats and the task that watches:
 /// every stuck query made while beats are published sees a coherent table,
 /// and a task that beats at each published time is never reported stuck.
-// uses-cert: stamp GOLD 42A6-FEF9-33FA-9966
+// uses-cert: stamp GOLD C061-FAE1-AE8C-B6EE
 TEST_F(HeartbeatMonitorTest, BeatsAndStuckQueriesAgreeAcrossThreads)
 {
     ASSERT_TRUE(monitor_.registerTask(taskAt(0), at(Delay{0})).has_value());
@@ -235,7 +235,7 @@ TEST_F(HeartbeatMonitorTest, BeatsAndStuckQueriesAgreeAcrossThreads)
 /// Tasks registered on one thread while another thread queries the stuck
 /// state: every query sees the tasks registered so far, all beating at zero,
 /// so no query reports a stuck task.
-// uses-cert: stamp GOLD BD7F-01A8-E97B-BDF1
+// uses-cert: stamp GOLD A2FB-21FE-BD48-0779
 TEST_F(HeartbeatMonitorTest, RegistrationAndStuckQueriesAgreeAcrossThreads)
 {
     std::thread registrar([this] {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3A6-F6A0-ADD6-B4CC
+// uses-cert: stamp-file GOLD F790-ECC1-A1F6-E322
 /// @file
 /// Limits of the saved stations and of the preset keys.
 #pragma once

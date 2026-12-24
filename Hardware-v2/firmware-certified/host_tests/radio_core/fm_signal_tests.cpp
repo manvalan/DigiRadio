@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A51F-EA3F-B19E-40D8
+// uses-cert: stamp-file GOLD C0F6-8066-BB86-33A4
 /// @file
 /// Host tests of the reading of the FM signal quality.
 
@@ -14,7 +14,7 @@
 namespace {
 
 /// FM_RSQ_STATUS reading of the raw bytes of one reply.
-// uses-cert: stamp GOLD C6A9-60C4-422E-7CE4
+// uses-cert: stamp GOLD 4410-FDC5-020D-F415
 radio::RadioResult<radio::FmSignal> read(std::span<const std::uint8_t> raw)
 {
     const auto reply = radio::SiReply::parse(raw);
@@ -27,7 +27,7 @@ radio::RadioResult<radio::FmSignal> read(std::span<const std::uint8_t> raw)
 }  // namespace
 
 /// RSSI, SNR and the frequency offset keep their sign.
-// uses-cert: stamp GOLD 0C2E-3E4A-B0D2-5283
+// uses-cert: stamp GOLD EAE9-E98F-2533-6075
 TEST(FmSignal, ReadsSignedFields)
 {
     const auto signal = read(radio_test::kRsqReply);
@@ -43,7 +43,7 @@ TEST(FmSignal, ReadsSignedFields)
 }
 
 /// The AFC rail flag is separate from valid; multipath may be absent.
-// uses-cert: stamp GOLD 7A8D-6ADC-A1BD-19EF
+// uses-cert: stamp GOLD 615A-19BE-FF7D-3235
 TEST(FmSignal, ReadsFlagsWithoutMultipath)
 {
     const auto signal = read(radio_test::kRsqRailReply);
@@ -59,7 +59,7 @@ TEST(FmSignal, ReadsFlagsWithoutMultipath)
 }
 
 /// A reply that ends before SNR is refused.
-// uses-cert: stamp GOLD 69A5-3517-46AB-C930
+// uses-cert: stamp GOLD B086-6316-2789-0790
 TEST(FmSignal, ShortReplyIsBad)
 {
     const auto signal = read(radio_test::kRsqShortReply);
@@ -68,7 +68,7 @@ TEST(FmSignal, ShortReplyIsBad)
 }
 
 /// Bytes read before CTS are not a measurement.
-// uses-cert: stamp GOLD F189-1CAC-6663-7391
+// uses-cert: stamp GOLD F469-9084-7A7D-22AB
 TEST(FmSignal, BusyReplyIsNotReady)
 {
     const auto signal = read(radio_test::kRsqBusyReply);
@@ -77,7 +77,7 @@ TEST(FmSignal, BusyReplyIsNotReady)
 }
 
 /// STCINT is bit 0 of STATUS0.
-// uses-cert: stamp GOLD F40A-3171-F5FC-B5D9
+// uses-cert: stamp GOLD 87EF-07F1-DFE3-6445
 TEST(FmSignal, StcReachedFollowsStatus0)
 {
     const auto done = radio::SiReply::parse(radio_test::kRsqReply);

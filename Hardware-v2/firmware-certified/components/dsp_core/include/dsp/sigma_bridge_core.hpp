@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1682-D194-FE56-5C41
+// uses-cert: stamp-file GOLD 38A2-2312-631D-AB0D
 /// @file
 /// Executes SigmaStudio+ requests on the ADAU1452. No sockets.
 #pragma once
@@ -21,12 +21,12 @@ namespace dsp {
 
 /// Executes one request at a time. It uses the bus, so it belongs to the
 /// task that owns it.
-// uses-cert: stamp GOLD 59E2-9B1E-4463-2CA3
+// uses-cert: stamp GOLD 5D8D-1253-E178-D36B
 class SigmaBridgeCore {
 public:
     /// Uses the bus, the delay and the origin, which must outlive this
     /// object.
-    // uses-cert: stamp GOLD 6250-48A8-5CB9-C3FE
+    // uses-cert: stamp GOLD B064-5F1E-C129-098E
     SigmaBridgeCore(IAdauBus& bus, IDspDelay& delay, SigmaPolicy policy,
         IProgramOrigin& origin) noexcept
         : bus_(bus), delay_(delay), writer_(bus, delay), policy_(policy),
@@ -42,7 +42,7 @@ public:
 
     /// Bytes to send back for the last request: the response of a read, a
     /// failure response if it was refused or failed, nothing for a write.
-    // uses-cert: stamp GOLD 4015-46EF-0827-4A4C
+    // uses-cert: stamp GOLD C843-E205-25E9-1340
     [[nodiscard]] std::span<const std::uint8_t> response() const
     {
         return response_;

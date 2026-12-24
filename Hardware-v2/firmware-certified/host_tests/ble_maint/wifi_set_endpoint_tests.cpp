@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6997-7D69-B605-868B
+// uses-cert: stamp-file GOLD E76B-47D0-C6C8-8313
 /// @file
 /// Host tests of the Wi-Fi settings endpoint: valid credentials are stored,
 /// anything else changes nothing, and no answer repeats what was sent.
@@ -26,7 +26,7 @@ constexpr char kNotHexKey[] =
     "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdeg";
 
 /// What the fake sink saw.
-// uses-cert: stamp GOLD BC33-6846-1491-972A
+// uses-cert: stamp GOLD 44EC-48FF-1D7B-3CE2
 struct SinkLog {
     /// Saves that were asked for.
     std::size_t saves = 0;
@@ -35,19 +35,19 @@ struct SinkLog {
 };
 
 /// Sink that logs what it is given and can fail on demand.
-// uses-cert: stamp GOLD 0487-6B5A-E205-10B1
+// uses-cert: stamp GOLD 778D-A101-ED4A-1873
 class FakeSink final : public boot::IWifiCredentialSink {
 public:
     /// Writes what it saw in the log, which must outlive the fake.
-    // uses-cert: stamp GOLD 6A1A-2A3D-D283-0C57
+    // uses-cert: stamp GOLD 0CBE-EFD6-B97A-1937
     explicit FakeSink(SinkLog& log) : log_(log) {}
 
     /// Makes every later save fail.
-    // uses-cert: stamp GOLD 692C-9231-4CB7-3ECF
+    // uses-cert: stamp GOLD 3544-588A-55CA-656C
     void fail() { failing_ = true; }
 
     /// Logs the save, or fails.
-    // uses-cert: stamp GOLD 6947-D76E-4424-7827
+    // uses-cert: stamp GOLD 89D8-C65B-3D5C-748B
     std::expected<void, boot::CredError> save(
         const boot::WifiCredentials& credentials) override
     {
@@ -65,21 +65,21 @@ private:
 };
 
 /// A request body with the two values.
-// uses-cert: stamp GOLD 2218-F3B8-153C-767F
+// uses-cert: stamp GOLD F40E-D135-55F0-19C0
 std::string bodyOf(const std::string& ssid, const std::string& pass)
 {
     return "{\"ssid\":\"" + ssid + "\",\"password\":\"" + pass + "\"}";
 }
 
 /// A POST with the body.
-// uses-cert: stamp GOLD A961-9A93-1FF0-AFC3
+// uses-cert: stamp GOLD CC04-E38B-924B-30A1
 boot::HttpRequest postOf(const std::string& body)
 {
     return boot::HttpRequest{boot::HttpMethod::Post, {}, body};
 }
 
 /// Fixture: the endpoint over a fake sink.
-// uses-cert: stamp GOLD FA4F-0551-B901-229B
+// uses-cert: stamp GOLD A719-86EA-FE4A-5BA9
 class WifiSetFixture : public ::testing::Test {
 protected:
     SinkLog log_;
@@ -90,7 +90,7 @@ protected:
 }  // namespace
 
 /// Valid credentials are stored and the answer says so.
-// uses-cert: stamp GOLD 7A71-DDC8-6EE2-B167
+// uses-cert: stamp GOLD 5DDC-73D3-1444-B736
 TEST_F(WifiSetFixture, ValidCredentialsAreStored)
 {
     const auto response = endpoint_.handle(postOf(bodyOf(kSsid, kPassphrase)));
@@ -102,7 +102,7 @@ TEST_F(WifiSetFixture, ValidCredentialsAreStored)
 
 /// A body that is not a request, a missing key or a value the rules refuse is
 /// a bad request, and nothing is stored.
-// uses-cert: stamp GOLD 03D3-2D19-B362-6B47
+// uses-cert: stamp GOLD 0B73-1941-7E04-ECA6
 TEST_F(WifiSetFixture, BadRequestsStoreNothing)
 {
     EXPECT_EQ(endpoint_.handle(postOf("not json")).status,
@@ -117,7 +117,7 @@ TEST_F(WifiSetFixture, BadRequestsStoreNothing)
 }
 
 /// A text as long as a hex key that is not one is refused before any write.
-// uses-cert: stamp GOLD AE28-2C87-CC80-7AE5
+// uses-cert: stamp GOLD 7B54-F4F2-77E3-DA33
 TEST_F(WifiSetFixture, AKeyLongTextThatIsNotHexStoresNothing)
 {
     const auto response = endpoint_.handle(postOf(bodyOf(kSsid, kNotHexKey)));
@@ -127,7 +127,7 @@ TEST_F(WifiSetFixture, AKeyLongTextThatIsNotHexStoresNothing)
 }
 
 /// A store that fails is an internal error.
-// uses-cert: stamp GOLD A510-F6AA-ABDE-1FB9
+// uses-cert: stamp GOLD 8BF2-4872-6D0A-AB75
 TEST_F(WifiSetFixture, FailedSaveIsAnInternalError)
 {
     sink_.fail();
@@ -138,7 +138,7 @@ TEST_F(WifiSetFixture, FailedSaveIsAnInternalError)
 }
 
 /// Only POST is served.
-// uses-cert: stamp GOLD 3A69-90B1-E5DC-973B
+// uses-cert: stamp GOLD A2E0-00CB-0ABC-9557
 TEST_F(WifiSetFixture, GetIsNotServed)
 {
     const auto response = endpoint_.handle(
@@ -148,7 +148,7 @@ TEST_F(WifiSetFixture, GetIsNotServed)
 }
 
 /// No answer repeats the network name or the passphrase.
-// uses-cert: stamp GOLD 85A0-7B21-1A68-48FE
+// uses-cert: stamp GOLD 09EC-2CFC-D897-3592
 TEST_F(WifiSetFixture, NoAnswerRepeatsTheValues)
 {
     const std::string answers =
@@ -161,7 +161,7 @@ TEST_F(WifiSetFixture, NoAnswerRepeatsTheValues)
 }
 
 /// A PUT stores nothing.
-// uses-cert: stamp GOLD 9292-833E-436A-3747
+// uses-cert: stamp GOLD C6C7-72D4-BD78-C8CD
 TEST_F(WifiSetFixture, PutIsNotServed)
 {
     const auto response = endpoint_.handle(boot::HttpRequest{

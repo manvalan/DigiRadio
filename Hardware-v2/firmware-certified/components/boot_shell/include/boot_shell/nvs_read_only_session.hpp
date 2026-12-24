@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4766-AEC7-0E77-7CED
+// uses-cert: stamp-file GOLD 7826-AD1F-32DC-F1FD
 /// @file
 /// A read-only NVS namespace that closes itself when it goes out of scope.
 #pragma once
@@ -13,7 +13,7 @@ namespace boot_shell {
 
 /// Reads the values of one NVS namespace that the caller has opened for
 /// reading. Destruction closes the namespace, so every exit path releases it.
-// uses-cert: stamp GOLD 83E1-33FC-2D96-E2E7
+// uses-cert: stamp GOLD 252B-6580-334F-7581
 class NvsReadOnlySession final {
 public:
     /// Takes an open session of the namespace, which the destructor closes.

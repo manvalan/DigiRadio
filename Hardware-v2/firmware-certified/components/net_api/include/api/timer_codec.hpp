@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BE0-1A1C-2D11-C67D
+// uses-cert: stamp-file GOLD A3AF-E49E-32BE-9A22
 /// @file
 /// JSON of the timer routes.
 #pragma once

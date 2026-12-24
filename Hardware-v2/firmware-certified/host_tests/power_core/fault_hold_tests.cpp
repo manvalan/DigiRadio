@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD0E-3C5C-55DC-88B2
+// uses-cert: stamp-file GOLD BB68-F7A5-2786-5DCE
 /// @file
 /// Host tests of the hold of the charge after a fault.
 
@@ -16,7 +16,7 @@ using power::FaultPresence;
 using power_test::kStart;
 
 /// Feeds one reading and says what holds at that time.
-// uses-cert: stamp GOLD A769-9940-74B6-9CBB
+// uses-cert: stamp GOLD A622-9DE8-2684-02D0
 ChargeHoldReason after(power::FaultHold& hold, FaultPresence presence,
                        core::Instant<core::ms> now)
 {
@@ -25,7 +25,7 @@ ChargeHoldReason after(power::FaultHold& hold, FaultPresence presence,
 }
 
 /// Presence of a reading whose present answer is this byte.
-// uses-cert: stamp GOLD BDDF-E908-879F-3CCA
+// uses-cert: stamp GOLD B941-ECAD-64C9-E16B
 FaultPresence presenceOf(std::uint8_t present)
 {
     return power::chargeFaultPresence(power::FaultReading{
@@ -35,7 +35,7 @@ FaultPresence presenceOf(std::uint8_t present)
 using power_test::kTick;
 }  // namespace
 
-// uses-cert: stamp GOLD 7BEF-D8BC-5961-D8BD
+// uses-cert: stamp GOLD DF28-54C8-AD26-3C8A
 TEST(ChargeFaultPresence, CountsThePresentFaultsThatForbidTheCharge)
 {
     for (const std::uint8_t raw : power_test::kForbiddingFaultBytes) {
@@ -43,7 +43,7 @@ TEST(ChargeFaultPresence, CountsThePresentFaultsThatForbidTheCharge)
     }
 }
 
-// uses-cert: stamp GOLD 18A9-E61D-A014-DA85
+// uses-cert: stamp GOLD 1BCC-ABDF-C157-EC15
 TEST(ChargeFaultPresence, IgnoresInputAndBoostFaultsAndCleanReadings)
 {
     for (const std::uint8_t raw : power_test::kAllowedFaultBytes) {
@@ -51,7 +51,7 @@ TEST(ChargeFaultPresence, IgnoresInputAndBoostFaultsAndCleanReadings)
     }
 }
 
-// uses-cert: stamp GOLD 4251-996B-6A65-ADEA
+// uses-cert: stamp GOLD B1DF-D2F4-E948-FB01
 TEST(ChargeFaultPresence, IgnoresFaultsThatWereOnlyLatched)
 {
     const power::FaultReading latched{
@@ -59,14 +59,14 @@ TEST(ChargeFaultPresence, IgnoresFaultsThatWereOnlyLatched)
     EXPECT_EQ(power::chargeFaultPresence(latched), FaultPresence::Absent);
 }
 
-// uses-cert: stamp GOLD 9E0F-8C89-C29A-5E2D
+// uses-cert: stamp GOLD 175C-12E5-03BE-1633
 TEST(ChargeFaultPresence, TakesNoReadingAsAFault)
 {
     EXPECT_EQ(power::chargeFaultPresence(std::nullopt),
               FaultPresence::Present);
 }
 
-// uses-cert: stamp GOLD 9529-CC23-529B-7B0A
+// uses-cert: stamp GOLD 3C31-2E20-D23C-7B5F
 TEST(FaultHold, HoldsNothingWithoutAFault)
 {
     power::FaultHold hold;
@@ -74,7 +74,7 @@ TEST(FaultHold, HoldsNothingWithoutAFault)
               ChargeHoldReason::None);
 }
 
-// uses-cert: stamp GOLD A0E7-2754-D6F6-4ACC
+// uses-cert: stamp GOLD A8E2-79C8-54FC-5617
 TEST(FaultHold, CoolsForTheWholeTimeAfterTheFaultCleared)
 {
     power::FaultHold hold;
@@ -90,7 +90,7 @@ TEST(FaultHold, CoolsForTheWholeTimeAfterTheFaultCleared)
               ChargeHoldReason::None);
 }
 
-// uses-cert: stamp GOLD 7123-1FF1-2887-57B3
+// uses-cert: stamp GOLD DA26-7E38-358A-686E
 TEST(FaultHold, StartsTheCoolingAgainAfterANewFault)
 {
     power::FaultHold hold;
@@ -104,7 +104,7 @@ TEST(FaultHold, StartsTheCoolingAgainAfterANewFault)
               ChargeHoldReason::FaultCooling);
 }
 
-// uses-cert: stamp GOLD F905-609F-4F34-7B06
+// uses-cert: stamp GOLD 4B08-224E-C924-B4E0
 TEST(FaultHold, StartsTheCoolingAgainWhenTheClockGoesBack)
 {
     power::FaultHold hold;

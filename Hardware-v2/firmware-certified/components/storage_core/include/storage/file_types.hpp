@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0524-6C3E-007D-F059
+// uses-cert: stamp-file GOLD 44AE-7146-C14C-B4F4
 /// @file
 /// Names, counts and outcomes of the files of the volume.
 #pragma once
@@ -39,7 +39,7 @@ enum class ReplaceOutcome : std::uint8_t {
 
 /// A name of one to kMaxFileNameBytes characters of kFileNameChars that does
 /// not start with a dot and does not end as a temporary file.
-// uses-cert: stamp GOLD 1886-EBF5-8D63-CEF6
+// uses-cert: stamp GOLD 5829-DD14-B754-4CC9
 class FileName {
 public:
     /// The name, or BadName.
@@ -47,28 +47,28 @@ public:
         std::string_view text);
 
     /// The characters.
-    // uses-cert: stamp GOLD 84DF-432E-CD78-5696
+    // uses-cert: stamp GOLD D0D2-A353-EA51-E23C
     [[nodiscard]] const std::string& text() const noexcept { return text_; }
 
 private:
-    // uses-cert: stamp GOLD 7B20-2EC6-B72C-99D1
+    // uses-cert: stamp GOLD C0FC-5057-838D-3204
     explicit FileName(std::string_view text) : text_{text} {}
 
     std::string text_;
 };
 
 /// How many files the volume holds.
-// uses-cert: stamp GOLD 5E83-48A7-32F7-6C4A
+// uses-cert: stamp GOLD C333-82FC-AE3C-C6AA
 class FileCount {
 public:
     /// The count.
-    // uses-cert: stamp GOLD F3F5-79F6-18ED-6725
+    // uses-cert: stamp GOLD 32FF-5BB8-E7EE-9B19
     explicit constexpr FileCount(std::size_t value) noexcept : value_{value}
     {
     }
 
     /// The count.
-    // uses-cert: stamp GOLD 6D42-6129-435C-F385
+    // uses-cert: stamp GOLD 702C-D3F0-91E4-C94C
     [[nodiscard]] constexpr std::size_t value() const noexcept
     {
         return value_;

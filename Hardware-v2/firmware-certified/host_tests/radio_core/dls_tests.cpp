@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92B7-B4B0-7404-54C0
+// uses-cert: stamp-file GOLD 7C45-20DC-87A0-54C7
 /// @file
 /// Host tests of the DLS blocks, of DL Plus and of the label state.
 
@@ -15,7 +15,7 @@ namespace {
 using namespace radio_test;
 
 /// Applies a payload that must be well formed.
-// uses-cert: stamp GOLD 7B5A-150C-D076-E6DD
+// uses-cert: stamp GOLD 9AC4-A9E0-DD30-2702
 void give(radio::DynamicLabelState& state, const DlsPayload& payload)
 {
     const auto block = radio::parseDlsBlock(payload);
@@ -24,7 +24,7 @@ void give(radio::DynamicLabelState& state, const DlsPayload& payload)
 }
 
 /// A state that shows "Song by Band" with its tags.
-// uses-cert: stamp GOLD 8F22-73C2-B4A0-7E91
+// uses-cert: stamp GOLD CC69-DDAB-289E-0632
 radio::DynamicLabelState playing()
 {
     radio::DynamicLabelState state;
@@ -33,13 +33,13 @@ radio::DynamicLabelState playing()
     return state;
 }
 
-// uses-cert: stamp GOLD B28B-0F77-1CBE-8142
+// uses-cert: stamp GOLD 0F30-C7E2-A9F0-6218
 bool isRefused(const DlsPayload& payload)
 {
     return !radio::parseDlsBlock(payload).has_value();
 }
 
-// uses-cert: stamp GOLD 5806-36D5-ED09-7B40
+// uses-cert: stamp GOLD D392-F22E-9FCE-93D6
 TEST(Dls, ShowsMessageTitleAndArtist)
 {
     const auto view = playing().view();
@@ -48,7 +48,7 @@ TEST(Dls, ShowsMessageTitleAndArtist)
     EXPECT_EQ(view.item.artist.text(), "Band");
 }
 
-// uses-cert: stamp GOLD F2F0-563D-1F06-4B71
+// uses-cert: stamp GOLD E373-685A-428F-EB3F
 TEST(Dls, PositionsCountCharactersBeforeControlCodes)
 {
     DlsPayload message = payloadOf({kPrefixMessage, kSetEbu});
@@ -63,7 +63,7 @@ TEST(Dls, PositionsCountCharactersBeforeControlCodes)
     EXPECT_EQ(state.view().item.title.text(), "\u00E9b");
 }
 
-// uses-cert: stamp GOLD 01BA-6EB5-3122-6D12
+// uses-cert: stamp GOLD 6FC9-4F07-CC99-9ED2
 TEST(Dls, TakesTheLongestMessageAndRefusesOneMore)
 {
     const std::string longest(kLongestMessage, 'a');
@@ -71,7 +71,7 @@ TEST(Dls, TakesTheLongestMessageAndRefusesOneMore)
     EXPECT_TRUE(isRefused(messageOf(std::string(kTooLongMessage, 'a'))));
 }
 
-// uses-cert: stamp GOLD 6C08-4D8E-66F0-0F1E
+// uses-cert: stamp GOLD 2C48-5AD5-EA14-E38F
 TEST(Dls, RefusesWhatItCannotRead)
 {
     EXPECT_TRUE(isRefused(payloadOf({kPrefixMessage})));
@@ -84,7 +84,7 @@ TEST(Dls, RefusesWhatItCannotRead)
         plusOf(kRunningTwoTags, kTypeTitle, kTitleStart, kTitleExtra)));
 }
 
-// uses-cert: stamp GOLD 0AF4-B53A-1D33-9278
+// uses-cert: stamp GOLD EC29-AAC7-2B71-2A07
 TEST(Dls, RemovalClearsEverything)
 {
     radio::DynamicLabelState state = playing();
@@ -92,7 +92,7 @@ TEST(Dls, RemovalClearsEverything)
     EXPECT_EQ(state.view(), radio::DynamicLabelView{});
 }
 
-// uses-cert: stamp GOLD 8BBE-04E0-08E6-9454
+// uses-cert: stamp GOLD 1193-0B84-0E85-A10C
 TEST(Dls, ARepeatedMessageKeepsItsTags)
 {
     radio::DynamicLabelState state = playing();
@@ -100,7 +100,7 @@ TEST(Dls, ARepeatedMessageKeepsItsTags)
     EXPECT_EQ(state.view().item.title.text(), "Song");
 }
 
-// uses-cert: stamp GOLD 4508-C969-114E-C7B3
+// uses-cert: stamp GOLD 8ED3-FE4A-F5F2-3EC0
 TEST(Dls, AToggledMessageDropsTheTags)
 {
     radio::DynamicLabelState state = playing();
@@ -110,7 +110,7 @@ TEST(Dls, AToggledMessageDropsTheTags)
     EXPECT_TRUE(state.view().item.title.empty());
 }
 
-// uses-cert: stamp GOLD A403-4B03-42EE-80E8
+// uses-cert: stamp GOLD 18BD-BCE4-7A4B-C422
 TEST(Dls, AStoppedItemShowsNoTitle)
 {
     radio::DynamicLabelState state = playing();
@@ -120,7 +120,7 @@ TEST(Dls, AStoppedItemShowsNoTitle)
     EXPECT_EQ(state.view().text.text(), "Song by Band");
 }
 
-// uses-cert: stamp GOLD F91F-8753-6211-15F6
+// uses-cert: stamp GOLD DAEF-C422-22DD-4084
 TEST(Dls, ANewItemCommandReplacesTheOldOne)
 {
     radio::DynamicLabelState state = playing();
@@ -130,7 +130,7 @@ TEST(Dls, ANewItemCommandReplacesTheOldOne)
     EXPECT_EQ(state.view().item.artist.text(), "Band");
 }
 
-// uses-cert: stamp GOLD 268E-BA1C-B0EA-C7DA
+// uses-cert: stamp GOLD 58C2-DEFC-24E2-DD4B
 TEST(Dls, DummyDeleteAndFarTagsShowNothing)
 {
     radio::DynamicLabelState state = playing();

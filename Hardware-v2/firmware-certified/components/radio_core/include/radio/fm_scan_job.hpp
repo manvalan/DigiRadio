@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC75-D16C-BD29-18AF
+// uses-cert: stamp-file GOLD 42CF-D535-B79A-C7D4
 /// @file
 /// The FM scan in two passes: the stations, then their names.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio {
 
 /// Collects the stations, then reads their names.
-// uses-cert: stamp GOLD BBAF-9FD1-C495-B171
+// uses-cert: stamp GOLD 533E-9F1A-DA72-4908
 class FmScanJob final : public IScanJob {
 public:
     /// The context must outlive the job.

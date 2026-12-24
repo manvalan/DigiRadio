@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0633-AC9C-02BF-7057
+// uses-cert: stamp-file GOLD D039-5E4D-7BAD-3AF9
 /// @file
 /// Statuses the tests of the battery reading start from.
 #pragma once
@@ -9,7 +9,7 @@
 namespace api_test {
 
 /// ADC results with these charge and input values.
-// uses-cert: stamp GOLD 14A5-62DB-72B1-7908
+// uses-cert: stamp GOLD CB3B-B72B-95FB-C497
 inline power::ChargerMeasurements measuredOf(
     std::int32_t inputMv, std::int32_t chargeMa)
 {
@@ -20,7 +20,7 @@ inline power::ChargerMeasurements measuredOf(
 }
 
 /// A charger on battery only, without faults, with its ADC read.
-// uses-cert: stamp GOLD 4EC0-4F77-0DF5-A772
+// uses-cert: stamp GOLD 2973-D215-362C-1845
 inline power::ChargerReading batteryOnlyReading()
 {
     return {.status = {power::ChargePhase::NotCharging,
@@ -30,7 +30,7 @@ inline power::ChargerReading batteryOnlyReading()
 }
 
 /// Both chips read, on battery only.
-// uses-cert: stamp GOLD BA44-312B-2A0F-13DF
+// uses-cert: stamp GOLD F275-DFD8-EB95-5F08
 inline power::PowerStatus batteryOnlyStatus()
 {
     power::PowerStatus status;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E9DE-E56E-C8AC-8263
+// uses-cert: stamp-file GOLD 330B-0089-43EA-0F42
 /// @file
 /// Values of the listening: the provisional answers of the product owner
 /// live here, one line each. This file holds values only.

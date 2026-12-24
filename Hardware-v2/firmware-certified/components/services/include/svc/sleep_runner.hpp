@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 143E-85BF-AC40-3645
+// uses-cert: stamp-file GOLD AE94-8E76-F99F-831A
 /// @file
 /// The states of a sleep, moved by requests and by the monotonic clock.
 #pragma once
@@ -15,7 +15,7 @@ namespace svc {
 
 /// Runs the sleep on the one task of the services. A failed wake is tried
 /// again at the next tick.
-// uses-cert: stamp GOLD 1C43-AFD1-415A-5BB5
+// uses-cert: stamp GOLD F3F7-06FD-8613-899E
 class SleepRunner final : public core::IPeriodic {
 public:
     /// All three must outlive this.

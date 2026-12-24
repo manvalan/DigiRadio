@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94F2-48FE-482D-5442
+// uses-cert: stamp-file GOLD F7C0-99C6-CCC2-A477
 /// @file
 /// Order and independence of the start-up loads.
 
@@ -6,10 +6,10 @@
 
 namespace compose {
 
-// uses-cert: stamp GOLD D334-3158-5455-7AB1
+// uses-cert: stamp GOLD 3F4B-37FA-7339-C9E1
 ServicesBoot::ServicesBoot(BootStores stores) noexcept : stores_(stores) {}
 
-// uses-cert: stamp GOLD 06EE-B978-1BA7-10BF
+// uses-cert: stamp GOLD FE73-79CC-B166-E974
 BootReport ServicesBoot::run()
 {
     // Two statements: the order of the loads does not depend on the
@@ -19,13 +19,13 @@ BootReport ServicesBoot::run()
     return {stations, playback};
 }
 
-// uses-cert: stamp GOLD EE6F-AFA4-F65A-1D91
+// uses-cert: stamp GOLD 4AE9-3958-8C4B-2343
 LoadOutcome ServicesBoot::loadStations()
 {
     return stores_.stations.load() ? LoadOutcome::Ready : LoadOutcome::Failed;
 }
 
-// uses-cert: stamp GOLD B984-91C5-DC6F-5B34
+// uses-cert: stamp GOLD 3C9D-E662-9A7D-CFD6
 LoadOutcome ServicesBoot::loadPlayback()
 {
     return stores_.playback.load() ? LoadOutcome::Ready : LoadOutcome::Failed;

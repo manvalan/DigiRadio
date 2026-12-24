@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3728-E607-5D6E-1E01
+// uses-cert: stamp-file GOLD 2059-2E63-690B-2DA9
 /// @file
 /// Values of the source selection.
 #pragma once

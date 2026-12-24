@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 99B2-9668-9FD7-6D4C
+// uses-cert: stamp-file GOLD C28F-B2C6-8F05-EA5F
 /// @file
 /// The two Bluetooth commands as endpoints: bt-status and bt-pair. None takes
 /// text for the module, so no AT line can come from a client.
@@ -12,7 +12,7 @@
 namespace bt1058 {
 
 /// What bt-status reads. Both must outlive the endpoint.
-// uses-cert: stamp GOLD A56B-58A0-A900-87E6
+// uses-cert: stamp GOLD A145-2628-67B8-2841
 struct BtStatusSources {
     /// Where the module is.
     const boot::BtStatusCell& status;
@@ -21,7 +21,7 @@ struct BtStatusSources {
 };
 
 /// Answers GET with the state of the Bluetooth. A query only.
-// uses-cert: stamp GOLD 211B-47A6-8316-AB2F
+// uses-cert: stamp GOLD 82B4-CCC0-A4C5-AD32
 class BtStatusEndpoint final : public boot::IEndpoint {
 public:
     /// Reads the given cells.
@@ -36,7 +36,7 @@ private:
 };
 
 /// What bt-pair works with. Both must outlive the endpoint.
-// uses-cert: stamp GOLD 225C-3A7D-79C3-4914
+// uses-cert: stamp GOLD 40B2-63C5-DC7D-99CC
 struct BtRequestPorts {
     /// Where the request is left for the task of the module.
     BtPairRequestCell& request;
@@ -45,7 +45,7 @@ struct BtRequestPorts {
 };
 
 /// Asks on POST to open the pairing window. The body is ignored.
-// uses-cert: stamp GOLD 2DB5-73AC-4BAA-AF3F
+// uses-cert: stamp GOLD 0A93-1CEC-AD68-D8CF
 class BtPairEndpoint final : public boot::IEndpoint {
 public:
     /// Works with the given cells.

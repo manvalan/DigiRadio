@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DE0-8B20-512A-3622
+// uses-cert: stamp-file GOLD 398A-7713-47D1-1573
 /// @file
 /// The station never takes away the access point of this boot.
 
@@ -6,7 +6,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 0540-552F-94DF-6EEA
+// uses-cert: stamp GOLD 849A-E302-B0E8-C623
 RadioMode stationModeFor(RadioMode current) noexcept
 {
     const bool accessPointOn = current == RadioMode::AccessPoint ||

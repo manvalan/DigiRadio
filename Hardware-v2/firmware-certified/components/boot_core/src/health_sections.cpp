@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3819-43A8-2C5C-1424
+// uses-cert: stamp-file GOLD A11B-B423-6686-65FB
 /// @file
 /// Checks of the sections given to the health card.
 
@@ -15,7 +15,7 @@ namespace boot {
 namespace {
 
 /// Whether one of the sections already has the name.
-// uses-cert: stamp GOLD 7316-157C-4C57-AC4D
+// uses-cert: stamp GOLD 7FE5-6F9F-B419-8EC4
 bool isTaken(std::span<const IHealthSection* const> sections,
              std::string_view name)
 {
@@ -26,7 +26,7 @@ bool isTaken(std::span<const IHealthSection* const> sections,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3881-7411-4904-691B
+// uses-cert: stamp GOLD EF79-DD18-8681-AD37
 std::expected<void, HealthSectionError> checkHealthSection(
     std::span<const IHealthSection* const> earlier,
     const IHealthSection* section)
@@ -40,7 +40,7 @@ std::expected<void, HealthSectionError> checkHealthSection(
     return {};
 }
 
-// uses-cert: stamp GOLD 7B53-0897-D2DE-9DE8
+// uses-cert: stamp GOLD F49B-D554-2769-7072
 std::string healthValueOrNull(const IHealthSection& section,
                               std::size_t maxBytes)
 {
@@ -51,7 +51,7 @@ std::string healthValueOrNull(const IHealthSection& section,
     return std::string(value->text());
 }
 
-// uses-cert: stamp GOLD 3C3C-0907-F181-BB34
+// uses-cert: stamp GOLD 5F2A-D770-8C5E-89EF
 std::expected<HealthSections, HealthSectionError> HealthSections::create(
     std::span<const IHealthSection* const> sections)
 {
@@ -71,7 +71,7 @@ std::expected<HealthSections, HealthSectionError> HealthSections::create(
     return accepted;
 }
 
-// uses-cert: stamp GOLD D1B8-F8CF-DAEE-2A08
+// uses-cert: stamp GOLD 4A2D-F283-A1A5-16A6
 std::span<const IHealthSection* const> HealthSections::list() const
 {
     return std::span(sections_).first(count_);

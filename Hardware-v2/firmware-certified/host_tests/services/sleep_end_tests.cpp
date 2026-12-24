@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6092-B37C-AAB9-B3CD
+// uses-cert: stamp-file GOLD CBED-A879-78AA-DE5E
 /// @file
 /// Tests of the end of a sleep: the ordered switch-off, then the volume.
 #include <gtest/gtest.h>
@@ -16,9 +16,9 @@ const svc::SleepRequest kShortStart{svc::SleepStart{kShortestSleep}};
 const svc::SleepRequest kCancel{svc::SleepCancel{}};
 
 /// A sleep of two minutes that has just ended.
-// uses-cert: stamp GOLD 1FA6-4A87-6C7B-16CE
+// uses-cert: stamp GOLD FEEB-08A4-C716-9AAB
 struct EndedRig : RunnerRig {
-    // uses-cert: stamp GOLD 9681-F67A-350C-2102
+    // uses-cert: stamp GOLD 1B29-E859-029F-190E
     EndedRig()
     {
         askAt(kAtOnce, kStart);
@@ -27,7 +27,7 @@ struct EndedRig : RunnerRig {
 };
 
 // The switch-off mutes first; the volume goes back under the mute.
-// uses-cert: stamp GOLD 68E1-FC0D-B10B-A883
+// uses-cert: stamp GOLD 3299-AB6F-90C4-3979
 TEST(SleepEnd, AsksTheSwitchOffThenRestoresTheChosenVolume)
 {
     EndedRig rig;
@@ -37,7 +37,7 @@ TEST(SleepEnd, AsksTheSwitchOffThenRestoresTheChosenVolume)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD 0D8B-927C-E4FD-7F7B
+// uses-cert: stamp GOLD B3CC-BCEB-D9E3-D1BB
 TEST(SleepEnd, ACancelledSleepNeverEnds)
 {
     RunnerRig rig;
@@ -47,7 +47,7 @@ TEST(SleepEnd, ACancelledSleepNeverEnds)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD B690-FD1B-6C09-14AC
+// uses-cert: stamp GOLD DD84-A772-E7B2-C6A3
 TEST(SleepEnd, GivesNoCommandWhenTheSupplyIsOffAtTheEnd)
 {
     RunnerRig rig;
@@ -59,7 +59,7 @@ TEST(SleepEnd, GivesNoCommandWhenTheSupplyIsOffAtTheEnd)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD 2892-38F8-F67A-2DEB
+// uses-cert: stamp GOLD F4D5-C7E5-A7D2-F30F
 TEST(SleepEnd, CountsAVolumeThatDidNotGoBack)
 {
     RunnerRig rig;
@@ -71,7 +71,7 @@ TEST(SleepEnd, CountsAVolumeThatDidNotGoBack)
 }
 
 // A start whose wake still fails keeps its own deadline.
-// uses-cert: stamp GOLD C8FD-2A35-2C07-D7AF
+// uses-cert: stamp GOLD 1518-FC8E-16D5-1B37
 TEST(SleepEnd, KeepsTheDeadlineWhileTheWakeStillRetries)
 {
     EndedRig rig;
@@ -86,7 +86,7 @@ TEST(SleepEnd, KeepsTheDeadlineWhileTheWakeStillRetries)
     EXPECT_EQ(rig.taken(), (Commands{kEnd, kRestore}));
 }
 
-// uses-cert: stamp GOLD 9FAB-242B-E021-802F
+// uses-cert: stamp GOLD 51DF-6BEA-F7D4-54A4
 TEST(SleepEnd, FadesTickByTickDownToSilence)
 {
     RunnerRig rig;
@@ -101,7 +101,7 @@ TEST(SleepEnd, FadesTickByTickDownToSilence)
 }
 
 // C12: the faded volume must never become the remembered one.
-// uses-cert: stamp GOLD C70D-2993-165E-16F1
+// uses-cert: stamp GOLD 7BA2-7DD2-4440-6BEA
 TEST(SleepEnd, NeverMakesTheFadedVolumeTheRememberedOne)
 {
     RunnerRig rig;

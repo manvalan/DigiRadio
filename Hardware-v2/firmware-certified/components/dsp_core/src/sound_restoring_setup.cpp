@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92A4-A2F9-1E2B-7240
+// uses-cert: stamp-file GOLD D6F5-1BD7-039B-9249
 /// @file
 /// The wanted equalizer as part of the DSP start-up.
 
@@ -6,7 +6,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD F2F1-FAED-F28C-8B7C
+// uses-cert: stamp GOLD 5687-A209-172E-4CAD
 std::expected<void, DspError> SoundRestoringSetup::apply()
 {
     return first_.apply().and_then(

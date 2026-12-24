@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAFF-4990-B55E-F87B
+// uses-cert: stamp-file GOLD 2BBC-D6CC-71D0-D86B
 /// @file
 /// Order of the calls that open and close the access point.
 
@@ -6,14 +6,14 @@
 
 namespace setup_ap_shell {
 
-// uses-cert: stamp GOLD A2F8-038D-B3AE-DBF2
+// uses-cert: stamp GOLD BBC7-051E-3E31-7B7C
 SoftAccessPoint::SoftAccessPoint(boot::IStationRadio& radio,
                                  IEspSoftApApi& api) noexcept
     : radio_(radio), api_(api)
 {
 }
 
-// uses-cert: stamp GOLD 822B-C4AE-8696-1D00
+// uses-cert: stamp GOLD 772A-C354-AC44-A62B
 std::expected<void, setup_ap::ApError> SoftAccessPoint::start(
     const setup_ap::ApConfig& config)
 {
@@ -28,7 +28,7 @@ std::expected<void, setup_ap::ApError> SoftAccessPoint::start(
     return {};
 }
 
-// uses-cert: stamp GOLD 666A-C307-DDF0-A258
+// uses-cert: stamp GOLD F6BC-F98A-CE03-5B27
 bool SoftAccessPoint::bringUp(const setup_ap::ApConfig& config)
 {
     return api_.enterAccessPointAndStation() && api_.configure(config) &&
@@ -38,7 +38,7 @@ bool SoftAccessPoint::bringUp(const setup_ap::ApConfig& config)
 /// The radio starts again only once it has left the access point: otherwise
 /// it could come up with the settings of the driver, so it stays off and the
 /// next attempt configures again.
-// uses-cert: stamp GOLD DE4D-302C-6340-088A
+// uses-cert: stamp GOLD 4787-57B7-E11F-247C
 void SoftAccessPoint::restoreStation()
 {
     if (api_.leaveAccessPoint()) {
@@ -47,7 +47,7 @@ void SoftAccessPoint::restoreStation()
     }
 }
 
-// uses-cert: stamp GOLD 3AEA-5C4F-AF67-CC08
+// uses-cert: stamp GOLD F07E-75AB-E6CB-5B23
 std::expected<void, setup_ap::ApError> SoftAccessPoint::stop()
 {
     if (!api_.leaveAccessPoint()) {

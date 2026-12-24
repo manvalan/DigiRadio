@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 58F8-5D67-6F9F-01F8
+// uses-cert: stamp-file GOLD 0DEA-C4F8-33B2-17F5
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
 const crypto = require("node:crypto");
 const DR = require("./load.js")();
 
-// uses-cert: stamp GOLD 1FCC-08F0-918C-B6D0
+// uses-cert: stamp GOLD E42F-A658-067C-2577
 const ascii = (text) => new TextEncoder().encode(text);
 const nist = [
   ["", "e3b0c44298fc1c149afbf4c8996fb924" +
@@ -19,19 +19,19 @@ const nist = [
     "f1809a48a497200e046d39ccc7112cd0"],
 ];
 
-// uses-cert: stamp GOLD AE68-F357-8D02-4FF4
+// uses-cert: stamp GOLD 77AE-B560-155A-411C
 test("NIST vectors", () => {
-  // uses-cert: stamp GOLD 3327-52D9-3F8E-FDAD
+  // uses-cert: stamp GOLD 08E7-B16A-793A-CA2E
   nist.forEach(([text, digest]) => {
     assert.strictEqual(DR.sha256Hex(ascii(text)), digest);
   });
 });
 
-// uses-cert: stamp GOLD 03F8-4DDA-8E72-B946
+// uses-cert: stamp GOLD EB7A-1B91-0362-C3A0
 test("incremental updates of odd sizes give the same digest", () => {
   const data = crypto.randomBytes(1000);
   const hash = new DR.Sha256();
-  // uses-cert: stamp GOLD 979D-9CAE-A30F-5D46
+  // uses-cert: stamp GOLD 87EB-1BDF-0C22-B70A
   [0, 1, 63, 64, 65, 127, 680].reduce((from, length) => {
     hash.update(data.subarray(from, from + length));
     return from + length;
@@ -40,7 +40,7 @@ test("incremental updates of odd sizes give the same digest", () => {
   assert.strictEqual(hash.hex(), expected);
 });
 
-// uses-cert: stamp GOLD 8923-3EAF-2B44-810A
+// uses-cert: stamp GOLD CEFB-6A40-DBC6-46B0
 test("4 MiB of random bytes match node crypto, on a subarray too", () => {
   const data = crypto.randomBytes(4 * 1024 * 1024 + 3).subarray(3);
   const expected = crypto.createHash("sha256").update(data).digest("hex");

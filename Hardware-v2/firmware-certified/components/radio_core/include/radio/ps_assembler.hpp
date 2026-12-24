@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE7F-0BE9-A444-0D70
+// uses-cert: stamp-file GOLD 999D-077A-F667-DBB5
 /// @file
 /// The programme service name, from groups 0A and 0B.
 #pragma once
@@ -17,7 +17,7 @@ namespace radio {
 /// Puts the name together from two-character segments. A segment counts
 /// once it arrived twice alike; a different one starts the name over, so a
 /// scrolling name is never published mixed.
-// uses-cert: stamp GOLD A284-B1B0-74E3-FD50
+// uses-cert: stamp GOLD 81D8-0303-0B95-4761
 class PsAssembler {
 public:
     /// Takes the segment of a type 0 group; other groups are ignored.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35DB-49F8-16F5-0BEA
+// uses-cert: stamp-file GOLD 955D-FEE3-6A17-3E52
 /// @file
 /// Limits of the safe image and comparison of two networks.
 
@@ -14,14 +14,14 @@ namespace boot {
 namespace {
 
 /// True when a NUL byte would end the stored text early.
-// uses-cert: stamp GOLD 66DD-3EEE-FE23-4F6C
+// uses-cert: stamp GOLD 83C1-CD8D-ABF8-52AB
 bool holdsNul(std::string_view text) noexcept
 {
     return text.find('\0') != std::string_view::npos;
 }
 
 /// True for a name the safe image reads whole.
-// uses-cert: stamp GOLD 6B3A-437A-C5C9-46E3
+// uses-cert: stamp GOLD DA9C-DAE3-C082-4CAB
 bool safeName(std::string_view ssid) noexcept
 {
     return !ssid.empty() && ssid.size() <= kSafeImageSsidMaxBytes &&
@@ -29,7 +29,7 @@ bool safeName(std::string_view ssid) noexcept
 }
 
 /// True for no password, or one the safe image reads whole.
-// uses-cert: stamp GOLD CE5D-4CBE-734C-DCA0
+// uses-cert: stamp GOLD DEDB-69EA-EF86-3AF5
 bool safePassword(std::string_view password) noexcept
 {
     if (password.empty()) {
@@ -40,7 +40,7 @@ bool safePassword(std::string_view password) noexcept
 }
 
 /// Any refusal of the station rules is one the safe image would not take.
-// uses-cert: stamp GOLD 03D7-D9D5-CA52-36F6
+// uses-cert: stamp GOLD 7132-1877-E114-C09C
 MirrorOutcome refused(CredError error) noexcept
 {
     static_cast<void>(error);
@@ -49,7 +49,7 @@ MirrorOutcome refused(CredError error) noexcept
 
 /// Why the safe image cannot take the network, none when it can. The name
 /// is told before the key.
-// uses-cert: stamp GOLD FB99-CB38-CE13-AEDC
+// uses-cert: stamp GOLD 6B25-51A9-9A49-2CDF
 std::optional<MirrorOutcome> unfitness(std::string_view ssid,
                                        std::string_view password) noexcept
 {
@@ -67,7 +67,7 @@ std::optional<MirrorOutcome> unfitness(std::string_view ssid,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 99BF-040A-F894-E3B4
+// uses-cert: stamp GOLD 601D-4B1E-1163-9700
 std::expected<SafeCopyCredentials, MirrorOutcome> SafeCopyCredentials::make(
     std::string_view ssid, std::string_view password)
 {
@@ -81,19 +81,19 @@ std::expected<SafeCopyCredentials, MirrorOutcome> SafeCopyCredentials::make(
         });
 }
 
-// uses-cert: stamp GOLD 3981-8BB4-73A0-4B78
+// uses-cert: stamp GOLD FBB2-E523-5F3A-9C38
 const WifiCredentials& SafeCopyCredentials::network() const noexcept
 {
     return network_;
 }
 
-// uses-cert: stamp GOLD 5CFE-D12A-A020-5AD8
+// uses-cert: stamp GOLD 02AE-139E-CC1F-DA29
 SafeCopyCredentials::SafeCopyCredentials(WifiCredentials network) noexcept
     : network_(std::move(network))
 {
 }
 
-// uses-cert: stamp GOLD 8A64-DC3C-481B-5181
+// uses-cert: stamp GOLD C296-DB7F-8115-05E5
 bool sameNetwork(const WifiCredentials& left,
                  const WifiCredentials& right) noexcept
 {

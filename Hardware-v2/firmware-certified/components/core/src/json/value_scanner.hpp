@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A130-8E88-31DE-7A17
+// uses-cert: stamp-file GOLD 17E3-1AB7-CC83-E457
 /// @file
 /// Recursive descent over one value, bounded by the limits.
 #pragma once
@@ -19,18 +19,18 @@ enum class After : std::uint8_t {
 };
 
 /// Counts one open container for as long as it lives.
-// uses-cert: stamp GOLD 2A87-3B2B-0C87-88C7
+// uses-cert: stamp GOLD C9BD-EDAB-1521-8E53
 class OpenContainer {
 public:
     /// Adds the container to the count, which must outlive this.
-    // uses-cert: stamp GOLD DFE0-5A50-B571-420D
+    // uses-cert: stamp GOLD 2FF0-8223-D14A-E5E7
     explicit OpenContainer(std::uint8_t &open) noexcept : open_(open)
     {
         ++open_;
     }
 
     /// Takes it off again.
-    // uses-cert: stamp GOLD 35FE-68F3-D4C9-593B
+    // uses-cert: stamp GOLD 303E-95E3-209C-DB20
     ~OpenContainer() { --open_; }
 
     /// A copy would take the same container off twice.
@@ -45,11 +45,11 @@ private:
 
 /// Reads values from the front of a text. The recursion is as deep as the
 /// containers that are open, which the depth limit bounds.
-// uses-cert: stamp GOLD 837D-1745-E74B-ECD4
+// uses-cert: stamp GOLD 9B52-5A48-12F1-DD18
 class ValueScanner {
 public:
     /// Scanner at the start of a text; the limits must outlive it.
-    // uses-cert: stamp GOLD 98CD-F75C-EB42-C821
+    // uses-cert: stamp GOLD 78DA-F3FB-5CB3-33E0
     ValueScanner(std::string_view text, const Limits &limits) noexcept
         : rest_(text), limits_(limits)
     {
@@ -59,7 +59,7 @@ public:
     [[nodiscard]] Step value();
 
     /// The text still to be read.
-    // uses-cert: stamp GOLD 1A86-C721-4177-47ED
+    // uses-cert: stamp GOLD E878-EC54-6555-9090
     [[nodiscard]] std::string_view rest() const noexcept { return rest_; }
 
 private:

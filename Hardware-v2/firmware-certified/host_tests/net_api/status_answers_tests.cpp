@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 025F-3BFB-3B14-D9B1
+// uses-cert: stamp-file GOLD 8C67-1C3F-BD5D-C7C9
 /// @file
 /// Contract tests of the short status and error answers.
 
@@ -10,7 +10,7 @@
 
 namespace {
 
-// uses-cert: stamp GOLD 4B98-6D5B-D614-1CA4
+// uses-cert: stamp GOLD 5905-9E54-B4BF-38D1
 TEST(StatusAnswers, WritesTheLegacySuccessBodies)
 {
     EXPECT_EQ(api::statusAnswer(api::tokens::kSaved),
@@ -19,14 +19,14 @@ TEST(StatusAnswers, WritesTheLegacySuccessBodies)
               R"({"status":"playing"})");
 }
 
-// uses-cert: stamp GOLD E540-A209-1A6D-3941
+// uses-cert: stamp GOLD ADED-F8E0-2DDB-76A9
 TEST(StatusAnswers, WritesTheLegacyErrorBody)
 {
     EXPECT_EQ(api::errorAnswer(api::tokens::kInvalidJson),
               R"({"status":"error","reason":"invalid_json"})");
 }
 
-// uses-cert: stamp GOLD 335C-13E1-C360-6F76
+// uses-cert: stamp GOLD 43ED-095D-7F28-3291
 TEST(StatusAnswers, HasTheStatusTextTheAppDecodes)
 {
     const std::string body = api::statusAnswer(api::tokens::kSaved);
@@ -37,7 +37,7 @@ TEST(StatusAnswers, HasTheStatusTextTheAppDecodes)
 
 }  // namespace
 
-// uses-cert: stamp GOLD D274-2C2B-E02F-D5DF
+// uses-cert: stamp GOLD 91D7-C08A-569C-9D0F
 TEST(StatusAnswers, TheLegacyErrorBodyCarriesTheTokenOnly)
 {
     EXPECT_EQ(api::legacyErrorAnswer("no_resource"),

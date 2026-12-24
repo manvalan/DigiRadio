@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C69E-24A9-E3EA-1BED
+// uses-cert: stamp-file GOLD 7CE4-6B9B-8BC8-9546
 /// @file
 /// States and events of service following.
 #pragma once
@@ -22,7 +22,7 @@ enum class HuntState : std::uint8_t { Searching, Switched, Restored };
 enum class SignalCondition : std::uint8_t { Fine, Weak };
 
 /// The last automatic change of FM frequency.
-// uses-cert: stamp GOLD E8A6-766E-D2A2-4B04
+// uses-cert: stamp GOLD EF40-D24B-2874-10BF
 struct FmHop {
     FmFrequency from;
     FmFrequency to;
@@ -33,27 +33,27 @@ struct FmHop {
 namespace follow {
 
 /// A search on FM started.
-// uses-cert: stamp GOLD 8C85-7D98-6749-A6FF
+// uses-cert: stamp GOLD BB3F-AE8E-2EC0-6E73
 struct FmHunted {};
 /// An FM search changed frequency.
-// uses-cert: stamp GOLD C4FD-C8C6-FC62-78C6
+// uses-cert: stamp GOLD A45C-8F66-4CEE-BE59
 struct FmSwitched {
     FmHop hop;
 };
 /// A search from DAB started.
-// uses-cert: stamp GOLD A7F0-4565-36FB-1854
+// uses-cert: stamp GOLD A31E-B1F9-DE41-EC3B
 struct DabHunted {};
 /// A DAB service was found on another ensemble.
-// uses-cert: stamp GOLD 7E8F-C971-1F65-B0C9
+// uses-cert: stamp GOLD 17DA-7BF8-3736-907A
 struct DabSwitched {};
 /// The programme is now heard on FM in place of DAB.
-// uses-cert: stamp GOLD 89F1-7DCA-9ACD-6A77
+// uses-cert: stamp GOLD 0510-55E3-E8DF-0F3C
 struct FellBack {};
 /// The radio is back on DAB.
-// uses-cert: stamp GOLD CA1D-2FAC-432A-8F84
+// uses-cert: stamp GOLD 14A3-475D-DB4F-75A8
 struct Returned {};
 /// The user took the radio: no fallback any more.
-// uses-cert: stamp GOLD EB05-F56F-29BF-0725
+// uses-cert: stamp GOLD 4A8C-E407-2871-0BD8
 struct FallbackEnded {};
 
 }  // namespace follow
@@ -65,7 +65,7 @@ using FollowEvent =
                  follow::FallbackEnded>;
 
 /// Where the events of following go.
-// uses-cert: stamp GOLD 4818-D5C2-619C-8F77
+// uses-cert: stamp GOLD D015-A8A8-FF10-975F
 class IFollowLog {
 public:
     virtual ~IFollowLog() = default;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4E5-7463-6126-2B8E
+// uses-cert: stamp-file GOLD 40C7-0573-D483-B675
 /// @file
 /// The empty alarm table and the refusal to change it.
 
@@ -16,7 +16,7 @@ namespace api {
 namespace {
 
 /// The table of a release without alarms, at the time known.
-// uses-cert: stamp GOLD 4655-60A7-DA01-99B6
+// uses-cert: stamp GOLD 7A71-0168-F036-DEF5
 std::string emptyTable(const std::expected<svc::UtcTime, svc::ClockError>& utc)
 {
     JsonBuilder body;
@@ -29,7 +29,7 @@ std::string emptyTable(const std::expected<svc::UtcTime, svc::ClockError>& utc)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2812-54F1-34A8-5171
+// uses-cert: stamp GOLD 917B-DB51-CDC0-15BB
 boot::HttpResponse AlarmsPlaceholderEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -40,7 +40,7 @@ boot::HttpResponse AlarmsPlaceholderEndpoint::handle(
     return okResponse(emptyTable(clock_.utc(time_.now())));
 }
 
-// uses-cert: stamp GOLD 1687-E644-8D2D-D328
+// uses-cert: stamp GOLD D9B6-C1B1-3DF0-9DFB
 boot::HttpResponse AlarmsRefusalEndpoint::handle(
     const boot::HttpRequest& request)
 {

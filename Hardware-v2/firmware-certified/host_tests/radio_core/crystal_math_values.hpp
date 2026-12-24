@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EEB-5672-3DB5-2AAB
+// uses-cert: stamp-file GOLD B2F3-1865-86E9-5816
 /// @file
 /// Values of the tests of the calibration calculations. The frequencies are
 /// worked out by hand: new = old - round(old * ppm * 60 / 100 / 1000000).

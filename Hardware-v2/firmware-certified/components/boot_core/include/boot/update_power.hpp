@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7400-6B16-0384-FFC6
+// uses-cert: stamp-file GOLD 430F-C386-800F-9E26
 /// @file
 /// Whether the power lets an update start: an update cut short by a flat
 /// cell leaves half an image behind (batteria/02-analisi-piano.md, 2.i).
@@ -17,7 +17,7 @@ enum class UpdatePower : std::uint8_t {
 };
 
 /// Tells whether an update may start, read at the moment it is asked.
-// uses-cert: stamp GOLD B7E5-4CD5-6597-FCFD
+// uses-cert: stamp GOLD 8DE7-EA95-08E4-247C
 class IUpdatePower {
 public:
     /// Lets the concrete source release its resources.

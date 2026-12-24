@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F66A-558D-3190-1AA2
+// uses-cert: stamp-file GOLD F3BD-28AB-1C21-F17C
 /// @file
 /// Seam over the RTOS signal the long worker waits on.
 #pragma once
@@ -6,7 +6,7 @@
 namespace net_shell {
 
 /// A binary signal: a raise that no one waits for is kept for the next wait.
-// uses-cert: stamp GOLD FC4A-08E3-CF21-A449
+// uses-cert: stamp GOLD 4EA9-990B-A6D4-D531
 class IWorkSignal {
 public:
     /// Lets the concrete signal release its resources.

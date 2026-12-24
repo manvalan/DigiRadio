@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81CB-3367-6EFF-BE7F
+// uses-cert: stamp-file GOLD 6C7D-2C09-9CF3-23E9
 /// @file
 /// Values of the session and of the service of the BT1058.
 #pragma once

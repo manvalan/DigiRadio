@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4B3-30A9-83B3-B8A9
+// uses-cert: stamp-file GOLD 7B96-D751-EF0F-11C1
 /// @file
 /// The end of the sleep timer: the ordered switch-off of a person.
 #pragma once
@@ -10,7 +10,7 @@
 namespace composition {
 
 /// What the end of a sleep acts through. All of it outlives the adapter.
-// uses-cert: stamp GOLD 5ED9-817C-79EC-1994
+// uses-cert: stamp GOLD 7FB5-AADB-B4C2-DFE3
 struct SleepOffPorts {
     /// Forgets the switch-on still settling.
     ListenStarter& starter;
@@ -20,7 +20,7 @@ struct SleepOffPorts {
 
 /// Stops the radio as the listener who set the timer asked: the preference
 /// goes to Off, so it stays off after a restart.
-// uses-cert: stamp GOLD 53D3-4BE5-A4AC-AEA5
+// uses-cert: stamp GOLD 904D-AD95-B072-24BF
 class SleepOff final : public svc::ISleepEnd {
 public:
     /// Takes the ports; touches nothing.

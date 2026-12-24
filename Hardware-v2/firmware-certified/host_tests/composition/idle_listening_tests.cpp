@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B78B-EE27-2919-7664
+// uses-cert: stamp-file GOLD 3D2C-C7A4-E68E-98C5
 /// @file
 /// Host tests of the ordered switch-off, of the stop of a person, of the
 /// idle switch-off and of the boot preset after them.
@@ -32,7 +32,7 @@ using namespace idle_test;
 const svc::TuneTarget kStation{svc::kFmMin};
 
 /// The listening rig with the idle keeper on top.
-// uses-cert: stamp GOLD 9756-A93C-6FFB-0077
+// uses-cert: stamp GOLD B117-51A2-A77A-7B5E
 struct IdleRig : ListenRig {
     /// The speaker.
     listen_test::SetSpeaker speaker{};
@@ -48,7 +48,7 @@ struct IdleRig : ListenRig {
 };
 
 /// Says where the charger is fed from.
-// uses-cert: stamp GOLD 057A-FC21-5F43-DAC9
+// uses-cert: stamp GOLD 49F9-C3BB-BFD0-94D6
 void feed(IdleRig& rig, power::InputSource source)
 {
     power::PowerStatus status{};
@@ -58,7 +58,7 @@ void feed(IdleRig& rig, power::InputSource source)
 }
 
 /// A radio playing, its preference stored, on battery.
-// uses-cert: stamp GOLD FCAA-3928-7503-8BD2
+// uses-cert: stamp GOLD 0769-5658-194D-7456
 void playing(IdleRig& rig)
 {
     rig.control.log = &rig.log;
@@ -69,14 +69,14 @@ void playing(IdleRig& rig)
 }
 
 /// The state of the domain at this time.
-// uses-cert: stamp GOLD A62A-AAD6-79BF-D3EA
+// uses-cert: stamp GOLD AB9A-C874-98E8-47AB
 AnalogState domainAt(IdleRig& rig, core::Instant<core::ms> now)
 {
     return rig.control.state(now).state;
 }
 
 /// One round of the keeper and of the sequence.
-// uses-cert: stamp GOLD 4351-B12C-E18B-6A0B
+// uses-cert: stamp GOLD 7C19-4E31-EE9D-E49D
 void round(IdleRig& rig, Ms time)
 {
     const core::Instant<core::ms> now{time};
@@ -85,7 +85,7 @@ void round(IdleRig& rig, Ms time)
 }
 
 /// Rounds kRound apart, both ends included.
-// uses-cert: stamp GOLD ECC6-96EE-7D69-60B9
+// uses-cert: stamp GOLD EF67-5F21-732F-8A45
 void run(IdleRig& rig, Ms from, Ms to)
 {
     for (Ms time = from; time <= to; time = time + kRound) {
@@ -94,16 +94,16 @@ void run(IdleRig& rig, Ms from, Ms to)
 }
 
 /// Times the calls hold this one.
-// uses-cert: stamp GOLD 9527-3972-55D7-ED14
+// uses-cert: stamp GOLD EC33-17F4-53C1-E661
 int count(const Calls& calls, const std::string& call)
 {
     return static_cast<int>(std::ranges::count(calls, call));
 }
 
 /// The boot preset over the rig, complete long ago.
-// uses-cert: stamp GOLD 9947-5F13-B212-9982
+// uses-cert: stamp GOLD 24A8-2E51-720D-AA1D
 struct Preset {
-    // uses-cert: stamp GOLD F8BF-5E4C-45CB-6662
+    // uses-cert: stamp GOLD CF6F-5699-756F-7A4C
     explicit Preset(ListenRig& rig, power::ResumeRule resume)
         : rig_{rig},
           policy{{rig.preference,
@@ -115,7 +115,7 @@ struct Preset {
     }
 
     /// Applies the preset as the power side does; whether it was allowed.
-    // uses-cert: stamp GOLD C295-888F-96AC-C07F
+    // uses-cert: stamp GOLD 3D75-3472-58C6-D4CB
     bool apply(core::Instant<core::ms> now)
     {
         const auto token = rig_.dispatcher.presetToken(
@@ -132,7 +132,7 @@ struct Preset {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0C9F-B3D9-2572-F164
+// uses-cert: stamp GOLD 4222-755B-1A63-7AF2
 TEST(Stop, MutesWaitsThenSwitchesOffAndStaysOff)
 {
     IdleRig rig;
@@ -151,7 +151,7 @@ TEST(Stop, MutesWaitsThenSwitchesOffAndStaysOff)
     EXPECT_EQ(rig.quiet.lastOff(), OffCause::Person);
 }
 
-// uses-cert: stamp GOLD 51C0-F916-9518-A6C5
+// uses-cert: stamp GOLD EC67-CE13-F34A-6249
 TEST(Stop, AFailedMuteStillSwitchesOff)
 {
     IdleRig rig;
@@ -164,7 +164,7 @@ TEST(Stop, AFailedMuteStillSwitchesOff)
     EXPECT_EQ(count(rig.log, "unmute"), 0);
 }
 
-// uses-cert: stamp GOLD CBB8-3460-52E6-A59B
+// uses-cert: stamp GOLD 9836-E5D9-A7B0-28B6
 TEST(Stop, IsAllowedOverBle)
 {
     IdleRig rig;
@@ -176,7 +176,7 @@ TEST(Stop, IsAllowedOverBle)
     EXPECT_FALSE(rig.listening());
 }
 
-// uses-cert: stamp GOLD BCC2-4A64-C807-BDAB
+// uses-cert: stamp GOLD FC07-F4A5-B09F-7442
 TEST(Stop, WithTheDomainOffStillStoresTheChoice)
 {
     IdleRig rig;
@@ -189,7 +189,7 @@ TEST(Stop, WithTheDomainOffStillStoresTheChoice)
     EXPECT_FALSE(rig.quiet.stopping());
 }
 
-// uses-cert: stamp GOLD 0519-0783-14D9-D435
+// uses-cert: stamp GOLD 60B3-12B0-E65F-CFFD
 TEST(Stop, APlayWhileMutingWins)
 {
     IdleRig rig;
@@ -205,7 +205,7 @@ TEST(Stop, APlayWhileMutingWins)
     EXPECT_TRUE(rig.listening());
 }
 
-// uses-cert: stamp GOLD 564A-DB4B-19A1-EA90
+// uses-cert: stamp GOLD 536A-D025-C568-C269
 TEST(Stop, DuringSettlingWinsAndOnIsNeverStored)
 {
     IdleRig rig;
@@ -221,7 +221,7 @@ TEST(Stop, DuringSettlingWinsAndOnIsNeverStored)
     EXPECT_FALSE(rig.listening());
 }
 
-// uses-cert: stamp GOLD CB80-134A-391D-B4FE
+// uses-cert: stamp GOLD 81A1-C0C5-8424-676B
 TEST(Stop, AStandbyOfSomeoneElseIsNotReopened)
 {
     IdleRig rig;
@@ -233,7 +233,7 @@ TEST(Stop, AStandbyOfSomeoneElseIsNotReopened)
     EXPECT_EQ(rig.log, Calls{"mute"});
 }
 
-// uses-cert: stamp GOLD 0D27-74C6-8DFA-095A
+// uses-cert: stamp GOLD 3879-F717-96BF-ABE2
 TEST(Idle, BatteryWithNoSpeakerCutsOnceAfterTheDelay)
 {
     IdleRig rig;
@@ -250,7 +250,7 @@ TEST(Idle, BatteryWithNoSpeakerCutsOnceAfterTheDelay)
 }
 
 // An unknown speaker counts as listening, however long it stays unknown.
-// uses-cert: stamp GOLD B9C0-7FBA-B1AE-86AE
+// uses-cert: stamp GOLD B760-DBE9-C582-1CB5
 TEST(Idle, AnUnknownSpeakerNeverCuts)
 {
     IdleRig rig;
@@ -262,7 +262,7 @@ TEST(Idle, AnUnknownSpeakerNeverCuts)
 }
 
 // The shipped keeper cuts nothing: an hour on battery with no speaker.
-// uses-cert: stamp GOLD 3C8F-2F61-0B68-3596
+// uses-cert: stamp GOLD EB87-29FD-2800-B8D0
 TEST(Idle, ShippedKeeperNeverCuts)
 {
     IdleRig rig;
@@ -280,7 +280,7 @@ TEST(Idle, ShippedKeeperNeverCuts)
     EXPECT_FALSE(shipped.view(kLater).idleOffIn);
 }
 
-// uses-cert: stamp GOLD C327-42E1-C4B5-A4F2
+// uses-cert: stamp GOLD 4F2B-2E52-D265-86D8
 TEST(Idle, UsbNeverSwitchesOff)
 {
     IdleRig rig;
@@ -291,7 +291,7 @@ TEST(Idle, UsbNeverSwitchesOff)
     EXPECT_EQ(rig.log, Calls{});
 }
 
-// uses-cert: stamp GOLD 4148-AF8E-E5C9-B36F
+// uses-cert: stamp GOLD 1885-F18B-A7F6-B981
 TEST(Idle, ASleepStandbyOnBatteryCuts)
 {
     IdleRig rig;
@@ -303,7 +303,7 @@ TEST(Idle, ASleepStandbyOnBatteryCuts)
     EXPECT_EQ(count(rig.log, "off"), 1);
 }
 
-// uses-cert: stamp GOLD 6F87-CBD0-E787-7681
+// uses-cert: stamp GOLD 8D56-901B-EAA1-B15D
 TEST(Idle, APlayStartsTheDelayAgain)
 {
     IdleRig rig;
@@ -317,7 +317,7 @@ TEST(Idle, APlayStartsTheDelayAgain)
     EXPECT_EQ(count(rig.log, "off"), 0);
 }
 
-// uses-cert: stamp GOLD 411E-E19D-E463-BE7E
+// uses-cert: stamp GOLD 3DC2-A02B-B18E-4CD2
 TEST(Idle, ARequestJudgedBeforeAPlayIsVoid)
 {
     IdleRig rig;
@@ -330,7 +330,7 @@ TEST(Idle, ARequestJudgedBeforeAPlayIsVoid)
     EXPECT_FALSE(rig.quiet.stopping());
 }
 
-// uses-cert: stamp GOLD 0BA3-0BD0-B7AE-D138
+// uses-cert: stamp GOLD 44A2-E38D-D35C-C6E0
 TEST(Idle, DoesNothingWhileAStopIsUnderWay)
 {
     IdleRig rig;
@@ -345,7 +345,7 @@ TEST(Idle, DoesNothingWhileAStopIsUnderWay)
     EXPECT_EQ(rig.quiet.lastOff(), OffCause::Person);
 }
 
-// uses-cert: stamp GOLD 71D8-0757-B848-806E
+// uses-cert: stamp GOLD 3E5B-632D-8E4F-3388
 TEST(View, TellsIdleTimeLeftAndStopping)
 {
     IdleRig rig;
@@ -360,7 +360,7 @@ TEST(View, TellsIdleTimeLeftAndStopping)
     EXPECT_EQ(rig.keeper.view(kStop).state, power::ListeningState::Stopping);
 }
 
-// uses-cert: stamp GOLD FD04-233B-5BCB-2E25
+// uses-cert: stamp GOLD F402-48B4-8D7E-046B
 TEST(View, NamesACutOfTheBattery)
 {
     IdleRig rig;
@@ -373,7 +373,7 @@ TEST(View, NamesACutOfTheBattery)
     EXPECT_EQ(rig.quiet.lastOff(), OffCause::BatteryCritical);
 }
 
-// uses-cert: stamp GOLD DAEC-9836-F4BD-D171
+// uses-cert: stamp GOLD 281C-63AA-9206-11E4
 TEST(View, NamesACutOfAnUpdate)
 {
     IdleRig rig;
@@ -386,7 +386,7 @@ TEST(View, NamesACutOfAnUpdate)
     EXPECT_EQ(rig.quiet.lastOff(), OffCause::Ota);
 }
 
-// uses-cert: stamp GOLD B89F-F27B-A9A4-5315
+// uses-cert: stamp GOLD A547-7722-C661-E964
 TEST(BootPreset, LeavesAPoweredDomainAndKeepsItsLatch)
 {
     IdleRig rig;
@@ -398,7 +398,7 @@ TEST(BootPreset, LeavesAPoweredDomainAndKeepsItsLatch)
     EXPECT_FALSE(rig.domain.latch.spent());
 }
 
-// uses-cert: stamp GOLD 4407-2ADC-F0B1-0B89
+// uses-cert: stamp GOLD 963E-B5F3-DE95-15E5
 TEST(BootPreset, MayComeBackOnceAfterABatteryCut)
 {
     IdleRig rig;
@@ -411,7 +411,7 @@ TEST(BootPreset, MayComeBackOnceAfterABatteryCut)
     EXPECT_FALSE(preset.apply(kLater));
 }
 
-// uses-cert: stamp GOLD FD1F-E408-4BE2-769B
+// uses-cert: stamp GOLD 5679-3908-CCA2-AF32
 TEST(BootPreset, DoesNotUndoAnIdleCut)
 {
     IdleRig rig;
@@ -423,7 +423,7 @@ TEST(BootPreset, DoesNotUndoAnIdleCut)
     EXPECT_FALSE(preset.apply(kLater));
 }
 
-// uses-cert: stamp GOLD D275-B53D-5249-D667
+// uses-cert: stamp GOLD 2F8C-1215-963E-670E
 TEST(BootPreset, StayOffNeverResumes)
 {
     IdleRig rig;

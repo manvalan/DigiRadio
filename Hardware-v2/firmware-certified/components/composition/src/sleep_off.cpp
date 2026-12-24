@@ -1,14 +1,14 @@
-// uses-cert: stamp-file GOLD DC7D-FE64-A398-04A1
+// uses-cert: stamp-file GOLD D39F-1A6C-3685-1E46
 /// @file
 /// The end of the sleep timer.
 #include "composition/sleep_off.hpp"
 
 namespace composition {
 
-// uses-cert: stamp GOLD BCC1-8C81-5F38-0A3E
+// uses-cert: stamp GOLD F859-6443-572B-E780
 SleepOff::SleepOff(const SleepOffPorts& ports) noexcept : ports_{ports} {}
 
-// uses-cert: stamp GOLD 6E9F-D2D7-76CA-918C
+// uses-cert: stamp GOLD 76B9-0648-E113-4B24
 void SleepOff::sleepEnded(core::Instant<core::ms> now)
 {
     ports_.starter.forget();

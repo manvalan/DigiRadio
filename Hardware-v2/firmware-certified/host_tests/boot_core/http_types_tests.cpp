@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2D8-BAAC-DCB5-D1EB
+// uses-cert: stamp-file GOLD 8146-5AB2-224A-110C
 /// @file
 /// Host tests of the HTTP value types and of the endpoint interface.
 
@@ -15,11 +15,11 @@
 namespace {
 
 /// Endpoint that answers every request with its own body and status Ok.
-// uses-cert: stamp GOLD F1B6-987F-73F0-F197
+// uses-cert: stamp GOLD 050B-6A79-64EF-F1B5
 class EchoEndpoint : public boot::IEndpoint {
 public:
     /// Returns the request body unchanged.
-    // uses-cert: stamp GOLD BF86-E592-52E8-1E94
+    // uses-cert: stamp GOLD 2296-E8CF-F3DD-7653
     boot::HttpResponse handle(const boot::HttpRequest& request) override
     {
         return boot::HttpResponse{boot::HttpStatus::Ok, request.body};
@@ -27,7 +27,7 @@ public:
 };
 
 /// Request of the given method with the given body.
-// uses-cert: stamp GOLD 344F-500B-3879-6396
+// uses-cert: stamp GOLD 7583-E4A5-4C37-323D
 boot::HttpRequest requestWith(boot::HttpMethod method, std::string body)
 {
     return boot::HttpRequest{method, boot::kHealthPath, std::move(body)};
@@ -36,7 +36,7 @@ boot::HttpRequest requestWith(boot::HttpMethod method, std::string body)
 }  // namespace
 
 /// An endpoint reached through the interface answers with its own status.
-// uses-cert: stamp GOLD 88B5-5160-2028-C9AD
+// uses-cert: stamp GOLD 4721-513B-2267-ADB9
 TEST(HttpTypes, EndpointThroughInterfaceAnswersTheRequest)
 {
     EchoEndpoint echo;
@@ -48,7 +48,7 @@ TEST(HttpTypes, EndpointThroughInterfaceAnswersTheRequest)
 }
 
 /// Each status keeps the code of the HTTP standard it names.
-// uses-cert: stamp GOLD 1895-4F2F-8233-71C9
+// uses-cert: stamp GOLD 516F-0C09-1D2D-EE7E
 TEST(HttpTypes, StatusesKeepTheHttpCodes)
 {
     EXPECT_EQ(static_cast<std::uint16_t>(boot::HttpStatus::Ok),

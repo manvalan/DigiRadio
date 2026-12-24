@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A47F-44B5-C488-2986
+// uses-cert: stamp-file GOLD DB19-ADB9-FCF1-7FB3
 /// @file
 /// The station list behind a mutex, for the tasks that share it.
 #pragma once
@@ -18,7 +18,7 @@ namespace svc_shell {
 /// The lock is held for a whole call, NVS access included: releasing it
 /// around the write would let a second change start from the old list and
 /// leave the saved bytes and the list in memory different.
-// uses-cert: stamp GOLD EB8F-D120-4B1E-2EC1
+// uses-cert: stamp GOLD 976D-7902-33CA-297A
 class LockedStationStore final : public svc::IStationStore,
                                  public svc::IStationReset,
                                  public svc::IStationLoad {

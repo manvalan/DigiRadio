@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A790-7D7F-FB6F-AD2F
+// uses-cert: stamp-file GOLD 7742-A7F3-EA00-4A11
 /// @file
 /// The self boot EEPROM U14 (Microchip 25AA1024, DS20001836J) on the master
 /// port of the ADAU1452, its image and the writer program that reaches it.

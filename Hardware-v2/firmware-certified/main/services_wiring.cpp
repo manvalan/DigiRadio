@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D1B-26E7-2624-08C4
+// uses-cert: stamp-file GOLD 69D8-8DE2-58CF-0E21
 /// @file
 /// Composition of the services: the glue adapters and the groups, built in
 /// the order of the approved recipe (composizione-servizi.md, section 10).
@@ -17,7 +17,7 @@ namespace {
 /// Why the service of a tuned ensemble did not play: with the radio on the
 /// channel, anything but a busy radio or a supply that went off means the
 /// station is not there.
-// uses-cert: stamp GOLD 7D60-6972-ADA5-45D5
+// uses-cert: stamp GOLD 90BF-337F-22FB-F788
 svc::TuneError playErrorOf(api::PortFailure failure) noexcept
 {
     switch (failure) {
@@ -32,7 +32,7 @@ svc::TuneError playErrorOf(api::PortFailure failure) noexcept
 
 /// Why the radio did not tune, as the services say it. A radio that is
 /// there and cannot is refusing, so that the restore gives up in the end.
-// uses-cert: stamp GOLD 355A-C471-8060-F8FC
+// uses-cert: stamp GOLD 35B3-CA3D-99E9-2B01
 svc::TuneError tuneErrorOf(api::PortFailure failure) noexcept
 {
     switch (failure) {
@@ -49,7 +49,7 @@ svc::TuneError tuneErrorOf(api::PortFailure failure) noexcept
 }
 
 /// The band and channel of a target; Rejected for one with neither.
-// uses-cert: stamp GOLD 2680-07FF-1607-6DDA
+// uses-cert: stamp GOLD 0633-B89E-D337-302E
 std::expected<api::TuneRequest, svc::TuneError> requestOf(
     const svc::TuneTarget& target)
 {
@@ -69,7 +69,7 @@ std::expected<api::TuneRequest, svc::TuneError> requestOf(
 }
 
 /// Whether two requests ask for the same place.
-// uses-cert: stamp GOLD 715D-4EEA-327B-9BD1
+// uses-cert: stamp GOLD 7376-1C6D-B138-8697
 bool samePlace(const api::TuneRequest& one,
                const api::TuneRequest& other) noexcept
 {
@@ -78,7 +78,7 @@ bool samePlace(const api::TuneRequest& one,
 }
 
 /// Whether the radio says it is on the place asked.
-// uses-cert: stamp GOLD 105A-7173-9683-2C0F
+// uses-cert: stamp GOLD 3B46-5155-8EA4-1923
 bool isOn(const api::TunerStatusView& now,
           const api::TuneRequest& asked) noexcept
 {
@@ -92,7 +92,7 @@ bool isOn(const api::TunerStatusView& now,
 }
 
 /// The programme a target names, if it names one.
-// uses-cert: stamp GOLD FE3C-5D7D-67D4-2135
+// uses-cert: stamp GOLD EB4E-7CF0-5729-9824
 std::optional<api::PlayRequest> programmeOf(
     const svc::TuneTarget& target) noexcept
 {
@@ -105,13 +105,13 @@ std::optional<api::PlayRequest> programmeOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 840F-027F-ED30-0ACA
+// uses-cert: stamp GOLD EEA9-0D1C-7BA6-EE77
 void SourceWait::wait(core::Delay<core::ms> time)
 {
     delay_.wait(time);
 }
 
-// uses-cert: stamp GOLD 0D84-8929-CDE0-14D7
+// uses-cert: stamp GOLD 280C-4198-822A-7725
 std::expected<void, svc::TuneError> TunerTarget::tune(
     const svc::TuneTarget& target)
 {
@@ -131,7 +131,7 @@ std::expected<void, svc::TuneError> TunerTarget::tune(
 }
 
 /// The programme of a DAB target is played by a later call.
-// uses-cert: stamp GOLD A746-A0FA-8F1F-A2CE
+// uses-cert: stamp GOLD 6D9A-BE36-5C1C-6B72
 std::expected<void, svc::TuneError> TunerTarget::reach(
     const svc::TuneTarget& target, const api::TuneRequest& asked)
 {
@@ -146,7 +146,7 @@ std::expected<void, svc::TuneError> TunerTarget::reach(
     return {};
 }
 
-// uses-cert: stamp GOLD BE19-DD5D-2AD6-00E9
+// uses-cert: stamp GOLD 188F-35FD-D382-7E86
 std::expected<void, svc::TuneError> TunerTarget::approach(
     const api::TuneRequest& asked)
 {
@@ -166,7 +166,7 @@ std::expected<void, svc::TuneError> TunerTarget::approach(
 
 /// A tune that answered, or is still running, is waited for; a refused one
 /// is asked again by a later call.
-// uses-cert: stamp GOLD 3771-A4E7-233C-8A7B
+// uses-cert: stamp GOLD 6E33-3A16-2213-B5F8
 std::expected<void, svc::TuneError> TunerTarget::submit(
     const api::TuneRequest& asked)
 {
@@ -182,7 +182,7 @@ std::expected<void, svc::TuneError> TunerTarget::submit(
     return std::unexpected(tuneErrorOf(tuned.error()));
 }
 
-// uses-cert: stamp GOLD 68DF-71F5-9254-B0D3
+// uses-cert: stamp GOLD 3C31-EE08-82BD-7A0F
 std::expected<void, svc::TuneError> TunerTarget::playProgramme(
     const svc::TuneTarget& target)
 {
@@ -197,26 +197,26 @@ std::expected<void, svc::TuneError> TunerTarget::playProgramme(
     return {};
 }
 
-// uses-cert: stamp GOLD 9E53-0813-8EB0-FD17
+// uses-cert: stamp GOLD A706-14D5-2D5D-41CA
 std::expected<void, svc::SourceError> NoSourceProfile::apply(
     svc::AudioSource)
 {
     return {};
 }
 
-// uses-cert: stamp GOLD D963-090D-BBF2-C143
+// uses-cert: stamp GOLD 7F65-7A59-03FD-D13D
 void ServicesHealthBridge::bind(const boot::IHealthSection& section) noexcept
 {
     section_.store(&section);
 }
 
-// uses-cert: stamp GOLD 8DDE-DA1B-73FC-7064
+// uses-cert: stamp GOLD 5A6A-C54B-F74E-DD42
 boot::SectionName ServicesHealthBridge::name() const
 {
     return boot::SectionName::fixed("services");
 }
 
-// uses-cert: stamp GOLD A14E-C995-0203-EBBF
+// uses-cert: stamp GOLD 7B69-A176-EF97-05CF
 std::optional<boot::SectionValue> ServicesHealthBridge::renderValue() const
 {
     const boot::IHealthSection* section = section_.load();
@@ -226,7 +226,7 @@ std::optional<boot::SectionValue> ServicesHealthBridge::renderValue() const
     return section->renderValue();
 }
 
-// uses-cert: stamp GOLD 418E-9C60-62F6-56EA
+// uses-cert: stamp GOLD 4E5B-76ED-EFCA-C65F
 LibrarySide::LibrarySide(boot_shell::IEspNvsApi& nvs)
     : values(nvs),
       legacy(nvs),
@@ -238,7 +238,7 @@ LibrarySide::LibrarySide(boot_shell::IEspNvsApi& nvs)
 {
 }
 
-// uses-cert: stamp GOLD F9E6-6B7F-E436-AEC2
+// uses-cert: stamp GOLD AB5B-DE13-7B07-C0BB
 ListeningAdapters::ListeningAdapters(const ServicesSideParts& parts,
                                      const svc::IPlaybackView& view) noexcept
     : wait(parts.delay),
@@ -249,7 +249,7 @@ ListeningAdapters::ListeningAdapters(const ServicesSideParts& parts,
 }
 
 /// The selector starts on FM; the resume then asks for the saved source.
-// uses-cert: stamp GOLD 816C-E566-E654-9B32
+// uses-cert: stamp GOLD E687-40EE-76AC-5FC3
 ListeningSide::ListeningSide(const ServicesSideParts& parts,
                              svc_shell::LockedPlaybackMemory& playback)
     : adapters(parts, playback),
@@ -268,7 +268,7 @@ ListeningSide::ListeningSide(const ServicesSideParts& parts,
 namespace {
 
 /// The works in the order of the loop. A list of this size is never refused.
-// uses-cert: stamp GOLD F301-806A-50C1-AD1B
+// uses-cert: stamp GOLD 9C3E-976C-B978-1D40
 boot::PeriodicList listOf(core::IPeriodic& reloader, core::IPeriodic& ramp,
                           ServiceJobs& jobs)
 {
@@ -281,7 +281,7 @@ boot::PeriodicList listOf(core::IPeriodic& reloader, core::IPeriodic& ramp,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 58B0-245B-BF03-527E
+// uses-cert: stamp GOLD 3087-F67B-C9D5-FF27
 ServiceJobs::ServiceJobs(LibrarySide& library, ListeningSide& listening)
     : write(library.playback),
       resumeJob(listening.resume),
@@ -290,7 +290,7 @@ ServiceJobs::ServiceJobs(LibrarySide& library, ListeningSide& listening)
 {
 }
 
-// uses-cert: stamp GOLD 9C89-F7C2-3447-9C35
+// uses-cert: stamp GOLD ABBE-8067-CC42-E583
 ServicesSections::ServicesSections(const LibrarySide& library,
                                    const ListeningSide& listening,
                                    const ServiceJobs& jobs)
@@ -304,7 +304,7 @@ ServicesSections::ServicesSections(const LibrarySide& library,
 {
 }
 
-// uses-cert: stamp GOLD 12A4-7210-A173-AF9C
+// uses-cert: stamp GOLD E47C-5230-9E88-A76F
 ServicesSide::ServicesSide(const ServicesSideParts& parts)
     : library(parts.nvs),
       listening(parts, library.playback),
@@ -313,7 +313,7 @@ ServicesSide::ServicesSide(const ServicesSideParts& parts)
 {
 }
 
-// uses-cert: stamp GOLD 68B8-486C-189C-ECBF
+// uses-cert: stamp GOLD 7EF6-7795-8FE7-2E1D
 compose::BootReport loadServices(ServicesSide& side)
 {
     return compose::ServicesBoot{

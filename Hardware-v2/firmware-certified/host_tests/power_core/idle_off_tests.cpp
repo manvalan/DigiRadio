@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 38E5-F6A7-AB3D-7D7C
+// uses-cert: stamp-file GOLD 55DD-1139-E592-3373
 /// @file
 /// Host tests of the idle switch-off rule and of its times.
 
@@ -23,7 +23,7 @@ using Ms = core::Delay<core::ms>;
 using idle_test::kOneHour;
 
 /// The clock reading this long after the boot.
-// uses-cert: stamp GOLD 15C3-559F-0EAA-B104
+// uses-cert: stamp GOLD 7BB4-6CE4-8E4C-A629
 core::Instant<core::ms> at(Ms time)
 {
     return core::Instant<core::ms>{time};
@@ -34,7 +34,7 @@ constexpr ListeningReadings kAlone{AnalogState::On, SpeakerState::NoSpeaker,
                                    OutputMode::Open, SupplyKind::Battery};
 
 /// kAlone with another speaker state.
-// uses-cert: stamp GOLD E42E-122C-3FFE-BAC7
+// uses-cert: stamp GOLD 81B4-EC13-189A-2550
 ListeningReadings saying(SpeakerState speaker)
 {
     ListeningReadings readings = kAlone;
@@ -43,14 +43,14 @@ ListeningReadings saying(SpeakerState speaker)
 }
 
 /// Inputs past every time limit.
-// uses-cert: stamp GOLD 3BF6-9C1F-A27C-BB53
+// uses-cert: stamp GOLD 5E6C-5D5B-0404-6EA3
 IdleInputs late(const ListeningReadings& readings)
 {
     return {readings, power::kIdleOffDelay, IdleOffRule::Enabled};
 }
 
 /// One row of the truth table.
-// uses-cert: stamp GOLD 85F4-627F-7A85-0306
+// uses-cert: stamp GOLD 4171-9947-4972-0C38
 struct Row {
     SpeakerState speaker;
     ListeningState state;
@@ -58,7 +58,7 @@ struct Row {
 };
 
 /// The verdict of one more observation.
-// uses-cert: stamp GOLD FCC7-32A4-6B89-98FD
+// uses-cert: stamp GOLD E2D6-C1DD-18D2-9847
 IdleVerdict observed(power::IdleOffPolicy& policy,
                      const ListeningReadings& readings, Ms time)
 {
@@ -68,7 +68,7 @@ IdleVerdict observed(power::IdleOffPolicy& policy,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 70D8-B139-C250-9F38
+// uses-cert: stamp GOLD 8B69-85E9-F149-2C3F
 TEST(IdleRule, EachSpeakerStatePastTheTimes)
 {
     const Row rows[]{
@@ -88,7 +88,7 @@ TEST(IdleRule, EachSpeakerStatePastTheTimes)
 }
 
 // Nothing known from the speaker never leads to a switch-off.
-// uses-cert: stamp GOLD 4441-059E-99CD-5A7C
+// uses-cert: stamp GOLD 6BB7-119F-8A05-CC42
 TEST(IdleRule, UnknownListensEvenInStandby)
 {
     IdleInputs inputs = late(saying(SpeakerState::Unknown));
@@ -99,7 +99,7 @@ TEST(IdleRule, UnknownListensEvenInStandby)
 }
 
 // The shipped rule: the owner has not asked for the idle switch-off.
-// uses-cert: stamp GOLD 9DDA-2266-6990-7926
+// uses-cert: stamp GOLD C2FB-081C-0686-BF59
 TEST(IdleRule, ShippedDisabledKeepsAnHourAlone)
 {
     EXPECT_EQ(power::kIdleOffEnabled, IdleOffRule::Disabled);
@@ -112,7 +112,7 @@ TEST(IdleRule, ShippedDisabledKeepsAnHourAlone)
     EXPECT_EQ(observed(policy, kAlone, kOneHour), IdleVerdict::Keep);
 }
 
-// uses-cert: stamp GOLD 0F19-BD78-E92B-20CD
+// uses-cert: stamp GOLD 4A1D-2013-B9C9-1954
 TEST(IdleRule, UsbNeverSwitchesOff)
 {
     IdleInputs inputs = late(kAlone);
@@ -120,7 +120,7 @@ TEST(IdleRule, UsbNeverSwitchesOff)
     EXPECT_EQ(power::decideIdle(inputs), IdleVerdict::Keep);
 }
 
-// uses-cert: stamp GOLD C04B-77E1-1948-AA14
+// uses-cert: stamp GOLD DF0F-E5FD-302D-BE85
 TEST(IdleRule, StandbyIsNotListenedTo)
 {
     IdleInputs inputs = late(saying(SpeakerState::Listening));
@@ -128,7 +128,7 @@ TEST(IdleRule, StandbyIsNotListenedTo)
     EXPECT_EQ(power::decideIdle(inputs), IdleVerdict::SwitchOff);
 }
 
-// uses-cert: stamp GOLD 891E-8C2C-B84F-33ED
+// uses-cert: stamp GOLD B403-963C-1FF3-1021
 TEST(IdleRule, ShortOfTheDelayKeeps)
 {
     IdleInputs inputs = late(kAlone);
@@ -136,7 +136,7 @@ TEST(IdleRule, ShortOfTheDelayKeeps)
     EXPECT_EQ(power::decideIdle(inputs), IdleVerdict::Keep);
 }
 
-// uses-cert: stamp GOLD 1870-1275-848E-35FE
+// uses-cert: stamp GOLD DDEB-3136-D0CA-D829
 TEST(IdleRule, OffAndSettlingAreNamed)
 {
     ListeningReadings readings = kAlone;
@@ -147,7 +147,7 @@ TEST(IdleRule, OffAndSettlingAreNamed)
               ListeningState::Starting);
 }
 
-// uses-cert: stamp GOLD F450-ECEF-FE70-1B4F
+// uses-cert: stamp GOLD 7AEF-B7B7-82FA-0015
 TEST(IdlePolicy, AsksOnceForAnIdlePeriod)
 {
     power::IdleOffPolicy policy{IdleOffRule::Enabled};
@@ -161,7 +161,7 @@ TEST(IdlePolicy, AsksOnceForAnIdlePeriod)
     EXPECT_FALSE(policy.remaining(at(power::kIdleOffDelay * 2)));
 }
 
-// uses-cert: stamp GOLD D29B-2679-9103-9ED4
+// uses-cert: stamp GOLD 253A-0030-567B-434D
 TEST(IdlePolicy, ListeningAndUsbEndThePeriod)
 {
     ListeningReadings fed = kAlone;
@@ -178,7 +178,7 @@ TEST(IdlePolicy, ListeningAndUsbEndThePeriod)
     }
 }
 
-// uses-cert: stamp GOLD E702-A409-D9E0-98E3
+// uses-cert: stamp GOLD 19CD-7564-A96E-5075
 TEST(IdlePolicy, AClockGoneBackStartsAgain)
 {
     power::IdleOffPolicy policy{IdleOffRule::Enabled};
@@ -189,7 +189,7 @@ TEST(IdlePolicy, AClockGoneBackStartsAgain)
               IdleVerdict::SwitchOff);
 }
 
-// uses-cert: stamp GOLD E694-C141-15B6-19B1
+// uses-cert: stamp GOLD 1328-11BB-AE24-1E30
 TEST(IdlePolicy, RestartGivesTheWholeDelayAgain)
 {
     power::IdleOffPolicy policy{IdleOffRule::Enabled};

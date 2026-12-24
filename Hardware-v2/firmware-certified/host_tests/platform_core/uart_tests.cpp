@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 866F-D691-6834-A607
+// uses-cert: stamp-file GOLD 0386-F4C2-952F-F07C
 /// @file
 /// Host tests of the UART interface, run through its fake.
 
@@ -24,7 +24,7 @@ constexpr platform::RxTimeout kTimeout = platform::RxTimeout::fixed(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5637-D61F-325E-3305
+// uses-cert: stamp GOLD 0B65-2D1B-8FA4-55D6
 TEST(Uart, ReadOfEmptyQueueTimesOut)
 {
     FakeUart uart;
@@ -34,7 +34,7 @@ TEST(Uart, ReadOfEmptyQueueTimesOut)
     EXPECT_EQ(result.error(), PlatformError::Timeout);
 }
 
-// uses-cert: stamp GOLD E640-D5CF-3617-FB38
+// uses-cert: stamp GOLD F5A7-DA74-D71A-29B2
 TEST(Uart, WrittenBytesAreRecorded)
 {
     FakeUart uart;
@@ -46,7 +46,7 @@ TEST(Uart, WrittenBytesAreRecorded)
     EXPECT_EQ(uart.written(), data);
 }
 
-// uses-cert: stamp GOLD ECC6-C3AD-F586-055D
+// uses-cert: stamp GOLD D31C-0986-A91B-EF25
 TEST(Uart, PartialReadReturnsWhatIsQueued)
 {
     FakeUart uart;
@@ -60,7 +60,7 @@ TEST(Uart, PartialReadReturnsWhatIsQueued)
     EXPECT_EQ(buffer[1], platform_test::kUartByteB);
 }
 
-// uses-cert: stamp GOLD 9B35-8128-C053-AEC3
+// uses-cert: stamp GOLD A1CD-1927-0F6C-2224
 TEST(Uart, QueuedBytesAreReadOnceThenTimeOut)
 {
     FakeUart uart;

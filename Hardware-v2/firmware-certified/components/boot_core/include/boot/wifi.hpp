@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A6A-1C51-7DCF-7175
+// uses-cert: stamp-file GOLD 1E9F-D78D-05A8-2E15
 /// @file
 /// Interface of the Wi-Fi station that joins the home network.
 #pragma once
@@ -13,7 +13,7 @@ namespace boot {
 
 /// Wi-Fi station. connect() starts a join and reports only whether the
 /// request was accepted; isConnected() tells whether the join succeeded.
-// uses-cert: stamp GOLD B8F3-7111-CFA0-33CC
+// uses-cert: stamp GOLD A788-5506-09A6-86F0
 class IWifi {
 public:
     /// Lets the concrete station release its resources.

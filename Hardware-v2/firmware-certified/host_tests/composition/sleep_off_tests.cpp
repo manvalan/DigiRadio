@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 77BA-CD48-EB05-97EC
+// uses-cert: stamp-file GOLD 0438-4560-9FB1-733A
 /// @file
 /// Host tests of the end of the sleep timer over the real switch-off: the
 /// radio goes off as after the stop of a person, on battery and on USB.
@@ -31,22 +31,22 @@ using namespace idle_test;
 const svc::TuneTarget kStation{svc::kFmMin};
 
 /// The analog supply as the sleep asks it.
-// uses-cert: stamp GOLD 93E8-15D5-E997-0AC6
+// uses-cert: stamp GOLD 0CB6-BB0B-6DF9-B41F
 class DomainStatus final : public svc::IAnalogStatus {
 public:
-    // uses-cert: stamp GOLD D8C8-7BB5-B23E-9B6C
+    // uses-cert: stamp GOLD 87CE-B890-6469-54F1
     explicit DomainStatus(const power::IAnalogControl& control) noexcept
         : control_{control}
     {
     }
 
-    // uses-cert: stamp GOLD 2EA6-1979-6410-259A
+    // uses-cert: stamp GOLD A9A0-C8E0-44B7-1D6C
     [[nodiscard]] bool analogOn() const override
     {
         return control_.state(kSettled).state != AnalogState::Off;
     }
 
-    // uses-cert: stamp GOLD 16A3-15E6-6E60-6E91
+    // uses-cert: stamp GOLD 99D6-14A6-2E49-5288
     [[nodiscard]] core::PowerEpoch powerEpoch() const override
     {
         return core::PowerEpoch::first();
@@ -57,7 +57,7 @@ private:
 };
 
 /// The listening rig with the sleep on top.
-// uses-cert: stamp GOLD 0EEB-9736-7E36-5232
+// uses-cert: stamp GOLD CC70-32DE-560C-A865
 struct SleepRig : ListenRig {
     DomainStatus status{domain.control};
     svc_test::FakeSleepBoard board{};
@@ -67,7 +67,7 @@ struct SleepRig : ListenRig {
     svc::SleepRunner sleep{desk, faded, ending};
 
     /// A radio playing, its preference stored.
-    // uses-cert: stamp GOLD B5B9-D6C0-256D-DFCA
+    // uses-cert: stamp GOLD 22DF-762E-6C1E-36EE
     void playing()
     {
         control.log = &log;
@@ -77,7 +77,7 @@ struct SleepRig : ListenRig {
     }
 
     /// One round of the sleep and of the sequence.
-    // uses-cert: stamp GOLD A8E7-B36E-F3DD-C8A3
+    // uses-cert: stamp GOLD 2A0A-233E-D0B3-2A0A
     void round(Ms time)
     {
         const core::Instant<core::ms> now{time};
@@ -86,7 +86,7 @@ struct SleepRig : ListenRig {
     }
 
     /// Starts a sleep of two minutes at the start of the clock.
-    // uses-cert: stamp GOLD 323D-A140-0CB2-BF85
+    // uses-cert: stamp GOLD 96F6-F605-E541-FDB9
     void startSleep()
     {
         ASSERT_TRUE(desk.request(svc::SleepStart{svc_test::kTwoMinutes}));
@@ -94,14 +94,14 @@ struct SleepRig : ListenRig {
     }
 
     /// The time is up, then the mute has settled.
-    // uses-cert: stamp GOLD 3D47-38DF-335C-5412
+    // uses-cert: stamp GOLD F8AF-A12B-D627-12C9
     void expire()
     {
         round(svc_test::kTwoMinutesMs);
         round(svc_test::kTwoMinutesMs + power::kQuietSettle);
     }
 
-    // uses-cert: stamp GOLD 0CFE-90AC-3AE1-00AF
+    // uses-cert: stamp GOLD 06BE-AC54-D73B-B8CE
     [[nodiscard]] bool off()
     {
         return control.state(kLater).state == AnalogState::Off;
@@ -110,7 +110,7 @@ struct SleepRig : ListenRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 86B8-8262-693D-E958
+// uses-cert: stamp GOLD B133-D1B9-AD90-87FD
 TEST(SleepOff, TheEndOfTheTimeSwitchesOffAndStaysOff)
 {
     SleepRig rig;
@@ -125,7 +125,7 @@ TEST(SleepOff, TheEndOfTheTimeSwitchesOffAndStaysOff)
     EXPECT_EQ(rig.quiet.lastOff(), OffCause::Sleep);
 }
 
-// uses-cert: stamp GOLD 1174-C90F-F6C5-2D18
+// uses-cert: stamp GOLD 68D1-9165-78CE-93CE
 TEST(SleepOff, ACancelledSleepLeavesTheRadioPlaying)
 {
     SleepRig rig;
@@ -140,7 +140,7 @@ TEST(SleepOff, ACancelledSleepLeavesTheRadioPlaying)
     EXPECT_TRUE(rig.listening());
 }
 
-// uses-cert: stamp GOLD E05B-9CB9-6D9F-4878
+// uses-cert: stamp GOLD C674-0DF6-DFAA-8FE2
 TEST(SleepOff, APlayDuringTheTimerDoesNotCancelIt)
 {
     SleepRig rig;
@@ -153,7 +153,7 @@ TEST(SleepOff, APlayDuringTheTimerDoesNotCancelIt)
     EXPECT_FALSE(rig.listening());
 }
 
-// uses-cert: stamp GOLD 0123-ADD7-3EC7-3CE7
+// uses-cert: stamp GOLD E9EB-45E8-14B0-00DD
 TEST(SleepOff, ADomainStillSettlingNeverStoresOn)
 {
     SleepRig rig;
@@ -168,7 +168,7 @@ TEST(SleepOff, ADomainStillSettlingNeverStoresOn)
     EXPECT_FALSE(rig.listening());
 }
 
-// uses-cert: stamp GOLD D586-8E90-BF05-3E8B
+// uses-cert: stamp GOLD 823F-CBF6-6605-3B2C
 TEST(SleepOff, AStartWithTheAnalogOffIsRefused)
 {
     SleepRig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E716-AA6F-F579-D814
+// uses-cert: stamp-file GOLD 48D6-0824-D3A1-4CAB
 /// @file
 /// ESP-IDF implementation of the mDNS seam, over the espressif/mdns
 /// component. Compiled for the target only.
@@ -12,7 +12,7 @@ namespace net_shell {
 
 /// The mDNS responder of ESP-IDF. It follows the address changes of the
 /// Wi-Fi and Ethernet interfaces by itself.
-// uses-cert: stamp GOLD 8034-7A81-6758-810E
+// uses-cert: stamp GOLD AD01-7412-7079-EDD3
 class IdfMdnsApi final : public IMdnsApi {
 public:
     /// Starts the responder and forwards its answer.

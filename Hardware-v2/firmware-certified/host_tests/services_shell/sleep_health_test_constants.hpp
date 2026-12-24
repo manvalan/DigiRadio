@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 95EB-059B-3792-CBFB
+// uses-cert: stamp-file GOLD DBE1-5F30-6CD0-71E3
 /// @file
 /// Values used by the tests of the health part of the sleep.
 #pragma once

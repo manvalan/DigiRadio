@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A7B-735C-1C1D-110F
+// uses-cert: stamp-file GOLD 454F-D0C4-58FF-C4C1
 /// @file
 /// Values of the socket tests.
 #pragma once

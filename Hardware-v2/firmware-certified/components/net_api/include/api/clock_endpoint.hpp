@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A8A6-F120-ECE3-3153
+// uses-cert: stamp-file GOLD 9A58-500B-DD78-3B75
 /// @file
 /// GET and POST /api/clock: the time of the device, and the time the app
 /// gives it while it has no better one.
@@ -14,11 +14,11 @@ namespace api {
 
 /// GET reports the clock. POST {"utc":N} offers it a sample of the app: 200,
 /// or 409 better_source / rejected when the clock does not take it.
-// uses-cert: stamp GOLD 24F1-660F-F908-C2D2
+// uses-cert: stamp GOLD B0F2-6777-FA51-8869
 class ClockEndpoint final : public boot::IEndpoint {
 public:
     /// All ports must outlive the endpoint.
-    // uses-cert: stamp GOLD 761D-C790-BEC9-E6AA
+    // uses-cert: stamp GOLD C3FF-50E6-9FF9-6AC8
     ClockEndpoint(const svc::IClockView& view, svc::ITimeSink& sink,
                   const core::IMonotonicClock& time,
                   const ICommandGate& gate) noexcept

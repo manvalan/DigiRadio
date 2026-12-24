@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E06-3DB3-9424-FF8D
+// uses-cert: stamp-file GOLD 7C86-40A3-CB60-7C5F
 /// @file
 /// The consent that comes from the release site.
 #pragma once
@@ -20,7 +20,7 @@ namespace boot {
 enum class SiteAnswer : std::uint8_t { NotAsked, Approved, Withheld };
 
 /// Collaborators of the hook, which must outlive it.
-// uses-cert: stamp GOLD FD88-373E-5E2E-213E
+// uses-cert: stamp GOLD D9CE-A982-C382-3E7D
 struct SiteConsentParts {
     /// Where the approval of the running image is read.
     const IImageApproval& approval;
@@ -39,7 +39,7 @@ struct SiteConsentParts {
 /// the checks are passed and the network is up. The digest, a hash of the
 /// whole image, is read once; one that cannot be read is Withheld for the
 /// rest of the boot. It confirms nothing. The confirm task runs it.
-// uses-cert: stamp GOLD CA40-7ECD-86FD-4D26
+// uses-cert: stamp GOLD 1AC1-D49C-166A-2E38
 class SiteConsentHook {
 public:
     /// Binds the hook to its collaborators.

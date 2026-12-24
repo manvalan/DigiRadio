@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9221-6111-7A66-5860
+// uses-cert: stamp-file GOLD 1FCA-863C-1BA5-6941
 /// @file
 /// Host tests of the format off the services loop: the step only queues it,
 /// the fs task runs it, and nothing waits for an erase meanwhile.
@@ -35,9 +35,9 @@ const platform::ExplicitCommand kPerson =
 constexpr core::Instant<core::ms> kNow{core::Delay<core::ms>{0}};
 
 /// A service with its worker, over a U3 that does not mount.
-// uses-cert: stamp GOLD 6346-BEBF-BF97-9586
+// uses-cert: stamp GOLD 4AAD-4F70-42E6-8799
 struct Rig {
-    // uses-cert: stamp GOLD 1174-CE08-1966-363A
+    // uses-cert: stamp GOLD ABAD-786E-CB6C-1581
     Rig()
     {
         volume.mountResult =
@@ -48,7 +48,7 @@ struct Rig {
     }
 
     /// Fails the first mount and accepts a person's format.
-    // uses-cert: stamp GOLD A615-17C9-C319-9877
+    // uses-cert: stamp GOLD 36FA-0028-7E7F-9F0A
     void askForAFormat()
     {
         EXPECT_FALSE(service.step());
@@ -57,7 +57,7 @@ struct Rig {
     }
 
     /// One round of the fs task.
-    // uses-cert: stamp GOLD 60FF-F385-5C25-89BE
+    // uses-cert: stamp GOLD 48D4-7B46-C675-9E3F
     void work()
     {
         storage::FsWorker{jobs, service}.tick(kNow);
@@ -74,7 +74,7 @@ struct Rig {
                                 .jobs = jobs}};
 };
 
-// uses-cert: stamp GOLD CF1F-2198-6CAF-B9DA
+// uses-cert: stamp GOLD A573-50AF-D9AE-4FB9
 TEST(FsFormatOffTheLoop, TheStepQueuesACommandedFormatAndErasesNothing)
 {
     Rig rig;
@@ -85,7 +85,7 @@ TEST(FsFormatOffTheLoop, TheStepQueuesACommandedFormatAndErasesNothing)
     EXPECT_EQ(rig.service.snapshot().state, FsState::Formatting);
 }
 
-// uses-cert: stamp GOLD 5AAA-FD73-4682-EBBC
+// uses-cert: stamp GOLD 2214-C4A4-3CC1-EF22
 TEST(FsFormatOffTheLoop, TheStepQueuesTheFormatOfABlankPart)
 {
     Rig rig;
@@ -99,7 +99,7 @@ TEST(FsFormatOffTheLoop, TheStepQueuesTheFormatOfABlankPart)
     EXPECT_EQ(rig.io.cleanups, 1);
 }
 
-// uses-cert: stamp GOLD E5E9-FFCC-C811-9F47
+// uses-cert: stamp GOLD D916-966D-EAD6-F9A5
 TEST(FsFormatOffTheLoop, FurtherStepsAndRequestsAddNoSecondJob)
 {
     Rig rig;
@@ -111,7 +111,7 @@ TEST(FsFormatOffTheLoop, FurtherStepsAndRequestsAddNoSecondJob)
     EXPECT_EQ(rig.jobs.size(), 1U);
 }
 
-// uses-cert: stamp GOLD 0D92-D94D-B7BF-72AC
+// uses-cert: stamp GOLD 6E32-FD13-A71C-8C7E
 TEST(FsFormatOffTheLoop, TheWorkerWaitsOnTheQueueAndRunsTheJob)
 {
     Rig rig;
@@ -127,7 +127,7 @@ TEST(FsFormatOffTheLoop, TheWorkerWaitsOnTheQueueAndRunsTheJob)
     EXPECT_EQ(rig.volume.calls.size(), 2U);
 }
 
-// uses-cert: stamp GOLD 9D41-6080-77DA-6ED3
+// uses-cert: stamp GOLD 6A38-7ED7-7DB6-D399
 TEST(FsFormatOffTheLoop, ARefusedJobIsOfferedAgainAtTheNextStep)
 {
     Rig rig;
@@ -140,7 +140,7 @@ TEST(FsFormatOffTheLoop, ARefusedJobIsOfferedAgainAtTheNextStep)
     EXPECT_EQ(rig.jobs.size(), 1U);
 }
 
-// uses-cert: stamp GOLD 2C21-117F-97B3-4202
+// uses-cert: stamp GOLD F004-ACDE-3928-02CF
 TEST(FsFormatOffTheLoop, ARefusedBlankJobIsOfferedAgainToo)
 {
     Rig rig;
@@ -153,7 +153,7 @@ TEST(FsFormatOffTheLoop, ARefusedBlankJobIsOfferedAgainToo)
 }
 
 /// The calls the services loop and a user of files make during a format.
-// uses-cert: stamp GOLD 55F7-D760-C994-5EA2
+// uses-cert: stamp GOLD A2B6-0A9B-8C17-560F
 void expectNoWait(Rig& rig)
 {
     const auto name = storage::FileName::make("a").value();
@@ -165,7 +165,7 @@ void expectNoWait(Rig& rig)
     EXPECT_EQ(rig.service.snapshot().state, FsState::Formatting);
 }
 
-// uses-cert: stamp GOLD 1D69-5DBB-4366-4699
+// uses-cert: stamp GOLD 3100-C9EC-AFB9-7F53
 TEST(FsFormatOffTheLoop, NothingWaitsWhileTheTaskErases)
 {
     Rig rig;

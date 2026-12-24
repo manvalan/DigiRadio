@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 860F-C2BC-0DF7-2A25
+// uses-cert: stamp-file GOLD DB19-F1C7-375E-F9D1
 /// @file
 /// The data of the programme on air.
 #pragma once
@@ -19,7 +19,7 @@ namespace radio {
 /// Gives each block of the service on air to its consumer and publishes the
 /// result: the label here, the slideshow to its intake. Only for the radio
 /// task.
-// uses-cert: stamp GOLD 8D54-B729-33DD-3E6E
+// uses-cert: stamp GOLD DF0D-9E3C-BE24-85E7
 class ProgrammeData final : public IServiceDataSink {
 public:
     /// The box and the intake must outlive the data.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 526E-FD47-DC88-0472
+// uses-cert: stamp-file GOLD 4E49-2490-49DC-3E48
 /// @file
 /// Fake endpoint and fake boot control of the boot-shell tests. The endpoint
 /// answers a fixed status and body; the boot control counts every command it
@@ -18,7 +18,7 @@
 namespace boot_shell_test {
 
 /// Requests received by a fake endpoint: how many and the last body.
-// uses-cert: stamp GOLD 6A7E-9E7F-E317-2072
+// uses-cert: stamp GOLD B96E-6D89-2F93-FF37
 struct RequestLog {
     /// Body of the last request.
     std::string lastBody;
@@ -27,7 +27,7 @@ struct RequestLog {
     int count = 0;
 
     /// Keeps the body of one more request.
-    // uses-cert: stamp GOLD 2B82-4A3F-3953-A312
+    // uses-cert: stamp GOLD 077E-871A-AC8E-4968
     void record(const std::string& body)
     {
         lastBody = body;
@@ -36,7 +36,7 @@ struct RequestLog {
 };
 
 /// Endpoint that answers with a fixed status and body.
-// uses-cert: stamp GOLD A05D-A9E0-22A2-B1AC
+// uses-cert: stamp GOLD 0CFC-A930-05D8-4F23
 class FakeEndpoint final : public boot::IEndpoint {
 public:
     /// Status the endpoint answers with.
@@ -50,7 +50,7 @@ public:
     std::shared_ptr<RequestLog> log = std::make_shared<RequestLog>();
 
     /// Answers with the fixed status and body, whatever the request.
-    // uses-cert: stamp GOLD CCA6-C8F4-11B1-459F
+    // uses-cert: stamp GOLD F23B-3BE5-927C-2D9C
     [[nodiscard]] boot::HttpResponse handle(
         const boot::HttpRequest& request) override
     {
@@ -60,7 +60,7 @@ public:
 };
 
 /// Boot control that counts every command it receives.
-// uses-cert: stamp GOLD 0367-AF3A-1D63-81A4
+// uses-cert: stamp GOLD B84C-58DB-B555-CF13
 class FakeBootControl final : public boot::IBootControl {
 public:
     /// Number of selectSlot calls.
@@ -76,7 +76,7 @@ public:
     int restarts = 0;
 
     /// Counts the selection; always succeeds.
-    // uses-cert: stamp GOLD 8424-4E54-98B6-BBCE
+    // uses-cert: stamp GOLD 80AF-8763-79A3-AE6E
     [[nodiscard]] std::expected<void, boot::BootError> selectSlot(
         boot::SlotNumber number) override
     {
@@ -86,7 +86,7 @@ public:
     }
 
     /// Counts the confirmation; always succeeds.
-    // uses-cert: stamp GOLD 93B3-ADF7-7E02-4DC7
+    // uses-cert: stamp GOLD F3E8-4A13-3C33-62A7
     [[nodiscard]] std::expected<void, boot::BootError> confirmRunning()
         override
     {
@@ -95,7 +95,7 @@ public:
     }
 
     /// Counts the rejection; always succeeds.
-    // uses-cert: stamp GOLD 4CF8-93CB-5DA8-AF0B
+    // uses-cert: stamp GOLD B18F-4F9C-234D-B229
     [[nodiscard]] std::expected<void, boot::BootError> rejectRunning()
         override
     {
@@ -104,11 +104,11 @@ public:
     }
 
     /// Counts the restart.
-    // uses-cert: stamp GOLD A251-50C7-B591-F2F2
+    // uses-cert: stamp GOLD 7B15-BF9C-BEB6-08B2
     void restart() override { ++restarts; }
 
     /// Scheduled once a restart has been counted.
-    // uses-cert: stamp GOLD A7BF-9E45-573E-D71C
+    // uses-cert: stamp GOLD 9142-9BA5-A2FA-6BEF
     [[nodiscard]] boot::RestartState restartState() const noexcept override
     {
         return restarts == 0 ? boot::RestartState::Idle

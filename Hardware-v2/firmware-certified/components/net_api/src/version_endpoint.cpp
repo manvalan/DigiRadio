@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 17E3-2F72-900A-52D9
+// uses-cert: stamp-file GOLD D954-4070-60A4-AD02
 /// @file
 /// The version route: gate, two port reads, answer.
 
@@ -9,7 +9,7 @@
 
 namespace api {
 
-// uses-cert: stamp GOLD 3276-19BB-2B0B-6BD3
+// uses-cert: stamp GOLD 51AA-E348-CFE9-385E
 boot::HttpResponse VersionEndpoint::handle(const boot::HttpRequest& request)
 {
     const Route route{boot::HttpMethod::Get, commands::CommandId::Status};
@@ -23,7 +23,7 @@ boot::HttpResponse VersionEndpoint::handle(const boot::HttpRequest& request)
     return okResponse(serializeVersion(*answer, ports_.features.names()));
 }
 
-// uses-cert: stamp GOLD B2C0-3AE5-4238-DB48
+// uses-cert: stamp GOLD BCD8-E2A7-4985-3A65
 std::expected<VersionAnswer, PortFailure> VersionEndpoint::read() const
 {
     const auto image = ports_.image.current();
@@ -48,7 +48,7 @@ std::expected<VersionAnswer, PortFailure> VersionEndpoint::read() const
 }
 
 std::expected<std::optional<TrialProgressView>, PortFailure>
-// uses-cert: stamp GOLD 0A64-7B6A-E48F-E6D2
+// uses-cert: stamp GOLD DD4E-831E-09C1-603E
 VersionEndpoint::progressOf(const RunningImageView& image) const
 {
     if (image.trial == TrialState::Confirmed) {

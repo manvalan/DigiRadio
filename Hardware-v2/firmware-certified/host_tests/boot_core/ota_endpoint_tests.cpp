@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE5D-A856-B173-8B9C
+// uses-cert: stamp-file GOLD 91E9-B833-2782-2F73
 /// @file
 /// Host tests of the OTA endpoint: slot choice, streaming, error answers and
 /// the rule that the safe image is never written.
@@ -49,7 +49,7 @@ constexpr char kRestartPendingBody[] =
     "\"message\":\"riavvio già programmato\"}";
 
 /// Everything one upload produced, for the checks that need it.
-// uses-cert: stamp GOLD 8B44-A234-6CC9-3F0B
+// uses-cert: stamp GOLD D9A0-BB44-2132-FF13
 struct UploadOutcome {
     boot::HttpResponse response;
     std::optional<std::uint8_t> begunSlot;
@@ -57,11 +57,11 @@ struct UploadOutcome {
 
 /// One board the OTA endpoint runs on: the slot table, the sink, the boot
 /// control and the endpoint over them.
-// uses-cert: stamp GOLD A895-8E83-87B9-454D
+// uses-cert: stamp GOLD F188-FABF-34FD-5F9A
 class OtaBoard {
 public:
     /// Sets the contents of both slots and the running slot.
-    // uses-cert: stamp GOLD 8F15-83C8-8E3B-2DA1
+    // uses-cert: stamp GOLD 8AF0-C049-6476-D03A
     void arrange(boot::SlotContent first, boot::SlotContent second,
                  std::uint8_t running)
     {
@@ -71,7 +71,7 @@ public:
     }
 
     /// Uploads a body whose declared length and carried bytes are given.
-    // uses-cert: stamp GOLD 6841-1C8A-557A-5E62
+    // uses-cert: stamp GOLD 2D4F-406E-DDEA-A233
     boot::HttpResponse upload(std::size_t declared, std::size_t available)
     {
         fakes::FakeBodyReader body(declared, available,
@@ -80,7 +80,7 @@ public:
     }
 
     /// Uploads a body that carries the sample firmware bytes.
-    // uses-cert: stamp GOLD C180-E646-329D-CD9C
+    // uses-cert: stamp GOLD CEF0-000A-7E8B-9D8D
     boot::HttpResponse uploadSample()
     {
         return upload(boot_test::kSampleBodyBytes,
@@ -96,7 +96,7 @@ public:
 };
 
 /// Runs one upload on a board with the given slot contents.
-// uses-cert: stamp GOLD A4AB-E9B2-A68D-1C04
+// uses-cert: stamp GOLD 5BC1-6EF1-FE1B-396D
 UploadOutcome uploadOn(boot::SlotContent first, boot::SlotContent second,
                        std::uint8_t running)
 {
@@ -108,7 +108,7 @@ UploadOutcome uploadOn(boot::SlotContent first, boot::SlotContent second,
 
 /// Checks that a write, if one began, never goes to the safe image or to the
 /// slot that runs now.
-// uses-cert: stamp GOLD 89B9-5710-9156-96A6
+// uses-cert: stamp GOLD 42CE-1381-8527-AE6E
 void expectNoSafeWrite(boot::SlotContent first, boot::SlotContent second,
                        std::uint8_t running)
 {
@@ -125,15 +125,15 @@ void expectNoSafeWrite(boot::SlotContent first, boot::SlotContent second,
 }  // namespace
 
 /// Fixture of an OTA endpoint on a board whose slots the test sets up.
-// uses-cert: stamp GOLD CBFB-DE9F-F15E-7796
+// uses-cert: stamp GOLD C46D-BA66-12A2-495B
 class OtaEndpointTest : public ::testing::Test, public OtaBoard {
 protected:
     /// Board in which the safe image runs and slot 0 is empty.
-    // uses-cert: stamp GOLD B82A-4AFD-AA4E-A6BF
+    // uses-cert: stamp GOLD F726-E0DC-72B3-6F26
     void setUpSafeRunning() { fakes::arrangeSafeRunning(slots_); }
 
     /// Board in which the production image runs beside the safe image.
-    // uses-cert: stamp GOLD EF13-8E5F-498C-AA13
+    // uses-cert: stamp GOLD 0215-FA84-331A-FC4C
     void setUpProductionRunningBesideSafe()
     {
         fakes::arrangeProductionRunningBesideSafe(slots_);
@@ -142,7 +142,7 @@ protected:
 
 /// From the safe image the production image goes to the other slot, and that
 /// slot is booted after the bytes are stored.
-// uses-cert: stamp GOLD 4823-D9B8-6DD0-70F2
+// uses-cert: stamp GOLD A7AC-35B2-24A3-29B7
 TEST_F(OtaEndpointTest, UploadFromSafeImageWritesTheOtherSlotAndBootsIt)
 {
     setUpSafeRunning();
@@ -159,7 +159,7 @@ TEST_F(OtaEndpointTest, UploadFromSafeImageWritesTheOtherSlotAndBootsIt)
 }
 
 /// A successful upload restarts the board exactly once.
-// uses-cert: stamp GOLD F2DC-2D65-B709-A7E8
+// uses-cert: stamp GOLD 1662-0739-F084-95A8
 TEST_F(OtaEndpointTest, SuccessfulUploadRestartsOnce)
 {
     setUpSafeRunning();
@@ -169,7 +169,7 @@ TEST_F(OtaEndpointTest, SuccessfulUploadRestartsOnce)
 
 /// A production image in the running slot with the safe image beside it is
 /// refused, and nothing is written or booted.
-// uses-cert: stamp GOLD 4E13-A5AA-5D96-359D
+// uses-cert: stamp GOLD CC52-6239-D095-188F
 TEST_F(OtaEndpointTest, ProductionRunningBesideSafeIsRefusedWithoutWrite)
 {
     setUpProductionRunningBesideSafe();
@@ -182,7 +182,7 @@ TEST_F(OtaEndpointTest, ProductionRunningBesideSafeIsRefusedWithoutWrite)
 }
 
 /// A production image with no safe image reachable is refused the same way.
-// uses-cert: stamp GOLD 8439-5AEA-F2DD-B627
+// uses-cert: stamp GOLD 7B48-CE87-7D7D-35AC
 TEST_F(OtaEndpointTest, ProductionRunningWithoutSafeIsRefused)
 {
     slots_.setRunning(kFirstSlot);
@@ -195,7 +195,7 @@ TEST_F(OtaEndpointTest, ProductionRunningWithoutSafeIsRefused)
 }
 
 /// Two safe images leave no slot that may be written, so the upload is refused.
-// uses-cert: stamp GOLD C833-3AEA-8625-5B1B
+// uses-cert: stamp GOLD 7B10-243B-02B8-20D3
 TEST_F(OtaEndpointTest, TwoSafeImagesAreRefused)
 {
     slots_.setRunning(kFirstSlot);
@@ -207,7 +207,7 @@ TEST_F(OtaEndpointTest, TwoSafeImagesAreRefused)
 }
 
 /// A declared length of zero is a bad request and reaches no sink.
-// uses-cert: stamp GOLD 73D3-13E8-0E70-9FAB
+// uses-cert: stamp GOLD 3F12-69E3-D670-D497
 TEST_F(OtaEndpointTest, ZeroLengthIsBadRequest)
 {
     setUpSafeRunning();
@@ -218,7 +218,7 @@ TEST_F(OtaEndpointTest, ZeroLengthIsBadRequest)
 }
 
 /// An image larger than the slot is refused with 413 before any write.
-// uses-cert: stamp GOLD AC57-2D1E-7227-220F
+// uses-cert: stamp GOLD B624-F209-3B25-0E36
 TEST_F(OtaEndpointTest, LengthAboveSlotCapacityIsPayloadTooLarge)
 {
     setUpSafeRunning();
@@ -230,7 +230,7 @@ TEST_F(OtaEndpointTest, LengthAboveSlotCapacityIsPayloadTooLarge)
 }
 
 /// A sink that cannot begin the slot gives 500 and boots nothing.
-// uses-cert: stamp GOLD F856-85A8-C653-9526
+// uses-cert: stamp GOLD 2625-5EFA-8D3F-ED08
 TEST_F(OtaEndpointTest, SinkFailingAtBeginIsInternalError)
 {
     setUpSafeRunning();
@@ -243,7 +243,7 @@ TEST_F(OtaEndpointTest, SinkFailingAtBeginIsInternalError)
 }
 
 /// A sink that fails while storing a block aborts and boots nothing.
-// uses-cert: stamp GOLD FDEE-28DE-35E6-3C19
+// uses-cert: stamp GOLD 5CCB-CC89-4183-156E
 TEST_F(OtaEndpointTest, SinkFailingAtWriteAbortsWithoutBooting)
 {
     setUpSafeRunning();
@@ -256,7 +256,7 @@ TEST_F(OtaEndpointTest, SinkFailingAtWriteAbortsWithoutBooting)
 }
 
 /// A sink that fails to finish the image gives 500 and boots nothing.
-// uses-cert: stamp GOLD 65C5-6182-41C8-C2D1
+// uses-cert: stamp GOLD DD8F-1689-2013-2768
 TEST_F(OtaEndpointTest, SinkFailingAtFinishIsInternalError)
 {
     setUpSafeRunning();
@@ -268,7 +268,7 @@ TEST_F(OtaEndpointTest, SinkFailingAtFinishIsInternalError)
 }
 
 /// A body cut off in the middle aborts the transfer and boots nothing.
-// uses-cert: stamp GOLD 1D9C-001F-4140-B895
+// uses-cert: stamp GOLD C62D-6B7C-B495-7F4D
 TEST_F(OtaEndpointTest, InterruptedBodyAbortsWithoutBooting)
 {
     setUpSafeRunning();
@@ -285,7 +285,7 @@ TEST_F(OtaEndpointTest, InterruptedBodyAbortsWithoutBooting)
 }
 
 /// A body shorter than declared is incomplete: nothing is booted.
-// uses-cert: stamp GOLD 7056-5345-D218-E691
+// uses-cert: stamp GOLD 6357-82A7-C605-48EA
 TEST_F(OtaEndpointTest, ShortBodyIsIncompleteAndNotBooted)
 {
     setUpSafeRunning();
@@ -297,7 +297,7 @@ TEST_F(OtaEndpointTest, ShortBodyIsIncompleteAndNotBooted)
 }
 
 /// A body longer than declared overruns the declared size: 400, no boot.
-// uses-cert: stamp GOLD AD87-73A1-92D8-B14D
+// uses-cert: stamp GOLD 6441-CCA9-A04D-43B9
 TEST_F(OtaEndpointTest, LongBodyOverrunsDeclaredSize)
 {
     setUpSafeRunning();
@@ -309,7 +309,7 @@ TEST_F(OtaEndpointTest, LongBodyOverrunsDeclaredSize)
 }
 
 /// If the target stops being writable between the two reads it is refused.
-// uses-cert: stamp GOLD 2C8C-490F-793B-5ABE
+// uses-cert: stamp GOLD 3C79-A973-C47D-6DFA
 TEST_F(OtaEndpointTest, TargetChangedBetweenReadsIsRefused)
 {
     setUpSafeRunning();
@@ -321,7 +321,7 @@ TEST_F(OtaEndpointTest, TargetChangedBetweenReadsIsRefused)
 }
 
 /// A slot that cannot be read gives 500 and is never written.
-// uses-cert: stamp GOLD 1F2A-79E1-6974-F158
+// uses-cert: stamp GOLD 07C9-3E79-8888-D8C1
 TEST_F(OtaEndpointTest, UnreadableSlotIsInternalError)
 {
     setUpSafeRunning();
@@ -334,7 +334,7 @@ TEST_F(OtaEndpointTest, UnreadableSlotIsInternalError)
 
 /// In every combination of slot contents and running slot, the sink only
 /// ever begins a slot that is neither the safe image nor the running one.
-// uses-cert: stamp GOLD 6A5E-5E8A-4703-1078
+// uses-cert: stamp GOLD 7A6D-A6EC-DDE8-6A82
 TEST_F(OtaEndpointTest, SafeSlotIsNeverWrittenInAnyCombination)
 {
     const auto contents = std::to_array<boot::SlotContent>(
@@ -352,7 +352,7 @@ TEST_F(OtaEndpointTest, SafeSlotIsNeverWrittenInAnyCombination)
 
 /// Once an upload has programmed the restart, another one is refused and
 /// reaches neither the sink nor the boot selection.
-// uses-cert: stamp GOLD 08F5-F9DA-B409-43C2
+// uses-cert: stamp GOLD 2126-5FF9-C5EC-C20A
 TEST_F(OtaEndpointTest, SecondUploadAfterASuccessIsRefusedWithoutWrite)
 {
     setUpSafeRunning();
@@ -365,7 +365,7 @@ TEST_F(OtaEndpointTest, SecondUploadAfterASuccessIsRefusedWithoutWrite)
 }
 
 /// A restart that could not get its task is pending all the same.
-// uses-cert: stamp GOLD DC9C-F808-BC2C-E680
+// uses-cert: stamp GOLD B808-11AB-5556-C913
 TEST_F(OtaEndpointTest, UploadDuringAnImmediateRestartIsRefused)
 {
     setUpSafeRunning();
@@ -376,7 +376,7 @@ TEST_F(OtaEndpointTest, UploadDuringAnImmediateRestartIsRefused)
 
 /// On a low battery nothing is written: an update cut short by a flat cell
 /// would leave half an image.
-// uses-cert: stamp GOLD 882A-2448-6B05-D0D5
+// uses-cert: stamp GOLD 1841-D571-A2A0-2369
 TEST_F(OtaEndpointTest, UploadOnALowBatteryIsRefusedWithoutWrite)
 {
     setUpSafeRunning();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA12-4469-834F-2F98
+// uses-cert: stamp-file GOLD 2756-1B55-A01D-0AF7
 /// @file
 /// Tuner port that records the calls and answers what the test scripted.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api_test {
 
 /// What the tuner port was asked: how often, and with what.
-// uses-cert: stamp GOLD D316-185B-4CE0-7279
+// uses-cert: stamp GOLD 8E35-00DE-24C7-2C8F
 struct TunerCalls {
     /// Number of calls of the queries.
     std::size_t reads = 0;
@@ -26,11 +26,11 @@ struct TunerCalls {
     std::optional<api::SeekDirection> seek;
 
     /// Notes one query.
-    // uses-cert: stamp GOLD 337C-2B11-C806-4E21
+    // uses-cert: stamp GOLD B8AE-9398-8085-B351
     void noteRead() { ++reads; }
 
     /// Notes a tune command.
-    // uses-cert: stamp GOLD 0C1A-F5A1-6E6A-6E18
+    // uses-cert: stamp GOLD DB7C-DB09-1212-A384
     void note(const api::TuneRequest &request)
     {
         ++mutations;
@@ -38,7 +38,7 @@ struct TunerCalls {
     }
 
     /// Notes a play command.
-    // uses-cert: stamp GOLD F449-C44A-D307-CD9D
+    // uses-cert: stamp GOLD 1D52-413A-4CB1-656F
     void note(const api::PlayRequest &request)
     {
         ++mutations;
@@ -46,7 +46,7 @@ struct TunerCalls {
     }
 
     /// Notes a seek command.
-    // uses-cert: stamp GOLD C516-3C46-F7CC-D2D7
+    // uses-cert: stamp GOLD 9E7D-E22D-EA4F-0A87
     void note(api::SeekDirection direction)
     {
         ++mutations;
@@ -56,7 +56,7 @@ struct TunerCalls {
 
 /// A tuner that counts reads and mutations; with a failure set, every call
 /// answers it.
-// uses-cert: stamp GOLD D76C-D884-4427-9791
+// uses-cert: stamp GOLD 4454-B4D3-0416-6A09
 class FakeTunerControl final : public api::ITunerControl {
 public:
     /// Failure every call answers, when set.
@@ -76,7 +76,7 @@ public:
 
     /// The scripted state.
     [[nodiscard]] std::expected<api::TunerStatusView, api::PortFailure>
-    // uses-cert: stamp GOLD EE05-F7D6-429A-0C11
+    // uses-cert: stamp GOLD 0BD8-2DC7-8602-3600
     status() const override
     {
         calls.noteRead();
@@ -84,7 +84,7 @@ public:
     }
 
     /// Records the request.
-    // uses-cert: stamp GOLD 56DA-E261-47AC-18A0
+    // uses-cert: stamp GOLD C1B0-01FF-2716-CEBB
     [[nodiscard]] std::expected<api::TunerStatusView, api::PortFailure> tune(
         const api::TuneRequest &request) override
     {
@@ -93,7 +93,7 @@ public:
     }
 
     /// Records the request.
-    // uses-cert: stamp GOLD 5314-23AB-CD22-CB1D
+    // uses-cert: stamp GOLD 41EE-B9C6-F62F-0915
     [[nodiscard]] std::expected<void, api::PortFailure> play(
         const api::PlayRequest &request) override
     {
@@ -106,7 +106,7 @@ public:
 
     /// Records the direction.
     [[nodiscard]] std::expected<core::Frequency<core::kHz>, api::PortFailure>
-    // uses-cert: stamp GOLD 140D-3E1F-574C-81A0
+    // uses-cert: stamp GOLD 401D-6DCD-9823-A43E
     seek(api::SeekDirection direction,
          core::Delay<core::ms> within) override
     {
@@ -118,7 +118,7 @@ public:
     /// The scripted programmes.
     [[nodiscard]] std::expected<std::vector<api::DabServiceView>,
                                 api::PortFailure>
-    // uses-cert: stamp GOLD 1D66-F449-E64F-502F
+    // uses-cert: stamp GOLD 4BF9-A927-5213-33C4
     services() const override
     {
         calls.noteRead();
@@ -128,7 +128,7 @@ public:
 private:
     /// The value, unless a failure is scripted.
     template <typename Value>
-    // uses-cert: stamp GOLD B945-76FB-3E7C-DCB7
+    // uses-cert: stamp GOLD 7A9E-A820-CAF0-0D6F
     std::expected<Value, api::PortFailure> answer(const Value &value) const
     {
         if (failure) {

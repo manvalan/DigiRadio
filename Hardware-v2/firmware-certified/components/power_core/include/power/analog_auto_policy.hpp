@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B36C-2850-C9E9-8D55
+// uses-cert: stamp-file GOLD D25B-B159-A83F-D5C1
 /// @file
 /// The conditions of the automatic power-on of the analog domain.
 #pragma once
@@ -18,7 +18,7 @@
 namespace power {
 
 /// What the policy reads. The preference, the gate and the latch outlive it.
-// uses-cert: stamp GOLD B08C-3642-432E-449B
+// uses-cert: stamp GOLD 87DF-102A-9E66-B737
 struct AnalogAutoParts {
     /// The stored automatic power-on preference.
     const IAnalogPreference& preference;
@@ -38,11 +38,11 @@ struct AnalogAutoParts {
 /// finished at least kAnalogAutoDelay ago, the charging is safe, no OTA
 /// locks the gate and the boot-loop guard is not in alarm. The boot preset
 /// also needs the latch armed; an alarm does not. It switches nothing.
-// uses-cert: stamp GOLD FC50-690F-09D0-4CC9
+// uses-cert: stamp GOLD A58C-146E-EEA7-C2C2
 class AnalogAutoPolicy final : public IAnalogAutoPolicy {
 public:
     /// Takes what it reads, without touching it.
-    // uses-cert: stamp GOLD 2D77-604A-B197-D4D9
+    // uses-cert: stamp GOLD EFB3-29C3-70A1-7143
     explicit AnalogAutoPolicy(const AnalogAutoParts& parts) noexcept
         : parts_{parts}
     {

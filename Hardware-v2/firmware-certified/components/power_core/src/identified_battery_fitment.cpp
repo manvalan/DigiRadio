@@ -1,17 +1,17 @@
-// uses-cert: stamp-file GOLD A187-0606-5CEB-820C
+// uses-cert: stamp-file GOLD 78DB-DA74-E89C-F5C3
 /// @file
 /// Refusal of a battery on an unidentified charger.
 #include "power/identified_battery_fitment.hpp"
 
 namespace power {
 
-// uses-cert: stamp GOLD BAAE-E47A-E7D1-5812
+// uses-cert: stamp GOLD 6272-9082-510B-9754
 BatteryFitted IdentifiedBatteryFitment::fitted() const
 {
     return store_.fitted();
 }
 
-// uses-cert: stamp GOLD B4CA-AFD3-9B61-A9C3
+// uses-cert: stamp GOLD F206-9C46-3470-25FD
 platform::PlatformStatus IdentifiedBatteryFitment::set(
     const platform::ExplicitCommand& command, BatteryFitted fitted)
 {

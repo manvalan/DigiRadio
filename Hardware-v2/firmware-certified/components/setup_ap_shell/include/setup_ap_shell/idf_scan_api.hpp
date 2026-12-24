@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4D2-C621-6217-BF90
+// uses-cert: stamp-file GOLD 4F37-6D5A-A233-F203
 /// @file
 /// The scan of the radio through ESP-IDF. Target only.
 #pragma once
@@ -11,7 +11,7 @@ namespace setup_ap_shell {
 /// A scan of every channel whose end arrives as WIFI_EVENT_SCAN_DONE. It
 /// changes no mode: it works with the station alone and beside the access
 /// point. It must outlive the event loop, since the handler stays.
-// uses-cert: stamp GOLD C2A5-4A29-32CF-78C8
+// uses-cert: stamp GOLD 050C-532C-44D7-98FE
 class IdfScanApi final : public IEspScanApi {
 public:
     /// Uses the listener that every scan shares, which must outlive the seam.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AE2-E5AD-2B66-E0B0
+// uses-cert: stamp-file GOLD 02D8-9FB6-5D00-BB68
 /// @file
 /// POST /api/stations/tune as main/ composes it: the radio is tuned and the
 /// station is the one the next power-on resumes.
@@ -22,12 +22,12 @@
 namespace {
 
 /// A clock of the board that shows what the test sets.
-// uses-cert: stamp GOLD C408-80A4-2038-A82E
+// uses-cert: stamp GOLD C52B-BE0F-37BA-405D
 class SetClock final : public core::IMonotonicClock {
 public:
     core::Instant<core::ms> shown{compose_test::kAtBoot};
 
-    // uses-cert: stamp GOLD 4940-FF41-8740-C139
+    // uses-cert: stamp GOLD 364C-CBA7-42E2-CD20
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return shown;
@@ -35,7 +35,7 @@ public:
 };
 
 /// What the routes reach besides the memory, faked.
-// uses-cert: stamp GOLD 0D44-0C70-5656-74B3
+// uses-cert: stamp GOLD 8E34-F9CE-24F1-CC91
 struct Fakes {
     api_test::FakeStationStore stations;
     api_test::FakeStationReset reset;
@@ -44,7 +44,7 @@ struct Fakes {
 };
 
 /// The station routes over fakes and the real playback memory.
-// uses-cert: stamp GOLD 8C2E-9CDD-0047-9B41
+// uses-cert: stamp GOLD 6D7B-12E3-39B8-2048
 class StationRouteRecallTest : public ::testing::Test {
 protected:
     Fakes fakes;
@@ -57,7 +57,7 @@ protected:
                                playback, clock},
         fakes.gate, listen.ports};
 
-    // uses-cert: stamp GOLD 2B69-E50C-DAF7-1433
+    // uses-cert: stamp GOLD 7768-B3C6-437D-7E07
     void SetUp() override
     {
         fakes.stations.stations = {api_test::jazzStation(),
@@ -65,7 +65,7 @@ protected:
         clock.shown = core::Instant<core::ms>{compose_test::kChoiceAt};
     }
 
-    // uses-cert: stamp GOLD 90C6-DB1B-85EE-C341
+    // uses-cert: stamp GOLD 7B51-DF3D-75D5-2CE5
     boot::HttpStatus recallSecond()
     {
         const auto request = api_test::requestOf(boot::HttpMethod::Post,
@@ -74,7 +74,7 @@ protected:
     }
 
     /// Lets the loop write at an instant.
-    // uses-cert: stamp GOLD A223-DABE-A835-2BCB
+    // uses-cert: stamp GOLD 81DB-7F6B-DF7A-87A0
     void tickAt(core::Delay<core::ms> instant)
     {
         EXPECT_TRUE(playback.tick(core::Instant<core::ms>{instant}));
@@ -82,7 +82,7 @@ protected:
 };
 
 // NOLINTNEXTLINE
-// uses-cert: stamp GOLD 89B2-D672-D2D9-22CE
+// uses-cert: stamp GOLD 9D3E-592E-644B-AD26
 TEST_F(StationRouteRecallTest, TunesAndPlaysTheSavedStation)
 {
     EXPECT_EQ(recallSecond(), boot::HttpStatus::Ok);
@@ -93,7 +93,7 @@ TEST_F(StationRouteRecallTest, TunesAndPlaysTheSavedStation)
 }
 
 // NOLINTNEXTLINE
-// uses-cert: stamp GOLD 4DD6-6C94-B89C-94CC
+// uses-cert: stamp GOLD 8F94-E06F-6E9C-5ACE
 TEST_F(StationRouteRecallTest, TheStationIsResumedAfterARestart)
 {
     EXPECT_EQ(recallSecond(), boot::HttpStatus::Ok);
@@ -108,7 +108,7 @@ TEST_F(StationRouteRecallTest, TheStationIsResumedAfterARestart)
 /// The choice is dated by the clock of the board, so it is not written
 /// before it has been quiet.
 // NOLINTNEXTLINE
-// uses-cert: stamp GOLD 162D-E5BC-8DAB-4E5B
+// uses-cert: stamp GOLD 1137-F1E9-1A48-F508
 TEST_F(StationRouteRecallTest, DatesTheChoiceWithTheClockOfTheBoard)
 {
     EXPECT_EQ(recallSecond(), boot::HttpStatus::Ok);

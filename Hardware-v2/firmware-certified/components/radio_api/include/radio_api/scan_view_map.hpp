@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEB8-C543-25ED-9780
+// uses-cert: stamp-file GOLD 159C-9D5C-76FA-48E7
 /// @file
 /// The scan data as the HTTP ports answer it.
 #pragma once

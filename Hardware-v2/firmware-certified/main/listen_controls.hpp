@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D92-1FDC-F4BA-5B5B
+// uses-cert: stamp-file GOLD 7CEC-561C-5DD0-1A70
 /// @file
 /// The listening side as the routes reach it.
 #pragma once
@@ -12,7 +12,7 @@ namespace firmware {
 
 /// Start, stop, view and sleep timer of the listening. All of it outlives the
 /// routes.
-// uses-cert: stamp GOLD 6671-B6D1-1353-A662
+// uses-cert: stamp GOLD 2E3E-3A20-93DA-07A4
 struct ListenControls {
     /// What a listening route asks before it tunes or plays.
     api::IListenStart& start;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DEF-8311-9014-F7C3
+// uses-cert: stamp-file GOLD 176E-32D3-DA76-B9C5
 /// @file
 /// Times of the idle and stop tests. Values only.
 #pragma once

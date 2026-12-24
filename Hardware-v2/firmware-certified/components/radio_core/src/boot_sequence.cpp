@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAB9-C115-497E-4A80
+// uses-cert: stamp-file GOLD 52B6-341B-519C-8223
 /// @file
 /// The steps of one boot.
 
@@ -14,7 +14,7 @@ namespace radio {
 namespace {
 
 /// Fields of the payload of GET_PART_INFO.
-// uses-cert: stamp GOLD 7E6C-C2DF-2F5B-7932
+// uses-cert: stamp GOLD DE03-3E16-A9D9-FE47
 RadioResult<PartInfo> partInfoOf(
     std::span<const std::uint8_t> payload) noexcept
 {
@@ -31,14 +31,14 @@ RadioResult<PartInfo> partInfoOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD EA92-43FE-2D06-2B78
+// uses-cert: stamp GOLD 8A5E-9AF4-A19D-F682
 BootSequence::BootSequence(const BootPorts& ports,
                            const BootDeadline& deadline) noexcept
     : ports_(ports), deadline_(deadline)
 {
 }
 
-// uses-cert: stamp GOLD AE13-1226-EA02-2010
+// uses-cert: stamp GOLD 34E3-58A0-4D6F-EA25
 RadioStatus BootSequence::reset()
 {
     return driveRstb(kRstbAsserted).and_then([this] {
@@ -50,7 +50,7 @@ RadioStatus BootSequence::reset()
     });
 }
 
-// uses-cert: stamp GOLD 705C-200F-A8AE-D924
+// uses-cert: stamp GOLD 3878-25A9-912A-C593
 RadioStatus BootSequence::powerUp(const PowerUpParams& params)
 {
     return command(radio::powerUp(params)).and_then([this] {
@@ -59,7 +59,7 @@ RadioStatus BootSequence::powerUp(const PowerUpParams& params)
     });
 }
 
-// uses-cert: stamp GOLD 76E0-0C1A-5235-92E1
+// uses-cert: stamp GOLD 27AD-D8C2-DE1A-CF82
 RadioResult<std::optional<PartInfo>> BootSequence::identify()
 {
     const RadioResult<PartInfo> info = askPartInfo();
@@ -69,7 +69,7 @@ RadioResult<std::optional<PartInfo>> BootSequence::identify()
     return info ? std::optional<PartInfo>(*info) : std::nullopt;
 }
 
-// uses-cert: stamp GOLD 7082-C305-7136-8D5D
+// uses-cert: stamp GOLD A8EB-1DA6-E04A-7700
 RadioStatus BootSequence::load(const IImageSource& image,
                                std::span<std::uint8_t> scratch)
 {
@@ -79,27 +79,27 @@ RadioStatus BootSequence::load(const IImageSource& image,
     });
 }
 
-// uses-cert: stamp GOLD 61AC-51DA-DDAA-D51D
+// uses-cert: stamp GOLD E291-6BE3-403A-022E
 void BootSequence::settlePatch()
 {
     ports_.delay.wait(kPatchSettle);
 }
 
-// uses-cert: stamp GOLD B823-149A-D8B1-3DAF
+// uses-cert: stamp GOLD BAD6-5BB1-82A7-A206
 RadioResult<RunningApplication> BootSequence::start(Band band)
 {
     return command(boot()).and_then(
         [this, band] { return checkRunning(band); });
 }
 
-// uses-cert: stamp GOLD D9F5-7C80-4680-5A98
+// uses-cert: stamp GOLD D89C-9F4E-2AB7-84D6
 RadioStatus BootSequence::command(const SiCommand& command)
 {
     return ports_.transport.send(command).and_then(
         [this] { return deadline_.inTime(); });
 }
 
-// uses-cert: stamp GOLD 8D9A-D684-1CCC-D987
+// uses-cert: stamp GOLD A873-2BFD-780B-8FF3
 RadioResult<RunningApplication> BootSequence::checkRunning(Band band)
 {
     std::array<std::uint8_t, kSysStateReplyBytes> buffer{};
@@ -117,7 +117,7 @@ RadioResult<RunningApplication> BootSequence::checkRunning(Band band)
     });
 }
 
-// uses-cert: stamp GOLD DBD3-B9D9-6415-7A52
+// uses-cert: stamp GOLD A120-FDD7-93E8-B16F
 RadioResult<PartInfo> BootSequence::askPartInfo()
 {
     std::array<std::uint8_t, kPartInfoReplyBytes> buffer{};
@@ -129,7 +129,7 @@ RadioResult<PartInfo> BootSequence::askPartInfo()
         [](const SiReply& reply) { return partInfoOf(reply.payload()); });
 }
 
-// uses-cert: stamp GOLD 15ED-F047-86FA-83C7
+// uses-cert: stamp GOLD ED30-3954-AEE0-D16C
 RadioStatus BootSequence::driveRstb(core::PinLevel level)
 {
     if (!ports_.rstb.setOutput(level)) {

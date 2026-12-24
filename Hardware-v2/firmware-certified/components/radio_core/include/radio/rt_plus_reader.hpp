@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2960-82ED-64C1-EDFE
+// uses-cert: stamp-file GOLD 044F-B5B2-B225-963C
 /// @file
 /// RadioText Plus: the announcement in 3A and the tags.
 #pragma once
@@ -16,7 +16,7 @@
 namespace radio {
 
 /// One tag: what it is and which characters of the text.
-// uses-cert: stamp GOLD 8446-6264-9A9A-5C49
+// uses-cert: stamp GOLD 9474-4794-B59C-DF7D
 struct RtPlusTag {
     /// Content type.
     std::uint8_t content = 0;
@@ -27,7 +27,7 @@ struct RtPlusTag {
 };
 
 /// Keeps the tags of the running item. Only clean blocks are taken.
-// uses-cert: stamp GOLD 4EDD-6D04-E4D8-15D5
+// uses-cert: stamp GOLD 4099-CE32-9E6C-DDAB
 class RtPlusReader {
 public:
     /// Takes the 3A announcement and the groups it names.

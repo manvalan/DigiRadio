@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C4D0-2412-4CA3-9D53
+// uses-cert: stamp-file GOLD 2F46-FBC1-4645-1001
 /// @file
 /// Words of the self boot EEPROM U14: its addresses, its registers, what a
 /// comparison found and why something could not be done.
@@ -51,11 +51,11 @@ enum class U14Progress : std::uint8_t { More, Done };
 enum class U14Activity : std::uint8_t { Idle, Busy };
 
 /// A byte address of the EEPROM, always inside it.
-// uses-cert: stamp GOLD CD9F-AA9C-ED51-3B83
+// uses-cert: stamp GOLD F463-F578-7217-E1DF
 class U14Address {
 public:
     /// The address this far from the start; BadAddress outside the chip.
-    // uses-cert: stamp GOLD EA83-837F-83ED-F450
+    // uses-cert: stamp GOLD AC1C-46B7-B5A3-1366
     [[nodiscard]] static std::expected<U14Address, U14Error> at(
         core::Size<core::bytes> offset) noexcept
     {
@@ -67,14 +67,14 @@ public:
     }
 
     /// The first byte of the chip.
-    // uses-cert: stamp GOLD 5BD8-2860-FE8D-4ED4
+    // uses-cert: stamp GOLD 4F82-9A6A-CFEA-C5E5
     [[nodiscard]] static U14Address first() noexcept
     {
         return U14Address{core::Size<core::bytes>{0}};
     }
 
     /// How far from the start.
-    // uses-cert: stamp GOLD 253B-C018-9B6F-0E7A
+    // uses-cert: stamp GOLD 6519-B0CF-D2FC-7285
     [[nodiscard]] core::Size<core::bytes> offset() const noexcept
     {
         return offset_;
@@ -84,7 +84,7 @@ public:
     [[nodiscard]] bool operator==(const U14Address&) const noexcept = default;
 
 private:
-    // uses-cert: stamp GOLD 61BC-B967-EA35-E5C9
+    // uses-cert: stamp GOLD A972-73EE-607A-AB27
     explicit U14Address(core::Size<core::bytes> offset) noexcept
         : offset_(offset) {}
 
@@ -92,22 +92,22 @@ private:
 };
 
 /// The electronic signature read from the chip.
-// uses-cert: stamp GOLD CFB0-1CB8-6F47-DBE1
+// uses-cert: stamp GOLD 18DF-4C4F-5142-71E0
 class U14Signature {
 public:
     /// Takes the byte as it was read.
-    // uses-cert: stamp GOLD 90F2-2A27-BF21-F4E5
+    // uses-cert: stamp GOLD 1136-62D0-5985-A5AB
     explicit U14Signature(std::byte read) noexcept : read_(read) {}
 
     /// True only for a 25AA1024.
-    // uses-cert: stamp GOLD 36F6-DCC2-A0F8-7834
+    // uses-cert: stamp GOLD 4AAF-D0DB-0A10-2CDC
     [[nodiscard]] bool recognised() const noexcept
     {
         return read_ == std::byte{kU14SignatureValue};
     }
 
     /// The byte as it was read, for reports.
-    // uses-cert: stamp GOLD 5106-4275-6D83-15C0
+    // uses-cert: stamp GOLD 3B3B-53D1-7FEB-E806
     [[nodiscard]] std::byte value() const noexcept { return read_; }
 
     /// Same signature.
@@ -128,7 +128,7 @@ enum class WriteLatch : std::uint8_t { Disabled, Enabled };
 enum class Protection : std::uint8_t { None, Quarter, Half, All };
 
 /// The status register of the chip.
-// uses-cert: stamp GOLD A08C-0A01-2D54-2B4D
+// uses-cert: stamp GOLD 662E-49CE-CE1C-7129
 struct U14Status {
     /// The internal write cycle.
     WriteState write;
@@ -138,7 +138,7 @@ struct U14Status {
     Protection protection;
 
     /// Reads the register byte; the byte of a floating line is refused.
-    // uses-cert: stamp GOLD CBE9-3F1C-529D-4597
+    // uses-cert: stamp GOLD 5A31-9A1E-44A9-4FC6
     [[nodiscard]] static std::expected<U14Status, U14Error> parse(
         std::byte read) noexcept
     {

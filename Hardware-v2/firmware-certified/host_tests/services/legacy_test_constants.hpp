@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CE6-F438-BFE5-21C2
+// uses-cert: stamp-file GOLD 2121-BD9E-8723-7404
 /// @file
 /// Values used by the tests of the legacy station migration.
 #pragma once
@@ -31,7 +31,7 @@ inline constexpr std::array<std::string_view, 10> kUnprintableTexts{
     "A\x7F"};
 
 /// A text as the legacy stored it, and what the legacy showed.
-// uses-cert: stamp GOLD 3406-D541-C3D3-A4A2
+// uses-cert: stamp GOLD 1FA0-7D81-B214-D64A
 struct Unescaped {
     /// The stored text.
     std::string_view stored;

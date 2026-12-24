@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CFFA-230C-9768-585C
+// uses-cert: stamp-file GOLD 44E8-0CB7-C475-AD5D
 /// @file
 /// The recall: tune, play, saved profile, last station.
 
@@ -9,7 +9,7 @@ namespace api {
 namespace {
 
 /// The failure of a step with what its port answered.
-// uses-cert: stamp GOLD E426-A354-52A3-9EA6
+// uses-cert: stamp GOLD EE0F-D964-3457-D8EE
 std::unexpected<RecallFailure> failedAt(RecallStep step, RecallCause cause)
 {
     return std::unexpected(RecallFailure{step, cause});
@@ -17,7 +17,7 @@ std::unexpected<RecallFailure> failedAt(RecallStep step, RecallCause cause)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2A55-7792-8E32-D5E3
+// uses-cert: stamp GOLD 5B84-A71A-6178-E0AC
 std::expected<void, RecallFailure> StationRecaller::recall(
     const svc::Station &station)
 {
@@ -28,7 +28,7 @@ std::expected<void, RecallFailure> StationRecaller::recall(
     return keep(target);
 }
 
-// uses-cert: stamp GOLD 37D7-2A30-59AE-F483
+// uses-cert: stamp GOLD 5242-06E5-CFAE-32CB
 std::expected<void, RecallFailure> StationRecaller::perform(
     const StationRecall &recall)
 {
@@ -44,7 +44,7 @@ std::expected<void, RecallFailure> StationRecaller::perform(
     return {};
 }
 
-// uses-cert: stamp GOLD D6F0-A030-C4B2-94D2
+// uses-cert: stamp GOLD DC77-946C-F2D2-2001
 std::expected<void, RecallFailure> StationRecaller::keep(
     const svc::TuneTarget &target)
 {

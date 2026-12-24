@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 484C-0D8D-FED2-7329
+// uses-cert: stamp-file GOLD CD14-A680-7E1D-9A98
 /// @file
 /// The latest state, copied in and out under a lock, so that a reader never
 /// waits for a mount or a format.
@@ -11,11 +11,11 @@
 namespace storage {
 
 /// One published FsSnapshot. Safe between tasks.
-// uses-cert: stamp GOLD E589-D676-1EC8-E495
+// uses-cert: stamp GOLD 658E-A74C-2D41-D5EE
 class SnapshotBox {
 public:
     /// Replaces the state.
-    // uses-cert: stamp GOLD BB89-24B9-4E28-413C
+    // uses-cert: stamp GOLD 2528-98D9-A6C0-32B1
     void publish(const FsSnapshot& value)
     {
         const std::lock_guard hold{lock_};
@@ -23,7 +23,7 @@ public:
     }
 
     /// Marks that the volume failed; no later publish takes the mark away.
-    // uses-cert: stamp GOLD 1610-37A1-3BB6-12BA
+    // uses-cert: stamp GOLD 007E-C977-35D0-5F53
     void markIoFailed()
     {
         const std::lock_guard hold{lock_};
@@ -31,7 +31,7 @@ public:
     }
 
     /// A copy of the state.
-    // uses-cert: stamp GOLD 524B-7A6A-DBA2-5CDB
+    // uses-cert: stamp GOLD E65D-BE47-D8AD-1354
     [[nodiscard]] FsSnapshot read() const
     {
         const std::lock_guard hold{lock_};

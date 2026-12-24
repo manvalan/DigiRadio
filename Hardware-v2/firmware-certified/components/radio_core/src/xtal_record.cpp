@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FB8-5B95-386C-2862
+// uses-cert: stamp-file GOLD 05AE-B534-8650-8E47
 /// @file
 /// The crystal records.
 
@@ -13,7 +13,7 @@ namespace radio {
 namespace {
 
 /// The values as they are stored, before any check.
-// uses-cert: stamp GOLD CC9D-C8B8-A492-555C
+// uses-cert: stamp GOLD A4F3-58DD-E315-807D
 struct RawCrystal {
     /// IBIAS.
     std::uint8_t bias;
@@ -24,7 +24,7 @@ struct RawCrystal {
 };
 
 /// A record of these raw values; Corrupt when one is out of range.
-// uses-cert: stamp GOLD 5A92-7A57-149F-4CAD
+// uses-cert: stamp GOLD C2EB-824F-FBB7-B96C
 RecordRead checked(const RawCrystal& raw) noexcept
 {
     const auto bias = CrystalBias::make(raw.bias);
@@ -38,14 +38,14 @@ RecordRead checked(const RawCrystal& raw) noexcept
 }
 
 /// The CRC-32 of the bytes before the CRC field.
-// uses-cert: stamp GOLD 2366-3A64-18F9-0B83
+// uses-cert: stamp GOLD 12DE-6A9A-EA4A-CB67
 std::uint32_t bodyCrc(std::span<const std::uint8_t> record) noexcept
 {
     return core::crc32(record.first(kXtalCrcAt));
 }
 
 /// Writes four bytes, the lowest first.
-// uses-cert: stamp GOLD 0600-CD3F-0CBD-0C30
+// uses-cert: stamp GOLD D60B-9D09-CBAC-5396
 void putLe32(std::span<std::uint8_t> out, std::uint32_t value) noexcept
 {
     for (std::uint8_t& byte : out) {
@@ -55,7 +55,7 @@ void putLe32(std::span<std::uint8_t> out, std::uint32_t value) noexcept
 }
 
 /// The four bytes of the legacy frequency, the highest first.
-// uses-cert: stamp GOLD 89EA-B3E3-8FEE-37E0
+// uses-cert: stamp GOLD A645-CF30-F6DC-154A
 std::uint32_t readBe32(std::span<const std::uint8_t> bytes) noexcept
 {
     std::uint32_t value = 0;
@@ -66,7 +66,7 @@ std::uint32_t readBe32(std::span<const std::uint8_t> bytes) noexcept
 }
 
 /// Whether the record has the right length, version and CRC.
-// uses-cert: stamp GOLD 6893-DCC5-B0E7-BC66
+// uses-cert: stamp GOLD 1818-1CB5-8AC1-FD59
 bool isSound(std::span<const std::uint8_t> bytes) noexcept
 {
     return bytes.size() == kXtalRecordBytes &&
@@ -76,20 +76,20 @@ bool isSound(std::span<const std::uint8_t> bytes) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD DFF4-E7CA-575C-63FC
+// uses-cert: stamp GOLD ECBB-333D-8E10-900A
 RecordRead::RecordRead(RecordState state,
                        std::optional<PowerUpParams> params) noexcept
     : state_(state), params_(params)
 {
 }
 
-// uses-cert: stamp GOLD 93D8-8964-7E92-091D
+// uses-cert: stamp GOLD EBEA-0156-3B9F-EA12
 RecordRead RecordRead::valid(const PowerUpParams& params) noexcept
 {
     return {RecordState::Valid, params};
 }
 
-// uses-cert: stamp GOLD EFB6-DDA5-BEDF-8385
+// uses-cert: stamp GOLD 6B9A-ADA7-C141-F145
 RecordRead RecordRead::failed(RecordState state) noexcept
 {
     const RecordState why =
@@ -97,19 +97,19 @@ RecordRead RecordRead::failed(RecordState state) noexcept
     return {why, std::nullopt};
 }
 
-// uses-cert: stamp GOLD 758B-6112-DBAB-7C0B
+// uses-cert: stamp GOLD 1F26-A2A8-9E16-048D
 RecordState RecordRead::state() const noexcept
 {
     return state_;
 }
 
-// uses-cert: stamp GOLD 8D9D-2567-9F93-48A3
+// uses-cert: stamp GOLD C09C-291A-4B72-F694
 std::optional<PowerUpParams> RecordRead::params() const noexcept
 {
     return params_;
 }
 
-// uses-cert: stamp GOLD A640-CE07-C0C2-878F
+// uses-cert: stamp GOLD 7E89-25DC-DC90-916A
 XtalRecordBytes encodeXtalRecord(const PowerUpParams& params) noexcept
 {
     XtalRecordBytes record{};
@@ -125,7 +125,7 @@ XtalRecordBytes encodeXtalRecord(const PowerUpParams& params) noexcept
     return record;
 }
 
-// uses-cert: stamp GOLD AE9F-E5E4-BC70-4466
+// uses-cert: stamp GOLD 6061-F4C5-9488-8EB9
 RecordRead decodeXtalRecord(std::span<const std::uint8_t> bytes) noexcept
 {
     if (!isSound(bytes)) {
@@ -135,7 +135,7 @@ RecordRead decodeXtalRecord(std::span<const std::uint8_t> bytes) noexcept
                     core::readU32Le(bytes, kXtalFrequencyAt)});
 }
 
-// uses-cert: stamp GOLD 1265-FD0E-F26A-D6DA
+// uses-cert: stamp GOLD 3ECD-2FE9-7D9B-99D0
 RecordRead decodeLegacyXtal(
     std::span<const std::uint8_t, kLegacyXtalBytes> bytes) noexcept
 {

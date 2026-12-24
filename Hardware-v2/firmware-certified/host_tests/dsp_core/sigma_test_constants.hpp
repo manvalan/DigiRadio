@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C187-488C-79E9-CE63
+// uses-cert: stamp-file GOLD B811-387E-C77C-E045
 /// @file
 /// Expected values of the SigmaStudio+ bridge tests.
 #pragma once

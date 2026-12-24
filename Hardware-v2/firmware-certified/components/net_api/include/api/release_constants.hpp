@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF95-175E-BC27-5E1A
+// uses-cert: stamp-file GOLD 0285-CF6B-F911-419F
 /// @file
 /// Where releases are published and the limits of what is published there.
 #pragma once

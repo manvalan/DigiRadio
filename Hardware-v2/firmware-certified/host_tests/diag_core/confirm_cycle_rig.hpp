@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1631-7D07-85F0-D3C2
+// uses-cert: stamp-file GOLD F937-544E-10BF-3A1F
 /// @file
 /// The real confirm cycle over a filled registry, for the tests of the
 /// peripherals in the self-test.
@@ -36,7 +36,7 @@ enum class Trouble { Failed, NotRun, Stale };
 enum class Link { Down, Up };
 
 /// The chapter 1 self-test: its six checks pass, the peripherals are unset.
-// uses-cert: stamp GOLD 2629-7A4B-EE53-1258
+// uses-cert: stamp GOLD 5F69-3A87-844A-FEEB
 class FakeSelfTest final : public boot::ISelfTestSource {
 public:
     /// Report the next read returns.
@@ -44,17 +44,17 @@ public:
     /// Number of rechecks so far.
     int rechecks = 0;
 
-    // uses-cert: stamp GOLD 71F1-6EBE-2D43-2F0C
+    // uses-cert: stamp GOLD EA92-1E4D-A16E-44CE
     [[nodiscard]] boot::SelfTestReport report() const override
     {
         return stored;
     }
 
-    // uses-cert: stamp GOLD 6F23-ED82-B3ED-C6A5
+    // uses-cert: stamp GOLD 3546-2878-9180-3A16
     void recheck() override { ++rechecks; }
 
 private:
-    // uses-cert: stamp GOLD BB77-53F2-32ED-7F6D
+    // uses-cert: stamp GOLD 45AC-10B3-E99C-C1CB
     static boot::SelfTestReport sixPassed()
     {
         boot::SelfTestReport report = fixtures::passedReport();
@@ -64,7 +64,7 @@ private:
 };
 
 /// The fakes of the boot side the confirm cycle drives.
-// uses-cert: stamp GOLD FE13-9847-8A0B-25AD
+// uses-cert: stamp GOLD EFDD-F91B-8672-F0C5
 struct BootSide {
     fakes::CallLog log;
     fakes::FakeHealthSource health;
@@ -74,9 +74,9 @@ struct BootSide {
 
 /// The real confirm cycle over the registry, on a board with the analog
 /// domain on since the boot, the consent given and the link up.
-// uses-cert: stamp GOLD F18B-5D94-B445-FFF3
+// uses-cert: stamp GOLD 0D43-BFB3-9389-E445
 struct CycleRig {
-    // uses-cert: stamp GOLD B2F7-934F-FDB5-0C1D
+    // uses-cert: stamp GOLD 8FF0-5AC9-DF3C-5467
     explicit CycleRig(
         std::size_t skipped = diag::kPeripheralCheckCount)
         : filled{skipped}
@@ -87,7 +87,7 @@ struct CycleRig {
     }
 
     /// Tells the Wi-Fi to the health source and to the Wi-Fi check.
-    // uses-cert: stamp GOLD 9BB3-5A14-5E57-5484
+    // uses-cert: stamp GOLD CDC8-FAA3-7A42-D4D1
     void setWifi(Link link)
     {
         const bool joined = link == Link::Up;
@@ -101,14 +101,14 @@ struct CycleRig {
                                    : boot::CheckResult::NotRun);
     }
 
-    // uses-cert: stamp GOLD 6F39-4D87-5BF4-63CC
+    // uses-cert: stamp GOLD B1CE-BFCB-A071-EEF2
     void stepAt(core::Delay<core::ms> now)
     {
         static_cast<void>(cycle.step(test_time::at(now)));
     }
 
     /// Makes the first check other than passed and fresh.
-    // uses-cert: stamp GOLD FDC8-0B4A-CF27-5F79
+    // uses-cert: stamp GOLD 7320-03CE-911F-EDE4
     void spoil(Trouble trouble)
     {
         auto& check = filled.checks.front();
@@ -123,7 +123,7 @@ struct CycleRig {
     }
 
     /// Every check passed and fresh again.
-    // uses-cert: stamp GOLD 54C1-499C-4EF6-F1E4
+    // uses-cert: stamp GOLD 829F-1D2D-8A70-8D4A
     void mend()
     {
         filled.checks.front().outcome = Outcome::Passed;
@@ -131,7 +131,7 @@ struct CycleRig {
     }
 
     /// The hour the trial of the image shows at the instant.
-    // uses-cert: stamp GOLD 1D7D-4FF9-4D85-8C6C
+    // uses-cert: stamp GOLD 918A-8A6D-65A1-35A9
     [[nodiscard]] core::Delay<core::s> shownAt(
         core::Delay<core::ms> now) const
     {
@@ -141,13 +141,13 @@ struct CycleRig {
             .audio;
     }
 
-    // uses-cert: stamp GOLD AC74-810E-7BCF-5FBE
+    // uses-cert: stamp GOLD 95AA-9006-16B6-E3A9
     [[nodiscard]] std::size_t confirms() const
     {
         return board.log.countOf("control.confirm");
     }
 
-    // uses-cert: stamp GOLD F6FF-3A92-DA1C-3C19
+    // uses-cert: stamp GOLD 10A6-60A5-7559-27A0
     [[nodiscard]] std::size_t rejects() const
     {
         return board.log.countOf("control.reject");

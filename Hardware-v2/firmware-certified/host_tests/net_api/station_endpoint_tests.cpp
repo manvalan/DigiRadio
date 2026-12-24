@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F79E-A284-8114-7CEF
+// uses-cert: stamp-file GOLD 2BE5-1DCC-32BF-25C9
 /// @file
 /// The endpoints of the saved stations over a fake store.
 
@@ -35,7 +35,7 @@ constexpr std::string_view kBeyondIndexBody = R"({"index":20})";
 constexpr std::string_view kBeyondMoveBody = R"({"from":0,"to":25})";
 
 /// One store error with its reason and the status of each change.
-// uses-cert: stamp GOLD 87C1-2B0F-3804-7CD8
+// uses-cert: stamp GOLD 80E8-AC8B-140A-9FAC
 struct ErrorRow {
     StationListError error;
     std::string_view reason;
@@ -61,14 +61,14 @@ constexpr auto kErrorRows = std::to_array<ErrorRow>({
 });
 
 /// The answer that reports a reason.
-// uses-cert: stamp GOLD 674E-B2E3-8B8C-595B
+// uses-cert: stamp GOLD 4FAF-CDF4-B8D6-9077
 std::string errorBody(std::string_view reason)
 {
     return R"({"status":"error","reason":")" + std::string(reason) + R"("})";
 }
 
 /// An FM add body as the app sends it.
-// uses-cert: stamp GOLD 6A7C-066B-4499-010D
+// uses-cert: stamp GOLD 3284-6E7E-ED76-F1D9
 std::string fmBody(std::uint32_t khz)
 {
     return R"({"name":"X","band":"fm","fm_frequency_khz":)" +
@@ -76,7 +76,7 @@ std::string fmBody(std::uint32_t khz)
 }
 
 /// The fakes and the three endpoints over them.
-// uses-cert: stamp GOLD 9C4B-71E5-00D9-8A8C
+// uses-cert: stamp GOLD 27FF-29AD-E965-6171
 class StationEndpointTest : public ::testing::Test {
 protected:
     api_test::FakeStationStore store;
@@ -86,7 +86,7 @@ protected:
     api::StationReorderEndpoint reorder{store, gate};
 
     /// The answer of an endpoint to a POST.
-    // uses-cert: stamp GOLD 3A24-A698-E8F9-1AD3
+    // uses-cert: stamp GOLD F2F9-6B48-0560-DFF5
     static boot::HttpResponse post(boot::IEndpoint &endpoint,
                                    std::string_view body)
     {
@@ -95,7 +95,7 @@ protected:
     }
 
     /// 503 with a reason, with no other call of the store.
-    // uses-cert: stamp GOLD DDFD-6910-1314-490B
+    // uses-cert: stamp GOLD 251C-87A5-B080-2002
     void expectStopped(const boot::HttpResponse &response,
                        std::string_view reason) const
     {
@@ -106,7 +106,7 @@ protected:
     }
 
     /// The four requests answer 503 with a reason.
-    // uses-cert: stamp GOLD C546-EA97-CE4B-B700
+    // uses-cert: stamp GOLD 6D7D-B501-40DC-3291
     void expectAllStopped(std::string_view reason)
     {
         expectStopped(stations.handle(requestOf(HttpMethod::Get)), reason);
@@ -116,7 +116,7 @@ protected:
     }
 
     /// The three changes answer the row of an error.
-    // uses-cert: stamp GOLD 26D9-57E8-63AC-BCDC
+    // uses-cert: stamp GOLD 8936-09FA-B38F-5DA0
     void expectRow(const ErrorRow &row)
     {
         const auto added = post(stations, kStationBody);
@@ -132,7 +132,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD 4F65-C631-50FC-7177
+// uses-cert: stamp GOLD 8B1E-C580-5961-712F
 TEST_F(StationEndpointTest, GetListsTheStationsAndChangesNothing)
 {
     store.stations = {api_test::jazzStation()};
@@ -146,7 +146,7 @@ TEST_F(StationEndpointTest, GetListsTheStationsAndChangesNothing)
     EXPECT_EQ(store.calls.mutations, 0U);
 }
 
-// uses-cert: stamp GOLD FE58-CC56-22DA-3236
+// uses-cert: stamp GOLD F0D9-9B96-FF6E-8F72
 TEST_F(StationEndpointTest, PostSavesTheStation)
 {
     const auto response = post(stations, kStationBody);
@@ -158,7 +158,7 @@ TEST_F(StationEndpointTest, PostSavesTheStation)
     EXPECT_EQ(store.stations.front().name(), "X");
 }
 
-// uses-cert: stamp GOLD CF6D-6585-CF23-8549
+// uses-cert: stamp GOLD 6760-145E-30AC-FCFA
 TEST_F(StationEndpointTest, RemoveNamesThePosition)
 {
     const auto response = post(removal, kIndexBody);
@@ -169,7 +169,7 @@ TEST_F(StationEndpointTest, RemoveNamesThePosition)
     EXPECT_EQ(store.calls.mutations, 1U);
 }
 
-// uses-cert: stamp GOLD 75B3-707F-4BEE-1C45
+// uses-cert: stamp GOLD E915-27D1-8384-4220
 TEST_F(StationEndpointTest, ReorderNamesBothPositions)
 {
     const auto response = post(reorder, kMoveBody);
@@ -180,7 +180,7 @@ TEST_F(StationEndpointTest, ReorderNamesBothPositions)
     EXPECT_EQ(store.calls.destination, 0U);
 }
 
-// uses-cert: stamp GOLD 55B6-1D45-0616-18FA
+// uses-cert: stamp GOLD 3F04-2861-7930-4F6F
 TEST_F(StationEndpointTest, APositionBeyondEveryListIsNotFound)
 {
     const auto removed = post(removal, kBeyondIndexBody);
@@ -193,7 +193,7 @@ TEST_F(StationEndpointTest, APositionBeyondEveryListIsNotFound)
     EXPECT_EQ(store.calls.mutations, 0U);
 }
 
-// uses-cert: stamp GOLD C539-8105-5EDE-ED28
+// uses-cert: stamp GOLD D3DF-C8FE-0D64-39ED
 TEST_F(StationEndpointTest, EveryStoreErrorHasItsRow)
 {
     for (const ErrorRow &row : kErrorRows) {
@@ -202,7 +202,7 @@ TEST_F(StationEndpointTest, EveryStoreErrorHasItsRow)
     }
 }
 
-// uses-cert: stamp GOLD 10C1-55AD-D06C-A371
+// uses-cert: stamp GOLD 1E94-70C0-A66A-9047
 TEST_F(StationEndpointTest, BadBodiesNeverReachTheStore)
 {
     for (boot::IEndpoint *endpoint :
@@ -217,7 +217,7 @@ TEST_F(StationEndpointTest, BadBodiesNeverReachTheStore)
     EXPECT_EQ(store.calls.mutations, 0U);
 }
 
-// uses-cert: stamp GOLD C3E1-2D1C-8ED8-3FB6
+// uses-cert: stamp GOLD AE31-CB28-C9A3-551A
 TEST_F(StationEndpointTest, AnEmptyNameIsInvalidName)
 {
     const auto response = post(stations, kEmptyNameBody);
@@ -228,7 +228,7 @@ TEST_F(StationEndpointTest, AnEmptyNameIsInvalidName)
 }
 
 /// As in the legacy firmware, a name that is not there is a missing field.
-// uses-cert: stamp GOLD 4248-AD12-E300-0FA3
+// uses-cert: stamp GOLD 21B1-4152-F9F4-5EBF
 TEST_F(StationEndpointTest, AMissingNameIsAMissingField)
 {
     const auto response = post(stations, kNamelessBody);
@@ -238,7 +238,7 @@ TEST_F(StationEndpointTest, AMissingNameIsAMissingField)
     EXPECT_EQ(store.calls.mutations, 0U);
 }
 
-// uses-cert: stamp GOLD C66A-B87B-93F1-5368
+// uses-cert: stamp GOLD 27F0-D6C9-9E47-CAA0
 TEST_F(StationEndpointTest, OtherMethodsAreNotServed)
 {
     api_test::expectNotServed(stations, HttpMethod::Put);
@@ -249,7 +249,7 @@ TEST_F(StationEndpointTest, OtherMethodsAreNotServed)
     EXPECT_EQ(store.calls.mutations, 0U);
 }
 
-// uses-cert: stamp GOLD 4113-A43E-AE07-B3D6
+// uses-cert: stamp GOLD E068-A362-BE7A-96C1
 TEST_F(StationEndpointTest, DeniedCommandsDoNotReachTheStore)
 {
     gate.answer = commands::Verdict::Denied;
@@ -262,7 +262,7 @@ TEST_F(StationEndpointTest, DeniedCommandsDoNotReachTheStore)
     EXPECT_EQ(store.calls.mutations, 0U);
 }
 
-// uses-cert: stamp GOLD 1D19-0EAC-48F3-9836
+// uses-cert: stamp GOLD B58A-C781-6F41-A1D3
 TEST_F(StationEndpointTest, EveryRequestIsUnavailableUntilLoaded)
 {
     store.saved = svc::StationListCondition::NotLoaded;
@@ -270,7 +270,7 @@ TEST_F(StationEndpointTest, EveryRequestIsUnavailableUntilLoaded)
     expectAllStopped("unavailable");
 }
 
-// uses-cert: stamp GOLD AC50-CE82-F56E-ADAC
+// uses-cert: stamp GOLD 4A7D-71AC-9B17-71E2
 TEST_F(StationEndpointTest, EveryRequestSaysTheSavedListIsUnreadable)
 {
     store.saved = svc::StationListCondition::Unreadable;
@@ -278,7 +278,7 @@ TEST_F(StationEndpointTest, EveryRequestSaysTheSavedListIsUnreadable)
     expectAllStopped("stations_unreadable");
 }
 
-// uses-cert: stamp GOLD 160C-CD79-A946-8757
+// uses-cert: stamp GOLD D524-88FC-1F98-8B3B
 TEST_F(StationEndpointTest, AddAcceptsTheEndsAndTheStepsOfTheFmBand)
 {
     for (const std::uint32_t khz : api_test::kFmAccepted) {
@@ -291,7 +291,7 @@ TEST_F(StationEndpointTest, AddAcceptsTheEndsAndTheStepsOfTheFmBand)
     }
 }
 
-// uses-cert: stamp GOLD F5E8-27A3-354C-6CCC
+// uses-cert: stamp GOLD F587-F085-4C73-C75F
 TEST_F(StationEndpointTest, AddRefusesOutsideTheFmBandAndOffItsStep)
 {
     for (const std::uint32_t khz : api_test::kFmRefused) {

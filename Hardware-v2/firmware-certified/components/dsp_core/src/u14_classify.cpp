@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B356-2C7A-37C6-1C46
+// uses-cert: stamp-file GOLD E14B-6AF3-97E0-ADBC
 /// @file
 /// The verdict on what was read from U14.
 
@@ -13,7 +13,7 @@ namespace dsp {
 namespace {
 
 /// True when every byte is the given one.
-// uses-cert: stamp GOLD 17DE-A671-8733-4802
+// uses-cert: stamp GOLD 4A6F-736D-0B71-2629
 bool allAre(std::span<const std::uint8_t> content, std::uint8_t value)
 {
     return std::ranges::all_of(
@@ -22,7 +22,7 @@ bool allAre(std::span<const std::uint8_t> content, std::uint8_t value)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C6F6-B4DE-73C2-90AF
+// uses-cert: stamp GOLD 9519-C510-5A47-57C4
 U14State classifyU14(const U14Sample& sample, const SelfBootImage& image)
 {
     if (!sample.signature.recognised()

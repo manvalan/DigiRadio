@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31B8-0C83-27AF-4510
+// uses-cert: stamp-file GOLD 269E-323A-9253-DA02
 /// @file
 /// Little-endian numbers implementation: one byte per shift.
 #include "core/little_endian.hpp"
@@ -12,7 +12,7 @@
 
 namespace core {
 
-// uses-cert: stamp GOLD BFD7-249A-97CA-19D1
+// uses-cert: stamp GOLD 1383-23F8-CABC-9A64
 void appendU32Le(std::vector<std::uint8_t>& out, std::uint32_t value)
 {
     for (std::size_t index = 0; index < kU32Bytes; ++index) {
@@ -20,7 +20,7 @@ void appendU32Le(std::vector<std::uint8_t>& out, std::uint32_t value)
     }
 }
 
-// uses-cert: stamp GOLD 1FDC-3256-1D38-4293
+// uses-cert: stamp GOLD 6B5E-8AFE-20F1-6CFB
 std::uint32_t readU32Le(std::span<const std::uint8_t> data,
                         std::size_t offset)
 {

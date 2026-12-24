@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C48-A422-9B97-F9EE
+// uses-cert: stamp-file GOLD 407D-F373-3AB9-06BC
 /// @file
 /// The one-letter escapes of a JSON string.
 #pragma once
@@ -8,7 +8,7 @@
 namespace api {
 
 /// A letter after the backslash and the character it stands for.
-// uses-cert: stamp GOLD BB12-C735-A7CC-B5A1
+// uses-cert: stamp GOLD F48D-C1FC-92B3-6496
 struct JsonEscape {
     /// Letter written after the backslash.
     char letter;

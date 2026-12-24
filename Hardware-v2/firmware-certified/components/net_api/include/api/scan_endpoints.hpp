@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC53-3DBA-8A91-658E
+// uses-cert: stamp-file GOLD FD87-E187-C988-3358
 /// @file
 /// The scan routes of the tuner: a station search and a band scan.
 #pragma once
@@ -14,11 +14,11 @@ namespace api {
 
 /// POST /api/tuner/scan, a long route: searches one station within
 /// kStationScanDeadline. Failures answer as the tuner commands.
-// uses-cert: stamp GOLD DECC-BDCF-315C-8E5F
+// uses-cert: stamp GOLD 4AB1-44E3-E4D1-EC46
 class StationScanEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 006D-73F2-BC24-2CF2
+    // uses-cert: stamp GOLD BD8F-4920-581B-67E8
     StationScanEndpoint(IRadioScan& port, const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
     {
@@ -44,11 +44,11 @@ private:
 /// POST /api/tuner/scan/full, a long route: lists a band within
 /// kBandScanDeadline; a scan cut short answers 200 with "complete":false.
 /// Another band is 400 invalid_band.
-// uses-cert: stamp GOLD C548-F8E0-ED95-B77E
+// uses-cert: stamp GOLD 0812-CDAE-A0E2-72C1
 class BandScanEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD EFD1-BEE4-947B-B272
+    // uses-cert: stamp GOLD 1EB1-BB47-FE8C-CF9B
     BandScanEndpoint(IRadioScan& port, const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
     {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AEC-D6E9-1DC6-4CD0
+// uses-cert: stamp-file GOLD 1317-61EC-A618-9C04
 /// @file
 /// Whether a firmware update is being received: nothing mounts or formats
 /// meanwhile.
@@ -17,7 +17,7 @@ enum class OtaActivity : std::uint8_t {
 };
 
 /// Tells the filesystem about an update. Any task may ask.
-// uses-cert: stamp GOLD CDFB-6639-3CDC-3709
+// uses-cert: stamp GOLD F419-C490-F531-D495
 class IOtaState {
 public:
     /// Implementations are released through this interface.

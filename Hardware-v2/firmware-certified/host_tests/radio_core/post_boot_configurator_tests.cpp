@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B93-37BC-2B4C-4A52
+// uses-cert: stamp-file GOLD 71CC-CE67-5FB4-5D15
 /// @file
 /// Host tests of how the configurator waits and stops.
 
@@ -16,7 +16,7 @@ using radio::RadioError;
 using radio_test::ConfiguratorRig;
 
 /// Checks the error, the frames sent and the property reported.
-// uses-cert: stamp GOLD 3E6A-9C7E-CB1E-367D
+// uses-cert: stamp GOLD A95C-F740-2A48-E0A2
 void expectStopAt(ConfiguratorRig& rig, std::size_t at, RadioError error)
 {
     const auto outcome = rig.apply(Band::Fm);
@@ -28,7 +28,7 @@ void expectStopAt(ConfiguratorRig& rig, std::size_t at, RadioError error)
 }
 
 /// A chip that takes `at` properties and then answers with this reply.
-// uses-cert: stamp GOLD 59B8-A07F-9A39-7D70
+// uses-cert: stamp GOLD F5BE-3815-6B56-8A24
 void expectStopOnReply(std::size_t at,
                        std::span<const std::uint8_t> reply,
                        RadioError error)
@@ -44,7 +44,7 @@ void expectStopOnReply(std::size_t at,
 }  // namespace
 
 /// Every property is one write of six bytes followed by a status read.
-// uses-cert: stamp GOLD 26B5-7080-C0C7-CF41
+// uses-cert: stamp GOLD 0314-8076-8E0B-0816
 TEST(PostBootConfigurator, SendsEachPropertyAndWaitsForCts)
 {
     ConfiguratorRig rig;
@@ -61,7 +61,7 @@ TEST(PostBootConfigurator, SendsEachPropertyAndWaitsForCts)
 }
 
 /// ERR_CMD at the first, a middle and the last property.
-// uses-cert: stamp GOLD A3AA-5D2D-915E-05C3
+// uses-cert: stamp GOLD 35AD-2D71-F063-5456
 TEST(PostBootConfigurator, RejectedPropertyStopsAndIsReported)
 {
     for (const std::size_t at : {std::size_t{0}, radio_test::kMiddleProperty,
@@ -72,7 +72,7 @@ TEST(PostBootConfigurator, RejectedPropertyStopsAndIsReported)
 }
 
 /// A silent, mute or unreachable chip in mid-sequence stops it too.
-// uses-cert: stamp GOLD 3A7A-DF73-1C14-BD4B
+// uses-cert: stamp GOLD EDF0-D15A-FDA3-296E
 TEST(PostBootConfigurator, TimeoutMuteAndBusStop)
 {
     const std::size_t at = radio_test::kMiddleProperty;
@@ -85,7 +85,7 @@ TEST(PostBootConfigurator, TimeoutMuteAndBusStop)
 }
 
 /// A slow chip passes the boot limit: Timeout and no further frame.
-// uses-cert: stamp GOLD 10EE-EC6F-9F87-649D
+// uses-cert: stamp GOLD 0285-2015-3466-B273
 TEST(PostBootConfigurator, HonoursTheBootLimit)
 {
     radio_test::Bench bench;

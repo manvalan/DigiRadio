@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DFC-5F89-106A-9F0E
+// uses-cert: stamp-file GOLD 9A3D-D587-97F0-9B8E
 /// @file
 /// Host tests of the single owner of the shared SPI host.
 
@@ -24,7 +24,7 @@ const std::vector<std::string> kReopening{
     "free", "init",    kAddTuner, kAddDsp};
 
 /// The error of one byte sent to a device.
-// uses-cert: stamp GOLD ED36-332C-95BC-5342
+// uses-cert: stamp GOLD A15A-0860-D281-9FB2
 PlatformError errorOf(platform::SharedSpiDevice& device)
 {
     const std::array<std::uint8_t, 1> frame{};
@@ -34,7 +34,7 @@ PlatformError errorOf(platform::SharedSpiDevice& device)
 }  // namespace
 
 /// The first frame sets the host up with both devices.
-// uses-cert: stamp GOLD A05B-C0E6-A192-1DD3
+// uses-cert: stamp GOLD B6FE-49C1-C4A5-5E21
 TEST(SharedSpiBus, OpensWithBothDevicesAtTheFirstFrame)
 {
     SharedSpiRig rig;
@@ -45,7 +45,7 @@ TEST(SharedSpiBus, OpensWithBothDevicesAtTheFirstFrame)
 }
 
 /// Each device reaches its own chip select and gets the reply.
-// uses-cert: stamp GOLD 9640-8CE5-77ED-9EF8
+// uses-cert: stamp GOLD 1CAA-B8FE-CAB3-A36C
 TEST(SharedSpiBus, EachDeviceMovesItsOwnFrames)
 {
     SharedSpiRig rig;
@@ -60,7 +60,7 @@ TEST(SharedSpiBus, EachDeviceMovesItsOwnFrames)
 }
 
 /// A new power-on takes everything down and sets it up once.
-// uses-cert: stamp GOLD EAC4-EA87-D8C6-74CD
+// uses-cert: stamp GOLD E7A1-3D98-24C8-CA5C
 TEST(SharedSpiBus, ReopensOnceAfterANewPowerOn)
 {
     SharedSpiRig rig;
@@ -75,7 +75,7 @@ TEST(SharedSpiBus, ReopensOnceAfterANewPowerOn)
 }
 
 /// Within one power-on the host is set up once.
-// uses-cert: stamp GOLD 1246-2C5D-7A4C-D349
+// uses-cert: stamp GOLD 5AFC-53AD-024A-8DE9
 TEST(SharedSpiBus, KeepsTheHostWithinAPowerOn)
 {
     SharedSpiRig rig;
@@ -86,7 +86,7 @@ TEST(SharedSpiBus, KeepsTheHostWithinAPowerOn)
 }
 
 /// With the supply off the driver is not called, before or after opening.
-// uses-cert: stamp GOLD 852C-22B5-A22F-A78D
+// uses-cert: stamp GOLD 3D90-A5DB-7149-8955
 TEST(SharedSpiBus, TouchesNothingWhileOff)
 {
     SharedSpiRig rig;
@@ -103,7 +103,7 @@ TEST(SharedSpiBus, TouchesNothingWhileOff)
 }
 
 /// A host that cannot be set up moves no byte and is tried again.
-// uses-cert: stamp GOLD 4284-501C-FB5F-E9AE
+// uses-cert: stamp GOLD 0354-43B4-D662-C7AF
 TEST(SharedSpiBus, RetriesAFailedInitialization)
 {
     SharedSpiRig rig;
@@ -115,7 +115,7 @@ TEST(SharedSpiBus, RetriesAFailedInitialization)
 }
 
 /// What a failed opening left is removed before the next one.
-// uses-cert: stamp GOLD AB64-274C-94D1-7ABB
+// uses-cert: stamp GOLD FF79-627A-6161-EBA4
 TEST(SharedSpiBus, ClearsAHalfOpenedHostBeforeRetrying)
 {
     SharedSpiRig rig;
@@ -131,7 +131,7 @@ TEST(SharedSpiBus, ClearsAHalfOpenedHostBeforeRetrying)
 
 /// A removal or a release that fails is tried again, and nothing is moved
 /// meanwhile.
-// uses-cert: stamp GOLD 4A33-9ED9-52F4-522B
+// uses-cert: stamp GOLD 60FC-AD2C-A3A7-3B4D
 TEST(SharedSpiBus, RetriesAFailedTakingDown)
 {
     for (const std::string step : {"remove", "free"}) {
@@ -148,7 +148,7 @@ TEST(SharedSpiBus, RetriesAFailedTakingDown)
 }
 
 /// The host is sized for the longest frame of any device.
-// uses-cert: stamp GOLD 7E45-D4BB-FF2C-02CE
+// uses-cert: stamp GOLD C43E-62D0-06EF-5000
 TEST(SharedSpiBus, SizesTheHostForTheLongestFrame)
 {
     SharedSpiRig rig;

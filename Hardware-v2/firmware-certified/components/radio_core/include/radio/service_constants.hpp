@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7EB1-5224-31CA-B618
+// uses-cert: stamp-file GOLD 219D-4A0A-FB1D-E9E9
 /// @file
 /// Sizes used by the radio service.
 #pragma once

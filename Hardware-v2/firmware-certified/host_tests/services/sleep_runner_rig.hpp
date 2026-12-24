@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 27A8-8A1F-EE7D-8835
+// uses-cert: stamp-file GOLD 2468-49E7-6117-D566
 /// @file
 /// A sleep runner on the fake output, driven tick by tick.
 #pragma once
@@ -13,21 +13,21 @@ namespace svc_test {
 constexpr Command kRestore{Order::Volume, kQuietChoice};
 
 /// Runner, desk and output; instants are counted from kStartMs.
-// uses-cert: stamp GOLD 1FE0-39C7-93BE-ABA8
+// uses-cert: stamp GOLD 9878-2511-1D23-4D22
 struct RunnerRig : OutputRig {
     svc::SleepDesk desk{board};
     FakeSleepEnd ending{board};
     svc::SleepRunner runner{desk, output, ending};
 
     /// One tick, that long after the start.
-    // uses-cert: stamp GOLD C9C3-987F-5A9A-E64D
+    // uses-cert: stamp GOLD 8139-B173-C156-7DC4
     void tickAt(core::Delay<core::ms> after)
     {
         runner.tick(kStartMs + after);
     }
 
     /// Asks and ticks, that long after the start.
-    // uses-cert: stamp GOLD 1547-44C1-3A82-31B6
+    // uses-cert: stamp GOLD C8FD-8C9F-5B1C-D2F8
     void askAt(core::Delay<core::ms> after, const svc::SleepRequest& asked)
     {
         static_cast<void>(desk.request(asked));
@@ -35,7 +35,7 @@ struct RunnerRig : OutputRig {
     }
 
     /// Where the sleep says it is.
-    // uses-cert: stamp GOLD 25AF-8EBC-4A05-9D3C
+    // uses-cert: stamp GOLD 5B91-F806-E986-250F
     svc::SleepPhase phase() const { return desk.status().phase; }
 };
 

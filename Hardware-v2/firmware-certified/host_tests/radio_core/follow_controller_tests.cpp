@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD22-2086-1495-15C2
+// uses-cert: stamp-file GOLD 9AD2-E81B-4935-78E2
 /// @file
 /// Host tests of the follow controller.
 
@@ -13,23 +13,23 @@ namespace {
 
 using namespace radio_test;
 
-// uses-cert: stamp GOLD 351B-C2BF-53C9-4D05
+// uses-cert: stamp GOLD 5971-C396-46C3-926D
 radio::FmFrequency fm(core::Frequency<core::kHz> khz)
 {
     return radio::FmFrequency::make(khz).value();
 }
 
 /// The DAB channel of an index.
-// uses-cert: stamp GOLD 44FA-DF67-A2B6-C8A2
+// uses-cert: stamp GOLD 00E4-8E0A-0A65-B9F2
 radio::DabChannel dabChannel(std::size_t index)
 {
     return radio::DabChannel::fromIndex(index).value();
 }
 
 /// The whole follower over one box.
-// uses-cert: stamp GOLD DB16-70E6-6E85-DD51
+// uses-cert: stamp GOLD 06F2-B319-585F-6151
 struct Follower {
-    // uses-cert: stamp GOLD 6C95-4A84-F480-FB79
+    // uses-cert: stamp GOLD 8759-757E-91DA-E8CB
     Follower(radio::AfControlBox& box, FakeRadioUse& use, ServiceRig& base)
         : fm(station, box),
           dab(station, box),
@@ -44,9 +44,9 @@ struct Follower {
 };
 
 /// A weak station with two better alternatives, following enabled or not.
-// uses-cert: stamp GOLD 26FA-0C66-76C0-287A
+// uses-cert: stamp GOLD AC97-34E6-30A1-35F0
 struct Rig {
-    // uses-cert: stamp GOLD 55AA-5611-0F71-2664
+    // uses-cert: stamp GOLD 3FC9-3116-9D27-1E03
     explicit Rig(radio::AfFollow follow)
     {
         EXPECT_TRUE(box.apply({follow, {}}));
@@ -57,7 +57,7 @@ struct Rig {
         EXPECT_TRUE(chip.desk.probe(fm(kHomeFm)));
     }
 
-    // uses-cert: stamp GOLD 97DA-E57F-8D34-B497
+    // uses-cert: stamp GOLD 7770-2F68-35C5-D552
     void air(std::uint16_t units, std::uint8_t level)
     {
         chip.fm.air(units, {level});
@@ -65,14 +65,14 @@ struct Rig {
     }
 
     /// One turn, one idle period after the last.
-    // uses-cert: stamp GOLD 32F9-7E85-CF29-C8F6
+    // uses-cert: stamp GOLD 0D59-F32E-D21C-4EBE
     void turn()
     {
         chip.base().bench.time.wait(radio::kFollowIdlePeriod);
         EXPECT_TRUE(follower.controller.run(chip.scan.hardware));
     }
 
-    // uses-cert: stamp GOLD 0FD1-21F3-A90D-13C7
+    // uses-cert: stamp GOLD 6273-DDD1-0E18-637B
     void turns(std::size_t count)
     {
         for (std::size_t n = 0; n < count; ++n) {
@@ -81,7 +81,7 @@ struct Rig {
     }
 
     /// Turns until a search runs.
-    // uses-cert: stamp GOLD F0F2-85C1-D7DF-EB7E
+    // uses-cert: stamp GOLD F8F0-5450-86B7-B0B1
     void hunt()
     {
         for (std::size_t n = 0; n < kSearchTurns && !isBusy(); ++n) {
@@ -90,7 +90,7 @@ struct Rig {
         ASSERT_TRUE(isBusy()) << "no search started";
     }
 
-    // uses-cert: stamp GOLD D1A7-0B36-B109-11FA
+    // uses-cert: stamp GOLD 1B11-BC88-E034-3807
     [[nodiscard]] bool isBusy() const { return follower.controller.isBusy(); }
 
     FollowRig chip;
@@ -101,7 +101,7 @@ struct Rig {
     Follower follower{box, use, chip.base()};
 };
 
-// uses-cert: stamp GOLD E87E-0B21-7E1B-9800
+// uses-cert: stamp GOLD D7D0-02C7-08D6-94D6
 TEST(FollowController, DisabledNeverUsesTheChip)
 {
     Rig rig(radio::AfFollow::Disabled);
@@ -111,7 +111,7 @@ TEST(FollowController, DisabledNeverUsesTheChip)
     EXPECT_FALSE(rig.isBusy());
 }
 
-// uses-cert: stamp GOLD 4C4A-9976-14A9-1ADE
+// uses-cert: stamp GOLD EAB0-EEF3-A877-AF92
 TEST(FollowController, MovesToTheBetterStation)
 {
     Rig rig(radio::AfFollow::Enabled);
@@ -120,7 +120,7 @@ TEST(FollowController, MovesToTheBetterStation)
     EXPECT_FALSE(rig.isBusy());
 }
 
-// uses-cert: stamp GOLD 648A-B5EB-AA3F-1FD5
+// uses-cert: stamp GOLD 4ED6-7DF0-D126-80C3
 TEST(FollowController, AsksForShortTurnsOnlyWhileSearching)
 {
     Rig rig(radio::AfFollow::Enabled);
@@ -130,7 +130,7 @@ TEST(FollowController, AsksForShortTurnsOnlyWhileSearching)
     EXPECT_EQ(unit.period(radio::kFollowIdlePeriod), radio::kFollowStepPeriod);
 }
 
-// uses-cert: stamp GOLD 4A7B-9D5D-0DB9-1A31
+// uses-cert: stamp GOLD 91DD-40CF-94C4-5484
 TEST(FollowController, AnotherSourceEndsASearchAtHome)
 {
     Rig rig(radio::AfFollow::Enabled);
@@ -141,7 +141,7 @@ TEST(FollowController, AnotherSourceEndsASearchAtHome)
     EXPECT_EQ(rig.chip.fm.tuned(), kHomeUnits);
 }
 
-// uses-cert: stamp GOLD 01C1-E7C8-D0F4-EC89
+// uses-cert: stamp GOLD E4E6-CFE9-83AD-4365
 TEST(FollowController, AScanKeepsItFromStarting)
 {
     Rig rig(radio::AfFollow::Enabled);
@@ -151,7 +151,7 @@ TEST(FollowController, AScanKeepsItFromStarting)
     EXPECT_EQ(rig.chip.base().chip.transfers(), before);
 }
 
-// uses-cert: stamp GOLD 2E3E-8861-E90E-9467
+// uses-cert: stamp GOLD 126E-6B97-C4BB-694E
 TEST(FollowController, ACommandGetsTheStationBackFirst)
 {
     Rig rig(radio::AfFollow::Enabled);
@@ -163,7 +163,7 @@ TEST(FollowController, ACommandGetsTheStationBackFirst)
     EXPECT_EQ(rig.chip.fm.mutes().back(), 0);
 }
 
-// uses-cert: stamp GOLD F9C9-5D3C-6897-7076
+// uses-cert: stamp GOLD 5A56-1E3C-4B72-9D51
 TEST(FollowController, ARetuneDropsTheSearchAndOnlyUnmutes)
 {
     Rig rig(radio::AfFollow::Enabled);
@@ -175,7 +175,7 @@ TEST(FollowController, ARetuneDropsTheSearchAndOnlyUnmutes)
     EXPECT_EQ(rig.chip.fm.mutes().back(), 0);
 }
 
-// uses-cert: stamp GOLD 1F12-D0A5-203D-6FEE
+// uses-cert: stamp GOLD 4BE3-E2CF-C7D8-A3CF
 TEST(FollowController, NothingPlayingForgetsTheSearch)
 {
     Rig rig(radio::AfFollow::Enabled);
@@ -185,9 +185,9 @@ TEST(FollowController, NothingPlayingForgetsTheSearch)
 }
 
 /// The user plays a DAB service, following enabled.
-// uses-cert: stamp GOLD 1F2F-2570-D3BC-A239
+// uses-cert: stamp GOLD 5050-BD2A-3743-9B60
 struct DabRig {
-    // uses-cert: stamp GOLD 4E0D-1516-7386-F96A
+    // uses-cert: stamp GOLD A7DE-4110-645C-32F3
     explicit DabRig(std::span<const std::uint8_t> linking)
     {
         EXPECT_TRUE(box.apply({radio::AfFollow::Enabled, {}}));
@@ -201,7 +201,7 @@ struct DabRig {
     }
 
     /// Plays the home service.
-    // uses-cert: stamp GOLD B036-DACC-CA45-5627
+    // uses-cert: stamp GOLD B491-4DB3-9677-76B9
     void play()
     {
         EXPECT_TRUE(chip.desk.startDab(dabChannel(kHomeChannel)));
@@ -211,7 +211,7 @@ struct DabRig {
     }
 
     /// One turn, one idle period after the last.
-    // uses-cert: stamp GOLD 07E1-1509-5622-7E2B
+    // uses-cert: stamp GOLD C94A-D521-03A5-E3E4
     void turn()
     {
         chip.base().bench.time.wait(radio::kFollowIdlePeriod);
@@ -219,7 +219,7 @@ struct DabRig {
     }
 
     /// Listens long enough to read the linking, then loses the signal.
-    // uses-cert: stamp GOLD 30C1-B935-72A0-A6C5
+    // uses-cert: stamp GOLD 6F14-28A5-226E-F586
     void lose()
     {
         for (std::size_t n = 0; n < kListenTurns; ++n) {
@@ -236,7 +236,7 @@ struct DabRig {
     Follower follower{box, use, chip.base()};
 };
 
-// uses-cert: stamp GOLD 36E2-8638-29FC-0A1B
+// uses-cert: stamp GOLD 598C-5BF0-581C-5924
 TEST(FollowController, ACommandInADabSearchGivesTheEnsembleBack)
 {
     DabRig rig{kHomeLinking};
@@ -255,7 +255,7 @@ TEST(FollowController, ACommandInADabSearchGivesTheEnsembleBack)
     EXPECT_EQ(rig.chip.desk.listening().dab, dabChannel(kHomeChannel));
 }
 
-// uses-cert: stamp GOLD 8846-4DEC-64EA-26FD
+// uses-cert: stamp GOLD 1B9C-B04D-C63B-CDEE
 TEST(FollowController, AStationChosenByTheUserEndsTheFallback)
 {
     DabRig rig{kFmOnlyLinking};

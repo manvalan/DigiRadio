@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D02-47BD-3F06-F418
+// uses-cert: stamp-file GOLD 7D78-8AF6-E282-E4F3
 /// @file
 /// Host tests of the flash identity and of its diagnostic verdict.
 
@@ -17,14 +17,14 @@ using storage::FlashReason;
 using storage::Verdict;
 
 /// Part named by an answer of the flash.
-// uses-cert: stamp GOLD 23CE-C292-ED70-1374
+// uses-cert: stamp GOLD 0AC1-35E6-13E2-0784
 FlashPart partOf(const std::array<std::uint8_t, storage::kJedecIdBytes>& raw)
 {
     return storage::identify(storage::parseJedecId(raw));
 }
 
 /// Expects the verdict of an answer where a GD25Q128 is wanted.
-// uses-cert: stamp GOLD 1213-66DC-C445-851D
+// uses-cert: stamp GOLD 9CCD-2C9D-47FA-046B
 storage::FlashVerdict verdictOf(
     const std::array<std::uint8_t, storage::kJedecIdBytes>& raw)
 {
@@ -33,7 +33,7 @@ storage::FlashVerdict verdictOf(
 }
 
 /// Expects a failed verdict for the reason that carries the bytes read.
-// uses-cert: stamp GOLD A1D1-E271-01A9-BF2B
+// uses-cert: stamp GOLD 07F1-E603-D0E8-85D8
 void expectFailWithBytes(
     const std::array<std::uint8_t, storage::kJedecIdBytes>& raw,
     FlashReason reason)
@@ -44,7 +44,7 @@ void expectFailWithBytes(
     EXPECT_EQ(got.readId, storage::parseJedecId(raw));
 }
 
-// uses-cert: stamp GOLD 39D1-A97F-F0C1-6794
+// uses-cert: stamp GOLD CEC6-C078-E14A-8AB3
 TEST(JedecId, KeepsTheBytesInOrder)
 {
     const storage::JedecId id =
@@ -54,7 +54,7 @@ TEST(JedecId, KeepsTheBytesInOrder)
     EXPECT_EQ(id.capacity, storage_test::kW25q16jwAnswer[2]);
 }
 
-// uses-cert: stamp GOLD 3B84-58EB-46DE-C247
+// uses-cert: stamp GOLD 7788-5520-DFF7-442B
 TEST(JedecId, IdentifiesTheKnownParts)
 {
     EXPECT_EQ(partOf(storage_test::kGd25q128Answer), FlashPart::Gd25q128);
@@ -62,20 +62,20 @@ TEST(JedecId, IdentifiesTheKnownParts)
     EXPECT_EQ(partOf(storage_test::kW25q128jvAnswer), FlashPart::W25q128jv);
 }
 
-// uses-cert: stamp GOLD A04A-52E4-2B60-D19B
+// uses-cert: stamp GOLD 2110-0A60-FDD6-C94F
 TEST(JedecId, CallsABlankAnswerAbsent)
 {
     EXPECT_EQ(partOf(storage_test::kHighAnswer), FlashPart::Absent);
     EXPECT_EQ(partOf(storage_test::kLowAnswer), FlashPart::Absent);
 }
 
-// uses-cert: stamp GOLD 821A-2273-5D6F-C903
+// uses-cert: stamp GOLD 84FB-4AAC-AEAF-8695
 TEST(JedecId, CallsAnyOtherAnswerUnknown)
 {
     EXPECT_EQ(partOf(storage_test::kStrangerAnswer), FlashPart::Unknown);
 }
 
-// uses-cert: stamp GOLD B50F-4A6A-45C5-F2D8
+// uses-cert: stamp GOLD 03BD-3220-C396-9C35
 TEST(JedecId, TellsTheSizeOfTheKnownParts)
 {
     EXPECT_EQ(storage::capacityBytes(FlashPart::Gd25q128),
@@ -86,7 +86,7 @@ TEST(JedecId, TellsTheSizeOfTheKnownParts)
               storage_test::kSize16Mib);
 }
 
-// uses-cert: stamp GOLD 1095-B644-E984-604D
+// uses-cert: stamp GOLD 3A4E-3161-F492-E7BF
 TEST(JedecId, HasNoSizeForAnAbsentOrUnknownPart)
 {
     EXPECT_EQ(storage::capacityBytes(FlashPart::Absent).error(),
@@ -95,14 +95,14 @@ TEST(JedecId, HasNoSizeForAnAbsentOrUnknownPart)
               PlatformError::BadArgument);
 }
 
-// uses-cert: stamp GOLD 7E14-33E2-F672-6EA5
+// uses-cert: stamp GOLD 05F6-76B5-A286-C659
 TEST(ExpectPart, AcceptsTheWantedPart)
 {
     EXPECT_TRUE(storage::expectPart(FlashPart::Gd25q128,
                                     FlashPart::Gd25q128));
 }
 
-// uses-cert: stamp GOLD 929A-A445-04A0-C9EA
+// uses-cert: stamp GOLD 867F-A7E2-F85B-73B4
 TEST(ExpectPart, RefusesTheSwappedPart)
 {
     EXPECT_EQ(storage::expectPart(FlashPart::W25q16jw, FlashPart::Gd25q128)
@@ -110,7 +110,7 @@ TEST(ExpectPart, RefusesTheSwappedPart)
               PlatformError::BadArgument);
 }
 
-// uses-cert: stamp GOLD 8AED-0000-FB59-E5D6
+// uses-cert: stamp GOLD F698-B419-DED4-ACB0
 TEST(ExpectPart, ReportsAnAbsentPartAsNack)
 {
     EXPECT_EQ(storage::expectPart(FlashPart::Absent, FlashPart::Gd25q128)
@@ -118,7 +118,7 @@ TEST(ExpectPart, ReportsAnAbsentPartAsNack)
               PlatformError::Nack);
 }
 
-// uses-cert: stamp GOLD 89A0-7AAD-7101-159A
+// uses-cert: stamp GOLD F4BC-BA33-8878-7446
 TEST(ExpectPart, NeverAcceptsAPartThatWasNotRead)
 {
     EXPECT_FALSE(storage::expectPart(FlashPart::Absent, FlashPart::Absent));
@@ -126,7 +126,7 @@ TEST(ExpectPart, NeverAcceptsAPartThatWasNotRead)
                                      FlashPart::Unknown));
 }
 
-// uses-cert: stamp GOLD 5975-12A1-AF52-A620
+// uses-cert: stamp GOLD F67B-3584-D75D-897C
 TEST(FlashVerdict, PassesOnlyTheWantedPart)
 {
     const auto got = verdictOf(storage_test::kGd25q128Answer);
@@ -134,7 +134,7 @@ TEST(FlashVerdict, PassesOnlyTheWantedPart)
     EXPECT_EQ(got.reason, FlashReason::None);
 }
 
-// uses-cert: stamp GOLD 2A7F-AE0A-61A9-BC47
+// uses-cert: stamp GOLD 8D85-DC64-4DC8-AFA6
 TEST(FlashVerdict, NamesWhyItFails)
 {
     const auto silent = verdictOf(storage_test::kHighAnswer);
@@ -142,7 +142,7 @@ TEST(FlashVerdict, NamesWhyItFails)
     EXPECT_EQ(silent.reason, FlashReason::Absent);
 }
 
-// uses-cert: stamp GOLD 285D-F169-AD08-6B45
+// uses-cert: stamp GOLD B533-2326-629B-B125
 TEST(FlashVerdict, CarriesTheBytesOfAnUnknownId)
 {
     expectFailWithBytes(
@@ -151,7 +151,7 @@ TEST(FlashVerdict, CarriesTheBytesOfAnUnknownId)
         storage_test::kW25q16jwImAnswer, FlashReason::UnknownPart);
 }
 
-// uses-cert: stamp GOLD 6460-B20E-4894-0DB6
+// uses-cert: stamp GOLD 3BD0-578D-5F0E-29FE
 TEST(FlashVerdict, TellsASwappedPartApartAndCarriesItsBytes)
 {
     expectFailWithBytes(
@@ -160,7 +160,7 @@ TEST(FlashVerdict, TellsASwappedPartApartAndCarriesItsBytes)
         storage_test::kW25q128jvAnswer, FlashReason::WrongPart);
 }
 
-// uses-cert: stamp GOLD 2E3A-7E20-C300-438A
+// uses-cert: stamp GOLD D560-CFA1-473D-01CD
 TEST(FlashIds, TableHoldsExactlyTheThreeParts)
 {
     ASSERT_EQ(storage::kFlashIds.size(), storage_test::kKnownPartCount);
@@ -169,7 +169,7 @@ TEST(FlashIds, TableHoldsExactlyTheThreeParts)
     }
 }
 
-// uses-cert: stamp GOLD 28C3-9522-F1B8-D3ED
+// uses-cert: stamp GOLD 2187-2E3D-CA31-6929
 TEST(FlashDiagVerdict, PassesTheAlternativePartOfU3)
 {
     const storage::FlashVerdict got = storage::diagVerdict(
@@ -179,7 +179,7 @@ TEST(FlashDiagVerdict, PassesTheAlternativePartOfU3)
     EXPECT_EQ(got.reason, FlashReason::None);
 }
 
-// uses-cert: stamp GOLD 7132-87F0-4A69-24C0
+// uses-cert: stamp GOLD DAF8-631F-AF86-1A16
 TEST(FlashDiagVerdict, FailsTheLowVoltagePartAmongTheU3Parts)
 {
     const storage::FlashVerdict got = storage::diagVerdict(
@@ -189,7 +189,7 @@ TEST(FlashDiagVerdict, FailsTheLowVoltagePartAmongTheU3Parts)
     EXPECT_EQ(got.reason, FlashReason::WrongPart);
 }
 
-// uses-cert: stamp GOLD 068B-2426-2856-5F04
+// uses-cert: stamp GOLD 6644-9DA5-CE5C-FAC3
 TEST(FlashDiagVerdict, NoAcceptedPartNeverPasses)
 {
     const storage::FlashVerdict got = storage::diagVerdict(

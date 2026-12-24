@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F70A-F5C2-21E1-1486
+// uses-cert: stamp-file GOLD F512-A852-54F6-9F78
 /// @file
 /// The checked values that describe a release: each one can only be built
 /// from text or bytes that pass its rules.
@@ -18,11 +18,11 @@ namespace api {
 
 /// A SHA-256 that identifies an image: of the whole file, or the one
 /// appended to it.
-// uses-cert: stamp GOLD 438F-972C-5D99-ED8E
+// uses-cert: stamp GOLD FD82-D890-D333-DB6B
 class ImageDigest {
 public:
     /// The digest of these 32 bytes.
-    // uses-cert: stamp GOLD 08E0-E763-5804-1900
+    // uses-cert: stamp GOLD 3CFD-893F-9B1D-7134
     explicit ImageDigest(const core::Sha256Digest& digest) noexcept
         : digest_(digest)
     {
@@ -36,7 +36,7 @@ public:
     [[nodiscard]] std::string hex() const;
 
     /// The 32 bytes.
-    // uses-cert: stamp GOLD FBF6-1DB6-92FC-B6FE
+    // uses-cert: stamp GOLD AA72-70AA-BFD5-5CF5
     [[nodiscard]] const core::Sha256Digest& digest() const noexcept
     {
         return digest_;
@@ -54,12 +54,12 @@ private:
                                    std::size_t maxChars);
 
 /// A short printable name, of the family and the length given by Tag.
-// uses-cert: stamp GOLD A8DB-A562-D79F-C244
+// uses-cert: stamp GOLD CBA8-9725-08DD-6AA8
 template <typename Tag>
 class PrintableName {
 public:
     /// The name of the text, unless it breaks the rules of the family.
-    // uses-cert: stamp GOLD 2B10-0983-7A41-C044
+    // uses-cert: stamp GOLD 8719-4048-77C1-BC6B
     [[nodiscard]] static std::optional<PrintableName> make(
         std::string_view text)
     {
@@ -70,7 +70,7 @@ public:
     }
 
     /// The text of the name.
-    // uses-cert: stamp GOLD D7C9-8A29-5CD4-2B7E
+    // uses-cert: stamp GOLD 58BD-1E16-CCC0-1A67
     [[nodiscard]] const std::string& text() const noexcept { return text_; }
 
     /// Same text.
@@ -78,21 +78,21 @@ public:
 
 private:
     /// Keeps a text already checked by make().
-    // uses-cert: stamp GOLD 7457-72D6-3857-D822
+    // uses-cert: stamp GOLD F8D6-7113-7EE4-75A9
     explicit PrintableName(std::string text) : text_(std::move(text)) {}
 
     std::string text_;
 };
 
 /// Family of the image versions.
-// uses-cert: stamp GOLD E379-2BB7-9D05-21CC
+// uses-cert: stamp GOLD 6A20-3BC9-00C7-7FB0
 struct VersionTag {
     /// Longest version.
     static constexpr std::size_t kMaxChars = kImageVersionMaxChars;
 };
 
 /// Family of the project names.
-// uses-cert: stamp GOLD A598-25E8-E8BB-3BFF
+// uses-cert: stamp GOLD 4E56-6039-BFEC-F2F7
 struct ProjectTag {
     /// Longest project name.
     static constexpr std::size_t kMaxChars = kProjectNameMaxChars;
@@ -115,7 +115,7 @@ enum class BoardModel : std::uint8_t { DigiRadioV2 };
 
 /// An HTTPS URL of the project site. No other host, scheme, user or port
 /// can be built, nor a path that climbs out of its folder.
-// uses-cert: stamp GOLD 9C6C-47BB-BE63-53C9
+// uses-cert: stamp GOLD 096B-4A63-7301-AE49
 class SiteUrl {
 public:
     /// Any path of the site.
@@ -129,7 +129,7 @@ public:
     [[nodiscard]] static SiteUrl manifest();
 
     /// The whole URL.
-    // uses-cert: stamp GOLD EFEB-5B52-7529-1263
+    // uses-cert: stamp GOLD B35F-4C57-57A6-6F46
     [[nodiscard]] const std::string& text() const noexcept { return text_; }
 
     /// Same URL.
@@ -137,7 +137,7 @@ public:
 
 private:
     /// Keeps a URL already checked by make().
-    // uses-cert: stamp GOLD 870C-8A41-65FD-9250
+    // uses-cert: stamp GOLD 4DC9-57EC-5387-1201
     explicit SiteUrl(std::string text) : text_(std::move(text)) {}
 
     std::string text_;

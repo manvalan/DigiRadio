@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 87EA-78C2-CD99-9533
+// uses-cert: stamp-file GOLD 53B8-B128-604A-F4DE
 /// @file
 /// Speaker test: programme, tone or pink noise.
 #pragma once
@@ -13,11 +13,11 @@ namespace dsp {
 
 /// Runs the wanted source, stops the other and selects the output. A
 /// download of the program always comes back to the programme.
-// uses-cert: stamp GOLD 9444-DB6E-9694-40F8
+// uses-cert: stamp GOLD 9D83-64B0-1309-E278
 class TestSignalControl {
 public:
     /// Uses the writer, which must outlive this object.
-    // uses-cert: stamp GOLD 0641-0E76-6280-E4C6
+    // uses-cert: stamp GOLD 940D-9194-3A8E-3982
     explicit TestSignalControl(SafeloadWriter& writer) noexcept
         : writer_(writer) {}
 

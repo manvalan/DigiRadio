@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2BE-1C76-0768-4669
+// uses-cert: stamp-file GOLD 2431-5B50-93C2-C731
 /// @file
 /// Host tests of the configuration as the last step of the boot.
 
@@ -15,7 +15,7 @@ using radio_test::LoaderRig;
 using radio_test::Step;
 
 /// SET_PROPERTY commands the chip has received.
-// uses-cert: stamp GOLD 7498-D14B-8E1D-849A
+// uses-cert: stamp GOLD BA46-06D2-AED4-E99E
 std::size_t propertiesSent(const LoaderRig& rig)
 {
     const radio_test::Event sent{Step::Command,
@@ -25,7 +25,7 @@ std::size_t propertiesSent(const LoaderRig& rig)
 }
 
 /// Boots FM and checks that it fails without a single property.
-// uses-cert: stamp GOLD EE72-21E8-C9EE-B143
+// uses-cert: stamp GOLD 448A-4488-D04E-B17D
 void expectNoProperty(LoaderRig& rig)
 {
     EXPECT_FALSE(rig.loader.boot(Band::Fm).has_value());
@@ -36,7 +36,7 @@ void expectNoProperty(LoaderRig& rig)
 }  // namespace
 
 /// A refused property fails the boot, holds RSTB low and is reported.
-// uses-cert: stamp GOLD 9D99-0EFE-D4AC-6F86
+// uses-cert: stamp GOLD 573B-8D5D-3C7D-6E76
 TEST(BootLoader, ConfigurationFailureHoldsTheChipInReset)
 {
     LoaderRig rig;
@@ -51,7 +51,7 @@ TEST(BootLoader, ConfigurationFailureHoldsTheChipInReset)
 }
 
 /// The bootloader, or the other application, gets no property.
-// uses-cert: stamp GOLD D534-4098-E101-9F65
+// uses-cert: stamp GOLD 72F3-6EF6-112D-FAE2
 TEST(BootLoader, NoPropertyWhenTheWrongImageRuns)
 {
     for (const auto image :
@@ -63,7 +63,7 @@ TEST(BootLoader, NoPropertyWhenTheWrongImageRuns)
 }
 
 /// A corrupt or unreadable image gets no property.
-// uses-cert: stamp GOLD D485-87CF-E33C-4236
+// uses-cert: stamp GOLD FC41-769A-937E-0BB5
 TEST(BootLoader, NoPropertyWhenAnImageIsBad)
 {
     LoaderRig corrupt;
@@ -75,7 +75,7 @@ TEST(BootLoader, NoPropertyWhenAnImageIsBad)
 }
 
 /// A mute chip, or a refused host load, gets no property.
-// uses-cert: stamp GOLD 17B3-CB49-7D5E-F1C1
+// uses-cert: stamp GOLD 6449-9A43-092E-A8BE
 TEST(BootLoader, NoPropertyWhenTheLoadFails)
 {
     LoaderRig mute;
@@ -87,7 +87,7 @@ TEST(BootLoader, NoPropertyWhenTheLoadFails)
 }
 
 /// A band that already runs is not configured again.
-// uses-cert: stamp GOLD BBFA-9341-5F99-372D
+// uses-cert: stamp GOLD 0C71-E005-4BFE-60A3
 TEST(BootLoader, SameBandDoesNotResend)
 {
     LoaderRig rig;
@@ -97,7 +97,7 @@ TEST(BootLoader, SameBandDoesNotResend)
 }
 
 /// Each change of band sends the list of the new one.
-// uses-cert: stamp GOLD 658F-2C53-1F36-413E
+// uses-cert: stamp GOLD 5ABA-B12F-AD2D-DA2C
 TEST(BootLoader, BandChangeSendsTheOtherSet)
 {
     LoaderRig rig;
@@ -109,7 +109,7 @@ TEST(BootLoader, BandChangeSendsTheOtherSet)
 }
 
 /// A retry after a failed configuration sends the whole list.
-// uses-cert: stamp GOLD 5245-A24C-AE89-3476
+// uses-cert: stamp GOLD B11E-F3AA-62CA-6A3B
 TEST(BootLoader, FailedBootThenRetrySendsAll)
 {
     LoaderRig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3859-64F7-F9F7-61D9
+// uses-cert: stamp-file GOLD D1D2-4627-F0BB-3970
 /// @file
 /// Expected values of the EQ host tests.
 #pragma once

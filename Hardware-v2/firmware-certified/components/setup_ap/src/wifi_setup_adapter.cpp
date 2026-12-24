@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B677-35FC-EEB4-1A68
+// uses-cert: stamp-file GOLD 51BF-77AD-D0C8-09C6
 /// @file
 /// Gate and save of the credentials.
 
@@ -6,14 +6,14 @@
 
 namespace setup_ap {
 
-// uses-cert: stamp GOLD AAF1-CD7D-E8AE-3788
+// uses-cert: stamp GOLD AA06-3B4A-CD91-AABC
 WifiSetupAdapter::WifiSetupAdapter(boot::IWifiCredentialSink& sink,
                                    const boot::IOtaState& update) noexcept
     : sink_(sink), update_(update)
 {
 }
 
-// uses-cert: stamp GOLD 8926-7C8B-0C6F-B79C
+// uses-cert: stamp GOLD 1A99-C9D9-24AE-D619
 std::expected<void, api::PortFailure> WifiSetupAdapter::store(
     const boot::WifiCredentials& credentials)
 {
@@ -26,7 +26,7 @@ std::expected<void, api::PortFailure> WifiSetupAdapter::store(
     return {};
 }
 
-// uses-cert: stamp GOLD 9318-371B-C8D7-EECC
+// uses-cert: stamp GOLD 5ABB-AA50-0C5A-3BC4
 std::expected<void, api::PortFailure> WifiSetupAdapter::forget()
 {
     return std::unexpected(api::PortFailure::NotAvailable);

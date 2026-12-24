@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 100B-1A30-7FB7-51E3
+// uses-cert: stamp-file GOLD 0ADE-FDC1-E305-F8F2
 /// @file
 /// Port of whoever takes the data blocks.
 #pragma once
@@ -13,7 +13,7 @@ namespace radio {
 enum class DataLoss : std::uint8_t { Discarded, Overflow };
 
 /// Takes the blocks as they are read.
-// uses-cert: stamp GOLD E4C0-C98B-3715-D182
+// uses-cert: stamp GOLD 534C-F1DC-177C-CE4F
 class IServiceDataSink {
 public:
     virtual ~IServiceDataSink() = default;

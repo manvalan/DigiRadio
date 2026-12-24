@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03BF-D28E-072D-2F1A
+// uses-cert: stamp-file GOLD DEB9-96D5-DF53-CE13
 /// @file
 /// The typed crystal values behind the expected POWER_UP bytes.
 #pragma once

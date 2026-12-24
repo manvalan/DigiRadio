@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6145-44A6-AA6E-40AA
+// uses-cert: stamp-file GOLD FD8F-E3B5-58EA-9F08
 /// @file
 /// The long worker: a task with one slot of work.
 #pragma once
@@ -19,7 +19,7 @@ namespace net_shell {
 
 /// Completes the submitted works on its own task. It does not beat a
 /// heartbeat: one work may rightly last longer than the heartbeat timeout.
-// uses-cert: stamp GOLD 31CE-B2DA-E9F9-37B8
+// uses-cert: stamp GOLD 5DC9-300D-706B-24D4
 class LongWorkerTask final : public ILongWorker, public IJobSlot {
 public:
     /// Uses the seams and the stop condition, which must outlive the worker.

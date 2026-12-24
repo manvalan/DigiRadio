@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2974-29C5-5E40-41A3
+// uses-cert: stamp-file GOLD FA95-C276-855C-C78B
 /// @file
 /// ESP-IDF implementation of one GPIO pin.
 #pragma once
@@ -13,11 +13,11 @@
 namespace platform_shell {
 
 /// One GPIO of the ESP32. Compiled for the target only.
-// uses-cert: stamp GOLD 7232-C8E9-B01B-DA54
+// uses-cert: stamp GOLD 3D8C-258C-5495-9813
 class IdfGpioPin final : public platform::IGpioPin {
 public:
     /// Names the GPIO without touching the hardware.
-    // uses-cert: stamp GOLD 8658-C91E-A0AA-9367
+    // uses-cert: stamp GOLD A1F4-A31A-E5C0-31ED
     explicit IdfGpioPin(core::GpioNumber gpio) noexcept : gpio_{gpio}
     {
     }

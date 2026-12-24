@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67ED-E12A-6743-1ABA
+// uses-cert: stamp-file GOLD 259A-44C6-91E5-122C
 /// @file
 /// Samples and instants written by the tests of the clock.
 #pragma once
@@ -12,21 +12,21 @@
 namespace svc_test {
 
 /// The instant that many milliseconds after the boot.
-// uses-cert: stamp GOLD 060B-93CA-B009-5682
+// uses-cert: stamp GOLD 2194-849A-D685-E779
 inline core::Instant<core::ms> atMs(std::int64_t milliseconds)
 {
     return core::Instant<core::ms>{core::Delay<core::ms>{milliseconds}};
 }
 
 /// The UTC time that many seconds after the epoch.
-// uses-cert: stamp GOLD 9844-CE63-0EB0-9D7B
+// uses-cert: stamp GOLD 6482-63CA-61F3-0B19
 inline svc::UtcTime utcOf(std::int64_t seconds)
 {
     return svc::UtcTime{core::Delay<core::s>{seconds}};
 }
 
 /// A sample of the source taken at that instant.
-// uses-cert: stamp GOLD F8C2-58EB-F6AC-B9D8
+// uses-cert: stamp GOLD 28EA-0B58-E0EC-3201
 inline svc::TimeSample sampleOf(svc::TimeSource source,
                                 std::int64_t takenAtMs)
 {

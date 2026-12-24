@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75E1-D88D-CA68-6608
+// uses-cert: stamp-file GOLD F49D-92C9-825D-A727
 /// @file
 /// Named values of the JSON recogniser (RFC 8259).
 #pragma once
@@ -66,7 +66,7 @@ constexpr std::size_t kHexDigits = 4;
 constexpr int kHexBase = 16;
 
 /// A letter after the backslash and the character it stands for.
-// uses-cert: stamp GOLD 4D18-C709-D961-EF32
+// uses-cert: stamp GOLD A71B-B4CA-2D4D-C045
 struct Escape {
     /// Letter written after the backslash.
     char letter;
@@ -96,7 +96,7 @@ constexpr char32_t kSupplementaryFirst = 0x10000;
 constexpr unsigned kSurrogateBits = 10;
 
 /// The values a byte may take, both ends accepted.
-// uses-cert: stamp GOLD 0F1C-E861-E04D-9159
+// uses-cert: stamp GOLD D47B-6A9A-9B0D-7888
 struct ByteRange {
     /// Smallest accepted byte.
     unsigned char first;
@@ -106,7 +106,7 @@ struct ByteRange {
 
 /// One form of UTF-8 sequence (RFC 3629). The bytes after the second are
 /// plain continuation bytes.
-// uses-cert: stamp GOLD 078F-3976-F9E3-97CF
+// uses-cert: stamp GOLD 3ED5-50AA-9FA9-C600
 struct Utf8Form {
     /// First bytes that start this form.
     ByteRange lead;

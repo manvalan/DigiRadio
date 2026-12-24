@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A6F-2908-9E82-A6F1
+// uses-cert: stamp-file GOLD 1129-8E50-1A14-4CD1
 /// @file
 /// Host tests of the decoder, the FIFO reader and the session.
 
@@ -13,7 +13,7 @@
 namespace {
 
 /// A session over a chip that runs FM.
-// uses-cert: stamp GOLD 8D2F-57C2-1FA2-C050
+// uses-cert: stamp GOLD 77EC-624D-4E60-0961
 struct Rig {
     radio_test::TunerRig chip{radio::BootState::booted(radio::Band::Fm)};
     radio::RdsSession session{chip.transport, chip.boot, chip.stc};
@@ -23,7 +23,7 @@ struct Rig {
 constexpr core::Instant<core::ms> kNow{core::Delay<core::ms>{0}};
 
 /// The name of the snapshot, or "-".
-// uses-cert: stamp GOLD CFE1-256D-EEFB-97D3
+// uses-cert: stamp GOLD 7A30-1C0C-0748-04BC
 std::string nameOf(const radio::RdsSession& session)
 {
     const auto name = session.snapshot().name;
@@ -33,7 +33,7 @@ std::string nameOf(const radio::RdsSession& session)
 }  // namespace
 
 /// One turn reads the whole FIFO and stops at its last group.
-// uses-cert: stamp GOLD ADDD-6FB2-258C-F46A
+// uses-cert: stamp GOLD FFBC-8B6C-FB4E-1342
 TEST(RdsSession, DrainsTheFifo)
 {
     Rig rig;
@@ -51,7 +51,7 @@ TEST(RdsSession, DrainsTheFifo)
 }
 
 /// An empty FIFO is read once and consumes nothing.
-// uses-cert: stamp GOLD 2A44-8E8F-87BB-2C7E
+// uses-cert: stamp GOLD 4ADC-6163-1192-93F9
 TEST(RdsSession, EmptyFifoReadsOnce)
 {
     Rig rig;
@@ -63,7 +63,7 @@ TEST(RdsSession, EmptyFifoReadsOnce)
 }
 
 /// A FIFO that never empties is read 25 times; losses are counted.
-// uses-cert: stamp GOLD 9F6E-86BD-BE37-FAAE
+// uses-cert: stamp GOLD 0DC8-BACC-03DD-D4D4
 TEST(RdsSession, LimitAndLoss)
 {
     Rig rig;
@@ -76,7 +76,7 @@ TEST(RdsSession, LimitAndLoss)
 }
 
 /// A group whose block B is lost is counted and dropped whole.
-// uses-cert: stamp GOLD 09CE-CF96-DF5A-7845
+// uses-cert: stamp GOLD BBF1-EF6B-64C6-0E76
 TEST(RdsSession, CountsRejectedGroups)
 {
     Rig rig;
@@ -88,7 +88,7 @@ TEST(RdsSession, CountsRejectedGroups)
 }
 
 /// A bus error fails the turn and keeps the texts.
-// uses-cert: stamp GOLD 9BE8-5091-8DFD-3058
+// uses-cert: stamp GOLD D925-985D-1A70-DCB2
 TEST(RdsSession, BusErrorKeepsTheTexts)
 {
     Rig rig;
@@ -100,7 +100,7 @@ TEST(RdsSession, BusErrorKeepsTheTexts)
 }
 
 /// reset() leaves nothing of the station.
-// uses-cert: stamp GOLD 233F-DF06-C46B-5F50
+// uses-cert: stamp GOLD 7B46-306F-6D96-E479
 TEST(RdsSession, ResetForgets)
 {
     Rig rig;
@@ -113,7 +113,7 @@ TEST(RdsSession, ResetForgets)
 }
 
 /// Outside the FM band no byte goes on the bus.
-// uses-cert: stamp GOLD 2020-4715-A2A0-1556
+// uses-cert: stamp GOLD BDCD-A308-6B21-85A0
 TEST(RdsSession, WrongBandUsesNoBus)
 {
     radio_test::TunerRig chip{radio::BootState::booted(radio::Band::Dab)};
@@ -123,7 +123,7 @@ TEST(RdsSession, WrongBandUsesNoBus)
 }
 
 /// A new RadioText drops the tags of the old one.
-// uses-cert: stamp GOLD 62C9-F1A6-CD6E-BF1F
+// uses-cert: stamp GOLD 96A3-6936-E847-6CC9
 TEST(RdsDecoder, NewTextDropsTheTags)
 {
     radio::RdsDecoder decoder;

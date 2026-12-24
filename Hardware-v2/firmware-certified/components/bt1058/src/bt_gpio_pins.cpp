@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7C5-FECB-1B69-1DF1
+// uses-cert: stamp-file GOLD 19E9-B92F-DBAF-EFC9
 /// @file
 /// The control pins of the BT1058 over GPIO.
 
@@ -7,7 +7,7 @@
 namespace bt1058 {
 namespace {
 
-// uses-cert: stamp GOLD 6751-D6AA-5784-695A
+// uses-cert: stamp GOLD 652A-3A64-FB51-802B
 platform::PlatformStatus applyMode(platform::IGpioPin& line, BtPinMode mode)
 {
     switch (mode) {
@@ -23,7 +23,7 @@ platform::PlatformStatus applyMode(platform::IGpioPin& line, BtPinMode mode)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6C81-F731-DC3F-D059
+// uses-cert: stamp GOLD 1166-1FA4-6DE9-AAE6
 BtGpioPins::BtGpioPins(platform::IGpioPin& reset, platform::IGpioPin& sysCtrl,
     const IBtAnalogView& analog,
     const core::IMonotonicClock& clock) noexcept
@@ -31,7 +31,7 @@ BtGpioPins::BtGpioPins(platform::IGpioPin& reset, platform::IGpioPin& sysCtrl,
 {
 }
 
-// uses-cert: stamp GOLD 5C83-52BA-1584-2915
+// uses-cert: stamp GOLD 6800-DF43-C303-EC27
 void BtGpioPins::set(BtPin pin, BtPinMode mode)
 {
     if (mode != BtPinMode::Float && supplyIsOff()) {
@@ -42,7 +42,7 @@ void BtGpioPins::set(BtPin pin, BtPinMode mode)
     apply(pin, mode);
 }
 
-// uses-cert: stamp GOLD 25CD-70AE-0A13-D4B2
+// uses-cert: stamp GOLD DC58-80D8-4554-DD93
 void BtGpioPins::apply(BtPin pin, BtPinMode mode)
 {
     platform::IGpioPin& line = pin == BtPin::Reset ? reset_ : sysCtrl_;
@@ -51,16 +51,16 @@ void BtGpioPins::apply(BtPin pin, BtPinMode mode)
     }
 }
 
-// uses-cert: stamp GOLD 035E-5FF4-1CB9-BEE2
+// uses-cert: stamp GOLD 88E4-AFD7-C7E1-3D30
 std::uint32_t BtGpioPins::failures() const noexcept { return failures_; }
 
-// uses-cert: stamp GOLD 11FE-5B83-52B7-37C0
+// uses-cert: stamp GOLD CD29-1F2B-5214-3765
 std::uint32_t BtGpioPins::refusedDrives() const noexcept
 {
     return refusedDrives_;
 }
 
-// uses-cert: stamp GOLD FF50-0837-93A9-8558
+// uses-cert: stamp GOLD 251E-FCA3-7A8D-62B9
 bool BtGpioPins::supplyIsOff() const
 {
     return analog_.analog(clock_.now()) == AnalogState::Off;

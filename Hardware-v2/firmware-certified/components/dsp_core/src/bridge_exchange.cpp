@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A11A-CE30-7E52-A14B
+// uses-cert: stamp-file GOLD 4EDF-B9AA-F6E8-E833
 /// @file
 /// Hand over of one bridge request from the network task to the DSP task.
 
@@ -8,7 +8,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 0A86-852E-916D-D028
+// uses-cert: stamp GOLD 7D12-4BE0-76CB-EA0D
 std::expected<BridgeReply, DspError> BridgeExchange::exchange(
     SigmaRequest request, std::chrono::milliseconds timeout)
 {
@@ -28,7 +28,7 @@ std::expected<BridgeReply, DspError> BridgeExchange::exchange(
     return std::move(slot_.reply);
 }
 
-// uses-cert: stamp GOLD 9DF9-E370-7F52-6795
+// uses-cert: stamp GOLD 68DB-EB9B-1B14-558A
 std::optional<SigmaRequest> BridgeExchange::take(
     std::chrono::milliseconds wait)
 {
@@ -41,7 +41,7 @@ std::optional<SigmaRequest> BridgeExchange::take(
     return std::exchange(slot_.request, std::nullopt);
 }
 
-// uses-cert: stamp GOLD 50FC-4CDD-3C0D-2644
+// uses-cert: stamp GOLD B0B2-21E4-5550-4930
 void BridgeExchange::complete(BridgeReply reply)
 {
     const std::lock_guard<std::mutex> lock(mutex_);
@@ -57,7 +57,7 @@ void BridgeExchange::complete(BridgeReply reply)
     changed_.notify_all();
 }
 
-// uses-cert: stamp GOLD 35E3-F213-F4B9-D248
+// uses-cert: stamp GOLD B2F6-BF95-5419-3B28
 void BridgeExchange::abandon(DspError cause)
 {
     const std::lock_guard<std::mutex> lock(mutex_);
@@ -76,7 +76,7 @@ void BridgeExchange::abandon(DspError cause)
 
 /// Cancels a request still queued; a taken one is only marked, for its
 /// answer to be dropped. The mutex must be held.
-// uses-cert: stamp GOLD 6238-D346-4ED1-EF94
+// uses-cert: stamp GOLD 9D33-70AF-23DE-642E
 DspError BridgeExchange::giveUp(Slot& slot)
 {
     if (slot.stage == Stage::Queued) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C7C-510B-50BD-B214
+// uses-cert: stamp-file GOLD 44D5-0893-04CE-0FE2
 /// @file
 /// Typed values of the image store tests, from raw numbers.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio_test {
 
 /// A number of bytes.
-// uses-cert: stamp GOLD 73AD-BEA1-6323-E1B9
+// uses-cert: stamp GOLD 716F-73FD-38BE-BC82
 [[nodiscard]] constexpr core::Size<core::bytes> sizeOf(
     std::uint64_t count) noexcept
 {
@@ -20,7 +20,7 @@ namespace radio_test {
 }
 
 /// A position in the store.
-// uses-cert: stamp GOLD 5B43-26DA-17B9-4979
+// uses-cert: stamp GOLD 3AF0-A0B1-0842-E686
 [[nodiscard]] constexpr radio::StoreOffset storeAt(
     std::uint64_t count) noexcept
 {
@@ -28,7 +28,7 @@ namespace radio_test {
 }
 
 /// A position in an image.
-// uses-cert: stamp GOLD 73E7-D2AC-475C-31C3
+// uses-cert: stamp GOLD B96E-4D3C-410B-A6F1
 [[nodiscard]] constexpr radio::ImageOffset imageAt(
     std::uint64_t count) noexcept
 {
@@ -36,7 +36,7 @@ namespace radio_test {
 }
 
 /// A check value.
-// uses-cert: stamp GOLD 514C-7873-DDCC-3E65
+// uses-cert: stamp GOLD 7D27-581A-DA28-E921
 [[nodiscard]] constexpr core::Crc32 crcOf(std::uint32_t value) noexcept
 {
     return core::Crc32{value};

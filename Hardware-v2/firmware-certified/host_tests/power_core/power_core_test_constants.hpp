@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F22E-63FE-13B9-BA37
+// uses-cert: stamp-file GOLD 1D37-02AF-8B5D-4E19
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70BA-BF10-EA5C-CAF6
+// uses-cert: stamp-file GOLD 5D35-5769-DF4F-3FEE
 /// @file
 /// The stand-ins of the routes whose part a later stage composes.
 #include <gtest/gtest.h>
@@ -17,7 +17,7 @@ const boot::HttpRequest kPost{boot::HttpMethod::Post, "/api", ""};
 
 }  // namespace
 
-// uses-cert: stamp GOLD E689-2404-3AD2-46E1
+// uses-cert: stamp GOLD 10B8-FF1D-46D2-345F
 TEST(NotComposedEndpoint, AnswersInTheErrorShapeOfTheContract)
 {
     composition::NotComposedEndpoint plain;
@@ -30,7 +30,7 @@ TEST(NotComposedEndpoint, AnswersInTheErrorShapeOfTheContract)
               kBody);
 }
 
-// uses-cert: stamp GOLD E0FC-EDC2-3E81-0174
+// uses-cert: stamp GOLD 3850-6D01-B499-22A9
 TEST(NotComposedLongEndpoint, RefusesEveryRequestWithNotComposed)
 {
     composition::NotComposedLongEndpoint endpoint;
@@ -45,7 +45,7 @@ TEST(NotComposedLongEndpoint, RefusesEveryRequestWithNotComposed)
               boot::HttpStatus::ServiceUnavailable);
 }
 
-// uses-cert: stamp GOLD ABC8-2F9B-69B8-35AD
+// uses-cert: stamp GOLD 026B-5502-F901-1E4D
 TEST(NoSlideStore, NeverHasASlide)
 {
     const composition::NoSlideStore store;

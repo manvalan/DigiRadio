@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E044-7893-2F2B-F3B4
+// uses-cert: stamp-file GOLD 4B07-5DE7-26DA-F8D3
 /// @file
 /// Configuration of the MAX17048 on this board (batteria/02-analisi-
 /// piano.md, 2.c). Values only, so that every number has one name.

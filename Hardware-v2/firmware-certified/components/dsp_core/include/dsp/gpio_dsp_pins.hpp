@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D799-C64A-2793-B550
+// uses-cert: stamp-file GOLD 87A9-AC1D-196F-3444
 /// @file
 /// Port to the ADAU1452 start pins, over two board GPIO pins.
 #pragma once
@@ -12,7 +12,7 @@ namespace dsp {
 
 /// The reset line is active low; SELFBOOT is held low across the reset and
 /// then floats.
-// uses-cert: stamp GOLD 4F11-61C6-17C4-8D46
+// uses-cert: stamp GOLD 4A17-C267-29D7-56B5
 class GpioDspPins final : public IDspPins {
 public:
     /// Both pins must outlive the object; no line is touched here.

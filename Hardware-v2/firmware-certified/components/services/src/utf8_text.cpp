@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA2F-A42A-634A-7F37
+// uses-cert: stamp-file GOLD D0E2-E841-EA22-53F6
 /// @file
 /// UTF-8 text checked one sequence at a time.
 
@@ -14,14 +14,14 @@ namespace svc {
 
 namespace {
 
-// uses-cert: stamp GOLD A409-30EA-751B-FEE1
+// uses-cert: stamp GOLD 016D-9EDB-D526-2896
 bool isBetween(char byte, unsigned char low, unsigned char high) noexcept
 {
     const auto value = static_cast<unsigned char>(byte);
     return value >= low && value <= high;
 }
 
-// uses-cert: stamp GOLD 1110-0CA4-2DE2-495A
+// uses-cert: stamp GOLD 00C0-3282-A354-7074
 bool isControlByte(char byte) noexcept
 {
     return static_cast<unsigned char>(byte) < kFirstPrintableByte ||
@@ -29,7 +29,7 @@ bool isControlByte(char byte) noexcept
 }
 
 /// Whether the bytes after the first one fit the form.
-// uses-cert: stamp GOLD B183-7D5E-7E94-6B43
+// uses-cert: stamp GOLD BA65-EB99-4349-1E6A
 bool hasTail(std::string_view sequence, const Utf8Form& form) noexcept
 {
     if (sequence.size() == 1) {
@@ -43,7 +43,7 @@ bool hasTail(std::string_view sequence, const Utf8Form& form) noexcept
 }
 
 /// Length of the sequence that starts the text, or 0 when it is broken.
-// uses-cert: stamp GOLD 9C38-56DA-302F-59C8
+// uses-cert: stamp GOLD 40B8-8675-5AA4-E5F7
 std::size_t sequenceLength(std::string_view text) noexcept
 {
     const auto form =
@@ -59,7 +59,7 @@ std::size_t sequenceLength(std::string_view text) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD CB7A-87B0-4696-CBD3
+// uses-cert: stamp GOLD A7EE-3667-3EDB-2C0C
 bool isPrintableUtf8(std::string_view text) noexcept
 {
     if (std::ranges::any_of(text, isControlByte)) {

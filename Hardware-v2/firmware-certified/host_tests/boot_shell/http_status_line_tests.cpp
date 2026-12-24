@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47E8-B84C-009D-34EA
+// uses-cert: stamp-file GOLD CC25-47D1-F716-36ED
 /// @file
 /// Tests of the status lines the server sends for the boot-path codes.
 #include <gtest/gtest.h>
@@ -13,7 +13,7 @@
 #include "boot/http_types.hpp"
 #include "boot_shell/http_status_line.hpp"
 
-// uses-cert: stamp GOLD 07E9-D9CA-95D3-0711
+// uses-cert: stamp GOLD F0AE-0E82-C8F0-C092
 TEST(HttpStatusLineTest, EachBootCodeHasItsStatusLine)
 {
     EXPECT_EQ(boot_shell::statusLineOf(boot::kHttpStatusOk), "200 OK");
@@ -31,7 +31,7 @@ TEST(HttpStatusLineTest, EachBootCodeHasItsStatusLine)
               "500 Internal Server Error");
 }
 
-// uses-cert: stamp GOLD 345A-E3C8-BE98-929F
+// uses-cert: stamp GOLD FCF2-43A2-2F6F-2413
 TEST(HttpStatusLineTest, UnknownCodeIsAnInternalError)
 {
     const std::uint16_t unused = boot::kHttpStatusOk + 1;
@@ -41,7 +41,7 @@ TEST(HttpStatusLineTest, UnknownCodeIsAnInternalError)
 
 /// Every status a boot endpoint can answer has a line of its own, starting
 /// with its code; none falls back to the unknown line by mistake.
-// uses-cert: stamp GOLD 3DE3-1C97-19BE-4E0D
+// uses-cert: stamp GOLD 8C88-1AE1-2817-7405
 TEST(HttpStatusLineTest, EveryHttpStatusHasItsOwnLine)
 {
     using boot::HttpStatus;
@@ -60,7 +60,7 @@ TEST(HttpStatusLineTest, EveryHttpStatusHasItsOwnLine)
     }
 }
 
-// uses-cert: stamp GOLD 8DA3-2649-6130-2AEA
+// uses-cert: stamp GOLD CCDC-511A-5B70-C64B
 TEST(HttpStatusLineTest, AcceptedHasItsOwnLine)
 {
     const auto code = static_cast<std::uint16_t>(boot::HttpStatus::Accepted);

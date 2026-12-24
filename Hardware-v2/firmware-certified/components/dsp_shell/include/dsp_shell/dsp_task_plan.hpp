@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2159-9CCE-F709-1E0B
+// uses-cert: stamp-file GOLD 262F-2084-7BDD-C0FE
 /// @file
 /// The plan of the DSP task for the periodic task of the system.
 #pragma once

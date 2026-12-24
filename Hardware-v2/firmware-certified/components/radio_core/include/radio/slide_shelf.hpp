@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AFA1-EF87-E905-69D0
+// uses-cert: stamp-file GOLD C21E-DA3E-E3C6-13C5
 /// @file
 /// The pictures of the slideshow, safe between tasks.
 #pragma once
@@ -19,7 +19,7 @@ class SlideShelf;
 
 /// A read loan of the picture on show: its bytes do not change until the
 /// lease is destroyed. The shelf must outlive it.
-// uses-cert: stamp GOLD 8FC0-6D60-9989-4B41
+// uses-cert: stamp GOLD 5E02-15F3-FD60-28FD
 class SlideLease {
 public:
     /// Takes over the loan.
@@ -51,7 +51,7 @@ private:
 };
 
 /// Three slots, one on show. One task fills and publishes; any task reads.
-// uses-cert: stamp GOLD 1267-782C-8706-098F
+// uses-cert: stamp GOLD 8FAE-B14F-F92F-1DE4
 class SlideShelf {
 public:
     /// The buffers must outlive the shelf.

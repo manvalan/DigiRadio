@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B5CE-C570-8555-CCC7
+// uses-cert: stamp-file GOLD 3039-2D7F-FF98-0BA8
 /// @file
 /// The sleep route: gate, body, one request to the mailbox, answer.
 
@@ -19,14 +19,14 @@ namespace {
 using commands::CommandId;
 
 /// 400 in the form of the legacy firmware.
-// uses-cert: stamp GOLD 3B81-699E-738A-F159
+// uses-cert: stamp GOLD EFE2-DA79-E497-6AB0
 boot::HttpResponse refusedBody(std::string_view token)
 {
     return {boot::HttpStatus::BadRequest, legacyErrorAnswer(token)};
 }
 
 /// Length that will be chosen once the request is taken.
-// uses-cert: stamp GOLD 03E6-E60E-A022-8A39
+// uses-cert: stamp GOLD 79A0-4092-105F-9581
 core::Delay<svc::minute> chosenBy(const svc::SleepRequest& wanted)
 {
     const auto* const start = std::get_if<svc::SleepStart>(&wanted);
@@ -38,7 +38,7 @@ core::Delay<svc::minute> chosenBy(const svc::SleepRequest& wanted)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 203A-391F-96AB-1241
+// uses-cert: stamp GOLD C0FD-B6E6-8442-465F
 boot::HttpResponse SleepTimerEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -48,7 +48,7 @@ boot::HttpResponse SleepTimerEndpoint::handle(
     return write(request);
 }
 
-// uses-cert: stamp GOLD B2BF-7283-D3AF-E1E9
+// uses-cert: stamp GOLD 4CEE-BBCD-6AA2-B005
 boot::HttpResponse SleepTimerEndpoint::read(
     const boot::HttpRequest& request) const
 {
@@ -61,7 +61,7 @@ boot::HttpResponse SleepTimerEndpoint::read(
         serializeSleepState(status.remaining, status.chosen));
 }
 
-// uses-cert: stamp GOLD E564-9F57-F00D-9978
+// uses-cert: stamp GOLD DBEB-502C-F4DE-89EF
 boot::HttpResponse SleepTimerEndpoint::write(const boot::HttpRequest& request)
 {
     const Route route{boot::HttpMethod::Post, CommandId::TimerWrite};
@@ -78,7 +78,7 @@ boot::HttpResponse SleepTimerEndpoint::write(const boot::HttpRequest& request)
     return ask(*wanted);
 }
 
-// uses-cert: stamp GOLD 2628-E366-269A-5857
+// uses-cert: stamp GOLD A0AE-49C0-E56E-5A16
 boot::HttpResponse SleepTimerEndpoint::ask(const svc::SleepRequest& wanted)
 {
     // The mailbox refuses only a start with the analog supply off.

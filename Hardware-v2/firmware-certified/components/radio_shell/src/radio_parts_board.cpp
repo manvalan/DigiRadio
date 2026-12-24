@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA91-2158-F32E-B247
+// uses-cert: stamp-file GOLD F316-EC65-7718-1DD0
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -12,7 +12,7 @@ namespace {
 
 /// What both tuner ports are over. The members of the front before its
 /// ports must be built.
-// uses-cert: stamp GOLD F4FA-C9ED-E00D-049A
+// uses-cert: stamp GOLD 0956-F64B-9A34-DC34
 radio_api::TunerAdapterPorts adapterPortsOf(RadioFront& front,
                                             radio::RadioService& service,
                                             RadioPace& pace)
@@ -25,7 +25,7 @@ radio_api::TunerAdapterPorts adapterPortsOf(RadioFront& front,
 
 }  // namespace
 
-// uses-cert: stamp GOLD D35D-C84F-C613-CAFE
+// uses-cert: stamp GOLD 44DE-68FD-9E94-86CF
 RadioLines::RadioLines(const RadioBoardSeams& board)
     : window(board.analog),
       modeReset(board.rstb, board.smode),
@@ -34,7 +34,7 @@ RadioLines::RadioLines(const RadioBoardSeams& board)
 {
 }
 
-// uses-cert: stamp GOLD 9749-C7B4-E422-009F
+// uses-cert: stamp GOLD 3C01-BCCC-3DBC-2066
 RadioPace::RadioPace(const RadioSystemSeams& system)
     : clock(system.timer),
       delay(system.ticks),
@@ -44,7 +44,7 @@ RadioPace::RadioPace(const RadioSystemSeams& system)
 {
 }
 
-// uses-cert: stamp GOLD 3A77-2FEF-B4D8-3340
+// uses-cert: stamp GOLD AF15-616C-B85F-6E44
 RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
                      RadioPace& pace, const radio::CrystalSettings& crystal)
     : flash(board.flash),
@@ -59,7 +59,7 @@ RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
 {
 }
 
-// uses-cert: stamp GOLD 2B95-CC5F-54B6-F45D
+// uses-cert: stamp GOLD 285A-8DB7-B985-D667
 RadioFollowing::RadioFollowing(radio::IAfSettingsStore& store,
                                const radio::IRadioUse& use, RadioPace& pace)
     : box(store),
@@ -69,7 +69,7 @@ RadioFollowing::RadioFollowing(radio::IAfSettingsStore& store,
 {
 }
 
-// uses-cert: stamp GOLD 3F4C-E9CA-AED4-A03B
+// uses-cert: stamp GOLD 54E4-F546-7F9F-E10D
 RadioSlides::RadioSlides(radio::SlideShelf* outer,
                          const core::IMonotonicClock& clock)
     : shelf(outer != nullptr ? *outer : none),
@@ -78,16 +78,16 @@ RadioSlides::RadioSlides(radio::SlideShelf* outer,
 {
 }
 
-// uses-cert: stamp GOLD 1F85-48A9-8CCA-6605
+// uses-cert: stamp GOLD A6FF-E1CD-9974-42BE
 RadioLabel::RadioLabel(radio::SlideIntake& slides)
     : data(box, slides), job(buffer, data)
 {
 }
 
-// uses-cert: stamp GOLD 9409-053F-CCB2-0DFC
+// uses-cert: stamp GOLD B90D-EA79-508E-E7A6
 RadioRds::RadioRds() : job(box) {}
 
-// uses-cert: stamp GOLD AB45-43A3-EDEB-3667
+// uses-cert: stamp GOLD DD10-AE22-A3FD-2BE0
 RadioProgramme::RadioProgramme(radio::SlideShelf* shelf,
                                const core::IMonotonicClock& clock,
                                radio::IFollowingWork& follow)
@@ -97,7 +97,7 @@ RadioProgramme::RadioProgramme(radio::SlideShelf* shelf,
 {
 }
 
-// uses-cert: stamp GOLD D71E-6597-FF56-4E5B
+// uses-cert: stamp GOLD 6B82-F4A6-A065-3F72
 RadioScanFront::RadioScanFront(RadioMailbox& mailbox, RadioPace& pace,
                                const radio::IAnalogState& analog)
     : call({mailbox, pace.scans.box, pace.clock, pace.delay}),
@@ -105,7 +105,7 @@ RadioScanFront::RadioScanFront(RadioMailbox& mailbox, RadioPace& pace,
 {
 }
 
-// uses-cert: stamp GOLD E80D-47BB-17B3-D2CA
+// uses-cert: stamp GOLD F07D-AB47-AAEC-5482
 RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
                        const FrontSeams& seams)
     : mailbox(seams.system.signals, pace.clock),

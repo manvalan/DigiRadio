@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDB3-75AE-AE3C-D265
+// uses-cert: stamp-file GOLD 53F6-A19D-916F-A2DA
 /// @file
 /// Big-endian numbers inside byte sequences.
 
@@ -10,7 +10,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 4188-E25E-B4A4-8946
+// uses-cert: stamp GOLD CC7E-4443-E9E9-E121
 std::uint32_t readBigEndian(std::span<const std::uint8_t> field)
 {
     std::uint32_t value = 0;
@@ -20,7 +20,7 @@ std::uint32_t readBigEndian(std::span<const std::uint8_t> field)
     return value;
 }
 
-// uses-cert: stamp GOLD B732-5239-62BE-EFC4
+// uses-cert: stamp GOLD 2DE1-4D78-986C-9943
 void writeBigEndian(std::span<std::uint8_t> field, std::uint32_t value)
 {
     for (std::uint8_t& byte : std::views::reverse(field)) {

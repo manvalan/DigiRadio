@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDD9-E5F0-E6CC-74BB
+// uses-cert: stamp-file GOLD 0D75-6F66-F56B-7B97
 /// @file
 /// The rules of the access point passphrase of the board.
 
@@ -13,7 +13,7 @@ namespace boot {
 namespace {
 
 /// True for a printable ASCII byte.
-// uses-cert: stamp GOLD D1F7-22BB-4145-02A6
+// uses-cert: stamp GOLD 3932-3F4E-83F1-4501
 bool isPrintable(char byte) noexcept
 {
     const auto value = static_cast<unsigned char>(byte);
@@ -22,7 +22,7 @@ bool isPrintable(char byte) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 87BF-71AB-EFE9-5906
+// uses-cert: stamp GOLD D995-73FB-A414-B6B7
 std::expected<BoardApPassphrase, ApSecretError> parseBoardApPassphrase(
     std::string_view text) noexcept
 {

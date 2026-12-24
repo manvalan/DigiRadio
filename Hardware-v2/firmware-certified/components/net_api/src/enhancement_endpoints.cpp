@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7344-5B00-7A50-A21F
+// uses-cert: stamp-file GOLD 021F-2050-F241-92F8
 /// @file
 /// The enhancement routes: gate, body, one call of the port, answer.
 #include "api/enhancement_endpoints.hpp"
@@ -17,7 +17,7 @@ constexpr Route kChangeRoute{boot::HttpMethod::Post,
                              commands::CommandId::AudioWrite};
 
 /// The answer of a change of the sound.
-// uses-cert: stamp GOLD C90B-AB9C-0324-3FC2
+// uses-cert: stamp GOLD B509-EF22-D3B8-BC00
 boot::HttpResponse changeAnswer(const std::expected<void, PortFailure>& done)
 {
     if (!done) {
@@ -28,7 +28,7 @@ boot::HttpResponse changeAnswer(const std::expected<void, PortFailure>& done)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 421B-373A-3625-DD5F
+// uses-cert: stamp GOLD AEDE-FA7F-287B-526E
 boot::HttpResponse EnhanceEndpoint::handle(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kChangeRoute, gate_)) {
@@ -41,7 +41,7 @@ boot::HttpResponse EnhanceEndpoint::handle(const boot::HttpRequest& request)
     return changeAnswer(port_.setLevel(kind_, *level));
 }
 
-// uses-cert: stamp GOLD 986C-BC08-8E95-6051
+// uses-cert: stamp GOLD 6778-B377-4849-510F
 boot::HttpResponse BeepEndpoint::handle(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kChangeRoute, gate_)) {
@@ -54,7 +54,7 @@ boot::HttpResponse BeepEndpoint::handle(const boot::HttpRequest& request)
     return changeAnswer(port_.setBeep(*state));
 }
 
-// uses-cert: stamp GOLD 1D93-62B1-BF9A-A074
+// uses-cert: stamp GOLD 0B6A-5E70-4726-BCBD
 boot::HttpResponse AudioResetEndpoint::handle(
     const boot::HttpRequest& request)
 {

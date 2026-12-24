@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9EA-881B-D2D9-2F65
+// uses-cert: stamp-file GOLD C87B-B0DE-DDFF-BE4C
 /// @file
 /// What the app's TunerStatusResponse cannot be decoded without.
 #pragma once
@@ -10,7 +10,7 @@
 namespace api_test {
 
 /// The members the app cannot do without are present and typed.
-// uses-cert: stamp GOLD 8356-C929-6F97-DC64
+// uses-cert: stamp GOLD DC73-6C68-8409-3CE7
 inline void expectRequiredMembers(const api::JsonObject &status)
 {
     EXPECT_TRUE(status.boolean("booted").has_value());

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 361C-A0C5-284A-E659
+// uses-cert: stamp-file GOLD 4F2F-AC31-4140-58BA
 /// @file
 /// Tests of the mailbox between who asks for a sleep and who runs it.
 #include <gtest/gtest.h>
@@ -22,7 +22,7 @@ const SleepRequest kCancel{SleepCancel{}};
 const SleepRequest kYield{SleepYield{}};
 
 /// What is waiting after the first request and then the second.
-// uses-cert: stamp GOLD 6285-94FE-EF6A-0E34
+// uses-cert: stamp GOLD 514D-78AE-5804-3B70
 std::optional<SleepRequest> waitingAfter(const SleepRequest& first,
                                          const SleepRequest& second)
 {
@@ -33,7 +33,7 @@ std::optional<SleepRequest> waitingAfter(const SleepRequest& first,
     return desk.take();
 }
 
-// uses-cert: stamp GOLD 7CE0-2DEF-8C09-175F
+// uses-cert: stamp GOLD 2FD7-BF3B-D6C9-DFA8
 TEST(SleepDesk, TheOtherRequestsReplaceWhatIsWaiting)
 {
     EXPECT_EQ(waitingAfter(kStart, kCancel), kCancel);
@@ -42,7 +42,7 @@ TEST(SleepDesk, TheOtherRequestsReplaceWhatIsWaiting)
     EXPECT_EQ(waitingAfter(kStart, kYield), kYield);
 }
 
-// uses-cert: stamp GOLD 2AC5-93FD-FEB4-A77E
+// uses-cert: stamp GOLD 106B-2580-1658-EAB5
 TEST(SleepDesk, ATakenRequestIsGone)
 {
     FakeSleepBoard board;
@@ -53,7 +53,7 @@ TEST(SleepDesk, ATakenRequestIsGone)
     EXPECT_FALSE(desk.take());
 }
 
-// uses-cert: stamp GOLD D218-C6A4-2318-3D36
+// uses-cert: stamp GOLD C12C-03E4-69C3-91AC
 TEST(SleepDesk, RefusesOnlyAStartWithTheAnalogSupplyOff)
 {
     FakeSleepBoard board;
@@ -66,7 +66,7 @@ TEST(SleepDesk, RefusesOnlyAStartWithTheAnalogSupplyOff)
     EXPECT_TRUE(desk.request(kYield));
 }
 
-// uses-cert: stamp GOLD 8B80-73E7-413F-F110
+// uses-cert: stamp GOLD 719D-FE60-1A59-3942
 TEST(SleepDesk, AnswersTheLastPublishedStatus)
 {
     FakeSleepBoard board;
@@ -76,7 +76,7 @@ TEST(SleepDesk, AnswersTheLastPublishedStatus)
     EXPECT_EQ(desk.status(), kFadingStatus);
 }
 
-// uses-cert: stamp GOLD 3DE4-EA39-D604-4F5C
+// uses-cert: stamp GOLD 4184-73D8-1984-5970
 TEST(SleepDesk, PassesRequestsAndStatusBetweenTasks)
 {
     FakeSleepBoard board;

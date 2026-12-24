@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA5E-CEA3-DA82-A60A
+// uses-cert: stamp-file GOLD D3F9-0C12-80F9-BB3C
 /// @file
 /// Ranges, start values and member names of the DSP features. The ranges are
 /// those the legacy firmware clamped to; a value outside them is refused.
@@ -20,7 +20,7 @@ constexpr std::size_t kEqTailStages = 4;
 constexpr std::size_t kAdaptiveStages = 4;
 
 /// Balance, from all left to all right.
-// uses-cert: stamp GOLD 54B5-A218-FBF3-DCA4
+// uses-cert: stamp GOLD 863D-43DA-199D-F7A8
 struct BalanceRange {
     /// Smallest value.
     static constexpr double kMin = -1;
@@ -31,7 +31,7 @@ struct BalanceRange {
 };
 
 /// Stereo width: 0 is mono, 1 as recorded.
-// uses-cert: stamp GOLD 4859-51D1-7C10-74BD
+// uses-cert: stamp GOLD B7D7-6054-4874-5AE6
 struct WidthRange {
     /// Smallest value.
     static constexpr double kMin = 0;
@@ -42,7 +42,7 @@ struct WidthRange {
 };
 
 /// Strength of the bass enhancer.
-// uses-cert: stamp GOLD 4738-EC4B-D51D-B746
+// uses-cert: stamp GOLD 19A5-D37C-1564-4E8F
 struct BassIntensityRange {
     /// Smallest value.
     static constexpr double kMin = 0;
@@ -53,7 +53,7 @@ struct BassIntensityRange {
 };
 
 /// Level of the programme under a beep, in dB.
-// uses-cert: stamp GOLD 4CCB-B4B9-7D2C-43C5
+// uses-cert: stamp GOLD CF00-8B9B-6DAF-5C86
 struct DuckRange {
     /// Smallest value.
     static constexpr double kMin = -40;
@@ -64,7 +64,7 @@ struct DuckRange {
 };
 
 /// Delay of the TOSLINK output, in milliseconds.
-// uses-cert: stamp GOLD 2097-22DF-7FD0-7A4C
+// uses-cert: stamp GOLD E11F-3DC0-B82E-DE88
 struct ToslinkDelayRange {
     /// Smallest value.
     static constexpr double kMin = 0;
@@ -75,7 +75,7 @@ struct ToslinkDelayRange {
 };
 
 /// Strength of the adaptive sound.
-// uses-cert: stamp GOLD CEFA-104B-E108-52E4
+// uses-cert: stamp GOLD A812-AC71-4056-BE27
 struct StrengthRange {
     /// Smallest value.
     static constexpr double kMin = 0;
@@ -86,7 +86,7 @@ struct StrengthRange {
 };
 
 /// Largest gain of the automatic level, in dB.
-// uses-cert: stamp GOLD E65F-0C3B-DA00-7BC1
+// uses-cert: stamp GOLD 2A4F-3E5E-8BBB-61B0
 struct AutoLevelRange {
     /// Smallest value.
     static constexpr double kMin = 0;
@@ -97,7 +97,7 @@ struct AutoLevelRange {
 };
 
 /// Trim of one input, in dB.
-// uses-cert: stamp GOLD 7DB4-3432-9127-4A54
+// uses-cert: stamp GOLD FC4F-E277-248C-1F94
 struct TrimRange {
     /// Smallest value.
     static constexpr double kMin = -24;
@@ -108,7 +108,7 @@ struct TrimRange {
 };
 
 /// Gain of one equalizer stage, in dB.
-// uses-cert: stamp GOLD 28FA-6DB7-5519-5449
+// uses-cert: stamp GOLD E0D2-86C8-6CE8-C377
 struct TailGainRange {
     /// Smallest value.
     static constexpr double kMin = -12;
@@ -119,7 +119,7 @@ struct TailGainRange {
 };
 
 /// Centre of one equalizer stage, in Hz.
-// uses-cert: stamp GOLD D9B2-E1C7-6274-495E
+// uses-cert: stamp GOLD B9C9-766F-F69B-5FA1
 struct TailFrequencyRange {
     /// Smallest value.
     static constexpr double kMin = 20;
@@ -130,7 +130,7 @@ struct TailFrequencyRange {
 };
 
 /// Quality factor of one equalizer stage.
-// uses-cert: stamp GOLD 2695-A4FF-4BFB-08FF
+// uses-cert: stamp GOLD 467E-4A9B-DD71-76BF
 struct TailQRange {
     /// Smallest value.
     static constexpr double kMin = 0.1;
@@ -166,7 +166,7 @@ constexpr std::array<std::string_view, kTrimInputs> kTrims{
     "trim_radio_db", "trim_bt_db", "trim_esp32_db"};
 
 /// The three names of one equalizer stage.
-// uses-cert: stamp GOLD DA71-C338-A959-813A
+// uses-cert: stamp GOLD 1D5C-E1D1-EC61-F029
 struct StageKeys {
     /// Name of its gain.
     std::string_view gain;

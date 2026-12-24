@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C1B-5057-747A-F3AC
+// uses-cert: stamp-file GOLD F295-CA0D-28D9-F836
 /// @file
 /// Pin numbers, bus addresses and probe limits of the DigiRadio v2 board.
 /// This file holds values only, so that every number has one name.

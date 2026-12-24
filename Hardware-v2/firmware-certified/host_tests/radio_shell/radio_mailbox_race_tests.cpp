@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 76A0-AE1E-D2D6-6B12
+// uses-cert: stamp-file GOLD B77C-39A1-6455-4BAB
 /// @file
 /// Callers that submit and time out while a radio thread executes; run under
 /// ThreadSanitizer too.
@@ -21,10 +21,10 @@ using std::chrono::milliseconds;
 namespace values = radio_shell_test;
 
 /// A binary signal.
-// uses-cert: stamp GOLD 5A54-E712-9484-0C08
+// uses-cert: stamp GOLD 7B54-A739-4CD2-5364
 class Flag {
 public:
-    // uses-cert: stamp GOLD 3FFA-2532-F2D1-4FB2
+    // uses-cert: stamp GOLD 1066-6CAE-636A-513E
     void raise()
     {
         const std::lock_guard lock(mutex_);
@@ -32,7 +32,7 @@ public:
         changed_.notify_all();
     }
 
-    // uses-cert: stamp GOLD 80E0-0349-2381-DD23
+    // uses-cert: stamp GOLD 357B-EDAB-2DD1-7574
     void wait(core::Delay<core::ms> most)
     {
         std::unique_lock lock(mutex_);
@@ -48,30 +48,30 @@ private:
 };
 
 /// Signals and clock of the build machine.
-// uses-cert: stamp GOLD CB7B-398E-D9C8-6DE7
+// uses-cert: stamp GOLD FF78-C28A-47D0-7B27
 class ThreadSignals final : public radio_shell::IRadioSignals,
                             public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD 404B-EFE0-35E1-895B
+    // uses-cert: stamp GOLD 2360-A76C-0B7D-4F0D
     void raiseWork() override { work_.raise(); }
 
-    // uses-cert: stamp GOLD 3F36-EA8D-DA7B-B6FB
+    // uses-cert: stamp GOLD 0A88-3610-BB21-BDBF
     void waitWork(core::Delay<core::ms> most) override { work_.wait(most); }
 
-    // uses-cert: stamp GOLD 9AF2-421A-4430-826E
+    // uses-cert: stamp GOLD 2968-9133-9BE8-4403
     void raiseReply(radio_shell::ReplySlot slot) override
     {
         replies_[static_cast<std::size_t>(slot)].raise();
     }
 
-    // uses-cert: stamp GOLD 0DA8-A9A7-C16C-9D1B
+    // uses-cert: stamp GOLD 4D43-1596-9F91-CCE3
     void waitReply(radio_shell::ReplySlot slot,
                    core::Delay<core::ms> most) override
     {
         replies_[static_cast<std::size_t>(slot)].wait(most);
     }
 
-    // uses-cert: stamp GOLD AD0B-DF4F-A0AD-41D1
+    // uses-cert: stamp GOLD EA85-751E-0222-EB0F
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         const auto since = std::chrono::steady_clock::now() - start_;
@@ -87,7 +87,7 @@ private:
 };
 
 /// The mailbox shared by the threads, and what they counted.
-// uses-cert: stamp GOLD 5A63-5AAD-7286-2302
+// uses-cert: stamp GOLD ABA8-9EBA-61DB-0229
 struct Race {
     ThreadSignals signals;
     radio_shell::RadioMailbox mailbox{signals, signals};
@@ -96,7 +96,7 @@ struct Race {
     std::atomic<bool> done = false;
 
     /// The radio task: some commands are slow.
-    // uses-cert: stamp GOLD ED5D-CB75-D1E8-2153
+    // uses-cert: stamp GOLD C6C0-E288-ED9E-8759
     void serve()
     {
         while (!done) {
@@ -114,7 +114,7 @@ struct Race {
     }
 
     /// A caller with this patience.
-    // uses-cert: stamp GOLD 89D9-6DCE-84AC-3175
+    // uses-cert: stamp GOLD B856-CB92-0BDA-14AF
     void call(std::uint32_t patienceMs)
     {
         for (std::size_t sent = 0; sent < values::kRequestsEach; ++sent) {
@@ -126,7 +126,7 @@ struct Race {
     }
 };
 
-// uses-cert: stamp GOLD BFAB-7CBD-AF68-D81D
+// uses-cert: stamp GOLD 2A73-C9EC-09A7-9D6C
 TEST(RadioMailboxRace, EveryAnswerComesFromOneExecution)
 {
     Race race;

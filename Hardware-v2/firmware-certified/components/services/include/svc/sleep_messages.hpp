@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6552-4ED1-8BB3-043F
+// uses-cert: stamp-file GOLD 77F9-7F23-AA6B-F225
 /// @file
 /// What is asked of a sleep and what it says about itself.
 #pragma once
@@ -14,7 +14,7 @@
 namespace svc {
 
 /// Start, or restart, a sleep of that length.
-// uses-cert: stamp GOLD 53B0-CEDE-D0B4-397F
+// uses-cert: stamp GOLD 37E8-E2D0-509D-0870
 struct SleepStart {
     SleepMinutes minutes;
 
@@ -23,14 +23,14 @@ struct SleepStart {
 };
 
 /// The listener gives the sleep up.
-// uses-cert: stamp GOLD 2ABD-0F6F-A631-3378
+// uses-cert: stamp GOLD DFB8-D9C4-B98E-4527
 struct SleepCancel {
     /// There is only one.
     bool operator==(const SleepCancel&) const = default;
 };
 
 /// An alarm takes the output over: the sleep steps aside.
-// uses-cert: stamp GOLD 3B05-182E-F98A-98F3
+// uses-cert: stamp GOLD 9F25-9A13-3C9B-463C
 struct SleepYield {
     /// There is only one.
     bool operator==(const SleepYield&) const = default;
@@ -48,7 +48,7 @@ enum class SleepPhase : std::uint8_t {
 };
 
 /// What the sleep is doing.
-// uses-cert: stamp GOLD 31A6-5E88-ECB5-07AD
+// uses-cert: stamp GOLD A455-550E-4402-7ED3
 struct SleepStatus {
     SleepPhase phase{SleepPhase::Idle};
     /// Time left, rounded up.

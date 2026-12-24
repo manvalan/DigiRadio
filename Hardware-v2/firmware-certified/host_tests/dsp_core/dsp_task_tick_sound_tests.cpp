@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 80EC-E10A-2A11-9ECF
+// uses-cert: stamp-file GOLD 3BD3-6ACB-456E-22E2
 /// @file
 /// Host tests of the sound changes carried out by the DSP task tick.
 
@@ -19,7 +19,7 @@ using dsp::test::kNoWait;
 using dsp::test::TaskBench;
 
 /// The reference band in the first stage of the profile.
-// uses-cert: stamp GOLD 2DAD-A237-3711-D2E8
+// uses-cert: stamp GOLD F7ED-B07B-19F5-B1DF
 dsp::ProfileBands oneBand()
 {
     dsp::ProfileBands bands;
@@ -31,7 +31,7 @@ dsp::ProfileBands oneBand()
 }
 
 /// Submits the change of one band and ticks once; gives the ticket.
-// uses-cert: stamp GOLD 3650-D74A-FA9B-6209
+// uses-cert: stamp GOLD 3B37-550C-F7DB-96C5
 dsp::AudioMailbox::Ticket submitted(TaskBench& bench)
 {
     const auto ticket =
@@ -41,7 +41,7 @@ dsp::AudioMailbox::Ticket submitted(TaskBench& bench)
 }
 
 /// The first word of the first profile stage on the chip.
-// uses-cert: stamp GOLD F401-0482-ADEF-5403
+// uses-cert: stamp GOLD 3832-73BC-59A6-ED78
 std::int32_t firstWord(TaskBench& bench)
 {
     return dsp::readCellWord(
@@ -51,7 +51,7 @@ std::int32_t firstWord(TaskBench& bench)
 }
 
 /// The wanted band of the first profile stage as published.
-// uses-cert: stamp GOLD 6C94-7AA2-E5DA-7B16
+// uses-cert: stamp GOLD C115-E4B9-EAD4-369E
 dsp::EqStageSetting published(const TaskBench& bench)
 {
     return bench.snapshot.latest().sound.eq.at(
@@ -61,7 +61,7 @@ dsp::EqStageSetting published(const TaskBench& bench)
 }  // namespace
 
 /// The change is written, published and then answered.
-// uses-cert: stamp GOLD 8029-3CBD-D856-A183
+// uses-cert: stamp GOLD EC9C-30B4-3D12-DB60
 TEST(DspTaskTickSound, CarriesOutAChangeAndPublishesIt)
 {
     TaskBench bench;
@@ -73,7 +73,7 @@ TEST(DspTaskTickSound, CarriesOutAChangeAndPublishesIt)
 }
 
 /// Without the supply the change is refused and nothing is wanted.
-// uses-cert: stamp GOLD 0A30-FBF3-F7AF-B457
+// uses-cert: stamp GOLD F37D-9859-C5F4-0A59
 TEST(DspTaskTickSound, RefusesAChangeWithoutSupply)
 {
     TaskBench bench;
@@ -85,7 +85,7 @@ TEST(DspTaskTickSound, RefusesAChangeWithoutSupply)
 }
 
 /// A new download gets the wanted bands again, without a command.
-// uses-cert: stamp GOLD 786C-3D12-D072-E47F
+// uses-cert: stamp GOLD 8E1A-D151-50AD-4373
 TEST(DspTaskTickSound, ReappliesTheSoundAfterANewStart)
 {
     TaskBench bench;

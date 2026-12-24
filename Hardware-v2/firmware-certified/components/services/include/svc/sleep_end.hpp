@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D86-5192-0520-66FD
+// uses-cert: stamp-file GOLD 9A06-2DA5-4E55-579B
 /// @file
 /// Port told when the time of a sleep is up.
 #pragma once
@@ -8,7 +8,7 @@
 namespace svc {
 
 /// Switches the radio off at the end of a sleep.
-// uses-cert: stamp GOLD 57DF-BD56-0F41-661B
+// uses-cert: stamp GOLD 74AD-1B86-F2A8-569C
 class ISleepEnd {
 public:
     /// Lets the concrete switch-off release its resources.

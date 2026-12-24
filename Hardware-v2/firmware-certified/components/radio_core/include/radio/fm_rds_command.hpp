@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2293-C7FD-DCBF-6769
+// uses-cert: stamp-file GOLD CB3B-F3CB-4F7A-3230
 /// @file
 /// FM_RDS_STATUS: its bytes and its reply.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio {
 
 /// What one FM_RDS_STATUS says.
-// uses-cert: stamp GOLD 2ADF-5F0B-0790-743F
+// uses-cert: stamp GOLD 2FA0-69AD-314D-26B8
 struct FmRdsReply {
     /// Synchronized now.
     RdsSync sync = RdsSync::Lost;

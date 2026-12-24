@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FA6-5B49-A324-E979
+// uses-cert: stamp-file GOLD CD94-DE1D-9608-3A0E
 /// @file
 /// Port of the configuration that follows BOOT.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// Configures an application that has just started.
-// uses-cert: stamp GOLD 2D37-7BC0-3DA9-A885
+// uses-cert: stamp GOLD 492F-3AA6-FA16-2C21
 class IPostBootSetup {
 public:
     /// Lets the concrete setup release its resources.

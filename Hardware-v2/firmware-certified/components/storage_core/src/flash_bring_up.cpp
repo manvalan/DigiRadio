@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D824-F83B-57DD-7AD6
+// uses-cert: stamp-file GOLD 052E-7444-B5BF-30DE
 /// @file
 /// Release from deep power-down and cooperative wait for the end of a write.
 #include "storage/flash_bring_up.hpp"
@@ -11,7 +11,7 @@
 
 namespace storage {
 
-// uses-cert: stamp GOLD 8590-BD0D-D9E1-3BB2
+// uses-cert: stamp GOLD 9EA4-CC00-90AC-69E6
 platform::PlatformStatus FlashBringUp::wake()
 {
     const std::array<std::uint8_t, 1> out{kOpReleasePowerDown};
@@ -24,7 +24,7 @@ platform::PlatformStatus FlashBringUp::wake()
     return {};
 }
 
-// uses-cert: stamp GOLD 4946-4586-A0A2-0A2B
+// uses-cert: stamp GOLD 5F44-F525-78C1-B675
 platform::PlatformStatus FlashBringUp::settle()
 {
     const std::uint32_t start = clock_.nowMs();
@@ -42,7 +42,7 @@ platform::PlatformStatus FlashBringUp::settle()
     return {};
 }
 
-// uses-cert: stamp GOLD EF2D-036F-E990-FA91
+// uses-cert: stamp GOLD EFAD-D566-09B7-893C
 platform::PlatformResult<bool> FlashBringUp::writing()
 {
     const std::array<std::uint8_t, 2> out{kOpReadStatus, kDummyByte};

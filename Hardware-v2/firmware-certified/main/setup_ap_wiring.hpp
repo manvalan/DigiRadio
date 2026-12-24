@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1144-75AA-C1AF-2B96
+// uses-cert: stamp-file GOLD 2E20-D68F-3794-B879
 /// @file
 /// Composition of the setup access point and of the work of the Wi-Fi task
 /// that it joins.
@@ -24,7 +24,7 @@ struct Persistence;
 struct Roaming;
 
 /// What the Wi-Fi task is composed over. All of them must outlive it.
-// uses-cert: stamp GOLD 69DB-1A4A-3B1F-9176
+// uses-cert: stamp GOLD F366-EDD1-B203-AF9E
 struct WifiWorkParts {
     /// The station, whose radio the access point shares.
     Link& link;
@@ -40,7 +40,7 @@ struct WifiWorkParts {
 
 /// The setup access point: the driver, the configuration of this board and
 /// the controller that opens and closes it. Dormant until woken.
-// uses-cert: stamp GOLD 1017-E5D5-A730-763A
+// uses-cert: stamp GOLD B6D5-5ABD-5EE1-CEB6
 struct SetupApSide {
     /// Builds it over the station, the secret and the state cell.
     explicit SetupApSide(const WifiWorkParts& parts);
@@ -58,7 +58,7 @@ struct SetupApSide {
 };
 
 /// The copy of the proven network into the safe namespace.
-// uses-cert: stamp GOLD 3491-F4E1-DB2A-ECC3
+// uses-cert: stamp GOLD 7B9E-B0F6-49D0-634D
 struct SafeCopySide {
     /// Builds it over the station, the safe reader and the status cell.
     explicit SafeCopySide(const WifiWorkParts& parts);
@@ -77,7 +77,7 @@ struct SafeCopySide {
 
 /// What the Wi-Fi task runs: the join with saved credentials, then the
 /// station and the roaming, then the copy, then the access point.
-// uses-cert: stamp GOLD 4EA3-95E8-8469-CAAF
+// uses-cert: stamp GOLD 1A37-6B45-F8B3-3B48
 struct WifiWork {
     /// Builds the access point and orders the works.
     explicit WifiWork(const WifiWorkParts& parts);

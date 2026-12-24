@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B9A-04AE-E4D1-EDF2
+// uses-cert: stamp-file GOLD 23B7-BF96-CA6C-6BBA
 /// @file
 /// Host tests of the mapping from the raw reset cause to the reset kind.
 
@@ -14,7 +14,7 @@
 namespace {
 
 /// One raw reset cause with the reset kind it must map to.
-// uses-cert: stamp GOLD D94D-0DAF-7204-05ED
+// uses-cert: stamp GOLD 61AB-74AC-6BC1-BA98
 struct MappingCase {
     boot::RawResetReason raw;
     boot::ResetKind kind;
@@ -39,7 +39,7 @@ constexpr std::array kMappingCases = {
 }  // namespace
 
 /// Each raw cause is mapped to exactly the kind listed for it.
-// uses-cert: stamp GOLD 5B6F-7EB7-599B-275B
+// uses-cert: stamp GOLD B798-130E-B5C1-6422
 TEST(ResetReasonMapping, EveryRawReasonMapsToItsKind)
 {
     for (const MappingCase& mapping : kMappingCases) {
@@ -48,7 +48,7 @@ TEST(ResetReasonMapping, EveryRawReasonMapsToItsKind)
 }
 
 /// All three watchdog causes count as the one watchdog kind.
-// uses-cert: stamp GOLD CF72-BF77-05EE-9C70
+// uses-cert: stamp GOLD 7B63-83C4-6B6B-5732
 TEST(ResetReasonMapping, EveryWatchdogCauseIsTheWatchdogKind)
 {
     EXPECT_EQ(boot::mapResetReason(boot::RawResetReason::InterruptWdt),
@@ -60,7 +60,7 @@ TEST(ResetReasonMapping, EveryWatchdogCauseIsTheWatchdogKind)
 }
 
 /// A cause outside the known values is treated as a fault, never as normal.
-// uses-cert: stamp GOLD F4B0-3652-6954-525E
+// uses-cert: stamp GOLD 3953-B21E-F1A4-E118
 TEST(ResetReasonMapping, AnUnknownValueIsTreatedAsOther)
 {
     const auto unknown = static_cast<boot::RawResetReason>(

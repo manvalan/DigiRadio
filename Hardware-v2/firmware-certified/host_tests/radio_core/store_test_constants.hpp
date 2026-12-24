@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C13-8B65-8031-58DA
+// uses-cert: stamp-file GOLD 04CD-9CB2-4D17-DF05
 /// @file
 /// Values of the store state and command size tests.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 99DB-8BF5-45D0-721D
+// uses-cert: stamp-file GOLD 757B-0466-729C-6DBE
 /// @file
 /// Values that the radio service tests expect. Every byte is synthetic.
 #pragma once

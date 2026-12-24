@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 42DE-628B-5F30-2BD6
+// uses-cert: stamp-file GOLD B7F1-752E-B802-0412
 /// @file
 /// The buffers of the slideshow in the external RAM.
 #pragma once
@@ -12,7 +12,7 @@ namespace radio_shell {
 
 /// Allocates the three slots once, when built; they are never freed. When a
 /// block is missing it keeps none.
-// uses-cert: stamp GOLD 1DE0-AA5C-7688-461A
+// uses-cert: stamp GOLD 964D-1912-AD44-DA8A
 class SlideMemoryPsram {
 public:
     /// Takes the blocks from the heap, which is not used afterwards.

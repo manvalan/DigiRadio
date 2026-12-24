@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C36F-C803-EC34-4902
+// uses-cert: stamp-file GOLD CBD0-F290-29F2-5A77
 /// @file
 /// Values used by the tests of the stored volume.
 #pragma once

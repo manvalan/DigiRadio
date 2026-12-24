@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 389E-F3FC-99F7-B6E2
+// uses-cert: stamp-file GOLD 30DD-CCA3-B2A6-BC99
 /// @file
 /// The FM search.
 
@@ -9,7 +9,7 @@ namespace radio {
 namespace {
 
 /// Waits for the PI of the tuned station, at most the PI wait.
-// uses-cert: stamp GOLD A4AE-BE1D-8CED-B89E
+// uses-cert: stamp GOLD 9EC5-893E-11FD-462B
 std::optional<RdsProgramId> hearPi(FollowDesk& desk,
                                    IFmStationIdentity& station)
 {
@@ -25,7 +25,7 @@ std::optional<RdsProgramId> hearPi(FollowDesk& desk,
 }
 
 /// The stronger of the two.
-// uses-cert: stamp GOLD D862-71D5-482B-FFB2
+// uses-cert: stamp GOLD 9CEE-235A-1F36-0C70
 std::optional<FmProbe> stronger(const std::optional<FmProbe>& best,
                                 const std::optional<FmProbe>& next) noexcept
 {
@@ -36,7 +36,7 @@ std::optional<FmProbe> stronger(const std::optional<FmProbe>& best,
 }
 
 /// Whether the chosen frequency still carries the programme.
-// uses-cert: stamp GOLD 77AF-55AB-03F0-FA5B
+// uses-cert: stamp GOLD 13AE-21B2-A2BF-6B2F
 bool carriesUs(FollowDesk& desk, IFmStationIdentity& station,
                const FmProbe& chosen, const FmProbe& home)
 {
@@ -45,7 +45,7 @@ bool carriesUs(FollowDesk& desk, IFmStationIdentity& station,
 }
 
 /// Tunes home again.
-// uses-cert: stamp GOLD B561-81FD-6310-358E
+// uses-cert: stamp GOLD B851-FF4B-71F9-3AC1
 RadioStatus goHome(FollowDesk& desk, const FmFrequency& home)
 {
     return desk.probe(home).transform([](const FmSignal&) {});
@@ -53,7 +53,7 @@ RadioStatus goHome(FollowDesk& desk, const FmFrequency& home)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C463-886C-B984-CE99
+// uses-cert: stamp GOLD C0CB-4F8E-0AF5-14F7
 RadioResult<FmProbe> probeStation(FollowDesk& desk, IFmStationIdentity& station,
                              const FmFrequency& frequency)
 {
@@ -68,7 +68,7 @@ RadioResult<FmProbe> probeStation(FollowDesk& desk, IFmStationIdentity& station,
     return probe;
 }
 
-// uses-cert: stamp GOLD 91B5-E79E-1EFF-376A
+// uses-cert: stamp GOLD 5C47-2C6C-1144-A060
 FmCandidateList candidatesOf(const AfList& alternates,
                              const FmFrequency& home) noexcept
 {
@@ -82,14 +82,14 @@ FmCandidateList candidatesOf(const AfList& alternates,
     return found;
 }
 
-// uses-cert: stamp GOLD 6719-2F17-5C6F-B5F7
+// uses-cert: stamp GOLD D91B-A0F0-103C-DDE9
 FmHunt::FmHunt(const FmProbe& origin,
                const FmCandidateList& candidates) noexcept
     : origin_(origin), candidates_(candidates)
 {
 }
 
-// uses-cert: stamp GOLD D19E-CF31-8E4F-4E48
+// uses-cert: stamp GOLD 3268-D7E7-0364-3B60
 RadioResult<HuntState> FmHunt::advance(FollowDesk& desk,
                                        IFmStationIdentity& station)
 {
@@ -109,7 +109,7 @@ RadioResult<HuntState> FmHunt::advance(FollowDesk& desk,
         .transform([] { return HuntState::Searching; });
 }
 
-// uses-cert: stamp GOLD F822-0EAA-5302-AC41
+// uses-cert: stamp GOLD EBF2-D401-9A8F-3175
 RadioStatus FmHunt::tryOne(FollowDesk& desk, IFmStationIdentity& station)
 {
     const auto probe = probeStation(desk, station, candidates_.at(next_++));
@@ -120,7 +120,7 @@ RadioStatus FmHunt::tryOne(FollowDesk& desk, IFmStationIdentity& station)
     return goHome(desk, origin_.frequency);
 }
 
-// uses-cert: stamp GOLD 6AFC-E8C4-A627-5B28
+// uses-cert: stamp GOLD 715F-C381-9505-AC9E
 RadioStatus FmHunt::settle(FollowDesk& desk, IFmStationIdentity& station)
 {
     if (!best_) {
@@ -133,7 +133,7 @@ RadioStatus FmHunt::settle(FollowDesk& desk, IFmStationIdentity& station)
     return goHome(desk, origin_.frequency);
 }
 
-// uses-cert: stamp GOLD 5394-FAD8-065F-46C1
+// uses-cert: stamp GOLD 22A3-9CED-1217-73B8
 void FmHunt::abort(FollowDesk& desk)
 {
     // The chip may be out of reach: the service then forgets it.
@@ -141,7 +141,7 @@ void FmHunt::abort(FollowDesk& desk)
     static_cast<void>(desk.mute(AudioMute::Unmuted));
 }
 
-// uses-cert: stamp GOLD 29F5-9E18-D0E7-2779
+// uses-cert: stamp GOLD B1C1-4F3F-6BFD-EFBE
 std::optional<FmHop> FmHunt::hop() const noexcept
 {
     return hop_;

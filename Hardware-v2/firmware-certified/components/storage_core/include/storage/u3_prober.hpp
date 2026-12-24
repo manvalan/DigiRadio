@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6D7-7D09-D642-CEC1
+// uses-cert: stamp-file GOLD 009A-8883-60FF-5D32
 /// @file
 /// The one look at U3 of a boot.
 #pragma once
@@ -11,11 +11,11 @@ namespace storage {
 
 /// Wakes U3, reads its ID and, for a part of kU3Parts, waits until it is
 /// idle. After a probe nothing else of this driver may talk to U3.
-// uses-cert: stamp GOLD F3BF-8955-5A1C-EB55
+// uses-cert: stamp GOLD 9F52-0EEC-9C4F-F3E9
 class U3Prober {
 public:
     /// Uses the driver and the bring-up, which must outlive this object.
-    // uses-cert: stamp GOLD 28EE-3C55-2D34-6127
+    // uses-cert: stamp GOLD 2305-B119-1E13-486F
     U3Prober(SpiNorFlash& flash, FlashBringUp& bringUp) noexcept
         : flash_{flash}, bringUp_{bringUp}
     {

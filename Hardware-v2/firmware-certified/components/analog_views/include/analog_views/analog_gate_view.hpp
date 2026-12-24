@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18AC-78F9-F020-C941
+// uses-cert: stamp-file GOLD C4D5-C10D-416D-8FD4
 /// @file
 /// The analog gate as the other chapters see it.
 #pragma once
@@ -18,14 +18,14 @@ namespace analog_views {
 /// one rule: on means that the pins may be used now. Off while the domain
 /// settles and from the moment a shutdown withdraws the pins. It switches
 /// nothing.
-// uses-cert: stamp GOLD F45D-17BA-3437-5714
+// uses-cert: stamp GOLD 242E-A1F2-B355-D67B
 class AnalogGateView final : public svc::IAnalogStatus,
                              public dsp::IAnalogPower,
                              public boot::IAnalogView,
                              public platform::IPowerEpochSource {
 public:
     /// Both must outlive the view.
-    // uses-cert: stamp GOLD 117E-84A5-A0BE-BD1E
+    // uses-cert: stamp GOLD DAFF-F5B2-715E-0734
     AnalogGateView(const platform::AnalogGate& gate,
                    const core::IMonotonicClock& clock) noexcept
         : gate_{gate}, clock_{clock}

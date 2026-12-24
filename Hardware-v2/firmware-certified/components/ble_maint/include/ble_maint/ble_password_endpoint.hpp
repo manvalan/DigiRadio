@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA01-D74E-8C51-C5BB
+// uses-cert: stamp-file GOLD B266-52C2-9BE5-0869
 /// @file
 /// Endpoint that sets or changes the maintenance password over Wi-Fi.
 #pragma once
@@ -21,7 +21,7 @@
 namespace ble_maint {
 
 /// What the endpoint works with. Every member must outlive the endpoint.
-// uses-cert: stamp GOLD 642A-03E1-38AF-2C5E
+// uses-cert: stamp GOLD 597C-0C0C-BC40-2D1C
 struct PasswordEndpointParts {
     /// Where the record is kept.
     IPasswordStore& store;
@@ -47,7 +47,7 @@ struct PasswordEndpointParts {
 /// someone at the board. While
 /// the guard says to wait the password is not even compared. The
 /// answers never hold a password.
-// uses-cert: stamp GOLD A0DE-199C-2BC6-D91B
+// uses-cert: stamp GOLD 671F-8303-59D9-4A0D
 class BlePasswordEndpoint final : public boot::IEndpoint {
 public:
     /// Works with the given parts.

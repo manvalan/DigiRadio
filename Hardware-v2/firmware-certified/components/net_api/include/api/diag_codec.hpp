@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DC7-B571-0F29-F188
+// uses-cert: stamp-file GOLD DBB0-EEE1-5BC4-8683
 /// @file
 /// The body of GET /api/diag, as the legacy v2 firmware writes it.
 #pragma once

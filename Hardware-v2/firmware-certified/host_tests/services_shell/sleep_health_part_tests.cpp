@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 826B-6A90-A7E1-1D93
+// uses-cert: stamp-file GOLD CF7D-580E-2FCD-0B94
 /// @file
 /// Tests of the part "sleep" of the "services" health section.
 #include <gtest/gtest.h>
@@ -15,15 +15,15 @@ namespace {
 using namespace svc_shell_test;
 
 /// Answers the status the test sets.
-// uses-cert: stamp GOLD 486B-DE55-0303-A96E
+// uses-cert: stamp GOLD 9C15-819D-26A9-CD4D
 class FakeSleepControl final : public svc::ISleepControl {
 public:
     /// The status, open to the test.
-    // uses-cert: stamp GOLD 2148-CD1F-077D-C54B
+    // uses-cert: stamp GOLD 923E-B77D-B58A-C0BA
     [[nodiscard]] svc::SleepStatus& shown() noexcept { return shown_; }
 
     /// Accepts anything.
-    // uses-cert: stamp GOLD 8C41-5443-7BD1-C570
+    // uses-cert: stamp GOLD 5D27-AA75-FC2F-DA62
     std::expected<void, svc::SleepRequestError> request(
         const svc::SleepRequest&) override
     {
@@ -31,7 +31,7 @@ public:
     }
 
     /// What the test set.
-    // uses-cert: stamp GOLD 46EB-C1B0-8BB9-CCC6
+    // uses-cert: stamp GOLD 76E8-7F8C-BBA3-9E7B
     svc::SleepStatus status() const override { return shown_; }
 
 private:
@@ -39,7 +39,7 @@ private:
 };
 
 /// The value written for that status.
-// uses-cert: stamp GOLD CFA2-9D67-0442-7965
+// uses-cert: stamp GOLD DD7D-2EE2-2429-3E00
 std::string written(const svc::SleepStatus& status)
 {
     FakeSleepControl control;
@@ -48,7 +48,7 @@ std::string written(const svc::SleepStatus& status)
     return boot_test::textOf(part.renderValue()).value_or("");
 }
 
-// uses-cert: stamp GOLD 7C02-C1E6-8F63-99BF
+// uses-cert: stamp GOLD 5ADB-D368-2FCE-6338
 TEST(SleepHealthPart, IsNamedSleepAndWritesPhaseTimeAndFailures)
 {
     FakeSleepControl control;
@@ -56,7 +56,7 @@ TEST(SleepHealthPart, IsNamedSleepAndWritesPhaseTimeAndFailures)
     EXPECT_EQ(written(kFading), kFadingJson);
 }
 
-// uses-cert: stamp GOLD 1120-E857-623C-DA06
+// uses-cert: stamp GOLD 6522-73E3-197C-A989
 TEST(SleepHealthPart, StaysInItsShareAtItsLongest)
 {
     const std::string json = written(kLongest);
@@ -64,7 +64,7 @@ TEST(SleepHealthPart, StaysInItsShareAtItsLongest)
     EXPECT_LE(json.size(), kSleepValueRoom);
 }
 
-// uses-cert: stamp GOLD C5AA-F59A-370E-ECAE
+// uses-cert: stamp GOLD F1DB-4465-609E-D27C
 TEST(SleepHealthPart, NamesEveryPhaseInValidJson)
 {
     for (std::size_t index = 0; index < kPhases.size(); ++index) {

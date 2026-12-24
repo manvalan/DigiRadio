@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4735-D2B1-85A7-9686
+// uses-cert: stamp-file GOLD 3A34-40D6-36EA-8496
 /// @file
 /// Seam over the ESP-IDF calls that read the link and move the station.
 #pragma once
@@ -12,7 +12,7 @@
 namespace boot_shell {
 
 /// The calls of the roaming, one for each ESP-IDF operation it needs.
-// uses-cert: stamp GOLD C207-6BD5-4D43-7B1B
+// uses-cert: stamp GOLD 8FCA-0D27-40CF-A089
 class IEspRoamingApi {
 public:
     /// Lets the concrete seam release its resources.

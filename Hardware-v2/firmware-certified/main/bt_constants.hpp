@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C3C-B1C7-5E57-C0DD
+// uses-cert: stamp-file GOLD 0760-AEA6-555C-E982
 /// @file
 /// Constants of the Bluetooth output: its UART and its task.
 #pragma once

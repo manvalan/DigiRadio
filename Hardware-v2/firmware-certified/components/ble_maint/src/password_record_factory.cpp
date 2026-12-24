@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D95F-04A7-3AF1-0E4A
+// uses-cert: stamp-file GOLD AE8A-6442-AA3A-269B
 /// @file
 /// Record factory: random salt first, then the hash, then the SRP material.
 
@@ -6,7 +6,7 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD 7519-D700-F865-0D61
+// uses-cert: stamp GOLD A82D-D6FB-D667-3228
 PasswordRecordFactory::PasswordRecordFactory(
     const ISrpMath& math, const IPasswordHasher& hasher,
     IRandomSource& random, Pbkdf2Iterations iterations) noexcept
@@ -16,7 +16,7 @@ PasswordRecordFactory::PasswordRecordFactory(
 
 /// The hash comes first: a failure of the random source or of the hasher
 /// stops before the SRP generation, which is the costly step.
-// uses-cert: stamp GOLD 509C-F4A7-B40A-F8A8
+// uses-cert: stamp GOLD 4489-2724-3200-44AF
 std::expected<PasswordRecord, FactoryError> PasswordRecordFactory::create(
     const MaintenancePassword& password) const
 {
@@ -35,7 +35,7 @@ std::expected<PasswordRecord, FactoryError> PasswordRecordFactory::create(
     return *record;
 }
 
-// uses-cert: stamp GOLD 1D88-6F7C-1C2A-C10E
+// uses-cert: stamp GOLD D548-271D-9E6A-CE6F
 std::expected<PasswordHash, FactoryError> PasswordRecordFactory::hashOf(
     const MaintenancePassword& password) const
 {

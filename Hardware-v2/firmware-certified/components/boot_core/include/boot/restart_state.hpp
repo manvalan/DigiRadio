@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4010-D51A-DD52-CCDF
+// uses-cert: stamp-file GOLD 01CB-2A60-501B-2DAC
 /// @file
 /// What the boot path knows about a restart that has been asked for.
 #pragma once

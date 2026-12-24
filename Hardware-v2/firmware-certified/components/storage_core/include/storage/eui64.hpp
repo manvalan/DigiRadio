@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2975-A05D-EB08-B3B6
+// uses-cert: stamp-file GOLD 0AC2-1104-BE81-0C3E
 /// @file
 /// The EUI-64 identity of a board, read from its EEPROM.
 #pragma once
@@ -14,7 +14,7 @@ namespace storage {
 
 /// An EUI-64 that came from a real read. It can only be built through
 /// parse, so holding one proves that it was not blank.
-// uses-cert: stamp GOLD 0382-CE15-9E92-D3CD
+// uses-cert: stamp GOLD E0AA-2221-3248-429B
 class Eui64 {
 public:
     /// The identity held by the bytes. All FF or all 00 is what a blank or
@@ -32,7 +32,7 @@ public:
 
 private:
     /// Takes bytes that parse has checked.
-    // uses-cert: stamp GOLD F5E3-E640-A60A-B4FD
+    // uses-cert: stamp GOLD D00B-4DD8-064C-F658
     explicit Eui64(
         const std::array<std::uint8_t, kEui64Bytes>& bytes) noexcept
         : bytes_{bytes}

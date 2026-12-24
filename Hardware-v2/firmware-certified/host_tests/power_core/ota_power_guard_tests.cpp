@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 196A-7C8D-25DB-E496
+// uses-cert: stamp-file GOLD BA8C-F39B-2730-5562
 /// @file
 /// Host tests of the power rules of an OTA.
 
@@ -28,32 +28,32 @@ using power_test::kStart;
 using Calls = std::vector<std::string>;
 
 /// Radio fake that records the power asked and can refuse the next call.
-// uses-cert: stamp GOLD D3C2-F3FD-D984-F720
+// uses-cert: stamp GOLD 1BFE-728F-D754-6E17
 class FakeRadioPower final : public power::IRadioPower {
 public:
-    // uses-cert: stamp GOLD BD03-5713-B1B5-3EF1
+    // uses-cert: stamp GOLD 2E5D-AC12-6A9C-8181
     [[nodiscard]] platform::PlatformStatus setReducedTx() override
     {
         return record("reduced");
     }
 
-    // uses-cert: stamp GOLD 6287-0FBD-A72E-8CBD
+    // uses-cert: stamp GOLD F680-AD59-E03D-724E
     [[nodiscard]] platform::PlatformStatus setNormalTx() override
     {
         return record("normal");
     }
 
     /// Makes the next call fail.
-    // uses-cert: stamp GOLD FC85-F319-3F94-2316
+    // uses-cert: stamp GOLD 6D32-C421-CCD6-0374
     void failNext(PlatformError error) { forced_ = error; }
 
     /// Calls made, oldest first.
-    // uses-cert: stamp GOLD F823-9B2A-2C91-CBBC
+    // uses-cert: stamp GOLD F5C7-9753-C2EC-4202
     [[nodiscard]] const Calls& calls() const noexcept { return calls_; }
 
 private:
     /// Logs the call and takes the forced error.
-    // uses-cert: stamp GOLD 8049-D3B8-0AE6-384D
+    // uses-cert: stamp GOLD DEFB-E3CE-002C-BA99
     [[nodiscard]] platform::PlatformStatus record(const char* name)
     {
         calls_.emplace_back(name);
@@ -68,11 +68,11 @@ private:
 };
 
 /// A guard over the fake radio and the fake power domain.
-// uses-cert: stamp GOLD 167F-5F9E-F123-B7A7
+// uses-cert: stamp GOLD 2982-A7FB-438C-CF9F
 struct GuardRig {
     /// Asks the gate to switch the analog domain on, as a person's command
     /// would.
-    // uses-cert: stamp GOLD 035F-8210-098A-AD92
+    // uses-cert: stamp GOLD 8F69-2305-FD49-AB08
     platform::PlatformStatus switchOn()
     {
         const auto command = platform::CommandAuthority::fromCommand(
@@ -83,7 +83,7 @@ struct GuardRig {
     }
 
     /// True when the switch is driven low and every analog pin floats.
-    // uses-cert: stamp GOLD C951-49B9-6531-8586
+    // uses-cert: stamp GOLD B987-75E9-C258-673F
     [[nodiscard]] bool analogIsOff() const
     {
         const bool floating = std::ranges::all_of(
@@ -100,10 +100,10 @@ struct GuardRig {
 };
 
 /// Enable pin that lets another task act just before it is driven high.
-// uses-cert: stamp GOLD 2C15-A1FE-3D96-E857
+// uses-cert: stamp GOLD F8A2-7F66-A98D-E43A
 class HookedPin final : public platform::IGpioPin {
 public:
-    // uses-cert: stamp GOLD 3211-6998-A6D1-043E
+    // uses-cert: stamp GOLD 2FAD-96CA-6807-9D0E
     [[nodiscard]] platform::PlatformStatus setOutput(
         core::PinLevel level) override
     {
@@ -113,14 +113,14 @@ public:
         return pin.setOutput(level);
     }
 
-    // uses-cert: stamp GOLD FB94-F3CF-DE1A-2A29
+    // uses-cert: stamp GOLD 10AC-773D-00EB-0B0E
     [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
         return pin.readLevel();
     }
 
-    // uses-cert: stamp GOLD 44B5-C207-3BC6-8C79
+    // uses-cert: stamp GOLD CF63-7A85-A8BD-40D7
     [[nodiscard]] platform::PlatformStatus releaseToHighZ() override
     {
         return pin.releaseToHighZ();
@@ -133,7 +133,7 @@ public:
 };
 
 /// A guard over a gate whose enable line can be interrupted.
-// uses-cert: stamp GOLD F540-EB89-EA5A-70C7
+// uses-cert: stamp GOLD 29A7-099F-C13D-A61A
 struct HookedRig {
     FakeRadioPower radio;
     HookedPin enable;
@@ -146,9 +146,9 @@ struct HookedRig {
 
 /// Begins an OTA on a second task in the middle of the next power-on, and
 /// tells whether it could finish before that power-on did.
-// uses-cert: stamp GOLD 225D-4BFA-EDBF-ABD7
+// uses-cert: stamp GOLD CC79-03BA-7081-8716
 struct SlippingOta {
-    // uses-cert: stamp GOLD 51FD-972D-1112-0864
+    // uses-cert: stamp GOLD 2C3D-235F-2784-DB34
     explicit SlippingOta(HookedRig& rig)
     {
         rig.enable.onRise = [this, &rig] {
@@ -168,9 +168,9 @@ struct SlippingOta {
 
 /// Switches the domain off on a second task in the middle of the next
 /// power-on, and tells whether it could finish before that power-on did.
-// uses-cert: stamp GOLD 6471-8B61-F724-D10B
+// uses-cert: stamp GOLD F783-8B36-7666-7B70
 struct SlippingShutDown {
-    // uses-cert: stamp GOLD 8098-428D-67D3-7F51
+    // uses-cert: stamp GOLD 583C-6DA4-5182-B351
     explicit SlippingShutDown(HookedRig& rig)
     {
         rig.enable.onRise = [this, &rig] {
@@ -190,7 +190,7 @@ struct SlippingShutDown {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 635E-6E84-898B-32D2
+// uses-cert: stamp GOLD C17F-68B1-22F4-30B1
 TEST(OtaPowerGuard, BeginReducesTxAndCutsTheAnalogDomain)
 {
     GuardRig rig;
@@ -201,7 +201,7 @@ TEST(OtaPowerGuard, BeginReducesTxAndCutsTheAnalogDomain)
     EXPECT_TRUE(rig.guard.analogOffByOta());
 }
 
-// uses-cert: stamp GOLD 16CD-1E24-5B5C-4CCA
+// uses-cert: stamp GOLD 291C-64AB-2516-33F8
 TEST(OtaPowerGuard, NoCommandPowersTheAnalogDomainDuringTheOta)
 {
     GuardRig rig;
@@ -212,7 +212,7 @@ TEST(OtaPowerGuard, NoCommandPowersTheAnalogDomainDuringTheOta)
     EXPECT_EQ(rig.domain.enable.outputLevel(), core::PinLevel::Low);
 }
 
-// uses-cert: stamp GOLD 3A80-AF4E-4A35-CC37
+// uses-cert: stamp GOLD C6B5-3CC6-1137-DDD0
 TEST(OtaPowerGuard, SuccessKeepsTxReducedAndTheGateLocked)
 {
     GuardRig rig;
@@ -226,7 +226,7 @@ TEST(OtaPowerGuard, SuccessKeepsTxReducedAndTheGateLocked)
     EXPECT_FALSE(rig.guard.failed());
 }
 
-// uses-cert: stamp GOLD D97E-C691-4E03-78F5
+// uses-cert: stamp GOLD 48D3-7F74-249B-BCF2
 TEST(OtaPowerGuard, FailureNeverSwitchesTheAnalogDomainBackOn)
 {
     GuardRig rig;
@@ -238,7 +238,7 @@ TEST(OtaPowerGuard, FailureNeverSwitchesTheAnalogDomainBackOn)
     EXPECT_TRUE(rig.guard.analogOffByOta());
 }
 
-// uses-cert: stamp GOLD D756-3540-58A7-6DAD
+// uses-cert: stamp GOLD 519B-F0F1-A890-1D88
 TEST(OtaPowerGuard, AfterFailureANewCommandPowersTheDomain)
 {
     GuardRig rig;
@@ -252,7 +252,7 @@ TEST(OtaPowerGuard, AfterFailureANewCommandPowersTheDomain)
     EXPECT_FALSE(rig.guard.analogOffByOta());
 }
 
-// uses-cert: stamp GOLD 8429-1260-4A8E-EB35
+// uses-cert: stamp GOLD ADE0-1D15-D85F-6B30
 TEST(OtaPowerGuard, ADomainThatWasOffIsNotOffByAFailedOta)
 {
     GuardRig rig;
@@ -262,7 +262,7 @@ TEST(OtaPowerGuard, ADomainThatWasOffIsNotOffByAFailedOta)
     EXPECT_FALSE(rig.guard.analogOffByOta());
 }
 
-// uses-cert: stamp GOLD A821-8CA7-B568-AC01
+// uses-cert: stamp GOLD 3E18-1CD1-5928-2B3B
 TEST(OtaPowerGuard, RadioErrorStillCutsTheAnalogDomain)
 {
     GuardRig rig;
@@ -274,7 +274,7 @@ TEST(OtaPowerGuard, RadioErrorStillCutsTheAnalogDomain)
     EXPECT_TRUE(rig.analogIsOff());
 }
 
-// uses-cert: stamp GOLD 8696-7EF0-42C9-49E9
+// uses-cert: stamp GOLD 7273-A01E-32B6-189A
 TEST(OtaPowerGuard, GateErrorIsReturnedAfterReducingTx)
 {
     GuardRig rig;
@@ -285,7 +285,7 @@ TEST(OtaPowerGuard, GateErrorIsReturnedAfterReducingTx)
     EXPECT_EQ(rig.radio.calls(), Calls{"reduced"});
 }
 
-// uses-cert: stamp GOLD B7B0-6E94-CEAD-1CA0
+// uses-cert: stamp GOLD DB08-3B4F-E950-CD59
 TEST(OtaPowerGuard, RadioErrorAfterFailureStillUnlocksTheGate)
 {
     GuardRig rig;
@@ -297,7 +297,7 @@ TEST(OtaPowerGuard, RadioErrorAfterFailureStillUnlocksTheGate)
     EXPECT_TRUE(rig.switchOn().has_value());
 }
 
-// uses-cert: stamp GOLD F289-3172-F6AE-F473
+// uses-cert: stamp GOLD 1B02-73D1-DEE0-1742
 TEST(OtaPowerGuard, RefusesFailedTwiceOrWithoutBegin)
 {
     GuardRig rig;
@@ -310,7 +310,7 @@ TEST(OtaPowerGuard, RefusesFailedTwiceOrWithoutBegin)
     EXPECT_EQ(rig.guard.failed().error(), PlatformError::BadArgument);
 }
 
-// uses-cert: stamp GOLD C1C4-065B-C141-D488
+// uses-cert: stamp GOLD 072D-FB95-52E4-1DF6
 TEST(OtaPowerGuard, RefusesASecondBegin)
 {
     GuardRig rig;
@@ -319,7 +319,7 @@ TEST(OtaPowerGuard, RefusesASecondBegin)
     EXPECT_EQ(rig.radio.calls(), Calls{"reduced"});
 }
 
-// uses-cert: stamp GOLD 63C8-1C28-F017-0C0E
+// uses-cert: stamp GOLD 66B3-25AD-8672-ECA8
 TEST(OtaPowerGuard, BeginCannotSlipInsideAPowerOn)
 {
     HookedRig rig;
@@ -336,7 +336,7 @@ TEST(OtaPowerGuard, BeginCannotSlipInsideAPowerOn)
 }
 
 // Without the lock of shutDown, the pin would rise after the domain was off.
-// uses-cert: stamp GOLD A5AA-2900-5F02-BC12
+// uses-cert: stamp GOLD 951E-70D2-52AD-B8C0
 TEST(OtaPowerGuard, ShutDownCannotSlipInsideAPowerOn)
 {
     HookedRig rig;
@@ -353,7 +353,7 @@ TEST(OtaPowerGuard, ShutDownCannotSlipInsideAPowerOn)
 }
 
 // Without the lock of lockForOta, it would read the domain as still off.
-// uses-cert: stamp GOLD B369-4931-3EC8-16C6
+// uses-cert: stamp GOLD 77E7-A0F8-376E-5E19
 TEST(OtaPowerGuard, AnOtaBegunDuringAPowerOnRemembersItCutTheDomain)
 {
     HookedRig rig;
@@ -369,7 +369,7 @@ TEST(OtaPowerGuard, AnOtaBegunDuringAPowerOnRemembersItCutTheDomain)
 }
 
 // The thread sanitizer build turns a data race here into a failure.
-// uses-cert: stamp GOLD 49BE-E9F6-D6E2-658C
+// uses-cert: stamp GOLD 4EE2-E5E5-72C2-58B3
 TEST(OtaPowerGuard, CommandsFromAnotherTaskNeverPowerDuringAnOta)
 {
     GuardRig rig;

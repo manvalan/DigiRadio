@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4D8-A004-79E4-D11A
+// uses-cert: stamp-file GOLD F522-BCE0-4B3C-3386
 /// @file
 /// Host tests of the volume port over the DSP task.
 
@@ -33,7 +33,7 @@ constexpr std::pair<Cause, Told> kToldFor[] = {
     {Cause::OptionMismatch, Told::Failed}};
 
 /// The level in dB of the only command a set sends.
-// uses-cert: stamp GOLD 837C-9531-29FF-E8F4
+// uses-cert: stamp GOLD 8316-28A9-FE7B-CE31
 double commandedDb(core::VolumeLevel level)
 {
     dsp::AudioMailbox mailbox;
@@ -48,7 +48,7 @@ double commandedDb(core::VolumeLevel level)
 }  // namespace
 
 /// One set is one volume command, at the level in dB.
-// uses-cert: stamp GOLD E12A-E4CF-BB4D-B1BF
+// uses-cert: stamp GOLD 26F2-21DF-1535-1AA8
 TEST(VolumeAdapter, SendsOneCommandAtTheLevel)
 {
     EXPECT_EQ(commandedDb(dsp_ports::test::kAskedLevel),
@@ -60,7 +60,7 @@ TEST(VolumeAdapter, SendsOneCommandAtTheLevel)
 }
 
 /// Every failure of the task is told as one of the port's.
-// uses-cert: stamp GOLD 8A99-481A-FC3A-6776
+// uses-cert: stamp GOLD 46FC-0EAD-FF3B-9900
 TEST(VolumeAdapter, TellsEveryFailure)
 {
     for (const auto& [cause, told] : kToldFor) {
@@ -74,7 +74,7 @@ TEST(VolumeAdapter, TellsEveryFailure)
 }
 
 /// A command nobody takes in time is withdrawn, never carried out later.
-// uses-cert: stamp GOLD 19E3-3178-6760-DA2D
+// uses-cert: stamp GOLD C242-43BB-48FB-99D7
 TEST(VolumeAdapter, WithdrawsACommandNobodyTakes)
 {
     dsp::AudioMailbox mailbox;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7DA-1E94-7B1E-8ACC
+// uses-cert: stamp-file GOLD 652E-339E-5485-39C6
 /// @file
 /// Tests of the name of a time server.
 #include <gtest/gtest.h>
@@ -14,7 +14,7 @@ using namespace svc_shell_test;
 using svc_shell::NtpServerName;
 using svc_shell::NtpServerNameError;
 
-// uses-cert: stamp GOLD 4F4C-BA9B-FE23-CC24
+// uses-cert: stamp GOLD 5283-A095-F938-DB03
 TEST(NtpServerName, KeepsTheNameOfADnsHost)
 {
     const auto name = NtpServerName::make("ntp-1.Example.it");
@@ -22,13 +22,13 @@ TEST(NtpServerName, KeepsTheNameOfADnsHost)
     EXPECT_EQ(name->text(), "ntp-1.Example.it");
 }
 
-// uses-cert: stamp GOLD ACC1-A542-6971-7636
+// uses-cert: stamp GOLD 53E9-1DCD-D9EB-C702
 TEST(NtpServerName, RefusesAnEmptyName)
 {
     EXPECT_EQ(NtpServerName::make("").error(), NtpServerNameError::Empty);
 }
 
-// uses-cert: stamp GOLD BCA5-5B97-D269-1712
+// uses-cert: stamp GOLD AF28-DC4B-FF81-5AEE
 TEST(NtpServerName, TakesAtMostTheLengthOfADnsName)
 {
     const std::string longest(kLongestDnsName, 'a');
@@ -38,7 +38,7 @@ TEST(NtpServerName, TakesAtMostTheLengthOfADnsName)
               NtpServerNameError::TooLong);
 }
 
-// uses-cert: stamp GOLD 348D-8CEC-115F-3676
+// uses-cert: stamp GOLD 3C43-76B4-E22A-45DB
 TEST(NtpServerName, RefusesWhatADnsNameCannotHold)
 {
     for (const char* text : {"ntp 1.it", "ntp_1.it", "ntp.it/x", "ntp.it:x",

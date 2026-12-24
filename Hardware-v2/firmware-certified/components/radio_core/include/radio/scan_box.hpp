@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1630-FD16-C3B6-ACD2
+// uses-cert: stamp-file GOLD 91BE-5E23-1C46-14C8
 /// @file
 /// The scan data shared between the radio task and the readers.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// The lists of one operation.
-// uses-cert: stamp GOLD 4A7D-2459-16F2-C558
+// uses-cert: stamp GOLD A34B-C554-E615-73FE
 struct ScanLists {
     /// FM stations.
     FixedList<FoundFm, kScanFmCapacity> fm{};
@@ -24,7 +24,7 @@ struct ScanLists {
 
 /// Keeps the last scan. Every call takes the lock. About 40 KB: keep it
 /// static, in PSRAM on the board.
-// uses-cert: stamp GOLD AECA-0DD0-C1B3-CD0C
+// uses-cert: stamp GOLD 7AAA-DF3E-D219-9419
 class ScanBox final : public IScanSink, public IScanSource {
 public:
     /// The clock must outlive the box.

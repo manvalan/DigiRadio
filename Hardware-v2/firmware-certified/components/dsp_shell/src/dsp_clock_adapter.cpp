@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D228-4BEB-3A34-822E
+// uses-cert: stamp-file GOLD ECF5-405B-AA72-BF21
 /// @file
 /// Change of the type of an instant.
 
@@ -6,7 +6,7 @@
 
 namespace dsp_shell {
 
-// uses-cert: stamp GOLD 0120-5989-338D-AFAE
+// uses-cert: stamp GOLD 1EB7-1F69-F32C-63C4
 dsp::BootInstant DspClockAdapter::now() const
 {
     return dsp::BootInstant{core::toChrono(clock_.now().fromOrigin())};

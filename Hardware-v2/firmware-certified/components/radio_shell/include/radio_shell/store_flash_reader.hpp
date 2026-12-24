@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5DFF-193B-CA05-8C94
+// uses-cert: stamp-file GOLD 5C71-72B1-D77A-7F55
 /// @file
 /// Reading of the image store region of the flash.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio_shell {
 
 /// The image store over the flash seam, which must outlive it. Read-only.
-// uses-cert: stamp GOLD 41F3-D878-8E35-0188
+// uses-cert: stamp GOLD CCCE-3FCD-5ECB-F589
 class StoreFlashReader final : public radio::IFlashReader {
 public:
     /// Reads the chip through the given seam.

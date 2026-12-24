@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DCF6-3CB1-4B28-05C0
+// uses-cert: stamp-file GOLD 0B2C-9541-C3E5-2F73
 /// @file
 /// Byte layout of a stored tuning target.
 
@@ -21,7 +21,7 @@ namespace svc {
 namespace {
 
 /// Appends a presence flag and the value, zero when there is none.
-// uses-cert: stamp GOLD 17C3-4A59-C9A2-2DB9
+// uses-cert: stamp GOLD 4B8E-536D-0B2F-E9E7
 void appendOptionalWord(std::vector<std::uint8_t>& out,
                         std::optional<std::uint32_t> value)
 {
@@ -30,7 +30,7 @@ void appendOptionalWord(std::vector<std::uint8_t>& out,
 }
 
 /// Appends the band, the value and the two optional DAB fields.
-// uses-cert: stamp GOLD 1853-030D-040F-BB21
+// uses-cert: stamp GOLD A478-6B46-DF03-D093
 void appendDab(std::vector<std::uint8_t>& out, const DabTarget& target)
 {
     out.push_back(static_cast<std::uint8_t>(radio::Band::Dab));
@@ -40,7 +40,7 @@ void appendDab(std::vector<std::uint8_t>& out, const DabTarget& target)
 }
 
 /// An FM target has no service and no component.
-// uses-cert: stamp GOLD C4C8-1A3C-5F25-1F8C
+// uses-cert: stamp GOLD 666D-B029-6172-905D
 void appendFm(std::vector<std::uint8_t>& out,
               core::Frequency<core::kHz> frequency)
 {
@@ -51,7 +51,7 @@ void appendFm(std::vector<std::uint8_t>& out,
 }
 
 /// The optional field whose flag is at that offset, followed by its value.
-// uses-cert: stamp GOLD C638-CED5-47DD-22FB
+// uses-cert: stamp GOLD C670-38E9-8A28-B395
 std::optional<std::uint32_t> optionalWordAt(
     std::span<const std::uint8_t> bytes, std::size_t flagOffset)
 {
@@ -62,7 +62,7 @@ std::optional<std::uint32_t> optionalWordAt(
 }
 
 /// The DAB target of the bytes; an index outside the table is refused.
-// uses-cert: stamp GOLD F89E-A7A8-61D7-B33B
+// uses-cert: stamp GOLD 4D78-BCF2-5EA1-F340
 std::expected<TuneTarget, StationError> dabAt(
     std::span<const std::uint8_t> bytes)
 {
@@ -77,7 +77,7 @@ std::expected<TuneTarget, StationError> dabAt(
 }
 
 /// The target as it is written, before the rules are applied.
-// uses-cert: stamp GOLD 4BAB-B8C4-44BE-73CF
+// uses-cert: stamp GOLD E7D4-EDE1-F957-4279
 std::expected<TuneTarget, StationError> targetAt(
     std::span<const std::uint8_t> bytes)
 {
@@ -92,7 +92,7 @@ std::expected<TuneTarget, StationError> targetAt(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5DA4-092E-0E60-E5F8
+// uses-cert: stamp GOLD 05F6-5417-12BD-E01F
 void TuneTargetCodec::append(std::vector<std::uint8_t>& out,
                              const TuneTarget& target)
 {
@@ -103,13 +103,13 @@ void TuneTargetCodec::append(std::vector<std::uint8_t>& out,
     appendFm(out, std::get<core::Frequency<core::kHz>>(target));
 }
 
-// uses-cert: stamp GOLD FFF5-8B47-9B8A-14BC
+// uses-cert: stamp GOLD 8E76-175D-4D9B-DF65
 void TuneTargetCodec::appendAbsent(std::vector<std::uint8_t>& out)
 {
     out.insert(out.end(), kTuneTargetBytes, std::uint8_t{0});
 }
 
-// uses-cert: stamp GOLD 2ED1-73B1-EF61-F781
+// uses-cert: stamp GOLD 0130-3972-0B5B-AC3C
 bool TuneTargetCodec::hasKnownFields(std::span<const std::uint8_t> bytes)
 {
     const std::uint8_t band = bytes[kTargetBandOffset];
@@ -121,7 +121,7 @@ bool TuneTargetCodec::hasKnownFields(std::span<const std::uint8_t> bytes)
     return band <= static_cast<std::uint8_t>(radio::Band::Dab) && idsFit;
 }
 
-// uses-cert: stamp GOLD C361-6724-8D42-DD16
+// uses-cert: stamp GOLD 2072-009E-A9BE-3D2E
 std::expected<TuneTarget, StationError> TuneTargetCodec::read(
     std::span<const std::uint8_t> bytes)
 {

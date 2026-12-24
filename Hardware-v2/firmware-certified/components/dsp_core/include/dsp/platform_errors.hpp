@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ACED-7B04-3769-EBB3
+// uses-cert: stamp-file GOLD A6CB-D8AE-D36C-FD4C
 /// @file
 /// Translation of the board driver errors into the DSP causes.
 #pragma once

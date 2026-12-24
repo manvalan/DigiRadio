@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DD0-A5D9-3C7B-965E
+// uses-cert: stamp-file GOLD F9F1-55B9-7215-BAE4
 /// @file
 /// Seam through which other tasks reach the radio task.
 #pragma once
@@ -22,7 +22,7 @@ enum class QueueFailure : std::uint8_t {
 
 /// The queue of the radio task, which alone calls RadioService. Safe to use
 /// from any task. The shell of the radio task implements it.
-// uses-cert: stamp GOLD DC16-6AA6-09C1-6865
+// uses-cert: stamp GOLD 591F-2122-2CBD-F481
 class IRadioCommandQueue {
 public:
     /// Lets the concrete queue release its resources.

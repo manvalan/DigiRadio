@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7ED-ECAE-6F1A-3793
+// uses-cert: stamp-file GOLD FA19-3A38-3AE3-80B5
 /// @file
 /// Port that reads a file of the release site.
 #pragma once
@@ -27,7 +27,7 @@ enum class SiteFetchError : std::uint8_t {
 };
 
 /// Reads from the release site. It may block on the network.
-// uses-cert: stamp GOLD ECDE-098E-5880-C236
+// uses-cert: stamp GOLD 3E7B-9AF4-1F5D-4700
 class ISiteFetch {
 public:
     /// Lets the concrete port release its resources.

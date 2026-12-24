@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41E7-968B-361E-78EC
+// uses-cert: stamp-file GOLD 8F59-7520-0371-0B47
 /// @file
 /// Host tests of FM following.
 
@@ -15,16 +15,16 @@ namespace {
 using namespace radio_test;
 namespace follow = radio::follow;
 
-// uses-cert: stamp GOLD 1140-4AED-D201-C68D
+// uses-cert: stamp GOLD 733B-7E6A-F178-BA42
 radio::FmFrequency fm(core::Frequency<core::kHz> khz)
 {
     return radio::FmFrequency::make(khz).value();
 }
 
 /// A weak station with two alternatives, the user listening to it.
-// uses-cert: stamp GOLD 0807-4D6C-2E89-81AE
+// uses-cert: stamp GOLD 1B57-F01D-3F18-CB28
 struct Rig {
-    // uses-cert: stamp GOLD 9282-92F4-2558-F6B9
+    // uses-cert: stamp GOLD 3DB4-DDDC-8309-229E
     Rig()
     {
         chip.base().chip.replies().air().rds = &rds;
@@ -33,7 +33,7 @@ struct Rig {
     }
 
     /// Puts a station of this strength and PI on the air.
-    // uses-cert: stamp GOLD C3AB-267B-2F78-26A9
+    // uses-cert: stamp GOLD F75F-87EB-F901-1749
     void air(std::uint16_t units, std::uint8_t level, std::uint16_t pi)
     {
         chip.fm.air(units, {level});
@@ -41,7 +41,7 @@ struct Rig {
     }
 
     /// Turns, one a second, until something is counted or the turns end.
-    // uses-cert: stamp GOLD 3E7D-E7B0-5EEF-7E22
+    // uses-cert: stamp GOLD 874A-5D77-1B2E-F137
     void turns(std::size_t count)
     {
         for (std::size_t turn = 0; turn < count; ++turn) {
@@ -58,7 +58,7 @@ struct Rig {
     radio::FmFollowing following{station, log};
 };
 
-// uses-cert: stamp GOLD 5233-BE6C-0615-D845
+// uses-cert: stamp GOLD EEA7-C4DF-7503-6DF1
 TEST(FmFollowing, MovesToTheBestAlternativeOfTheSamePi)
 {
     Rig rig;
@@ -71,7 +71,7 @@ TEST(FmFollowing, MovesToTheBestAlternativeOfTheSamePi)
     EXPECT_EQ(rig.chip.fm.mutes().back(), 0);
 }
 
-// uses-cert: stamp GOLD 3DE4-C917-EA81-8640
+// uses-cert: stamp GOLD E024-C511-E116-5328
 TEST(FmFollowing, NeverTakesAnotherProgramme)
 {
     Rig rig;
@@ -82,7 +82,7 @@ TEST(FmFollowing, NeverTakesAnotherProgramme)
     EXPECT_EQ(rig.chip.fm.mutes().back(), 0);
 }
 
-// uses-cert: stamp GOLD A602-7688-9642-DB77
+// uses-cert: stamp GOLD A7D4-46EE-E0AB-6B7E
 TEST(FmFollowing, AGainBelowTheThresholdChangesNothing)
 {
     Rig rig;
@@ -92,7 +92,7 @@ TEST(FmFollowing, AGainBelowTheThresholdChangesNothing)
     EXPECT_EQ(rig.log.count<follow::FmHunted>(), 1U);
 }
 
-// uses-cert: stamp GOLD 1E5B-EE80-77C2-FF42
+// uses-cert: stamp GOLD 2D6D-5B45-85B0-9F73
 TEST(FmFollowing, AStrongStationIsLeftAlone)
 {
     Rig rig;
@@ -102,7 +102,7 @@ TEST(FmFollowing, AStrongStationIsLeftAlone)
     EXPECT_EQ(std::ranges::count(rig.chip.fm.mutes(), kMutedValue), 0);
 }
 
-// uses-cert: stamp GOLD 9E2D-B6DA-0FFF-AC3C
+// uses-cert: stamp GOLD 6392-EE31-4E1D-EAF2
 TEST(FmFollowing, InterruptGoesHomeUnmuted)
 {
     Rig rig;
@@ -117,7 +117,7 @@ TEST(FmFollowing, InterruptGoesHomeUnmuted)
     EXPECT_EQ(rig.chip.fm.mutes().back(), 0);
 }
 
-// uses-cert: stamp GOLD D0B3-CBB9-D8B2-D613
+// uses-cert: stamp GOLD D55E-BCAF-48B4-6076
 TEST(FmFollowPolicy, ThreeWeakMeasuresAfterSettlingAndThenARest)
 {
     radio::FmFollowPolicy policy{radio::kFmFollowLimits};
@@ -138,7 +138,7 @@ TEST(FmFollowPolicy, ThreeWeakMeasuresAfterSettlingAndThenARest)
               radio::HuntNeed::Hunt);
 }
 
-// uses-cert: stamp GOLD 1F0D-4F77-AA1B-4009
+// uses-cert: stamp GOLD 4E28-4809-6DC6-33D6
 TEST(FmHunt, AtMostSixCandidatesAndNeverHome)
 {
     radio::AfList list;
@@ -153,14 +153,14 @@ TEST(FmHunt, AtMostSixCandidatesAndNeverHome)
 }
 
 /// A measure of a frequency that carries the given PI.
-// uses-cert: stamp GOLD D0DE-EEF8-A8AC-1063
+// uses-cert: stamp GOLD 57CD-7820-62E8-62B7
 radio::FmProbe probeOf(std::uint8_t level, std::uint16_t pi)
 {
     return {fm(kBetterFm), {level}, radio::SignalValidity::Valid,
             radio::RdsProgramId::make(pi).value()};
 }
 
-// uses-cert: stamp GOLD 3456-F789-9848-CDE0
+// uses-cert: stamp GOLD EDC9-AF2C-86A4-8191
 TEST(FmFollowing, AStrongerForeignStationDoesNotHideTheRightOne)
 {
     Rig rig;
@@ -171,7 +171,7 @@ TEST(FmFollowing, AStrongerForeignStationDoesNotHideTheRightOne)
     EXPECT_EQ(rig.log.count<follow::FmSwitched>(), 1U);
 }
 
-// uses-cert: stamp GOLD E1EC-188B-9985-ECC2
+// uses-cert: stamp GOLD 6CA1-75C4-7ACE-E6EB
 TEST(FmChooseAf, NeverTakesAStationNotAboveTheMinimum)
 {
     radio::FmFollowLimits limits = radio::kFmFollowLimits;
@@ -188,7 +188,7 @@ TEST(FmChooseAf, NeverTakesAStationNotAboveTheMinimum)
 /// probeStation() reads the PI of valid stations only, so in a search the
 /// validity check of chooseAf() is redundant; it is part of its contract
 /// for any other caller, and is tested on the function itself.
-// uses-cert: stamp GOLD 0DBF-D78A-0D4D-BA17
+// uses-cert: stamp GOLD 1B1E-5F5D-832A-6582
 TEST(FmChooseAf, NeverTakesAnInvalidMeasureEvenWithTheRightPi)
 {
     auto candidate = probeOf(kBestLevel, kHomePi);

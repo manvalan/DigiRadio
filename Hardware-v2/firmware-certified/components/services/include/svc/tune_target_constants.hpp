@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F58E-8A49-9740-64B3
+// uses-cert: stamp-file GOLD 45FD-9961-B21E-F96B
 /// @file
 /// Byte layout of a stored tuning target and of its 32-bit fields.
 #pragma once

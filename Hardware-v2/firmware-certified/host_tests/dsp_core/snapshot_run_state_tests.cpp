@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88A1-A997-CB25-2BCE
+// uses-cert: stamp-file GOLD FD59-5C1C-FF7C-5105
 /// @file
 /// Host tests of the run-state query that any task may ask.
 
@@ -13,7 +13,7 @@
 namespace {
 
 /// The query over a status the test publishes.
-// uses-cert: stamp GOLD B50E-F764-5782-B9A4
+// uses-cert: stamp GOLD 32D5-3998-4DFD-89A4
 struct Bench {
     dsp::AudioSnapshot snapshot;
     dsp::fakes::FakeAnalogPower power;
@@ -22,7 +22,7 @@ struct Bench {
     dsp::SnapshotRunState state{snapshot, power, clock, origin};
 
     /// Publishes a status taken now.
-    // uses-cert: stamp GOLD 4D85-BE8C-2DC6-2FDE
+    // uses-cert: stamp GOLD BAB0-CA74-E1C1-7102
     void publish(dsp::DspState where, dsp::CoreSeen core)
     {
         snapshot.publish({.state = where,
@@ -34,7 +34,7 @@ struct Bench {
 }  // namespace
 
 /// Nothing published yet: not running.
-// uses-cert: stamp GOLD 5847-75A4-F607-A1E6
+// uses-cert: stamp GOLD 5FEA-C730-7B15-0FE7
 TEST(SnapshotRunState, IsFalseBeforeTheFirstStatus)
 {
     const Bench bench;
@@ -42,7 +42,7 @@ TEST(SnapshotRunState, IsFalseBeforeTheFirstStatus)
 }
 
 /// Running needs a Running service with a core seen running.
-// uses-cert: stamp GOLD 34B3-22F7-45A2-336A
+// uses-cert: stamp GOLD 1FA5-6C8C-C719-1A18
 TEST(SnapshotRunState, NeedsARunningServiceAndCore)
 {
     Bench bench;
@@ -59,7 +59,7 @@ TEST(SnapshotRunState, NeedsARunningServiceAndCore)
 }
 
 /// The supply is asked at the time of the query.
-// uses-cert: stamp GOLD F097-47D6-29F9-4ED5
+// uses-cert: stamp GOLD 2768-D59D-C906-B7F4
 TEST(SnapshotRunState, IsFalseWithTheSupplyOff)
 {
     Bench bench;
@@ -69,7 +69,7 @@ TEST(SnapshotRunState, IsFalseWithTheSupplyOff)
 }
 
 /// The status of a task that stopped does not stay true.
-// uses-cert: stamp GOLD 709D-1170-C742-533D
+// uses-cert: stamp GOLD CEA3-EBB4-D4AF-BA52
 TEST(SnapshotRunState, IsFalseOnAStaleStatus)
 {
     Bench bench;
@@ -81,7 +81,7 @@ TEST(SnapshotRunState, IsFalseOnAStaleStatus)
 }
 
 /// A foreign program makes a running core no proof of the firmware's.
-// uses-cert: stamp GOLD 2BA6-F123-D03E-0EA5
+// uses-cert: stamp GOLD 6B2D-89D3-EC94-BAE1
 TEST(SnapshotRunState, IsFalseWithAForeignProgram)
 {
     Bench bench;

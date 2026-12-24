@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E09A-2D9A-6295-98E9
+// uses-cert: stamp-file GOLD 18E7-2E5E-C4C7-237F
 /// @file
 /// What one line of the BT1058 says, as a value.
 #pragma once
@@ -32,7 +32,7 @@ enum class BtEventKind {
 
 /// One line of the module, split in its parts. `number` is set for the
 /// kinds that carry a number, and is zero otherwise.
-// uses-cert: stamp GOLD FF96-ADA9-B2A1-680A
+// uses-cert: stamp GOLD A63B-404A-921B-D841
 struct BtEvent {
     /// What the line is.
     BtEventKind kind;

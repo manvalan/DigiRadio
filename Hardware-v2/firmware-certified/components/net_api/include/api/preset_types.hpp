@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B4B-B71F-BF04-19E4
+// uses-cert: stamp-file GOLD 58BD-6BC8-E336-C7C3
 /// @file
 /// The values of the sound presets and the bank as the app sees it.
 #pragma once
@@ -27,7 +27,7 @@ using UserPresetSlot = core::Bounded<std::uint8_t, UserSlotRange>;
 using PresetGain = core::Bounded<double, PresetGainRange>;
 
 /// The id of a preset: a factory one, 0 to 5, or a user one, 10 to 19.
-// uses-cert: stamp GOLD 48CE-7905-48FA-8073
+// uses-cert: stamp GOLD 89B5-39BD-0475-1614
 class SoundPresetId {
 public:
     /// The id, or OutOfRange.
@@ -35,11 +35,11 @@ public:
         std::int64_t value);
 
     /// Its number.
-    // uses-cert: stamp GOLD E270-0938-49DB-A01F
+    // uses-cert: stamp GOLD 6F1A-24B2-F541-A4C3
     [[nodiscard]] std::uint8_t value() const noexcept { return value_; }
 
 private:
-    // uses-cert: stamp GOLD CFCF-9728-AF1D-F616
+    // uses-cert: stamp GOLD 162D-60ED-74DB-4E9C
     explicit SoundPresetId(std::uint8_t value) : value_(value) {}
 
     std::uint8_t value_;
@@ -47,7 +47,7 @@ private:
 
 /// A preset name: 1 to 15 bytes of UTF-8 without control characters,
 /// quotes or backslashes.
-// uses-cert: stamp GOLD 80C4-11D5-1B92-B4C2
+// uses-cert: stamp GOLD B8DB-E64B-99CB-D89C
 class PresetName {
 public:
     /// The name, or OutOfRange.
@@ -55,25 +55,25 @@ public:
         std::string_view text);
 
     /// Its text.
-    // uses-cert: stamp GOLD A2B9-E46F-B1A2-50A9
+    // uses-cert: stamp GOLD 78E9-48B8-6400-5BB4
     [[nodiscard]] const std::string& text() const noexcept { return text_; }
 
 private:
-    // uses-cert: stamp GOLD 1D2B-9344-B97A-25A9
+    // uses-cert: stamp GOLD A56A-4CB4-C41D-29DB
     explicit PresetName(std::string text) : text_(std::move(text)) {}
 
     std::string text_;
 };
 
 /// One band of a preset.
-// uses-cert: stamp GOLD 9DBE-C15F-CC86-5DB0
+// uses-cert: stamp GOLD D875-BC58-556B-4252
 struct PresetBand {
     /// Its gain.
     PresetGain gain = PresetGain::fixed(PresetGainRange::kStart);
 };
 
 /// One stored sound.
-// uses-cert: stamp GOLD A3EF-A0A2-8DD9-2BD7
+// uses-cert: stamp GOLD 7ECD-57E5-28C4-34EC
 struct SoundPreset {
     /// Id.
     SoundPresetId id;
@@ -88,7 +88,7 @@ struct SoundPreset {
 };
 
 /// The preset each kind of source starts with, if any.
-// uses-cert: stamp GOLD 9672-743F-5C19-BFB8
+// uses-cert: stamp GOLD 9563-8EC0-FA79-24AC
 struct PresetDefaults {
     /// For the radio.
     std::optional<SoundPresetId> radio;
@@ -97,7 +97,7 @@ struct PresetDefaults {
 };
 
 /// Every preset, the defaults and the last one used.
-// uses-cert: stamp GOLD C1AA-2FBA-3EE8-93F5
+// uses-cert: stamp GOLD 308F-3532-57EA-1AB0
 struct PresetBankView {
     /// The factory presets, in order.
     std::vector<SoundPreset> factory;

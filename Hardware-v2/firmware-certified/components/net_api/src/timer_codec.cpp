@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BBF-B1A2-2A0A-32BE
+// uses-cert: stamp-file GOLD 0222-1F84-E9AE-3B79
 /// @file
 /// JSON of the timer routes.
 
@@ -15,7 +15,7 @@ namespace api {
 namespace {
 
 /// The request that a whole number of minutes stands for.
-// uses-cert: stamp GOLD 5EB1-7D8F-0EC7-A80B
+// uses-cert: stamp GOLD 0040-ACE0-0436-63E7
 std::expected<svc::SleepRequest, ApiError> requestOfMinutes(
     std::int64_t minutes)
 {
@@ -32,7 +32,7 @@ std::expected<svc::SleepRequest, ApiError> requestOfMinutes(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 640B-6059-10A8-347C
+// uses-cert: stamp GOLD 065E-789A-3C28-D81F
 std::expected<svc::SleepRequest, ApiError> parseSleepRequest(
     std::string_view body)
 {
@@ -47,7 +47,7 @@ std::expected<svc::SleepRequest, ApiError> parseSleepRequest(
     return requestOfMinutes(*minutes);
 }
 
-// uses-cert: stamp GOLD 66D5-0ABF-5E08-FF46
+// uses-cert: stamp GOLD 081A-1C34-6C4B-05FF
 std::string serializeSleepState(core::Delay<core::s> left,
                                 core::Delay<svc::minute> chosen)
 {

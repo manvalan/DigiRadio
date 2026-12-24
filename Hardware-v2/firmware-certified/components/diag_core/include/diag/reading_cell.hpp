@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DF5-F7C8-CAF2-89EB
+// uses-cert: stamp-file GOLD 24CF-47F9-A23D-50B1
 /// @file
 /// The cached reading of a check, shared between its owner and its readers.
 #pragma once
@@ -12,7 +12,7 @@ namespace diag {
 /// Keeps the last reading the owner of a peripheral published. publish()
 /// runs in the task of the owner; read() may run in any task. Before the
 /// first publish() it reads NotRun, "not_read".
-// uses-cert: stamp GOLD E057-19BC-8998-3996
+// uses-cert: stamp GOLD B7E7-EDE9-1D88-FB08
 class ReadingCell final : public IDiagCheck {
 public:
     /// Starts not read.

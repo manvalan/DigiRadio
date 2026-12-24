@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4E8-32AD-B1BB-EABA
+// uses-cert: stamp-file GOLD F634-D195-89D0-7306
 /// @file
 /// The one rule of the idle switch-off: who listens, and for how long
 /// nobody has.
@@ -13,7 +13,7 @@
 namespace power {
 
 /// Everything the decision is taken on.
-// uses-cert: stamp GOLD 0B93-20CE-8A03-AA01
+// uses-cert: stamp GOLD 3B03-003C-9BA8-82B6
 struct IdleInputs {
     /// What the radio is doing now.
     ListeningReadings readings;
@@ -32,7 +32,7 @@ struct IdleInputs {
 [[nodiscard]] IdleVerdict decideIdle(const IdleInputs& inputs) noexcept;
 
 /// What one observation found.
-// uses-cert: stamp GOLD 1957-EE36-BE0C-C99F
+// uses-cert: stamp GOLD 4620-96D0-410D-1B13
 struct IdleStep {
     /// Where the listening stands.
     ListeningState state;
@@ -41,11 +41,11 @@ struct IdleStep {
 };
 
 /// Keeps the times of the idle rule, and nothing else.
-// uses-cert: stamp GOLD 62C0-9C71-8168-3600
+// uses-cert: stamp GOLD EBB6-8C2F-5A88-2916
 class IdleOffPolicy {
 public:
     /// With the rule Disabled no idle period is counted.
-    // uses-cert: stamp GOLD 5778-5608-AD3B-8884
+    // uses-cert: stamp GOLD 8624-8DEB-5EBC-7C99
     explicit IdleOffPolicy(IdleOffRule rule = kIdleOffEnabled) noexcept
         : rule_{rule}
     {
@@ -58,7 +58,7 @@ public:
 
     /// What the last observation found; SwitchOff only for the one that
     /// asked it.
-    // uses-cert: stamp GOLD F233-2F0B-E115-42CF
+    // uses-cert: stamp GOLD DEDB-4C7B-905A-8E5F
     [[nodiscard]] IdleStep step() const noexcept { return step_; }
 
     /// Time left of the idle period; none when none is counting or it has

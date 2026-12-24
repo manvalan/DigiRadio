@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E43-9CDF-54D1-807B
+// uses-cert: stamp-file GOLD 4F50-868C-A712-9804
 /// @file
 /// Counters of the RDS reception.
 #pragma once
@@ -8,7 +8,7 @@
 namespace radio {
 
 /// Since the tuner was made.
-// uses-cert: stamp GOLD 84DB-9712-018D-7702
+// uses-cert: stamp GOLD CF3C-5C15-3BC3-F7D8
 struct RdsStats {
     /// Groups read.
     std::uint32_t read = 0;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B4A-3BE7-5BF4-8DB4
+// uses-cert: stamp-file GOLD 1BCC-BB49-519B-DF4F
 /// @file
 /// Tests of the ordered list of saved stations.
 #include <gtest/gtest.h>
@@ -25,7 +25,7 @@ using svc::StationList;
 using svc::StationListError;
 
 /// A different FM station for each number.
-// uses-cert: stamp GOLD AFF8-A2CA-B25C-F59C
+// uses-cert: stamp GOLD FE4F-9719-822C-3A9C
 Station numbered(std::size_t number)
 {
     const auto offset =
@@ -35,7 +35,7 @@ Station numbered(std::size_t number)
 }
 
 /// The numbered station, on a preset key.
-// uses-cert: stamp GOLD DC5D-F07C-B308-67EE
+// uses-cert: stamp GOLD CD1F-5510-DCD9-354A
 Station onKey(std::size_t number, int key)
 {
     return *Station::fm(*numbered(number).fmFrequency(),
@@ -44,7 +44,7 @@ Station onKey(std::size_t number, int key)
 }
 
 /// A list with the stations 0, 1, 2 and 3.
-// uses-cert: stamp GOLD 4887-219F-1804-BEA4
+// uses-cert: stamp GOLD 44F8-D0C9-0085-0AA5
 StationList fewStations()
 {
     StationList list;
@@ -55,7 +55,7 @@ StationList fewStations()
 }
 
 /// The frequencies of the list, in its order.
-// uses-cert: stamp GOLD 8924-E086-33B6-BB7E
+// uses-cert: stamp GOLD 4EF0-7DBC-2A2B-EC14
 Frequencies order(const StationList& list)
 {
     Frequencies khz;
@@ -67,7 +67,7 @@ Frequencies order(const StationList& list)
 
 /// The frequencies of the numbered stations, in the order given.
 template <typename... Numbers>
-// uses-cert: stamp GOLD DD24-4C80-E47D-0835
+// uses-cert: stamp GOLD E89F-A43A-256A-CA5C
 Frequencies orderOf(Numbers... numbers)
 {
     return {numbered(numbers).fmFrequency()...};
@@ -76,7 +76,7 @@ Frequencies orderOf(Numbers... numbers)
 }  // namespace
 
 /// Stations are kept in the order they were added.
-// uses-cert: stamp GOLD 2E59-F6FF-C951-7375
+// uses-cert: stamp GOLD 9A04-3081-E522-A77A
 TEST(StationListTest, KeepsStationsInTheOrderAdded)
 {
     StationList list;
@@ -88,7 +88,7 @@ TEST(StationListTest, KeepsStationsInTheOrderAdded)
 }
 
 /// The list holds 20 stations and refuses the next one.
-// uses-cert: stamp GOLD 9C73-C15F-4004-506A
+// uses-cert: stamp GOLD 0D14-30BE-7684-FA0C
 TEST(StationListTest, RefusesTheStationBeyondCapacity)
 {
     StationList list;
@@ -101,7 +101,7 @@ TEST(StationListTest, RefusesTheStationBeyondCapacity)
 }
 
 /// The same broadcast cannot be saved twice.
-// uses-cert: stamp GOLD 7B32-9FA8-C011-FC9C
+// uses-cert: stamp GOLD 46CF-F403-56CE-8CD6
 TEST(StationListTest, RefusesTheSameTuneTarget)
 {
     StationList list;
@@ -111,7 +111,7 @@ TEST(StationListTest, RefusesTheSameTuneTarget)
 }
 
 /// A preset key belongs to one station; stations without a key are free.
-// uses-cert: stamp GOLD 7156-10D3-08A4-E41C
+// uses-cert: stamp GOLD 7FA6-C3A1-1F24-4F2A
 TEST(StationListTest, RefusesAKeyAlreadyTaken)
 {
     StationList list;
@@ -124,7 +124,7 @@ TEST(StationListTest, RefusesAKeyAlreadyTaken)
 }
 
 /// Removing a station keeps the others in order.
-// uses-cert: stamp GOLD 0D04-B802-1E9E-6338
+// uses-cert: stamp GOLD 579E-C7E2-D19F-1E8F
 TEST(StationListTest, RemovesByPosition)
 {
     StationList list = fewStations();
@@ -133,7 +133,7 @@ TEST(StationListTest, RemovesByPosition)
 }
 
 /// There is nothing to remove past the end.
-// uses-cert: stamp GOLD 1AC5-84EC-D990-7C23
+// uses-cert: stamp GOLD 942C-21DE-12D6-9523
 TEST(StationListTest, RefusesToRemovePastTheEnd)
 {
     StationList list = fewStations();
@@ -143,7 +143,7 @@ TEST(StationListTest, RefusesToRemovePastTheEnd)
 }
 
 /// The station moves to its new position and the others close up.
-// uses-cert: stamp GOLD 9652-353F-D5BD-A89C
+// uses-cert: stamp GOLD EB7F-3019-5A79-98CB
 TEST(StationListTest, ReordersToTheExactOrder)
 {
     StationList list = fewStations();
@@ -154,7 +154,7 @@ TEST(StationListTest, ReordersToTheExactOrder)
 }
 
 /// Moving a station onto itself changes nothing.
-// uses-cert: stamp GOLD BE9A-FABE-4043-AAD6
+// uses-cert: stamp GOLD BC95-398C-38BF-2038
 TEST(StationListTest, ReorderOntoItselfChangesNothing)
 {
     StationList list = fewStations();
@@ -163,7 +163,7 @@ TEST(StationListTest, ReorderOntoItselfChangesNothing)
 }
 
 /// Both positions must hold a station.
-// uses-cert: stamp GOLD 96D3-4C5D-39BD-6F96
+// uses-cert: stamp GOLD DF9C-88F2-DAFE-7E58
 TEST(StationListTest, RefusesToReorderPastTheEnd)
 {
     StationList list = fewStations();

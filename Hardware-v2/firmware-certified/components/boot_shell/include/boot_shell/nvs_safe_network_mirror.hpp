@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 543E-97E1-BB34-F99E
+// uses-cert: stamp-file GOLD EC6F-6A44-84AA-5FF4
 /// @file
 /// The only writer of the safe Wi-Fi namespace.
 #pragma once
@@ -14,7 +14,7 @@ namespace boot_shell {
 /// Stores the name and the password of the network as the two strings the
 /// safe image reads, with one commit after both. It takes no namespace and
 /// no key, erases nothing and keeps no copy of the password.
-// uses-cert: stamp GOLD 1353-78AA-FAC2-8120
+// uses-cert: stamp GOLD D39B-232C-8915-F82E
 class NvsSafeNetworkMirror final : public boot::ISafeNetworkMirror {
 public:
     /// Writes through the two seams, which must outlive the mirror.

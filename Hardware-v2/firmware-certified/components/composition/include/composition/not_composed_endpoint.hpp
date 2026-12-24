@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AEE-21D5-275B-D441
+// uses-cert: stamp-file GOLD 3972-78CB-20C2-6EA7
 /// @file
 /// The answer of a route whose part this image does not compose yet.
 #pragma once
@@ -18,7 +18,7 @@ namespace composition {
 /// {"status":"error","reason":"not_composed"}: the route table is whole, but
 /// the part behind this route comes in a later stage. It reads nothing and
 /// changes nothing.
-// uses-cert: stamp GOLD 223E-8CD4-8EC1-AB33
+// uses-cert: stamp GOLD FBF8-E4F3-D36C-662D
 class NotComposedEndpoint final : public boot::IEndpoint {
 public:
     /// 503 not_composed, whatever the request.
@@ -28,7 +28,7 @@ public:
 
 /// The long routes whose part comes in a later stage: refused at once with
 /// 503 not_composed, so nothing is queued on the worker.
-// uses-cert: stamp GOLD 0054-CA64-B29F-53C2
+// uses-cert: stamp GOLD DF37-1FA0-0296-08DA
 class NotComposedLongEndpoint final : public api::ILongEndpoint {
 public:
     /// 503 not_composed, whatever the request.
@@ -41,7 +41,7 @@ public:
 };
 
 /// The slide store of an image without the radio: there is never a slide.
-// uses-cert: stamp GOLD 4C0D-8971-1C27-7546
+// uses-cert: stamp GOLD 2D27-E763-CC7B-7014
 class NoSlideStore final : public api::ISlideStore {
 public:
     /// Always NotFound.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 297F-9944-8585-1980
+// uses-cert: stamp-file GOLD FCD9-91B8-6C68-98B5
 /// @file
 /// Translation of the chip's raw reset code into the boot core's cause.
 
@@ -11,7 +11,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 7E20-6F31-35F7-1910
+// uses-cert: stamp GOLD E98C-69EA-DFFE-A5EA
 boot::RawResetReason rawResetFromChip(EspCode code) noexcept
 {
     if (code < 0 || code >= kChipResetCodeCount) {

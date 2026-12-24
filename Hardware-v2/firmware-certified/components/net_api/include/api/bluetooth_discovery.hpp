@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F7A-52AB-9B70-0069
+// uses-cert: stamp-file GOLD E4D2-6632-3E80-CEE1
 /// @file
 /// Port that searches and connects Bluetooth speakers, given by the owner of
 /// the module.
@@ -16,7 +16,7 @@ namespace api {
 /// The long operations of the module. Each blocks up to its deadline and
 /// answers Timeout past it; none powers the analog section, and each answers
 /// AnalogOff with the supply off.
-// uses-cert: stamp GOLD 8EC7-A5B0-8299-142A
+// uses-cert: stamp GOLD E857-1EE4-4FD7-B9E7
 class IBluetoothDiscovery {
 public:
     /// Lets the concrete port release its resources.

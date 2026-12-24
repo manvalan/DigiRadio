@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4D8-E673-1BA6-7896
+// uses-cert: stamp-file GOLD BC78-C6E1-1989-5D86
 /// @file
 /// The read-only check of U14, step by step.
 
@@ -12,7 +12,7 @@ namespace dsp {
 namespace {
 
 /// The verdict of a read that ended in this failure.
-// uses-cert: stamp GOLD 57D0-8E15-650F-F4FB
+// uses-cert: stamp GOLD 914F-4D38-F3F9-B0C4
 U14State stateAfter(const U14Failure& failure)
 {
     const auto* error = std::get_if<U14Error>(&failure);
@@ -22,7 +22,7 @@ U14State stateAfter(const U14Failure& failure)
 }
 
 /// The report of a read that reached its end.
-// uses-cert: stamp GOLD 1864-CCAF-7BCF-4300
+// uses-cert: stamp GOLD 5E4A-DF6A-8F37-9143
 U14Report verdictOf(const U14Sample& sample, const SelfBootImage& image)
 {
     U14Report report;
@@ -36,7 +36,7 @@ U14Report verdictOf(const U14Sample& sample, const SelfBootImage& image)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2DDD-9CEF-12EC-DAF7
+// uses-cert: stamp GOLD FCEE-B70C-CA21-3180
 std::expected<void, U14Refusal> U14Service::request(U14Check /*check*/)
 {
     if (const auto open = gate_.check(); !open) {
@@ -50,7 +50,7 @@ std::expected<void, U14Refusal> U14Service::request(U14Check /*check*/)
     return {};
 }
 
-// uses-cert: stamp GOLD C725-C2EA-94A8-6A39
+// uses-cert: stamp GOLD 7547-178E-43F6-9B32
 void U14Service::step(BootInstant now)
 {
     const U14Phase phase = report().phase;
@@ -61,14 +61,14 @@ void U14Service::step(BootInstant now)
     }
 }
 
-// uses-cert: stamp GOLD F53D-B1E1-4FDF-92CE
+// uses-cert: stamp GOLD 287D-1243-6A00-776B
 U14Report U14Service::report() const
 {
     const std::lock_guard lock{mutex_};
     return report_;
 }
 
-// uses-cert: stamp GOLD A6D5-07C8-2455-723C
+// uses-cert: stamp GOLD 4D09-60A6-1550-95FE
 U14Activity U14Service::activity() const
 {
     return report().phase == U14Phase::Idle ? U14Activity::Idle
@@ -76,7 +76,7 @@ U14Activity U14Service::activity() const
 }
 
 /// The chip may only be taken while nothing speaks against it.
-// uses-cert: stamp GOLD A144-9050-88D5-663B
+// uses-cert: stamp GOLD 20F6-E19A-3E0F-C083
 void U14Service::begin(BootInstant now)
 {
     if (const auto failure = openWriter()) {
@@ -90,7 +90,7 @@ void U14Service::begin(BootInstant now)
 
 /// Takes the chip and loads the writer. After a failure the chip is given
 /// back by conclude().
-// uses-cert: stamp GOLD 4225-A11F-D54E-F2F7
+// uses-cert: stamp GOLD 1066-6A45-FB44-B026
 std::optional<U14Failure> U14Service::openWriter()
 {
     if (const auto open = gate_.check(); !open) {
@@ -106,7 +106,7 @@ std::optional<U14Failure> U14Service::openWriter()
 }
 
 /// A supply lost, an update or the bridge end the read at once.
-// uses-cert: stamp GOLD D61C-9228-1178-EA53
+// uses-cert: stamp GOLD 2072-1C2D-DC19-1EE5
 void U14Service::advance(BootInstant now)
 {
     if (const auto open = gate_.check(); !open) {
@@ -117,7 +117,7 @@ void U14Service::advance(BootInstant now)
 }
 
 /// One step of the reading job.
-// uses-cert: stamp GOLD 38A0-6043-0E3E-0C05
+// uses-cert: stamp GOLD 794A-1233-4FDB-0334
 void U14Service::readOn(BootInstant now)
 {
     const auto progress = jobs_.read.step();
@@ -132,7 +132,7 @@ void U14Service::readOn(BootInstant now)
 }
 
 /// Gives the chip back and publishes what the operation proved.
-// uses-cert: stamp GOLD EB26-0077-3E6D-A3D2
+// uses-cert: stamp GOLD 63A7-D9DE-1D2F-D07F
 void U14Service::conclude(BootInstant now, std::optional<U14Failure> failure)
 {
     dsp_.endMaintenance();
@@ -142,7 +142,7 @@ void U14Service::conclude(BootInstant now, std::optional<U14Failure> failure)
 }
 
 /// The report of the operation that ends now.
-// uses-cert: stamp GOLD A3F7-7E38-B3D1-211E
+// uses-cert: stamp GOLD 36DC-3A2B-8A57-404B
 U14Report U14Service::reportAt(
     BootInstant now, const std::optional<U14Failure>& failure) const
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F7BC-C253-F9A5-FE60
+// uses-cert: stamp-file GOLD 29BE-6767-0473-D5C7
 /// @file
 /// The antenna capacitors, in NVS.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio_shell {
 
 /// Records "ant_fm" and "ant_dab" of the namespace dr_radio.
-// uses-cert: stamp GOLD 1214-34EF-3CC8-4DF5
+// uses-cert: stamp GOLD E8BD-2D84-7178-A70C
 class NvsAntennaCapStore final : public radio::IAntennaCapStore {
 public:
     /// The seam must outlive the store.

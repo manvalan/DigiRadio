@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 76DC-E0DE-AF47-6302
+// uses-cert: stamp-file GOLD 7205-96AA-6E44-A5B2
 /// @file
 /// Host tests of the plan of the DSP task and of its start.
 
@@ -16,7 +16,7 @@ namespace {
 using namespace dsp_shell_test;
 
 /// The DSP task over a fake system.
-// uses-cert: stamp GOLD E321-B06B-6DD9-E6DE
+// uses-cert: stamp GOLD E43A-E474-D307-D43B
 struct Rig {
     dsp::test::TaskBench bench;
     dsp_shell::DspPeriodic periodic{bench.task};
@@ -32,7 +32,7 @@ struct Rig {
 }  // namespace
 
 /// The plan carries the values of the specification.
-// uses-cert: stamp GOLD 9D4D-5D93-5FBD-BE82
+// uses-cert: stamp GOLD F1E5-A95B-A8E8-A83B
 TEST(DspTaskPlan, HoldsTheValuesOfTheTask)
 {
     const auto plan = dsp_shell::dspTaskPlan();
@@ -45,7 +45,7 @@ TEST(DspTaskPlan, HoldsTheValuesOfTheTask)
 }
 
 /// The task is created once; a second start is refused by the monitor.
-// uses-cert: stamp GOLD FD8E-F7C0-B74B-FC3C
+// uses-cert: stamp GOLD 36A0-6CCE-2A63-F578
 TEST(DspTaskPlan, StartsOnlyOnce)
 {
     Rig rig;

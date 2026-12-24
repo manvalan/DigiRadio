@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E7EE-968C-3AD6-436F
+// uses-cert: stamp-file GOLD 4C8F-E8AC-93C6-A80D
 /// @file
 /// Values of the scan tests.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 340A-F75E-D6A0-702E
+// uses-cert: stamp-file GOLD 1E30-F9C7-C2ED-C467
 /// @file
 /// The sleep timer: its mailbox for the route, its run on the services loop
 /// and the ordered switch-off at the end of its time.
@@ -19,7 +19,7 @@ namespace firmware {
 struct AudioSide;
 
 /// What a sleep acts on. All of it outlives the side.
-// uses-cert: stamp GOLD 12A4-4E8D-2ECA-2CC5
+// uses-cert: stamp GOLD 29B5-F5E7-83DD-EF39
 struct SleepSources {
     /// Volume of the DSP, faded at the end.
     svc::IVolume& volume;
@@ -37,7 +37,7 @@ struct SleepSources {
 
 /// The sleep over the listening side. The timer lives in memory: a restart
 /// forgets it.
-// uses-cert: stamp GOLD B581-F696-333B-E2AF
+// uses-cert: stamp GOLD 8313-6BCE-829E-A11E
 struct SleepSide {
     /// Builds it; touches nothing. Both must outlive it.
     SleepSide(const SleepSources& sources, ListenSide& listening) noexcept;

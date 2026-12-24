@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F877-7291-D2D2-DFF6
+// uses-cert: stamp-file GOLD 5BFC-6E15-CA87-A95A
 /// @file
 /// The DAB events.
 
@@ -8,55 +8,55 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD A200-C364-4E52-79ED
+// uses-cert: stamp GOLD B042-2C18-C140-D592
 DabEventFlags::DabEventFlags(std::uint8_t byte) noexcept
     : bits_(byte & kEventKnownBits)
 {
 }
 
-// uses-cert: stamp GOLD A09A-A905-9B86-E4AC
+// uses-cert: stamp GOLD 143B-DF50-83D0-DF58
 std::uint8_t DabEventFlags::bits() const noexcept
 {
     return bits_;
 }
 
-// uses-cert: stamp GOLD 1348-83A2-B1C1-8285
+// uses-cert: stamp GOLD C5F3-55FF-7F6D-510E
 bool DabEventFlags::hasServiceList() const noexcept
 {
     return (bits_ & kEventServiceListBit) != 0;
 }
 
-// uses-cert: stamp GOLD 3A60-5E5F-F5EB-9218
+// uses-cert: stamp GOLD 04B6-F2B5-5C39-A4E2
 bool DabEventFlags::hasLinkingNews() const noexcept
 {
     return (bits_ & ~kEventServiceListBit) != 0;
 }
 
-// uses-cert: stamp GOLD F0EE-2438-DE3B-C5B2
+// uses-cert: stamp GOLD BCA6-2B88-991B-A122
 DabEventFlags DabEventFlags::with(DabEventFlags other) const noexcept
 {
     return DabEventFlags(static_cast<std::uint8_t>(bits_ | other.bits_));
 }
 
-// uses-cert: stamp GOLD 34C8-667D-B438-9117
+// uses-cert: stamp GOLD 6408-B2E2-96E4-150D
 void DabEventLog::add(DabEventFlags news) noexcept
 {
     pending_ = pending_.with(news);
 }
 
-// uses-cert: stamp GOLD 20A7-0147-4435-77C6
+// uses-cert: stamp GOLD 2BC4-C171-9C20-F52F
 DabEventFlags DabEventLog::pending() const noexcept
 {
     return pending_;
 }
 
-// uses-cert: stamp GOLD D6AF-FFF6-F5DE-03A1
+// uses-cert: stamp GOLD 1797-E246-F991-8827
 void DabEventLog::clear() noexcept
 {
     pending_ = DabEventFlags{};
 }
 
-// uses-cert: stamp GOLD DCDD-7D25-AEC4-48FE
+// uses-cert: stamp GOLD 039E-6CD7-39AE-55F7
 RadioResult<DabEventFlags> parseEventStatus(const SiReply& reply) noexcept
 {
     const auto payload = reply.payload();

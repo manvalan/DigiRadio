@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F09-6843-BDC0-BD9C
+// uses-cert: stamp-file GOLD 991B-13D9-F223-25F1
 /// @file
 /// Verdict of bootSafe().
 
@@ -15,7 +15,7 @@ static_assert(kBootSafeDetails.size() ==
                       1,
               "kBootSafeDetails needs one word for every PlatformError");
 
-// uses-cert: stamp GOLD 1996-F294-93D1-EA7A
+// uses-cert: stamp GOLD BCE1-733F-85C7-DD76
 void AnalogGateCheck::onBootSafe(const platform::PlatformStatus& outcome,
                                  std::uint32_t nowMs)
 {
@@ -28,7 +28,7 @@ void AnalogGateCheck::onBootSafe(const platform::PlatformStatus& outcome,
         makeReading(Outcome::Failed, kBootSafeDetails[index], nowMs));
 }
 
-// uses-cert: stamp GOLD 428E-97BF-C9C6-AC1D
+// uses-cert: stamp GOLD A2B8-7767-62A0-E31A
 Reading AnalogGateCheck::read() const
 {
     return cell_.read();

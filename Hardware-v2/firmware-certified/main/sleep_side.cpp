@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74F8-8C44-EBBC-C636
+// uses-cert: stamp-file GOLD 9901-9AC9-ABFA-97EA
 /// @file
 /// The sleep timer over its parts.
 #include "sleep_side.hpp"
@@ -8,7 +8,7 @@
 
 namespace firmware {
 
-// uses-cert: stamp GOLD EBBE-210C-96BC-5445
+// uses-cert: stamp GOLD 6317-A4A5-1D64-E6F3
 SleepSources sleepSourcesOf(
     AudioSide& audio, const svc::IAnalogStatus& analog) noexcept
 {
@@ -17,7 +17,7 @@ SleepSources sleepSourcesOf(
             audio.services.library.playback};
 }
 
-// uses-cert: stamp GOLD EDD7-04E2-C20E-4C8A
+// uses-cert: stamp GOLD A056-2CC2-0D10-A826
 SleepSide::SleepSide(
     const SleepSources& sources, ListenSide& listening) noexcept
     : desk(sources.analog),

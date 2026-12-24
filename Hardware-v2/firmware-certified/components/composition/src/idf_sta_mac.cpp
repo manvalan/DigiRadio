@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 888E-7454-9A04-61C5
+// uses-cert: stamp-file GOLD 589A-6A7F-E64D-673F
 /// @file
 /// The Wi-Fi station address read from the chip.
 #include "composition/sta_mac.hpp"
@@ -7,7 +7,7 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD 9168-4CB8-82FF-33E7
+// uses-cert: stamp GOLD 11D0-8E1B-5F63-0EF9
 std::optional<net_shell::MacAddress> IdfStaMac::read() const
 {
     net_shell::MacAddress mac{};

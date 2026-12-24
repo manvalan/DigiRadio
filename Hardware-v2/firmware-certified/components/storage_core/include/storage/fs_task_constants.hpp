@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0867-388E-4C60-6B8B
+// uses-cert: stamp-file GOLD 863E-11B1-29B9-F2B9
 /// @file
 /// Waits of the fs task. Values only: no function lives here.
 #pragma once

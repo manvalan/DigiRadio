@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E1F-61EB-BCDA-0D6E
+// uses-cert: stamp-file GOLD F9E0-BBDB-E6F0-9F3F
 /// @file
 /// Contract tests of GET /api/tuner/status.
 
@@ -16,7 +16,7 @@ namespace {
 using api_test::expectRequiredMembers;
 
 /// The FM status of the legacy serialise test.
-// uses-cert: stamp GOLD 0063-CE1A-6741-78B6
+// uses-cert: stamp GOLD 7685-9937-2807-8481
 api::TunerStatusView fmStatus()
 {
     api::FmPartView fm;
@@ -25,7 +25,7 @@ api::TunerStatusView fmStatus()
 }
 
 /// The DAB status of the legacy playing test.
-// uses-cert: stamp GOLD 89DB-0FDD-1892-D140
+// uses-cert: stamp GOLD 731C-DDCA-795C-28E6
 api::TunerStatusView dabStatus()
 {
     api::DabPartView dab;
@@ -35,7 +35,7 @@ api::TunerStatusView dabStatus()
     return {true, api::TunerBand::Dab, true, api_test::kVolume, {}, dab};
 }
 
-// uses-cert: stamp GOLD 60A8-2DED-DFA1-7D15
+// uses-cert: stamp GOLD E0B6-1450-6FF5-900E
 TEST(TunerStatusCodec, WritesTheLegacyFmBody)
 {
     EXPECT_EQ(api::serializeTunerStatus(fmStatus()),
@@ -44,7 +44,7 @@ TEST(TunerStatusCodec, WritesTheLegacyFmBody)
               R"("snr_db":25,"stereo":true},"dab":null})");
 }
 
-// uses-cert: stamp GOLD 8F62-A267-4096-2E0A
+// uses-cert: stamp GOLD 6D3F-5522-8DD6-919E
 TEST(TunerStatusCodec, WritesTheLegacyDabBody)
 {
     EXPECT_EQ(api::serializeTunerStatus(dabStatus()),
@@ -53,7 +53,7 @@ TEST(TunerStatusCodec, WritesTheLegacyDabBody)
               R"("playing_component_id":7},"fm":null})");
 }
 
-// uses-cert: stamp GOLD ED0C-A3F5-1B8F-67D6
+// uses-cert: stamp GOLD 8359-2BC0-5BF8-F1ED
 TEST(TunerStatusCodec, WritesEveryFmMemberInTheLegacyOrder)
 {
     api::TunerStatusView status = fmStatus();
@@ -73,7 +73,7 @@ TEST(TunerStatusCodec, WritesEveryFmMemberInTheLegacyOrder)
 }
 
 /// PTY and clock time are the fields added after the legacy ones.
-// uses-cert: stamp GOLD CA2E-D59F-06B3-027B
+// uses-cert: stamp GOLD ED48-065A-231C-98AE
 TEST(TunerStatusCodec, AddsProgrammeTypeAndClock)
 {
     api::TunerStatusView status = fmStatus();
@@ -87,7 +87,7 @@ TEST(TunerStatusCodec, AddsProgrammeTypeAndClock)
         << body;
 }
 
-// uses-cert: stamp GOLD FE9B-3889-FC47-336E
+// uses-cert: stamp GOLD A2AB-1913-525F-E38D
 TEST(TunerStatusCodec, WritesEveryDabMemberInTheLegacyOrder)
 {
     api::TunerStatusView status = dabStatus();
@@ -106,7 +106,7 @@ TEST(TunerStatusCodec, WritesEveryDabMemberInTheLegacyOrder)
         << body;
 }
 
-// uses-cert: stamp GOLD D888-0BE2-A569-5941
+// uses-cert: stamp GOLD D6EB-C02E-47CF-AE58
 TEST(TunerStatusCodec, WritesNullForAnAbsentPart)
 {
     api::TunerStatusView status;
@@ -115,7 +115,7 @@ TEST(TunerStatusCodec, WritesNullForAnAbsentPart)
               R"("fm":null,"dab":null})");
 }
 
-// uses-cert: stamp GOLD 9EE9-E4C8-5A1C-5457
+// uses-cert: stamp GOLD 6993-0899-BDE7-CDC3
 TEST(TunerStatusCodec, HasEveryMemberTheAppRequiresOnFm)
 {
     const std::string body = api::serializeTunerStatus(fmStatus());
@@ -127,7 +127,7 @@ TEST(TunerStatusCodec, HasEveryMemberTheAppRequiresOnFm)
     EXPECT_TRUE(fm->integer("frequency_khz").has_value());
 }
 
-// uses-cert: stamp GOLD 746C-8148-8147-EEB6
+// uses-cert: stamp GOLD 3423-1E5B-413E-D851
 TEST(TunerStatusCodec, HasEveryMemberTheAppRequiresOnDab)
 {
     const std::string body = api::serializeTunerStatus(dabStatus());

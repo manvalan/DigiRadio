@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 192C-15F5-CA0B-156F
+// uses-cert: stamp-file GOLD B085-2BD8-EB3F-7039
 /// @file
 /// IDs, clocks and labels of the U3 hand-over tests. Values only.
 #pragma once

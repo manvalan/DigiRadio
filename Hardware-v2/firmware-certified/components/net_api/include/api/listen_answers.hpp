@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D03-E9D5-3BE2-F35C
+// uses-cert: stamp-file GOLD 5C48-83CC-1E81-DFE9
 /// @file
 /// What a listening command answers before it reaches the tuner.
 #pragma once
@@ -14,7 +14,7 @@
 namespace api {
 
 /// What the listening routes use; everything outlives the endpoints.
-// uses-cert: stamp GOLD BD9E-64C3-7AC4-2E62
+// uses-cert: stamp GOLD BABD-3915-2883-BE40
 struct ListenPorts {
     /// Powers the analog side on for a listening command.
     IListenStart& start;

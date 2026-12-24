@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CC6-1E44-B6FC-D88A
+// uses-cert: stamp-file GOLD 765D-BF81-8D96-E39C
 /// @file
 /// The merge of neighbouring channels.
 
@@ -9,7 +9,7 @@ namespace radio {
 namespace {
 
 /// Whether above is the station of below heard one channel away.
-// uses-cert: stamp GOLD FAD4-D68D-FE18-E9CB
+// uses-cert: stamp GOLD 3EF4-EF9C-8C70-0BF4
 bool isSame(const FoundFm& below, const FoundFm& above) noexcept
 {
     const bool close = above.frequency.frequency() -
@@ -22,7 +22,7 @@ bool isSame(const FoundFm& below, const FoundFm& above) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9922-065D-675A-3B65
+// uses-cert: stamp GOLD 2A98-1342-C129-84F9
 void AdjacentMerge::take(const FoundFm& station, IScanSink& sink)
 {
     if (held_ && isSame(*held_, station)) {
@@ -36,7 +36,7 @@ void AdjacentMerge::take(const FoundFm& station, IScanSink& sink)
     ++count_;
 }
 
-// uses-cert: stamp GOLD 6E9F-6BD6-A0AB-90BA
+// uses-cert: stamp GOLD 9CA9-0A56-3AC2-9BCD
 void AdjacentMerge::flush(IScanSink& sink)
 {
     if (held_) {
@@ -45,7 +45,7 @@ void AdjacentMerge::flush(IScanSink& sink)
     }
 }
 
-// uses-cert: stamp GOLD 9E35-5971-6B0A-673B
+// uses-cert: stamp GOLD F8A0-D60D-50A5-E0B8
 std::size_t AdjacentMerge::count() const noexcept
 {
     return count_;

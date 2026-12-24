@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2811-4317-B985-FD6D
+// uses-cert: stamp-file GOLD 06C6-D825-6747-6A10
 /// @file
 /// Reads the linking of the service on air from the chip.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// Commands 0xB7, 0xC1 and 0xBF. About 1 KB: keep it static.
-// uses-cert: stamp GOLD D5FD-08DD-C52E-DC58
+// uses-cert: stamp GOLD 6271-11CE-445A-6DD2
 class DabLinkReader {
 public:
     /// Asks for the linking events (property 0xB300) and reads what the

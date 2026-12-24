@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DFD3-FEB3-74DA-BF79
+// uses-cert: stamp-file GOLD CEF1-A357-579B-6235
 /// @file
 /// Host tests of the clock time of group 4A.
 
@@ -10,7 +10,7 @@
 namespace {
 
 /// A 4A group of these words.
-// uses-cert: stamp GOLD F9B8-FD01-2539-9BEE
+// uses-cert: stamp GOLD 3B2A-13C8-B0F2-3177
 radio::RdsGroup clockGroup(const radio_test::ClockWords& words,
                            std::uint8_t errors = 0)
 {
@@ -19,14 +19,14 @@ radio::RdsGroup clockGroup(const radio_test::ClockWords& words,
 }
 
 /// A read instant.
-// uses-cert: stamp GOLD 41D1-DE9D-839E-4A1D
+// uses-cert: stamp GOLD 54DD-9433-5E7E-BEF7
 core::Instant<core::ms> at(std::int64_t ms)
 {
     return core::Instant<core::ms>{core::Delay<core::ms>{ms}};
 }
 
 /// Seconds of the trusted reading, or -1.
-// uses-cert: stamp GOLD 34DA-2DB4-0203-6FE4
+// uses-cert: stamp GOLD 02DB-F9C3-C2E0-D25E
 std::int64_t trustedSeconds(const radio::CtTracker& ct)
 {
     const auto reading = ct.trusted();
@@ -34,7 +34,7 @@ std::int64_t trustedSeconds(const radio::CtTracker& ct)
 }
 
 /// The seconds a group decodes to, or -1.
-// uses-cert: stamp GOLD 5D3F-7F91-9795-25E9
+// uses-cert: stamp GOLD 1A3D-F27F-380E-F9EF
 std::int64_t decoded(const radio_test::ClockWords& words,
                      std::uint8_t errors = 0)
 {
@@ -45,7 +45,7 @@ std::int64_t decoded(const radio_test::ClockWords& words,
 }  // namespace
 
 /// UTC from MJD, hour and minute; the local offset is not applied.
-// uses-cert: stamp GOLD 8C51-6C5D-9E95-2B87
+// uses-cert: stamp GOLD 5171-AAB3-1632-81FC
 TEST(ClockTime, DecodesUtc)
 {
     EXPECT_EQ(decoded(radio_test::kAt0530), radio_test::kUnixAt0530);
@@ -53,7 +53,7 @@ TEST(ClockTime, DecodesUtc)
 }
 
 /// Unset or impossible values are no time.
-// uses-cert: stamp GOLD 4933-372E-6ED5-3CE6
+// uses-cert: stamp GOLD BB14-4211-74FA-1442
 TEST(ClockTime, RefusesImplausible)
 {
     EXPECT_EQ(decoded(radio_test::kNotSet), -1);
@@ -64,7 +64,7 @@ TEST(ClockTime, RefusesImplausible)
 }
 
 /// Rejected blocks and other groups are no time.
-// uses-cert: stamp GOLD 0B1F-D202-A56A-5C13
+// uses-cert: stamp GOLD 189F-2DB0-3C55-71F1
 TEST(ClockTime, RefusesBadBlocks)
 {
     EXPECT_EQ(decoded(radio_test::kAt0530, radio_test::kBleDLost), -1);
@@ -74,7 +74,7 @@ TEST(ClockTime, RefusesBadBlocks)
 }
 
 /// The first time is offered to views, not to the clock.
-// uses-cert: stamp GOLD E416-708B-0D46-89F5
+// uses-cert: stamp GOLD B8B3-AE98-17F8-7CA4
 TEST(CtTracker, FirstReadingIsNotTrusted)
 {
     radio::CtTracker ct;
@@ -85,7 +85,7 @@ TEST(CtTracker, FirstReadingIsNotTrusted)
 }
 
 /// A second time that moved like the board clock makes it trusted.
-// uses-cert: stamp GOLD 0301-AA6A-D0AC-1D53
+// uses-cert: stamp GOLD 1686-7398-3BF9-5C7C
 TEST(CtTracker, CoherentSecondReadingIsTrusted)
 {
     radio::CtTracker ct;
@@ -96,7 +96,7 @@ TEST(CtTracker, CoherentSecondReadingIsTrusted)
 }
 
 /// A jump, a slow read or the same group twice is not coherent.
-// uses-cert: stamp GOLD 0AF8-621E-A028-374D
+// uses-cert: stamp GOLD CF33-D03F-3656-494D
 TEST(CtTracker, IncoherentReadingsAreNotTrusted)
 {
     radio::CtTracker ct;
@@ -111,7 +111,7 @@ TEST(CtTracker, IncoherentReadingsAreNotTrusted)
 }
 
 /// reset() forgets both.
-// uses-cert: stamp GOLD 636D-F2C7-E8E0-DF32
+// uses-cert: stamp GOLD 7117-3109-BE54-04E4
 TEST(CtTracker, ResetForgets)
 {
     radio::CtTracker ct;

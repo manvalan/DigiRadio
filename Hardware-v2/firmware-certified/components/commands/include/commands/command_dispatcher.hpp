@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 52E9-7548-F325-A82E
+// uses-cert: stamp-file GOLD CB2C-F60D-D303-8B4A
 /// @file
 /// Turns a person's command or stored preference into command tokens.
 #pragma once
@@ -29,7 +29,7 @@ enum class PresetReason : std::uint8_t {
 /// and BLE front ends ask for a person's commands; the composition and the
 /// alarms ask for the stored preference, which the policy must allow. It
 /// keeps no state of its own.
-// uses-cert: stamp GOLD 4B66-5F4F-9ABE-F8E6
+// uses-cert: stamp GOLD FE7B-304B-C10A-F3E8
 class CommandDispatcher {
 public:
     /// A dispatcher that stores nothing when a person switches off.
@@ -37,7 +37,7 @@ public:
 
     /// Stores the preference Off in it when a person switches the analog
     /// domain off; it must outlive the dispatcher.
-    // uses-cert: stamp GOLD F56C-EC44-B04B-A633
+    // uses-cert: stamp GOLD D46F-F3FF-B0C5-1DBB
     explicit CommandDispatcher(power::IAnalogPreference& preference) noexcept
         : preference_{&preference}
     {

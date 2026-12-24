@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDBE-8965-6F76-E807
+// uses-cert: stamp-file GOLD BD8E-5F2B-04C5-4686
 /// @file
 /// Host tests of the charge current limit.
 
@@ -13,14 +13,14 @@ using platform::PlatformError;
 using power::ChargeLimit;
 
 /// The limit asked for the milliamps.
-// uses-cert: stamp GOLD 117C-F738-1317-F465
+// uses-cert: stamp GOLD 7954-E735-F35E-98F7
 auto makeLimit(std::int32_t ma)
 {
     return ChargeLimit::make(core::Current<core::mA>{ma});
 }
 
 /// Expects that the request is refused as a bad argument.
-// uses-cert: stamp GOLD AED7-3D31-77DF-B282
+// uses-cert: stamp GOLD 04BB-5298-3A05-04E5
 void expectRefused(std::int32_t ma)
 {
     const auto limit = ChargeLimit::make(core::Current<core::mA>{ma});
@@ -30,7 +30,7 @@ void expectRefused(std::int32_t ma)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F68E-F625-B723-6C8D
+// uses-cert: stamp GOLD 5653-256D-C762-3114
 TEST(ChargeLimit, ZeroIsCodeZero)
 {
     const auto limit = ChargeLimit::make(core::Current<core::mA>{0});
@@ -38,7 +38,7 @@ TEST(ChargeLimit, ZeroIsCodeZero)
     EXPECT_EQ(limit->ichgCode().value(), 0);
 }
 
-// uses-cert: stamp GOLD DBC6-0806-E840-C985
+// uses-cert: stamp GOLD 9F9E-A409-DEF6-BA70
 TEST(ChargeLimit, LessThanOneStepRoundsDownToZero)
 {
     const auto limit =
@@ -47,7 +47,7 @@ TEST(ChargeLimit, LessThanOneStepRoundsDownToZero)
     EXPECT_EQ(limit->current().value(), 0);
 }
 
-// uses-cert: stamp GOLD F9C4-6F80-1E03-0D25
+// uses-cert: stamp GOLD C869-CD84-D581-4C0A
 TEST(ChargeLimit, OneStepIsCodeOne)
 {
     const auto limit =
@@ -57,7 +57,7 @@ TEST(ChargeLimit, OneStepIsCodeOne)
     EXPECT_EQ(limit->current().value(), power_test::kOneStepMa);
 }
 
-// uses-cert: stamp GOLD 6803-0DCE-EC49-20F0
+// uses-cert: stamp GOLD 4247-939C-582E-F0E0
 TEST(ChargeLimit, BoardMaximumIsCodeSixteen)
 {
     const auto limit =
@@ -66,19 +66,19 @@ TEST(ChargeLimit, BoardMaximumIsCodeSixteen)
     EXPECT_EQ(limit->ichgCode().value(), power_test::kExpectedMaxChargeCode);
 }
 
-// uses-cert: stamp GOLD 78FA-23B7-423E-2D03
+// uses-cert: stamp GOLD 2F0E-EA35-6501-1BAC
 TEST(ChargeLimit, OneAboveTheMaximumIsRefused)
 {
     expectRefused(power_test::kAboveMaxChargeMa);
 }
 
-// uses-cert: stamp GOLD D613-D7FB-FFD2-0060
+// uses-cert: stamp GOLD EB87-7C2D-555E-AAF3
 TEST(ChargeLimit, ChipDefaultCurrentIsRefused)
 {
     expectRefused(power_test::kChipDefaultChargeMa);
 }
 
-// uses-cert: stamp GOLD 4F8D-2757-B692-8B84
+// uses-cert: stamp GOLD 2067-69D1-377E-FAE6
 TEST(ChargeLimit, ANegativeRequestIsRefused)
 {
     expectRefused(-power_test::kOneStepMa);

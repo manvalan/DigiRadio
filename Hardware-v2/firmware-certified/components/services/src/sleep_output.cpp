@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C12-28FC-CADE-7E59
+// uses-cert: stamp-file GOLD C349-44A8-0F81-22C4
 /// @file
 /// The commands of a sleep.
 
@@ -6,7 +6,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD B08C-0294-D8AA-AEF3
+// uses-cert: stamp GOLD CF39-0333-04CE-D64A
 SleepOutput::SleepOutput(IVolume& volume, IStandby& standby,
                          const IAnalogStatus& analog,
                          const IPlaybackView& view) noexcept
@@ -14,7 +14,7 @@ SleepOutput::SleepOutput(IVolume& volume, IStandby& standby,
 {
 }
 
-// uses-cert: stamp GOLD 728D-F315-85D9-68EB
+// uses-cert: stamp GOLD 5AEC-3861-E202-B194
 std::expected<void, SleepOutputError> SleepOutput::fade(FadeProgress progress)
 {
     if (!powered()) {
@@ -23,7 +23,7 @@ std::expected<void, SleepOutputError> SleepOutput::fade(FadeProgress progress)
     return set(fadedVolume(view_.current().volume(), progress));
 }
 
-// uses-cert: stamp GOLD C3AA-A1DE-3A48-6039
+// uses-cert: stamp GOLD 9C8E-E423-E37F-4B2F
 std::expected<void, SleepOutputError> SleepOutput::restore()
 {
     if (!powered()) {
@@ -32,7 +32,7 @@ std::expected<void, SleepOutputError> SleepOutput::restore()
     return set(view_.current().volume());
 }
 
-// uses-cert: stamp GOLD 360C-48EF-23BD-304E
+// uses-cert: stamp GOLD 71F9-E31F-3FDB-D7CB
 std::expected<void, SleepOutputError> SleepOutput::resume()
 {
     if (!powered()) {
@@ -48,10 +48,10 @@ std::expected<void, SleepOutputError> SleepOutput::resume()
     return {};
 }
 
-// uses-cert: stamp GOLD EFA1-05EC-40FF-E44F
+// uses-cert: stamp GOLD 51EB-91CD-9593-6D69
 bool SleepOutput::powered() const { return analog_.analogOn(); }
 
-// uses-cert: stamp GOLD 77BF-9374-40AB-31C5
+// uses-cert: stamp GOLD 1EF1-323D-9B7D-07D0
 std::expected<void, SleepOutputError> SleepOutput::set(
     core::VolumeLevel volume)
 {

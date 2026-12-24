@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32F3-6FD3-E1D4-0075
+// uses-cert: stamp-file GOLD 34CF-2FEA-2118-59BC
 /// @file
 /// ESP-IDF implementation of the NVS seam. Each method forwards one call.
 #pragma once
@@ -12,7 +12,7 @@
 namespace boot_shell {
 
 /// Forwards every NVS call to ESP-IDF. Compiled for the target only.
-// uses-cert: stamp GOLD 4E08-90FE-16F9-7E34
+// uses-cert: stamp GOLD 37F6-9F1D-5054-AD6E
 class IdfNvsApi final : public IEspNvsApi {
 public:
     /// Starts the NVS storage; never erases it.

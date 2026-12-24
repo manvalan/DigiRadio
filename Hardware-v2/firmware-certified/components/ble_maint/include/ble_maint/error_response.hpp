@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0573-0785-7570-C080
+// uses-cert: stamp-file GOLD 6DD8-F41E-C5C8-8C9A
 /// @file
 /// The error answer of the endpoints of the maintenance link.
 #pragma once

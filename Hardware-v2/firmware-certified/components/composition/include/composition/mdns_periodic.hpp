@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B72-295F-DBD2-D57F
+// uses-cert: stamp-file GOLD 8700-CD39-CBDD-B188
 /// @file
 /// Announcement of the board on the local network, from the services loop.
 #pragma once
@@ -18,7 +18,7 @@ namespace composition {
 /// responder then follows the address changes by itself, so a published
 /// announcement is never repeated. Without the station address nothing is
 /// announced: the name would not be the one of the board.
-// uses-cert: stamp GOLD AFEA-1121-8801-5D9B
+// uses-cert: stamp GOLD 08CF-8C3C-A263-BBCB
 class MdnsPeriodic final : public core::IPeriodic {
 public:
     /// The responder, the address reader and the stack status must outlive

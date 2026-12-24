@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61B3-B551-AD1A-FAA7
+// uses-cert: stamp-file GOLD A0C2-B77E-B024-9334
 /// @file
 /// The periodic measure of all meters and bands.
 
@@ -23,18 +23,18 @@ using dsp::meter_test::kHalfScale;
 using dsp::meter_test::kHalfScaleLevel;
 
 /// The sweeper on a fake bus, with a demand and a clock.
-// uses-cert: stamp GOLD BB32-9B3D-99D7-A094
+// uses-cert: stamp GOLD 9782-FFB3-1DF4-0281
 class MeterSweeperTest : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD BED9-4378-3229-C07C
+    // uses-cert: stamp GOLD 5BD7-39A1-D8BE-04CA
     MeterSweeperTest() { bus_.steady = kHalfScale; }
 
     /// Someone asks now.
-    // uses-cert: stamp GOLD 8E3B-55C5-3448-7336
+    // uses-cert: stamp GOLD 37E6-E713-C47D-FC13
     void ask() { demand_.note(clock_.now()); }
 
     /// Lets time pass, then steps.
-    // uses-cert: stamp GOLD C912-570A-3600-349E
+    // uses-cert: stamp GOLD AB48-6662-3CCB-6109
     void stepAfter(std::chrono::milliseconds wait)
     {
         clock_.advance(wait);
@@ -48,7 +48,7 @@ protected:
     dsp::MeterSweeper sweeper_{{bus_, delay_, clock_, demand_}};
 };
 
-// uses-cert: stamp GOLD B81D-29A1-DB05-7152
+// uses-cert: stamp GOLD 1D8D-A7CC-E53D-5178
 TEST_F(MeterSweeperTest, WithoutDemandTheBusIsQuiet)
 {
     stepAfter(dsp::kMeterSweepPeriod);
@@ -56,7 +56,7 @@ TEST_F(MeterSweeperTest, WithoutDemandTheBusIsQuiet)
     EXPECT_FALSE(sweeper_.latest());
 }
 
-// uses-cert: stamp GOLD A4FF-415F-D177-A607
+// uses-cert: stamp GOLD 9254-07BD-01AB-4B7D
 TEST_F(MeterSweeperTest, MeasuresEveryMeterAndBand)
 {
     bus_.words.assign(dsp::kSweepReads, kFullScale);
@@ -72,7 +72,7 @@ TEST_F(MeterSweeperTest, MeasuresEveryMeterAndBand)
     EXPECT_EQ(sweep.at, clock_.now());
 }
 
-// uses-cert: stamp GOLD 145C-691C-938D-20A6
+// uses-cert: stamp GOLD C349-45E9-DF2F-F563
 TEST_F(MeterSweeperTest, ReadsEveryCellOfTheExport)
 {
     ask();
@@ -85,7 +85,7 @@ TEST_F(MeterSweeperTest, ReadsEveryCellOfTheExport)
     EXPECT_EQ(std::ranges::count(bus_.addresses, cell), dsp::kSweepReads);
 }
 
-// uses-cert: stamp GOLD 2828-4819-94F3-9D9E
+// uses-cert: stamp GOLD 6920-A352-2583-6AFF
 TEST_F(MeterSweeperTest, MeasuresOncePerPeriod)
 {
     ask();
@@ -97,7 +97,7 @@ TEST_F(MeterSweeperTest, MeasuresOncePerPeriod)
     EXPECT_EQ(bus_.addresses.size(), reads + reads);
 }
 
-// uses-cert: stamp GOLD 1176-F186-BF32-86CB
+// uses-cert: stamp GOLD 3068-91BE-7203-B251
 TEST_F(MeterSweeperTest, StopsWhenNobodyAsksAnyMore)
 {
     ask();
@@ -107,7 +107,7 @@ TEST_F(MeterSweeperTest, StopsWhenNobodyAsksAnyMore)
     EXPECT_EQ(bus_.addresses.size(), reads);
 }
 
-// uses-cert: stamp GOLD 1605-D2B3-3845-0B60
+// uses-cert: stamp GOLD 9CD7-5855-C610-A4E8
 TEST_F(MeterSweeperTest, ABusErrorKeepsThePreviousSweepWhichAges)
 {
     ask();
@@ -120,7 +120,7 @@ TEST_F(MeterSweeperTest, ABusErrorKeepsThePreviousSweepWhichAges)
     EXPECT_EQ(sweeper_.latest()->at, taken);
 }
 
-// uses-cert: stamp GOLD 73BF-9BB1-16DC-50EE
+// uses-cert: stamp GOLD 87FD-2F51-BC01-51FB
 TEST_F(MeterSweeperTest, AHoldKeepsTheBusQuietForTheQuietTime)
 {
     ask();
@@ -131,7 +131,7 @@ TEST_F(MeterSweeperTest, AHoldKeepsTheBusQuietForTheQuietTime)
     EXPECT_FALSE(bus_.addresses.empty());
 }
 
-// uses-cert: stamp GOLD 0E2C-BA83-0DAE-BD72
+// uses-cert: stamp GOLD 1A10-404B-9310-6CD8
 TEST_F(MeterSweeperTest, ForgetDropsTheSweepAndHolds)
 {
     ask();
@@ -145,7 +145,7 @@ TEST_F(MeterSweeperTest, ForgetDropsTheSweepAndHolds)
 
 /// The waits, the bits at the SPI clock and an allowance for the driver stay
 /// under half the period of the task.
-// uses-cert: stamp GOLD BBBF-1925-7874-DCA0
+// uses-cert: stamp GOLD 3F62-2533-BA59-7689
 TEST_F(MeterSweeperTest, ASweepTakesLessThanHalfTheTaskPeriod)
 {
     ask();

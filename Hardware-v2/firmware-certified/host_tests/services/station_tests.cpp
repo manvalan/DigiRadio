@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D191-068A-DA85-2167
+// uses-cert: stamp-file GOLD 6088-4D04-C006-7F10
 /// @file
 /// Tests of the station value and of its small parts.
 #include <gtest/gtest.h>
@@ -18,7 +18,7 @@ using svc::StationError;
 using svc::StationName;
 
 /// Name that the tests know is valid.
-// uses-cert: stamp GOLD 45A1-99C3-0A04-6B1D
+// uses-cert: stamp GOLD 7BEB-8D5A-E751-817C
 StationName goodName()
 {
     return *StationName::make(station_test::kName);
@@ -27,7 +27,7 @@ StationName goodName()
 }  // namespace
 
 /// A preset slot exists only from 1 to 20.
-// uses-cert: stamp GOLD 694B-3564-D168-0DD8
+// uses-cert: stamp GOLD 6777-63D9-45C3-58F2
 TEST(PresetSlotTest, AcceptsOnlySlotsInRange)
 {
     using namespace station_test;
@@ -40,7 +40,7 @@ TEST(PresetSlotTest, AcceptsOnlySlotsInRange)
 }
 
 /// A station name has from 1 to 32 bytes.
-// uses-cert: stamp GOLD A535-2D1D-0FF5-B019
+// uses-cert: stamp GOLD E1CA-D01B-B848-9D8F
 TEST(StationNameTest, AcceptsOnlyNamesThatFit)
 {
     using namespace station_test;
@@ -52,7 +52,7 @@ TEST(StationNameTest, AcceptsOnlyNamesThatFit)
 }
 
 /// An FM station keeps its frequency, its name and its preset key.
-// uses-cert: stamp GOLD C55B-E437-C020-FFE1
+// uses-cert: stamp GOLD 07BB-ED6A-9B7B-8B8F
 TEST(StationFmTest, KeepsFrequencyNameAndSlot)
 {
     using namespace station_test;
@@ -68,7 +68,7 @@ TEST(StationFmTest, KeepsFrequencyNameAndSlot)
 }
 
 /// A frequency outside the band or off the raster is refused.
-// uses-cert: stamp GOLD 50E8-014A-3AFA-58C1
+// uses-cert: stamp GOLD 180D-A8BB-7990-D1E9
 TEST(StationFmTest, RefusesFrequencyOutOfBandOrOffRaster)
 {
     using namespace station_test;
@@ -81,7 +81,7 @@ TEST(StationFmTest, RefusesFrequencyOutOfBandOrOffRaster)
 }
 
 /// A DAB station keeps the ensemble and the service to play.
-// uses-cert: stamp GOLD FA20-2D05-FDDA-6010
+// uses-cert: stamp GOLD 96CE-25B5-DD21-1BA8
 TEST(StationDabTest, KeepsItsTarget)
 {
     using namespace station_test;
@@ -95,7 +95,7 @@ TEST(StationDabTest, KeepsItsTarget)
 }
 
 /// The DAB table has the indices from 0 to 37.
-// uses-cert: stamp GOLD BA5B-7BC8-C6E1-1545
+// uses-cert: stamp GOLD 4A7D-1830-4E91-1AB7
 TEST(StationDabTest, AcceptsOnlyIndicesOfTheTable)
 {
     using namespace station_test;
@@ -108,7 +108,7 @@ TEST(StationDabTest, AcceptsOnlyIndicesOfTheTable)
 }
 
 /// The same frequency is the same station, whatever its name and key.
-// uses-cert: stamp GOLD ABB0-475D-ABB9-E3C6
+// uses-cert: stamp GOLD 447E-1E67-D945-B980
 TEST(StationTargetTest, FmComparesTheFrequency)
 {
     using namespace station_test;
@@ -122,7 +122,7 @@ TEST(StationTargetTest, FmComparesTheFrequency)
 }
 
 /// DAB compares index, service and component; FM is never DAB.
-// uses-cert: stamp GOLD E1BA-7F95-14FC-1534
+// uses-cert: stamp GOLD FB52-59C9-F6AF-CAC8
 TEST(StationTargetTest, DabComparesIndexServiceAndComponent)
 {
     using namespace station_test;
@@ -142,7 +142,7 @@ TEST(StationTargetTest, DabComparesIndexServiceAndComponent)
 }
 
 /// The tuning target of a station is its frequency or its DAB target.
-// uses-cert: stamp GOLD 3FDB-354C-E128-A917
+// uses-cert: stamp GOLD F1B6-8BB3-BDDA-21E6
 TEST(StationTuneTargetTest, TellsWhatToTune)
 {
     using namespace station_test;
@@ -154,7 +154,7 @@ TEST(StationTuneTargetTest, TellsWhatToTune)
 }
 
 /// A tuning target is accepted only when a station could have it.
-// uses-cert: stamp GOLD E5FA-A8E9-E3E0-9173
+// uses-cert: stamp GOLD 870E-E322-7AB1-18F3
 TEST(TuneTargetTest, IsCheckedByTheRulesOfAStation)
 {
     using namespace station_test;

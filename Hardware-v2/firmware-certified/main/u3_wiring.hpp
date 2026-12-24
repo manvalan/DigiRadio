@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2E2-A0B7-C38F-F906
+// uses-cert: stamp-file GOLD 3BD4-3BF3-DA1C-CCA8
 /// @file
 /// U3 without a filesystem: read by hand through its pads at the boot and
 /// in the services loop, for the flash_u3 check. No SPI3 and no esp_flash.
@@ -16,7 +16,7 @@
 namespace firmware {
 
 /// U3 of the board. Its tick keeps the verdict of flash_u3 true.
-// uses-cert: stamp GOLD 7073-0128-40A8-F03C
+// uses-cert: stamp GOLD 3855-F12A-1AF7-6962
 struct U3Side final : public core::IPeriodic {
     /// Looks at U3 and gives the check its verdict. Call it once, from the
     /// boot task, before the services task.
@@ -36,7 +36,7 @@ struct U3Side final : public core::IPeriodic {
 };
 
 /// What the services task ticks, and U3 that is one of its steps.
-// uses-cert: stamp GOLD C066-918B-4B90-FBDE
+// uses-cert: stamp GOLD CF76-5B18-7B6D-C4BC
 struct ServicesLoop {
     /// Builds the loop; starts nothing. The power side, the audio loop and
     /// the parts of the listening and of the sleep must outlive it.

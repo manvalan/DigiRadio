@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DBA-9FAF-7791-1D24
+// uses-cert: stamp-file GOLD CDFF-3B93-1F38-F356
 /// @file
 /// What a scan finds.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio {
 
 /// One FM station of the list.
-// uses-cert: stamp GOLD BE48-9F23-787F-6843
+// uses-cert: stamp GOLD 6062-E406-C0F7-7CF7
 struct FoundFm {
     /// Its channel.
     FmFrequency frequency;
@@ -32,7 +32,7 @@ struct FoundFm {
 };
 
 /// One DAB audio service of the list.
-// uses-cert: stamp GOLD 5F7F-E9C7-8A90-F852
+// uses-cert: stamp GOLD ED43-EAA4-AC2D-2629
 struct FoundDab {
     /// Its channel.
     DabChannel channel;
@@ -47,7 +47,7 @@ struct FoundDab {
 };
 
 /// Identity of a DAB ensemble.
-// uses-cert: stamp GOLD E403-1A75-DD7E-7109
+// uses-cert: stamp GOLD 403F-97E9-5395-68F4
 struct DabEnsembleInfo {
     /// EId.
     DabEnsembleId id{0};
@@ -56,7 +56,7 @@ struct DabEnsembleInfo {
 };
 
 /// The measures only a DAB point has.
-// uses-cert: stamp GOLD FD27-7887-8308-9C09
+// uses-cert: stamp GOLD B660-318C-FED8-FF31
 struct DabPointLevels {
     /// Carrier to noise ratio.
     core::Level<core::dB> cnr{0};
@@ -65,7 +65,7 @@ struct DabPointLevels {
 };
 
 /// One measured point of a spectrum.
-// uses-cert: stamp GOLD 4A9E-0208-0350-F442
+// uses-cert: stamp GOLD B497-7A42-CFF1-64DA
 struct SpectrumPoint {
     /// Its frequency.
     core::Frequency<core::kHz> frequency{0};

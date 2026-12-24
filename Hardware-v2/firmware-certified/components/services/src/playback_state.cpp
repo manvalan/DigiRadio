@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F031-3762-1E63-009C
+// uses-cert: stamp-file GOLD F9B5-7A56-334F-8C07
 /// @file
 /// Checks and accessors of the playback state.
 
@@ -13,7 +13,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD A377-35B8-6E1E-C2EE
+// uses-cert: stamp GOLD D95A-3676-F595-1B81
 std::expected<PlaybackState, PlaybackDecodeError> PlaybackState::create(
     std::optional<TuneTarget> lastStation, core::VolumeLevel volume,
     AudioSource source)
@@ -25,56 +25,56 @@ std::expected<PlaybackState, PlaybackDecodeError> PlaybackState::create(
     return PlaybackState(lastStation, volume, source);
 }
 
-// uses-cert: stamp GOLD 4528-8873-8373-A02E
+// uses-cert: stamp GOLD 22FD-FF3F-C8FA-3A67
 std::optional<TuneTarget> PlaybackState::lastStation() const noexcept
 {
     return lastStation_;
 }
 
-// uses-cert: stamp GOLD B8C9-89FD-AA06-74E5
+// uses-cert: stamp GOLD C87B-97FB-D150-F008
 core::VolumeLevel PlaybackState::volume() const noexcept
 {
     return volume_;
 }
 
-// uses-cert: stamp GOLD F656-4333-2FE9-9F81
+// uses-cert: stamp GOLD 68F3-CEF0-B5AE-1E30
 AudioSource PlaybackState::source() const noexcept { return source_; }
 
-// uses-cert: stamp GOLD 75D6-896C-FCE7-5C4C
+// uses-cert: stamp GOLD 025B-5CAF-949B-3D17
 PlaybackState::PlaybackState(std::optional<TuneTarget> lastStation,
                              core::VolumeLevel volume, AudioSource source)
     : lastStation_(lastStation), volume_(volume), source_(source)
 {
 }
 
-// uses-cert: stamp GOLD 9517-0E40-B477-E003
+// uses-cert: stamp GOLD 06C9-525D-360F-0640
 PlaybackState PlaybackState::defaults()
 {
     return PlaybackState(std::nullopt, kDefaultVolume, AudioSource::Fm);
 }
 
-// uses-cert: stamp GOLD 922C-FA9D-70F0-D18B
+// uses-cert: stamp GOLD 594A-D596-04F5-768C
 PlaybackState PlaybackState::atStartupVolume() const
 {
     return PlaybackState(lastStation_,
                          std::min(volume_, kStartupVolumeMax), source_);
 }
 
-// uses-cert: stamp GOLD 0C7C-B5DC-238A-DF9A
+// uses-cert: stamp GOLD 6E42-88DC-11C6-0772
 std::expected<PlaybackState, PlaybackDecodeError> PlaybackState::withStation(
     const TuneTarget& target) const
 {
     return create(target, volume_, source_);
 }
 
-// uses-cert: stamp GOLD 2F2B-3930-0205-927C
+// uses-cert: stamp GOLD 0746-CD04-CB5C-96D7
 std::expected<PlaybackState, PlaybackDecodeError> PlaybackState::withVolume(
     core::VolumeLevel volume) const
 {
     return create(lastStation_, volume, source_);
 }
 
-// uses-cert: stamp GOLD 0B61-B4B9-B831-5DE3
+// uses-cert: stamp GOLD 7F0F-C811-313C-B9FD
 std::expected<PlaybackState, PlaybackDecodeError> PlaybackState::withSource(
     AudioSource source) const
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A01-51D1-5F6A-DC3E
+// uses-cert: stamp-file GOLD 487F-B026-E723-F9F4
 /// @file
 /// The member of the health card about the copy of the network.
 #pragma once
@@ -12,7 +12,7 @@ namespace boot {
 
 /// Writes "safe_copy": whether the safe image holds the network in use, and
 /// why. It never writes the name or the password.
-// uses-cert: stamp GOLD 112C-E283-F905-9C65
+// uses-cert: stamp GOLD 623A-6979-609A-1C0D
 class SafeCopySection final : public IHealthSection {
 public:
     /// Reads the cell, which must outlive the section.

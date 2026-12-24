@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D90-1731-6462-F547
+// uses-cert: stamp-file GOLD CF80-90A0-02A8-A662
 /// @file
 /// Sole owner of one socket, and the wait for it to have something.
 #pragma once
@@ -11,14 +11,14 @@ namespace sigma_shell {
 enum class Readiness { Ready, TimedOut, Broken };
 
 /// Closes its socket when it goes.
-// uses-cert: stamp GOLD 8567-A04B-3A78-840C
+// uses-cert: stamp GOLD C4AB-06E2-0296-3CE4
 class SocketHandle {
 public:
     /// Holds no socket.
     SocketHandle() noexcept = default;
 
     /// Owns this descriptor; a negative one means no socket.
-    // uses-cert: stamp GOLD 6B1F-4214-4872-6E0B
+    // uses-cert: stamp GOLD CE47-9AE8-32D8-1806
     explicit SocketHandle(int descriptor) noexcept
         : descriptor_(descriptor) {}
 
@@ -35,11 +35,11 @@ public:
     SocketHandle& operator=(const SocketHandle&) = delete;
 
     /// True while it holds a socket.
-    // uses-cert: stamp GOLD E9FA-C04F-30A8-7BF3
+    // uses-cert: stamp GOLD E963-7B93-8C0D-9049
     [[nodiscard]] bool isOpen() const noexcept { return descriptor_ >= 0; }
 
     /// The descriptor for the socket calls.
-    // uses-cert: stamp GOLD 02EA-D8A7-B99E-8AE6
+    // uses-cert: stamp GOLD A5BB-1EB7-EB75-FEF9
     [[nodiscard]] int get() const noexcept { return descriptor_; }
 
     /// Waits at most this long for bytes or a client.

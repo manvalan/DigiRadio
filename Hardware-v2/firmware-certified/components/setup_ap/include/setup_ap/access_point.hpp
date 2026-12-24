@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F82-9E25-98D1-8BC5
+// uses-cert: stamp-file GOLD 2810-3D13-83AD-C141
 /// @file
 /// Ports of the access point and of the station that shares its radio.
 #pragma once
@@ -11,7 +11,7 @@
 namespace setup_ap {
 
 /// The access point of the radio.
-// uses-cert: stamp GOLD E6C0-9122-14FE-5EC9
+// uses-cert: stamp GOLD A3DE-05BD-F4B8-4175
 class IAccessPoint {
 public:
     /// Lets the concrete access point release its resources.

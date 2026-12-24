@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B6A6-AE1E-1005-5077
+// uses-cert: stamp-file GOLD C28D-2219-17B1-7913
 /// @file
 /// Values used by the tests of the services shell.
 #pragma once

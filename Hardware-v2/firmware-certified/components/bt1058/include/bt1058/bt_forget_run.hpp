@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EED0-D035-E366-E821
+// uses-cert: stamp-file GOLD C43A-0708-7005-8F1F
 /// @file
 /// The removal of the pairing of a speaker from the module.
 #pragma once
@@ -27,7 +27,7 @@ enum class BtForgetStep {
 /// and reads the list back; when it is still there (V2.1.2 says OK and keeps
 /// it) removes it by its index and reads again. It succeeds only when a
 /// list read back ends without the address.
-// uses-cert: stamp GOLD 59DA-960D-CDC0-3DD5
+// uses-cert: stamp GOLD 7F03-96A4-6272-0F8A
 class BtForgetRun final : public IBtJobRun {
 public:
     /// Removes the pairing of the order.

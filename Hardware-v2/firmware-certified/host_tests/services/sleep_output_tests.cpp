@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35AE-1EAB-9FBC-7604
+// uses-cert: stamp-file GOLD BFC6-2BB0-5EEE-3F05
 /// @file
 /// Tests of the commands of a sleep: which ones, in which order.
 #include <gtest/gtest.h>
@@ -14,7 +14,7 @@ using Commands = std::vector<Command>;
 /// The volume set back to the choice of the listener.
 constexpr Command kRestore{Order::Volume, kQuietChoice};
 
-// uses-cert: stamp GOLD EE45-25D2-4E92-358B
+// uses-cert: stamp GOLD 3CA2-12A8-4357-9485
 TEST(SleepOutput, FadesFromTheVolumeChosenNow)
 {
     OutputRig rig;
@@ -27,7 +27,7 @@ TEST(SleepOutput, FadesFromTheVolumeChosenNow)
 }
 
 // The end of a sleep sets the chosen volume back, and nothing else.
-// uses-cert: stamp GOLD 5C06-0B8B-A364-B30D
+// uses-cert: stamp GOLD 6007-533E-D600-43FD
 TEST(SleepOutput, RestoresTheChosenVolume)
 {
     OutputRig rig;
@@ -37,7 +37,7 @@ TEST(SleepOutput, RestoresTheChosenVolume)
     EXPECT_EQ(rig.output.restore().error(), SleepOutputError::VolumeFailed);
 }
 
-// uses-cert: stamp GOLD 7424-1B47-2AFD-347E
+// uses-cert: stamp GOLD 46C6-C19B-66B9-9F09
 TEST(SleepOutput, RestoresTheVolumeWhileStillMutedThenWakes)
 {
     OutputRig rig;
@@ -45,7 +45,7 @@ TEST(SleepOutput, RestoresTheVolumeWhileStillMutedThenWakes)
     EXPECT_EQ(rig.taken(), (Commands{kRestore, kLeave}));
 }
 
-// uses-cert: stamp GOLD FE0E-6C6C-DD37-A17E
+// uses-cert: stamp GOLD E78D-E069-8898-0E8E
 TEST(SleepOutput, DoesNotWakeWithTheWrongVolume)
 {
     OutputRig rig;
@@ -56,7 +56,7 @@ TEST(SleepOutput, DoesNotWakeWithTheWrongVolume)
     EXPECT_EQ(rig.output.resume().error(), SleepOutputError::StandbyFailed);
 }
 
-// uses-cert: stamp GOLD 6ED0-76FC-EBC6-229E
+// uses-cert: stamp GOLD F347-7E01-C1E5-007A
 TEST(SleepOutput, GivesNoCommandWithTheAnalogSupplyOff)
 {
     OutputRig rig;
@@ -68,7 +68,7 @@ TEST(SleepOutput, GivesNoCommandWithTheAnalogSupplyOff)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD 88E2-C48B-8EF5-EE52
+// uses-cert: stamp GOLD 2406-ACB9-C459-8E19
 TEST(SleepOutput, ReportsAFailedFadeStep)
 {
     OutputRig rig;

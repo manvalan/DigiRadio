@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD DFD0-0D3F-1F37-E29C
+# uses-cert: stamp-file GOLD 8B00-5DDA-0177-8222
 """Values of the DSP cell map generator. Values only, no function."""
 
 PARAM_SUFFIX = "_PARAM.h"

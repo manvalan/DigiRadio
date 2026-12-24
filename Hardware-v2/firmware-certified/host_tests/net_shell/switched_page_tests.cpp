@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0ACD-FDC1-547D-DF76
+// uses-cert: stamp-file GOLD 519D-845C-EFC7-BFE9
 /// @file
 /// GET /: the page follows the state of the access point.
 
@@ -16,7 +16,7 @@ namespace {
 using net_shell::AccessPointState;
 
 /// The selector over two fake pages.
-// uses-cert: stamp GOLD 6BD6-F930-3168-A4BE
+// uses-cert: stamp GOLD 9DB6-98E1-D740-0D55
 struct Rig {
     net_shell::FixedPage normal{
         std::as_bytes(std::span{net_shell_test::kFakePage})};
@@ -28,7 +28,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 35C8-4BD2-403C-46CF
+// uses-cert: stamp GOLD 7CF7-7E0A-F31F-BBE9
 TEST(SwitchedPage, WithTheAccessPointOffServesTheNormalPage)
 {
     const Rig rig;
@@ -37,7 +37,7 @@ TEST(SwitchedPage, WithTheAccessPointOffServesTheNormalPage)
     EXPECT_EQ(rig.page.page().size(), rig.normal.page().size());
 }
 
-// uses-cert: stamp GOLD 99C6-5578-BDCC-7FE1
+// uses-cert: stamp GOLD FE87-0CD5-AED3-1F2D
 TEST(SwitchedPage, WithTheAccessPointOnServesTheSetupPage)
 {
     Rig rig;
@@ -46,7 +46,7 @@ TEST(SwitchedPage, WithTheAccessPointOnServesTheSetupPage)
     EXPECT_EQ(rig.page.page().data(), rig.setup.page().data());
 }
 
-// uses-cert: stamp GOLD 3C56-0125-5B21-B198
+// uses-cert: stamp GOLD 9E76-96AF-3F8C-2A32
 TEST(SwitchedPage, IsReadAtEveryCall)
 {
     Rig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D03D-0B96-390F-375C
+// uses-cert: stamp-file GOLD F7BB-BAFD-9B62-3536
 /// @file
 /// Host tests of the factory that builds the record of a new password from
 /// the SRP math, the random source and the hasher.
@@ -30,11 +30,11 @@ constexpr char kText[] = "fake-new-password";
 }  // namespace
 
 /// Fixture: a factory over the fakes.
-// uses-cert: stamp GOLD 530A-BC5E-1CF7-D15E
+// uses-cert: stamp GOLD 6B5F-A006-69C1-FB78
 class FactoryFixture : public ::testing::Test {
 protected:
     /// Creates the record for the test password.
-    // uses-cert: stamp GOLD 8092-A8C2-E839-394B
+    // uses-cert: stamp GOLD 376C-75B5-AA10-B083
     std::expected<ble_maint::PasswordRecord, FactoryError> create()
     {
         const auto password = MaintenancePassword::create(kText).value();
@@ -48,7 +48,7 @@ protected:
     PasswordRecordFactory factory_{math_, hasher_, random_};
 };
 
-// uses-cert: stamp GOLD BB48-3946-B468-F639
+// uses-cert: stamp GOLD BBB7-7C8C-0126-3D60
 TEST_F(FactoryFixture, TheRecordHoldsTheSrpMaterialOfTheMath)
 {
     const auto record = create();
@@ -59,7 +59,7 @@ TEST_F(FactoryFixture, TheRecordHoldsTheSrpMaterialOfTheMath)
     EXPECT_EQ(record->verifier()[0], ble_maint_test::kSrpVerifierFill);
 }
 
-// uses-cert: stamp GOLD D24B-E6CB-13E2-0F6F
+// uses-cert: stamp GOLD 4BA2-CFB8-8553-B77C
 TEST_F(FactoryFixture, TheHashIsOfThePasswordWithTheRandomSalt)
 {
     const auto record = create();
@@ -71,7 +71,7 @@ TEST_F(FactoryFixture, TheHashIsOfThePasswordWithTheRandomSalt)
               FakeHasher::mixed(password, record->hash().salt));
 }
 
-// uses-cert: stamp GOLD BA46-C745-A58F-DED0
+// uses-cert: stamp GOLD F4CE-6650-2E69-2352
 TEST_F(FactoryFixture, TwoRecordsOfTheSamePasswordHaveDifferentHashSalts)
 {
     const auto first = create();
@@ -82,7 +82,7 @@ TEST_F(FactoryFixture, TwoRecordsOfTheSamePasswordHaveDifferentHashSalts)
     EXPECT_NE(first->hash().salt, second->hash().salt);
 }
 
-// uses-cert: stamp GOLD B853-E78D-E237-84BE
+// uses-cert: stamp GOLD D476-0B52-E7B5-3196
 TEST_F(FactoryFixture, ARandomSourceThatFailsStopsBeforeAnyHash)
 {
     random_.fail();
@@ -94,7 +94,7 @@ TEST_F(FactoryFixture, ARandomSourceThatFailsStopsBeforeAnyHash)
     EXPECT_EQ(log_.calls, 0U);
 }
 
-// uses-cert: stamp GOLD 8991-7AC5-A8AD-08F6
+// uses-cert: stamp GOLD 6AEA-75E7-242B-844D
 TEST_F(FactoryFixture, AHasherThatFailsGivesNoRecord)
 {
     hasher_.failWith(ble_maint::HashError::DeriveFailed);
@@ -105,7 +105,7 @@ TEST_F(FactoryFixture, AHasherThatFailsGivesNoRecord)
     EXPECT_EQ(record.error(), FactoryError::HashFailed);
 }
 
-// uses-cert: stamp GOLD 25A8-CE5F-D46A-0CDF
+// uses-cert: stamp GOLD 3457-16E4-8C6F-7B7E
 TEST_F(FactoryFixture, SrpMathThatFailsGivesNoRecord)
 {
     math_.fail();
@@ -116,7 +116,7 @@ TEST_F(FactoryFixture, SrpMathThatFailsGivesNoRecord)
     EXPECT_EQ(record.error(), FactoryError::SrpFailed);
 }
 
-// uses-cert: stamp GOLD 45A0-2847-DF70-15A8
+// uses-cert: stamp GOLD C359-19D1-F26C-4A2E
 TEST_F(FactoryFixture, AVerifierOfAnImpossibleLengthIsRefused)
 {
     math_.giveVerifierOfLength(0);
@@ -126,7 +126,7 @@ TEST_F(FactoryFixture, AVerifierOfAnImpossibleLengthIsRefused)
     EXPECT_EQ(create().error(), FactoryError::RecordRefused);
 }
 
-// uses-cert: stamp GOLD B30C-F415-1607-4CC3
+// uses-cert: stamp GOLD DF8B-6030-2729-C16E
 TEST_F(FactoryFixture, TheDefaultIterationsAreHashedAndStored)
 {
     const auto record = create();
@@ -136,7 +136,7 @@ TEST_F(FactoryFixture, TheDefaultIterationsAreHashedAndStored)
     EXPECT_EQ(log_.lastIterations, ble_maint::kDefaultPbkdf2Iterations);
 }
 
-// uses-cert: stamp GOLD D1DA-0CA9-4E22-65E3
+// uses-cert: stamp GOLD DECC-0FBC-B44D-40CC
 TEST_F(FactoryFixture, TheInjectedIterationsAreHashedAndStored)
 {
     const PasswordRecordFactory factory{math_, hasher_, random_,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3793-8229-10C1-7C84
+// uses-cert: stamp-file GOLD 0710-767F-62C6-DC86
 /// @file
 /// ESP-IDF forwarders of the HTTPS client seam.
 
@@ -13,14 +13,14 @@ namespace boot_shell {
 namespace {
 
 /// The handle behind the opaque member.
-// uses-cert: stamp GOLD 9C89-9D0E-A73A-274F
+// uses-cert: stamp GOLD E903-C3D9-3670-EC6F
 esp_http_client_handle_t handleOf(void* client)
 {
     return static_cast<esp_http_client_handle_t>(client);
 }
 
 /// A client for one verified GET that follows no redirect.
-// uses-cert: stamp GOLD DA93-CA40-66D1-9478
+// uses-cert: stamp GOLD 20BF-4D72-6B38-CD80
 esp_http_client_handle_t clientFor(const std::string& url,
                                    core::Delay<core::ms> wait)
 {
@@ -33,7 +33,7 @@ esp_http_client_handle_t clientFor(const std::string& url,
 }
 
 /// Connects, sends the GET and reads the headers of an initialised client.
-// uses-cert: stamp GOLD 6BF8-9D65-5529-823B
+// uses-cert: stamp GOLD 8E83-1B5C-F11F-C2FD
 EspResult<std::uint16_t> statusAfterHeaders(esp_http_client_handle_t client)
 {
     const EspCode code = esp_http_client_open(client, 0);
@@ -50,7 +50,7 @@ EspResult<std::uint16_t> statusAfterHeaders(esp_http_client_handle_t client)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C6FD-B903-0FC0-B81C
+// uses-cert: stamp GOLD 3952-781D-A8E4-E5E9
 EspResult<std::uint16_t> IdfSiteApi::open(const std::string& url,
                                           core::Delay<core::ms> wait)
 {
@@ -61,13 +61,13 @@ EspResult<std::uint16_t> IdfSiteApi::open(const std::string& url,
     return statusAfterHeaders(handleOf(client_));
 }
 
-// uses-cert: stamp GOLD 6095-BE28-2F93-CAEB
+// uses-cert: stamp GOLD 64A2-DDC4-9C24-3136
 void IdfSiteApi::prepare(const std::string& url, core::Delay<core::ms> wait)
 {
     client_ = clientFor(url, wait);
 }
 
-// uses-cert: stamp GOLD F68D-99B3-4A19-5303
+// uses-cert: stamp GOLD 40F8-861E-28E6-B35A
 EspResult<std::size_t> IdfSiteApi::read(std::span<std::byte> into,
                                         core::Delay<core::ms> wait)
 {
@@ -82,13 +82,13 @@ EspResult<std::size_t> IdfSiteApi::read(std::span<std::byte> into,
     return static_cast<std::size_t>(count);
 }
 
-// uses-cert: stamp GOLD 1E42-116D-BD84-A886
+// uses-cert: stamp GOLD 94C3-5205-B1F3-2B75
 bool IdfSiteApi::isComplete() const
 {
     return esp_http_client_is_complete_data_received(handleOf(client_));
 }
 
-// uses-cert: stamp GOLD 39A3-C5D0-AF98-F509
+// uses-cert: stamp GOLD 45F6-F5C1-F047-0B45
 void IdfSiteApi::close()
 {
     if (client_ != nullptr) {

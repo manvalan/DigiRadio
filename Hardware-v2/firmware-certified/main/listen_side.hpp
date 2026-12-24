@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 857A-3773-1452-A966
+// uses-cert: stamp-file GOLD BB9D-3779-95DD-FD63
 /// @file
 /// The listening side: the switch-on by listening, the ordered switch-off
 /// and the idle switch-off.
@@ -22,7 +22,7 @@
 namespace firmware {
 
 /// What the idle switch-off reads besides the analog domain.
-// uses-cert: stamp GOLD 2F14-9D22-B4A9-6237
+// uses-cert: stamp GOLD BA0A-44F7-C57F-F29C
 struct IdleSources {
     /// The standby every actor uses.
     compose::StandbyLedger& standby;
@@ -35,7 +35,7 @@ struct IdleSources {
 };
 
 /// What the listening side is built over. All of it outlives the side.
-// uses-cert: stamp GOLD 65B4-EA5E-A440-8FD2
+// uses-cert: stamp GOLD 2612-7412-C1FF-0FC3
 struct ListenSideParts {
     /// Dates the last station.
     const core::IMonotonicClock& uptime;
@@ -60,13 +60,13 @@ struct PowerStores;
     const boot::IOtaState& update) noexcept;
 
 /// The starter, the stopper and the idle keeper over one quiet sequence.
-// uses-cert: stamp GOLD 8A03-6BC2-0C73-0368
+// uses-cert: stamp GOLD F4E9-50F0-ADD8-6793
 struct ListenSide {
     /// Builds them; touches nothing.
     explicit ListenSide(const ListenSideParts& parts) noexcept;
 
     /// Start, stop and view, with the sleep, as the routes take them.
-    // uses-cert: stamp GOLD 5AF5-DC0C-A767-1038
+    // uses-cert: stamp GOLD BB41-A887-5B1F-CBC3
     [[nodiscard]] ListenControls controls(svc::ISleepControl& sleep) noexcept
     {
         return {starter, stopper, keeper, sleep};

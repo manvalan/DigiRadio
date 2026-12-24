@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A0FD-F13C-F6B6-CBD1
+// uses-cert: stamp-file GOLD 0A36-7517-1327-5D38
 /// @file
 /// What happened to the stored profiles.
 #pragma once
@@ -21,7 +21,7 @@ enum class ProfileLoad : std::uint8_t {
 enum class ProfileWrite : std::uint8_t { None, Written, Failed };
 
 /// The last load and the last write.
-// uses-cert: stamp GOLD B2E7-7891-D93E-DF6B
+// uses-cert: stamp GOLD A83B-3F6C-F92A-023E
 struct ProfileStatus {
     /// Of the last load.
     ProfileLoad load = ProfileLoad::NotLoaded;

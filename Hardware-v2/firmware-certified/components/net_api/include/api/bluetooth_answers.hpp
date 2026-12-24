@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB53-DC09-1507-C3A6
+// uses-cert: stamp-file GOLD 65C2-28D6-F006-3A56
 /// @file
 /// The answer of a Bluetooth operation that failed.
 #pragma once
@@ -29,7 +29,7 @@ namespace api {
 
 /// The value of a port written by its serializer, or the failure.
 template <typename View, typename Serializer>
-// uses-cert: stamp GOLD 277D-5E69-F46A-E519
+// uses-cert: stamp GOLD 365B-B9B7-6942-9410
 [[nodiscard]] boot::HttpResponse bluetoothViewResponse(
     const std::expected<View, PortFailure>& view, Serializer serialize)
 {

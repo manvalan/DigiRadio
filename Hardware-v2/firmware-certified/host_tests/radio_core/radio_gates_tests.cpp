@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0813-4913-BA98-E10C
+// uses-cert: stamp-file GOLD 9B56-474F-B048-4E72
 /// @file
 /// Host tests of the gates on the reset line and the bus of the chip.
 
@@ -22,7 +22,7 @@ const Journal kAsserted = {
     {Step::Rstb, static_cast<std::uint32_t>(radio::kRstbAsserted)}};
 
 /// One status read on the gated bus.
-// uses-cert: stamp GOLD 742C-4492-E5DE-E240
+// uses-cert: stamp GOLD 8C45-4EFD-7FE7-11CE
 platform::PlatformResult<core::Size<core::bytes>> exchange(
     ServiceRig& rig)
 {
@@ -34,7 +34,7 @@ platform::PlatformResult<core::Size<core::bytes>> exchange(
 }  // namespace
 
 /// With the section on both levels and the bus go through.
-// uses-cert: stamp GOLD 36B1-CEB0-FCAD-9864
+// uses-cert: stamp GOLD B9F6-85DE-C1EC-B6B6
 TEST(AnalogGates, LetEverythingThroughWhileOn)
 {
     ServiceRig rig;
@@ -47,7 +47,7 @@ TEST(AnalogGates, LetEverythingThroughWhileOn)
 }
 
 /// With the section off nothing is driven and the reset is never released.
-// uses-cert: stamp GOLD C584-8DD4-6C32-D5B8
+// uses-cert: stamp GOLD 5CB7-479E-0B07-D4B4
 TEST(AnalogGates, DriveNothingWhileOff)
 {
     ServiceRig rig;
@@ -63,7 +63,7 @@ TEST(AnalogGates, DriveNothingWhileOff)
 
 /// After a new power-on the chip may only be held in reset, until the
 /// window is opened again.
-// uses-cert: stamp GOLD 1EB2-C340-D0A0-0749
+// uses-cert: stamp GOLD B970-C266-C781-C653
 TEST(AnalogGates, AllowOnlyTheResetAfterANewPowerOn)
 {
     ServiceRig rig;
@@ -78,7 +78,7 @@ TEST(AnalogGates, AllowOnlyTheResetAfterANewPowerOn)
 }
 
 /// Reading and releasing drive nothing, so they always go through.
-// uses-cert: stamp GOLD 7FDD-2A69-3C30-AE92
+// uses-cert: stamp GOLD 0037-C286-0010-D5F5
 TEST(AnalogGates, ForwardReadAndRelease)
 {
     ServiceRig rig;

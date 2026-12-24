@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 04BE-BD8E-454D-2887
+// uses-cert: stamp-file GOLD B061-F30B-56CC-E7E7
 /// @file
 /// GPIO calls in the order of the safe firmware.
 #include "storage_shell/idf_u3_bit_bang.hpp"
@@ -16,21 +16,21 @@ namespace storage_shell {
 namespace {
 
 /// The pad as the driver names it.
-// uses-cert: stamp GOLD A219-0A92-75AB-10D9
+// uses-cert: stamp GOLD D723-44C7-8A3B-8AC1
 gpio_num_t padOf(core::GpioNumber pin) noexcept
 {
     return static_cast<gpio_num_t>(pin.value());
 }
 
 /// The level as the driver takes it.
-// uses-cert: stamp GOLD EE2C-FDB2-5E3E-096F
+// uses-cert: stamp GOLD E5BC-1C8D-A5EA-A50D
 std::uint32_t bitOf(core::PinLevel level) noexcept
 {
     return level == core::PinLevel::High ? 1 : 0;
 }
 
 /// A reset pad that drives this level from its first moment.
-// uses-cert: stamp GOLD 70BB-59C0-6CF2-3F1C
+// uses-cert: stamp GOLD A44E-08C3-8B10-B0C2
 platform::PlatformStatus output(core::GpioNumber pin, core::PinLevel level)
 {
     const gpio_num_t pad = padOf(pin);
@@ -44,7 +44,7 @@ platform::PlatformStatus output(core::GpioNumber pin, core::PinLevel level)
 }
 
 /// A reset pad that only listens, with no pull.
-// uses-cert: stamp GOLD EAA3-3959-91F2-B6C1
+// uses-cert: stamp GOLD 4E5B-9DB2-826D-3C27
 platform::PlatformStatus input(core::GpioNumber pin)
 {
     const gpio_num_t pad = padOf(pin);
@@ -58,7 +58,7 @@ platform::PlatformStatus input(core::GpioNumber pin)
 }
 
 /// A reset pad that neither drives nor pulls.
-// uses-cert: stamp GOLD 18F4-4CD8-9BE4-0AD7
+// uses-cert: stamp GOLD 974E-ED05-589E-BC5A
 void floating(core::GpioNumber pin) noexcept
 {
     const gpio_num_t pad = padOf(pin);
@@ -69,7 +69,7 @@ void floating(core::GpioNumber pin) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 46FD-FBF3-E7D7-95B5
+// uses-cert: stamp GOLD AD88-AB25-0AAE-7041
 platform::PlatformStatus IdfU3BitBang::claim()
 {
     return output(platform::kPinExtFlashCs, core::PinLevel::High)
@@ -82,14 +82,14 @@ platform::PlatformStatus IdfU3BitBang::claim()
         .and_then([] { return input(platform::kPinExtFlashMiso); });
 }
 
-// uses-cert: stamp GOLD 700C-E316-1F76-9EB9
+// uses-cert: stamp GOLD E9EF-2789-0F3C-2F5A
 void IdfU3BitBang::setCs(core::PinLevel level)
 {
     static_cast<void>(
         gpio_set_level(padOf(platform::kPinExtFlashCs), bitOf(level)));
 }
 
-// uses-cert: stamp GOLD A5BD-6922-4C51-4233
+// uses-cert: stamp GOLD 479F-8511-7FC6-60C7
 void IdfU3BitBang::driveMiso(core::PinLevel level)
 {
     const gpio_num_t pad = padOf(platform::kPinExtFlashMiso);
@@ -97,14 +97,14 @@ void IdfU3BitBang::driveMiso(core::PinLevel level)
     static_cast<void>(gpio_set_level(pad, bitOf(level)));
 }
 
-// uses-cert: stamp GOLD 03AA-A75F-6848-93AA
+// uses-cert: stamp GOLD 5D4F-234F-8F1A-9173
 void IdfU3BitBang::releaseMiso()
 {
     static_cast<void>(gpio_set_direction(
         padOf(platform::kPinExtFlashMiso), GPIO_MODE_INPUT));
 }
 
-// uses-cert: stamp GOLD 0B92-E9FC-084C-6830
+// uses-cert: stamp GOLD 975B-3C54-2225-FC0D
 void IdfU3BitBang::clockOut(std::uint8_t byte)
 {
     const gpio_num_t clock = padOf(platform::kPinExtFlashSclk);
@@ -120,7 +120,7 @@ void IdfU3BitBang::clockOut(std::uint8_t byte)
     }
 }
 
-// uses-cert: stamp GOLD 8AE5-EFFF-90FE-981B
+// uses-cert: stamp GOLD A07D-3C43-5C12-AC35
 std::uint8_t IdfU3BitBang::clockIn()
 {
     const gpio_num_t clock = padOf(platform::kPinExtFlashSclk);
@@ -141,7 +141,7 @@ std::uint8_t IdfU3BitBang::clockIn()
 }
 
 // CS goes last: its pull-up on the board keeps U3 deselected.
-// uses-cert: stamp GOLD C31D-C413-E418-F28D
+// uses-cert: stamp GOLD 971F-911A-4C03-07D3
 void IdfU3BitBang::park()
 {
     floating(platform::kPinExtFlashSclk);
@@ -150,7 +150,7 @@ void IdfU3BitBang::park()
     floating(platform::kPinExtFlashCs);
 }
 
-// uses-cert: stamp GOLD 5847-276E-1240-4198
+// uses-cert: stamp GOLD 45E6-25E3-435F-9A6C
 void IdfU3BitBang::pullMiso(storage::MisoPull pull)
 {
     gpio_pull_mode_t mode = GPIO_FLOATING;
@@ -163,7 +163,7 @@ void IdfU3BitBang::pullMiso(storage::MisoPull pull)
         gpio_set_pull_mode(padOf(platform::kPinExtFlashMiso), mode));
 }
 
-// uses-cert: stamp GOLD 683D-9FBE-356A-535D
+// uses-cert: stamp GOLD 624D-4D62-CFEB-7BFE
 core::PinLevel IdfU3BitBang::readMiso()
 {
     return gpio_get_level(padOf(platform::kPinExtFlashMiso)) != 0
@@ -171,7 +171,7 @@ core::PinLevel IdfU3BitBang::readMiso()
                : core::PinLevel::Low;
 }
 
-// uses-cert: stamp GOLD A433-AAB1-DC50-0553
+// uses-cert: stamp GOLD F6EC-1ED5-CC54-00E9
 void IdfU3BitBang::delay(core::Delay<core::us> time)
 {
     esp_rom_delay_us(static_cast<std::uint32_t>(time.value()));

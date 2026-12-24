@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64FF-7FD3-966A-81E9
+// uses-cert: stamp-file GOLD D7B3-37CB-7C13-889B
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -15,15 +15,15 @@
 using test_time::at;
 
 /// A board whose BOOT button is held for the whole window.
-// uses-cert: stamp GOLD 78DC-4A6F-4D79-C5CD
+// uses-cert: stamp GOLD 79EE-F4B2-F000-E00F
 class PressedBootTest : public ApplicationTest {
 protected:
-    // uses-cert: stamp GOLD C767-CA37-38B6-2647
+    // uses-cert: stamp GOLD 0363-E378-7972-3442
     PressedBootTest() : ApplicationTest(boot::ButtonLevel::Pressed) {}
 };
 
 /// The boot is recorded before anything else reads the board.
-// uses-cert: stamp GOLD DAA0-2892-9573-5D5B
+// uses-cert: stamp GOLD E57D-4C9D-DEB0-39D1
 TEST_F(ApplicationTest, BootIsRecordedBeforeAnyOtherCall)
 {
     auto app = application();
@@ -35,7 +35,7 @@ TEST_F(ApplicationTest, BootIsRecordedBeforeAnyOtherCall)
 
 /// The recovery window is sampled at every poll period, for its full length,
 /// and only then does Wi-Fi and HTTP start.
-// uses-cert: stamp GOLD 43EE-79CB-45ED-D5F5
+// uses-cert: stamp GOLD CECF-E914-560F-36A4
 TEST_F(ApplicationTest, RecoveryWindowIsSampledThenNetworkStarts)
 {
     auto app = application();
@@ -50,7 +50,7 @@ TEST_F(ApplicationTest, RecoveryWindowIsSampledThenNetworkStarts)
 
 /// A held BOOT button selects the safe image and restarts before any network
 /// start.
-// uses-cert: stamp GOLD 0E76-81EB-F1A8-BA12
+// uses-cert: stamp GOLD DFEB-F3A6-8B38-B8AB
 TEST_F(PressedBootTest, HeldButtonGoesToSafeBeforeNetwork)
 {
     auto app = application();
@@ -65,7 +65,7 @@ TEST_F(PressedBootTest, HeldButtonGoesToSafeBeforeNetwork)
 
 /// The guard's decision to go to safe is applied right after the button, and
 /// it stops the start the same way.
-// uses-cert: stamp GOLD E13C-4DA0-2330-1850
+// uses-cert: stamp GOLD 1954-6ADC-7D49-F08B
 TEST_F(ApplicationTest, GuardGoToSafeStopsTheStart)
 {
     guarding_.history.setLastReset(boot::ResetKind::Panic);
@@ -80,7 +80,7 @@ TEST_F(ApplicationTest, GuardGoToSafeStopsTheStart)
 }
 
 /// With the safe image already running, a request to go to safe boots nothing.
-// uses-cert: stamp GOLD 0265-3C82-E190-E49E
+// uses-cert: stamp GOLD 9F21-5725-6686-0A5D
 TEST_F(ApplicationTest, GoToSafeWhileSafeRunsBootsNothing)
 {
     recovery_.slots.setRunning(kSecondSlot);
@@ -95,7 +95,7 @@ TEST_F(ApplicationTest, GoToSafeWhileSafeRunsBootsNothing)
 
 /// Without stored credentials the station does not connect, but HTTP starts
 /// so that the recovery path stays reachable.
-// uses-cert: stamp GOLD C8BC-3B04-3282-557D
+// uses-cert: stamp GOLD 7BEA-EAAA-38EE-72BB
 TEST_F(ApplicationTest, MissingCredentialsStillStartsHttp)
 {
     network_.credentials.setMissing();
@@ -107,7 +107,7 @@ TEST_F(ApplicationTest, MissingCredentialsStillStartsHttp)
 
 /// A server that cannot start leaves the board unreachable: the start asks
 /// for the safe image instead of going on without HTTP.
-// uses-cert: stamp GOLD 6615-33FE-2176-A1BC
+// uses-cert: stamp GOLD A169-EF7D-B589-5319
 TEST_F(ApplicationTest, ServerThatCannotStartGoesToSafe)
 {
     network_.http.failStart();
@@ -121,7 +121,7 @@ TEST_F(ApplicationTest, ServerThatCannotStartGoesToSafe)
 
 /// With the safe image already running, a server that cannot start asks for
 /// nothing: there is no other image to go to.
-// uses-cert: stamp GOLD 1B6D-2E26-B0C0-F139
+// uses-cert: stamp GOLD 3C6B-03BF-9DC9-0BA0
 TEST_F(ApplicationTest, ServerThatCannotStartWhileSafeRunsBootsNothing)
 {
     recovery_.slots.setRunning(kSecondSlot);
@@ -133,7 +133,7 @@ TEST_F(ApplicationTest, ServerThatCannotStartWhileSafeRunsBootsNothing)
 
 /// No confirmation happens during the start order, nor before the stability
 /// window; at the window a healthy board is confirmed once.
-// uses-cert: stamp GOLD A2C8-442D-9A5E-0554
+// uses-cert: stamp GOLD F67B-B0B3-4DEB-9578
 TEST_F(ApplicationTest, NothingIsConfirmedBeforeTheWindow)
 {
     auto app = application();
@@ -147,7 +147,7 @@ TEST_F(ApplicationTest, NothingIsConfirmedBeforeTheWindow)
 }
 
 /// Without credentials the stack is up before the server opens its socket.
-// uses-cert: stamp GOLD 2328-E576-DC4C-5E17
+// uses-cert: stamp GOLD 402D-9AED-DF38-F005
 TEST_F(ApplicationTest, MissingCredentialsStartStackBeforeHttp)
 {
     network_.credentials.setMissing();
@@ -158,7 +158,7 @@ TEST_F(ApplicationTest, MissingCredentialsStartStackBeforeHttp)
 }
 
 /// Credentials that cannot be read leave the stack and the server as they are.
-// uses-cert: stamp GOLD F655-5861-DD57-3829
+// uses-cert: stamp GOLD E6FB-0141-2D54-4A14
 TEST_F(ApplicationTest, UnreadableCredentialsStartStackBeforeHttp)
 {
     network_.credentials.failWith(boot::CredError::StoreUnavailable);
@@ -169,7 +169,7 @@ TEST_F(ApplicationTest, UnreadableCredentialsStartStackBeforeHttp)
 }
 
 /// Without a stack no server starts: the board asks for the safe image.
-// uses-cert: stamp GOLD 86A3-3E71-B625-74AF
+// uses-cert: stamp GOLD F4E1-5160-E2C3-35E0
 TEST_F(ApplicationTest, StackThatFailsNeverStartsHttp)
 {
     network_.stack.failStart();
@@ -182,7 +182,7 @@ TEST_F(ApplicationTest, StackThatFailsNeverStartsHttp)
 }
 
 /// A stack that fails is published for the health card.
-// uses-cert: stamp GOLD DD17-F08F-6E4C-7D09
+// uses-cert: stamp GOLD EED6-09E8-9C4A-34D1
 TEST_F(ApplicationTest, StackThatFailsIsPublished)
 {
     network_.stack.failStart();
@@ -192,7 +192,7 @@ TEST_F(ApplicationTest, StackThatFailsIsPublished)
 }
 
 /// A stack that starts leaves the status as it was.
-// uses-cert: stamp GOLD 8CB4-3919-8F1B-FC20
+// uses-cert: stamp GOLD 1D9D-BC66-A4EC-B6BC
 TEST_F(ApplicationTest, StackThatStartsIsNotAnError)
 {
     auto app = application();
@@ -201,7 +201,7 @@ TEST_F(ApplicationTest, StackThatStartsIsNotAnError)
 }
 
 /// With the safe image running there is nowhere to go, and still no server.
-// uses-cert: stamp GOLD 23DE-6796-626C-99BB
+// uses-cert: stamp GOLD 1009-962E-F896-3A81
 TEST_F(ApplicationTest, StackThatFailsWhileSafeRunsNeverStartsHttp)
 {
     recovery_.slots.setRunning(kSecondSlot);
@@ -213,7 +213,7 @@ TEST_F(ApplicationTest, StackThatFailsWhileSafeRunsNeverStartsHttp)
 }
 
 /// With credentials the stack starts once, before the station connects.
-// uses-cert: stamp GOLD 4F67-B411-8BA2-1CBC
+// uses-cert: stamp GOLD 939F-8189-8ABD-8488
 TEST_F(ApplicationTest, StackStartsOnceBeforeTheStation)
 {
     auto app = application();
@@ -223,11 +223,11 @@ TEST_F(ApplicationTest, StackStartsOnceBeforeTheStation)
 }
 
 /// A board without credentials, whose BLE is in the given state.
-// uses-cert: stamp GOLD ED07-14C9-D427-CB50
+// uses-cert: stamp GOLD 17A8-CA4E-46BF-4F53
 class NoCredentialsBootTest : public ApplicationTest {
 protected:
     /// Removes the credentials and shows the BLE state on the health card.
-    // uses-cert: stamp GOLD 93E8-51CE-1221-E958
+    // uses-cert: stamp GOLD 4D16-6BA9-806D-1D8E
     void arrange(boot::BleStatus ble, boot::BleFailureCount failures = 0)
     {
         network_.credentials.setMissing();
@@ -238,7 +238,7 @@ protected:
     }
 
     /// Boots and ticks once a minute, for a quarter of an hour.
-    // uses-cert: stamp GOLD 3260-3BF4-7A41-B2F4
+    // uses-cert: stamp GOLD 1E4E-5E9B-8280-4DF0
     void runAQuarterOfAnHour()
     {
         auto app = application();
@@ -252,7 +252,7 @@ protected:
 };
 
 /// The start publishes that the credentials are missing.
-// uses-cert: stamp GOLD B0B3-70FB-DCA5-2168
+// uses-cert: stamp GOLD CD98-B874-92BE-13B2
 TEST_F(NoCredentialsBootTest, MissingCredentialsArePublished)
 {
     arrange(boot::BleStatus::Running);
@@ -263,7 +263,7 @@ TEST_F(NoCredentialsBootTest, MissingCredentialsArePublished)
 
 /// With a way in, the lack of a network never sends the board to safe,
 /// whatever the BLE stack does.
-// uses-cert: stamp GOLD 650A-9151-4606-83B9
+// uses-cert: stamp GOLD A2A4-2FBB-FAEA-1B23
 TEST_F(NoCredentialsBootTest, NoCredentialsNeverLeaveForSafe)
 {
     arrange(boot::BleStatus::NoPassword);
@@ -276,7 +276,7 @@ TEST_F(NoCredentialsBootTest, NoCredentialsNeverLeaveForSafe)
 }
 
 /// With a way in, a network that is not there keeps the board in this image.
-// uses-cert: stamp GOLD 25BE-AF59-D30E-35DA
+// uses-cert: stamp GOLD 806B-8D46-5779-13ED
 TEST_F(ApplicationTest, AnUnreachableNetworkNeverLeavesForSafe)
 {
     boot::HealthReport report = healthAt(boot_test::kOneMinute);
@@ -290,11 +290,11 @@ TEST_F(ApplicationTest, AnUnreachableNetworkNeverLeavesForSafe)
 }
 
 /// Fixture: boots of one board, each ended by a fault reset.
-// uses-cert: stamp GOLD F9A5-FF2C-D8D9-42E0
+// uses-cert: stamp GOLD 45E2-35E5-2C50-C6D3
 class GuardStabilityTest : public ApplicationTest {
 protected:
     /// Every boot of the board was started by a panic.
-    // uses-cert: stamp GOLD 285C-E268-8757-50A4
+    // uses-cert: stamp GOLD D3B2-EFEE-44E7-29DE
     GuardStabilityTest()
     {
         guarding_.history.setLastReset(boot::ResetKind::Panic);
@@ -302,7 +302,7 @@ protected:
 
     /// Boots and runs one confirm tick at the uptime; returns the outcome
     /// of the start.
-    // uses-cert: stamp GOLD B5B7-7D7C-0D88-07C0
+    // uses-cert: stamp GOLD 43D0-CD2E-44DF-6DE0
     boot::StartOutcome bootAndRunUntil(core::Delay<core::ms> uptime)
     {
         // The record lives in RAM: every boot starts with a new one.
@@ -315,7 +315,7 @@ protected:
 };
 
 /// A confirmed image whose fault resets are each hours apart never leaves.
-// uses-cert: stamp GOLD E03D-9F28-E409-CE73
+// uses-cert: stamp GOLD 3D74-8BA1-1AF7-B812
 TEST_F(GuardStabilityTest, SeparatedFaultResetsNeverGoToSafe)
 {
     conditions_.image.setState(boot::BootImageState::Valid);
@@ -327,7 +327,7 @@ TEST_F(GuardStabilityTest, SeparatedFaultResetsNeverGoToSafe)
 }
 
 /// Fault resets before the stable uptime still add up to the limit.
-// uses-cert: stamp GOLD 8E55-5420-152A-AB37
+// uses-cert: stamp GOLD 5D75-6546-719E-1861
 TEST_F(GuardStabilityTest, FaultResetsInARowStillGoToSafe)
 {
     for (std::size_t boot = 1; boot < boot::kMaxAbnormalResets; ++boot) {
@@ -339,7 +339,7 @@ TEST_F(GuardStabilityTest, FaultResetsInARowStillGoToSafe)
 }
 
 /// The stable uptime clears the count, with nothing confirmed.
-// uses-cert: stamp GOLD 3DE8-9B93-4B81-1844
+// uses-cert: stamp GOLD 0810-B7FC-E33D-761C
 TEST_F(GuardStabilityTest, TheCountIsClearedAtTheStableUptime)
 {
     auto app = application();
@@ -352,14 +352,14 @@ TEST_F(GuardStabilityTest, TheCountIsClearedAtTheStableUptime)
 }
 
 /// A board nobody could reach: off the network and holding no way in.
-// uses-cert: stamp GOLD 0A22-DDB8-685C-9FE5
+// uses-cert: stamp GOLD 3706-4BAE-08A0-EFB0
 class NoAccessPathTest : public ApplicationTest {
 protected:
-    // uses-cert: stamp GOLD E7A9-967A-19E9-A746
+    // uses-cert: stamp GOLD C9F6-AAD1-D0A8-A343
     NoAccessPathTest() { network_.waysIn.held = boot::WaysIn::None; }
 
     /// Boots, then ticks just before the delay and at the delay.
-    // uses-cert: stamp GOLD 5947-EF44-FCCA-2CBD
+    // uses-cert: stamp GOLD 979F-2C1A-9453-0984
     void runPastTheDelay()
     {
         static_cast<void>(app_.startOrder());
@@ -375,7 +375,7 @@ protected:
 
 /// Without credentials and without a way in, the board leaves for safe at the
 /// delay, and only once.
-// uses-cert: stamp GOLD 602A-6F18-DDA7-A9D0
+// uses-cert: stamp GOLD DB58-65B2-53BB-5E9D
 TEST_F(NoAccessPathTest, NoWayInLeavesForSafeOnceAtTheDelay)
 {
     network_.credentials.setMissing();
@@ -390,7 +390,7 @@ TEST_F(NoAccessPathTest, NoWayInLeavesForSafeOnceAtTheDelay)
 
 /// Stored credentials of a network that is not there do not save a board
 /// that nobody could give another network to.
-// uses-cert: stamp GOLD FCE4-6F76-B68D-9681
+// uses-cert: stamp GOLD CA7F-2FF5-8D4A-5120
 TEST_F(NoAccessPathTest, AnUnreachableNetworkAndNoWayInLeaveForSafe)
 {
     runPastTheDelay();
@@ -399,7 +399,7 @@ TEST_F(NoAccessPathTest, AnUnreachableNetworkAndNoWayInLeaveForSafe)
 }
 
 /// On the network the board can be reached: it stays.
-// uses-cert: stamp GOLD 8006-3C3A-FC94-B438
+// uses-cert: stamp GOLD D1C2-7DF4-7AAE-62E7
 TEST_F(NoAccessPathTest, ABoardOnTheNetworkStays)
 {
     network_.wifi.joinNetwork();
@@ -410,7 +410,7 @@ TEST_F(NoAccessPathTest, ABoardOnTheNetworkStays)
 }
 
 /// With a way in the board stays, whatever the network does.
-// uses-cert: stamp GOLD 6B09-4766-3623-C7A5
+// uses-cert: stamp GOLD 03FD-C99B-91AE-91F1
 TEST_F(NoAccessPathTest, AWayInKeepsTheBoard)
 {
     network_.waysIn.held = boot::WaysIn::Some;
@@ -423,7 +423,7 @@ TEST_F(NoAccessPathTest, AWayInKeepsTheBoard)
 }
 
 /// With the safe image running there is nowhere to go.
-// uses-cert: stamp GOLD 294A-3723-8C1E-E4F2
+// uses-cert: stamp GOLD E42D-CA60-A9F8-6B63
 TEST_F(NoAccessPathTest, NoSafeImageDoesNothing)
 {
     recovery_.slots.setRunning(kSecondSlot);

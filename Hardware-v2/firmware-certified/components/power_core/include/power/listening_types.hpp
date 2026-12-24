@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1757-D600-FB24-D967
+// uses-cert: stamp-file GOLD 82E3-4B31-DAE6-3D34
 /// @file
 /// What "listening" is made of and what the radio reports about it.
 #pragma once
@@ -69,7 +69,7 @@ enum class OffCause : std::uint8_t {
 enum class IdleVerdict : std::uint8_t { Keep, SwitchOff };
 
 /// What is read of the radio at one moment.
-// uses-cert: stamp GOLD 4EE0-EC26-B0AA-6E49
+// uses-cert: stamp GOLD 2F12-CC5C-6FE8-5958
 struct ListeningReadings {
     /// Power of the analog domain.
     AnalogState analog;
@@ -82,7 +82,7 @@ struct ListeningReadings {
 };
 
 /// What the health card reads about the listening.
-// uses-cert: stamp GOLD 62EE-2AEB-5BA4-7304
+// uses-cert: stamp GOLD E18C-E00D-B71C-D4AA
 struct ListeningView {
     /// Where the listening stands.
     ListeningState state;
@@ -93,7 +93,7 @@ struct ListeningView {
 };
 
 /// Read side of the listening; any task may ask.
-// uses-cert: stamp GOLD 199D-FE61-BB45-520A
+// uses-cert: stamp GOLD 9D43-AC12-BA6F-BE3D
 class IListeningView {
 public:
     /// Lets the concrete view release its resources.

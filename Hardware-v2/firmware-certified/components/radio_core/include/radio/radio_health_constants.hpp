@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A18-FCCB-BC70-788E
+// uses-cert: stamp-file GOLD 1EA9-6001-0E5B-0BD8
 /// @file
 /// Names used by the radio health.
 #pragma once

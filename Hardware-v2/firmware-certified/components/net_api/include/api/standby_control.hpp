@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1AE-05F5-E38D-743A
+// uses-cert: stamp-file GOLD A1C2-7C6D-AFD7-73F7
 /// @file
 /// Port to the soft standby of the radio, given by the owner of the services.
 #pragma once
@@ -15,7 +15,7 @@ enum class PowerState : std::uint8_t { On, Standby };
 
 /// Mutes and wakes the radio. Every method answers within
 /// kPortReplyTimeoutMs and never powers the analog section.
-// uses-cert: stamp GOLD 9E8C-7D1C-BE1C-90F7
+// uses-cert: stamp GOLD 0D65-1B06-7D65-5DD6
 class IStandbyControl {
 public:
     /// Lets the concrete port release its resources.

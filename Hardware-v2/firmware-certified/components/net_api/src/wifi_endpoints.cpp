@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D67D-32DA-CA42-255E
+// uses-cert: stamp-file GOLD 473D-D028-DABE-014F
 /// @file
 /// The Wi-Fi routes: gate, one port call, answer.
 
@@ -21,7 +21,7 @@ using boot::HttpStatus;
 using commands::CommandId;
 
 /// The answer of a failed scan.
-// uses-cert: stamp GOLD 56FC-F29C-F0CE-C971
+// uses-cert: stamp GOLD EA76-7141-96AC-7AE7
 boot::HttpResponse scanFailure(PortFailure failure)
 {
     if (failure == PortFailure::Busy) {
@@ -32,7 +32,7 @@ boot::HttpResponse scanFailure(PortFailure failure)
 
 }  // namespace
 
-// uses-cert: stamp GOLD CF6C-A928-068D-49A2
+// uses-cert: stamp GOLD 6579-2252-2836-2A89
 boot::HttpResponse WifiProvisionEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -48,7 +48,7 @@ boot::HttpResponse WifiProvisionEndpoint::handle(
     return storeAndAnswer(*credentials);
 }
 
-// uses-cert: stamp GOLD 9ACE-AD7E-429A-14BD
+// uses-cert: stamp GOLD F590-811A-C564-EFD0
 boot::HttpResponse WifiProvisionEndpoint::storeAndAnswer(
     const boot::WifiCredentials& credentials)
 {
@@ -59,7 +59,7 @@ boot::HttpResponse WifiProvisionEndpoint::storeAndAnswer(
     return okResponse(serializeRebootAnswer(tokens::kSaved, kNoRestart));
 }
 
-// uses-cert: stamp GOLD D2C6-D959-EFBF-52CB
+// uses-cert: stamp GOLD A500-1AFC-367F-12EB
 boot::HttpResponse WifiResetEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -74,7 +74,7 @@ boot::HttpResponse WifiResetEndpoint::handle(
     return okResponse(serializeRebootAnswer(tokens::kReset, kNoRestart));
 }
 
-// uses-cert: stamp GOLD 0C57-8A31-47D3-C6E0
+// uses-cert: stamp GOLD AEFC-CA57-B316-510B
 std::optional<boot::HttpResponse> WifiScanEndpoint::refusal(
     const boot::HttpRequest& request) const
 {
@@ -82,7 +82,7 @@ std::optional<boot::HttpResponse> WifiScanEndpoint::refusal(
     return refusalOf(request, route, gate_);
 }
 
-// uses-cert: stamp GOLD 05FD-B0C6-08FC-4663
+// uses-cert: stamp GOLD D4DC-E4A0-D1CF-9F5D
 boot::HttpResponse WifiScanEndpoint::complete(
     const boot::HttpRequest& /*request*/)
 {

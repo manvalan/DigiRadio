@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6EF0-90E2-61B4-6BAA
+// uses-cert: stamp-file GOLD 10CF-F8F6-F50A-E518
 /// @file
 /// Fake flash of the image store tests: the legacy header followed by three
 /// synthetic images, all in RAM.
@@ -17,11 +17,11 @@ namespace radio_test {
 
 /// Flash region in RAM. A region cut short gives short reads, as a failing
 /// flash would.
-// uses-cert: stamp GOLD 63BF-4504-8284-3F05
+// uses-cert: stamp GOLD 16C4-450E-FE64-4481
 class FakeFlashReader : public radio::IFlashReader {
 public:
     /// A store as the legacy firmware left it.
-    // uses-cert: stamp GOLD 47C0-F430-EA6B-2E08
+    // uses-cert: stamp GOLD 71F0-692D-1B27-43F1
     FakeFlashReader() : bytes_(kFakeStoreBytes)
     {
         std::ranges::copy(kLegacyHeader, bytes_.begin());
@@ -30,7 +30,7 @@ public:
         }
     }
 
-    // uses-cert: stamp GOLD 2ED8-618B-9C6D-4CE1
+    // uses-cert: stamp GOLD D292-9D37-473A-8A4C
     [[nodiscard]] radio::RadioResult<std::size_t> read(
         radio::StoreOffset offset,
         std::span<std::uint8_t> out) const override
@@ -45,26 +45,26 @@ public:
     }
 
     /// Writes another header over the store.
-    // uses-cert: stamp GOLD B85F-BAC6-0149-48F6
+    // uses-cert: stamp GOLD A3BC-F84B-8550-F5AA
     void setHeader(std::span<const std::uint8_t> header)
     {
         std::ranges::copy(header, bytes_.begin());
     }
 
     /// Changes one byte of the region.
-    // uses-cert: stamp GOLD 4069-5AA7-B32D-7F8C
+    // uses-cert: stamp GOLD 879D-752E-0F5E-AC43
     void flip(std::size_t offset) { bytes_.at(offset) ^= 1; }
 
     /// Leaves the region as an erased flash: every bit set.
-    // uses-cert: stamp GOLD 9B27-6CDB-78E6-5356
+    // uses-cert: stamp GOLD C999-9E7A-543E-123C
     void erase() { std::ranges::fill(bytes_, kErasedByte); }
 
     /// Drops every byte from an offset on.
-    // uses-cert: stamp GOLD A552-215E-2A5E-9E52
+    // uses-cert: stamp GOLD DAAE-2BC0-74EA-F4A7
     void cutAt(std::size_t offset) { bytes_.resize(offset); }
 
 private:
-    // uses-cert: stamp GOLD 8A73-A47A-36DF-425F
+    // uses-cert: stamp GOLD E5DF-6B10-E657-6D93
     void writeImage(std::size_t image)
     {
         for (std::size_t k = 0; k < kImageSizes[image]; ++k) {

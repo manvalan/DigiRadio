@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31B3-9FE8-44F4-900F
+// uses-cert: stamp-file GOLD C356-361D-3E7F-66CF
 /// @file
 /// The page sources the ApiServer tests serve instead of the embedded ones.
 #pragma once
@@ -11,7 +11,7 @@
 namespace net_shell_test {
 
 /// The three fixed sources; they live for the whole test run.
-// uses-cert: stamp GOLD 15D2-E613-CA5C-C646
+// uses-cert: stamp GOLD C9CC-C75E-DD35-2E51
 inline const net_shell::PageContents& fakePages()
 {
     static const net_shell::FixedPage board{

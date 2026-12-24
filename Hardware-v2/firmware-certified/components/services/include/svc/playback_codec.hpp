@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8206-85BF-769B-F0A5
+// uses-cert: stamp-file GOLD 29DA-7BF1-7375-E0F9
 /// @file
 /// Stored form of the playback state: version, fields and CRC-32.
 #pragma once
@@ -13,7 +13,7 @@
 namespace svc {
 
 /// Turns a playback state into the bytes that are stored.
-// uses-cert: stamp GOLD 3BC1-636C-C7BC-DA9B
+// uses-cert: stamp GOLD 3DEF-29E8-EBFB-B411
 class PlaybackCodec {
 public:
     /// The bytes of the state.

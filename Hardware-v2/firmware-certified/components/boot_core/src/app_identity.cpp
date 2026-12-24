@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA96-91C3-6CFF-64C3
+// uses-cert: stamp-file GOLD 674F-77E1-F668-B188
 /// @file
 /// The texts that identify the board and its image.
 
@@ -15,7 +15,7 @@ namespace boot {
 namespace {
 
 /// True when every byte of the identifier has the given value.
-// uses-cert: stamp GOLD 3A33-1995-672C-A8BF
+// uses-cert: stamp GOLD 97D4-71BD-4782-AE86
 bool isFilledWith(std::span<const std::uint8_t> eui64, std::uint8_t value)
 {
     return std::ranges::all_of(
@@ -23,14 +23,14 @@ bool isFilledWith(std::span<const std::uint8_t> eui64, std::uint8_t value)
 }
 
 /// True for the content of an erased or silent memory.
-// uses-cert: stamp GOLD 030D-5129-6697-21DC
+// uses-cert: stamp GOLD ED26-15D7-D5AE-23FD
 bool isBlank(std::span<const std::uint8_t> eui64)
 {
     return isFilledWith(eui64, 0) || isFilledWith(eui64, kErasedByte);
 }
 
 /// Two hexadecimal digits for each byte, from the given alphabet.
-// uses-cert: stamp GOLD 1C52-F15B-AE57-7343
+// uses-cert: stamp GOLD 37AB-7BA5-5142-7DD5
 std::string hexText(std::span<const std::uint8_t> bytes,
                     std::string_view digits)
 {
@@ -44,7 +44,7 @@ std::string hexText(std::span<const std::uint8_t> bytes,
 
 }  // namespace
 
-// uses-cert: stamp GOLD DE63-A9B6-F669-1422
+// uses-cert: stamp GOLD CB8D-C7DC-23FB-38A3
 std::expected<SerialNumber, SerialError> SerialNumber::make(
     const core::Eui64 &eui64) noexcept
 {
@@ -57,13 +57,13 @@ std::expected<SerialNumber, SerialError> SerialNumber::make(
     return SerialNumber(eui48);
 }
 
-// uses-cert: stamp GOLD 4D83-76FA-C89F-EAE5
+// uses-cert: stamp GOLD 5B3C-6270-B285-16DA
 std::string SerialNumber::text() const
 {
     return hexText(eui48_, kSerialHexDigits);
 }
 
-// uses-cert: stamp GOLD 6F74-E392-AAAD-FBB5
+// uses-cert: stamp GOLD B3B2-503F-39F5-81AF
 std::string serialNumberText(const std::optional<Eui64> &eui64)
 {
     if (!eui64.has_value()) {
@@ -74,7 +74,7 @@ std::string serialNumberText(const std::optional<Eui64> &eui64)
         .value_or(kSerialUnknown);
 }
 
-// uses-cert: stamp GOLD C044-79D7-28D6-8CCB
+// uses-cert: stamp GOLD C837-331E-0F70-F2BA
 std::string eui64Text(const std::optional<Eui64> &eui64)
 {
     if (!eui64.has_value() || isBlank(*eui64)) {
@@ -83,7 +83,7 @@ std::string eui64Text(const std::optional<Eui64> &eui64)
     return hexText(*eui64, kSerialHexDigits);
 }
 
-// uses-cert: stamp GOLD CCB8-DF38-1216-6355
+// uses-cert: stamp GOLD 912E-FC00-B559-8CC2
 std::string firmwareText(const ImageIdentity &image)
 {
     std::string text = image.version;

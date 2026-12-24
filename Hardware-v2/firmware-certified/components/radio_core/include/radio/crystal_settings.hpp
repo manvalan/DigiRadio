@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51BB-68EB-6AE8-584B
+// uses-cert: stamp-file GOLD 1805-F1B0-C268-1ECA
 /// @file
 /// The crystal values in use, shared between the radio task and the readers.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// Safe for any task. Only the radio task changes it.
-// uses-cert: stamp GOLD 4734-F75B-F140-33F5
+// uses-cert: stamp GOLD 4AA6-9FE7-E17C-60F4
 class CrystalSettings final : public IPowerUpSource {
 public:
     /// Starts from the resolved values.

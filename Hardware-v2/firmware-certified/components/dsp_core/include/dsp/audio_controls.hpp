@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6459-93F6-DF8B-E504
+// uses-cert: stamp-file GOLD FBB0-EC37-8A67-B149
 /// @file
 /// Volume, mute and source commands of the DSP program.
 #pragma once
@@ -18,7 +18,7 @@ namespace dsp {
 
 /// The ports of the audio controls. All of them must outlive the object that
 /// uses them.
-// uses-cert: stamp GOLD 4774-7166-F77D-1621
+// uses-cert: stamp GOLD 2CDD-2C60-05C2-614C
 struct AudioPorts {
     /// Slave port of the chip.
     IAdauBus& bus;
@@ -31,12 +31,12 @@ struct AudioPorts {
 /// Commands on the running program. Every command first asks whether the
 /// core runs; if not, it gives CoreNotRunning and writes nothing. Only
 /// setVolume can make the output louder than the user left it.
-// uses-cert: stamp GOLD 8A36-9D58-6EDA-DB5F
+// uses-cert: stamp GOLD 3CD2-223C-7225-892B
 class AudioControls {
 public:
     /// Assumes a freshly downloaded program is not muted; the volume is
     /// never assumed, each ramp reads it from the chip.
-    // uses-cert: stamp GOLD 1A59-E9B1-014D-9D1B
+    // uses-cert: stamp GOLD E354-3A56-8E63-BDDD
     explicit AudioControls(AudioPorts ports) noexcept
         : probe_(ports.probe),
           bus_(ports.bus),
@@ -75,14 +75,14 @@ public:
     [[nodiscard]] std::expected<AudioSettings, DspError> settings() const;
 
     /// Whether the user wants the source muted.
-    // uses-cert: stamp GOLD FAC3-8DD7-35EB-50EF
+    // uses-cert: stamp GOLD A08B-B71B-D3BA-B67C
     [[nodiscard]] MuteState muteWish() const noexcept
     {
         return muted_ ? MuteState::Muted : MuteState::Passing;
     }
 
     /// Volume of the last ramp; see VolumeRamp::volumeDb.
-    // uses-cert: stamp GOLD 9B07-275E-3D0C-B753
+    // uses-cert: stamp GOLD 37D5-2B95-9450-971B
     [[nodiscard]] double volumeDb() const noexcept { return ramp_.volumeDb(); }
 
 private:

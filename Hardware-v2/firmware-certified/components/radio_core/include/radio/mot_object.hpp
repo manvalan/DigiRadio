@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 73FE-8D00-06E4-1AFB
+// uses-cert: stamp-file GOLD A7F5-FA1E-66BB-82F5
 /// @file
 /// Which segments of the body of one MOT object are there.
 #pragma once
@@ -18,7 +18,7 @@ namespace radio {
 enum class ObjectProgress : std::uint8_t { Partial, Complete };
 
 /// How the body is split, as far as the segments told.
-// uses-cert: stamp GOLD 9900-6917-0ACF-7C65
+// uses-cert: stamp GOLD 42CA-487B-9C92-BD3E
 struct SegmentLayout {
     /// Size of every segment but the last.
     std::optional<std::size_t> size{};
@@ -28,7 +28,7 @@ struct SegmentLayout {
 
 /// One object being received: segments of equal size, the last one maybe
 /// shorter, in any order.
-// uses-cert: stamp GOLD 5015-3F78-2C39-ADC2
+// uses-cert: stamp GOLD 9AFA-87E5-4D80-8B85
 class MotObject {
 public:
     /// The object of this TransportId and header.

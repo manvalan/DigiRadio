@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBE3-9D7C-0D17-A549
+// uses-cert: stamp-file GOLD 174C-4268-78BF-9970
 // The elements of the page. Every text from the site or the radio goes in
 // as textContent.
 "use strict";
@@ -16,7 +16,7 @@
   const awayText = "Non chiudere e non ricaricare questa pagina: manca " +
     "circa un minuto.";
 
-  // uses-cert: stamp GOLD 663B-D4FD-71FF-606C
+  // uses-cert: stamp GOLD 2582-5CC5-C751-0C85
   const rescueText = (network) =>
     "Se la pagina si chiude o la radio non si riprende:\n" +
     `1. Collega il telefono al${DR.messages.network(network)}.\n` +
@@ -36,37 +36,37 @@
   };
 
   class View {
-    // uses-cert: stamp GOLD 3750-78E3-4A6C-FC4D
+    // uses-cert: stamp GOLD 09BD-ED6E-AFEE-04C6
     constructor(document) {
       this.document = document;
       this.leaving = false;
     }
 
-    // uses-cert: stamp GOLD D1A6-E44C-B500-65FF
+    // uses-cert: stamp GOLD A823-FFC4-C65C-3F26
     at(id) {
       return this.document.getElementById(id);
     }
 
-    // uses-cert: stamp GOLD 2B87-75BF-30DF-33CE
+    // uses-cert: stamp GOLD 857C-D79D-48D1-39A7
     say(message) {
       this.at("status").textContent = message;
     }
 
-    // uses-cert: stamp GOLD B593-1C95-D06B-51A0
+    // uses-cert: stamp GOLD 2AA3-5E0B-17FA-4B49
     show(id, visible = true) {
       this.at(id).hidden = !visible;
     }
 
-    // uses-cert: stamp GOLD D1EE-39F3-7849-75AC
+    // uses-cert: stamp GOLD 04C1-BF8E-4297-5BEA
     lock(locked) {
-      // uses-cert: stamp GOLD F440-ACE8-AE9B-A3D6
+      // uses-cert: stamp GOLD 5214-89D1-CCE8-55F5
       buttons.forEach((id) => {
         this.at(id).disabled = locked;
       });
     }
 
     // The versions, the notes and, when there is one, the single button.
-    // uses-cert: stamp GOLD 43AF-131E-5D2A-75FB
+    // uses-cert: stamp GOLD 3C6B-5D23-5785-17A6
     offer(result) {
       this.at("running").textContent =
         `Versione nella radio: ${result.running.version}`;
@@ -84,18 +84,18 @@
     }
 
     // One phase of the update: its sentence, and nothing to press.
-    // uses-cert: stamp GOLD 61D6-8281-8371-AC68
+    // uses-cert: stamp GOLD 8E8D-3E90-1307-B9CF
     working(text) {
       this.say(text);
       this.at("warning").textContent = this.leaving ? awayText :
         keepOpenText;
       this.show("warning");
-      // uses-cert: stamp GOLD 895A-E45E-CC51-2AB0
+      // uses-cert: stamp GOLD 57E8-2BEC-8031-DDC2
       buttons.forEach((id) => this.show(id, false));
     }
 
     // From the radio's departure to the result: one big warning.
-    // uses-cert: stamp GOLD 4645-AE5E-826D-49DD
+    // uses-cert: stamp GOLD D8EB-22E0-EDC8-FA5D
     away() {
       this.leaving = true;
       this.at("warning").textContent = awayText;
@@ -103,14 +103,14 @@
       this.show("warning");
     }
 
-    // uses-cert: stamp GOLD 1AF1-2686-0B4F-0097
+    // uses-cert: stamp GOLD 7353-B027-CC22-9C1C
     progressTo(fraction) {
       this.show("progress");
       this.at("progress").value = fraction;
     }
 
     // The one final screen, and what is left to press.
-    // uses-cert: stamp GOLD 336F-9E9E-622E-44A3
+    // uses-cert: stamp GOLD 2E6D-68AD-3349-ED32
     result(result) {
       this.leaving = false;
       this.at("warning").className = "box";
@@ -121,7 +121,7 @@
       const refused = result.status === "failed" && !result.retry;
       const shown = shownAfter[refused ? "refused" : result.status];
       [...buttons, "warning", "rescue"].forEach(
-        // uses-cert: stamp GOLD 0F35-9341-18EB-A8E0
+        // uses-cert: stamp GOLD 0895-7279-1B40-7B24
         (id) => this.show(id, shown.includes(id)));
     }
   }

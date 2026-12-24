@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A566-9C39-7602-3CBF
+// uses-cert: stamp-file GOLD 8585-F88D-4DD8-A593
 /// @file
 /// Rounding of a wait to scheduler ticks.
 
@@ -16,43 +16,43 @@ namespace {
 using storage_shell::delayTicks;
 using namespace storage_shell_test;
 
-// uses-cert: stamp GOLD 6388-8154-B51F-6615
+// uses-cert: stamp GOLD 481F-2BE6-5690-C4E2
 TEST(DelayTicks, ZeroWaitStillSleepsOneTick)
 {
     EXPECT_EQ(delayTicks(0, kSlowRate), 1U);
 }
 
-// uses-cert: stamp GOLD 4DEF-648D-A734-9732
+// uses-cert: stamp GOLD C8AA-5C5A-2208-D62B
 TEST(DelayTicks, WaitShorterThanATickRoundsUpToOne)
 {
     EXPECT_EQ(delayTicks(1, kSlowRate), 1U);
 }
 
-// uses-cert: stamp GOLD 5A6E-BB67-1FCF-AB52
+// uses-cert: stamp GOLD 9796-6612-4133-3E0A
 TEST(DelayTicks, ExactTickIsNotRoundedUp)
 {
     EXPECT_EQ(delayTicks(kTickAtSlowRateMs, kSlowRate), 1U);
 }
 
-// uses-cert: stamp GOLD 8FCD-30A7-CDDE-970C
+// uses-cert: stamp GOLD ECA5-21D1-E5E4-FFC6
 TEST(DelayTicks, PartOfASecondTickRoundsUp)
 {
     EXPECT_EQ(delayTicks(kJustOverOneTickMs, kSlowRate), 2U);
 }
 
-// uses-cert: stamp GOLD A8D0-7D8A-5EC4-B2D1
+// uses-cert: stamp GOLD 8412-FB7B-257B-5774
 TEST(DelayTicks, OneTickPerMillisecondAtTheFastRate)
 {
     EXPECT_EQ(delayTicks(kShortWaitMs, kFastRate), kShortWaitMs);
 }
 
-// uses-cert: stamp GOLD 2CA2-2235-A849-6EED
+// uses-cert: stamp GOLD 4BA2-0ED1-551F-F629
 TEST(DelayTicks, LargestWaitDoesNotOverflow)
 {
     EXPECT_EQ(delayTicks(kLargest, kFastRate), kLargest);
 }
 
-// uses-cert: stamp GOLD 7BE4-00F1-3E54-D18E
+// uses-cert: stamp GOLD 4662-5AEC-4991-40BE
 TEST(DelayTicks, CountThatDoesNotFitIsHeldAtTheLargest)
 {
     EXPECT_EQ(delayTicks(kLargest, kFastRate + kFastRate), kLargest);

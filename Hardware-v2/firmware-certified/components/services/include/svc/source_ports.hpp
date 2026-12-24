@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C789-930B-4085-8EF0
+// uses-cert: stamp-file GOLD B4CE-0860-C49B-E110
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -28,7 +28,7 @@ enum class SourceError : std::uint8_t {
 };
 
 /// Connects one source to the audio output.
-// uses-cert: stamp GOLD E02D-8A9C-59B6-FB3D
+// uses-cert: stamp GOLD 9275-1D09-52A4-B994
 class ISourceRoute {
 public:
     /// Lets the concrete route release its resources.
@@ -40,7 +40,7 @@ public:
 };
 
 /// Silences the audio output and restores it.
-// uses-cert: stamp GOLD 4E98-1946-515B-2622
+// uses-cert: stamp GOLD 8705-4FCE-03C5-235B
 class IMute {
 public:
     /// Lets the concrete mute release its resources.
@@ -54,7 +54,7 @@ public:
 };
 
 /// Tells whether the analog supply is on. It cannot switch it.
-// uses-cert: stamp GOLD F293-8FCA-2C3C-951E
+// uses-cert: stamp GOLD 1FE5-57D9-3F4F-D604
 class IAnalogStatus {
 public:
     /// Lets the concrete status release its resources.
@@ -68,7 +68,7 @@ public:
 };
 
 /// Lets real time pass.
-// uses-cert: stamp GOLD 6CAF-F5F2-DC70-B0D1
+// uses-cert: stamp GOLD 2D13-45B5-9305-52D6
 class IWait {
 public:
     /// Lets the concrete wait release its resources.
@@ -79,7 +79,7 @@ public:
 };
 
 /// Gives the output the sound profile of a source.
-// uses-cert: stamp GOLD DE84-B20F-D9F1-B86C
+// uses-cert: stamp GOLD 3F84-8101-CC4C-C844
 class ISourceProfile {
 public:
     /// Lets the concrete profile release its resources.
@@ -91,7 +91,7 @@ public:
 };
 
 /// The ports the source selection drives; all must outlive the selector.
-// uses-cert: stamp GOLD 6EA0-A3B1-BEE8-6E48
+// uses-cert: stamp GOLD 1217-288D-C8FD-5A86
 struct SourcePorts {
     /// Connects the chosen source.
     ISourceRoute& route;

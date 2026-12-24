@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 02C3-3D3B-F942-F2E2
+// uses-cert: stamp-file GOLD 2EAE-32B8-C53E-741C
 /// @file
 /// The order of the one restart after a failed rejection.
 
@@ -6,7 +6,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD C80B-1B1D-78B8-F1D3
+// uses-cert: stamp GOLD DD8F-F12B-931F-F17B
 RejectRestart::RejectRestart(RejectRestartParts parts) noexcept
     : parts_(parts)
 {
@@ -15,7 +15,7 @@ RejectRestart::RejectRestart(RejectRestartParts parts) noexcept
 /// The note is read before anything is touched, and written before the
 /// restart is asked: a power cut in between leaves no second restart, and the
 /// bootloader discards the trial image at that boot all the same.
-// uses-cert: stamp GOLD B3B6-A8BE-DAE9-9EE1
+// uses-cert: stamp GOLD 5F34-3735-93AF-97AA
 void RejectRestart::restartOnce(IBootControl& control)
 {
     if (parts_.image.runningState() != BootImageState::PendingVerify) {

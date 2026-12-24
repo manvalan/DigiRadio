@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7055-0D20-0993-3240
+// uses-cert: stamp-file GOLD 22EE-723A-88F3-E1CB
 /// @file
 /// Debounced reading of the PWR_ALERT line of the power devices.
 #pragma once
@@ -25,11 +25,11 @@ enum class AlertState : std::uint8_t {
 /// kAlertDebounce is ignored.
 /// Deferred until after Thursday, per the Architect: edge capture of the
 /// BQ25896 INT pulse (about 256 us), which level sampling can miss.
-// uses-cert: stamp GOLD 64A9-D451-6762-86E1
+// uses-cert: stamp GOLD 6BC0-B6E2-A9C0-E3A8
 class PowerAlert {
 public:
     /// Uses the line without reading it yet; the state is Unknown.
-    // uses-cert: stamp GOLD FB8F-B96E-29DC-FA5C
+    // uses-cert: stamp GOLD 3C4B-457E-CB39-FB26
     explicit PowerAlert(const platform::IGpioPin& alertPin) noexcept
         : alertPin_{alertPin}
     {

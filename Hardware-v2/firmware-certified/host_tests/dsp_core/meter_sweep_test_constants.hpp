@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A77A-5380-92B6-3555
+// uses-cert: stamp-file GOLD 1321-C31C-E0B5-0EB4
 /// @file
 /// Times and counts of the meter sweep tests. Values only.
 #pragma once

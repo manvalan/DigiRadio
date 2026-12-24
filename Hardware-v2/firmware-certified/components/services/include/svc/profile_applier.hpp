@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FCFE-A6B0-EF43-0A84
+// uses-cert: stamp-file GOLD DA77-DC30-0A5D-BAEF
 /// @file
 /// The profile of a source, applied when the source changes.
 #pragma once
@@ -18,7 +18,7 @@ namespace svc {
 enum class ProfileApply : std::uint8_t { None, Applied, Failed };
 
 /// Takes the profile of a source from the book and gives it to the DSP.
-// uses-cert: stamp GOLD 86DE-1BD0-0435-23AD
+// uses-cert: stamp GOLD 2B70-02FE-463F-E93E
 class ProfileApplier final : public ISourceProfile {
 public:
     /// The book and the sink must outlive this.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C727-248A-1621-28C0
+// uses-cert: stamp-file GOLD 35E4-57A6-1F2F-A2CC
 /// @file
 /// Bytes of the Si4684 commands, built without touching any bus.
 #pragma once
@@ -16,7 +16,7 @@
 namespace radio {
 
 /// One command ready to send: its bytes and how many of them count.
-// uses-cert: stamp GOLD B099-B72C-ECBB-0C59
+// uses-cert: stamp GOLD 15AF-001B-6437-B09F
 class SiCommand {
 public:
     /// Empty command.

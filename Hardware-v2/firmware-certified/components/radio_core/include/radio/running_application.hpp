@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B70F-6B0B-7026-72F7
+// uses-cert: stamp-file GOLD EBFA-9164-53F1-FA9C
 /// @file
 /// Proof that the application of a band runs on the chip.
 #pragma once
@@ -21,7 +21,7 @@ enum class SysImage : std::uint8_t {
 };
 
 /// Exists only when the chip reported the application that was wanted.
-// uses-cert: stamp GOLD CF1B-F704-A1B1-7A1C
+// uses-cert: stamp GOLD 161A-B6A0-EA44-6030
 class RunningApplication {
 public:
     /// NotBooted when the bootloader still runs, WrongBand for any image

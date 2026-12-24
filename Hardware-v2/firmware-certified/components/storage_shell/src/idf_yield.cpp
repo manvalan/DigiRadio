@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D263-688E-8A54-E56C
+// uses-cert: stamp-file GOLD 5BCB-62B6-47BB-BFED
 /// @file
 /// Yield forwarder.
 
@@ -10,7 +10,7 @@
 
 namespace storage_shell {
 
-// uses-cert: stamp GOLD 0E78-1D49-8253-BC32
+// uses-cert: stamp GOLD 91EE-4EC2-519E-CEEF
 void IdfYield::yieldFor(std::uint32_t ms)
 {
     vTaskDelay(delayTicks(ms, configTICK_RATE_HZ));

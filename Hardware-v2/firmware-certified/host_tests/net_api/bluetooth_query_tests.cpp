@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B728-4057-7FC9-1B8F
+// uses-cert: stamp-file GOLD D195-A2AE-9501-1B14
 /// @file
 /// GET /api/bluetooth/status, paired, a2dp-codec and speaker.
 
@@ -23,7 +23,7 @@ using boot::HttpStatus;
 using bt1058::A2dpState;
 
 /// The fakes under the endpoints.
-// uses-cert: stamp GOLD 7D2B-51AD-4D10-4503
+// uses-cert: stamp GOLD ECBA-9189-69E2-F514
 struct Fakes {
     api_test::FakeBluetoothState state;
     api_test::FakeBluetoothControl control;
@@ -32,7 +32,7 @@ struct Fakes {
 };
 
 /// The fakes and the four endpoints over them.
-// uses-cert: stamp GOLD FDE2-C390-03F2-A8D8
+// uses-cert: stamp GOLD BD6B-F124-443C-CCFA
 struct Rig {
     Fakes fakes;
     api::BluetoothStatusEndpoint status{fakes.state, fakes.gate};
@@ -41,7 +41,7 @@ struct Rig {
     api::SavedSpeakerEndpoint speaker{fakes.store, fakes.gate};
 };
 
-// uses-cert: stamp GOLD 88F5-006E-9C2C-FDF4
+// uses-cert: stamp GOLD F759-7A09-D0E2-2F14
 std::string get(boot::IEndpoint& endpoint)
 {
     const auto response = endpoint.handle(requestOf(HttpMethod::Get));
@@ -50,7 +50,7 @@ std::string get(boot::IEndpoint& endpoint)
 }
 
 /// A state name and the word the app reads.
-// uses-cert: stamp GOLD A920-91F3-D2A2-BCEC
+// uses-cert: stamp GOLD D3AB-5AA7-1524-9AD8
 struct Word {
     A2dpState state;
     const char* word;
@@ -67,7 +67,7 @@ constexpr auto kA2dpWords = std::to_array<Word>({
 });
 
 /// A codec and the word the app reads.
-// uses-cert: stamp GOLD AE05-40C3-0D3C-C7D5
+// uses-cert: stamp GOLD F95B-5843-4365-74E7
 struct CodecWord {
     api::A2dpCodec codec;
     const char* word;
@@ -84,7 +84,7 @@ constexpr auto kCodecWords = std::to_array<CodecWord>({
 
 }  // namespace
 
-// uses-cert: stamp GOLD AA16-5CF8-CA95-4062
+// uses-cert: stamp GOLD AE8B-2F34-0C5E-CE55
 TEST(BluetoothStatus, AReadyModuleIsBootedAsTheLegacyWroteIt)
 {
     Rig rig;
@@ -99,7 +99,7 @@ TEST(BluetoothStatus, AReadyModuleIsBootedAsTheLegacyWroteIt)
               R"("device_name":"DigiRadio","auto_reconnect":3,"job":"none"})");
 }
 
-// uses-cert: stamp GOLD 2327-043D-0C37-570F
+// uses-cert: stamp GOLD 5643-F740-E186-2EA1
 TEST(BluetoothStatus, AModuleWithoutPowerIsNotBootedAndHasNoName)
 {
     Rig rig;
@@ -110,7 +110,7 @@ TEST(BluetoothStatus, AModuleWithoutPowerIsNotBootedAndHasNoName)
               R"("device_name":"","auto_reconnect":0,"job":"none"})");
 }
 
-// uses-cert: stamp GOLD A1C4-B8E1-3E70-EB21
+// uses-cert: stamp GOLD 58A7-B7BC-0E0A-DFBE
 TEST(BluetoothStatus, EveryA2dpStateHasItsWord)
 {
     Rig rig;
@@ -123,7 +123,7 @@ TEST(BluetoothStatus, EveryA2dpStateHasItsWord)
     }
 }
 
-// uses-cert: stamp GOLD DD9D-11C2-2119-35A8
+// uses-cert: stamp GOLD AD5F-5577-57EC-65AC
 TEST(PairedDevices, TheListKeepsTheOrderAndEscapesTheNames)
 {
     Rig rig;
@@ -141,7 +141,7 @@ TEST(PairedDevices, TheListKeepsTheOrderAndEscapesTheNames)
               R"({"index":2,"mac":"000C8A78AB62","name":""}]})");
 }
 
-// uses-cert: stamp GOLD DFE3-6723-06FF-952C
+// uses-cert: stamp GOLD FBFE-48AB-A945-4C1F
 TEST(PairedDevices, NoDeviceIsAnEmptyList)
 {
     Rig rig;
@@ -149,7 +149,7 @@ TEST(PairedDevices, NoDeviceIsAnEmptyList)
     EXPECT_EQ(get(rig.paired), R"({"devices":[]})");
 }
 
-// uses-cert: stamp GOLD 3E23-EED4-8736-D761
+// uses-cert: stamp GOLD 5615-7068-BAE4-DD51
 TEST(A2dpCodecQuery, EveryCodecHasItsLegacyWord)
 {
     Rig rig;
@@ -161,7 +161,7 @@ TEST(A2dpCodecQuery, EveryCodecHasItsLegacyWord)
     }
 }
 
-// uses-cert: stamp GOLD 031F-9B89-CB47-A568
+// uses-cert: stamp GOLD B3DA-23C4-236F-44DF
 TEST(BluetoothStatusJob, TellsTheLongOperationUnderWay)
 {
     api::BtStatusView view;
@@ -173,7 +173,7 @@ TEST(BluetoothStatusJob, TellsTheLongOperationUnderWay)
               std::string::npos);
 }
 
-// uses-cert: stamp GOLD 7891-341A-4915-AC09
+// uses-cert: stamp GOLD 29D8-CEBB-9B67-EBC5
 TEST(SavedSpeaker, NoneSavedIsNotConfigured)
 {
     Rig rig;
@@ -181,7 +181,7 @@ TEST(SavedSpeaker, NoneSavedIsNotConfigured)
     EXPECT_EQ(get(rig.speaker), R"({"configured":false})");
 }
 
-// uses-cert: stamp GOLD 9697-00C9-D374-D965
+// uses-cert: stamp GOLD F4D3-138E-573D-4325
 TEST(SavedSpeaker, TheSavedOneIsShownWithItsName)
 {
     Rig rig;
@@ -191,7 +191,7 @@ TEST(SavedSpeaker, TheSavedOneIsShownWithItsName)
               R"({"configured":true,"mac":"000C8A78AB62","name":"Bose"})");
 }
 
-// uses-cert: stamp GOLD 3F07-093A-F34A-D6C2
+// uses-cert: stamp GOLD 74E7-DB72-344B-E105
 TEST(BluetoothQueries, EveryFailureHasTheLegacyStatusAndToken)
 {
     Rig rig;
@@ -206,7 +206,7 @@ TEST(BluetoothQueries, EveryFailureHasTheLegacyStatusAndToken)
     EXPECT_EQ(speaker.body, R"({"status":"error","reason":"at_timeout"})");
 }
 
-// uses-cert: stamp GOLD BD69-284D-FD39-0932
+// uses-cert: stamp GOLD 4D60-176F-CBB3-5077
 TEST(BluetoothQueries, ARejectionIsAtErrorAndAnalogOffIs503)
 {
     Rig rig;
@@ -220,7 +220,7 @@ TEST(BluetoothQueries, ARejectionIsAtErrorAndAnalogOffIs503)
     EXPECT_EQ(off.body, R"({"status":"error","reason":"analog_off"})");
 }
 
-// uses-cert: stamp GOLD 1909-A9BB-8E2B-EF91
+// uses-cert: stamp GOLD F573-F2FE-07C8-E16F
 TEST(BluetoothQueries, ARefusedCommandReachesNoPort)
 {
     Rig rig;
@@ -237,7 +237,7 @@ TEST(BluetoothQueries, ARefusedCommandReachesNoPort)
     EXPECT_EQ(rig.fakes.control.writes + rig.fakes.store.writes, 0U);
 }
 
-// uses-cert: stamp GOLD 056F-08FB-1892-AB50
+// uses-cert: stamp GOLD B2DD-09D6-44FD-1011
 TEST(BluetoothQueries, NoQueryAsksTheModuleAnything)
 {
     Rig rig;
@@ -250,7 +250,7 @@ TEST(BluetoothQueries, NoQueryAsksTheModuleAnything)
     EXPECT_EQ(rig.fakes.control.writes + rig.fakes.store.writes, 0U);
 }
 
-// uses-cert: stamp GOLD D682-0182-9265-001B
+// uses-cert: stamp GOLD 9BFC-A236-86B4-FC5B
 TEST(BluetoothQueries, AnotherMethodIsNotServed)
 {
     Rig rig;
@@ -261,7 +261,7 @@ TEST(BluetoothQueries, AnotherMethodIsNotServed)
     api_test::expectNotServed(rig.speaker, HttpMethod::Put);
 }
 
-// uses-cert: stamp GOLD F9FD-CDD5-812A-4FA2
+// uses-cert: stamp GOLD 5AF2-C534-4633-706C
 TEST(BtPeerName, ControlBytesAndOverLongNamesAreRefused)
 {
     const std::string longest(api_test::kLongestPeerName, 'n');

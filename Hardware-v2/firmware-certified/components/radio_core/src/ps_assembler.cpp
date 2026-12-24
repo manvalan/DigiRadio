@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FEB-3727-EE5B-07CC
+// uses-cert: stamp-file GOLD C595-9A78-956B-BA43
 /// @file
 /// The programme service name.
 
@@ -15,14 +15,14 @@ namespace {
 
 /// A corrupted block reads as a control code more often than as a wrong
 /// letter, so such a pair is not taken.
-// uses-cert: stamp GOLD 4EF9-8E96-5863-BB10
+// uses-cert: stamp GOLD F5AC-0CD8-FCAB-6CDB
 bool isPlausible(std::byte character) noexcept
 {
     return character >= kRdsFirstPrintable && character != kRdsDelete;
 }
 
 /// Whether blocks B and D of the group can be used.
-// uses-cert: stamp GOLD 0DC9-A140-320C-951F
+// uses-cert: stamp GOLD FB00-580C-FEB9-E07F
 bool carriesName(const RdsGroup& group) noexcept
 {
     return group.code().type() == kRdsPsType &&
@@ -32,7 +32,7 @@ bool carriesName(const RdsGroup& group) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD E9D7-F3A0-3F20-694C
+// uses-cert: stamp GOLD 3EFC-D0FC-44E0-962A
 void PsAssembler::apply(const RdsGroup& group) noexcept
 {
     if (!carriesName(group)) {
@@ -42,7 +42,7 @@ void PsAssembler::apply(const RdsGroup& group) noexcept
           group.word(RdsBlockId::D));
 }
 
-// uses-cert: stamp GOLD 7D42-16EB-DD16-5E9C
+// uses-cert: stamp GOLD 8F55-7B7F-BBFD-6BD4
 void PsAssembler::offer(std::size_t segment, RdsWord characters) noexcept
 {
     const auto read = charactersOf(characters);
@@ -62,13 +62,13 @@ void PsAssembler::offer(std::size_t segment, RdsWord characters) noexcept
     seen_.set(segment);
 }
 
-// uses-cert: stamp GOLD 1B68-824F-3F65-33DD
+// uses-cert: stamp GOLD 6816-727F-752B-4672
 std::span<std::byte, 2> PsAssembler::at(std::size_t segment) noexcept
 {
     return std::span(candidate_).subspan(segment * 2).first<2>();
 }
 
-// uses-cert: stamp GOLD 1BFA-D65D-2C3C-0459
+// uses-cert: stamp GOLD 8C00-0EDA-02B3-5EA6
 void PsAssembler::confirm(std::size_t segment) noexcept
 {
     std::ranges::copy(at(segment), confirmed_.begin() + segment * 2);
@@ -76,7 +76,7 @@ void PsAssembler::confirm(std::size_t segment) noexcept
     publish();
 }
 
-// uses-cert: stamp GOLD A3C2-454D-C332-E03E
+// uses-cert: stamp GOLD 13B6-B17F-FDB0-78A1
 void PsAssembler::publish() noexcept
 {
     const PsName whole = PsName::fromEbuLatin(confirmed_);
@@ -85,13 +85,13 @@ void PsAssembler::publish() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 376B-5DD4-8522-1E1D
+// uses-cert: stamp GOLD 7C0A-ECD1-B667-17FB
 std::optional<PsName> PsAssembler::name() const noexcept
 {
     return name_;
 }
 
-// uses-cert: stamp GOLD 07C0-C5CE-030C-221C
+// uses-cert: stamp GOLD BD56-1B1D-7ECC-63DC
 void PsAssembler::reset() noexcept
 {
     seen_.reset();

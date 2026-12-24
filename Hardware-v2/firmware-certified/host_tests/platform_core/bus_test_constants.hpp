@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FBE-1A6A-FA2B-2293
+// uses-cert: stamp-file GOLD BA61-73FC-6435-1895
 /// @file
 /// Values that the bus tests use. The tests name every number here, so that
 /// no literal other than 0, 1 and 2 appears in a test source.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64D6-B7A9-3A4E-2547
+// uses-cert: stamp-file GOLD 44E8-5E38-CC7D-40F2
 /// @file
 /// The idle switch-off rule and its times.
 #include "power/idle_off.hpp"
@@ -8,7 +8,7 @@ namespace power {
 namespace {
 
 /// Whether someone hears the radio.
-// uses-cert: stamp GOLD 4036-DFF8-1288-1650
+// uses-cert: stamp GOLD EB92-7ADB-2DE9-CB3E
 bool heard(const IdleInputs& inputs) noexcept
 {
     const ListeningReadings& now = inputs.readings;
@@ -21,7 +21,7 @@ bool heard(const IdleInputs& inputs) noexcept
 }
 
 /// Time from the mark to now; a clock gone back moves the mark to now.
-// uses-cert: stamp GOLD FEBC-627E-207B-9E9C
+// uses-cert: stamp GOLD 4087-20AF-F12F-7971
 core::Delay<core::ms> elapsed(
     std::optional<core::Instant<core::ms>>& mark,
     core::Instant<core::ms> now) noexcept
@@ -34,7 +34,7 @@ core::Delay<core::ms> elapsed(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 259E-54B2-4CB7-9919
+// uses-cert: stamp GOLD BD8A-C334-19BF-E38D
 ListeningState judgeListening(const IdleInputs& inputs) noexcept
 {
     if (inputs.readings.analog == AnalogState::Off) {
@@ -46,7 +46,7 @@ ListeningState judgeListening(const IdleInputs& inputs) noexcept
     return heard(inputs) ? ListeningState::Listening : ListeningState::Idle;
 }
 
-// uses-cert: stamp GOLD 3120-0318-003A-24B6
+// uses-cert: stamp GOLD 44E5-AA25-BFCC-965B
 IdleVerdict decideIdle(const IdleInputs& inputs) noexcept
 {
     const bool due = inputs.rule == IdleOffRule::Enabled &&
@@ -56,7 +56,7 @@ IdleVerdict decideIdle(const IdleInputs& inputs) noexcept
     return due ? IdleVerdict::SwitchOff : IdleVerdict::Keep;
 }
 
-// uses-cert: stamp GOLD FC9A-16B1-32FF-148A
+// uses-cert: stamp GOLD B86C-584E-4909-B114
 void IdleOffPolicy::observe(
     const ListeningReadings& readings, core::Instant<core::ms> now)
 {
@@ -77,7 +77,7 @@ void IdleOffPolicy::observe(
     step_.verdict = asked_;
 }
 
-// uses-cert: stamp GOLD D5A4-826C-9C5D-310C
+// uses-cert: stamp GOLD 5602-0218-2E45-D3D4
 std::optional<core::Delay<core::ms>> IdleOffPolicy::remaining(
     core::Instant<core::ms> now) const noexcept
 {
@@ -89,14 +89,14 @@ std::optional<core::Delay<core::ms>> IdleOffPolicy::remaining(
                                 : core::Delay<core::ms>{0};
 }
 
-// uses-cert: stamp GOLD F34C-7724-444B-2E8A
+// uses-cert: stamp GOLD 535C-0DB5-43C7-D29A
 void IdleOffPolicy::restart() noexcept
 {
     idleSince_.reset();
     asked_ = IdleVerdict::Keep;
 }
 
-// uses-cert: stamp GOLD E981-B162-425B-75D0
+// uses-cert: stamp GOLD 17A5-614F-71CB-DA60
 core::Delay<core::ms> IdleOffPolicy::idleFor(
     core::Instant<core::ms> now) noexcept
 {

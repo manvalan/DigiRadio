@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 272D-AFCE-5F3F-FFA2
+// uses-cert: stamp-file GOLD 8AA9-304C-2735-4A96
 /// @file
 /// Endpoint that receives a firmware image and boots it from the other slot.
 #pragma once
@@ -23,7 +23,7 @@ namespace boot {
 /// neither running nor safe. The write is checked twice, once when the slot
 /// is chosen and once right before the first byte, so a changed table can
 /// never send bytes into the safe image.
-// uses-cert: stamp GOLD 7433-156C-E144-79A3
+// uses-cert: stamp GOLD 243C-D3D7-3F00-B322
 class OtaEndpoint {
 public:
     /// Binds the endpoint to the slot table, the sink, the boot control and

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9EC-8429-80A9-BB90
+// uses-cert: stamp-file GOLD E25E-6404-5DFE-80FD
 /// @file
 /// Host tests of the pair and of the throttle of periodic works.
 
@@ -17,18 +17,18 @@ namespace {
 using test_time::at;
 
 /// A work that records its name and the time of every tick in a log.
-// uses-cert: stamp GOLD F23D-F8F2-E035-8AB0
+// uses-cert: stamp GOLD DD41-74DE-27F1-7AF3
 class LoggedWork final : public core::IPeriodic {
 public:
     /// Writes into the log, which outlives the work.
-    // uses-cert: stamp GOLD DD58-E22C-53E5-2E26
+    // uses-cert: stamp GOLD D9B9-67E9-86D4-D848
     LoggedWork(std::vector<std::string>& log, std::string name)
         : log_(log), name_(std::move(name))
     {
     }
 
     /// Records "name@time".
-    // uses-cert: stamp GOLD BDD1-5A1A-651A-623B
+    // uses-cert: stamp GOLD 643E-F90E-7291-9E33
     void tick(core::Instant<core::ms> now) override
     {
         log_.push_back(
@@ -43,7 +43,7 @@ private:
 }  // namespace
 
 /// The first work ticks before the second, with the same time.
-// uses-cert: stamp GOLD 5E59-C40D-74D0-51F7
+// uses-cert: stamp GOLD AEBC-DCA0-037A-1570
 TEST(PeriodicPair, TicksTheFirstThenTheSecond)
 {
     std::vector<std::string> log;
@@ -56,7 +56,7 @@ TEST(PeriodicPair, TicksTheFirstThenTheSecond)
 }
 
 /// The first tick goes through.
-// uses-cert: stamp GOLD BAA7-F742-1BA2-9FB3
+// uses-cert: stamp GOLD 3394-FE91-99D8-4520
 TEST(ThrottledPeriodic, TheFirstTickGoesThrough)
 {
     std::vector<std::string> log;
@@ -67,7 +67,7 @@ TEST(ThrottledPeriodic, TheFirstTickGoesThrough)
 }
 
 /// A tick before the period has passed is dropped, one at the period goes.
-// uses-cert: stamp GOLD 87B6-946D-85B3-C57E
+// uses-cert: stamp GOLD D81F-C813-12E3-F71E
 TEST(ThrottledPeriodic, TicksInsideThePeriodAreDropped)
 {
     std::vector<std::string> log;
@@ -82,7 +82,7 @@ TEST(ThrottledPeriodic, TicksInsideThePeriodAreDropped)
 }
 
 /// The period is measured across 2^32 ms, where a 32-bit uptime would wrap.
-// uses-cert: stamp GOLD B4C7-0CEA-D8A0-BB2C
+// uses-cert: stamp GOLD 4690-9668-C24C-AEF6
 TEST(ThrottledPeriodic, ThePeriodHoldsPastThirtyTwoBits)
 {
     std::vector<std::string> log;

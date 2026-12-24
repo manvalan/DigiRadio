@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BFD-EE33-832E-7266
+// uses-cert: stamp-file GOLD 8F9C-E394-E31F-8D38
 /// @file
 /// Identity of the board for the health card, kept in memory.
 #pragma once
@@ -13,7 +13,7 @@ namespace composition {
 /// image is known when the cache is built; the EEPROM identifier is
 /// recorded by the start step that reads the EEPROM, before the HTTP
 /// server starts, so a read never touches a bus and never races a write.
-// uses-cert: stamp GOLD 5B8E-359E-F714-0514
+// uses-cert: stamp GOLD 243B-A484-2880-208D
 class AppIdentityCache final : public boot::IAppIdentitySource {
 public:
     /// Starts with the running image and no identifier.

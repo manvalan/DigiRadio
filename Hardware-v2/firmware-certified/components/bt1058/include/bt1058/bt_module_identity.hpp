@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72DC-05B9-1C79-4F0A
+// uses-cert: stamp-file GOLD C018-8638-5839-2BBE
 /// @file
 /// The question that tells which firmware the BT1058 runs.
 #pragma once
@@ -13,7 +13,7 @@ namespace bt1058 {
 
 /// Asks AT+VER once and keeps what the module answered: an unknown firmware
 /// when it said nothing that names it. No input or output and no time.
-// uses-cert: stamp GOLD 8DCB-B30A-D945-4B2F
+// uses-cert: stamp GOLD 698E-3C59-03DF-3527
 class BtModuleIdentity {
 public:
     /// Asks again, forgetting the last answer.

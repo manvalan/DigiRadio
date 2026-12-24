@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 477E-F73E-A3CB-30E7
+// uses-cert: stamp-file GOLD F950-E8E2-6806-861D
 /// @file
 /// Sizes used to verify a stored image.
 #pragma once

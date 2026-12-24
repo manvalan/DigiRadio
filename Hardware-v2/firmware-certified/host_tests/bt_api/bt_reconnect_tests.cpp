@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2ED7-34B6-87E3-F69A
+// uses-cert: stamp-file GOLD D4C0-0CFC-9DF8-4E85
 /// @file
 /// The radio goes back to its speaker by itself, over the service and a fake
 /// module.
@@ -15,7 +15,7 @@ using bt_api_test::Speaker;
 
 constexpr char kConnect[] = "AT+A2DPCONN=000C8A000001\r\n";
 
-// uses-cert: stamp GOLD B31C-DAF1-6586-6C0F
+// uses-cert: stamp GOLD 5BE4-4AD7-66BC-B33D
 class BtReconnectTest : public ::testing::Test {
 protected:
     Radio radio_{bt1058_test::v212()};
@@ -25,7 +25,7 @@ protected:
         radio_.jobs(), store_, radio_.board().cell, radio_.board().link};
     bt_api::BtTaskBody body_{radio_.service(), reconnect_};
 
-    // uses-cert: stamp GOLD 529D-3305-03F0-D5D8
+    // uses-cert: stamp GOLD 1E08-EC3B-FF4A-8FFD
     void save()
     {
         ASSERT_TRUE(store_
@@ -33,7 +33,7 @@ protected:
                         .has_value());
     }
 
-    // uses-cert: stamp GOLD F6A5-BEC1-B215-B517
+    // uses-cert: stamp GOLD 47A4-F54A-ED59-D3C7
     void run(std::uint32_t turns)
     {
         for (std::uint32_t done = 0; done < turns; ++done) {
@@ -41,7 +41,7 @@ protected:
         }
     }
 
-    // uses-cert: stamp GOLD 0419-55C6-A23C-1E29
+    // uses-cert: stamp GOLD 2CCB-A200-E05D-78BD
     void cutPower()
     {
         radio_.board().analog.state = bt1058::AnalogState::Off;
@@ -54,7 +54,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD 5D70-BE04-3CD1-1131
+// uses-cert: stamp GOLD 1ACF-EAD7-85C5-A5F4
 TEST_F(BtReconnectTest, ConnectsTheSavedSpeakerOnceAfterReady)
 {
     save();
@@ -64,14 +64,14 @@ TEST_F(BtReconnectTest, ConnectsTheSavedSpeakerOnceAfterReady)
     EXPECT_EQ(radio_.written(kConnect), 1);
 }
 
-// uses-cert: stamp GOLD 2A78-70FC-DE54-BF47
+// uses-cert: stamp GOLD 816A-FE51-A6BA-8BC9
 TEST_F(BtReconnectTest, WithoutASavedSpeakerNothingIsSent)
 {
     run(bt1058_test::kManySteps);
     EXPECT_EQ(radio_.written("AT+A2DPDISC\r\n"), 0);
 }
 
-// uses-cert: stamp GOLD 9487-5D9A-FE5A-8E19
+// uses-cert: stamp GOLD 054C-D4E2-2C78-9CC0
 TEST_F(BtReconnectTest, ASpeakerThatStaysMuteGetsThreeTries)
 {
     save();
@@ -80,7 +80,7 @@ TEST_F(BtReconnectTest, ASpeakerThatStaysMuteGetsThreeTries)
     EXPECT_EQ(radio_.written(kConnect), bt1058_test::kAutoTries);
 }
 
-// uses-cert: stamp GOLD 8E3C-6286-05FA-CF3B
+// uses-cert: stamp GOLD 1684-ABAC-2872-ED99
 TEST_F(BtReconnectTest, AUserWhoDisconnectedIsLeftAlone)
 {
     save();
@@ -92,7 +92,7 @@ TEST_F(BtReconnectTest, AUserWhoDisconnectedIsLeftAlone)
     EXPECT_EQ(radio_.written(kConnect), 0);
 }
 
-// uses-cert: stamp GOLD 4D25-58C9-CB60-9AA9
+// uses-cert: stamp GOLD 3383-F6C7-04C2-4421
 TEST_F(BtReconnectTest, AModuleThatSaysFiveIsStreamingAndLeftAlone)
 {
     save();
@@ -102,7 +102,7 @@ TEST_F(BtReconnectTest, AModuleThatSaysFiveIsStreamingAndLeftAlone)
     EXPECT_EQ(radio_.written(kConnect), 0);
 }
 
-// uses-cert: stamp GOLD DC58-2F1C-F01A-87FA
+// uses-cert: stamp GOLD CD07-BE9D-6014-DB84
 TEST_F(BtReconnectTest, APowerCutArmsItAgain)
 {
     save();
