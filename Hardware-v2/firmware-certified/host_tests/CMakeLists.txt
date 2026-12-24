@@ -2302,7 +2302,8 @@ target_sources(storage_core PRIVATE
   ../components/storage_core/src/file_store.cpp
   ../components/storage_core/src/file_room.cpp
   ../components/storage_core/src/fs_file_reader.cpp
-  ../components/storage_core/src/fs_file_writer.cpp)
+  ../components/storage_core/src/fs_file_writer.cpp
+  ../components/storage_core/src/mounted_hook.cpp)
 
 add_executable(fs_file_ports_tests storage_core/fs_file_ports_tests.cpp)
 target_link_libraries(fs_file_ports_tests PRIVATE storage_core

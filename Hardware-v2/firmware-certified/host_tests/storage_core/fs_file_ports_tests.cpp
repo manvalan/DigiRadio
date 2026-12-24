@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D866-23AB-0C43-70E8
+// uses-cert: stamp-file GOLD 0496-1B40-A0ED-F769
 /// @file
 /// Host tests of the block reader and of the stream writer of the files.
 
@@ -8,13 +8,16 @@
 #include <vector>
 
 #include "fake_file_io.hpp"
+#include "fake_flash_io.hpp"
 #include "fake_fs_volume.hpp"
 #include "fake_ota_state.hpp"
 #include "fake_temp_file.hpp"
 #include "file_store_test_constants.hpp"
 #include "fs_file_ports_test_constants.hpp"
 #include "storage/fs_file_reader.hpp"
+#include "storage/flash_io_identity.hpp"
 #include "storage/fs_file_writer.hpp"
+#include "storage/mounted_hook.hpp"
 
 namespace {
 
@@ -234,6 +237,60 @@ TEST(FsFilePorts, AFailedCommitKeepsTheOldFile)
               FsFileError::Io);
     EXPECT_EQ(rig.io.files.at("si4684.img"), old);
     EXPECT_EQ(rig.access.box().read().io, storage::VolumeIo::Failed);
+}
+
+/// A hook that writes the image once and counts its calls.
+// uses-cert: stamp GOLD 27C5-1FDC-84BB-E11F
+class CountingHook final : public storage::IMountedHook {
+public:
+    /// Writes a small image and reads its size back.
+    // uses-cert: stamp GOLD 8B67-CA0A-6F69-99F9
+    void afterMount(storage::IFileWriter& writer,
+                    const storage::IFileReader& reader) override
+    {
+        ++calls;
+        const Content data = pattern(kSmallBlock);
+        written = writer.begin(imageName(), bytesOf(data.size()))
+                      .and_then([&] { return writer.append(data); })
+                      .and_then([&] { return writer.commit(); })
+                      .has_value();
+        seen = reader.size(imageName()).value_or(std::nullopt);
+    }
+
+    /// Calls seen.
+    int calls = 0;
+    /// Whether the write went through.
+    bool written = false;
+    /// The size read back.
+    std::optional<Bytes> seen;
+};
+
+// uses-cert: stamp GOLD 9432-3F68-C1D0-438D
+TEST(MountedHookRunner, RunsOnceAndOnlyOnAMountedVolume)
+{
+    Rig rig;
+    rig.publish(storage::FsState::Starting);
+    CountingHook hook;
+    storage::MountedHookRunner runner{
+        rig.access, hook, {.writer = rig.writer, .reader = rig.reader}};
+    runner.tick(core::Instant<core::ms>{core::Delay<core::ms>{0}});
+    EXPECT_EQ(hook.calls, 0);
+    rig.publish(storage::FsState::Mounted);
+    runner.tick(core::Instant<core::ms>{core::Delay<core::ms>{0}});
+    runner.tick(core::Instant<core::ms>{core::Delay<core::ms>{0}});
+    EXPECT_EQ(hook.calls, 1);
+    EXPECT_TRUE(hook.written);
+    EXPECT_EQ(hook.seen, bytesOf(kSmallBlock));
+}
+
+// uses-cert: stamp GOLD 11DF-2146-19A2-9FC7
+TEST(FlashIoIdentity, AnswersWhatTheTransportReads)
+{
+    FakeFlashIo io;
+    storage::FlashIoIdentity identity{io};
+    EXPECT_EQ(identity.readId().value(), io.results.identity.value());
+    io.results.identity = std::unexpected{platform::PlatformError::Busy};
+    EXPECT_EQ(identity.readId().error(), platform::PlatformError::Busy);
 }
 
 }  // namespace
