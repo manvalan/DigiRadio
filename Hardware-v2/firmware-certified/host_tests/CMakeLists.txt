@@ -4439,3 +4439,14 @@ target_include_directories(analog_gate_restart_tests PRIVATE platform_core
 target_link_libraries(analog_gate_restart_tests PRIVATE platform_core
   GTest::gtest_main)
 add_test(NAME analog_gate_restart_tests COMMAND analog_gate_restart_tests)
+
+# ---- BOOT button after the boot (lavoro8-e-ascolto-bt-boot.md 4.3) -------
+add_library(button_core
+  ../components/button_core/src/button_words.cpp)
+target_include_directories(button_core PUBLIC
+  ../components/button_core/include)
+target_link_libraries(button_core PUBLIC core boot_core)
+
+add_executable(button_words_tests button_core/button_words_tests.cpp)
+target_link_libraries(button_words_tests PRIVATE button_core GTest::gtest_main)
+add_test(NAME button_words_tests COMMAND button_words_tests)

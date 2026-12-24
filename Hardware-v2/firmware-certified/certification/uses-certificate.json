@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3387
+      "gold": 3392
     },
     "class": {
-      "gold": 3819
+      "gold": 3820
     },
     "function": {
-      "gold": 14342
+      "gold": 14345
     }
   },
   "failures": {},
@@ -73573,6 +73573,169 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/button_core/include/button/button_constants.hpp",
+      "path": "components/button_core/include/button/button_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        51
+      ],
+      "sha256": "be64e7ede3ce9b42162b54521c82776defcf57a839ff6f08797cae1d5cbec789",
+      "metrics": {
+        "length_lines": 50,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F213-2CA2-6AB1-9E82",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/button_core/include/button/button_types.hpp",
+      "path": "components/button_core/include/button/button_types.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        51
+      ],
+      "sha256": "4ed372705da074cfb14d2c9fb9ad16ae0037d4e564161f6e47c6c24a8d3e01bd",
+      "metrics": {
+        "length_lines": 49,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3D88-B2D5-4E1F-6C22",
+      "children": [
+        {
+          "kind": "class",
+          "name": "button::Edge",
+          "path": "components/button_core/include/button/button_types.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            21
+          ],
+          "sha256": "07b5cacec49e321dade2efc99692821876c56d7fa10541a3e0126846bf56854e",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BA7F-7FA0-C990-B619",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/button_core/include/button/button_words.hpp",
+      "path": "components/button_core/include/button/button_words.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        15
+      ],
+      "sha256": "aed6a478fda8a978d8d814879036a11daf03f2d2ff024c2698b9646d20ba4b48",
+      "metrics": {
+        "length_lines": 14,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3420-BE3A-9A18-14F0",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/button_core/src/button_words.cpp",
+      "path": "components/button_core/src/button_words.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        18
+      ],
+      "sha256": "3e6f9c81ec3a08faf04848ad880692dcfb1e5208f536cbeeac6a86fc68e47769",
+      "metrics": {
+        "length_lines": 16,
+        "max_line_width": 59,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0436-A75A-6EC0-8F6E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "button::wordOf",
+          "path": "components/button_core/src/button_words.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            16
+          ],
+          "sha256": "3d9e57c71e23bfd71c1e4a5bf07eb58ace6e37432240dee2efed7898c74f04c8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "19EB-004E-F1FA-775D",
+          "children": []
         }
       ]
     },
@@ -417221,6 +417384,102 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/button_core/button_words_tests.cpp",
+      "path": "host_tests/button_core/button_words_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        30
+      ],
+      "sha256": "fd64704e8662df2052bf5c71e6f0eb9e69675392e8afe6c3da6c2438d8d17f1f",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "486B-B619-F89C-3C3E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(ButtonWords,EveryOutcomeHasItsWord)",
+          "path": "host_tests/button_core/button_words_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            23
+          ],
+          "sha256": "3966534f9df171d136055d0f499b07f1d8902ec209784f63706519fba901d303",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0660-69AD-98C0-52A0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonWords,OneWordForEachOutcome)",
+          "path": "host_tests/button_core/button_words_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            30
+          ],
+          "sha256": "a9e42715381393a041cbe7d03b98dd1f9d0b55b2a36263a9926892c265bb691f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B9AD-97D8-F947-6673",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/commands/command_dispatcher_tests.cpp",
       "path": "host_tests/commands/command_dispatcher_tests.cpp",
       "language": "cpp",
@@ -686460,5 +686719,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "7941-FBDC-B37F-A26C"
+  "certificate_id": "DF76-F8E0-F9E5-EC6F"
 }
