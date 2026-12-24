@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F1A-62CF-C88F-02F9
+// uses-cert: stamp-file GOLD A04E-3B3F-207A-0386
 /// @file
 /// The rules of the mixer.
 
@@ -90,7 +90,7 @@ std::expected<MixerOutcome, MixerRefusal> MixerRules::apply(
         });
 }
 
-// uses-cert: stamp GOLD 3B5D-15DD-7484-1F44
+// uses-cert: stamp GOLD C0D4-5671-BC74-501A
 std::expected<void, MixerRefusal> MixerRules::take(
     Draft& draft, const mixer::SetInputLevel& wanted) const
 {
@@ -105,18 +105,24 @@ std::expected<void, MixerRefusal> MixerRules::take(
     if (!level || !trim) {
         return std::unexpected(MixerRefusal::OutOfRange);
     }
+    if (draft.parts.inputs[at].level == *level) {
+        return {};
+    }
     draft.parts.inputs[at].level = *level;
     draft.actions.emplace_back(*trim);
     return {};
 }
 
-// uses-cert: stamp GOLD 5152-8419-E4FC-BFF1
+// uses-cert: stamp GOLD D360-0825-4F84-5DA4
 std::expected<void, MixerRefusal> MixerRules::take(
     Draft& draft, const mixer::SetInputMute& wanted) const
 {
     const auto at = static_cast<std::size_t>(wanted.input);
     return checkMute(capabilities_.inputs[at]).transform(
         [&draft, &wanted, at] {
+            if (draft.parts.inputs[at].mute == wanted.mute) {
+                return;
+            }
             draft.parts.inputs[at].mute = wanted.mute;
             if (wanted.input == draft.parts.listening) {
                 draft.actions.push_back(sourceMuteFor(wanted.mute));
@@ -124,7 +130,7 @@ std::expected<void, MixerRefusal> MixerRules::take(
         });
 }
 
-// uses-cert: stamp GOLD 0E89-2F12-D973-4D76
+// uses-cert: stamp GOLD 2570-052A-236E-4917
 std::expected<void, MixerRefusal> MixerRules::take(
     Draft& draft, const mixer::SetOutputLevel& wanted) const
 {
@@ -142,12 +148,15 @@ std::expected<void, MixerRefusal> MixerRules::take(
     if (!level) {
         return std::unexpected(MixerRefusal::OutOfRange);
     }
+    if (draft.parts.outputs[at].level == *level) {
+        return {};
+    }
     draft.parts.outputs[at].level = *level;
     draft.actions.emplace_back(SetVolumeDb{decibelsOf(wanted.level)});
     return {};
 }
 
-// uses-cert: stamp GOLD A63D-BA75-CE3C-FB9A
+// uses-cert: stamp GOLD 5972-C8F9-E36C-BC6F
 std::expected<void, MixerRefusal> MixerRules::take(
     Draft& draft, const mixer::SetOutputMute& wanted) const
 {
@@ -159,6 +168,9 @@ std::expected<void, MixerRefusal> MixerRules::take(
     // Only the speaker has a command for its mute.
     if (wanted.output != MixerOutput::BtSpeaker) {
         return std::unexpected(MixerRefusal::NoMute);
+    }
+    if (draft.parts.outputs[at].mute == wanted.mute) {
+        return {};
     }
     draft.parts.outputs[at].mute = wanted.mute;
     draft.actions.emplace_back(SetOutputMute{wanted.mute});

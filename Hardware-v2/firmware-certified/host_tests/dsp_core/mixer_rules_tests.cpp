@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D26-7B4F-A24B-AA0F
+// uses-cert: stamp-file GOLD ED85-292D-B469-532B
 /// @file
 /// Host tests of the rules of the mixer and of its names.
 
@@ -84,6 +84,21 @@ TEST(MixerRules, MuteOfTheListenedInputIsTheSourceMute)
         {mix::SetInputMute{MixerInput::Radio, MuteState::Passing}});
     ASSERT_TRUE(open);
     EXPECT_NE(onlyAction<dsp::Unmute>(*open), nullptr);
+}
+
+/// What a strip already has is asked for nothing.
+// uses-cert: stamp GOLD E751-F3D1-3E1D-37EA
+TEST(MixerRules, TheValueAStripAlreadyHasGivesNoAction)
+{
+    const auto done = applied(dsp::test::usualState(),
+        {mix::SetInputLevel{MixerInput::Radio, dsp::test::kRadioTrim},
+         mix::SetInputMute{MixerInput::Radio, MuteState::Passing},
+         mix::SetOutputLevel{
+             MixerOutput::BtSpeaker, dsp::test::kSpeakerLevel},
+         mix::SetOutputMute{MixerOutput::BtSpeaker, MuteState::Passing}});
+    ASSERT_TRUE(done);
+    EXPECT_TRUE(done->actions.empty());
+    EXPECT_EQ(done->state, dsp::test::usualState());
 }
 
 /// The mute of another input is only remembered.

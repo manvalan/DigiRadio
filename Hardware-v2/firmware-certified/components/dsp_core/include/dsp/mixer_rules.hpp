@@ -28,7 +28,7 @@ struct MixerOutcome {
 };
 
 /// The rules under the capabilities of one program.
-// uses-cert: stamp GOLD 77FD-A847-F275-7ED8
+// uses-cert: stamp GOLD F523-EBC3-12D6-BF24
 class MixerRules {
 public:
     /// The capabilities must outlive this object.
