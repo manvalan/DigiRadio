@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C0D5-5649-B0FA-696A
+// uses-cert: stamp-file GOLD D82A-1FEF-6216-E4E9
 /// @file
 /// IFlashAttach for the block device of U3.
 
@@ -6,7 +6,7 @@
 
 namespace storage_shell {
 
-// uses-cert: stamp GOLD BC67-A10F-74F8-0ECF
+// uses-cert: stamp GOLD 30F3-3DF6-B705-EE13
 platform::PlatformResult<storage::PartitionHandle> BitBangFlashAttach::attach(
     const storage::JedecId& probed)
 {
@@ -17,7 +17,7 @@ platform::PlatformResult<storage::PartitionHandle> BitBangFlashAttach::attach(
     if (*now != probed) {
         return std::unexpected{platform::PlatformError::WrongDevice};
     }
-    return storage::PartitionHandle::make(device_);
+    return device_;
 }
 
 }  // namespace storage_shell

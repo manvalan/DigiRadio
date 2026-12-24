@@ -7,6 +7,7 @@ idf_component_register(SRCS "src/delay_ticks.cpp" "src/idf_yield.cpp"
     "src/monitor_heartbeat.cpp" "src/fs_task_plan.cpp"
     "src/freertos_fs_queue.cpp" "src/bit_bang_flash_io.cpp"
     "src/u3_block_ops.cpp" "src/bit_bang_flash_attach.cpp"
+    "src/u3_block_device.cpp" "src/idf_littlefs_blockdev_api.cpp"
     INCLUDE_DIRS "include"
     REQUIRES storage_core core platform_core boot_core boot_shell
         freertos esp_timer

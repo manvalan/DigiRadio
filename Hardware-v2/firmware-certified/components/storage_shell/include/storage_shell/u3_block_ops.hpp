@@ -17,7 +17,7 @@ namespace storage_shell {
 
 /// Read, write and erase as esp_littlefs asks for them, from byte 0 of
 /// kU3FsRegion on.
-// uses-cert: stamp GOLD 7BF2-B313-6449-4C1C
+// uses-cert: stamp GOLD 2C91-C0C0-1730-E086
 class U3BlockOps {
 public:
     /// Both must outlive the operations.

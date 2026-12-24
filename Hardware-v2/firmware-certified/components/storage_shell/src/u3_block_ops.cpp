@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB60-0EF5-5076-A9B8
+// uses-cert: stamp-file GOLD 44F9-C0E4-0663-444E
 /// @file
 /// The operations of the block device of U3.
 
@@ -74,23 +74,23 @@ platform::PlatformStatus U3BlockOps::write(std::uint64_t address,
     return open ? done : std::unexpected{open.error()};
 }
 
-// uses-cert: stamp GOLD 3873-2EA4-DFE5-ACF9
+// uses-cert: stamp GOLD 0C65-0FEE-8B9B-6D7F
 platform::PlatformStatus U3BlockOps::erase(std::uint64_t address,
                                            std::size_t length)
 {
+    // One session per sector: no gate stays open across a long format.
     auto done = whole(length, kBlockEraseBytes);
-    auto open = done.and_then([&] { return session(); });
-    for (std::size_t first = 0; open && first < length;
+    for (std::size_t first = 0; done && first < length;
          first += kBlockEraseBytes) {
         done = storage::SectorAddress::make(offsetOf(address + first))
                    .and_then([&](storage::SectorAddress sector) {
-                       return open->eraseSector(sector);
+                       return session().and_then(
+                           [&](storage::WriteSession open) {
+                               return open.eraseSector(sector);
+                           });
                    });
-        if (!done) {
-            return done;
-        }
     }
-    return open ? done : std::unexpected{open.error()};
+    return done;
 }
 
 // uses-cert: stamp GOLD 561A-D1BE-DF0D-0972

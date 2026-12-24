@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CFE4-906D-7C99-4331
+// uses-cert: stamp-file GOLD 69B4-E30A-84F8-6BF2
 /// @file
 /// Names, counts and outcomes of the files of the volume.
 #pragma once
@@ -31,6 +31,10 @@ enum class FsFileError : std::uint8_t {
     VerifyFailed,
     /// A firmware update is running, so nothing is written.
     OtaRunning,
+    /// The writer already has a file open.
+    WriterBusy,
+    /// The writer has no file open.
+    NotOpen,
 };
 
 /// What replace did.

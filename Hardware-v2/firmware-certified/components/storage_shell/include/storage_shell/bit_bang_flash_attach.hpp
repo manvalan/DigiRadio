@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8985-96C7-AEBD-F8CB
+// uses-cert: stamp-file GOLD ACEB-7012-97CC-29CD
 /// @file
 /// IFlashAttach for the block device of U3 on the hand-driven transport.
 #pragma once
@@ -10,13 +10,14 @@ namespace storage_shell {
 
 /// Hands out the block device of U3 as the partition of the volume, once
 /// the part answers the probed ID again.
-// uses-cert: stamp GOLD 1959-4FEE-13E7-C38A
+// uses-cert: stamp GOLD 0F69-AD86-0D60-69C7
 class BitBangFlashAttach final : public storage::IFlashAttach {
 public:
-    /// The transport and the device must outlive the attach; device is
-    /// the handle of the block device, never null.
-    // uses-cert: stamp GOLD 42C4-1C0B-51A1-DF1A
-    BitBangFlashAttach(storage::IFlashIo& io, const void* device) noexcept
+    /// The transport and the block device behind device must outlive the
+    /// attach.
+    // uses-cert: stamp GOLD 7F59-9B8A-EC8D-0F69
+    BitBangFlashAttach(storage::IFlashIo& io,
+                       storage::PartitionHandle device) noexcept
         : io_{io}, device_{device}
     {
     }
@@ -27,7 +28,7 @@ public:
 
 private:
     storage::IFlashIo& io_;
-    const void* device_;
+    storage::PartitionHandle device_;
 };
 
 }  // namespace storage_shell
