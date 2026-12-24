@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0983-9B3B-000A-55A5
+// uses-cert: stamp-file GOLD 2DFC-D326-055E-E0E6
 /// @file
 /// The published programme.
 
@@ -6,14 +6,14 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 7463-CBAE-3ECA-7DBC
+// uses-cert: stamp GOLD CCAD-D123-58E7-0A1A
 void MetadataBox::publish(const ProgrammeMetadata& value)
 {
     const std::scoped_lock lock(mutex_);
     value_ = value;
 }
 
-// uses-cert: stamp GOLD 6819-9CF6-4699-8FE5
+// uses-cert: stamp GOLD 46AB-19EB-64B0-304E
 ProgrammeMetadata MetadataBox::metadata() const
 {
     const std::scoped_lock lock(mutex_);

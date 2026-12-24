@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C289-BCCD-B86D-0286
+// uses-cert: stamp-file GOLD B089-A79C-89B8-3B87
 /// @file
 /// Steps of the recogniser. A step reads from the front of the text still
 /// to be read and moves it forward.

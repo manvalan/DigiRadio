@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BCE-7B02-3DC2-7ED7
+// uses-cert: stamp-file GOLD 509E-2350-593C-AEE0
 /// @file
 /// Host tests of the peripheral checks as the API reports them.
 
@@ -18,10 +18,10 @@ using api::CheckOutcome;
 using diag::Outcome;
 
 /// A check that fills the whole buffer and leaves no NUL.
-// uses-cert: stamp GOLD 8132-2B84-B01F-1786
+// uses-cert: stamp GOLD 74CD-DAF5-0FD2-6C80
 class UnterminatedCheck final : public diag::IDiagCheck {
 public:
-    // uses-cert: stamp GOLD D852-86BB-E7AF-076B
+    // uses-cert: stamp GOLD 214A-AAB0-B166-E2DE
     [[nodiscard]] diag::Reading read() const override
     {
         diag::Reading reading;
@@ -31,7 +31,7 @@ public:
 };
 
 /// The word the API reports for the check of U7.
-// uses-cert: stamp GOLD 18CB-8759-AFEF-8178
+// uses-cert: stamp GOLD 31BF-89A2-B020-DEDF
 CheckOutcome u7OutcomeOf(const diag::DiagRegistry& registry)
 {
     const auto views = diag::peripheralChecks(registry);
@@ -40,7 +40,7 @@ CheckOutcome u7OutcomeOf(const diag::DiagRegistry& registry)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6F81-2B84-1065-8E51
+// uses-cert: stamp GOLD 9A42-2222-E62B-3C67
 TEST(PeripheralChecks, ReportsEveryCheckInTheExpectedOrder)
 {
     const diag_test::FilledRegistry filled;
@@ -51,7 +51,7 @@ TEST(PeripheralChecks, ReportsEveryCheckInTheExpectedOrder)
     }
 }
 
-// uses-cert: stamp GOLD AF7F-5AEB-A6E2-10FF
+// uses-cert: stamp GOLD 3D20-E202-1A85-28F4
 TEST(PeripheralChecks, MapsOutcomeAndDetail)
 {
     diag_test::FilledRegistry filled;
@@ -65,7 +65,7 @@ TEST(PeripheralChecks, MapsOutcomeAndDetail)
     EXPECT_EQ(views.at(2).outcome, CheckOutcome::NotRun);
 }
 
-// uses-cert: stamp GOLD 8763-0464-39C5-260E
+// uses-cert: stamp GOLD 5DC1-3EFA-9365-8B8A
 TEST(PeripheralChecks, UnregisteredChecksAreSkippedNeverOk)
 {
     const diag_test::FakeClock clock;
@@ -77,7 +77,7 @@ TEST(PeripheralChecks, UnregisteredChecksAreSkippedNeverOk)
     }
 }
 
-// uses-cert: stamp GOLD 7DEE-AE2D-8B43-35BE
+// uses-cert: stamp GOLD 2D09-F096-D27C-99C3
 TEST(PeripheralChecks, UnterminatedDetailStopsAtTheBufferEnd)
 {
     const diag_test::FakeClock clock;
@@ -89,7 +89,7 @@ TEST(PeripheralChecks, UnterminatedDetailStopsAtTheBufferEnd)
               std::string(diag::kDetailSize, 'x'));
 }
 
-// uses-cert: stamp GOLD 72AE-7C34-ED1D-3D34
+// uses-cert: stamp GOLD 9B9A-FD20-1841-EB87
 TEST(PeripheralChecks, ARefusedRegistrationAddsTheRegistryError)
 {
     diag_test::FilledRegistry filled;
@@ -103,7 +103,7 @@ TEST(PeripheralChecks, ARefusedRegistrationAddsTheRegistryError)
     EXPECT_EQ(views.back().detail, "registry_error");
 }
 
-// uses-cert: stamp GOLD F239-BA90-5B9E-E253
+// uses-cert: stamp GOLD B0B6-D71D-0C65-18C4
 TEST(BootChecks, ReportsTheSixChapterOneChecksAndNotPeripherals)
 {
     const auto views = diag::bootChecks(boot::SelfTestReport{});
@@ -117,7 +117,7 @@ TEST(BootChecks, ReportsTheSixChapterOneChecksAndNotPeripherals)
     }
 }
 
-// uses-cert: stamp GOLD 640A-97E3-314B-428D
+// uses-cert: stamp GOLD E423-EB2B-1176-D011
 TEST(BootChecks, MapsPassedAndFailed)
 {
     boot::SelfTestReport report;
@@ -130,7 +130,7 @@ TEST(BootChecks, MapsPassedAndFailed)
 }
 
 /// Not blocking is not passing: without a reading U7 is reported NotRun.
-// uses-cert: stamp GOLD 1FC7-5E8E-47B1-F028
+// uses-cert: stamp GOLD 3B5A-EA0B-400B-3A99
 TEST(PeripheralChecks, U7WithoutAReadingIsNeverReportedAsAPass)
 {
     const diag_test::FilledRegistry absent{diag_test::kU7At};
@@ -145,7 +145,7 @@ TEST(PeripheralChecks, U7WithoutAReadingIsNeverReportedAsAPass)
 }
 
 /// The true failure of U7 reaches the API.
-// uses-cert: stamp GOLD E69A-B563-D6F6-1B93
+// uses-cert: stamp GOLD 9C0F-91B8-964E-E511
 TEST(PeripheralChecks, AFailedU7IsReportedAsFailed)
 {
     diag_test::FilledRegistry filled;

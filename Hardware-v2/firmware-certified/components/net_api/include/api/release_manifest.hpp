@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2096-B6A8-613B-37F8
+// uses-cert: stamp-file GOLD 8B23-3CF4-527D-CB5D
 /// @file
 /// The manifest of the release published on the project site.
 #pragma once
@@ -17,7 +17,7 @@
 namespace api {
 
 /// The file of a release: how long it is, its digest and where it is.
-// uses-cert: stamp GOLD 18A5-F2B9-57EF-0EB7
+// uses-cert: stamp GOLD FFB4-2802-36D0-FD24
 struct ImageFile {
     /// Bytes of the file.
     core::Size<core::bytes> size;
@@ -28,7 +28,7 @@ struct ImageFile {
 };
 
 /// The image a manifest offers.
-// uses-cert: stamp GOLD ACE6-438C-0E9D-29C5
+// uses-cert: stamp GOLD B1E7-EB73-E127-0EB9
 struct ReleaseImage {
     /// Project the image was built from.
     ProjectName project;
@@ -39,7 +39,7 @@ struct ReleaseImage {
 };
 
 /// A manifest of schema 1 whose every member has been checked.
-// uses-cert: stamp GOLD 47BA-BB99-5170-B5F2
+// uses-cert: stamp GOLD D69B-4FB5-0EDA-0306
 struct ReleaseManifest {
     /// Board the release is for.
     BoardModel board;

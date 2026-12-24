@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2B2-B4B2-F9BC-06DC
+// uses-cert: stamp-file GOLD F33D-28B0-357F-BCF9
 /// @file
 /// Names of the members and values of the "store" object. They are short.
 #pragma once

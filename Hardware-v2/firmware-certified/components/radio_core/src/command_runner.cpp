@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 981D-A7F9-9C06-ABAE
+// uses-cert: stamp-file GOLD 6882-9260-0F36-C58C
 /// @file
 /// The radio commands.
 
@@ -8,13 +8,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 1772-C68E-AFE6-1D27
+// uses-cert: stamp GOLD 4427-8566-126E-F87A
 CommandRunner::CommandRunner(RadioHardware& radio) noexcept
     : radio_(radio)
 {
 }
 
-// uses-cert: stamp GOLD C94D-7D8A-AEFC-E36C
+// uses-cert: stamp GOLD CE1B-2DC2-DA94-DD49
 RadioStatus CommandRunner::run(const RadioCommand& command)
 {
     return std::visit(
@@ -32,26 +32,26 @@ RadioStatus CommandRunner::run(const RadioCommand& command)
         command);
 }
 
-// uses-cert: stamp GOLD 090E-71D7-A4C1-B2E5
+// uses-cert: stamp GOLD 0B0A-AEA3-0A1A-6F0D
 RadioPublications CommandRunner::publications() const noexcept
 {
     return radio_.tuners.publications();
 }
 
-// uses-cert: stamp GOLD 8D52-883D-A4B5-C980
+// uses-cert: stamp GOLD 262D-663F-95D8-B80F
 void CommandRunner::addReadings(RadioHealth& readings) const noexcept
 {
     readings.chip = radio_.band.chip();
     radio_.tuners.addReadings(readings);
 }
 
-// uses-cert: stamp GOLD F626-4146-29F3-97A6
+// uses-cert: stamp GOLD 233E-1193-6338-30E4
 RadioStatus CommandRunner::apply(const command::Boot& boot)
 {
     return radio_.band.ensure(boot.band);
 }
 
-// uses-cert: stamp GOLD 85D4-1F4C-1353-6C21
+// uses-cert: stamp GOLD 0751-59C3-9DD7-D289
 RadioStatus CommandRunner::apply(const command::TuneFm& tune)
 {
     return radio_.band.ensure(Band::Fm).and_then(
@@ -60,7 +60,7 @@ RadioStatus CommandRunner::apply(const command::TuneFm& tune)
     });
 }
 
-// uses-cert: stamp GOLD 742B-9690-5B25-0D60
+// uses-cert: stamp GOLD 6875-06B4-24EB-8EC2
 RadioStatus CommandRunner::apply(const command::TuneDab& tune)
 {
     return radio_.band.ensureDabPlan().and_then(
@@ -69,25 +69,25 @@ RadioStatus CommandRunner::apply(const command::TuneDab& tune)
     });
 }
 
-// uses-cert: stamp GOLD 2AB4-060B-30C1-EF76
+// uses-cert: stamp GOLD 04DF-47B2-CC58-A892
 RadioStatus CommandRunner::apply(const command::LoadServices&)
 {
     return radio_.tuners.dab().loadServiceList();
 }
 
-// uses-cert: stamp GOLD C86E-0BC3-26C9-B73E
+// uses-cert: stamp GOLD F29A-FCD4-211D-655B
 RadioStatus CommandRunner::apply(const command::StartService& start)
 {
     return radio_.tuners.startService(start.service);
 }
 
-// uses-cert: stamp GOLD B24F-1867-7098-DFBF
+// uses-cert: stamp GOLD 299E-8D68-CC22-389F
 RadioStatus CommandRunner::apply(const command::StopService&)
 {
     return radio_.tuners.stopService();
 }
 
-// uses-cert: stamp GOLD 4620-7F62-D524-E352
+// uses-cert: stamp GOLD 62B3-B397-22FB-C38E
 RadioStatus CommandRunner::apply(const command::Refresh&)
 {
     const RadioBoot chip = radio_.band.chip();
@@ -101,7 +101,7 @@ RadioStatus CommandRunner::apply(const command::Refresh&)
         [&] { return radio_.tuners.dab().refreshServiceList(); });
 }
 
-// uses-cert: stamp GOLD 6DD2-F531-9ADD-16C2
+// uses-cert: stamp GOLD 5E41-A46A-E4B5-AEF1
 RadioStatus CommandRunner::apply(const command::Shutdown&)
 {
     return radio_.band.shutdown();

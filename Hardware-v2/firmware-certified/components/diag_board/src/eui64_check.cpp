@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 188C-C9A6-727A-AB2F
+// uses-cert: stamp-file GOLD F925-85F1-973D-2E8D
 /// @file
 /// Verdict of the factory identifier.
 
@@ -13,7 +13,7 @@ namespace {
 
 /// The words of a failed read. The driver answers Driver for a short read
 /// and BadArgument for bytes that are all FF or all 00.
-// uses-cert: stamp GOLD 3298-60F8-2C95-AABB
+// uses-cert: stamp GOLD 1107-7553-E8BF-76C9
 const char* detailOf(platform::PlatformError error) noexcept
 {
     switch (error) {
@@ -30,7 +30,7 @@ const char* detailOf(platform::PlatformError error) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD C81E-F638-4BCA-2792
+// uses-cert: stamp GOLD 837F-789A-EE59-B2F0
 void Eui64Check::onRead(
     const platform::PlatformResult<storage::Eui64>& eui,
     core::Instant<core::ms> at)
@@ -40,7 +40,7 @@ void Eui64Check::onRead(
         outcome, eui ? kOkDetail : detailOf(eui.error()), stampOf(at)));
 }
 
-// uses-cert: stamp GOLD A2CD-D208-C16E-C415
+// uses-cert: stamp GOLD 5C9C-4500-9A3D-1C2D
 Reading Eui64Check::read() const
 {
     return cell_.read();

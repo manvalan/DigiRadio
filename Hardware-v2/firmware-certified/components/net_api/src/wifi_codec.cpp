@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B7A-A918-1D48-8D8B
+// uses-cert: stamp-file GOLD D232-AF77-0235-B7B3
 /// @file
 /// JSON of the Wi-Fi routes.
 
@@ -21,7 +21,7 @@ constexpr auto kProvisionTokens = std::to_array<std::string_view>(
      tokens::kInvalidPassword});
 
 /// The network name member.
-// uses-cert: stamp GOLD 0D4C-F05E-95F9-D298
+// uses-cert: stamp GOLD 4B65-BDB3-94C2-8B0F
 std::expected<std::string, WifiProvisionError> ssidOf(const JsonObject& body)
 {
     auto ssid = body.text(keys::kSsid);
@@ -34,7 +34,7 @@ std::expected<std::string, WifiProvisionError> ssidOf(const JsonObject& body)
 }
 
 /// The passphrase member, empty when absent.
-// uses-cert: stamp GOLD A8ED-102B-9DEA-605B
+// uses-cert: stamp GOLD D9DE-6792-3C70-84CA
 std::expected<std::string, WifiProvisionError> passwordOf(
     const JsonObject& body)
 {
@@ -49,7 +49,7 @@ std::expected<std::string, WifiProvisionError> passwordOf(
 }
 
 /// The reason of credentials the rules refuse.
-// uses-cert: stamp GOLD 45C8-4606-5AC8-7EA0
+// uses-cert: stamp GOLD 6E0F-2DD0-11BD-2C6A
 WifiProvisionError errorOf(boot::CredError error)
 {
     const bool name = error == boot::CredError::SsidEmpty ||
@@ -59,7 +59,7 @@ WifiProvisionError errorOf(boot::CredError error)
 }
 
 /// The credentials of the two members of a body.
-// uses-cert: stamp GOLD CBEF-CC85-CBF8-7067
+// uses-cert: stamp GOLD 5762-43BF-9D21-1CFE
 std::expected<boot::WifiCredentials, WifiProvisionError> credentialsOf(
     const JsonObject& body)
 {
@@ -76,7 +76,7 @@ std::expected<boot::WifiCredentials, WifiProvisionError> credentialsOf(
 }
 
 /// One network of the list.
-// uses-cert: stamp GOLD 7A4C-AEE9-B19C-3144
+// uses-cert: stamp GOLD E27E-6171-4216-4284
 JsonBuilder networkOf(const WifiNetworkView& network)
 {
     JsonBuilder entry;
@@ -90,7 +90,7 @@ JsonBuilder networkOf(const WifiNetworkView& network)
 
 }  // namespace
 
-// uses-cert: stamp GOLD DB5F-EA21-1AF6-E082
+// uses-cert: stamp GOLD F5AD-FF0A-1DAB-D8CE
 std::expected<boot::WifiCredentials, WifiProvisionError> parseWifiProvision(
     std::string_view body)
 {
@@ -101,13 +101,13 @@ std::expected<boot::WifiCredentials, WifiProvisionError> parseWifiProvision(
     return credentialsOf(*object);
 }
 
-// uses-cert: stamp GOLD D53A-C1B6-6017-86AD
+// uses-cert: stamp GOLD 1431-B72C-FBC3-90C4
 std::string_view wifiProvisionErrorToken(WifiProvisionError error)
 {
     return kProvisionTokens[std::to_underlying(error)];
 }
 
-// uses-cert: stamp GOLD D576-C7FC-7032-86F7
+// uses-cert: stamp GOLD BA3E-6DB9-5218-9672
 std::string serializeRebootAnswer(std::string_view status,
                                   core::Delay<core::s> after)
 {
@@ -117,7 +117,7 @@ std::string serializeRebootAnswer(std::string_view status,
     return body.str();
 }
 
-// uses-cert: stamp GOLD E927-8A1E-740A-5EB0
+// uses-cert: stamp GOLD F1CD-31DB-5208-B770
 std::string serializeWifiScan(const WifiScanReport& report)
 {
     JsonArrayBuilder list;

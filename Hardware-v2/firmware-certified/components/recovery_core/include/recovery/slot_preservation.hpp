@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8EB-CF12-FFAE-0E91
+// uses-cert: stamp-file GOLD 4C25-C335-90B1-2AD1
 /// @file
 /// The old image of the slot, kept before the first erase.
 #pragma once
@@ -15,7 +15,7 @@ namespace recovery {
 
 /// Copies the image of a slot nothing has touched into the backup, so that a
 /// last failed try can put it back.
-// uses-cert: stamp GOLD F11D-DCD3-AB48-8094
+// uses-cert: stamp GOLD 4B7A-68AC-4549-D3A6
 class SlotPreservation {
 public:
     /// True when the slot starts with this file, byte for byte.

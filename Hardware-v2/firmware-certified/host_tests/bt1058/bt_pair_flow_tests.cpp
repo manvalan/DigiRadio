@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E9D-29C2-AA85-45C7
+// uses-cert: stamp-file GOLD 7545-8D3B-FEE6-B33D
 /// @file
 /// Tests of the pairing window through the session and the service of the
 /// BT1058: the closing of the start, the retries and the reset.
@@ -23,7 +23,7 @@ using bt1058_test::ModuleModel;
 using bt1058_test::ServiceFixture;
 using bt1058_test::SessionFixture;
 
-// uses-cert: stamp GOLD AFA7-5681-3893-2975
+// uses-cert: stamp GOLD EA39-5A87-C287-A847
 TEST_F(SessionFixture, PairOffIsSentOnceAsSoonAsTheSettingsAreDone)
 {
     settle();
@@ -34,7 +34,7 @@ TEST_F(SessionFixture, PairOffIsSentOnceAsSoonAsTheSettingsAreDone)
     EXPECT_EQ(count(kPairOff), 1);
 }
 
-// uses-cert: stamp GOLD 00B9-753B-A65E-92A0
+// uses-cert: stamp GOLD C630-569B-1072-07B7
 TEST_F(SessionFixture, ThreeUnansweredPairOffsLoseTheModule)
 {
     settle();
@@ -55,7 +55,7 @@ TEST_F(SessionFixture, ThreeUnansweredPairOffsLoseTheModule)
     EXPECT_EQ(session_.features().pairing().state(), BtPairingState::Closed);
 }
 
-// uses-cert: stamp GOLD 7589-6A77-3A68-41A7
+// uses-cert: stamp GOLD C2BD-0D84-4CD6-1BDF
 TEST_F(ServiceFixture, AMutePairOffResetsTheModule)
 {
     ModuleModel model;
@@ -73,7 +73,7 @@ TEST_F(ServiceFixture, AMutePairOffResetsTheModule)
     EXPECT_EQ(board_.link.pairing(), BtPairingState::Closed);
 }
 
-// uses-cert: stamp GOLD C595-8AE6-9113-86BA
+// uses-cert: stamp GOLD 9A4F-4206-C88B-E8F6
 TEST_F(ServiceFixture, WithTheSupplyOffNothingIsSentAndTheWindowIsClosed)
 {
     board_.analog.state = bt1058::AnalogState::Off;

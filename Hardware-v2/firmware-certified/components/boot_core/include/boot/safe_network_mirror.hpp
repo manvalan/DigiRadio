@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B1CC-6AAD-068A-4259
+// uses-cert: stamp-file GOLD 9178-323F-4605-D421
 /// @file
 /// Port of the one writer of the safe Wi-Fi namespace.
 #pragma once
@@ -19,7 +19,7 @@ enum class MirrorError : std::uint8_t {
 
 /// Writes the network the safe image joins. It takes only credentials the
 /// safe image can read whole, and offers no erase.
-// uses-cert: stamp GOLD 3D67-AF4B-3F29-BDAA
+// uses-cert: stamp GOLD DBD8-E636-B489-8D7C
 class ISafeNetworkMirror {
 public:
     /// Lets the concrete writer release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A88-4779-66DD-81C4
+// uses-cert: stamp-file GOLD 8B9F-2611-7E58-407C
 /// @file
 /// Tests of the rules that let a sample replace the one in use.
 #include <gtest/gtest.h>
@@ -17,7 +17,7 @@ using svc::TimeSample;
 using svc::TimeSource;
 
 /// What the policy says of the sample when none is in use.
-// uses-cert: stamp GOLD BABB-95F5-F61D-E6DE
+// uses-cert: stamp GOLD E063-FA8D-8D6E-BCD5
 std::expected<void, SyncRefusal> firstVerdict(std::int64_t utc)
 {
     return SyncPolicy::verdict(
@@ -25,7 +25,7 @@ std::expected<void, SyncRefusal> firstVerdict(std::int64_t utc)
 }
 
 /// A sample replacing another one, and what the policy must say.
-// uses-cert: stamp GOLD AFE7-BB30-5BE7-78DF
+// uses-cert: stamp GOLD 4C6F-56EA-D747-AC1C
 struct Replacement {
     TimeSource current;
     TimeSource incoming;
@@ -55,7 +55,7 @@ constexpr Replacement kReplacements[] = {
      SyncRefusal::BetterSourceActive},
 };
 
-// uses-cert: stamp GOLD 456B-C324-66D6-D135
+// uses-cert: stamp GOLD 3D86-F861-27DC-E9B6
 TEST(SyncPolicy, RefusesATimeOutsideThePlausibleYears)
 {
     EXPECT_EQ(firstVerdict(kLastImplausibleUtc).error(),
@@ -66,7 +66,7 @@ TEST(SyncPolicy, RefusesATimeOutsideThePlausibleYears)
     EXPECT_TRUE(firstVerdict(kLastPlausibleUtc).has_value());
 }
 
-// uses-cert: stamp GOLD 739A-3524-8639-836E
+// uses-cert: stamp GOLD 50BD-9996-E6EE-4773
 TEST(SyncPolicy, RanksTheSourcesAndLetsThemExpire)
 {
     for (const Replacement& row : kReplacements) {

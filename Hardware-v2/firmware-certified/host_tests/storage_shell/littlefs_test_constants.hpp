@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A5D-D3A2-36AC-0145
+// uses-cert: stamp-file GOLD F591-E4BE-40A0-8A1E
 /// @file
 /// Regions and sizes of the volume tests. Values only.
 #pragma once

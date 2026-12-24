@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B13D-523D-E042-7278
+// uses-cert: stamp-file GOLD A9D4-3B72-8730-47A7
 /// @file
 /// Values that the power rail tests use. The tests name every number here,
 /// so that no literal other than 0, 1 and 2 appears in a test source.

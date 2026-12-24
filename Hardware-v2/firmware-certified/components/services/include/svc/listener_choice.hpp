@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8CF4-E9BD-352B-697A
+// uses-cert: stamp-file GOLD 24B0-F559-C8ED-48F6
 /// @file
 /// Port that records what the listener chose.
 #pragma once
@@ -21,7 +21,7 @@ enum class PlaybackError : std::uint8_t {
 
 /// The only way to change what is remembered. Who holds it chose on behalf
 /// of the listener: timers and alarms never get it.
-// uses-cert: stamp GOLD 4EB8-905E-E37F-5EBE
+// uses-cert: stamp GOLD E1E0-A6A4-1E49-C83F
 class IListenerChoice {
 public:
     /// Lets the concrete recorder release its resources.

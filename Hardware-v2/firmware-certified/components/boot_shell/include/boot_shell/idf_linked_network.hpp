@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B66-DE5C-53C4-F3D3
+// uses-cert: stamp-file GOLD A680-7C63-ECF8-3E9E
 /// @file
 /// The network the ESP-IDF station is associated with.
 #pragma once
@@ -10,7 +10,7 @@ namespace boot_shell {
 
 /// Compares the network name of the access point record with that of the
 /// credentials, exactly.
-// uses-cert: stamp GOLD 67D9-1023-B635-1D1F
+// uses-cert: stamp GOLD 00E9-086B-8032-F59F
 class IdfLinkedNetwork final : public boot::ILinkedNetwork {
 public:
     /// Reads through the seam, which must outlive it.

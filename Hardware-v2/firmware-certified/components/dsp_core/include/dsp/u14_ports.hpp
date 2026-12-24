@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 658B-770E-65BD-B53D
+// uses-cert: stamp-file GOLD 33DE-FD76-5330-DE25
 /// @file
 /// Ports around the U14 operation: who else may hold the DSP, and how the
 /// DSP task carries a long job.
@@ -15,7 +15,7 @@
 namespace dsp {
 
 /// The state of the SigmaStudio bridge.
-// uses-cert: stamp GOLD C777-7B0D-DE1F-27B1
+// uses-cert: stamp GOLD E617-ECC8-1D03-4BE8
 class IBridgeActivity {
 public:
     /// Lets the concrete source release its resources.
@@ -26,7 +26,7 @@ public:
 };
 
 /// Tells others that U14 and the DSP are taken: they must keep off.
-// uses-cert: stamp GOLD 951A-5B9E-8406-2A0E
+// uses-cert: stamp GOLD 1D2E-1E10-62DA-A7CE
 class IU14Activity {
 public:
     /// Lets the concrete source release its resources.
@@ -37,7 +37,7 @@ public:
 };
 
 /// Lending the chip for another program.
-// uses-cert: stamp GOLD 8BB7-146F-F2ED-667E
+// uses-cert: stamp GOLD DD5A-6964-86E6-0914
 class IDspMaintenance {
 public:
     /// Lets the concrete lender release its resources.
@@ -52,7 +52,7 @@ public:
 };
 
 /// Long work the DSP task carries out, one short step each period.
-// uses-cert: stamp GOLD 8B05-1366-CC76-A166
+// uses-cert: stamp GOLD 289F-3344-BA8A-2DC6
 class IDspJob {
 public:
     /// Lets the concrete job release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A32C-7771-E840-5B2F
+// uses-cert: stamp-file GOLD 26FC-33C4-FDF2-D471
 /// @file
 /// Host tests of the control box of following.
 
@@ -15,20 +15,20 @@ namespace {
 using namespace radio_test;
 namespace follow = radio::follow;
 
-// uses-cert: stamp GOLD 4DA4-DCF3-BD7F-6A96
+// uses-cert: stamp GOLD 20E3-0CD8-DEF0-F39C
 radio::FmFrequency fm(core::Frequency<core::kHz> khz)
 {
     return radio::FmFrequency::make(khz).value();
 }
 
-// uses-cert: stamp GOLD 6B99-B202-C3EF-DF18
+// uses-cert: stamp GOLD 2072-75DB-BE3E-C66E
 radio::AfChange enabled()
 {
     return {radio::AfFollow::Enabled,
             radio::DabReturnInterval::make(kChosenMinutes).value()};
 }
 
-// uses-cert: stamp GOLD 4332-69C9-7ECC-60E3
+// uses-cert: stamp GOLD 4FFA-215C-3562-493E
 TEST(AfControlBox, StartsDisabledAndKeepsWhatWasStored)
 {
     FakeAfStore store;
@@ -39,7 +39,7 @@ TEST(AfControlBox, StartsDisabledAndKeepsWhatWasStored)
     EXPECT_EQ(reborn.settings().back.minutes(), kChosenMinutes);
 }
 
-// uses-cert: stamp GOLD F633-D71C-5F36-BF21
+// uses-cert: stamp GOLD AE2A-8127-495F-1CDE
 TEST(AfControlBox, AnEmptyMemberStaysAndAFailedSaveChangesNothing)
 {
     FakeAfStore store;
@@ -52,7 +52,7 @@ TEST(AfControlBox, AnEmptyMemberStaysAndAFailedSaveChangesNothing)
     EXPECT_EQ(box.settings().follow, radio::AfFollow::Disabled);
 }
 
-// uses-cert: stamp GOLD AA8C-0501-6F15-A52A
+// uses-cert: stamp GOLD D347-0486-D774-AB4A
 TEST(AfControlBox, CountsEveryEvent)
 {
     FakeAfStore store;
@@ -79,7 +79,7 @@ TEST(AfControlBox, CountsEveryEvent)
 }
 
 /// The radio task counts while the HTTP task reads and writes.
-// uses-cert: stamp GOLD 844E-23EB-3AAD-3382
+// uses-cert: stamp GOLD 17A4-EC6D-EB8E-19E2
 TEST(AfControlBox, SurvivesTwoTasks)
 {
     FakeAfStore store;

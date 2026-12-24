@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDE8-3C77-6244-2F45
+// uses-cert: stamp-file GOLD E3B9-48E7-5E22-12A5
 /// @file
 /// Host tests of the old image of the slot: kept before the first erase, put
 /// back after the last try, and tries with no end for a touched slot.
@@ -19,10 +19,10 @@ using recovery::RecoveryInstaller;
 
 /// The slot, whose first sector fails to be written this many times, and
 /// whose image digest may be unreadable.
-// uses-cert: stamp GOLD 95B3-9307-9B15-64DE
+// uses-cert: stamp GOLD AABE-7EA6-3263-5B40
 class FailingFlash final : public recovery::ISlotFlash {
 public:
-    // uses-cert: stamp GOLD 7226-F161-7E68-E53D
+    // uses-cert: stamp GOLD 1741-FCF8-936A-D77A
     explicit FailingFlash(FakeSlotFlash& slot) : slot_(&slot) {}
 
     /// Writes of the first sector that fail, the earliest ones.
@@ -30,19 +30,19 @@ public:
     /// True when the image of the slot cannot be read back.
     bool blind = false;
 
-    // uses-cert: stamp GOLD 2ADF-1E9B-9E05-A4C6
+    // uses-cert: stamp GOLD 7CE7-FF11-CB2A-84E3
     void aim(const std::optional<recovery::RecoverySlot>& slot) override
     {
         slot_->aim(slot);
     }
 
-    // uses-cert: stamp GOLD 092A-BE54-998D-5ADB
+    // uses-cert: stamp GOLD 69D8-4E30-C3EE-4B16
     Result erase(recovery::SlotOffset at, recovery::EraseChunk chunk) override
     {
         return slot_->erase(at, chunk);
     }
 
-    // uses-cert: stamp GOLD FE98-C017-1D71-A3A6
+    // uses-cert: stamp GOLD DC1C-6EC3-7179-C125
     Result write(recovery::SlotOffset at,
                  std::span<const std::byte> data) override
     {
@@ -55,21 +55,21 @@ public:
         return slot_->write(at, data);
     }
 
-    // uses-cert: stamp GOLD 3EB6-6D4B-DB1D-F1BF
+    // uses-cert: stamp GOLD F2FF-F8E7-257B-5558
     Result read(recovery::SlotOffset at,
                 std::span<std::byte> into) const override
     {
         return slot_->read(at, into);
     }
 
-    // uses-cert: stamp GOLD FC9D-A639-8E36-D87F
+    // uses-cert: stamp GOLD 7774-0EFF-184D-C6CC
     std::expected<core::Sha256Digest, recovery::SlotFlashError> fileDigest(
         recovery::ImageSize length) const override
     {
         return slot_->fileDigest(length);
     }
 
-    // uses-cert: stamp GOLD 2BFA-DF7D-4699-A7A2
+    // uses-cert: stamp GOLD 5088-7B79-2EA6-7D02
     std::expected<core::Sha256Digest, recovery::SlotFlashError> imageDigest()
         const override
     {
@@ -85,7 +85,7 @@ private:
 };
 
 /// One start of the radio: one installer, whose clock the test moves.
-// uses-cert: stamp GOLD 34ED-6666-C404-AF6B
+// uses-cert: stamp GOLD 704C-3C47-A311-C821
 struct Boot {
     Radio radio;
     FailingFlash flash{radio.flash};
@@ -93,14 +93,14 @@ struct Boot {
     std::optional<RecoveryInstaller> installer;
 
     /// The installer of this start, over the failing slot.
-    // uses-cert: stamp GOLD B56E-ED41-3A9A-608E
+    // uses-cert: stamp GOLD 79DD-D50F-9963-0648
     void start()
     {
         installer.emplace(radio.portsOver({flash, radio.backup}), entry);
     }
 
     /// Moves until the installer rests: the refusal, if there was one.
-    // uses-cert: stamp GOLD D1B6-8D08-0B9F-9A79
+    // uses-cert: stamp GOLD 34D6-C2AA-952E-1622
     std::optional<InstallRefusal> visit()
     {
         if (!installer) {
@@ -120,19 +120,19 @@ struct Boot {
     }
 
     /// The same, half an hour later.
-    // uses-cert: stamp GOLD D0D3-12FA-90FB-0901
+    // uses-cert: stamp GOLD 820E-799C-F468-80A7
     std::optional<InstallRefusal> visitLater()
     {
         radio.clock.at = radio.clock.at + kHalfHour;
         return visit();
     }
 
-    // uses-cert: stamp GOLD 8C19-EB08-00ED-3C36
+    // uses-cert: stamp GOLD CE91-C25B-4EE9-C42F
     InstallStage recorded() const { return radio.record.kept->stage; }
 };
 
 /// Makes this many visits, each half an hour after the last one.
-// uses-cert: stamp GOLD 2DDB-5A28-BB62-8A35
+// uses-cert: stamp GOLD 7126-6D9E-AEA6-E6D6
 void visitTimes(Boot& boot, std::size_t count)
 {
     for (std::size_t made = 0; made < count; ++made) {
@@ -140,7 +140,7 @@ void visitTimes(Boot& boot, std::size_t count)
     }
 }
 
-// uses-cert: stamp GOLD 1F1E-9C36-331B-6AE6
+// uses-cert: stamp GOLD 2D5C-4B3A-032E-D915
 TEST(InstallRestore, PutsTheOldImageBackAfterTheLastTry)
 {
     Boot boot;
@@ -155,7 +155,7 @@ TEST(InstallRestore, PutsTheOldImageBackAfterTheLastTry)
     EXPECT_FALSE(boot.radio.backup.kept().has_value());
 }
 
-// uses-cert: stamp GOLD 3BDE-A142-6585-4782
+// uses-cert: stamp GOLD EB04-824E-24CB-6373
 TEST(InstallRestore, GoesOnWhenTheOldImageCannotGoBack)
 {
     Boot boot;
@@ -170,7 +170,7 @@ TEST(InstallRestore, GoesOnWhenTheOldImageCannotGoBack)
     EXPECT_TRUE(boot.radio.flash.holds(boot.radio.source.published));
 }
 
-// uses-cert: stamp GOLD 11C4-A25D-FC72-3453
+// uses-cert: stamp GOLD F432-D9DA-C22C-984C
 TEST(InstallRestore, RecordsNoFailureForAnImageItCannotReadBack)
 {
     Boot boot;
@@ -182,7 +182,7 @@ TEST(InstallRestore, RecordsNoFailureForAnImageItCannotReadBack)
     EXPECT_EQ(boot.recorded(), InstallStage::Erasing);
 }
 
-// uses-cert: stamp GOLD 3774-2A64-1184-8386
+// uses-cert: stamp GOLD 8B9C-47E0-7747-E4B3
 TEST(InstallRestore, NeverStopsTryingAnEmptySlot)
 {
     Boot boot;
@@ -196,7 +196,7 @@ TEST(InstallRestore, NeverStopsTryingAnEmptySlot)
     EXPECT_EQ(boot.radio.record.kept->attempts.value(), kAllAttempts);
 }
 
-// uses-cert: stamp GOLD 2402-822C-C242-9273
+// uses-cert: stamp GOLD 0399-6A37-A5A3-18B7
 TEST(InstallRestore, WaitsHalfAnHourForATouchedSlot)
 {
     Boot boot;
@@ -212,7 +212,7 @@ TEST(InstallRestore, WaitsHalfAnHourForATouchedSlot)
     EXPECT_EQ(boot.visit(), std::nullopt);
 }
 
-// uses-cert: stamp GOLD 9DD5-E635-BE7A-C1D4
+// uses-cert: stamp GOLD 1F25-2120-5506-C660
 TEST(InstallRestore, ErasesNothingWhenTheOldImageCannotBeKept)
 {
     Boot boot;
@@ -225,7 +225,7 @@ TEST(InstallRestore, ErasesNothingWhenTheOldImageCannotBeKept)
     EXPECT_EQ(boot.visit(), InstallRefusal::RetryLater);
 }
 
-// uses-cert: stamp GOLD EE10-D715-8666-1CE8
+// uses-cert: stamp GOLD 6360-BC14-EB2A-A07F
 TEST(InstallRestore, ErasesNothingOverAnImageOfUnknownLength)
 {
     Boot boot;
@@ -238,7 +238,7 @@ TEST(InstallRestore, ErasesNothingOverAnImageOfUnknownLength)
     EXPECT_TRUE(boot.radio.flash.log().empty());
 }
 
-// uses-cert: stamp GOLD 1B55-F5E9-0458-C3C2
+// uses-cert: stamp GOLD 4CAE-4024-928A-E6A0
 TEST(InstallRestore, RemembersTheFileTheSlotHeld)
 {
     Boot boot;
@@ -252,7 +252,7 @@ TEST(InstallRestore, RemembersTheFileTheSlotHeld)
     EXPECT_EQ(kept->size.value().value(), old.size());
 }
 
-// uses-cert: stamp GOLD 2F73-6A92-9CDC-AC36
+// uses-cert: stamp GOLD FDED-B563-72C4-BB23
 TEST(InstallRestore, CountsAnOldImageThatReadsBackAsIntact)
 {
     Boot boot;

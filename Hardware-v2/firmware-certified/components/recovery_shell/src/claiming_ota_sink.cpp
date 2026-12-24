@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A5A-4AB0-E2CA-CEAE
+// uses-cert: stamp-file GOLD 2EFD-8A22-CE1E-7D55
 /// @file
 /// The claim around one upload.
 
@@ -6,14 +6,14 @@
 
 namespace recovery_shell {
 
-// uses-cert: stamp GOLD A355-9946-DFDE-22AA
+// uses-cert: stamp GOLD 5C83-4B54-681F-CECC
 ClaimingOtaSink::ClaimingOtaSink(boot::IOtaSink& inner,
                                  SlotClaim& claim) noexcept
     : inner_(inner), claim_(claim)
 {
 }
 
-// uses-cert: stamp GOLD D0BC-1777-1E4C-512A
+// uses-cert: stamp GOLD 7DD9-ACDF-98DE-017E
 std::expected<void, boot::SinkError> ClaimingOtaSink::begin(
     boot::SlotNumber slot, core::Size<core::bytes> size)
 {
@@ -27,14 +27,14 @@ std::expected<void, boot::SinkError> ClaimingOtaSink::begin(
     return begun;
 }
 
-// uses-cert: stamp GOLD 520D-E92D-5442-F807
+// uses-cert: stamp GOLD 38BB-0987-3CE0-697C
 std::expected<void, boot::SinkError> ClaimingOtaSink::write(
     std::span<const std::uint8_t> block)
 {
     return inner_.write(block);
 }
 
-// uses-cert: stamp GOLD 8A2D-4F49-DD00-4E76
+// uses-cert: stamp GOLD CBA1-3420-1DD4-9969
 std::expected<void, boot::SinkError> ClaimingOtaSink::finish()
 {
     auto finished = inner_.finish();
@@ -42,7 +42,7 @@ std::expected<void, boot::SinkError> ClaimingOtaSink::finish()
     return finished;
 }
 
-// uses-cert: stamp GOLD 1FA3-5917-3D81-ABF2
+// uses-cert: stamp GOLD 8150-6733-459E-61B1
 void ClaimingOtaSink::abort() noexcept
 {
     inner_.abort();

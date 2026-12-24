@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC25-6FC5-9170-A388
+// uses-cert: stamp-file GOLD 6C83-A21D-C091-1495
 /// @file
 /// Sizes of the audio command mailbox. Values only: no function lives here.
 #pragma once

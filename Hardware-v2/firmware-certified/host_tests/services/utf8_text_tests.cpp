@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A5A-49B7-C221-0491
+// uses-cert: stamp-file GOLD 8FE7-7B68-8A70-8CE6
 /// @file
 /// Tests of the check that a text can be shown: UTF-8, no control bytes.
 #include <gtest/gtest.h>
@@ -7,7 +7,7 @@
 #include "svc/utf8_text.hpp"
 
 /// Well-formed text is accepted.
-// uses-cert: stamp GOLD AE78-8326-34C2-2245
+// uses-cert: stamp GOLD 4DF5-D666-8DEC-E1E5
 TEST(Utf8TextTest, AcceptsPrintableUtf8)
 {
     for (const auto text : legacy_test::kPrintableTexts) {
@@ -16,7 +16,7 @@ TEST(Utf8TextTest, AcceptsPrintableUtf8)
 }
 
 /// Broken sequences and control characters are refused.
-// uses-cert: stamp GOLD 747B-7A52-1D08-B320
+// uses-cert: stamp GOLD CBBC-53D8-BEAA-4A19
 TEST(Utf8TextTest, RefusesBrokenSequencesAndControlCharacters)
 {
     for (const auto text : legacy_test::kUnprintableTexts) {

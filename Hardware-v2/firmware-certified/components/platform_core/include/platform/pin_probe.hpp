@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D364-1819-0408-1379
+// uses-cert: stamp-file GOLD 801E-822A-C9AF-9279
 /// @file
 /// Drives one pin at a time for a limited time, then lets it float.
 #pragma once
@@ -18,12 +18,12 @@ namespace platform {
 
 /// The pin probe. At most one pin is held; the caller passes the time in
 /// and calls tick often enough to end the probe.
-// uses-cert: stamp GOLD 84C9-1FC1-918C-BB9B
+// uses-cert: stamp GOLD B46F-D290-51CC-C9D1
 class PinProbe {
 public:
     /// Probes the pins of the source and asks the gate before driving a
     /// pin of the analog domain. Both must outlive the probe.
-    // uses-cert: stamp GOLD D908-7A72-BAD4-51F6
+    // uses-cert: stamp GOLD 1817-0D25-AA95-2BD1
     PinProbe(IPinSource& pins, const AnalogGate& analog) noexcept
         : pins_(pins), analog_(analog)
     {
@@ -42,12 +42,12 @@ public:
     [[nodiscard]] PlatformStatus tick(core::Instant<core::ms> now);
 
     /// Whether a pin is held.
-    // uses-cert: stamp GOLD 35E6-2600-2082-700B
+    // uses-cert: stamp GOLD 4783-747F-3BDB-D7EC
     [[nodiscard]] bool busy() const noexcept { return held_.has_value(); }
 
 private:
     /// The pin that is driven, since when and for how long.
-    // uses-cert: stamp GOLD BCE8-D24B-D7B8-B598
+    // uses-cert: stamp GOLD 81F6-FD51-AC1B-2461
     struct HeldPin {
         /// The driven pin.
         IGpioPin& pin;

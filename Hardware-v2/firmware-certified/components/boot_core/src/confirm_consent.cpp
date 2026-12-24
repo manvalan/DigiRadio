@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C54A-2200-9024-1014
+// uses-cert: stamp-file GOLD E119-836F-BB54-3FA4
 /// @file
 /// Names of the consent.
 
@@ -8,14 +8,14 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 2DAB-6E18-F8DF-7B74
+// uses-cert: stamp GOLD B060-A231-9B99-6661
 std::string_view consentName(ConfirmConsent consent) noexcept
 {
     return consent == ConfirmConsent::Granted ? kJsonConsentGranted
                                               : kJsonConsentWithheld;
 }
 
-// uses-cert: stamp GOLD C5C2-4AA0-0F76-27BE
+// uses-cert: stamp GOLD 2DAE-2E73-CC95-FA48
 std::string_view consentSourceName(ConsentSource source) noexcept
 {
     if (source == ConsentSource::Owner) {

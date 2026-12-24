@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B447-85C1-4A4E-C03A
+// uses-cert: stamp-file GOLD 2F8E-E312-155D-2B05
 /// @file
 /// Host tests of the conditions of an installation.
 
@@ -18,14 +18,14 @@ using recovery::InstallRefusal;
 using recovery::InstallStage;
 
 /// Inputs of a first installation on a ready board.
-// uses-cert: stamp GOLD C407-69D5-F608-D5C7
+// uses-cert: stamp GOLD 8EDA-C18A-E6B5-F67F
 InstallInputs readyInputs()
 {
     return {readyBoard(), offeredDigest(), std::nullopt, std::nullopt};
 }
 
 /// Why the inputs do not let the installation start.
-// uses-cert: stamp GOLD A564-AFE2-0E8D-D24F
+// uses-cert: stamp GOLD 2E60-FE69-F6DC-EBCF
 std::optional<InstallRefusal> refusalOf(const InstallInputs& inputs)
 {
     const auto verdict = recovery::InstallPreconditions::check(inputs);
@@ -36,7 +36,7 @@ std::optional<InstallRefusal> refusalOf(const InstallInputs& inputs)
 }
 
 /// Why the board does not let the installation start.
-// uses-cert: stamp GOLD 57BF-765E-5097-D8F8
+// uses-cert: stamp GOLD D5B2-88C1-036A-8FB4
 std::optional<InstallRefusal> refusalOf(const BoardFacts& board)
 {
     auto inputs = readyInputs();
@@ -44,19 +44,19 @@ std::optional<InstallRefusal> refusalOf(const BoardFacts& board)
     return refusalOf(inputs);
 }
 
-// uses-cert: stamp GOLD 2F21-EF94-1905-A8CD
+// uses-cert: stamp GOLD 792B-E49E-0B28-6F45
 TEST(InstallPreconditions, LetsAReadyBoardInstall)
 {
     EXPECT_EQ(refusalOf(readyInputs()), std::nullopt);
 }
 
-// uses-cert: stamp GOLD 856E-C907-0186-7D99
+// uses-cert: stamp GOLD 092C-1B08-2203-710F
 TEST(InstallPreconditions, RefusesEverythingItWasNotTold)
 {
     EXPECT_EQ(refusalOf(BoardFacts{}), InstallRefusal::NotConfirmed);
 }
 
-// uses-cert: stamp GOLD 673B-C9C4-BCD8-7AC6
+// uses-cert: stamp GOLD 20BD-AA5E-E127-BE77
 TEST(InstallPreconditions, RefusesAnImageOnTrial)
 {
     auto board = readyBoard();
@@ -65,7 +65,7 @@ TEST(InstallPreconditions, RefusesAnImageOnTrial)
     EXPECT_EQ(refusalOf(board), InstallRefusal::NotConfirmed);
 }
 
-// uses-cert: stamp GOLD 8C94-9A59-8193-C2AC
+// uses-cert: stamp GOLD BA60-3968-F085-0FA8
 TEST(InstallPreconditions, RefusesWhileTheListeningHourIsOpen)
 {
     auto board = readyBoard();
@@ -74,7 +74,7 @@ TEST(InstallPreconditions, RefusesWhileTheListeningHourIsOpen)
     EXPECT_EQ(refusalOf(board), InstallRefusal::NotConfirmed);
 }
 
-// uses-cert: stamp GOLD 6716-8098-0F36-2B7F
+// uses-cert: stamp GOLD 4D9F-BDC8-4876-BD09
 TEST(InstallPreconditions, RefusesDuringAnUpdate)
 {
     auto board = readyBoard();
@@ -83,7 +83,7 @@ TEST(InstallPreconditions, RefusesDuringAnUpdate)
     EXPECT_EQ(refusalOf(board), InstallRefusal::OtaBusy);
 }
 
-// uses-cert: stamp GOLD B3CA-D266-F809-1DFC
+// uses-cert: stamp GOLD 823D-309F-1167-3EB9
 TEST(InstallPreconditions, RefusesWithTheAnalogSectionOn)
 {
     auto board = readyBoard();
@@ -92,7 +92,7 @@ TEST(InstallPreconditions, RefusesWithTheAnalogSectionOn)
     EXPECT_EQ(refusalOf(board), InstallRefusal::AudioOn);
 }
 
-// uses-cert: stamp GOLD 0A80-0E08-0EB8-AADE
+// uses-cert: stamp GOLD C31D-0E3C-A605-4479
 TEST(InstallPreconditions, RefusesWithALowBatteryAndNoInput)
 {
     auto board = readyBoard();
@@ -101,7 +101,7 @@ TEST(InstallPreconditions, RefusesWithALowBatteryAndNoInput)
     EXPECT_EQ(refusalOf(board), InstallRefusal::PowerLow);
 }
 
-// uses-cert: stamp GOLD 5F73-6E8B-A39C-5B51
+// uses-cert: stamp GOLD 5374-806F-6F0C-D73D
 TEST(InstallPreconditions, RefusesWithoutNetwork)
 {
     auto board = readyBoard();
@@ -110,7 +110,7 @@ TEST(InstallPreconditions, RefusesWithoutNetwork)
     EXPECT_EQ(refusalOf(board), InstallRefusal::NoNetwork);
 }
 
-// uses-cert: stamp GOLD A335-82FA-4009-CF19
+// uses-cert: stamp GOLD 30FE-D1A8-B30A-EBC9
 TEST(InstallPreconditions, RefusesWhilePassingToTheSafeImage)
 {
     auto board = readyBoard();
@@ -119,7 +119,7 @@ TEST(InstallPreconditions, RefusesWhilePassingToTheSafeImage)
     EXPECT_EQ(refusalOf(board), InstallRefusal::SafeSwitchInProgress);
 }
 
-// uses-cert: stamp GOLD DB0D-91CB-E6A6-4128
+// uses-cert: stamp GOLD 80E8-B435-9007-40B4
 TEST(InstallPreconditions, SkipsADigestRecordedAsDone)
 {
     auto inputs = readyInputs();
@@ -128,7 +128,7 @@ TEST(InstallPreconditions, SkipsADigestRecordedAsDone)
     EXPECT_EQ(refusalOf(inputs), InstallRefusal::AlreadyInstalled);
 }
 
-// uses-cert: stamp GOLD 53AE-5A45-EA99-F0E4
+// uses-cert: stamp GOLD 116A-2BFA-9D05-884A
 TEST(InstallPreconditions, SkipsAnImageTheSlotAlreadyHolds)
 {
     auto inputs = readyInputs();
@@ -139,7 +139,7 @@ TEST(InstallPreconditions, SkipsAnImageTheSlotAlreadyHolds)
     EXPECT_EQ(refusalOf(inputs), InstallRefusal::AlreadyInstalled);
 }
 
-// uses-cert: stamp GOLD 8757-11EC-B442-4089
+// uses-cert: stamp GOLD FC70-5126-B031-2D14
 TEST(InstallPreconditions, InstallsOverASlotThatHoldsAnotherImage)
 {
     auto inputs = readyInputs();
@@ -148,7 +148,7 @@ TEST(InstallPreconditions, InstallsOverASlotThatHoldsAnotherImage)
     EXPECT_EQ(refusalOf(inputs), std::nullopt);
 }
 
-// uses-cert: stamp GOLD E03B-2BD1-0A20-E810
+// uses-cert: stamp GOLD 483E-70F6-43D1-765E
 TEST(InstallPreconditions, TriesAgainBelowTheLimit)
 {
     auto inputs = readyInputs();
@@ -158,7 +158,7 @@ TEST(InstallPreconditions, TriesAgainBelowTheLimit)
     EXPECT_EQ(refusalOf(inputs), std::nullopt);
 }
 
-// uses-cert: stamp GOLD FEA9-7179-2821-B33B
+// uses-cert: stamp GOLD E3AA-C7B1-FE4A-194F
 TEST(InstallPreconditions, StopsAfterTheLastTry)
 {
     auto inputs = readyInputs();
@@ -168,7 +168,7 @@ TEST(InstallPreconditions, StopsAfterTheLastTry)
     EXPECT_EQ(refusalOf(inputs), InstallRefusal::AttemptsExhausted);
 }
 
-// uses-cert: stamp GOLD F6AF-ABC9-E875-9156
+// uses-cert: stamp GOLD A591-9CA5-3CFB-1391
 TEST(InstallPreconditions, StartsAgainForANewDigest)
 {
     auto inputs = readyInputs();
@@ -178,7 +178,7 @@ TEST(InstallPreconditions, StartsAgainForANewDigest)
     EXPECT_EQ(refusalOf(inputs), std::nullopt);
 }
 
-// uses-cert: stamp GOLD A17E-E2C8-4FCE-8810
+// uses-cert: stamp GOLD 7F2C-558E-0023-EAA0
 TEST(InstallPreconditions, InstallsANewDigestAfterADoneOne)
 {
     auto inputs = readyInputs();
@@ -187,7 +187,7 @@ TEST(InstallPreconditions, InstallsANewDigestAfterADoneOne)
     EXPECT_EQ(refusalOf(inputs), std::nullopt);
 }
 
-// uses-cert: stamp GOLD 2A67-780D-9DB2-38D5
+// uses-cert: stamp GOLD 24AF-CDE0-DD43-66CA
 TEST(InstallPreconditions, HasNoLastTryForATouchedSlot)
 {
     auto inputs = readyInputs();

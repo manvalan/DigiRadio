@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 99DB-3732-E9F8-CDA7
+// uses-cert: stamp-file GOLD 2DF7-A428-A548-6833
 /// @file
 /// Host tests of the board pin and probe constants.
 
@@ -34,7 +34,7 @@ constexpr auto kAllBoardPins = std::array{
 
 }  // namespace
 
-// uses-cert: stamp GOLD EFEE-FE8F-9066-8673
+// uses-cert: stamp GOLD 4210-9E01-FCEF-701B
 TEST(BoardConstants, ProbeListIsStrictlyAscending)
 {
     const auto& probes = platform::kProbeAllowedPins;
@@ -43,7 +43,7 @@ TEST(BoardConstants, ProbeListIsStrictlyAscending)
     }
 }
 
-// uses-cert: stamp GOLD 51AB-5E86-BB4F-AC4A
+// uses-cert: stamp GOLD 0E81-C431-97B0-B13F
 TEST(BoardConstants, ProbeListSkipsEnableAnalogAndBootButton)
 {
     for (const core::GpioNumber pin : platform::kProbeAllowedPins) {
@@ -52,7 +52,7 @@ TEST(BoardConstants, ProbeListSkipsEnableAnalogAndBootButton)
     }
 }
 
-// uses-cert: stamp GOLD 23B2-7DEA-B277-96A2
+// uses-cert: stamp GOLD 75BF-4DEA-DCD7-0303
 TEST(BoardConstants, NoTwoBoardPinsShareANumber)
 {
     for (std::size_t first = 0; first < kAllBoardPins.size(); ++first) {
@@ -63,14 +63,14 @@ TEST(BoardConstants, NoTwoBoardPinsShareANumber)
     }
 }
 
-// uses-cert: stamp GOLD 2B68-AC96-9755-AD44
+// uses-cert: stamp GOLD DAD5-224A-EA3A-255A
 TEST(BoardConstants, ProbeWindowIsNotEmpty)
 {
     EXPECT_LT(platform::ProbeDurationRange::kMin,
               platform::ProbeDurationRange::kMax);
 }
 
-// uses-cert: stamp GOLD 5988-56BD-AB67-A77A
+// uses-cert: stamp GOLD 78C6-61D6-7A5F-4090
 TEST(BoardConstants, AnalogDomainListsTheFourBluetoothPins)
 {
     const auto& pins = platform::kAnalogDomainPins;
@@ -81,7 +81,7 @@ TEST(BoardConstants, AnalogDomainListsTheFourBluetoothPins)
     }
 }
 
-// uses-cert: stamp GOLD B2A9-E088-4D82-A7A2
+// uses-cert: stamp GOLD AC38-595E-A184-561E
 TEST(BoardConstants, AnalogDomainSkipsEnableAnalogAndBootButton)
 {
     for (const core::GpioNumber pin : platform::kAnalogDomainPins) {
@@ -90,7 +90,7 @@ TEST(BoardConstants, AnalogDomainSkipsEnableAnalogAndBootButton)
     }
 }
 
-// uses-cert: stamp GOLD 8A57-979B-C450-FB91
+// uses-cert: stamp GOLD C32F-852E-88EA-E14B
 TEST(BoardConstants, AnalogDomainHasNoDuplicates)
 {
     auto pins = platform::kAnalogDomainPins;

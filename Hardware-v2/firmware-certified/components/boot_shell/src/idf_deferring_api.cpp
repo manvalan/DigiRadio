@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B92-4FDC-5AC9-7270
+// uses-cert: stamp-file GOLD C3CE-BDB6-014E-CAA9
 /// @file
 /// ESP-IDF forwarders of the held requests.
 
@@ -13,27 +13,27 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 4BA4-BB4A-3786-9B13
+// uses-cert: stamp GOLD 511F-3E00-B9C8-FD63
 IdfDeferredExchange::IdfDeferredExchange(httpd_req* copy) noexcept
     : copy_(copy)
 {
 }
 
-// uses-cert: stamp GOLD E2ED-69CE-5100-054C
+// uses-cert: stamp GOLD A80B-A6F5-B972-EED6
 EspResult<void> IdfDeferredExchange::reply(const boot::HttpResponse& response)
 {
     IdfHttpExchange exchange(copy_);
     return exchange.reply(response.status, response.body);
 }
 
-// uses-cert: stamp GOLD 3824-A7C8-E5FD-41EA
+// uses-cert: stamp GOLD 1FF4-B898-0EF6-EEBD
 void IdfDeferredExchange::release() noexcept
 {
     static_cast<void>(httpd_req_async_handler_complete(copy_));
     delete this;
 }
 
-// uses-cert: stamp GOLD D972-A6B2-CE47-43B1
+// uses-cert: stamp GOLD 642B-3F45-B4FB-1B74
 EspResult<IDeferredExchange*> IdfDeferringApi::defer(
     IEspHttpExchange& exchange)
 {

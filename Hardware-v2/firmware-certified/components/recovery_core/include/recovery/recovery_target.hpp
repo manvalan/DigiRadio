@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD93-BC7D-7F8C-E463
+// uses-cert: stamp-file GOLD 6262-0EE7-DBDB-5BB3
 /// @file
 /// Which slot the recovery image is written to.
 #pragma once
@@ -12,17 +12,17 @@ namespace recovery {
 
 /// The slot the rule named for the recovery image. Only RecoveryTarget makes
 /// one, so holding it proves the rule was asked.
-// uses-cert: stamp GOLD B351-24EA-B2A0-0FFD
+// uses-cert: stamp GOLD 7C4F-9749-87C7-2A39
 class RecoverySlot {
 public:
     /// The index of the slot.
-    // uses-cert: stamp GOLD F1CC-9304-C9EA-40D5
+    // uses-cert: stamp GOLD CE17-5D84-5A15-FDD2
     [[nodiscard]] core::SlotIndex index() const noexcept { return index_; }
 
 private:
     friend class RecoveryTarget;
 
-    // uses-cert: stamp GOLD E5F5-4697-7BF4-212B
+    // uses-cert: stamp GOLD 5694-8BB7-E5F3-F2D1
     explicit RecoverySlot(core::SlotIndex index) noexcept : index_(index) {}
 
     core::SlotIndex index_;
@@ -31,7 +31,7 @@ private:
 /// The rule of the installer's slot: the one that is not running, only if
 /// it holds a recovery image or nothing. It is apart from the rule of the
 /// uploads (boot::OtaTargetSelector), which never write a recovery slot.
-// uses-cert: stamp GOLD 4B85-C755-4416-A128
+// uses-cert: stamp GOLD BE31-70D0-3F47-F08F
 class RecoveryTarget {
 public:
     /// The slot to write, or the reason for refusing.

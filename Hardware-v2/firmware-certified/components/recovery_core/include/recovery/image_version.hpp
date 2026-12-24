@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD67-B272-D8F9-8E37
+// uses-cert: stamp-file GOLD 9904-BE67-328D-52AD
 /// @file
 /// The version a manifest gives to an image.
 #pragma once
@@ -10,7 +10,7 @@
 namespace recovery {
 
 /// A release name, vX.Y.Z or vX.Y.Z-suffix.
-// uses-cert: stamp GOLD 2FE2-9EA6-720F-7439
+// uses-cert: stamp GOLD 300F-BBBC-D708-B03F
 class ImageVersion {
 public:
     /// The version of the text, unless it is not of that form.
@@ -18,7 +18,7 @@ public:
         std::string_view text);
 
     /// The whole text.
-    // uses-cert: stamp GOLD C2BE-644B-D138-1A32
+    // uses-cert: stamp GOLD 4022-3455-7A48-9FE0
     [[nodiscard]] const std::string& text() const noexcept { return text_; }
 
     /// Same text.

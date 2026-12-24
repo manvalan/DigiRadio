@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 507A-4DFD-B7B0-E5C4
+// uses-cert: stamp-file GOLD 6367-4B4C-C3AE-2F60
 /// @file
 /// Port that is told where the installation is.
 #pragma once
@@ -12,7 +12,7 @@
 namespace recovery_shell {
 
 /// Where the installation is at one moment.
-// uses-cert: stamp GOLD EAE0-9271-6DDD-9085
+// uses-cert: stamp GOLD 3EEC-6C0D-476D-67D0
 struct InstallSnapshot {
     /// The stage that comes next.
     recovery::InstallStage stage = recovery::InstallStage::Idle;
@@ -23,7 +23,7 @@ struct InstallSnapshot {
 };
 
 /// Takes a snapshot after every move.
-// uses-cert: stamp GOLD C636-2119-1F1C-32DF
+// uses-cert: stamp GOLD 63F0-84AE-793F-334F
 class IInstallObserver {
 public:
     /// Lets the concrete observer release its resources.

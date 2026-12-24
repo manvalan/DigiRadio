@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD62-4D7F-336A-B67D
+// uses-cert: stamp-file GOLD 2301-B370-23F6-EFB7
 /// @file
 /// Carries out safeload plans on the ADAU1452.
 #pragma once
@@ -14,7 +14,7 @@
 namespace dsp {
 
 /// The two cells of a stereo parameter.
-// uses-cert: stamp GOLD 3ADB-02E7-FBAC-C05F
+// uses-cert: stamp GOLD 0D06-EE5D-B654-8449
 struct StereoCells {
     /// Left channel cell.
     std::uint16_t left;
@@ -24,11 +24,11 @@ struct StereoCells {
 
 /// Writes parameter cells through the safeload registers, so that the core
 /// never sees a half-written value.
-// uses-cert: stamp GOLD 1B0A-9B30-4F2A-ED36
+// uses-cert: stamp GOLD A30C-4D12-5BC2-210F
 class SafeloadWriter {
 public:
     /// Uses the bus and delay, which must outlive this object.
-    // uses-cert: stamp GOLD 7AF0-53B7-A654-00DC
+    // uses-cert: stamp GOLD 539D-A561-D262-4BDC
     SafeloadWriter(IAdauBus& bus, IDspDelay& delay) noexcept
         : bus_(bus), delay_(delay) {}
 

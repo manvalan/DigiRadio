@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2BBE-D4FC-5CE6-38C4
+// uses-cert: stamp-file GOLD AF4F-0115-8EED-95B7
 /// @file
 /// The names of the installation in the health card.
 #pragma once

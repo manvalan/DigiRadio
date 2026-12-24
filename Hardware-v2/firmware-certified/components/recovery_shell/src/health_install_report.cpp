@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D9A1-4824-DB80-8D73
+// uses-cert: stamp-file GOLD 0650-5C81-E066-0193
 /// @file
 /// From the values of the installer to their names.
 
@@ -22,7 +22,7 @@ static_assert(kSlotNames.size() ==
 
 /// The name at the position of the value.
 template <typename Enum, std::size_t Count>
-// uses-cert: stamp GOLD F3D5-DFE7-153D-A1F8
+// uses-cert: stamp GOLD ED53-C560-525E-9CDF
 std::string_view nameOf(const std::array<std::string_view, Count>& names,
                         Enum value) noexcept
 {
@@ -31,7 +31,7 @@ std::string_view nameOf(const std::array<std::string_view, Count>& names,
 
 }  // namespace
 
-// uses-cert: stamp GOLD D8F5-450B-7DFD-6CBC
+// uses-cert: stamp GOLD 3516-BA48-0125-8B99
 void HealthInstallReport::onInstall(const InstallSnapshot& snapshot)
 {
     boot::InstallStatus status;

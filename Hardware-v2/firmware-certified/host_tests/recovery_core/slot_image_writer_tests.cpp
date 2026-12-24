@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6336-9A91-2763-CCB1
+// uses-cert: stamp-file GOLD 386C-D243-BD1E-27B5
 /// @file
 /// Host tests of the writing of the recovery slot.
 
@@ -16,7 +16,7 @@ using recovery::InstallRefusal;
 using recovery::InstallStage;
 
 /// A writer of the new image over a slot that holds the old one.
-// uses-cert: stamp GOLD D560-4B53-12AE-A8F2
+// uses-cert: stamp GOLD 7730-1FCB-0939-531B
 struct Bench {
     Bytes image = recoveryImage();
     recovery::RecoveryEntry entry = entryOf(image);
@@ -24,7 +24,7 @@ struct Bench {
     recovery::SlotImageWriter writer{flash, {image, entry.fileDigest()}};
 
     /// Makes this many moves.
-    // uses-cert: stamp GOLD 4A33-F50E-9247-B26E
+    // uses-cert: stamp GOLD 4AD5-4D6A-5F94-6C50
     void move(std::size_t count)
     {
         for (std::size_t made = 0; made < count; ++made) {
@@ -33,7 +33,7 @@ struct Bench {
     }
 };
 
-// uses-cert: stamp GOLD BB80-A8A7-8CE9-E3D8
+// uses-cert: stamp GOLD F269-E09E-BD99-961B
 TEST(SlotImageWriter, ErasesInChunksThenWritesTheFirstSectorLast)
 {
     Bench bench;
@@ -53,7 +53,7 @@ TEST(SlotImageWriter, ErasesInChunksThenWritesTheFirstSectorLast)
     EXPECT_EQ(bench.flash.log(), expected);
 }
 
-// uses-cert: stamp GOLD A258-5A03-8ABE-CA12
+// uses-cert: stamp GOLD 1834-9F8E-DF6D-336D
 TEST(SlotImageWriter, EndsDoneWithTheImageInTheSlot)
 {
     Bench bench;
@@ -66,7 +66,7 @@ TEST(SlotImageWriter, EndsDoneWithTheImageInTheSlot)
     EXPECT_EQ(bench.flash.log().size(), kWriteMoves - 1);
 }
 
-// uses-cert: stamp GOLD 3B86-FA4E-A794-939A
+// uses-cert: stamp GOLD 012C-629B-C5AE-6705
 TEST(SlotImageWriter, SaysWhereItIsAfterEveryMove)
 {
     Bench bench;
@@ -79,7 +79,7 @@ TEST(SlotImageWriter, SaysWhereItIsAfterEveryMove)
     EXPECT_EQ(bench.writer.step(), InstallStage::Done);
 }
 
-// uses-cert: stamp GOLD 9FF3-AD9C-0F16-7E72
+// uses-cert: stamp GOLD 0DA7-DA03-A78F-C397
 TEST(SlotImageWriter, LeavesTheSlotEmptyAfterACutBeforeTheFirstSector)
 {
     for (std::size_t cut = 1; cut < kSealingMove; ++cut) {
@@ -91,7 +91,7 @@ TEST(SlotImageWriter, LeavesTheSlotEmptyAfterACutBeforeTheFirstSector)
     }
 }
 
-// uses-cert: stamp GOLD B68B-F8DD-B7A5-1B29
+// uses-cert: stamp GOLD 349B-F19B-EB79-A0E2
 TEST(SlotImageWriter, ReportsAReadBackThatDiffers)
 {
     Bench bench;
@@ -104,7 +104,7 @@ TEST(SlotImageWriter, ReportsAReadBackThatDiffers)
     EXPECT_EQ(checked.error(), InstallRefusal::Digest);
 }
 
-// uses-cert: stamp GOLD 7C09-EF0B-DDD9-1134
+// uses-cert: stamp GOLD 3680-4A98-EA51-9464
 TEST(SlotImageWriter, ReportsADifferenceTheImageDigestDoesNotSee)
 {
     Bench bench;
@@ -117,7 +117,7 @@ TEST(SlotImageWriter, ReportsADifferenceTheImageDigestDoesNotSee)
     EXPECT_EQ(checked.error(), InstallRefusal::Digest);
 }
 
-// uses-cert: stamp GOLD 2B0B-17B3-BE39-08D0
+// uses-cert: stamp GOLD B6AA-8EBB-1311-A639
 TEST(SlotImageWriter, ReportsAnImageDigestThatIsNotTheDownloadedOne)
 {
     Bench bench;
@@ -130,7 +130,7 @@ TEST(SlotImageWriter, ReportsAnImageDigestThatIsNotTheDownloadedOne)
     EXPECT_EQ(checked.error(), InstallRefusal::Digest);
 }
 
-// uses-cert: stamp GOLD 7B3D-C8EE-EF37-1929
+// uses-cert: stamp GOLD 3032-BBD0-5372-0788
 TEST(SlotImageWriter, ReportsAnImageDigestThatCannotBeRead)
 {
     Bench bench;
@@ -143,7 +143,7 @@ TEST(SlotImageWriter, ReportsAnImageDigestThatCannotBeRead)
     EXPECT_EQ(checked.error(), InstallRefusal::Flash);
 }
 
-// uses-cert: stamp GOLD D09C-88A0-05E5-B202
+// uses-cert: stamp GOLD D596-9CF0-F0AC-FC7C
 TEST(SlotImageWriter, ReportsAFlashThatFails)
 {
     for (const std::size_t before :

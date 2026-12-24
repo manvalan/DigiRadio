@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1110-8196-AD19-36F7
+// uses-cert: stamp-file GOLD 6BF4-B00F-9214-F632
 /// @file
 /// The bass enhancer (Super Bass) of the program.
 
@@ -9,7 +9,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 9F77-2E35-0F54-87BF
+// uses-cert: stamp GOLD E434-088C-5ADE-BE86
 std::expected<void, DspError> BassEnhancer::set(const SetBassEnhancer& wanted)
 {
     const ParamWord intensity = scaledWord(ParamWord{0},

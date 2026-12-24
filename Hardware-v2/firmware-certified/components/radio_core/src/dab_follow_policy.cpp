@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1154-FAC9-76D8-2BBC
+// uses-cert: stamp-file GOLD 064A-143D-1182-1B87
 /// @file
 /// The DAB follow policy.
 
@@ -6,7 +6,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD D64C-7C56-DC53-B9BF
+// uses-cert: stamp GOLD 5CFD-073F-CA92-13F9
 bool isReceived(const DabSignal& signal,
                 core::Ratio<core::percent> least) noexcept
 {
@@ -14,7 +14,7 @@ bool isReceived(const DabSignal& signal,
            signal.fic.quality >= least;
 }
 
-// uses-cert: stamp GOLD F54C-50CF-1BA6-11C4
+// uses-cert: stamp GOLD F535-ACE1-E7EA-B138
 void DabFollowPolicy::track(std::optional<DabServiceId> service,
                             core::Instant<core::ms> now) noexcept
 {
@@ -25,32 +25,32 @@ void DabFollowPolicy::track(std::optional<DabServiceId> service,
     }
 }
 
-// uses-cert: stamp GOLD 2051-6A52-A9C7-82E9
+// uses-cert: stamp GOLD F3DC-7A71-C6D1-5CC2
 void DabFollowPolicy::observe(const DabSignal& signal) noexcept
 {
     gate_.observe(isReceived(signal, kDabWeakFic) ? SignalCondition::Fine
                                                   : SignalCondition::Weak);
 }
 
-// uses-cert: stamp GOLD DD67-B7CA-2ADE-9CBE
+// uses-cert: stamp GOLD 5E8E-379F-B04A-D0CC
 HuntNeed DabFollowPolicy::need(core::Instant<core::ms> now) const noexcept
 {
     return gate_.need(now);
 }
 
-// uses-cert: stamp GOLD EB6B-9180-829F-0F7A
+// uses-cert: stamp GOLD 94B0-CD9A-D19A-7020
 void DabFollowPolicy::hunted(core::Instant<core::ms> now) noexcept
 {
     gate_.hunted(now);
 }
 
-// uses-cert: stamp GOLD 8B1F-8A94-5859-A7C3
+// uses-cert: stamp GOLD E2BE-1D70-1BBC-7485
 bool DabFollowPolicy::wantsLinks(core::Instant<core::ms> now) const noexcept
 {
     return !readAt_ || now - *readAt_ >= kDabLinkageMaxAge;
 }
 
-// uses-cert: stamp GOLD 5182-9073-4CB1-51B7
+// uses-cert: stamp GOLD B9B6-F3CD-39DF-0053
 void DabFollowPolicy::linksRead(core::Instant<core::ms> now) noexcept
 {
     readAt_ = now;

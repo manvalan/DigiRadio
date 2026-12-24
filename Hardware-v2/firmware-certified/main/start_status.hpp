@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07AC-C909-0AAC-6CEA
+// uses-cert: stamp-file GOLD 0D5E-AEB6-4B0D-9991
 /// @file
 /// Cells the start path and the Wi-Fi task write and the health card reads.
 #pragma once
@@ -15,7 +15,7 @@
 namespace firmware {
 
 /// The state of the copy of the network and its member of the card.
-// uses-cert: stamp GOLD 2B07-2E50-3B75-E4C5
+// uses-cert: stamp GOLD BD57-40BC-636A-0935
 struct SafeCopyReport {
     /// Written by the Wi-Fi task.
     boot::MirrorStatusCell cell;
@@ -24,7 +24,7 @@ struct SafeCopyReport {
 };
 
 /// What the start and the Wi-Fi task publish for the health card.
-// uses-cert: stamp GOLD 7E1C-AB6D-9FF4-F38C
+// uses-cert: stamp GOLD 4945-1C98-10A6-E8B4
 struct StartStatus {
     /// Whether the start found Wi-Fi credentials.
     boot::CredentialPresenceCell wifiPresence;

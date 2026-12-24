@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1A9-85E9-5FB4-D2D3
+// uses-cert: stamp-file GOLD 920A-F08E-5D55-0B31
 /// @file
 /// The typed crystal values that the boot rigs give the loader.
 #pragma once
@@ -23,14 +23,14 @@ constexpr radio::ResolvedCrystal kBootResolved{
     radio::RecordState::Absent};
 
 /// A source the test can change between two boots.
-// uses-cert: stamp GOLD A57B-5E93-CAD9-5F30
+// uses-cert: stamp GOLD B474-FCA6-7089-0FB3
 class FixedPowerUp final : public radio::IPowerUpSource {
 public:
     /// What the next boot gets.
     radio::PowerUpParams params = kBootParams;
 
     /// See the interface.
-    // uses-cert: stamp GOLD F83D-3403-1A41-43C1
+    // uses-cert: stamp GOLD 34CA-10C7-596A-883E
     [[nodiscard]] radio::PowerUpParams powerUp() const noexcept override
     {
         return params;

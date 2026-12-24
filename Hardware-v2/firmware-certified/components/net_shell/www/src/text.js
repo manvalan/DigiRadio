@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC27-5B18-6D68-EA64
+// uses-cert: stamp-file GOLD C9BB-BA9D-D2E0-ADE8
 // The page's error type and the small text helpers.
 "use strict";
 {
@@ -10,13 +10,13 @@
   const hexRadix = "0123456789abcdef".length;
 
   // Every value of `values` as `digits` lowercase hex digits, joined.
-  // uses-cert: stamp GOLD 4430-C1AA-45ED-2962
+  // uses-cert: stamp GOLD 3A22-247D-7633-520F
   DR.toHex = (values, digits) => Array.from(values,
-    // uses-cert: stamp GOLD EE0D-201E-3C56-4EFE
+    // uses-cert: stamp GOLD 60A8-D0A9-B528-0063
     (value) => value.toString(hexRadix).padStart(digits, "0")).join("");
 
   // The value, or null when the bytes are not UTF-8 JSON.
-  // uses-cert: stamp GOLD 0FE4-4663-863C-A617
+  // uses-cert: stamp GOLD 599D-386E-B053-0543
   DR.parseJson = (bytes) => {
     try {
       return JSON.parse(new TextDecoder("utf-8", { fatal: true })

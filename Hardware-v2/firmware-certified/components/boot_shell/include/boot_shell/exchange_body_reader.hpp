@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 251B-ADC4-3768-0921
+// uses-cert: stamp-file GOLD EA98-C852-D6E1-13FA
 /// @file
 /// Streams the body of an HTTP request in blocks, as the boot core expects.
 #pragma once
@@ -17,7 +17,7 @@ namespace boot_shell {
 /// Reads the body of one request through the exchange, a block at a time,
 /// into the storage the caller gives it. It never reads past the declared
 /// length of the body.
-// uses-cert: stamp GOLD B0E3-C807-E58D-295A
+// uses-cert: stamp GOLD 6391-D0DF-529D-3C63
 class ExchangeBodyReader final : public boot::IBodyReader {
 public:
     /// Reads through the exchange into the storage, both of which must

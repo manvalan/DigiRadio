@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2AE-6064-19A8-1478
+// uses-cert: stamp-file GOLD 844D-0A44-6890-1BCD
 /// @file
 /// Port to the memory that keeps the image a slot held before it is erased.
 #pragma once
@@ -12,7 +12,7 @@
 namespace recovery {
 
 /// The bytes of an image and the digest of the file they are.
-// uses-cert: stamp GOLD AE40-8D3A-F7D1-CB35
+// uses-cert: stamp GOLD BDE1-FF88-7E9D-F4DD
 struct SlotImage {
     /// The file.
     std::span<const std::byte> bytes;
@@ -22,7 +22,7 @@ struct SlotImage {
 
 /// A buffer in memory, apart from the one of the download. A restart empties
 /// it.
-// uses-cert: stamp GOLD 3026-CA74-6CCD-979B
+// uses-cert: stamp GOLD 9D0F-ABEC-DF2C-8A7C
 class ISlotBackup {
 public:
     /// Lets the concrete buffer release its resources.

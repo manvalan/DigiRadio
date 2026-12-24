@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 96AB-DDB7-1ACE-B1BD
+// uses-cert: stamp-file GOLD A19B-54EF-7BF8-70F7
 /// @file
 /// A slot in memory that logs what was done to it.
 #pragma once
@@ -20,7 +20,7 @@ namespace recovery_test {
 enum class Move { Erase, Write };
 
 /// Bytes the digest of the image in memory speaks for.
-// uses-cert: stamp GOLD BD87-627B-9811-5839
+// uses-cert: stamp GOLD C2C3-3B5A-D1FF-79C7
 inline std::size_t coveredBytes(const Bytes& memory)
 {
     std::size_t length = 0;
@@ -34,7 +34,7 @@ inline std::size_t coveredBytes(const Bytes& memory)
 }
 
 /// One logged operation.
-// uses-cert: stamp GOLD 4F63-964D-D536-F63F
+// uses-cert: stamp GOLD 7C7D-4FED-BD7C-BA9F
 struct Operation {
     /// The kind, where and how much.
     /// Erase or write.
@@ -49,14 +49,14 @@ struct Operation {
 };
 
 /// The answer of an erase or a write that fails.
-// uses-cert: stamp GOLD CC77-9886-3ABD-BCA8
+// uses-cert: stamp GOLD B6B2-495A-C031-304E
 inline recovery::ISlotFlash::Result slotFailure()
 {
     return std::unexpected(recovery::SlotFlashError::Failed);
 }
 
 /// What was asked of the slot.
-// uses-cert: stamp GOLD B650-895B-DC07-A264
+// uses-cert: stamp GOLD 2DCA-1FB1-0402-B142
 struct SlotHistory {
     /// The operations, in order.
     std::vector<Operation> operations;
@@ -64,7 +64,7 @@ struct SlotHistory {
     std::vector<bool> named;
 
     /// Adds one operation.
-    // uses-cert: stamp GOLD 1A65-9B07-CF03-A1D3
+    // uses-cert: stamp GOLD 8B11-0734-F3EB-7547
     void note(const Operation& asked,
               const std::optional<recovery::RecoverySlot>& slot)
     {
@@ -74,14 +74,14 @@ struct SlotHistory {
 };
 
 /// The recovery slot, 4 MB of memory.
-// uses-cert: stamp GOLD B609-E0FF-330E-FE92
+// uses-cert: stamp GOLD F1D8-2F86-69D9-B0C4
 class FakeSlotFlash final : public recovery::ISlotFlash {
 public:
     /// True when erases and writes fail.
     bool broken = false;
 
     /// A slot that holds these bytes at its start.
-    // uses-cert: stamp GOLD A1FF-3C64-C2B1-C0F2
+    // uses-cert: stamp GOLD 7C7A-3AE4-81ED-A4B0
     explicit FakeSlotFlash(const Bytes& held = Bytes())
         : memory_(kSlotLength, kErased)
     {
@@ -94,14 +94,14 @@ public:
     SlotHistory history;
 
     /// Keeps the named slot.
-    // uses-cert: stamp GOLD 7769-F19E-1DB3-C32F
+    // uses-cert: stamp GOLD 4FC8-8EAA-B8B5-D81A
     void aim(const std::optional<recovery::RecoverySlot>& slot) override
     {
         aimed = slot;
     }
 
     /// Sets the block to the erased value.
-    // uses-cert: stamp GOLD 0B32-3173-0EE2-AE99
+    // uses-cert: stamp GOLD 2258-3DE4-CCF7-D9E6
     Result erase(recovery::SlotOffset at, recovery::EraseChunk chunk) override
     {
         history.note({Move::Erase, at.fromStart, chunk.length}, aimed);
@@ -114,7 +114,7 @@ public:
     }
 
     /// Copies the bytes.
-    // uses-cert: stamp GOLD B840-5D49-A8DD-6B48
+    // uses-cert: stamp GOLD 5BBE-7792-2B8E-B7D1
     Result write(recovery::SlotOffset at,
                  std::span<const std::byte> data) override
     {
@@ -129,7 +129,7 @@ public:
     }
 
     /// The bytes at that place.
-    // uses-cert: stamp GOLD 1028-F06D-BC39-70CA
+    // uses-cert: stamp GOLD 7F51-E4DF-74B9-645C
     Result read(recovery::SlotOffset at,
                 std::span<std::byte> into) const override
     {
@@ -140,7 +140,7 @@ public:
 
     /// What esp_partition_get_sha256 would give: the digest of the image
     /// found from its header, or what a test says instead.
-    // uses-cert: stamp GOLD 661A-773B-FDAA-CCA9
+    // uses-cert: stamp GOLD 21EA-9424-7576-1CBB
     std::expected<core::Sha256Digest, recovery::SlotFlashError> imageDigest()
         const override
     {
@@ -155,7 +155,7 @@ public:
     }
 
     /// Makes imageDigest() answer this.
-    // uses-cert: stamp GOLD 0427-78E4-D8E8-4880
+    // uses-cert: stamp GOLD 6E88-9F3F-E684-F15E
     void report(const std::expected<core::Sha256Digest,
                                     recovery::SlotFlashError>& answer)
     {
@@ -163,7 +163,7 @@ public:
     }
 
     /// The fake digest of the first bytes.
-    // uses-cert: stamp GOLD 2241-0167-1FD7-3DA6
+    // uses-cert: stamp GOLD 4AE0-D784-683B-0C19
     std::expected<core::Sha256Digest, recovery::SlotFlashError> fileDigest(
         recovery::ImageSize length) const override
     {
@@ -172,7 +172,7 @@ public:
     }
 
     /// What the boot path would read the slot as.
-    // uses-cert: stamp GOLD FCD6-7209-7612-5AB2
+    // uses-cert: stamp GOLD DA2A-6D73-4241-FEE6
     boot::SlotContent describe() const
     {
         const auto magic =
@@ -188,21 +188,21 @@ public:
     }
 
     /// True when the slot starts with exactly these bytes.
-    // uses-cert: stamp GOLD 2CC2-BF05-A607-F266
+    // uses-cert: stamp GOLD BCB6-792E-CC3A-0EF3
     bool holds(const Bytes& image) const
     {
         return std::equal(image.begin(), image.end(), memory_.begin());
     }
 
     /// The operations so far.
-    // uses-cert: stamp GOLD 2793-7707-C42A-2E23
+    // uses-cert: stamp GOLD D7FA-8088-6BDF-AD92
     const std::vector<Operation>& log() const
     {
         return history.operations;
     }
 
     /// Makes later writes change a byte of what they store.
-    // uses-cert: stamp GOLD 25C2-2405-77A3-0796
+    // uses-cert: stamp GOLD 641D-C844-60F6-C571
     void corrupt(core::Size<core::bytes> at)
     {
         memory_[static_cast<std::size_t>(at.value())] = kOldFill;
@@ -215,7 +215,7 @@ private:
 };
 
 /// The recovery image a slot held before: a different, older one.
-// uses-cert: stamp GOLD 4A04-520A-2306-324F
+// uses-cert: stamp GOLD 9255-1A06-8ED9-9EA0
 inline Bytes oldRecoveryImage()
 {
     Bytes image = recoveryImage();

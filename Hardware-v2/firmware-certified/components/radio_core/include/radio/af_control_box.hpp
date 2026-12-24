@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1AB-4C30-F1BF-72CA
+// uses-cert: stamp-file GOLD 2B5F-4476-E9D1-D962
 /// @file
 /// Settings and counters of following, shared between the radio task and
 /// the readers.
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// Every call takes the lock; none touches the radio.
-// uses-cert: stamp GOLD EFA7-7FFF-527F-AD9B
+// uses-cert: stamp GOLD 96F9-F288-D616-F5A7
 class AfControlBox final : public IFollowLog {
 public:
     /// Loads the stored settings; the store must outlive the box.

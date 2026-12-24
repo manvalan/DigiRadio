@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B9AB-58C3-736F-5610
+// uses-cert: stamp-file GOLD 326C-2984-C581-5A3A
 /// @file
 /// Who is writing the other slot: an upload or the installer, never both.
 #pragma once
@@ -12,7 +12,7 @@ namespace recovery_shell {
 enum class FlashUser : std::uint8_t { Nobody, Upload, Installer };
 
 /// Taken by one user at a time, from any task.
-// uses-cert: stamp GOLD E9E1-33F8-C799-5654
+// uses-cert: stamp GOLD B031-765C-18EC-3E2F
 class SlotClaim {
 public:
     /// True when the slot was free and now belongs to the user.

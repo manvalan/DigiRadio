@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2945-98D0-1D99-95B0
+// uses-cert: stamp-file GOLD 17C0-F63A-B85E-21C4
 /// @file
 /// No source asks the filesystem to format when a mount fails, and only the
 /// volume adapter may call a format of the library.
@@ -15,7 +15,7 @@ namespace {
 using storage_test::textOf;
 
 /// Expects the file to hold no format that a person did not ask for.
-// uses-cert: stamp GOLD 9453-CFD9-9761-17D0
+// uses-cert: stamp GOLD 244B-098F-9970-D2BE
 void expectNoSilentFormat(const std::filesystem::path& path)
 {
     const std::string text = textOf(path);
@@ -27,7 +27,7 @@ void expectNoSilentFormat(const std::filesystem::path& path)
     }
 }
 
-// uses-cert: stamp GOLD 1727-885E-671B-8A9A
+// uses-cert: stamp GOLD D457-89C8-D1AC-5319
 TEST(NoFormatOnMount, HoldsForEverySourceOfTheComponents)
 {
     int seen = 0;

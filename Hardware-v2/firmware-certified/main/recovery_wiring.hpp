@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC51-5E5D-08FD-1F37
+// uses-cert: stamp-file GOLD BCAD-C0F2-C70D-0CE5
 /// @file
 /// Composition of the installer of the recovery image.
 #pragma once
@@ -28,7 +28,7 @@ struct ServicesViews;
 
 /// What the installer takes of the start besides the parts of the services;
 /// all of it outlives the installer.
-// uses-cert: stamp GOLD 54EF-80F5-40BE-E81E
+// uses-cert: stamp GOLD FAC2-DD07-95DA-56AF
 struct RecoveryViews {
     /// The two slots.
     boot::ISlotTable& slots;
@@ -41,7 +41,7 @@ struct RecoveryViews {
 };
 
 /// The other slot, its old image and the hashers.
-// uses-cert: stamp GOLD A611-DFB3-011A-875B
+// uses-cert: stamp GOLD D193-98AB-6475-793D
 struct RecoveryFlash {
     /// Builds them over the OTA seam.
     explicit RecoveryFlash(const boot_shell::IEspOtaApi& ota) noexcept;
@@ -61,7 +61,7 @@ struct RecoveryFlash {
 };
 
 /// What is read from the site.
-// uses-cert: stamp GOLD 3F7E-9EFA-69C9-0618
+// uses-cert: stamp GOLD 9755-6AF9-DDA6-3785
 struct RecoveryDownload {
     /// Builds them over the clock and the reader of the manifest.
     RecoveryDownload(const core::IMonotonicClock& clock,
@@ -78,7 +78,7 @@ struct RecoveryDownload {
 };
 
 /// What the installer keeps: its record and its lock.
-// uses-cert: stamp GOLD 654B-1FEC-A6ED-971B
+// uses-cert: stamp GOLD 758E-5A6C-854E-9F01
 struct RecoveryState {
     /// Builds them; reads and writes nothing.
     RecoveryState(boot_shell::IEspNvsApi& nvs, platform::AnalogGate& gate,
@@ -93,7 +93,7 @@ struct RecoveryState {
 };
 
 /// The visit of the installer and when it is submitted.
-// uses-cert: stamp GOLD DFEE-3E3E-6852-F444
+// uses-cert: stamp GOLD 0416-10BA-3D99-2B64
 struct RecoverySchedule {
     /// Builds it over the facts, the slot of the worker and the visit.
     explicit RecoverySchedule(
@@ -106,7 +106,7 @@ struct RecoverySchedule {
 };
 
 /// The installer: its ports, the job of the long worker and its schedule.
-// uses-cert: stamp GOLD 0C78-A6F7-B09B-9641
+// uses-cert: stamp GOLD DFCF-AD42-6669-D20D
 struct RecoverySide {
     /// Builds it; reads, writes and submits nothing.
     RecoverySide(const ServicesParts& parts, const ServicesViews& views,

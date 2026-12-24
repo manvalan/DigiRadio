@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F244-116E-B9BB-F38F
+// uses-cert: stamp-file GOLD 1E98-6F2D-5185-7E1B
 /// @file
 /// The copy of the old image of the slot, in external RAM.
 #pragma once
@@ -15,11 +15,11 @@
 namespace recovery_shell {
 
 /// A second block of PSRAM, apart from the one of the download.
-// uses-cert: stamp GOLD F894-7886-16BE-EA4D
+// uses-cert: stamp GOLD 1EE6-EAB4-54BD-840E
 class PsramBackup final : public recovery::ISlotBackup {
 public:
     /// Takes its blocks from the seam, which must outlive the backup.
-    // uses-cert: stamp GOLD 2DC8-EDB0-7B97-CE9E
+    // uses-cert: stamp GOLD 2593-D2F3-CF79-2B77
     explicit PsramBackup(IEspHeapApi& heap) noexcept : block_(heap) {}
 
     /// Room of that size, or none when PSRAM has none.

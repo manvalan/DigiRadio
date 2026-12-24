@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5031-7EA2-DCB5-BA5E
+// uses-cert: stamp-file GOLD E0CD-9464-B5E7-8C6D
 /// @file
 /// The periodic job of service following.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// What the controller works with. All must outlive it.
-// uses-cert: stamp GOLD A5A3-2C77-CA62-92CB
+// uses-cert: stamp GOLD 3221-A188-2CC3-0AD7
 struct FollowParts {
     FmFollowing& fm;
     DabFollowing& dab;
@@ -27,7 +27,7 @@ struct FollowParts {
 /// Who follows now, and when it must let go: it never uses the chip while
 /// disabled or while the radio is not listened to, and a user command comes
 /// first. Only for the radio task.
-// uses-cert: stamp GOLD 14A1-F4D0-F11F-A1E2
+// uses-cert: stamp GOLD C300-6DA1-CBCB-5920
 class FollowController final : public IFollowingWork {
 public:
     explicit FollowController(const FollowParts& parts) noexcept;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DEF-D42D-15FD-4387
+// uses-cert: stamp-file GOLD 1F12-63B6-7FF6-9D5B
 /// @file
 /// Builds the record of a new maintenance password.
 #pragma once
@@ -28,7 +28,7 @@ enum class FactoryError {
 
 /// Joins the SRP material, a fresh hash salt and the hash of the password in
 /// one record. It stores nothing and keeps no copy of the password.
-// uses-cert: stamp GOLD D472-6092-4B3B-3B3E
+// uses-cert: stamp GOLD CE7D-E029-3458-4DCC
 class PasswordRecordFactory final {
 public:
     /// Works through the three seams, which must outlive the factory, and

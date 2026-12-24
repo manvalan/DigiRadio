@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9595-CD9D-0FEC-C0E4
+// uses-cert: stamp-file GOLD 07E8-635D-AAB2-DEA1
 /// @file
 /// Reads the recovery member into the checked entry of the installer.
 
@@ -16,7 +16,7 @@ namespace api {
 namespace {
 
 /// The texts of the member, which the fields only view.
-// uses-cert: stamp GOLD 4598-2276-79F2-8E72
+// uses-cert: stamp GOLD 6C54-9B8D-7072-CF6B
 struct RecoveryTexts {
     std::string version;
     std::string url;
@@ -25,7 +25,7 @@ struct RecoveryTexts {
 };
 
 /// The approved list, at most kMaxApprovedImages texts.
-// uses-cert: stamp GOLD 0C26-F6FF-49D1-DB96
+// uses-cert: stamp GOLD 7F32-4B66-8D57-8DFF
 std::optional<std::vector<std::string>> approvedTexts(
     const JsonObject& member)
 {
@@ -45,7 +45,7 @@ std::optional<std::vector<std::string>> approvedTexts(
 }
 
 /// Every text of the member.
-// uses-cert: stamp GOLD E3AB-E68D-F170-7F98
+// uses-cert: stamp GOLD 396D-E90A-F323-E4BF
 std::optional<RecoveryTexts> textsOf(const JsonObject& member)
 {
     auto version = member.text(keys::kVersion);
@@ -60,7 +60,7 @@ std::optional<RecoveryTexts> textsOf(const JsonObject& member)
 }
 
 /// The entry of the texts and the length, if they pass its rules.
-// uses-cert: stamp GOLD A4E0-7F0A-9A93-4A51
+// uses-cert: stamp GOLD 351E-F3B8-FFC1-BC29
 std::optional<recovery::RecoveryEntry> entryOf(const RecoveryTexts& texts,
                                                core::Size<core::bytes> size)
 {
@@ -76,7 +76,7 @@ std::optional<recovery::RecoveryEntry> entryOf(const RecoveryTexts& texts,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0BAD-74D7-7B41-406B
+// uses-cert: stamp GOLD 49C7-2F78-9BE6-7770
 std::optional<recovery::RecoveryEntry> recoveryMemberOf(
     const JsonObject& manifest)
 {

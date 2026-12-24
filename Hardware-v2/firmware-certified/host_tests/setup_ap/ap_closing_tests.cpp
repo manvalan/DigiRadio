@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0553-A87F-BAAD-EC98
+// uses-cert: stamp-file GOLD DC15-09CE-7D71-7887
 /// @file
 /// When the access point closes, stays or waits after a failure.
 
@@ -13,7 +13,7 @@ using setup_ap::ApState;
 using setup_ap::NetworkObservation;
 using namespace setup_ap_test;
 
-// uses-cert: stamp GOLD 2209-8916-F6F9-C6C1
+// uses-cert: stamp GOLD 5CF4-9CFF-0CCF-9B5E
 TEST(ApClosingTest, ClosesOnceTheLingerHasPassed)
 {
     PolicyRig rig;
@@ -23,7 +23,7 @@ TEST(ApClosingTest, ClosesOnceTheLingerHasPassed)
     EXPECT_EQ(rig.at(kCloseDue, kJoined, ApState::On), ApCommand::Close);
 }
 
-// uses-cert: stamp GOLD 5641-BF51-A2C5-3D7A
+// uses-cert: stamp GOLD B345-0DD6-698C-81C6
 TEST(ApClosingTest, ALossStartsTheLingerAgain)
 {
     PolicyRig rig;
@@ -33,7 +33,7 @@ TEST(ApClosingTest, ALossStartsTheLingerAgain)
     EXPECT_EQ(rig.at(kCloseDue, kJoined, ApState::On), ApCommand::Keep);
 }
 
-// uses-cert: stamp GOLD A9BE-15AE-AF71-E03D
+// uses-cert: stamp GOLD 56C4-B6AD-E7CB-8750
 TEST(ApClosingTest, NeverClosesByTimeWithoutTheNetwork)
 {
     PolicyRig rig;
@@ -41,7 +41,7 @@ TEST(ApClosingTest, NeverClosesByTimeWithoutTheNetwork)
     EXPECT_EQ(rig.at(kOneHour, kLost, ApState::On), ApCommand::Keep);
 }
 
-// uses-cert: stamp GOLD D9A1-9ACD-E0C8-710D
+// uses-cert: stamp GOLD 9B79-992F-A53E-7613
 TEST(ApClosingTest, ClosesAfterAFailureOnceTheNetworkIsBack)
 {
     PolicyRig rig;
@@ -53,7 +53,7 @@ TEST(ApClosingTest, ClosesAfterAFailureOnceTheNetworkIsBack)
               ApCommand::Close);
 }
 
-// uses-cert: stamp GOLD DEAD-A927-27E8-4745
+// uses-cert: stamp GOLD 5B37-13EA-0799-4085
 TEST(ApUpdateTest, NothingChangesDuringAnUpdate)
 {
     PolicyRig rig;
@@ -69,7 +69,7 @@ TEST(ApUpdateTest, NothingChangesDuringAnUpdate)
     EXPECT_EQ(rig.at(kOneHour, unset, ApState::Failed), ApCommand::Keep);
 }
 
-// uses-cert: stamp GOLD 0BCE-F19C-A70B-69D4
+// uses-cert: stamp GOLD 2428-22F2-C5D4-7CBB
 TEST(ApRetryTest, WaitsAfterAFailureEvenWithNothingStored)
 {
     PolicyRig rig;

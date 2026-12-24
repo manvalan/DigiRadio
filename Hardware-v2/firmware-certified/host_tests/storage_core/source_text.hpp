@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B51F-67D1-B1F2-DC1B
+// uses-cert: stamp-file GOLD 0079-455C-EE54-D5BF
 /// @file
 /// Reads a source file, for the tests that look at the sources.
 #pragma once
@@ -11,7 +11,7 @@
 namespace storage_test {
 
 /// The whole text of the file.
-// uses-cert: stamp GOLD B26C-9196-0907-9CDE
+// uses-cert: stamp GOLD 32D9-7ADC-9D0E-1EA0
 inline std::string textOf(const std::filesystem::path& path)
 {
     std::ifstream file(path);

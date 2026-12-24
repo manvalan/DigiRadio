@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C296-978A-2BFD-CCC0
+// uses-cert: stamp-file GOLD 7E4F-6FB6-752C-B914
 /// @file
 /// The recovery image a manifest offers, checked.
 #pragma once
@@ -23,7 +23,7 @@ using ImageSize = core::Bounded<core::Size<core::bytes>, ImageSizeRange>;
 
 /// The members of the manifest entry, decoded from its format but not yet
 /// checked. The views live as long as the call that reads them.
-// uses-cert: stamp GOLD AEAE-7628-468D-00E3
+// uses-cert: stamp GOLD B031-6207-7482-589E
 struct EntryFields {
     /// Name of the release, vX.Y.Z[-suffix].
     std::string_view version;
@@ -38,7 +38,7 @@ struct EntryFields {
 };
 
 /// The two kinds of digest of an entry, which are never the same thing.
-// uses-cert: stamp GOLD 6283-1E09-EDDF-3EF2
+// uses-cert: stamp GOLD 2DF3-3708-524B-20B2
 struct EntryDigests {
     /// SHA-256 of the whole file.
     core::Sha256Digest file;
@@ -48,7 +48,7 @@ struct EntryDigests {
 
 /// A recovery image that may be downloaded: every object has a version, a
 /// site address, a length that fits a slot and a list of approved images.
-// uses-cert: stamp GOLD 9A58-6D25-B308-7E01
+// uses-cert: stamp GOLD 1D82-6149-5C9A-135C
 class RecoveryEntry {
 public:
     /// The entry of the fields, or the first rule they break.
@@ -56,22 +56,22 @@ public:
     fromFields(const EntryFields& fields);
 
     /// Name of the release.
-    // uses-cert: stamp GOLD 9256-0ABC-87FE-2B68
+    // uses-cert: stamp GOLD CDC0-B4D7-07D7-7481
     [[nodiscard]] const ImageVersion& version() const noexcept
     {
         return version_;
     }
 
     /// Where the image is.
-    // uses-cert: stamp GOLD 3FB4-B617-78EB-875E
+    // uses-cert: stamp GOLD 446D-76FE-E744-486B
     [[nodiscard]] const ImageUrl& url() const noexcept { return url_; }
 
     /// Bytes of the file.
-    // uses-cert: stamp GOLD 99CB-F6E4-F736-6B1B
+    // uses-cert: stamp GOLD B986-AC6E-783A-3A46
     [[nodiscard]] ImageSize size() const noexcept { return size_; }
 
     /// SHA-256 of the file.
-    // uses-cert: stamp GOLD ACFA-2C1C-EC59-EC02
+    // uses-cert: stamp GOLD 26AF-0448-7AF3-1413
     [[nodiscard]] const core::Sha256Digest& fileDigest() const noexcept
     {
         return digests_.file;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B1B-65E3-8B27-F2A2
+// uses-cert: stamp-file GOLD 49EF-44A6-63F0-2FC2
 /// @file
 /// Mute of the services over the DSP source mute.
 #pragma once
@@ -11,11 +11,11 @@
 namespace dsp_ports {
 
 /// Mute over the DSP task.
-// uses-cert: stamp GOLD 9DC6-67A8-E055-4E87
+// uses-cert: stamp GOLD 0F88-0110-5F52-B65E
 class MuteAdapter final : public svc::IMute {
 public:
     /// The mailbox of the DSP task must outlive the adapter.
-    // uses-cert: stamp GOLD 5D68-2E6B-F9EE-C8E6
+    // uses-cert: stamp GOLD 93DC-C5C1-4AEC-7B10
     explicit MuteAdapter(dsp::AudioMailbox& mailbox) noexcept
         : mailbox_(mailbox) {}
 

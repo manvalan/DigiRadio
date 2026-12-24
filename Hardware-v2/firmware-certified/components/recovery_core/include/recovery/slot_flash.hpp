@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B45-255F-E3DA-4AB2
+// uses-cert: stamp-file GOLD 343D-C727-DC60-601F
 /// @file
 /// Port to the flash of the slot the recovery image goes to.
 #pragma once
@@ -18,14 +18,14 @@
 namespace recovery {
 
 /// A place in the slot, counted from its start.
-// uses-cert: stamp GOLD 2BBB-39CE-046D-B681
+// uses-cert: stamp GOLD 7C97-FC9D-6619-38D3
 struct SlotOffset {
     /// Bytes before the place.
     core::Size<core::bytes> fromStart;
 };
 
 /// A block erased in one operation.
-// uses-cert: stamp GOLD 4110-0594-92FE-D0F4
+// uses-cert: stamp GOLD B026-0D6C-B888-2710
 struct EraseChunk {
     /// Bytes of the block.
     core::Size<core::bytes> length = kEraseChunkBytes;
@@ -37,7 +37,7 @@ enum class SlotFlashError : std::uint8_t { Failed };
 /// The slot that is written. The concrete port is bound to one slot and
 /// refuses the running one, and any change until it is told the slot the
 /// rule named.
-// uses-cert: stamp GOLD DF57-F0EF-3900-286A
+// uses-cert: stamp GOLD E504-3E75-2487-2772
 class ISlotFlash {
 public:
     /// Nothing, or why the operation failed.

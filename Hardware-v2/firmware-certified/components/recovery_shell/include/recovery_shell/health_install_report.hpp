@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 58D4-AF08-8E5F-F3C7
+// uses-cert: stamp-file GOLD 0D1B-E01A-A2D2-A043
 /// @file
 /// The observer that writes the installation into the health card.
 #pragma once
@@ -9,11 +9,11 @@
 namespace recovery_shell {
 
 /// Turns a snapshot into the names of the card.
-// uses-cert: stamp GOLD E928-8F6C-6394-DFDA
+// uses-cert: stamp GOLD F0BD-F1AA-CAEA-CFFA
 class HealthInstallReport final : public IInstallObserver {
 public:
     /// The cell outlives the report.
-    // uses-cert: stamp GOLD E74E-0FC7-D015-C287
+    // uses-cert: stamp GOLD A383-4D58-0369-F03A
     explicit HealthInstallReport(boot::InstallStatusCell& cell) noexcept
         : cell_(cell)
     {

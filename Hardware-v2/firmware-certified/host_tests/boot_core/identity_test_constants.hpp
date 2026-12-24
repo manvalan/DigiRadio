@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3ED4-D3B2-D2E0-49A4
+// uses-cert: stamp-file GOLD FADD-3274-C21D-9DF2
 /// @file
 /// Values used only by the tests of the application identity.
 #pragma once

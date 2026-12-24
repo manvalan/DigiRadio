@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D352-D326-7EAC-BDB4
+// uses-cert: stamp-file GOLD 9C23-A3CF-59F8-F8AF
 /// @file
 /// Tests of the station list shared between tasks; run them with TSan.
 
@@ -25,7 +25,7 @@ static_assert(std::is_same_v<
     std::vector<svc::Station>>);
 
 /// An FM station at this frequency.
-// uses-cert: stamp GOLD 7F6A-3455-AE34-5E71
+// uses-cert: stamp GOLD BC1C-0260-EDB7-C031
 svc::Station stationAt(core::Frequency<core::kHz> frequency)
 {
     return *svc::Station::fm(
@@ -33,7 +33,7 @@ svc::Station stationAt(core::Frequency<core::kHz> frequency)
 }
 
 /// Adds and deletes a station again and again, as the HTTP task would.
-// uses-cert: stamp GOLD 867C-93F6-D257-E740
+// uses-cert: stamp GOLD AB0F-70B1-3E1D-84C8
 void changeRepeatedly(svc::IStationStore& store)
 {
     for (std::size_t i = 0; i < services_shell_test::kConcurrentRounds;
@@ -44,7 +44,7 @@ void changeRepeatedly(svc::IStationStore& store)
 }
 
 /// Loads and reads, as the services task would.
-// uses-cert: stamp GOLD 23C8-03E0-7597-FF13
+// uses-cert: stamp GOLD 3651-9501-124A-5A45
 void loadRepeatedly(svc_shell::LockedStationStore& store)
 {
     for (std::size_t i = 0; i < services_shell_test::kConcurrentRounds;
@@ -55,7 +55,7 @@ void loadRepeatedly(svc_shell::LockedStationStore& store)
     }
 }
 
-// uses-cert: stamp GOLD F3CC-0789-8133-7B38
+// uses-cert: stamp GOLD 96F1-49AC-2D40-E690
 TEST(LockedStationStore, ChangesAndReadsOfTwoTasksDoNotRace)
 {
     FakeKeyValueStore flash;
@@ -69,7 +69,7 @@ TEST(LockedStationStore, ChangesAndReadsOfTwoTasksDoNotRace)
     EXPECT_EQ(store.list().size(), 1U);
 }
 
-// uses-cert: stamp GOLD C2C9-E7F3-EF95-B568
+// uses-cert: stamp GOLD 773F-B52C-77EA-8BDA
 TEST(LockedStationStore, DelegatesLoadAndChangesToTheStore)
 {
     FakeKeyValueStore flash;
@@ -87,7 +87,7 @@ TEST(LockedStationStore, DelegatesLoadAndChangesToTheStore)
     EXPECT_TRUE(flash.state().values.contains(svc::StoreKey::Stations));
 }
 
-// uses-cert: stamp GOLD 8B6E-972C-31F6-C7C0
+// uses-cert: stamp GOLD 5CA5-C203-9C41-0BBE
 TEST(LockedStationStore, DelegatesTheResetOfAnUnreadableList)
 {
     FakeKeyValueStore flash;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BD5-1031-A88F-7861
+// uses-cert: stamp-file GOLD DD95-0B1F-A2C7-2392
 /// @file
 /// Each fact of the board, read from its source.
 
@@ -15,7 +15,7 @@ using namespace recovery_shell_test;
 using recovery::InstallRefusal;
 
 /// Why the board may not install now, if it may not.
-// uses-cert: stamp GOLD BAE7-9682-C27C-E45A
+// uses-cert: stamp GOLD DD9F-C939-0335-B07E
 std::optional<InstallRefusal> refusalOf(const FakeBoard& board)
 {
     const auto passed =
@@ -28,7 +28,7 @@ std::optional<InstallRefusal> refusalOf(const FakeBoard& board)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 045C-66D8-43FC-CFDF
+// uses-cert: stamp GOLD 04B7-E2DB-2615-DAF5
 TEST(BoardInstallFacts, AQuietConfirmedBoardMayInstall)
 {
     const FakeBoard board;
@@ -36,7 +36,7 @@ TEST(BoardInstallFacts, AQuietConfirmedBoardMayInstall)
     EXPECT_EQ(refusalOf(board), std::nullopt);
 }
 
-// uses-cert: stamp GOLD 745C-6B14-B18F-2F8A
+// uses-cert: stamp GOLD 64F3-940B-2539-955F
 TEST(BoardInstallFacts, AnImageNotValidMayNot)
 {
     FakeBoard board;
@@ -47,7 +47,7 @@ TEST(BoardInstallFacts, AnImageNotValidMayNot)
     EXPECT_EQ(refusalOf(board), InstallRefusal::NotConfirmed);
 }
 
-// uses-cert: stamp GOLD 15BB-C565-B353-7679
+// uses-cert: stamp GOLD D011-ACC3-4A49-0691
 TEST(BoardInstallFacts, TheAnalogSectionMustBeOff)
 {
     FakeBoard board;
@@ -57,7 +57,7 @@ TEST(BoardInstallFacts, TheAnalogSectionMustBeOff)
     EXPECT_EQ(refusalOf(board), InstallRefusal::AudioOn);
 }
 
-// uses-cert: stamp GOLD 433B-7903-F3B2-B8D2
+// uses-cert: stamp GOLD BA19-5486-3C51-2810
 TEST(BoardInstallFacts, AnUploadOrAnotherLockIsBusy)
 {
     FakeBoard board;
@@ -69,7 +69,7 @@ TEST(BoardInstallFacts, AnUploadOrAnotherLockIsBusy)
     EXPECT_EQ(refusalOf(board), InstallRefusal::OtaBusy);
 }
 
-// uses-cert: stamp GOLD 59D7-6DF3-A7E8-C505
+// uses-cert: stamp GOLD DBDA-217C-6D12-FE03
 TEST(BoardInstallFacts, ItsOwnLockIsNotBusy)
 {
     FakeBoard board;
@@ -79,7 +79,7 @@ TEST(BoardInstallFacts, ItsOwnLockIsNotBusy)
     EXPECT_EQ(refusalOf(board), std::nullopt);
 }
 
-// uses-cert: stamp GOLD AB92-CE1A-6618-5479
+// uses-cert: stamp GOLD 66E2-07FF-7255-2BCC
 TEST(BoardInstallFacts, ARestartOrNoNetworkRefuses)
 {
     FakeBoard board;
@@ -91,7 +91,7 @@ TEST(BoardInstallFacts, ARestartOrNoNetworkRefuses)
     EXPECT_EQ(refusalOf(board), InstallRefusal::NoNetwork);
 }
 
-// uses-cert: stamp GOLD A703-B134-B3DB-3796
+// uses-cert: stamp GOLD 504B-EA60-8A73-EDFF
 TEST(BoardInstallFacts, WithoutInputTheBatteryMustReadNormal)
 {
     FakeBoard board;
@@ -105,7 +105,7 @@ TEST(BoardInstallFacts, WithoutInputTheBatteryMustReadNormal)
     EXPECT_EQ(refusalOf(board), std::nullopt);
 }
 
-// uses-cert: stamp GOLD 7CBF-5507-311F-3BF6
+// uses-cert: stamp GOLD 15CA-ED06-D90D-176A
 TEST(BoardInstallFacts, BeforeThePowerMonitorReadsItRefuses)
 {
     FakeBoard board;

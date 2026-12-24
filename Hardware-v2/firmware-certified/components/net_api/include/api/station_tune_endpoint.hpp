@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D280-AA04-90F9-B051
+// uses-cert: stamp-file GOLD FA26-DF8F-556E-E2C5
 /// @file
 /// The recall of a saved station.
 #pragma once
@@ -24,12 +24,12 @@ namespace api {
 /// As in the legacy firmware the recall tunes, plays, applies the saved audio
 /// profile and remembers the station. Unlike it, the last station is kept as
 /// its tune target, not as its position in the list.
-// uses-cert: stamp GOLD D8F4-D0B0-D6C1-66F8
+// uses-cert: stamp GOLD B3AC-91E9-3723-9F23
 class StationTuneEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the ports, the recaller and the gate, which must outlive the
     /// endpoint.
-    // uses-cert: stamp GOLD C6C7-68DC-55B5-2DF4
+    // uses-cert: stamp GOLD 8027-5A1E-BC1B-075A
     StationTuneEndpoint(svc::IStationStore &stations,
         StationRecaller &recaller, const ICommandGate &gate,
         const ListenPorts &listen) noexcept

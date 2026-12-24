@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E8CD-06BB-EE42-D712
+// uses-cert: stamp-file GOLD 3E6E-101A-6377-2833
 /// @file
 /// The first bytes of the picture formats.
 
@@ -10,7 +10,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD ED6C-B69A-C342-2920
+// uses-cert: stamp GOLD 3021-09C6-71B1-172E
 bool signatureMatches(ImageType image,
                       std::span<const std::byte> picture) noexcept
 {

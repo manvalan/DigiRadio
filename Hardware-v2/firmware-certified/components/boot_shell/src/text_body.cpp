@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A79-F75F-9944-23F2
+// uses-cert: stamp-file GOLD C131-8988-9BBC-FF66
 /// @file
 /// Reads the whole text body of a request.
 
@@ -12,7 +12,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD FEA5-CAC6-D6A3-D326
+// uses-cert: stamp GOLD EDE8-C1F1-F2F8-E924
 std::expected<std::string, boot::HttpResponse> readTextBody(
     IEspHttpExchange& exchange, std::span<std::uint8_t> block,
     core::Size<core::bytes> limit)

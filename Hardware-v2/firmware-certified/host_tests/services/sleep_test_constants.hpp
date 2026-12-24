@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD5E-5B30-C374-7BD0
+// uses-cert: stamp-file GOLD 5361-832E-1525-D8BB
 /// @file
 /// Values used by the tests of the sleep timer.
 #pragma once

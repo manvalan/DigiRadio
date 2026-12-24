@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74B3-C5D7-63EF-4EF5
+// uses-cert: stamp-file GOLD A963-E622-5A39-9AA1
 /// @file
 /// A SHA-256 digest read from its text.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51D7-6D93-3934-4F4A
+// uses-cert: stamp-file GOLD 8E73-382B-F911-A77C
 /// @file
 /// Seam over one SHA-256 computed block by block.
 #pragma once
@@ -12,7 +12,7 @@
 namespace recovery_shell {
 
 /// One digest at a time: begin, add the blocks, finish.
-// uses-cert: stamp GOLD 83CF-EB54-6107-FE41
+// uses-cert: stamp GOLD ECB1-EEDA-5F8E-ACD5
 class IEspHashApi {
 public:
     /// Lets the concrete seam release its resources.

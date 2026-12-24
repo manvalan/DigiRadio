@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9244-2C48-A2AE-D318
+// uses-cert: stamp-file GOLD 0D72-2D47-E642-0646
 /// @file
 /// The collection of the FM stations of the whole band.
 #pragma once
@@ -14,7 +14,7 @@ namespace radio {
 /// Tunes the bottom of the band, then seeks up station by station to the
 /// top. Lists those the chip holds valid with enough signal. Partial, with
 /// what it has, when the budget ends.
-// uses-cert: stamp GOLD B437-DA79-7A06-65E3
+// uses-cert: stamp GOLD D31B-7603-507D-9646
 class FmHitJob final : public IScanJob {
 public:
     /// The context must outlive the job.

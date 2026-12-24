@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55E6-82EF-0102-0CE2
+// uses-cert: stamp-file GOLD 8892-13A5-4B1E-A601
 /// @file
 /// Value types of the I2S seam. No ESP-IDF type appears here.
 #pragma once

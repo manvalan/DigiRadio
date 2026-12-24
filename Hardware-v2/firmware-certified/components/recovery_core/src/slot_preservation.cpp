@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FCEE-E4A2-CA84-3A6B
+// uses-cert: stamp-file GOLD DD4E-6F8C-EF1A-F977
 /// @file
 /// The length of the image in the slot, and its copy in memory. The length is
 /// the one the layout of the image gives, so the copy is the file and no
@@ -23,7 +23,7 @@ constexpr auto kCapacity =
 
 /// The bytes of the slot at this place, if they are inside it and read.
 template <std::size_t Length>
-// uses-cert: stamp GOLD 8307-BA64-AD94-6C57
+// uses-cert: stamp GOLD 0006-DDFC-4FD4-01C3
 std::optional<std::array<std::byte, Length>> readAt(const ISlotFlash& flash,
                                                     std::size_t at)
 {
@@ -36,7 +36,7 @@ std::optional<std::array<std::byte, Length>> readAt(const ISlotFlash& flash,
 }
 
 /// Where the segment that starts at this place ends, if it fits the slot.
-// uses-cert: stamp GOLD A836-EDEA-E8BA-1D0C
+// uses-cert: stamp GOLD 51C2-9E1D-134D-CB8C
 std::optional<std::size_t> segmentEndIn(const ISlotFlash& flash,
                                         std::size_t at)
 {
@@ -55,7 +55,7 @@ std::optional<std::size_t> segmentEndIn(const ISlotFlash& flash,
 }
 
 /// Where the last of these segments ends.
-// uses-cert: stamp GOLD C4D6-3AB7-454D-DD1A
+// uses-cert: stamp GOLD 1DF4-BC15-3662-5515
 std::optional<std::size_t> segmentsEndIn(const ISlotFlash& flash,
                                          std::size_t count)
 {
@@ -71,7 +71,7 @@ std::optional<std::size_t> segmentsEndIn(const ISlotFlash& flash,
 
 /// Bytes of the file in the slot: the segments, the next edge and the
 /// appended digest.
-// uses-cert: stamp GOLD FF30-D347-F4E7-A16D
+// uses-cert: stamp GOLD 9910-1BEC-B891-E503
 std::optional<ImageSize> imageLengthIn(const ISlotFlash& flash)
 {
     const auto header = readAt<kImageHeaderBytes>(flash, 0);
@@ -94,7 +94,7 @@ std::optional<ImageSize> imageLengthIn(const ISlotFlash& flash)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E5DE-8648-228F-C5B9
+// uses-cert: stamp GOLD ED5F-BCA5-76AF-25BC
 bool SlotPreservation::holds(const ISlotFlash& flash, const OldImage& image)
 {
     const auto held = flash.fileDigest(image.size);
@@ -102,7 +102,7 @@ bool SlotPreservation::holds(const ISlotFlash& flash, const OldImage& image)
 }
 
 std::expected<std::optional<OldImage>, InstallRefusal>
-// uses-cert: stamp GOLD 98F2-A97A-1E49-D0F9
+// uses-cert: stamp GOLD 3AF1-2C67-C6AD-3246
 SlotPreservation::preserve(const InstallerPorts& ports,
                            const InstallJournal& journal)
 {
@@ -117,7 +117,7 @@ SlotPreservation::preserve(const InstallerPorts& ports,
     return copy(ports);
 }
 
-// uses-cert: stamp GOLD EE74-4D1C-A031-2459
+// uses-cert: stamp GOLD EE09-AE94-69F5-AEE5
 std::expected<std::optional<OldImage>, InstallRefusal> SlotPreservation::copy(
     const InstallerPorts& ports)
 {

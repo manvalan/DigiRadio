@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC17-82AF-BB40-F282
+// uses-cert: stamp-file GOLD 0C3C-7CE8-C2BB-BF84
 /// @file
 /// The external RAM of the board.
 #pragma once
@@ -8,7 +8,7 @@
 namespace radio_shell {
 
 /// heap_caps over MALLOC_CAP_SPIRAM.
-// uses-cert: stamp GOLD D30A-DE15-7C38-AE4C
+// uses-cert: stamp GOLD 3CDE-75FC-C736-CAF4
 class IdfPsramHeap final : public IPsramHeap {
 public:
     /// A block of the external RAM.

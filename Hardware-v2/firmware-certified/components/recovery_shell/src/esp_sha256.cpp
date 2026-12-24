@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D5B-AE52-5F86-F6ED
+// uses-cert: stamp-file GOLD 2BD2-6764-E76C-C773
 /// @file
 /// One digest of a block of memory.
 
@@ -6,7 +6,7 @@
 
 namespace recovery_shell {
 
-// uses-cert: stamp GOLD 5002-75EF-C40B-F7F6
+// uses-cert: stamp GOLD E0FD-36D8-D1A3-0815
 std::optional<core::Sha256Digest> EspSha256::of(
     std::span<const std::byte> data) const
 {

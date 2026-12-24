@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A0E-DD19-91F3-E9B8
+// uses-cert: stamp-file GOLD 9B01-7B39-31C1-1F0C
 /// @file
 /// The buffer of a downloaded image, in external RAM.
 #pragma once
@@ -12,7 +12,7 @@
 namespace recovery_shell {
 
 /// One block of PSRAM, freed when it is cleared, replaced or destroyed.
-// uses-cert: stamp GOLD 8BC5-452C-8C97-9860
+// uses-cert: stamp GOLD F29C-D6D4-40D7-20F2
 class PsramImage {
 public:
     /// Takes its blocks from the seam, which must outlive the image.
@@ -30,7 +30,7 @@ public:
 
 private:
     /// Gives a block back to the seam it came from.
-    // uses-cert: stamp GOLD E5EA-C60A-CF12-5D1B
+    // uses-cert: stamp GOLD 3CE4-7F32-15D8-A5A8
     struct Release {
         /// The seam.
         IEspHeapApi* heap;

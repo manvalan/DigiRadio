@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5859-6F79-0B32-C1EB
+// uses-cert: stamp-file GOLD 1BCE-FF52-A13A-BE0D
 /// @file
 /// The rules of the version of an image.
 
@@ -14,7 +14,7 @@ namespace recovery {
 namespace {
 
 /// True for nothing, or for a separator followed by allowed characters.
-// uses-cert: stamp GOLD 1849-EB5F-8AD1-E940
+// uses-cert: stamp GOLD 998F-6636-E95E-6F61
 bool isSuffix(std::string_view text) noexcept
 {
     if (text.empty()) {
@@ -27,7 +27,7 @@ bool isSuffix(std::string_view text) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD BA0A-E6CE-8B25-300B
+// uses-cert: stamp GOLD F13C-912D-3931-087C
 std::optional<ImageVersion> ImageVersion::parse(std::string_view text)
 {
     if (!text.starts_with(kVersionPrefix)) {
@@ -45,7 +45,7 @@ std::optional<ImageVersion> ImageVersion::parse(std::string_view text)
     return ImageVersion(std::string(text));
 }
 
-// uses-cert: stamp GOLD 9DBA-36C4-9A80-10B3
+// uses-cert: stamp GOLD 6C5B-D37C-8454-7A00
 ImageVersion::ImageVersion(std::string text) : text_(std::move(text)) {}
 
 }  // namespace recovery

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B793-6B33-9A2D-6B9F
+// uses-cert: stamp-file GOLD DFE7-6F7D-196E-EA42
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.

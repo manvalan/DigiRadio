@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2BFD-7994-27E3-5D0F
+// uses-cert: stamp-file GOLD DAD2-7983-7B62-1F9A
 /// @file
 /// One read of the manifest and its verdict on an image.
 
@@ -16,7 +16,7 @@ namespace api {
 namespace {
 
 /// A failed read: only a body too long says something of the manifest.
-// uses-cert: stamp GOLD 3A28-BFC4-657E-673A
+// uses-cert: stamp GOLD 287C-3453-AF0D-0180
 SiteApprovalOutcome outcomeOfFailure(SiteFetchError error)
 {
     return error == SiteFetchError::TooLarge
@@ -26,14 +26,14 @@ SiteApprovalOutcome outcomeOfFailure(SiteFetchError error)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C5CC-7E90-F500-9763
+// uses-cert: stamp GOLD 8823-D06C-DC17-EDBF
 SiteApproval::SiteApproval(const ISiteFetch& site, ExpectedRelease expected)
     : site_(site), manifest_(SiteUrl::manifest()),
       expected_(std::move(expected))
 {
 }
 
-// uses-cert: stamp GOLD 8CD9-2768-2190-891E
+// uses-cert: stamp GOLD 891E-FD47-CFE8-FD5C
 boot::ApprovalVerdict SiteApproval::approvalOf(
     const core::Sha256Digest& image) const
 {
@@ -44,14 +44,14 @@ boot::ApprovalVerdict SiteApproval::approvalOf(
                : boot::ApprovalVerdict::Withheld;
 }
 
-// uses-cert: stamp GOLD 242E-4BFE-FC83-93B1
+// uses-cert: stamp GOLD 7649-34F3-BB18-040F
 SiteApprovalOutcome SiteApproval::outcome() const noexcept
 {
     return outcome_;
 }
 
 /// The buffer is on the heap: the stack of the confirm task is for TLS.
-// uses-cert: stamp GOLD E7EE-CD56-26E9-A972
+// uses-cert: stamp GOLD 5331-0FD0-8BA0-420B
 SiteApprovalOutcome SiteApproval::ask(const ImageDigest& image) const
 {
     std::vector<std::byte> buffer(
@@ -63,7 +63,7 @@ SiteApprovalOutcome SiteApproval::ask(const ImageDigest& image) const
     return judge(*body, image);
 }
 
-// uses-cert: stamp GOLD 5121-1CAC-E234-FE30
+// uses-cert: stamp GOLD B551-5573-E9AA-28FA
 SiteApprovalOutcome SiteApproval::judge(std::span<const std::byte> body,
                                         const ImageDigest& image) const
 {

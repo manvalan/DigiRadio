@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11C0-648F-AEFB-9269
+// uses-cert: stamp-file GOLD 9825-C6AA-E9E6-22CC
 /// @file
 /// A UART that shows the lines of the module in the log, to measure what it
 /// really says.
@@ -17,7 +17,7 @@ namespace bt_api {
 enum class BtLineDirection { Sent, Received };
 
 /// Takes one line of the UART of the module, without its line end.
-// uses-cert: stamp GOLD 90F2-49F8-4CAC-EA83
+// uses-cert: stamp GOLD 5046-3D96-859E-FA68
 class IBtLineLog {
 public:
     /// Lets the concrete log release its resources.
@@ -30,7 +30,7 @@ public:
 
 /// Passes every byte unchanged and records the complete lines. Its memory is
 /// bounded as the one of BtLineAssembler. No password goes on this UART.
-// uses-cert: stamp GOLD DC73-AF99-F6BB-FA38
+// uses-cert: stamp GOLD 1710-F3C5-713C-5288
 class LoggingUart final : public platform::IUart {
 public:
     /// Wraps the UART and records on the log; both outlive it.

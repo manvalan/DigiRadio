@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90B9-F1E9-3D0D-A6BD
+// uses-cert: stamp-file GOLD 1641-E0A7-0A3E-FF59
 /// @file
 /// A source of the time the test fills.
 #pragma once
@@ -10,15 +10,15 @@
 namespace svc_test {
 
 /// Answers the sample it was given, if any.
-// uses-cert: stamp GOLD D682-2266-E37C-3BEF
+// uses-cert: stamp GOLD F478-3B9F-2808-469E
 class FakeTimeSource final : public svc::ITimeSource {
 public:
     /// Sets the sample answered from now on.
-    // uses-cert: stamp GOLD 0A37-8056-F423-9B7A
+    // uses-cert: stamp GOLD 2574-EFD4-75E1-3A0E
     void set(const svc::TimeSample& sample) { sample_ = sample; }
 
     /// The sample set by the test.
-    // uses-cert: stamp GOLD B8F3-CAC4-A4BF-9EDE
+    // uses-cert: stamp GOLD FDF2-6919-B1C8-FD42
     [[nodiscard]] std::optional<svc::TimeSample> latest() const override
     {
         return sample_;

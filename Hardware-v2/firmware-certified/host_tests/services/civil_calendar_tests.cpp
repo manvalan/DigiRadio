@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7E1-80B1-EB00-38DC
+// uses-cert: stamp-file GOLD 91AB-9D41-F655-BA90
 /// @file
 /// Tests of the calendar arithmetic the time of Rome relies on.
 #include <gtest/gtest.h>
@@ -14,14 +14,14 @@ using std::chrono::days;
 using std::chrono::sys_days;
 using std::chrono::year_month_day;
 
-// uses-cert: stamp GOLD FB76-DD70-EC25-792A
+// uses-cert: stamp GOLD 72EE-B0D6-32B5-1506
 TEST(CivilCalendar, CountsTheDaysFromTheEpoch)
 {
     EXPECT_EQ(sys_days(kEpochDate).time_since_epoch(), days{0});
     EXPECT_EQ(sys_days(kLeapDate).time_since_epoch(), days{kLeapDayDays});
 }
 
-// uses-cert: stamp GOLD 4EF6-B144-35A8-E008
+// uses-cert: stamp GOLD 8F53-A12A-012E-E41A
 TEST(CivilCalendar, FindsTheDateOfADayCount)
 {
     EXPECT_EQ(year_month_day(sys_days(days{kLeapDayDays})), kLeapDate);

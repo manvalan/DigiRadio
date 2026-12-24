@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DBC-1C70-A6D1-1181
+// uses-cert: stamp-file GOLD 1164-BCFF-E4BF-4805
 /// @file
 /// The ESP32 pins wired to the analog domain, floated together.
 #pragma once
@@ -13,7 +13,7 @@
 namespace platform {
 
 /// One pin for each entry of kAnalogDomainPins, in that order.
-// uses-cert: stamp GOLD EF90-CBE6-D7D1-9BDB
+// uses-cert: stamp GOLD BC1D-A7A8-0749-6A50
 class AnalogPins {
 public:
     /// Takes from the source the pin of every GPIO of kAnalogDomainPins, so

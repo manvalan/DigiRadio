@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BAF-6E53-45F6-3B4C
+// uses-cert: stamp-file GOLD C78F-6C5A-1ECB-B8B9
 /// @file
 /// The layout of the stored record.
 
@@ -14,7 +14,7 @@
 
 namespace recovery_shell {
 
-// uses-cert: stamp GOLD CFB5-0F4E-427A-78F9
+// uses-cert: stamp GOLD DDA3-759D-A7C5-B2B1
 std::optional<recovery::InstallRecord> NvsInstallRecord::read() const
 {
     std::array<std::uint8_t, kRecordBytes> blob{};
@@ -25,7 +25,7 @@ std::optional<recovery::InstallRecord> NvsInstallRecord::read() const
     return decode(blob);
 }
 
-// uses-cert: stamp GOLD DE24-BB20-322B-4E3F
+// uses-cert: stamp GOLD 2E25-6AD2-32DD-E48F
 std::expected<void, recovery::RecordError> NvsInstallRecord::save(
     const recovery::InstallRecord& record)
 {
@@ -44,7 +44,7 @@ std::expected<void, recovery::RecordError> NvsInstallRecord::save(
     return {};
 }
 
-// uses-cert: stamp GOLD 8D1A-1DA6-38C5-9799
+// uses-cert: stamp GOLD 4601-8F87-FFC9-B711
 std::optional<recovery::InstallRecord> NvsInstallRecord::decode(
     std::span<const std::uint8_t> blob)
 {
@@ -66,7 +66,7 @@ std::optional<recovery::InstallRecord> NvsInstallRecord::decode(
 }
 
 /// A length that is zero, or fits no slot, is no old image.
-// uses-cert: stamp GOLD 77D4-443F-1E36-FB5E
+// uses-cert: stamp GOLD 9734-91A9-249F-91E8
 std::optional<recovery::OldImage> NvsInstallRecord::decodeOld(
     std::span<const std::uint8_t> blob)
 {
@@ -81,7 +81,7 @@ std::optional<recovery::OldImage> NvsInstallRecord::decodeOld(
     return recovery::OldImage{*size, core::Sha256Digest{digest}};
 }
 
-// uses-cert: stamp GOLD DC8B-F9C8-86A1-B1BF
+// uses-cert: stamp GOLD BF95-5F9D-50FC-BD44
 void NvsInstallRecord::encodeOld(const recovery::OldImage& old,
                                  std::span<std::uint8_t> blob)
 {

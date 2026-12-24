@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD CAFE-1B5E-AB8B-92E7
+# uses-cert: stamp-file GOLD 903A-099E-2D0A-8CC7
 """Writes the C++ header of the DSP parameter cells from the PARAM header of
 the SigmaStudio+ export.
 
@@ -28,7 +28,7 @@ import group_maps  # noqa: E402
 import image_constants as const  # noqa: E402
 
 
-# uses-cert: stamp GOLD B9F7-21BC-C402-ED3B
+# uses-cert: stamp GOLD E1DB-174C-EF95-552A
 def _address(defines, name):
     """Returns the address of one cell, which must fit in 16 bits."""
     define = cells.ADDRESS_PATTERN.format(name=name)
@@ -40,7 +40,7 @@ def _address(defines, name):
     return address
 
 
-# uses-cert: stamp GOLD AACD-5E8B-1D88-371A
+# uses-cert: stamp GOLD 8A92-6B97-C2FB-EA80
 def _fixed_word(tokens, name):
     """Returns the shipped 8.24 word of a cell as a signed 32-bit number."""
     if tokens.get(cells.TYPE_DEFINE.format(name=name)) != cells.FIXPT_TYPE:
@@ -52,7 +52,7 @@ def _fixed_word(tokens, name):
     return int.from_bytes(raw, const.BYTE_ORDER, signed=True)
 
 
-# uses-cert: stamp GOLD FB35-3CAA-7110-F090
+# uses-cert: stamp GOLD 3597-9FC9-D6C8-0D9E
 def _stage_layout(defines, stage):
     """Returns the first address of a stage and its coefficients in memory
     order; its cells must be consecutive."""
@@ -69,7 +69,7 @@ def _stage_layout(defines, stage):
     return first, tuple(found[address] for address in addresses)
 
 
-# uses-cert: stamp GOLD 7D3D-77A6-B251-175A
+# uses-cert: stamp GOLD 52AB-86D8-C60F-5C38
 def _eq_layout(defines):
     """Returns the base of every stage and the one order they all share."""
     layouts = [
@@ -82,7 +82,7 @@ def _eq_layout(defines):
     return [base for base, _ in layouts], orders.pop()
 
 
-# uses-cert: stamp GOLD 4750-F9F2-0637-78B5
+# uses-cert: stamp GOLD D2A2-2B9D-E5DC-D5AA
 def _eq_row(tokens, stage, order):
     """Returns the line of the shipped words of one stage."""
     names = [
@@ -92,7 +92,7 @@ def _eq_row(tokens, stage, order):
     return cells.EQ_ROW_TEMPLATE.format(words=words)
 
 
-# uses-cert: stamp GOLD 3A97-E57D-7BFA-75DA
+# uses-cert: stamp GOLD 8DE1-5D6E-BEAB-0C0A
 def _eq_section(defines, tokens):
     """Returns the C++ constants of the parametric EQ."""
     bases, order = _eq_layout(defines)
@@ -108,7 +108,7 @@ def _eq_section(defines, tokens):
     return head + tables
 
 
-# uses-cert: stamp GOLD E628-FC7E-8EC6-8A28
+# uses-cert: stamp GOLD E489-03B4-78AF-23F6
 def build_header(text):
     """Returns the C++ header made from the text of the PARAM header."""
     defines = dict(re.findall(const.DEFINE_PATTERN, text, flags=re.M))
@@ -121,7 +121,7 @@ def build_header(text):
     return cells.HEADER_HEAD + body + cells.HEADER_TAIL
 
 
-# uses-cert: stamp GOLD 1B0C-C4D7-EC99-9104
+# uses-cert: stamp GOLD D176-8CC9-71EE-07DF
 def _options(argv):
     """Reads the command line."""
     parser = argparse.ArgumentParser(description="Build the DSP cell map.")
@@ -137,7 +137,7 @@ def _options(argv):
     return parser.parse_args(argv)
 
 
-# uses-cert: stamp GOLD 506D-EC91-49E1-7261
+# uses-cert: stamp GOLD 3B42-CF12-30AA-FC49
 def _write_groups(options, text):
     """Writes the headers of the groups and compares them if asked."""
     script = options.curve.read_text(encoding="utf-8")
@@ -149,7 +149,7 @@ def _write_groups(options, text):
                 header, options.compare_groups / name)
 
 
-# uses-cert: stamp GOLD 67CF-69B2-64FE-6C40
+# uses-cert: stamp GOLD 9F2A-FD7F-5A1A-0E3B
 def main(argv=None):
     """Writes the header; returns 1 on a bad export or a difference."""
     options = _options(argv)

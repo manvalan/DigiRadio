@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61CD-C0B1-FDDF-4405
+// uses-cert: stamp-file GOLD 3B51-D515-93C6-155B
 /// @file
 /// Open, add, probe, remove.
 #include "storage/u3_boot_look.hpp"
@@ -14,16 +14,16 @@ namespace storage {
 namespace {
 
 /// The added device of U3 as the driver of the flash sees it.
-// uses-cert: stamp GOLD BA2E-CD1E-EDA4-D204
+// uses-cert: stamp GOLD C0BB-F5EF-0A80-9C8F
 class RawU3Device final : public platform::ISpiDevice {
 public:
-    // uses-cert: stamp GOLD 73BE-AD89-C6FC-3B83
+    // uses-cert: stamp GOLD CDE8-6C07-C5B6-D31D
     RawU3Device(platform::ISpiHostApi& spi, platform::SpiHandleId id) noexcept
         : spi_{spi}, id_{id}
     {
     }
 
-    // uses-cert: stamp GOLD 131E-0538-398D-00FD
+    // uses-cert: stamp GOLD 3378-9EF5-2B2F-8B8C
     [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
@@ -37,14 +37,14 @@ private:
 };
 
 /// A look that read nothing.
-// uses-cert: stamp GOLD AAD7-74A4-AB64-F185
+// uses-cert: stamp GOLD 83DD-1216-AFB6-C800
 U3Look unread(platform::PlatformError error) noexcept
 {
     return {std::unexpected{error}, {}, U3Probe::failed()};
 }
 
 /// Probes with drivers that live only as long as this call.
-// uses-cert: stamp GOLD 04EC-C082-2617-042D
+// uses-cert: stamp GOLD C587-C5AE-546B-89E0
 U3Look probed(const SpiNorFlash::Parts& wiring)
 {
     SpiNorFlash flash{wiring};
@@ -60,7 +60,7 @@ U3Look probed(const SpiNorFlash::Parts& wiring)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3D2D-242D-1845-FF0A
+// uses-cert: stamp GOLD 6F25-E74B-852F-477A
 const U3Look& U3BootLook::look()
 {
     if (!found_) {
@@ -69,7 +69,7 @@ const U3Look& U3BootLook::look()
     return *found_;
 }
 
-// uses-cert: stamp GOLD A3C9-DB72-B354-8781
+// uses-cert: stamp GOLD 2011-DB1D-B21A-C3AB
 U3Look U3BootLook::lookOnce()
 {
     const auto idle = open();
@@ -88,7 +88,7 @@ U3Look U3BootLook::lookOnce()
     return found;
 }
 
-// uses-cert: stamp GOLD 6C17-F8EA-D659-19F7
+// uses-cert: stamp GOLD DE1F-4936-AEAF-1DEF
 platform::PlatformResult<DoSample> U3BootLook::open()
 {
     const auto idle = parts_.pads.recover();
@@ -103,7 +103,7 @@ platform::PlatformResult<DoSample> U3BootLook::open()
     return idle;
 }
 
-// uses-cert: stamp GOLD E699-6BF0-3BCD-A2BD
+// uses-cert: stamp GOLD 9C3A-8E82-2FE2-5182
 U3Look U3BootLook::readThrough(platform::SpiHandleId id)
 {
     RawU3Device device{parts_.spi, id};

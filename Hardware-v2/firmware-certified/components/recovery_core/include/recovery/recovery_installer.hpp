@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C718-909A-C358-6715
+// uses-cert: stamp-file GOLD DCF7-35E1-0F08-21D1
 /// @file
 /// The installer of the recovery image, one move at a time.
 #pragma once
@@ -30,7 +30,7 @@ namespace recovery {
 /// starts from the conditions and finds where things are. A failed download,
 /// or a wrong image, costs no try but a wait of kFetchRetry, which a restart
 /// forgets.
-// uses-cert: stamp GOLD 63ED-1CB1-D280-5583
+// uses-cert: stamp GOLD AC76-A68D-AA4D-DFC8
 class RecoveryInstaller {
 public:
     /// The ports and the entry, which outlive the installer.
@@ -41,7 +41,7 @@ public:
     [[nodiscard]] std::expected<InstallStage, InstallRefusal> tick();
 
     /// The stage that comes next.
-    // uses-cert: stamp GOLD 426F-2B1B-82AA-8172
+    // uses-cert: stamp GOLD A812-C71D-754D-E366
     [[nodiscard]] InstallStage stage() const noexcept { return stage_; }
 
 private:

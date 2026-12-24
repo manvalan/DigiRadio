@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE44-3BFE-2585-B4BD
+// uses-cert: stamp-file GOLD A3B9-145D-8DE8-C279
 /// @file
 /// Port to the SHA-256 of a block of memory.
 #pragma once
@@ -12,7 +12,7 @@
 namespace recovery {
 
 /// The SHA-256 of bytes in memory.
-// uses-cert: stamp GOLD 22F9-CA51-5A04-8CBD
+// uses-cert: stamp GOLD 9210-D7AD-EC0B-5D79
 class ISha256 {
 public:
     /// Lets the concrete hasher release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 235C-546C-6A7A-626A
+// uses-cert: stamp-file GOLD 3F58-6232-A6F1-A4DB
 /// @file
 /// Seam over the ESP-IDF calls of the non-blocking scan.
 #pragma once
@@ -12,7 +12,7 @@ namespace setup_ap_shell {
 
 /// The scan side of the Wi-Fi driver; the decisions live in the class that
 /// uses it.
-// uses-cert: stamp GOLD 0FE0-C53A-8578-1CA6
+// uses-cert: stamp GOLD 280A-474F-5B8D-AE8A
 class IEspScanApi : public boot_shell::IScanWatch {
 public:
     /// Starts a scan of every channel and returns at once.

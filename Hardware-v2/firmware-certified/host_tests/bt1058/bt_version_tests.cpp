@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34F0-D968-D130-6819
+// uses-cert: stamp-file GOLD 617D-00EC-07BF-7B65
 /// @file
 /// Tests of the firmware version of the BT1058.
 #include <gtest/gtest.h>
@@ -18,7 +18,7 @@ using bt1058::parseModuleFirmware;
 using bt1058::UnknownFirmware;
 
 /// The two known versions are read from the second field of +VER.
-// uses-cert: stamp GOLD 4E88-37AA-0F08-A4C4
+// uses-cert: stamp GOLD 1897-EA01-8256-87BA
 TEST(ModuleFirmwareTest, TheKnownVersionsAreRecognised)
 {
     EXPECT_EQ(parseModuleFirmware("FSC-BT1058,V2.1.0,20260101"),
@@ -30,7 +30,7 @@ TEST(ModuleFirmwareTest, TheKnownVersionsAreRecognised)
 }
 
 /// Newer, older, longer and field-less texts are unknown and kept.
-// uses-cert: stamp GOLD FCA2-50CE-0D3A-F4B3
+// uses-cert: stamp GOLD 7AF1-102D-1161-CE24
 TEST(ModuleFirmwareTest, AnythingElseIsUnknownWithItsText)
 {
     for (const std::string_view text :
@@ -43,7 +43,7 @@ TEST(ModuleFirmwareTest, AnythingElseIsUnknownWithItsText)
 }
 
 /// A long text is cut.
-// uses-cert: stamp GOLD 44A6-8160-B7CB-F8AD
+// uses-cert: stamp GOLD 043D-6940-3647-706B
 TEST(ModuleFirmwareTest, AnUnknownTextIsBounded)
 {
     const std::string text(bt1058::kBtVersionTextMax + 1, 'x');
@@ -53,7 +53,7 @@ TEST(ModuleFirmwareTest, AnUnknownTextIsBounded)
 
 /// The role command of each known version, and both, MODCFG first, on an
 /// unknown one.
-// uses-cert: stamp GOLD 417F-B9EE-15CF-9F49
+// uses-cert: stamp GOLD F1B4-6483-725D-D4AC
 TEST(ModuleFirmwareTest, EachVersionHasItsRoleCommands)
 {
     using bt1058::RoleCommand;

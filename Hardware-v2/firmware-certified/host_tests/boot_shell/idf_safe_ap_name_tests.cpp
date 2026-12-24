@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A9B-B0DC-7D5C-9D01
+// uses-cert: stamp-file GOLD E590-A560-5503-C54E
 /// @file
 /// The name of the safe access point, from the softAP MAC.
 #include <gtest/gtest.h>
@@ -10,7 +10,7 @@ namespace {
 
 using boot_shell_test::FakeEspMacApi;
 
-// uses-cert: stamp GOLD FC58-D367-D4CC-5970
+// uses-cert: stamp GOLD 8EB7-DF20-D7A6-3FBF
 TEST(IdfSafeApName, EndsWithTheLastTwoBytesInUpperHex)
 {
     FakeEspMacApi mac;
@@ -22,7 +22,7 @@ TEST(IdfSafeApName, EndsWithTheLastTwoBytesInUpperHex)
     EXPECT_EQ(safeAp.name()->text(), "DigiRadio-SAFE-ABCD");
 }
 
-// uses-cert: stamp GOLD D1B6-0AC3-B6E5-F51B
+// uses-cert: stamp GOLD DA87-0B4C-854E-1BA1
 TEST(IdfSafeApName, AFailedReadIsUnavailable)
 {
     FakeEspMacApi mac;

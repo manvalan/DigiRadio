@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D124-FF64-0423-792B
+// uses-cert: stamp-file GOLD 4FDA-2367-AAB8-0F22
 /// @file
 /// Table that gives the reset kind of each raw reset cause.
 
@@ -29,7 +29,7 @@ constexpr auto kKindByRawReason = std::to_array<ResetKind>({
 
 }  // namespace
 
-// uses-cert: stamp GOLD 80E1-1EF0-F25C-E294
+// uses-cert: stamp GOLD 3DB8-CCE8-17DC-893B
 ResetKind mapResetReason(RawResetReason raw) noexcept
 {
     const auto index = static_cast<std::size_t>(std::to_underlying(raw));

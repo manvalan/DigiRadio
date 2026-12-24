@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D543-4AD2-EF93-AA52
+// uses-cert: stamp-file GOLD 3C31-5C71-AE45-47B9
 /// @file
 /// Seam over the ESP-IDF GPIO calls used to read the BOOT button.
 #pragma once
@@ -10,7 +10,7 @@
 namespace boot_shell {
 
 /// Configuration and reading of the GPIO pins of the board.
-// uses-cert: stamp GOLD 03A2-0FB0-49F4-DA41
+// uses-cert: stamp GOLD FE00-E8AC-8CD2-849F
 class IEspGpioApi {
 public:
     /// Lets the concrete seam release its resources.

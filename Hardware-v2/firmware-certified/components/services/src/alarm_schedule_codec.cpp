@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8261-042C-7BB0-9132
+// uses-cert: stamp-file GOLD 2E6E-04F5-9859-1674
 /// @file
 /// Byte layout of the stored alarms.
 
@@ -21,7 +21,7 @@ namespace svc {
 namespace {
 
 /// Appends the volume, the duration and the fade-in of the record.
-// uses-cert: stamp GOLD AED5-B37B-0E85-28A5
+// uses-cert: stamp GOLD 3774-7314-6A2A-109A
 void appendSound(std::vector<std::uint8_t>& out, const AlarmSound& sound)
 {
     appendVolume(out, sound.volume);
@@ -32,7 +32,7 @@ void appendSound(std::vector<std::uint8_t>& out, const AlarmSound& sound)
 }
 
 /// Appends the fixed-length record of the alarm.
-// uses-cert: stamp GOLD BABC-BB56-CF8D-891B
+// uses-cert: stamp GOLD A73F-2894-D674-07DA
 void appendRecord(std::vector<std::uint8_t>& out, const AlarmSpec& spec)
 {
     for (const int field :
@@ -51,7 +51,7 @@ void appendRecord(std::vector<std::uint8_t>& out, const AlarmSpec& spec)
 }
 
 /// Bytes of one record of that version, or nothing for an unknown one.
-// uses-cert: stamp GOLD FC4E-AB1C-18FB-1AE7
+// uses-cert: stamp GOLD DD2B-EDDE-8114-0FA6
 std::optional<std::size_t> recordBytesOf(std::uint8_t version)
 {
     if (version == kAlarmBlobVersion) {
@@ -64,7 +64,7 @@ std::optional<std::size_t> recordBytesOf(std::uint8_t version)
 }
 
 /// Checks that the count is possible and the length is the one it implies.
-// uses-cert: stamp GOLD 2DFF-68B1-5064-165C
+// uses-cert: stamp GOLD B8FA-AE44-D799-3F2C
 std::expected<void, AlarmBlobError> checkLength(
     std::span<const std::uint8_t> bytes, std::size_t recordBytes)
 {
@@ -81,7 +81,7 @@ std::expected<void, AlarmBlobError> checkLength(
 }
 
 /// Checks the version first, then the length and the CRC-32.
-// uses-cert: stamp GOLD 722B-ADDD-B995-528F
+// uses-cert: stamp GOLD 94CA-5FEE-64D0-D3B3
 std::expected<void, AlarmBlobError> checkFrame(
     std::span<const std::uint8_t> bytes)
 {
@@ -103,7 +103,7 @@ std::expected<void, AlarmBlobError> checkFrame(
 }
 
 /// The stored bytes of the station of the record.
-// uses-cert: stamp GOLD 505C-51B1-536E-7F26
+// uses-cert: stamp GOLD 46C0-CA8E-B16B-B718
 std::span<const std::uint8_t> targetBytes(
     std::span<const std::uint8_t> record)
 {
@@ -112,7 +112,7 @@ std::span<const std::uint8_t> targetBytes(
 
 /// Whether the action, the state and the flags are values that encode
 /// writes.
-// uses-cert: stamp GOLD 5E11-F49F-FEEB-A6F5
+// uses-cert: stamp GOLD D9B9-59C6-075E-3DA5
 bool hasKnownFields(std::span<const std::uint8_t> record)
 {
     return record[kAlarmActionOffset] <=
@@ -124,7 +124,7 @@ bool hasKnownFields(std::span<const std::uint8_t> record)
 }
 
 /// The station of the record, none, or Corrupt when it cannot be tuned.
-// uses-cert: stamp GOLD ED33-591B-2FDD-8C1E
+// uses-cert: stamp GOLD 8E1A-41B9-6FBB-2014
 std::expected<std::optional<TuneTarget>, AlarmBlobError> stationAt(
     std::span<const std::uint8_t> record)
 {
@@ -139,7 +139,7 @@ std::expected<std::optional<TuneTarget>, AlarmBlobError> stationAt(
 }
 
 /// The sound of the record, or the first value outside its limits.
-// uses-cert: stamp GOLD 2508-FCDB-9549-FC7C
+// uses-cert: stamp GOLD 2C9F-D2F9-AFC5-FAAF
 std::expected<AlarmSound, AlarmError> soundAt(
     std::span<const std::uint8_t> record)
 {
@@ -154,7 +154,7 @@ std::expected<AlarmSound, AlarmError> soundAt(
 }
 
 /// The alarm of the record, through the checks of Alarm::create.
-// uses-cert: stamp GOLD 5B55-EA04-854F-2E7D
+// uses-cert: stamp GOLD B89C-FE43-5CC9-6E3D
 std::expected<Alarm, AlarmBlobError> alarmAt(
     std::span<const std::uint8_t> record)
 {
@@ -177,7 +177,7 @@ std::expected<Alarm, AlarmBlobError> alarmAt(
 }
 
 /// The record at index of a checked frame, in the current layout.
-// uses-cert: stamp GOLD ADC3-243D-AEEA-E962
+// uses-cert: stamp GOLD 09BE-4CE1-79E0-3DC1
 std::vector<std::uint8_t> currentRecord(std::span<const std::uint8_t> bytes,
                                         std::size_t index)
 {
@@ -192,7 +192,7 @@ std::vector<std::uint8_t> currentRecord(std::span<const std::uint8_t> bytes,
 }
 
 /// All the records of a checked frame, or Corrupt: never part of them.
-// uses-cert: stamp GOLD DCCD-54D3-4D43-1C54
+// uses-cert: stamp GOLD 0ABA-EADF-F7AE-6B91
 std::expected<AlarmSchedule, AlarmBlobError> readRecords(
     std::span<const std::uint8_t> bytes)
 {
@@ -209,7 +209,7 @@ std::expected<AlarmSchedule, AlarmBlobError> readRecords(
 
 }  // namespace
 
-// uses-cert: stamp GOLD DB20-5EBD-F2DF-8178
+// uses-cert: stamp GOLD 25B7-50B3-43F1-3891
 std::vector<std::uint8_t> AlarmScheduleCodec::encode(
     const AlarmSchedule& schedule)
 {
@@ -223,7 +223,7 @@ std::vector<std::uint8_t> AlarmScheduleCodec::encode(
     return bytes;
 }
 
-// uses-cert: stamp GOLD 2E18-1AF9-04F4-ACA3
+// uses-cert: stamp GOLD 40C1-A6CC-578D-0E6F
 std::expected<AlarmSchedule, AlarmBlobError> AlarmScheduleCodec::decode(
     std::span<const std::uint8_t> bytes)
 {

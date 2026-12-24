@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9313-F3C4-4108-D56A
+// uses-cert: stamp-file GOLD 8A4B-8670-613A-137F
 /// @file
 /// Host tests of the spectra.
 
@@ -18,7 +18,7 @@ constexpr radio::ScanRequest kDab{.kind = radio::ScanKind::Spectrum,
                                   .band = radio::Band::Dab};
 
 /// The points of the spectrum.
-// uses-cert: stamp GOLD 284A-09AC-8387-1952
+// uses-cert: stamp GOLD A934-EFDD-463A-2E26
 std::size_t points(const radio_test::ScanServiceRig& rig)
 {
     std::array<std::optional<radio::SpectrumPoint>,
@@ -27,7 +27,7 @@ std::size_t points(const radio_test::ScanServiceRig& rig)
     return rig.base.seams.scans.box.copyPoints(0, out);
 }
 
-// uses-cert: stamp GOLD A63B-1287-9267-A44F
+// uses-cert: stamp GOLD 877F-1A8B-4040-EA73
 TEST(ScanSpectrum, measuresTheWholeFmBand)
 {
     radio_test::ScanServiceRig rig;
@@ -40,7 +40,7 @@ TEST(ScanSpectrum, measuresTheWholeFmBand)
     EXPECT_EQ(points(rig), radio::kScanPointCapacity);
 }
 
-// uses-cert: stamp GOLD 9AD4-02E1-B92B-021E
+// uses-cert: stamp GOLD 7A4A-DE2B-0D1E-EB06
 TEST(ScanSpectrum, measuresEveryDabChannel)
 {
     radio_test::ScanServiceRig rig;
@@ -53,7 +53,7 @@ TEST(ScanSpectrum, measuresEveryDabChannel)
     EXPECT_EQ(points(rig), radio::kDabChannelCount);
 }
 
-// uses-cert: stamp GOLD 8312-CCCF-C5B8-F7F9
+// uses-cert: stamp GOLD 21C9-AEB0-E008-FFE8
 TEST(ScanSpectrum, isBusyWhileItRuns)
 {
     radio_test::ScanServiceRig rig;
@@ -63,7 +63,7 @@ TEST(ScanSpectrum, isBusyWhileItRuns)
     EXPECT_EQ(rig.report().state, ScanState::Running);
 }
 
-// uses-cert: stamp GOLD F5C6-C7ED-D646-A600
+// uses-cert: stamp GOLD 6F35-0DA8-05AB-A4DC
 TEST(ScanSpectrum, isPartialWhenItsTimeEnds)
 {
     radio_test::ScanServiceRig rig;

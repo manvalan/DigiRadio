@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBFD-8B47-8B1C-F1B7
+// uses-cert: stamp-file GOLD BCC4-7E45-2073-6783
 /// @file
 /// Check of bootSafe(), the act that leaves the analog domain off.
 #pragma once
@@ -12,7 +12,7 @@ namespace diag {
 
 /// Verdict of AnalogGate::bootSafe(), told by the composition once. It is
 /// NotRun until then, and it never touches a pin itself.
-// uses-cert: stamp GOLD F876-8C11-82E6-9747
+// uses-cert: stamp GOLD E7B7-FF4B-42DD-0F7D
 class AnalogGateCheck final : public IDiagCheck {
 public:
     /// Records the outcome of bootSafe(), taken at the given uptime.

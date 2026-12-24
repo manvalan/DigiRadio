@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31EF-6441-F21C-78C8
+// uses-cert: stamp-file GOLD 8F08-DB5D-B698-4E59
 /// @file
 /// The answer of a DSP operation that failed.
 #pragma once

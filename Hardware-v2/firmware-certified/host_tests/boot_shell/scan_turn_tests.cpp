@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 253A-53D2-2E35-9B7E
+// uses-cert: stamp-file GOLD B484-665C-8C5E-1050
 /// @file
 /// Each end of scan reaches the turn that started it, and no other.
 
@@ -14,14 +14,14 @@ using boot_shell::ScanTurn;
 using boot_shell::TurnNumber;
 
 /// Takes a turn that is free.
-// uses-cert: stamp GOLD 5410-C0B7-5F7C-97AA
+// uses-cert: stamp GOLD E4C0-E1C5-1A61-183C
 TurnNumber takeFree(ScanTurn& turn)
 {
     return turn.tryTake().value_or(TurnNumber{0});
 }
 
 /// Takes a turn, gives up its scan and returns the radio.
-// uses-cert: stamp GOLD 65E0-F6D3-3367-18B8
+// uses-cert: stamp GOLD 3D2A-5D6C-CB3B-C175
 TurnNumber giveUpOne(ScanTurn& turn)
 {
     const TurnNumber number = takeFree(turn);
@@ -30,7 +30,7 @@ TurnNumber giveUpOne(ScanTurn& turn)
     return number;
 }
 
-// uses-cert: stamp GOLD 0FCD-4E07-B29B-E985
+// uses-cert: stamp GOLD 73DA-FA74-1130-88E2
 TEST(ScanTurn, numbersEveryTurnAndServesOneAtATime)
 {
     ScanTurn turn;
@@ -40,7 +40,7 @@ TEST(ScanTurn, numbersEveryTurnAndServesOneAtATime)
     EXPECT_NE(takeFree(turn), first);
 }
 
-// uses-cert: stamp GOLD 4F46-FFB8-22EF-CDD1
+// uses-cert: stamp GOLD 9CB7-E8E3-55F7-882E
 TEST(ScanTurn, givesTheEndToTheCurrentTurnOnly)
 {
     ScanTurn turn;
@@ -52,7 +52,7 @@ TEST(ScanTurn, givesTheEndToTheCurrentTurnOnly)
     EXPECT_EQ(turn.progress(first), ScanProgress::Running);
 }
 
-// uses-cert: stamp GOLD E620-8EA3-8628-664D
+// uses-cert: stamp GOLD 2A98-9870-2BCE-B943
 TEST(ScanTurn, anOwedEndDoesNotCloseTheNextScan)
 {
     ScanTurn turn;
@@ -64,7 +64,7 @@ TEST(ScanTurn, anOwedEndDoesNotCloseTheNextScan)
     EXPECT_EQ(turn.progress(next), ScanProgress::Done);
 }
 
-// uses-cert: stamp GOLD 0DB5-107E-D7DF-B6A6
+// uses-cert: stamp GOLD 3E52-6C91-7EB9-F4BF
 TEST(ScanTurn, anOwedEndBetweenTurnsIsTakenAtOnce)
 {
     ScanTurn turn;
@@ -76,7 +76,7 @@ TEST(ScanTurn, anOwedEndBetweenTurnsIsTakenAtOnce)
 }
 
 /// An end that never exists costs one scan, not every scan after it.
-// uses-cert: stamp GOLD 2658-E859-D2CE-A6DB
+// uses-cert: stamp GOLD 6909-20B9-AB71-4A5C
 TEST(ScanTurn, forgivesAnEndThatNeverCame)
 {
     ScanTurn turn;

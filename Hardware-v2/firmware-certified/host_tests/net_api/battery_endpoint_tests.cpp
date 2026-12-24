@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6AA9-1177-D9CD-F4AA
+// uses-cert: stamp-file GOLD 1490-CDF4-23F5-18A8
 /// @file
 /// POST /api/battery/fitted/yes and no.
 
@@ -16,7 +16,7 @@ using boot::HttpStatus;
 using power::BatteryFitted;
 
 /// The two endpoints over their fakes.
-// uses-cert: stamp GOLD 3E86-BD3F-6EDC-7427
+// uses-cert: stamp GOLD DDAB-BC8E-9EE9-3C6B
 struct Rig {
     commands::CommandDispatcher dispatcher;
     power_test::FakeBatteryFitment fitment;
@@ -26,7 +26,7 @@ struct Rig {
     api::BatteryFittedEndpoint no{ports, BatteryFitted::No};
 };
 
-// uses-cert: stamp GOLD 0403-129F-FA3C-564D
+// uses-cert: stamp GOLD 37DE-6A55-768A-ECCC
 boot::HttpResponse post(boot::IEndpoint& endpoint)
 {
     return endpoint.handle(requestOf(HttpMethod::Post));
@@ -34,7 +34,7 @@ boot::HttpResponse post(boot::IEndpoint& endpoint)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F246-60DC-617A-9F1A
+// uses-cert: stamp GOLD B5E1-0E68-B4FA-B114
 TEST(BatteryFittedEndpoint, YesStoresTheDeclarationOverHttp)
 {
     Rig rig;
@@ -48,7 +48,7 @@ TEST(BatteryFittedEndpoint, YesStoresTheDeclarationOverHttp)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::BatteryFittedSet);
 }
 
-// uses-cert: stamp GOLD 3E3F-EC19-3604-5660
+// uses-cert: stamp GOLD 056C-0338-AB13-218D
 TEST(BatteryFittedEndpoint, NoStoresTheDeclaration)
 {
     Rig rig;
@@ -60,7 +60,7 @@ TEST(BatteryFittedEndpoint, NoStoresTheDeclaration)
     EXPECT_EQ(rig.fitment.value, BatteryFitted::No);
 }
 
-// uses-cert: stamp GOLD 7466-ECA6-CD10-8125
+// uses-cert: stamp GOLD 1587-1B04-823F-B641
 TEST(BatteryFittedEndpoint, ARefusedCommandAndAGetStoreNothing)
 {
     Rig rig;

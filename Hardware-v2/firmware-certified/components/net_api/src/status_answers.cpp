@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 090E-8DD3-5866-E398
+// uses-cert: stamp-file GOLD EA52-E391-EBDE-348A
 /// @file
 /// The short bodies that only say how a request went.
 
@@ -9,7 +9,7 @@
 
 namespace api {
 
-// uses-cert: stamp GOLD D5B4-7B8E-9B28-8E08
+// uses-cert: stamp GOLD A21B-D9EB-E596-3D3B
 std::string statusAnswer(std::string_view token)
 {
     JsonBuilder body;
@@ -17,7 +17,7 @@ std::string statusAnswer(std::string_view token)
     return body.str();
 }
 
-// uses-cert: stamp GOLD 44C3-69A9-3A59-D3CD
+// uses-cert: stamp GOLD 8B56-8173-63A7-726F
 std::string errorAnswer(std::string_view reason)
 {
     JsonBuilder body;
@@ -26,7 +26,7 @@ std::string errorAnswer(std::string_view reason)
     return body.str();
 }
 
-// uses-cert: stamp GOLD 4CE7-13D0-2D61-1050
+// uses-cert: stamp GOLD 22EB-D66C-0C62-7B64
 std::string legacyErrorAnswer(std::string_view token)
 {
     JsonBuilder body;

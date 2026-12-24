@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D41E-45A8-BE70-5BE3
+// uses-cert: stamp-file GOLD DAD7-B6FA-AF4A-E113
 /// @file
 /// The loop of the network task of the bridge, over the socket ports.
 #pragma once
@@ -14,11 +14,11 @@ namespace dsp {
 
 /// Listens only while the bridge is open, and serves one client at a time,
 /// the peer of the opening.
-// uses-cert: stamp GOLD 3B60-ABEC-067E-4648
+// uses-cert: stamp GOLD 48B5-941D-84B1-303A
 class SigmaServer {
 public:
     /// Listener, loop and control must outlive this object.
-    // uses-cert: stamp GOLD 5076-11B3-E7C9-3B5C
+    // uses-cert: stamp GOLD 9ED2-B36B-A098-CC7D
     SigmaServer(ISigmaListener& listener, SigmaConnectionLoop& loop,
         BridgeController& control, TcpPort port) noexcept
         : listener_(listener), loop_(loop), control_(control), port_(port) {}

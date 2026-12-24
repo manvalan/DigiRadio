@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 599D-E17A-F9F4-D733
+// uses-cert: stamp-file GOLD 659A-2CAB-9BC7-11F3
 /// @file
 /// Host tests of the silence of a scan and of what comes back after it.
 
@@ -16,9 +16,9 @@ constexpr radio::ScanRequest kFull{.kind = radio::ScanKind::Full};
 constexpr radio::ScanRequest kSeek{.kind = radio::ScanKind::Seek};
 
 /// A rig that listens to the middle station.
-// uses-cert: stamp GOLD 9C73-5AC9-FB3A-7B79
+// uses-cert: stamp GOLD D5DC-22AC-0F43-4313
 struct Rig : radio_test::ScanServiceRig {
-    // uses-cert: stamp GOLD CA4E-DE30-27B0-AD31
+    // uses-cert: stamp GOLD 71F0-3ABC-DB89-6F78
     Rig()
     {
         base.chip.replies().air().dab = &dab;
@@ -31,7 +31,7 @@ struct Rig : radio_test::ScanServiceRig {
     }
 
     /// Whether AUDIO_MUTE was set, then cleared, since the boot.
-    // uses-cert: stamp GOLD 68C0-D5BA-8B52-9B00
+    // uses-cert: stamp GOLD B845-0EB6-B352-CFB9
     bool silencedAndGaveBack() const
     {
         const auto& written = band.mutes();
@@ -45,7 +45,7 @@ struct Rig : radio_test::ScanServiceRig {
     radio_test::FakeDabBand dab;
 };
 
-// uses-cert: stamp GOLD C61B-9A67-4198-035A
+// uses-cert: stamp GOLD D4DD-F25B-90CB-3F3C
 TEST(ScanRestore, mutesAScanAndTunesTheStationBack)
 {
     Rig rig;
@@ -57,7 +57,7 @@ TEST(ScanRestore, mutesAScanAndTunesTheStationBack)
     EXPECT_TRUE(rig.silencedAndGaveBack());
 }
 
-// uses-cert: stamp GOLD 3CC5-565A-ED50-5F1B
+// uses-cert: stamp GOLD 7636-D4A1-2DFF-E509
 TEST(ScanRestore, comesBackFromDabToFm)
 {
     Rig rig;
@@ -71,7 +71,7 @@ TEST(ScanRestore, comesBackFromDabToFm)
     EXPECT_EQ(rig.band.tuned(), radio_test::kMidStation);
 }
 
-// uses-cert: stamp GOLD 66CF-9EA6-B2E4-6D90
+// uses-cert: stamp GOLD 0FE7-D1E1-9860-481A
 TEST(ScanRestore, givesBackWhenCancelled)
 {
     Rig rig;
@@ -84,7 +84,7 @@ TEST(ScanRestore, givesBackWhenCancelled)
     EXPECT_TRUE(rig.silencedAndGaveBack());
 }
 
-// uses-cert: stamp GOLD E7BD-DC7B-EF94-D5FB
+// uses-cert: stamp GOLD 8591-5212-4BCA-E9C6
 TEST(ScanRestore, tunesTheStationBackWhenASeekRunsOutOfTime)
 {
     Rig rig;
@@ -100,7 +100,7 @@ TEST(ScanRestore, tunesTheStationBackWhenASeekRunsOutOfTime)
     EXPECT_EQ(rig.band.mutes().size(), rig.atBoot);
 }
 
-// uses-cert: stamp GOLD 3976-FEE3-87B6-7F35
+// uses-cert: stamp GOLD A7AD-2624-E6C2-DD2E
 TEST(ScanRestore, staysOnTheStationOfASeek)
 {
     Rig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF5D-2259-A8F7-EE9A
+// uses-cert: stamp-file GOLD 9C6E-B06E-18CF-55E0
 /// @file
 /// The tune, play and seek requests, validated as the legacy firmware.
 
@@ -14,7 +14,7 @@ namespace api {
 namespace {
 
 /// The antenna override, when the member is a usable one.
-// uses-cert: stamp GOLD 441A-08AB-96CE-2900
+// uses-cert: stamp GOLD 91E8-D761-0D4F-4012
 std::optional<std::uint8_t> antCapOf(const JsonObject &body)
 {
     const auto number = integerWithin(body, keys::kAntcap, kAntcapRange);
@@ -25,7 +25,7 @@ std::optional<std::uint8_t> antCapOf(const JsonObject &body)
 }
 
 /// An FM tune request.
-// uses-cert: stamp GOLD 96D1-E027-31A9-0A21
+// uses-cert: stamp GOLD FF25-ABE5-5D71-F606
 std::expected<TuneRequest, ApiError> fmTune(const JsonObject &body)
 {
     return integerWithin(body, keys::kFrequencyKhz, kFmKhzRange)
@@ -37,7 +37,7 @@ std::expected<TuneRequest, ApiError> fmTune(const JsonObject &body)
 }
 
 /// A DAB tune request.
-// uses-cert: stamp GOLD 89BF-C2E1-8E3F-B382
+// uses-cert: stamp GOLD 4AA8-A7CD-54A8-0023
 std::expected<TuneRequest, ApiError> dabTune(const JsonObject &body)
 {
     return integerWithin(body, keys::kFreqIndex, kDabIndexRange)
@@ -49,7 +49,7 @@ std::expected<TuneRequest, ApiError> dabTune(const JsonObject &body)
 }
 
 /// The request of the band the body names.
-// uses-cert: stamp GOLD 4CD0-DC47-E0CD-AC4F
+// uses-cert: stamp GOLD 022B-EC5B-CFBE-1218
 std::expected<TuneRequest, ApiError> tuneOf(const JsonObject &body)
 {
     const auto band = body.text(keys::kBand);
@@ -67,7 +67,7 @@ std::expected<TuneRequest, ApiError> tuneOf(const JsonObject &body)
 }
 
 /// The two identifiers of a play request.
-// uses-cert: stamp GOLD 23DB-9809-6D4E-96FE
+// uses-cert: stamp GOLD 50EE-9218-460B-7132
 std::expected<PlayRequest, ApiError> playOf(const JsonObject &body)
 {
     const auto service = integerWithin(body, keys::kServiceId, kDabIdRange);
@@ -82,7 +82,7 @@ std::expected<PlayRequest, ApiError> playOf(const JsonObject &body)
 }
 
 /// The direction the body asks for, up when it asks for none.
-// uses-cert: stamp GOLD D486-BC11-6754-32FC
+// uses-cert: stamp GOLD 7318-3705-EFF4-20B0
 std::expected<SeekDirection, ApiError> directionOf(const JsonObject &body)
 {
     const std::string direction =
@@ -98,19 +98,19 @@ std::expected<SeekDirection, ApiError> directionOf(const JsonObject &body)
 
 }  // namespace
 
-// uses-cert: stamp GOLD EAC1-F01E-A86E-AD1E
+// uses-cert: stamp GOLD 1DE2-30CA-D472-E250
 std::expected<TuneRequest, ApiError> parseTuneRequest(std::string_view body)
 {
     return JsonReader::parse(body).and_then(tuneOf);
 }
 
-// uses-cert: stamp GOLD 0A86-7E1F-21D5-B2A0
+// uses-cert: stamp GOLD A027-3413-8667-41DB
 std::expected<PlayRequest, ApiError> parsePlayRequest(std::string_view body)
 {
     return JsonReader::parse(body).and_then(playOf);
 }
 
-// uses-cert: stamp GOLD 0A1A-F627-D8B1-BB75
+// uses-cert: stamp GOLD 2D44-537F-D63A-500B
 std::expected<SeekDirection, ApiError> parseSeekRequest(std::string_view body)
 {
     if (body.find(kObjectOpen) == std::string_view::npos) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BC9-6AA3-D1A4-7E99
+// uses-cert: stamp-file GOLD EAAD-3AD2-8CA6-9E7B
 /// @file
 /// The sink of an upload, kept off the slot the installer is writing.
 #pragma once
@@ -15,7 +15,7 @@ namespace recovery_shell {
 /// Passes every call to the real sink and holds the slot from the begin to
 /// the finish or the abort. While the installer holds it, and the slot may
 /// read as empty, a begin is Rejected.
-// uses-cert: stamp GOLD E16D-7824-BB44-DF0A
+// uses-cert: stamp GOLD 3E26-B9A9-1ED2-7733
 class ClaimingOtaSink final : public boot::IOtaSink {
 public:
     /// The sink and the claim outlive this one.

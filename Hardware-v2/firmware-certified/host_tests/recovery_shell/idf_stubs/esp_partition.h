@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C051-22C9-5BD9-C16C
+// uses-cert: stamp-file GOLD 9572-FB6C-135F-A13E
 /// @file
 /// Host stand-in for the part of esp_partition.h that the recovery flash
 /// adapter uses. The test that links the adapter defines the functions.
@@ -28,7 +28,7 @@ enum esp_partition_subtype_t {
 };
 
 /// One entry of the partition table.
-// uses-cert: stamp GOLD E0C9-FE29-82DC-10E3
+// uses-cert: stamp GOLD A2AE-C700-8E1E-E484
 struct esp_partition_t {
     /// Kind.
     esp_partition_type_t type;

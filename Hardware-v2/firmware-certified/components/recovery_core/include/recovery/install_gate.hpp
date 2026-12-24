@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0533-763F-04AC-79B9
+// uses-cert: stamp-file GOLD 3205-3527-D00C-CE90
 /// @file
 /// The conditions of an installation, read from the radio.
 #pragma once
@@ -15,7 +15,7 @@
 namespace recovery {
 
 /// Reads what the conditions and the rule of the slot need, and judges them.
-// uses-cert: stamp GOLD 1B53-4AE7-D76B-E2C1
+// uses-cert: stamp GOLD 38AE-1C49-946A-F8FF
 class InstallGate {
 public:
     /// Nothing, or the first condition that does not hold. The board is

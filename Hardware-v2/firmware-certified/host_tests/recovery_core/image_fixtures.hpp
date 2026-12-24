@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84FB-0CE4-7F0B-C124
+// uses-cert: stamp-file GOLD 3B4D-9354-23A3-9158
 /// @file
 /// A recovery image built in memory, a fake SHA-256 and its entry.
 #pragma once
@@ -22,7 +22,7 @@ namespace recovery_test {
 using Bytes = std::vector<std::byte>;
 
 /// A digest that changes with any byte; it is not SHA-256.
-// uses-cert: stamp GOLD 9984-3147-A9D8-C054
+// uses-cert: stamp GOLD B0AF-8404-5B73-1A6E
 inline core::Sha256Digest fakeDigest(std::span<const std::byte> data)
 {
     std::uint64_t hash = kFnvBasis;
@@ -38,11 +38,11 @@ inline core::Sha256Digest fakeDigest(std::span<const std::byte> data)
 }
 
 /// The port over fakeDigest().
-// uses-cert: stamp GOLD A8B8-4DF7-C981-DD9F
+// uses-cert: stamp GOLD 3312-0C40-2CD0-A343
 class FakeSha256 final : public recovery::ISha256 {
 public:
     /// The fake digest of the bytes.
-    // uses-cert: stamp GOLD 5E38-7B79-5B79-9E8F
+    // uses-cert: stamp GOLD 6D49-8607-BD2D-165A
     std::optional<core::Sha256Digest> of(
         std::span<const std::byte> data) const override
     {
@@ -51,7 +51,7 @@ public:
 };
 
 /// Writes the marker of a recovery image at this place.
-// uses-cert: stamp GOLD 523A-1A26-1574-92D5
+// uses-cert: stamp GOLD EA3D-03FB-3D54-8946
 inline void putMarker(Bytes& image, std::size_t at)
 {
     for (const std::uint8_t coded : boot::kSafeMarkerXor) {
@@ -60,7 +60,7 @@ inline void putMarker(Bytes& image, std::size_t at)
 }
 
 /// The digest of an image without the one appended to it.
-// uses-cert: stamp GOLD D9AD-0319-5DA7-D40E
+// uses-cert: stamp GOLD 4DBA-3ABB-0BB4-F565
 inline core::Sha256Digest contentDigest(std::span<const std::byte> image)
 {
     const std::size_t covered =
@@ -70,7 +70,7 @@ inline core::Sha256Digest contentDigest(std::span<const std::byte> image)
 }
 
 /// The last bytes of an image, where its digest is appended.
-// uses-cert: stamp GOLD D5EF-7B52-ABCE-5C2E
+// uses-cert: stamp GOLD DCE3-3BC5-7031-E327
 inline core::Sha256Digest trailingBytes(const Bytes& image)
 {
     std::array<std::uint8_t, core::Sha256Tag::kLength> raw{};
@@ -82,7 +82,7 @@ inline core::Sha256Digest trailingBytes(const Bytes& image)
 }
 
 /// Appends again the digest of an image that was changed.
-// uses-cert: stamp GOLD 52AD-EE9F-7D05-3073
+// uses-cert: stamp GOLD 2FB4-7B17-91A1-DC6D
 inline void seal(Bytes& image)
 {
     std::size_t at = image.size() - kDigestLength;
@@ -92,7 +92,7 @@ inline void seal(Bytes& image)
 }
 
 /// One segment that ends one byte, the checksum, before the digest.
-// uses-cert: stamp GOLD FED2-A1DA-D63D-9874
+// uses-cert: stamp GOLD 46C5-0113-83D9-AC35
 inline void layOut(Bytes& image)
 {
     image[kSegmentCountAt] = kOneSegment;
@@ -106,7 +106,7 @@ inline void layOut(Bytes& image)
 }
 
 /// An image that passes every check.
-// uses-cert: stamp GOLD BB6E-C5C7-B463-DEA5
+// uses-cert: stamp GOLD C0F0-CCAB-5C80-BC12
 inline Bytes recoveryImage()
 {
     Bytes image(kImageLength, kBodyFill);
@@ -119,7 +119,7 @@ inline Bytes recoveryImage()
 }
 
 /// The digest in the text of a manifest.
-// uses-cert: stamp GOLD 92E0-3961-68F5-5C31
+// uses-cert: stamp GOLD 8619-B977-8C30-5598
 inline std::string hexOf(const core::Sha256Digest& digest)
 {
     std::string text;
@@ -131,7 +131,7 @@ inline std::string hexOf(const core::Sha256Digest& digest)
 }
 
 /// The entry of a manifest that offers these bytes and approves one digest.
-// uses-cert: stamp GOLD 4099-7F8E-CA91-3C54
+// uses-cert: stamp GOLD 0B89-3645-C879-2024
 inline recovery::RecoveryEntry entryApproving(
     const Bytes& image, const core::Sha256Digest& approvedDigest)
 {
@@ -146,7 +146,7 @@ inline recovery::RecoveryEntry entryApproving(
 }
 
 /// The approved entry of a manifest that offers these bytes.
-// uses-cert: stamp GOLD 5A85-736A-6D5B-95F7
+// uses-cert: stamp GOLD B23D-C755-CE19-6657
 inline recovery::RecoveryEntry entryOf(const Bytes& image)
 {
     return entryApproving(image, contentDigest(image));

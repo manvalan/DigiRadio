@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C310-A723-772D-3EA0
+// uses-cert: stamp-file GOLD EBD5-3FF1-B895-9985
 /// @file
 /// The published health.
 
@@ -6,13 +6,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 54FC-DDAE-29DE-3CE3
+// uses-cert: stamp GOLD C9D4-12E6-A62B-E9B7
 HealthBox::HealthBox(const StoreReport& store) : store_(store)
 {
     published_.store = store;
 }
 
-// uses-cert: stamp GOLD 615B-0B00-DC36-3CA6
+// uses-cert: stamp GOLD 72E7-93E3-E5E2-8CEC
 void HealthBox::record(const RadioStatus& outcome) noexcept
 {
     lastError_.reset();
@@ -21,7 +21,7 @@ void HealthBox::record(const RadioStatus& outcome) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 246A-D7EE-0B30-5294
+// uses-cert: stamp GOLD 655E-D95D-9C85-6647
 void HealthBox::noteFailure(const RadioStatus& outcome) noexcept
 {
     if (!outcome) {
@@ -29,7 +29,7 @@ void HealthBox::noteFailure(const RadioStatus& outcome) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 1823-8158-32F3-3981
+// uses-cert: stamp GOLD FA45-62E2-5B61-A5E6
 void HealthBox::publish(RadioHealth readings)
 {
     readings.store = store_;
@@ -39,14 +39,14 @@ void HealthBox::publish(RadioHealth readings)
     activity_ = BootActivity::Idle;
 }
 
-// uses-cert: stamp GOLD 3A99-6DDE-F34B-CB00
+// uses-cert: stamp GOLD 3387-64F0-9B97-C10B
 void HealthBox::noteBooting()
 {
     const std::lock_guard lock(mutex_);
     activity_ = BootActivity::Booting;
 }
 
-// uses-cert: stamp GOLD 4D83-4BD4-459D-CCF4
+// uses-cert: stamp GOLD 6532-D9E5-D501-CA8F
 RadioBrief HealthBox::brief() const
 {
     const std::lock_guard lock(mutex_);
@@ -54,14 +54,14 @@ RadioBrief HealthBox::brief() const
                                              : briefOf(published_);
 }
 
-// uses-cert: stamp GOLD 2A6F-2B9E-B7BC-2429
+// uses-cert: stamp GOLD 48DD-05F6-7189-ED25
 RadioHealth HealthBox::health() const
 {
     const std::lock_guard lock(mutex_);
     return published_;
 }
 
-// uses-cert: stamp GOLD 7276-7CC5-1ED9-CFFB
+// uses-cert: stamp GOLD B824-AF11-43B4-8123
 const StoreReport& HealthBox::storeReport() const noexcept
 {
     return store_;

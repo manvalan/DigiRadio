@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 01D4-D700-0A2C-EEBC
+// uses-cert: stamp-file GOLD 89EF-9E17-473F-792A
 /// @file
 /// Host tests of the command router of the maintenance BLE: the filter decides
 /// which command reaches which endpoint, and a denied command reaches none.
@@ -20,7 +20,7 @@ using boot::HttpStatus;
 using commands::CommandId;
 
 /// What the fake endpoints saw: calls, and the last request.
-// uses-cert: stamp GOLD 4584-BA15-2768-BE7A
+// uses-cert: stamp GOLD 8794-0FE1-2012-06F1
 struct EndpointLog {
     /// Requests that reached any endpoint.
     std::size_t calls = 0;
@@ -31,18 +31,18 @@ struct EndpointLog {
 };
 
 /// Endpoint that logs the request and answers with its own name.
-// uses-cert: stamp GOLD C301-55FF-E726-9E55
+// uses-cert: stamp GOLD 7F4C-BAAE-0F20-EE83
 class NamedEndpoint final : public boot::IEndpoint {
 public:
     /// Answers with the name; writes what it saw in the log.
-    // uses-cert: stamp GOLD EB9D-5C7A-4D84-E42E
+    // uses-cert: stamp GOLD BBB8-55C6-26FD-A285
     NamedEndpoint(std::string name, EndpointLog& log)
         : name_(std::move(name)), log_(log)
     {
     }
 
     /// Logs the request and answers 200 with the name.
-    // uses-cert: stamp GOLD 071A-021B-95DA-EADB
+    // uses-cert: stamp GOLD 6182-9D06-2E23-00F5
     boot::HttpResponse handle(const boot::HttpRequest& request) override
     {
         ++log_.calls;
@@ -65,7 +65,7 @@ constexpr std::array kDenied = {
 };
 
 /// Fixture: a router over five named endpoints.
-// uses-cert: stamp GOLD 7EE6-7BF7-6DF3-FD86
+// uses-cert: stamp GOLD 36AC-03B0-2561-BD3D
 class RouterFixture : public ::testing::Test {
 protected:
     EndpointLog log_;
@@ -81,7 +81,7 @@ protected:
 }  // namespace
 
 /// Status reaches the status endpoint as a GET.
-// uses-cert: stamp GOLD B82A-D3F9-A741-AE13
+// uses-cert: stamp GOLD 2C3A-CB01-4BD5-0126
 TEST_F(RouterFixture, StatusIsAGetOnTheStatusEndpoint)
 {
     const auto response = router_.run(CommandId::Status, {});
@@ -91,7 +91,7 @@ TEST_F(RouterFixture, StatusIsAGetOnTheStatusEndpoint)
 }
 
 /// Wi-Fi settings and the safe restart are POSTs with the body unchanged.
-// uses-cert: stamp GOLD EFC7-3B19-A6AA-EB86
+// uses-cert: stamp GOLD 7FED-38F2-6D6A-E69B
 TEST_F(RouterFixture, WifiSetAndSafeRestartArePosts)
 {
     EXPECT_EQ(router_.run(CommandId::WifiSet, "payload").body, "wifi-set");
@@ -103,7 +103,7 @@ TEST_F(RouterFixture, WifiSetAndSafeRestartArePosts)
 
 /// Every command that writes slots, images, NVS or chips is forbidden and
 /// reaches no endpoint.
-// uses-cert: stamp GOLD 57E6-4B1B-6512-F45C
+// uses-cert: stamp GOLD 8B79-5E89-CC47-16BC
 TEST_F(RouterFixture, DeniedCommandsReachNoEndpoint)
 {
     for (const CommandId id : kDenied) {
@@ -113,7 +113,7 @@ TEST_F(RouterFixture, DeniedCommandsReachNoEndpoint)
 }
 
 /// A command id the registry does not know is forbidden too.
-// uses-cert: stamp GOLD 341C-8A8A-B0F5-5A42
+// uses-cert: stamp GOLD 146B-2ADE-375C-57CA
 TEST_F(RouterFixture, UnknownCommandIsForbidden)
 {
     const auto unknown =
@@ -124,7 +124,7 @@ TEST_F(RouterFixture, UnknownCommandIsForbidden)
 }
 
 /// Diag has no endpoint yet: the answer says so and nothing runs.
-// uses-cert: stamp GOLD C877-542C-3E4E-2E0D
+// uses-cert: stamp GOLD 3F34-EA69-CE99-622C
 TEST_F(RouterFixture, DiagIsNotAvailableYet)
 {
     EXPECT_EQ(router_.run(CommandId::Diag, {}).status, HttpStatus::NotFound);
@@ -132,7 +132,7 @@ TEST_F(RouterFixture, DiagIsNotAvailableYet)
 }
 
 /// bt-status is a GET and bt-pair a POST, each on its own endpoint.
-// uses-cert: stamp GOLD 3633-5045-70B4-5F63
+// uses-cert: stamp GOLD 4EB3-5B63-77DA-A721
 TEST_F(RouterFixture, BluetoothCommandsReachTheirEndpoints)
 {
     EXPECT_EQ(router_.run(CommandId::BtStatus, {}).body, "bt-status");
@@ -143,7 +143,7 @@ TEST_F(RouterFixture, BluetoothCommandsReachTheirEndpoints)
 
 /// Without the Bluetooth composed, its commands answer that nothing serves
 /// them.
-// uses-cert: stamp GOLD 9D24-0BF3-EB55-3079
+// uses-cert: stamp GOLD DE9D-D8FC-0B43-5394
 TEST_F(RouterFixture, BluetoothCommandsNotComposedAreNotServed)
 {
     ble_maint::BleCommandRouter router{

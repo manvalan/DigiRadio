@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 511B-F53B-D3FA-04DC
+// uses-cert: stamp-file GOLD BAE8-AAD4-992B-E985
 /// @file
 /// Values used only by the tests of the pin numbers and I2C addresses.
 #pragma once

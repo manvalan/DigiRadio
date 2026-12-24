@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F211-822B-9C02-D4D5
+// uses-cert: stamp-file GOLD 745F-7D40-258A-CAB6
 /// @file
 /// The rules of this firmware applied to one legacy station.
 
@@ -19,7 +19,7 @@ namespace svc {
 
 namespace {
 
-// uses-cert: stamp GOLD 7FFE-8CBB-4851-BE51
+// uses-cert: stamp GOLD F4D7-0459-A6FA-96B0
 std::optional<StationName> nameOf(const LegacyStationJson& json)
 {
     const auto text = json.text(kLegacyNameField);
@@ -31,7 +31,7 @@ std::optional<StationName> nameOf(const LegacyStationJson& json)
 }
 
 /// The preset key, if any; an error when the number is no key.
-// uses-cert: stamp GOLD 0A7E-3B2F-999B-DE71
+// uses-cert: stamp GOLD 526A-FD2F-BAC9-183D
 std::expected<std::optional<PresetSlot>, StationError> slotOf(
     const LegacyStationJson& json)
 {
@@ -43,7 +43,7 @@ std::expected<std::optional<PresetSlot>, StationError> slotOf(
 }
 
 /// The service of a DAB station and its component, when both are usable.
-// uses-cert: stamp GOLD 82F9-B050-CADD-826B
+// uses-cert: stamp GOLD 5B66-21F8-9AC1-5A59
 DabTarget targetOf(const LegacyStationJson& json,
                    radio::DabChannel channel)
 {
@@ -56,7 +56,7 @@ DabTarget targetOf(const LegacyStationJson& json,
     return target;
 }
 
-// uses-cert: stamp GOLD F8DD-616A-7467-D89F
+// uses-cert: stamp GOLD 3089-32CA-715D-43B6
 std::optional<Station> dabStation(const LegacyStationJson& json,
                                   StationName name,
                                   std::optional<PresetSlot> slot)
@@ -74,7 +74,7 @@ std::optional<Station> dabStation(const LegacyStationJson& json,
     return station ? std::optional(*station) : std::nullopt;
 }
 
-// uses-cert: stamp GOLD 4192-8583-EB3B-5E11
+// uses-cert: stamp GOLD 8585-BAB4-896F-1F48
 std::optional<Station> fmStation(const LegacyStationJson& json,
                                  StationName name,
                                  std::optional<PresetSlot> slot)
@@ -89,7 +89,7 @@ std::optional<Station> fmStation(const LegacyStationJson& json,
     return station ? std::optional(*station) : std::nullopt;
 }
 
-// uses-cert: stamp GOLD D220-E065-D006-DEDB
+// uses-cert: stamp GOLD A52A-D988-E24D-550A
 std::optional<Station> tunedStation(const LegacyStationJson& json,
                                     StationName name,
                                     std::optional<PresetSlot> slot)
@@ -106,7 +106,7 @@ std::optional<Station> tunedStation(const LegacyStationJson& json,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5D8F-0FC1-13E9-7504
+// uses-cert: stamp GOLD 7DC8-3671-D768-26CE
 std::optional<Station> readLegacyStation(std::string_view object)
 {
     const LegacyStationJson json(object);

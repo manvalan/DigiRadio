@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBCD-0DC8-CF54-87D8
+// uses-cert: stamp-file GOLD 33F2-897E-F5FB-A749
 /// @file
 /// Characters of a block.
 
@@ -8,7 +8,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 51D1-E3F1-94A9-8671
+// uses-cert: stamp GOLD F2C7-F23B-3862-65BE
 std::array<std::byte, 2> charactersOf(RdsWord word) noexcept
 {
     return {static_cast<std::byte>(word.value >> kRdsByteBits),

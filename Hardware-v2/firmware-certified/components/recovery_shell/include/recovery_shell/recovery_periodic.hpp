@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B940-6933-01C1-EF79
+// uses-cert: stamp-file GOLD 5F61-996A-29CD-9BEA
 /// @file
 /// When the installer is given a visit.
 #pragma once
@@ -13,7 +13,7 @@
 namespace recovery_shell {
 
 /// What the work looks at and submits to; all of it outlives the work.
-// uses-cert: stamp GOLD 848E-C2DB-BD34-19D5
+// uses-cert: stamp GOLD C3BA-C761-4B86-B500
 struct RecoveryPeriodicParts {
     /// The board.
     const recovery::IInstallFacts& facts;
@@ -26,11 +26,11 @@ struct RecoveryPeriodicParts {
 /// Submits the job when the board may install, at most once every
 /// kRecoveryInterval. While a condition of the board fails, as with the
 /// analog section on, nothing is submitted and the next tick asks again.
-// uses-cert: stamp GOLD C399-FB8B-FDA2-AE53
+// uses-cert: stamp GOLD 3067-A7AC-954A-5210
 class RecoveryPeriodic final : public core::IPeriodic {
 public:
     /// Binds the work to its collaborators.
-    // uses-cert: stamp GOLD CCFB-473D-8CA3-4CC3
+    // uses-cert: stamp GOLD 13AA-D775-1CC2-908A
     explicit RecoveryPeriodic(const RecoveryPeriodicParts& parts) noexcept
         : parts_(parts)
     {

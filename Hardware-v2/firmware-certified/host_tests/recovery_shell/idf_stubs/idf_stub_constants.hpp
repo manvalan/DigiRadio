@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 628F-F73B-10DB-E2DD
+// uses-cert: stamp-file GOLD 8FD0-2625-09F1-C45D
 /// @file
 /// Values of the ESP-IDF stand-ins.
 #pragma once

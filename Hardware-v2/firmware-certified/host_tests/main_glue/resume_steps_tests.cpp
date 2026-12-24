@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 78BE-6851-6A20-2B22
+// uses-cert: stamp-file GOLD 7F13-0A8D-85F7-8BFA
 /// @file
 /// The restore never holds the services task: a DAB programme comes back
 /// over several rounds, and a radio that never gets there is given up.
@@ -23,7 +23,7 @@ using glue_test::Radio;
 using glue_test::withoutRamp;
 
 /// Calls that wait for the radio among the lines from that one on.
-// uses-cert: stamp GOLD 1AB6-C58C-8584-20D2
+// uses-cert: stamp GOLD 9D75-9457-1E90-B1B6
 int radioCalls(const Log& log, std::size_t from)
 {
     int calls = 0;
@@ -36,7 +36,7 @@ int radioCalls(const Log& log, std::size_t from)
 
 /// Runs that many rounds: each waits for the radio once at most, and not
 /// in the round that brings the source back.
-// uses-cert: stamp GOLD B481-671B-B56C-393B
+// uses-cert: stamp GOLD 96C8-199C-A89F-2E1E
 void runWatched(Radio& radio, int rounds)
 {
     for (int round = 0; round < rounds; ++round) {
@@ -52,7 +52,7 @@ void runWatched(Radio& radio, int rounds)
 }
 
 /// A radio with the DAB station saved, plugged in again.
-// uses-cert: stamp GOLD 8FFE-EDF8-5D1B-8E06
+// uses-cert: stamp GOLD CC3F-A393-DFD3-E0ED
 void unplugged(Board& board)
 {
     chooseDab(board);
@@ -60,7 +60,7 @@ void unplugged(Board& board)
     board.dsp.on = true;
 }
 
-// uses-cert: stamp GOLD B827-BCE3-C667-C71A
+// uses-cert: stamp GOLD C864-D80C-FC06-9C52
 TEST(ResumeSteps, AColdDabTuneIsNotWaitedForAndThePlayComesLater)
 {
     Board board;
@@ -77,7 +77,7 @@ TEST(ResumeSteps, AColdDabTuneIsNotWaitedForAndThePlayComesLater)
     EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Done);
 }
 
-// uses-cert: stamp GOLD 0A15-C577-75B6-5C69
+// uses-cert: stamp GOLD 7585-52E8-2A26-C85F
 TEST(ResumeSteps, AnEnsembleNeverReachedIsGivenUp)
 {
     Board board;
@@ -90,7 +90,7 @@ TEST(ResumeSteps, AnEnsembleNeverReachedIsGivenUp)
     EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Failed);
 }
 
-// uses-cert: stamp GOLD F860-92B5-9F7A-AD56
+// uses-cert: stamp GOLD 8DEB-8C39-3B16-8661
 TEST(ResumeSteps, AnUnavailableRadioIsGivenUp)
 {
     Board board;
@@ -102,7 +102,7 @@ TEST(ResumeSteps, AnUnavailableRadioIsGivenUp)
     EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Failed);
 }
 
-// uses-cert: stamp GOLD 1DEA-1DAA-C323-E7D3
+// uses-cert: stamp GOLD 57D5-3415-FB78-5F54
 TEST(ResumeSteps, ARadioNotAttachedYetIsWaitedForWithoutLimit)
 {
     Board board;
@@ -117,7 +117,7 @@ TEST(ResumeSteps, ARadioNotAttachedYetIsWaitedForWithoutLimit)
     EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Done);
 }
 
-// uses-cert: stamp GOLD ACF5-814C-5663-5A79
+// uses-cert: stamp GOLD 9818-E30B-C605-BDD4
 TEST(ResumeSteps, TheNextPowerOnTunesAgainAtOnce)
 {
     Board board;

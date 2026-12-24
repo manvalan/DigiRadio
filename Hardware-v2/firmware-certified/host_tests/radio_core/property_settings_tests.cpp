@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED61-D1BF-0909-69F7
+// uses-cert: stamp-file GOLD 56F5-B755-F30A-AA0E
 /// @file
 /// Host tests of the property values that refuse what the chip cannot use.
 
@@ -19,14 +19,14 @@ using radio::RadioError;
 
 /// True when the value was refused as a bad argument.
 template <typename T>
-// uses-cert: stamp GOLD 299F-E8F4-DC5D-A87C
+// uses-cert: stamp GOLD 77BE-3FF9-8A16-5F00
 bool isRefused(const radio::RadioResult<T>& made)
 {
     return !made && made.error() == RadioError::BadArgument;
 }
 
 /// Following asks for more events; the values after BOOT do not move.
-// uses-cert: stamp GOLD 946F-1668-4955-8FDE
+// uses-cert: stamp GOLD 5969-7160-6847-00C4
 TEST(PropertySettings, FollowingAsksMoreEventsThanTheBootPlan)
 {
     const auto plan = radio::PostBootPlan::forBand(radio::Band::Dab);
@@ -44,7 +44,7 @@ TEST(PropertySettings, FollowingAsksMoreEventsThanTheBootPlan)
 }  // namespace
 
 /// Only the rate of the DSP bus is a sample rate.
-// uses-cert: stamp GOLD 3D95-54D6-14EA-A73A
+// uses-cert: stamp GOLD AD65-2943-F971-1C82
 TEST(PropertySettings, SampleRateIsTheBusRate)
 {
     EXPECT_TRUE(radio::AudioSampleRate::make(radio_test::kGoodRate));
@@ -53,7 +53,7 @@ TEST(PropertySettings, SampleRateIsTheBusRate)
 }
 
 /// Seek limits stay in the band, on the chip grid, in order.
-// uses-cert: stamp GOLD 5CEA-E909-F127-3C5C
+// uses-cert: stamp GOLD 9046-F097-ED1A-5305
 TEST(PropertySettings, SeekBandRefusesBadLimits)
 {
     const auto low = radio_test::kSeekLow;
@@ -67,7 +67,7 @@ TEST(PropertySettings, SeekBandRefusesBadLimits)
 }
 
 /// The spacing is one of the chip, and the FIFO depth is not zero.
-// uses-cert: stamp GOLD 86F1-4FBC-A93B-36A2
+// uses-cert: stamp GOLD 31FE-923E-2640-599A
 TEST(PropertySettings, SpacingAndFifoDepthRefuseBadValues)
 {
     EXPECT_TRUE(radio::FmSeekSpacing::make(radio_test::kGoodSpacing));
@@ -78,7 +78,7 @@ TEST(PropertySettings, SpacingAndFifoDepthRefuseBadValues)
 }
 
 /// The bootloader is NotBooted and the other application WrongBand.
-// uses-cert: stamp GOLD 454E-B607-AAAD-77ED
+// uses-cert: stamp GOLD 1208-9F42-86F9-0593
 TEST(RunningApplication, FromRejectsBootloaderAndOtherBand)
 {
     using radio::RunningApplication;

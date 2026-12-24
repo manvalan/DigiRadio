@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AEE-8D5C-11C4-DD69
+// uses-cert: stamp-file GOLD 9EFF-C9C5-0ED5-622D
 /// @file
 /// The operations on the slot that is not running.
 
@@ -18,7 +18,7 @@ constexpr auto kFailed =
     std::unexpected(recovery::SlotFlashError::Failed);
 
 /// Bytes of a size.
-// uses-cert: stamp GOLD A64A-1B9B-5BF1-AA7A
+// uses-cert: stamp GOLD 0F72-06F3-2CF3-4EB3
 std::size_t countOf(core::Size<core::bytes> size) noexcept
 {
     return static_cast<std::size_t>(size.value());
@@ -26,13 +26,13 @@ std::size_t countOf(core::Size<core::bytes> size) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD AEF3-ED0E-A280-64F0
+// uses-cert: stamp GOLD EC18-067C-D12F-EB5A
 void IdfSlotFlash::aim(const std::optional<recovery::RecoverySlot>& slot)
 {
     aimed_ = slot;
 }
 
-// uses-cert: stamp GOLD A5AC-3C95-A0D0-87AE
+// uses-cert: stamp GOLD 0320-88B2-4D85-0895
 IdfSlotFlash::Result IdfSlotFlash::erase(recovery::SlotOffset at,
                                          recovery::EraseChunk chunk)
 {
@@ -45,7 +45,7 @@ IdfSlotFlash::Result IdfSlotFlash::erase(recovery::SlotOffset at,
     return {};
 }
 
-// uses-cert: stamp GOLD E902-D84E-5007-6E1C
+// uses-cert: stamp GOLD A6D9-EC35-0BE3-A998
 IdfSlotFlash::Result IdfSlotFlash::write(recovery::SlotOffset at,
                                          std::span<const std::byte> data)
 {
@@ -57,7 +57,7 @@ IdfSlotFlash::Result IdfSlotFlash::write(recovery::SlotOffset at,
     return {};
 }
 
-// uses-cert: stamp GOLD 6E3C-88BA-A0AB-9F9B
+// uses-cert: stamp GOLD 6082-B6B1-F723-947A
 IdfSlotFlash::Result IdfSlotFlash::read(recovery::SlotOffset at,
                                         std::span<std::byte> into) const
 {
@@ -72,7 +72,7 @@ IdfSlotFlash::Result IdfSlotFlash::read(recovery::SlotOffset at,
 }
 
 std::expected<core::Sha256Digest, recovery::SlotFlashError>
-// uses-cert: stamp GOLD 3590-D17F-AEF9-2A54
+// uses-cert: stamp GOLD 0718-FFC6-CA3A-835B
 IdfSlotFlash::fileDigest(recovery::ImageSize length) const
 {
     const auto slot = other();
@@ -88,7 +88,7 @@ IdfSlotFlash::fileDigest(recovery::ImageSize length) const
 }
 
 std::expected<core::Sha256Digest, recovery::SlotFlashError>
-// uses-cert: stamp GOLD F5E8-51EE-094B-658E
+// uses-cert: stamp GOLD 7D3E-2FB1-B52A-6CCE
 IdfSlotFlash::imageDigest() const
 {
     const auto slot = other();
@@ -103,7 +103,7 @@ IdfSlotFlash::imageDigest() const
 }
 
 /// Nothing unless the running partition is one of the two OTA slots.
-// uses-cert: stamp GOLD 0B5B-6D94-EDF3-1F4F
+// uses-cert: stamp GOLD BA11-4F51-E335-D626
 std::optional<boot_shell::PartitionRef> IdfSlotFlash::other() const
 {
     const std::uint8_t running = parts_.ota.runningSubtype();
@@ -121,7 +121,7 @@ std::optional<boot_shell::PartitionRef> IdfSlotFlash::other() const
 }
 
 /// The other slot, if the range stays inside it.
-// uses-cert: stamp GOLD 1F2F-96CD-4CED-80BF
+// uses-cert: stamp GOLD 04C9-FA36-23EA-FB78
 std::optional<boot_shell::PartitionRef> IdfSlotFlash::reach(
     recovery::SlotOffset at, std::size_t length) const
 {
@@ -134,7 +134,7 @@ std::optional<boot_shell::PartitionRef> IdfSlotFlash::reach(
 }
 
 /// The reachable slot, to be changed: nothing until the rule named one.
-// uses-cert: stamp GOLD 6784-E61A-7820-F8AF
+// uses-cert: stamp GOLD 04C2-BCD5-86AE-A192
 std::optional<AimedPartition> IdfSlotFlash::changeable(
     recovery::SlotOffset at, std::size_t length) const
 {
@@ -146,7 +146,7 @@ std::optional<AimedPartition> IdfSlotFlash::changeable(
 }
 
 /// The block is on the heap: the task stack is for TLS.
-// uses-cert: stamp GOLD 4356-A9DF-A0F6-02FB
+// uses-cert: stamp GOLD 7B04-5180-4D70-89F0
 bool IdfSlotFlash::feed(boot_shell::PartitionRef slot,
                         std::size_t length) const
 {
@@ -162,7 +162,7 @@ bool IdfSlotFlash::feed(boot_shell::PartitionRef slot,
     return true;
 }
 
-// uses-cert: stamp GOLD 4A0C-DACE-8941-6F06
+// uses-cert: stamp GOLD 1B9B-F418-D9B0-0254
 bool IdfSlotFlash::feedBlock(boot_shell::PartitionRef slot,
                              std::size_t offset,
                              std::span<std::uint8_t> block) const

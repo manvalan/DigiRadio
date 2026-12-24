@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 341F-9F85-24C1-69F9
+// uses-cert: stamp-file GOLD D228-7E7C-BEBA-56DB
 /// @file
 /// Seam over the ESP-IDF calls that change the recovery slot. Each method
 /// forwards one call; the slot is chosen by the classes that receive it.
@@ -20,7 +20,7 @@ using DigestBytes = std::array<std::uint8_t, core::Sha256Tag::kLength>;
 
 /// A partition to change, with the slot the rule named for the recovery
 /// image: an adapter changes it only if it is that slot.
-// uses-cert: stamp GOLD A132-0EC3-9465-94CD
+// uses-cert: stamp GOLD F0C2-6A4C-9FB1-1C9D
 struct AimedPartition {
     /// The slot RecoveryTarget named.
     recovery::RecoverySlot slot;
@@ -29,7 +29,7 @@ struct AimedPartition {
 };
 
 /// Erases and writes a partition that is not running.
-// uses-cert: stamp GOLD 8821-B72E-D3C9-E6A3
+// uses-cert: stamp GOLD 9994-0AF7-9599-88F4
 class IEspRecoveryFlashApi {
 public:
     /// Lets the concrete seam release its resources.

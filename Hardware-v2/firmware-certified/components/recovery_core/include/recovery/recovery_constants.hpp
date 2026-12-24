@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1031-E3E9-4BFB-5014
+// uses-cert: stamp-file GOLD 640A-1DEF-1A17-F360
 /// @file
 /// Every value of the installer of the recovery image.
 #pragma once
@@ -47,7 +47,7 @@ constexpr std::string_view kHexDigits = "0123456789abcdef";
 constexpr std::size_t kDigitsPerByte = 2;
 
 /// Range of the length of an image: one byte to the whole OTA slot.
-// uses-cert: stamp GOLD BE31-3D84-5A70-8515
+// uses-cert: stamp GOLD F416-3EE4-0511-AC83
 struct ImageSizeRange {
     /// Shortest and longest image.
     static constexpr core::Size<core::bytes> kMin{1};
@@ -64,7 +64,7 @@ constexpr std::uint8_t kInstallAttemptsMax = 3;
 
 /// Range of the tries counted on a digest; a touched slot goes on being
 /// tried with the count at its end.
-// uses-cert: stamp GOLD 5E10-5E4F-14F9-52F7
+// uses-cert: stamp GOLD B394-97B7-C498-6461
 struct InstallAttemptsRange {
     /// None spent yet.
     static constexpr std::uint8_t kMin = 0;

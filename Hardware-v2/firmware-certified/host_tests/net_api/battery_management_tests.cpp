@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C835-9242-BA09-1F5E
+// uses-cert: stamp-file GOLD CB3F-2A0F-65EC-1EB5
 /// @file
 /// GET /api/system/battery: the members of the battery management.
 
@@ -15,14 +15,14 @@ namespace {
 using power::BatteryFitted;
 
 /// True when the body holds the text.
-// uses-cert: stamp GOLD ED90-D64E-F5F0-C194
+// uses-cert: stamp GOLD B9D0-5A8A-FC9A-A758
 bool holds(const std::string& body, const std::string& part)
 {
     return body.find(part) != std::string::npos;
 }
 
 /// A battery-only status whose gauge the keeper configured and saw falling.
-// uses-cert: stamp GOLD 7350-654C-11B6-0DA2
+// uses-cert: stamp GOLD D2C0-69ED-6889-4913
 power::PowerStatus fallingStatus()
 {
     power::PowerStatus status = api_test::batteryOnlyStatus();
@@ -35,7 +35,7 @@ power::PowerStatus fallingStatus()
     return status;
 }
 
-// uses-cert: stamp GOLD 095B-D8DC-5233-4744
+// uses-cert: stamp GOLD D24C-6813-C208-4858
 TEST(BatteryManagement, NamesTheSourceAndTheLimits)
 {
     power::PowerStatus status = api_test::batteryOnlyStatus();
@@ -48,7 +48,7 @@ TEST(BatteryManagement, NamesTheSourceAndTheLimits)
                             R"("input_limit":"current")"));
 }
 
-// uses-cert: stamp GOLD F3A7-997A-8CCA-D2D0
+// uses-cert: stamp GOLD B319-9FB3-9BFA-AD60
 TEST(BatteryManagement, LeavesOutTheLimitsThatWereNotRead)
 {
     const std::string body = api::serializeBattery(
@@ -60,7 +60,7 @@ TEST(BatteryManagement, LeavesOutTheLimitsThatWereNotRead)
     EXPECT_FALSE(holds(body, "time_to_"));
 }
 
-// uses-cert: stamp GOLD 05D6-9E66-CBA9-9444
+// uses-cert: stamp GOLD 5F65-EE88-73C6-28C5
 TEST(BatteryManagement, GivesTheGaugeServiceAndTheTimeToEmpty)
 {
     const std::string body =
@@ -72,7 +72,7 @@ TEST(BatteryManagement, GivesTheGaugeServiceAndTheTimeToEmpty)
     EXPECT_TRUE(holds(body, api_test::kToEmptyText));
 }
 
-// uses-cert: stamp GOLD BC08-E4B3-B479-F8C3
+// uses-cert: stamp GOLD C986-F6BC-7534-67B4
 TEST(BatteryManagement, TellsWhyTheKeeperHoldsTheCharge)
 {
     const power::ChargeDecision decision{

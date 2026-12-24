@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A15-EEBF-97A5-9765
+// uses-cert: stamp-file GOLD AB5C-C19E-6FFC-8837
 /// @file
 /// A frequency the FM tuner can be set to.
 
@@ -6,13 +6,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 7FB7-5FF3-D16D-29B2
+// uses-cert: stamp GOLD EED0-E77F-19FC-AE0F
 FmFrequency::FmFrequency(core::Frequency<core::kHz> frequency) noexcept
     : khz_(frequency)
 {
 }
 
-// uses-cert: stamp GOLD 917C-6259-644B-A1D1
+// uses-cert: stamp GOLD E73C-AEDD-41EC-ADDD
 RadioResult<FmFrequency> FmFrequency::make(
     core::Frequency<core::kHz> frequency) noexcept
 {
@@ -24,13 +24,13 @@ RadioResult<FmFrequency> FmFrequency::make(
     return FmFrequency(frequency);
 }
 
-// uses-cert: stamp GOLD 2299-D16E-1E1C-4EDD
+// uses-cert: stamp GOLD 9876-AE8D-AEEA-F901
 core::Frequency<core::kHz> FmFrequency::frequency() const noexcept
 {
     return khz_;
 }
 
-// uses-cert: stamp GOLD 6E3A-79E1-6DC2-335B
+// uses-cert: stamp GOLD 67A4-CE9C-9DFC-05B8
 std::uint16_t FmFrequency::chipUnits() const noexcept
 {
     return static_cast<std::uint16_t>(khz_.value() / kFmChipUnitKhz);

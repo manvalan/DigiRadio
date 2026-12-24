@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE0F-8B01-74A0-ED6E
+// uses-cert: stamp-file GOLD 524E-EF0E-FDC5-2024
 /// @file
 /// Periodic retry of a station list that could not be loaded.
 #pragma once
@@ -13,7 +13,7 @@ namespace svc_shell {
 
 /// Loads the list again while it is NotLoaded, at most once per period. An
 /// Unreadable list is not retried: only the listener resets it.
-// uses-cert: stamp GOLD 711E-B63E-094E-E98E
+// uses-cert: stamp GOLD 4B3F-46B8-511E-0D03
 class StationReloader final : public core::IPeriodic {
 public:
     /// Works on the loader, which must outlive the reloader.

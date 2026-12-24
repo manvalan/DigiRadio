@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E515-0C37-E10C-B65E
+// uses-cert: stamp-file GOLD F466-0CAE-0695-C46C
 /// @file
 /// Remembers whether the radio is in standby, for who may not ask the
 /// selector without waiting.
@@ -14,7 +14,7 @@
 namespace compose {
 
 /// The standby every actor uses; it records what succeeded.
-// uses-cert: stamp GOLD B8AB-38D2-4635-C06A
+// uses-cert: stamp GOLD 03B0-267A-EBDA-4EAF
 class StandbyLedger final : public svc::IStandby {
 public:
     /// Both must outlive this.

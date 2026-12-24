@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1293-A42D-1C01-1EAF
+// uses-cert: stamp-file GOLD 61B1-B40A-E34E-4BCB
 /// @file
 /// The power of the board, which a test cuts at one persistent operation,
 /// and the ports that draw from it.
@@ -20,11 +20,11 @@ enum class Supply { Steady, Failing, Off };
 enum class Tear { Clean, Torn };
 
 /// Counts the persistent operations and cuts the power at one of them.
-// uses-cert: stamp GOLD C584-EDC8-5682-06CB
+// uses-cert: stamp GOLD 68C5-A718-DD1B-FBCA
 class PowerCut {
 public:
     /// Cuts the power at the operation after this many.
-    // uses-cert: stamp GOLD 7D48-D447-84D0-391E
+    // uses-cert: stamp GOLD A3CD-4EB6-EF17-E81D
     void cutAfter(std::size_t operations, Tear tear)
     {
         left_ = operations;
@@ -32,11 +32,11 @@ public:
     }
 
     /// Gives the power back, for good.
-    // uses-cert: stamp GOLD 205D-392F-5EAD-D713
+    // uses-cert: stamp GOLD C81A-0A3B-9188-1FB5
     void restore() { left_.reset(); }
 
     /// The supply of the next operation.
-    // uses-cert: stamp GOLD 5E8F-F1CA-4574-B57C
+    // uses-cert: stamp GOLD 85BB-B96A-80DB-571E
     Supply next() const
     {
         if (!left_ || *left_ > 0) {
@@ -46,7 +46,7 @@ public:
     }
 
     /// Counts one operation.
-    // uses-cert: stamp GOLD 7384-53C0-00B7-F0A1
+    // uses-cert: stamp GOLD 3982-0BA6-06A8-04BB
     void spend()
     {
         if (left_ && *left_ > 0) {
@@ -63,33 +63,33 @@ private:
 
 /// The slot behind the power: a torn erase leaves the first sector of the
 /// block, or the first half of a sector; a torn write stores its first half.
-// uses-cert: stamp GOLD BDFA-542A-E651-FB9F
+// uses-cert: stamp GOLD 0CB7-7788-9AD5-E168
 class CutFlash final : public recovery::ISlotFlash {
 public:
     /// This slot, fed by this power.
-    // uses-cert: stamp GOLD 3907-0807-2728-AB98
+    // uses-cert: stamp GOLD EE2D-39AE-739C-6EED
     CutFlash(FakeSlotFlash& slot, PowerCut& power)
         : slot_(&slot), power_(&power)
     {
     }
 
     /// Makes the first sector be written after a byte of the body went wrong.
-    // uses-cert: stamp GOLD 5424-1A3B-DAEE-1EA0
+    // uses-cert: stamp GOLD 70B2-461C-3E63-91D4
     void wear() { worn_ = true; }
 
     /// Makes the next write of the first sector fail, with power left.
-    // uses-cert: stamp GOLD 5802-52E6-1AEA-BC32
+    // uses-cert: stamp GOLD CBAA-348F-EEC0-4C2F
     void glitch() { failingHead_ = heads_.size() + 1; }
 
     /// Keeps the named slot; it draws no power.
-    // uses-cert: stamp GOLD D78C-64F8-3C20-FF3F
+    // uses-cert: stamp GOLD 22DF-0F7B-01F7-4172
     void aim(const std::optional<recovery::RecoverySlot>& slot) override
     {
         slot_->aim(slot);
     }
 
     /// The bytes at that place; reading draws no power.
-    // uses-cert: stamp GOLD 0827-F938-6841-2D53
+    // uses-cert: stamp GOLD D877-1D21-A132-1A04
     Result read(recovery::SlotOffset at,
                 std::span<std::byte> into) const override
     {
@@ -97,7 +97,7 @@ public:
     }
 
     /// Erases the block, or its far part, or nothing.
-    // uses-cert: stamp GOLD A44D-869D-E57D-331F
+    // uses-cert: stamp GOLD AB98-D985-7C11-6970
     Result erase(recovery::SlotOffset at, recovery::EraseChunk chunk) override
     {
         const Supply supply = power_->next();
@@ -112,7 +112,7 @@ public:
     }
 
     /// Writes the bytes, or half of them, or nothing.
-    // uses-cert: stamp GOLD DF0F-984D-0D09-3BBE
+    // uses-cert: stamp GOLD 621A-70D7-D8B2-4936
     Result write(recovery::SlotOffset at,
                  std::span<const std::byte> data) override
     {
@@ -131,7 +131,7 @@ public:
     }
 
     /// The digest of the slot.
-    // uses-cert: stamp GOLD B737-9304-0E42-664A
+    // uses-cert: stamp GOLD 99E2-C6BD-026B-331D
     std::expected<core::Sha256Digest, recovery::SlotFlashError> fileDigest(
         recovery::ImageSize length) const override
     {
@@ -139,7 +139,7 @@ public:
     }
 
     /// The digest of the image of the slot.
-    // uses-cert: stamp GOLD DE20-812C-AFA8-4782
+    // uses-cert: stamp GOLD 9506-7A2B-EC75-B5DC
     std::expected<core::Sha256Digest, recovery::SlotFlashError> imageDigest()
         const override
     {
@@ -149,7 +149,7 @@ public:
 private:
     /// A write of the first sector: the slot may go wrong before it, and it
     /// may be the one that glitches.
-    // uses-cert: stamp GOLD 1630-193C-B632-D8DD
+    // uses-cert: stamp GOLD 24C7-9C53-3AA2-5699
     bool headFails(Supply supply)
     {
         if (worn_) {
@@ -160,7 +160,7 @@ private:
     }
 
     /// The part of an erase that the failing power does.
-    // uses-cert: stamp GOLD A150-75CE-2858-53D1
+    // uses-cert: stamp GOLD 6EA5-8C1B-0C4B-D2BD
     void tornErase(recovery::SlotOffset at, recovery::EraseChunk chunk)
     {
         const auto whole = chunk.length;
@@ -179,25 +179,25 @@ private:
 };
 
 /// The record behind the power: a save that loses it keeps nothing.
-// uses-cert: stamp GOLD DA5C-6048-934B-8076
+// uses-cert: stamp GOLD BDAA-B77C-0571-0BF3
 class CutRecord final : public recovery::IInstallRecord {
 public:
     /// This record, fed by this power.
-    // uses-cert: stamp GOLD 49C8-C617-2491-5C97
+    // uses-cert: stamp GOLD 69AE-88D9-AA83-2C2C
     CutRecord(FakeRecord& record, PowerCut& power)
         : record_(&record), power_(&power)
     {
     }
 
     /// What was saved last.
-    // uses-cert: stamp GOLD E594-9441-49CF-7092
+    // uses-cert: stamp GOLD 3298-C4A7-521B-9B8C
     std::optional<recovery::InstallRecord> read() const override
     {
         return record_->read();
     }
 
     /// Saves, while there is power.
-    // uses-cert: stamp GOLD 91B6-4C7A-2428-20F2
+    // uses-cert: stamp GOLD 6F6D-8372-C6ED-1F98
     std::expected<void, recovery::RecordError> save(
         const recovery::InstallRecord& record) override
     {

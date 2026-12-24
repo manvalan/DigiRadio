@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B004-4B5F-8956-1EF8
+// uses-cert: stamp-file GOLD CEB3-EE6D-DA34-977C
 /// @file
 /// The moves of the installer.
 
@@ -15,7 +15,7 @@ namespace recovery {
 namespace {
 
 /// The image of the entry, downloaded and checked.
-// uses-cert: stamp GOLD 1BA1-8107-42A5-3004
+// uses-cert: stamp GOLD 3A38-5631-67F5-B943
 std::expected<void, InstallRefusal> download(const InstallerPorts& ports,
                                              const RecoveryEntry& entry)
 {
@@ -26,7 +26,7 @@ std::expected<void, InstallRefusal> download(const InstallerPorts& ports,
 }
 
 /// The record says the slot is touched before the first erase does it.
-// uses-cert: stamp GOLD 3768-40C5-85C4-BCDF
+// uses-cert: stamp GOLD 9527-3E5D-7B38-806D
 std::expected<void, InstallRefusal> markedBeforeErase(InstallJournal& journal,
                                                       InstallStage next)
 {
@@ -37,7 +37,7 @@ std::expected<void, InstallRefusal> markedBeforeErase(InstallJournal& journal,
 }
 
 /// Where the installer rests after a refusal.
-// uses-cert: stamp GOLD 1521-EF0D-50E0-B408
+// uses-cert: stamp GOLD 608B-DDFC-132B-DCC8
 InstallStage restingStage(InstallRefusal refusal, const InstallJournal& journal)
 {
     if (refusal == InstallRefusal::AlreadyInstalled) {
@@ -50,14 +50,14 @@ InstallStage restingStage(InstallRefusal refusal, const InstallJournal& journal)
 }
 
 /// True for the two ends that are recorded.
-// uses-cert: stamp GOLD 6987-FCD8-89F9-D8A6
+// uses-cert: stamp GOLD 94A9-CE1F-CCD1-2EC5
 bool isEnd(InstallStage stage) noexcept
 {
     return stage == InstallStage::Done || stage == InstallStage::Failed;
 }
 
 /// True where nothing is under way.
-// uses-cert: stamp GOLD 9273-396A-5609-3601
+// uses-cert: stamp GOLD A584-DC21-1EAC-0729
 bool isResting(InstallStage stage) noexcept
 {
     return isEnd(stage) || stage == InstallStage::Idle ||
@@ -66,7 +66,7 @@ bool isResting(InstallStage stage) noexcept
 
 /// Where the installer rests and why, once the end, if it is one, is
 /// recorded.
-// uses-cert: stamp GOLD 9E2B-C750-280A-8C55
+// uses-cert: stamp GOLD A6A0-3EB7-30C2-5570
 struct Rest {
     /// The stage that comes next.
     InstallStage stage;
@@ -75,7 +75,7 @@ struct Rest {
 };
 
 /// An end that cannot be recorded is no end.
-// uses-cert: stamp GOLD 59D7-7F51-5F14-C59B
+// uses-cert: stamp GOLD 4AB5-AD22-5043-09A6
 Rest restAfter(InstallRefusal refusal, InstallJournal& journal)
 {
     const InstallStage rest = restingStage(refusal, journal);
@@ -86,7 +86,7 @@ Rest restAfter(InstallRefusal refusal, InstallJournal& journal)
 }
 
 /// Drops the write and the download; an end drops the old image too.
-// uses-cert: stamp GOLD 6880-653F-6559-1332
+// uses-cert: stamp GOLD 5E00-6423-8960-960C
 void drop(std::optional<SlotImageWriter>& writer, const InstallerPorts& ports,
           InstallStage stage)
 {
@@ -99,14 +99,14 @@ void drop(std::optional<SlotImageWriter>& writer, const InstallerPorts& ports,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 137F-1719-7FA5-B5B1
+// uses-cert: stamp GOLD 09BD-5F43-F868-35DB
 RecoveryInstaller::RecoveryInstaller(const InstallerPorts& ports,
                                      const RecoveryEntry& entry) noexcept
     : ports_(ports), entry_(&entry), journal_(ports.record, entry.fileDigest())
 {
 }
 
-// uses-cert: stamp GOLD E907-1B39-584B-153F
+// uses-cert: stamp GOLD D005-2ACE-87B5-0AEF
 std::expected<InstallStage, InstallRefusal> RecoveryInstaller::tick()
 {
     failure_.reset();
@@ -117,7 +117,7 @@ std::expected<InstallStage, InstallRefusal> RecoveryInstaller::tick()
     return stage_;
 }
 
-// uses-cert: stamp GOLD D366-D52C-98A0-2EF1
+// uses-cert: stamp GOLD FFC3-69A1-2B67-6B22
 void RecoveryInstaller::move()
 {
     if (isResting(stage_)) {
@@ -143,7 +143,7 @@ void RecoveryInstaller::move()
     }
 }
 
-// uses-cert: stamp GOLD 029F-AC48-A520-E327
+// uses-cert: stamp GOLD F493-A9C1-DCBB-ECE3
 void RecoveryInstaller::open()
 {
     if (retryAt_ && ports_.clock.now() < *retryAt_) {
@@ -159,7 +159,7 @@ void RecoveryInstaller::open()
     stage_ = InstallStage::Fetching;
 }
 
-// uses-cert: stamp GOLD 494E-D6A8-9000-C46D
+// uses-cert: stamp GOLD 9729-8C51-EBCE-C6BC
 void RecoveryInstaller::fetch()
 {
     const auto checked = download(ports_, *entry_);
@@ -171,7 +171,7 @@ void RecoveryInstaller::fetch()
     stage_ = InstallStage::Verified;
 }
 
-// uses-cert: stamp GOLD 4AF2-0DED-3178-CE2F
+// uses-cert: stamp GOLD ACB5-2CDF-5D69-161A
 void RecoveryInstaller::commit()
 {
     const auto counted =
@@ -194,7 +194,7 @@ void RecoveryInstaller::commit()
     stage_ = InstallStage::Erasing;
 }
 
-// uses-cert: stamp GOLD 4D57-EBB9-21A4-D2E4
+// uses-cert: stamp GOLD C546-B811-0297-FD2E
 void RecoveryInstaller::write()
 {
     const auto moved = markedBeforeErase(journal_, stage_).and_then([this] {
@@ -209,7 +209,7 @@ void RecoveryInstaller::write()
 
 /// A failed write of a touched slot waits. After the last try, the old image
 /// goes back first, if this start still has it.
-// uses-cert: stamp GOLD 8957-E6C8-E715-7E3A
+// uses-cert: stamp GOLD 3EFE-EE9C-4297-0065
 void RecoveryInstaller::abandon(InstallRefusal refusal)
 {
     if (!journal_.touched()) {
@@ -227,7 +227,7 @@ void RecoveryInstaller::abandon(InstallRefusal refusal)
 }
 
 /// The old image read back: the slot is intact and the tries are over.
-// uses-cert: stamp GOLD 46D1-1FCD-48E2-EC2B
+// uses-cert: stamp GOLD D6A0-D00D-6309-7A95
 void RecoveryInstaller::restore()
 {
     const auto moved = writer_->step();
@@ -240,7 +240,7 @@ void RecoveryInstaller::restore()
     }
 }
 
-// uses-cert: stamp GOLD 82E8-E225-FFAF-155E
+// uses-cert: stamp GOLD F6DB-9669-96E2-600F
 void RecoveryInstaller::record()
 {
     const auto closed = journal_.close(InstallStage::Done);
@@ -252,7 +252,7 @@ void RecoveryInstaller::record()
     drop(writer_, ports_, stage_);
 }
 
-// uses-cert: stamp GOLD C8B9-CCEB-F030-FECA
+// uses-cert: stamp GOLD 9176-930B-DA45-46E2
 void RecoveryInstaller::halt(InstallRefusal refusal)
 {
     const Rest rest = restAfter(refusal, journal_);

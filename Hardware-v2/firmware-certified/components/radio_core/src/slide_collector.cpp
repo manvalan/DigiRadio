@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7347-7643-E359-5B36
+// uses-cert: stamp-file GOLD 9730-93D0-40D2-3453
 /// @file
 /// The data groups of the slideshow.
 
@@ -8,14 +8,14 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD CA61-1C14-0312-D8FE
+// uses-cert: stamp GOLD 87B5-89EE-51CA-DA82
 SlideCollector::SlideCollector(SlideShelf& shelf, SlidePresenter& presenter,
                                SlideCounters& counters) noexcept
     : assembler_(shelf), presenter_(presenter), counters_(counters)
 {
 }
 
-// uses-cert: stamp GOLD 2448-012B-32C8-805D
+// uses-cert: stamp GOLD 512B-8D44-C894-489A
 void SlideCollector::accept(std::span<const std::byte> group)
 {
     const auto parsed = parseMscGroup(group);
@@ -31,14 +31,14 @@ void SlideCollector::accept(std::span<const std::byte> group)
     }
 }
 
-// uses-cert: stamp GOLD 12E5-83E5-6545-3A76
+// uses-cert: stamp GOLD 3465-1D27-3D5D-F387
 void SlideCollector::reset() noexcept
 {
     assembler_.drop();
     presenter_.clear();
 }
 
-// uses-cert: stamp GOLD 9451-0771-92CA-E109
+// uses-cert: stamp GOLD C334-6C9B-C8D0-63C8
 RadioStatus SlideCollector::takeHeader(const MscGroup& group)
 {
     // A header fits one segment; a split one fails on its HeaderSize.
@@ -61,7 +61,7 @@ RadioStatus SlideCollector::takeHeader(const MscGroup& group)
     return assembler_.start(group.id, *header);
 }
 
-// uses-cert: stamp GOLD 4745-851B-D158-6D34
+// uses-cert: stamp GOLD 2507-B47C-87AF-0548
 RadioStatus SlideCollector::takeBody(const MscGroup& group)
 {
     const auto added = assembler_.add(group);

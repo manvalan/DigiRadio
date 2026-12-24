@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDFD-46D5-AA3F-BF84
+// uses-cert: stamp-file GOLD 2D23-C385-F91D-41EF
 /// @file
 /// Every value of the board side of the recovery installer.
 #pragma once

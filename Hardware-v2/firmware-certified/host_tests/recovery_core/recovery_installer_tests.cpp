@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E129-1631-6022-0226
+// uses-cert: stamp-file GOLD DE54-0401-5B27-EC15
 /// @file
 /// Host tests of the installer of the recovery image, one move at a time.
 
@@ -18,7 +18,7 @@ using recovery::InstallStage;
 using recovery::RecoveryInstaller;
 
 /// Makes this many moves, all accepted.
-// uses-cert: stamp GOLD ED04-001E-D46E-89A8
+// uses-cert: stamp GOLD F1E1-89D2-4C9C-781B
 void tick(RecoveryInstaller& installer, std::size_t count)
 {
     for (std::size_t made = 0; made < count; ++made) {
@@ -27,7 +27,7 @@ void tick(RecoveryInstaller& installer, std::size_t count)
 }
 
 /// Moves until the installation is done or refused, and says which refusal.
-// uses-cert: stamp GOLD 65D0-5BB8-B365-CD77
+// uses-cert: stamp GOLD AF59-83B3-8ADB-E9B1
 std::optional<InstallRefusal> run(RecoveryInstaller& installer)
 {
     for (std::size_t made = 0; made < kTickLimit; ++made) {
@@ -44,13 +44,13 @@ std::optional<InstallRefusal> run(RecoveryInstaller& installer)
 }
 
 /// A radio and the entry that offers the published image.
-// uses-cert: stamp GOLD E919-9EC6-5207-36F6
+// uses-cert: stamp GOLD B2A7-EBC9-F33A-740E
 struct Bench {
     Radio radio;
     recovery::RecoveryEntry entry = entryOf(radio.source.published);
 
     /// A fresh installer, as after a restart, which empties the RAM.
-    // uses-cert: stamp GOLD CAE9-F859-4A4C-E079
+    // uses-cert: stamp GOLD A59C-89DF-2FF6-E34D
     RecoveryInstaller installer()
     {
         radio.backup.discard();
@@ -58,24 +58,24 @@ struct Bench {
     }
 
     /// Runs a fresh installer to its end.
-    // uses-cert: stamp GOLD 0F60-8A57-5E43-F6B9
+    // uses-cert: stamp GOLD FF8C-F342-9C3B-1E4F
     std::optional<InstallRefusal> restart()
     {
         auto fresh = installer();
         return run(fresh);
     }
 
-    // uses-cert: stamp GOLD 4AB5-D3AA-5080-5A54
+    // uses-cert: stamp GOLD D444-5052-A493-50A7
     InstallStage recordedStage() const { return radio.record.kept->stage; }
 
-    // uses-cert: stamp GOLD F17E-357B-4713-8891
+    // uses-cert: stamp GOLD D41D-FCF2-7C85-E810
     std::uint8_t tries() const
     {
         return radio.record.kept->attempts.value();
     }
 };
 
-// uses-cert: stamp GOLD 115E-31B8-B4B8-C990
+// uses-cert: stamp GOLD D890-6789-3585-8DB8
 TEST(RecoveryInstaller, GoesThroughEveryStageOneMoveAtATime)
 {
     Bench bench;
@@ -98,7 +98,7 @@ TEST(RecoveryInstaller, GoesThroughEveryStageOneMoveAtATime)
     EXPECT_EQ(seen, expected);
 }
 
-// uses-cert: stamp GOLD B937-5187-DDA6-CD6A
+// uses-cert: stamp GOLD 9DEB-7A27-C79E-9984
 TEST(RecoveryInstaller, LeavesTheImageInTheSlotAndSaysSo)
 {
     Bench bench;
@@ -111,7 +111,7 @@ TEST(RecoveryInstaller, LeavesTheImageInTheSlotAndSaysSo)
     EXPECT_TRUE(bench.radio.source.buffer.empty());
 }
 
-// uses-cert: stamp GOLD FCE8-1DBA-DE9E-FFF7
+// uses-cert: stamp GOLD F900-22F7-1597-397C
 TEST(RecoveryInstaller, FinishesAfterACutAtAnyMove)
 {
     for (std::size_t cut = 0; cut <= kInstallTicks; ++cut) {
@@ -128,7 +128,7 @@ TEST(RecoveryInstaller, FinishesAfterACutAtAnyMove)
     }
 }
 
-// uses-cert: stamp GOLD 8E31-13CF-DAB7-314D
+// uses-cert: stamp GOLD 6FB9-0B08-9BCA-96C0
 TEST(RecoveryInstaller, ReadsTheSlotEmptyAfterACutInTheWindow)
 {
     for (std::size_t cut = kTicksBeforeErase + 1; cut < kTicksUntilSealed;
@@ -142,7 +142,7 @@ TEST(RecoveryInstaller, ReadsTheSlotEmptyAfterACutInTheWindow)
     }
 }
 
-// uses-cert: stamp GOLD EA30-0E10-2300-7293
+// uses-cert: stamp GOLD AC80-00B6-8A39-5AE4
 TEST(RecoveryInstaller, DoesNotWriteAgainASlotThatIsAlreadyRight)
 {
     for (const std::size_t cut : {kTicksUntilSealed, kTicksUntilChecked}) {
@@ -159,7 +159,7 @@ TEST(RecoveryInstaller, DoesNotWriteAgainASlotThatIsAlreadyRight)
     }
 }
 
-// uses-cert: stamp GOLD DBC2-8C63-1E97-6CBE
+// uses-cert: stamp GOLD 0171-E213-62B8-078A
 TEST(RecoveryInstaller, WritesNothingOnceDone)
 {
     Bench bench;
@@ -174,7 +174,7 @@ TEST(RecoveryInstaller, WritesNothingOnceDone)
     EXPECT_EQ(bench.radio.source.fetches, 1U);
 }
 
-// uses-cert: stamp GOLD F18C-1196-ADAC-3867
+// uses-cert: stamp GOLD 264A-6FA8-A125-B82B
 TEST(RecoveryInstaller, RecordsASlotThatHoldsTheImageWithoutWritingIt)
 {
     Bench bench;
@@ -190,7 +190,7 @@ TEST(RecoveryInstaller, RecordsASlotThatHoldsTheImageWithoutWritingIt)
     EXPECT_EQ(bench.recordedStage(), InstallStage::Done);
 }
 
-// uses-cert: stamp GOLD 3EDE-2BCB-373E-6AAC
+// uses-cert: stamp GOLD D5F6-C834-2592-5363
 TEST(RecoveryInstaller, GoesOnAfterThreeTriesCutOverAnErasedSlot)
 {
     Bench bench;
@@ -205,7 +205,7 @@ TEST(RecoveryInstaller, GoesOnAfterThreeTriesCutOverAnErasedSlot)
     EXPECT_TRUE(bench.radio.flash.holds(bench.radio.source.published));
 }
 
-// uses-cert: stamp GOLD F20B-17E8-7CC3-DFAA
+// uses-cert: stamp GOLD 035F-5462-5142-9B8E
 TEST(RecoveryInstaller, GivesANewDigestThreeNewTries)
 {
     Bench bench;
@@ -222,7 +222,7 @@ TEST(RecoveryInstaller, GivesANewDigestThreeNewTries)
     EXPECT_TRUE(bench.radio.flash.holds(bench.radio.source.published));
 }
 
-// uses-cert: stamp GOLD 6FB1-4069-C192-CC0F
+// uses-cert: stamp GOLD 5DC3-9FB4-F886-DDA3
 TEST(RecoveryInstaller, NeverSaysDoneForASlotThatReadsBackWrong)
 {
     Bench bench;
@@ -239,7 +239,7 @@ TEST(RecoveryInstaller, NeverSaysDoneForASlotThatReadsBackWrong)
     EXPECT_TRUE(bench.radio.source.buffer.empty());
 }
 
-// uses-cert: stamp GOLD F1F4-A51C-09F5-BA83
+// uses-cert: stamp GOLD AD97-6145-DEAE-76EA
 TEST(RecoveryInstaller, LeavesFlashAndRecordAloneWhenTheDownloadFails)
 {
     Bench bench;
@@ -251,7 +251,7 @@ TEST(RecoveryInstaller, LeavesFlashAndRecordAloneWhenTheDownloadFails)
     EXPECT_FALSE(bench.radio.record.kept.has_value());
 }
 
-// uses-cert: stamp GOLD 4903-2CD9-0715-DAB0
+// uses-cert: stamp GOLD 0F3B-7002-C71D-A52C
 TEST(RecoveryInstaller, LeavesFlashAloneWhenTheBytesAreNotTheImage)
 {
     Bench bench;
@@ -264,7 +264,7 @@ TEST(RecoveryInstaller, LeavesFlashAloneWhenTheBytesAreNotTheImage)
     EXPECT_TRUE(bench.radio.source.buffer.empty());
 }
 
-// uses-cert: stamp GOLD 15C9-6B26-AB83-DAAC
+// uses-cert: stamp GOLD 6AEF-C788-FEE2-6D95
 TEST(RecoveryInstaller, AsksTheBoardAgainBeforeErasing)
 {
     Bench bench;
@@ -282,7 +282,7 @@ TEST(RecoveryInstaller, AsksTheBoardAgainBeforeErasing)
     EXPECT_EQ(run(installer), std::nullopt);
 }
 
-// uses-cert: stamp GOLD 1B62-AD40-EB63-BCAB
+// uses-cert: stamp GOLD FA66-FBB3-B43D-1236
 TEST(RecoveryInstaller, ReadsNothingWhileTheBoardRefuses)
 {
     Bench bench;
@@ -294,7 +294,7 @@ TEST(RecoveryInstaller, ReadsNothingWhileTheBoardRefuses)
     EXPECT_TRUE(bench.radio.flash.log().empty());
 }
 
-// uses-cert: stamp GOLD 17CC-7EB9-677D-E85B
+// uses-cert: stamp GOLD E4B8-F26B-8317-133A
 TEST(RecoveryInstaller, NeverWritesASlotWithAProductionImage)
 {
     Bench bench;
@@ -306,7 +306,7 @@ TEST(RecoveryInstaller, NeverWritesASlotWithAProductionImage)
     EXPECT_TRUE(bench.radio.flash.log().empty());
 }
 
-// uses-cert: stamp GOLD 2036-D835-8DB7-A62F
+// uses-cert: stamp GOLD 8AD2-8032-CC42-CD7E
 TEST(RecoveryInstaller, NamesTheSlotOfTheRuleBeforeAnyChange)
 {
     Bench bench;
@@ -319,7 +319,7 @@ TEST(RecoveryInstaller, NamesTheSlotOfTheRuleBeforeAnyChange)
     EXPECT_EQ(std::ranges::count(named, false), 0);
 }
 
-// uses-cert: stamp GOLD CFA9-1E05-A0D5-24A7
+// uses-cert: stamp GOLD B9DB-C9B6-7E21-E062
 TEST(RecoveryInstaller, TakesTheNameBackWhenTheRuleRefuses)
 {
     Bench bench;
@@ -331,7 +331,7 @@ TEST(RecoveryInstaller, TakesTheNameBackWhenTheRuleRefuses)
     EXPECT_FALSE(bench.radio.flash.aimed.has_value());
 }
 
-// uses-cert: stamp GOLD F5C3-A8AE-9C59-C2AC
+// uses-cert: stamp GOLD E777-597E-E187-DEC2
 TEST(RecoveryInstaller, ErasesNothingWhenTheTryCannotBeRecorded)
 {
     Bench bench;
@@ -342,7 +342,7 @@ TEST(RecoveryInstaller, ErasesNothingWhenTheTryCannotBeRecorded)
     EXPECT_TRUE(bench.radio.flash.log().empty());
 }
 
-// uses-cert: stamp GOLD 122D-D9B0-CF68-B774
+// uses-cert: stamp GOLD 83CC-E78F-185C-A15C
 TEST(RecoveryInstaller, RecordsTheEndAgainAfterARecordThatFailed)
 {
     Bench bench;
@@ -359,7 +359,7 @@ TEST(RecoveryInstaller, RecordsTheEndAgainAfterARecordThatFailed)
     EXPECT_EQ(bench.recordedStage(), InstallStage::Done);
 }
 
-// uses-cert: stamp GOLD E73E-4EE3-E693-C646
+// uses-cert: stamp GOLD 1329-1218-6247-5B32
 TEST(RecoveryInstaller, ReadsTheSlotEmptyAfterEveryFailedReadBack)
 {
     Bench bench;
@@ -377,7 +377,7 @@ TEST(RecoveryInstaller, ReadsTheSlotEmptyAfterEveryFailedReadBack)
     EXPECT_EQ(bench.recordedStage(), InstallStage::Erasing);
 }
 
-// uses-cert: stamp GOLD B143-730F-38DA-2366
+// uses-cert: stamp GOLD 32C9-C05E-8401-2C36
 TEST(RecoveryInstaller, ErasesTheFirstSectorOfAnImageThatReadsBackWrong)
 {
     Bench bench;
@@ -392,7 +392,7 @@ TEST(RecoveryInstaller, ErasesTheFirstSectorOfAnImageThatReadsBackWrong)
     EXPECT_EQ(bench.radio.flash.describe(), boot::SlotContent::Empty);
 }
 
-// uses-cert: stamp GOLD 77E0-817B-E5C6-8A66
+// uses-cert: stamp GOLD C459-8F5A-7C25-28DF
 TEST(RecoveryInstaller, ReadsTheSlotEmptyAfterAFirstSectorThatFailed)
 {
     Bench bench;
@@ -405,7 +405,7 @@ TEST(RecoveryInstaller, ReadsTheSlotEmptyAfterAFirstSectorThatFailed)
     EXPECT_EQ(bench.radio.flash.describe(), boot::SlotContent::Empty);
 }
 
-// uses-cert: stamp GOLD 0F98-F487-9427-75FC
+// uses-cert: stamp GOLD 58AF-50F1-BC45-C201
 TEST(RecoveryInstaller, WaitsHalfAnHourAfterAFailedDownload)
 {
     Bench bench;
@@ -425,7 +425,7 @@ TEST(RecoveryInstaller, WaitsHalfAnHourAfterAFailedDownload)
     EXPECT_EQ(bench.tries(), 1);
 }
 
-// uses-cert: stamp GOLD BFB8-6864-C683-531C
+// uses-cert: stamp GOLD AB6B-B53E-D074-8963
 TEST(RecoveryInstaller, WaitsAlsoAfterAWrongImage)
 {
     Bench bench;

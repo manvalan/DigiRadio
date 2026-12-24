@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 462F-4688-BA54-4681
+// uses-cert: stamp-file GOLD DB7F-ADA5-A124-A01A
 /// @file
 /// Construction of the installer of the recovery image.
 #include "wiring.hpp"
@@ -10,7 +10,7 @@
 namespace firmware {
 
 /// The slot is read through the OTA seam and changed through its own.
-// uses-cert: stamp GOLD 5F72-B097-F8BA-B11D
+// uses-cert: stamp GOLD 8CE7-42A7-6E6A-9F95
 RecoveryFlash::RecoveryFlash(const boot_shell::IEspOtaApi& ota) noexcept
     : slot(recovery_shell::SlotFlashParts{ota, api, hash})
 {
@@ -18,7 +18,7 @@ RecoveryFlash::RecoveryFlash(const boot_shell::IEspOtaApi& ota) noexcept
 
 /// The manifest must be of this board and of this project, as for the
 /// approval of the running image.
-// uses-cert: stamp GOLD 8310-58A4-CA9A-4813
+// uses-cert: stamp GOLD 8480-75F0-27DF-DD6B
 RecoveryDownload::RecoveryDownload(const core::IMonotonicClock& clock,
                                    const api::ISiteFetch& site)
     : source(recovery_shell::ImageFetchParts{http, heap, clock}),
@@ -28,7 +28,7 @@ RecoveryDownload::RecoveryDownload(const core::IMonotonicClock& clock,
 {
 }
 
-// uses-cert: stamp GOLD 7FE6-412E-5CC5-2F41
+// uses-cert: stamp GOLD 12D1-68A0-9B2F-18BB
 RecoveryState::RecoveryState(boot_shell::IEspNvsApi& nvs,
                              platform::AnalogGate& gate,
                              recovery_shell::SlotClaim& claim) noexcept
@@ -36,7 +36,7 @@ RecoveryState::RecoveryState(boot_shell::IEspNvsApi& nvs,
 {
 }
 
-// uses-cert: stamp GOLD 86F2-21DF-700F-FE0F
+// uses-cert: stamp GOLD 7EAC-64AC-E009-3A6E
 RecoverySchedule::RecoverySchedule(
     const recovery_shell::RecoveryPeriodicParts& parts) noexcept
     : periodic(parts),
@@ -46,7 +46,7 @@ RecoverySchedule::RecoverySchedule(
 
 /// The job takes every port of the installer; none of them is a boot
 /// control that could change which slot starts.
-// uses-cert: stamp GOLD 97B1-6214-9BE9-9CE3
+// uses-cert: stamp GOLD 880B-8623-2B35-3236
 RecoverySide::RecoverySide(const ServicesParts& parts,
                            const ServicesViews& views,
                            net_shell::IJobSlot& worker)

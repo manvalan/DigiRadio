@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA8A-3C1A-3F3E-82DA
+// uses-cert: stamp-file GOLD B53F-1F8B-2C69-B874
 /// @file
 /// Fake of the port that searches and connects Bluetooth speakers.
 #pragma once
@@ -14,7 +14,7 @@
 namespace api_test {
 
 /// What the discovery was asked.
-// uses-cert: stamp GOLD CFF3-15C2-C624-7E0E
+// uses-cert: stamp GOLD 87D0-1BA6-1364-2E87
 struct BtDiscoveryCalls {
     /// Durations of the scans run.
     std::vector<api::BtScanDuration> scans;
@@ -27,7 +27,7 @@ struct BtDiscoveryCalls {
 };
 
 /// A discovery that records what it was asked.
-// uses-cert: stamp GOLD 04A6-AE67-4856-0B39
+// uses-cert: stamp GOLD CFDB-DFB8-B335-DDAE
 class FakeBluetoothDiscovery final : public api::IBluetoothDiscovery {
 public:
     /// Failure every operation answers, when set.
@@ -40,7 +40,7 @@ public:
     /// The chosen devices.
     [[nodiscard]] std::expected<std::vector<api::BtScanHit>,
                                 api::PortFailure>
-    // uses-cert: stamp GOLD 919D-4428-31D5-7983
+    // uses-cert: stamp GOLD 5712-63C3-0AF6-AD47
     scan(api::BtScanDuration duration,
          core::Delay<core::ms> deadline) override
     {
@@ -50,7 +50,7 @@ public:
     }
 
     /// Records the speaker.
-    // uses-cert: stamp GOLD C5BA-ADFB-CCF6-966B
+    // uses-cert: stamp GOLD D760-4F42-553C-96FB
     [[nodiscard]] std::expected<void, api::PortFailure> connect(
         const api::BtConnectRequest& request,
         core::Delay<core::ms> deadline) override
@@ -61,7 +61,7 @@ public:
     }
 
     /// Counts the reconnection.
-    // uses-cert: stamp GOLD E99E-222F-97D8-48E5
+    // uses-cert: stamp GOLD FC3D-1625-B97E-B3CE
     [[nodiscard]] std::expected<void, api::PortFailure> reconnect(
         core::Delay<core::ms> deadline) override
     {

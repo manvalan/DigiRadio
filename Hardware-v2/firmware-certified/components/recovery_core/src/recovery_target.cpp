@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 015C-6577-22ED-1BE3
+// uses-cert: stamp-file GOLD 6868-F951-2DDC-EDA3
 /// @file
 /// The rule of the installer's slot.
 
@@ -6,7 +6,7 @@
 
 namespace recovery {
 
-// uses-cert: stamp GOLD EF65-C38F-EC6A-9E19
+// uses-cert: stamp GOLD 11E9-CE64-E664-B738
 std::expected<RecoverySlot, InstallRefusal> RecoveryTarget::select(
     const boot::SlotInfo& slot0, const boot::SlotInfo& slot1) noexcept
 {

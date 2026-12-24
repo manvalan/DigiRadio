@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E8F-D5B6-63B5-6F6F
+// uses-cert: stamp-file GOLD 303F-71A6-542D-7D9E
 /// @file
 /// The answers of a command the platform refused or failed.
 #pragma once

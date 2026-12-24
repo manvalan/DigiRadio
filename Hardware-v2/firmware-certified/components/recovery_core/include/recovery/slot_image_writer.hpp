@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28B2-9E43-6FE7-AB3E
+// uses-cert: stamp-file GOLD 751D-E5AD-1B7F-BD10
 /// @file
 /// Writing a checked image into the slot, one operation at a time.
 #pragma once
@@ -25,7 +25,7 @@ namespace recovery {
 ///
 /// The bytes, those of a download that passed ImageCheck or of the backup of
 /// the old image, outlive the writer.
-// uses-cert: stamp GOLD 126F-5ECA-BCAC-4630
+// uses-cert: stamp GOLD 22F7-7AEC-B59C-976D
 class SlotImageWriter {
 public:
     /// Starts at the first erase.

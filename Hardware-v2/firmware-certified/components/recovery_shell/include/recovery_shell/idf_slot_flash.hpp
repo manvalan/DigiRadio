@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3345-1229-D3C1-C494
+// uses-cert: stamp-file GOLD BAED-E4A0-5865-31B5
 /// @file
 /// The other OTA slot as the installer writes it.
 #pragma once
@@ -17,7 +17,7 @@
 namespace recovery_shell {
 
 /// What the slot is reached through; all of it outlives the slot.
-// uses-cert: stamp GOLD 7A4C-DCB8-3D95-26DB
+// uses-cert: stamp GOLD 56BC-54B7-CAE9-AF42
 struct SlotFlashParts {
     /// Finds and reads the OTA partitions and names the running one.
     const boot_shell::IEspOtaApi& ota;
@@ -29,11 +29,11 @@ struct SlotFlashParts {
 
 /// The OTA slot that is not running. No operation can reach the running
 /// one, nor bytes past the end of a slot.
-// uses-cert: stamp GOLD 0E6C-B6DF-B759-F157
+// uses-cert: stamp GOLD 5BDF-7933-7143-FB6E
 class IdfSlotFlash final : public recovery::ISlotFlash {
 public:
     /// Works through the parts.
-    // uses-cert: stamp GOLD E304-B73B-09E7-5881
+    // uses-cert: stamp GOLD B519-7986-861B-E733
     explicit IdfSlotFlash(SlotFlashParts parts) noexcept : parts_(parts) {}
 
     /// Keeps the slot the rule named; without one nothing is changed.

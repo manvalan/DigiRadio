@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21F2-A40C-420E-B4F9
+// uses-cert: stamp-file GOLD A924-7AC3-266D-8B9B
 /// @file
 /// The volume of the filesystem over esp_littlefs on U3.
 #pragma once
@@ -18,7 +18,7 @@
 namespace storage_shell {
 
 /// What the volume works with; all must outlive it.
-// uses-cert: stamp GOLD C6F1-5061-D233-1B83
+// uses-cert: stamp GOLD C9E4-225A-41C5-EE02
 struct LittleFsParts {
     /// Makes U3 a partition.
     storage::IFlashAttach& flash;
@@ -34,7 +34,7 @@ struct LittleFsParts {
 
 /// IFsVolume on U3. Calls are serialised by the caller (FsService). It
 /// never formats on its own. activity() may be asked by any task.
-// uses-cert: stamp GOLD AD3A-424C-3715-A637
+// uses-cert: stamp GOLD 1AF4-35E0-5B32-9BE4
 class LittleFsVolume final : public storage::IFsVolume,
                              public storage::IU3Activity {
 public:
@@ -60,7 +60,7 @@ public:
         const override;
 
     /// Erasing for as long as a format() runs.
-    // uses-cert: stamp GOLD 29F4-A8E6-64DA-FF7A
+    // uses-cert: stamp GOLD 27DB-CA96-BDA4-7D56
     [[nodiscard]] storage::U3Activity activity() const override
     {
         return activity_.load();

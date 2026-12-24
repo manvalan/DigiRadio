@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55C0-7476-F006-6873
+// uses-cert: stamp-file GOLD 612E-834C-9BDD-59A5
 /// @file
 /// The "recovery" member of a manifest as JSON text.
 #pragma once
@@ -10,7 +10,7 @@
 namespace api_test {
 
 /// The members of a good "recovery".
-// uses-cert: stamp GOLD C5DC-949B-0D8A-22D7
+// uses-cert: stamp GOLD C84B-E5FE-66AC-F6CF
 inline Members goodRecovery()
 {
     return {{"version", jsonText("v1.2.3")},
@@ -21,7 +21,7 @@ inline Members goodRecovery()
 }
 
 /// The good manifest with this text as "recovery".
-// uses-cert: stamp GOLD 84B4-C920-2581-2072
+// uses-cert: stamp GOLD 348A-9E7E-EAD6-7552
 inline std::string manifestOffering(const std::string& recovery)
 {
     Members members = goodMembers();

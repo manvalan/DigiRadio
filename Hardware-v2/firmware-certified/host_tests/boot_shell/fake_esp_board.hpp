@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7EC8-48FB-BE09-84FE
+// uses-cert: stamp-file GOLD 7EF4-1122-820C-2858
 /// @file
 /// Fakes of the app, reset, GPIO and restart seams of the boot-shell tests.
 /// Each keeps what the test set and what the shell asked, in its own fields.
@@ -17,7 +17,7 @@
 namespace boot_shell_test {
 
 /// Reset seam that reports the reset code the test set.
-// uses-cert: stamp GOLD C285-B5DD-B543-373A
+// uses-cert: stamp GOLD 9434-EB27-310B-BFA0
 class FakeEspResetApi final : public boot_shell::IEspResetApi {
 public:
     /// Reports the given raw reset code from now on.
@@ -31,7 +31,7 @@ private:
 };
 
 /// App seam that reports the image digest the test set.
-// uses-cert: stamp GOLD A7B2-961E-B5DB-A3E2
+// uses-cert: stamp GOLD 76B2-0F08-22DB-0A58
 class FakeEspAppApi final : public boot_shell::IEspAppApi {
 public:
     /// Reports the given digest from now on, as after an update.
@@ -45,7 +45,7 @@ private:
 };
 
 /// What the tests set and read on the fake GPIO seam.
-// uses-cert: stamp GOLD 01B7-B9C7-0302-EC31
+// uses-cert: stamp GOLD CC98-FDB8-A435-A1F9
 struct GpioState {
     /// Result code of the configuration call.
     boot_shell::EspCode configureResult = boot_shell::kEspOk;
@@ -61,7 +61,7 @@ struct GpioState {
 };
 
 /// GPIO seam with one pin, configured and read according to its state.
-// uses-cert: stamp GOLD CA97-5F33-4C31-6976
+// uses-cert: stamp GOLD BACA-6BF5-B29D-6A3A
 class FakeEspGpioApi final : public boot_shell::IEspGpioApi {
 public:
     /// Everything the tests set and read on this fake.
@@ -77,7 +77,7 @@ public:
 };
 
 /// Restart seam that records each delay it was asked for, without rebooting.
-// uses-cert: stamp GOLD 1BFC-A045-5F91-90EC
+// uses-cert: stamp GOLD BDB5-C35E-9620-F280
 class FakeEspRestartApi final : public boot_shell::IEspDeferredRestart {
 public:
     /// Records the delay and does not reboot.

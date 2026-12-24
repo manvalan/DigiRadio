@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CFEB-7B53-026A-63EF
+// uses-cert: stamp-file GOLD F7AF-7110-2A52-136E
 /// @file
 /// The digest an ESP-IDF application image carries at its end.
 #pragma once
@@ -12,7 +12,7 @@
 namespace recovery {
 
 /// The digest appended to an image and the bytes it speaks for.
-// uses-cert: stamp GOLD 5E70-783D-15B3-8601
+// uses-cert: stamp GOLD ED64-B9B7-6368-A089
 struct AppendedDigest {
     /// The digest as it is stored: the one esp_partition_get_sha256 gives.
     core::Sha256Digest stored;

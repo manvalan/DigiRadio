@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD40-BBC6-C1DA-CDD0
+// uses-cert: stamp-file GOLD 6138-9486-03F8-9789
 /// @file
 /// The rules of the address of a recovery image.
 
@@ -13,7 +13,7 @@ namespace recovery {
 namespace {
 
 /// The file named after the release folder of the site, if the text is in it.
-// uses-cert: stamp GOLD B289-8C64-01AD-78D7
+// uses-cert: stamp GOLD 61A6-EB24-F8B8-0805
 std::optional<std::string_view> fileOfRelease(std::string_view text)
 {
     if (!text.starts_with(kSiteBase)) {
@@ -27,7 +27,7 @@ std::optional<std::string_view> fileOfRelease(std::string_view text)
 }
 
 /// True for a file name that stays inside the folder.
-// uses-cert: stamp GOLD 564C-CA17-1BC9-38DF
+// uses-cert: stamp GOLD 6FE3-EAAE-2D09-AF0D
 bool staysInFolder(std::string_view file)
 {
     return !file.empty() &&
@@ -37,7 +37,7 @@ bool staysInFolder(std::string_view file)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5542-449A-891B-759B
+// uses-cert: stamp GOLD E7A2-12B5-4FBE-EE72
 std::optional<ImageUrl> ImageUrl::parse(std::string_view text)
 {
     const auto file = fileOfRelease(text);
@@ -47,7 +47,7 @@ std::optional<ImageUrl> ImageUrl::parse(std::string_view text)
     return ImageUrl(std::string(text));
 }
 
-// uses-cert: stamp GOLD 4613-8D22-8A7B-A300
+// uses-cert: stamp GOLD 89DC-6052-8BAA-FE2C
 ImageUrl::ImageUrl(std::string text) : text_(std::move(text)) {}
 
 }  // namespace recovery

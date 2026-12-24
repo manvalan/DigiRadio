@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A7A-C1E6-54B7-D272
+// uses-cert: stamp-file GOLD E212-F46B-8607-466B
 /// @file
 /// Values shared by the tests of the installer.
 #pragma once
@@ -11,21 +11,21 @@
 namespace recovery_test {
 
 /// The digest of the offered image.
-// uses-cert: stamp GOLD 1529-91DE-19FB-1EB0
+// uses-cert: stamp GOLD F765-0773-F448-70DC
 inline core::Sha256Digest offeredDigest()
 {
     return recovery::digestFromHex(kDigestHex).value();
 }
 
 /// The digest of another image.
-// uses-cert: stamp GOLD 47BB-0791-3F76-DEFD
+// uses-cert: stamp GOLD 0E74-CEBC-AB60-C211
 inline core::Sha256Digest otherDigest()
 {
     return recovery::digestFromHex(kOtherDigestHex).value();
 }
 
 /// A board that lets the installation start.
-// uses-cert: stamp GOLD B5F8-C378-E00E-F55F
+// uses-cert: stamp GOLD 5BD9-EEB1-3B5C-0184
 inline recovery::BoardFacts readyBoard()
 {
     return {recovery::ImageTrust::Confirmed,  recovery::ListeningHour::Closed,
@@ -35,7 +35,7 @@ inline recovery::BoardFacts readyBoard()
 }
 
 /// A record of this digest after this many tries.
-// uses-cert: stamp GOLD AFAA-A30B-6321-4B1D
+// uses-cert: stamp GOLD 8D7F-82C7-D278-CBDE
 inline recovery::InstallRecord recordOf(const core::Sha256Digest& digest,
                                         std::uint8_t tries,
                                         recovery::InstallStage stage)

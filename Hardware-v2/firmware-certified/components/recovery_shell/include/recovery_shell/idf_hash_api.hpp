@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B09F-AFF0-2641-4F9E
+// uses-cert: stamp-file GOLD 70BC-4151-8AB1-AECB
 /// @file
 /// The hash seam over the PSA crypto of ESP-IDF. Target only.
 #pragma once
@@ -9,7 +9,7 @@
 namespace recovery_shell {
 
 /// One PSA SHA-256 operation.
-// uses-cert: stamp GOLD 36BB-12B2-FD41-5A0F
+// uses-cert: stamp GOLD B54C-4425-7511-5AED
 class IdfHashApi final : public IEspHashApi {
 public:
     /// Initialises PSA and starts an operation.

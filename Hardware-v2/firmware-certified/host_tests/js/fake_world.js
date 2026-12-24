@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3CB-B224-09A5-CD2E
+// uses-cert: stamp-file GOLD BB14-404E-1426-10B7
 // A fake radio, site and phone behind one fetch, on a fake clock. The
 // phone is on one network at a time: "home" or the safe image's "safeAp".
 // The safe image joins the home network on the radio's address unless
@@ -10,12 +10,12 @@ const site = "https://digiradio.michelebigi.it/firmware/v2/";
 const home = "http://192.168.1.20";
 const safeAp = "http://192.168.4.1";
 const safeName = "DigiRadio-SAFE-A1B2";
-// uses-cert: stamp GOLD BEFA-E13C-ACD7-373C
+// uses-cert: stamp GOLD BC7F-13F3-A036-6A6F
 const json = (value, status = 200) =>
   new Response(JSON.stringify(value), { status });
-// uses-cert: stamp GOLD 946C-9841-5F89-E98F
+// uses-cert: stamp GOLD 2FA9-1677-78E4-6845
 const opaque = () => ({ type: "opaque", status: 0, body: null });
-// uses-cert: stamp GOLD E08D-BA2E-807A-E118
+// uses-cert: stamp GOLD 8898-3C4B-442A-EC31
 const unreachable = () => new TypeError("network error");
 
 // The "recovery" of a health card with nothing to say.
@@ -24,45 +24,45 @@ const healthy = Object.freeze({ safe_return: "ok", brownout_count: 0,
 
 // A localStorage that keeps its items in a Map.
 class FakeStorage {
-  // uses-cert: stamp GOLD 8F75-C731-2A45-97F9
+  // uses-cert: stamp GOLD 7503-CF08-D6B6-74C7
   constructor() {
     this.items = new Map();
   }
 
-  // uses-cert: stamp GOLD 95D2-FA73-6BCA-AFE1
+  // uses-cert: stamp GOLD 8C15-D670-D1CE-1774
   getItem(key) {
     return this.items.has(key) ? this.items.get(key) : null;
   }
 
-  // uses-cert: stamp GOLD 118D-E58B-F2A0-2E01
+  // uses-cert: stamp GOLD 6A67-FF08-7099-632D
   setItem(key, value) {
     this.items.set(key, String(value));
   }
 
-  // uses-cert: stamp GOLD F7E7-E718-6719-537C
+  // uses-cert: stamp GOLD F199-94EE-C400-83CD
   removeItem(key) {
     this.items.delete(key);
   }
 }
 
 class FakeWorld {
-  // uses-cert: stamp GOLD 0B66-403F-F4B8-0DDE
+  // uses-cert: stamp GOLD F1E2-2D9A-A98C-47C3
   constructor({ image = makeImage(), manifest, running = "v1.2.0" } = {}) {
     Object.assign(this, { image, version: running, mode: "production",
       phone: "home", time: 0, pending: [], log: [], safeAtHome: true,
       safeBootMs: 10000, storage: new FakeStorage(), recovery: healthy });
     this.manifest = manifest || makeManifest(image);
-    // uses-cert: stamp GOLD 18A7-BACD-F192-D956
+    // uses-cert: stamp GOLD A1C6-840F-4A2A-ECEA
     this.safeAnswer = () => {
       this.reboot("safe", this.version, this.safeBootMs);
       return json({});
     };
-    // uses-cert: stamp GOLD ECD1-E88C-EB79-1337
+    // uses-cert: stamp GOLD 089C-8E9A-14BF-6B34
     this.otaAnswer = () => {
       this.reboot("production", this.manifest.version);
       return opaque();
     };
-    // uses-cert: stamp GOLD 2D89-A1FB-0AD8-9B08
+    // uses-cert: stamp GOLD 4B3E-BD3F-0BED-6410
     this.homeOtaAnswer = () => {
       this.reboot("production", this.manifest.version);
       return new Response("OK");
@@ -75,23 +75,23 @@ class FakeWorld {
     this.sleep = this.sleep.bind(this);
   }
 
-  // uses-cert: stamp GOLD 83F3-C2BE-00D7-F23F
+  // uses-cert: stamp GOLD 9018-6EA7-0B6A-7569
   deps() {
-    // uses-cert: stamp GOLD CFBD-45EF-BD51-6C6D
+    // uses-cert: stamp GOLD 9495-F952-4B61-DB8B
     return { fetch: this.fetch, sleep: this.sleep, now: () => this.time,
       storage: this.storage };
   }
 
   // The radio answers for 2 s more, is silent, then is in `mode` after
   // upMs (10 s unless said).
-  // uses-cert: stamp GOLD FE8D-3A0B-A56A-9387
+  // uses-cert: stamp GOLD FC38-C93E-7E88-FE7D
   reboot(mode, version = this.version, upMs = 10000) {
     this.pending = [
       { at: this.time + 2000, mode: "down", version: this.version },
       { at: this.time + upMs, mode, version }];
   }
 
-  // uses-cert: stamp GOLD 50D6-D1A7-0CFA-03FC
+  // uses-cert: stamp GOLD 0A6F-A58D-4687-9DBA
   async sleep(ms) {
     this.time += ms;
     while (this.pending.length && this.pending[0].at <= this.time) {
@@ -100,7 +100,7 @@ class FakeWorld {
     }
   }
 
-  // uses-cert: stamp GOLD F245-7635-B832-C33B
+  // uses-cert: stamp GOLD F7EC-223B-2AB5-ED1C
   async fetch(url, options = {}) {
     const method = options.method || "GET";
     this.log.push({ method, url, options, phone: this.phone,
@@ -114,7 +114,7 @@ class FakeWorld {
       : this.atHome(method, url.replace(home, ""), options);
   }
 
-  // uses-cert: stamp GOLD 737A-D074-75AE-B7F9
+  // uses-cert: stamp GOLD B1B7-1709-AA23-6A67
   production(method, path) {
     if (this.mode !== "production") {
       throw unreachable();
@@ -130,7 +130,7 @@ class FakeWorld {
     return new Response("Nothing matches the given URI", { status: 404 });
   }
 
-  // uses-cert: stamp GOLD 140C-15E5-3CD8-2D15
+  // uses-cert: stamp GOLD B436-7B1A-44C4-1757
   info() {
     return { board: "digiradio-v2", project: "digiradio_certified",
       version: this.version, sha256: sha(new Uint8Array(1)),
@@ -138,7 +138,7 @@ class FakeWorld {
       ...this.safeNetwork };
   }
 
-  // uses-cert: stamp GOLD 4354-CEF6-DCA1-BFE2
+  // uses-cert: stamp GOLD 3F33-58C2-84E3-895C
   safe(method, path, options) {
     if (this.phone !== "safeAp" || this.mode !== "safe") {
       throw unreachable();
@@ -148,7 +148,7 @@ class FakeWorld {
   }
 
   // What answers on the radio's home address, for a phone at home.
-  // uses-cert: stamp GOLD 2B52-BFA8-CA4F-5A20
+  // uses-cert: stamp GOLD AD6B-DA58-183A-86A6
   atHome(method, path, options) {
     if (this.phone !== "home") {
       throw unreachable();
@@ -158,17 +158,17 @@ class FakeWorld {
   }
 
   // The safe image on the home network: the OTA route and nothing else.
-  // uses-cert: stamp GOLD CE5E-E992-9B20-6D82
+  // uses-cert: stamp GOLD ECB0-103B-D731-FB71
   safeHome(method, path, options) {
     return method === "POST" && path === "/api/system/ota"
       ? this.homeOtaAnswer(options)
       : new Response("Nothing matches the given URI", { status: 404 });
   }
 
-  // uses-cert: stamp GOLD AC95-D78A-899E-0CB3
+  // uses-cert: stamp GOLD B066-A7F1-5386-9D35
   posts(path) {
     return this.log.filter(
-      // uses-cert: stamp GOLD 3C75-DD87-8EAD-56A2
+      // uses-cert: stamp GOLD AA9F-77F5-DDEF-F806
       (entry) => entry.method === "POST" && entry.url.endsWith(path));
   }
 }

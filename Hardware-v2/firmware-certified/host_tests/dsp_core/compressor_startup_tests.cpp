@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 98D0-113E-051B-F517
+// uses-cert: stamp-file GOLD 0FFC-422B-36DE-4E86
 /// @file
 /// Host tests of the compressor curve loaded as part of the DSP start-up.
 
@@ -26,7 +26,7 @@ using dsp::test::Loaded;
 using dsp::test::TaskBench;
 
 /// True for a cell of one of the compressor tables.
-// uses-cert: stamp GOLD 9207-76D9-6F30-4313
+// uses-cert: stamp GOLD 6FDF-94F1-5B1E-E816
 bool inCurves(const Loaded& loaded)
 {
     return std::ranges::any_of(dsp::test::kCompressorTables,
@@ -37,7 +37,7 @@ bool inCurves(const Loaded& loaded)
 }
 
 /// True for a master volume cell.
-// uses-cert: stamp GOLD 09D9-65C4-11A4-26C1
+// uses-cert: stamp GOLD 5AEA-FC5D-6FA3-71C1
 bool isMasterVolume(const Loaded& loaded)
 {
     return loaded.cell == dsp::test::kMasterVolLeftCell
@@ -45,7 +45,7 @@ bool isMasterVolume(const Loaded& loaded)
 }
 
 /// Transfers of a healthy start-up.
-// uses-cert: stamp GOLD 4B82-04B2-BA09-0996
+// uses-cert: stamp GOLD C7F9-AA9E-B0D0-A54B
 std::size_t startupCalls()
 {
     Bench bench;
@@ -55,7 +55,7 @@ std::size_t startupCalls()
 
 /// A failed start-up is published with its cause, and neither the volume nor
 /// an unmute gets through: the output stays silent.
-// uses-cert: stamp GOLD D230-5F71-930B-7A01
+// uses-cert: stamp GOLD 04A7-42F2-4432-DE42
 void expectSilentFailure(TaskBench& bench, dsp::DspError cause)
 {
     EXPECT_EQ(bench.service.state(), dsp::DspState::Failed);
@@ -69,7 +69,7 @@ void expectSilentFailure(TaskBench& bench, dsp::DspError cause)
 }  // namespace
 
 /// A successful download ends with the v1 curve in the chip.
-// uses-cert: stamp GOLD C24B-5FEF-F49C-A6E6
+// uses-cert: stamp GOLD 245C-0D96-916D-5396
 TEST(CompressorStartup, LoadsTheV1CurveAfterTheDownload)
 {
     Bench bench;
@@ -79,7 +79,7 @@ TEST(CompressorStartup, LoadsTheV1CurveAfterTheDownload)
 }
 
 /// A volume asked for before the chip is up is written after the curve.
-// uses-cert: stamp GOLD FEEC-28A4-3EC3-60C7
+// uses-cert: stamp GOLD 00BB-C589-45C0-5CD6
 TEST(CompressorStartup, TheCurveIsInBeforeAnyVolumeWrite)
 {
     TaskBench bench;
@@ -93,7 +93,7 @@ TEST(CompressorStartup, TheCurveIsInBeforeAnyVolumeWrite)
 }
 
 /// A chip that lost its supply gets the curve again.
-// uses-cert: stamp GOLD 4F31-CAA4-C66A-1343
+// uses-cert: stamp GOLD F0E5-E409-CBC4-B5B0
 TEST(CompressorStartup, LoadsTheCurveAgainAfterAnAnalogCycle)
 {
     TaskBench bench;
@@ -110,7 +110,7 @@ TEST(CompressorStartup, LoadsTheCurveAgainAfterAnAnalogCycle)
 }
 
 /// A transfer that fails halfway through the curves fails the start-up.
-// uses-cert: stamp GOLD 6BB4-CC29-F664-6591
+// uses-cert: stamp GOLD CE6D-9DF2-8DA9-DD66
 TEST(CompressorStartup, FailureHalfwayStaysSilentAndIsReported)
 {
     TaskBench bench;
@@ -126,7 +126,7 @@ TEST(CompressorStartup, FailureHalfwayStaysSilentAndIsReported)
 }
 
 /// A word that does not read back fails the start-up too.
-// uses-cert: stamp GOLD 913E-8FB4-E951-0108
+// uses-cert: stamp GOLD FFB6-6E92-AD70-13B0
 TEST(CompressorStartup, WordThatDoesNotReadBackStaysSilent)
 {
     TaskBench bench;

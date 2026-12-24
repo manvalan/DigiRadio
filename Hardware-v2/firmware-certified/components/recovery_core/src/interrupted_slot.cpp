@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C41-ED8E-B078-2C25
+// uses-cert: stamp-file GOLD 7371-91F6-9A6B-C2DC
 /// @file
 /// Reading back, or emptying, a slot left by a try that did not end.
 
@@ -8,7 +8,7 @@
 
 namespace recovery {
 
-// uses-cert: stamp GOLD 6F38-6475-682E-3DD8
+// uses-cert: stamp GOLD 6D05-C7C4-6DE6-BF23
 InstallRefusal InterruptedSlot::judge(const InstallerPorts& ports,
                                       const RecoveryEntry& entry,
                                       const InstallJournal& journal,
@@ -25,7 +25,7 @@ InstallRefusal InterruptedSlot::judge(const InstallerPorts& ports,
     return InstallRefusal::Flash;
 }
 
-// uses-cert: stamp GOLD C726-8F41-4E72-8BC0
+// uses-cert: stamp GOLD 3B71-FAA2-9428-E635
 bool InterruptedSlot::readsBack(const ISlotFlash& flash,
                                 const RecoveryEntry& entry)
 {

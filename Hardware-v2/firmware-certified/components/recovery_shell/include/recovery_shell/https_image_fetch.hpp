@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC6C-DBE2-72FC-34FC
+// uses-cert: stamp-file GOLD 3EFA-8374-CB6B-77A1
 /// @file
 /// The download of a recovery image into external RAM.
 #pragma once
@@ -16,7 +16,7 @@
 namespace recovery_shell {
 
 /// What the download goes through; all of it outlives the source.
-// uses-cert: stamp GOLD D5C8-2FED-9425-4E19
+// uses-cert: stamp GOLD 58D9-FFD8-1D31-E07A
 struct ImageFetchParts {
     /// HTTPS client: certificate bundle, no redirect followed.
     boot_shell::IEspSiteApi& api;
@@ -29,7 +29,7 @@ struct ImageFetchParts {
 /// Downloads the file of an entry, whose address can only be one of the
 /// release folder of the site. It reads at most the bytes the entry says,
 /// and a body that is longer or shorter is a failure.
-// uses-cert: stamp GOLD 638A-B127-1348-CAB6
+// uses-cert: stamp GOLD 2868-B7DB-64D3-3F41
 class HttpsImageFetch final : public recovery::IImageSource {
 public:
     /// Works through the parts.

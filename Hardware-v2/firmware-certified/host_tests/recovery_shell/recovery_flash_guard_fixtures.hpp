@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8EA6-E37B-AE56-DA85
+// uses-cert: stamp-file GOLD D9B2-3CB0-32E2-236F
 /// @file
 /// The partition table of the guard tests (partitions.csv, and a data store
 /// of the Si4684).

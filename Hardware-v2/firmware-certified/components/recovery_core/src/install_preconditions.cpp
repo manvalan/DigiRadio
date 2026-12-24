@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFD2-14C4-23C8-19AF
+// uses-cert: stamp-file GOLD A84B-25F2-2445-D5A9
 /// @file
 /// The conditions of an installation.
 
@@ -8,7 +8,7 @@
 
 namespace recovery {
 
-// uses-cert: stamp GOLD 3409-BD8D-59C1-48E9
+// uses-cert: stamp GOLD 588C-E469-95CA-3469
 std::expected<void, InstallRefusal> InstallPreconditions::check(
     const InstallInputs& inputs) noexcept
 {
@@ -16,7 +16,7 @@ std::expected<void, InstallRefusal> InstallPreconditions::check(
         [&inputs] { return checkHistory(inputs); });
 }
 
-// uses-cert: stamp GOLD F7A4-1367-72BD-2C4E
+// uses-cert: stamp GOLD 47D0-8AE9-966D-A20D
 std::expected<void, InstallRefusal> InstallPreconditions::checkBoard(
     const BoardFacts& board) noexcept
 {
@@ -25,7 +25,7 @@ std::expected<void, InstallRefusal> InstallPreconditions::checkBoard(
         .and_then([&board] { return checkMeans(board); });
 }
 
-// uses-cert: stamp GOLD 74D0-81AE-70B1-63C8
+// uses-cert: stamp GOLD 8165-8110-03C5-AF77
 InstallPreconditions::Verdict InstallPreconditions::checkImage(
     const BoardFacts& board) noexcept
 {
@@ -36,7 +36,7 @@ InstallPreconditions::Verdict InstallPreconditions::checkImage(
     return {};
 }
 
-// uses-cert: stamp GOLD 2C0E-77B0-C506-4B77
+// uses-cert: stamp GOLD 5AE2-CD35-80F2-8B31
 InstallPreconditions::Verdict InstallPreconditions::checkQuiet(
     const BoardFacts& board) noexcept
 {
@@ -52,7 +52,7 @@ InstallPreconditions::Verdict InstallPreconditions::checkQuiet(
     return {};
 }
 
-// uses-cert: stamp GOLD D3D1-C5AF-01FE-B7E8
+// uses-cert: stamp GOLD C9AF-A14F-F24D-2B24
 InstallPreconditions::Verdict InstallPreconditions::checkMeans(
     const BoardFacts& board) noexcept
 {
@@ -65,7 +65,7 @@ InstallPreconditions::Verdict InstallPreconditions::checkMeans(
     return {};
 }
 
-// uses-cert: stamp GOLD 9026-3762-F53E-A621
+// uses-cert: stamp GOLD 7936-47EE-5768-F76B
 InstallPreconditions::Verdict InstallPreconditions::checkHistory(
     const InstallInputs& inputs) noexcept
 {
@@ -79,7 +79,7 @@ InstallPreconditions::Verdict InstallPreconditions::checkHistory(
 }
 
 /// Only an intact slot has a last try.
-// uses-cert: stamp GOLD 985F-6B95-835B-3D64
+// uses-cert: stamp GOLD E095-C512-AAE3-8961
 InstallPreconditions::Verdict InstallPreconditions::checkTries(
     const InstallInputs& inputs) noexcept
 {

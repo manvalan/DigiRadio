@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C534-D0CD-664B-9916
+// uses-cert: stamp-file GOLD 5517-3991-F936-BC68
 /// @file
 /// The climb on its own: its ends, its cancel and two tasks on it. Also run
 /// under ThreadSanitizer.
@@ -15,11 +15,11 @@
 namespace {
 
 /// Counts the steps and keeps the last.
-// uses-cert: stamp GOLD 1EEE-DCEE-293A-8F67
+// uses-cert: stamp GOLD C4D4-0705-08DB-48F7
 class CountingVolume final : public svc::IVolume {
 public:
     /// Takes every volume.
-    // uses-cert: stamp GOLD 840A-897F-F690-70F5
+    // uses-cert: stamp GOLD 6C0E-416E-FC9B-D079
     std::expected<void, svc::VolumeError> setVolume(
         core::VolumeLevel volume) override
     {
@@ -33,7 +33,7 @@ public:
 };
 
 /// Ticks often enough for a whole climb.
-// uses-cert: stamp GOLD 991C-633E-F04C-D8CD
+// uses-cert: stamp GOLD A940-1512-A357-6E53
 void climb(svc::ResumeRamp& ramp)
 {
     for (std::size_t i = 0; i < svc_test::kConcurrentCalls; ++i) {
@@ -41,7 +41,7 @@ void climb(svc::ResumeRamp& ramp)
     }
 }
 
-// uses-cert: stamp GOLD 8D1F-A532-1EBC-0AB3
+// uses-cert: stamp GOLD F011-DD29-577C-31CC
 TEST(ResumeRamp, DoesNothingBeforeAStart)
 {
     CountingVolume volume;
@@ -50,7 +50,7 @@ TEST(ResumeRamp, DoesNothingBeforeAStart)
     EXPECT_EQ(volume.sets, 0);
 }
 
-// uses-cert: stamp GOLD 4FD7-A30D-F84C-B80F
+// uses-cert: stamp GOLD 56C3-21BD-10AD-B3CF
 TEST(ResumeRamp, ACancelHoldsUntilItIsArmedAgain)
 {
     CountingVolume volume;
@@ -66,7 +66,7 @@ TEST(ResumeRamp, ACancelHoldsUntilItIsArmedAgain)
 }
 
 /// After a cancel returns, no step follows it.
-// uses-cert: stamp GOLD C6FD-A569-1AF2-580E
+// uses-cert: stamp GOLD 6C7A-2FF7-D2B1-CBC3
 TEST(ResumeRamp, ACancelFromAnotherTaskIsNotOvertaken)
 {
     CountingVolume volume;
@@ -80,7 +80,7 @@ TEST(ResumeRamp, ACancelFromAnotherTaskIsNotOvertaken)
 }
 
 /// The ceiling is a bounded value: 0 dB is no resume ceiling.
-// uses-cert: stamp GOLD D692-7E1F-41B0-E29F
+// uses-cert: stamp GOLD 309E-C527-7B9F-732F
 TEST(ResumeRamp, TheResumeCeilingCannotBeLoud)
 {
     EXPECT_FALSE(svc::ResumeCeiling::make(core::Level<core::ddB>{0}));

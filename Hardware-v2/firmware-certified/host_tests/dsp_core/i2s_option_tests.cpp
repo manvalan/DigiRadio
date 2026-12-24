@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CDD-3D9D-B5F6-D4DE
+// uses-cert: stamp-file GOLD B208-7BF7-CCC7-F299
 /// @file
 /// Host tests of the per-board option "ESP32 I2S off".
 
@@ -25,7 +25,7 @@ using Buffer = std::vector<std::uint8_t>;
 using Stored = dsp::StoredEspI2s;
 
 /// Passes when the stored answer resolves to this value and origin.
-// uses-cert: stamp GOLD B354-C0BA-964E-F297
+// uses-cert: stamp GOLD 46FA-78C5-15F0-A483
 void expectSetting(const Stored& stored, dsp::Esp32I2s value,
                    dsp::OptionOrigin origin)
 {
@@ -35,7 +35,7 @@ void expectSetting(const Stored& stored, dsp::Esp32I2s value,
 }
 
 /// The two bytes of a register value, high byte first.
-// uses-cert: stamp GOLD CFF7-8E70-E045-3054
+// uses-cert: stamp GOLD 90FC-C3F2-216C-BF6B
 Buffer registerBytes(std::uint16_t value)
 {
     return {static_cast<std::uint8_t>(value >> dsp::kByteBits),
@@ -43,7 +43,7 @@ Buffer registerBytes(std::uint16_t value)
 }
 
 /// The committed image of program v5.
-// uses-cert: stamp GOLD 1283-245F-41C1-FF91
+// uses-cert: stamp GOLD A025-F2B5-1C63-49F8
 Buffer committedImage()
 {
     std::ifstream file{DSP_PROGRAM_V5_PATH, std::ios::binary};
@@ -51,7 +51,7 @@ Buffer committedImage()
 }
 
 /// The result of the image check on these bytes.
-// uses-cert: stamp GOLD A409-A304-EE09-90B9
+// uses-cert: stamp GOLD 89F9-1580-2A86-CDDD
 std::expected<void, dsp::DspError> checked(
     std::span<const std::uint8_t> bytes)
 {
@@ -63,7 +63,7 @@ std::expected<void, dsp::DspError> checked(
 }
 
 /// The register values the bus received for SERIAL_BYTE_5_0, in order.
-// uses-cert: stamp GOLD 954C-E9D9-40A9-87CF
+// uses-cert: stamp GOLD 6102-365E-FED5-E8B0
 std::vector<Buffer> serialByteWrites(const dsp::fakes::FakeAdauBus& bus)
 {
     std::vector<Buffer> values;
@@ -79,11 +79,11 @@ std::vector<Buffer> serialByteWrites(const dsp::fakes::FakeAdauBus& bus)
 }
 
 /// Registers on a fake bus.
-// uses-cert: stamp GOLD 0DD2-6BF2-1EBB-82B8
+// uses-cert: stamp GOLD D171-5933-F95A-24ED
 class VerifyI2sTest : public ::testing::Test {
 protected:
     /// Verifies the option against a chip that holds this value.
-    // uses-cert: stamp GOLD E781-C91A-377C-BB72
+    // uses-cert: stamp GOLD 899E-7739-BB95-9C20
     std::expected<void, dsp::DspError> verifyHolding(
         std::uint16_t value, dsp::Esp32I2s option)
     {
@@ -99,7 +99,7 @@ protected:
 }  // namespace
 
 /// The NVS names are the ones of the legacy firmware and fit the limit.
-// uses-cert: stamp GOLD A95C-3C6F-D19C-5F86
+// uses-cert: stamp GOLD 95ED-B8C4-0900-924A
 TEST(BoardOptionNames, AreTheLegacyOnes)
 {
     EXPECT_EQ(dsp::kBoardNvsNamespace, dsp::test::kBoardNamespaceName);
@@ -108,7 +108,7 @@ TEST(BoardOptionNames, AreTheLegacyOnes)
 }
 
 /// An option that was read is kept.
-// uses-cert: stamp GOLD 32F9-97D6-527B-FC13
+// uses-cert: stamp GOLD 38A3-8592-04E9-B237
 TEST(ResolveEspI2sSetting, KeepsAReadValue)
 {
     expectSetting(Stored{dsp::Esp32I2s::On}, dsp::Esp32I2s::On,
@@ -118,7 +118,7 @@ TEST(ResolveEspI2sSetting, KeepsAReadValue)
 }
 
 /// No key: no clock is driven toward the ESP32.
-// uses-cert: stamp GOLD AEA5-F140-674F-A50C
+// uses-cert: stamp GOLD 173A-3D48-7D96-2DE5
 TEST(ResolveEspI2sSetting, AnAbsentOptionIsOff)
 {
     expectSetting(Stored{std::nullopt}, dsp::Esp32I2s::Off,
@@ -126,7 +126,7 @@ TEST(ResolveEspI2sSetting, AnAbsentOptionIsOff)
 }
 
 /// A failed read is Off too, and is not reported as a missing key.
-// uses-cert: stamp GOLD 7D96-C748-49AA-5686
+// uses-cert: stamp GOLD 47FD-0DEE-4721-C79E
 TEST(ResolveEspI2sSetting, AFailedReadIsOff)
 {
     expectSetting(std::unexpected(dsp::DspError::BadArgument),
@@ -134,7 +134,7 @@ TEST(ResolveEspI2sSetting, AFailedReadIsOff)
 }
 
 /// The names of the value are those of the safe image endpoint.
-// uses-cert: stamp GOLD D519-9910-4B17-CEE9
+// uses-cert: stamp GOLD 4521-8DDB-DF0D-1EEF
 TEST(SettingNames, NameTheValue)
 {
     EXPECT_EQ(dsp::toText(dsp::Esp32I2s::On), dsp::test::kOnName);
@@ -142,7 +142,7 @@ TEST(SettingNames, NameTheValue)
 }
 
 /// Each origin has its own name.
-// uses-cert: stamp GOLD 8EB3-13F8-B8C4-AD9D
+// uses-cert: stamp GOLD 6B00-87C5-EF59-F0E7
 TEST(SettingNames, NameTheOrigin)
 {
     EXPECT_EQ(dsp::toText(dsp::OptionOrigin::Read), dsp::test::kReadName);
@@ -152,7 +152,7 @@ TEST(SettingNames, NameTheOrigin)
 }
 
 /// Off replaces SERIAL_BYTE_5_0 with the slave value.
-// uses-cert: stamp GOLD 498D-C22A-EFD5-D675
+// uses-cert: stamp GOLD 782C-B6C4-675E-7F08
 TEST(I2sOverride, OffMakesOutputOneSlave)
 {
     const auto replacement = dsp::i2sOverrideFor(dsp::Esp32I2s::Off);
@@ -162,14 +162,14 @@ TEST(I2sOverride, OffMakesOutputOneSlave)
 }
 
 /// On keeps the value of the program.
-// uses-cert: stamp GOLD 7C16-7EFA-02DB-1FD0
+// uses-cert: stamp GOLD DFEA-21D0-AA4A-D54A
 TEST(I2sOverride, OnKeepsTheProgramValue)
 {
     EXPECT_FALSE(dsp::i2sOverrideFor(dsp::Esp32I2s::On));
 }
 
 /// The offset is found only inside a register write.
-// uses-cert: stamp GOLD 3333-92D5-0420-92D0
+// uses-cert: stamp GOLD A0D3-D6AF-86EA-F122
 TEST(RegisterOffset, FindsOnlyRegistersOfTheWrite)
 {
     const Buffer three(dsp::test::kThreeRegisters.size());
@@ -184,14 +184,14 @@ TEST(RegisterOffset, FindsOnlyRegistersOfTheWrite)
 }
 
 /// A write that reaches 0xF214 counts, also when it starts before it.
-// uses-cert: stamp GOLD DF05-328C-3B32-6814
+// uses-cert: stamp GOLD CBA7-396D-D7E7-8D7E
 TEST(SerialByteImageCheck, AcceptsAWriteThatCoversTheRegister)
 {
     EXPECT_TRUE(checked(dsp::test::kImageCoveringSerialByte));
 }
 
 /// The loader would ignore the override of an image like these.
-// uses-cert: stamp GOLD 3211-3F7B-A045-6E52
+// uses-cert: stamp GOLD 3880-AF76-A6B4-8570
 TEST(SerialByteImageCheck, RefusesAnImageThatNeverWritesTheRegister)
 {
     for (const auto& outcome : {checked(dsp::test::kValidImage),
@@ -203,14 +203,14 @@ TEST(SerialByteImageCheck, RefusesAnImageThatNeverWritesTheRegister)
 }
 
 /// The committed program writes the register.
-// uses-cert: stamp GOLD C884-29D8-8201-099F
+// uses-cert: stamp GOLD 77BF-F9EA-0505-8298
 TEST(SerialByteImageCheck, AcceptsTheCommittedProgram)
 {
     EXPECT_TRUE(checked(committedImage()));
 }
 
 /// Loaded with the Off override, the master value never reaches the chip.
-// uses-cert: stamp GOLD AFE0-1048-8344-B49A
+// uses-cert: stamp GOLD FC8A-CB36-D175-E1F3
 TEST_F(VerifyI2sTest, CommittedProgramNeverSendsTheMasterValueWhenOff)
 {
     bus_.serve(dsp::test::kPllLockAddress,
@@ -233,7 +233,7 @@ TEST_F(VerifyI2sTest, CommittedProgramNeverSendsTheMasterValueWhenOff)
 }
 
 /// Each option passes on exactly its own value.
-// uses-cert: stamp GOLD 1CA0-0A1C-D117-2CF9
+// uses-cert: stamp GOLD 435B-5672-894C-E703
 TEST_F(VerifyI2sTest, PassesOnTheExpectedValue)
 {
     EXPECT_TRUE(verifyHolding(dsp::test::kBoardSerialByte,
@@ -243,7 +243,7 @@ TEST_F(VerifyI2sTest, PassesOnTheExpectedValue)
 }
 
 /// The value of the other option is a mismatch.
-// uses-cert: stamp GOLD 522F-5106-C64D-91A2
+// uses-cert: stamp GOLD 2FB7-CA3F-BB42-C90F
 TEST_F(VerifyI2sTest, RefusesTheOtherValue)
 {
     for (const auto& outcome :
@@ -255,7 +255,7 @@ TEST_F(VerifyI2sTest, RefusesTheOtherValue)
 }
 
 /// A silent chip proves nothing.
-// uses-cert: stamp GOLD EDBE-83BA-EB44-F04F
+// uses-cert: stamp GOLD A873-88AC-5C42-E58B
 TEST_F(VerifyI2sTest, RefusesASilentChip)
 {
     for (const auto value :
@@ -267,7 +267,7 @@ TEST_F(VerifyI2sTest, RefusesASilentChip)
 }
 
 /// A bus failure keeps its own cause.
-// uses-cert: stamp GOLD 7739-1E64-5904-9CCA
+// uses-cert: stamp GOLD 2512-439E-8E53-A680
 TEST_F(VerifyI2sTest, ReturnsTheBusError)
 {
     bus_.failOnCall(dsp::test::kFirstCall);
@@ -278,7 +278,7 @@ TEST_F(VerifyI2sTest, ReturnsTheBusError)
 }
 
 /// The view is enabled only when the setting resolves to On.
-// uses-cert: stamp GOLD 861D-6C84-F7EA-0B14
+// uses-cert: stamp GOLD E3C0-46E2-B49A-58D8
 TEST(EspI2sOptionView, EnabledOnlyWhenResolvedOn)
 {
     dsp::fakes::FakeBoardOptions options;
@@ -296,7 +296,7 @@ TEST(EspI2sOptionView, EnabledOnlyWhenResolvedOn)
 }
 
 /// The option is read once: the view keeps reporting what the DSP got.
-// uses-cert: stamp GOLD F9DB-C710-DEE6-DFFE
+// uses-cert: stamp GOLD F0CC-D010-07FA-0DCE
 TEST(EspI2sOptionView, ReadsTheOptionOnce)
 {
     dsp::fakes::FakeBoardOptions options;

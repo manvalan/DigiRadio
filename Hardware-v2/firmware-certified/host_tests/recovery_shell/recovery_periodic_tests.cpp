@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DFB5-9C1D-9FBE-1244
+// uses-cert: stamp-file GOLD 7763-1EFA-4E6A-5170
 /// @file
 /// When the job of the installer is submitted.
 
@@ -13,13 +13,13 @@ namespace {
 
 using namespace recovery_shell_test;
 
-// uses-cert: stamp GOLD E478-E2EE-8483-8BEF
+// uses-cert: stamp GOLD FE3A-A4A7-40C3-9018
 class FakeSlot final : public net_shell::IJobSlot {
 public:
     bool busy = false;
     int taken = 0;
 
-    // uses-cert: stamp GOLD FD8C-2A73-72E3-B501
+    // uses-cert: stamp GOLD 7959-DE00-416D-1BDD
     std::expected<void, api::PortFailure> submitJob(
         net_shell::IBackgroundJob&) override
     {
@@ -31,14 +31,14 @@ public:
     }
 };
 
-// uses-cert: stamp GOLD 9144-63F8-F6A8-6BAF
+// uses-cert: stamp GOLD 0C12-C2B6-77EC-254C
 class IdleJob final : public net_shell::IBackgroundJob {
 public:
-    // uses-cert: stamp GOLD 59A9-8B1B-7674-6EBF
+    // uses-cert: stamp GOLD 0572-EAC0-CC8E-1BF5
     void run() override {}
 };
 
-// uses-cert: stamp GOLD 34B1-7433-CB13-564F
+// uses-cert: stamp GOLD F9B4-C0D0-5CD3-5CED
 struct Rig {
     recovery_test::FakeFacts facts;
     FakeSlot slot;
@@ -49,7 +49,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9436-0B26-FE36-44EE
+// uses-cert: stamp GOLD 5A9D-A486-A32A-DA81
 TEST(RecoveryPeriodic, SubmitsAtOnceThenOncePerInterval)
 {
     Rig rig;
@@ -62,7 +62,7 @@ TEST(RecoveryPeriodic, SubmitsAtOnceThenOncePerInterval)
     EXPECT_EQ(rig.slot.taken, 2);
 }
 
-// uses-cert: stamp GOLD AC1F-EF6F-548E-57DF
+// uses-cert: stamp GOLD 1423-FF93-3ED2-F0FE
 TEST(RecoveryPeriodic, ABoardNotReadyIsAskedAgainAtTheNextTick)
 {
     Rig rig;
@@ -76,7 +76,7 @@ TEST(RecoveryPeriodic, ABoardNotReadyIsAskedAgainAtTheNextTick)
     EXPECT_EQ(rig.slot.taken, 1);
 }
 
-// uses-cert: stamp GOLD E2E9-A64F-8A33-58B0
+// uses-cert: stamp GOLD E72F-43DB-4829-4311
 TEST(RecoveryPeriodic, ABusyWorkerIsAskedAgain)
 {
     Rig rig;

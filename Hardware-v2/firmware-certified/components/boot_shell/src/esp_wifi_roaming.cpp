@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7372-0A21-008B-0565
+// uses-cert: stamp-file GOLD 668D-6DBD-2BE5-5D3B
 /// @file
 /// The roaming interface of the core over the ESP-IDF seam.
 
@@ -10,20 +10,20 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 26B0-74F6-5139-269D
+// uses-cert: stamp GOLD 50FA-6A08-6808-36FB
 EspWifiRoaming::EspWifiRoaming(IEspRoamingApi& api, ScanTurn& turn) noexcept
     : api_(api), turn_(turn)
 {
 }
 
-// uses-cert: stamp GOLD 6428-876C-83B5-B38A
+// uses-cert: stamp GOLD CCCA-026B-B377-51FF
 std::optional<boot::LinkInfo> EspWifiRoaming::linkInfo() const
 {
     return api_.linkInfo();
 }
 
 std::expected<std::vector<boot::ApCandidate>, boot::BootError>
-// uses-cert: stamp GOLD 7D05-9FCD-B8D1-AB74
+// uses-cert: stamp GOLD 7369-1503-7653-9419
 EspWifiRoaming::scan()
 {
     auto nodes = api_.scanJoinedNetwork();
@@ -35,7 +35,7 @@ EspWifiRoaming::scan()
     return *std::move(nodes);
 }
 
-// uses-cert: stamp GOLD F151-8B2B-4FDF-F450
+// uses-cert: stamp GOLD C032-9800-455A-AD39
 std::expected<void, boot::BootError> EspWifiRoaming::connectTo(
     const boot::Bssid& bssid)
 {
@@ -50,7 +50,7 @@ std::expected<void, boot::BootError> EspWifiRoaming::connectTo(
     return {};
 }
 
-// uses-cert: stamp GOLD 3B8A-5468-E4EA-3AB0
+// uses-cert: stamp GOLD 4053-E951-0D13-066D
 std::expected<void, boot::BootError> EspWifiRoaming::releaseNode()
 {
     if (!api_.releaseNode()) {

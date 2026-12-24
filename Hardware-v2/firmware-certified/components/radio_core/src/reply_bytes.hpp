@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3FF-1D08-2964-B3C1
+// uses-cert: stamp-file GOLD 8A22-7AE9-7CEF-B42F
 /// @file
 /// Little-endian numbers of a reply.
 #pragma once

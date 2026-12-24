@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2321-3005-881E-62C4
+// uses-cert: stamp-file GOLD 6A6A-1D2D-0470-509C
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40B5-763D-25E5-CF17
+// uses-cert: stamp-file GOLD 840B-1E60-FA59-2960
 /// @file
 /// Countdown to standby, with a fade out at its end.
 #pragma once
@@ -16,7 +16,7 @@
 namespace svc {
 
 /// Lengths a sleep can have.
-// uses-cert: stamp GOLD 5DDA-828B-4AF8-6ECD
+// uses-cert: stamp GOLD EB13-F3B4-AB71-8098
 struct SleepRange {
     /// The shortest sleep.
     static constexpr core::Delay<minute> kMin = kMinSleep;
@@ -28,14 +28,14 @@ struct SleepRange {
 using SleepMinutes = core::Bounded<core::Delay<minute>, SleepRange>;
 
 /// Nothing to do on this tick.
-// uses-cert: stamp GOLD C9AF-BD75-70C0-ED30
+// uses-cert: stamp GOLD E690-64DC-475B-5343
 struct NoStep {
     /// There is only one.
     bool operator==(const NoStep&) const = default;
 };
 
 /// The volume has to be that far down the fade out.
-// uses-cert: stamp GOLD 80E9-6E02-480D-C887
+// uses-cert: stamp GOLD FE51-793F-A3F2-BDD0
 struct FadeStep {
     FadeProgress progress;
 
@@ -44,7 +44,7 @@ struct FadeStep {
 };
 
 /// The time is up.
-// uses-cert: stamp GOLD DDA4-F373-C9F4-0B69
+// uses-cert: stamp GOLD 7DDB-FFAA-92AD-533F
 struct StandbyStep {
     /// There is only one.
     bool operator==(const StandbyStep&) const = default;
@@ -54,7 +54,7 @@ struct StandbyStep {
 using SleepStep = std::variant<NoStep, FadeStep, StandbyStep>;
 
 /// Counts down to standby on the monotonic clock.
-// uses-cert: stamp GOLD F445-3E70-7138-F383
+// uses-cert: stamp GOLD AE49-9E5D-5E45-1FFD
 class SleepTimer {
 public:
     /// Starts, or restarts, a sleep.
@@ -76,7 +76,7 @@ public:
 
 private:
     /// A running sleep.
-    // uses-cert: stamp GOLD 50FA-9984-0E80-7674
+    // uses-cert: stamp GOLD 9C4E-9AFC-1658-7417
     struct Countdown {
         core::Instant<core::ms> start;
         core::Delay<core::ms> duration;

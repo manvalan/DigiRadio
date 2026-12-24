@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDA3-9169-5A17-3655
+// uses-cert: stamp-file GOLD 56C3-9F3F-3713-3BAB
 /// @file
 /// Why the recovery image is not installed.
 #pragma once

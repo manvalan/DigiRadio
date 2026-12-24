@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20DA-3EC3-AA89-F918
+// uses-cert: stamp-file GOLD 5AB4-5E27-BD43-3E49
 /// @file
 /// ESP-IDF forwarder of the running image port.
 
@@ -13,7 +13,7 @@
 namespace boot_shell {
 
 std::expected<core::Sha256Digest, boot::BootError>
-// uses-cert: stamp GOLD ABAD-1414-4D47-86C6
+// uses-cert: stamp GOLD C709-D0F5-E37C-01E7
 IdfImageDigest::appendedDigest() const
 {
     std::array<std::uint8_t, core::Sha256Tag::kLength> raw{};

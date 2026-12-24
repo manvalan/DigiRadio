@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1748-3006-5156-57D3
+// uses-cert: stamp-file GOLD CA01-4FC6-009F-C786
 /// @file
 /// Escaping of texts and formatting of decimal numbers.
 
@@ -17,7 +17,7 @@ namespace api {
 namespace {
 
 /// Appends a control character that has no one-letter escape.
-// uses-cert: stamp GOLD B78E-09F2-87E8-D56D
+// uses-cert: stamp GOLD 7F81-B5FE-B040-B49B
 void appendControl(std::string &out, unsigned char code)
 {
     out += kControlEscape;
@@ -26,7 +26,7 @@ void appendControl(std::string &out, unsigned char code)
 }
 
 /// Appends one character of a string content.
-// uses-cert: stamp GOLD 4DF3-FB3A-73A0-030F
+// uses-cert: stamp GOLD 4FC2-7E3A-C0F2-5C47
 void appendCharacter(std::string &out, char symbol)
 {
     const auto found =
@@ -43,7 +43,7 @@ void appendCharacter(std::string &out, char symbol)
 }
 
 /// Drops the zeros that end a fraction, and the point left alone.
-// uses-cert: stamp GOLD 3ADE-F0A3-A44E-0BB6
+// uses-cert: stamp GOLD A97D-7AD0-E5BD-C051
 std::string withoutTrailingZeros(std::string fixed)
 {
     fixed.erase(fixed.find_last_not_of('0') + 1);
@@ -54,7 +54,7 @@ std::string withoutTrailingZeros(std::string fixed)
 }
 
 /// The number written by to_chars, with no change of its digits.
-// uses-cert: stamp GOLD 0339-5F24-A0CA-3953
+// uses-cert: stamp GOLD 3AFB-38A6-22DE-3548
 std::string printed(double number, std::chars_format format, int precision)
 {
     std::array<char, kDecimalBufferSize> buffer{};
@@ -66,7 +66,7 @@ std::string printed(double number, std::chars_format format, int precision)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0CE3-EBA8-55CC-B4DD
+// uses-cert: stamp GOLD DD55-B4B5-6196-E7EF
 std::string quotedText(std::string_view text)
 {
     std::string quoted(1, kQuote);
@@ -77,7 +77,7 @@ std::string quotedText(std::string_view text)
     return quoted;
 }
 
-// uses-cert: stamp GOLD DD1A-9AA8-7EB1-CDC2
+// uses-cert: stamp GOLD C97E-F73D-A429-B5C3
 std::string decimalText(double number, int decimals)
 {
     if (!std::isfinite(number)) {
@@ -87,7 +87,7 @@ std::string decimalText(double number, int decimals)
         printed(number, std::chars_format::fixed, decimals));
 }
 
-// uses-cert: stamp GOLD F30D-D1E2-4CE0-53AD
+// uses-cert: stamp GOLD B216-8049-8B6B-918B
 std::string styledText(FormattedNumber number)
 {
     if (!std::isfinite(number.value)) {

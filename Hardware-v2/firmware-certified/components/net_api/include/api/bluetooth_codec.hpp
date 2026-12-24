@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1F8-1A43-509D-F647
+// uses-cert: stamp-file GOLD 6984-77E9-B71A-10B1
 /// @file
 /// JSON of the Bluetooth routes, as the legacy firmware wrote it.
 #pragma once

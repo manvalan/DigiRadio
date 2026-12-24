@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 17F6-8498-A4FE-EB77
+// uses-cert: stamp-file GOLD 9479-C75F-9FCF-5BA0
 /// @file
 /// Start of the ADAU1452 with its slave port in SPI mode.
 
@@ -10,7 +10,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 2756-664D-A038-7001
+// uses-cert: stamp GOLD CD35-C45A-F3DB-8871
 std::expected<void, DspError> AdauBoot::enterSpiMode()
 {
     if (!ports_.power.analogOn()) {
@@ -23,7 +23,7 @@ std::expected<void, DspError> AdauBoot::enterSpiMode()
 /// Takes the chip through reset with SELFBOOT low and lets the PLL lock.
 /// SELFBOOT only matters at the rising edge of reset, so it floats after the
 /// wait and the board pull-up (R53, to 3V3_AUDIO) takes it.
-// uses-cert: stamp GOLD 04AD-27C4-A95D-9B8C
+// uses-cert: stamp GOLD 42BA-AE98-2668-5060
 std::expected<void, DspError> AdauBoot::resetForSpiBoot()
 {
     IDspPins& pins = ports_.pins;
@@ -41,7 +41,7 @@ std::expected<void, DspError> AdauBoot::resetForSpiBoot()
 
 /// Three dummy writes give the three slave-select pulses that move the port
 /// from I2C to SPI. The chip does not acknowledge them.
-// uses-cert: stamp GOLD 9676-88B6-03D9-5E43
+// uses-cert: stamp GOLD BBB4-DA96-0DDF-55F6
 std::expected<void, DspError> AdauBoot::toggleSlaveSelect()
 {
     for (std::size_t toggle = 0; toggle < kSpiToggleWrites; ++toggle) {

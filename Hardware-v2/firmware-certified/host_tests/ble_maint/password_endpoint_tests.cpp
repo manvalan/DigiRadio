@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F9D-6F0E-2112-0D18
+// uses-cert: stamp-file GOLD 522E-E562-1569-D9BA
 /// @file
 /// Host tests of the password endpoint: who may set or change the
 /// maintenance password over Wi-Fi, and what the board answers.
@@ -28,7 +28,7 @@ constexpr char kSecond[] = "fake-second-password";
 constexpr char kWrong[] = "fake-wrong-password";
 
 /// Sends the wrong current password the given number of times.
-// uses-cert: stamp GOLD 53FD-D38E-F95B-A4A1
+// uses-cert: stamp GOLD 90EB-3E7F-3286-EC7A
 void sendWrongCurrent(PasswordRig& rig, std::size_t times)
 {
     for (std::size_t index = 0; index < times; ++index) {
@@ -39,7 +39,7 @@ void sendWrongCurrent(PasswordRig& rig, std::size_t times)
 }  // namespace
 
 /// With no password stored, a valid one is stored and the answer says so.
-// uses-cert: stamp GOLD FAD0-1D51-AA88-637B
+// uses-cert: stamp GOLD 54A6-DDBB-9DB0-9793
 TEST(BlePasswordEndpoint, FirstPasswordIsStored)
 {
     PasswordRig rig;
@@ -52,7 +52,7 @@ TEST(BlePasswordEndpoint, FirstPasswordIsStored)
 }
 
 /// With a password stored, a request without the current one is a conflict.
-// uses-cert: stamp GOLD 652B-ED96-9A1B-809E
+// uses-cert: stamp GOLD 7B36-B482-9C25-8E08
 TEST(BlePasswordEndpoint, PasswordAlreadySetNeedsTheCurrentOne)
 {
     PasswordRig rig;
@@ -67,7 +67,7 @@ TEST(BlePasswordEndpoint, PasswordAlreadySetNeedsTheCurrentOne)
 }
 
 /// The right current password replaces the record with a new one.
-// uses-cert: stamp GOLD BB87-9CFD-EE52-FF27
+// uses-cert: stamp GOLD ECE8-BE58-5412-59B2
 TEST(BlePasswordEndpoint, CorrectCurrentReplacesTheRecord)
 {
     PasswordRig rig;
@@ -83,7 +83,7 @@ TEST(BlePasswordEndpoint, CorrectCurrentReplacesTheRecord)
 
 /// A wrong current password is forbidden, nothing is stored and the guard
 /// counts the failure.
-// uses-cert: stamp GOLD DAE9-4F9D-9B41-427A
+// uses-cert: stamp GOLD 775D-4646-494E-8AE7
 TEST(BlePasswordEndpoint, WrongCurrentIsForbidden)
 {
     PasswordRig rig;
@@ -99,7 +99,7 @@ TEST(BlePasswordEndpoint, WrongCurrentIsForbidden)
 
 /// After the tolerated failures the endpoint makes the client wait and does
 /// not even compare the password it was given, not the right one either.
-// uses-cert: stamp GOLD 7097-E4F2-AEBF-1D20
+// uses-cert: stamp GOLD 1E83-9362-5EE0-AAE3
 TEST(BlePasswordEndpoint, RepeatedFailuresMakeTheClientWait)
 {
     PasswordRig rig;
@@ -115,7 +115,7 @@ TEST(BlePasswordEndpoint, RepeatedFailuresMakeTheClientWait)
 }
 
 /// Once the wait has passed, the right current password is accepted.
-// uses-cert: stamp GOLD CCE2-16C7-79B8-10B9
+// uses-cert: stamp GOLD 9BA3-EB59-D98D-90C1
 TEST(BlePasswordEndpoint, TheWaitEnds)
 {
     PasswordRig rig;
@@ -129,7 +129,7 @@ TEST(BlePasswordEndpoint, TheWaitEnds)
 }
 
 /// A success forgets the failures: the tolerance starts over.
-// uses-cert: stamp GOLD A529-12D6-747D-168C
+// uses-cert: stamp GOLD 94CC-837C-1864-A990
 TEST(BlePasswordEndpoint, SuccessClearsTheFailures)
 {
     PasswordRig rig;
@@ -145,7 +145,7 @@ TEST(BlePasswordEndpoint, SuccessClearsTheFailures)
 
 /// A password that breaks the rules, or a body that is not a request, is a
 /// bad request and changes nothing.
-// uses-cert: stamp GOLD 0240-33CC-9D21-4ACC
+// uses-cert: stamp GOLD F4DE-E609-CB69-C504
 TEST(BlePasswordEndpoint, BadBodiesAreBadRequests)
 {
     PasswordRig rig;
@@ -158,7 +158,7 @@ TEST(BlePasswordEndpoint, BadBodiesAreBadRequests)
 }
 
 /// Only POST is served.
-// uses-cert: stamp GOLD 40EB-D2C5-5D5A-F9F7
+// uses-cert: stamp GOLD 7AB3-A98D-F28A-2648
 TEST(BlePasswordEndpoint, GetIsNotServed)
 {
     PasswordRig rig;
@@ -171,7 +171,7 @@ TEST(BlePasswordEndpoint, GetIsNotServed)
 }
 
 /// A failed save is an internal error and the old record stays.
-// uses-cert: stamp GOLD 8C70-5B9B-975E-D23F
+// uses-cert: stamp GOLD 7DCA-2AD8-3FC4-2A10
 TEST(BlePasswordEndpoint, FailedSaveKeepsTheOldRecord)
 {
     PasswordRig rig;
@@ -186,7 +186,7 @@ TEST(BlePasswordEndpoint, FailedSaveKeepsTheOldRecord)
 }
 
 /// A store that cannot be read is an internal error, and nothing is saved.
-// uses-cert: stamp GOLD 1FAA-FE65-407A-DCA4
+// uses-cert: stamp GOLD 7EE6-9736-76E0-26A8
 TEST(BlePasswordEndpoint, UnreadableStoreIsAnInternalError)
 {
     PasswordRig rig;
@@ -200,7 +200,7 @@ TEST(BlePasswordEndpoint, UnreadableStoreIsAnInternalError)
 
 /// A corrupt record is replaced only with someone at the board: right after
 /// a power-on.
-// uses-cert: stamp GOLD 3C80-3E69-FBAB-0E52
+// uses-cert: stamp GOLD 69A8-E4B2-8D16-D042
 TEST(BlePasswordEndpoint, CorruptRecordIsReplacedAfterPowerOn)
 {
     PasswordRig rig;
@@ -214,7 +214,7 @@ TEST(BlePasswordEndpoint, CorruptRecordIsReplacedAfterPowerOn)
 
 /// Outside the window, or after another kind of reset, a corrupt record is a
 /// conflict and nothing is saved.
-// uses-cert: stamp GOLD 29EA-747B-89D0-4675
+// uses-cert: stamp GOLD 0787-BF46-3C69-504D
 TEST(BlePasswordEndpoint, CorruptRecordIsRefusedWithNobodyAtTheBoard)
 {
     PasswordRig rig;
@@ -229,7 +229,7 @@ TEST(BlePasswordEndpoint, CorruptRecordIsRefusedWithNobodyAtTheBoard)
 }
 
 /// A newer record is not overwritten on a mere request: the answer names it.
-// uses-cert: stamp GOLD 0124-1E8C-1670-A113
+// uses-cert: stamp GOLD 52E5-3D1A-4FAD-DD5A
 TEST(BlePasswordEndpoint, NewerRecordIsRefusedWithNobodyAtTheBoard)
 {
     PasswordRig rig;
@@ -246,7 +246,7 @@ TEST(BlePasswordEndpoint, NewerRecordIsRefusedWithNobodyAtTheBoard)
 
 /// The explicit path that replaces a corrupt record replaces a newer one too:
 /// a request with someone at the board.
-// uses-cert: stamp GOLD 2459-B910-218D-5C01
+// uses-cert: stamp GOLD FB50-B19C-F057-DD8D
 TEST(BlePasswordEndpoint, NewerRecordIsReplacedOnRequestAfterPowerOn)
 {
     PasswordRig rig;
@@ -259,7 +259,7 @@ TEST(BlePasswordEndpoint, NewerRecordIsReplacedOnRequestAfterPowerOn)
 }
 
 /// A record that cannot be built is an internal error, and nothing is saved.
-// uses-cert: stamp GOLD 5EE4-D1C2-320F-0C72
+// uses-cert: stamp GOLD 2B50-7275-1F2A-2B12
 TEST(BlePasswordEndpoint, RandomFailureIsAnInternalError)
 {
     PasswordRig rig;
@@ -272,7 +272,7 @@ TEST(BlePasswordEndpoint, RandomFailureIsAnInternalError)
 }
 
 /// No answer holds any of the passwords of the request.
-// uses-cert: stamp GOLD 2203-8B0F-137C-AFDC
+// uses-cert: stamp GOLD 7B73-B92B-3A63-BC05
 TEST(BlePasswordEndpoint, NoAnswerHoldsAPassword)
 {
     PasswordRig rig;
@@ -290,7 +290,7 @@ TEST(BlePasswordEndpoint, NoAnswerHoldsAPassword)
 
 /// The wait is kept on a clock that does not wrap: past 32 bits of uptime the
 /// client waits the base wait, not days.
-// uses-cert: stamp GOLD CEAE-D24C-72FC-DFDA
+// uses-cert: stamp GOLD AAE0-A539-4639-BC55
 TEST(BlePasswordEndpoint, TheWaitHoldsBeyond32BitsOfUptime)
 {
     PasswordRig rig;
@@ -309,7 +309,7 @@ TEST(BlePasswordEndpoint, TheWaitHoldsBeyond32BitsOfUptime)
 }
 
 /// A PUT does not even read the stored record.
-// uses-cert: stamp GOLD 3129-C39A-B7D3-1C36
+// uses-cert: stamp GOLD 1B78-217A-1896-5C4D
 TEST(BlePasswordEndpoint, PutIsNotServed)
 {
     PasswordRig rig;
@@ -322,7 +322,7 @@ TEST(BlePasswordEndpoint, PutIsNotServed)
 }
 
 /// Changing the password of a version 2 record stores a version 3 one.
-// uses-cert: stamp GOLD 2677-1C75-40F3-3AAA
+// uses-cert: stamp GOLD 016A-FB35-78D8-C84A
 TEST(BlePasswordEndpoint, ChangingALegacyPasswordWritesVersionThree)
 {
     PasswordRig rig;

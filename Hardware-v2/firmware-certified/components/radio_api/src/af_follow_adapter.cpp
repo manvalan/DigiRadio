@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40C4-B9EB-096B-6981
+// uses-cert: stamp-file GOLD 10CD-5AC8-6557-FD2F
 /// @file
 /// The following port over its box.
 
@@ -12,7 +12,7 @@ static_assert(api::kMaxDabReturnMinutes == radio::kDabReturnMaxMinutes,
               "the HTTP range and the radio range of the return must agree");
 
 /// The two enumerations list their values in opposite order: by name only.
-// uses-cert: stamp GOLD 9FC9-FB2C-078B-B759
+// uses-cert: stamp GOLD 479C-3AA8-24CC-92D2
 api::AfFollow followViewOf(radio::AfFollow follow) noexcept
 {
     return follow == radio::AfFollow::Enabled ? api::AfFollow::Enabled
@@ -20,7 +20,7 @@ api::AfFollow followViewOf(radio::AfFollow follow) noexcept
 }
 
 /// The settings of a request as the radio takes them.
-// uses-cert: stamp GOLD 6B6B-5BA8-BFD8-03DE
+// uses-cert: stamp GOLD 5AF2-ED77-AE22-505B
 radio::AfChange changeOf(const api::AfSettings& settings)
 {
     radio::AfChange change{};
@@ -38,7 +38,7 @@ radio::AfChange changeOf(const api::AfSettings& settings)
 }
 
 /// The last change in FM.
-// uses-cert: stamp GOLD 67F3-836C-2C89-1A6F
+// uses-cert: stamp GOLD 0044-C959-26A9-27E1
 std::optional<api::AfHop> hopViewOf(const std::optional<radio::FmHop>& hop)
 {
     if (!hop) {
@@ -48,7 +48,7 @@ std::optional<api::AfHop> hopViewOf(const std::optional<radio::FmHop>& hop)
 }
 
 /// The return to DAB as the port answers it.
-// uses-cert: stamp GOLD 7B90-7FFB-C72A-DF9B
+// uses-cert: stamp GOLD 124E-1C29-8F49-8CCD
 api::DabReturnState returnViewOf(const radio::AfSettingsNow& settings,
                                  const radio::AfStats& stats)
 {
@@ -62,7 +62,7 @@ api::DabReturnState returnViewOf(const radio::AfSettingsNow& settings,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2047-A2C4-981D-351B
+// uses-cert: stamp GOLD 9029-4E8B-6242-A8DA
 std::expected<api::AfStatsView, api::PortFailure> AfFollowAdapter::stats()
     const
 {
@@ -80,7 +80,7 @@ std::expected<api::AfStatsView, api::PortFailure> AfFollowAdapter::stats()
         .back = returnViewOf(settings, stats)};
 }
 
-// uses-cert: stamp GOLD EFE1-1CE6-8402-B11B
+// uses-cert: stamp GOLD C3AC-DA5C-3EBA-48FF
 std::expected<void, api::PortFailure> AfFollowAdapter::apply(
     const api::AfSettings& settings)
 {

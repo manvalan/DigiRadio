@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72A1-7BB4-B3B7-E123
+// uses-cert: stamp-file GOLD EA93-A8B4-8AEC-94DB
 /// @file
 /// The visits of the installer over the facts, the gate and the claim of
 /// the board, with the flash and the site of recovery_core in memory.
@@ -21,12 +21,12 @@ using recovery::InstallStage;
 using recovery_shell::InstallSnapshot;
 
 /// The site offers the image the source serves.
-// uses-cert: stamp GOLD 3F78-EA90-BA77-30F2
+// uses-cert: stamp GOLD C1A6-F2C1-643C-7C30
 class FakeOffer final : public api::IRecoveryOffer {
 public:
     std::optional<recovery::RecoveryEntry> offered;
 
-    // uses-cert: stamp GOLD 0E11-6197-C9C7-312A
+    // uses-cert: stamp GOLD 640D-E91E-5538-42F7
     std::optional<recovery::RecoveryEntry> read() const override
     {
         return offered;
@@ -34,17 +34,17 @@ public:
 };
 
 /// At every move a person asks for the analog section.
-// uses-cert: stamp GOLD B189-2A3C-896C-CF1C
+// uses-cert: stamp GOLD F88A-5E88-81B8-4145
 class AnalogAsker final : public recovery_shell::IInstallObserver {
 public:
-    // uses-cert: stamp GOLD 6A5A-AAA9-8DAB-F6F8
+    // uses-cert: stamp GOLD CD5D-1AA9-FB39-AE61
     explicit AnalogAsker(platform::AnalogGate& gate) : gate_(gate) {}
 
     /// The snapshots seen, and whether the power-on was refused at each.
     std::vector<std::pair<InstallStage, bool>> asked;
     InstallSnapshot last;
 
-    // uses-cert: stamp GOLD EA79-F6B4-9912-E028
+    // uses-cert: stamp GOLD 15BE-5910-E739-0EA6
     void onInstall(const InstallSnapshot& snapshot) override
     {
         last = snapshot;
@@ -60,20 +60,20 @@ private:
     platform::AnalogGate& gate_;
 };
 
-// uses-cert: stamp GOLD FF5F-7778-1FA6-2DA8
+// uses-cert: stamp GOLD CABF-0F51-3C48-3A44
 class FakeDelay final : public boot::IDelay {
 public:
     std::size_t waits = 0;
 
-    // uses-cert: stamp GOLD CF60-27BF-2A46-A910
+    // uses-cert: stamp GOLD C1DF-7D8E-BC5B-7BB8
     void wait(core::Delay<core::ms>) override { ++waits; }
 };
 
 /// The slot, noting whether the gate was locked at each change.
-// uses-cert: stamp GOLD 4DAF-2398-8F95-925D
+// uses-cert: stamp GOLD CE12-5585-327E-3C00
 class GateWatchedFlash final : public recovery::ISlotFlash {
 public:
-    // uses-cert: stamp GOLD 2577-2D76-DC8C-B59C
+    // uses-cert: stamp GOLD AE7F-63A5-AAF4-E5FE
     GateWatchedFlash(recovery::ISlotFlash& inner,
                      const platform::AnalogGate& gate)
         : inner_(inner), gate_(gate)
@@ -84,47 +84,47 @@ public:
     std::size_t changes = 0;
     std::size_t unlocked = 0;
 
-    // uses-cert: stamp GOLD DC0F-8F72-CED9-9CC3
+    // uses-cert: stamp GOLD CE4B-3C81-43D6-5A75
     void aim(const std::optional<recovery::RecoverySlot>& slot) override
     {
         inner_.aim(slot);
     }
 
-    // uses-cert: stamp GOLD DBD2-7688-DEC2-37D0
+    // uses-cert: stamp GOLD C486-E858-86A9-72B2
     Result erase(recovery::SlotOffset at,
                  recovery::EraseChunk chunk) override
     {
         note();
         return inner_.erase(at, chunk);
     }
-    // uses-cert: stamp GOLD CBB0-7D50-73B2-D89F
+    // uses-cert: stamp GOLD F0CA-68AF-D7FE-EBC5
     Result write(recovery::SlotOffset at,
                  std::span<const std::byte> data) override
     {
         note();
         return inner_.write(at, data);
     }
-    // uses-cert: stamp GOLD 58A5-BFD7-99D1-95DE
+    // uses-cert: stamp GOLD 2087-C2A4-50FE-B014
     Result read(recovery::SlotOffset at,
                 std::span<std::byte> into) const override
     {
         return inner_.read(at, into);
     }
-    // uses-cert: stamp GOLD BDFC-82EF-F0EF-E3C0
+    // uses-cert: stamp GOLD 7DE7-3A65-2BED-BD96
     std::expected<core::Sha256Digest, recovery::SlotFlashError> fileDigest(
         recovery::ImageSize length) const override
     {
         return inner_.fileDigest(length);
     }
     std::expected<core::Sha256Digest, recovery::SlotFlashError>
-    // uses-cert: stamp GOLD 0168-ABCC-1187-D1A2
+    // uses-cert: stamp GOLD 873D-1130-650A-AFFA
     imageDigest() const override
     {
         return inner_.imageDigest();
     }
 
 private:
-    // uses-cert: stamp GOLD CE30-33DE-C377-5499
+    // uses-cert: stamp GOLD 9FB8-0610-EAB3-F9B9
     void note()
     {
         ++changes;
@@ -136,14 +136,14 @@ private:
 };
 
 /// The site, the radio and the pause.
-// uses-cert: stamp GOLD A45B-A714-6F5C-C40B
+// uses-cert: stamp GOLD 567B-5908-F02A-0714
 struct RigParts {
     recovery_test::Radio radio;
     FakeOffer offer;
     FakeDelay delay;
 };
 
-// uses-cert: stamp GOLD 005C-C183-FDCC-CF4F
+// uses-cert: stamp GOLD 7B03-C2EB-1F8E-9BD1
 struct Rig : RigParts {
     FakeBoard board;
     GateWatchedFlash flash{radio.flash, board.domain.gate};
@@ -154,14 +154,14 @@ struct Rig : RigParts {
           {flash, radio.backup}, radio.sha, radio.clock},
          board.lock, delay, observer}};
 
-    // uses-cert: stamp GOLD 5B2B-469F-945A-8D26
+    // uses-cert: stamp GOLD 7642-88CE-81D4-6EE9
     Rig()
     {
         offer.offered = recovery_test::entryOf(radio.source.published);
     }
 
     /// Nothing is left locked or claimed.
-    // uses-cert: stamp GOLD 514B-C8C4-13A0-7F8A
+    // uses-cert: stamp GOLD 0D77-266A-3267-6EEB
     void expectReleased()
     {
         EXPECT_FALSE(board.domain.gate.otaLocked());
@@ -170,7 +170,7 @@ struct Rig : RigParts {
     }
 
     /// The stages at which the gate was locked.
-    // uses-cert: stamp GOLD 8265-1224-25B5-D620
+    // uses-cert: stamp GOLD B5D6-1225-4AF8-008E
     std::set<InstallStage> lockedStages() const
     {
         std::set<InstallStage> stages;
@@ -184,7 +184,7 @@ struct Rig : RigParts {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9C26-7336-501B-A24E
+// uses-cert: stamp GOLD 2F6D-21A8-6F0C-CCBA
 TEST(RecoveryJob, OneVisitInstallsAndReportsTheSlot)
 {
     Rig rig;
@@ -198,7 +198,7 @@ TEST(RecoveryJob, OneVisitInstallsAndReportsTheSlot)
     rig.expectReleased();
 }
 
-// uses-cert: stamp GOLD 66F1-B9A3-B693-6AB7
+// uses-cert: stamp GOLD 6847-6A0C-B2C8-69E2
 TEST(RecoveryJob, AnAnalogOnIsRefusedFromTheFirstEraseToTheEnd)
 {
     Rig rig;
@@ -213,7 +213,7 @@ TEST(RecoveryJob, AnAnalogOnIsRefusedFromTheFirstEraseToTheEnd)
     EXPECT_FALSE(rig.board.domain.gate.analogEnabled());
 }
 
-// uses-cert: stamp GOLD 49A6-9651-CDB7-D76C
+// uses-cert: stamp GOLD 2BEE-8C79-5241-95D3
 TEST(RecoveryJob, TheAnalogSectionOnStopsItBeforeAnyDownload)
 {
     Rig rig;
@@ -227,7 +227,7 @@ TEST(RecoveryJob, TheAnalogSectionOnStopsItBeforeAnyDownload)
     rig.expectReleased();
 }
 
-// uses-cert: stamp GOLD 6EAC-687F-51B3-DF98
+// uses-cert: stamp GOLD 5232-8725-C43D-2409
 TEST(RecoveryJob, AFailedWriteReleasesAndGoesOnTrying)
 {
     Rig rig;
@@ -244,7 +244,7 @@ TEST(RecoveryJob, AFailedWriteReleasesAndGoesOnTrying)
     rig.job.run();
     EXPECT_EQ(rig.observer.last.stage, InstallStage::Done);
 }
-// uses-cert: stamp GOLD C111-168D-0915-A315
+// uses-cert: stamp GOLD 114F-78EF-2AFE-A84C
 TEST(RecoveryJob, ASettledEntryIsNotVisitedAgain)
 {
     Rig rig;
@@ -258,7 +258,7 @@ TEST(RecoveryJob, ASettledEntryIsNotVisitedAgain)
     EXPECT_EQ(rig.radio.source.fetches, fetches);
 }
 
-// uses-cert: stamp GOLD F9B2-557C-67C5-6424
+// uses-cert: stamp GOLD 81AC-D77E-F246-072E
 TEST(RecoveryJob, ANewFileIsVisitedAgain)
 {
     Rig rig;
@@ -274,7 +274,7 @@ TEST(RecoveryJob, ANewFileIsVisitedAgain)
     EXPECT_EQ(rig.radio.source.fetches, 2U);
 }
 
-// uses-cert: stamp GOLD FB50-81A6-EACE-839B
+// uses-cert: stamp GOLD 50CE-FE3B-F7C2-6C8A
 TEST(RecoveryJob, WithNothingOfferedOnlyTheSlotIsTold)
 {
     Rig rig;
@@ -288,7 +288,7 @@ TEST(RecoveryJob, WithNothingOfferedOnlyTheSlotIsTold)
     EXPECT_EQ(rig.radio.source.fetches, 0U);
 }
 
-// uses-cert: stamp GOLD D33F-8567-B45F-9A0D
+// uses-cert: stamp GOLD 578A-AB57-73D8-8AFA
 TEST(RecoveryJob, TheSlotOfAnInterruptedTryIsErasedUnderTheLock)
 {
     Rig rig;
@@ -305,7 +305,7 @@ TEST(RecoveryJob, TheSlotOfAnInterruptedTryIsErasedUnderTheLock)
     EXPECT_EQ(rig.observer.last.stage, InstallStage::Retrying);
     rig.expectReleased();
 }
-// uses-cert: stamp GOLD 519C-3A3C-1FDC-F32F
+// uses-cert: stamp GOLD 8A65-6C43-5BC1-13D4
 TEST(RecoveryJob, EveryChangeOfTheFlashIsMadeUnderTheLock)
 {
     Rig rig;

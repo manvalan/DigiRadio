@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7795-191B-B6F5-8D94
+// uses-cert: stamp-file GOLD 3EEC-5EF3-9A1D-8F30
 /// @file
 /// Run state answered from the published status.
 #pragma once
@@ -13,11 +13,11 @@ namespace dsp {
 
 /// Any task may ask: it reads the last status of the DSP task and never the
 /// bus.
-// uses-cert: stamp GOLD BF97-2FB2-AF49-7D77
+// uses-cert: stamp GOLD 1188-E2A5-368D-7121
 class SnapshotRunState final : public IDspRunState {
 public:
     /// All of them must outlive the object.
-    // uses-cert: stamp GOLD 4484-73BE-9C59-6466
+    // uses-cert: stamp GOLD 5878-C3DE-D49B-281D
     SnapshotRunState(const AudioSnapshot& snapshot, const IAnalogPower& power,
                      const IDspClock& clock,
                      const IProgramOrigin& origin) noexcept

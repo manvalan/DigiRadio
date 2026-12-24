@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A923-97E5-F1CA-246F
+// uses-cert: stamp-file GOLD 0926-43E7-4261-48BF
 /// @file
 /// Numbers of the tests of the stream members of the "bt" card.
 #pragma once

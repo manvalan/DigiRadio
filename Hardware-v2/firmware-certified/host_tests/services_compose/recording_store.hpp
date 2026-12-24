@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C69-B5FD-45DA-6C97
+// uses-cert: stamp-file GOLD DE71-40F5-A899-B2CB
 /// @file
 /// Key-value store that also writes down which keys were read, in order.
 #pragma once
@@ -16,12 +16,12 @@ namespace compose_test {
 
 /// The fake store, with the order of the reads and a read that fails on one
 /// key only.
-// uses-cert: stamp GOLD FB54-91B4-4933-D04C
+// uses-cert: stamp GOLD 9D45-11B9-D5F7-163D
 class RecordingStore final : public svc::IKeyValueStore {
 public:
     /// Writes the key down and answers from the fake.
     std::expected<std::optional<std::vector<std::uint8_t>>, svc::StoreError>
-    // uses-cert: stamp GOLD F5ED-C375-A66E-B2DF
+    // uses-cert: stamp GOLD 1D42-6A3F-EC0C-6111
     read(svc::StoreKey key) const override
     {
         keys_.emplace_back(key);
@@ -32,7 +32,7 @@ public:
     }
 
     /// Keeps the bytes in the fake.
-    // uses-cert: stamp GOLD 7C40-3B93-30AC-3FA5
+    // uses-cert: stamp GOLD 330B-3912-E9B4-CB8D
     std::expected<void, svc::StoreError> write(
         svc::StoreKey key, std::span<const std::uint8_t> bytes) override
     {
@@ -40,7 +40,7 @@ public:
     }
 
     /// The keys read, first to last.
-    // uses-cert: stamp GOLD 698D-9E13-8A92-3594
+    // uses-cert: stamp GOLD 6DE4-4313-F44E-87DB
     [[nodiscard]] const std::vector<svc::StoreKey>& keys() const
     {
         return keys_;

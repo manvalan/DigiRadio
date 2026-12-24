@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24AF-3FE2-7F69-7ACD
+// uses-cert: stamp-file GOLD 50F5-2D76-CAA4-1537
 /// @file
 /// Tests of the periodic work and of the health part of the profiles.
 #include <gtest/gtest.h>
@@ -22,7 +22,7 @@ using svc::ProfiledSource;
 using svc::StoreError;
 
 /// Ticker and health over a book and an applier with fakes.
-// uses-cert: stamp GOLD 925D-E68F-F2F0-5EF9
+// uses-cert: stamp GOLD 4143-2C42-38E5-8BA5
 class ProfileShellFixture : public ::testing::Test {
 protected:
     station_test::FakeKeyValueStore store_;
@@ -33,14 +33,14 @@ protected:
     svc_shell::ProfileHealthSection health_{book_, applier_};
 
     /// The value of the part.
-    // uses-cert: stamp GOLD 8696-C717-6A7B-3D96
+    // uses-cert: stamp GOLD EE3F-558F-D716-E5E2
     std::string value() const
     {
         return boot_test::textOf(health_.renderValue()).value();
     }
 
     /// The value with those three words.
-    // uses-cert: stamp GOLD BD65-010B-C6CD-7229
+    // uses-cert: stamp GOLD A870-23C6-3529-3707
     static std::string words(const std::string& load,
                              const std::string& write,
                              const std::string& apply)
@@ -50,7 +50,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD B5DE-57CA-27B8-E212
+// uses-cert: stamp GOLD F1A5-772B-F1FB-4EAE
 TEST_F(ProfileShellFixture, TheTickWritesTheDueChange)
 {
     core::IPeriodic& work = ticker_;
@@ -63,14 +63,14 @@ TEST_F(ProfileShellFixture, TheTickWritesTheDueChange)
     EXPECT_EQ(store_.state().writes, 1U);
 }
 
-// uses-cert: stamp GOLD 73E3-F6C9-4CBD-C00D
+// uses-cert: stamp GOLD 1D7A-10F9-888E-D846
 TEST_F(ProfileShellFixture, IsThePartNamedProfiles)
 {
     EXPECT_EQ(health_.name().text(), "profiles");
     EXPECT_EQ(value(), words("not_loaded", "none", "none"));
 }
 
-// uses-cert: stamp GOLD 5485-2FAB-1D2C-B994
+// uses-cert: stamp GOLD 6E71-9B6A-C31F-0AAB
 TEST_F(ProfileShellFixture, SaysWhatTheLoadFound)
 {
     const std::pair<StoreError, std::string> failures[]{
@@ -89,7 +89,7 @@ TEST_F(ProfileShellFixture, SaysWhatTheLoadFound)
     EXPECT_EQ(value(), words("unknown_version", "none", "none"));
 }
 
-// uses-cert: stamp GOLD C73D-9576-9448-7BFD
+// uses-cert: stamp GOLD 2AFC-D709-374F-02E4
 TEST_F(ProfileShellFixture, SaysHowTheWriteAndTheApplyWent)
 {
     ASSERT_TRUE(book_.load().has_value());
@@ -108,7 +108,7 @@ TEST_F(ProfileShellFixture, SaysHowTheWriteAndTheApplyWent)
     EXPECT_EQ(value(), words("loaded", "written", "applied"));
 }
 
-// uses-cert: stamp GOLD 4459-0ED8-66DF-B04F
+// uses-cert: stamp GOLD 3245-F8A2-B13B-E6CA
 TEST_F(ProfileShellFixture, TheLongestValueFitsItsShare)
 {
     ASSERT_TRUE(book_.load().has_value());

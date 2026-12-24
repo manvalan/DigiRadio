@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 361A-3563-0452-00D0
+// uses-cert: stamp-file GOLD 6EE7-CAED-C818-BFF5
 /// @file
 /// The diagnostic check of the crystal calibration.
 #pragma once

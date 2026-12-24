@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62A0-3E4A-8FAC-C637
+// uses-cert: stamp-file GOLD A58B-220F-9DB6-60E1
 /// @file
 /// A block reader that serves a vector and can be told to misbehave.
 #pragma once
@@ -17,26 +17,26 @@ namespace storage_test {
 
 /// Serves the bytes of a vector. A read that reaches the failing offset
 /// fails; a read that reaches the short offset stops there.
-// uses-cert: stamp GOLD 249D-CE1D-C388-FC38
+// uses-cert: stamp GOLD BDBA-986A-EFC5-9C65
 class FakeBlockReader final : public storage::IBlockReader {
 public:
     /// Serves these bytes.
-    // uses-cert: stamp GOLD 3190-7A9D-ACEF-9431
+    // uses-cert: stamp GOLD DF47-2832-FACF-D3AC
     explicit FakeBlockReader(std::vector<std::uint8_t> data)
         : data_{std::move(data)}
     {
     }
 
     /// Makes every read that covers the offset fail.
-    // uses-cert: stamp GOLD FB8E-743A-3B73-1D6E
+    // uses-cert: stamp GOLD B22F-53A1-54C7-50E1
     void failAt(std::uint32_t offset) noexcept { failAt_ = offset; }
 
     /// Makes every read stop before the offset.
-    // uses-cert: stamp GOLD AE81-9C66-F1B2-DBDB
+    // uses-cert: stamp GOLD B828-D907-12EF-3A4F
     void cutAt(std::uint32_t offset) noexcept { cutAt_ = offset; }
 
     /// Copies what it has from the offset on.
-    // uses-cert: stamp GOLD E05C-48A9-CF66-BB44
+    // uses-cert: stamp GOLD 68EE-8D04-607F-76E5
     [[nodiscard]] platform::PlatformResult<std::size_t> read(
         std::uint32_t offset, std::span<std::uint8_t> buffer) override
     {
@@ -49,7 +49,7 @@ public:
 
 private:
     /// Copies up to the buffer size, the data end or the cut.
-    // uses-cert: stamp GOLD B6D8-25BB-14FE-0BBF
+    // uses-cert: stamp GOLD CD11-DB3D-AE5E-A09A
     std::size_t copyUpTo(std::size_t offset,
                          std::span<std::uint8_t> buffer) const
     {

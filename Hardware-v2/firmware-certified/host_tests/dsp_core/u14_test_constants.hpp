@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE71-CA5A-950A-CC11
+// uses-cert: stamp-file GOLD FDE8-48B8-2EB4-CD36
 /// @file
 /// Expected values of the U14 host tests, kept here so that the test sources
 /// hold no number.

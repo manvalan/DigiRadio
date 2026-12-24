@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ECAA-FE7B-00C9-98B9
+// uses-cert: stamp-file GOLD B97F-F849-C24B-C0E5
 /// @file
 /// Texts of the diagnostic check of the crystal.
 #pragma once

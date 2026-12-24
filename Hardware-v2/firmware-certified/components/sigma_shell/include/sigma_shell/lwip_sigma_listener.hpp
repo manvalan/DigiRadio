@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AF7-0482-FE0C-6548
+// uses-cert: stamp-file GOLD F3DA-43AA-5D4B-7B26
 /// @file
 /// The listening TCP socket of the bridge (BSD sockets of lwIP).
 #pragma once
@@ -11,7 +11,7 @@
 namespace sigma_shell {
 
 /// No socket exists until open(), nor after close().
-// uses-cert: stamp GOLD B480-FFD1-BAC6-572A
+// uses-cert: stamp GOLD D508-3D84-0BA7-6DDD
 class LwipSigmaListener final : public dsp::ISigmaListener {
 public:
     /// Listens on every interface; port 0 lets the stack choose one.

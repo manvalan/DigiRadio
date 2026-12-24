@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3361-7ADA-2735-BA59
+// uses-cert: stamp-file GOLD 9171-0F46-35AA-029F
 /// @file
 /// Synthetic data of the image store host tests. No byte comes from a real
 /// Si4684 firmware image.

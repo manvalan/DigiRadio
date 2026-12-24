@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5795-2E6C-9C7B-3157
+// uses-cert: stamp-file GOLD A6FF-EEE5-DED5-6BBA
 /// @file
 /// One search of a better FM frequency, a candidate at each turn.
 #pragma once
@@ -30,7 +30,7 @@ using FmCandidateList = FixedList<FmFrequency, kAfMaxCandidates>;
 
 /// Mutes, tunes a candidate, hears its PI and goes home, once per turn;
 /// then moves to the best one. The user hears a short gap per candidate.
-// uses-cert: stamp GOLD 66B7-3D2B-6FE0-9FFF
+// uses-cert: stamp GOLD 7098-C359-4F00-AC3F
 class FmHunt {
 public:
     /// The station being left, with its PI, and where to look.

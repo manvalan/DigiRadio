@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CFF1-DF3F-562F-4D4D
+// uses-cert: stamp-file GOLD DEC5-84FF-B558-E0C9
 /// @file
 /// Seam over the task that completes the long operations of the API.
 #pragma once
@@ -14,7 +14,7 @@ namespace net_shell {
 
 /// One request to complete. The endpoint and the exchange must live until
 /// the work is done.
-// uses-cert: stamp GOLD D3A5-7805-ED9C-579C
+// uses-cert: stamp GOLD 4D83-5F6C-CE13-399C
 struct LongWork {
     /// Endpoint that completes the request.
     api::ILongEndpoint& endpoint;
@@ -25,7 +25,7 @@ struct LongWork {
 };
 
 /// Completes one work at a time.
-// uses-cert: stamp GOLD 4228-24B3-D34B-B3FB
+// uses-cert: stamp GOLD 4D2A-3CAD-3DD9-3BD8
 class ILongWorker {
 public:
     /// Lets the concrete worker release its resources.

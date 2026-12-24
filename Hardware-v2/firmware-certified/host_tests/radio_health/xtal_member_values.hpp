@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0558-7E6A-913E-0BC8
+// uses-cert: stamp-file GOLD 1BDB-57F1-AEC1-6DCE
 /// @file
 /// Values of the tests of the "xtal" member.
 #pragma once

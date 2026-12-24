@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDE1-62EC-D491-ABA4
+// uses-cert: stamp-file GOLD 0DF3-4BF8-C20A-CE69
 /// @file
 /// What the board says before an installation. Every member starts at the
 /// value that refuses, so a fact nobody set never lets the flash be touched.
@@ -31,7 +31,7 @@ enum class NetworkLink : std::uint8_t { Down, Up };
 enum class SafeSwitch : std::uint8_t { InProgress, None };
 
 /// The facts of the board at one moment.
-// uses-cert: stamp GOLD 9073-A3BA-4CC4-2227
+// uses-cert: stamp GOLD 6F7E-273E-B0BF-1C88
 struct BoardFacts {
     /// The running image.
     ImageTrust running = ImageTrust::OnTrial;

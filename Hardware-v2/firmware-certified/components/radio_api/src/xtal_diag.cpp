@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0491-9E31-5073-2BD7
+// uses-cert: stamp-file GOLD A1D6-051E-8781-40C2
 /// @file
 /// The crystal check.
 
@@ -14,7 +14,7 @@ namespace radio_api {
 namespace {
 
 /// Whether a record is there and cannot be used.
-// uses-cert: stamp GOLD 951E-D410-7717-8600
+// uses-cert: stamp GOLD DCE5-E629-7C95-0E7A
 bool isBroken(radio::RecordState state) noexcept
 {
     return state == radio::RecordState::Corrupt ||
@@ -22,7 +22,7 @@ bool isBroken(radio::RecordState state) noexcept
 }
 
 /// The frequency, the origin and the two states in words.
-// uses-cert: stamp GOLD 1B78-7F3E-BB33-F570
+// uses-cert: stamp GOLD 963B-C695-0E2C-66E4
 std::string detailOf(const radio::ResolvedCrystal& crystal)
 {
     std::string text =
@@ -38,7 +38,7 @@ std::string detailOf(const radio::ResolvedCrystal& crystal)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F59F-4A55-971E-CE40
+// uses-cert: stamp GOLD A8A0-896C-D156-6785
 api::DiagCheck xtalDiagCheck(const radio::ResolvedCrystal& crystal)
 {
     const bool broken = isBroken(crystal.nvs) || isBroken(crystal.eeprom);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C08-764E-E57B-7F0C
+// uses-cert: stamp-file GOLD F954-F967-CE49-220D
 /// @file
 /// The record of the installation, kept in NVS.
 #pragma once
@@ -14,11 +14,11 @@
 namespace recovery_shell {
 
 /// One blob in the namespace of the installer.
-// uses-cert: stamp GOLD 2CC0-CAD2-8B73-E88B
+// uses-cert: stamp GOLD 72E9-92E3-08DF-3F89
 class NvsInstallRecord final : public recovery::IInstallRecord {
 public:
     /// Keeps the record in the store, which must outlive it.
-    // uses-cert: stamp GOLD 5470-8FD2-DF94-3D31
+    // uses-cert: stamp GOLD 8C08-97CB-C3E7-DFD6
     explicit NvsInstallRecord(boot_shell::NvsBlobStore& blobs) noexcept
         : blobs_(blobs)
     {

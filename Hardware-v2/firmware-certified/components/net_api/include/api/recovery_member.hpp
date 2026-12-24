@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8515-EB1A-BFDD-179E
+// uses-cert: stamp-file GOLD 3BEA-45E8-E971-CE68
 /// @file
 /// The "recovery" member of the release manifest.
 #pragma once

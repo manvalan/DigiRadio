@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A2E2-5370-0002-0AA3
+// uses-cert: stamp-file GOLD 275F-8DC8-E994-11A7
 /// @file
 /// ESP-IDF forwarders of the network stack seam.
 
@@ -10,13 +10,13 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 8290-6AA6-AD1C-838A
+// uses-cert: stamp GOLD 8E79-1572-0729-E155
 EspResult<void> IdfNetifApi::initNetif()
 {
     return statusOf(esp_netif_init());
 }
 
-// uses-cert: stamp GOLD 25F5-96C6-1FBC-DD47
+// uses-cert: stamp GOLD 15CD-4ADC-22C5-C7CD
 EspResult<void> IdfNetifApi::createEventLoop()
 {
     return statusOf(esp_event_loop_create_default());

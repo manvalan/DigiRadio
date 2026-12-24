@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D57-78CE-777D-A98C
+// uses-cert: stamp-file GOLD 35F0-168B-ED14-25A4
 /// @file
 /// The "recovery" member of the manifest: read when good, ignored when not,
 /// and never the reason to refuse a manifest.
@@ -23,7 +23,7 @@ using api_test::Members;
 
 /// Whether a good manifest with this "recovery" gives an entry; the
 /// manifest itself must be read.
-// uses-cert: stamp GOLD 4960-C3C4-FCF4-C742
+// uses-cert: stamp GOLD 33A5-AF07-F4B4-E94C
 bool offers(const std::string& recovery)
 {
     const std::string body = manifestOffering(recovery);
@@ -33,7 +33,7 @@ bool offers(const std::string& recovery)
 }
 
 /// Whether the entry survives one member replaced.
-// uses-cert: stamp GOLD 5164-2831-1C7C-703D
+// uses-cert: stamp GOLD 2CA6-3ADF-7CC6-C7D1
 bool offersWith(const std::string& name, const std::string& value)
 {
     Members members = goodRecovery();
@@ -41,7 +41,7 @@ bool offersWith(const std::string& name, const std::string& value)
     return offers(bodyOf(members));
 }
 
-// uses-cert: stamp GOLD 0186-112F-08B3-2BD5
+// uses-cert: stamp GOLD 48FA-698B-A6CE-9946
 api::ExpectedRelease expectedRelease()
 {
     return {api::BoardModel::DigiRadioV2,
@@ -50,7 +50,7 @@ api::ExpectedRelease expectedRelease()
 
 }  // namespace
 
-// uses-cert: stamp GOLD B861-965B-4E73-001B
+// uses-cert: stamp GOLD 002A-A978-86FD-F333
 TEST(RecoveryMember, AGoodMemberGivesItsEntry)
 {
     const std::string body = manifestOffering(bodyOf(goodRecovery()));
@@ -64,7 +64,7 @@ TEST(RecoveryMember, AGoodMemberGivesItsEntry)
               api_test::kImageSize);
 }
 
-// uses-cert: stamp GOLD 07FF-1D90-6771-1F2F
+// uses-cert: stamp GOLD 6E91-8AE8-A816-F89F
 TEST(RecoveryMember, AManifestWithoutItIsReadAsBefore)
 {
     const std::string body = bodyOf(api_test::goodMembers());
@@ -76,7 +76,7 @@ TEST(RecoveryMember, AManifestWithoutItIsReadAsBefore)
     EXPECT_EQ(manifest->approved.size(), 1U);
 }
 
-// uses-cert: stamp GOLD B18F-7E40-8E01-3075
+// uses-cert: stamp GOLD 432B-0E23-7891-08D2
 TEST(RecoveryMember, ABadMemberIsIgnoredNotRefused)
 {
     EXPECT_FALSE(offers("1"));
@@ -91,7 +91,7 @@ TEST(RecoveryMember, ABadMemberIsIgnoredNotRefused)
     EXPECT_FALSE(offersWith("approved", "1"));
 }
 
-// uses-cert: stamp GOLD 0A2D-5679-40FB-A176
+// uses-cert: stamp GOLD 1624-2E33-7D26-1966
 TEST(RecoveryMember, EveryMemberIsRequired)
 {
     for (const auto& [name, value] : goodRecovery()) {
@@ -101,7 +101,7 @@ TEST(RecoveryMember, EveryMemberIsRequired)
     }
 }
 
-// uses-cert: stamp GOLD E551-EB32-48B6-467A
+// uses-cert: stamp GOLD B660-8D1E-4AD3-501F
 TEST(SiteRecovery, GivesTheEntryOfTheManifestOfThisProject)
 {
     api_test::FakeSiteFetch site;
@@ -112,7 +112,7 @@ TEST(SiteRecovery, GivesTheEntryOfTheManifestOfThisProject)
     EXPECT_EQ(site.asked.url, api::SiteUrl::manifest().text());
 }
 
-// uses-cert: stamp GOLD CC25-7327-6882-73E8
+// uses-cert: stamp GOLD 635B-7C82-1CF7-6502
 TEST(SiteRecovery, GivesNothingOfAnotherProjectOrOfNoSite)
 {
     api_test::FakeSiteFetch site;

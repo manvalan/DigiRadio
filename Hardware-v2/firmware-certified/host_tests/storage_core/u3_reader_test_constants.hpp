@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2473-7B2F-9FC6-00F4
+// uses-cert: stamp-file GOLD 91D4-1FE4-AE4C-2ADD
 /// @file
 /// Answers of U3 in the tests of the read by hand. This file holds values
 /// only.

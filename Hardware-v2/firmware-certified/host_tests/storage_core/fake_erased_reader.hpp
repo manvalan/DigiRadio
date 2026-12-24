@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7553-DFDC-CAFA-6C18
+// uses-cert: stamp-file GOLD 290A-BDAD-9E52-70FF
 /// @file
 /// A blank flash of which a test may write single bytes or break the reads.
 #pragma once
@@ -14,10 +14,10 @@
 namespace storage_test {
 
 /// Reads of an erased flash, logged by offset.
-// uses-cert: stamp GOLD 0A8B-0A4F-27DD-45FF
+// uses-cert: stamp GOLD A1D6-93F7-D21E-2F3C
 class FakeErasedReader final : public storage::IBlockReader {
 public:
-    // uses-cert: stamp GOLD 4BEA-491F-E1A8-4B44
+    // uses-cert: stamp GOLD 4948-2A2F-EF68-652D
     [[nodiscard]] platform::PlatformResult<std::size_t> read(
         std::uint32_t offset, std::span<std::uint8_t> buffer) override
     {

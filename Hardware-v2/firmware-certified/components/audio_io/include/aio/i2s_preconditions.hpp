@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18F0-66CE-23F7-BF6B
+// uses-cert: stamp-file GOLD 44D2-7BFF-DC78-02B2
 /// @file
 /// Read-only view of what must hold before the I2S link may open.
 #pragma once
@@ -8,7 +8,7 @@
 namespace aio {
 
 /// Conditions owned by other parts of the firmware.
-// uses-cert: stamp GOLD D3E7-29B5-2DD3-4828
+// uses-cert: stamp GOLD BC56-2A4A-7F94-9F60
 class II2sPreconditions {
 public:
     /// Lets the concrete adapter release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28C4-5638-0592-D33B
+// uses-cert: stamp-file GOLD 14E0-4EF2-A1A2-F1CB
 /// @file
 /// Tunes the FM band and keeps the measure of the tuned channel.
 #pragma once
@@ -18,7 +18,7 @@ namespace radio {
 
 /// FM side of the chip. Needs the FM application booted: otherwise every
 /// command fails with NotBooted or WrongBand without using the bus.
-// uses-cert: stamp GOLD BC46-CD54-9417-CD83
+// uses-cert: stamp GOLD 58AA-6E13-1363-1243
 class FmTuner {
 public:
     /// The collaborators must outlive the tuner.

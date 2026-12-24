@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7EA-7B87-0A22-9890
+// uses-cert: stamp-file GOLD 680F-BDDE-5D43-3995
 /// @file
 /// The record of the installation across restarts.
 
@@ -15,7 +15,7 @@ namespace {
 
 using namespace recovery_shell_test;
 
-// uses-cert: stamp GOLD B914-8253-D81E-F141
+// uses-cert: stamp GOLD F240-B38B-9ED2-48FD
 struct Rig {
     boot_shell_test::FakeEspNvsApi nvs;
     boot_shell::NvsBlobStore blobs{nvs,
@@ -26,7 +26,7 @@ struct Rig {
         recovery::InstallStage::Erasing);
 
     /// The stored bytes of the record.
-    // uses-cert: stamp GOLD 09DD-8407-BDE0-E377
+    // uses-cert: stamp GOLD 6072-8A83-66A0-CFC4
     std::vector<std::uint8_t>& stored()
     {
         return nvs.state.blobs.values.begin()->second;
@@ -35,7 +35,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 226F-7E15-892E-2EFA
+// uses-cert: stamp GOLD 40B9-33CE-D349-A486
 TEST(NvsInstallRecord, ReadsWhatItSaved)
 {
     Rig rig;
@@ -49,7 +49,7 @@ TEST(NvsInstallRecord, ReadsWhatItSaved)
     EXPECT_EQ(read->stage, recovery::InstallStage::Erasing);
 }
 
-// uses-cert: stamp GOLD 9F59-5AA0-A50D-2B16
+// uses-cert: stamp GOLD 7D1F-6548-4746-6834
 TEST(NvsInstallRecord, ReadsTheOldImageOfTheSlot)
 {
     Rig rig;
@@ -66,7 +66,7 @@ TEST(NvsInstallRecord, ReadsTheOldImageOfTheSlot)
     EXPECT_EQ(read->previous->digest, recovery_test::otherDigest());
 }
 
-// uses-cert: stamp GOLD 4AB4-CCEC-030E-E137
+// uses-cert: stamp GOLD 2916-002E-6745-6094
 TEST(NvsInstallRecord, KeepsNoOldImageWhenThereWasNone)
 {
     Rig rig;
@@ -76,7 +76,7 @@ TEST(NvsInstallRecord, KeepsNoOldImageWhenThereWasNone)
     EXPECT_FALSE(rig.record.read()->previous.has_value());
 }
 
-// uses-cert: stamp GOLD F09C-C39E-584B-2925
+// uses-cert: stamp GOLD A384-675A-F81A-81B7
 TEST(NvsInstallRecord, HasNothingBeforeTheFirstSave)
 {
     Rig rig;
@@ -84,7 +84,7 @@ TEST(NvsInstallRecord, HasNothingBeforeTheFirstSave)
     EXPECT_FALSE(rig.record.read().has_value());
 }
 
-// uses-cert: stamp GOLD EF4A-342C-9BA4-8298
+// uses-cert: stamp GOLD E430-97CA-F4EC-0FC4
 TEST(NvsInstallRecord, DoesNotReadWhatItWouldNotWrite)
 {
     Rig rig;
@@ -97,7 +97,7 @@ TEST(NvsInstallRecord, DoesNotReadWhatItWouldNotWrite)
     EXPECT_FALSE(rig.record.read().has_value());
 }
 
-// uses-cert: stamp GOLD E31C-1077-AF23-6930
+// uses-cert: stamp GOLD B480-A67B-9A2C-32CB
 TEST(NvsInstallRecord, AFailedSaveIsTold)
 {
     Rig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28EF-F493-BAA4-9D27
+// uses-cert: stamp-file GOLD 4564-2900-2FEF-6B54
 /// @file
 /// Host tests of the reading of GET_DIGITAL_SERVICE_LIST.
 
@@ -14,7 +14,7 @@
 
 namespace {
 
-// uses-cert: stamp GOLD C7A2-9AEE-C8B6-82AF
+// uses-cert: stamp GOLD 4382-9720-F43A-ACDF
 void expectBadReply(std::span<const std::uint8_t> payload)
 {
     const auto list = radio::parseServiceList(payload);
@@ -22,7 +22,7 @@ void expectBadReply(std::span<const std::uint8_t> payload)
     EXPECT_EQ(list.error(), radio::RadioError::BadReply);
 }
 
-// uses-cert: stamp GOLD 3CF7-137A-15FD-E594
+// uses-cert: stamp GOLD 97AA-1B94-D68E-27EE
 TEST(DabServiceList, acceptsAListWithoutServices)
 {
     const auto list = radio::parseServiceList(radio_test::kEmptyList);
@@ -30,7 +30,7 @@ TEST(DabServiceList, acceptsAListWithoutServices)
     EXPECT_TRUE(list->services().empty());
 }
 
-// uses-cert: stamp GOLD 2920-468B-FD2A-EAF5
+// uses-cert: stamp GOLD C46B-E98D-826C-3F55
 TEST(DabServiceList, refusesASizeThatDoesNotMatchTheBytes)
 {
     expectBadReply(radio_test::kCutHeader);
@@ -38,7 +38,7 @@ TEST(DabServiceList, refusesASizeThatDoesNotMatchTheBytes)
     expectBadReply(radio_test::kSizeBelowHeader);
 }
 
-// uses-cert: stamp GOLD E340-E527-C1C6-E7BC
+// uses-cert: stamp GOLD D834-04FA-B78E-145D
 TEST(DabServiceList, refusesAListLongerThanTheLimit)
 {
     std::vector<std::uint8_t> payload(radio_test::kTooLongListBytes);
@@ -46,7 +46,7 @@ TEST(DabServiceList, refusesAListLongerThanTheLimit)
     expectBadReply(payload);
 }
 
-// uses-cert: stamp GOLD 7869-4E8C-A677-5ECD
+// uses-cert: stamp GOLD 55EF-34AF-AD84-C945
 TEST(DabServiceList, readsServicesAndTheirComponents)
 {
     const auto list = radio::parseServiceList(radio_test::kTwoServices);
@@ -64,14 +64,14 @@ TEST(DabServiceList, readsServicesAndTheirComponents)
     EXPECT_EQ(list->services().back().componentCount, 0);
 }
 
-// uses-cert: stamp GOLD 11D0-FC93-B46C-00B1
+// uses-cert: stamp GOLD 7808-F9AE-ED7F-D357
 TEST(DabServiceList, refusesACutList)
 {
     expectBadReply(radio_test::kCutRecord);
     expectBadReply(radio_test::kCutComponents);
 }
 
-// uses-cert: stamp GOLD 59B0-D179-A055-026C
+// uses-cert: stamp GOLD 9396-8F2B-2705-0A9C
 TEST(DabServiceList, takesUpToTheMostServices)
 {
     std::vector<std::uint8_t> payload(radio_test::kMostServicesBytes);
@@ -81,7 +81,7 @@ TEST(DabServiceList, takesUpToTheMostServices)
     EXPECT_EQ(list->services().size(), radio_test::kMostServices);
 }
 
-// uses-cert: stamp GOLD BB2E-0147-F800-115D
+// uses-cert: stamp GOLD B5D1-3808-99C3-61C4
 TEST(DabServiceList, refusesMoreServicesThanTheLimit)
 {
     std::vector<std::uint8_t> payload(radio_test::kTooManyServicesBytes);
@@ -89,7 +89,7 @@ TEST(DabServiceList, refusesMoreServicesThanTheLimit)
     expectBadReply(payload);
 }
 
-// uses-cert: stamp GOLD 3C9C-3C2C-9619-EC11
+// uses-cert: stamp GOLD 1A27-02CC-B421-8495
 TEST(DabServiceList, trimsTheLabels)
 {
     const auto list = radio::parseServiceList(radio_test::kTwoServices);

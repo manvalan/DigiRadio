@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCFA-6E98-540F-11C1
+// uses-cert: stamp-file GOLD A7EB-53B8-28F3-8915
 /// @file
 /// Roaming between the nodes of the network, with the update state and the
 /// power an update needs.
@@ -19,10 +19,10 @@ struct RadioSeams;
 
 /// What an upload of the firmware passes: the battery, then the slot that the
 /// installer of the recovery image writes too.
-// uses-cert: stamp GOLD E074-E192-E5B6-03FE
+// uses-cert: stamp GOLD 89FC-6852-D0C1-EF45
 struct FlashGuard {
     /// The upload reaches the given sink only while it holds the slot.
-    // uses-cert: stamp GOLD 0100-D3BB-666D-4F4F
+    // uses-cert: stamp GOLD A65B-C220-A6B4-FF6F
     explicit FlashGuard(boot::IOtaSink& inner) noexcept
         : sink(inner, claim)
     {
@@ -38,7 +38,7 @@ struct FlashGuard {
 
 /// Roaming between the nodes of the network: the update state that it reads,
 /// the service and what the Wi-Fi task runs.
-// uses-cert: stamp GOLD 3DD1-B7CD-E0F2-ECB0
+// uses-cert: stamp GOLD EDAB-EBE9-EFDA-C43A
 struct Roaming {
     /// Builds the roaming over the radio seams, the station and the sink of
     /// the firmware image.

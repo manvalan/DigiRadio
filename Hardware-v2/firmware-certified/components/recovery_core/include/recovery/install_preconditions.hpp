@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E911-031E-326F-5410
+// uses-cert: stamp-file GOLD D444-AF25-2C64-AC61
 /// @file
 /// The conditions an installation needs, as a pure function.
 #pragma once
@@ -19,7 +19,7 @@ namespace recovery {
 enum class SlotState : std::uint8_t { Intact, Touched };
 
 /// Everything the conditions are judged on.
-// uses-cert: stamp GOLD 4D8B-AB94-BBE9-9F61
+// uses-cert: stamp GOLD 3E80-F045-501F-3394
 struct InstallInputs {
     /// The board now.
     BoardFacts board;
@@ -34,7 +34,7 @@ struct InstallInputs {
 };
 
 /// Says whether an installation may start.
-// uses-cert: stamp GOLD 0254-5509-1978-0C4F
+// uses-cert: stamp GOLD 948B-6F52-4342-D95B
 class InstallPreconditions {
 public:
     /// Nothing, or the first condition that does not hold.

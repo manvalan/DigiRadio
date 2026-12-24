@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1164-6F64-888A-C637
+// uses-cert: stamp-file GOLD AD15-5C57-ED72-CBAD
 /// @file
 /// Where the installation of the recovery image is, shared between the task
 /// that installs and the health card.
@@ -13,7 +13,7 @@
 namespace boot {
 
 /// The three members of the card. Every text is a constant of the program.
-// uses-cert: stamp GOLD 154B-E322-E94B-36E0
+// uses-cert: stamp GOLD 5FF1-BC19-9EDB-0A72
 struct InstallStatus {
     /// The stage of the installation.
     std::string_view stage = kRecoveryStageIdle;
@@ -24,7 +24,7 @@ struct InstallStatus {
 };
 
 /// The status, written by the installer task and read by the HTTP task.
-// uses-cert: stamp GOLD 4080-8FAE-C2EF-46D1
+// uses-cert: stamp GOLD FF2C-1915-DF90-7E3D
 class InstallStatusCell {
 public:
     /// Publishes where the installation is.

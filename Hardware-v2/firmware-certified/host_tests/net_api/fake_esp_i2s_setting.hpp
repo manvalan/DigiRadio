@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15D1-9665-E63F-58DD
+// uses-cert: stamp-file GOLD 976F-F4D1-FCA7-6E55
 /// @file
 /// A fake of the access to the ESP32 I2S option.
 #pragma once
@@ -14,7 +14,7 @@
 namespace api_test {
 
 /// Answers the view the test set and records every store.
-// uses-cert: stamp GOLD B43A-4CCE-F51F-38C5
+// uses-cert: stamp GOLD F44E-B48E-0479-72F8
 class FakeEspI2sSetting final : public api::IEspI2sSetting {
 public:
     /// Failure the query answers, when set.
@@ -28,7 +28,7 @@ public:
     std::vector<dsp::Esp32I2s> stored;
 
     /// The set view.
-    // uses-cert: stamp GOLD A892-AE73-1753-CD7B
+    // uses-cert: stamp GOLD 24B8-7473-D409-3102
     [[nodiscard]] std::expected<api::EspI2sView, api::PortFailure> setting()
         const override
     {
@@ -36,7 +36,7 @@ public:
     }
 
     /// Records the store.
-    // uses-cert: stamp GOLD 9787-C915-224C-C2C7
+    // uses-cert: stamp GOLD 678D-11AF-9414-4D08
     [[nodiscard]] std::expected<void, api::PortFailure> store(
         const platform::ExplicitCommand&, dsp::Esp32I2s value) override
     {

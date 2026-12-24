@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4BD-8D2D-04ED-C5F5
+// uses-cert: stamp-file GOLD 7103-508C-A5C6-325B
 /// @file
 /// The board's stop condition: always keep running.
 
@@ -8,7 +8,7 @@ namespace boot_shell {
 
 /// Always true. The confirm task must keep deciding for as long as the board
 /// runs, and a task that returned would be deleted by the system.
-// uses-cert: stamp GOLD D407-54F6-4216-74EC
+// uses-cert: stamp GOLD 16B6-B3D2-00A4-00F0
 bool PermanentRun::keepRunning() const
 {
     return true;

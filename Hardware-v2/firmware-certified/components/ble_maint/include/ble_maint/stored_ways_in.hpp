@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9989-E6D3-E2E7-8125
+// uses-cert: stamp-file GOLD D737-8284-758A-AC72
 /// @file
 /// The stored ways into the board, read from the two records of its password.
 #pragma once
@@ -13,7 +13,7 @@ namespace ble_maint {
 /// the maintenance password, or one this firmware cannot use, and no access
 /// point secret, or one that breaks its rules. A store that cannot be read
 /// does not count as missing.
-// uses-cert: stamp GOLD 40CB-1FB7-8549-DEEA
+// uses-cert: stamp GOLD 2E62-03C4-9354-A99E
 class StoredWaysIn final : public boot::IStoredWaysIn {
 public:
     /// Reads through the two sources, which must outlive it.

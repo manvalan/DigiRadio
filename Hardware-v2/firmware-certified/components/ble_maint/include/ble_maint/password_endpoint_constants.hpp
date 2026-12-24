@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8290-1E3E-29F9-47C5
+// uses-cert: stamp-file GOLD 6BCC-38F3-ECEB-32A7
 /// @file
 /// Path, error codes and texts of the password endpoint.
 #pragma once

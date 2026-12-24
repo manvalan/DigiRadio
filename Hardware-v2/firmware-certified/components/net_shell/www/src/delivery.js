@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B65C-5BC2-808B-448B
+// uses-cert: stamp-file GOLD 2E7B-52CE-658C-242C
 // The way of an image into the radio: to the safe image, through its
 // access point into the other slot, then back to the home network.
 "use strict";
@@ -8,7 +8,7 @@
   // A release holds version, image, network (the safe access point's
   // name) and origin (of the radio on the home network).
   class Delivery {
-    // uses-cert: stamp GOLD B2C6-04D5-DAFB-CFDB
+    // uses-cert: stamp GOLD 580B-B7D9-FF21-B170
     constructor(fetchImpl, { sleep, now }) {
       this.radio = new DR.Radio(fetchImpl);
       this.safeAp = new DR.SafeAccessPoint(fetchImpl);
@@ -17,7 +17,7 @@
 
     // Why the radio must not leave for the safe image now, or null. It is
     // asked again here: the copy is made while the page is open.
-    // uses-cert: stamp GOLD 9D69-C7E3-8A64-635E
+    // uses-cert: stamp GOLD 07F3-488A-38D2-E38C
     async unready() {
       const info = await this.radio.version();
       if (!info) {
@@ -29,7 +29,7 @@
 
     // Waits, at most copyWaitMs, for the home network to be copied into the
     // safe image; null when it is, else why the radio must stay.
-    // uses-cert: stamp GOLD 188E-1F48-AA87-BCB0
+    // uses-cert: stamp GOLD 6920-28CA-E232-ACE5
     async copied() {
       const deadline = this.clock.now() + DR.times.copyWaitMs;
       let reason = await this.unready();
@@ -43,7 +43,7 @@
     // The one tap: the radio goes to the safe image, which joins the home
     // network on the same address and gets the image there. `hooks` holds
     // onStep(text) and onLeave(), called just before the radio is moved.
-    // uses-cert: stamp GOLD 6581-4072-D5DB-B11C
+    // uses-cert: stamp GOLD F00D-0C8D-161E-4072
     async run(release, hooks) {
       hooks.onStep(DR.messages.preparing);
       const stop = await this.copied();
@@ -60,7 +60,7 @@
     }
 
     // Hands the image over once the safe image answers on the same address.
-    // uses-cert: stamp GOLD 1E52-7C24-355D-774F
+    // uses-cert: stamp GOLD 1319-1AD2-87DA-8EEC
     async meetSafe(release, onStep) {
       const seen = await this.awaitSafe();
       if (seen === "safe") {
@@ -72,7 +72,7 @@
 
     // What answered last on the page's own address, asked every probeMs for
     // at most safeWaitMs: "safe" as soon as the safe image does.
-    // uses-cert: stamp GOLD 032D-F032-FA34-6230
+    // uses-cert: stamp GOLD B71D-D0F4-3B88-EE9E
     async awaitSafe() {
       const deadline = this.clock.now() + DR.times.safeWaitMs;
       let seen = "silent";
@@ -85,7 +85,7 @@
 
     // One POST of the image to the safe image on the same address, then the
     // wait for the new version.
-    // uses-cert: stamp GOLD 3BD9-D3CC-851A-1931
+    // uses-cert: stamp GOLD 567B-89D7-AB25-3DD6
     async handOver(release, onStep) {
       onStep(DR.messages.sending);
       const answered = await this.radio.deliver(release.image);
@@ -94,7 +94,7 @@
     }
 
     // The one request that moves the radio.
-    // uses-cert: stamp GOLD 9360-B18D-E495-8DFA
+    // uses-cert: stamp GOLD 51C1-7BCA-51C4-355C
     async depart(release) {
       const answer = await this.radio.enterSafe();
       if (answer === "refused") {
@@ -109,7 +109,7 @@
     }
 
     // One POST of the image for each call, never more.
-    // uses-cert: stamp GOLD 16A3-26DC-A204-9A34
+    // uses-cert: stamp GOLD 6D27-709B-1A5E-1312
     async carry(release, onStep) {
       if (!await this.safeAp.answers()) {
         return DR.messages.notFound(release.network);
@@ -121,7 +121,7 @@
     }
 
     // Looks for the radio on the home network until time is up.
-    // uses-cert: stamp GOLD 732B-ADB2-90B7-E433
+    // uses-cert: stamp GOLD EA86-978D-A9AC-9AE7
     async comeBack(release) {
       const deadline = this.clock.now() + DR.times.returnWaitMs;
       do {

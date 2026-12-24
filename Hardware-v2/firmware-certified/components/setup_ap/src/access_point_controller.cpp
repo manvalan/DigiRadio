@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F16E-AD7C-975A-3220
+// uses-cert: stamp-file GOLD F7A7-1CE5-722E-B262
 /// @file
 /// One step of the access point: observe, decide, act.
 
@@ -6,7 +6,7 @@
 
 namespace setup_ap {
 
-// uses-cert: stamp GOLD A5B9-9910-0A92-5527
+// uses-cert: stamp GOLD A059-BDB5-1F75-81DA
 AccessPointController::AccessPointController(
     const ControllerParts& parts) noexcept
     : sources_(parts.sources),
@@ -17,7 +17,7 @@ AccessPointController::AccessPointController(
 {
 }
 
-// uses-cert: stamp GOLD E47C-6B3F-84DC-6B21
+// uses-cert: stamp GOLD BCD5-FEDC-5008-6206
 void AccessPointController::tick(core::Instant<core::ms> now)
 {
     const ApCommand command =
@@ -29,7 +29,7 @@ void AccessPointController::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 9F17-929F-0B44-61F2
+// uses-cert: stamp GOLD 3A2C-4F31-5717-E3F7
 NetworkObservation AccessPointController::observe() const
 {
     const core::LinkState link = sources_.station.isConnected()
@@ -41,7 +41,7 @@ NetworkObservation AccessPointController::observe() const
     return {link, sources_.presence.get(), update};
 }
 
-// uses-cert: stamp GOLD F5E1-DC67-1661-0EA6
+// uses-cert: stamp GOLD 7C26-09BD-82A1-77FC
 void AccessPointController::open(core::Instant<core::ms> now)
 {
     const auto config = config_.config();
@@ -56,7 +56,7 @@ void AccessPointController::open(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 806C-016B-14C3-DCB4
+// uses-cert: stamp GOLD 4E40-31BA-69CD-C224
 void AccessPointController::close()
 {
     // A refused stop leaves it On: the policy asks to close again.
@@ -65,7 +65,7 @@ void AccessPointController::close()
     }
 }
 
-// uses-cert: stamp GOLD EFAB-3451-A06F-A08A
+// uses-cert: stamp GOLD E796-A8C3-DAA2-70E8
 void AccessPointController::fail(ApFault fault, core::Instant<core::ms> now)
 {
     state_.publish(ApState::Failed, fault);

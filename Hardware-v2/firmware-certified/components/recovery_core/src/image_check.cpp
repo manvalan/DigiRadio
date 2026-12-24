@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9087-5E3B-A949-4A50
+// uses-cert: stamp-file GOLD 1F51-B573-48EC-3F46
 /// @file
 /// The checks of a downloaded recovery image.
 
@@ -13,7 +13,7 @@
 
 namespace recovery {
 
-// uses-cert: stamp GOLD 623C-CD71-4B91-DC47
+// uses-cert: stamp GOLD D654-1140-09E9-8FD0
 std::expected<void, InstallRefusal> ImageCheck::check(
     const RecoveryEntry& entry, std::span<const std::byte> image,
     const ISha256& sha)
@@ -29,7 +29,7 @@ std::expected<void, InstallRefusal> ImageCheck::check(
         [&] { return checkApproval(entry, image, sha); });
 }
 
-// uses-cert: stamp GOLD F11F-09C1-2159-4A73
+// uses-cert: stamp GOLD 5327-0F67-790E-E8D6
 std::expected<void, InstallRefusal> ImageCheck::checkApproval(
     const RecoveryEntry& entry, std::span<const std::byte> image,
     const ISha256& sha)
@@ -47,7 +47,7 @@ std::expected<void, InstallRefusal> ImageCheck::checkApproval(
     return {};
 }
 
-// uses-cert: stamp GOLD 13E6-8718-7FA9-8D1A
+// uses-cert: stamp GOLD 88DA-F2C6-5121-E63F
 std::expected<void, InstallRefusal> ImageCheck::checkKind(
     std::span<const std::byte> image) noexcept
 {
@@ -60,7 +60,7 @@ std::expected<void, InstallRefusal> ImageCheck::checkKind(
     return {};
 }
 
-// uses-cert: stamp GOLD CE01-128A-2D9D-F672
+// uses-cert: stamp GOLD B8AA-4CD5-1911-E2D1
 bool ImageCheck::isApplication(std::span<const std::byte> image) noexcept
 {
     constexpr std::size_t end =
@@ -71,7 +71,7 @@ bool ImageCheck::isApplication(std::span<const std::byte> image) noexcept
                kAppDescriptorMagic);
 }
 
-// uses-cert: stamp GOLD 0093-8ADB-B7CD-D82E
+// uses-cert: stamp GOLD D188-14D0-4138-26A2
 bool ImageCheck::isRecovery(std::span<const std::byte> image) noexcept
 {
     boot::SafeImageScanner scanner;

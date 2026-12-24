@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11F8-F5D1-84DE-0FC0
+// uses-cert: stamp-file GOLD 4D27-1DF9-1D83-3551
 /// @file
 /// SHA-256 through PSA.
 
@@ -11,7 +11,7 @@ namespace recovery_shell {
 namespace {
 
 /// The status of a PSA call as a result.
-// uses-cert: stamp GOLD 9D56-3A76-5862-A9B6
+// uses-cert: stamp GOLD E4FD-5E7C-4971-B12A
 boot_shell::EspResult<void> resultOf(psa_status_t status)
 {
     if (status != PSA_SUCCESS) {
@@ -22,7 +22,7 @@ boot_shell::EspResult<void> resultOf(psa_status_t status)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9D9B-0EB0-53B0-C230
+// uses-cert: stamp GOLD B2A2-DFF4-7F88-D78E
 boot_shell::EspResult<void> IdfHashApi::begin()
 {
     restart();
@@ -32,14 +32,14 @@ boot_shell::EspResult<void> IdfHashApi::begin()
 }
 
 /// Drops an operation left unfinished.
-// uses-cert: stamp GOLD 9485-19BF-83CA-D3C0
+// uses-cert: stamp GOLD 1E41-FED1-FD0C-9909
 void IdfHashApi::restart() noexcept
 {
     static_cast<void>(psa_hash_abort(&operation_));
     operation_ = PSA_HASH_OPERATION_INIT;
 }
 
-// uses-cert: stamp GOLD AABF-E176-A6D8-7CD7
+// uses-cert: stamp GOLD A845-CE1F-BEB1-6745
 boot_shell::EspResult<void> IdfHashApi::add(std::span<const std::byte> data)
 {
     return resultOf(psa_hash_update(
@@ -47,7 +47,7 @@ boot_shell::EspResult<void> IdfHashApi::add(std::span<const std::byte> data)
         data.size()));
 }
 
-// uses-cert: stamp GOLD 866B-31F6-667D-5BF7
+// uses-cert: stamp GOLD BB34-AC9B-F62B-4D64
 boot_shell::EspResult<DigestBytes> IdfHashApi::finish()
 {
     DigestBytes digest{};

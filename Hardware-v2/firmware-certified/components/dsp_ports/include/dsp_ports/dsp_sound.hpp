@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8D6-EE64-AF22-0AB7
+// uses-cert: stamp-file GOLD 79A6-523B-4A2E-8FFA
 /// @file
 /// Equalizer of the audio profile over the DSP task.
 #pragma once
@@ -18,11 +18,11 @@ namespace dsp_ports {
 /// The writable sound section: bands from dsp::kEqFirstProfileStage on can be
 /// changed; the high pass and the enhancements stay those of the program. A
 /// band sent as the program ships it is the program's own filter.
-// uses-cert: stamp GOLD 9556-4EDC-9E8D-5454
+// uses-cert: stamp GOLD 58D1-6541-FB98-9B33
 class DspSound final : public ISoundSection {
 public:
     /// Mailbox and snapshot of the DSP task must outlive the section.
-    // uses-cert: stamp GOLD E676-25FC-5FE9-D115
+    // uses-cert: stamp GOLD 01B6-1917-37BB-1063
     DspSound(dsp::AudioMailbox& mailbox,
              const dsp::AudioSnapshot& snapshot) noexcept
         : mailbox_(mailbox), snapshot_(snapshot) {}

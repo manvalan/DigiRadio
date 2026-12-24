@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 26AA-B7C1-1B54-43ED
+// uses-cert: stamp-file GOLD DDDA-DED0-09D5-8C06
 /// @file
 /// The analog supply of the BT1058 as the analog gate of the board tells it.
 #pragma once
@@ -13,7 +13,7 @@ namespace bt1058 {
 
 /// Looks at the gate and nothing else: it cannot switch the supply and
 /// touches no pin.
-// uses-cert: stamp GOLD 8A68-106C-844B-9C7E
+// uses-cert: stamp GOLD 7BFD-62DC-9A09-41F7
 class GateAnalogView final : public IBtAnalogView {
 public:
     /// Looks at the gate, which must outlive it.

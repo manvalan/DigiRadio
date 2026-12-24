@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D3A-6A49-41D8-DD08
+// uses-cert: stamp-file GOLD C50B-09A7-B51E-4965
 /// @file
 /// Walking the segments of an application image to its appended digest.
 
@@ -16,7 +16,7 @@ namespace recovery {
 namespace {
 
 /// Where the segment that starts at this place ends, if it is all there.
-// uses-cert: stamp GOLD 0F22-6C32-44F5-3FB4
+// uses-cert: stamp GOLD 4BA7-DF25-2C89-FE95
 std::optional<std::size_t> segmentEnd(std::span<const std::byte> image,
                                       std::size_t at)
 {
@@ -34,7 +34,7 @@ std::optional<std::size_t> segmentEnd(std::span<const std::byte> image,
 }
 
 /// Where the last segment ends, if the header counts them right.
-// uses-cert: stamp GOLD A5CD-932F-9698-E842
+// uses-cert: stamp GOLD C5B6-74D0-99E8-9AB1
 std::optional<std::size_t> segmentsEnd(std::span<const std::byte> image)
 {
     const auto count =
@@ -50,7 +50,7 @@ std::optional<std::size_t> segmentsEnd(std::span<const std::byte> image)
 }
 
 /// Where the appended digest starts, if it ends the bytes.
-// uses-cert: stamp GOLD 2EF8-31A0-B0C9-4A47
+// uses-cert: stamp GOLD C87E-5505-15FB-0DE9
 std::optional<std::size_t> digestStart(std::span<const std::byte> image)
 {
     if (image.size() < kImageHeaderBytes ||
@@ -70,7 +70,7 @@ std::optional<std::size_t> digestStart(std::span<const std::byte> image)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 342E-3465-9A67-3433
+// uses-cert: stamp GOLD 2F3D-E41E-E27D-17D9
 std::optional<AppendedDigest> appendedDigestOf(
     std::span<const std::byte> image)
 {

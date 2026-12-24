@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5045-F139-500A-39B6
+// uses-cert: stamp-file GOLD 35E8-6BC9-402E-B750
 /// @file
 /// Host stand-in for the part of esp_ota_ops.h that the recovery flash
 /// adapter uses.

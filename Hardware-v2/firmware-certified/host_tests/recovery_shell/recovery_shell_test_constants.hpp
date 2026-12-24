@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C236-B5E1-3CF7-C76B
+// uses-cert: stamp-file GOLD B8BA-2AFB-E742-0CD4
 /// @file
 /// Values of the host tests of recovery_shell.
 #pragma once

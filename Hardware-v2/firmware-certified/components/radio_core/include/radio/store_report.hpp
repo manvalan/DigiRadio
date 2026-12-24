@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D1E-4DB4-7582-A1BA
+// uses-cert: stamp-file GOLD A709-6484-FB4F-464B
 /// @file
 /// State of the image store, as plain values.
 #pragma once
@@ -33,7 +33,7 @@ enum class StoreState : std::uint8_t {
 
 /// One image as the header describes it, and whether it can be loaded. The
 /// legacy layout has no version: size and CRC are the identity of an image.
-// uses-cert: stamp GOLD 0BD9-832D-EF21-5165
+// uses-cert: stamp GOLD 14BB-D792-92F0-B9CD
 struct ImageReport {
     /// Bytes of the image.
     core::Size<core::bytes> size{0};
@@ -45,7 +45,7 @@ struct ImageReport {
 };
 
 /// The store at one instant. With StoreState::Absent the images mean nothing.
-// uses-cert: stamp GOLD 4462-68F4-697B-89A2
+// uses-cert: stamp GOLD 10C3-9081-08E1-9E29
 struct StoreReport {
     /// What the store holds.
     StoreState state = StoreState::Absent;

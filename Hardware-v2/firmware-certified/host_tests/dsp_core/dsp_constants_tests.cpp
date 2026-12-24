@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CFB-03FA-2132-C09F
+// uses-cert: stamp-file GOLD 2B93-25E6-05D4-58E4
 /// @file
 /// Host tests that pin the ADAU1452 register values to the data sheet.
 
@@ -8,7 +8,7 @@
 #include "dsp_test_constants.hpp"
 
 /// Every register address equals the value of data sheet Rev. D.
-// uses-cert: stamp GOLD DE15-D605-E548-17DE
+// uses-cert: stamp GOLD 2A21-2BAE-5C95-06A9
 TEST(DspConstants, RegisterAddressesMatchTheDataSheet)
 {
     EXPECT_EQ(dsp::kRegPllCtrl0, dsp::test::kPllCtrl0Address);
@@ -24,7 +24,7 @@ TEST(DspConstants, RegisterAddressesMatchTheDataSheet)
 }
 
 /// Memory zones, safeload registers and limits equal the data sheet.
-// uses-cert: stamp GOLD 5BC8-5256-EED7-AA3F
+// uses-cert: stamp GOLD CEFE-39F2-A82E-1408
 TEST(DspConstants, ZonesAndLimitsMatchTheDataSheet)
 {
     EXPECT_EQ(dsp::kProgramFirst, dsp::test::kProgramFirstAddress);
@@ -37,7 +37,7 @@ TEST(DspConstants, ZonesAndLimitsMatchTheDataSheet)
 }
 
 /// The two health values the checks wait for.
-// uses-cert: stamp GOLD A7D0-0682-3196-D681
+// uses-cert: stamp GOLD 1143-26AD-A592-5F2E
 TEST(DspConstants, ExpectedStatusValuesMatchTheBoardFindings)
 {
     EXPECT_EQ(dsp::kPllCtrl0PowerOn, dsp::test::kPllCtrl0PowerOn);
@@ -46,7 +46,7 @@ TEST(DspConstants, ExpectedStatusValuesMatchTheBoardFindings)
 }
 
 /// The waits and the slave-select toggles of the SPI-only boot.
-// uses-cert: stamp GOLD 0B33-246F-AF1B-0AB6
+// uses-cert: stamp GOLD B9F7-62BC-312B-8D66
 TEST(DspConstants, SpiBootTimingMatchesTheDataSheet)
 {
     EXPECT_EQ(dsp::kResetLowMs, dsp::test::kResetLowWaitMs);

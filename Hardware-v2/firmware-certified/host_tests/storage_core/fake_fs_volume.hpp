@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 776A-EB1B-FA16-94B6
+// uses-cert: stamp-file GOLD C7C4-E18B-B32E-FFB8
 /// @file
 /// Stand-in for the filesystem volume: it records the calls and can be told
 /// to fail them.
@@ -17,7 +17,7 @@ namespace storage_test {
 enum class FsOp : std::uint8_t { Mount, Format };
 
 /// One call made on the volume.
-// uses-cert: stamp GOLD 04C5-AB00-4A42-0A00
+// uses-cert: stamp GOLD 6C72-B1A9-DD78-4D13
 struct FsCall {
     /// What was asked.
     FsOp op;
@@ -29,7 +29,7 @@ struct FsCall {
 };
 
 /// What the looks at the content saw and answer.
-// uses-cert: stamp GOLD A5BE-6253-BB53-1376
+// uses-cert: stamp GOLD A2FE-606D-06AB-9C03
 struct FsLook {
     /// Targets looked at, in order.
     std::vector<storage::FsTarget> seen;
@@ -41,11 +41,11 @@ struct FsLook {
 };
 
 /// Volume that records each call and fails the ones it is told to.
-// uses-cert: stamp GOLD BECE-AA8E-7A8F-3C3D
+// uses-cert: stamp GOLD 9BA3-0E78-9E56-DFDE
 class FakeFsVolume final : public storage::IFsVolume {
 public:
     /// Records the mount and answers mountResult.
-    // uses-cert: stamp GOLD 10AA-67EE-EE27-B755
+    // uses-cert: stamp GOLD BFD3-76CF-3F0D-25F3
     [[nodiscard]] platform::PlatformStatus mount(
         storage::FsTarget target) override
     {
@@ -54,7 +54,7 @@ public:
     }
 
     /// Records the format and answers formatResult.
-    // uses-cert: stamp GOLD EA19-BA25-D8B2-09C2
+    // uses-cert: stamp GOLD 5119-1C20-295D-C286
     [[nodiscard]] platform::PlatformStatus format(
         storage::FsTarget target) override
     {
@@ -66,7 +66,7 @@ public:
     }
 
     /// Records the look and answers look.result.
-    // uses-cert: stamp GOLD 82F0-0D8B-8E3A-CFD6
+    // uses-cert: stamp GOLD 6D93-A900-F8B5-D983
     [[nodiscard]] platform::PlatformResult<storage::FsContent> content(
         storage::FsTarget target) override
     {
@@ -78,7 +78,7 @@ public:
     }
 
     /// Answers usageResult.
-    // uses-cert: stamp GOLD 779C-97BE-16C0-3EE2
+    // uses-cert: stamp GOLD F050-8F79-DC45-054A
     [[nodiscard]] platform::PlatformResult<storage::FsUsage> usage()
         const override
     {

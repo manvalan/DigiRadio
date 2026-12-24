@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B524-6BB2-1B33-8769
+// uses-cert: stamp-file GOLD C0AA-FB60-29F7-E9B0
 /// @file
 /// Rules that turn the health and the self-test into a boot decision.
 
@@ -13,7 +13,7 @@ namespace boot {
 namespace {
 
 /// A fault that waiting cannot fix: the image must be rejected at once.
-// uses-cert: stamp GOLD 39A8-35A8-A552-0FC3
+// uses-cert: stamp GOLD CB81-742E-89F6-9B3A
 bool hasFault(const HealthSnapshot& health,
               const SelfTestReport& report) noexcept
 {
@@ -23,7 +23,7 @@ bool hasFault(const HealthSnapshot& health,
 }
 
 /// Wi-Fi and HTTP are both up; the history itself is checked elsewhere.
-// uses-cert: stamp GOLD 7A72-3D54-7CE0-54D4
+// uses-cert: stamp GOLD A8D3-BE46-CC97-871E
 bool isConnected(const HealthSnapshot& health) noexcept
 {
     return health.wifiConnected && health.httpResponding;
@@ -31,14 +31,14 @@ bool isConnected(const HealthSnapshot& health) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD D374-2ED9-282D-9139
+// uses-cert: stamp GOLD 0F25-5406-A430-0457
 BootConfirmPolicy::BootConfirmPolicy(
     core::Delay<core::s> analogWindow) noexcept
     : analogWindow_(std::max(analogWindow, kConfirmAnalogWindow))
 {
 }
 
-// uses-cert: stamp GOLD F979-59B9-0003-E7BF
+// uses-cert: stamp GOLD 2BD2-8F11-64D9-DA3C
 ConfirmDecision BootConfirmPolicy::evaluate(
     const HealthSnapshot& health, const SelfTestReport& report,
     const ConfirmEvidence& evidence) const noexcept
@@ -53,7 +53,7 @@ ConfirmDecision BootConfirmPolicy::evaluate(
     return ConfirmDecision::Wait;
 }
 
-// uses-cert: stamp GOLD 9545-5E8B-554C-DA0D
+// uses-cert: stamp GOLD ADA0-7DB1-1BB2-2476
 bool BootConfirmPolicy::isReady(const HealthSnapshot& health,
                                 const SelfTestReport& report,
                                 const ConfirmEvidence& evidence) const noexcept

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 30BB-1A27-CB09-A1FE
+// uses-cert: stamp-file GOLD A797-4DA3-1D33-216A
 /// @file
 /// Recognition of the flash parts by their JEDEC ID.
 #include "storage/jedec_id.hpp"
@@ -18,7 +18,7 @@ constexpr auto kSilentIds = std::to_array<JedecId>({
 });
 
 /// Why the part found is not the wanted one; None when it is.
-// uses-cert: stamp GOLD 4F27-FC0E-9A2A-7647
+// uses-cert: stamp GOLD BF21-8B31-8A05-6ABD
 FlashReason reasonFor(FlashPart actual, FlashPart wanted) noexcept
 {
     if (actual == FlashPart::Absent) {
@@ -32,7 +32,7 @@ FlashReason reasonFor(FlashPart actual, FlashPart wanted) noexcept
 
 /// Why the part found is not one of the accepted ones; None when it is.
 /// Absent and Unknown keep their own reason even if listed.
-// uses-cert: stamp GOLD E96E-AAD4-ABA1-5017
+// uses-cert: stamp GOLD 9645-4F0A-30A7-9D2D
 FlashReason reasonAmong(FlashPart actual,
                         std::span<const FlashPart> accepted) noexcept
 {
@@ -46,14 +46,14 @@ FlashReason reasonAmong(FlashPart actual,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0F85-4709-1512-884B
+// uses-cert: stamp GOLD D30D-B261-B472-CEE4
 JedecId parseJedecId(
     std::span<const std::uint8_t, kJedecIdBytes> raw) noexcept
 {
     return {raw[0], raw[1], raw[2]};
 }
 
-// uses-cert: stamp GOLD C87E-B9D2-F84A-EC08
+// uses-cert: stamp GOLD 7DFC-3A6F-42D8-6607
 FlashPart identify(const JedecId& id) noexcept
 {
     if (std::ranges::find(kSilentIds, id) != kSilentIds.end()) {
@@ -64,7 +64,7 @@ FlashPart identify(const JedecId& id) noexcept
 }
 
 platform::PlatformResult<core::Size<core::bytes>>
-// uses-cert: stamp GOLD 3007-CBE2-2DA2-D94C
+// uses-cert: stamp GOLD A044-7E68-8F09-6830
 capacityBytes(FlashPart part)
 {
     const auto found =
@@ -75,7 +75,7 @@ capacityBytes(FlashPart part)
     return found->size;
 }
 
-// uses-cert: stamp GOLD 16A4-76E3-4147-3648
+// uses-cert: stamp GOLD 1AAB-5638-A84C-4F17
 FlashVerdict diagVerdict(const JedecId& read,
                          std::span<const FlashPart> accepted) noexcept
 {
@@ -89,7 +89,7 @@ FlashVerdict diagVerdict(const JedecId& read,
     return {Verdict::Fail, reason, read};
 }
 
-// uses-cert: stamp GOLD BEC1-53BD-B990-B864
+// uses-cert: stamp GOLD 0C19-C2F8-5080-DA5A
 platform::PlatformStatus expectPart(FlashPart actual, FlashPart wanted)
 {
     const FlashReason reason = reasonFor(actual, wanted);

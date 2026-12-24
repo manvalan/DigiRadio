@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 028B-DEBB-F3E4-642D
+// uses-cert: stamp-file GOLD 4D09-7C78-2498-0994
 /// @file
 /// An image of the store in flash.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// The image that one entry of the store header describes.
-// uses-cert: stamp GOLD FEE8-8B4E-D069-984F
+// uses-cert: stamp GOLD AA92-0C9A-7E61-6404
 class StoreImageSource final : public IImageSource {
 public:
     /// The flash must outlive the source. The entry comes from a parsed

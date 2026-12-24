@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1B3-C016-864A-EA7A
+// uses-cert: stamp-file GOLD DC59-72B5-C0CA-BC74
 /// @file
 /// The answer of a route whose part this image does not compose yet.
 
@@ -9,7 +9,7 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD ADD2-BF5D-CE2E-8363
+// uses-cert: stamp GOLD 7720-B6B5-BCE3-9332
 boot::HttpResponse NotComposedEndpoint::handle(
     const boot::HttpRequest& /*request*/)
 {
@@ -17,7 +17,7 @@ boot::HttpResponse NotComposedEndpoint::handle(
                               api::errorAnswer(api::tokens::kNotComposed)};
 }
 
-// uses-cert: stamp GOLD 30F2-D172-0EF1-0DAA
+// uses-cert: stamp GOLD 5A4C-44EE-7B64-6082
 std::optional<boot::HttpResponse> NotComposedLongEndpoint::refusal(
     const boot::HttpRequest& request) const
 {
@@ -25,7 +25,7 @@ std::optional<boot::HttpResponse> NotComposedLongEndpoint::refusal(
     return plain.handle(request);
 }
 
-// uses-cert: stamp GOLD E648-1A05-6025-67F3
+// uses-cert: stamp GOLD 36C5-A03C-B07C-CB4E
 boot::HttpResponse NotComposedLongEndpoint::complete(
     const boot::HttpRequest& request)
 {
@@ -33,13 +33,13 @@ boot::HttpResponse NotComposedLongEndpoint::complete(
         boot::HttpResponse{boot::HttpStatus::ServiceUnavailable, {}});
 }
 
-// uses-cert: stamp GOLD 401D-608A-02F5-6FDE
+// uses-cert: stamp GOLD 7E2D-65AF-50FF-39AF
 std::expected<api::SlideInfo, api::PortFailure> NoSlideStore::current() const
 {
     return std::unexpected(api::PortFailure::NotFound);
 }
 
-// uses-cert: stamp GOLD B567-207A-8B46-1014
+// uses-cert: stamp GOLD C81F-D18E-5929-7B65
 std::expected<core::Size<core::bytes>, api::PortFailure> NoSlideStore::read(
     api::SlideId /*slide*/, core::Size<core::bytes> /*offset*/,
     std::span<std::byte> /*out*/) const

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC3C-837D-F99E-A423
+// uses-cert: stamp-file GOLD 0531-2FF3-4366-980A
 /// @file
 /// Host tests of the supervision of the core: when it is read again and when
 /// it counts as lost.
@@ -21,14 +21,14 @@ using dsp::CoreSeen;
 
 /// A watch over the real probe on a fake chip, with the core just proven
 /// running and the first period started.
-// uses-cert: stamp GOLD 9B12-09C9-29CC-2692
+// uses-cert: stamp GOLD 4CD8-A0D6-CA90-C029
 struct Bench {
     dsp::test::Board board;
     dsp::CoreProbe probe{board.registers};
     dsp::CoreWatch watch{probe};
 
     /// Restarts the watch and starts its period.
-    // uses-cert: stamp GOLD 50D0-D55D-C24B-714C
+    // uses-cert: stamp GOLD 820F-CD8D-E516-F7E3
     Bench()
     {
         serve(dsp::test::kCoreRunning);
@@ -37,7 +37,7 @@ struct Bench {
     }
 
     /// Makes the core status read this.
-    // uses-cert: stamp GOLD 1DAC-37EE-A726-085B
+    // uses-cert: stamp GOLD C071-5EEB-CFD3-90E1
     void serve(std::uint16_t word)
     {
         board.bus.serve(dsp::test::kCoreStatusAddress,
@@ -45,11 +45,11 @@ struct Bench {
     }
 
     /// Lets the watch look at the time of the clock.
-    // uses-cert: stamp GOLD 3C2F-2C00-C574-DA89
+    // uses-cert: stamp GOLD 06CA-6751-8A80-C24E
     void observe() { watch.observe(board.clock.now()); }
 
     /// The same after this much time.
-    // uses-cert: stamp GOLD B054-1FEF-360F-9481
+    // uses-cert: stamp GOLD 50C5-1507-CF5B-4EF7
     void observeAfter(std::chrono::milliseconds wait)
     {
         board.clock.advance(wait);
@@ -57,14 +57,14 @@ struct Bench {
     }
 
     /// Reads of the chip so far.
-    // uses-cert: stamp GOLD AC83-7E6E-B2C0-1B97
+    // uses-cert: stamp GOLD C2A9-5D8C-F572-14F8
     [[nodiscard]] std::size_t checks() const { return board.log.size(); }
 };
 
 }  // namespace
 
 /// Before any start nothing is known and nothing is claimed.
-// uses-cert: stamp GOLD 71CF-52DF-614F-7A4E
+// uses-cert: stamp GOLD 7AEA-1345-8E05-5E91
 TEST(CoreWatch, StartsUnknown)
 {
     const dsp::fakes::FakeCoreProbe probe;
@@ -74,7 +74,7 @@ TEST(CoreWatch, StartsUnknown)
 }
 
 /// The start proved the core: Running, and no read before the period.
-// uses-cert: stamp GOLD DF29-64EB-F820-C47C
+// uses-cert: stamp GOLD 8C4E-AA3A-5923-59C3
 TEST(CoreWatch, ReadsOnlyOncePerPeriod)
 {
     Bench bench;
@@ -88,7 +88,7 @@ TEST(CoreWatch, ReadsOnlyOncePerPeriod)
 }
 
 /// A bad read is checked again at the next tick; a good one clears it.
-// uses-cert: stamp GOLD B71E-897A-B1F3-1D71
+// uses-cert: stamp GOLD 370E-780D-1FFE-2598
 TEST(CoreWatch, ChecksASuspectAgainAtTheNextTick)
 {
     Bench bench;
@@ -103,7 +103,7 @@ TEST(CoreWatch, ChecksASuspectAgainAtTheNextTick)
 }
 
 /// Three bad reads in a row lose the core, for good.
-// uses-cert: stamp GOLD 5D89-7CEA-C3F5-6889
+// uses-cert: stamp GOLD 438E-83A4-7816-CF32
 TEST(CoreWatch, LosesTheCoreAfterTheStrikes)
 {
     Bench bench;
@@ -120,7 +120,7 @@ TEST(CoreWatch, LosesTheCoreAfterTheStrikes)
 }
 
 /// A new start clears a lost core; forgetting leaves nothing known.
-// uses-cert: stamp GOLD DE01-8F81-F49B-10A2
+// uses-cert: stamp GOLD 5E05-72E1-792C-1FA0
 TEST(CoreWatch, RestartsAndForgets)
 {
     Bench bench;

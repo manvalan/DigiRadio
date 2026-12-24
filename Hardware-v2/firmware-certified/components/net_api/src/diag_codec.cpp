@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F9E-CDB5-5F74-3699
+// uses-cert: stamp-file GOLD EF31-6B03-EB7A-584E
 /// @file
 /// The diagnostic report as JSON, in the legacy order of members.
 
@@ -22,7 +22,7 @@ constexpr auto kOutcomeTokens = std::to_array<std::string_view>(
     {tokens::kCheckSkip, tokens::kCheckPass, tokens::kCheckFail});
 
 /// How many checks had one outcome.
-// uses-cert: stamp GOLD 8507-264A-1AFB-FB9A
+// uses-cert: stamp GOLD D061-C9AD-48D6-CFA4
 std::size_t countOf(const DiagReport &report, CheckOutcome outcome)
 {
     return static_cast<std::size_t>(std::ranges::count(
@@ -30,7 +30,7 @@ std::size_t countOf(const DiagReport &report, CheckOutcome outcome)
 }
 
 /// Writes the verdict and the counts.
-// uses-cert: stamp GOLD 825B-426A-299D-734C
+// uses-cert: stamp GOLD 05E0-0F88-BE3C-CF08
 void addSummary(JsonBuilder &json, const DiagReport &report)
 {
     const std::size_t passed = countOf(report, CheckOutcome::MeasuredOk);
@@ -43,7 +43,7 @@ void addSummary(JsonBuilder &json, const DiagReport &report)
 }
 
 /// The "firmware" object, empty when the figures were not read.
-// uses-cert: stamp GOLD 4914-6CD7-8AFD-0F34
+// uses-cert: stamp GOLD 339E-5D55-F63F-3E54
 JsonBuilder firmwareObject(const std::optional<DiagFirmware> &firmware)
 {
     JsonBuilder json;
@@ -62,7 +62,7 @@ JsonBuilder firmwareObject(const std::optional<DiagFirmware> &firmware)
 }
 
 /// The list of the checks, each with its status.
-// uses-cert: stamp GOLD 271A-3552-6C41-C340
+// uses-cert: stamp GOLD D6DA-23DB-1B76-7ECD
 JsonArrayBuilder checkList(const std::vector<DiagCheck> &checks)
 {
     JsonArrayBuilder list;
@@ -78,7 +78,7 @@ JsonArrayBuilder checkList(const std::vector<DiagCheck> &checks)
 }
 
 /// Writes the boot of the system.
-// uses-cert: stamp GOLD 076E-24E4-739E-3664
+// uses-cert: stamp GOLD 0767-12C4-FB30-D3B0
 void addBoot(JsonBuilder &json, const BootFigures &boot,
              const HeapFigures &heap)
 {
@@ -92,7 +92,7 @@ void addBoot(JsonBuilder &json, const BootFigures &boot,
 }
 
 /// Writes the radio images and the least free stack of each task.
-// uses-cert: stamp GOLD 516F-9D15-756D-4E73
+// uses-cert: stamp GOLD D8BB-0ECF-59C7-FD19
 void addStores(JsonBuilder &json, const DiagSystem &system)
 {
     json.addText(keys::kSi4684Store, system.images.store);
@@ -105,7 +105,7 @@ void addStores(JsonBuilder &json, const DiagSystem &system)
 }
 
 /// The "power" object.
-// uses-cert: stamp GOLD 7897-7A77-146A-E051
+// uses-cert: stamp GOLD F4BB-80D3-50AA-3434
 JsonBuilder powerObject(const PowerFigures &power)
 {
     JsonBuilder json;
@@ -118,7 +118,7 @@ JsonBuilder powerObject(const PowerFigures &power)
 }
 
 /// The "system" object, empty when the figures were not read.
-// uses-cert: stamp GOLD 085E-B6CA-E236-2360
+// uses-cert: stamp GOLD 3768-A79E-04AB-DA2C
 JsonBuilder systemObject(const std::optional<DiagSystem> &system)
 {
     JsonBuilder json;
@@ -133,7 +133,7 @@ JsonBuilder systemObject(const std::optional<DiagSystem> &system)
 
 }  // namespace
 
-// uses-cert: stamp GOLD BEC7-4445-793D-CD45
+// uses-cert: stamp GOLD 233E-BCCF-C9C0-F53E
 std::string serializeDiag(const DiagReport &report)
 {
     JsonBuilder json;

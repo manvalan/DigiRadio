@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3C0-6046-8B43-3D14
+// uses-cert: stamp-file GOLD 005D-BD7D-2531-0DC4
 /// @file
 /// One read of the manifest for its recovery entry.
 
@@ -14,7 +14,7 @@
 
 namespace api {
 
-// uses-cert: stamp GOLD 8427-B618-A5C9-FED7
+// uses-cert: stamp GOLD 20E2-8DAC-69CE-7630
 SiteRecovery::SiteRecovery(const ISiteFetch& site, ExpectedRelease expected)
     : site_(site), manifest_(SiteUrl::manifest()),
       expected_(std::move(expected))
@@ -22,7 +22,7 @@ SiteRecovery::SiteRecovery(const ISiteFetch& site, ExpectedRelease expected)
 }
 
 /// The buffer is on the heap: the stack of the task is for TLS.
-// uses-cert: stamp GOLD 4BBA-2CB2-ED36-C4B7
+// uses-cert: stamp GOLD 24D8-52C2-08C2-0FBB
 std::optional<recovery::RecoveryEntry> SiteRecovery::read() const
 {
     std::vector<std::byte> buffer(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E96-B1DE-AC5C-0A52
+// uses-cert: stamp-file GOLD 6C11-9E9F-3CF6-FCA8
 /// @file
 /// Per-board option "ESP32 I2S off": what it means, how it changes the DSP
 /// program and how the chip is checked for it. For boards where the ESP32
@@ -46,18 +46,18 @@ namespace dsp {
     const AdauRegisters& registers, Esp32I2s option);
 
 /// The query IEspI2sOption answered from the stored board options.
-// uses-cert: stamp GOLD 3B9F-559D-DC41-996F
+// uses-cert: stamp GOLD 62EB-AA2C-3131-9632
 class EspI2sOptionView : public IEspI2sOption {
 public:
     /// Reads the option here, once: the DSP is loaded once per boot, so
     /// this object keeps reporting the value given to that load. The
     /// options are not used after construction.
-    // uses-cert: stamp GOLD 1117-EBD5-17F6-A469
+    // uses-cert: stamp GOLD 0CB3-8EC4-CFD4-27C3
     explicit EspI2sOptionView(const IBoardOptions& options)
         : setting_(resolveEspI2sSetting(options.espI2s())) {}
 
     /// The value in use and where it came from.
-    // uses-cert: stamp GOLD 404E-C182-32DC-247C
+    // uses-cert: stamp GOLD D4F8-1FE1-CFC4-30B9
     [[nodiscard]] EspI2sSetting setting() const noexcept { return setting_; }
 
     /// True only when the option resolves to On.

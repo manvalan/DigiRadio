@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39B1-E21F-20BA-4FD6
+// uses-cert: stamp-file GOLD B810-CC9A-861E-080C
 /// @file
 /// Seam over the ESP-IDF call that reads the access point of the station.
 #pragma once
@@ -16,7 +16,7 @@ namespace boot_shell {
 using ApSsidField = std::array<std::uint8_t, boot::kWifiSsidMaxBytes + 1>;
 
 /// The access point the station is associated with.
-// uses-cert: stamp GOLD 859D-BA94-4D7B-5963
+// uses-cert: stamp GOLD 5E7B-504E-4A15-081A
 class IEspApRecordApi {
 public:
     /// Lets the concrete seam release its resources.

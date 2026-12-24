@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBB3-3DC4-BC3B-8997
+// uses-cert: stamp-file GOLD 2693-7C72-31CC-5DC5
 /// @file
 /// Host tests of the serial number, of the EUI-64 text and of the firmware
 /// version text.
@@ -12,7 +12,7 @@ namespace {
 
 /// The serial number is the one of the legacy firmware: the last six bytes
 /// of the EUI-64, in upper-case hexadecimal.
-// uses-cert: stamp GOLD C929-F016-BAE3-1B06
+// uses-cert: stamp GOLD 6393-8E64-2557-02D6
 TEST(SerialNumberTest, IsTheLegacySixBytes)
 {
     EXPECT_EQ(boot::serialNumberText(boot_test::kSampleEui),
@@ -20,14 +20,14 @@ TEST(SerialNumberTest, IsTheLegacySixBytes)
 }
 
 /// An EUI-64 that was not read gives the legacy word.
-// uses-cert: stamp GOLD A767-7A79-FFB1-81A4
+// uses-cert: stamp GOLD 2568-7E36-1E2F-1463
 TEST(SerialNumberTest, IsUnknownWhenNotRead)
 {
     EXPECT_EQ(boot::serialNumberText(std::nullopt), boot_test::kUnreadSerial);
 }
 
 /// A blank memory is not a serial number.
-// uses-cert: stamp GOLD AE78-7C45-C71B-DB75
+// uses-cert: stamp GOLD 357B-7710-4F5C-F929
 TEST(SerialNumberTest, IsUnknownWhenErasedOrZero)
 {
     EXPECT_EQ(boot::serialNumberText(boot_test::kErasedEui),
@@ -37,7 +37,7 @@ TEST(SerialNumberTest, IsUnknownWhenErasedOrZero)
 }
 
 /// One byte that differs makes the identifier real.
-// uses-cert: stamp GOLD FB16-78AB-62FB-0DF7
+// uses-cert: stamp GOLD 4BE8-B008-73DA-AE94
 TEST(SerialNumberTest, IsTheBytesReadWhenOnlyOneDiffers)
 {
     EXPECT_EQ(boot::serialNumberText(boot_test::kAlmostZeroEui),
@@ -47,7 +47,7 @@ TEST(SerialNumberTest, IsTheBytesReadWhenOnlyOneDiffers)
 }
 
 /// Blank means the whole EUI-64, not only the bytes of the serial.
-// uses-cert: stamp GOLD E475-D306-22A3-8A37
+// uses-cert: stamp GOLD EC78-F13E-16F4-578C
 TEST(SerialNumberTest, JudgesBlankOnTheWholeEui)
 {
     EXPECT_NE(boot::serialNumberText(boot_test::kFirstByteOnlyEui),
@@ -55,7 +55,7 @@ TEST(SerialNumberTest, JudgesBlankOnTheWholeEui)
 }
 
 /// The type gives the same twelve digits as the legacy text.
-// uses-cert: stamp GOLD B5F3-5E88-2512-117C
+// uses-cert: stamp GOLD C8A4-C3AE-BE79-3236
 TEST(SerialNumberTypeTest, KeepsTheLegacyDigitsOfARealIdentifier)
 {
     const auto serial =
@@ -66,7 +66,7 @@ TEST(SerialNumberTypeTest, KeepsTheLegacyDigitsOfARealIdentifier)
 }
 
 /// A memory that does not answer has no serial number.
-// uses-cert: stamp GOLD 68BB-99DD-A40E-A216
+// uses-cert: stamp GOLD 3773-7A47-A5E5-757E
 TEST(SerialNumberTypeTest, RefusesAnAllZeroIdentifier)
 {
     const auto serial =
@@ -77,7 +77,7 @@ TEST(SerialNumberTypeTest, RefusesAnAllZeroIdentifier)
 }
 
 /// An erased memory has no serial number.
-// uses-cert: stamp GOLD 054B-5A0D-4957-8F96
+// uses-cert: stamp GOLD B148-DC07-90DC-81C4
 TEST(SerialNumberTypeTest, RefusesAnErasedIdentifier)
 {
     const auto serial =
@@ -88,7 +88,7 @@ TEST(SerialNumberTypeTest, RefusesAnErasedIdentifier)
 }
 
 /// One byte that differs from a blank memory is enough.
-// uses-cert: stamp GOLD 4E99-2B08-740E-44EC
+// uses-cert: stamp GOLD A5D6-6EE6-4C65-B623
 TEST(SerialNumberTypeTest, AcceptsAnIdentifierThatDiffersInOneByte)
 {
     const auto nearZero =
@@ -103,7 +103,7 @@ TEST(SerialNumberTypeTest, AcceptsAnIdentifierThatDiffersInOneByte)
 }
 
 /// The eui64 member is the whole identifier.
-// uses-cert: stamp GOLD CC61-D540-71E9-6218
+// uses-cert: stamp GOLD F55A-4C67-A73F-5341
 TEST(Eui64TextTest, IsTheWholeEuiInUpperCaseHexadecimal)
 {
     EXPECT_EQ(boot::eui64Text(boot_test::kSampleEui),
@@ -111,7 +111,7 @@ TEST(Eui64TextTest, IsTheWholeEuiInUpperCaseHexadecimal)
 }
 
 /// An unread or blank identifier gives no eui64.
-// uses-cert: stamp GOLD BEFC-4C0F-BA80-EBA4
+// uses-cert: stamp GOLD DECF-D15C-516F-BAE0
 TEST(Eui64TextTest, IsEmptyWhenNotReadOrBlank)
 {
     EXPECT_EQ(boot::eui64Text(std::nullopt), "");
@@ -120,7 +120,7 @@ TEST(Eui64TextTest, IsEmptyWhenNotReadOrBlank)
 }
 
 /// The version is followed by the first digits of the ELF SHA-256.
-// uses-cert: stamp GOLD 5053-19B4-E08D-A32B
+// uses-cert: stamp GOLD 8EC3-7A84-3265-FC76
 TEST(FirmwareTextTest, IsTheVersionAndTheShortSha)
 {
     const boot::ImageIdentity image{boot_test::kSampleVersion,
@@ -130,7 +130,7 @@ TEST(FirmwareTextTest, IsTheVersionAndTheShortSha)
 }
 
 /// The SHA is cut to the documented number of digits.
-// uses-cert: stamp GOLD DDAA-76F6-6C3A-F8E5
+// uses-cert: stamp GOLD 4D3B-79E2-2157-6C62
 TEST(FirmwareTextTest, TruncatesTheShaToTheConstantLength)
 {
     const std::string text =
@@ -141,7 +141,7 @@ TEST(FirmwareTextTest, TruncatesTheShaToTheConstantLength)
 }
 
 /// A piece that was not read is left out, never made up.
-// uses-cert: stamp GOLD 0A1F-2E67-8629-F225
+// uses-cert: stamp GOLD D827-7C76-DA77-B257
 TEST(FirmwareTextTest, LeavesOutWhatWasNotRead)
 {
     EXPECT_EQ(boot::firmwareText({boot_test::kSampleVersion, std::nullopt}),

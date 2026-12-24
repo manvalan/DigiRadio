@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 828C-EA83-35EE-92ED
+// uses-cert: stamp-file GOLD 1AA2-1E3C-22F3-3AED
 /// @file
 /// POST /api/tuner/calibrate-antenna.
 
@@ -21,13 +21,13 @@ using boot::HttpStatus;
 constexpr char kBody[] = R"({"antcap":37})";
 
 /// The fake and the endpoint over it.
-// uses-cert: stamp GOLD 6657-B86A-9797-6D44
+// uses-cert: stamp GOLD 04C0-653A-5E82-BFB0
 struct Rig {
     api_test::FakeRadioCalibration calibration;
     api_test::FakeCommandGate gate;
     api::AntennaCalibrationEndpoint endpoint{calibration, gate};
 
-    // uses-cert: stamp GOLD E420-D8C6-BAB9-8822
+    // uses-cert: stamp GOLD D5A8-69B5-82B6-144E
     boot::HttpResponse post(const std::string& body)
     {
         return endpoint.handle(requestOf(HttpMethod::Post, body));
@@ -35,7 +35,7 @@ struct Rig {
 };
 
 /// Reads a body that must be taken.
-// uses-cert: stamp GOLD DF48-B2BB-FB10-148E
+// uses-cert: stamp GOLD 0D9F-8B23-3E82-AE2C
 api::AntennaCalibration taken(const std::string& body)
 {
     const auto read = api::parseAntennaCalibration(body);
@@ -45,7 +45,7 @@ api::AntennaCalibration taken(const std::string& body)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9BA7-06A5-8406-3018
+// uses-cert: stamp GOLD 6E7D-5080-063F-066E
 TEST(AntennaCalibration, TheBandIsFmUnlessDabIsNamed)
 {
     EXPECT_EQ(taken(kBody).band, api::TunerBand::Fm);
@@ -55,7 +55,7 @@ TEST(AntennaCalibration, TheBandIsFmUnlessDabIsNamed)
               api::TunerBand::Dab);
 }
 
-// uses-cert: stamp GOLD 38BF-59A2-1CB5-E376
+// uses-cert: stamp GOLD 4817-BB7A-2053-4E4D
 TEST(AntennaCalibration, TheWholeRangeOfTheCapacitorIsTaken)
 {
     EXPECT_EQ(taken(kBody).cap.value().value(), api_test::kCap);
@@ -64,14 +64,14 @@ TEST(AntennaCalibration, TheWholeRangeOfTheCapacitorIsTaken)
               api_test::kLargestCap);
 }
 
-// uses-cert: stamp GOLD 21B7-F756-FB99-88BC
+// uses-cert: stamp GOLD 4212-4804-FA11-882A
 TEST(AntennaCalibration, TheSavedAnswerIsTheLegacyOne)
 {
     EXPECT_EQ(api::serializeAntennaSaved(taken(kBody)),
               R"({"status":"saved","band":"fm","antcap":37})");
 }
 
-// uses-cert: stamp GOLD DECC-3EE1-13CB-D365
+// uses-cert: stamp GOLD DB88-E9A0-0C6B-DA94
 TEST(AntennaCalibration, APostSavesTheSettingOnce)
 {
     Rig rig;
@@ -86,7 +86,7 @@ TEST(AntennaCalibration, APostSavesTheSettingOnce)
     EXPECT_EQ(rig.calibration.saved.front().band, api::TunerBand::Dab);
 }
 
-// uses-cert: stamp GOLD 1FBB-A79C-7807-9D65
+// uses-cert: stamp GOLD 8DB2-A622-117E-A1CB
 TEST(AntennaCalibration, ARefusedBodySavesNothing)
 {
     Rig rig;
@@ -103,7 +103,7 @@ TEST(AntennaCalibration, ARefusedBodySavesNothing)
     EXPECT_TRUE(rig.calibration.saved.empty());
 }
 
-// uses-cert: stamp GOLD 850D-155E-5754-93F4
+// uses-cert: stamp GOLD A5D9-9B43-255B-C1B9
 TEST(AntennaCalibration, AFailureOfThePortAnswersAsTheTuner)
 {
     Rig rig;
@@ -115,7 +115,7 @@ TEST(AntennaCalibration, AFailureOfThePortAnswersAsTheTuner)
     }
 }
 
-// uses-cert: stamp GOLD F9D2-EBDB-4A0A-AA08
+// uses-cert: stamp GOLD 9EAD-99B6-F078-3F4F
 TEST(AntennaCalibration, ARefusedCommandOrMethodNeverReachesThePort)
 {
     Rig rig;

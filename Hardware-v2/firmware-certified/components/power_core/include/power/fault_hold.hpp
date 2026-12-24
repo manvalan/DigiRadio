@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7E6-11A1-723E-1B80
+// uses-cert: stamp-file GOLD 4DE3-02B8-3CF6-1554
 /// @file
 /// Keeps the charge off while a fault is present and for a while after.
 #pragma once
@@ -27,7 +27,7 @@ enum class FaultPresence : std::uint8_t {
     const std::optional<FaultReading>& faults) noexcept;
 
 /// Remembers a fault for kFaultCooling after the first reading without it.
-// uses-cert: stamp GOLD 8B60-0E69-C3D6-A4BE
+// uses-cert: stamp GOLD 0566-C042-822D-3C22
 class FaultHold {
 public:
     /// Takes the reading of one round. A clock that went back starts the

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 898F-AF4D-3E52-7151
+// uses-cert: stamp-file GOLD 6228-A64D-CB91-3268
 /// @file
 /// Fakes of the seams of recovery_shell.
 #pragma once
@@ -16,7 +16,7 @@
 namespace recovery_shell_test {
 
 /// One change asked of the flash.
-// uses-cert: stamp GOLD DF50-99C1-1977-0D88
+// uses-cert: stamp GOLD AF97-23B6-3A7B-59EB
 struct FlashChange {
     /// The partition.
     boot_shell::PartitionRef partition;
@@ -30,7 +30,7 @@ struct FlashChange {
 };
 
 /// Records erases and writes; one failure fails every call.
-// uses-cert: stamp GOLD 407E-0791-11DD-E53A
+// uses-cert: stamp GOLD F1D8-0A20-3FA2-BEF6
 class FakeRecoveryFlash final
     : public recovery_shell::IEspRecoveryFlashApi {
 public:
@@ -47,7 +47,7 @@ public:
     std::vector<core::SlotIndex> named;
 
     /// Records the erase.
-    // uses-cert: stamp GOLD 2107-B829-3F65-BCB5
+    // uses-cert: stamp GOLD 2178-9819-8486-7D58
     boot_shell::EspResult<void> erase(
         const recovery_shell::AimedPartition& aimed, std::size_t offset,
         std::size_t length) override
@@ -58,7 +58,7 @@ public:
     }
 
     /// Records the write.
-    // uses-cert: stamp GOLD 8CC5-3DD8-4AC2-E474
+    // uses-cert: stamp GOLD F700-7D6A-E724-1C8D
     boot_shell::EspResult<void> write(
         const recovery_shell::AimedPartition& aimed, std::size_t offset,
         std::span<const std::byte> data) override
@@ -69,7 +69,7 @@ public:
     }
 
     /// The scripted digest.
-    // uses-cert: stamp GOLD BAD9-76CC-323B-4E88
+    // uses-cert: stamp GOLD BD3F-715C-75E4-0B3E
     boot_shell::EspResult<recovery_shell::DigestBytes> imageDigest(
         boot_shell::PartitionRef) const override
     {
@@ -80,7 +80,7 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD 9B18-EB51-D64B-4AB3
+    // uses-cert: stamp GOLD B573-6594-64AA-B590
     boot_shell::EspResult<void> outcome() const
     {
         if (broken) {
@@ -91,7 +91,7 @@ private:
 };
 
 /// Keeps the bytes added and answers their fake digest.
-// uses-cert: stamp GOLD 3B14-B771-8595-A60F
+// uses-cert: stamp GOLD 2ECE-BC07-CF9D-4059
 class FakeHash final : public recovery_shell::IEspHashApi {
 public:
     /// The bytes added since begin().
@@ -100,7 +100,7 @@ public:
     bool broken = false;
 
     /// Forgets the bytes.
-    // uses-cert: stamp GOLD F56E-9725-8068-8342
+    // uses-cert: stamp GOLD 4BA8-5F60-2EEB-3580
     boot_shell::EspResult<void> begin() override
     {
         added.clear();
@@ -108,7 +108,7 @@ public:
     }
 
     /// Keeps the bytes.
-    // uses-cert: stamp GOLD 144F-96E0-5216-E8FD
+    // uses-cert: stamp GOLD D76F-6BAC-0B60-FAEC
     boot_shell::EspResult<void> add(
         std::span<const std::byte> data) override
     {
@@ -117,7 +117,7 @@ public:
     }
 
     /// The fake digest of the bytes.
-    // uses-cert: stamp GOLD 19A0-28B2-63D2-AA4F
+    // uses-cert: stamp GOLD D320-5797-8DCF-D40F
     boot_shell::EspResult<recovery_shell::DigestBytes> finish() override
     {
         if (broken) {
@@ -131,14 +131,14 @@ public:
 };
 
 /// The blocks not given back.
-// uses-cert: stamp GOLD 388F-1E83-0195-3BE8
+// uses-cert: stamp GOLD 698C-0569-73FC-2B71
 struct HeapCount {
     /// One block handed out.
-    // uses-cert: stamp GOLD EB35-6F79-84CB-BF3C
+    // uses-cert: stamp GOLD A977-F444-4B6D-3352
     void noteTaken() { ++live; }
 
     /// One block given back.
-    // uses-cert: stamp GOLD E491-775B-516F-B22D
+    // uses-cert: stamp GOLD 0D7C-A9FA-9864-D941
     void noteGiven() { --live; }
 
     /// Blocks out.
@@ -146,7 +146,7 @@ struct HeapCount {
 };
 
 /// Blocks from the host heap, counted.
-// uses-cert: stamp GOLD 71B0-3D0D-B688-EE59
+// uses-cert: stamp GOLD A706-BB35-C1F2-DC84
 class FakeHeap final : public recovery_shell::IEspHeapApi {
 public:
     /// The blocks out.
@@ -155,7 +155,7 @@ public:
     bool full = false;
 
     /// A block, unless full.
-    // uses-cert: stamp GOLD 4D0D-6812-BD5A-8491
+    // uses-cert: stamp GOLD 9485-E0BA-68BC-BF3F
     std::byte* allocate(std::size_t bytes) override
     {
         if (full) {
@@ -166,7 +166,7 @@ public:
     }
 
     /// Frees the block.
-    // uses-cert: stamp GOLD 3326-AF0A-C0B2-58DB
+    // uses-cert: stamp GOLD CADA-7771-FABF-BB54
     void release(std::byte* block) noexcept override
     {
         blocks.noteGiven();

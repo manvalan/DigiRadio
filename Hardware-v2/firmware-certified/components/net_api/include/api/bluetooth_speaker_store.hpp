@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1711-4084-6E76-8EDE
+// uses-cert: stamp-file GOLD B7E5-1822-4E6B-7F7A
 /// @file
 /// Port to the saved Bluetooth speaker.
 #pragma once
@@ -14,7 +14,7 @@ namespace api {
 /// The speaker the device reconnects to. It works with the module off:
 /// saved() and save() answer within kPortReplyTimeoutMs, clear() may also
 /// wait for the module to remove its pairing.
-// uses-cert: stamp GOLD 380D-01B4-1DC3-5DE9
+// uses-cert: stamp GOLD 287F-95AC-D1CC-F916
 class IBluetoothSpeakerStore {
 public:
     /// Lets the concrete port release its resources.

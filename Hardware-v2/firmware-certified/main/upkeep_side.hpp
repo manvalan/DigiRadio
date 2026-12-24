@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 536F-93DF-DAFD-B770
+// uses-cert: stamp-file GOLD 7248-F12E-A2CC-C190
 /// @file
 /// The long worker and the slow works of the services loop that are not of
 /// the services.
@@ -23,7 +23,7 @@ struct ServicesViews;
 
 /// The worker that completes the long routes and the way a request waits
 /// for it.
-// uses-cert: stamp GOLD 7914-47ED-F937-E275
+// uses-cert: stamp GOLD 30EF-F99E-8CCE-904F
 struct LongSide {
     /// Builds the worker over the board tasks; it starts with the API.
     LongSide(boot_shell::IEspTaskApi& tasks,
@@ -39,7 +39,7 @@ struct LongSide {
 
 /// The announcement of the board on the local network, tried again at a slow
 /// pace until it succeeds.
-// uses-cert: stamp GOLD 3CDB-56E5-2D0C-710C
+// uses-cert: stamp GOLD 0691-8953-B7BB-D4CD
 struct MdnsSide {
     /// Builds the announcement over the status of the network stack.
     explicit MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept;
@@ -57,7 +57,7 @@ struct MdnsSide {
 /// The slow works of the services loop that are not of the services: the
 /// announcement, the read of the release site and the installer of the
 /// recovery image, with the long worker that runs them and the long routes.
-// uses-cert: stamp GOLD 7823-01BB-139D-C04C
+// uses-cert: stamp GOLD 1CB7-6802-1311-CAC6
 struct UpkeepSide {
     /// Builds them; starts nothing.
     UpkeepSide(const ServicesParts& parts, const ServicesViews& views);

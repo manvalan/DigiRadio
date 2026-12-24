@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4925-FC8B-1212-0747
+// uses-cert: stamp-file GOLD CF8F-CB25-67DC-ED29
 /// @file
 /// The installation as the health card names it.
 
@@ -7,7 +7,7 @@
 #include "recovery_shell/health_install_report.hpp"
 #include "recovery_shell/install_report_constants.hpp"
 
-// uses-cert: stamp GOLD 5437-C623-06FC-A7B9
+// uses-cert: stamp GOLD 37EF-DB52-6165-6268
 TEST(HealthInstallReport, NamesTheStageTheRefusalAndTheSlot)
 {
     boot::InstallStatusCell cell;
@@ -23,7 +23,7 @@ TEST(HealthInstallReport, NamesTheStageTheRefusalAndTheSlot)
     EXPECT_EQ(status.slot, "empty");
 }
 
-// uses-cert: stamp GOLD 162F-7B0E-B34E-7CA9
+// uses-cert: stamp GOLD EFFF-EFD0-B86C-B9A2
 TEST(HealthInstallReport, LeavesOutWhatIsNotKnown)
 {
     boot::InstallStatusCell cell;
@@ -38,7 +38,7 @@ TEST(HealthInstallReport, LeavesOutWhatIsNotKnown)
     EXPECT_EQ(status.slot, "unknown");
 }
 
-// uses-cert: stamp GOLD ACA9-255C-F75B-51D7
+// uses-cert: stamp GOLD E5AE-35D2-066B-C5CE
 TEST(HealthInstallReport, NamesTheWaitAndTheCopyThatFailed)
 {
     boot::InstallStatusCell cell;

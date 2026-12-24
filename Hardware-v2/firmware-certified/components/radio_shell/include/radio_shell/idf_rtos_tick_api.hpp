@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3D5-D3B8-4040-35E6
+// uses-cert: stamp-file GOLD 8162-A518-F0DA-5733
 /// @file
 /// FreeRTOS implementation of the tick seam. Compiled for the target only.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio_shell {
 
 /// Forwards the tick period and the wait to FreeRTOS.
-// uses-cert: stamp GOLD 356A-7CD6-B128-9167
+// uses-cert: stamp GOLD 26C4-72AE-6CC6-7B32
 class IdfRtosTickApi final : public IRtosTickApi {
 public:
     /// Milliseconds of one FreeRTOS tick.

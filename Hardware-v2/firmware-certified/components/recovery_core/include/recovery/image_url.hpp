@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BB5-CA55-A53E-4F82
+// uses-cert: stamp-file GOLD D528-9342-7B84-9CD2
 /// @file
 /// The address of a recovery image.
 #pragma once
@@ -11,14 +11,14 @@ namespace recovery {
 
 /// An HTTPS address of a file of the release folder of the site. No other
 /// scheme, host, user or port can be built, nor a path that climbs out.
-// uses-cert: stamp GOLD ACA0-8331-D62C-BDCD
+// uses-cert: stamp GOLD A351-BAF3-2506-D6F9
 class ImageUrl {
 public:
     /// The address of the text, unless it breaks a rule.
     [[nodiscard]] static std::optional<ImageUrl> parse(std::string_view text);
 
     /// The whole address.
-    // uses-cert: stamp GOLD 7E3A-4CA4-A026-5762
+    // uses-cert: stamp GOLD 1D3F-3C8D-418C-C2F1
     [[nodiscard]] const std::string& text() const noexcept { return text_; }
 
     /// Same address.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0215-8E30-ADB7-57E5
+// uses-cert: stamp-file GOLD 3F53-D71D-08DE-FC50
 /// @file
 /// ESP-IDF forwarders of the recovery flash seam. Target only.
 #pragma once
@@ -9,7 +9,7 @@ namespace recovery_shell {
 
 /// esp_partition calls. On its own too, it changes nothing but the OTA slot
 /// that is not running and that RecoveryTarget named.
-// uses-cert: stamp GOLD CF52-E232-5A60-C5B3
+// uses-cert: stamp GOLD 5DF2-EABE-CEDA-F414
 class IdfRecoveryFlashApi final : public IEspRecoveryFlashApi {
 public:
     /// Erases a range of the slot, never the whole of a partition.

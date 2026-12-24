@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D60D-C278-1A73-C86D
+// uses-cert: stamp-file GOLD FB05-AD05-D846-A3F5
 /// @file
 /// Port to the DSP parameters by name, given by the owner of the DSP.
 #pragma once
@@ -18,7 +18,7 @@
 namespace api {
 
 /// The name of a parameter cell: 1 to kMaxDspParamNameBytes of plain ASCII.
-// uses-cert: stamp GOLD EFF7-1F97-5242-AE0D
+// uses-cert: stamp GOLD 3514-28E5-ADAC-1DB6
 class DspParamName {
 public:
     /// The name, or OutOfRange.
@@ -26,11 +26,11 @@ public:
         std::string_view text);
 
     /// Its text.
-    // uses-cert: stamp GOLD 9F2A-5854-A489-4F24
+    // uses-cert: stamp GOLD F539-2873-9D98-C758
     [[nodiscard]] const std::string& text() const noexcept { return text_; }
 
 private:
-    // uses-cert: stamp GOLD 60C9-686C-06FA-926E
+    // uses-cert: stamp GOLD 0F82-8758-E889-07ED
     explicit DspParamName(std::string text) : text_(std::move(text)) {}
 
     std::string text_;
@@ -40,7 +40,7 @@ private:
 using DspParamValue = core::Bounded<double, DspParamRange>;
 
 /// One named cell.
-// uses-cert: stamp GOLD FF2E-C4F9-D764-6591
+// uses-cert: stamp GOLD D53D-9720-AC0F-4617
 struct DspParamView {
     /// Its name.
     DspParamName name;
@@ -50,7 +50,7 @@ struct DspParamView {
 
 /// The cells of the program by name. Every call answers within
 /// kPortReplyTimeoutMs and never powers the analog section.
-// uses-cert: stamp GOLD 8B31-93B4-0948-43B8
+// uses-cert: stamp GOLD 67D1-9B0C-68A6-0E0D
 class IDspParamAccess {
 public:
     /// Lets the concrete port release its resources.

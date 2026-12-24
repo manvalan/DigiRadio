@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FD3-AA00-1D16-D39A
+// uses-cert: stamp-file GOLD 03A4-D1DF-8D86-75E8
 /// @file
 /// Interface of one UART port as the board drivers use it.
 #pragma once
@@ -21,7 +21,7 @@ enum class UartPortId : std::uint8_t {
 
 /// One UART port. Reads and writes move bytes; a read that gets nothing
 /// in time fails with Timeout, never with a count of zero.
-// uses-cert: stamp GOLD D5F3-D26B-240A-5BB5
+// uses-cert: stamp GOLD 67F2-39C3-4A3D-D81F
 class IUart {
 public:
     /// Lets the concrete port release its resources.

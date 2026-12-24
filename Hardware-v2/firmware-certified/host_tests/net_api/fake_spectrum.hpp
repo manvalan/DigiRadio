@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3895-0135-04AB-152C
+// uses-cert: stamp-file GOLD BE11-D3B6-3CD2-479D
 /// @file
 /// Fake of the sweep port.
 #pragma once
@@ -13,7 +13,7 @@
 namespace api_test {
 
 /// A sweep that records what it was asked.
-// uses-cert: stamp GOLD 28DA-0251-6491-9342
+// uses-cert: stamp GOLD 4F5B-CC74-6D39-704F
 class FakeSpectrum final : public api::ISpectrum {
 public:
     /// Failure both calls answer, when set.
@@ -27,7 +27,7 @@ public:
 
     /// The chosen sweep.
     [[nodiscard]] std::expected<api::SpectrumView, api::PortFailure>
-    // uses-cert: stamp GOLD C5C4-4AA8-9E25-6F07
+    // uses-cert: stamp GOLD DF22-1061-2CB4-69E5
     snapshot() const override
     {
         noteRead();
@@ -35,7 +35,7 @@ public:
     }
 
     /// Records the band.
-    // uses-cert: stamp GOLD C92A-8C7B-C752-3C8D
+    // uses-cert: stamp GOLD B402-6909-331B-1DE6
     [[nodiscard]] std::expected<void, api::PortFailure> start(
         api::TunerBand band) override
     {
@@ -47,7 +47,7 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD ADD6-4707-95F1-62ED
+    // uses-cert: stamp GOLD 6E1E-F60B-F51E-5E22
     void noteRead() const { ++reads; }
 };
 

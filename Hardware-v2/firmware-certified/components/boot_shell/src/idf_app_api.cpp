@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E063-5A38-B739-8D18
+// uses-cert: stamp-file GOLD BE2D-5391-EEF4-F9C0
 /// @file
 /// ESP-IDF forwarder of the app description seam.
 
@@ -12,7 +12,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 3A2D-2523-349A-0465
+// uses-cert: stamp GOLD 5437-E93E-3FB6-341F
 core::Sha256Digest IdfAppApi::runningImageDigest() const
 {
     const esp_app_desc_t* description = esp_app_get_description();

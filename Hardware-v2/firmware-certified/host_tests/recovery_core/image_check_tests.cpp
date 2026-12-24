@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D0D-7FB4-0566-BDEC
+// uses-cert: stamp-file GOLD 6C7A-4BBD-4203-C010
 /// @file
 /// Host tests of the checks of a downloaded recovery image.
 
@@ -16,7 +16,7 @@ using namespace recovery_test;
 using recovery::InstallRefusal;
 
 /// Why the bytes are not the image of the entry.
-// uses-cert: stamp GOLD 4949-1447-7E44-A293
+// uses-cert: stamp GOLD 4D41-238A-4CF3-DF9C
 std::optional<InstallRefusal> refusalOf(
     const recovery::RecoveryEntry& entry, const Bytes& image)
 {
@@ -29,19 +29,19 @@ std::optional<InstallRefusal> refusalOf(
 }
 
 /// Why the image is refused when its own entry offers it.
-// uses-cert: stamp GOLD CF73-B14F-B219-C67C
+// uses-cert: stamp GOLD 8332-B71F-8986-5CC1
 std::optional<InstallRefusal> refusalOf(const Bytes& image)
 {
     return refusalOf(entryOf(image), image);
 }
 
-// uses-cert: stamp GOLD 187F-1667-B204-946D
+// uses-cert: stamp GOLD 979C-7CB1-C101-8437
 TEST(ImageCheck, AcceptsTheImageOfTheEntry)
 {
     EXPECT_EQ(refusalOf(recoveryImage()), std::nullopt);
 }
 
-// uses-cert: stamp GOLD 88FF-FED3-1092-3C38
+// uses-cert: stamp GOLD 6585-B04F-049C-5007
 TEST(ImageCheck, RefusesAShorterDownload)
 {
     const Bytes image = recoveryImage();
@@ -50,7 +50,7 @@ TEST(ImageCheck, RefusesAShorterDownload)
     EXPECT_EQ(refusalOf(entryOf(image), cut), InstallRefusal::BadSize);
 }
 
-// uses-cert: stamp GOLD 25E6-950A-FB97-0BEB
+// uses-cert: stamp GOLD D6C6-B07C-57F6-4D49
 TEST(ImageCheck, RefusesAChangedByte)
 {
     const Bytes image = recoveryImage();
@@ -61,7 +61,7 @@ TEST(ImageCheck, RefusesAChangedByte)
     EXPECT_EQ(refusalOf(entryOf(image), changed), InstallRefusal::Digest);
 }
 
-// uses-cert: stamp GOLD 94EB-886C-66E0-698F
+// uses-cert: stamp GOLD 7F1F-D486-9599-812C
 TEST(ImageCheck, RefusesAWrongImageMagic)
 {
     Bytes image = recoveryImage();
@@ -70,7 +70,7 @@ TEST(ImageCheck, RefusesAWrongImageMagic)
     EXPECT_EQ(refusalOf(image), InstallRefusal::NotApp);
 }
 
-// uses-cert: stamp GOLD E174-1F49-F44F-9B30
+// uses-cert: stamp GOLD 747D-9070-2E2B-1241
 TEST(ImageCheck, RefusesAWrongDescriptorMagic)
 {
     Bytes image = recoveryImage();
@@ -79,7 +79,7 @@ TEST(ImageCheck, RefusesAWrongDescriptorMagic)
     EXPECT_EQ(refusalOf(image), InstallRefusal::NotApp);
 }
 
-// uses-cert: stamp GOLD 9C28-8B7C-5319-0D17
+// uses-cert: stamp GOLD 7BEC-4B35-96BC-A07E
 TEST(ImageCheck, RefusesAnImageTooShortForADescriptor)
 {
     const Bytes image(1, kImageMagicByte);
@@ -87,7 +87,7 @@ TEST(ImageCheck, RefusesAnImageTooShortForADescriptor)
     EXPECT_EQ(refusalOf(image), InstallRefusal::NotApp);
 }
 
-// uses-cert: stamp GOLD AE2F-4957-3E58-9254
+// uses-cert: stamp GOLD 8599-F095-778A-58B9
 TEST(ImageCheck, RefusesAnImageWithoutTheMarker)
 {
     Bytes image = recoveryImage();
@@ -96,7 +96,7 @@ TEST(ImageCheck, RefusesAnImageWithoutTheMarker)
     EXPECT_EQ(refusalOf(image), InstallRefusal::NotSafe);
 }
 
-// uses-cert: stamp GOLD B3D7-91DA-BAD7-3730
+// uses-cert: stamp GOLD F57B-EC8C-1CE9-A9FB
 TEST(ImageCheck, RefusesAnImageThatIsNotApproved)
 {
     const Bytes image = recoveryImage();
@@ -105,7 +105,7 @@ TEST(ImageCheck, RefusesAnImageThatIsNotApproved)
               InstallRefusal::NotListed);
 }
 
-// uses-cert: stamp GOLD 6DFC-85BE-BEC3-5D0F
+// uses-cert: stamp GOLD 7F1C-707F-9BA2-5177
 TEST(ImageCheck, DoesNotTakeTheFileDigestForAnApproval)
 {
     const Bytes image = recoveryImage();
@@ -114,7 +114,7 @@ TEST(ImageCheck, DoesNotTakeTheFileDigestForAnApproval)
               InstallRefusal::NotListed);
 }
 
-// uses-cert: stamp GOLD 7A17-3463-DB14-BCF4
+// uses-cert: stamp GOLD 73E8-9A34-CD31-7A5E
 TEST(ImageCheck, RefusesAnAppendedDigestThatIsNotOfTheContent)
 {
     Bytes image = recoveryImage();
@@ -124,7 +124,7 @@ TEST(ImageCheck, RefusesAnAppendedDigestThatIsNotOfTheContent)
               InstallRefusal::Digest);
 }
 
-// uses-cert: stamp GOLD 6BC9-28B6-701E-803F
+// uses-cert: stamp GOLD 9094-E4A3-CC6D-99CB
 TEST(ImageCheck, RefusesAnImageThatSaysItHasNoDigest)
 {
     Bytes image = recoveryImage();
@@ -134,7 +134,7 @@ TEST(ImageCheck, RefusesAnImageThatSaysItHasNoDigest)
     EXPECT_EQ(refusalOf(image), InstallRefusal::NoImageDigest);
 }
 
-// uses-cert: stamp GOLD 8C1E-9F0F-7BEF-FA18
+// uses-cert: stamp GOLD 74E6-049A-3509-2A86
 TEST(ImageCheck, RefusesBytesAfterTheDigest)
 {
     Bytes image = recoveryImage();
@@ -143,7 +143,7 @@ TEST(ImageCheck, RefusesBytesAfterTheDigest)
     EXPECT_EQ(refusalOf(image), InstallRefusal::NoImageDigest);
 }
 
-// uses-cert: stamp GOLD 4E80-4BF0-1E80-0AB2
+// uses-cert: stamp GOLD FC04-2625-E69D-4ADC
 TEST(ImageCheck, RefusesASegmentThatRunsPastTheFile)
 {
     Bytes image = recoveryImage();
@@ -152,7 +152,7 @@ TEST(ImageCheck, RefusesASegmentThatRunsPastTheFile)
     EXPECT_EQ(refusalOf(image), InstallRefusal::NoImageDigest);
 }
 
-// uses-cert: stamp GOLD 6048-A41A-7AB7-D891
+// uses-cert: stamp GOLD 53C5-A439-C699-E6A1
 TEST(ImageCheck, ReadsNoSegmentHeaderPastTheFile)
 {
     Bytes image = recoveryImage();

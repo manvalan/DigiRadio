@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FACC-8447-C751-E988
+// uses-cert: stamp-file GOLD 8999-AF32-0553-F142
 /// @file
 /// Host tests of the TriggerTime of the pictures.
 
@@ -18,14 +18,14 @@ using namespace radio_test;
 constexpr core::Delay<core::s> kNow{kNowEpoch};
 constexpr core::Delay<core::s> kLater{kNowEpoch + kLaterSeconds};
 
-// uses-cert: stamp GOLD C6ED-7F23-FAA4-AA2B
+// uses-cert: stamp GOLD 4A22-1286-FB90-3103
 radio::ContentName nameOf(std::string_view text)
 {
     return *radio::ContentName::of(octetsOf(text));
 }
 
 /// A presenter over a shelf, with a time the test sets.
-// uses-cert: stamp GOLD EC33-E0FF-9371-716E
+// uses-cert: stamp GOLD B86D-80E0-25C9-C2EB
 struct Rig {
     SmallSlots slots;
     radio::SlideShelf shelf{slots.memory()};
@@ -33,7 +33,7 @@ struct Rig {
     FakeDabTime time;
     radio::SlidePresenter presenter{shelf, time, clock};
 
-    // uses-cert: stamp GOLD 680C-4338-6B42-7D3F
+    // uses-cert: stamp GOLD F0FB-BC6B-9693-5DC6
     void offer(const radio::TriggerTime& trigger)
     {
         const auto slot = shelf.claimDraft();
@@ -45,10 +45,10 @@ struct Rig {
         presenter.offer(draft);
     }
 
-    // uses-cert: stamp GOLD ED54-B628-B5AC-A451
+    // uses-cert: stamp GOLD 48AA-580C-3B2E-6377
     void knowNow() { time.reading = {kNow, clock.now()}; }
 
-    // uses-cert: stamp GOLD AD9D-955C-0C56-CFC8
+    // uses-cert: stamp GOLD C756-123B-F19B-5E36
     bool isShown()
     {
         presenter.tick();
@@ -56,7 +56,7 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD CEA5-C75B-24EC-78DD
+// uses-cert: stamp GOLD 8844-0A8D-2592-2A6A
 TEST(SlidePresenter, ShowsAtOnceWithoutATimeAhead)
 {
     for (const radio::TriggerTime& trigger :
@@ -70,7 +70,7 @@ TEST(SlidePresenter, ShowsAtOnceWithoutATimeAhead)
     }
 }
 
-// uses-cert: stamp GOLD 06A8-3950-AA61-7499
+// uses-cert: stamp GOLD 6D74-A72A-4A8E-1FD8
 TEST(SlidePresenter, ShowsAtOnceWhenTheTimeIsUnknown)
 {
     Rig rig;
@@ -80,7 +80,7 @@ TEST(SlidePresenter, ShowsAtOnceWhenTheTimeIsUnknown)
     EXPECT_FALSE(unknown.latestTime());
 }
 
-// uses-cert: stamp GOLD 29D6-4406-AF11-C199
+// uses-cert: stamp GOLD 899C-F652-C4DF-1966
 TEST(SlidePresenter, HoldsAPictureUntilItsTime)
 {
     Rig rig;
@@ -93,7 +93,7 @@ TEST(SlidePresenter, HoldsAPictureUntilItsTime)
     EXPECT_TRUE(rig.isShown());
 }
 
-// uses-cert: stamp GOLD 23BC-25BA-9A80-8F13
+// uses-cert: stamp GOLD 0424-4640-5FA3-6D36
 TEST(SlidePresenter, TakesANewTimeForTheHeldPictureOnly)
 {
     Rig rig;
@@ -107,7 +107,7 @@ TEST(SlidePresenter, TakesANewTimeForTheHeldPictureOnly)
     EXPECT_TRUE(rig.presenter.knows(nameOf("a")));
 }
 
-// uses-cert: stamp GOLD 6778-8F8D-B572-1DED
+// uses-cert: stamp GOLD 3724-2A92-6EC8-6FAC
 TEST(SlidePresenter, ClearAndDiscardForget)
 {
     Rig rig;

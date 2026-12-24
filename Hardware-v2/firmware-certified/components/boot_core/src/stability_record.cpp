@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 336A-61ED-5341-60A1
+// uses-cert: stamp-file GOLD 302C-1C29-3F3E-78A2
 /// @file
 /// The stable boot write as last tried, and its names.
 
@@ -8,19 +8,19 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 4467-4939-F17E-CB55
+// uses-cert: stamp GOLD EA46-4746-BFFA-180B
 void StabilityRecord::record(StableWrite write) noexcept
 {
     write_ = write;
 }
 
-// uses-cert: stamp GOLD 4620-5DE5-66CC-14C9
+// uses-cert: stamp GOLD 9618-E152-314A-D2F0
 StableWrite StabilityRecord::write() const noexcept
 {
     return write_;
 }
 
-// uses-cert: stamp GOLD A435-DF1A-80F8-E7CA
+// uses-cert: stamp GOLD DEDF-FE02-82E8-F827
 std::string_view stableWriteName(StableWrite write) noexcept
 {
     if (write == StableWrite::Recorded) {

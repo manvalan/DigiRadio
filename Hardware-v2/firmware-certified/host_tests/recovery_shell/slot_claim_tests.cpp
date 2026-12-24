@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F91E-5005-C8BF-440E
+// uses-cert: stamp-file GOLD 4C9E-D16F-D81A-741F
 /// @file
 /// One writer of the other slot at a time, and the lock of the gate.
 
@@ -17,36 +17,36 @@ using namespace recovery_shell_test;
 using recovery_shell::FlashUser;
 
 /// A sink that answers what the test chose and counts its aborts.
-// uses-cert: stamp GOLD C7DA-86CD-F568-C1D5
+// uses-cert: stamp GOLD 2DB0-DDDB-0395-D385
 class CountingSink final : public boot::IOtaSink {
 public:
     std::expected<void, boot::SinkError> answer;
     int begins = 0;
     int aborts = 0;
 
-    // uses-cert: stamp GOLD 8720-8663-2684-FE0B
+    // uses-cert: stamp GOLD D6A1-A739-1273-95FB
     std::expected<void, boot::SinkError> begin(
         boot::SlotNumber, core::Size<core::bytes>) override
     {
         ++begins;
         return answer;
     }
-    // uses-cert: stamp GOLD 0432-C470-5AA8-E7AF
+    // uses-cert: stamp GOLD 49F3-E88B-C004-55E9
     std::expected<void, boot::SinkError> write(
         std::span<const std::uint8_t>) override
     {
         return answer;
     }
-    // uses-cert: stamp GOLD 0FA7-A7E2-3F17-62F3
+    // uses-cert: stamp GOLD 8B20-252E-6341-642D
     std::expected<void, boot::SinkError> finish() override
     {
         return answer;
     }
-    // uses-cert: stamp GOLD 6D38-C70F-A64A-B44C
+    // uses-cert: stamp GOLD 69E9-D6CF-1001-4739
     void abort() noexcept override { ++aborts; }
 };
 
-// uses-cert: stamp GOLD 7AB1-C9E7-30B0-CB34
+// uses-cert: stamp GOLD 50FD-130B-F8C7-2B7A
 struct Rig {
     platform_test::FakePowerDomain power;
     recovery_shell::SlotClaim claim;
@@ -55,7 +55,7 @@ struct Rig {
     recovery_shell::ClaimingOtaSink sink{inner, claim};
 
     /// A person asks for the analog section.
-    // uses-cert: stamp GOLD E83D-0923-9647-BC21
+    // uses-cert: stamp GOLD 688B-D44B-69DF-A652
     platform::PlatformResult<platform::PowerChange> analogOn()
     {
         return power.gate.enableAnalog(
@@ -63,7 +63,7 @@ struct Rig {
             core::Instant<core::ms>{kCommandedAt});
     }
 
-    // uses-cert: stamp GOLD 450A-870F-C93E-B182
+    // uses-cert: stamp GOLD 0C1F-0872-E1C9-53D6
     auto upload()
     {
         return sink.begin(boot::SlotNumber{1}, kUploadBytes);
@@ -72,7 +72,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8708-3F72-52CB-2786
+// uses-cert: stamp GOLD 746D-96FC-C6DE-AE96
 TEST(InstallLock, AnAnalogOnIsRefusedWhileItIsHeld)
 {
     Rig rig;
@@ -87,7 +87,7 @@ TEST(InstallLock, AnAnalogOnIsRefusedWhileItIsHeld)
     EXPECT_TRUE(rig.analogOn().has_value());
 }
 
-// uses-cert: stamp GOLD 6ED5-ED84-AC21-3D0E
+// uses-cert: stamp GOLD 3F00-B5E8-3F7B-0D8F
 TEST(InstallLock, IsReleasedWhenItEnds)
 {
     Rig rig;
@@ -100,7 +100,7 @@ TEST(InstallLock, IsReleasedWhenItEnds)
     EXPECT_EQ(rig.claim.holder(), FlashUser::Nobody);
 }
 
-// uses-cert: stamp GOLD 7970-24DD-29DD-B766
+// uses-cert: stamp GOLD 1B9C-FD14-9E90-3852
 TEST(InstallLock, LeavesTheLockOfAnotherAlone)
 {
     Rig rig;
@@ -113,7 +113,7 @@ TEST(InstallLock, LeavesTheLockOfAnotherAlone)
     EXPECT_TRUE(rig.lock.takenByOthers());
 }
 
-// uses-cert: stamp GOLD 0DAE-1F79-DD27-E392
+// uses-cert: stamp GOLD 2FAF-3BA2-A0A6-61F1
 TEST(ClaimingOtaSink, AnUploadIsRefusedWhileTheInstallerWrites)
 {
     Rig rig;
@@ -126,7 +126,7 @@ TEST(ClaimingOtaSink, AnUploadIsRefusedWhileTheInstallerWrites)
     EXPECT_EQ(rig.claim.holder(), FlashUser::Installer);
 }
 
-// uses-cert: stamp GOLD 7321-0D36-60D3-0A22
+// uses-cert: stamp GOLD 155F-CCAB-3B1F-041F
 TEST(ClaimingOtaSink, TheInstallerCannotTakeTheSlotOfAnUpload)
 {
     Rig rig;
@@ -138,7 +138,7 @@ TEST(ClaimingOtaSink, TheInstallerCannotTakeTheSlotOfAnUpload)
     EXPECT_FALSE(rig.power.gate.otaLocked());
 }
 
-// uses-cert: stamp GOLD 853C-03C3-C0B8-E83E
+// uses-cert: stamp GOLD 75A7-F682-268A-88D8
 TEST(ClaimingOtaSink, FinishAndAbortFreeTheSlot)
 {
     Rig rig;
@@ -153,7 +153,7 @@ TEST(ClaimingOtaSink, FinishAndAbortFreeTheSlot)
     EXPECT_EQ(rig.inner.aborts, 1);
 }
 
-// uses-cert: stamp GOLD 24FE-D689-9A94-4114
+// uses-cert: stamp GOLD 945E-0B19-69DD-AE46
 TEST(ClaimingOtaSink, ARefusedBeginLeavesTheSlotFree)
 {
     Rig rig;

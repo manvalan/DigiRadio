@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29BC-A547-BBEB-5917
+// uses-cert: stamp-file GOLD 9E80-6850-1327-4D7D
 /// @file
 /// Add, initialise, check the ID, register; remove the device on failure.
 #include "storage_shell/external_flash_attach.hpp"
@@ -7,7 +7,7 @@
 
 namespace storage_shell {
 
-// uses-cert: stamp GOLD 66A6-D4AD-A1B6-9D30
+// uses-cert: stamp GOLD 125C-DD08-260F-B840
 platform::PlatformResult<storage::PartitionHandle> ExternalFlashAttach::attach(
     const storage::JedecId& probed)
 {
@@ -19,7 +19,7 @@ platform::PlatformResult<storage::PartitionHandle> ExternalFlashAttach::attach(
     return *partition_;
 }
 
-// uses-cert: stamp GOLD B629-4AEA-06E2-DD29
+// uses-cert: stamp GOLD EA25-3136-1B8D-4C59
 platform::PlatformStatus ExternalFlashAttach::takeOver(
     const storage::JedecId& probed)
 {
@@ -35,7 +35,7 @@ platform::PlatformStatus ExternalFlashAttach::takeOver(
     return {};
 }
 
-// uses-cert: stamp GOLD D9B2-38F3-4F83-71ED
+// uses-cert: stamp GOLD D4D4-8377-E484-0E1A
 platform::PlatformStatus ExternalFlashAttach::bringUp()
 {
     platform::PlatformStatus result{};
@@ -54,7 +54,7 @@ platform::PlatformStatus ExternalFlashAttach::bringUp()
 }
 
 platform::PlatformResult<storage::PartitionHandle>
-// uses-cert: stamp GOLD 61F5-ED51-D99C-507E
+// uses-cert: stamp GOLD 58C1-D39F-24A2-8650
 ExternalFlashAttach::registerChecked(const storage::JedecId& probed)
 {
     const auto id = flash_.readId();

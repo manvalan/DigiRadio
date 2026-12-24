@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5815-E800-F0DD-4BAB
+// uses-cert: stamp-file GOLD 22EC-1458-7EA8-6B0B
 /// @file
 /// The turn of the periodic task.
 
@@ -10,7 +10,7 @@
 namespace recovery_shell {
 
 /// The interval is looked at first: the board is read from the flash too.
-// uses-cert: stamp GOLD F608-4A1A-743B-3D22
+// uses-cert: stamp GOLD 46C7-CA77-960F-2E09
 void RecoveryPeriodic::tick(core::Instant<core::ms> now)
 {
     if (last_ && now < *last_ + kRecoveryInterval) {

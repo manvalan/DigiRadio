@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14E0-0043-02DE-B3F4
+// uses-cert: stamp-file GOLD 9E16-36F1-A1DF-8CED
 /// @file
 /// Bytes of a stored volume.
 
@@ -12,7 +12,7 @@ namespace svc {
 namespace {
 
 /// Appends a count of tenths of a decibel.
-// uses-cert: stamp GOLD 0670-B8CA-246C-F545
+// uses-cert: stamp GOLD BB5F-63F0-60A0-BD0B
 void appendTenths(std::vector<std::uint8_t>& out,
                   core::Level<core::ddB> tenths)
 {
@@ -23,13 +23,13 @@ void appendTenths(std::vector<std::uint8_t>& out,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 304B-4EC7-9B91-8784
+// uses-cert: stamp GOLD BB6E-262C-17DE-A42C
 void appendVolume(std::vector<std::uint8_t>& out, core::VolumeLevel volume)
 {
     appendTenths(out, volume.value());
 }
 
-// uses-cert: stamp GOLD 01D2-DC39-A6CE-7BE9
+// uses-cert: stamp GOLD E006-C35C-CCEF-D75A
 std::optional<core::VolumeLevel> readVolume(
     std::span<const std::uint8_t> bytes, std::size_t offset)
 {
@@ -43,7 +43,7 @@ std::optional<core::VolumeLevel> readVolume(
     return *volume;
 }
 
-// uses-cert: stamp GOLD 810B-2ECB-E907-4C1D
+// uses-cert: stamp GOLD B776-421E-2BFA-3D4E
 std::vector<std::uint8_t> withWideVolume(
     std::span<const std::uint8_t> bytes, std::size_t offset)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 540F-0108-D477-DAF4
+// uses-cert: stamp-file GOLD F156-F057-73AF-57DD
 /// @file
 /// The state of the access point, shared between tasks.
 #pragma once
@@ -12,7 +12,7 @@ namespace setup_ap {
 /// Written by the Wi-Fi task, read by the page and health tasks. State and
 /// fault are read one at a time: for one sample they may come from two
 /// publications, which only a health card shows.
-// uses-cert: stamp GOLD 46D2-88B9-0EB0-D410
+// uses-cert: stamp GOLD B0DE-1FDF-B821-885F
 class ApStateCell {
 public:
     /// Starts closed, with no fault.

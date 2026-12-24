@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 99FB-18E5-77F9-CA23
+// uses-cert: stamp-file GOLD EE06-D9E1-3186-EC7F
 /// @file
 /// Byte ranges of well-formed UTF-8 (RFC 3629) and of control characters.
 #pragma once
@@ -10,7 +10,7 @@ namespace svc {
 
 /// One form of a UTF-8 sequence: the range of its first byte, the range of
 /// its second byte and its length. Later bytes are plain continuations.
-// uses-cert: stamp GOLD CD18-69C9-8800-A4E4
+// uses-cert: stamp GOLD 0418-8E9F-9056-3794
 struct Utf8Form {
     unsigned char leadLow;
     unsigned char leadHigh;

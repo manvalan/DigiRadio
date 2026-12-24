@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8C6-1E70-06EE-2713
+// uses-cert: stamp-file GOLD 7E8D-1F26-4435-13E0
 /// @file
 /// Host tests of the secret text: limits, moves and zeroing.
 
@@ -30,7 +30,7 @@ static_assert(!std::is_default_constructible_v<Passphrase>);
 static_assert(!std::is_convertible_v<Passphrase, std::string_view>);
 
 /// Whether every byte of the text the pointer showed is now zero.
-// uses-cert: stamp GOLD A77A-3683-B51C-AE4A
+// uses-cert: stamp GOLD 8633-E350-CEC2-DD23
 bool isZeroed(const char *bytes, std::size_t count)
 {
     return std::all_of(bytes, bytes + count,
@@ -39,13 +39,13 @@ bool isZeroed(const char *bytes, std::size_t count)
 
 /// Whether the raw storage still spells the text somewhere.
 template <typename Storage>
-// uses-cert: stamp GOLD 7199-D945-01CF-B250
+// uses-cert: stamp GOLD 6666-E0A1-135E-6CD0
 bool spells(const Storage &storage, std::string_view text)
 {
     return !std::ranges::search(storage, text).empty();
 }
 
-// uses-cert: stamp GOLD E0E8-471F-1FF2-5AC0
+// uses-cert: stamp GOLD C56F-6D2B-10F1-7F8E
 TEST(Secret, KeepsTheTextItWasMadeFrom)
 {
     const auto secret = Passphrase::make(kPassphrase);
@@ -54,7 +54,7 @@ TEST(Secret, KeepsTheTextItWasMadeFrom)
     EXPECT_EQ(secret->length(), sizeOf(kPassphrase));
 }
 
-// uses-cert: stamp GOLD 0A25-E3F9-3B33-A97A
+// uses-cert: stamp GOLD DABF-0B94-5AC2-895C
 TEST(Secret, AcceptsItsCapacityAndRefusesOneByteMore)
 {
     EXPECT_EQ(Passphrase::make(kFullPassphrase)->view(), kFullPassphrase);
@@ -62,7 +62,7 @@ TEST(Secret, AcceptsItsCapacityAndRefusesOneByteMore)
               SecretError::TooLong);
 }
 
-// uses-cert: stamp GOLD 1910-8711-FA98-AEA7
+// uses-cert: stamp GOLD 4144-B8FF-E941-EC41
 TEST(Secret, ZeroesTheSourceOfAMove)
 {
     Passphrase source = Passphrase::make(kPassphrase).value();
@@ -73,7 +73,7 @@ TEST(Secret, ZeroesTheSourceOfAMove)
     EXPECT_TRUE(isZeroed(left, kPassphrase.size()));
 }
 
-// uses-cert: stamp GOLD C43B-80B6-FD8B-8807
+// uses-cert: stamp GOLD C224-EFA0-8CDC-6D57
 TEST(Secret, ReplacesItsTextOnMoveAssignment)
 {
     Passphrase source = Passphrase::make(kOtherPassphrase).value();
@@ -85,7 +85,7 @@ TEST(Secret, ReplacesItsTextOnMoveAssignment)
     EXPECT_TRUE(isZeroed(left, kOtherPassphrase.size()));
 }
 
-// uses-cert: stamp GOLD B557-C02D-757C-2F6B
+// uses-cert: stamp GOLD 666B-221E-449B-4F06
 TEST(Secret, SurvivesBeingMovedIntoItself)
 {
     Passphrase secret = Passphrase::make(kPassphrase).value();
@@ -94,7 +94,7 @@ TEST(Secret, SurvivesBeingMovedIntoItself)
     EXPECT_EQ(secret.view(), kPassphrase);
 }
 
-// uses-cert: stamp GOLD 067F-A376-6B3E-1261
+// uses-cert: stamp GOLD E12E-E305-0100-77DD
 TEST(Secret, ZeroesItsBytesWhenDestroyed)
 {
     alignas(Passphrase) std::array<char, sizeof(Passphrase)> storage{};

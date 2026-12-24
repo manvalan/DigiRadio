@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B77D-0CB4-A069-3C33
+// uses-cert: stamp-file GOLD 2DD3-91EA-49EB-E93A
 /// @file
 /// Port of the time read from the DAB multiplex.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio {
 
 /// The UTC time a multiplex gave and when it was read.
-// uses-cert: stamp GOLD F4A8-750A-1D7F-432D
+// uses-cert: stamp GOLD 91CB-F178-9C96-4D7F
 struct DabTimeReading {
     /// Seconds from 1970-01-01 00:00:00 UTC.
     core::Delay<core::s> sinceUnixEpoch;
@@ -20,7 +20,7 @@ struct DabTimeReading {
 };
 
 /// Keeps the last time read from the DAB multiplex.
-// uses-cert: stamp GOLD A639-DF09-4FC4-9ACA
+// uses-cert: stamp GOLD 1E0C-95DD-EA08-EBD7
 class IDabTimeSource {
 public:
     /// Lets the concrete source release its resources.

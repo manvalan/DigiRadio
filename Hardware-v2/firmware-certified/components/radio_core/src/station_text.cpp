@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2476-FEF4-528E-36BF
+// uses-cert: stamp-file GOLD 914A-0C50-4571-6CCF
 /// @file
 /// Station names.
 
@@ -11,7 +11,7 @@ namespace radio {
 namespace {
 
 /// The lower case of an ASCII letter, any other byte as it is.
-// uses-cert: stamp GOLD 47A7-7D59-F924-329E
+// uses-cert: stamp GOLD 0954-787C-52D0-1680
 char folded(char each) noexcept
 {
     const bool upper = each >= 'A' && each <= 'Z';
@@ -19,7 +19,7 @@ char folded(char each) noexcept
 }
 
 /// Whether the byte is an ASCII control character.
-// uses-cert: stamp GOLD 1E18-1597-293D-CEC2
+// uses-cert: stamp GOLD 3165-6A97-E73B-4F6E
 bool isControl(char each) noexcept
 {
     const auto value = static_cast<unsigned char>(each);
@@ -29,7 +29,7 @@ bool isControl(char each) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 023B-D601-AEFE-A043
+// uses-cert: stamp GOLD 452C-36B7-2DC5-2015
 RadioResult<StationText> StationText::make(std::string_view text) noexcept
 {
     if (text.size() > kStationTextBytes ||
@@ -42,25 +42,25 @@ RadioResult<StationText> StationText::make(std::string_view text) noexcept
     return made;
 }
 
-// uses-cert: stamp GOLD D52F-3894-A31C-61FC
+// uses-cert: stamp GOLD 3D69-C4CB-1AF2-C3E3
 StationText StationText::fitted(std::string_view text) noexcept
 {
     return make(text).value_or(StationText{});
 }
 
-// uses-cert: stamp GOLD 3F73-AB01-02A9-1BD1
+// uses-cert: stamp GOLD B96D-A9A2-C531-EFD2
 std::string_view StationText::text() const noexcept
 {
     return {bytes_.data(), size_};
 }
 
-// uses-cert: stamp GOLD 9C26-090E-5F7B-C6DE
+// uses-cert: stamp GOLD DF39-A17B-09B1-998E
 bool StationText::isEmpty() const noexcept
 {
     return size_ == 0;
 }
 
-// uses-cert: stamp GOLD 1C09-5150-319D-6F66
+// uses-cert: stamp GOLD AB81-E9BF-FE00-EC02
 bool StationText::contains(const StationText& part) const noexcept
 {
     const auto found = std::ranges::search(

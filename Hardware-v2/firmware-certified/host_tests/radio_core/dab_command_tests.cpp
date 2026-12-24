@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0653-444E-56C0-9B95
+// uses-cert: stamp-file GOLD 9BA5-7930-FB7E-0DC0
 /// @file
 /// Host tests of the bytes of the DAB commands.
 
@@ -13,7 +13,7 @@ namespace {
 
 using radio::DabChannel;
 
-// uses-cert: stamp GOLD 04A1-9042-202D-8A2B
+// uses-cert: stamp GOLD 78B5-285B-6AE6-F2CE
 TEST(DabCommand, tunesAChannelByItsIndex)
 {
     const auto channel = DabChannel::fromIndex(radio_test::kLastIndex);
@@ -23,7 +23,7 @@ TEST(DabCommand, tunesAChannelByItsIndex)
 }
 
 /// A forced capacitor travels in the ANTCAP bytes.
-// uses-cert: stamp GOLD 26C0-1CA2-49D0-F379
+// uses-cert: stamp GOLD AB25-7802-76BE-5329
 TEST(DabCommand, tunesWithAnAntennaCapacitor)
 {
     const auto channel = DabChannel::fromIndex(radio_test::kLastIndex);
@@ -35,7 +35,7 @@ TEST(DabCommand, tunesWithAnAntennaCapacitor)
                            radio_test::kTuneLastForcedBytes));
 }
 
-// uses-cert: stamp GOLD 4342-2C34-7052-8DDF
+// uses-cert: stamp GOLD AF26-2B2B-4F80-4F7E
 TEST(DabCommand, asksTheDigradStatus)
 {
     EXPECT_TRUE(std::ranges::equal(
@@ -46,14 +46,14 @@ TEST(DabCommand, asksTheDigradStatus)
         radio_test::kDigradKeepBytes));
 }
 
-// uses-cert: stamp GOLD 67BC-9007-8931-208F
+// uses-cert: stamp GOLD 7D25-647B-DBFE-8640
 TEST(DabCommand, asksTheServiceList)
 {
     EXPECT_TRUE(std::ranges::equal(radio::getDigitalServiceList().bytes(),
                                    radio_test::kServiceListBytes));
 }
 
-// uses-cert: stamp GOLD 0B36-E03A-BE5E-3525
+// uses-cert: stamp GOLD 3DE9-1F4F-9972-F3F3
 TEST(DabCommand, startsAndStopsAService)
 {
     const radio::DabServiceRef service{radio_test::kServiceId,
@@ -64,7 +64,7 @@ TEST(DabCommand, startsAndStopsAService)
                                    radio_test::kStopBytes));
 }
 
-// uses-cert: stamp GOLD 2245-BB02-A915-9FC8
+// uses-cert: stamp GOLD 3AE7-110B-95E3-F240
 TEST(DabCommand, installsTheWholeBandPlan)
 {
     const auto command = radio::dabSetFreqList();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3065-4C16-B981-8EF2
+// uses-cert: stamp-file GOLD 3390-2A57-ED0D-FB3B
 /// @file
 /// The facts of the board, as the installer judges them.
 #pragma once
@@ -14,7 +14,7 @@
 namespace recovery_shell {
 
 /// Where the facts are read; all of it outlives the reader.
-// uses-cert: stamp GOLD 95DC-5E61-7D80-DEA2
+// uses-cert: stamp GOLD E355-0533-4193-F4DA
 struct InstallFactSources {
     /// State of the running image.
     const boot::IBootStateQuery& image;
@@ -32,11 +32,11 @@ struct InstallFactSources {
 
 /// Reads the sources at each question. A fact that cannot be read is the
 /// one that refuses.
-// uses-cert: stamp GOLD 8C23-D72F-C6AD-41CF
+// uses-cert: stamp GOLD 9594-8329-CCF8-E7F6
 class BoardInstallFacts final : public recovery::IInstallFacts {
 public:
     /// Reads through the sources.
-    // uses-cert: stamp GOLD 9104-1285-8709-4B25
+    // uses-cert: stamp GOLD C3FC-1F3A-2314-549E
     explicit BoardInstallFacts(const InstallFactSources& sources) noexcept
         : sources_(sources)
     {

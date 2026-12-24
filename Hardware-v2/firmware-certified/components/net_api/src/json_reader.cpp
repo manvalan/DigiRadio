@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B6EF-00B1-7662-6F11
+// uses-cert: stamp-file GOLD 897B-D5FE-19D8-2D65
 /// @file
 /// Entry point of the JSON reader: the limits of a whole body.
 
@@ -16,7 +16,7 @@ namespace api {
 namespace {
 
 /// The object, unless something other than spaces follows it.
-// uses-cert: stamp GOLD 7818-D6D4-9DCF-5CE3
+// uses-cert: stamp GOLD 193B-23BA-EFF3-AA00
 std::expected<JsonObject, ApiError> wholeObject(
     JsonCursor &cursor, std::vector<JsonMember> members)
 {
@@ -29,7 +29,7 @@ std::expected<JsonObject, ApiError> wholeObject(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8718-4940-560C-2281
+// uses-cert: stamp GOLD BE20-33FB-1E8A-ADD7
 std::expected<JsonObject, ApiError> JsonReader::parse(
     std::string_view text, core::Size<core::bytes> limit)
 {

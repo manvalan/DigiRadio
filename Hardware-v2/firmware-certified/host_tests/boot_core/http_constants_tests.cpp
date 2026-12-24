@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C12-8387-5494-980C
+// uses-cert: stamp-file GOLD 3852-26CC-8EEE-53D9
 /// @file
 /// Host tests of the paths the boot path serves over HTTP.
 
@@ -17,7 +17,7 @@ constexpr std::string_view kSafeImageOtaPath = "/api/system/ota";
 }  // namespace
 
 /// The OTA path matches the one the safe image already answers.
-// uses-cert: stamp GOLD FC52-56E5-9138-2A16
+// uses-cert: stamp GOLD 8A83-756C-6AB0-10FB
 TEST(HttpConstants, OtaPathMatchesTheSafeImage)
 {
     EXPECT_EQ(std::string_view(boot::kOtaPath), kSafeImageOtaPath);

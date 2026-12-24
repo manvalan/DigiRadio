@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A86-32E8-C193-6C49
+// uses-cert: stamp-file GOLD E843-F32E-918A-F502
 /// @file
 /// Name the BT1058 shows to other devices: checked once, then trusted.
 #pragma once
@@ -22,7 +22,7 @@ enum class BtNameError {
 
 /// A device name that is valid by construction, so that no line built from
 /// it can carry anything but the name.
-// uses-cert: stamp GOLD B890-DCD3-A44A-F484
+// uses-cert: stamp GOLD 6E94-D6BA-A7D4-6DC2
 class BtDeviceName {
 public:
     /// Checks the text and keeps it when it is a valid name.

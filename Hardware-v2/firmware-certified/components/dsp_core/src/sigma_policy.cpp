@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 836A-20F7-4E78-1F02
+// uses-cert: stamp-file GOLD 681B-5DB8-22AB-B4D7
 /// @file
 /// Which SigmaStudio+ requests may reach the chip.
 
@@ -15,14 +15,14 @@ namespace dsp {
 namespace {
 
 /// First address after the words of the write.
-// uses-cert: stamp GOLD 48ED-7B94-4EB9-082F
+// uses-cert: stamp GOLD 40F4-5802-25A3-3891
 std::size_t endOf(const SigmaWrite& write)
 {
     const AdauAddress first{write.address};
     return write.address + write.data.size() / first.wordBytes().value();
 }
 
-// uses-cert: stamp GOLD CFB5-A86A-35A7-93F5
+// uses-cert: stamp GOLD 7B69-0D8D-1822-FDAF
 bool reachesMasterPins(const SigmaWrite& write)
 {
     return write.address < kSigmaMasterPinsEnd
@@ -31,7 +31,7 @@ bool reachesMasterPins(const SigmaWrite& write)
 
 /// A safeload moves words to data memory only, which lies below the
 /// program; so does every write of BridgeScope::Parameters.
-// uses-cert: stamp GOLD B14A-D315-5A51-3E9B
+// uses-cert: stamp GOLD 568F-877D-5DD6-98DB
 bool fitsScope(const SigmaWrite& write, BridgeScope scope)
 {
     const bool anywhere = scope == BridgeScope::Program
@@ -39,14 +39,14 @@ bool fitsScope(const SigmaWrite& write, BridgeScope scope)
     return anywhere || endOf(write) <= kProgramFirst;
 }
 
-// uses-cert: stamp GOLD 8300-F773-2FBA-B13C
+// uses-cert: stamp GOLD F801-1935-091D-CE2A
 bool isAllowed(const SigmaRead& read, BridgeScope /*scope*/)
 {
     return read.chip == kChipAddress
         && insideImageZone(read.address, read.length);
 }
 
-// uses-cert: stamp GOLD CEF7-FE0E-BF9C-5342
+// uses-cert: stamp GOLD 4A58-EEBC-4EDD-7802
 bool isAllowed(const SigmaWrite& write, BridgeScope scope)
 {
     return write.chip == kChipAddress
@@ -56,7 +56,7 @@ bool isAllowed(const SigmaWrite& write, BridgeScope scope)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A45A-042E-E6A2-AD9B
+// uses-cert: stamp GOLD 817D-4962-50E7-EC98
 std::expected<void, DspError> SigmaPolicy::admits(
     const SigmaRequest& request, BridgeScope scope) const
 {
@@ -72,7 +72,7 @@ std::expected<void, DspError> SigmaPolicy::admits(
     return {};
 }
 
-// uses-cert: stamp GOLD F5F6-192F-67C2-5A4D
+// uses-cert: stamp GOLD 9506-1D96-F9B0-2FD2
 bool SigmaPolicy::bringsForeignProgram(const SigmaWrite& write)
 {
     const bool program = write.address >= kProgramFirst

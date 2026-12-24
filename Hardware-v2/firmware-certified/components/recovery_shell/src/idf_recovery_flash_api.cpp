@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C3A-CE17-6D8F-7AA4
+// uses-cert: stamp-file GOLD D84D-94CE-8285-2F81
 /// @file
 /// ESP-IDF forwarders of the recovery flash seam.
 
@@ -17,7 +17,7 @@ namespace recovery_shell {
 namespace {
 
 /// Partition pointer that a reference stands for.
-// uses-cert: stamp GOLD EA33-C1A6-D487-2E3E
+// uses-cert: stamp GOLD 0FA6-24A8-FCFE-E934
 const esp_partition_t* partitionOf(
     boot_shell::PartitionRef partition) noexcept
 {
@@ -25,7 +25,7 @@ const esp_partition_t* partitionOf(
 }
 
 /// True when both entries are the same place of the partition table.
-// uses-cert: stamp GOLD F660-0A4E-90F0-6523
+// uses-cert: stamp GOLD 940E-5E16-F024-6424
 bool isSame(const esp_partition_t& one, const esp_partition_t& two) noexcept
 {
     return one.address == two.address &&
@@ -33,7 +33,7 @@ bool isSame(const esp_partition_t& one, const esp_partition_t& two) noexcept
 }
 
 /// The table entry of the OTA slot the rule named, if the table has it.
-// uses-cert: stamp GOLD 668E-9DBF-0FF4-948D
+// uses-cert: stamp GOLD 2662-6C89-5F1B-83DD
 const esp_partition_t* entryOf(const recovery::RecoverySlot& slot)
 {
     const std::uint8_t subtype =
@@ -44,7 +44,7 @@ const esp_partition_t* entryOf(const recovery::RecoverySlot& slot)
 }
 
 /// True for an application entry that is the named one and does not run.
-// uses-cert: stamp GOLD E09A-14A4-0638-8E00
+// uses-cert: stamp GOLD 2522-4F14-B998-E471
 bool isWritable(const esp_partition_t& target, const esp_partition_t& named)
 {
     return target.type == ESP_PARTITION_TYPE_APP && isSame(target, named) &&
@@ -52,7 +52,7 @@ bool isWritable(const esp_partition_t& target, const esp_partition_t& named)
 }
 
 /// The partition, if it is the named slot and it is not running.
-// uses-cert: stamp GOLD 9595-37D0-FC3D-1914
+// uses-cert: stamp GOLD 2E89-653D-AFA2-6E4C
 boot_shell::EspResult<const esp_partition_t*> writable(
     const AimedPartition& aimed)
 {
@@ -66,7 +66,7 @@ boot_shell::EspResult<const esp_partition_t*> writable(
 }
 
 /// The code of a call as a result.
-// uses-cert: stamp GOLD 3532-1706-69C7-6282
+// uses-cert: stamp GOLD D7B8-173A-DEC2-7C81
 boot_shell::EspResult<void> resultOf(esp_err_t code)
 {
     if (code != ESP_OK) {
@@ -77,7 +77,7 @@ boot_shell::EspResult<void> resultOf(esp_err_t code)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A76F-EFC2-CAA3-E76D
+// uses-cert: stamp GOLD 8E98-85EC-6EA3-0EEA
 boot_shell::EspResult<void> IdfRecoveryFlashApi::erase(
     const AimedPartition& aimed, std::size_t offset,
     std::size_t length)
@@ -87,7 +87,7 @@ boot_shell::EspResult<void> IdfRecoveryFlashApi::erase(
     });
 }
 
-// uses-cert: stamp GOLD A10F-6972-0A4A-BDEB
+// uses-cert: stamp GOLD 079F-33B9-AC71-B7F8
 boot_shell::EspResult<void> IdfRecoveryFlashApi::write(
     const AimedPartition& aimed, std::size_t offset,
     std::span<const std::byte> data)
@@ -98,7 +98,7 @@ boot_shell::EspResult<void> IdfRecoveryFlashApi::write(
     });
 }
 
-// uses-cert: stamp GOLD 0608-27F6-8788-D484
+// uses-cert: stamp GOLD ED12-BA4D-F4D6-A868
 boot_shell::EspResult<DigestBytes> IdfRecoveryFlashApi::imageDigest(
     boot_shell::PartitionRef partition) const
 {

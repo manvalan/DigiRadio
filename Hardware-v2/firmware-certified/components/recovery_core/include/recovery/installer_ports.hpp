@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C79-8847-FC3E-958C
+// uses-cert: stamp-file GOLD E14B-67AD-B15D-1297
 /// @file
 /// Everything the installer asks of the radio.
 #pragma once
@@ -27,7 +27,7 @@ enum class RecordError : std::uint8_t { Failed };
 enum class DownloadError : std::uint8_t { Failed };
 
 /// The record of the installation, kept across restarts.
-// uses-cert: stamp GOLD 4188-E3DE-B8CE-C46F
+// uses-cert: stamp GOLD 2F31-B938-989E-0485
 class IInstallRecord {
 public:
     /// Lets the concrete store release its resources.
@@ -42,7 +42,7 @@ public:
 };
 
 /// The download of an image into a buffer the source owns.
-// uses-cert: stamp GOLD 6998-8894-3DBF-962A
+// uses-cert: stamp GOLD B0CD-B2DE-6CAB-616D
 class IImageSource {
 public:
     /// Lets the concrete source release its resources.
@@ -60,7 +60,7 @@ public:
 };
 
 /// The facts of the board, read when they are asked.
-// uses-cert: stamp GOLD C2F6-C589-8424-3E8A
+// uses-cert: stamp GOLD 9B14-AE93-953A-4CEF
 class IInstallFacts {
 public:
     /// Lets the concrete source release its resources.
@@ -71,7 +71,7 @@ public:
 };
 
 /// The slot that is written and the memory that keeps what it held.
-// uses-cert: stamp GOLD BB33-3801-179A-5E62
+// uses-cert: stamp GOLD 42C9-E92D-EDE1-7D67
 struct TargetSlot {
     /// Its flash.
     ISlotFlash& flash;
@@ -81,7 +81,7 @@ struct TargetSlot {
 
 /// The ports of one installer. There is no boot control among them: the
 /// installer never changes which slot starts.
-// uses-cert: stamp GOLD 1BFB-2117-FFED-AAF2
+// uses-cert: stamp GOLD 6A82-B3BC-D43A-D61E
 struct InstallerPorts {
     /// The facts of the board.
     IInstallFacts& facts;

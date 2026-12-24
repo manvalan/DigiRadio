@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B995-1427-7122-BE57
+// uses-cert: stamp-file GOLD DC14-D0CE-6228-9872
 /// @file
 /// Builds one flat JSON object member by member.
 #pragma once
@@ -12,7 +12,7 @@ namespace boot {
 
 /// Builds a JSON object whose members are added in order. Text values are
 /// quoted and escaped; numbers and literals are written as they are.
-// uses-cert: stamp GOLD 85FE-A837-658C-F7FD
+// uses-cert: stamp GOLD E9AF-A886-17C7-0272
 class JsonObjectBuilder {
 public:
     /// Adds a member whose value is a text.

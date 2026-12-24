@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11C3-6899-DB67-1FD1
+// uses-cert: stamp-file GOLD B90A-59DA-44E3-03AF
 /// @file
 /// Construction of the roaming group.
 #include "wiring.hpp"
@@ -9,7 +9,7 @@ namespace firmware {
 
 /// The roaming reads the station through the seam; it never moves while an
 /// update is being received.
-// uses-cert: stamp GOLD 967F-223B-F9FC-2A60
+// uses-cert: stamp GOLD FB9F-5F13-3B16-0469
 Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
                  boot::IOtaSink& sink)
     : update(sink),

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E16D-5AA7-EA51-7C87
+// uses-cert: stamp-file GOLD 4847-250D-123C-5B4E
 /// @file
 /// Every region of the flash that the firmware addresses, in address order.
 /// The asserts at the end keep them apart and inside the flash.

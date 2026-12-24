@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8853-36C9-C1BF-3B79
+// uses-cert: stamp-file GOLD 2CCC-5DA6-3CFD-8575
 /// @file
 /// What is remembered of an installation across restarts.
 #pragma once
@@ -47,7 +47,7 @@ enum class InstallStage : std::uint8_t {
 };
 
 /// The file a slot held before its first erase.
-// uses-cert: stamp GOLD 2823-8074-D905-C2EC
+// uses-cert: stamp GOLD C10F-2B5D-8B27-4B31
 struct OldImage {
     /// Bytes of the file.
     ImageSize size;
@@ -56,7 +56,7 @@ struct OldImage {
 };
 
 /// The record of the installation of one digest.
-// uses-cert: stamp GOLD 251C-CF8F-0263-9FE4
+// uses-cert: stamp GOLD 1507-5121-B792-F8D9
 struct InstallRecord {
     /// The image being installed.
     core::Sha256Digest digest;

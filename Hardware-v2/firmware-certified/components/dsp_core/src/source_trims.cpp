@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3259-72CB-A806-31F0
+// uses-cert: stamp-file GOLD 9F15-3A65-5AD9-B08F
 /// @file
 /// Level trims of the inputs.
 
@@ -11,7 +11,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 76D5-EEC3-4E97-AFFC
+// uses-cert: stamp GOLD 2933-6C65-5B13-C986
 std::expected<void, DspError> SourceTrims::set(const SetSourceTrim& wanted)
 {
     const auto& cells = kTrimCells[static_cast<std::size_t>(wanted.input)];

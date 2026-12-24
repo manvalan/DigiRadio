@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6048-402F-7676-1CD3
+// uses-cert: stamp-file GOLD 1D2A-B1E7-E494-7AF6
 /// @file
 /// The record of the installation of one digest.
 #pragma once
@@ -15,7 +15,7 @@ namespace recovery {
 
 /// Reads and writes the record as the installer of one digest sees it: the
 /// record of another digest counts no tries.
-// uses-cert: stamp GOLD 5C69-F89A-0F9A-5246
+// uses-cert: stamp GOLD C171-2862-A845-34C1
 class InstallJournal {
 public:
     /// The journal of this digest, which outlives it.

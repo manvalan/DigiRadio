@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C3D-4FD3-05B2-C4F7
+// uses-cert: stamp-file GOLD 728E-918C-1074-7BE7
 /// @file
 /// Tests of ExchangeBodyReader: a request body streamed in blocks.
 #include <gtest/gtest.h>
@@ -21,7 +21,7 @@ using boot::BootError;
 using boot_shell_test::FakeHttpExchange;
 
 /// Text that a block holds, read back from the bytes of the chunk.
-// uses-cert: stamp GOLD EAC3-3C51-74EA-FE1D
+// uses-cert: stamp GOLD F88E-33A1-5452-C99B
 std::string textOf(std::span<const std::uint8_t> bytes)
 {
     return std::string(bytes.begin(), bytes.end());
@@ -29,7 +29,7 @@ std::string textOf(std::span<const std::uint8_t> bytes)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A4B0-D62C-2FAC-A05B
+// uses-cert: stamp GOLD E07A-D59D-DFF1-F5D2
 TEST(ExchangeBodyReaderTest, ReportsTheDeclaredLength)
 {
     FakeHttpExchange exchange{boot_shell_test::kStreamedBody};
@@ -40,7 +40,7 @@ TEST(ExchangeBodyReaderTest, ReportsTheDeclaredLength)
               core::sizeOf(boot_shell_test::kStreamedBody));
 }
 
-// uses-cert: stamp GOLD EFA7-C83D-F954-4924
+// uses-cert: stamp GOLD 4928-54C9-DCB0-4B3C
 TEST(ExchangeBodyReaderTest, ChunkIsEmptyBeforeTheFirstRead)
 {
     FakeHttpExchange exchange{boot_shell_test::kStreamedBody};
@@ -51,7 +51,7 @@ TEST(ExchangeBodyReaderTest, ChunkIsEmptyBeforeTheFirstRead)
     EXPECT_FALSE(reader.atEnd());
 }
 
-// uses-cert: stamp GOLD 97C9-3A5E-2E31-2A50
+// uses-cert: stamp GOLD 33BC-A6EB-6B39-B268
 TEST(ExchangeBodyReaderTest, StreamsTheBodyInBlocksUntilTheEnd)
 {
     FakeHttpExchange exchange{boot_shell_test::kStreamedBody};
@@ -67,7 +67,7 @@ TEST(ExchangeBodyReaderTest, StreamsTheBodyInBlocksUntilTheEnd)
     EXPECT_EQ(received, boot_shell_test::kStreamedBody);
 }
 
-// uses-cert: stamp GOLD 503B-227B-C44B-4299
+// uses-cert: stamp GOLD 6CEB-DA89-B544-A717
 TEST(ExchangeBodyReaderTest, LastBlockHoldsOnlyTheRemainingBytes)
 {
     FakeHttpExchange exchange{boot_shell_test::kStreamedBody};
@@ -83,7 +83,7 @@ TEST(ExchangeBodyReaderTest, LastBlockHoldsOnlyTheRemainingBytes)
     EXPECT_TRUE(reader.atEnd());
 }
 
-// uses-cert: stamp GOLD 45EB-B647-22A0-0C73
+// uses-cert: stamp GOLD 7419-E5E3-B7A0-E116
 TEST(ExchangeBodyReaderTest, FailedReadIsBodyReadFailed)
 {
     FakeHttpExchange exchange{boot_shell_test::kStreamedBody};

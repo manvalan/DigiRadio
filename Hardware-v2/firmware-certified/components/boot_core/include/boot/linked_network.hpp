@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A97-625A-66D7-6782
+// uses-cert: stamp-file GOLD AB13-999C-0752-5F1A
 /// @file
 /// Interface that tells which network the station is associated with.
 #pragma once
@@ -9,7 +9,7 @@ namespace boot {
 
 /// The network the driver is associated with, whatever it was last told to
 /// join.
-// uses-cert: stamp GOLD FCB0-721B-529C-DCDE
+// uses-cert: stamp GOLD BCB4-4587-3F70-91C5
 class ILinkedNetwork {
 public:
     /// Lets the concrete source release its resources.

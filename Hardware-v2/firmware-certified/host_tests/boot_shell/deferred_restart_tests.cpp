@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72F8-2CDA-3D38-6F0A
+// uses-cert: stamp-file GOLD 14F3-3E46-4FBD-B840
 /// @file
 /// Tests of the deferred restart: the caller returns before the board
 /// reboots, the reboot runs once in its own task, and a task that cannot
@@ -23,11 +23,11 @@ using boot_shell::RestartState;
 using boot_shell_test::kSampleDelay;
 
 /// Fixture: a deferred restart over the fake task and restart seams.
-// uses-cert: stamp GOLD 8E62-AE00-D140-AFDC
+// uses-cert: stamp GOLD 238C-21FB-E714-4BCC
 class DeferredRestartTest : public boot_shell_test::OtaFixture {
 public:
     /// Runs the task that was started, as the system would.
-    // uses-cert: stamp GOLD 296E-0077-67AE-DBAE
+    // uses-cert: stamp GOLD E9B2-AE70-A8A5-456E
     void runStartedTask()
     {
         const auto& spec = tasks_.started();
@@ -45,14 +45,14 @@ public:
     boot_shell::DeferredRestart restart_{tasks_, chip_};
 };
 
-// uses-cert: stamp GOLD D562-17D5-D896-996A
+// uses-cert: stamp GOLD 1785-0F08-95AD-5722
 TEST_F(DeferredRestartTest, NothingIsAskedBeforeARequest)
 {
     EXPECT_EQ(restart_.state(), RestartState::Idle);
     EXPECT_FALSE(tasks_.started().has_value());
 }
 
-// uses-cert: stamp GOLD 3687-9282-6B4D-3EB5
+// uses-cert: stamp GOLD 7DEB-C21E-5323-121A
 TEST_F(DeferredRestartTest, RequestReturnsBeforeTheBoardRestarts)
 {
     restart_.restartAfter(kSampleDelay);
@@ -60,7 +60,7 @@ TEST_F(DeferredRestartTest, RequestReturnsBeforeTheBoardRestarts)
     EXPECT_EQ(restart_.state(), RestartState::Scheduled);
 }
 
-// uses-cert: stamp GOLD 4A44-58B9-003F-BCED
+// uses-cert: stamp GOLD 3951-CD4A-E6F0-AB26
 TEST_F(DeferredRestartTest, TaskRestartsOnceAfterTheDelayAsked)
 {
     restart_.restartAfter(kSampleDelay);
@@ -70,7 +70,7 @@ TEST_F(DeferredRestartTest, TaskRestartsOnceAfterTheDelayAsked)
     EXPECT_TRUE(tasks_.suspended());
 }
 
-// uses-cert: stamp GOLD 6396-436A-B0DA-A235
+// uses-cert: stamp GOLD 4028-1115-340E-6C43
 TEST_F(DeferredRestartTest, TaskHasItsOwnNameStackAndPriority)
 {
     restart_.restartAfter(kSampleDelay);
@@ -81,7 +81,7 @@ TEST_F(DeferredRestartTest, TaskHasItsOwnNameStackAndPriority)
     EXPECT_EQ(tasks_.started()->priority, boot_shell::kRestartTaskPriority);
 }
 
-// uses-cert: stamp GOLD 105C-036C-8D52-54D1
+// uses-cert: stamp GOLD 9C4B-B409-31EC-748D
 TEST_F(DeferredRestartTest, SecondRequestStartsNoSecondTask)
 {
     restart_.restartAfter(kSampleDelay);
@@ -93,7 +93,7 @@ TEST_F(DeferredRestartTest, SecondRequestStartsNoSecondTask)
     EXPECT_EQ(chip_.delays().front(), kSampleDelay);
 }
 
-// uses-cert: stamp GOLD 2CD6-4430-BA3A-4817
+// uses-cert: stamp GOLD 9E06-51E4-BCF7-AB5F
 TEST_F(DeferredRestartTest, TaskThatCannotStartRestartsAtOnce)
 {
     tasks_.failWith(boot_shell_test::kEspErrInvalidState);
@@ -103,7 +103,7 @@ TEST_F(DeferredRestartTest, TaskThatCannotStartRestartsAtOnce)
     EXPECT_EQ(restart_.state(), RestartState::Immediate);
 }
 
-// uses-cert: stamp GOLD 869B-9894-1348-5F53
+// uses-cert: stamp GOLD 9D8C-C044-14E6-3462
 TEST_F(DeferredRestartTest, RequestAfterAnImmediateRestartIsIgnored)
 {
     tasks_.failWith(boot_shell_test::kEspErrInvalidState);
@@ -113,7 +113,7 @@ TEST_F(DeferredRestartTest, RequestAfterAnImmediateRestartIsIgnored)
     EXPECT_EQ(restart_.state(), RestartState::Immediate);
 }
 
-// uses-cert: stamp GOLD 061F-8D7C-4C61-B140
+// uses-cert: stamp GOLD 6BFA-E185-5E06-8487
 TEST_F(DeferredRestartTest, BootControlReturnsBeforeTheBoardRestarts)
 {
     boot_shell::IdfBootControl control{ota_, restart_};
@@ -124,7 +124,7 @@ TEST_F(DeferredRestartTest, BootControlReturnsBeforeTheBoardRestarts)
     EXPECT_EQ(chip_.delays().front(), boot::kRestartDelay);
 }
 
-// uses-cert: stamp GOLD F6BC-6500-50B6-9A34
+// uses-cert: stamp GOLD EFBA-4AB6-957C-9296
 TEST_F(DeferredRestartTest, BootControlReportsThePendingRestart)
 {
     boot_shell::IdfBootControl control{ota_, restart_};

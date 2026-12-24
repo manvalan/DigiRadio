@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 43FE-0A23-0A1C-4691
+// uses-cert: stamp-file GOLD 8687-1BB1-1BEA-1310
 /// @file
 /// Read and write of the note of the restart after a failed rejection.
 
@@ -17,7 +17,7 @@ namespace {
 
 /// A missing namespace or key, or one of another length, notes nothing; any
 /// other code means the storage could not be read.
-// uses-cert: stamp GOLD CFE3-2D9B-AB3D-7DED
+// uses-cert: stamp GOLD C07F-351F-6F3E-1D1F
 std::expected<boot::RejectRestartMade, boot::HistoryError> absentOrFailed(
     EspCode code) noexcept
 {
@@ -29,7 +29,7 @@ std::expected<boot::RejectRestartMade, boot::HistoryError> absentOrFailed(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 69A0-DA8A-D758-DB18
+// uses-cert: stamp GOLD 2C85-2A90-6A51-37EC
 NvsRejectRestartNote::NvsRejectRestartNote(IEspNvsApi& nvs,
                                            const IEspAppApi& app) noexcept
     : nvs_(nvs), app_(app)
@@ -38,7 +38,7 @@ NvsRejectRestartNote::NvsRejectRestartNote(IEspNvsApi& nvs,
 
 /// A namespace never written means nothing is noted yet.
 std::expected<boot::RejectRestartMade, boot::HistoryError>
-// uses-cert: stamp GOLD 3490-E1C8-539C-612D
+// uses-cert: stamp GOLD 4986-3E9F-787D-C98D
 NvsRejectRestartNote::read() const noexcept
 {
     const auto opened =
@@ -51,7 +51,7 @@ NvsRejectRestartNote::read() const noexcept
     return made;
 }
 
-// uses-cert: stamp GOLD 2695-683F-D8A7-B3E8
+// uses-cert: stamp GOLD 0DFF-09F5-5A88-03A7
 std::expected<void, boot::HistoryError> NvsRejectRestartNote::record() noexcept
 {
     const auto opened =
@@ -73,7 +73,7 @@ std::expected<void, boot::HistoryError> NvsRejectRestartNote::record() noexcept
 
 /// A blob of another length is not a digest of this image.
 std::expected<boot::RejectRestartMade, boot::HistoryError>
-// uses-cert: stamp GOLD E7D1-1B1B-CCA5-18C3
+// uses-cert: stamp GOLD 908F-3C48-52B1-F028
 NvsRejectRestartNote::compare(NvsSessionId session) const noexcept
 {
     std::array<std::uint8_t, core::Sha256Tag::kLength> stored{};

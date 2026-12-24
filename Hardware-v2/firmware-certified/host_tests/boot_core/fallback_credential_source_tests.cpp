@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 83C9-F203-506A-F7B0
+// uses-cert: stamp-file GOLD 6C61-64B8-A637-D053
 /// @file
 /// Host tests of the credential source that asks the production credentials
 /// first and the safe ones when the production has none.
@@ -13,7 +13,7 @@
 namespace {
 
 /// What the sources were asked: reads of each, in an outside log.
-// uses-cert: stamp GOLD 5F21-99ED-4DD7-C478
+// uses-cert: stamp GOLD CE74-8A97-2C21-6048
 struct AskLog {
     /// Reads of the primary source.
     std::size_t primary = 0;
@@ -22,11 +22,11 @@ struct AskLog {
 };
 
 /// Source that counts its reads and answers what it was given.
-// uses-cert: stamp GOLD 8744-0AB6-A3A4-4A49
+// uses-cert: stamp GOLD 9606-6E42-3885-ECBD
 class ScriptedSource final : public boot::IWifiCredentialSource {
 public:
     /// Counts its reads in the given counter.
-    // uses-cert: stamp GOLD 531A-E865-E4C0-0264
+    // uses-cert: stamp GOLD 699E-A189-AA43-EC1A
     ScriptedSource(std::size_t& reads,
                    std::expected<boot::WifiCredentials, boot::CredError> answer)
         : reads_(reads), answer_(std::move(answer))
@@ -34,7 +34,7 @@ public:
     }
 
     /// The scripted answer.
-    // uses-cert: stamp GOLD F20B-A5E8-207D-287C
+    // uses-cert: stamp GOLD 3B81-F94E-591D-8DAF
     std::expected<boot::WifiCredentials, boot::CredError> read()
         const override
     {
@@ -48,14 +48,14 @@ private:
 };
 
 /// Valid credentials with the given network name.
-// uses-cert: stamp GOLD C0C0-91CB-8605-DC29
+// uses-cert: stamp GOLD 0365-332A-3E47-0FF7
 boot::WifiCredentials credentialsOf(const char* ssid)
 {
     return boot::WifiCredentials::create(ssid, "fake-pass-for-tests").value();
 }
 
 /// A source with no credentials.
-// uses-cert: stamp GOLD DF02-41AE-3EDA-C911
+// uses-cert: stamp GOLD D0F5-80C7-A7B4-F7DD
 std::expected<boot::WifiCredentials, boot::CredError> none(
     boot::CredError error)
 {
@@ -65,7 +65,7 @@ std::expected<boot::WifiCredentials, boot::CredError> none(
 }  // namespace
 
 /// With production credentials, the safe ones are not even read.
-// uses-cert: stamp GOLD 44FF-4CE3-1F83-DA11
+// uses-cert: stamp GOLD E001-C776-C747-FD8E
 TEST(FallbackCredentialSource, TheFirstSourceWinsWhenItHasCredentials)
 {
     AskLog log;
@@ -79,7 +79,7 @@ TEST(FallbackCredentialSource, TheFirstSourceWinsWhenItHasCredentials)
 
 /// Without production credentials, or with a corrupt record, the safe ones
 /// are used.
-// uses-cert: stamp GOLD E34E-AAE2-891D-0279
+// uses-cert: stamp GOLD 6156-A946-CD06-2484
 TEST(FallbackCredentialSource, TheSecondSourceIsUsedWhenTheFirstFails)
 {
     for (const auto error : {boot::CredError::SsidMissing,
@@ -94,7 +94,7 @@ TEST(FallbackCredentialSource, TheSecondSourceIsUsedWhenTheFirstFails)
 }
 
 /// When both fail, the error is the one of the safe source, the last resort.
-// uses-cert: stamp GOLD 39EC-485C-532A-5CC6
+// uses-cert: stamp GOLD CADE-2A44-71EC-FAAC
 TEST(FallbackCredentialSource, BothFailingGivesTheLastError)
 {
     AskLog log;

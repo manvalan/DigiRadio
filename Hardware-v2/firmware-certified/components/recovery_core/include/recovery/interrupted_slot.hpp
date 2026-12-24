@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D6A-E8A1-DD52-7FB6
+// uses-cert: stamp-file GOLD 5DFB-8CA6-7C3E-6D25
 /// @file
 /// The slot an installation that did not end has touched.
 #pragma once
@@ -11,7 +11,7 @@
 namespace recovery {
 
 /// Judges a touched slot before it is called installed.
-// uses-cert: stamp GOLD 9D70-AD52-C2D0-3A2A
+// uses-cert: stamp GOLD 52F7-9BB9-DE0F-6949
 class InterruptedSlot {
 public:
     /// The refusal that holds. A touched slot that is to be called

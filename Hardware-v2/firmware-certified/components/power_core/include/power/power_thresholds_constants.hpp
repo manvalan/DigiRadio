@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B67-DB23-0571-6663
+// uses-cert: stamp-file GOLD EE36-CBEB-CDED-791D
 /// @file
 /// Thresholds of the low battery (gestione-alimentazione.md, Parte 3a).
 /// All are provisional: the datasheet of the cell and of its protection has

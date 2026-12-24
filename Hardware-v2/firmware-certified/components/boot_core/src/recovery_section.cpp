@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2CB5-95CC-F211-1357
+// uses-cert: stamp-file GOLD 3A35-9791-5697-D284
 /// @file
 /// JSON value of the "recovery" health section.
 
@@ -15,7 +15,7 @@ namespace boot {
 namespace {
 
 /// The text of the state of the return to the safe image.
-// uses-cert: stamp GOLD 98F6-59E4-31B3-B390
+// uses-cert: stamp GOLD 85EE-ADAC-D7D1-D8C4
 const char* safeReturnText(SafeReturnStatus status) noexcept
 {
     switch (status) {
@@ -30,7 +30,7 @@ const char* safeReturnText(SafeReturnStatus status) noexcept
 }
 
 /// Writes the brownouts counted, or null when the count is not known.
-// uses-cert: stamp GOLD 5088-A989-B86E-AE4D
+// uses-cert: stamp GOLD C975-2076-28EF-2FBB
 void addBrownoutCount(JsonObjectBuilder& json, const BrownoutTally& tally)
 {
     const std::optional<std::uint8_t> counted = tally.count();
@@ -42,7 +42,7 @@ void addBrownoutCount(JsonObjectBuilder& json, const BrownoutTally& tally)
 }
 
 /// Writes where the installation is; "last" is null when nothing stopped.
-// uses-cert: stamp GOLD 954C-C06E-3287-DA6F
+// uses-cert: stamp GOLD 1E02-D162-8CEB-FED1
 void addInstall(JsonObjectBuilder& json, const InstallStatus& status)
 {
     json.addText(kRecoveryStageField, status.stage);
@@ -56,14 +56,14 @@ void addInstall(JsonObjectBuilder& json, const InstallStatus& status)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 09BD-E3A9-0AF6-77B0
+// uses-cert: stamp GOLD 9722-02DA-BD8D-0A1C
 RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
                                  const BrownoutTally& brownouts)
     : safeReturn_(safeReturn), brownouts_(brownouts)
 {
 }
 
-// uses-cert: stamp GOLD D95E-845E-EA89-FE1B
+// uses-cert: stamp GOLD 53E5-B2E4-00AD-F48B
 RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
                                  const BrownoutTally& brownouts,
                                  const InstallStatusCell& install)
@@ -71,13 +71,13 @@ RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
 {
 }
 
-// uses-cert: stamp GOLD CD2B-1092-4D11-753D
+// uses-cert: stamp GOLD A6DA-F889-290D-6452
 SectionName RecoverySection::name() const
 {
     return SectionName::fixed(kRecoverySectionName);
 }
 
-// uses-cert: stamp GOLD CA7C-A1AD-948B-7A56
+// uses-cert: stamp GOLD 3BBD-90EE-9C1E-EA89
 std::optional<SectionValue> RecoverySection::renderValue() const
 {
     JsonObjectBuilder json;

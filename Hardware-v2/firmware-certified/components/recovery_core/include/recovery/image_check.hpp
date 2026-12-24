@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7896-0B49-5404-BA65
+// uses-cert: stamp-file GOLD 89E5-A5EE-13AD-C92E
 /// @file
 /// The checks of a downloaded recovery image, before the flash is touched.
 #pragma once
@@ -14,7 +14,7 @@
 namespace recovery {
 
 /// Says whether the bytes in memory are the recovery image of an entry.
-// uses-cert: stamp GOLD ED7E-507A-8A87-0381
+// uses-cert: stamp GOLD A3EE-74B5-65DC-A09F
 class ImageCheck {
 public:
     /// Nothing, or the first check the bytes fail: length, digest of the

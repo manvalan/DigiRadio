@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B1F8-FDF4-1A95-CF6A
+// uses-cert: stamp-file GOLD 0316-CA08-7D6B-B28A
 /// @file
 /// Host tests of the permanent run condition of the board: it never stops.
 
@@ -10,7 +10,7 @@
 #include "shell_test_constants.hpp"
 
 /// The board's condition keeps the loop running on every query.
-// uses-cert: stamp GOLD DC05-FF4A-C491-B030
+// uses-cert: stamp GOLD 961E-4005-9356-375B
 TEST(PermanentRunTest, KeepsRunningOnEveryQuery)
 {
     const boot_shell::PermanentRun run;

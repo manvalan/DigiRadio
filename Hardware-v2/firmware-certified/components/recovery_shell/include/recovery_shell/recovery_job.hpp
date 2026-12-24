@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E75A-FB15-610F-453B
+// uses-cert: stamp-file GOLD 56D7-C659-4513-BEA6
 /// @file
 /// The installation of the recovery image, as a job of the long worker.
 #pragma once
@@ -17,7 +17,7 @@
 namespace recovery_shell {
 
 /// What the job works with; all of it outlives the job.
-// uses-cert: stamp GOLD 76B4-5F3C-D813-1D69
+// uses-cert: stamp GOLD B044-5A46-147E-7D4C
 struct RecoveryJobParts {
     /// What the site offers.
     const api::IRecoveryOffer& offer;
@@ -37,11 +37,11 @@ struct RecoveryJobParts {
 /// conditions until the installer rests, whatever the outcome.
 /// An entry that ended Done or Failed is left alone until the file changes;
 /// one that is Retrying is visited again.
-// uses-cert: stamp GOLD 874F-2BA1-D17C-52CE
+// uses-cert: stamp GOLD BB0F-67E4-8DD7-F9A4
 class RecoveryJob final : public net_shell::IBackgroundJob {
 public:
     /// Works with the parts.
-    // uses-cert: stamp GOLD 1E1B-8EA6-CAFE-998B
+    // uses-cert: stamp GOLD E58D-61FD-1067-7377
     explicit RecoveryJob(const RecoveryJobParts& parts) noexcept
         : parts_(parts)
     {

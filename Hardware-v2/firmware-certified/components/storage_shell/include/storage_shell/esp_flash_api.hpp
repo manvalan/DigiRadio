@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 015F-6A87-8FC3-9FC2
+// uses-cert: stamp-file GOLD F158-9A49-B0D9-C21D
 /// @file
 /// Seam over the ESP-IDF calls on an external flash.
 #pragma once
@@ -12,7 +12,7 @@
 namespace storage_shell {
 
 /// One external flash device on the bus of U3.
-// uses-cert: stamp GOLD 8983-FF18-24D5-3D8F
+// uses-cert: stamp GOLD 1919-E40E-1CAB-46B1
 class IEspFlashApi {
 public:
     /// Implementations are released through this interface.

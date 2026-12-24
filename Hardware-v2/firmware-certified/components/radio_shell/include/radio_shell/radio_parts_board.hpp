@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BADD-89F0-0A7B-E0DB
+// uses-cert: stamp-file GOLD 16B8-C994-6D5C-CBB0
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -63,7 +63,7 @@
 namespace radio_shell {
 
 /// The records of the crystal. Both must outlive the stack.
-// uses-cert: stamp GOLD 6E34-6294-7121-94ED
+// uses-cert: stamp GOLD 9AC9-B4E9-C186-856E
 struct CrystalSeams {
     /// Record of a calibration.
     radio::IXtalStore& store;
@@ -72,7 +72,7 @@ struct CrystalSeams {
 };
 
 /// The records kept across restarts. All must outlive the stack.
-// uses-cert: stamp GOLD E86B-8502-30C7-9628
+// uses-cert: stamp GOLD A0F2-6D89-12EF-A9B8
 struct RadioRecords {
     /// Records of the crystal.
     CrystalSeams crystal;
@@ -84,7 +84,7 @@ struct RadioRecords {
 
 /// How the task of the radio is made and stopped. Both must outlive the
 /// stack.
-// uses-cert: stamp GOLD 9A90-862F-0479-A6CD
+// uses-cert: stamp GOLD 9B2F-EC19-F28C-774A
 struct RadioTasking {
     /// Creation of the task.
     boot_shell::IEspTaskApi& tasks;
@@ -95,7 +95,7 @@ struct RadioTasking {
 /// What the stack takes from the board: the lines of the chip, the state of
 /// the analog side that gates them, the image store and the records.
 /// The stack creates none of them; all must outlive it.
-// uses-cert: stamp GOLD D541-C63D-12A2-0ECE
+// uses-cert: stamp GOLD C9FE-A067-4A85-B289
 struct RadioBoardSeams {
     /// Analog side: on only while the lines below may be used.
     const radio::IAnalogState& analog;
@@ -115,7 +115,7 @@ struct RadioBoardSeams {
 };
 
 /// Time and tasks. All must outlive the stack.
-// uses-cert: stamp GOLD E994-B2EC-DA02-BAB2
+// uses-cert: stamp GOLD 8603-2AAA-B6FA-4EFA
 struct RadioSystemSeams {
     /// Timer of the uptime, on 64 bits.
     const boot_shell::IEspClockApi& timer;
@@ -134,7 +134,7 @@ struct RadioSystemSeams {
 };
 
 /// RSTB and SPI behind the analog side.
-// uses-cert: stamp GOLD EFFF-9954-22F5-E59A
+// uses-cert: stamp GOLD 1746-19C3-338E-CC5F
 struct RadioLines {
     /// Gates the lines of the board.
     explicit RadioLines(const RadioBoardSeams& board);
@@ -150,14 +150,14 @@ struct RadioLines {
 };
 
 /// What the scans publish.
-// uses-cert: stamp GOLD 7093-131E-7A57-344C
+// uses-cert: stamp GOLD F138-880A-C219-7B4C
 struct RadioScans {
     /// Published scan data.
     radio::ScanBox box;
 };
 
 /// Clock, pauses and sign of life of the radio, and its scan data.
-// uses-cert: stamp GOLD 8D14-DFC6-0B5D-584A
+// uses-cert: stamp GOLD 0150-413D-6E7A-1A33
 struct RadioPace {
     /// Over the timer and the ticks.
     explicit RadioPace(const RadioSystemSeams& system);
@@ -175,7 +175,7 @@ struct RadioPace {
 };
 
 /// The image store and the boot of the chip.
-// uses-cert: stamp GOLD 5F85-1908-AED3-3B89
+// uses-cert: stamp GOLD 5FB6-F0C3-ACF6-A79F
 struct RadioChip {
     /// Over the gated lines.
     RadioChip(const RadioBoardSeams& board, RadioLines& lines,
@@ -198,7 +198,7 @@ struct RadioChip {
 };
 
 /// Service following: its settings and its periodic job.
-// uses-cert: stamp GOLD 97C3-9BFF-A7EC-7548
+// uses-cert: stamp GOLD D280-C0C2-3E2D-CD82
 struct RadioFollowing {
     /// Over the stored settings and the pauses of the radio.
     RadioFollowing(radio::IAfSettingsStore& store,
@@ -217,7 +217,7 @@ struct RadioFollowing {
 };
 
 /// The slideshow: what fills the shelf.
-// uses-cert: stamp GOLD 7FCA-FE49-64DA-D93C
+// uses-cert: stamp GOLD 4B43-46CD-FD7A-1B42
 struct RadioSlides {
     /// Over the shelf of the composition, which may be none, and the clock
     /// of the pauses.
@@ -238,7 +238,7 @@ struct RadioSlides {
 };
 
 /// The data of the DAB service on air.
-// uses-cert: stamp GOLD 22C1-C475-2A35-391F
+// uses-cert: stamp GOLD B796-EE3E-23CC-85B1
 struct RadioLabel {
     /// Over the intake of the slideshow.
     explicit RadioLabel(radio::SlideIntake& slides);
@@ -254,7 +254,7 @@ struct RadioLabel {
 };
 
 /// The data of the FM station.
-// uses-cert: stamp GOLD CD62-2BB3-D439-43AF
+// uses-cert: stamp GOLD 3988-52B1-C15E-CDA9
 struct RadioRds {
     /// The read over the published box.
     RadioRds();
@@ -266,7 +266,7 @@ struct RadioRds {
 };
 
 /// The data of the programme on air and the jobs of the task.
-// uses-cert: stamp GOLD F929-2952-1DAB-1F6B
+// uses-cert: stamp GOLD BF6B-EE5D-343F-76C7
 struct RadioProgramme {
     /// Over the shelf of the slideshow and the clock of the pauses;
     /// following must outlive it.
@@ -285,7 +285,7 @@ struct RadioProgramme {
 };
 
 /// The scans as the HTTP layer reaches them.
-// uses-cert: stamp GOLD 5B24-991D-77E7-2B6B
+// uses-cert: stamp GOLD 635E-AB92-62FE-2929
 struct RadioScanFront {
     /// Over the command queue and the scan data.
     RadioScanFront(RadioMailbox& mailbox, RadioPace& pace,
@@ -298,7 +298,7 @@ struct RadioScanFront {
 };
 
 /// The ports that only read what the radio left.
-// uses-cert: stamp GOLD BD28-442E-688B-702F
+// uses-cert: stamp GOLD 3BB3-7AC2-C968-A376
 struct RadioReaders {
     /// The reception and its score.
     radio_api::SignalMeterAdapter signal;
@@ -307,7 +307,7 @@ struct RadioReaders {
 };
 
 /// The ports of the HTTP layer besides the scans.
-// uses-cert: stamp GOLD AE1A-FF5A-4DDC-2E1E
+// uses-cert: stamp GOLD BA61-C964-285F-59E8
 struct RadioPorts {
     /// Tuner port.
     radio_api::TunerControlAdapter tuner;
@@ -322,7 +322,7 @@ struct RadioPorts {
 };
 
 /// What the front takes from the composition.
-// uses-cert: stamp GOLD 4952-7FEF-1EAA-830E
+// uses-cert: stamp GOLD 8732-2398-8FA0-D8D0
 struct FrontSeams {
     /// The board.
     const RadioBoardSeams& board;
@@ -333,7 +333,7 @@ struct FrontSeams {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD 6A1D-F473-F849-58D9
+// uses-cert: stamp GOLD D971-E12C-4311-4C52
 struct RadioFront {
     /// Over the service and the seams of the board.
     RadioFront(radio::RadioService& service, RadioPace& pace,

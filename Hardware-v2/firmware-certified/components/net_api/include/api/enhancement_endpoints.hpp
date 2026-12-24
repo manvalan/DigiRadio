@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E99-E49B-237E-408F
+// uses-cert: stamp-file GOLD 6BE8-AD94-C226-7B91
 /// @file
 /// POST /api/audio/stereo-enhance, bass-enhance, beep and reset.
 #pragma once
@@ -11,12 +11,12 @@ namespace api {
 
 /// Sets the level of one effect and answers {"status":"saved"}. A body
 /// without a level of 0 to 100 is 400 missing_field.
-// uses-cert: stamp GOLD 4C11-0353-CECB-5189
+// uses-cert: stamp GOLD 4944-54D7-67AF-AD81
 class EnhanceEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route of one effect over the port, which, with the gate,
     /// must outlive the endpoint.
-    // uses-cert: stamp GOLD 5B68-3688-DEF3-8F07
+    // uses-cert: stamp GOLD 1C67-BF3D-75AE-849B
     EnhanceEndpoint(IEnhancementControl& port, const ICommandGate& gate,
                     EnhanceKind kind) noexcept
         : port_(port), gate_(gate), kind_(kind)
@@ -35,12 +35,12 @@ private:
 
 /// Switches the test tone and answers {"status":"saved"}, as the legacy
 /// firmware, although nothing is stored.
-// uses-cert: stamp GOLD 607B-35F6-8D0A-AC56
+// uses-cert: stamp GOLD DF2B-0316-8A81-3A4B
 class BeepEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the port, which, with the gate, must outlive
     /// the endpoint.
-    // uses-cert: stamp GOLD 5228-2EC7-096E-BC82
+    // uses-cert: stamp GOLD 87B1-9BE0-0BCA-1184
     BeepEndpoint(IEnhancementControl& port,
                  const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
@@ -57,12 +57,12 @@ private:
 };
 
 /// Puts the factory profile back; the body is not read.
-// uses-cert: stamp GOLD 1A97-1C26-24BD-BCF4
+// uses-cert: stamp GOLD 2AC8-CFFD-ED87-77FE
 class AudioResetEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the port, which, with the gate, must outlive
     /// the endpoint.
-    // uses-cert: stamp GOLD E4D9-1011-76AC-441F
+    // uses-cert: stamp GOLD 87EC-0D8C-F95B-2FA3
     AudioResetEndpoint(IEnhancementControl& port,
                        const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)

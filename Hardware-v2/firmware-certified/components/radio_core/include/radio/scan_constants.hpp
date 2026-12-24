@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F710-38AA-8E15-0129
+// uses-cert: stamp-file GOLD 2282-9055-595D-4A6C
 /// @file
 /// Numbers of seek and scan. Nothing else in the scan code holds one.
 #pragma once

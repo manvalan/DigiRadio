@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11EC-699E-A189-933A
+// uses-cert: stamp-file GOLD 0515-5524-F80B-D127
 /// @file
 /// The buffer in external RAM and the download that fills it.
 
@@ -17,7 +17,7 @@ namespace {
 using namespace recovery_shell_test;
 
 /// The site serves the recovery image of the entry.
-// uses-cert: stamp GOLD EF60-ABE5-76D2-1102
+// uses-cert: stamp GOLD 2BE8-E2C7-677F-8379
 struct Rig {
     boot_shell_test::FakeTimeline time;
     boot_shell_test::FakeEspSiteApi api{time};
@@ -26,11 +26,11 @@ struct Rig {
     recovery_test::Bytes image = recovery_test::recoveryImage();
     recovery::RecoveryEntry entry = recovery_test::entryOf(image);
 
-    // uses-cert: stamp GOLD 7CE6-2806-ECC5-C4D4
+    // uses-cert: stamp GOLD C0EE-DC16-5DF3-5675
     Rig() { serve(image.size()); }
 
     /// A body of that many bytes, those of the image first.
-    // uses-cert: stamp GOLD F1E0-53E4-D12B-3AD1
+    // uses-cert: stamp GOLD 22E1-7529-9D63-76DD
     void serve(std::size_t length)
     {
         api.body.assign(reinterpret_cast<const char*>(image.data()),
@@ -39,7 +39,7 @@ struct Rig {
     }
 
     /// The fetch failed and left nothing behind.
-    // uses-cert: stamp GOLD 1155-D76F-1D7A-140E
+    // uses-cert: stamp GOLD 3E84-0630-2C61-5231
     void expectNothingKept()
     {
         EXPECT_FALSE(fetch.fetch(entry));
@@ -50,7 +50,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD FD64-7EE2-C0DF-893A
+// uses-cert: stamp GOLD D356-325B-0B1A-67B0
 TEST(HttpsImageFetch, KeepsExactlyTheBytesOfTheEntry)
 {
     Rig rig;
@@ -64,7 +64,7 @@ TEST(HttpsImageFetch, KeepsExactlyTheBytesOfTheEntry)
     EXPECT_EQ(rig.api.traffic.closed, 1);
 }
 
-// uses-cert: stamp GOLD 646A-1419-2BAC-9ED2
+// uses-cert: stamp GOLD 2CF8-1AF0-617B-2C5A
 TEST(HttpsImageFetch, DiscardAndTheEndFreeTheBuffer)
 {
     FakeHeap heap;
@@ -81,7 +81,7 @@ TEST(HttpsImageFetch, DiscardAndTheEndFreeTheBuffer)
     EXPECT_EQ(heap.blocks.live, 0);
 }
 
-// uses-cert: stamp GOLD D0F9-7BB1-E404-EE1F
+// uses-cert: stamp GOLD 990F-A979-4CF0-2A14
 TEST(HttpsImageFetch, ADiscardedImageIsGone)
 {
     Rig rig;
@@ -93,7 +93,7 @@ TEST(HttpsImageFetch, ADiscardedImageIsGone)
     EXPECT_EQ(rig.heap.blocks.live, 0);
 }
 
-// uses-cert: stamp GOLD 90CC-427D-DC62-C0CB
+// uses-cert: stamp GOLD 1B18-5E63-58B0-86FE
 TEST(HttpsImageFetch, ABodyTooShortOrTooLongIsAFailure)
 {
     Rig rig;
@@ -105,7 +105,7 @@ TEST(HttpsImageFetch, ABodyTooShortOrTooLongIsAFailure)
     rig.expectNothingKept();
 }
 
-// uses-cert: stamp GOLD 88AE-3843-0893-CE4C
+// uses-cert: stamp GOLD BF27-67C3-5E3C-3177
 TEST(HttpsImageFetch, ARefusedRequestIsAFailure)
 {
     Rig rig;
@@ -116,7 +116,7 @@ TEST(HttpsImageFetch, ARefusedRequestIsAFailure)
     rig.expectNothingKept();
 }
 
-// uses-cert: stamp GOLD 3D21-F573-179B-F590
+// uses-cert: stamp GOLD 5573-1D03-D1F0-F20E
 TEST(HttpsImageFetch, ABrokenBodyIsAFailure)
 {
     Rig rig;
@@ -128,7 +128,7 @@ TEST(HttpsImageFetch, ABrokenBodyIsAFailure)
     rig.expectNothingKept();
 }
 
-// uses-cert: stamp GOLD 911C-D814-95FE-B50B
+// uses-cert: stamp GOLD 4F35-70C9-8829-BEBA
 TEST(HttpsImageFetch, ADownloadPastItsDeadlineIsGivenUp)
 {
     Rig rig;
@@ -136,7 +136,7 @@ TEST(HttpsImageFetch, ADownloadPastItsDeadlineIsGivenUp)
     rig.expectNothingKept();
 }
 
-// uses-cert: stamp GOLD E96F-7A9F-9EAF-31A9
+// uses-cert: stamp GOLD DC09-F04F-7E02-9128
 TEST(HttpsImageFetch, NoRoomMeansNoRequest)
 {
     Rig rig;

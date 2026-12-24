@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FF4-22B5-CDF9-4A68
+// uses-cert: stamp-file GOLD 7BFC-FDEC-74E5-2954
 /// @file
 /// Every row of the status and reason tables, and the command gate.
 
@@ -17,7 +17,7 @@ using api::PortFailure;
 using boot::HttpStatus;
 
 /// What one failure must answer in both families.
-// uses-cert: stamp GOLD BE1C-EF5B-0703-304F
+// uses-cert: stamp GOLD 28B0-30C5-4E60-1613
 struct ExpectedRow {
     PortFailure failure;
     HttpStatus tuner;
@@ -50,7 +50,7 @@ constexpr auto kRows = std::to_array<ExpectedRow>({
 });
 
 /// Each port failure has the status of its family and its reason.
-// uses-cert: stamp GOLD D0F0-2337-E7CC-A142
+// uses-cert: stamp GOLD 2FD7-D813-BD6F-2A3B
 TEST(EndpointAnswersTest, EveryPortFailureRow)
 {
     for (const ExpectedRow &row : kRows) {
@@ -67,7 +67,7 @@ TEST(EndpointAnswersTest, EveryPortFailureRow)
 }
 
 /// What one failure must answer to the status query.
-// uses-cert: stamp GOLD B959-AE8B-9300-8261
+// uses-cert: stamp GOLD 0511-444C-F99B-493F
 struct StatusRow {
     PortFailure failure;
     HttpStatus status;
@@ -87,7 +87,7 @@ constexpr auto kStatusRows = std::to_array<StatusRow>({
 
 /// The status query answers as the legacy firmware: 500 with the reason,
 /// 503 only for a missing tuner or analog supply.
-// uses-cert: stamp GOLD F40B-2C72-4070-7B83
+// uses-cert: stamp GOLD 19DE-1AEC-668B-D7AE
 TEST(EndpointAnswersTest, EveryStatusQueryRow)
 {
     for (const StatusRow &row : kStatusRows) {
@@ -102,7 +102,7 @@ TEST(EndpointAnswersTest, EveryStatusQueryRow)
 }
 
 /// Tune and play name every refusal invalid_json, as the legacy firmware.
-// uses-cert: stamp GOLD 25BF-0156-F094-7C07
+// uses-cert: stamp GOLD 51DA-BD5E-D7EF-DE32
 TEST(EndpointAnswersTest, TuneAndPlayAlwaysSayInvalidJson)
 {
     for (const ApiError error :
@@ -115,7 +115,7 @@ TEST(EndpointAnswersTest, TuneAndPlayAlwaysSayInvalidJson)
 }
 
 /// Seek and audio tell an unreadable body from a bad member.
-// uses-cert: stamp GOLD 23E2-75F3-37D8-9768
+// uses-cert: stamp GOLD AE39-D567-BAAD-3FD5
 TEST(EndpointAnswersTest, SeekAndAudioNameByMember)
 {
     const BodyRule rule = BodyRule::ByMember;
@@ -133,7 +133,7 @@ TEST(EndpointAnswersTest, SeekAndAudioNameByMember)
 }
 
 /// Refused bodies are a 400, a refused command a 403.
-// uses-cert: stamp GOLD 58C3-8496-CC3B-627A
+// uses-cert: stamp GOLD 3E5C-DE2E-BFB7-2664
 TEST(EndpointAnswersTest, RefusalStatuses)
 {
     const auto body = api::requestErrorResponse(BodyRule::ByMember,
@@ -147,7 +147,7 @@ TEST(EndpointAnswersTest, RefusalStatuses)
 }
 
 /// The product gate admits the radio and audio commands over HTTP.
-// uses-cert: stamp GOLD 0F88-A18D-8B01-960B
+// uses-cert: stamp GOLD C0DB-AD76-D841-4E79
 TEST(CommandGateTest, HttpGateAdmitsRadioAndAudio)
 {
     const api::HttpCommandGate gate;

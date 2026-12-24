@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA10-E03B-8875-203D
+// uses-cert: stamp-file GOLD BA24-9B76-0143-B6AC
 /// @file
 /// The scan of the roaming, bounded in time, never beside another one.
 #pragma once
@@ -13,7 +13,7 @@
 namespace boot_shell {
 
 /// The non-blocking scan of the joined network in the Wi-Fi driver.
-// uses-cert: stamp GOLD 7358-7C83-7580-E58D
+// uses-cert: stamp GOLD 0829-1ABA-9844-4390
 class IEspRoamScanApi : public IScanWatch {
 public:
     /// Starts a scan for the joined network and returns at once.
@@ -25,7 +25,7 @@ public:
 };
 
 /// Takes the turn of the radio, scans and gives the scan up at the limit.
-// uses-cert: stamp GOLD 538D-F998-8377-8653
+// uses-cert: stamp GOLD D98E-EA5E-91E6-3838
 class RoamScanner {
 public:
     /// The seam and the turn, shared with every other scan, must outlive it.

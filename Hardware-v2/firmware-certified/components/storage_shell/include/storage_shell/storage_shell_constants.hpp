@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0F0-B89A-D18B-AE7C
+// uses-cert: stamp-file GOLD 0E9B-5FB1-A842-2A01
 /// @file
 /// Unit conversions of the storage adapters.
 #pragma once

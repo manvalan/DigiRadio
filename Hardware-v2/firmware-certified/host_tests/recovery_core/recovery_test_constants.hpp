@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A70-E2FA-121F-AD04
+// uses-cert: stamp-file GOLD CEAE-9345-BDC1-1F87
 /// @file
 /// Values of the host tests of recovery_core.
 #pragma once

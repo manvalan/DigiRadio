@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08B6-95FB-5293-31D6
+// uses-cert: stamp-file GOLD 3303-A137-1ABE-A63A
 /// @file
 /// Host tests of what the power status says of the ADC of the charger.
 
@@ -21,7 +21,7 @@ using power_test::kStartMs;
 using power_test::MonitorRig;
 
 /// Sets the ADC results as a finished conversion would leave them.
-// uses-cert: stamp GOLD E45C-0588-A4E4-06AA
+// uses-cert: stamp GOLD 82DF-579C-8D66-53F2
 void convert(MonitorRig& rig, const power::AdcBytes& bytes)
 {
     const auto& [battery, system, input, current] = bytes;
@@ -47,7 +47,7 @@ const power::AdcBytes kOnUsb{
     power::ChargerByte{power_test::kUsbChargeCode}};
 
 /// Polls, lets the conversion end with these results and polls again.
-// uses-cert: stamp GOLD 07ED-998C-BD65-59B7
+// uses-cert: stamp GOLD 6DB6-E091-0964-7256
 void measure(MonitorRig& rig, const power::AdcBytes& bytes)
 {
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
@@ -56,7 +56,7 @@ void measure(MonitorRig& rig, const power::AdcBytes& bytes)
 }
 
 /// Puts a gauge with this VCELL on the bus and measures with the results.
-// uses-cert: stamp GOLD 5655-7870-CA8F-FC8D
+// uses-cert: stamp GOLD 46B5-A2EB-D3CA-E5E2
 void measureAtCell(MonitorRig& rig, std::vector<std::uint8_t> vcell,
                    const power::AdcBytes& bytes)
 {
@@ -67,7 +67,7 @@ void measureAtCell(MonitorRig& rig, std::vector<std::uint8_t> vcell,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 13BF-A399-0C24-6F97
+// uses-cert: stamp GOLD BBD6-1C99-B517-6B1F
 TEST(PowerMonitorReading, HasNoMeasurementBeforeItsOwnConversion)
 {
     MonitorRig rig;
@@ -79,7 +79,7 @@ TEST(PowerMonitorReading, HasNoMeasurementBeforeItsOwnConversion)
               power_test::kAdcControlStartedByte);
 }
 
-// uses-cert: stamp GOLD AB1C-8A4E-9843-D943
+// uses-cert: stamp GOLD 1F98-6AA9-1963-7346
 TEST(PowerMonitorReading, HasNoMeasurementWhileTheConversionRuns)
 {
     MonitorRig rig;
@@ -88,7 +88,7 @@ TEST(PowerMonitorReading, HasNoMeasurementWhileTheConversionRuns)
     EXPECT_FALSE(rig.monitor.last().reading->measured.has_value());
 }
 
-// uses-cert: stamp GOLD 6DB6-7C41-2138-C6AD
+// uses-cert: stamp GOLD EE5F-C18A-5B23-0594
 TEST(PowerMonitorReading, ReadsTheBatteryWithoutUsb)
 {
     MonitorRig rig;
@@ -103,7 +103,7 @@ TEST(PowerMonitorReading, ReadsTheBatteryWithoutUsb)
     EXPECT_EQ(reading.measured.value().charge.value(), 0);
 }
 
-// uses-cert: stamp GOLD E4DB-BBAE-E65C-9219
+// uses-cert: stamp GOLD 7B72-E29B-A28F-38FF
 TEST(PowerMonitorReading, ReadsAChargeOnUsb)
 {
     MonitorRig rig;
@@ -118,7 +118,7 @@ TEST(PowerMonitorReading, ReadsAChargeOnUsb)
               power_test::kUsbChargeMa);
 }
 
-// uses-cert: stamp GOLD 6C41-690B-897B-D940
+// uses-cert: stamp GOLD 9080-637D-C800-4B06
 TEST(PowerMonitorReading, KeepsNothingOfAChargerThatDoesNotAnswer)
 {
     MonitorRig rig;
@@ -132,7 +132,7 @@ TEST(PowerMonitorReading, KeepsNothingOfAChargerThatDoesNotAnswer)
     EXPECT_FALSE(rig.monitor.last().reading->measured.has_value());
 }
 
-// uses-cert: stamp GOLD D39C-373D-F00C-84C9
+// uses-cert: stamp GOLD 06AA-CDB1-08C0-962A
 TEST(PowerMonitorReading, LeavesOutWhatCannotBeRead)
 {
     MonitorRig rig;
@@ -144,7 +144,7 @@ TEST(PowerMonitorReading, LeavesOutWhatCannotBeRead)
     EXPECT_FALSE(rig.monitor.last().reading->measured.has_value());
 }
 
-// uses-cert: stamp GOLD 3AF3-0205-B2ED-1F42
+// uses-cert: stamp GOLD 6F6C-AB63-CB4B-3A43
 TEST(PowerMonitorReading, DoesNotReadAConversionThatDidNotStart)
 {
     MonitorRig rig;
@@ -155,7 +155,7 @@ TEST(PowerMonitorReading, DoesNotReadAConversionThatDidNotStart)
     EXPECT_FALSE(rig.monitor.last().reading->measured.has_value());
 }
 
-// uses-cert: stamp GOLD 7D80-E072-C2F5-17A1
+// uses-cert: stamp GOLD 4E4D-36B5-C16B-B3D2
 TEST(PowerMonitorReading, DropsTheAdcBelowSysMinWithoutUsb)
 {
     MonitorRig rig;
@@ -166,7 +166,7 @@ TEST(PowerMonitorReading, DropsTheAdcBelowSysMinWithoutUsb)
     EXPECT_FALSE(rig.monitor.last().reading->measured.has_value());
 }
 
-// uses-cert: stamp GOLD B985-E099-8E91-1BCB
+// uses-cert: stamp GOLD E165-D1A1-91D2-687C
 TEST(PowerMonitorReading, DropsTheAdcAtSysMinWithoutUsb)
 {
     MonitorRig rig;
@@ -177,7 +177,7 @@ TEST(PowerMonitorReading, DropsTheAdcAtSysMinWithoutUsb)
     EXPECT_FALSE(rig.monitor.last().reading->measured.has_value());
 }
 
-// uses-cert: stamp GOLD 1B09-6BB2-D192-E3F9
+// uses-cert: stamp GOLD 0D2D-29AA-391B-9815
 TEST(PowerMonitorReading, KeepsTheAdcJustAboveSysMinWithoutUsb)
 {
     MonitorRig rig;
@@ -188,7 +188,7 @@ TEST(PowerMonitorReading, KeepsTheAdcJustAboveSysMinWithoutUsb)
     EXPECT_TRUE(rig.monitor.last().reading->measured.has_value());
 }
 
-// uses-cert: stamp GOLD 6782-D0FC-57C6-27F4
+// uses-cert: stamp GOLD C73D-F2FC-9225-9465
 TEST(PowerMonitorReading, KeepsTheAdcOfALowCellOnUsb)
 {
     MonitorRig rig;
@@ -200,7 +200,7 @@ TEST(PowerMonitorReading, KeepsTheAdcOfALowCellOnUsb)
     EXPECT_TRUE(reading.measured.has_value());
 }
 
-// uses-cert: stamp GOLD 3897-429C-C0D1-4EBF
+// uses-cert: stamp GOLD AAFF-84BF-F74E-5542
 TEST(PowerMonitorReading, KeepsTheChargerWithoutAGauge)
 {
     MonitorRig rig;
@@ -210,7 +210,7 @@ TEST(PowerMonitorReading, KeepsTheChargerWithoutAGauge)
     EXPECT_TRUE(rig.monitor.last().reading->measured.has_value());
 }
 
-// uses-cert: stamp GOLD 7EC3-7071-4FCA-7952
+// uses-cert: stamp GOLD 5DD8-789F-D37B-8109
 TEST(PowerMonitorReading, SaysWhyTheGaugeWasNotRead)
 {
     MonitorRig rig;

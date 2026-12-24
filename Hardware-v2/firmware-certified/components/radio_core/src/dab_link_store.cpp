@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A2E-5029-32A8-AF6F
+// uses-cert: stamp-file GOLD D92C-9B31-CEDA-FF0B
 /// @file
 /// The candidates of a service, ETSI TS 103 176 stages 1 and 2.
 
@@ -11,7 +11,7 @@ namespace radio {
 namespace {
 
 /// What the candidates are made from.
-// uses-cert: stamp GOLD 980B-1A30-95BC-979A
+// uses-cert: stamp GOLD B1BF-95E1-2CC4-9D03
 struct Linking {
     const LinkageSets& sets;
     const OtherEnsembles& ensembles;
@@ -19,7 +19,7 @@ struct Linking {
 };
 
 /// Whether a set is an active hard link of this kind.
-// uses-cert: stamp GOLD 94BC-7C53-D9F1-452C
+// uses-cert: stamp GOLD 4B94-916A-1161-FAC8
 bool isLinked(const LinkageSet& set, LinkKind kind) noexcept
 {
     return set.kind == kind && set.activation == LinkActivation::Active &&
@@ -27,7 +27,7 @@ bool isLinked(const LinkageSet& set, LinkKind kind) noexcept
 }
 
 /// Whether an active hard set of this kind lists the identifier.
-// uses-cert: stamp GOLD 0E91-A8E1-BAAC-3A0E
+// uses-cert: stamp GOLD 26D1-C741-31DB-AA31
 bool lists(const LinkageSets& sets, LinkKind kind, std::uint32_t id) noexcept
 {
     for (std::size_t at = 0; at < sets.size(); ++at) {
@@ -44,7 +44,7 @@ bool lists(const LinkageSets& sets, LinkKind kind, std::uint32_t id) noexcept
 
 /// Whether any active hard set names FM stations: without one, the link
 /// is implicit; an empty one is the "dead link" that forbids FM.
-// uses-cert: stamp GOLD 3A98-4302-62E1-DF67
+// uses-cert: stamp GOLD 835F-86C1-B7F6-AF1F
 bool namesFm(const LinkageSets& sets) noexcept
 {
     for (std::size_t at = 0; at < sets.size(); ++at) {
@@ -56,7 +56,7 @@ bool namesFm(const LinkageSets& sets) noexcept
 }
 
 /// Whether the ensemble carries the service (FIG 0/24).
-// uses-cert: stamp GOLD 00D7-0339-8609-6EAE
+// uses-cert: stamp GOLD 2506-6154-9532-17BA
 bool carries(const OtherEnsembles& ensembles, FiKey ensemble) noexcept
 {
     for (std::size_t at = 0; at < ensembles.size(); ++at) {
@@ -68,7 +68,7 @@ bool carries(const OtherEnsembles& ensembles, FiKey ensemble) noexcept
 }
 
 /// Adds a candidate not already there.
-// uses-cert: stamp GOLD 0979-7345-650B-B133
+// uses-cert: stamp GOLD A69D-25AE-4460-8DA9
 void offer(FollowCandidates& found, const FollowCandidate& one) noexcept
 {
     for (std::size_t at = 0; at < found.size(); ++at) {
@@ -80,7 +80,7 @@ void offer(FollowCandidates& found, const FollowCandidate& one) noexcept
 }
 
 /// The service itself on the ensembles that carry it.
-// uses-cert: stamp GOLD 18BE-DC12-C154-CD12
+// uses-cert: stamp GOLD 37B8-6126-BCF1-FA5A
 void addSame(FollowCandidates& found, const Linking& links,
              const DabCandidate& now) noexcept
 {
@@ -95,7 +95,7 @@ void addSame(FollowCandidates& found, const Linking& links,
 }
 
 /// One linked service on every known DAB channel but this one.
-// uses-cert: stamp GOLD 355A-0D85-C1AE-D99B
+// uses-cert: stamp GOLD 4C1C-1782-F93E-4655
 void addOn(FollowCandidates& found, const Linking& links,
            const DabCandidate& linked) noexcept
 {
@@ -109,7 +109,7 @@ void addOn(FollowCandidates& found, const Linking& links,
 }
 
 /// The other services of the active hard DAB sets.
-// uses-cert: stamp GOLD E2A9-725A-0BA7-D29B
+// uses-cert: stamp GOLD 5147-B52E-C63D-39CD
 void addLinked(FollowCandidates& found, const Linking& links,
                const DabCandidate& now) noexcept
 {
@@ -126,7 +126,7 @@ void addLinked(FollowCandidates& found, const Linking& links,
 }
 
 /// Whether the FM station of this PI carries the service.
-// uses-cert: stamp GOLD A677-F6C1-76B7-92FB
+// uses-cert: stamp GOLD B65C-8A42-C129-4088
 bool isSameProgramme(const Linking& links, std::uint32_t pi,
                      DabServiceId service) noexcept
 {
@@ -137,7 +137,7 @@ bool isSameProgramme(const Linking& links, std::uint32_t pi,
 }
 
 /// The FM stations of the linked PIs.
-// uses-cert: stamp GOLD F774-E14E-4017-CF78
+// uses-cert: stamp GOLD 31EF-1847-57BE-0014
 void addFm(FollowCandidates& found, const Linking& links,
            DabServiceId service) noexcept
 {
@@ -154,7 +154,7 @@ void addFm(FollowCandidates& found, const Linking& links,
 }
 
 /// Every candidate, DAB before FM.
-// uses-cert: stamp GOLD A510-A2BD-E04F-5FC6
+// uses-cert: stamp GOLD 71E3-2DAF-A24B-63E6
 FollowCandidates candidatesFrom(const Linking& links,
                                 const DabCandidate& now) noexcept
 {
@@ -167,7 +167,7 @@ FollowCandidates candidatesFrom(const Linking& links,
 
 }  // namespace
 
-// uses-cert: stamp GOLD EAC2-B601-4FF0-C8AC
+// uses-cert: stamp GOLD B245-3337-539B-3AC8
 void DabLinkStore::forService(DabServiceId service) noexcept
 {
     if (service_ != service) {
@@ -178,25 +178,25 @@ void DabLinkStore::forService(DabServiceId service) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 4D57-0ECF-95CB-11F6
+// uses-cert: stamp GOLD F288-87FF-2AAB-F5F5
 void DabLinkStore::keep(const LinkageSets& sets) noexcept
 {
     sets_ = sets;
 }
 
-// uses-cert: stamp GOLD 3C90-47A3-D7B2-C708
+// uses-cert: stamp GOLD 29CC-A8CD-C1BD-5509
 void DabLinkStore::keep(const OtherEnsembles& ensembles) noexcept
 {
     ensembles_ = ensembles;
 }
 
-// uses-cert: stamp GOLD A944-32A1-BC44-5E8E
+// uses-cert: stamp GOLD 1588-1B93-CF03-D4C5
 void DabLinkStore::keep(const FrequencyEntries& frequencies) noexcept
 {
     frequencies_ = frequencies;
 }
 
-// uses-cert: stamp GOLD B4F5-4663-1EB8-5793
+// uses-cert: stamp GOLD 72B2-C4FE-2889-7E1E
 FollowCandidates DabLinkStore::candidates(DabChannel current) const noexcept
 {
     if (!service_) {

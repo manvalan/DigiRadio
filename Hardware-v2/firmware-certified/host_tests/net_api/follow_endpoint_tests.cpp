@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A45-FB9B-6A31-A659
+// uses-cert: stamp-file GOLD 9EF4-0419-0B4D-58B9
 /// @file
 /// GET and POST /api/tuner/af and GET /api/tuner/signal.
 
@@ -21,7 +21,7 @@ using commands::CommandId;
 constexpr char kOn[] = R"({"enabled":true})";
 
 /// The fakes and the two endpoints over them.
-// uses-cert: stamp GOLD 2969-24FC-4410-0CA1
+// uses-cert: stamp GOLD DE96-C0B5-B726-D752
 struct Rig {
     api_test::FakeAfFollow follow;
     api_test::FakeSignalMeter meter;
@@ -30,13 +30,13 @@ struct Rig {
     api::SignalEndpoint signal{meter, gate};
 };
 
-// uses-cert: stamp GOLD FDF1-D946-8913-AA4F
+// uses-cert: stamp GOLD 665E-86DA-555E-7117
 boot::HttpResponse get(boot::IEndpoint& endpoint)
 {
     return endpoint.handle(requestOf(HttpMethod::Get));
 }
 
-// uses-cert: stamp GOLD C447-FBEC-6282-A4CD
+// uses-cert: stamp GOLD 3E64-855A-B12D-2223
 boot::HttpResponse post(boot::IEndpoint& endpoint, const std::string& body)
 {
     return endpoint.handle(requestOf(HttpMethod::Post, body));
@@ -44,7 +44,7 @@ boot::HttpResponse post(boot::IEndpoint& endpoint, const std::string& body)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 332E-82EA-28E3-DE40
+// uses-cert: stamp GOLD 6174-EAC0-684B-0D9F
 TEST(FollowEndpoint, AGetReadsTheCountersAndChangesNothing)
 {
     Rig rig;
@@ -57,7 +57,7 @@ TEST(FollowEndpoint, AGetReadsTheCountersAndChangesNothing)
     EXPECT_TRUE(rig.follow.calls.changes.empty());
 }
 
-// uses-cert: stamp GOLD 9229-E6CF-DBD5-CD3C
+// uses-cert: stamp GOLD 5CD8-FD0E-9B69-E9DF
 TEST(FollowEndpoint, APostAppliesAndAnswersTheCounters)
 {
     Rig rig;
@@ -72,7 +72,7 @@ TEST(FollowEndpoint, APostAppliesAndAnswersTheCounters)
     EXPECT_EQ(rig.follow.calls.reads, 1U);
 }
 
-// uses-cert: stamp GOLD 4EC9-2879-5114-423B
+// uses-cert: stamp GOLD 2E2B-DB23-8A55-E473
 TEST(FollowEndpoint, ABadBodyReachesNoPort)
 {
     Rig rig;
@@ -84,7 +84,7 @@ TEST(FollowEndpoint, ABadBodyReachesNoPort)
     EXPECT_TRUE(rig.follow.calls.changes.empty());
 }
 
-// uses-cert: stamp GOLD 5004-DCF6-DA7C-6478
+// uses-cert: stamp GOLD B5CC-8488-F585-A9D6
 TEST(FollowEndpoint, TheFailuresOfTheFollowingAnswerAsTheTuner)
 {
     Rig rig;
@@ -98,7 +98,7 @@ TEST(FollowEndpoint, TheFailuresOfTheFollowingAnswerAsTheTuner)
     }
 }
 
-// uses-cert: stamp GOLD A4E8-72A4-5BCE-E5A1
+// uses-cert: stamp GOLD 765A-4B24-80F9-D6AF
 TEST(FollowEndpoint, TheSignalIsReadFromTheMeter)
 {
     Rig rig;
@@ -110,7 +110,7 @@ TEST(FollowEndpoint, TheSignalIsReadFromTheMeter)
     EXPECT_EQ(rig.meter.reads, 1U);
 }
 
-// uses-cert: stamp GOLD 9365-8107-741D-EB17
+// uses-cert: stamp GOLD D2E2-D527-41EB-E114
 TEST(FollowEndpoint, AFailureOfTheMeterAnswersAsTheTuner)
 {
     Rig rig;
@@ -120,7 +120,7 @@ TEST(FollowEndpoint, AFailureOfTheMeterAnswersAsTheTuner)
                             api::PortFailure::AnalogOff);
 }
 
-// uses-cert: stamp GOLD CA79-877D-64B3-6A40
+// uses-cert: stamp GOLD C854-5762-58D4-61C9
 TEST(FollowEndpoint, ARefusedCommandOrMethodNeverReachesAPort)
 {
     Rig rig;

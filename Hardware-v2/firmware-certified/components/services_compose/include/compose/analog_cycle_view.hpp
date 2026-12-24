@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9110-C09A-3CA8-F710
+// uses-cert: stamp-file GOLD 38A6-7304-F7A1-88FC
 /// @file
 /// The analog supply as the restore sees it, from the selector's port.
 #pragma once
@@ -9,7 +9,7 @@
 namespace compose {
 
 /// Lets one adapter of the analog supply serve selector and restore.
-// uses-cert: stamp GOLD 228A-BC75-2B3A-485D
+// uses-cert: stamp GOLD 409A-F184-3503-B3A8
 class AnalogCycleView final : public svc::IAnalogCycle {
 public:
     /// The status must outlive the view.

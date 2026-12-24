@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA5B-2C80-BAB2-8E0A
+// uses-cert: stamp-file GOLD 7FA9-9F1F-0960-E7C2
 /// @file
 /// The profiles of all the sources that have one.
 #pragma once
@@ -11,7 +11,7 @@
 namespace svc {
 
 /// One profile per source.
-// uses-cert: stamp GOLD A5E4-E4E7-8610-1AD2
+// uses-cert: stamp GOLD BFB4-27FE-9563-F7B1
 class ProfileSet {
 public:
     /// Every source sounds like the program alone.
@@ -31,7 +31,7 @@ private:
     using Profiles =
         std::array<core::SoundProfile, kProfiledSources.size()>;
 
-    // uses-cert: stamp GOLD 5777-FE42-D13A-1740
+    // uses-cert: stamp GOLD 23B4-528E-3B3E-D325
     explicit ProfileSet(const Profiles& profiles) : profiles_(profiles) {}
 
     Profiles profiles_;

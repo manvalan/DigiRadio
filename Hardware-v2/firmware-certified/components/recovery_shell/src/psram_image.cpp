@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FC0-2FEB-6F99-72F6
+// uses-cert: stamp-file GOLD 8DDD-1C2F-55E8-CF57
 /// @file
 /// Ownership of one block of PSRAM.
 
@@ -6,19 +6,19 @@
 
 namespace recovery_shell {
 
-// uses-cert: stamp GOLD 9AEC-B3AE-95C3-20B4
+// uses-cert: stamp GOLD 0433-D27E-530C-59D1
 PsramImage::PsramImage(IEspHeapApi& heap) noexcept
     : block_(nullptr, Release{&heap})
 {
 }
 
-// uses-cert: stamp GOLD B521-4EA7-4C85-04B8
+// uses-cert: stamp GOLD F27E-0DA7-7CD5-7412
 void PsramImage::Release::operator()(std::byte* block) const noexcept
 {
     heap->release(block);
 }
 
-// uses-cert: stamp GOLD E795-D63A-230A-AEEE
+// uses-cert: stamp GOLD E424-1B32-26A7-039B
 void PsramImage::reserve(std::size_t bytes)
 {
     clear();
@@ -26,13 +26,13 @@ void PsramImage::reserve(std::size_t bytes)
     size_ = block_ ? bytes : 0;
 }
 
-// uses-cert: stamp GOLD 802A-00EB-9B67-E587
+// uses-cert: stamp GOLD 198A-38C4-67F4-DA2F
 std::span<std::byte> PsramImage::bytes() const noexcept
 {
     return {block_.get(), size_};
 }
 
-// uses-cert: stamp GOLD D99C-AC43-B05C-5173
+// uses-cert: stamp GOLD 8B4A-E916-DB60-5F6B
 void PsramImage::clear() noexcept
 {
     block_.reset();

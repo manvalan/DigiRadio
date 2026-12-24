@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE70-2956-4241-9853
+// uses-cert: stamp-file GOLD 3F69-1A75-AB65-062E
 /// @file
 /// Implementation of the fake NVS seam of the boot-shell tests.
 #include "fake_esp_nvs_api.hpp"
@@ -16,13 +16,13 @@
 
 namespace boot_shell_test {
 
-// uses-cert: stamp GOLD FCC9-4D26-3CE7-35D6
+// uses-cert: stamp GOLD 7DC6-5DBF-0304-5FA8
 boot_shell::EspResult<void> FakeEspNvsApi::initialize()
 {
     return boot_shell::statusOf(state.faults.init);
 }
 
-// uses-cert: stamp GOLD B0B4-47C6-D245-6A2F
+// uses-cert: stamp GOLD 1EAC-F902-E2A3-B8C5
 boot_shell::EspResult<boot_shell::NvsSessionId> FakeEspNvsApi::open(
     const char* name, boot_shell::NvsAccess access)
 {
@@ -39,14 +39,14 @@ boot_shell::EspResult<boot_shell::NvsSessionId> FakeEspNvsApi::open(
     return session;
 }
 
-// uses-cert: stamp GOLD 72FE-2A1B-28B9-E2E9
+// uses-cert: stamp GOLD 406D-3711-46BF-9533
 void FakeEspNvsApi::close(boot_shell::NvsSessionId session)
 {
     state.openSessions.erase(session);
     ++state.counts.closes;
 }
 
-// uses-cert: stamp GOLD 7E14-9FFA-D70F-5120
+// uses-cert: stamp GOLD 5348-F69E-D862-23D2
 boot_shell::EspResult<std::uint8_t> FakeEspNvsApi::getU8(
     boot_shell::NvsSessionId session, const char* key)
 {
@@ -60,7 +60,7 @@ boot_shell::EspResult<std::uint8_t> FakeEspNvsApi::getU8(
     return found->second;
 }
 
-// uses-cert: stamp GOLD 9CBD-97BB-6ED6-D830
+// uses-cert: stamp GOLD A0A2-E457-2E73-9245
 boot_shell::EspResult<std::size_t> FakeEspNvsApi::getString(
     boot_shell::NvsSessionId session, const char* key,
     std::span<char> buffer)
@@ -81,7 +81,7 @@ boot_shell::EspResult<std::size_t> FakeEspNvsApi::getString(
     return needed;
 }
 
-// uses-cert: stamp GOLD AE96-60DA-D6D0-48C4
+// uses-cert: stamp GOLD 423A-3DF9-997A-DE0D
 boot_shell::EspResult<void> FakeEspNvsApi::setU8(
     boot_shell::NvsSessionId session, const char* key, std::uint8_t value)
 {
@@ -93,7 +93,7 @@ boot_shell::EspResult<void> FakeEspNvsApi::setU8(
     return {};
 }
 
-// uses-cert: stamp GOLD 50EB-0DC1-192A-44CA
+// uses-cert: stamp GOLD BC79-A881-47DE-1575
 boot_shell::EspResult<std::size_t> FakeEspNvsApi::getBlob(
     boot_shell::NvsSessionId session, const char* key,
     std::span<std::uint8_t> buffer)
@@ -112,7 +112,7 @@ boot_shell::EspResult<std::size_t> FakeEspNvsApi::getBlob(
     return found->second.size();
 }
 
-// uses-cert: stamp GOLD 65B5-976E-0DA7-B0AF
+// uses-cert: stamp GOLD 1E54-79D7-8422-4D61
 boot_shell::EspResult<void> FakeEspNvsApi::setBlob(
     boot_shell::NvsSessionId session, const char* key,
     std::span<const std::uint8_t> bytes)
@@ -128,7 +128,7 @@ boot_shell::EspResult<void> FakeEspNvsApi::setBlob(
     return {};
 }
 
-// uses-cert: stamp GOLD 234E-2EFD-3904-D1F4
+// uses-cert: stamp GOLD CB59-BB74-E348-0868
 boot_shell::EspResult<void> FakeEspNvsApi::eraseKey(
     boot_shell::NvsSessionId session, const char* key)
 {
@@ -142,7 +142,7 @@ boot_shell::EspResult<void> FakeEspNvsApi::eraseKey(
     return {};
 }
 
-// uses-cert: stamp GOLD 0C1F-4972-BC37-CC05
+// uses-cert: stamp GOLD F04B-EA23-ECB6-A65E
 boot_shell::EspResult<void> FakeEspNvsApi::commit(
     boot_shell::NvsSessionId session)
 {
@@ -152,7 +152,7 @@ boot_shell::EspResult<void> FakeEspNvsApi::commit(
     return boot_shell::statusOf(state.faults.commit);
 }
 
-// uses-cert: stamp GOLD 05BD-CE24-BA1E-0219
+// uses-cert: stamp GOLD 146B-138E-F5D4-AAA1
 std::string FakeEspNvsApi::keyOf(boot_shell::NvsSessionId session,
                                  const char* key) const
 {

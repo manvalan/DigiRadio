@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2826-AFD2-1432-BA31
+// uses-cert: stamp-file GOLD 1024-EB18-62BC-8115
 /// @file
 /// The other slot: which one it is, what reaches it and its digests.
 
@@ -17,7 +17,7 @@ namespace {
 using namespace recovery_shell_test;
 
 /// The slot the rule names while the slot of this index runs.
-// uses-cert: stamp GOLD 8D60-21F4-1C72-45B4
+// uses-cert: stamp GOLD 0BF0-B9F3-FEDA-3F48
 recovery::RecoverySlot namedSlot(std::uint8_t running)
 {
     const auto slot = [running](std::uint8_t index) {
@@ -31,7 +31,7 @@ recovery::RecoverySlot namedSlot(std::uint8_t running)
 }
 
 /// A flash with both OTA slots, the first one running.
-// uses-cert: stamp GOLD E8A8-3047-1949-D40F
+// uses-cert: stamp GOLD B598-30DC-B00C-4D60
 struct Rig {
     boot_shell_test::FakeFlash partitions;
     boot_shell::PartitionRef first = partitions.addPartition(
@@ -46,17 +46,17 @@ struct Rig {
     FakeHash hash;
     recovery_shell::IdfSlotFlash slot{{ota, flash, hash}};
 
-    // uses-cert: stamp GOLD 8490-4597-3117-C641
+    // uses-cert: stamp GOLD 3B0D-C8F4-2098-E40B
     Rig() { slot.aim(namedSlot(0)); }
 };
 
-// uses-cert: stamp GOLD 16DE-47F8-7676-AECE
+// uses-cert: stamp GOLD 54BE-90E9-8F81-BF8F
 recovery::SlotOffset at(core::Size<core::bytes> place)
 {
     return recovery::SlotOffset{place};
 }
 
-// uses-cert: stamp GOLD CB2B-5D43-A9B9-23B8
+// uses-cert: stamp GOLD 848A-853F-ABA2-1251
 recovery::ImageSize digested()
 {
     return recovery::ImageSize::make(
@@ -66,7 +66,7 @@ recovery::ImageSize digested()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 46FE-0597-9C6E-4849
+// uses-cert: stamp GOLD FD81-9407-5FA0-CA89
 TEST(IdfSlotFlash, ErasesAndWritesTheSlotThatIsNotRunning)
 {
     Rig rig;
@@ -82,7 +82,7 @@ TEST(IdfSlotFlash, ErasesAndWritesTheSlotThatIsNotRunning)
               (FlashChange{rig.second, place, data.size()}));
 }
 
-// uses-cert: stamp GOLD 170C-1F8C-759B-8ECB
+// uses-cert: stamp GOLD 6478-DC8A-1B0C-5A2B
 TEST(IdfSlotFlash, WritesTheFirstSlotWhenTheSecondRuns)
 {
     Rig rig;
@@ -96,7 +96,7 @@ TEST(IdfSlotFlash, WritesTheFirstSlotWhenTheSecondRuns)
     EXPECT_EQ(rig.flash.erased.front().partition, rig.first);
 }
 
-// uses-cert: stamp GOLD D841-79BC-31D4-AFA1
+// uses-cert: stamp GOLD F788-AE74-EE02-8DA2
 TEST(IdfSlotFlash, TouchesNothingWhenNoOtaSlotRuns)
 {
     Rig rig;
@@ -110,7 +110,7 @@ TEST(IdfSlotFlash, TouchesNothingWhenNoOtaSlotRuns)
     EXPECT_TRUE(rig.flash.erased.empty());
 }
 
-// uses-cert: stamp GOLD 62CA-6DBF-DC8C-C182
+// uses-cert: stamp GOLD AF2D-9A52-465F-A55F
 TEST(IdfSlotFlash, ChangesNothingUntilASlotIsNamed)
 {
     Rig rig;
@@ -123,7 +123,7 @@ TEST(IdfSlotFlash, ChangesNothingUntilASlotIsNamed)
     EXPECT_TRUE(rig.flash.written.empty());
 }
 
-// uses-cert: stamp GOLD 9DB9-E663-120E-C27E
+// uses-cert: stamp GOLD CBD9-33D2-F9F5-22BC
 TEST(IdfSlotFlash, PassesTheNamedSlotWithEveryChange)
 {
     Rig rig;
@@ -133,7 +133,7 @@ TEST(IdfSlotFlash, PassesTheNamedSlotWithEveryChange)
     EXPECT_EQ(rig.flash.named.front(), namedSlot(0).index());
 }
 
-// uses-cert: stamp GOLD BA94-DC75-1819-5058
+// uses-cert: stamp GOLD D466-F54B-6202-7C7C
 TEST(IdfSlotFlash, RefusesBytesPastTheSlot)
 {
     Rig rig;
@@ -144,7 +144,7 @@ TEST(IdfSlotFlash, RefusesBytesPastTheSlot)
     EXPECT_TRUE(rig.flash.erased.empty());
 }
 
-// uses-cert: stamp GOLD 40BB-E0D0-7CEC-232F
+// uses-cert: stamp GOLD BDBC-2C78-A1A3-19A4
 TEST(IdfSlotFlash, AFailedOperationIsTold)
 {
     Rig rig;
@@ -154,7 +154,7 @@ TEST(IdfSlotFlash, AFailedOperationIsTold)
     EXPECT_FALSE(rig.slot.write(at(kPlace), recovery_test::Bytes(1)));
 }
 
-// uses-cert: stamp GOLD FC25-4EC5-C22F-21FC
+// uses-cert: stamp GOLD DD43-A2E7-A8A3-DA1E
 TEST(IdfSlotFlash, TheFileDigestCoversExactlyTheLength)
 {
     Rig rig;
@@ -167,7 +167,7 @@ TEST(IdfSlotFlash, TheFileDigestCoversExactlyTheLength)
     EXPECT_EQ(*digest, recovery_test::fakeDigest(held));
 }
 
-// uses-cert: stamp GOLD 49C7-09C9-2E0A-401B
+// uses-cert: stamp GOLD 121B-98A3-A09C-0B2F
 TEST(IdfSlotFlash, AnUnreadableSlotHasNoDigest)
 {
     Rig rig;
@@ -179,7 +179,7 @@ TEST(IdfSlotFlash, AnUnreadableSlotHasNoDigest)
     EXPECT_FALSE(rig.slot.fileDigest(digested()));
 }
 
-// uses-cert: stamp GOLD D447-8654-20FD-0428
+// uses-cert: stamp GOLD 7BB7-7E9F-735D-9883
 TEST(IdfSlotFlash, TheImageDigestIsTheOneOfThePartition)
 {
     Rig rig;
@@ -189,7 +189,7 @@ TEST(IdfSlotFlash, TheImageDigestIsTheOneOfThePartition)
     EXPECT_FALSE(rig.slot.imageDigest());
 }
 
-// uses-cert: stamp GOLD A2F3-22E3-1BB9-FB46
+// uses-cert: stamp GOLD ECDA-DC6D-07CE-3579
 TEST(IdfSlotFlash, ReadsTheBytesOfTheOtherSlot)
 {
     Rig rig;
@@ -203,7 +203,7 @@ TEST(IdfSlotFlash, ReadsTheBytesOfTheOtherSlot)
     EXPECT_FALSE(rig.slot.read(at(kPlace), into));
 }
 
-// uses-cert: stamp GOLD 35DF-809A-9730-28A1
+// uses-cert: stamp GOLD A9C2-CEC3-91E9-766E
 TEST(PsramBackup, KeepsTheFileUntilItIsDiscarded)
 {
     FakeHeap heap;
@@ -220,7 +220,7 @@ TEST(PsramBackup, KeepsTheFileUntilItIsDiscarded)
     EXPECT_EQ(heap.blocks.live, 0);
 }
 
-// uses-cert: stamp GOLD 65F5-8ECF-119D-D3A1
+// uses-cert: stamp GOLD D3AF-0741-3E54-BEB1
 TEST(PsramBackup, ForgetsTheFileWhenThereIsNoRoom)
 {
     FakeHeap heap;
@@ -236,7 +236,7 @@ TEST(PsramBackup, ForgetsTheFileWhenThereIsNoRoom)
     EXPECT_FALSE(backup.kept().has_value());
 }
 
-// uses-cert: stamp GOLD 74A0-2B78-8022-8E61
+// uses-cert: stamp GOLD A0AD-D2CF-440F-5222
 TEST(EspSha256, GivesTheDigestOfTheSeamOrNothing)
 {
     FakeHash hash;

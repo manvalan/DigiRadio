@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7367-F386-4EBB-A6D8
+// uses-cert: stamp-file GOLD 4C70-5824-A5D8-490A
 /// @file
 /// ESP-IDF implementation of the Wi-Fi station seam. Compiled for the target
 /// only.
@@ -14,7 +14,7 @@ namespace boot_shell {
 
 /// Drives the ESP-IDF Wi-Fi station. It registers no event handler: the
 /// link is read by the caller, through the address.
-// uses-cert: stamp GOLD FD1A-1EC8-499F-3056
+// uses-cert: stamp GOLD CCCE-11F2-2AD8-2629
 class IdfWifiApi final : public IEspWifiApi {
 public:
     /// Creates the station interface and starts the station mode, keeping

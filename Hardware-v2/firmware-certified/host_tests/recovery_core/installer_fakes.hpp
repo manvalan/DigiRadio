@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 238E-9F21-53A7-A653
+// uses-cert: stamp-file GOLD 5C60-1962-A11C-A902
 /// @file
 /// The ports of the installer in memory: what survives a restart.
 #pragma once
@@ -15,7 +15,7 @@
 namespace recovery_test {
 
 /// The record kept in NVS.
-// uses-cert: stamp GOLD 1F34-0A9A-C430-FAC8
+// uses-cert: stamp GOLD D168-05B5-5D02-8DC2
 class FakeRecord final : public recovery::IInstallRecord {
 public:
     /// The record.
@@ -26,14 +26,14 @@ public:
     std::size_t saves = 0;
 
     /// What was saved last.
-    // uses-cert: stamp GOLD 90EC-AE33-8451-1583
+    // uses-cert: stamp GOLD 1821-C4E7-BDB2-CB9B
     std::optional<recovery::InstallRecord> read() const override
     {
         return kept;
     }
 
     /// Keeps the record, unless broken.
-    // uses-cert: stamp GOLD D3CD-2BAF-5120-CD8C
+    // uses-cert: stamp GOLD 5EBC-7874-EC3F-C546
     std::expected<void, recovery::RecordError> save(
         const recovery::InstallRecord& record) override
     {
@@ -47,7 +47,7 @@ public:
 };
 
 /// The site and the buffer the download fills.
-// uses-cert: stamp GOLD B067-0DB6-B5F9-6310
+// uses-cert: stamp GOLD 0B15-227C-DC62-1568
 class FakeSource final : public recovery::IImageSource {
 public:
     /// What the site serves.
@@ -60,7 +60,7 @@ public:
     std::size_t fetches = 0;
 
     /// Copies the published image into the buffer.
-    // uses-cert: stamp GOLD 5C83-C08A-98D4-1F1B
+    // uses-cert: stamp GOLD 79FC-45AD-9465-6D6B
     std::expected<void, recovery::DownloadError> fetch(
         const recovery::RecoveryEntry&) override
     {
@@ -73,23 +73,23 @@ public:
     }
 
     /// The bytes downloaded.
-    // uses-cert: stamp GOLD 1766-1089-062B-0AA2
+    // uses-cert: stamp GOLD EA8B-7A74-8273-E559
     std::span<const std::byte> image() const override { return buffer; }
 
     /// Frees the buffer.
-    // uses-cert: stamp GOLD 490C-7A7D-3976-5857
+    // uses-cert: stamp GOLD C397-A42C-709E-1355
     void discard() override { buffer = Bytes(); }
 };
 
 /// The second buffer, which keeps the old image of the slot.
-// uses-cert: stamp GOLD 6D3A-89E7-5108-2A6F
+// uses-cert: stamp GOLD E35C-BCD6-0DAD-CDBE
 class FakeBackup final : public recovery::ISlotBackup {
 public:
     /// True when there is no room.
     bool full = false;
 
     /// Room in place of what was kept, unless full.
-    // uses-cert: stamp GOLD F6A6-6B40-2404-8904
+    // uses-cert: stamp GOLD 93ED-B774-D9E9-25F5
     void reserve(std::size_t bytes) override
     {
         discard();
@@ -97,18 +97,18 @@ public:
     }
 
     /// The room reserved.
-    // uses-cert: stamp GOLD CC7B-2258-4DDA-EEDC
+    // uses-cert: stamp GOLD D49D-AE15-3496-C40A
     std::span<std::byte> room() const override { return buffer_; }
 
     /// The room holds the file of this digest.
-    // uses-cert: stamp GOLD 6173-6809-DA6C-D1B9
+    // uses-cert: stamp GOLD 80E1-F934-647C-C59E
     void keep(const core::Sha256Digest& fileDigest) override
     {
         digest_ = fileDigest;
     }
 
     /// The file kept.
-    // uses-cert: stamp GOLD 6135-2C92-B401-5A41
+    // uses-cert: stamp GOLD 7192-225C-1301-329E
     std::optional<recovery::SlotImage> kept() const override
     {
         if (!digest_) {
@@ -118,7 +118,7 @@ public:
     }
 
     /// Frees the buffer.
-    // uses-cert: stamp GOLD 9A73-4226-1781-E04F
+    // uses-cert: stamp GOLD 6E6D-6586-C3DD-9A21
     void discard() override
     {
         buffer_.clear();
@@ -132,42 +132,42 @@ private:
 };
 
 /// The facts of a board that a test can change.
-// uses-cert: stamp GOLD A837-A031-EE96-93B5
+// uses-cert: stamp GOLD 3B90-4A0D-7385-799A
 class FakeFacts final : public recovery::IInstallFacts {
 public:
     /// The facts now.
     recovery::BoardFacts now = readyBoard();
 
     /// The facts set by the test.
-    // uses-cert: stamp GOLD 6FA4-3F99-12B3-B2D0
+    // uses-cert: stamp GOLD CA83-B574-EBF0-5550
     recovery::BoardFacts board() const override { return now; }
 };
 
 /// A clock that a test moves.
-// uses-cert: stamp GOLD 320D-0040-0418-8417
+// uses-cert: stamp GOLD 6A86-B62A-F678-E96E
 class FakeClock final : public core::IMonotonicClock {
 public:
     /// The instant of now.
     core::Instant<core::ms> at{core::Delay<core::ms>{0}};
 
     /// The instant set by the test.
-    // uses-cert: stamp GOLD 6631-9F42-820D-03C0
+    // uses-cert: stamp GOLD B10E-98EE-E95E-04B9
     core::Instant<core::ms> now() const override { return at; }
 };
 
 /// Production running in the first slot, the flash under test in the second.
-// uses-cert: stamp GOLD 6820-1100-A247-07DF
+// uses-cert: stamp GOLD FFF8-B3D5-0151-0E8D
 class FakeSlots final : public boot::ISlotTable {
 public:
     /// Reads the second slot from this flash.
-    // uses-cert: stamp GOLD 1081-F9A2-8125-67BA
+    // uses-cert: stamp GOLD 93FE-5A87-143C-43A6
     explicit FakeSlots(const FakeSlotFlash& flash) : flash_(&flash) {}
 
     /// Content of the second slot, if forced.
     std::optional<boot::SlotContent> forced;
 
     /// Describes one of the two slots.
-    // uses-cert: stamp GOLD 6200-0BFE-C99B-E347
+    // uses-cert: stamp GOLD 472A-84FB-299B-1ABE
     std::expected<boot::SlotInfo, boot::SlotError> describe(
         boot::SlotNumber number) override
     {
@@ -181,7 +181,7 @@ public:
     }
 
     /// The first slot runs.
-    // uses-cert: stamp GOLD 5F75-19D6-AF22-D09A
+    // uses-cert: stamp GOLD 669D-3CC1-6BB4-076B
     boot::SlotNumber runningIndex() const override
     {
         return boot::SlotNumber{0};
@@ -192,7 +192,7 @@ private:
 };
 
 /// The parts of the radio that a restart does not keep, or that keep nothing.
-// uses-cert: stamp GOLD 93D4-D983-4AAE-29B0
+// uses-cert: stamp GOLD EC4A-87BD-E3D0-72E2
 struct RadioRam {
     /// The copy of the old image.
     FakeBackup backup;
@@ -202,7 +202,7 @@ struct RadioRam {
 
 /// The radio: everything here survives the installer, and all but the backup
 /// survives a restart.
-// uses-cert: stamp GOLD 49F1-FFAF-8719-6EE5
+// uses-cert: stamp GOLD 8A4D-6806-8789-578B
 struct Radio : RadioRam {
     /// The board.
     FakeFacts facts;
@@ -218,11 +218,11 @@ struct Radio : RadioRam {
     FakeClock clock;
 
     /// The ports of an installer on this radio.
-    // uses-cert: stamp GOLD D98D-231C-5F47-B339
+    // uses-cert: stamp GOLD 1288-CD02-AF77-9ED8
     recovery::InstallerPorts ports() { return portsOver({flash, backup}); }
 
     /// The same, writing that slot.
-    // uses-cert: stamp GOLD FA70-254B-0CF1-6D57
+    // uses-cert: stamp GOLD 1FAD-5176-80A3-2AA4
     recovery::InstallerPorts portsOver(const recovery::TargetSlot& target)
     {
         return {facts, slots, record, source, target, sha, clock};
