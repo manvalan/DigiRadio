@@ -4337,7 +4337,8 @@ add_library(recovery_core
   ../components/recovery_core/src/digest_hex.cpp
   ../components/recovery_core/src/image_url.cpp
   ../components/recovery_core/src/recovery_entry.cpp
-  ../components/recovery_core/src/install_preconditions.cpp)
+  ../components/recovery_core/src/install_preconditions.cpp
+  ../components/recovery_core/src/recovery_target.cpp)
 target_include_directories(recovery_core PUBLIC
   ../components/recovery_core/include)
 target_link_libraries(recovery_core PUBLIC core boot_core)
@@ -4352,3 +4353,8 @@ add_executable(install_preconditions_tests
 target_link_libraries(install_preconditions_tests PRIVATE recovery_core
   GTest::gtest_main)
 add_test(NAME install_preconditions_tests COMMAND install_preconditions_tests)
+
+add_executable(recovery_target_tests recovery_core/recovery_target_tests.cpp)
+target_link_libraries(recovery_target_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME recovery_target_tests COMMAND recovery_target_tests)
