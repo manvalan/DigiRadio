@@ -9,4 +9,5 @@ idf_component_register(SRCS "src/jedec_id.cpp" "src/eui64.cpp"
         "src/format_slot.cpp" "src/fs_service.cpp"
         "src/fs_worker.cpp"
         "src/u3_address.cpp" "src/content_limit.cpp"
+        "src/u3_pad_lock.cpp" "src/flash_session.cpp"
     INCLUDE_DIRS "include" REQUIRES platform_core core)

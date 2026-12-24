@@ -2201,7 +2201,9 @@ add_library(storage_core
   ../components/storage_core/src/eeprom24.cpp
   ../components/storage_core/src/fs_mount.cpp
   ../components/storage_core/src/u3_address.cpp
-  ../components/storage_core/src/content_limit.cpp)
+  ../components/storage_core/src/content_limit.cpp
+  ../components/storage_core/src/u3_pad_lock.cpp
+  ../components/storage_core/src/flash_session.cpp)
 target_include_directories(storage_core PUBLIC
   ../components/storage_core/include)
 target_link_libraries(storage_core PUBLIC platform_core core)
@@ -2209,6 +2211,11 @@ target_link_libraries(storage_core PUBLIC platform_core core)
 add_executable(u3_types_tests storage_core/u3_types_tests.cpp)
 target_link_libraries(u3_types_tests PRIVATE storage_core GTest::gtest_main)
 add_test(NAME u3_types_tests COMMAND u3_types_tests)
+
+add_executable(flash_session_tests storage_core/flash_session_tests.cpp)
+target_link_libraries(flash_session_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME flash_session_tests COMMAND flash_session_tests)
 
 add_executable(jedec_id_tests storage_core/jedec_id_tests.cpp)
 target_link_libraries(jedec_id_tests PRIVATE storage_core GTest::gtest_main)
