@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18FB-1734-5032-170A
+// uses-cert: stamp-file GOLD 12FB-AD34-8344-51FF
 /// @file
 /// Host tests of the headroom kept ahead of the sum of the v6 mixer.
 
@@ -62,8 +62,9 @@ TEST(MixHeadroomRule, RoomForEachFurtherInput)
               room(dsp::test::kRoomTwoCauses));
 }
 
-/// Only the boost above the free one asks for room.
-// uses-cert: stamp GOLD 52F8-0394-C2DD-62DE
+/// A boost up to the free one asks for nothing; a stronger one asks for
+/// all of it but the credit, so the room starts with a step.
+// uses-cert: stamp GOLD FCD3-4670-0BD3-6C75
 TEST(MixHeadroomRule, RoomForAStrongBoost)
 {
     const auto one = dsp::test::kOneOpenInput;
@@ -71,23 +72,25 @@ TEST(MixHeadroomRule, RoomForAStrongBoost)
               room(dsp::test::kRoomNone));
     EXPECT_EQ(roomFor(one, dsp::test::kBoostJustOver),
               room(dsp::test::kRoomJustOver));
+    EXPECT_EQ(roomFor(one, dsp::test::kBoostSixAndHalf),
+              room(dsp::test::kRoomSixAndHalf));
     EXPECT_EQ(roomFor(one, dsp::test::kBoostStrong),
-              room(dsp::test::kRoomOneCause));
-    EXPECT_EQ(roomFor(one, dsp::test::kBoostHighest),
               room(dsp::test::kRoomTwoCauses));
+    EXPECT_EQ(roomFor(one, dsp::test::kBoostHighest),
+              room(dsp::test::kRoomThreeCauses));
 }
 
 /// The two causes add.
-// uses-cert: stamp GOLD B0EF-F73B-0413-27E6
+// uses-cert: stamp GOLD 2076-943E-4287-D7A4
 TEST(MixHeadroomRule, CausesAdd)
 {
     EXPECT_EQ(roomFor(dsp::test::kTwoOpenInputs, dsp::test::kBoostStrong),
-              room(dsp::test::kRoomTwoCauses));
+              room(dsp::test::kRoomThreeCauses));
     EXPECT_EQ(roomFor(dsp::test::kThreeOpenInputs, dsp::test::kBoostStrong),
-              room(dsp::test::kRoomTwoAndStrong));
+              room(dsp::test::kRoomMost));
 }
 
-/// The worst case is the lowest headroom there is.
+/// What the two causes ask beyond the lowest headroom is not given.
 // uses-cert: stamp GOLD 6367-63A6-8A7B-460F
 TEST(MixHeadroomRule, StopsAtTheMostRoom)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66BC-5ED2-0695-0922
+// uses-cert: stamp-file GOLD 8B5F-F28B-C3CC-F86E
 /// @file
 /// The headroom rule of the v6 mixer.
 
@@ -13,16 +13,22 @@ namespace {
 /// The headroom that keeps nothing.
 constexpr Headroom kNoHeadroom = Headroom::fixed(kUnityLevel);
 
+/// The room a boost of the equalizer asks for.
+// uses-cert: stamp GOLD DB5C-B19D-3C07-D295
+core::Level<core::ddB> roomForBoost(EqBoost boost)
+{
+    return boost.value() > kFreeEqBoost ? boost.value() - kEqBoostCredit
+                                        : kUnityLevel;
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD C753-5742-A665-C85F
+// uses-cert: stamp GOLD 1B19-D81C-F12B-8D72
 Headroom headroomFor(OpenInputCount open, EqBoost boost)
 {
     const int furtherInputs = std::max(open.value() - 1, 0);
-    const auto excess =
-        std::max(boost.value(), kFreeEqBoost) - kFreeEqBoost;
-    const auto kept =
-        kUnityLevel - kHeadroomPerInput * furtherInputs - excess;
+    const auto kept = kUnityLevel - kHeadroomPerInput * furtherInputs -
+                      roomForBoost(boost);
     return Headroom::make(std::max(kept, HeadroomRange::kMin))
         .value_or(kNoHeadroom);
 }
