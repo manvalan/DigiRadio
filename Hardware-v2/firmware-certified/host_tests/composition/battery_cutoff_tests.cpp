@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0998-44E4-4994-0618
+// uses-cert: stamp-file GOLD C012-78C5-098B-70DC
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
@@ -12,6 +12,7 @@
 #include "fake_analog_preference.hpp"
 #include "fake_battery_fitment.hpp"
 #include "fake_core_temperature.hpp"
+#include "fake_full_charge_store.hpp"
 #include "fake_gpio_pin.hpp"
 #include "fake_i2c_bus.hpp"
 #include "gate_rig.hpp"
@@ -46,11 +47,12 @@ struct Chips {
 };
 
 /// The stores and the command layer of the side.
-// uses-cert: stamp GOLD C9AC-7F4B-FC02-D7BD
+// uses-cert: stamp GOLD EBDA-C354-B7E1-D1CA
 struct Stores {
     power_test::FakeBatteryFitment fitment;
     power_test::FakeAnalogPreference preference;
     power_test::FakeCoreTemperature temperature;
+    power_test::FakeFullChargeStore fullCharge;
     commands::CommandDispatcher dispatcher;
 };
 
@@ -62,7 +64,7 @@ struct Watched {
 };
 
 /// The power side on the battery alone, ticked once a second.
-// uses-cert: stamp GOLD 499E-6EBE-58DA-6420
+// uses-cert: stamp GOLD E9CA-5C7A-A868-3D32
 struct BatteryRig {
     // uses-cert: stamp GOLD 1377-C9B6-AD1D-D799
     BatteryRig()
@@ -154,7 +156,8 @@ struct BatteryRig {
                                 .gauge = chips.gauge,
                                 .alert = chips.alert,
                                 .conditions = {stores.fitment,
-                                               stores.temperature},
+                                               stores.temperature,
+                                               stores.fullCharge},
                                 .gate = domain.gate,
                                 .preference = stores.preference},
         stores.dispatcher};

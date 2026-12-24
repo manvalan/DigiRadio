@@ -34,7 +34,7 @@ struct ChargeKeeperParts {
 /// Charges a declared battery and no other, and none while a fault is
 /// present or cooling. It runs in the power task, the
 /// only writer of the charger.
-// uses-cert: stamp GOLD 6E7C-083C-BF52-BA3F
+// uses-cert: stamp GOLD 813D-75F5-A794-C005
 class ChargeKeeper {
 public:
     /// Takes the parts without touching them.

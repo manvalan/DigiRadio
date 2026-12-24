@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A41-1E1E-E177-12D3
+// uses-cert: stamp-file GOLD D818-7273-5F36-145E
 /// @file
 /// Names and values of what the power chapter stores in NVS. Values only.
 #pragma once
@@ -18,6 +18,9 @@ constexpr std::uint8_t kStoredAutoOff = 0;
 
 /// NVS key of the declared battery, an unsigned 8-bit value.
 constexpr char kBatteryFittedKey[] = "battery_fitted";
+
+/// Key of the full charge, in the platform namespace.
+constexpr char kFullChargeKey[] = "full_soc";
 
 /// Stored value of a fitted battery.
 constexpr std::uint8_t kStoredBatteryFitted = 1;

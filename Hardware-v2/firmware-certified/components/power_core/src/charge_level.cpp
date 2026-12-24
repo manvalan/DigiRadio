@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 878E-6673-78AD-BEAE
+// uses-cert: stamp-file GOLD 9169-7369-42CB-BF49
 /// @file
 /// The level rule of the charge and the charge the app shows.
 
@@ -63,11 +63,25 @@ LevelVerdict FullChargeRule::verdict() const noexcept
     return last_;
 }
 
-// uses-cert: stamp GOLD BB32-5DC2-A9F3-F612
-core::Ratio<core::percent> shownCharge(StateOfCharge charge) noexcept
+// uses-cert: stamp GOLD CEFF-E96A-0D27-24A7
+std::optional<FullCharge> FullCharge::make(StateOfCharge soc) noexcept
 {
-    const std::int64_t shown = std::int64_t{charge.value()} *
-        kFullCharge.value() / stepsOf(kChargeStopCharge);
+    const std::int64_t steps = soc.value();
+    if (steps < stepsOf(kFullMarkLowest) ||
+        steps > stepsOf(kFullMarkHighest)) {
+        return std::nullopt;
+    }
+    return FullCharge{soc};
+}
+
+// uses-cert: stamp GOLD 0FDA-6B87-3EB9-CC0F
+core::Ratio<core::percent> shownCharge(
+    StateOfCharge charge, const std::optional<FullCharge>& full) noexcept
+{
+    const std::int64_t top = full ? std::int64_t{full->soc().value()}
+                                  : stepsOf(kChargeStopCharge);
+    const std::int64_t shown =
+        std::int64_t{charge.value()} * kFullCharge.value() / top;
     return core::Ratio<core::percent>{static_cast<core::percent::Rep>(
         std::min<std::int64_t>(shown, kFullCharge.value()))};
 }

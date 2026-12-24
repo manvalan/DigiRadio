@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5420-766F-1895-083B
+// uses-cert: stamp-file GOLD 3719-2584-5D0E-C851
 /// @file
 /// The members of GET /api/system/battery that the battery management adds:
 /// what feeds the charger and how it is limited, how the gauge is kept,
@@ -10,6 +10,7 @@
 
 #include "api/json_builder.hpp"
 #include "power/charge_decision.hpp"
+#include "power/full_charge.hpp"
 #include "power/max17048.hpp"
 #include "power/power_status.hpp"
 
@@ -24,7 +25,8 @@ void addChargerManagement(JsonBuilder& body,
 /// read, "rate_mpct_h" when the rate was, and "time_to_empty_s" or
 /// "time_to_full_s" when batteryRuntime() gives one for the input.
 void addGaugeManagement(JsonBuilder& body, const power::BatteryLevel& level,
-                        std::optional<power::VbusPresence> input);
+                        std::optional<power::VbusPresence> input,
+                        const std::optional<power::FullCharge>& full);
 
 /// "charge_enable", "hold_reason", "reapplied", "die_rule", and "die_c"
 /// when the die was read.

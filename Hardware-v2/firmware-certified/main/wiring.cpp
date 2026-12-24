@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A42C-C08F-CC94-B122
+// uses-cert: stamp-file GOLD BEF6-1A4E-3573-28C4
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -278,19 +278,20 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 
 /// The stores read and write through the NVS seam; the side is built over
 /// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD FA36-7C0A-F7DA-C7BE
+// uses-cert: stamp GOLD A2DD-BBAF-D5C3-5284
 PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
                          power::PowerStatusCell& cell)
     : fitment(nvs),
+      fullCharge(nvs),
       preference(nvs),
       dispatcher(preference),
       side(composition::PowerParts{.charger = platform.charge.charger,
                                    .limit = platform.charge.limit,
                                    .gauge = platform.charge.gauge,
                                    .alert = platform.charge.alert,
-                                   .conditions =
-                                       {fitment,
-                                        platform.charge.dieTemperature},
+                                   .conditions = {fitment,
+                                       platform.charge.dieTemperature,
+                                       fullCharge},
                                    .gate = platform.gate,
                                    .preference = preference},
            dispatcher),
@@ -457,12 +458,10 @@ void runPlatformSteps(Board& board)
 /// Builds the power side from the outcome of the charger start-up, then
 /// starts the services task that ticks it and adds the API routes to the
 /// boot server, which the start order started. The guard let the boot
-/// continue.
-/// U3 is looked at before the services task, which watches it.
-/// The alert line is made an input first: R11 pulls it up.
-/// The restart after a failed rejection gets the mute, before the confirm
-/// task starts.
-// uses-cert: stamp GOLD 30C9-0ECB-DC80-D3E2
+/// continue. U3 is looked at before the services task, which watches it.
+/// The alert line is made an input first: R11 pulls it up. The restart after
+/// a failed rejection gets the mute, before the confirm task starts.
+// uses-cert: stamp GOLD B0FD-8E0E-ECB6-DF64
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -477,7 +476,8 @@ void startServices(Board& board)
                    board.base.roaming.update},
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
-                      &services.power.status, &services.power.status}});
+                      &services.power.status, &services.power.status,
+                      &services.power.status}});
     board.base.roaming.updatePower.attach(services.power.side.battery());
     services.loop.u3.start(board.base.link.clock);
     static_cast<void>(services.task.start());
