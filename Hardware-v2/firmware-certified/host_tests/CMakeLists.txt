@@ -1737,6 +1737,9 @@ add_library(net_api
   ../components/net_api/src/dsp_answers.cpp
   ../components/net_api/src/meter_codec.cpp
   ../components/net_api/src/meter_endpoints.cpp
+  ../components/net_api/src/mixer_serialize_codec.cpp
+  ../components/net_api/src/mixer_parse_codec.cpp
+  ../components/net_api/src/mixer_endpoint.cpp
   ../components/net_api/src/dsp_param_codec.cpp
   ../components/net_api/src/dsp_param_endpoint.cpp
   ../components/net_api/src/dsp_features_parse.cpp
@@ -2085,6 +2088,10 @@ add_executable(enhancement_endpoint_tests
 target_link_libraries(enhancement_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME enhancement_endpoint_tests COMMAND enhancement_endpoint_tests)
+
+add_executable(mixer_endpoint_tests net_api/mixer_endpoint_tests.cpp)
+target_link_libraries(mixer_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME mixer_endpoint_tests COMMAND mixer_endpoint_tests)
 
 add_executable(meter_endpoint_tests net_api/meter_endpoint_tests.cpp)
 target_link_libraries(meter_endpoint_tests PRIVATE net_api GTest::gtest_main)

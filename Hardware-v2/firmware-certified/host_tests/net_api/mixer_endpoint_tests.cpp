@@ -1,0 +1,189 @@
+// uses-cert: stamp-file GOLD 4C59-69A0-FF9D-2BF6
+/// @file
+/// GET and PUT /api/audio/mixer.
+
+#include <gtest/gtest.h>
+
+#include <string>
+#include <variant>
+
+#include "api/mixer_codec.hpp"
+#include "api/mixer_endpoint.hpp"
+#include "api_sound_test_samples.hpp"
+#include "endpoint_test_support.hpp"
+#include "fake_level_meters.hpp"
+#include "fake_mixer.hpp"
+
+namespace {
+
+using api_test::requestOf;
+using boot::HttpMethod;
+using boot::HttpStatus;
+
+/// The sample mixer with the sample meters.
+constexpr char kMixer[] =
+    R"({"listening":"radio","sum":false,"inputs":[)"
+    R"({"id":"radio","level_db":0.0,"muted":false,"level":"variable",)"
+    R"("mute":"ramped","min_db":-24,"max_db":12,"meter_db":[-12.3,-6.0]},)"
+    R"({"id":"bluetooth","level_db":-3.5,"muted":false,)"
+    R"("level":"variable","mute":"ramped","min_db":-24,"max_db":12,)"
+    R"("meter_db":[-120.0,-0.5]},)"
+    R"({"id":"esp32","level_db":0.0,"muted":false,"level":"variable",)"
+    R"("mute":"ramped","min_db":-24,"max_db":12,"meter_db":[0.0,-18.2]}],)"
+    R"("outputs":[{"id":"bt_speaker","level_db":-30.0,"muted":true,)"
+    R"("level":"variable","mute":"ramped"},)"
+    R"({"id":"toslink","level_db":0.0,"level":"fixed",)"
+    R"("mute":"unavailable"},)"
+    R"({"id":"esp32","level_db":0.0,"level":"fixed",)"
+    R"("mute":"unavailable"}]})";
+
+/// The endpoint over its fakes.
+// uses-cert: stamp GOLD 8973-9AF6-7E5B-B84F
+struct Rig {
+    api_test::FakeMixer mixer;
+    api_test::FakeLevelMeters meters;
+    api_test::FakeCommandGate gate;
+    api::MixerEndpoint endpoint{{mixer, meters}, gate};
+};
+
+/// PUT of that body.
+// uses-cert: stamp GOLD 3EE0-1DDB-9A99-F12D
+boot::HttpResponse put(Rig& rig, const std::string& body)
+{
+    return rig.endpoint.handle(requestOf(HttpMethod::Put, body));
+}
+
+/// The answer of a body that is not taken, with nothing asked.
+// uses-cert: stamp GOLD AC53-FFD6-B82A-3E5A
+void expectBadRequest(const std::string& body, const std::string& reason)
+{
+    Rig rig;
+    const auto response = put(rig, body);
+    EXPECT_EQ(response.status, HttpStatus::BadRequest) << body;
+    EXPECT_EQ(response.body,
+              R"({"status":"error","reason":")" + reason + "\"}") << body;
+    EXPECT_EQ(rig.mixer.applied, 0) << body;
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 1E13-8A45-BEA7-081C
+TEST(MixerApi, ShowsEveryStripWithWhatItLetsBeDone)
+{
+    Rig rig;
+    rig.meters.bars = api_test::sampleVu();
+
+    const auto response =
+        rig.endpoint.handle(requestOf(HttpMethod::Get));
+
+    EXPECT_EQ(response.status, HttpStatus::Ok);
+    EXPECT_EQ(response.body, kMixer);
+    EXPECT_EQ(rig.gate.asked, commands::CommandId::AudioRead);
+    EXPECT_EQ(rig.mixer.applied, 0);
+}
+
+// uses-cert: stamp GOLD 28B2-F398-3B7A-E3C7
+TEST(MixerApi, MetersThatCannotBeReadAreNull)
+{
+    Rig rig;
+    rig.meters.failure = api::PortFailure::AnalogOff;
+
+    const auto response =
+        rig.endpoint.handle(requestOf(HttpMethod::Get));
+
+    EXPECT_EQ(response.status, HttpStatus::Ok);
+    EXPECT_NE(response.body.find(R"("meter_db":null})"), std::string::npos);
+}
+
+// uses-cert: stamp GOLD BC59-91BA-D069-09A4
+TEST(MixerApi, APartialPutAsksOnlyWhatItNames)
+{
+    Rig rig;
+
+    const auto response = put(rig,
+        R"({"inputs":[{"id":"bluetooth","level_db":-3.04}],)"
+        R"("outputs":[{"id":"bt_speaker","muted":true,"level_db":-25}]})");
+
+    EXPECT_EQ(response.status, HttpStatus::Ok);
+    EXPECT_EQ(response.body, R"({"status":"ok"})");
+    EXPECT_EQ(rig.gate.asked, commands::CommandId::AudioWrite);
+    ASSERT_EQ(rig.mixer.asked.size(), api_test::kAskedChanges);
+    const auto& trim =
+        std::get<dsp::mixer::SetInputLevel>(rig.mixer.asked.front());
+    EXPECT_EQ(trim.input, dsp::MixerInput::Bluetooth);
+    EXPECT_EQ(trim.level, api_test::kAskedTrimDeciDb);
+    const auto& volume =
+        std::get<dsp::mixer::SetOutputLevel>(rig.mixer.asked[1]);
+    EXPECT_EQ(volume.level, api_test::kAskedVolumeDeciDb);
+    const auto& mute =
+        std::get<dsp::mixer::SetOutputMute>(rig.mixer.asked.back());
+    EXPECT_EQ(mute.mute, dsp::MuteState::Muted);
+}
+
+// uses-cert: stamp GOLD A7AC-0B93-F3CD-00AF
+TEST(MixerApi, ARefusalIs409WithItsName)
+{
+    Rig rig;
+    rig.mixer.refusal = dsp::MixerRefusal::FixedLevel;
+
+    const auto response =
+        put(rig, R"({"outputs":[{"id":"toslink","level_db":-3}]})");
+
+    EXPECT_EQ(response.status, HttpStatus::Conflict);
+    EXPECT_EQ(response.body, R"({"error":"fixed_level"})");
+}
+
+// uses-cert: stamp GOLD 6A80-0E10-F57C-AC53
+TEST(MixerApi, ALevelBeyondEveryStripIsStillALevel)
+{
+    Rig rig;
+
+    put(rig, R"({"inputs":[{"id":"radio","level_db":1e300}]})");
+
+    ASSERT_EQ(rig.mixer.asked.size(), 1);
+    EXPECT_EQ(std::get<dsp::mixer::SetInputLevel>(rig.mixer.asked.front())
+                  .level,
+              api_test::kBoundDeciDb);
+}
+
+// uses-cert: stamp GOLD A692-194F-84B2-A034
+TEST(MixerApi, AnUnreadableBodyOrAnUnknownStripAsksNothing)
+{
+    expectBadRequest("{", "invalid_json");
+    expectBadRequest("{}", "missing_field");
+    expectBadRequest(R"({"inputs":[]})", "missing_field");
+    expectBadRequest(R"({"inputs":[{"id":"radio"}]})", "missing_field");
+    expectBadRequest(R"({"inputs":[{"muted":true}]})", "missing_field");
+    expectBadRequest(R"({"inputs":[{"id":"phono","muted":true}]})",
+                     "missing_field");
+    expectBadRequest(R"({"outputs":[{"id":"radio","muted":true}]})",
+                     "missing_field");
+    expectBadRequest(R"({"inputs":[{"id":"radio","muted":1}]})",
+                     "missing_field");
+    expectBadRequest(R"({"inputs":[{"id":"radio","level_db":"3"}]})",
+                     "missing_field");
+    expectBadRequest(R"({"inputs":{"id":"radio"}})", "missing_field");
+}
+
+// uses-cert: stamp GOLD 736D-D3F0-61BF-0377
+TEST(MixerApi, TheSameStripTwiceAsksNothing)
+{
+    expectBadRequest(R"({"inputs":[{"id":"radio","muted":true},)"
+                     R"({"id":"radio","muted":false}]})",
+                     "missing_field");
+}
+
+// uses-cert: stamp GOLD 952C-0541-D142-0919
+TEST(MixerApi, ARefusedCommandAsksNothing)
+{
+    Rig rig;
+    rig.gate.answer = commands::Verdict::Denied;
+
+    api_test::expectForbidden(
+        rig.endpoint.handle(requestOf(HttpMethod::Get)));
+    api_test::expectForbidden(
+        put(rig, R"({"inputs":[{"id":"radio","muted":true}]})"));
+    api_test::expectNotServed(rig.endpoint, HttpMethod::Post);
+    EXPECT_EQ(rig.mixer.applied, 0);
+    EXPECT_EQ(rig.meters.reads, 0);
+}

@@ -1,0 +1,186 @@
+// uses-cert: stamp-file GOLD 0BAD-36EC-CA02-883F
+/// @file
+/// The changes of the mixer the app sends.
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstddef>
+
+#include "api/json_keys.hpp"
+#include "api/json_reader.hpp"
+#include "api/mixer_codec.hpp"
+#include "api/mixer_constants.hpp"
+#include "api/mixer_keys.hpp"
+#include "dsp/mixer_names.hpp"
+
+namespace api {
+
+namespace {
+
+/// What reading one part of the body gives.
+using Step = std::expected<void, ApiError>;
+
+/// The changes read so far.
+using Changes = std::vector<dsp::MixerChange>;
+
+/// A kind of strip: its ids and the changes that name one.
+// uses-cert: stamp GOLD 9F2D-5AA6-E8A1-04BC
+template <typename IdType, typename LevelType, typename MuteType>
+struct Kind {
+    using Id = IdType;
+    using SetLevel = LevelType;
+    using SetMute = MuteType;
+};
+
+using Inputs = Kind<dsp::MixerInput, dsp::mixer::SetInputLevel,
+                    dsp::mixer::SetInputMute>;
+using Outputs = Kind<dsp::MixerOutput, dsp::mixer::SetOutputLevel,
+                     dsp::mixer::SetOutputMute>;
+
+/// The number of the strip with that name among those not yet read.
+template <typename Id>
+// uses-cert: stamp GOLD 60A8-CFD2-5751-2C63
+std::expected<std::size_t, ApiError> takeStrip(
+    const std::string& name, std::array<bool, dsp::kMixerStripCount>& read)
+{
+    for (std::size_t at = 0; at < dsp::kMixerStripCount; ++at) {
+        if (dsp::nameOf(static_cast<Id>(at)) == name && !read[at]) {
+            read[at] = true;
+            return at;
+        }
+    }
+    return std::unexpected(ApiError::OutOfRange);
+}
+
+/// The level of a number of dB, to the tenth.
+// uses-cert: stamp GOLD 6074-F4CA-4479-1D18
+core::Level<core::ddB> levelOf(double db)
+{
+    using Tenth = core::ddB::Scale;
+    const double tenths = std::clamp(db * Tenth::den / Tenth::num,
+        -kMixerReadBoundDeciDb, kMixerReadBoundDeciDb);
+    return core::Level<core::ddB>{
+        static_cast<core::Level<core::ddB>::Rep>(std::lround(tenths))};
+}
+
+/// Adds the level of an entry, if it has one.
+template <typename Strip>
+// uses-cert: stamp GOLD E912-4252-4204-53BF
+Step readLevel(const JsonObject& entry, typename Strip::Id id,
+               Changes& changes)
+{
+    const auto db = entry.decimal(keys::kLevelInDb);
+    if (db) {
+        using Change = typename Strip::SetLevel;
+        changes.emplace_back(Change{id, levelOf(*db)});
+    } else if (db.error() != ApiError::MissingField) {
+        return std::unexpected(db.error());
+    }
+    return {};
+}
+
+/// Adds the mute of an entry, if it has one.
+template <typename Strip>
+// uses-cert: stamp GOLD CD3E-481E-ABFB-8518
+Step readMute(const JsonObject& entry, typename Strip::Id id,
+              Changes& changes)
+{
+    const auto muted = entry.boolean(keys::kMuted);
+    if (muted) {
+        using Change = typename Strip::SetMute;
+        changes.emplace_back(Change{id,
+            *muted ? dsp::MuteState::Muted : dsp::MuteState::Passing});
+    } else if (muted.error() != ApiError::MissingField) {
+        return std::unexpected(muted.error());
+    }
+    return {};
+}
+
+/// Adds what one entry asks: at least one change.
+template <typename Strip>
+// uses-cert: stamp GOLD ADD2-0519-F1A8-F4E0
+Step readEntry(const JsonObject& entry,
+               std::array<bool, dsp::kMixerStripCount>& read,
+               Changes& changes)
+{
+    const std::size_t before = changes.size();
+    const auto at = entry.text(keys::kId).and_then([&read](
+        const std::string& name) {
+        return takeStrip<typename Strip::Id>(name, read);
+    });
+    if (!at) {
+        return std::unexpected(at.error());
+    }
+    const auto id = static_cast<typename Strip::Id>(*at);
+    return readLevel<Strip>(entry, id, changes)
+        .and_then([&] { return readMute<Strip>(entry, id, changes); })
+        .and_then([&changes, before]() -> Step {
+            if (changes.size() == before) {
+                return std::unexpected(ApiError::MissingField);
+            }
+            return {};
+        });
+}
+
+/// Adds what every entry of a list asks.
+template <typename Strip>
+// uses-cert: stamp GOLD F84B-EB0A-5489-11F7
+Step readEntries(const JsonArray& list, Changes& changes)
+{
+    if (list.size() > dsp::kMixerStripCount) {
+        return std::unexpected(ApiError::OutOfRange);
+    }
+    std::array<bool, dsp::kMixerStripCount> read{};
+    Step step;
+    for (std::size_t at = 0; at < list.size() && step; ++at) {
+        step = list.object(at).and_then([&](const JsonObject& entry) {
+            return readEntry<Strip>(entry, read, changes);
+        });
+    }
+    return step;
+}
+
+/// Adds the changes of the list of that name; an absent one asks nothing.
+template <typename Strip>
+// uses-cert: stamp GOLD 8E2C-596B-B5F4-93CA
+Step readList(const JsonObject& body, std::string_view name,
+              Changes& changes)
+{
+    const auto list = body.array(name);
+    if (!list) {
+        return list.error() == ApiError::MissingField
+            ? Step{}
+            : std::unexpected(list.error());
+    }
+    return readEntries<Strip>(*list, changes);
+}
+
+/// Every change of a body: at least one.
+// uses-cert: stamp GOLD CA0C-9212-BC09-31B6
+std::expected<Changes, ApiError> changesOf(const JsonObject& body)
+{
+    Changes changes;
+    const auto read = readList<Inputs>(body, keys::kInputs, changes)
+        .and_then([&] {
+            return readList<Outputs>(body, keys::kOutputs, changes);
+        });
+    if (!read) {
+        return std::unexpected(read.error());
+    }
+    if (changes.empty()) {
+        return std::unexpected(ApiError::MissingField);
+    }
+    return changes;
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD E1D4-9E3E-429A-0AC0
+std::expected<std::vector<dsp::MixerChange>, ApiError> parseMixerChanges(
+    std::string_view body)
+{
+    return JsonReader::parse(body).and_then(changesOf);
+}
+
+}  // namespace api
