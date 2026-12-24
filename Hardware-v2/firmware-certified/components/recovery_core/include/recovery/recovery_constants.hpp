@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 8F84-378F-615C-BAB8
+// uses-cert: stamp-file GOLD E096-8D60-D548-8BF2
 /// @file
 /// Every value of the installer of the recovery image.
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <string_view>
 
 #include "boot/partition_constants.hpp"
@@ -39,6 +40,20 @@ constexpr std::size_t kDigitsPerByte = 2;
 struct ImageSizeRange {
     static constexpr core::Size<core::bytes> kMin{1};
     static constexpr core::Size<core::bytes> kMax = boot::kOtaSlotCapacityBytes;
+};
+
+}  // namespace recovery
+
+namespace recovery {
+
+/// Tries allowed to install one digest.
+constexpr std::uint8_t kInstallAttemptsMax = 3;
+
+/// Range of the tries already spent on a digest.
+// uses-cert: stamp GOLD 37BF-9CD9-7B3F-5D0C
+struct InstallAttemptsRange {
+    static constexpr std::uint8_t kMin = 0;
+    static constexpr std::uint8_t kMax = kInstallAttemptsMax;
 };
 
 }  // namespace recovery

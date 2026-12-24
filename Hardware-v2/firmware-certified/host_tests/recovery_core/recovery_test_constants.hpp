@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F94-F678-7ABC-86AD
+// uses-cert: stamp-file GOLD D554-3CFE-45D2-0EDE
 /// @file
 /// Values of the host tests of recovery_core.
 #pragma once
@@ -57,5 +57,15 @@ constexpr core::Size<core::bytes> kTooManyBytes{0x400001};
 
 /// No byte at all.
 constexpr core::Size<core::bytes> kNoBytes{0};
+
+}  // namespace recovery_test
+
+namespace recovery_test {
+
+/// Tries of a record that has not used them all.
+constexpr std::uint8_t kOneAttempt = 1;
+
+/// Every try allowed for one digest.
+constexpr std::uint8_t kAllAttempts = 3;
 
 }  // namespace recovery_test

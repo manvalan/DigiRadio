@@ -4336,7 +4336,8 @@ add_test(NAME chip_identity_source_tests COMMAND chip_identity_source_tests)
 add_library(recovery_core
   ../components/recovery_core/src/digest_hex.cpp
   ../components/recovery_core/src/image_url.cpp
-  ../components/recovery_core/src/recovery_entry.cpp)
+  ../components/recovery_core/src/recovery_entry.cpp
+  ../components/recovery_core/src/install_preconditions.cpp)
 target_include_directories(recovery_core PUBLIC
   ../components/recovery_core/include)
 target_link_libraries(recovery_core PUBLIC core boot_core)
@@ -4345,3 +4346,9 @@ add_executable(recovery_entry_tests recovery_core/recovery_entry_tests.cpp)
 target_link_libraries(recovery_entry_tests PRIVATE recovery_core
   GTest::gtest_main)
 add_test(NAME recovery_entry_tests COMMAND recovery_entry_tests)
+
+add_executable(install_preconditions_tests
+  recovery_core/install_preconditions_tests.cpp)
+target_link_libraries(install_preconditions_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME install_preconditions_tests COMMAND install_preconditions_tests)
