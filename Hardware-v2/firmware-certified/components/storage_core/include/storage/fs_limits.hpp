@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C8F-1267-EC44-58E0
+// uses-cert: stamp-file GOLD 893C-009D-5951-7EB8
 /// @file
 /// Limits of the files of the volume. This file holds values only.
 #pragma once
@@ -8,8 +8,6 @@
 
 namespace storage {
 
-/// Largest file: a DAB slide is at most 50 KB.
-inline constexpr std::size_t kMaxFileBytes = 65536;
 /// Most files the store keeps.
 inline constexpr std::size_t kMaxFiles = 16;
 /// Block in which a stored file is compared with a new one.

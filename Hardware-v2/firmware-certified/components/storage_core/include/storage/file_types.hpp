@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 387E-650E-D8BD-7703
+// uses-cert: stamp-file GOLD CFE4-906D-7C99-4331
 /// @file
 /// Names, counts and outcomes of the files of the volume.
 #pragma once
@@ -19,7 +19,7 @@ enum class FsFileError : std::uint8_t {
     NotFound,
     /// The name is not one the store takes.
     BadName,
-    /// The file is larger than kMaxFileBytes.
+    /// More bytes than the writer was told to expect.
     TooLarge,
     /// No slot or no room is left.
     Full,

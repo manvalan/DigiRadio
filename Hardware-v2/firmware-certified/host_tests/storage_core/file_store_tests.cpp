@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75FB-4271-EAF6-104C
+// uses-cert: stamp-file GOLD 305A-6CF0-56D1-7B50
 /// @file
 /// Host tests of the whole-file store: names, limits, atomic replacement.
 
@@ -117,17 +117,13 @@ TEST(FileStore, DoesNotCommitAFailedWrite)
     EXPECT_TRUE(rig.io.files.empty());
 }
 
-// uses-cert: stamp GOLD 3695-18D7-4E55-CAB7
-TEST(FileStore, RefusesAFileThatIsTooLarge)
+// uses-cert: stamp GOLD 77C7-AA33-B46C-EEF6
+TEST(FileStore, TakesAFileLargerThanTheOldFixedLimit)
 {
     Rig rig;
-    EXPECT_EQ(rig.store
-                  .replace(named("a"),
-                           filled(storage_test::kLargestFile + 1))
-                  .error(),
-              FsFileError::TooLarge);
     EXPECT_TRUE(rig.store.replace(named("a"),
-                                  filled(storage_test::kLargestFile)));
+                                  filled(storage_test::kAdauProgramBytes)));
+    EXPECT_EQ(rig.io.files.at("a").size(), storage_test::kAdauProgramBytes);
 }
 
 // uses-cert: stamp GOLD 86E1-1C9D-118E-1112
