@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FF4-5B27-26F3-7724
+// uses-cert: stamp-file GOLD 57A4-34E2-C823-D580
 /// @file
 /// Numbers of the host tests of the button. Values only.
 #pragma once
@@ -60,5 +60,12 @@ inline constexpr std::int64_t kRaceEdges = 20000;
 inline constexpr std::size_t kWrapTurns = 3;
 /// Edges written at each turn of the wrap test.
 inline constexpr std::size_t kWrapBatch = 11;
+
+/// Period of the services loop, in ms.
+inline constexpr std::int64_t kTickMs = 100;
+/// A time well after the recovery window, in ms.
+inline constexpr std::int64_t kRunningMs = 20000;
+/// Rounds of the thread test.
+inline constexpr std::int64_t kRaceRounds = 500;
 
 }  // namespace button_test

@@ -4445,7 +4445,9 @@ add_library(button_core
   ../components/button_core/src/button_words.cpp
   ../components/button_core/src/edge_ring.cpp
   ../components/button_core/src/gesture_reader.cpp
-  ../components/button_core/src/power_toggle.cpp)
+  ../components/button_core/src/power_toggle.cpp
+  ../components/button_core/src/button_job.cpp
+  ../components/button_core/src/button_health.cpp)
 target_include_directories(button_core PUBLIC
   ../components/button_core/include)
 target_link_libraries(button_core PUBLIC core boot_core net_api power_core
@@ -4455,7 +4457,8 @@ add_executable(button_words_tests button_core/button_words_tests.cpp)
 target_link_libraries(button_words_tests PRIVATE button_core GTest::gtest_main)
 add_test(NAME button_words_tests COMMAND button_words_tests)
 
-foreach(button_test gesture_reader edge_ring power_toggle)
+foreach(button_test gesture_reader edge_ring power_toggle button_job
+    button_health)
   add_executable(${button_test}_tests button_core/${button_test}_tests.cpp)
   target_link_libraries(${button_test}_tests PRIVATE button_core
     GTest::gtest_main)

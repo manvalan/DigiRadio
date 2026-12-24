@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3405
+      "gold": 3414
     },
     "class": {
-      "gold": 3836
+      "gold": 3846
     },
     "function": {
-      "gold": 14413
+      "gold": 14448
     }
   },
   "failures": {},
@@ -73603,6 +73603,162 @@
     },
     {
       "kind": "module",
+      "name": "components/button_core/include/button/button_health.hpp",
+      "path": "components/button_core/include/button/button_health.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        33
+      ],
+      "sha256": "0c31b143eab820b76f36c83aa2d2714f1d12a18194cb1363a9d83172ed979700",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D740-941F-EBC2-FD84",
+      "children": [
+        {
+          "kind": "class",
+          "name": "button::ButtonHealth",
+          "path": "components/button_core/include/button/button_health.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            31
+          ],
+          "sha256": "7d76e8d0c1ec2b722cf0d662de99756a7c2a9e454d9d9d6be719fed612b0894b",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "443E-A6B3-AFD0-8AF5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/button_core/include/button/button_job.hpp",
+      "path": "components/button_core/include/button/button_job.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        76
+      ],
+      "sha256": "46e2173f49a00b2396ee78d3b67e86a2bc64d00d5a57dc1b44ccb0218340507d",
+      "metrics": {
+        "length_lines": 74,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EF25-F0CC-7484-45BB",
+      "children": [
+        {
+          "kind": "class",
+          "name": "button::ButtonJob",
+          "path": "components/button_core/include/button/button_job.hpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            74
+          ],
+          "sha256": "295f012657d4fd2c8fe1455b73a13b468fd9594dcbd29e381e9f9bbf6c21d726",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 10,
+            "length_lines": 52,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 22
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E143-47F5-71D4-94F7",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/button_core/include/button/button_report.hpp",
+      "path": "components/button_core/include/button/button_report.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        32
+      ],
+      "sha256": "77bd67fbd5e747853f8ea73b811e71f47431caa6540bd599742ffe0f76bab609",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2B73-A387-28E1-3668",
+      "children": [
+        {
+          "kind": "class",
+          "name": "button::IButtonReport",
+          "path": "components/button_core/include/button/button_report.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            30
+          ],
+          "sha256": "c114b3a75aa9fa32e87336c1791c280f0cf64365fa63279cdc2a8f89ac889d34",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 6,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "64D5-EB5E-7A1C-324C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/button_core/include/button/button_types.hpp",
       "path": "components/button_core/include/button/button_types.hpp",
       "language": "cpp",
@@ -73855,6 +74011,58 @@
     },
     {
       "kind": "module",
+      "name": "components/button_core/include/button/edge_source.hpp",
+      "path": "components/button_core/include/button/edge_source.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        35
+      ],
+      "sha256": "17086a43cf356186b4d9e3a644a51d5050855196981ff3803ff521cf91ce772b",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "51CC-0393-C78B-C023",
+      "children": [
+        {
+          "kind": "class",
+          "name": "button::IEdgeSource",
+          "path": "components/button_core/include/button/edge_source.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            33
+          ],
+          "sha256": "2b83bc38aea0ba8aa97ee7a0e78640409cdf4c7ebd73caf30cc58321e6d3102f",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 6,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BD22-306E-C160-0927",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/button_core/include/button/gesture_reader.hpp",
       "path": "components/button_core/include/button/gesture_reader.hpp",
       "language": "cpp",
@@ -73980,6 +74188,555 @@
           "certified": true,
           "stamp": "8373-5A7C-0321-617D",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/button_core/src/button_health.cpp",
+      "path": "components/button_core/src/button_health.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        40
+      ],
+      "sha256": "1467c2c13c6247ec1bfdade755a948043841b59c4f9ed516e8b4a9deca15338b",
+      "metrics": {
+        "length_lines": 36,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "89F9-334E-2B4F-67D3",
+      "children": [
+        {
+          "kind": "class",
+          "name": "button::ButtonHealth",
+          "path": "components/button_core/src/button_health.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            38
+          ],
+          "sha256": "1fe83d9c11e5e2821ab30ba00f01f770380dfcc90112ea722cccca3fd166cdf0",
+          "metrics": {
+            "length_lines": 22
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A1C7-69BF-0F2F-C5BD",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button::ButtonHealth::bind",
+              "path": "components/button_core/src/button_health.cpp",
+              "language": "cpp",
+              "lines": [
+                15,
+                18
+              ],
+              "sha256": "a959953005a4f9a34062d11411fb6f7b3aba6cc5c749980ebbad24a6729f571f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "ED22-60FA-C929-2208",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::ButtonHealth::name",
+              "path": "components/button_core/src/button_health.cpp",
+              "language": "cpp",
+              "lines": [
+                21,
+                24
+              ],
+              "sha256": "a08b8788997b5ee2358cf756437ccae2b573ade8458597acf3958b008d644cbf",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F47F-CB2C-5B39-2DD1",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::ButtonHealth::renderValue",
+              "path": "components/button_core/src/button_health.cpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                38
+              ],
+              "sha256": "2a66d6fda72d16349544c2b13e5309113469fed9beba426dd96a0cf9eee235cb",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 12,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "96BF-936F-5C21-4278",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/button_core/src/button_job.cpp",
+      "path": "components/button_core/src/button_job.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        104
+      ],
+      "sha256": "c27348103983ae51d6e65f969dd74c43fcf08fa3cf55ca7fc9bb7851e4cacba5",
+      "metrics": {
+        "length_lines": 94,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E05F-AA65-D7BF-1A6C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "button::ButtonJob",
+          "path": "components/button_core/src/button_job.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            102
+          ],
+          "sha256": "a1802f11d274d1faf0913d9db007766f1cd41ba8ee04362127e4f4dc258d9d5a",
+          "metrics": {
+            "length_lines": 82
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9430-E798-B7AD-C57A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button::ButtonJob::ButtonJob",
+              "path": "components/button_core/src/button_job.cpp",
+              "language": "cpp",
+              "lines": [
+                13,
+                16
+              ],
+              "sha256": "ae519266843ab9b77ed21924e568a6381244ec2ae9b99bd72e7256166daede40",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2765-ED61-B8B3-8374",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::ButtonJob::start",
+              "path": "components/button_core/src/button_job.cpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                22
+              ],
+              "sha256": "e9496e87a98af6d29c2272b17baf579a33899973be551d3757df7960c5eb4680",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5F74-E9D1-E185-1F6D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::ButtonJob::tick",
+              "path": "components/button_core/src/button_job.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                34
+              ],
+              "sha256": "91331bef668e15583f7f6e7ecfdb501db6a3728a94c9cedd60342a3b6edeee9e",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "18DE-C63D-141A-B892",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::ButtonJob::arm",
+              "path": "components/button_core/src/button_job.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                47
+              ],
+              "sha256": "74ad5e0f4ddc771cc12a90445c56974e1740fad828563b36792fd43ba1a6da61",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5E1B-AE83-7CB1-B36C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::ButtonJob::waitForRelease",
+              "path": "components/button_core/src/button_job.cpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                59
+              ],
+              "sha256": "b73e1c744cfb410d1793cbef69eb6179854a90f1e76a5b701b502c6a3b8438d4",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 0,
+                "length_lines": 10,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CB03-239D-C372-75F3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::ButtonJob::read",
+              "path": "components/button_core/src/button_job.cpp",
+              "language": "cpp",
+              "lines": [
+                62,
+                73
+              ],
+              "sha256": "c6a1c9cc4a2aec02b7ab4287228375a0a5e79d6fc96465ad7e3c97b11786fb91",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "81B9-9844-BBB8-A282",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::ButtonJob::act",
+              "path": "components/button_core/src/button_job.cpp",
+              "language": "cpp",
+              "lines": [
+                75,
+                82
+              ],
+              "sha256": "bd412cf9dd295029d8dfc075f4da03d5203d62082f3d0adda93085611354344d",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DE6E-DCFF-5D53-F67C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::ButtonJob::count",
+              "path": "components/button_core/src/button_job.cpp",
+              "language": "cpp",
+              "lines": [
+                85,
+                90
+              ],
+              "sha256": "b79de22aeb42f3bfb5fb6a02c2fbe7b23a52cc4c40feec96336ead21ce12c8a4",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C237-D998-359A-D018",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::ButtonJob::lastOutcome",
+              "path": "components/button_core/src/button_job.cpp",
+              "language": "cpp",
+              "lines": [
+                93,
+                96
+              ],
+              "sha256": "77124c0588b5f39e3944fe9e237105a489f9f8ddf6f3c5f5555e159e48c3219c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1191-D826-65F7-2C01",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::ButtonJob::overflows",
+              "path": "components/button_core/src/button_job.cpp",
+              "language": "cpp",
+              "lines": [
+                99,
+                102
+              ],
+              "sha256": "d27bccdf88dfcbf6a13f6130fd0d6fcddf4c6a81e187ad50acc817c316c332fb",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "35B3-6F04-AB05-1294",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -418355,16 +419112,984 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/button_core/button_health_tests.cpp",
+      "path": "host_tests/button_core/button_health_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        66
+      ],
+      "sha256": "d6c6fa3bc5a0e07e46ed30cfbe639348851a3f5f8b455c079321681bafb57554",
+      "metrics": {
+        "length_lines": 60,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "BC74-7479-3DED-85FA",
+      "children": [
+        {
+          "kind": "class",
+          "name": "SetReport",
+          "path": "host_tests/button_core/button_health_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            38
+          ],
+          "sha256": "1f577b328553ea2641f6259a7037f6184dd4c2cd8a4dcef531fdb96a38101984",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3DE2-E3BE-D35C-7B80",
+          "children": [
+            {
+              "kind": "function",
+              "name": "SetReport::lastOutcome",
+              "path": "host_tests/button_core/button_health_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                22,
+                25
+              ],
+              "sha256": "668cd77920b7d0aa1b7c79a8607e069beb4a37d13ab24346a44530cd5ea84016",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E603-E0BB-B1AA-7D5B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "SetReport::overflows",
+              "path": "host_tests/button_core/button_health_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                32
+              ],
+              "sha256": "89425bc3d6b6f1971a286c21dab582ae969abd027c5ca60d728b37404e157f80",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "60DF-8220-1379-61E8",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonHealth,IsNamedButtonAndSaysNothingUntilBound)",
+          "path": "host_tests/button_core/button_health_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            49
+          ],
+          "sha256": "1ff92242e95e4a21e3a870f92c04ea4ca2699572c6d298a9c4324d9091726353",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C18A-D6E2-C048-A9CC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonHealth,SaysTheLastTouchAndTheLostEdges)",
+          "path": "host_tests/button_core/button_health_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            66
+          ],
+          "sha256": "933239caa85acd8fb6b1b2f63d3d97ff31a6c4c27a648038d4486a60492ae4a2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "296D-54E8-0782-531C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/button_core/button_job_rig.hpp",
+      "path": "host_tests/button_core/button_job_rig.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        106
+      ],
+      "sha256": "61d06d65bdaf22a5474ccf901d7729009e116fdf62d6945413cb91a159f354de",
+      "metrics": {
+        "length_lines": 94,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "96E6-C177-38FC-9204",
+      "children": [
+        {
+          "kind": "class",
+          "name": "button_test::FakeKey",
+          "path": "host_tests/button_core/button_job_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            24
+          ],
+          "sha256": "e619b8125fcb3e08a62febd1e4bf9a995aabde0ece3e826763e39a7d377c9b10",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "04BD-6D3F-2291-875D",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button_test::FakeKey::read",
+              "path": "host_tests/button_core/button_job_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                20
+              ],
+              "sha256": "37811f8d5cddfa9a0f3d08eb591929dcb704883ef8df9afbe8ed465013e3f56d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "982F-BCFE-69EF-165A",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "button_test::FakeEdges",
+          "path": "host_tests/button_core/button_job_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            69
+          ],
+          "sha256": "f6c4ac8dd1f72d36d94fe8ca6247b25877500dc78dbed88f491d11339f262eff",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 4,
+            "length_lines": 38,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "129E-E6F1-E810-54B0",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button_test::FakeEdges::arm",
+              "path": "host_tests/button_core/button_job_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                39
+              ],
+              "sha256": "9c98dacd27b0049a300cb584622a08328301a145fe544c3dbfed264849d6f877",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "24DF-C8D6-4306-549F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_test::FakeEdges::drain",
+              "path": "host_tests/button_core/button_job_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                47
+              ],
+              "sha256": "40e9d2a3535ee954e71bbf17764eb7b2e5e70322863a7a5d445a4927b91704a9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1E57-69EC-013E-9FF4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_test::FakeEdges::edge",
+              "path": "host_tests/button_core/button_job_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                51,
+                56
+              ],
+              "sha256": "c315ab15f319293bc69998fab9423227963f8a2d5136ea0696074dd59f73b8d6",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 6,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C587-5849-B34F-ADB7",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_test::FakeEdges::note",
+              "path": "host_tests/button_core/button_job_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                68,
+                68
+              ],
+              "sha256": "9cbc834c6abe1bcff47e0845b74b19adb4c23d62c1687c10993cde416e1327c4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 27,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6782-43AC-07E9-08BE",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "button_test::JobRig",
+          "path": "host_tests/button_core/button_job_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            73,
+            104
+          ],
+          "sha256": "8a68c91955ecb9f4dbcbf11b8897c724e2510ea4d427969eb110c09f5cdf51cf",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 3,
+            "length_lines": 29,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "770E-01F6-3700-68AC",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button_test::JobRig::tickAt",
+              "path": "host_tests/button_core/button_job_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                83,
+                86
+              ],
+              "sha256": "ae3d060200701eadaed76e7142c89ced1878c5054ae9997994b8f9e353d723a6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0442-C798-9CDF-C670",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_test::JobRig::run",
+              "path": "host_tests/button_core/button_job_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                90,
+                94
+              ],
+              "sha256": "bf00e53a827189bda6895d78893877e1be861477166da2e57df435486ad2ddd7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 27,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "AD-004",
+                  "severity": "info",
+                  "title": "No generic operation names (process, execute, handle...)",
+                  "metric": "generic_name",
+                  "value": true,
+                  "threshold": false,
+                  "operator": "==",
+                  "line": 90,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7C77-D1B1-7916-05FD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_test::JobRig::touchAt",
+              "path": "host_tests/button_core/button_job_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                98,
+                103
+              ],
+              "sha256": "f686bc36ed733ac8969bda3c9448891d94aab5e259600077fceb950083c59a7a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FAA4-2754-D958-4722",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/button_core/button_job_tests.cpp",
+      "path": "host_tests/button_core/button_job_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        175
+      ],
+      "sha256": "70d6bb8cda86db46a70985f38774eabea8aa5a694c25cad98414c02bab478ea3",
+      "metrics": {
+        "length_lines": 164,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CB77-DE60-4AA2-77EF",
+      "children": [
+        {
+          "kind": "function",
+          "name": "bounce",
+          "path": "host_tests/button_core/button_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            37
+          ],
+          "sha256": "47b3465a5688a72078dd97aefa076fa43faaf20aa40daf069e231532ab7eb387",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7BDB-8C6F-1C96-4485",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonJob,ArmsNothingBeforeTheBootIsComplete)",
+          "path": "host_tests/button_core/button_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            49
+          ],
+          "sha256": "dae9df16a69e7097641e55c8cd2238fde739e971d6b26ae6c5f08cad95be245a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F8D7-9B8F-C70C-0A6E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonJob,ArmsOnlyOnceTheRecoveryWindowIsOver)",
+          "path": "host_tests/button_core/button_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            63
+          ],
+          "sha256": "99f8dc4f761cd90716c958e4a5e1818e3362bd1cf3dc88594738925a0dd1cb0d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9C17-CB53-AB40-9E68",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonJob,ArmsOnlyAfterTheButtonReadsReleased)",
+          "path": "host_tests/button_core/button_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            66,
+            77
+          ],
+          "sha256": "a77f176e3a07a04fa9b0aa387abe0eb24bad8e36de1d742c3cfcdd45d8c79c8d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8DDC-9272-0A5E-5904",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonJob,TriesAgainWhenArmingFails)",
+          "path": "host_tests/button_core/button_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            80,
+            91
+          ],
+          "sha256": "dc3685c1b5c995e879fae016b7a685ffb9c6b14ada88f4b55b0260e6b2435ab3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 42,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BF48-0EA1-F572-721F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonJob,ATouchActsOnceAndIsReported)",
+          "path": "host_tests/button_core/button_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            94,
+            105
+          ],
+          "sha256": "4e02aaedfffe55ed56373c6cf51338914a8eb1d787a3e2bef94783969bc6d6ad",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "334F-3FEA-72D9-77B6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonJob,APressTooLongForATouchDoesNothing)",
+          "path": "host_tests/button_core/button_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            108,
+            119
+          ],
+          "sha256": "979df6f2b1dc7b42b9b32c9568f2956d19db15a19bb20aa1046a3b7bc4d89393",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "879A-71C5-2699-2477",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonJob,LostEdgesAreNoTouchAndAreCounted)",
+          "path": "host_tests/button_core/button_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            122,
+            132
+          ],
+          "sha256": "412860b8ac5953e1b299cf37f09b2549dd5ef5946b7113ed1171282a9dd567ec",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 49,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "00AF-F1A3-32FB-ED77",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonJob,AfterLostEdgesItWaitsForAQuietRelease)",
+          "path": "host_tests/button_core/button_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            135,
+            153
+          ],
+          "sha256": "630ce3d8f432d73605384c0b710224f8c15caa79ac2cc3e5c476dda6b96f203a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 19,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AEBF-5871-C510-6A4A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonJob,TheReportIsReadWhileTheLoopTicks)",
+          "path": "host_tests/button_core/button_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            156,
+            175
+          ],
+          "sha256": "9187e8eaf1abf7312f57536dae70170194e970f45395fde5468fe8ab4fbbe150",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 20,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6E8E-087C-1661-C91A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/button_core/button_test_constants.hpp",
       "path": "host_tests/button_core/button_test_constants.hpp",
       "language": "cpp",
       "lines": [
         2,
-        64
+        71
       ],
-      "sha256": "aeeff694c53bb4494ca5fcf241123aa7740e2fcf7a8b808ee8fdd72901f37aae",
+      "sha256": "9631b14991161c0a4730dd9b0492ad894f9e8d2bb33d5f742831f06d1c30ca76",
       "metrics": {
-        "length_lines": 63,
+        "length_lines": 70,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -418375,7 +420100,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1FF4-5B27-26F3-7724",
+      "stamp": "57A4-34E2-C823-D580",
       "children": []
     },
     {
@@ -689844,5 +691569,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "A86E-FE55-2959-33C4"
+  "certificate_id": "3B36-39FA-9B50-6070"
 }
