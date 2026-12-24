@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B38-78F3-F4D6-A0DC
+// uses-cert: stamp-file GOLD 3023-95D7-FC7B-C0B1
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -54,6 +54,7 @@
 #include "bt_speaker_side.hpp"
 #include "fs_wiring.hpp"
 #include "radio_side.hpp"
+#include "health_members.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
 #include "platform_side.hpp"
@@ -63,36 +64,9 @@
 namespace firmware {
 
 struct Foundations;
+struct ApiStart;
 struct Link;
 struct StorageSeams;
-
-/// Members of the health route that the web side owns: the identity the
-/// app reads, the recovery, password record, radio, access point and
-/// services sections.
-// uses-cert: stamp GOLD 5CA4-47E5-65D5-73D4
-struct HealthMembers {
-    /// Reads the running image and binds the recovery and access point
-    /// sections to what the start publishes.
-    explicit HealthMembers(const Foundations& base);
-
-    /// Identity the app reads in the card: image now, EEPROM identifier
-    /// recorded by the start step that reads the EEPROM, chips from the
-    /// checks of the diagnostics.
-    composition::HealthIdentity identity;
-    /// "recovery" section of the health route, which holds it.
-    boot::RecoverySection recovery;
-    /// Health member of the password record, written by the BLE service.
-    ble_maint::RecordHealthSection record;
-    /// The radio health, bound once the start builds the radio.
-    radio_health::RadioHealthBridge radio;
-    /// "radio" section of the health route, over the bridge.
-    radio_health::RadioHealthSection radioSection{radio};
-    /// "setup_ap" section: state and fault of the access point.
-    setup_ap::SetupApSection apSection;
-    /// "services" section of the health route, bound once the start loaded
-    /// the services.
-    ServicesHealthBridge services;
-};
 
 /// What the self-test and the platform steps are built over.
 // uses-cert: stamp GOLD D2FF-0B5E-4DC8-DD8A
@@ -308,23 +282,27 @@ struct LongSide {
 };
 
 /// GET /api/diag and what it reads.
-// uses-cert: stamp GOLD DF61-49EB-BE39-83FE
+// uses-cert: stamp GOLD 9574-0977-D268-63D4
 struct DiagRoute {
-    /// Builds the source over the diagnostics and the route over the gate.
-    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate);
+    /// Builds the sources over the diagnostics and the filesystem, and the
+    /// route over the gate.
+    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate,
+              const FsSide& fs);
 
     /// What GET /api/diag reads.
     composition::BoardDiagSource source;
+    /// The same, followed by the filesystem.
+    FsDiagEntry report;
     /// GET /api/diag.
     api::DiagEndpoint endpoint;
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD BCAC-713F-7017-8F92
+// uses-cert: stamp GOLD 8D75-94FE-094E-AFCA
 struct BoardRoutes {
     /// Builds all three over the start, the command gate and the power
     /// stores.
-    BoardRoutes(const ServicesParts& parts, const SystemSources& start,
+    BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                 const api::ICommandGate& gate, PowerStores& power);
 
     /// GET /api/diag.
@@ -336,12 +314,14 @@ struct BoardRoutes {
 };
 
 /// What the API takes of the start besides the parts of the services.
-// uses-cert: stamp GOLD 0170-CAAD-952E-E728
+// uses-cert: stamp GOLD 8E38-B3B1-D57D-8350
 struct ApiStart {
     /// What the system routes take.
     const SystemSources& system;
     /// The long worker, built before the API.
     LongSide& longWork;
+    /// The filesystem, one entry of the diagnostics.
+    const FsSide& fs;
 };
 
 /// The application API of this image: diagnostics, analog, tuner, seek,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DCFB-06B8-B407-1A90
+// uses-cert: stamp-file GOLD 2181-46BA-4D2C-EE70
 /// @file
 /// The filesystem on U3 over the transport by hand, the fs task that is the
 /// only writer of U3, and the services loop that mounts it.
@@ -6,6 +6,8 @@
 
 #include <optional>
 
+#include "api/diag_source.hpp"
+#include "boot/health_section.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot/run_condition.hpp"
 #include "boot/wifi_roaming.hpp"
@@ -91,8 +93,9 @@ struct FsCore {
     storage::FsService service;
 };
 
-/// The fs task: the formats, and the hook once the volume is mounted.
-// uses-cert: stamp GOLD 8183-C1D3-626D-2215
+/// The fs task: the mount, the formats, and the hook once the volume is
+/// mounted.
+// uses-cert: stamp GOLD 4450-13E0-9F43-8188
 struct FsRunner {
     /// Builds the task; starts nothing.
     FsRunner(FsSide& side, FsCore& core, Link& link,
@@ -104,7 +107,7 @@ struct FsRunner {
     storage::FsWorker worker;
     /// Runs the hook once.
     storage::MountedHookRunner hooks;
-    /// The two works of a round.
+    /// The three works of a round: mount step, format, hook.
     boot::PeriodicList round;
     /// The supervised task.
     boot_shell::PeriodicTask task;
@@ -133,9 +136,9 @@ struct NoMountedWork final : public storage::IMountedHook {
                     const storage::IFileReader& reader) override;
 };
 
-/// The filesystem of the board. Its tick is the short step of the services
-/// loop.
-// uses-cert: stamp GOLD 64FE-DBC9-109A-56F6
+/// The filesystem of the board. Its tick, on the fs task, mounts the volume
+/// or hands over a format.
+// uses-cert: stamp GOLD 7FE6-BCF9-66E0-FF54
 struct FsSide final : public core::IPeriodic {
     /// Builds what exists before the look at U3; touches nothing. U3 must
     /// outlive the filesystem.
@@ -146,14 +149,20 @@ struct FsSide final : public core::IPeriodic {
     // uses-cert: stamp GOLD 3FC3-A0F2-EC72-0D0F
     void hook(storage::IMountedHook& work) noexcept { work_ = &work; }
 
-    /// Builds the stack over what the look of U3 found, mounts the volume
-    /// from the boot task, so before the audio starts, and starts the fs
-    /// task. Call it once, after U3Side::start() and before the services
-    /// task.
+    /// Builds the stack over what the look of U3 found and starts the fs
+    /// task, which mounts the volume at its first round; the boot never
+    /// waits for U3. Call it once, after U3Side::start().
     void start(Link& link, const boot::IRunCondition& run);
 
     /// Mounts or hands over a format.
     void tick(core::Instant<core::ms> now) override;
+
+    /// The published state, Starting before start(). Any task may ask.
+    // uses-cert: stamp GOLD 79FD-139F-A636-41AC
+    [[nodiscard]] storage::FsSnapshot snapshot() const
+    {
+        return files.access.box().read();
+    }
 
     /// The work of the first mount: the registered one, or nothing.
     // uses-cert: stamp GOLD B1B9-7B16-1C33-7FB1
@@ -179,6 +188,43 @@ private:
     storage::IMountedHook* work_{&idle};
 };
 
+/// The "fs" member of the health card. The web side holds it, so it is bound
+/// to the filesystem once that exists, before any task starts.
+// uses-cert: stamp GOLD 37A4-C0CC-0D5A-4068
+class FsHealthCard final : public boot::IHealthSection {
+public:
+    /// Reads the given side, which must outlive the card.
+    // uses-cert: stamp GOLD 8283-56A4-44DB-B75C
+    void bind(const FsSide& side) noexcept { side_ = &side; }
+
+    [[nodiscard]] boot::SectionName name() const override;
+
+    [[nodiscard]] std::optional<boot::SectionValue> renderValue()
+        const override;
+
+private:
+    const FsSide* side_{nullptr};
+};
+
+/// The diagnostics of the board followed by the "filesystem" entry.
+// uses-cert: stamp GOLD 3675-85FE-C416-1369
+class FsDiagEntry final : public api::IDiagSource {
+public:
+    /// Both must outlive this object.
+    // uses-cert: stamp GOLD 1A3F-34DE-3F4D-AC6E
+    FsDiagEntry(const api::IDiagSource& board, const FsSide& side) noexcept
+        : board_{board}, side_{side}
+    {
+    }
+
+    [[nodiscard]] std::expected<api::DiagReport, api::PortFailure>
+    diagnostics() const override;
+
+private:
+    const api::IDiagSource& board_;
+    const FsSide& side_;
+};
+
 /// What the services loop is built over. All of it outlives the loop.
 // uses-cert: stamp GOLD D81F-DE3A-BBA8-643C
 struct ServicesLoopParts {
@@ -192,16 +238,17 @@ struct ServicesLoopParts {
     core::IPeriodic& audio;
 };
 
-/// What the services task ticks, with U3 and the filesystem, which are two
-/// of its steps.
-// uses-cert: stamp GOLD 4B90-1B7E-9ECC-40BF
+/// What the services task ticks, with U3, one of its steps, and the
+/// filesystem it builds.
+// uses-cert: stamp GOLD F0AC-B17E-22D1-B21C
 struct ServicesLoop {
     /// Builds the loop; starts nothing.
     ServicesLoop(const ServicesLoopParts& parts,
                  const ListenSideParts& listen) noexcept;
 
-    /// Looks at U3, then builds and mounts the filesystem. Call it once,
-    /// from the boot task, before the services task.
+    /// Looks at U3, then builds the filesystem and starts its task, which
+    /// mounts it. Call it once, from the boot task, before the services
+    /// task.
     void start(Link& link, const boot::IRunCondition& run);
 
     /// U3, read and written by hand.

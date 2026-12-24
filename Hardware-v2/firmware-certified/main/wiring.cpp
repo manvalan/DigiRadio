@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF37-15F5-0E7C-D0E0
+// uses-cert: stamp-file GOLD A7A3-7781-0D18-0E11
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -104,15 +104,15 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 881E-6C0E-D771-B4C7
+// uses-cert: stamp GOLD 3B24-EB70-2AEB-538B
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members,
                                     const boot::IHealthSection& power)
 {
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
-         &members.recovery, &members.record, &members.radioSection,
-         &members.apSection, &members.services, &power,
+         &members.recovery, &members.record, &members.radio.section,
+         &members.fs, &members.apSection, &members.services, &power,
          &base.maintenance.start.safeCopy.section});
     static_assert(std::tuple_size_v<decltype(list)> <=
                   boot::kMaxHealthSections);
@@ -299,7 +299,7 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 9C3B-B5A7-84F0-E165
+// uses-cert: stamp GOLD 6574-3910-1CD8-ACB9
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views.power),
       upkeep(parts, views),
@@ -321,7 +321,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
                     audio.dsp.exchange.meters.port,
                     stationPortsOf(audio, parts.link.clock),
                     views.bluetooth, loop.listening.starter},
-          ApiStart{views.system, upkeep.longWork})
+          ApiStart{views.system, upkeep.longWork, loop.fs})
 {
 }
 

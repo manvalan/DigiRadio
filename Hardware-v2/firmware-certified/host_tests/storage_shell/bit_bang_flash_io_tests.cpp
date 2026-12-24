@@ -1,17 +1,21 @@
-// uses-cert: stamp-file GOLD 7FA1-EF7A-CD7F-83D9
+// uses-cert: stamp-file GOLD 7879-FF51-7D56-DCEB
 /// @file
-/// Host tests of the hand-driven transport of U3 over a fake NOR flash.
+/// Host tests of the hand-driven transport of U3 over a fake NOR flash, and
+/// the scenario of the block device losing power mid-page and mid-erase.
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <thread>
 #include <vector>
 
+#include "../storage_core/fake_ota_state.hpp"
 #include "bit_bang_flash_test_constants.hpp"
 #include "fake_nor_pins.hpp"
 #include "storage_shell/bit_bang_flash_io.hpp"
+#include "storage_shell/u3_block_ops.hpp"
 
 namespace {
 
@@ -217,6 +221,64 @@ TEST(BitBangFlashIo, IsBusyWhileAnotherUserHoldsThePads)
     EXPECT_EQ(rig.io.identity().error(), PlatformError::Busy);
     done = true;
     other.join();
+}
+
+/// The block operations of esp_littlefs over the transport and the part.
+// uses-cert: stamp GOLD F96E-AE5C-AB22-B872
+struct BlockRig {
+    /// The ID that the part answers, as the boot probed it.
+    // uses-cert: stamp GOLD 0105-B246-2822-52BD
+    U3Probe probe() { return U3Probe::read(transport.io.identity().value()); }
+
+    /// The transport over the fake part.
+    Rig transport;
+    /// No update runs.
+    FakeOtaState ota;
+    /// The write gate.
+    FlashSession gate{transport.io, probe(), ota};
+    /// The operations under test.
+    storage_shell::U3BlockOps ops{transport.io, gate};
+};
+
+/// Two pages of the test byte.
+// uses-cert: stamp GOLD 9955-1A4F-CBC0-D5FF
+std::vector<std::uint8_t> twoPages()
+{
+    return std::vector<std::uint8_t>(kPageBytes + kPageBytes, kTestByte);
+}
+
+// uses-cert: stamp GOLD 3E4D-A963-C679-8D0D
+TEST(U3BlockScenario, AWriteCutMidPageFailsAndIsWrittenAgainAfterAnErase)
+{
+    BlockRig rig;
+    const auto data = twoPages();
+    const auto address = static_cast<std::uint64_t>(kTestPage);
+    rig.transport.pins.chip.faults.powerLossAfter = kHalfPage;
+    EXPECT_EQ(rig.ops.write(address, data).error(), PlatformError::Driver);
+    rig.transport.pins.chip.faults.powerLossAfter = -1;
+    ASSERT_TRUE(rig.ops.erase(address, kSectorBytes));
+    ASSERT_TRUE(rig.ops.write(address, data));
+    std::vector<std::uint8_t> seen(data.size());
+    ASSERT_TRUE(rig.ops.read(address, seen));
+    EXPECT_EQ(seen, data);
+}
+
+// uses-cert: stamp GOLD AC33-3E6E-FD37-F699
+TEST(U3BlockScenario, AnEraseCutMidSectorFailsAndIsEndedByAnotherErase)
+{
+    BlockRig rig;
+    const auto address = static_cast<std::uint64_t>(kTestSector);
+    // Past the cut, so the half erase leaves it behind.
+    ASSERT_TRUE(rig.ops.write(address + kHalfSector, twoPages()));
+    rig.transport.pins.chip.faults.eraseLossAfter = kHalfSector;
+    EXPECT_EQ(rig.ops.erase(address, kSectorBytes).error(),
+              PlatformError::Driver);
+    rig.transport.pins.chip.faults.eraseLossAfter = -1;
+    ASSERT_TRUE(rig.ops.erase(address, kSectorBytes));
+    std::vector<std::uint8_t> seen(kSectorBytes);
+    ASSERT_TRUE(rig.ops.read(address, seen));
+    EXPECT_TRUE(std::ranges::all_of(
+        seen, [](std::uint8_t byte) { return byte == kErasedByte; }));
 }
 
 }  // namespace
