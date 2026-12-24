@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CE4-FC8C-F561-A2D5
+// uses-cert: stamp-file GOLD 4E8D-56FE-A096-D9B0
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -279,12 +279,12 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 
 /// The stores read and write through the NVS seam; the side is built over
 /// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD 7025-F2FE-FC27-738E
+// uses-cert: stamp GOLD EE0B-D53E-A65D-08E8
 PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
                          power::PowerStatusCell& cell)
     : fitment(nvs),
       preference(nvs),
-      dispatcher(),
+      dispatcher(preference),
       side(composition::PowerParts{.charger = platform.charge.charger,
                                    .limit = platform.charge.limit,
                                    .gauge = platform.charge.gauge,
@@ -300,12 +300,14 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 3283-E719-8C0F-1231
+// uses-cert: stamp GOLD 79FA-B72B-5CB4-244C
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views.power),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work),
-      loop(power.side, audio.loop),
+      loop(power.side, audio.loop,
+           {parts.link.clock, audio.services.library.playback,
+            power.dispatcher, power.side.control(), power.preference}),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
@@ -319,7 +321,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
                     audio.dsp.exchange.meters.port,
                     stationPortsOf(audio, parts.link.clock),
-                    views.bluetooth},
+                    views.bluetooth, loop.listening.starter},
           ApiStart{views.system, upkeep.longWork})
 {
 }

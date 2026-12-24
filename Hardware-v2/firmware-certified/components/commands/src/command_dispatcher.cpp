@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 8651-DE58-FD7C-B950
+// uses-cert: stamp-file GOLD 9F54-9422-4A3C-3AD4
 /// @file
 /// Dispatch of the commands that need a token.
 #include "commands/command_dispatcher.hpp"
 
 namespace commands {
 
-// uses-cert: stamp GOLD CE96-88C7-6EEB-B5A0
+// uses-cert: stamp GOLD 5823-3C3F-9CEF-D1BE
 std::optional<platform::ExplicitCommand> CommandDispatcher::token(
     CommandId id, Channel channel) const noexcept
 {
@@ -19,7 +19,7 @@ std::optional<platform::ExplicitCommand> CommandDispatcher::token(
         platform::CommandLayerKey{}, source);
 }
 
-// uses-cert: stamp GOLD F94F-C833-918A-51AB
+// uses-cert: stamp GOLD 5B21-3A70-E847-3249
 platform::PlatformStatus CommandDispatcher::handleAnalog(
     CommandId id, Channel channel, power::IAnalogControl& control,
     core::Instant<core::ms> now) const
@@ -34,10 +34,26 @@ platform::PlatformStatus CommandDispatcher::handleAnalog(
     if (id == CommandId::AnalogOn) {
         return control.turnOn(*command, now);
     }
-    return control.turnOff(*command);
+    const platform::PlatformStatus off = control.turnOff(*command);
+    if (off) {
+        keepOff(*command);
+    }
+    return off;
 }
 
-// uses-cert: stamp GOLD BA1F-3EFA-CFA7-238B
+// uses-cert: stamp GOLD 5090-F5DC-610B-4BCF
+void CommandDispatcher::keepOff(
+    const platform::ExplicitCommand& command) const
+{
+    if (preference_ == nullptr ||
+        preference_->current() == power::AutoPreference::Off) {
+        return;
+    }
+    // The domain is off; a failed write does not undo that.
+    static_cast<void>(preference_->set(command, power::AutoPreference::Off));
+}
+
+// uses-cert: stamp GOLD 8F0B-8CE9-3B47-B9A9
 platform::PlatformStatus CommandDispatcher::cutAnalogForBattery(
     power::IAnalogControl& control) const
 {
@@ -46,7 +62,7 @@ platform::PlatformStatus CommandDispatcher::cutAnalogForBattery(
         platform::CommandSource::BatteryGuard));
 }
 
-// uses-cert: stamp GOLD FF90-16A1-1B73-3E5C
+// uses-cert: stamp GOLD 791F-3C84-2911-66AD
 platform::PlatformStatus CommandDispatcher::handleAnalogAuto(
     CommandId id, Channel channel,
     power::IAnalogPreference& preference) const
@@ -63,7 +79,7 @@ platform::PlatformStatus CommandDispatcher::handleAnalogAuto(
                                         : power::AutoPreference::Off);
 }
 
-// uses-cert: stamp GOLD 935C-79B1-C20B-F6C6
+// uses-cert: stamp GOLD DF0B-FF6E-8392-435E
 platform::PlatformStatus CommandDispatcher::handleBatteryFitted(
     CommandId id, Channel channel, power::IBatteryFitment& fitment,
     power::BatteryFitted fitted) const
@@ -78,7 +94,7 @@ platform::PlatformStatus CommandDispatcher::handleBatteryFitted(
     return fitment.set(*command, fitted);
 }
 
-// uses-cert: stamp GOLD 933C-5FB9-D1B6-7EC6
+// uses-cert: stamp GOLD C048-4387-8A96-D312
 std::optional<platform::ExplicitCommand> CommandDispatcher::presetToken(
     const power::IAnalogAutoPolicy& policy, PresetReason reason,
     core::Instant<core::ms> now) const

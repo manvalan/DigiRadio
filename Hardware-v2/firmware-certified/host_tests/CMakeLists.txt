@@ -4378,3 +4378,13 @@ add_test(NAME chip_identity_source_tests COMMAND chip_identity_source_tests)
 add_executable(charge_level_tests power_core/charge_level_tests.cpp)
 target_link_libraries(charge_level_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME charge_level_tests COMMAND charge_level_tests)
+
+# ---- the switch-on by a listening command (v0.13.5) ----
+target_sources(composition PRIVATE
+  ../components/composition/src/listen_starter.cpp)
+add_executable(listen_starter_tests composition/listen_starter_tests.cpp)
+target_include_directories(listen_starter_tests PRIVATE power_core
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(listen_starter_tests PRIVATE composition compose_lib
+  GTest::gtest_main)
+add_test(NAME listen_starter_tests COMMAND listen_starter_tests)
