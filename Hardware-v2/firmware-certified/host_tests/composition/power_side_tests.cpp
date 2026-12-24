@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D64-7F24-CA0E-7597
+// uses-cert: stamp-file GOLD 362E-1050-7627-9E46
 /// @file
 /// Host tests of the power side that the start completes: nothing runs
 /// before start(), an unsafe start-up keeps the domain off, a safe one lets
@@ -15,12 +15,17 @@
 #include "fake_battery_fitment.hpp"
 #include "battery_management_test_constants.hpp"
 #include "fake_core_temperature.hpp"
+#include "fake_full_charge_store.hpp"
 #include "fake_gpio_pin.hpp"
 #include "fake_i2c_bus.hpp"
 #include "gate_rig.hpp"
 #include "person_command.hpp"
+#include "platform/board_constants.hpp"
+#include "power/max17048_registers.hpp"
 #include "power/power_constants.hpp"
+#include "power/power_status_cell.hpp"
 #include "power_chapter_test_constants.hpp"
+#include "power_core_test_constants.hpp"
 #include "recording_i2c_bus.hpp"
 
 namespace {
@@ -67,8 +72,27 @@ struct PowerChips {
 };
 
 /// The power side over the fake chips and the fake domain.
-// uses-cert: stamp GOLD B18F-4201-F8C9-9E1F
+// uses-cert: stamp GOLD ACB4-E010-0262-7617
 struct SideRig : PowerChips {
+    /// Puts a MAX17048 at 91 % on the bus.
+    // uses-cert: stamp GOLD F737-7EA8-64A1-D94C
+    void addGauge()
+    {
+        gaugeWord(power::kRegVersion, {power_test::kVersionHighByte,
+                                       power_test::kVersionLowByte});
+        gaugeWord(power::kRegVcell, {power_test::kVcellHighByte,
+                                     power_test::kVcellLowByte});
+        gaugeWord(power::kRegSoc, {power_test::kSoc91HighByte, 0});
+    }
+
+    /// Sets one gauge register.
+    // uses-cert: stamp GOLD 180F-2A04-FDC2-FDC3
+    void gaugeWord(power::GaugeRegister reg, std::vector<std::uint8_t> bytes)
+    {
+        gaugeBus.setRegister(
+            platform::kAddrMax17048, reg.value(), std::move(bytes));
+    }
+
     /// True when the enable line of the analog domain is high.
     // uses-cert: stamp GOLD 212B-7883-5117-58AF
     [[nodiscard]] bool analogOn() const
@@ -88,6 +112,7 @@ struct SideRig : PowerChips {
     power_test::FakeBatteryFitment fitment;
     power_test::FakeAnalogPreference preference;
     power_test::FakeCoreTemperature temperature;
+    power_test::FakeFullChargeStore fullCharge;
     commands::CommandDispatcher dispatcher;
     composition::PowerSide side{
         composition::PowerParts{.charger = charger,
@@ -95,7 +120,8 @@ struct SideRig : PowerChips {
                                     power::kMaxCharge),
                                 .gauge = gauge,
                                 .alert = alert,
-                                .conditions = {fitment, temperature},
+                                .conditions = {fitment, temperature,
+                                               fullCharge},
                                 .gate = domain.gate,
                                 .preference = preference},
         dispatcher};
@@ -201,6 +227,45 @@ TEST(PowerSide, StoredPreferencePowersOnAfterTheBootDelay)
     EXPECT_FALSE(rig.analogOn());
     rig.side.tick(kStart + power::kAnalogAutoDelay);
     EXPECT_TRUE(rig.analogOn());
+}
+
+// uses-cert: stamp GOLD 475A-59E8-27BA-9572
+TEST(PowerSide, TheEndOfAChargeIsStoredAndTold)
+{
+    SideRig rig;
+    rig.fitment.value = power::BatteryFitted::Yes;
+    rig.addGauge();
+    power::PowerStatusCell cell;
+    composition::StartFacts facts = safeStart(rig.cutoff);
+    facts.observers.status = &cell;
+    facts.observers.full = &cell;
+    ASSERT_TRUE(rig.charger.configureSafeCharge(
+        *power::ChargeLimit::make(power::kMaxCharge)));
+    rig.side.start(facts);
+    rig.chargerBus.setByte(power::kRegStatus, power_test::kAdapterFastByte);
+    rig.side.tick(kStart);
+    EXPECT_FALSE(cell.report()->full.has_value());
+    rig.chargerBus.setByte(power::kRegStatus, power_test::kAdapterDoneByte);
+    rig.side.tick(kStart + power::kSafetyRetry);
+    ASSERT_TRUE(cell.report()->full.has_value());
+    EXPECT_EQ(rig.fullCharge.writes, 1);
+    EXPECT_EQ(cell.report()->charge.chargeLimit->value(),
+              power_test::kExpectedLimitMv);
+}
+
+// uses-cert: stamp GOLD A02A-E0DC-A69E-82A6
+TEST(PowerSide, TheStoredFullChargeIsToldFromTheFirstRound)
+{
+    SideRig rig;
+    rig.fullCharge.value = power::FullCharge::make(
+        power::StateOfCharge{power_test::kSoc91});
+    power::PowerStatusCell cell;
+    composition::StartFacts facts = safeStart(rig.cutoff);
+    facts.observers.status = &cell;
+    facts.observers.full = &cell;
+    rig.side.start(facts);
+    rig.side.tick(kStart);
+    EXPECT_EQ(cell.report()->full, rig.fullCharge.value);
 }
 
 // uses-cert: stamp GOLD 8CA3-C86F-EC32-117C

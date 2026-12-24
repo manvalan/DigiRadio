@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 380E-05B8-3BCA-D25D
+// uses-cert: stamp-file GOLD EC02-6502-900C-9EED
 /// @file
 /// Writes the battery reading.
 
@@ -57,8 +57,9 @@ std::string_view gaugeWord(const power::PowerStatus& status) noexcept
 }
 
 /// The members the gauge gives.
-// uses-cert: stamp GOLD 74B2-B3B9-65BD-5ABD
-void addGauge(JsonBuilder& body, const power::PowerStatus& status)
+// uses-cert: stamp GOLD BF83-9D58-B0F7-DEB1
+void addGauge(JsonBuilder& body, const power::PowerStatus& status,
+              const std::optional<power::FullCharge>& full)
 {
     body.addBool(keys::kValid, {status.level.has_value()});
     body.addText(keys::kGauge, gaugeWord(status));
@@ -70,7 +71,8 @@ void addGauge(JsonBuilder& body, const power::PowerStatus& status)
     body.addUnsigned(keys::kPercentX256, raw);
     body.addSigned(keys::kBatteryMv, status.level->voltage.value());
     addGaugeManagement(body, *status.level,
-                       status.reading ? status.reading->vbus : std::nullopt);
+                       status.reading ? status.reading->vbus : std::nullopt,
+                       full);
 }
 
 /// The members of a finished conversion.
@@ -143,13 +145,13 @@ void addCharger(JsonBuilder& body, const power::ChargerReading& reading)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 12DE-09E1-487F-EC89
+// uses-cert: stamp GOLD 9929-CA10-3BB5-4A9E
 std::string serializeBattery(const BatteryAnswer& answer)
 {
     JsonBuilder body;
     body.addBool(keys::kFitted,
                  {answer.fitted == power::BatteryFitted::Yes});
-    addGauge(body, answer.status);
+    addGauge(body, answer.status, answer.full);
     body.addBool(keys::kChargerValid, {answer.status.reading.has_value()});
     if (answer.status.reading) {
         addCharger(body, *answer.status.reading);

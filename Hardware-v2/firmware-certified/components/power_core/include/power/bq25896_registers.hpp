@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2913-B947-C271-37D7
+// uses-cert: stamp-file GOLD C2BE-A8EA-7A3B-0140
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -79,6 +79,21 @@ constexpr core::Current<core::mA> kMaxCharge{1024};
 /// ICHG code of kMaxCharge.
 constexpr std::uint8_t kMaxChargeCode = static_cast<std::uint8_t>(
     kMaxCharge.value() / kIchgStep.value());
+
+// REG06, p.39: charge voltage limit.
+
+/// Address of REG06 (p.39).
+constexpr ChargerRegister kRegChargeVoltage{0x06};
+/// Position of VREG[5:0] in REG06, bits 7..2 (p.39).
+constexpr std::uint8_t kChargeVoltageShift = 2;
+/// Bits of VREG[5:0] in REG06; BATLOWV and VRECHG are below (p.39).
+constexpr ChargerByte kChargeVoltageMask{0xFC};
+/// VREG of code 0 (p.39).
+constexpr core::Voltage<core::mV> kChargeVoltageBase{3840};
+/// VREG of one code step (p.39).
+constexpr core::Voltage<core::mV> kChargeVoltageStep{16};
+/// VREG after a reset of the chip, code 23 (p.39).
+constexpr core::Voltage<core::mV> kChargeVoltageFactory{4208};
 
 // REG07, p.40: charge timer and watchdog.
 

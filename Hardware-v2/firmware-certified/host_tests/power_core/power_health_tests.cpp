@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BDF-C295-5314-7FB3
+// uses-cert: stamp-file GOLD FD75-5DF8-591A-B497
 /// @file
 /// Host tests of the "power" health member.
 
@@ -142,6 +142,23 @@ TEST(PowerHealth, ShowsACriticalBatteryThatHoldsTheAnalog)
               std::string::npos);
     health.cell().onBattery(power::BatteryState::Low);
     EXPECT_NE(textOf(health).find(power_test::kLowBatteryText),
+              std::string::npos);
+}
+
+// uses-cert: stamp GOLD BE39-8CB8-5EE0-9078
+TEST(PowerHealth, ShowsTheLimitReadBackAndTheFullCharge)
+{
+    power::PowerHealth health;
+    health.cell().onFullCharge(
+        power::FullCharge::make(power::StateOfCharge{power_test::kSoc91}));
+    health.cell().onRound(
+        {}, {.chargeLimit = core::Voltage<core::mV>{
+                 power_test::kExpectedLimitMv}});
+    EXPECT_NE(textOf(health).find(power_test::kCeilingText),
+              std::string::npos);
+    health.cell().onFullCharge(power::FullCharge::make(
+        power::StateOfCharge{power_test::kSoc91AndHalf}));
+    EXPECT_NE(textOf(health).find(power_test::kFullTenthText),
               std::string::npos);
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A38-0007-F403-0731
+// uses-cert: stamp-file GOLD 11E3-19B9-8D43-30B8
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -35,21 +35,26 @@ PowerRuntime::PowerRuntime(
     monitor.observe(facts.observers);
 }
 
-// uses-cert: stamp GOLD 6505-65E9-64E2-2CEB
+// uses-cert: stamp GOLD 70E4-6AB3-16EB-029B
 PowerSide::PowerSide(const PowerParts& parts,
                      const commands::CommandDispatcher& dispatcher) noexcept
-    : parts_{parts}, dispatcher_{dispatcher}, late_{parts.preference}
+    : parts_{parts},
+      dispatcher_{dispatcher},
+      late_{parts.preference},
+      full_{power::FullMark{parts.conditions.fullCharge}}
 {
 }
 
-// uses-cert: stamp GOLD 9EED-09E3-0EC8-7B5F
+// uses-cert: stamp GOLD CF1C-4B39-F15F-17C0
 void PowerSide::start(const StartFacts& facts)
 {
     runtime_.emplace(parts_, latches_, facts, dispatcher_);
     late_.attach(runtime_->control);
+    full_.mark.begin();
+    full_.listener = facts.observers.full;
 }
 
-// uses-cert: stamp GOLD BC04-0913-01C9-59D8
+// uses-cert: stamp GOLD B75D-114D-AAF0-C61C
 platform::PlatformStatus PowerSide::markBootComplete(
     core::Instant<core::ms> now)
 {
@@ -59,19 +64,19 @@ platform::PlatformStatus PowerSide::markBootComplete(
     return runtime_->autoPolicy.markBootComplete(now);
 }
 
-// uses-cert: stamp GOLD 408C-EFCF-F463-6B18
+// uses-cert: stamp GOLD 11C5-346F-D40B-9B16
 power::IAnalogControl& PowerSide::control() noexcept
 {
     return late_;
 }
 
-// uses-cert: stamp GOLD 2DCD-D65B-A1AF-CD17
+// uses-cert: stamp GOLD 4B25-2F02-0A03-BA68
 const power::BatteryLatch& PowerSide::battery() const noexcept
 {
     return latches_.battery;
 }
 
-// uses-cert: stamp GOLD C76A-4907-BBB8-8669
+// uses-cert: stamp GOLD C251-04FB-2F68-E7F0
 void PowerSide::tick(core::Instant<core::ms> now)
 {
     if (!runtime_) {
@@ -80,18 +85,36 @@ void PowerSide::tick(core::Instant<core::ms> now)
     noteTemperature(now);
     static_cast<void>(runtime_->monitor.poll(
         static_cast<std::uint32_t>(now.fromOrigin().value())));
+    noteFullCharge();
     runtime_->cutoff.apply(runtime_->monitor.last(), now);
     applyBootPreset(now);
 }
 
-// uses-cert: stamp GOLD 8798-194B-0461-A258
+// uses-cert: stamp GOLD EEDA-706E-AEBE-7133
+void PowerSide::noteFullCharge()
+{
+    const power::PowerStatus& status = runtime_->monitor.last();
+    if (status.reading) {
+        std::optional<power::StateOfCharge> charge;
+        if (status.level) {
+            charge = status.level->charge;
+        }
+        full_.mark.observe({status.reading->status, charge,
+                            runtime_->keeper.decision().state});
+    }
+    if (full_.listener != nullptr) {
+        full_.listener->onFullCharge(full_.mark.full());
+    }
+}
+
+// uses-cert: stamp GOLD B0AB-503F-5E1E-2A7A
 void PowerSide::noteTemperature(core::Instant<core::ms> now)
 {
     runtime_->die.poll(parts_.conditions.temperature, now);
     runtime_->keeper.noteTemperature(runtime_->die.note());
 }
 
-// uses-cert: stamp GOLD CFDD-E8A0-B5DB-52F1
+// uses-cert: stamp GOLD 2E50-A1F4-F77E-E00F
 void PowerSide::applyBootPreset(core::Instant<core::ms> now)
 {
     const auto token = dispatcher_.presetToken(

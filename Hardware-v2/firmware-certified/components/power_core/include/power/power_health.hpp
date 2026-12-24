@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 316B-4F43-C0E6-FD91
+// uses-cert: stamp-file GOLD B81C-BED6-5699-2D76
 /// @file
 /// The "power" member of the health card.
 #pragma once
@@ -14,14 +14,16 @@ namespace power {
 /// Writes the last report of the cell: battery_fitted, charge,
 /// hold_reason, faults (the present byte of REG0C), source ("usb" when
 /// VBUS_GD reads attached, else "none"), soc (the high byte of SOC),
-/// cell_mv, gauge, battery (unknown, normal, low or critical) and
+/// cell_mv, gauge, battery (unknown, normal, low or critical),
+/// charge_limit_mv (REG06 as read back), full_soc (percent with one
+/// decimal) and
 /// analog_held (yes while a critical battery refuses the analog power-on)
 /// and analog_auto (on or off, the stored automatic power-on preference;
 /// null until the preference is bound).
 /// What was not read is null, and so is the whole member before the first
 /// round. It owns the cell the power monitor publishes
 /// into, which the battery reading of the API shares.
-// uses-cert: stamp GOLD FCB2-54FC-40A0-31A4
+// uses-cert: stamp GOLD C300-1BDD-449B-357F
 class PowerHealth final : public boot::IHealthSection {
 public:
     /// The name of the member.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 396A-3ED9-7D60-51B0
+// uses-cert: stamp-file GOLD F371-85D2-CB69-4128
 /// @file
 /// From the declared battery to the charge enable.
 #include "power/charge_keeper.hpp"
@@ -23,7 +23,7 @@ void ChargeKeeper::observe(const std::optional<FaultReading>& faults,
     level_.observe(charge_, now);
 }
 
-// uses-cert: stamp GOLD E8B5-B6A9-85AE-DAD2
+// uses-cert: stamp GOLD 93D6-4AF5-5F29-9C19
 ChargeDecision ChargeKeeper::wantedAt(core::Instant<core::ms> now) const
 {
     const BatteryFitted battery = fitted();
@@ -31,7 +31,8 @@ ChargeDecision ChargeKeeper::wantedAt(core::Instant<core::ms> now) const
             .reason = reasonOf(battery, hold_.holdAt(now)),
             .battery = battery,
             .reapplied = upkeep_.reapplied(),
-            .temperature = temperature_};
+            .temperature = temperature_,
+            .chargeLimit = upkeep_.limitRead()};
 }
 
 // uses-cert: stamp GOLD D8AA-5EAD-99B5-8DB3

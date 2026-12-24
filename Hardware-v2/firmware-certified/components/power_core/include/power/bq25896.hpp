@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8B9-2050-446F-AE30
+// uses-cert: stamp-file GOLD 7147-A779-1DCB-6321
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "core/quantity.hpp"
 #include "platform/i2c_bus.hpp"
 #include "platform/platform_error.hpp"
 #include "power/bq25896_adc.hpp"
@@ -64,7 +65,7 @@ enum class ChargeEnable : std::uint8_t {
 /// the chip did not do what the driver asked. A chip whose REG14 does not
 /// name a BQ25896, or cannot be read, is never written: not even to turn
 /// the charge off.
-// uses-cert: stamp GOLD 8CC8-1CF9-AC75-79A8
+// uses-cert: stamp GOLD DBB3-F1C4-970D-BBE7
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -118,6 +119,11 @@ public:
     /// limit and the watchdog is off; otherwise it disables the charge and
     /// returns why it could not enable it.
     [[nodiscard]] platform::PlatformStatus setCharge(ChargeEnable enable);
+
+    /// The charge voltage limit REG06 holds now; a failed read is its
+    /// error, another part at the address is WrongDevice.
+    [[nodiscard]] platform::PlatformResult<core::Voltage<core::mV>>
+    chargeVoltageLimit();
 
     /// The ADC of this charger, over the same identified register access.
     // uses-cert: stamp GOLD F9AB-D7DF-E5FE-9EB4

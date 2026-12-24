@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A826-D4C4-BD5F-6DC2
+// uses-cert: stamp-file GOLD 2978-F1EB-39B7-462E
 /// @file
 /// GET /api/system/battery: the body, every omission rule and the route.
 #include <gtest/gtest.h>
@@ -12,6 +12,7 @@
 #include "battery_reading_test_samples.hpp"
 #include "endpoint_test_support.hpp"
 #include "fake_battery_fitment.hpp"
+#include "power_core_test_constants.hpp"
 
 namespace {
 
@@ -55,6 +56,20 @@ TEST(BatteryReading, SendsTheValuesOfABatteryNotDeclared)
         R"("charge":"not_charging","charge_ma":0,"vbat_mv":3884,)"
         R"("sys_mv":3904,"temp":"normal","faults":[],)"
         R"("input_type":"other"})");
+}
+
+// uses-cert: stamp GOLD C01B-1685-103F-E91B
+TEST(BatteryReading, ShowsAHundredAtTheRecordedFullCharge)
+{
+    power::PowerStatus status = api_test::batteryOnlyStatus();
+    status.level->charge = power::StateOfCharge{power_test::kSoc45AndHalf};
+    const auto full = power::FullCharge::make(
+        power::StateOfCharge{power_test::kSoc91});
+    EXPECT_TRUE(holds(api::serializeBattery({.fitted = BatteryFitted::Yes,
+                                             .status = status,
+                                             .full = full}),
+                      R"("percent_display":50,)"));
+    EXPECT_TRUE(holds(bodyOf(status), R"("percent_display":47,)"));
 }
 
 // uses-cert: stamp GOLD 510E-BDFF-7527-8FF5

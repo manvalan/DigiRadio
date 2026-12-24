@@ -1,9 +1,9 @@
-// uses-cert: stamp-file GOLD 081D-DE55-8943-7313
+// uses-cert: stamp-file GOLD F906-311F-F3B6-F442
 /// @file
 /// Charge profile of the board (batteria/02-analisi-piano.md, 2.b). Values
-/// only, so that every number has one name. VREG is not here: the factory
-/// value (4.208 V) stays until a datasheet of the fitted cell confirms it
-/// (condition 2 of the Architect, 24/12).
+/// only, so that every number has one name. The charge voltage limit is
+/// Michele's decision of 24/12 ("Il limite mettilo quando vuoi"), plan
+/// batteria/04-limite-carica-4v11.md.
 #pragma once
 
 #include <cstdint>
@@ -12,6 +12,21 @@
 #include "power/bq25896_registers.hpp"
 
 namespace power {
+
+/// Charge voltage limit VREG, below the factory 4.208 V so that the cell
+/// lasts longer.
+constexpr core::Voltage<core::mV> kChargeVoltageLimit{4112};
+
+/// VREG code of kChargeVoltageLimit.
+constexpr std::uint8_t kChargeVoltageCode = static_cast<std::uint8_t>(
+    (kChargeVoltageLimit - kChargeVoltageBase).value() /
+    kChargeVoltageStep.value());
+
+static_assert((kChargeVoltageLimit - kChargeVoltageBase).value() %
+                  kChargeVoltageStep.value() ==
+              0);
+static_assert(kChargeVoltageLimit >= kChargeVoltageBase);
+static_assert(kChargeVoltageLimit <= kChargeVoltageFactory);
 
 /// Pre-charge current, below BATLOWV (the factory value, now written).
 constexpr core::Current<core::mA> kSafePrecharge{128};

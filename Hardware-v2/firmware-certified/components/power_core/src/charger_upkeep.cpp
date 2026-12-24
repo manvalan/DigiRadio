@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7209-5C43-CAE4-A5A2
+// uses-cert: stamp-file GOLD 1E98-5B6D-AE40-7098
 /// @file
 /// Keeps the safe configuration of the charger for the whole run.
 
@@ -21,8 +21,17 @@ bool watchdogExpired(const std::optional<FaultReading>& faults) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8DC2-7565-D633-1AFE
+// uses-cert: stamp GOLD 961B-3D91-D37E-E893
 platform::PlatformStatus ChargerUpkeep::tick(
+    const std::optional<FaultReading>& faults, core::Instant<core::ms> now)
+{
+    const platform::PlatformStatus kept = safeguard(faults, now);
+    noteLimit();
+    return kept;
+}
+
+// uses-cert: stamp GOLD 21DB-A1BD-FD24-912F
+platform::PlatformStatus ChargerUpkeep::safeguard(
     const std::optional<FaultReading>& faults, core::Instant<core::ms> now)
 {
     const auto failure = safety_.failure();
@@ -37,19 +46,36 @@ platform::PlatformStatus ChargerUpkeep::tick(
     return retry(now);
 }
 
-// uses-cert: stamp GOLD 3C1C-87A1-8FFF-0BCC
+// uses-cert: stamp GOLD 9542-B454-0BD9-A81D
 const ChargeSafety& ChargerUpkeep::safety() const noexcept
 {
     return safety_;
 }
 
-// uses-cert: stamp GOLD 217C-E9F5-5146-4AE4
+// uses-cert: stamp GOLD 348E-E749-C9D9-92A7
 ReapplyCount ChargerUpkeep::reapplied() const noexcept
 {
     return reapplied_;
 }
 
-// uses-cert: stamp GOLD D9C2-F92A-6D4B-40C4
+std::optional<core::Voltage<core::mV>>
+// uses-cert: stamp GOLD 9605-442B-5FD7-527F
+ChargerUpkeep::limitRead() const noexcept
+{
+    return limitRead_;
+}
+
+// uses-cert: stamp GOLD A130-3AF6-CCD4-1A57
+void ChargerUpkeep::noteLimit()
+{
+    const auto read = charger_.chargeVoltageLimit();
+    limitRead_.reset();
+    if (read.has_value()) {
+        limitRead_ = *read;
+    }
+}
+
+// uses-cert: stamp GOLD 28FA-C710-EA44-2302
 platform::PlatformStatus ChargerUpkeep::retry(core::Instant<core::ms> now)
 {
     // The first round only starts the wait. A clock that went back counts
@@ -64,7 +90,7 @@ platform::PlatformStatus ChargerUpkeep::retry(core::Instant<core::ms> now)
     return reapply();
 }
 
-// uses-cert: stamp GOLD 24E6-EA75-A7AC-B68D
+// uses-cert: stamp GOLD FE5F-F4DE-856C-5D32
 platform::PlatformStatus ChargerUpkeep::keep(
     const std::optional<FaultReading>& faults)
 {
@@ -79,7 +105,7 @@ platform::PlatformStatus ChargerUpkeep::keep(
                                             : platform::PlatformStatus{};
 }
 
-// uses-cert: stamp GOLD EA8F-F976-B3F8-68B1
+// uses-cert: stamp GOLD 655D-9FA3-D95C-D79F
 platform::PlatformStatus ChargerUpkeep::reapply()
 {
     const auto report = restart();
@@ -91,7 +117,7 @@ platform::PlatformStatus ChargerUpkeep::reapply()
     return {};
 }
 
-// uses-cert: stamp GOLD 2E1A-F249-2822-AAB4
+// uses-cert: stamp GOLD E6C1-669F-EBEA-A088
 platform::PlatformResult<StartupReport> ChargerUpkeep::restart()
 {
     // The charge goes off before any other write, so a charger that lost
