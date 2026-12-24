@@ -15,6 +15,7 @@
   button:disabled { opacity: 0.5; }
   [hidden] { display: none !important; }
   progress { width: 100%; }
+  .alarm { font-size: 1.4rem; font-weight: 700; }
   .box { border: 2px solid #a84f00; border-radius: 0.6rem; padding: 0.75rem;
     background: #fff; white-space: pre-line; }
   #notes { white-space: pre-line; }
@@ -1231,15 +1232,19 @@
 
     // The one tap: download and check, then the radio goes to the safe
     // image and comes back with the new version. onStep(text) says each
-    // phase, onProgress(done, total) the download.
-    async update(onStep, onProgress) {
+    // phase, onProgress(done, total) the download, onAway() the moment
+    // the radio leaves for the safe image.
+    async update(onStep, onProgress, onAway = () => {}) {
       this.accept();
       onStep(DR.messages.downloading);
       await this.download(onProgress);
       this.release = this.releaseOf(this.offer);
       const { running } = this.offer;
       return this.delivery.run(this.release, { onStep,
-        onLeave: () => this.attempt.save(this.release.version, running) });
+        onLeave: () => {
+          this.attempt.save(this.release.version, running);
+          onAway();
+        } });
     }
 
     // What the delivery needs of the offer and the checked image.
@@ -1290,6 +1295,10 @@
   const keepOpenText = "Non chiudere questa pagina e tieni lo schermo " +
     "acceso fino alla fine. Non togliere la corrente alla radio.";
 
+  // While the radio is in the safe image, which does not serve this page.
+  const awayText = "Non chiudere e non ricaricare questa pagina: manca " +
+    "circa un minuto.";
+
   const rescueText = (network) =>
     "Se la pagina si chiude o la radio non si riprende:\n" +
     `1. Collega il telefono al${DR.messages.network(network)}.\n` +
@@ -1311,6 +1320,7 @@
   class View {
     constructor(document) {
       this.document = document;
+      this.leaving = false;
     }
 
     at(id) {
@@ -1351,9 +1361,18 @@
     // One phase of the update: its sentence, and nothing to press.
     working(text) {
       this.say(text);
-      this.at("warning").textContent = keepOpenText;
+      this.at("warning").textContent = this.leaving ? awayText :
+        keepOpenText;
       this.show("warning");
       buttons.forEach((id) => this.show(id, false));
+    }
+
+    // From the radio's departure to the result: one big warning.
+    away() {
+      this.leaving = true;
+      this.at("warning").textContent = awayText;
+      this.at("warning").className = "box alarm";
+      this.show("warning");
     }
 
     progressTo(fraction) {
@@ -1363,6 +1382,8 @@
 
     // The one final screen, and what is left to press.
     result(result) {
+      this.leaving = false;
+      this.at("warning").className = "box";
       this.say("");
       this.at("result").textContent = result.message;
       this.show("result");
@@ -1411,7 +1432,8 @@
       this.flow = new DR.UpdateFlow({ ...browserDeps(win),
         storage: storageOf(win) });
       this.busy = false;
-      // True from "Aggiorna" until the radio is back.
+      // True while the radio is in the safe image, which does not serve
+      // this page: closing it then leaves the radio there.
       this.away = false;
     }
 
@@ -1441,6 +1463,7 @@
       if (result.status === "redirect") {
         this.win.location.replace(result.url);
       } else if (result.status === "resumable") {
+        this.leave();
         await this.deliver((onStep, onProgress) =>
           this.flow.resumeAfterReload(onStep, onProgress));
       } else if (result.status === "updated") {
@@ -1453,7 +1476,13 @@
     // The one tap.
     update() {
       return this.deliver((onStep, onProgress) =>
-        this.flow.update(onStep, onProgress));
+        this.flow.update(onStep, onProgress, () => this.leave()));
+    }
+
+    // The radio has left for the safe image.
+    leave() {
+      this.away = true;
+      this.view.away();
     }
 
     save() {
@@ -1467,7 +1496,6 @@
 
     // Runs the delivery with the screen kept on, then shows how it ended.
     async deliver(step) {
-      this.away = true;
       const lock = await keepAwake(this.win);
       try {
         const result = await step((text) => this.view.working(text),
@@ -1483,6 +1511,7 @@
 
     // "Continua", after the phone joined the radio's own network.
     resume() {
+      this.leave();
       return this.deliver((onStep) => this.flow.resume(onStep));
     }
 
@@ -1490,6 +1519,7 @@
     guard(event) {
       if (this.away) {
         event.preventDefault();
+        event.returnValue = "";
       }
     }
 

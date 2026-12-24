@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 772E-939A-ACC1-AEC0
+// uses-cert: stamp-file GOLD D001-7CC2-159C-DAC1
 // The elements of the page. Every text from the site or the radio goes in
 // as textContent.
 "use strict";
@@ -11,6 +11,10 @@
 
   const keepOpenText = "Non chiudere questa pagina e tieni lo schermo " +
     "acceso fino alla fine. Non togliere la corrente alla radio.";
+
+  // While the radio is in the safe image, which does not serve this page.
+  const awayText = "Non chiudere e non ricaricare questa pagina: manca " +
+    "circa un minuto.";
 
   // uses-cert: stamp GOLD 663B-D4FD-71FF-606C
   const rescueText = (network) =>
@@ -32,9 +36,10 @@
   };
 
   class View {
-    // uses-cert: stamp GOLD EDA6-1849-D352-8C05
+    // uses-cert: stamp GOLD 3750-78E3-4A6C-FC4D
     constructor(document) {
       this.document = document;
+      this.leaving = false;
     }
 
     // uses-cert: stamp GOLD D1A6-E44C-B500-65FF
@@ -79,13 +84,23 @@
     }
 
     // One phase of the update: its sentence, and nothing to press.
-    // uses-cert: stamp GOLD CE57-54A4-DADF-F0C0
+    // uses-cert: stamp GOLD 61D6-8281-8371-AC68
     working(text) {
       this.say(text);
-      this.at("warning").textContent = keepOpenText;
+      this.at("warning").textContent = this.leaving ? awayText :
+        keepOpenText;
       this.show("warning");
       // uses-cert: stamp GOLD 895A-E45E-CC51-2AB0
       buttons.forEach((id) => this.show(id, false));
+    }
+
+    // From the radio's departure to the result: one big warning.
+    // uses-cert: stamp GOLD 4645-AE5E-826D-49DD
+    away() {
+      this.leaving = true;
+      this.at("warning").textContent = awayText;
+      this.at("warning").className = "box alarm";
+      this.show("warning");
     }
 
     // uses-cert: stamp GOLD 1AF1-2686-0B4F-0097
@@ -95,8 +110,10 @@
     }
 
     // The one final screen, and what is left to press.
-    // uses-cert: stamp GOLD DA95-5A36-ABDA-C7AD
+    // uses-cert: stamp GOLD 1688-14A8-2F56-AFA7
     result(result) {
+      this.leaving = false;
+      this.at("warning").className = "box";
       this.say("");
       this.at("result").textContent = result.message;
       this.show("result");
