@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7A4-6D70-D5FB-380A
+// uses-cert: stamp-file GOLD 1AE2-E5AD-2B66-E0B0
 /// @file
 /// POST /api/stations/tune as main/ composes it: the radio is tuned and the
 /// station is the one the next power-on resumes.
@@ -9,6 +9,7 @@
 
 #include "core/monotonic_clock.hpp"
 #include "net_api/endpoint_test_support.hpp"
+#include "net_api/fake_listen_start.hpp"
 #include "net_api/fake_station_reset.hpp"
 #include "net_api/fake_station_store.hpp"
 #include "net_api/fake_tuner_control.hpp"
@@ -43,17 +44,18 @@ struct Fakes {
 };
 
 /// The station routes over fakes and the real playback memory.
-// uses-cert: stamp GOLD 58C6-2549-2FC7-6AB6
+// uses-cert: stamp GOLD 8C2E-9CDD-0047-9B41
 class StationRouteRecallTest : public ::testing::Test {
 protected:
     Fakes fakes;
     station_test::FakeKeyValueStore nvs;
     svc_shell::LockedPlaybackMemory playback{nvs};
     SetClock clock;
+    api_test::ListenWorld listen;
     firmware::StationRoutes routes{
         firmware::StationPorts{fakes.stations, fakes.reset, fakes.tuner,
                                playback, clock},
-        fakes.gate};
+        fakes.gate, listen.ports};
 
     // uses-cert: stamp GOLD 2B69-E50C-DAF7-1433
     void SetUp() override

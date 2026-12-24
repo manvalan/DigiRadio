@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B32C-6A3C-DEB1-15C2
+// uses-cert: stamp-file GOLD 20DD-D237-515F-3135
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -29,6 +29,7 @@
 #include "composition/late_radio_scan.hpp"
 #include "composition/late_tuner_control.hpp"
 #include "composition/radio_ports.hpp"
+#include "api/listen_answers.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
 #include "radio_health/radio_health_bridge.hpp"
@@ -251,11 +252,12 @@ struct RadioSide {
 };
 
 /// The four tuner routes: state, DAB programmes, tune and play.
-// uses-cert: stamp GOLD 3847-806C-5D0C-77FB
+// uses-cert: stamp GOLD 749F-0ABA-30FB-83DF
 struct TunerRoutes {
-    /// Builds the routes over the tuner port and the command gate.
-    TunerRoutes(api::ITunerControl& tuner,
-                const api::ICommandGate& gate) noexcept;
+    /// Builds the routes over the tuner port, the command gate and the start
+    /// of listening.
+    TunerRoutes(api::ITunerControl& tuner, const api::ICommandGate& gate,
+                const api::ListenPorts& listen) noexcept;
 
     /// GET /api/tuner/status.
     api::TunerStatusEndpoint status;
@@ -268,7 +270,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD 0A92-035A-3822-2DC6
+// uses-cert: stamp GOLD F672-F23C-7B04-B32E
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -282,6 +284,8 @@ struct PlayPorts {
     StationPorts stations;
     /// The Bluetooth speaker.
     BtPorts bluetooth;
+    /// The start of listening of the tune, play and recall routes.
+    api::ListenPorts listen;
 };
 
 /// The station ports over the parts of the audio side: its stations, its

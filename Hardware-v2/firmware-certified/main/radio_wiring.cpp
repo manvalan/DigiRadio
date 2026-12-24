@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2BE-061C-20C5-D1B7
+// uses-cert: stamp-file GOLD 21A1-02FF-357F-8AB8
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -32,13 +32,14 @@ RadioSide::RadioSide(const ServicesParts& parts,
 }
 
 /// Every tuner route goes through the command gate of the HTTP channel.
-// uses-cert: stamp GOLD 8D8D-ADF9-76DC-DA17
+// uses-cert: stamp GOLD 8BEC-F848-233A-665C
 TunerRoutes::TunerRoutes(api::ITunerControl& tuner,
-                         const api::ICommandGate& gate) noexcept
+                         const api::ICommandGate& gate,
+                         const api::ListenPorts& listen) noexcept
     : status(tuner, gate),
       services(tuner, gate),
-      tune(tuner, gate),
-      play(tuner, gate)
+      tune(tuner, gate, listen),
+      play(tuner, gate, listen)
 {
 }
 
@@ -53,13 +54,13 @@ RadioLongRoutes::RadioLongRoutes(const PlayPorts& ports,
 }
 
 /// The routes reach the radio and the DSP only through their ports.
-// uses-cert: stamp GOLD C462-0851-8F37-5089
+// uses-cert: stamp GOLD 3CE6-AC3A-025E-5BC8
 PlayRoutes::PlayRoutes(const PlayPorts& ports,
                        const api::ICommandGate& gate) noexcept
-    : tuner(ports.tuner, gate),
+    : tuner(ports.tuner, gate, ports.listen),
       radio(ports, gate),
       profile(ports.audio, gate),
-      stations(ports.stations, gate),
+      stations(ports.stations, gate, ports.listen),
       bluetooth(ports.bluetooth, gate),
       meters(ports.meters, gate)
 {

@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 4F9E-EEEF-FB1E-B51F
+// uses-cert: stamp-file GOLD EF10-EDFB-9DA0-0FC0
 /// @file
 /// The saved-station routes of the API, over the station list the services
 /// keep.
 #pragma once
 
 #include "api/command_gate.hpp"
+#include "api/listen_answers.hpp"
 #include "api/station_endpoints.hpp"
 #include "api/station_recaller.hpp"
 #include "api/station_reset_endpoint.hpp"
@@ -37,12 +38,13 @@ struct StationPorts {
 };
 
 /// POST /api/stations/tune and what a recall stands on.
-// uses-cert: stamp GOLD B232-CB3F-3A5F-BBF8
+// uses-cert: stamp GOLD DDD6-B514-3CB0-6A66
 struct StationRecallSide {
-    /// Builds the route over the ports and the command gate, which must
-    /// outlive it.
+    /// Builds the route over the ports, the command gate and the start of
+    /// listening, which must outlive it.
     StationRecallSide(const StationPorts& ports,
-                      const api::ICommandGate& gate) noexcept;
+                      const api::ICommandGate& gate,
+                      const api::ListenPorts& listen) noexcept;
 
     /// The clock of the board as the services ask it.
     compose::MonotonicMillisClock clock;
@@ -57,12 +59,12 @@ struct StationRecallSide {
 };
 
 /// GET and POST /api/stations, /remove, /reorder, /reset and /tune.
-// uses-cert: stamp GOLD 85FD-7F1A-EF53-1005
+// uses-cert: stamp GOLD D291-0F1D-F07A-595C
 struct StationRoutes {
-    /// Builds the routes over the list and the command gate, which must
-    /// outlive them.
-    StationRoutes(const StationPorts& ports,
-                  const api::ICommandGate& gate) noexcept;
+    /// Builds the routes over the list, the command gate and the start of
+    /// listening, which must outlive them.
+    StationRoutes(const StationPorts& ports, const api::ICommandGate& gate,
+                  const api::ListenPorts& listen) noexcept;
 
     /// GET the list and POST a station.
     api::StationsEndpoint list;
