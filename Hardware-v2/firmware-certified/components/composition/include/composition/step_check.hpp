@@ -1,18 +1,21 @@
-// uses-cert: stamp-file GOLD A6D1-33B6-7D8D-D52F
+// uses-cert: stamp-file GOLD 4036-0064-0D2E-7678
 /// @file
 /// The diag check of one start step: the step records, diag reads.
 #pragma once
 
 #include <mutex>
 
+#include "core/monotonic_clock.hpp"
 #include "diag/diag_check.hpp"
 #include "platform/platform_error.hpp"
 
 namespace composition {
 
-/// The reading of a step that ended with this status: Passed with "ok", or
-/// Failed with the name of the error.
-[[nodiscard]] diag::Reading readingOf(const platform::PlatformStatus& status);
+/// The reading of a step that ended with this status at the given instant:
+/// Passed with "ok", or Failed with the name of the error. A pass without an
+/// instant would never count for the confirm.
+[[nodiscard]] diag::Reading readingOf(const platform::PlatformStatus& status,
+                                      core::Instant<core::ms> at);
 
 /// Keeps the last reading of a start step. Until the step records one, the
 /// check reads NotRun, which blocks the confirmation like a failure.

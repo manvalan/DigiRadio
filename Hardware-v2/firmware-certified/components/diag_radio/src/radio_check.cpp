@@ -1,10 +1,10 @@
-// uses-cert: stamp-file GOLD 6E92-7E7C-259A-631E
+// uses-cert: stamp-file GOLD 40AA-770F-CE6D-C44A
 /// @file
 /// Verdict on the radio tuner.
 
 #include "diag_radio/radio_check.hpp"
 
-#include "diag_board/reading_stamp.hpp"
+#include "diag/reading_stamp.hpp"
 #include "diag_radio/diag_radio_constants.hpp"
 #include "radio/radio_error_name.hpp"
 

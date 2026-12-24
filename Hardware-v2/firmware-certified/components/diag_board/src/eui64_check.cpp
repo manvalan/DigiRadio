@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 4B29-9DA7-A141-DD84
+// uses-cert: stamp-file GOLD 188C-C9A6-727A-AB2F
 /// @file
 /// Verdict of the factory identifier.
 
 #include "diag_board/eui64_check.hpp"
 
 #include "diag_board/diag_board_constants.hpp"
-#include "diag_board/reading_stamp.hpp"
+#include "diag/reading_stamp.hpp"
 
 namespace diag {
 

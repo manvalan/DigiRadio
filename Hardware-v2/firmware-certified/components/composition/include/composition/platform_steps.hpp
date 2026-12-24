@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BD6-FA57-693F-63A4
+// uses-cert: stamp-file GOLD 14F2-64FA-3E0D-4215
 /// @file
 /// The start steps of the platform: safe power, safe charge, identifier.
 #pragma once
@@ -20,7 +20,7 @@ struct PlatformChecks {
 };
 
 /// What the steps run on; every part outlives the steps.
-// uses-cert: stamp GOLD 4F19-745F-7C8A-3CA9
+// uses-cert: stamp GOLD FD0F-F425-5EA1-9105
 struct PlatformStepParts {
     /// Safe power of the analog domain, then the safe charge.
     power::PowerBoot& power;
@@ -30,6 +30,8 @@ struct PlatformStepParts {
     PlatformChecks& checks;
     /// Where the identifier goes for the health card.
     AppIdentityCache& identity;
+    /// The clock of the registry, which stamps the outcome of each step.
+    const core::IMonotonicClock& clock;
 };
 
 /// Runs the platform steps of the start in order: the power boot (analog
@@ -37,7 +39,7 @@ struct PlatformStepParts {
 /// of the identifier. Each step runs even when an earlier one failed, and
 /// each outcome goes to its check; nothing here confirms the image or
 /// switches the analog domain on, and nothing is written to the EEPROM.
-// uses-cert: stamp GOLD 7FDD-F4E2-AF47-5C05
+// uses-cert: stamp GOLD 017D-DF2C-5FFB-86DD
 class PlatformSteps {
 public:
     /// Keeps the parts.

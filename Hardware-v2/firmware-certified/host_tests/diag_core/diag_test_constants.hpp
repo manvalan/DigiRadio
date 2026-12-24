@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5ECC-A7F7-4C4E-DB54
+// uses-cert: stamp-file GOLD 96AE-1C6D-5AD9-0430
 /// @file
 /// Values of the host tests of the peripheral checks, written by hand from
 /// the sheet.
@@ -19,7 +19,7 @@ inline constexpr std::uint32_t kNeverExpiresMs = 0;
 
 /// The longest a pass of each check counts, in the order of the list.
 inline constexpr std::array<std::uint32_t, diag::kPeripheralCheckCount>
-    kSheetAgesMs = {3000,   3000, 180000, 180000, 180000, 3000,
+    kSheetAgesMs = {3000,   3000, 180000, 180000, 0,      3000,
                     3000,   3000, 180000, 0,      3000};
 
 /// Clock reading just after the wrap.
@@ -48,5 +48,11 @@ inline constexpr std::uint8_t kChargerFaultsOnly = 0xF0;
 
 /// How long the Wi-Fi stays away in the middle of the trial hour.
 inline constexpr core::Delay<core::ms> kWifiOutage{30000};
+
+/// Ten minutes into the trial of an image, in ms.
+inline constexpr std::uint64_t kTenMinutesMs = 600000;
+
+/// One minute past the hour of the trial of an image, in ms.
+inline constexpr std::uint64_t kSixtyOneMinutesMs = 3660000;
 
 }  // namespace diag_test

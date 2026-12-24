@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21AD-6A8F-889B-6D45
+// uses-cert: stamp-file GOLD AA6A-F0A2-13A2-8AC4
 /// @file
 /// The start steps of the platform: safe power, safe charge, identifier.
 
@@ -42,13 +42,14 @@ PlatformSteps::PlatformSteps(const PlatformStepParts& parts) noexcept
 {
 }
 
-// uses-cert: stamp GOLD CC04-CEA3-28D4-0D30
+// uses-cert: stamp GOLD 739E-0957-6EFA-61FD
 void PlatformSteps::run()
 {
     startup_ = parts_.power.run();
-    parts_.checks.charger.record(readingOf(statusOf(startup_)));
+    parts_.checks.charger.record(
+        readingOf(statusOf(startup_), parts_.clock.now()));
     const auto eui = parts_.eeprom.readEui64();
-    parts_.checks.eui64.record(readingOf(statusOf(eui)));
+    parts_.checks.eui64.record(readingOf(statusOf(eui), parts_.clock.now()));
     parts_.identity.recordEui64(cardEui64(eui));
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B75-1A8C-E712-6891
+// uses-cert: stamp-file GOLD 86AB-70FA-E24C-0E62
 /// @file
 /// Verdict on the image store.
 
@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <utility>
 
-#include "diag_board/reading_stamp.hpp"
+#include "diag/reading_stamp.hpp"
 #include "diag_radio/diag_radio_constants.hpp"
 #include "radio_health/store_member_constants.hpp"
 
