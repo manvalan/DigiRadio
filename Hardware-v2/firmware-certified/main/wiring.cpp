@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F48B-2130-FC99-8852
+// uses-cert: stamp-file GOLD 81BB-34BC-C32B-B1AA
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -169,7 +169,7 @@ Link::Link(RadioSeams& radio, TimeSeams& time)
 
 /// The roaming reads the station through the seam; it never moves while an
 /// update is being received.
-// uses-cert: stamp GOLD 710B-D253-3F57-2334
+// uses-cert: stamp GOLD 1364-1646-2D8D-9F38
 Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
                  boot::IOtaSink& sink)
     : update(sink),
@@ -215,12 +215,13 @@ Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD E27F-9376-9EC2-71CA
+// uses-cert: stamp GOLD 6714-ED8E-87B2-0C34
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName}, members.identity,
                      healthSections(base, members, power)),
-      recoveryEndpoint(base.persistence.table, base.persistence.control),
+      recoveryEndpoint(base.persistence.table, base.persistence.control,
+                       base.roaming.updatePower),
       upload(base.persistence.table, base.roaming.update,
              base.persistence.control),
       server(radio.http,
@@ -272,7 +273,7 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 
 /// The stores read and write through the NVS seam; the side is built over
 /// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD 3DB4-C87F-9809-0AE9
+// uses-cert: stamp GOLD 7025-F2FE-FC27-738E
 PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
                          power::PowerStatusCell& cell)
     : fitment(nvs),
@@ -282,7 +283,9 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
                                    .limit = platform.charge.limit,
                                    .gauge = platform.charge.gauge,
                                    .alert = platform.charge.alert,
-                                   .fitment = fitment,
+                                   .conditions =
+                                       {fitment,
+                                        platform.charge.dieTemperature},
                                    .gate = platform.gate,
                                    .preference = preference},
            dispatcher),
@@ -447,7 +450,7 @@ void runPlatformSteps(Board& board)
 /// continue.
 /// U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 2C1C-2CE7-2140-ADB7
+// uses-cert: stamp GOLD 5CE0-CB07-EC12-6F98
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -461,6 +464,7 @@ void startServices(Board& board)
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
                       &services.power.status, &services.power.status}});
+    board.base.roaming.updatePower.attach(services.power.side.battery());
     services.loop.u3.start(board.base.link.clock);
     static_cast<void>(services.task.start());
     static_cast<void>(services.upkeep.longWork.worker.start());

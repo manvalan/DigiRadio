@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E06D-F4FF-EB12-E788
+// uses-cert: stamp-file GOLD 71E5-C00A-5015-CA5D
 /// @file
 /// Periodic status of the charger, the gauge and the alert line.
 #pragma once
@@ -9,6 +9,7 @@
 #include "platform/platform_error.hpp"
 #include "power/bq25896.hpp"
 #include "power/charge_keeper.hpp"
+#include "power/gauge_keeper.hpp"
 #include "power/max17048.hpp"
 #include "power/power_alert.hpp"
 #include "power/power_observers.hpp"
@@ -19,13 +20,13 @@ namespace power {
 /// Keeps the last PowerStatus. The chips are read at most once per
 /// kPowerPoll; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD 1194-D035-2333-108D
+// uses-cert: stamp GOLD 352D-0EFB-AAF1-6C8B
 class PowerMonitor {
 public:
     /// Watches the three parts and drives the charge without reading them
     /// yet.
-    // uses-cert: stamp GOLD 810C-46BD-F16A-E5FC
-    PowerMonitor(Bq25896& charger, Max17048& gauge, PowerAlert& alert,
+    // uses-cert: stamp GOLD D66C-E209-E505-6E34
+    PowerMonitor(Bq25896& charger, GaugeKeeper& gauge, PowerAlert& alert,
                  ChargeKeeper& keeper) noexcept
         : charger_{charger}, gauge_{gauge}, alert_{alert}, keeper_{keeper}
     {
@@ -97,7 +98,7 @@ private:
     void dropUnpowered() noexcept;
 
     Bq25896& charger_;
-    Max17048& gauge_;
+    GaugeKeeper& gauge_;
     PowerAlert& alert_;
     ChargeKeeper& keeper_;
     PowerStatus status_;

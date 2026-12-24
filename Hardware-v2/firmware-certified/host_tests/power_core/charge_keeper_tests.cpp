@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 689A-E6D9-7EE7-5950
+// uses-cert: stamp-file GOLD 86C7-B5B2-DDE5-EB6B
 /// @file
 /// Host tests of the charge enable that follows the declared battery.
 
@@ -120,7 +120,7 @@ TEST(ChargeKeeper, StopsTheChargeWhenTheDeclarationIsWithdrawn)
     EXPECT_FALSE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 6426-D6B5-6BF8-5723
+// uses-cert: stamp GOLD 2068-D6A2-DA6A-728A
 TEST(ChargeKeeper, WritesTheLimitAgainBeforeChargingAResetCharger)
 {
     KeeperRig rig;
@@ -136,6 +136,7 @@ TEST(ChargeKeeper, WritesTheLimitAgainBeforeChargingAResetCharger)
     EXPECT_TRUE(rig.charging());
 }
 
+// uses-cert: stamp GOLD 0B3D-A633-D908-DB25
 TEST(ChargeKeeper, NeverChargesAResetChargerThatTakesNoWrites)
 {
     KeeperRig rig;
@@ -146,7 +147,7 @@ TEST(ChargeKeeper, NeverChargesAResetChargerThatTakesNoWrites)
               power::ChargeHoldReason::UnsafeSession);
 }
 
-// uses-cert: stamp GOLD C7AE-988A-AE7C-F458
+// uses-cert: stamp GOLD 64AC-4F6A-0E58-6A73
 TEST(ChargeKeeper, ChargesAtTheLimitCodeAndRefusesTheNextOne)
 {
     KeeperRig rig;
@@ -177,7 +178,7 @@ TEST(ChargeKeeper, FindsTheChargeOffRightAfterAFailedStartUp)
     EXPECT_FALSE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 3789-03EB-E6AE-063F
+// uses-cert: stamp GOLD D474-EFE9-E50C-ACE2
 TEST(ChargeKeeper, TurnsARunningWatchdogOffAgain)
 {
     KeeperRig rig;
@@ -188,6 +189,7 @@ TEST(ChargeKeeper, TurnsARunningWatchdogOffAgain)
               power_test::kSafeTimerByte);
 }
 
+// uses-cert: stamp GOLD C0D9-9B8A-90F8-F1BE
 TEST(ChargeKeeper, AnExpiredWatchdogWritesTheConfigurationAgain)
 {
     KeeperRig rig;
@@ -199,6 +201,7 @@ TEST(ChargeKeeper, AnExpiredWatchdogWritesTheConfigurationAgain)
     EXPECT_EQ(rig.keeper.decision().reapplied.value(), 1U);
 }
 
+// uses-cert: stamp GOLD 16F2-3EC4-9DC4-2CDA
 TEST(ChargeKeeper, RetriesAFailedStartUpOnlyAfterTheWait)
 {
     KeeperRig rig{std::unexpected(PlatformError::Busy)};
@@ -214,16 +217,18 @@ TEST(ChargeKeeper, RetriesAFailedStartUpOnlyAfterTheWait)
     EXPECT_TRUE(rig.charging());
 }
 
+// uses-cert: stamp GOLD 590A-6303-92C5-3390
 TEST(ChargeKeeper, TemperatureOutOfTheWindowHoldsTheChargeOnly)
 {
     KeeperRig rig;
     rig.fitment.value = BatteryFitted::Yes;
-    rig.keeper.noteTemperature(power::TemperatureVerdict::TooHot);
+    rig.keeper.noteTemperature(
+        {.verdict = power::TemperatureVerdict::TooHot});
     ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
     EXPECT_FALSE(rig.charging());
     EXPECT_EQ(rig.keeper.decision().reason,
               power::ChargeHoldReason::Temperature);
-    rig.keeper.noteTemperature(power::TemperatureVerdict::Unknown);
+    rig.keeper.noteTemperature({});
     ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
     EXPECT_TRUE(rig.charging());
 }

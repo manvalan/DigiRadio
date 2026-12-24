@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D27A-8C9A-7987-82D5
+// uses-cert: stamp-file GOLD AF89-A8C9-361C-96B4
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -17,15 +17,26 @@
 #include "power/analog_control.hpp"
 #include "power/boot_preset.hpp"
 #include "power/charge_keeper.hpp"
+#include "power/charge_temperature.hpp"
 #include "power/i_battery_fitment.hpp"
+#include "power/gauge_keeper.hpp"
 #include "power/max17048.hpp"
 #include "power/power_alert.hpp"
 #include "power/power_monitor.hpp"
 
 namespace composition {
 
+/// What the charge follows besides the faults. Both outlive the power side.
+// uses-cert: stamp GOLD A2DD-94C1-F3FE-6C13
+struct ChargeConditions {
+    /// The declared battery.
+    const power::IBatteryFitment& fitment;
+    /// The die of the ESP32, which stands in for the cell temperature.
+    power::ICoreTemperature& temperature;
+};
+
 /// The drivers and stores the power side is built over. All outlive it.
-// uses-cert: stamp GOLD F360-51A7-BC79-1BD3
+// uses-cert: stamp GOLD 5347-8076-C604-42F4
 struct PowerParts {
     /// The charger, configured by the start-up.
     power::Bq25896& charger;
@@ -35,8 +46,8 @@ struct PowerParts {
     power::Max17048& gauge;
     /// The alert line of the charger and the gauge.
     power::PowerAlert& alert;
-    /// The declared battery.
-    const power::IBatteryFitment& fitment;
+    /// The declared battery and the die temperature.
+    ChargeConditions conditions;
     /// The enable of the analog domain.
     platform::AnalogGate& gate;
     /// The stored automatic power-on preference.
@@ -67,7 +78,7 @@ struct PowerLatches {
 };
 
 /// The parts that need the outcome of the start-up.
-// uses-cert: stamp GOLD C644-DEAE-4FF8-2252
+// uses-cert: stamp GOLD 8851-C7AD-4C5F-B1DA
 struct PowerRuntime {
     /// Builds the keeper, the monitor and the control over the parts.
     PowerRuntime(const PowerParts& parts, PowerLatches& latches,
@@ -76,6 +87,8 @@ struct PowerRuntime {
 
     /// Charges a declared battery only, and only after a safe start-up.
     power::ChargeKeeper keeper;
+    /// Keeps the gauge configured and its alert line free.
+    power::GaugeKeeper gaugeKeeper;
     /// Reads the charger and the gauge; runs the keeper first.
     power::PowerMonitor monitor;
     /// Switches the analog domain on a command or the boot preset.
@@ -84,13 +97,16 @@ struct PowerRuntime {
     power::AnalogAutoPolicy autoPolicy;
     /// Shuts the domain down while the battery is critical.
     BatteryCutoff cutoff;
+    /// Turns the die readings into the verdict that holds the charge.
+    power::ChargeTemperatureRule temperatureRule;
 };
 
 /// The power side of the board: the routes are built over control() before
 /// the start; start() builds the runtime once the charger start-up ended;
-/// each tick of the services task polls the chips, acts on a critical
-/// battery and applies the boot preset when the policy allows it, once.
-// uses-cert: stamp GOLD B07C-C431-B826-86F7
+/// each tick of the services task reads the die temperature, polls the
+/// chips, acts on a critical battery and applies the boot preset when the
+/// policy allows it, once.
+// uses-cert: stamp GOLD 07A7-74C8-774A-A170
 class PowerSide final : public core::IPeriodic {
 public:
     /// Takes the parts and the dispatcher; touches nothing.
@@ -109,11 +125,18 @@ public:
     /// The analog control the routes use, valid before start().
     [[nodiscard]] power::IAnalogControl& control() noexcept;
 
+    /// The battery latch, valid before start(): Unknown until the first
+    /// round.
+    [[nodiscard]] const power::BatteryLatch& battery() const noexcept;
+
     /// Polls the chips, acts on the battery, then applies the boot preset
     /// if the policy allows it. Does nothing before start().
     void tick(core::Instant<core::ms> now) override;
 
 private:
+    /// Reads the die and tells the keeper the verdict, before it runs.
+    void noteTemperature();
+
     /// Powers the domain on when the policy gives the boot preset token.
     void applyBootPreset(core::Instant<core::ms> now);
 

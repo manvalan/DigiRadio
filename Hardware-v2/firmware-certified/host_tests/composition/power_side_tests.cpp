@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E790-EC78-175E-A6A5
+// uses-cert: stamp-file GOLD 4D64-7F24-CA0E-7597
 /// @file
 /// Host tests of the power side that the start completes: nothing runs
 /// before start(), an unsafe start-up keeps the domain off, a safe one lets
@@ -13,6 +13,8 @@
 #include "cutoff_fakes.hpp"
 #include "fake_analog_preference.hpp"
 #include "fake_battery_fitment.hpp"
+#include "battery_management_test_constants.hpp"
+#include "fake_core_temperature.hpp"
 #include "fake_gpio_pin.hpp"
 #include "fake_i2c_bus.hpp"
 #include "gate_rig.hpp"
@@ -65,7 +67,7 @@ struct PowerChips {
 };
 
 /// The power side over the fake chips and the fake domain.
-// uses-cert: stamp GOLD 7E24-8C76-E26D-DBD5
+// uses-cert: stamp GOLD B18F-4201-F8C9-9E1F
 struct SideRig : PowerChips {
     /// True when the enable line of the analog domain is high.
     // uses-cert: stamp GOLD 212B-7883-5117-58AF
@@ -74,9 +76,18 @@ struct SideRig : PowerChips {
         return domain.enable.outputLevel() == core::PinLevel::High;
     }
 
+    /// True when the charger has its charge enabled.
+    // uses-cert: stamp GOLD 8612-5B89-9B2D-05AE
+    [[nodiscard]] bool charging()
+    {
+        return (chargerBus.byteAt(power::kRegPowerOnConfig) &
+                power_test::kExpectedChargeEnableBit) != 0;
+    }
+
     platform_test::FakePowerDomain domain;
     power_test::FakeBatteryFitment fitment;
     power_test::FakeAnalogPreference preference;
+    power_test::FakeCoreTemperature temperature;
     commands::CommandDispatcher dispatcher;
     composition::PowerSide side{
         composition::PowerParts{.charger = charger,
@@ -84,7 +95,7 @@ struct SideRig : PowerChips {
                                     power::kMaxCharge),
                                 .gauge = gauge,
                                 .alert = alert,
-                                .fitment = fitment,
+                                .conditions = {fitment, temperature},
                                 .gate = domain.gate,
                                 .preference = preference},
         dispatcher};
@@ -124,6 +135,20 @@ TEST(PowerSide, SafeStartLetsACommandPowerOn)
     EXPECT_TRUE(
         rig.side.control().turnOn(power_test::command(), kStart).has_value());
     EXPECT_TRUE(rig.analogOn());
+}
+
+// uses-cert: stamp GOLD 82EE-2415-B334-EE2A
+TEST(PowerSide, AHotDieHoldsTheChargeUntilItCools)
+{
+    SideRig rig;
+    rig.fitment.value = power::BatteryFitted::Yes;
+    rig.temperature.set(power_test::kAboveHotStop);
+    rig.side.start(safeStart(rig.cutoff));
+    rig.side.tick(kStart);
+    EXPECT_FALSE(rig.charging());
+    rig.temperature.set(power_test::kBelowHotResume);
+    rig.side.tick(kStart + power::kSafetyRetry);
+    EXPECT_TRUE(rig.charging());
 }
 
 // uses-cert: stamp GOLD 35FE-F33F-D401-2763

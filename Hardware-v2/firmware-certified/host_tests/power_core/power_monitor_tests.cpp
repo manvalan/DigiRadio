@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 460B-2B64-DF66-BC74
+// uses-cert: stamp-file GOLD 3366-5897-7825-849D
 /// @file
 /// Host tests of the periodic power status.
 
@@ -207,7 +207,7 @@ TEST(PowerMonitor, ReportsALatchedOnlyFaultWithoutCallingItAFault)
     EXPECT_EQ(byteOf(rig.monitor.last().reading->status.faults.present), 0);
 }
 
-// uses-cert: stamp GOLD A6EB-E0C1-A435-0C09
+// uses-cert: stamp GOLD 0833-8DA6-E8DF-5EC7
 TEST(PowerMonitor, ReadsTheFaultRegisterTwiceOnEveryRealPoll)
 {
     MonitorRig rig;
@@ -256,7 +256,7 @@ TEST(PowerMonitor, FollowsANewDeclarationWithinAPeriod)
               power_test::kChargingConfigByte);
 }
 
-// uses-cert: stamp GOLD AA83-3F5F-0E15-584E
+// uses-cert: stamp GOLD 982E-DDA6-AF8C-0F86
 TEST(PowerMonitor, ReportsAChargeThatCannotBeSet)
 {
     MonitorRig rig;

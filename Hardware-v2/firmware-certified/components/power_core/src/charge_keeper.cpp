@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 7024-4F71-2334-3BB9
+// uses-cert: stamp-file GOLD 6CA8-E110-F872-3CD6
 /// @file
 /// From the declared battery to the charge enable.
 #include "power/charge_keeper.hpp"
 
 namespace power {
 
-// uses-cert: stamp GOLD A945-2789-2140-FB20
+// uses-cert: stamp GOLD 4CF0-8658-99F6-CF94
 platform::PlatformStatus ChargeKeeper::tick(
     const std::optional<FaultReading>& faults, core::Instant<core::ms> now)
 {
@@ -15,41 +15,43 @@ platform::PlatformStatus ChargeKeeper::tick(
     return applied.has_value() ? kept : applied;
 }
 
-// uses-cert: stamp GOLD 7136-14DC-93C6-43A0
+// uses-cert: stamp GOLD 2DC3-942B-D4C2-60AB
 ChargeDecision ChargeKeeper::wantedAt(core::Instant<core::ms> now) const
 {
     const BatteryFitted battery = fitted();
     return {.state = ChargeState::Unknown,
             .reason = reasonOf(battery, hold_.holdAt(now)),
             .battery = battery,
-            .reapplied = upkeep_.reapplied()};
+            .reapplied = upkeep_.reapplied(),
+            .temperature = temperature_};
 }
 
-// uses-cert: stamp GOLD DB06-5B94-7FFD-2E93
-void ChargeKeeper::noteTemperature(TemperatureVerdict verdict) noexcept
+// uses-cert: stamp GOLD 27A5-1399-8948-EAB9
+void ChargeKeeper::noteTemperature(const DieNote& note) noexcept
 {
-    temperature_ = verdict;
+    temperature_ = note;
 }
 
-// uses-cert: stamp GOLD 82ED-F7C4-C10D-1501
+// uses-cert: stamp GOLD 3FD5-5839-C3CF-64FE
 ChargeHoldReason ChargeKeeper::heldBy(
     ChargeHoldReason faultHold) const noexcept
 {
-    const bool outOfWindow = temperature_ == TemperatureVerdict::TooCold ||
-        temperature_ == TemperatureVerdict::TooHot;
+    const TemperatureVerdict verdict = temperature_.verdict;
+    const bool outOfWindow = verdict == TemperatureVerdict::TooCold ||
+        verdict == TemperatureVerdict::TooHot;
     if (faultHold == ChargeHoldReason::None && outOfWindow) {
         return ChargeHoldReason::Temperature;
     }
     return faultHold;
 }
 
-// uses-cert: stamp GOLD 844E-CA41-580F-9840
+// uses-cert: stamp GOLD 751F-6302-E4EB-25B0
 const ChargeDecision& ChargeKeeper::decision() const noexcept
 {
     return decision_;
 }
 
-// uses-cert: stamp GOLD F8BB-7430-E8AD-179D
+// uses-cert: stamp GOLD 0E7F-AC59-6538-B42B
 ChargeHoldReason ChargeKeeper::reasonOf(
     BatteryFitted battery, ChargeHoldReason faultHold) const
 {
@@ -63,7 +65,7 @@ ChargeHoldReason ChargeKeeper::reasonOf(
                                          : ChargeHoldReason::NotFitted;
 }
 
-// uses-cert: stamp GOLD F780-B9C2-9C85-E113
+// uses-cert: stamp GOLD 1586-2292-DD01-DA29
 platform::PlatformStatus ChargeKeeper::apply(ChargeDecision wanted)
 {
     const bool charge = wanted.reason == ChargeHoldReason::None;
@@ -78,7 +80,7 @@ platform::PlatformStatus ChargeKeeper::apply(ChargeDecision wanted)
     return failed.has_value() ? std::unexpected(*failed) : set;
 }
 
-// uses-cert: stamp GOLD 7259-DCB1-5204-6935
+// uses-cert: stamp GOLD C006-53AC-3962-67BB
 BatteryFitted ChargeKeeper::fitted() const
 {
     return parts_.fitment.fitted();

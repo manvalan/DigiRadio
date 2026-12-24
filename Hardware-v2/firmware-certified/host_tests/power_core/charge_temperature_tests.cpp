@@ -1,3 +1,4 @@
+// uses-cert: stamp-file GOLD 671D-360B-4E9D-BC27
 /// @file
 /// Host tests of the temperature rule of the charge.
 
@@ -11,6 +12,7 @@ namespace {
 using power::TemperatureVerdict;
 
 /// The verdict after these readings, in order.
+// uses-cert: stamp GOLD 57BF-D6B8-7B3F-E72D
 TemperatureVerdict after(
     std::initializer_list<std::optional<power::DieTemperature>> readings)
 {
@@ -23,6 +25,7 @@ TemperatureVerdict after(
 
 }  // namespace
 
+// uses-cert: stamp GOLD A43F-B012-29D3-7ADF
 TEST(ChargeTemperatureRule, NoReadingHoldsNothing)
 {
     EXPECT_EQ(power::ChargeTemperatureRule{}.verdict(),
@@ -31,11 +34,13 @@ TEST(ChargeTemperatureRule, NoReadingHoldsNothing)
               TemperatureVerdict::Unknown);
 }
 
+// uses-cert: stamp GOLD ECB1-ECAD-B8E7-9C8F
 TEST(ChargeTemperatureRule, ARoomTemperatureAllows)
 {
     EXPECT_EQ(after({power_test::kWarmRoomDie}), TemperatureVerdict::Allowed);
 }
 
+// uses-cert: stamp GOLD EDB1-BC09-5C28-60BD
 TEST(ChargeTemperatureRule, ColdStopsAndResumesOnlyPastTheMargin)
 {
     EXPECT_EQ(after({power_test::kBelowColdStop}),
@@ -48,6 +53,7 @@ TEST(ChargeTemperatureRule, ColdStopsAndResumesOnlyPastTheMargin)
     EXPECT_EQ(after({power_test::kInColdBand}), TemperatureVerdict::Allowed);
 }
 
+// uses-cert: stamp GOLD 0BAD-4EFF-6A16-6787
 TEST(ChargeTemperatureRule, HeatStopsAndResumesOnlyPastTheMargin)
 {
     EXPECT_EQ(after({power_test::kAboveHotStop}), TemperatureVerdict::TooHot);

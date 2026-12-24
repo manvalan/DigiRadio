@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 141C-2AB1-C972-D9B8
+// uses-cert: stamp-file GOLD C217-5A6B-241A-ED63
 /// @file
 /// Collection of the power status.
 #include "power/power_monitor.hpp"
@@ -28,7 +28,19 @@ core::Instant<core::ms> instantOf(std::uint32_t nowMs) noexcept
     return core::Instant<core::ms>{core::Delay<core::ms>{nowMs}};
 }
 
+/// The level with what the keeper did to the gauge; nothing without one.
+// uses-cert: stamp GOLD 42C6-3A6D-0777-4913
+std::optional<BatteryLevel> withService(std::optional<BatteryLevel> level,
+                                        const GaugeService& service)
+{
+    if (level.has_value()) {
+        level->service = service;
+    }
+    return level;
+}
+
 /// The regulation bits, or nothing when they cannot be read.
+// uses-cert: stamp GOLD 49B9-C638-9E1D-99C7
 std::optional<ChargerRegulation> regulationIn(Bq25896& charger)
 {
     const auto read = charger.adc().regulation();
@@ -51,7 +63,7 @@ std::optional<VbusPresence> vbusOf(Bq25896& charger)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 251C-E95E-026F-AFDB
+// uses-cert: stamp GOLD 7551-16F5-E920-2117
 platform::PlatformStatus PowerMonitor::poll(std::uint32_t nowMs)
 {
     alert_.sample(nowMs);
@@ -63,26 +75,26 @@ platform::PlatformStatus PowerMonitor::poll(std::uint32_t nowMs)
     return round_.outcome;
 }
 
-// uses-cert: stamp GOLD 7F78-EA68-2EDE-DBFA
+// uses-cert: stamp GOLD 4D99-D89B-722F-6ACA
 void PowerMonitor::observe(const PowerObservers& observers) noexcept
 {
     observers_ = observers;
 }
 
-// uses-cert: stamp GOLD E395-C19D-E62B-6C53
+// uses-cert: stamp GOLD 0B40-DF74-B74B-1286
 const PowerStatus& PowerMonitor::last() const noexcept
 {
     return status_;
 }
 
-// uses-cert: stamp GOLD DF3F-4636-5641-76A7
+// uses-cert: stamp GOLD 588D-6C55-A524-0B5A
 bool PowerMonitor::due(std::uint32_t nowMs) const noexcept
 {
     return !round_.atMs.has_value() ||
         nowMs - *round_.atMs >= kPowerPoll.value();
 }
 
-// uses-cert: stamp GOLD 276E-969B-BC9F-2371
+// uses-cert: stamp GOLD DB4B-DEDD-E68D-2693
 platform::PlatformStatus PowerMonitor::readChips(std::uint32_t nowMs)
 {
     const platform::PlatformStatus charger = chargeRound(nowMs);
@@ -91,7 +103,7 @@ platform::PlatformStatus PowerMonitor::readChips(std::uint32_t nowMs)
     return charger.has_value() ? gauge : charger;
 }
 
-// uses-cert: stamp GOLD B78A-B10F-C9A9-C17A
+// uses-cert: stamp GOLD 511E-427D-41BB-9B0A
 platform::PlatformStatus PowerMonitor::chargeRound(std::uint32_t nowMs)
 {
     const auto report = charger_.status();
@@ -102,7 +114,7 @@ platform::PlatformStatus PowerMonitor::chargeRound(std::uint32_t nowMs)
     return charge.has_value() ? read : charge;
 }
 
-// uses-cert: stamp GOLD BDCF-504F-D8F9-8F78
+// uses-cert: stamp GOLD 2CF7-74D0-80EB-0CEB
 platform::PlatformStatus PowerMonitor::storeCharger(
     const platform::PlatformResult<ChargerStatus>& report,
     std::uint32_t nowMs)
@@ -124,7 +136,7 @@ platform::PlatformStatus PowerMonitor::storeCharger(
     return {};
 }
 
-// uses-cert: stamp GOLD 7F04-4DF9-047B-99B6
+// uses-cert: stamp GOLD 879C-188C-27A6-BEF8
 platform::PlatformStatus PowerMonitor::readGauge(std::uint32_t nowMs)
 {
     const auto reading = gauge_.read();
@@ -135,18 +147,20 @@ platform::PlatformStatus PowerMonitor::readGauge(std::uint32_t nowMs)
     status_.gaugeFault = diagFault(reading);
     if (!reading.has_value()) {
         status_.gauge = GaugePresence::Unknown;
+        gauge_.forget();
         return std::unexpected(reading.error());
     }
-    if (reading->presence == GaugePresence::Absent) {
-        status_.gauge = GaugePresence::Absent;
+    status_.gauge = reading->presence;
+    if (reading->presence == GaugePresence::Present) {
+        gauge_.service();
     } else {
-        status_.gauge = GaugePresence::Present;
-        status_.level = reading->level;
+        gauge_.forget();
     }
+    status_.level = withService(reading->level, gauge_.last());
     return {};
 }
 
-// uses-cert: stamp GOLD 7FF7-102F-A1FD-BBF3
+// uses-cert: stamp GOLD 483D-05DB-D9C5-8A5C
 void PowerMonitor::publish()
 {
     dropUnpowered();
@@ -155,7 +169,7 @@ void PowerMonitor::publish()
     }
 }
 
-// uses-cert: stamp GOLD 5772-AB53-4EB1-2844
+// uses-cert: stamp GOLD 5764-5746-F3B6-D95A
 std::optional<ChargerMeasurements> PowerMonitor::convert()
 {
     std::optional<ChargerMeasurements> taken;
@@ -168,7 +182,7 @@ std::optional<ChargerMeasurements> PowerMonitor::convert()
     return taken;
 }
 
-// uses-cert: stamp GOLD 83DA-5FCD-8B85-80DE
+// uses-cert: stamp GOLD E34E-5093-4552-459D
 void PowerMonitor::dropUnpowered() noexcept
 {
     if (!status_.reading || !status_.level) {

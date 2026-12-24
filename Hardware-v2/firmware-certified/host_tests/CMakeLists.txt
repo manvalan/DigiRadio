@@ -1062,7 +1062,9 @@ add_library(power_core
   ../components/power_core/src/analog_auto_policy.cpp
   ../components/power_core/src/low_battery_tracker.cpp
   ../components/power_core/src/charger_upkeep.cpp
-  ../components/power_core/src/charge_temperature.cpp)
+  ../components/power_core/src/charge_temperature.cpp
+  ../components/power_core/src/gauge_keeper.cpp
+  ../components/power_core/src/battery_runtime.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
 target_link_libraries(power_core PUBLIC platform_core boot_core)
@@ -1653,6 +1655,7 @@ add_library(net_api
   ../components/net_api/src/battery_endpoint.cpp
   ../components/net_api/src/battery_declaration.cpp
   ../components/net_api/src/battery_reading_codec.cpp
+  ../components/net_api/src/battery_management_codec.cpp
   ../components/net_api/src/battery_reading_endpoint.cpp
   ../components/net_api/src/timer_codec.cpp
   ../components/net_api/src/sleep_endpoint.cpp
@@ -4237,3 +4240,22 @@ target_include_directories(battery_cutoff_tests PRIVATE power_core
 target_link_libraries(battery_cutoff_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME battery_cutoff_tests COMMAND battery_cutoff_tests)
+
+add_executable(gauge_setup_tests power_core/gauge_setup_tests.cpp)
+target_include_directories(gauge_setup_tests PRIVATE platform_core)
+target_link_libraries(gauge_setup_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME gauge_setup_tests COMMAND gauge_setup_tests)
+
+target_sources(composition PRIVATE
+  ../components/composition/src/battery_update_power.cpp)
+add_executable(battery_update_power_tests
+  composition/battery_update_power_tests.cpp)
+target_link_libraries(battery_update_power_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME battery_update_power_tests COMMAND battery_update_power_tests)
+
+add_executable(battery_management_tests net_api/battery_management_tests.cpp)
+target_include_directories(battery_management_tests PRIVATE power_core)
+target_link_libraries(battery_management_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME battery_management_tests COMMAND battery_management_tests)

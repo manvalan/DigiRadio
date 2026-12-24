@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DB3-D585-C9CE-0ECF
+// uses-cert: stamp-file GOLD A79C-71E7-210E-1660
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -84,6 +84,7 @@
 #include "boot_shell/safe_wifi_credentials.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "platform_side.hpp"
+#include "roaming_side.hpp"
 #include "setup_ap/ap_state_cell.hpp"
 #include "setup_ap_wiring.hpp"
 #include "core/monotonic_clock.hpp"
@@ -185,29 +186,6 @@ struct Link {
     boot_shell::DelayAdapter delay;
     /// Task seam the confirm loop starts through.
     boot_shell::IdfTaskApi& tasks;
-};
-
-/// Roaming between the nodes of the network: the update state that it reads,
-/// the service and what the Wi-Fi task runs.
-// uses-cert: stamp GOLD CF57-7BD1-DCEF-C08F
-struct Roaming {
-    /// Builds the roaming over the radio seams, the station and the sink of
-    /// the firmware image.
-    Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
-            boot::IOtaSink& sink);
-
-    /// Tells whether an update is being received: wraps the sink.
-    boot::OtaActivitySink update;
-    /// Roaming interface of the core over the seam.
-    boot_shell::EspWifiRoaming radio;
-    /// Wi-Fi status: written by the Wi-Fi task, read by the health card.
-    boot::WifiStatusCell status;
-    /// Looks at the signal and moves to a better node.
-    boot::RoamingService service;
-    /// The service, at most once in every roaming poll period.
-    boot::ThrottledPeriodic poll;
-    /// What the Wi-Fi task runs: the station, then the throttled service.
-    boot::PeriodicPair loop;
 };
 
 // uses-cert: stamp GOLD 4285-8D69-604C-1C2C
@@ -355,7 +333,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD C065-B380-D56B-8D79
+// uses-cert: stamp GOLD 07CF-4709-39D7-6D1D
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F275-501A-75F1-0845
+// uses-cert: stamp-file GOLD F4E5-15FE-90BC-A13B
 /// @file
 /// Host tests of the status and fault registers of the BQ25896.
 
@@ -178,6 +178,7 @@ TEST(Bq25896Status, AStatusByteWithoutItsFixedBitIsNeverAStatus)
     EXPECT_EQ(status.error(), PlatformError::Driver);
 }
 
+// uses-cert: stamp GOLD 41E3-F16F-25E1-9C98
 TEST(Bq25896Status, NamesEverySourceOfVbusStat)
 {
     using power::ChargerByte;
@@ -195,6 +196,7 @@ TEST(Bq25896Status, NamesEverySourceOfVbusStat)
               InputSource::Other);
 }
 
+// uses-cert: stamp GOLD 9E9C-4D11-E7EF-79A0
 TEST(Bq25896Status, TheStatusCarriesTheSource)
 {
     RecordingI2cBus bus;
@@ -205,6 +207,7 @@ TEST(Bq25896Status, TheStatusCarriesTheSource)
     EXPECT_EQ(status->source, power::InputSource::Adapter);
 }
 
+// uses-cert: stamp GOLD 9E0D-A906-9BFA-B576
 TEST(Bq25896Status, DecodesTheThermalAndInputLimits)
 {
     using power::ChargerByte;
@@ -228,6 +231,7 @@ TEST(Bq25896Status, DecodesTheThermalAndInputLimits)
               power::InputLimit::Current);
 }
 
+// uses-cert: stamp GOLD 48D8-9AAE-2E50-1494
 TEST(Bq25896Status, TheAdcReadsTheRegulation)
 {
     RecordingI2cBus bus;

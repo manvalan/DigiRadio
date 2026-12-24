@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 185D-BD8E-099F-C33B
+// uses-cert: stamp-file GOLD C9A4-6E24-5AEA-65BE
 /// @file
 /// What is known of the power parts after a round of readings.
 #pragma once
@@ -26,7 +26,7 @@ enum class ChargerHealth : std::uint8_t {
 };
 
 /// What a round read of a charger that answered.
-// uses-cert: stamp GOLD 6B79-75C8-FF3D-66EA
+// uses-cert: stamp GOLD E12A-5036-5CC0-B354
 struct ChargerReading {
     /// Charge phase, input and faults.
     ChargerStatus status;

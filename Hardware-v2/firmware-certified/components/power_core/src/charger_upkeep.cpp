@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E803-26E0-EBC5-CD38
+// uses-cert: stamp-file GOLD B7D1-B3B8-C059-0006
 /// @file
 /// Keeps the safe configuration of the charger for the whole run.
 
@@ -21,7 +21,7 @@ bool watchdogExpired(const std::optional<FaultReading>& faults) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8879-B3CB-CA15-3B51
+// uses-cert: stamp GOLD D9FB-93EA-60A5-BA32
 platform::PlatformStatus ChargerUpkeep::tick(
     const std::optional<FaultReading>& faults, core::Instant<core::ms> now)
 {
@@ -49,7 +49,7 @@ ReapplyCount ChargerUpkeep::reapplied() const noexcept
     return reapplied_;
 }
 
-// uses-cert: stamp GOLD 1D12-0C79-CDC6-B93C
+// uses-cert: stamp GOLD D83D-34EE-9CE1-5B2C
 platform::PlatformStatus ChargerUpkeep::retry(core::Instant<core::ms> now)
 {
     // The first round only starts the wait. A clock that went back counts

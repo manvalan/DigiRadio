@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5390-A061-AF2E-18CF
+// uses-cert: stamp-file GOLD FA44-9C90-BDA3-10F9
 /// @file
 /// Keeps the charge enable as the declared battery requires.
 #pragma once
@@ -33,7 +33,7 @@ struct ChargeKeeperParts {
 /// Charges a declared battery and no other, and none while a fault is
 /// present or cooling. It runs in the power task, the
 /// only writer of the charger.
-// uses-cert: stamp GOLD 76A1-FCD1-F7B9-A4D0
+// uses-cert: stamp GOLD 05CC-5B0C-6208-6423
 class ChargeKeeper {
 public:
     /// Takes the parts without touching them.
@@ -43,9 +43,9 @@ public:
     {
     }
 
-    /// Takes the temperature verdict the next tick follows; Unknown until
-    /// the first call, which holds nothing.
-    void noteTemperature(TemperatureVerdict verdict) noexcept;
+    /// Takes the die reading and verdict the next tick follows; Unknown
+    /// until the first call, which holds nothing.
+    void noteTemperature(const DieNote& note) noexcept;
 
     /// Keeps the safe configuration first (ChargerUpkeep), then enables or
     /// disables the charge according to the declaration, the faults just
@@ -82,7 +82,7 @@ private:
     ChargerUpkeep upkeep_;
     FaultHold hold_;
     ChargeDecision decision_;
-    TemperatureVerdict temperature_{TemperatureVerdict::Unknown};
+    DieNote temperature_{};
 };
 
 }  // namespace power

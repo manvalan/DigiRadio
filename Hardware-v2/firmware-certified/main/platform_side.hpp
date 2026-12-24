@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E60-9B68-9DF4-96C2
+// uses-cert: stamp-file GOLD 8B34-D2CD-2AEA-4F4B
 /// @file
 /// The platform groups of the board: the analog power switch and pins, the
 /// gate over them, the I2C bus, the charger and the EEPROM.
@@ -20,6 +20,7 @@
 #include "power/max17048.hpp"
 #include "power/power_alert.hpp"
 #include "power/power_boot.hpp"
+#include "power_shell/idf_core_temperature.hpp"
 #include "storage/eeprom24.hpp"
 #include "storage_shell/idf_clock.hpp"
 #include "storage_shell/idf_yield.hpp"
@@ -48,7 +49,7 @@ struct BusSide {
 
 /// The charger and the power boot that leaves the analog domain off and
 /// the charge configured and off, with the gauge and the alert line.
-// uses-cert: stamp GOLD 70FE-73CF-E161-BA4E
+// uses-cert: stamp GOLD 8C3D-0B08-0F75-E32D
 struct ChargeSide {
     /// Builds the charger over the bus and the boot over the gate.
     ChargeSide(platform::AnalogGate& gate, platform::II2cBus& bus);
@@ -64,6 +65,8 @@ struct ChargeSide {
     power::Max17048 gauge;
     /// The alert line of the charger and the gauge.
     power::PowerAlert alert;
+    /// The die sensor that stands in for the cell temperature.
+    power_shell::IdfCoreTemperature dieTemperature;
 };
 
 /// The EEPROM of the identifier, with the time it waits with.

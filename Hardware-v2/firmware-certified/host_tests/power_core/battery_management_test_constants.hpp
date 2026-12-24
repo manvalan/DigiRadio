@@ -1,3 +1,4 @@
+// uses-cert: stamp-file GOLD FE80-FA5A-CA82-048F
 /// @file
 /// Values of the tests of the battery management (batteria/02-analisi-
 /// piano.md). Values only, so that every number has one name.
@@ -55,5 +56,40 @@ constexpr core::Temperature<core::degC> kInHotBand{
 /// One degree below the hot resume.
 constexpr core::Temperature<core::degC> kBelowHotResume{
     core::TemperatureInterval<core::degC>{59}};
+
+/// CONFIG as the gauge starts: RCOMP 0x97, ATHD 4 %.
+constexpr std::uint16_t kResetConfigWord = 0x971C;
+/// CONFIG with the alert bit raised over the board word.
+constexpr std::uint16_t kAlertedConfigWord = 0x9736;
+/// The board CONFIG word the keeper writes.
+constexpr std::uint16_t kExpectedConfigWord = 0x9716;
+/// VALRT as the gauge starts: no voltage alert.
+constexpr std::uint16_t kResetVoltageAlertWord = 0x00FF;
+/// The board VALRT word: 3300 mV and 4300 mV.
+constexpr std::uint16_t kExpectedVoltageAlertWord = 0xA5D7;
+/// VRESET/ID as the gauge starts: 3.0 V, chip ID 0x5A.
+constexpr std::uint16_t kResetResetWord = 0x965A;
+/// VRESET/ID after the setup: 2.52 V, comparator off, ID kept.
+constexpr std::uint16_t kExpectedResetWord = 0x7F5A;
+/// STATUS with only the reset indicator.
+constexpr std::uint16_t kResetIndicatorWord = 0x0100;
+/// STATUS with the low-voltage and the 1 % change alerts.
+constexpr std::uint16_t kAlertsWord = 0x2400;
+/// CRATE of -16 steps, as two's complement.
+constexpr std::uint16_t kFallingRateWord = 0xFFF0;
+/// The rate that word holds.
+constexpr std::int16_t kFallingRateSteps = -16;
+/// SOC register at 50 %.
+constexpr std::uint16_t kHalfCharge = 0x3200;
+/// A rate of 20.8 %/h, in steps of 0.208 %/h.
+constexpr std::int16_t kBriskRateSteps = 100;
+/// A rate below the smallest one worth an estimate.
+constexpr std::int16_t kTinyRateSteps = 2;
+/// From 50 % to the 3 % cut at 20.8 %/h: 47 / 20.8 h, rounded down.
+constexpr std::int64_t kHalfToEmptySeconds = 8134;
+/// From 50 % to full at 20.8 %/h: 50 / 20.8 h, rounded down.
+constexpr std::int64_t kHalfToFullSeconds = 8653;
+/// A cell voltage for levels built by hand.
+constexpr core::Voltage<core::mV> kSomeCellVoltage{3800};
 
 }  // namespace power_test

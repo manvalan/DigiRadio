@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FED1-FBE8-2DA3-3737
+// uses-cert: stamp-file GOLD 8EE7-7C3E-83D9-FD5C
 /// @file
 /// What the charge keeper decided at its last round, and why.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "core/id.hpp"
+#include "power/charge_temperature.hpp"
 #include "power/i_battery_fitment.hpp"
 
 namespace power {
@@ -51,7 +52,7 @@ enum class ChargeState : std::uint8_t {
 
 /// The outcome of one round of the keeper. By default, before the first
 /// round, nothing is known of the charge.
-// uses-cert: stamp GOLD 2664-8621-6903-EA79
+// uses-cert: stamp GOLD 7183-B22E-E03E-AAB2
 struct ChargeDecision {
     /// CHG_CONFIG after the round.
     ChargeState state{ChargeState::Unknown};
@@ -61,6 +62,8 @@ struct ChargeDecision {
     BatteryFitted battery{BatteryFitted::No};
     /// New start-ups of the charger so far.
     ReapplyCount reapplied{0};
+    /// The die temperature the round followed.
+    DieNote temperature{};
 };
 
 }  // namespace power
