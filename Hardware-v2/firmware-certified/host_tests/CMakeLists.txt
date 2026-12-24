@@ -2299,7 +2299,8 @@ add_test(NAME u3_prober_tests COMMAND u3_prober_tests)
 # Whole-file store of the filesystem.
 target_sources(storage_core PRIVATE
   ../components/storage_core/src/file_name.cpp
-  ../components/storage_core/src/file_store.cpp)
+  ../components/storage_core/src/file_store.cpp
+  ../components/storage_core/src/file_room.cpp)
 
 add_executable(file_store_tests storage_core/file_store_tests.cpp)
 target_link_libraries(file_store_tests PRIVATE storage_core GTest::gtest_main)
@@ -2329,7 +2330,8 @@ add_test(NAME fs_service_tests COMMAND fs_service_tests)
 
 # File adapter of the filesystem, on a temporary directory.
 add_library(storage_posix_io
-  ../components/storage_shell/src/posix_file_io.cpp)
+  ../components/storage_shell/src/posix_file_io.cpp
+  ../components/storage_shell/src/posix_paths.cpp)
 target_include_directories(storage_posix_io PUBLIC
   ../components/storage_shell/include)
 target_link_libraries(storage_posix_io PUBLIC storage_core)

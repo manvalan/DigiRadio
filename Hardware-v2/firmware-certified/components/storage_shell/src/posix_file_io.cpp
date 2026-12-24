@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FBA-E7CE-2A48-2ADE
+// uses-cert: stamp-file GOLD 0116-7EA6-7A0D-301A
 /// @file
 /// File calls of the adapter; every failure of the C library is reported.
 #include "storage_shell/posix_file_io.hpp"
@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "storage/fs_limits.hpp"
+#include "storage_shell/posix_paths.hpp"
 #include "storage_shell/storage_shell_constants.hpp"
 
 namespace storage_shell {
@@ -84,11 +85,11 @@ std::expected<void, FsFileError> writeAll(
 }  // namespace
 
 std::expected<std::optional<core::Size<core::bytes>>, FsFileError>
-// uses-cert: stamp GOLD CB0D-B719-9941-C103
+// uses-cert: stamp GOLD FA2C-4B98-BEDC-6C5E
 PosixFileIo::size(const storage::FileName& name) const
 {
     struct stat facts {};
-    if (::stat(pathOf(name).c_str(), &facts) == 0) {
+    if (::stat(pathIn(root_, name).c_str(), &facts) == 0) {
         return core::Size<core::bytes>{facts.st_size};
     }
     if (errno == ENOENT) {
@@ -97,12 +98,12 @@ PosixFileIo::size(const storage::FileName& name) const
     return std::unexpected{FsFileError::Io};
 }
 
-// uses-cert: stamp GOLD 7F42-B8F9-6B84-2F9E
+// uses-cert: stamp GOLD 4949-F68D-6821-4315
 std::expected<core::Size<core::bytes>, FsFileError> PosixFileIo::readAt(
     const storage::FileName& name, core::Size<core::bytes> offset,
     std::span<std::uint8_t> out) const
 {
-    const Stream stream{std::fopen(pathOf(name).c_str(), "rb")};
+    const Stream stream{std::fopen(pathIn(root_, name).c_str(), "rb")};
     if (!stream) {
         return lastFailure();
     }
@@ -118,41 +119,42 @@ std::expected<core::Size<core::bytes>, FsFileError> PosixFileIo::readAt(
     return core::Size<core::bytes>{static_cast<std::int64_t>(got)};
 }
 
-// uses-cert: stamp GOLD 5F8D-AB0D-C6FF-F206
+// uses-cert: stamp GOLD 8DD8-7E4C-6D6D-FAAC
 std::expected<void, FsFileError> PosixFileIo::writeTemp(
     const storage::FileName& name, std::span<const std::uint8_t> data)
 {
     if (::mkdir(root_.c_str(), kDirectoryMode) != 0 && errno != EEXIST) {
         return std::unexpected{FsFileError::Io};
     }
-    Stream stream{std::fopen(tempPathOf(name).c_str(), "wb")};
+    Stream stream{std::fopen(tempPathIn(root_, name).c_str(), "wb")};
     if (!stream) {
         return std::unexpected{FsFileError::Io};
     }
     return writeAll(std::move(stream), data);
 }
 
-// uses-cert: stamp GOLD C093-8194-9BB2-C49C
+// uses-cert: stamp GOLD 898E-4AED-F2CA-BDA6
 std::expected<void, FsFileError> PosixFileIo::commitTemp(
     const storage::FileName& name)
 {
-    if (std::rename(tempPathOf(name).c_str(), pathOf(name).c_str()) != 0) {
+    const std::string from = tempPathIn(root_, name);
+    if (std::rename(from.c_str(), pathIn(root_, name).c_str()) != 0) {
         return std::unexpected{FsFileError::Io};
     }
     return {};
 }
 
-// uses-cert: stamp GOLD 1E29-E4E8-AC87-ED73
+// uses-cert: stamp GOLD 02AE-4E54-63C4-F3A0
 std::expected<void, FsFileError> PosixFileIo::remove(
     const storage::FileName& name)
 {
-    if (::unlink(pathOf(name).c_str()) != 0) {
+    if (::unlink(pathIn(root_, name).c_str()) != 0) {
         return lastFailure();
     }
     return {};
 }
 
-// uses-cert: stamp GOLD 5352-F736-8B8D-4D56
+// uses-cert: stamp GOLD 05BD-2E74-031F-3EB5
 std::expected<storage::FileCount, FsFileError> PosixFileIo::fileCount() const
 {
     const auto names = namesIn(root_);
@@ -166,7 +168,7 @@ std::expected<storage::FileCount, FsFileError> PosixFileIo::fileCount() const
     return storage::FileCount{count};
 }
 
-// uses-cert: stamp GOLD 7F08-AC90-C7FD-DBD6
+// uses-cert: stamp GOLD 53E2-8442-A30F-6285
 std::expected<void, FsFileError> PosixFileIo::removeLeftovers()
 {
     const auto names = namesIn(root_);
@@ -181,18 +183,6 @@ std::expected<void, FsFileError> PosixFileIo::removeLeftovers()
         }
     }
     return result;
-}
-
-// uses-cert: stamp GOLD 70B9-A76A-C7DE-398F
-std::string PosixFileIo::pathOf(const storage::FileName& name) const
-{
-    return root_ + '/' + name.text();
-}
-
-// uses-cert: stamp GOLD 0287-F666-D731-77FA
-std::string PosixFileIo::tempPathOf(const storage::FileName& name) const
-{
-    return pathOf(name) + std::string{storage::kTempSuffix};
 }
 
 }  // namespace storage_shell

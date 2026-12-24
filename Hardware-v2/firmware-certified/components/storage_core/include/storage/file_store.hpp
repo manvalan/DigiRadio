@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC3C-E412-451A-3FD4
+// uses-cert: stamp-file GOLD D333-6A74-5D28-29F3
 /// @file
 /// Whole files, replaced atomically and only when they change.
 #pragma once
@@ -37,7 +37,7 @@ public:
 };
 
 /// The store over the raw files. Not safe between tasks: FsService is.
-// uses-cert: stamp GOLD 6A18-F958-D20C-BF02
+// uses-cert: stamp GOLD 3345-B7AF-22DB-CC5F
 class FileStore final : public IFileStore {
 public:
     /// Uses the files and the volume, which must outlive the store.
@@ -77,14 +77,6 @@ private:
     /// Size of a file of the mounted volume that must exist.
     [[nodiscard]] std::expected<core::Size<core::bytes>, FsFileError>
     storedSize(const FileName& name) const;
-
-    /// Fails with Full unless twice the size and a slot are free.
-    [[nodiscard]] std::expected<void, FsFileError> requireRoom(
-        const FileName& name, std::span<const std::uint8_t> data) const;
-
-    /// Fails with Full when a new name finds no slot.
-    [[nodiscard]] std::expected<void, FsFileError> requireSlot(
-        const FileName& name) const;
 
     IFileIo& io_;
     const IFsVolume& volume_;
