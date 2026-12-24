@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 96AE-1C6D-5AD9-0430
+// uses-cert: stamp-file GOLD D6AC-D012-A630-8E86
 /// @file
 /// Values of the host tests of the peripheral checks, written by hand from
 /// the sheet.
@@ -19,8 +19,8 @@ inline constexpr std::uint32_t kNeverExpiresMs = 0;
 
 /// The longest a pass of each check counts, in the order of the list.
 inline constexpr std::array<std::uint32_t, diag::kPeripheralCheckCount>
-    kSheetAgesMs = {3000,   3000, 180000, 180000, 0,      3000,
-                    3000,   3000, 180000, 0,      3000};
+    kSheetAgesMs = {10000,  10000, 180000, 180000, 0,      3000,
+                    3000,   3000, 180000, 0,      10000};
 
 /// Clock reading just after the wrap.
 inline constexpr std::uint32_t kAfterWrapMs = 9;
@@ -54,5 +54,15 @@ inline constexpr std::uint64_t kTenMinutesMs = 600000;
 
 /// One minute past the hour of the trial of an image, in ms.
 inline constexpr std::uint64_t kSixtyOneMinutesMs = 3660000;
+
+/// Age of the last power reading when one pass of the services loop is
+/// held for its whole call bound (2 s) after a poll period (1 s), plus one
+/// period of the loop (100 ms), in ms.
+inline constexpr std::uint64_t kHeldLoopAgeMs = 3100;
+
+/// The power checks, fed by the same poll of the services loop.
+inline constexpr std::array kPowerChecks = {diag::PeripheralCheck::Charger,
+                                            diag::PeripheralCheck::Gauge,
+                                            diag::PeripheralCheck::Battery};
 
 }  // namespace diag_test

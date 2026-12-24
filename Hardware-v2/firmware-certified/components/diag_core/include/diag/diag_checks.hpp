@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9FB-F569-A6BB-4C01
+// uses-cert: stamp-file GOLD 29EA-81EF-1AB0-2B7D
 /// @file
 /// The fixed list of the peripheral checks, their names and the sizes of a
 /// reading. This file holds values only. The Wi-Fi is not listed: it is a
@@ -115,8 +115,9 @@ inline constexpr std::array kBootCheckNames = {
     kTaskHeartbeatName, kGuardWriteName, kSafeSlotName};
 
 /// How long a pass of the charger, the gauge and the battery counts, in ms:
-/// three periods of the power poll.
-inline constexpr std::uint32_t kPowerMaxAgeMs = 3000;
+/// ten periods of the power poll, so that one pass of the services loop held
+/// up to its call bound (2 s) does not drop the hour of the trial.
+inline constexpr std::uint32_t kPowerMaxAgeMs = 10000;
 /// How long a pass of U3, U7 and the stored tuner images counts, in ms:
 /// three periods of their reading.
 inline constexpr std::uint32_t kIdentityMaxAgeMs = 180000;
