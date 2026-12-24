@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1808-E27E-81CF-01E0
+// uses-cert: stamp-file GOLD E31D-E263-684B-A577
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -14,21 +14,26 @@ RadioStores::RadioStores(boot_shell::IEspNvsApi& nvs,
 }
 
 /// The IDF seams need nothing; the records need the NVS and the EEPROM.
-// uses-cert: stamp GOLD 37B0-1454-4768-F74B
+// uses-cert: stamp GOLD AA07-E4B9-C6E6-0131
 RadioSeamParts::RadioSeamParts(boot_shell::IEspNvsApi& nvs,
-                               storage::Eeprom24& eeprom)
-    : stores(nvs, eeprom)
+                               storage::Eeprom24& eeprom,
+                               const storage::IFileReader& files)
+    : u3(files), stores(nvs, eeprom)
 {
 }
 
-/// The radio reads the analog gate through the same view as the confirm.
-// uses-cert: stamp GOLD 50CD-7110-C383-67DA
+/// The radio reads the analog gate through the same view as the confirm,
+/// and its images on U3 through the reader of the fs side, which runs the
+/// first copy once the volume is mounted, before the services task starts.
+// uses-cert: stamp GOLD 5125-89CE-2AAD-168E
 RadioSide::RadioSide(const ServicesParts& parts,
-                     const boot::IAnalogView& analog)
-    : seams(parts.storage.nvs, parts.platform.memory.eeprom),
+                     const boot::IAnalogView& analog, FsSide& fs)
+    : seams(parts.storage.nvs, parts.platform.memory.eeprom,
+            fs.files.reader),
       analog(analog),
       diagnosis(parts.link.clock)
 {
+    fs.hook(seams.mirror);
 }
 
 /// Every tuner route goes through the command gate of the HTTP channel.

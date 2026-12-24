@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CD3-AC7F-5A45-BC59
+// uses-cert: stamp-file GOLD FE21-8DD5-05BA-2237
 /// @file
 /// Names, counts and outcomes of the files of the volume.
 #pragma once

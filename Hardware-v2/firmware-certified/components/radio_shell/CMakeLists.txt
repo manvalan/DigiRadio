@@ -8,7 +8,6 @@ idf_component_register(
         "src/idf_radio_signals.cpp"
         "src/store_flash_reader.cpp"
         "src/u3_image_file.cpp" "src/image_mirror.cpp"
-        "src/absent_u3_store.cpp"
         "src/idf_flash_chip_api.cpp"
         "src/idf_rtos_tick_api.cpp"
         "src/nvs_af_settings_store.cpp" "src/nvs_antenna_store.cpp" "src/nvs_xtal_store.cpp" "src/eeprom_xtal_record.cpp"

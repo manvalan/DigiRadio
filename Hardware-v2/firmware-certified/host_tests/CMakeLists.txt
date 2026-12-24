@@ -1661,7 +1661,6 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/store_flash_reader.cpp
   ../components/radio_shell/src/u3_image_file.cpp
   ../components/radio_shell/src/image_mirror.cpp
-  ../components/radio_shell/src/absent_u3_store.cpp
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
   ../components/radio_shell/src/nvs_af_settings_store.cpp

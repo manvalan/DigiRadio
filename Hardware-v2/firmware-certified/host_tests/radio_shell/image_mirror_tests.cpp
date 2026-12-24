@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2029-9CB0-79E2-1BFD
+// uses-cert: stamp-file GOLD 32F3-D47A-A90A-FF26
 /// @file
 /// Host tests of the image file on U3 and of its first fill.
 
@@ -11,7 +11,6 @@
 #include "../radio_core/fake_flash_reader.hpp"
 #include "fake_files.hpp"
 #include "radio/chosen_images.hpp"
-#include "radio_shell/absent_u3_store.hpp"
 #include "radio_shell/image_mirror.hpp"
 #include "radio_shell/u3_image_constants.hpp"
 #include "radio_shell/u3_image_file.hpp"
@@ -214,15 +213,3 @@ TEST(U3ImageFile, SaysWhyItCannotBeUsed)
     EXPECT_EQ(rig.u3.unavailability(), FallbackReason::ReadFailed);
 }
 
-/// An image without the filesystem never reads U3.
-// uses-cert: stamp GOLD 3B6A-47A0-29C4-8D14
-TEST(AbsentU3Store, IsNeverMounted)
-{
-    const radio_shell::AbsentU3Store u3;
-    std::array<std::uint8_t, 1> out{};
-    EXPECT_EQ(u3.unavailability(), FallbackReason::NotMounted);
-    EXPECT_FALSE(
-        u3.read(radio::StoreOffset{radio_shell_test::FakeFiles::bytesOf(0)},
-                out)
-            .has_value());
-}
