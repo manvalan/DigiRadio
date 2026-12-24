@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4999-6459-2686-FE74
+// uses-cert: stamp-file GOLD F0CB-EAB0-35E2-E045
 /// @file
 /// The single owner of the SPI host that the radio and the DSP share.
 
@@ -6,14 +6,14 @@
 
 namespace platform {
 
-// uses-cert: stamp GOLD 76A2-6931-3533-8C49
+// uses-cert: stamp GOLD F582-6525-5002-E905
 SharedSpiBus::SharedSpiBus(const SharedSpiSeams& seams,
                            const SharedSpiWiring& wiring) noexcept
     : power_(seams.power), session_(seams.api, wiring)
 {
 }
 
-// uses-cert: stamp GOLD 43C1-9BB4-324D-3D6A
+// uses-cert: stamp GOLD 45B3-8010-C126-0EDA
 PlatformResult<core::Size<core::bytes>> SharedSpiBus::transfer(
     SpiAudioChip chip, const SpiFrame& frame)
 {
@@ -25,7 +25,7 @@ PlatformResult<core::Size<core::bytes>> SharedSpiBus::transfer(
     return session_.transfer(chip, frame);
 }
 
-// uses-cert: stamp GOLD 82BD-66C2-B26B-0824
+// uses-cert: stamp GOLD 2815-C428-A336-E705
 PlatformStatus SharedSpiBus::follow()
 {
     // The epoch is read first: a power cycle in between reopens again.
@@ -44,14 +44,14 @@ PlatformStatus SharedSpiBus::follow()
     return reopened;
 }
 
-// uses-cert: stamp GOLD 19ED-5FEC-BA7E-BFD1
+// uses-cert: stamp GOLD DB95-2FCD-7FC0-4628
 SharedSpiDevice::SharedSpiDevice(SharedSpiBus& bus,
                                  SpiAudioChip chip) noexcept
     : bus_(bus), chip_(chip)
 {
 }
 
-// uses-cert: stamp GOLD 20DC-EA90-FB51-FF19
+// uses-cert: stamp GOLD 2D33-EE5A-5BB8-699F
 PlatformResult<core::Size<core::bytes>> SharedSpiDevice::transfer(
     std::span<const std::uint8_t> out, std::span<std::uint8_t> in)
 {

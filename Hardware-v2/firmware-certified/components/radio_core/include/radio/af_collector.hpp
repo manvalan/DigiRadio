@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F143-E290-B5DB-90CD
+// uses-cert: stamp-file GOLD 3C15-389A-7797-A2FA
 /// @file
 /// Alternative frequencies from group 0A.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio {
 
 /// Collects the AF codes of clean 0A groups.
-// uses-cert: stamp GOLD 4370-9D34-D676-DE92
+// uses-cert: stamp GOLD F119-95D0-4D8E-AF0E
 class AfCollector {
 public:
     /// Takes the two codes of a 0A group; other groups are ignored.

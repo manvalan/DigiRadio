@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F179-D3D3-1DCF-0BAB
+// uses-cert: stamp-file GOLD 8757-BB37-D633-827E
 /// @file
 /// Power-up sequence of the BT1058: pins, waits and the sign of life.
 #pragma once
@@ -34,7 +34,7 @@ enum class BtPhase {
 };
 
 /// What the sequencer reads at each step.
-// uses-cert: stamp GOLD 6B47-5292-1901-D95E
+// uses-cert: stamp GOLD 72DA-395F-DCB7-BCC2
 struct BtSignals {
     /// State of the analog supply.
     AnalogState analog;
@@ -45,7 +45,7 @@ struct BtSignals {
 /// Drives the module through reset and power-up, on the instant it is
 /// given. With the analog supply off it drives nothing: both pins are
 /// released, from the very first step.
-// uses-cert: stamp GOLD 0ADF-358E-2054-19E7
+// uses-cert: stamp GOLD ABA9-8BB7-6FDF-53A2
 class BtPowerSequencer {
 public:
     /// Works on the pins, which must outlive it.

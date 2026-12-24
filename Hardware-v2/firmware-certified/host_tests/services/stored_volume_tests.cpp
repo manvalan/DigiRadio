@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FED-66CA-9724-4A8E
+// uses-cert: stamp-file GOLD 9AF9-687F-CBE9-A6FF
 /// @file
 /// Tests of the volume as the stored formats spell it.
 
@@ -15,7 +15,7 @@ namespace {
 using namespace svc_test;
 using Bytes = std::vector<std::uint8_t>;
 
-// uses-cert: stamp GOLD 7533-9815-AC11-CAA2
+// uses-cert: stamp GOLD 312F-D7DA-4F2A-0590
 TEST(StoredVolume, IsWrittenInTenthsLowByteFirst)
 {
     Bytes bytes;
@@ -23,7 +23,7 @@ TEST(StoredVolume, IsWrittenInTenthsLowByteFirst)
     EXPECT_EQ(bytes, (Bytes{kTenthsLowByte, kTenthsHighByte}));
 }
 
-// uses-cert: stamp GOLD 9606-0819-9CE8-5F23
+// uses-cert: stamp GOLD CD98-32F8-3D1D-1C98
 TEST(StoredVolume, IsReadBackFromItsOffset)
 {
     const Bytes tenths{kBefore, kTenthsLowByte, kTenthsHighByte};
@@ -32,14 +32,14 @@ TEST(StoredVolume, IsReadBackFromItsOffset)
     EXPECT_EQ(svc::readVolume(loudest, 0), kLoudestVolume);
 }
 
-// uses-cert: stamp GOLD BB5A-04BD-611A-99F9
+// uses-cert: stamp GOLD C3FC-81D3-A347-E665
 TEST(StoredVolume, OutsideTheRangeIsNothing)
 {
     const Bytes bytes{kAboveRangeLowByte, 0};
     EXPECT_FALSE(svc::readVolume(bytes, 0));
 }
 
-// uses-cert: stamp GOLD 6B0C-4818-211B-3195
+// uses-cert: stamp GOLD E1C5-BB2D-32EA-CBD2
 TEST(StoredVolume, AWholeDecibelByteIsWidenedInPlace)
 {
     const Bytes old{kBefore, kOldVolumeByte, kAfter};

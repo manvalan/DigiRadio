@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D823-5065-4368-F00E
+// uses-cert: stamp-file GOLD 5B52-9D7B-3B21-7FBA
 /// @file
 /// A channel of the DAB Band III plan.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio {
 
 /// Tag of a position in the plan of channels.
-// uses-cert: stamp GOLD 0E19-7DAA-7C80-9C22
+// uses-cert: stamp GOLD 59DA-44B7-CDFC-3216
 struct DabChannelTag {
     using Rep = std::uint8_t;
 };
@@ -24,7 +24,7 @@ struct DabChannelTag {
 using DabChannelIndex = core::Id<DabChannelTag>;
 
 /// One channel of the plan. It can only hold an index that exists.
-// uses-cert: stamp GOLD 587D-437C-E3F4-1FBC
+// uses-cert: stamp GOLD 34F1-75CB-4E49-89B8
 class DabChannel {
 public:
     /// Channel at index in the plan; BadArgument past the last one.

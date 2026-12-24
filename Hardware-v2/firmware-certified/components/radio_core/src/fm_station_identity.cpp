@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00A6-3191-B04E-6871
+// uses-cert: stamp-file GOLD 6022-FC5F-AB85-AA19
 /// @file
 /// The FM station reader.
 
@@ -6,19 +6,19 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 2ED1-3BA5-C28E-4C40
+// uses-cert: stamp GOLD EC19-D499-72AE-02E1
 std::optional<FmStation> FmStationReader::station() const
 {
     return station_;
 }
 
-// uses-cert: stamp GOLD 226F-845D-4B3F-A571
+// uses-cert: stamp GOLD A769-7C14-E41B-9E6D
 void FmStationReader::forget() noexcept
 {
     station_.reset();
 }
 
-// uses-cert: stamp GOLD AB50-F4BC-F868-34AF
+// uses-cert: stamp GOLD 3610-45A2-C3B7-B9D9
 RadioStatus FmStationReader::read(RadioHardware& radio)
 {
     const RadioStatus polled = radio.tuners.fm().pollRds();

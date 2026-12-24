@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 87F8-88E3-7103-7AC6
+// uses-cert: stamp-file GOLD 641F-0F6F-E339-0E26
 /// @file
 /// The search and the connections of the API.
 
@@ -15,7 +15,7 @@ namespace bt_api {
 namespace {
 
 /// The speakers as the API lists them, numbered from zero.
-// uses-cert: stamp GOLD 3BD7-289F-07BF-1469
+// uses-cert: stamp GOLD 8B4B-0A32-56E6-DED2
 std::vector<api::BtScanHit> hitsOf(const bt1058::BtScanList& found)
 {
     std::vector<api::BtScanHit> hits;
@@ -30,7 +30,7 @@ std::vector<api::BtScanHit> hitsOf(const bt1058::BtScanList& found)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 47EE-AD61-89A5-E402
+// uses-cert: stamp GOLD 0448-38F6-8449-60D0
 BtDiscoveryAdapter::BtDiscoveryAdapter(
     BtJobClient& client, api::IBluetoothSpeakerStore& store) noexcept
     : client_(client), store_(store)
@@ -38,7 +38,7 @@ BtDiscoveryAdapter::BtDiscoveryAdapter(
 }
 
 std::expected<std::vector<api::BtScanHit>, api::PortFailure>
-// uses-cert: stamp GOLD D65D-CB6F-7B4F-12CE
+// uses-cert: stamp GOLD 8B9B-3CFB-C0EC-EA8E
 BtDiscoveryAdapter::scan(api::BtScanDuration duration,
                          core::Delay<core::ms> deadline)
 {
@@ -48,7 +48,7 @@ BtDiscoveryAdapter::scan(api::BtScanDuration duration,
         .transform(hitsOf);
 }
 
-// uses-cert: stamp GOLD 94E5-C28F-0102-6730
+// uses-cert: stamp GOLD 994A-19DC-7BA3-3CC8
 std::expected<void, api::PortFailure> BtDiscoveryAdapter::connect(
     const api::BtConnectRequest& request, core::Delay<core::ms> deadline)
 {
@@ -59,7 +59,7 @@ std::expected<void, api::PortFailure> BtDiscoveryAdapter::connect(
     return store_.save(api::BtSpeaker{request.mac, request.name});
 }
 
-// uses-cert: stamp GOLD AA06-D6E5-ECBE-2122
+// uses-cert: stamp GOLD 04B4-72E0-EDCD-DF77
 std::expected<void, api::PortFailure> BtDiscoveryAdapter::reconnect(
     core::Delay<core::ms> deadline)
 {
@@ -73,7 +73,7 @@ std::expected<void, api::PortFailure> BtDiscoveryAdapter::reconnect(
     return link((*saved)->mac, deadline);
 }
 
-// uses-cert: stamp GOLD 7480-0313-CDF4-9C1F
+// uses-cert: stamp GOLD 3B26-7785-7FEC-5EFE
 std::expected<void, api::PortFailure> BtDiscoveryAdapter::link(
     const core::MacAddress& mac, core::Delay<core::ms> deadline)
 {

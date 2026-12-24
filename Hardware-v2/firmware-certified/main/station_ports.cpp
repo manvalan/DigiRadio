@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DCA-CC89-F103-BF46
+// uses-cert: stamp-file GOLD A079-D154-257F-7898
 /// @file
 /// Where the station routes of this board reach: the parts of the audio
 /// side. Apart from station_routes.cpp, which the host tests build.
@@ -7,7 +7,7 @@
 namespace firmware {
 
 /// The playback memory is the listener's choice the resume reads back.
-// uses-cert: stamp GOLD 9EDE-E65F-7534-0DA9
+// uses-cert: stamp GOLD 8172-3CA9-AB02-EDD1
 StationPorts stationPortsOf(AudioSide& audio,
                             const core::IMonotonicClock& clock) noexcept
 {

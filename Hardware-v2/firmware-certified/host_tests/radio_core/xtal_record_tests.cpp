@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8AE7-CF41-D995-2F98
+// uses-cert: stamp-file GOLD E499-974B-B23F-A5F9
 /// @file
 /// Tests of the two crystal records.
 
@@ -15,7 +15,7 @@
 namespace {
 
 /// The NVS image with one byte changed.
-// uses-cert: stamp GOLD D589-290B-2637-24DC
+// uses-cert: stamp GOLD 15E2-854A-0566-F96B
 std::vector<std::uint8_t> spoiled(std::size_t at, std::uint8_t value)
 {
     std::vector<std::uint8_t> image(radio_test::kRecordImage.begin(),
@@ -25,7 +25,7 @@ std::vector<std::uint8_t> spoiled(std::size_t at, std::uint8_t value)
 }
 
 /// The NVS image of another version, with the CRC of its own bytes.
-// uses-cert: stamp GOLD 3248-4ECD-F33B-8912
+// uses-cert: stamp GOLD 4556-799B-EC41-24C0
 std::vector<std::uint8_t> resealed(std::uint8_t version)
 {
     auto image = spoiled(radio_test::kSpoiledVersionAt, version);
@@ -39,7 +39,7 @@ std::vector<std::uint8_t> resealed(std::uint8_t version)
 }
 
 /// The legacy record with one byte changed.
-// uses-cert: stamp GOLD 7422-6A52-CCCB-5468
+// uses-cert: stamp GOLD 0282-6F8E-CF91-72F0
 radio::RecordRead legacyWith(std::size_t at, std::uint8_t value)
 {
     auto image = radio_test::kLegacyImage;
@@ -49,14 +49,14 @@ radio::RecordRead legacyWith(std::size_t at, std::uint8_t value)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 67FF-E65B-D7DF-46E8
+// uses-cert: stamp GOLD AD47-FE48-B9DD-7653
 TEST(XtalRecord, EncodesTheDocumentedBytes)
 {
     const auto bytes = radio::encodeXtalRecord(radio_test::kRecordParams);
     EXPECT_EQ(bytes, radio_test::kRecordImage);
 }
 
-// uses-cert: stamp GOLD E9A8-F550-5DF1-984E
+// uses-cert: stamp GOLD 055B-E934-E704-DA74
 TEST(XtalRecord, DecodesWhatItEncodes)
 {
     const auto read = radio::decodeXtalRecord(radio_test::kRecordImage);
@@ -64,7 +64,7 @@ TEST(XtalRecord, DecodesWhatItEncodes)
     EXPECT_EQ(read.params(), radio_test::kRecordParams);
 }
 
-// uses-cert: stamp GOLD 5C54-DBC1-5744-F3FC
+// uses-cert: stamp GOLD 0A3C-B0D2-112C-E04B
 TEST(XtalRecord, RefusesAWrongLength)
 {
     const auto shorter =
@@ -74,7 +74,7 @@ TEST(XtalRecord, RefusesAWrongLength)
     EXPECT_FALSE(read.params().has_value());
 }
 
-// uses-cert: stamp GOLD 971B-83D8-ED18-8931
+// uses-cert: stamp GOLD E8F3-AC67-695D-E65D
 TEST(XtalRecord, RefusesAnotherVersion)
 {
     const auto read = radio::decodeXtalRecord(spoiled(
@@ -82,7 +82,7 @@ TEST(XtalRecord, RefusesAnotherVersion)
     EXPECT_EQ(read.state(), radio::RecordState::Corrupt);
 }
 
-// uses-cert: stamp GOLD 85AB-CD1B-FE3E-32D7
+// uses-cert: stamp GOLD 4AD2-E90C-69C7-EF4A
 TEST(XtalRecord, RefusesAWrongCrc)
 {
     const std::size_t at = radio_test::kSpoiledCrcAt;
@@ -92,7 +92,7 @@ TEST(XtalRecord, RefusesAWrongCrc)
     EXPECT_EQ(read.state(), radio::RecordState::Corrupt);
 }
 
-// uses-cert: stamp GOLD E256-3FE1-FA49-5A57
+// uses-cert: stamp GOLD 167E-4853-4237-0EA2
 TEST(XtalRecord, ReadsTheBigEndianLegacyRecord)
 {
     const auto read = radio::decodeLegacyXtal(radio_test::kLegacyImage);
@@ -100,14 +100,14 @@ TEST(XtalRecord, ReadsTheBigEndianLegacyRecord)
     EXPECT_EQ(read.params(), radio_test::kRecordParams);
 }
 
-// uses-cert: stamp GOLD 36FE-D100-A4E1-E422
+// uses-cert: stamp GOLD 71A8-28D7-646B-F9BC
 TEST(XtalRecord, TakesAnErasedEepromAsAbsent)
 {
     const auto read = radio::decodeLegacyXtal(radio_test::kErasedLegacy);
     EXPECT_EQ(read.state(), radio::RecordState::Absent);
 }
 
-// uses-cert: stamp GOLD C52D-316D-BF3C-9973
+// uses-cert: stamp GOLD E149-196F-42BC-3337
 TEST(XtalRecord, RefusesLegacyValuesOutOfRange)
 {
     EXPECT_EQ(legacyWith(0, radio_test::kBiasPastRange).state(),
@@ -118,14 +118,14 @@ TEST(XtalRecord, RefusesLegacyValuesOutOfRange)
               radio::RecordState::Corrupt);
 }
 
-// uses-cert: stamp GOLD D77E-354E-FE62-5514
+// uses-cert: stamp GOLD 3462-B8D0-D069-F408
 TEST(XtalRecord, ValidIsNotAReasonToFail)
 {
     const auto read = radio::RecordRead::failed(radio::RecordState::Valid);
     EXPECT_EQ(read.state(), radio::RecordState::Corrupt);
 }
 
-// uses-cert: stamp GOLD C746-B2E9-E598-0D37
+// uses-cert: stamp GOLD 1AF7-2003-196F-45DF
 TEST(XtalRecord, RefusesAnotherVersionWithItsOwnValidCrc)
 {
     const auto read = radio::decodeXtalRecord(

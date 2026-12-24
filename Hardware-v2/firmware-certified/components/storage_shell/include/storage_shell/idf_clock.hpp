@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B77-DF45-4F75-518B
+// uses-cert: stamp-file GOLD 9F2F-81FB-8ED3-B926
 /// @file
 /// ESP-IDF implementation of the clock seam. Compiled for the target only.
 #pragma once
@@ -10,7 +10,7 @@
 namespace storage_shell {
 
 /// Millisecond clock read from the ESP-IDF timer.
-// uses-cert: stamp GOLD 92C2-5FD4-57B0-0B88
+// uses-cert: stamp GOLD 0C2C-7D59-9DE9-369A
 class IdfClock final : public storage::IClock {
 public:
     /// Milliseconds since the boot, wrapped to 32 bits.

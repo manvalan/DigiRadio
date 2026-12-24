@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3490-5EAC-4BE8-FB97
+// uses-cert: stamp-file GOLD 3245-6B1B-A5FA-416B
 /// @file
 /// The alignment of the source, after the restore.
 
@@ -6,14 +6,14 @@
 
 namespace compose {
 
-// uses-cert: stamp GOLD E3EF-FFFE-972E-EEAB
+// uses-cert: stamp GOLD 76C6-0CED-31A2-09D2
 SourceSyncJob::SourceSyncJob(svc::SourceSelector& selector,
                              const svc::IResumeStatus& resume) noexcept
     : selector_(selector), resume_(resume)
 {
 }
 
-// uses-cert: stamp GOLD 208C-BC25-376E-5097
+// uses-cert: stamp GOLD 3608-21FC-E0ED-404C
 void SourceSyncJob::tick(core::Instant<core::ms> /*now*/)
 {
     const svc::ResumeStage stage = resume_.stage();
@@ -25,7 +25,7 @@ void SourceSyncJob::tick(core::Instant<core::ms> /*now*/)
     route_ = selector_.sync() ? RouteView::Routed : RouteView::Failed;
 }
 
-// uses-cert: stamp GOLD 27C6-2382-577D-DC41
+// uses-cert: stamp GOLD 6BBF-1B1E-18D2-5360
 RouteView SourceSyncJob::route() const noexcept { return route_; }
 
 }  // namespace compose

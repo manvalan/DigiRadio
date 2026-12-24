@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6176-3B70-F6E5-70BE
+// uses-cert: stamp-file GOLD C7A8-4717-2242-F36A
 /// @file
 /// The settle time, the compare, the single write and the read back.
 
@@ -8,14 +8,14 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 7A2B-9985-AC5A-32CB
+// uses-cert: stamp GOLD 79F8-CB50-548D-E5F8
 SafeNetworkMirrorJob::SafeNetworkMirrorJob(
     const MirrorJobParts& parts) noexcept
     : parts_(parts)
 {
 }
 
-// uses-cert: stamp GOLD D5BA-BD37-198D-451E
+// uses-cert: stamp GOLD 01B8-8842-EF7B-2FF4
 void SafeNetworkMirrorJob::tick(core::Instant<core::ms> now)
 {
     const auto& network = parts_.joined.credentials();
@@ -31,7 +31,7 @@ void SafeNetworkMirrorJob::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD DD52-1D17-352D-C4E6
+// uses-cert: stamp GOLD 821D-8B4A-3B23-B697
 void SafeNetworkMirrorJob::restart() noexcept
 {
     upSince_.reset();
@@ -40,7 +40,7 @@ void SafeNetworkMirrorJob::restart() noexcept
 }
 
 /// Another join proves nothing about its network yet.
-// uses-cert: stamp GOLD D2A4-91C3-1514-1F4D
+// uses-cert: stamp GOLD E8A0-2D2F-788E-EC54
 void SafeNetworkMirrorJob::follow(JoinGeneration generation) noexcept
 {
     if (generation != seen_) {
@@ -49,7 +49,7 @@ void SafeNetworkMirrorJob::follow(JoinGeneration generation) noexcept
     }
 }
 
-// uses-cert: stamp GOLD D24C-7A34-F8C9-252A
+// uses-cert: stamp GOLD BD6C-B4F6-10B9-8856
 void SafeNetworkMirrorJob::mark(core::Instant<core::ms> now) noexcept
 {
     if (!upSince_) {
@@ -57,7 +57,7 @@ void SafeNetworkMirrorJob::mark(core::Instant<core::ms> now) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 0CB6-9DBC-2EE1-B101
+// uses-cert: stamp GOLD 9920-C539-4594-4B6F
 bool SafeNetworkMirrorJob::settled(core::Instant<core::ms> now) const noexcept
 {
     return now - *upSince_ >= kMirrorSettle;
@@ -65,7 +65,7 @@ bool SafeNetworkMirrorJob::settled(core::Instant<core::ms> now) const noexcept
 
 /// An update leaves the copy for a later tick; every other end is final
 /// until the link drops or another join is made.
-// uses-cert: stamp GOLD F925-4AD0-E036-84C8
+// uses-cert: stamp GOLD B1F1-4902-F77A-9165
 void SafeNetworkMirrorJob::copy(const WifiCredentials& network)
 {
     if (parts_.ota.inProgress()) {
@@ -86,7 +86,7 @@ void SafeNetworkMirrorJob::copy(const WifiCredentials& network)
     }
 }
 
-// uses-cert: stamp GOLD 9779-5CC9-52FC-1909
+// uses-cert: stamp GOLD 6A5B-D931-0150-15F0
 void SafeNetworkMirrorJob::write(const SafeCopyCredentials& image)
 {
     storeFailed_ = !parts_.mirror.store(image) || !holds(image.network());
@@ -95,7 +95,7 @@ void SafeNetworkMirrorJob::write(const SafeCopyCredentials& image)
 }
 
 /// A namespace that cannot be read holds no network.
-// uses-cert: stamp GOLD 6F6F-2CF1-57FD-5CF5
+// uses-cert: stamp GOLD 80F9-A6C7-2FB8-7CBB
 bool SafeNetworkMirrorJob::holds(const WifiCredentials& network) const
 {
     const auto held = parts_.safe.read();

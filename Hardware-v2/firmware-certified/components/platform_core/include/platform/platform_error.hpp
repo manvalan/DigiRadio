@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4252-D9FB-2541-8925
+// uses-cert: stamp-file GOLD F991-E42A-9244-5CB4
 /// @file
 /// Errors that the board drivers report, and the result type they return.
 #pragma once

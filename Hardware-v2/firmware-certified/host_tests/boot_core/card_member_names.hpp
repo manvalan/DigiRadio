@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A245-30D8-427D-E9CF
+// uses-cert: stamp-file GOLD 2C49-C589-2E53-F1ED
 /// @file
 /// Lists the members of a rendered card, for the tests of the reserved
 /// names.
@@ -11,7 +11,7 @@
 namespace boot_test {
 
 /// Position of the quote that closes the JSON string opened at `open`.
-// uses-cert: stamp GOLD A3D6-9B40-C0F7-0AED
+// uses-cert: stamp GOLD 6FC6-EE6F-C776-E014
 inline std::size_t closingQuote(std::string_view json, std::size_t open)
 {
     std::size_t at = open + 1;
@@ -22,7 +22,7 @@ inline std::size_t closingQuote(std::string_view json, std::size_t open)
 }
 
 /// How a character outside a string changes the nesting depth.
-// uses-cert: stamp GOLD C7D0-ADB7-82CB-E9E6
+// uses-cert: stamp GOLD D8A1-E7E1-0EC8-603F
 inline int depthStep(char symbol)
 {
     if (symbol == '{' || symbol == '[') {
@@ -33,7 +33,7 @@ inline int depthStep(char symbol)
 
 /// Names of the members of the outermost object of a JSON text written
 /// without spaces, in their order. Nested members are not listed.
-// uses-cert: stamp GOLD 463C-DD5A-9C94-F53F
+// uses-cert: stamp GOLD 71E2-6739-C237-8ADF
 inline std::vector<std::string_view> memberNames(std::string_view json)
 {
     std::vector<std::string_view> names;

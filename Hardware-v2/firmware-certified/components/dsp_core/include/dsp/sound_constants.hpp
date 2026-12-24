@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4CA-CF60-F949-600D
+// uses-cert: stamp-file GOLD 6027-329B-4F70-6852
 /// @file
 /// Ranges and switch words of the sound commands. Values only: no function
 /// lives here.
@@ -36,7 +36,7 @@ constexpr std::size_t kBassTableWords = kShippedBassTableLeft.size();
 constexpr ParamWord kFilterUnity{1 << kFixedFractionBits};
 
 /// Cells and compiled words of one channel of the bass boost.
-// uses-cert: stamp GOLD A71D-8821-0FBC-0832
+// uses-cert: stamp GOLD 6D28-C7D1-E908-A089
 struct BassChannel {
     /// First filter cell.
     CellAddress filter;

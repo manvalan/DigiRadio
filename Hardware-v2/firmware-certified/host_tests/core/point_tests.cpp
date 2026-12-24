@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7317-3CC5-0B23-A3AB
+// uses-cert: stamp-file GOLD A9A3-564B-6CDD-9FDC
 /// @file
 /// Host tests of the positions: instants and flash addresses.
 
@@ -16,11 +16,11 @@ using namespace core;
 using namespace core_test;
 
 template <typename A, typename B>
-// uses-cert: stamp GOLD DDCD-866C-B5CE-8702
+// uses-cert: stamp GOLD 0EB5-07D1-4726-CB98
 concept Addable = requires(A a, B b) { a + b; };
 
 template <typename A, typename B>
-// uses-cert: stamp GOLD B7D3-855C-34FF-2DD0
+// uses-cert: stamp GOLD 74D7-AD59-18F6-05C8
 concept Subtractable = requires(A a, B b) { a - b; };
 
 template <typename U>
@@ -46,7 +46,7 @@ static_assert(!std::is_convertible_v<TemperatureInterval<ddegC>,
 static_assert(sizeof(Instant<ms>) == sizeof(std::int64_t));
 static_assert(std::is_trivially_copyable_v<Instant<ms>>);
 
-// uses-cert: stamp GOLD E61E-A325-AEA9-6C38
+// uses-cert: stamp GOLD BF55-FAAB-59EA-0663
 TEST(Point, TheDifferenceOfTwoInstantsIsADelay)
 {
     constexpr Instant<ms> early{Delay<ms>{kEarlyMs}};
@@ -55,7 +55,7 @@ TEST(Point, TheDifferenceOfTwoInstantsIsADelay)
     EXPECT_EQ((early - late).value(), -kElapsedMs);
 }
 
-// uses-cert: stamp GOLD D4C0-C701-ED48-4B60
+// uses-cert: stamp GOLD 4020-F27B-9EC8-0663
 TEST(Point, MovesByADelay)
 {
     constexpr Instant<ms> early{Delay<ms>{kEarlyMs}};
@@ -65,14 +65,14 @@ TEST(Point, MovesByADelay)
     EXPECT_LT(early, late);
 }
 
-// uses-cert: stamp GOLD 8335-F032-F7C5-5770
+// uses-cert: stamp GOLD 5B24-DDED-2F86-4B49
 TEST(Point, KeepsCountingPastThirtyTwoBits)
 {
     constexpr Instant<ms> later{Delay<ms>{kPastWrapMs}};
     EXPECT_EQ(later.fromOrigin().value(), kPastWrapMs);
 }
 
-// uses-cert: stamp GOLD 22B4-E2EC-A004-3B9F
+// uses-cert: stamp GOLD 4B29-624E-7F36-7E3E
 TEST(Point, AFlashOffsetMovesByASize)
 {
     constexpr FlashOffset image{Size<bytes>{kImageAddress}};
@@ -81,7 +81,7 @@ TEST(Point, AFlashOffsetMovesByASize)
     EXPECT_EQ(next - image, Size<bytes>{kBlockBytes});
 }
 
-// uses-cert: stamp GOLD EA6A-74B3-3547-9CC5
+// uses-cert: stamp GOLD 81ED-AD82-CA03-DEB6
 TEST(Point, TwoTemperaturesDifferByAnInterval)
 {
     const Temperature<ddegC> cold{TemperatureInterval<ddegC>{kColdDdegC}};

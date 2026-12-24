@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD16-BBFB-0B36-8941
+// uses-cert: stamp-file GOLD 30FB-0F08-38C1-2E10
 /// @file
 /// Host tests of the rules that decide whether a register read proves
 /// anything: a silent chip never passes.
@@ -16,7 +16,7 @@ namespace {
 using Raw = std::expected<std::uint16_t, dsp::DspError>;
 
 /// A bus failure as the transport reports it.
-// uses-cert: stamp GOLD F209-021B-A703-370E
+// uses-cert: stamp GOLD 03C3-2173-EAFD-9370
 Raw busFailure()
 {
     return std::unexpected(dsp::DspError::Spi);
@@ -25,7 +25,7 @@ Raw busFailure()
 }  // namespace
 
 /// An ordinary value is let through unchanged.
-// uses-cert: stamp GOLD A108-A587-E68A-B6E2
+// uses-cert: stamp GOLD 1215-A710-B36E-FC16
 TEST(HealthyRead, OrdinaryValueIsKept)
 {
     const auto read = dsp::healthyRead(Raw{dsp::test::kOtherHealthy});
@@ -34,7 +34,7 @@ TEST(HealthyRead, OrdinaryValueIsKept)
 }
 
 /// 0x0000 is what a chip in reset or unpowered reads: never a pass.
-// uses-cert: stamp GOLD 29FD-D855-6EBA-A0C7
+// uses-cert: stamp GOLD 9705-D1F4-ADAB-3E2A
 TEST(HealthyRead, AllZeroIsUnhealthy)
 {
     const auto read = dsp::healthyRead(Raw{dsp::test::kSilentLow});
@@ -43,7 +43,7 @@ TEST(HealthyRead, AllZeroIsUnhealthy)
 }
 
 /// 0xFFFF is what a floating MISO reads: never a pass.
-// uses-cert: stamp GOLD CEC0-9002-F6F9-A8F4
+// uses-cert: stamp GOLD A0DA-2748-E4EF-8798
 TEST(HealthyRead, AllOnesIsUnhealthy)
 {
     const auto read = dsp::healthyRead(Raw{dsp::test::kSilentHigh});
@@ -52,7 +52,7 @@ TEST(HealthyRead, AllOnesIsUnhealthy)
 }
 
 /// A bus error keeps its own cause.
-// uses-cert: stamp GOLD 8DA8-9D8A-59FF-336C
+// uses-cert: stamp GOLD D2B2-C626-DBA4-9C6E
 TEST(HealthyRead, BusErrorIsPassedOn)
 {
     const auto read = dsp::healthyRead(busFailure());
@@ -62,7 +62,7 @@ TEST(HealthyRead, BusErrorIsPassedOn)
 
 /// Only PLL_LOCK = 0x0001 passes; the PLL_CTRL0 power-on value 0x0060,
 /// which a live chip reads locked or not, never proves a lock.
-// uses-cert: stamp GOLD 063E-D2C2-5A0E-D058
+// uses-cert: stamp GOLD 2D72-F139-F550-49DF
 TEST(PllCheck, OnlyTheLockedFlagPasses)
 {
     EXPECT_TRUE(dsp::verifyPllLocked(Raw{dsp::test::kPllLocked}).has_value());
@@ -76,7 +76,7 @@ TEST(PllCheck, OnlyTheLockedFlagPasses)
 
 /// 0x0000 is "not locked", 0xFFFF and reserved bits are unhealthy reads,
 /// and a bus error keeps its cause.
-// uses-cert: stamp GOLD 8B3B-869A-3B16-AD0D
+// uses-cert: stamp GOLD BAD6-F1C3-8FD3-856F
 TEST(PllCheck, CausesAreTold)
 {
     EXPECT_EQ(dsp::verifyPllLocked(Raw{dsp::test::kSilentLow}).error(),
@@ -90,7 +90,7 @@ TEST(PllCheck, CausesAreTold)
 }
 
 /// Running, sleeping and stalled pass, whatever the bits above the state.
-// uses-cert: stamp GOLD 89A7-3283-FC15-CC9C
+// uses-cert: stamp GOLD DC7F-075B-2AE4-B0DB
 TEST(CoreCheck, EveryRunningStatePasses)
 {
     for (const std::uint16_t word : dsp::test::kRunningCoreWords) {
@@ -99,7 +99,7 @@ TEST(CoreCheck, EveryRunningStatePasses)
 }
 
 /// Any other state is a core that does not run.
-// uses-cert: stamp GOLD C3D3-6B81-97CB-0652
+// uses-cert: stamp GOLD 9DCB-1BFB-E6C3-2442
 TEST(CoreCheck, OtherStatesDoNotPass)
 {
     for (const std::uint16_t word : dsp::test::kIdleCoreWords) {
@@ -110,7 +110,7 @@ TEST(CoreCheck, OtherStatesDoNotPass)
 }
 
 /// A silent chip is unhealthy and a bus error keeps its cause.
-// uses-cert: stamp GOLD D0E0-AC16-8D42-E27F
+// uses-cert: stamp GOLD 1CA2-8B8A-E90F-B5E5
 TEST(CoreCheck, SilentAndUnreadNeverPass)
 {
     EXPECT_EQ(dsp::verifyCoreRunning(Raw{dsp::test::kSilentHigh}).error(),

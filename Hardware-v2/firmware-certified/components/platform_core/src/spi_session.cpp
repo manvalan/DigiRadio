@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8ED1-C84B-59C8-CFE6
+// uses-cert: stamp-file GOLD 1303-FBBC-A6FE-187E
 /// @file
 /// The audio SPI host and its devices, set up and taken down as a whole.
 
@@ -12,14 +12,14 @@ namespace platform {
 namespace {
 
 /// Place of a chip among the added devices.
-// uses-cert: stamp GOLD 546F-D436-ACF5-84FB
+// uses-cert: stamp GOLD 36C5-D919-B013-853A
 std::size_t indexOf(SpiAudioChip chip) noexcept
 {
     return static_cast<std::size_t>(std::to_underlying(chip));
 }
 
 /// Settings of a chip.
-// uses-cert: stamp GOLD D499-34E8-4F70-5B05
+// uses-cert: stamp GOLD 5294-9F61-6BE6-28BA
 const SpiDeviceConfig& configOf(const SpiAudioDevices& devices,
                                 SpiAudioChip chip) noexcept
 {
@@ -28,14 +28,14 @@ const SpiDeviceConfig& configOf(const SpiAudioDevices& devices,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5D6A-2D76-E63C-AA7B
+// uses-cert: stamp GOLD CF37-B072-B6FE-126F
 SpiSession::SpiSession(ISpiHostApi& api,
                        const SharedSpiWiring& wiring) noexcept
     : api_(api), wiring_(wiring)
 {
 }
 
-// uses-cert: stamp GOLD 7E94-8410-955C-1695
+// uses-cert: stamp GOLD 1FED-82CF-94B8-D59F
 PlatformStatus SpiSession::reopen()
 {
     return close()
@@ -44,7 +44,7 @@ PlatformStatus SpiSession::reopen()
         .and_then([this] { return add(SpiAudioChip::Dsp); });
 }
 
-// uses-cert: stamp GOLD 8061-F7F2-1DFD-0FF4
+// uses-cert: stamp GOLD 2564-FA12-FEF9-857B
 PlatformResult<core::Size<core::bytes>> SpiSession::transfer(
     SpiAudioChip chip, const SpiFrame& frame)
 {
@@ -55,7 +55,7 @@ PlatformResult<core::Size<core::bytes>> SpiSession::transfer(
     return api_.transfer(*handle, frame);
 }
 
-// uses-cert: stamp GOLD 7141-3545-F1EA-156A
+// uses-cert: stamp GOLD D512-AA03-2A1A-C060
 PlatformStatus SpiSession::close()
 {
     return remove(SpiAudioChip::Tuner)
@@ -70,7 +70,7 @@ PlatformStatus SpiSession::close()
         });
 }
 
-// uses-cert: stamp GOLD CA94-4433-1F08-405D
+// uses-cert: stamp GOLD 0E84-AB60-0557-E491
 PlatformStatus SpiSession::initializeHost()
 {
     const SpiBusSetup setup{
@@ -81,7 +81,7 @@ PlatformStatus SpiSession::initializeHost()
     return done;
 }
 
-// uses-cert: stamp GOLD 4D08-75B4-4570-C155
+// uses-cert: stamp GOLD 6CF7-5961-9FD7-11DE
 PlatformStatus SpiSession::add(SpiAudioChip chip)
 {
     const auto added = api_.addDevice(configOf(wiring_.devices, chip));
@@ -92,7 +92,7 @@ PlatformStatus SpiSession::add(SpiAudioChip chip)
     return {};
 }
 
-// uses-cert: stamp GOLD 9756-52A1-4E58-699B
+// uses-cert: stamp GOLD 4362-D76C-A2A1-C1AD
 PlatformStatus SpiSession::remove(SpiAudioChip chip)
 {
     auto& handle = handles_[indexOf(chip)];

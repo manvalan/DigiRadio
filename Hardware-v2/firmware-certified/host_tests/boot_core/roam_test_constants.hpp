@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9A0-1F2B-AA0F-4E6A
+// uses-cert: stamp-file GOLD B948-A905-9D22-0911
 /// @file
 /// Constants used only by the host tests of the roaming policy.
 #pragma once

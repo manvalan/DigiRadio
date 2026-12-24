@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DBF9-3C09-F33A-2993
+// uses-cert: stamp-file GOLD 9F1A-9698-5892-E32B
 /// @file
 /// The clock of the module follows the run state of the DSP.
 
@@ -11,11 +11,11 @@ namespace {
 using bt1058::DspClock;
 
 /// Run state the test switches.
-// uses-cert: stamp GOLD ED05-3D14-7BE0-823C
+// uses-cert: stamp GOLD 0067-C3BE-0BF1-BA5E
 class FakeRunState final : public dsp::IDspRunState {
 public:
     /// What the test set.
-    // uses-cert: stamp GOLD 35BE-DD02-E643-004C
+    // uses-cert: stamp GOLD 95D0-49A9-08E9-C6F7
     bool running() const override { return runs; }
 
     /// Whether it says running.
@@ -23,7 +23,7 @@ public:
 };
 
 /// The clock is there only while the program runs.
-// uses-cert: stamp GOLD 718A-34E2-5493-5E08
+// uses-cert: stamp GOLD AAD7-2001-9944-5CEF
 TEST(BtDspClockAdapter, FollowsTheRunState)
 {
     FakeRunState run;
@@ -34,7 +34,7 @@ TEST(BtDspClockAdapter, FollowsTheRunState)
 }
 
 /// Without a run state there is no clock.
-// uses-cert: stamp GOLD ED10-A1F5-EAF7-CB15
+// uses-cert: stamp GOLD D8C1-D00F-4F2E-AAF2
 TEST(BtDspClockAdapter, IsAbsentWithoutARunState)
 {
     const bt_api::BtDspClockAdapter clock{nullptr};

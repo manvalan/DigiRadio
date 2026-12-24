@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6AC-D012-A630-8E86
+// uses-cert: stamp-file GOLD D5A4-6445-50F3-ED7D
 /// @file
 /// Values of the host tests of the peripheral checks, written by hand from
 /// the sheet.

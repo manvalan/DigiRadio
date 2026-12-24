@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16E9-F59A-A164-28D3
+// uses-cert: stamp-file GOLD D1C3-254F-6B4D-5B50
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -33,7 +33,7 @@ static_assert(api::kApiRouteCount <= boot_shell::kApplicationRouteSlots,
               "the HTTP server has no room for the API route table");
 
 /// What the slide route is built of.
-// uses-cert: stamp GOLD F090-D96C-EBAB-6B41
+// uses-cert: stamp GOLD B750-A3DB-9DA6-C1F1
 struct SlideParts {
     /// The slide received.
     const api::ISlideStore& store;
@@ -42,7 +42,7 @@ struct SlideParts {
 };
 
 /// The endpoints of the extended radio rows.
-// uses-cert: stamp GOLD DF4C-576D-9F8E-AAED
+// uses-cert: stamp GOLD 193C-CC0E-E669-AAB0
 struct RadioApiEndpoints {
     /// GET and POST of the alternate frequency following.
     boot::IEndpoint& follow;
@@ -57,7 +57,7 @@ struct RadioApiEndpoints {
 };
 
 /// The endpoints of the tuner.
-// uses-cert: stamp GOLD 2F68-67D1-A87E-770E
+// uses-cert: stamp GOLD D60F-BCDA-BA5F-217C
 struct TunerApiEndpoints {
     /// GET the state.
     boot::IEndpoint& status;
@@ -72,7 +72,7 @@ struct TunerApiEndpoints {
 };
 
 /// The endpoints of the analog domain, all POST.
-// uses-cert: stamp GOLD 408E-727F-4D73-267C
+// uses-cert: stamp GOLD 3A45-C9FF-7E11-CB2F
 struct AnalogApiEndpoints {
     /// Power on.
     boot::IEndpoint& on;
@@ -85,7 +85,7 @@ struct AnalogApiEndpoints {
 };
 
 /// The endpoints of the saved stations.
-// uses-cert: stamp GOLD E722-C49A-9E46-565C
+// uses-cert: stamp GOLD F2E4-862F-C425-67FD
 struct StationApiEndpoints {
     /// GET the list and POST a station.
     boot::IEndpoint& list;
@@ -100,7 +100,7 @@ struct StationApiEndpoints {
 };
 
 /// The endpoints of the battery: its declaration and its reading.
-// uses-cert: stamp GOLD E29A-6E0E-4918-0688
+// uses-cert: stamp GOLD 5BBA-A370-6D8B-DA7D
 struct BatteryApiEndpoints {
     /// POST that a battery is fitted.
     boot::IEndpoint& yes;
@@ -111,7 +111,7 @@ struct BatteryApiEndpoints {
 };
 
 /// The sources of the gzip pages; they outlive the server.
-// uses-cert: stamp GOLD E1D7-5E6A-5638-353F
+// uses-cert: stamp GOLD 8B31-EFE4-E124-A86D
 struct PageContents {
     /// Served by GET /; the composition gives a SwitchedPage here.
     const IPageSource& board;
@@ -122,7 +122,7 @@ struct PageContents {
 };
 
 /// The endpoints of Wi-Fi and system, all on the server task.
-// uses-cert: stamp GOLD 7776-C23C-0333-CDF9
+// uses-cert: stamp GOLD 7298-1D94-3ECC-DF43
 struct SystemApiEndpoints {
     /// POST the Wi-Fi credentials.
     boot::IEndpoint& wifiProvision;
@@ -141,7 +141,7 @@ struct SystemApiEndpoints {
 };
 
 /// The endpoints of the timers and the clock.
-// uses-cert: stamp GOLD FF8A-E3DD-DA7E-7EA8
+// uses-cert: stamp GOLD 7FC5-DAA0-0662-D328
 struct TimerApiEndpoints {
     /// GET and POST the sleep timer.
     boot::IEndpoint& sleep;
@@ -154,7 +154,7 @@ struct TimerApiEndpoints {
 };
 
 /// The endpoints that change the enhancements and the test tone, all POST.
-// uses-cert: stamp GOLD 8520-C825-39F1-B266
+// uses-cert: stamp GOLD EAD7-2292-84BB-E0D7
 struct EnhancementApiEndpoints {
     /// POST the stereo level.
     boot::IEndpoint& stereo;
@@ -167,7 +167,7 @@ struct EnhancementApiEndpoints {
 };
 
 /// The endpoints that read and drive the DSP.
-// uses-cert: stamp GOLD ACF4-A71D-7423-F75A
+// uses-cert: stamp GOLD 54F0-B872-9446-97F1
 struct DspApiEndpoints {
     /// GET the levels.
     boot::IEndpoint& levels;
@@ -186,7 +186,7 @@ struct DspApiEndpoints {
 };
 
 /// Endpoints of the sound preset routes.
-// uses-cert: stamp GOLD ADA8-F370-A0D5-F614
+// uses-cert: stamp GOLD F8BE-C01D-1414-2504
 struct PresetApiEndpoints {
     /// GET the bank.
     boot::IEndpoint& list;
@@ -201,7 +201,7 @@ struct PresetApiEndpoints {
 };
 
 /// Endpoints of the ESP32 I2S option of the board.
-// uses-cert: stamp GOLD 7410-1648-F048-F011
+// uses-cert: stamp GOLD 11E4-A44C-12B0-A86E
 struct EspI2sApiEndpoints {
     /// GET the option.
     boot::IEndpoint& query;
@@ -212,7 +212,7 @@ struct EspI2sApiEndpoints {
 };
 
 /// The endpoints of the Bluetooth commands, all POST.
-// uses-cert: stamp GOLD 79BC-1757-799C-2CE4
+// uses-cert: stamp GOLD 3316-7E74-352B-AE4C
 struct BluetoothCommandEndpoints {
     /// Opens the pairing window.
     boot::IEndpoint& pair;
@@ -225,7 +225,7 @@ struct BluetoothCommandEndpoints {
 };
 
 /// The endpoints of the Bluetooth rows.
-// uses-cert: stamp GOLD DB02-D7FF-CA60-03FB
+// uses-cert: stamp GOLD 3397-0D4D-D914-637A
 struct BluetoothApiEndpoints {
     /// GET the state of the module.
     boot::IEndpoint& status;
@@ -240,7 +240,7 @@ struct BluetoothApiEndpoints {
 };
 
 /// The endpoints of the sound, of the DSP and of the Bluetooth output.
-// uses-cert: stamp GOLD AC5B-78F4-09C2-3CD3
+// uses-cert: stamp GOLD 9078-A7FD-2553-4F93
 struct AudioApiEndpoints {
     /// GET and PUT of the audio profile.
     boot::IEndpoint& profile;
@@ -257,7 +257,7 @@ struct AudioApiEndpoints {
 };
 
 /// The endpoints of the application API, grouped by topic.
-// uses-cert: stamp GOLD F771-ABAD-FFD4-A131
+// uses-cert: stamp GOLD C622-708C-D86E-6CF0
 struct ApiEndpoints {
     /// The tuner.
     TunerApiEndpoints tuner;
@@ -276,7 +276,7 @@ struct ApiEndpoints {
 };
 
 /// The long endpoints of the radio, all POST.
-// uses-cert: stamp GOLD 03C8-0827-C47D-42AB
+// uses-cert: stamp GOLD 97A8-E8F7-FC42-0A4F
 struct RadioLongEndpoints {
     /// The seek.
     api::ILongEndpoint& seek;
@@ -291,7 +291,7 @@ struct RadioLongEndpoints {
 };
 
 /// The long endpoints of the Bluetooth module, all POST.
-// uses-cert: stamp GOLD 30F2-2A84-9329-9169
+// uses-cert: stamp GOLD 2F02-D63A-17F1-BCD3
 struct BluetoothLongEndpoints {
     /// Switches the module on.
     api::ILongEndpoint& enable;
@@ -306,7 +306,7 @@ struct BluetoothLongEndpoints {
 };
 
 /// What the long routes are built of; everything outlives the server.
-// uses-cert: stamp GOLD BBB3-1C63-6D8C-C425
+// uses-cert: stamp GOLD F1B1-455B-A399-E1F1
 struct LongApiParts {
     /// Completes the long operations.
     ILongWorker& worker;
@@ -321,7 +321,7 @@ struct LongApiParts {
 };
 
 /// Serves every row of api::kApiRouteTable with its endpoint.
-// uses-cert: stamp GOLD 9B6B-24B5-3986-C551
+// uses-cert: stamp GOLD D7ED-F123-6F65-230B
 class ApiServer {
 public:
     /// Uses the seam, the endpoints and the long parts, which must outlive

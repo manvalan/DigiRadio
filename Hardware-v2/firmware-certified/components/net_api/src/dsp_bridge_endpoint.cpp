@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF3B-4077-9569-FD6F
+// uses-cert: stamp-file GOLD 9A74-228B-9E13-EB43
 /// @file
 /// The bridge routes: gate, token, body, one call of the service, answer.
 #include "api/dsp_bridge_endpoint.hpp"
@@ -21,7 +21,7 @@ namespace {
 using boot::HttpStatus;
 
 /// Status and reason of one refusal of the bridge.
-// uses-cert: stamp GOLD F004-3731-160F-678C
+// uses-cert: stamp GOLD 4A3E-BB1A-07D4-08D9
 struct Refusal {
     HttpStatus status;
     std::string_view reason;
@@ -44,7 +44,7 @@ static_assert(kRefusals.size() ==
               "every bridge refusal needs its row");
 
 /// The host address of a text.
-// uses-cert: stamp GOLD FD6C-EC6C-26E7-DCBB
+// uses-cert: stamp GOLD 5665-ECA6-B65D-AFB6
 std::expected<dsp::Ipv4Address, ApiError> addressOf(const std::string& text)
 {
     const auto address = dsp::parseIpv4(text);
@@ -55,7 +55,7 @@ std::expected<dsp::Ipv4Address, ApiError> addressOf(const std::string& text)
 }
 
 /// The peer of {"peer":…}.
-// uses-cert: stamp GOLD 7457-1243-1DBE-806F
+// uses-cert: stamp GOLD 877C-C754-77A1-286A
 std::expected<dsp::Ipv4Address, ApiError> peerOf(std::string_view body)
 {
     return JsonReader::parse(body)
@@ -66,7 +66,7 @@ std::expected<dsp::Ipv4Address, ApiError> peerOf(std::string_view body)
 }
 
 /// The answer to a refused opening.
-// uses-cert: stamp GOLD F56C-C67C-FE7E-8A9C
+// uses-cert: stamp GOLD 2C64-F7A6-8B09-2309
 boot::HttpResponse refused(dsp::BridgeError error)
 {
     const Refusal& row = kRefusals[static_cast<std::size_t>(error)];
@@ -75,7 +75,7 @@ boot::HttpResponse refused(dsp::BridgeError error)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4187-F053-88B0-04B3
+// uses-cert: stamp GOLD 8921-B8F8-9E9E-2B63
 boot::HttpResponse DspBridgeEndpoint::handle(const boot::HttpRequest& request)
 {
     const auto id = wanted_ == BridgeSwitch::On
@@ -96,7 +96,7 @@ boot::HttpResponse DspBridgeEndpoint::handle(const boot::HttpRequest& request)
     return close(*command);
 }
 
-// uses-cert: stamp GOLD 570C-F1CD-B0F9-A030
+// uses-cert: stamp GOLD 8387-9CB1-4C32-9E61
 boot::HttpResponse DspBridgeEndpoint::open(
     const platform::ExplicitCommand& command,
     const boot::HttpRequest& request)
@@ -113,7 +113,7 @@ boot::HttpResponse DspBridgeEndpoint::open(
     return okResponse(statusAnswer(tokens::kOn));
 }
 
-// uses-cert: stamp GOLD 699F-4DB7-53E6-72B4
+// uses-cert: stamp GOLD AECE-99C0-2088-E39E
 boot::HttpResponse DspBridgeEndpoint::close(
     const platform::ExplicitCommand& command)
 {

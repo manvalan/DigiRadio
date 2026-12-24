@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD2B-0B49-E0D4-CABD
+// uses-cert: stamp-file GOLD 4ABF-09C2-FC9E-3CF6
 /// @file
 /// Counting of the boots that followed a brownout.
 
@@ -8,7 +8,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 3BAC-83E6-BE26-CEF5
+// uses-cert: stamp GOLD 4549-199B-9FBA-A196
 void BrownoutTally::recordBoot(const IResetHistory& resets,
                                IBrownoutLog& log) noexcept
 {
@@ -27,7 +27,7 @@ void BrownoutTally::recordBoot(const IResetHistory& resets,
     }
 }
 
-// uses-cert: stamp GOLD 71F3-87D2-A859-7A7D
+// uses-cert: stamp GOLD 38FB-CA4D-5E1B-FC84
 std::optional<std::uint8_t> BrownoutTally::count() const noexcept
 {
     return count_;

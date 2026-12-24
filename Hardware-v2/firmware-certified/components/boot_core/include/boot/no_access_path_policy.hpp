@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF89-AEB4-35DD-B2C2
+// uses-cert: stamp-file GOLD 69E9-96FE-0FB4-024D
 /// @file
 /// When production leaves for the safe image for lack of any way in. It does
 /// so only for a board that is off the network and holds neither the BLE
@@ -21,7 +21,7 @@ enum class WaysIn : std::uint8_t {
 
 /// The stored ways into the board: the BLE password and the access point
 /// secret.
-// uses-cert: stamp GOLD A90E-B31A-F283-E1F3
+// uses-cert: stamp GOLD 1C51-434B-4E17-4BB8
 class IStoredWaysIn {
 public:
     /// Lets the concrete source release its resources.
@@ -50,7 +50,7 @@ enum class NoAccessVerdict : std::uint8_t {
 /// Asks for the safe image when the board has been off the network for
 /// kNoAccessPathSafeDelay in a row and then holds no way in. The stored ways
 /// are looked at only then, and once per delay. Once GoToSafe, it stays so.
-// uses-cert: stamp GOLD 19E7-508E-3CE5-3B84
+// uses-cert: stamp GOLD F1E8-F3FC-1D32-6AF1
 class NoAccessPathPolicy {
 public:
     /// Counts the first delay from the given instant.

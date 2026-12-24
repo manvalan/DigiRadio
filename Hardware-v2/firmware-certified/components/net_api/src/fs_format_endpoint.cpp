@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B5C-E361-E864-11B8
+// uses-cert: stamp-file GOLD CFFA-619A-E067-F841
 /// @file
 /// The format: gate, confirmation word, command token, one call, answer.
 
@@ -20,7 +20,7 @@ constexpr Route kFormatRoute{boot::HttpMethod::Post,
 
 }  // namespace
 
-// uses-cert: stamp GOLD BE01-8B70-9705-15D0
+// uses-cert: stamp GOLD 5319-F7F3-6EFD-03F6
 boot::HttpResponse FsFormatEndpoint::handle(const boot::HttpRequest& request)
 {
     if (auto refusal = refusalOf(request, kFormatRoute, gate_)) {
@@ -38,7 +38,7 @@ boot::HttpResponse FsFormatEndpoint::handle(const boot::HttpRequest& request)
     return requestFormat();
 }
 
-// uses-cert: stamp GOLD 58E7-92CF-8D4A-0BB2
+// uses-cert: stamp GOLD B085-3C6E-0292-5905
 boot::HttpResponse FsFormatEndpoint::requestFormat() const
 {
     const auto token = dispatcher_.token(commands::CommandId::FsFormat,

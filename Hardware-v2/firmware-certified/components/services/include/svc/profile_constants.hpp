@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C4A7-C169-C8BA-7A95
+// uses-cert: stamp-file GOLD C465-55F5-4E20-2F03
 /// @file
 /// Values of the sound profiles: stored format and times.
 #pragma once

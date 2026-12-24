@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4775-12D5-46FA-75FC
+// uses-cert: stamp-file GOLD C5BB-47D7-4533-ACCF
 /// @file
 /// Mute and analog off before a restart.
 
@@ -6,19 +6,19 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD D57B-F220-4328-2EFD
+// uses-cert: stamp GOLD 8E3F-36A2-288E-3F4E
 LateRestartQuiet::LateRestartQuiet(platform::AnalogGate& gate) noexcept
     : gate_(gate)
 {
 }
 
-// uses-cert: stamp GOLD D57C-93DE-1A41-56A3
+// uses-cert: stamp GOLD B0D5-D0BD-8652-402D
 void LateRestartQuiet::attach(svc::IMute& mute) noexcept
 {
     mute_ = &mute;
 }
 
-// uses-cert: stamp GOLD 19EB-A4CC-680D-6C74
+// uses-cert: stamp GOLD 80D8-4FDD-61AB-21F0
 void LateRestartQuiet::mute()
 {
     if (mute_ != nullptr) {
@@ -27,7 +27,7 @@ void LateRestartQuiet::mute()
 }
 
 /// The gate floats the analog pins and cuts the power even after a failure.
-// uses-cert: stamp GOLD 812E-7E18-347E-72A0
+// uses-cert: stamp GOLD 4C72-0448-625C-DB1D
 void LateRestartQuiet::analogOff()
 {
     static_cast<void>(gate_.shutDown());

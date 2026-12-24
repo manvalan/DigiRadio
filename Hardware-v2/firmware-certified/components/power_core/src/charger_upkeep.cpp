@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7209-5C43-CAE4-A5A2
+// uses-cert: stamp-file GOLD 278F-9371-B0D6-725A
 /// @file
 /// Keeps the safe configuration of the charger for the whole run.
 
@@ -12,7 +12,7 @@ namespace {
 
 /// Whether the latched faults say the watchdog expired, which puts the
 /// registers back at their defaults (p.32).
-// uses-cert: stamp GOLD 1978-D70D-45FB-91DF
+// uses-cert: stamp GOLD DE59-0350-5E89-470C
 bool watchdogExpired(const std::optional<FaultReading>& faults) noexcept
 {
     return faults.has_value() &&
@@ -21,7 +21,7 @@ bool watchdogExpired(const std::optional<FaultReading>& faults) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8DC2-7565-D633-1AFE
+// uses-cert: stamp GOLD AEA6-EE5A-8A1A-D706
 platform::PlatformStatus ChargerUpkeep::tick(
     const std::optional<FaultReading>& faults, core::Instant<core::ms> now)
 {
@@ -37,19 +37,19 @@ platform::PlatformStatus ChargerUpkeep::tick(
     return retry(now);
 }
 
-// uses-cert: stamp GOLD 3C1C-87A1-8FFF-0BCC
+// uses-cert: stamp GOLD 3932-004A-7EDB-7E7D
 const ChargeSafety& ChargerUpkeep::safety() const noexcept
 {
     return safety_;
 }
 
-// uses-cert: stamp GOLD 217C-E9F5-5146-4AE4
+// uses-cert: stamp GOLD EE18-59F0-C8C3-F16D
 ReapplyCount ChargerUpkeep::reapplied() const noexcept
 {
     return reapplied_;
 }
 
-// uses-cert: stamp GOLD D9C2-F92A-6D4B-40C4
+// uses-cert: stamp GOLD 33F8-3633-A71E-203B
 platform::PlatformStatus ChargerUpkeep::retry(core::Instant<core::ms> now)
 {
     // The first round only starts the wait. A clock that went back counts
@@ -64,7 +64,7 @@ platform::PlatformStatus ChargerUpkeep::retry(core::Instant<core::ms> now)
     return reapply();
 }
 
-// uses-cert: stamp GOLD 24E6-EA75-A7AC-B68D
+// uses-cert: stamp GOLD 927C-998A-3A28-7E1F
 platform::PlatformStatus ChargerUpkeep::keep(
     const std::optional<FaultReading>& faults)
 {
@@ -79,7 +79,7 @@ platform::PlatformStatus ChargerUpkeep::keep(
                                             : platform::PlatformStatus{};
 }
 
-// uses-cert: stamp GOLD EA8F-F976-B3F8-68B1
+// uses-cert: stamp GOLD F25D-9E6C-908C-A7BF
 platform::PlatformStatus ChargerUpkeep::reapply()
 {
     const auto report = restart();
@@ -91,7 +91,7 @@ platform::PlatformStatus ChargerUpkeep::reapply()
     return {};
 }
 
-// uses-cert: stamp GOLD 2E1A-F249-2822-AAB4
+// uses-cert: stamp GOLD 968E-10A2-7C55-C3A5
 platform::PlatformResult<StartupReport> ChargerUpkeep::restart()
 {
     // The charge goes off before any other write, so a charger that lost

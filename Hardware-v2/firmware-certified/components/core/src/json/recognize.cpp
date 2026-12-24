@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B1F-175F-6331-5754
+// uses-cert: stamp-file GOLD E299-E0B5-D8CB-398A
 /// @file
 /// One value within its limits, and nothing after it.
 
@@ -9,7 +9,7 @@
 
 namespace core::json {
 
-// uses-cert: stamp GOLD 1390-6AA1-828E-82BB
+// uses-cert: stamp GOLD 0C70-E27A-F166-B7E8
 std::expected<void, SyntaxError> recognize(std::string_view text,
                                            const Limits &limits)
 {

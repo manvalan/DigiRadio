@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 320D-0747-F514-33DC
+// uses-cert: stamp-file GOLD 16F1-E991-320C-13AB
 /// @file
 /// One HTTP request and its answer, as the ESP-IDF server hands it over.
 #pragma once
@@ -15,7 +15,7 @@
 namespace boot_shell {
 
 /// The request being served. Reading the body consumes it block by block.
-// uses-cert: stamp GOLD EC63-F89C-9100-B341
+// uses-cert: stamp GOLD 515E-2713-CB4D-36C1
 class IEspHttpExchange {
 public:
     /// Lets the concrete exchange release its resources.

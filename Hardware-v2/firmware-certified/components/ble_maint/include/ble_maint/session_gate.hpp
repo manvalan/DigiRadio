@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EFF-C983-5E9F-4EC4
+// uses-cert: stamp-file GOLD E3B2-DA1E-A3F1-7E95
 /// @file
 /// Gate of the maintenance sessions: failed sessions close it for a while.
 #pragma once
@@ -18,7 +18,7 @@ enum class SessionVerdict {
 
 /// The brute-force guard on the uptime clock. Its calls may come from any
 /// task: the guard holds a mutex.
-// uses-cert: stamp GOLD CD45-D834-4A28-5955
+// uses-cert: stamp GOLD D35E-256F-5D01-814D
 class SessionGate {
 public:
     /// Works with the guard and the clock, which must outlive the gate.

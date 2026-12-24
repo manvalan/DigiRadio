@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BA3-663D-A397-1867
+// uses-cert: stamp-file GOLD B0C1-5DFF-21C5-3D18
 /// @file
 /// The requests and the answers of the scans.
 
@@ -18,7 +18,7 @@ using core::Frequency;
 using core::kHz;
 
 /// A refused search body and why.
-// uses-cert: stamp GOLD C74E-8701-E0E2-640A
+// uses-cert: stamp GOLD 9B13-EAB7-6EEF-918D
 struct BadSearch {
     const char* body;
     ApiError error;
@@ -36,7 +36,7 @@ constexpr auto kBadSearches = std::to_array<BadSearch>({
     {R"({"band":"fm","name":"a\u0001"})", ApiError::InvalidJson},
 });
 
-// uses-cert: stamp GOLD D31F-3679-584B-6D9A
+// uses-cert: stamp GOLD DC24-CA86-6C2C-DDD0
 api::DabAddress addressOf()
 {
     return {api::DabChannelNumber{api_test::kEnsembleIndex},
@@ -44,7 +44,7 @@ api::DabAddress addressOf()
             api::DabComponentNumber{api_test::kComponentNumber}};
 }
 
-// uses-cert: stamp GOLD F137-22E3-C0FD-F6AE
+// uses-cert: stamp GOLD A66F-FED1-9D04-0BCD
 api::FmStationHit fmHit(const char* name)
 {
     return {Frequency<kHz>{api_test::kStationKhz},
@@ -54,7 +54,7 @@ api::FmStationHit fmHit(const char* name)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8E0E-FDEF-29E2-6558
+// uses-cert: stamp GOLD 863B-7BDE-2C7F-C832
 TEST(ScanCodec, ASearchTakesTheStepsOfItsBand)
 {
     const auto fm = api::parseScanRequest(R"({"band":"fm"})");
@@ -68,7 +68,7 @@ TEST(ScanCodec, ASearchTakesTheStepsOfItsBand)
     EXPECT_EQ(dab->band, TunerBand::Dab);
 }
 
-// uses-cert: stamp GOLD 37B8-963A-D173-AD40
+// uses-cert: stamp GOLD 79BF-B1DF-E775-0CEA
 TEST(ScanCodec, ASearchReadsItsStepsAndItsNameInLowerCase)
 {
     const auto asked = api::parseScanRequest(
@@ -79,7 +79,7 @@ TEST(ScanCodec, ASearchReadsItsStepsAndItsNameInLowerCase)
     EXPECT_EQ(asked->name.value(), "radio uno");
 }
 
-// uses-cert: stamp GOLD 1062-6E03-7DC9-7C6B
+// uses-cert: stamp GOLD 1BB4-DAC5-AF67-F4F9
 TEST(ScanCodec, BadSearchBodiesAreRefused)
 {
     for (const BadSearch& bad : kBadSearches) {
@@ -90,7 +90,7 @@ TEST(ScanCodec, BadSearchBodiesAreRefused)
     }
 }
 
-// uses-cert: stamp GOLD 452E-F17B-9BF6-DD01
+// uses-cert: stamp GOLD 070F-EFCA-C628-4B87
 TEST(ScanCodec, ANameIsTakenUpToItsLimit)
 {
     const std::string longest(api_test::kLongestName, 'a');
@@ -99,7 +99,7 @@ TEST(ScanCodec, ANameIsTakenUpToItsLimit)
     EXPECT_FALSE(api::ScanName::make(longest + 'a').has_value());
 }
 
-// uses-cert: stamp GOLD D12F-D38B-B075-10EF
+// uses-cert: stamp GOLD AAE9-1F73-F6A4-1279
 TEST(ScanCodec, ABandScanIsFmUnlessItAsksForDab)
 {
     for (const char* body : {"", "{}", R"({"band":"fm"})"}) {
@@ -109,7 +109,7 @@ TEST(ScanCodec, ABandScanIsFmUnlessItAsksForDab)
               TunerBand::Dab);
 }
 
-// uses-cert: stamp GOLD 4488-47E2-4D7B-0286
+// uses-cert: stamp GOLD CFAB-5903-8AEE-D860
 TEST(ScanCodec, AnotherBandOfABandScanIsOutOfRange)
 {
     for (const char* body : {R"({"band":"am"})", R"({"band":1})"}) {
@@ -120,7 +120,7 @@ TEST(ScanCodec, AnotherBandOfABandScanIsOutOfRange)
               ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD 9C65-6928-914E-2B1E
+// uses-cert: stamp GOLD B594-06F4-DF08-A52B
 TEST(ScanCodec, AStationFoundInFmIsWrittenAsTheLegacyFirmware)
 {
     const api::ScanOutcome outcome{
@@ -133,7 +133,7 @@ TEST(ScanCodec, AStationFoundInFmIsWrittenAsTheLegacyFirmware)
               R"("frequency_khz":98400,"station_name":"RAI"})");
 }
 
-// uses-cert: stamp GOLD D03B-DA46-54B3-4271
+// uses-cert: stamp GOLD E649-284B-656A-F3FC
 TEST(ScanCodec, ADabServiceFoundCarriesItsAddress)
 {
     const api::ScanOutcome outcome{
@@ -146,14 +146,14 @@ TEST(ScanCodec, ADabServiceFoundCarriesItsAddress)
               R"("freq_index":25,"service_id":1234,"component_id":5})");
 }
 
-// uses-cert: stamp GOLD E3E0-A938-F075-D8E3
+// uses-cert: stamp GOLD A7FA-AF15-3648-D093
 TEST(ScanCodec, ASearchThatFindsNothingSaysSo)
 {
     EXPECT_EQ(api::serializeScanOutcome(api::ScanOutcome{}),
               R"({"status":"not_found","band":"fm","steps":0})");
 }
 
-// uses-cert: stamp GOLD 651B-012C-BB39-7F76
+// uses-cert: stamp GOLD 6362-8AF3-6F6F-A778
 TEST(ScanCodec, AnFmBandScanListsItsStationsAndSaysItIsComplete)
 {
     const api::BandScanView scan{{fmHit("RAI"), fmHit("")}, {},
@@ -166,7 +166,7 @@ TEST(ScanCodec, AnFmBandScanListsItsStationsAndSaysItIsComplete)
         R"("rssi_dbuv":34,"snr_db":21}],"complete":true})");
 }
 
-// uses-cert: stamp GOLD FFFF-629C-7F91-D535
+// uses-cert: stamp GOLD 6A91-D0A0-684E-624B
 TEST(ScanCodec, ADabBandScanCutShortSaysSo)
 {
     const api::BandScanView scan{

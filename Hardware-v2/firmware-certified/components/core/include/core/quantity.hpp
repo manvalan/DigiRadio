@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11A0-409D-58E9-8B45
+// uses-cert: stamp-file GOLD A9DA-CE29-832E-BF41
 /// @file
 /// A number that carries its unit in its type, and explicit conversions.
 #pragma once
@@ -13,7 +13,7 @@
 namespace core {
 
 /// A count of units; only quantities of the same unit combine.
-// uses-cert: stamp GOLD D96C-DB3B-2794-DAFE
+// uses-cert: stamp GOLD 1C4A-2791-DE8D-D210
 template <Unit U>
 class Quantity {
 public:
@@ -21,7 +21,7 @@ public:
     using Rep = typename U::Rep;
 
     /// Builds the quantity from a count of units.
-    // uses-cert: stamp GOLD 1DE9-E3C5-2973-8EBE
+    // uses-cert: stamp GOLD FE25-5CC1-CFFF-7BDA
     constexpr explicit Quantity(Rep count) noexcept : count_(count) {}
 
     /// A fractional count would be truncated silently, so it is refused.
@@ -29,7 +29,7 @@ public:
     explicit Quantity(F count) = delete;
 
     /// The count of units.
-    // uses-cert: stamp GOLD C528-505A-8A3B-7C0B
+    // uses-cert: stamp GOLD 11B5-496E-D878-CC7A
     [[nodiscard]] constexpr Rep value() const noexcept { return count_; }
 
     /// Same count.
@@ -41,7 +41,7 @@ public:
         const Quantity &) const noexcept = default;
 
     /// Sum; the result must fit the representation.
-    // uses-cert: stamp GOLD BEAB-456D-AFCD-CC84
+    // uses-cert: stamp GOLD F736-65D4-F154-3E86
     [[nodiscard]] constexpr Quantity operator+(Quantity other) const noexcept
     {
         return Quantity(count_ + other.count_);
@@ -49,7 +49,7 @@ public:
 
     /// Difference; the result must fit the representation. Two digital
     /// levels differ by a gain, not by a level: use gainBetween for them.
-    // uses-cert: stamp GOLD 4366-38DF-D2F9-FCB8
+    // uses-cert: stamp GOLD 433A-B633-FE69-1912
     [[nodiscard]] constexpr Quantity operator-(Quantity other) const noexcept
         requires(!UnitOf<U, dim::DigitalLevel>)
     {
@@ -57,7 +57,7 @@ public:
     }
 
     /// Multiple by a pure number; the result must fit the representation.
-    // uses-cert: stamp GOLD 3FD0-2C7C-6CDD-8024
+    // uses-cert: stamp GOLD 49E1-CBB2-4B43-1F08
     [[nodiscard]] constexpr Quantity operator*(Rep factor) const noexcept
     {
         return Quantity(count_ * factor);
@@ -88,7 +88,7 @@ using Level = Quantity<U>;
 
 /// Gain that takes one digital level to another, in dB: a gain, not a
 /// level, so it never reads as a dBFS value.
-// uses-cert: stamp GOLD F03F-AF1E-1C41-4973
+// uses-cert: stamp GOLD 5B52-FF38-B8E5-8E7A
 [[nodiscard]] constexpr Level<dB> gainBetween(
     Level<dBFS> from, Level<dBFS> to) noexcept
 {
@@ -96,7 +96,7 @@ using Level = Quantity<U>;
 }
 
 /// Gain that takes one digital level to another, in tenths of a dB.
-// uses-cert: stamp GOLD FF2B-31F9-D65F-6AE6
+// uses-cert: stamp GOLD 30E0-0115-7B78-B045
 [[nodiscard]] constexpr Level<ddB> gainBetween(
     Level<ddBFS> from, Level<ddBFS> to) noexcept
 {
@@ -144,7 +144,7 @@ concept WholeScale = std::ratio_divide<From, To>::den == 1;
 template <Unit To, Unit From>
     requires SameDimension<From, To> &&
              WholeScale<typename From::Scale, typename To::Scale>
-// uses-cert: stamp GOLD 1DF6-3F96-A0CE-0160
+// uses-cert: stamp GOLD CCAC-C5C1-0CC2-2797
 [[nodiscard]] constexpr Quantity<To> convertTo(Quantity<From> from) noexcept
 {
     using Factor =
@@ -156,7 +156,7 @@ template <Unit To, Unit From>
 /// Lossy conversion within a dimension: truncates toward zero.
 template <Unit To, Unit From>
     requires SameDimension<From, To>
-// uses-cert: stamp GOLD 709C-988D-121D-1CB8
+// uses-cert: stamp GOLD 4B8C-A2F4-C75D-E52C
 [[nodiscard]] constexpr Quantity<To> truncateTo(Quantity<From> from) noexcept
 {
     using Factor =
@@ -168,7 +168,7 @@ template <Unit To, Unit From>
 
 /// The same duration as a std::chrono value, for the IDF shells.
 template <UnitOf<dim::Time> U>
-// uses-cert: stamp GOLD 180B-6C95-B0F7-DD82
+// uses-cert: stamp GOLD DE06-E649-FECC-53B1
 [[nodiscard]] constexpr auto toChrono(Delay<U> delay) noexcept
 {
     return std::chrono::duration<typename U::Rep, typename U::Scale>(
@@ -178,7 +178,7 @@ template <UnitOf<dim::Time> U>
 /// Exact conversion from a std::chrono duration with a signed count.
 template <UnitOf<dim::Time> U, std::signed_integral R, typename P>
     requires WholeScale<P, typename U::Scale>
-// uses-cert: stamp GOLD 831C-01B3-C9A4-4619
+// uses-cert: stamp GOLD EE9B-0B9A-34A5-D8FB
 [[nodiscard]] constexpr Delay<U> fromChrono(
     std::chrono::duration<R, P> time) noexcept
 {

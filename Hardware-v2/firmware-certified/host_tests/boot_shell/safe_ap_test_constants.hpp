@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D68-4C46-6304-9B00
+// uses-cert: stamp-file GOLD 7415-BA9C-BA0F-5ADC
 /// @file
 /// Values used only by the safe access point name tests.
 #pragma once

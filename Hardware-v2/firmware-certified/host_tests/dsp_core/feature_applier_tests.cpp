@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7E6-2B46-0F1C-945F
+// uses-cert: stamp-file GOLD F3DB-89BB-D8C7-8433
 /// @file
 /// Host tests of the applier of the wanted sound: what is written, what is
 /// remembered and what a failure leaves behind.
@@ -18,7 +18,7 @@
 namespace {
 
 /// The fake chip.
-// uses-cert: stamp GOLD BBFC-7B9D-29CF-8327
+// uses-cert: stamp GOLD 3F67-B648-BB6A-8ED8
 struct Chip {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -31,7 +31,7 @@ struct Chip {
 };
 
 /// The applier on the fake chip.
-// uses-cert: stamp GOLD BC4A-9AD7-DEBE-F878
+// uses-cert: stamp GOLD 738F-8939-61DC-E9B7
 struct Bench : Chip {
     /// Safeload over the bus.
     dsp::SafeloadWriter safeload{bus, delay};
@@ -44,7 +44,7 @@ struct Bench : Chip {
 };
 
 /// The five profile bands with the reference band in the first two.
-// uses-cert: stamp GOLD 71AE-A0B7-700C-3DE1
+// uses-cert: stamp GOLD 1E2E-710E-8A6C-BA20
 dsp::ProfileBands twoBands()
 {
     const auto band = dsp::EqBandSetting::make(dsp::test::kRefCenterHz,
@@ -58,7 +58,7 @@ dsp::ProfileBands twoBands()
 }
 
 /// The words the stage with this index holds on the chip.
-// uses-cert: stamp GOLD D158-4917-835B-EB44
+// uses-cert: stamp GOLD 5951-1CA9-0A38-4825
 std::vector<std::int32_t> held(Bench& bench, std::size_t index)
 {
     std::vector<std::int32_t> words;
@@ -70,14 +70,14 @@ std::vector<std::int32_t> held(Bench& bench, std::size_t index)
 }
 
 /// The words of the reference band.
-// uses-cert: stamp GOLD 7A98-706D-93E3-89A9
+// uses-cert: stamp GOLD B6D6-D4D8-5203-0640
 std::vector<std::int32_t> reference()
 {
     return {dsp::test::kRefWords.begin(), dsp::test::kRefWords.end()};
 }
 
 /// The shipped words of a stage.
-// uses-cert: stamp GOLD 055D-4D70-38B3-5D6F
+// uses-cert: stamp GOLD 7797-E20F-A30F-9954
 std::vector<std::int32_t> shipped(std::size_t index)
 {
     std::vector<std::int32_t> words;
@@ -91,7 +91,7 @@ std::vector<std::int32_t> shipped(std::size_t index)
 
 /// The changed stages are written, the others left alone, and the change is
 /// remembered.
-// uses-cert: stamp GOLD AE2C-6A5F-CE91-3248
+// uses-cert: stamp GOLD 5597-FF74-DA20-0C09
 TEST(FeatureApplier, WritesOnlyTheStagesThatChange)
 {
     Bench bench;
@@ -108,7 +108,7 @@ TEST(FeatureApplier, WritesOnlyTheStagesThatChange)
 }
 
 /// A failure halfway leaves the wanted sound as it was, on the chip too.
-// uses-cert: stamp GOLD 419D-1F2B-37B8-1902
+// uses-cert: stamp GOLD 03DA-30FE-DAF4-8091
 TEST(FeatureApplier, AFailureHalfwayPutsBackWhatWasThere)
 {
     Bench bench;
@@ -125,7 +125,7 @@ TEST(FeatureApplier, AFailureHalfwayPutsBackWhatWasThere)
 }
 
 /// What could not be put back is written again by the next reapply.
-// uses-cert: stamp GOLD 0016-779E-E2BF-FC88
+// uses-cert: stamp GOLD 587D-A14F-2A8A-5246
 TEST(FeatureApplier, ReapplyFinishesAnInterruptedRepair)
 {
     Bench bench;
@@ -144,7 +144,7 @@ TEST(FeatureApplier, ReapplyFinishesAnInterruptedRepair)
 
 /// After the chip lost its program, the custom stages are written again and
 /// only those.
-// uses-cert: stamp GOLD 940E-8568-FE83-ED57
+// uses-cert: stamp GOLD F7D0-2869-8BAF-2C85
 TEST(FeatureApplier, ReapplyAfterInvalidateRestoresTheWantedStages)
 {
     Bench bench;
@@ -156,7 +156,7 @@ TEST(FeatureApplier, ReapplyAfterInvalidateRestoresTheWantedStages)
 }
 
 /// A freshly downloaded chip with nothing wanted gets no write.
-// uses-cert: stamp GOLD CB79-54B6-0AD5-E512
+// uses-cert: stamp GOLD 680C-9388-F66B-D9C6
 TEST(FeatureApplier, InvalidateWritesNothingForTheShippedSound)
 {
     Bench bench;
@@ -167,7 +167,7 @@ TEST(FeatureApplier, InvalidateWritesNothingForTheShippedSound)
 
 /// Stages 6 to 9 take any band of the EQ, leave the profile alone and go back
 /// to the identity they ship with.
-// uses-cert: stamp GOLD 7F98-8CCB-6CBE-39AC
+// uses-cert: stamp GOLD 575F-985B-5777-72EE
 TEST(FeatureApplier, SetsAndRestoresTheFreeBands)
 {
     Bench bench;

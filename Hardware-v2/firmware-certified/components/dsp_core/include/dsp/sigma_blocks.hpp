@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D55-8B82-D255-73C4
+// uses-cert: stamp-file GOLD FC41-20A1-075E-F11B
 /// @file
 /// Splits one SigmaStudio+ transfer into the transfers the chip takes. Pure.
 #pragma once
@@ -11,7 +11,7 @@
 namespace dsp {
 
 /// One transfer of a larger one.
-// uses-cert: stamp GOLD 4901-A8C6-CDD6-45A6
+// uses-cert: stamp GOLD E81B-0E1B-A7AF-8D9C
 struct BusBlock {
     /// Where it goes on the chip.
     AdauAddress address;

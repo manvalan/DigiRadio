@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5C7-0100-D537-CCFF
+// uses-cert: stamp-file GOLD 9EBC-73D1-28C5-1C7B
 /// @file
 /// The values of an alarm, each valid by construction.
 #pragma once
@@ -28,7 +28,7 @@ enum class AlarmError : std::uint8_t {
 };
 
 /// Sets of weekdays an alarm can have: at least one day.
-// uses-cert: stamp GOLD 77E5-7741-7C44-CF31
+// uses-cert: stamp GOLD F882-A6BC-2F26-204C
 struct WeekdayMaskRange {
     /// Monday only.
     static constexpr int kMin = 1;
@@ -40,7 +40,7 @@ struct WeekdayMaskRange {
 using WeekdayMask = core::Bounded<int, WeekdayMaskRange>;
 
 /// Times an alarm can keep the radio on.
-// uses-cert: stamp GOLD 0E9B-5ED8-F4CD-9465
+// uses-cert: stamp GOLD C985-6905-D171-ED48
 struct AlarmDurationRange {
     /// 0 keeps the radio on.
     static constexpr core::Delay<minute> kMin{0};
@@ -53,7 +53,7 @@ using AlarmDuration =
     core::Bounded<core::Delay<minute>, AlarmDurationRange>;
 
 /// Fades an alarm can have.
-// uses-cert: stamp GOLD 78C4-36B3-A953-2F1E
+// uses-cert: stamp GOLD 2166-0E87-DE9D-5587
 struct FadeInRange {
     /// 0 starts at the volume.
     static constexpr core::Delay<core::s> kMin{0};
@@ -65,7 +65,7 @@ struct FadeInRange {
 using FadeIn = core::Bounded<core::Delay<core::s>, FadeInRange>;
 
 /// Positions a table of kMaxAlarms can have.
-// uses-cert: stamp GOLD FF26-3A62-BE45-5D18
+// uses-cert: stamp GOLD E614-6FAB-B778-864D
 struct AlarmPositionRange {
     /// The first alarm.
     static constexpr std::size_t kMin = 0;
@@ -77,7 +77,7 @@ struct AlarmPositionRange {
 using AlarmPosition = core::Bounded<std::size_t, AlarmPositionRange>;
 
 /// When an alarm fires, in local time.
-// uses-cert: stamp GOLD 2032-0CA4-F705-5588
+// uses-cert: stamp GOLD 0C8C-FB1B-1859-F61F
 struct AlarmTime {
     /// Hour of the day.
     HourOfDay hour{HourOfDay::fixed(0)};
@@ -92,7 +92,7 @@ struct AlarmTime {
 };
 
 /// How an alarm sounds once it has turned the radio on.
-// uses-cert: stamp GOLD 7B19-CFCE-A53F-C646
+// uses-cert: stamp GOLD 98CB-B661-2F3E-0378
 struct AlarmSound {
     /// Volume reached by the fade-in: any volume of the radio.
     core::VolumeLevel volume{kDefaultVolume};

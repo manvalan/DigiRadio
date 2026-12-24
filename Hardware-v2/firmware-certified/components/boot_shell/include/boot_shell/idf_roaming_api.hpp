@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 58A0-7F94-BAFE-AE8E
+// uses-cert: stamp-file GOLD 38FF-5ACA-187F-689A
 /// @file
 /// ESP-IDF forwarders of the roaming seam: link, scan and move.
 #pragma once
@@ -15,7 +15,7 @@
 namespace boot_shell {
 
 /// Reads the link and scans and moves the station through ESP-IDF.
-// uses-cert: stamp GOLD 6D0F-D6EF-6686-C54F
+// uses-cert: stamp GOLD B7CA-5478-59DC-4F36
 class IdfRoamingApi final : public IEspRoamingApi {
 public:
     /// What every user of the radio scan shares must outlive the seam.

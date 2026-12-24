@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 542D-E963-C044-B403
+// uses-cert: stamp-file GOLD C11B-A6FD-8AE7-5F6C
 /// @file
 /// Carries out the path commands on the running program.
 #pragma once
@@ -14,11 +14,11 @@ namespace dsp {
 
 /// Owner of the signal paths and outputs. With the core stopped a command
 /// gives CoreNotRunning and writes nothing.
-// uses-cert: stamp GOLD 954F-F297-3823-F397
+// uses-cert: stamp GOLD 9213-6632-F989-83AF
 class PathControls {
 public:
     /// The ports and the audio controls must outlive this object.
-    // uses-cert: stamp GOLD 83C5-D3E6-5B7B-B3F3
+    // uses-cert: stamp GOLD 30AC-78EE-4F67-6BA9
     PathControls(AudioPorts ports, AudioControls& controls) noexcept
         : probe_(ports.probe),
           writer_(ports.bus, ports.delay),

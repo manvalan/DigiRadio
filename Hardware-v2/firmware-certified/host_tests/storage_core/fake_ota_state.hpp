@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6040-2EF3-686B-DFC1
+// uses-cert: stamp-file GOLD 2B62-B8DE-07BA-EB14
 /// @file
 /// OTA state set by the test.
 #pragma once
@@ -10,10 +10,10 @@
 namespace storage_test {
 
 /// IOtaState that answers what the test set.
-// uses-cert: stamp GOLD 744E-CF48-D8E5-C71D
+// uses-cert: stamp GOLD 760A-E1CF-E09E-B909
 class FakeOtaState final : public storage::IOtaState {
 public:
-    // uses-cert: stamp GOLD 6F57-45D3-2D6D-D5C2
+    // uses-cert: stamp GOLD 3516-F25A-821F-1CC9
     [[nodiscard]] storage::OtaActivity activity() const override
     {
         return running ? storage::OtaActivity::Running

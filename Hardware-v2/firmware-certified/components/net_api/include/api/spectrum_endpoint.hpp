@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A36-9674-F3B1-9698
+// uses-cert: stamp-file GOLD AA5A-4365-6C3E-3D14
 /// @file
 /// The band sweep route of the tuner.
 #pragma once
@@ -12,11 +12,11 @@ namespace api {
 /// GET and POST /api/tuner/spectrum: a POST only starts the sweep and
 /// answers 202, as the legacy firmware; the app then reads it with GET.
 /// Errors carry the {"error":...} body of the legacy firmware.
-// uses-cert: stamp GOLD 5300-AC1F-5607-DD8A
+// uses-cert: stamp GOLD 055E-17E8-4DCB-05D1
 class SpectrumEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 134E-27CF-3CD7-C637
+    // uses-cert: stamp GOLD D3C7-17EF-2587-3D16
     SpectrumEndpoint(ISpectrum& port, const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
     {

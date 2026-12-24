@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7657-5933-5A20-7320
+// uses-cert: stamp-file GOLD 5F74-D0E0-AD1B-E9E8
 /// @file
 /// PBKDF2-HMAC-SHA256 forwarder, through the PSA key derivation API of
 /// mbedtls 4 (TF-PSA-Crypto).
@@ -14,7 +14,7 @@ namespace ble_shell {
 namespace {
 
 /// What one derivation reads.
-// uses-cert: stamp GOLD A7B4-23FD-D910-9893
+// uses-cert: stamp GOLD 0FB5-CBC1-4A3F-8268
 struct DeriveInput {
     std::string_view text;
     std::span<const std::uint8_t, ble_maint::kHashSaltBytes> salt;
@@ -22,7 +22,7 @@ struct DeriveInput {
 };
 
 /// The operation of PBKDF2 with HMAC-SHA256, set up with the iterations.
-// uses-cert: stamp GOLD 736C-580D-24FE-2D57
+// uses-cert: stamp GOLD 111B-4D39-D73E-86D6
 psa_status_t setUp(psa_key_derivation_operation_t& operation,
                    ble_maint::Pbkdf2Iterations iterations)
 {
@@ -37,7 +37,7 @@ psa_status_t setUp(psa_key_derivation_operation_t& operation,
 }
 
 /// Gives the salt and then the password to the operation.
-// uses-cert: stamp GOLD 15C4-5E6D-CB82-5A73
+// uses-cert: stamp GOLD 1729-1E99-A5AC-9FAA
 psa_status_t feed(psa_key_derivation_operation_t& operation,
                   const DeriveInput& input)
 {
@@ -55,7 +55,7 @@ psa_status_t feed(psa_key_derivation_operation_t& operation,
 
 /// Runs the whole derivation into the hash; the operation is aborted by the
 /// caller.
-// uses-cert: stamp GOLD 2255-3477-AF69-5523
+// uses-cert: stamp GOLD 9FF5-B06E-473B-30AC
 psa_status_t run(psa_key_derivation_operation_t& operation,
                  const DeriveInput& input,
                  std::array<std::uint8_t, ble_maint::kPasswordHashBytes>& hash)
@@ -75,7 +75,7 @@ psa_status_t run(psa_key_derivation_operation_t& operation,
 
 std::expected<std::array<std::uint8_t, ble_maint::kPasswordHashBytes>,
               ble_maint::HashError>
-// uses-cert: stamp GOLD 147E-71CA-6F5E-1C5B
+// uses-cert: stamp GOLD E428-90F9-1F25-B438
 IdfPasswordHasher::derive(
     const ble_maint::MaintenancePassword& password,
     std::span<const std::uint8_t, ble_maint::kHashSaltBytes> salt,

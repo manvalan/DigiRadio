@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10C5-C600-7276-3347
+// uses-cert: stamp-file GOLD B13B-5FD5-F8E3-776A
 /// @file
 /// Route of a long endpoint: refusals are answered at once, the rest is
 /// handed to the long worker so that the server task never blocks.
@@ -19,7 +19,7 @@
 namespace net_shell {
 
 /// Serves one table row with a long endpoint.
-// uses-cert: stamp GOLD 9DAA-25CC-9C9C-CD2D
+// uses-cert: stamp GOLD 27A1-6D92-3BE3-EEA6
 class LongRoute final : public boot_shell::IEspHttpHandler {
 public:
     /// Serves the endpoint on the row. The endpoint, the worker and the

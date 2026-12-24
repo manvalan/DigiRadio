@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E6E-38D7-4074-E0CB
+// uses-cert: stamp-file GOLD 9DFC-4FCA-066A-1F4F
 /// @file
 /// The grammar of a number: sign, whole part, fraction and exponent.
 
@@ -12,7 +12,7 @@ namespace core::json::detail {
 namespace {
 
 /// Moves past the character when it is one of the choices.
-// uses-cert: stamp GOLD 468E-2E2A-E46F-7F21
+// uses-cert: stamp GOLD C60E-E51E-5C13-81B6
 void skipOneOf(std::string_view &rest, std::string_view choices)
 {
     if (!rest.empty() && choices.contains(rest.front())) {
@@ -21,7 +21,7 @@ void skipOneOf(std::string_view &rest, std::string_view choices)
 }
 
 /// Moves past one digit or more.
-// uses-cert: stamp GOLD 6EE8-D5D7-4543-869E
+// uses-cert: stamp GOLD EE0F-58B0-183B-D4C0
 Step digitRun(std::string_view &rest)
 {
     const std::size_t count =
@@ -34,7 +34,7 @@ Step digitRun(std::string_view &rest)
 }
 
 /// The whole part: a lone zero, or digits that do not start with one.
-// uses-cert: stamp GOLD A3C2-9839-01BE-71C3
+// uses-cert: stamp GOLD EFD2-DFF7-C3B8-3BB4
 Step wholePart(std::string_view &rest)
 {
     if (rest.starts_with('0')) {
@@ -45,7 +45,7 @@ Step wholePart(std::string_view &rest)
 }
 
 /// The point and the digits after it, when written.
-// uses-cert: stamp GOLD 0E05-07E9-EF6C-604E
+// uses-cert: stamp GOLD 596B-0AD0-9D60-4D85
 Step fractionPart(std::string_view &rest)
 {
     if (!rest.starts_with('.')) {
@@ -56,7 +56,7 @@ Step fractionPart(std::string_view &rest)
 }
 
 /// The power of ten, when written.
-// uses-cert: stamp GOLD 80E3-9A93-3C8F-586A
+// uses-cert: stamp GOLD 93FA-8083-B6D6-D82F
 Step exponentPart(std::string_view &rest)
 {
     if (!rest.starts_with('e') && !rest.starts_with('E')) {
@@ -69,7 +69,7 @@ Step exponentPart(std::string_view &rest)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 18B7-2F91-828E-DBF4
+// uses-cert: stamp GOLD DD7A-8573-CF9E-97C4
 Step scanNumber(std::string_view &rest)
 {
     skipOneOf(rest, "-");

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0B7-DE98-2D45-0A82
+// uses-cert: stamp-file GOLD 4EDC-4374-EECF-08D7
 /// @file
 /// The pages of the radio, as the ESP-IDF build embeds them in flash.
 #pragma once

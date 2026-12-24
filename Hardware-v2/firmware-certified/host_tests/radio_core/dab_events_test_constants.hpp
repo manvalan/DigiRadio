@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9866-DFE3-323F-4B51
+// uses-cert: stamp-file GOLD 68C7-D4EF-9EAA-F3FC
 /// @file
 /// Replies of DAB_GET_EVENT_STATUS, written by hand.
 #pragma once

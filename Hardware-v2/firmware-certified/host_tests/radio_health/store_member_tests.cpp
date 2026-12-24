@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 645D-F63E-306A-183D
+// uses-cert: stamp-file GOLD EAF6-0DF6-831B-27C4
 /// @file
 /// Exact text of the "store" member of the radio object.
 
@@ -15,7 +15,7 @@ namespace {
 using radio_health::renderStoreMember;
 
 /// A valid store with the synthetic images of the tests.
-// uses-cert: stamp GOLD F7C3-6B19-860B-1A67
+// uses-cert: stamp GOLD 81DF-C776-821D-1F8C
 radio::StoreReport validStore()
 {
     radio::StoreReport store{.state = radio::StoreState::Valid};
@@ -31,7 +31,7 @@ radio::StoreReport validStore()
 }  // namespace
 
 /// An absent store has nothing to say about its images.
-// uses-cert: stamp GOLD 29A9-0BA0-6FE1-923C
+// uses-cert: stamp GOLD 6047-DFCD-2695-DC4F
 TEST(StoreMember, saysOnlyThatTheStoreIsAbsent)
 {
     EXPECT_EQ(renderStoreMember(radio::StoreReport{}),
@@ -39,7 +39,7 @@ TEST(StoreMember, saysOnlyThatTheStoreIsAbsent)
 }
 
 /// A valid store lists every image with its size and CRC.
-// uses-cert: stamp GOLD 2DAF-9CFA-660D-7233
+// uses-cert: stamp GOLD 242E-C0E1-2B57-26EF
 TEST(StoreMember, listsTheImagesOfAValidStore)
 {
     EXPECT_EQ(renderStoreMember(validStore()),
@@ -50,7 +50,7 @@ TEST(StoreMember, listsTheImagesOfAValidStore)
 }
 
 /// Only the image whose CRC differs is marked.
-// uses-cert: stamp GOLD B37C-4F22-C7CE-AD1D
+// uses-cert: stamp GOLD D519-4AB7-EC2B-F45C
 TEST(StoreMember, marksTheBadImageOnly)
 {
     radio::StoreReport store = validStore();

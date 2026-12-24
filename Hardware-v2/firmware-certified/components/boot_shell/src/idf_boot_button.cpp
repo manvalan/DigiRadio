@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7AF8-F241-4890-4AE0
+// uses-cert: stamp-file GOLD 7DF4-7F7D-0A69-1306
 /// @file
 /// The BOOT button, read through the GPIO seam.
 
@@ -12,7 +12,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 6809-40D2-2E9E-51FD
+// uses-cert: stamp GOLD 7D12-6FF1-199B-FFC6
 IdfBootButton::IdfBootButton(IEspGpioApi& gpio) noexcept
     : gpio_(gpio),
       usable_(gpio.configureInputPullUp(boot::kBootButtonGpio.value())
@@ -20,7 +20,7 @@ IdfBootButton::IdfBootButton(IEspGpioApi& gpio) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 536B-5B9B-BA9B-6FBF
+// uses-cert: stamp GOLD 7DC7-9751-C71F-301E
 boot::ButtonLevel IdfBootButton::read() const
 {
     if (!usable_) {
@@ -31,7 +31,7 @@ boot::ButtonLevel IdfBootButton::read() const
                                               : boot::ButtonLevel::Released;
 }
 
-// uses-cert: stamp GOLD E18D-608F-157E-5DAB
+// uses-cert: stamp GOLD 0BEC-CC29-2400-8EA4
 bool IdfBootButton::isUsable() const noexcept
 {
     return usable_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66E6-1F3D-61AE-24A8
+// uses-cert: stamp-file GOLD FCA6-C339-1730-89C5
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -49,7 +49,7 @@ constexpr char kQuotedFirmware[] = "a\"b\\c";
 enum class Link { Up, Down };
 
 /// What the Wi-Fi members of a case are rendered from.
-// uses-cert: stamp GOLD ECBB-C2F7-2503-58B4
+// uses-cert: stamp GOLD 459B-DA6B-235C-5C53
 struct WifiConditions {
     /// Whether the station has joined.
     Link link;
@@ -68,21 +68,21 @@ constexpr auto kStackUp = boot::NetworkStackStatus::Started;
 constexpr auto kStackDown = boot::NetworkStackStatus::Failed;
 
 /// Text of a JSON string value, quoted but not escaped.
-// uses-cert: stamp GOLD A0CB-752E-ED66-4E4D
+// uses-cert: stamp GOLD 0819-D5FF-79ED-DB6E
 std::string quoted(const std::string& text)
 {
     return std::string(boot::kJsonQuote) + text + boot::kJsonQuote;
 }
 
 /// One JSON member: its quoted name, the name separator and the value.
-// uses-cert: stamp GOLD 4A5C-B580-C747-3481
+// uses-cert: stamp GOLD 9994-EA63-93BF-2891
 std::string member(const std::string& name, const std::string& value)
 {
     return quoted(name) + boot::kJsonNameSeparator + value;
 }
 
 /// Joins the members into one JSON object, in the order given.
-// uses-cert: stamp GOLD C447-362E-708A-2FBB
+// uses-cert: stamp GOLD 3806-D0E6-264B-C36D
 std::string object(const std::vector<std::string>& members)
 {
     std::string text = boot::kJsonObjectOpen;
@@ -96,7 +96,7 @@ std::string object(const std::vector<std::string>& members)
 }
 
 /// Health of a board that is working and has nothing to report.
-// uses-cert: stamp GOLD 2D5D-B53F-3000-BAA8
+// uses-cert: stamp GOLD 61FD-94FA-F7E2-523F
 boot::HealthReport healthyReport()
 {
     boot::HealthReport report{};
@@ -112,7 +112,7 @@ boot::HealthReport healthyReport()
 }
 
 /// The link of the sample node.
-// uses-cert: stamp GOLD EEF3-1B7A-161C-3D20
+// uses-cert: stamp GOLD 827D-2E1B-C3FF-947E
 boot::LinkInfo sampleLink()
 {
     return boot::LinkInfo{roam_test::kSampleRssi, roam_test::kSampleBssid,
@@ -120,14 +120,14 @@ boot::LinkInfo sampleLink()
 }
 
 /// The roaming of the sample board, ended by the given failure.
-// uses-cert: stamp GOLD 6A72-C810-CC86-269E
+// uses-cert: stamp GOLD 0EBB-143F-F4BC-C84B
 boot::RoamStats sampleRoam(boot::BootError error)
 {
     return boot::RoamStats{roam_test::kSampleMoves, error};
 }
 
 /// Adds the members of a station that is not connected and never moved.
-// uses-cert: stamp GOLD 400B-8A8D-FF49-0AD9
+// uses-cert: stamp GOLD EAF3-E85F-1795-87CE
 void appendIdleRadio(std::vector<std::string>& members)
 {
     members.push_back(member(boot::kJsonRssiField, boot::kJsonNull));
@@ -140,14 +140,14 @@ void appendIdleRadio(std::vector<std::string>& members)
 }
 
 /// Build information of the sample firmware.
-// uses-cert: stamp GOLD B8F7-7B1A-E0B2-7691
+// uses-cert: stamp GOLD CFD9-5F27-7BC1-1967
 boot::BuildInfo sampleBuild()
 {
     return boot::BuildInfo{kSampleFirmware};
 }
 
 /// A board in the given Wi-Fi conditions.
-// uses-cert: stamp GOLD E636-B311-3305-AA19
+// uses-cert: stamp GOLD D5ED-2500-02A7-78D6
 boot::HealthReport wifiReport(WifiConditions conditions)
 {
     boot::HealthReport report = healthyReport();
@@ -158,7 +158,7 @@ boot::HealthReport wifiReport(WifiConditions conditions)
 }
 
 /// The two Wi-Fi members as they follow one another on the card.
-// uses-cert: stamp GOLD FF03-E0EA-9266-B9C9
+// uses-cert: stamp GOLD D460-76DD-CFEE-F76F
 std::string wifiMembers(const char* wifi, const char* state)
 {
     return member(boot::kJsonWifiField, wifi) + boot::kJsonFieldSeparator +
@@ -168,7 +168,7 @@ std::string wifiMembers(const char* wifi, const char* state)
 }  // namespace
 
 /// Every field of the health card is present, in the card order.
-// uses-cert: stamp GOLD CAC4-7BF4-EB74-2DFE
+// uses-cert: stamp GOLD A53E-E8EB-9FFF-58D2
 TEST(HealthRender, RendersEveryFieldOfTheCard)
 {
     std::vector<std::string> members{
@@ -195,7 +195,7 @@ TEST(HealthRender, RendersEveryFieldOfTheCard)
 }
 
 /// The uptime of the card is whole past 2^32 ms, where 32 bits would wrap.
-// uses-cert: stamp GOLD 5FF5-59DB-D5D9-BC32
+// uses-cert: stamp GOLD F177-1A35-92D3-B630
 TEST(HealthRender, TheUptimeIsWholePastThirtyTwoBits)
 {
     const core::Delay<core::ms> uptime =
@@ -210,7 +210,7 @@ TEST(HealthRender, TheUptimeIsWholePastThirtyTwoBits)
 }
 
 /// A failed write of the boot history is reported as failed.
-// uses-cert: stamp GOLD C4DF-155B-A2EF-DF6E
+// uses-cert: stamp GOLD 5C6E-C697-DC74-578B
 TEST(HealthRender, ReportsFailedHistoryWrite)
 {
     boot::HealthReport report = healthyReport();
@@ -222,7 +222,7 @@ TEST(HealthRender, ReportsFailedHistoryWrite)
 }
 
 /// The safe image running from the second slot is named as such.
-// uses-cert: stamp GOLD 7B16-229A-47C0-7B5D
+// uses-cert: stamp GOLD 7406-E3D0-0726-C95E
 TEST(HealthRender, ReportsRunningSafeSlot)
 {
     boot::HealthReport report = healthyReport();
@@ -238,7 +238,7 @@ TEST(HealthRender, ReportsRunningSafeSlot)
 }
 
 /// The reset cause and the count of abnormal resets are shown as they are.
-// uses-cert: stamp GOLD F846-E9E9-5969-4C82
+// uses-cert: stamp GOLD 4858-FCC6-2C48-FF7D
 TEST(HealthRender, ReportsResetReasonAndAbnormalCount)
 {
     boot::HealthReport report = healthyReport();
@@ -254,7 +254,7 @@ TEST(HealthRender, ReportsResetReasonAndAbnormalCount)
 }
 
 /// Lost Wi-Fi and an unanswered HTTP probe are shown as false.
-// uses-cert: stamp GOLD B208-4070-D5F9-5136
+// uses-cert: stamp GOLD E9EC-22CA-A4B0-B48C
 TEST(HealthRender, ReportsLostWifiAndSilentHttp)
 {
     boot::HealthReport report = healthyReport();
@@ -268,7 +268,7 @@ TEST(HealthRender, ReportsLostWifiAndSilentHttp)
 }
 
 /// A confirmed image with no safe slot is shown as confirmed.
-// uses-cert: stamp GOLD 8350-C6C2-5767-12B1
+// uses-cert: stamp GOLD D8DE-BBDE-A56B-0034
 TEST(HealthRender, ReportsConfirmedImageWithoutSafeSlot)
 {
     boot::HealthReport report = healthyReport();
@@ -282,7 +282,7 @@ TEST(HealthRender, ReportsConfirmedImageWithoutSafeSlot)
 }
 
 /// A counter that cannot be read is shown as null, never as a made-up count.
-// uses-cert: stamp GOLD 7E61-1234-C75C-C684
+// uses-cert: stamp GOLD DA2A-4ADC-26D1-1C53
 TEST(HealthRender, ShowsNullAbnormalCountWhenUnreadable)
 {
     boot::HealthReport report = healthyReport();
@@ -294,7 +294,7 @@ TEST(HealthRender, ShowsNullAbnormalCountWhenUnreadable)
 }
 
 /// A failed read of the boot history is reported as read_failed.
-// uses-cert: stamp GOLD 6A51-6257-74F0-1E6E
+// uses-cert: stamp GOLD 31C8-D7A3-51C8-CA2E
 TEST(HealthRender, ReportsReadFailedHistoryError)
 {
     boot::HealthReport report = healthyReport();
@@ -306,7 +306,7 @@ TEST(HealthRender, ReportsReadFailedHistoryError)
 }
 
 /// A failed write of the boot history is reported as write_failed.
-// uses-cert: stamp GOLD 2146-8696-5A90-3686
+// uses-cert: stamp GOLD 09DC-80F9-D5F1-D343
 TEST(HealthRender, ReportsWriteFailedHistoryError)
 {
     boot::HealthReport report = healthyReport();
@@ -318,7 +318,7 @@ TEST(HealthRender, ReportsWriteFailedHistoryError)
 }
 
 /// Quotes and backslashes in the firmware name are escaped.
-// uses-cert: stamp GOLD D7F6-2AFA-F9F2-BF4F
+// uses-cert: stamp GOLD 908D-05A3-27AA-C717
 TEST(HealthRender, EscapesQuotesAndBackslashesInFirmwareName)
 {
     const std::string json = boot::renderHealth(
@@ -329,7 +329,7 @@ TEST(HealthRender, EscapesQuotesAndBackslashesInFirmwareName)
 }
 
 /// The joined node is reported with its signal, address and channel.
-// uses-cert: stamp GOLD 871B-8DF5-6B9B-C230
+// uses-cert: stamp GOLD B2B0-7337-ED66-25E0
 TEST(HealthRender, ReportsTheJoinedNode)
 {
     boot::HealthReport report = healthyReport();
@@ -345,7 +345,7 @@ TEST(HealthRender, ReportsTheJoinedNode)
 }
 
 /// The moves and the last roaming failure are reported by name.
-// uses-cert: stamp GOLD D584-8216-2810-D129
+// uses-cert: stamp GOLD 4E2D-E47F-FF4E-1EF5
 TEST(HealthRender, ReportsTheRoamingOutcome)
 {
     boot::HealthReport report = healthyReport();
@@ -359,7 +359,7 @@ TEST(HealthRender, ReportsTheRoamingOutcome)
 }
 
 /// A refused move is named as such.
-// uses-cert: stamp GOLD 2BA4-A0C0-0E8A-85CC
+// uses-cert: stamp GOLD 68BB-63F0-9DD8-1ED4
 TEST(HealthRender, NamesARefusedMove)
 {
     boot::HealthReport report = healthyReport();
@@ -372,7 +372,7 @@ TEST(HealthRender, NamesARefusedMove)
 
 /// Each state of the BLE is reported by its name, so that a client can tell
 /// why the BLE is closed.
-// uses-cert: stamp GOLD 83D3-3D35-0AD2-D30C
+// uses-cert: stamp GOLD BA85-3085-0513-1197
 TEST(HealthRender, ReportsEachBleStatusByName)
 {
     using boot::BleStatus;
@@ -397,7 +397,7 @@ TEST(HealthRender, ReportsEachBleStatusByName)
 }
 
 /// Each Wi-Fi state is named right after the boolean, which stays a boolean.
-// uses-cert: stamp GOLD 7D11-1B7A-7168-4381
+// uses-cert: stamp GOLD 0F05-45D9-4CDA-77A2
 TEST(HealthRender, NamesEachWifiState)
 {
     const auto cases =
@@ -419,7 +419,7 @@ TEST(HealthRender, NamesEachWifiState)
 }
 
 /// A failed stack wins over missing credentials, which win over the link.
-// uses-cert: stamp GOLD C501-1BE9-3AC1-3EF1
+// uses-cert: stamp GOLD 39F7-8A85-2085-A635
 TEST(HealthRender, RanksTheWifiStates)
 {
     const auto cases =

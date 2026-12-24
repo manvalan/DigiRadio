@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24FA-4E73-68E4-B25C
+// uses-cert: stamp-file GOLD 5AE7-F605-9304-4C87
 /// @file
 /// The Bluetooth speaker as the board composes it: the ports of the API over
 /// the orders of the module, the connection by itself and the routes. Nothing
@@ -27,7 +27,7 @@
 namespace firmware {
 
 /// What the speaker side is built over; every member outlives it.
-// uses-cert: stamp GOLD A518-E40C-15EC-9117
+// uses-cert: stamp GOLD E3A0-889E-35D6-21EB
 struct BtSpeakerParts {
     /// NVS seam of the saved speaker.
     boot_shell::IEspNvsApi& nvs;
@@ -44,7 +44,7 @@ struct BtSpeakerParts {
 };
 
 /// The ports the Bluetooth routes of the API are built over.
-// uses-cert: stamp GOLD B76D-A47F-E404-083D
+// uses-cert: stamp GOLD A36D-3639-44C7-78A6
 struct BtPorts {
     /// The published state of the module.
     const api::IBluetoothState& state;
@@ -57,7 +57,7 @@ struct BtPorts {
 };
 
 /// The saved speaker, the adapters of the API and the connection by itself.
-// uses-cert: stamp GOLD 3B98-D1A0-D8C8-A152
+// uses-cert: stamp GOLD 632E-79D6-0B6F-00BC
 struct BtSpeakerSide {
     /// Builds them; reads and writes nothing.
     explicit BtSpeakerSide(const BtSpeakerParts& parts) noexcept;
@@ -82,7 +82,7 @@ struct BtSpeakerSide {
 };
 
 /// The routes that read, and the saved speaker.
-// uses-cert: stamp GOLD 149D-C87A-CEE7-4460
+// uses-cert: stamp GOLD B281-8156-6BA7-44E2
 struct BtQueryRoutes {
     /// Builds the routes over the ports and the command gate.
     BtQueryRoutes(const BtPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -98,7 +98,7 @@ struct BtQueryRoutes {
 };
 
 /// The routes of the commands answered at once.
-// uses-cert: stamp GOLD DF26-4A7D-FC9C-FE75
+// uses-cert: stamp GOLD C8EF-1390-D03E-ED5D
 struct BtCommandRoutes {
     /// Builds the routes over the control and the command gate.
     BtCommandRoutes(api::IBluetoothControl& control,
@@ -115,7 +115,7 @@ struct BtCommandRoutes {
 };
 
 /// The routes completed by the long worker.
-// uses-cert: stamp GOLD 1063-A3C5-7684-F443
+// uses-cert: stamp GOLD 7DE8-97B6-16E4-E91A
 struct BtLongRoutes {
     /// Builds the routes over the ports and the command gate.
     BtLongRoutes(const BtPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -133,7 +133,7 @@ struct BtLongRoutes {
 };
 
 /// Every Bluetooth route of the API.
-// uses-cert: stamp GOLD AEEA-8C19-C7BE-364B
+// uses-cert: stamp GOLD 052B-8EBD-F8CB-90C6
 struct BtApiRoutes {
     /// Builds the routes over the ports and the command gate.
     BtApiRoutes(const BtPorts& ports, const api::ICommandGate& gate) noexcept;

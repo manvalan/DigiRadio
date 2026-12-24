@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 76A7-B6C0-1057-797C
+// uses-cert: stamp-file GOLD 1AD3-2D00-1A39-E786
 /// @file
 /// MdnsPeriodic over a fake responder, a scripted address and the stack
 /// status.
@@ -13,20 +13,20 @@
 namespace {
 
 /// Address reader with a scripted answer.
-// uses-cert: stamp GOLD E925-726C-F11B-8DBA
+// uses-cert: stamp GOLD 104D-7B95-FFBB-D05F
 class FakeStaMac final : public composition::IStaMac {
 public:
     /// The answer of read().
     std::optional<net_shell::MacAddress> mac = net_shell_test::kBoardMac;
 
-    // uses-cert: stamp GOLD F798-7FE8-E0D3-ED5D
+    // uses-cert: stamp GOLD 39CD-8834-52B5-7CD6
     [[nodiscard]] std::optional<net_shell::MacAddress> read() const override
     {
         return mac;
     }
 };
 
-// uses-cert: stamp GOLD 3B13-ABDA-84EB-C41E
+// uses-cert: stamp GOLD 083E-133B-62C8-A4FB
 class MdnsPeriodicTest : public ::testing::Test {
 protected:
     net_shell_test::FakeMdnsApi api_;
@@ -38,7 +38,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD A548-BBBB-4617-7A14
+// uses-cert: stamp GOLD A70D-0BA3-B2E5-0D46
 TEST_F(MdnsPeriodicTest, AnnouncesTheNameOfTheBoardAtTheFirstTick)
 {
     work_.tick(now_);
@@ -48,7 +48,7 @@ TEST_F(MdnsPeriodicTest, AnnouncesTheNameOfTheBoardAtTheFirstTick)
     EXPECT_EQ(api_.state.serviceAdds, 1);
 }
 
-// uses-cert: stamp GOLD 5FC0-7D49-55F9-1D13
+// uses-cert: stamp GOLD 4E3B-CB01-EE34-E64B
 TEST_F(MdnsPeriodicTest, AStackThatFailedAnnouncesNothing)
 {
     stack_.set(boot::NetworkStackStatus::Failed);
@@ -59,7 +59,7 @@ TEST_F(MdnsPeriodicTest, AStackThatFailedAnnouncesNothing)
     EXPECT_EQ(api_.state.inits, 0);
 }
 
-// uses-cert: stamp GOLD 2950-16E7-33A0-94E0
+// uses-cert: stamp GOLD 3A39-FDEC-B32C-713E
 TEST_F(MdnsPeriodicTest, WithoutTheAddressNothingIsAnnouncedUntilItComes)
 {
     mac_.mac.reset();
@@ -73,7 +73,7 @@ TEST_F(MdnsPeriodicTest, WithoutTheAddressNothingIsAnnouncedUntilItComes)
     EXPECT_TRUE(work_.published());
 }
 
-// uses-cert: stamp GOLD 444B-AAE1-3926-6C0B
+// uses-cert: stamp GOLD 6B6F-E0A8-8261-25CA
 TEST_F(MdnsPeriodicTest, AFailedAnnouncementIsTriedAgainAtTheNextTick)
 {
     api_.faults.service = net_shell_test::kMdnsFault;
@@ -86,7 +86,7 @@ TEST_F(MdnsPeriodicTest, AFailedAnnouncementIsTriedAgainAtTheNextTick)
     EXPECT_TRUE(work_.published());
 }
 
-// uses-cert: stamp GOLD 379F-7DCA-6B09-4D80
+// uses-cert: stamp GOLD F014-455B-403D-6C43
 TEST_F(MdnsPeriodicTest, APublishedAnnouncementIsNeverRepeated)
 {
     work_.tick(now_);

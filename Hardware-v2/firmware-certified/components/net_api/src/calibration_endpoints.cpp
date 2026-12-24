@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 57F2-EEA8-75A8-7012
+// uses-cert: stamp-file GOLD 338B-98CC-724B-3C06
 /// @file
 /// The calibration routes: gate, body, one call of the port, answer.
 
@@ -19,7 +19,7 @@ constexpr Route kCalibrateRoute{boot::HttpMethod::Post,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6B08-4AB8-A2FF-1086
+// uses-cert: stamp GOLD F457-18C2-A2E3-F043
 boot::HttpResponse AntennaCalibrationEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -39,7 +39,7 @@ boot::HttpResponse AntennaCalibrationEndpoint::handle(
 }
 
 std::expected<CrystalMeasureRequest, boot::HttpResponse>
-// uses-cert: stamp GOLD 397F-F757-3FCF-013F
+// uses-cert: stamp GOLD 3C3A-7026-FA34-3ED1
 CrystalMeasureEndpoint::requestOf(const boot::HttpRequest& request) const
 {
     if (const auto refusal = refusalOf(request, kCalibrateRoute, gate_)) {
@@ -53,14 +53,14 @@ CrystalMeasureEndpoint::requestOf(const boot::HttpRequest& request) const
     return *parsed;
 }
 
-// uses-cert: stamp GOLD 465C-E76C-685B-BAC5
+// uses-cert: stamp GOLD 9CF3-1A6C-D090-4A1D
 std::optional<boot::HttpResponse> CrystalMeasureEndpoint::refusal(
     const boot::HttpRequest& request) const
 {
     return refusalIn(requestOf(request));
 }
 
-// uses-cert: stamp GOLD 7B64-3B81-C41C-82D9
+// uses-cert: stamp GOLD 13BA-1E00-E31F-9FCC
 boot::HttpResponse CrystalMeasureEndpoint::complete(
     const boot::HttpRequest& request)
 {
@@ -77,7 +77,7 @@ boot::HttpResponse CrystalMeasureEndpoint::complete(
 }
 
 std::expected<CrystalChange, boot::HttpResponse>
-// uses-cert: stamp GOLD A486-A80F-BF78-6F68
+// uses-cert: stamp GOLD D963-4FE9-6103-17C6
 CrystalCalibrationEndpoint::changeOf(const boot::HttpRequest& request) const
 {
     if (const auto refusal = refusalOf(request, kCalibrateRoute, gate_)) {
@@ -95,14 +95,14 @@ CrystalCalibrationEndpoint::changeOf(const boot::HttpRequest& request) const
     return *parsed;
 }
 
-// uses-cert: stamp GOLD E3EE-C881-9801-218D
+// uses-cert: stamp GOLD C60D-7A5F-4ADF-F714
 std::optional<boot::HttpResponse> CrystalCalibrationEndpoint::refusal(
     const boot::HttpRequest& request) const
 {
     return refusalIn(changeOf(request));
 }
 
-// uses-cert: stamp GOLD BA46-65B7-B6FE-9584
+// uses-cert: stamp GOLD 588D-C437-17CB-0A67
 boot::HttpResponse CrystalCalibrationEndpoint::complete(
     const boot::HttpRequest& request)
 {

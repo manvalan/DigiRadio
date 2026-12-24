@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3261-9CB3-46E6-F30B
+// uses-cert: stamp-file GOLD 82DC-73E2-29E8-F641
 /// @file
 /// Properties of the FM firmware.
 #pragma once
@@ -12,11 +12,11 @@
 namespace radio {
 
 /// Makes the properties of the FM firmware.
-// uses-cert: stamp GOLD 94E1-8EC7-7936-5F81
+// uses-cert: stamp GOLD EE38-D43C-DFA0-92B9
 class FmProperties {
 public:
     /// Lower limit of the seek, in the units of the chip.
-    // uses-cert: stamp GOLD 9520-F79C-DDCE-C7DD
+    // uses-cert: stamp GOLD 73C6-71D5-EE16-2064
     [[nodiscard]] static constexpr Property seekBottom(
         const FmSeekBand& band) noexcept
     {
@@ -24,7 +24,7 @@ public:
     }
 
     /// Upper limit of the seek, in the units of the chip.
-    // uses-cert: stamp GOLD 4169-3BDE-EC53-B76D
+    // uses-cert: stamp GOLD 3C64-763D-36E3-C317
     [[nodiscard]] static constexpr Property seekTop(
         const FmSeekBand& band) noexcept
     {
@@ -32,7 +32,7 @@ public:
     }
 
     /// Step of the seek, in the units of the chip.
-    // uses-cert: stamp GOLD 102A-BB70-E192-FD5D
+    // uses-cert: stamp GOLD EA3B-6C14-7DB1-03B0
     [[nodiscard]] static constexpr Property seekSpacing(
         FmSeekSpacing spacing) noexcept
     {
@@ -40,7 +40,7 @@ public:
     }
 
     /// RDS decoder.
-    // uses-cert: stamp GOLD 0EAA-D8E5-59F5-7258
+    // uses-cert: stamp GOLD F61F-40DF-2812-8DC2
     [[nodiscard]] static constexpr Property rdsConfig(
         RdsConfig config) noexcept
     {
@@ -48,7 +48,7 @@ public:
     }
 
     /// Groups before the RDS interrupt.
-    // uses-cert: stamp GOLD 67AA-7C47-FAD8-4B7A
+    // uses-cert: stamp GOLD D113-AB57-210F-FC37
     [[nodiscard]] static constexpr Property rdsFifoDepth(
         RdsFifoDepth depth) noexcept
     {
@@ -56,7 +56,7 @@ public:
     }
 
     /// De-emphasis of the audio.
-    // uses-cert: stamp GOLD 0A41-06E2-907C-7D0E
+    // uses-cert: stamp GOLD B52F-65C4-CB31-5D7E
     [[nodiscard]] static constexpr Property deEmphasis(
         FmDeEmphasis emphasis) noexcept
     {
@@ -65,7 +65,7 @@ public:
     }
 
     /// Valid station RSSI.
-    // uses-cert: stamp GOLD A1E5-E7B3-47FB-3BD8
+    // uses-cert: stamp GOLD 9C01-8AD5-4CDB-4E5D
     [[nodiscard]] static constexpr Property validRssi(
         FmValidRssi rssi) noexcept
     {
@@ -74,7 +74,7 @@ public:
     }
 
     /// Valid station SNR.
-    // uses-cert: stamp GOLD 0C02-03BB-DEEB-7321
+    // uses-cert: stamp GOLD 1037-CA73-31E1-2F11
     [[nodiscard]] static constexpr Property validSnr(FmValidSnr snr) noexcept
     {
         const auto level =
@@ -84,7 +84,7 @@ public:
 
 private:
     /// A frequency in the 10 kHz units of the chip.
-    // uses-cert: stamp GOLD 1A0B-3206-98EA-A039
+    // uses-cert: stamp GOLD 6EDF-F762-C3D5-7D40
     [[nodiscard]] static constexpr PropertyValue chipUnits(
         KiloHertz frequency) noexcept
     {

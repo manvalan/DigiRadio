@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7CC-1C4B-645B-CADE
+// uses-cert: stamp-file GOLD 045B-1D15-B59F-D704
 /// @file
 /// Contract tests of the service list and of the seek answer.
 
@@ -14,14 +14,14 @@
 namespace {
 
 /// The list of the legacy test, with a label that ends with a NUL.
-// uses-cert: stamp GOLD 4B60-6012-8F24-58CF
+// uses-cert: stamp GOLD E37F-58BC-8C7B-910B
 std::vector<api::DabServiceView> services()
 {
     return {{api_test::kListedService, api_test::kListedComponent,
              std::string("RAI\0", sizeof("RAI"))}};
 }
 
-// uses-cert: stamp GOLD 7832-438A-A25B-1B49
+// uses-cert: stamp GOLD 8A22-ED6E-5034-3BB1
 TEST(ServicesCodec, WritesTheLegacyBody)
 {
     EXPECT_EQ(api::serializeServices(services()),
@@ -29,13 +29,13 @@ TEST(ServicesCodec, WritesTheLegacyBody)
               R"("label":"RAI"}]})");
 }
 
-// uses-cert: stamp GOLD 6019-AC53-AA25-222E
+// uses-cert: stamp GOLD 89EE-8493-1067-DBC5
 TEST(ServicesCodec, WritesAnEmptyList)
 {
     EXPECT_EQ(api::serializeServices({}), R"({"services":[]})");
 }
 
-// uses-cert: stamp GOLD 32EC-12B5-9EAC-61C0
+// uses-cert: stamp GOLD 38DE-CB5C-7269-6FE7
 TEST(ServicesCodec, HasEveryMemberTheAppRequires)
 {
     const std::string body = api::serializeServices(services());
@@ -50,7 +50,7 @@ TEST(ServicesCodec, HasEveryMemberTheAppRequires)
     EXPECT_TRUE(first->text("label").has_value());
 }
 
-// uses-cert: stamp GOLD 4EE2-6B6B-C4DD-8E0E
+// uses-cert: stamp GOLD 52D0-CE46-90AC-6512
 TEST(SeekResultCodec, WritesTheLegacyBody)
 {
     EXPECT_EQ(api::serializeSeekResult(
@@ -58,7 +58,7 @@ TEST(SeekResultCodec, WritesTheLegacyBody)
               R"({"frequency_khz":101500})");
 }
 
-// uses-cert: stamp GOLD B7A1-5893-AA1A-B63C
+// uses-cert: stamp GOLD ACEE-26BD-D51D-AB4F
 TEST(SeekResultCodec, HasTheFrequencyAsAWholeNumber)
 {
     const std::string body = api::serializeSeekResult(

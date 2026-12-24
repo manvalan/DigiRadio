@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6106-03F6-FB9A-5477
+// uses-cert: stamp-file GOLD C253-89A1-7546-2130
 /// @file
 /// The lines of the BT1058 about speakers, as values.
 #pragma once

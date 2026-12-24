@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C319-B628-88F2-308C
+// uses-cert: stamp-file GOLD DBD2-6324-C923-E3A0
 /// @file
 /// Fake Wi-Fi station seam of the boot-shell tests. Every call is recorded
 /// in order, and the link events are raised by the test itself.
@@ -15,7 +15,7 @@
 namespace boot_shell_test {
 
 /// Failures the fake returns for each Wi-Fi call.
-// uses-cert: stamp GOLD 4B70-6E33-45E1-21CF
+// uses-cert: stamp GOLD 4621-A28D-4AEC-439F
 struct WifiFaults {
     /// Code returned by startStation.
     boot_shell::EspCode start = boot_shell::kEspOk;
@@ -31,7 +31,7 @@ struct WifiFaults {
 };
 
 /// Everything the tests set and read on the fake Wi-Fi seam.
-// uses-cert: stamp GOLD 1529-6380-BDB9-2533
+// uses-cert: stamp GOLD 87B2-02D4-4304-11E4
 struct WifiState {
     /// Failures of the calls.
     WifiFaults faults;
@@ -53,7 +53,7 @@ struct WifiState {
 };
 
 /// Wi-Fi station seam backed by a WifiState.
-// uses-cert: stamp GOLD A766-A377-6955-410F
+// uses-cert: stamp GOLD 617A-E804-E7FF-5102
 class FakeEspWifiApi final : public boot_shell::IEspWifiApi {
 public:
     /// Everything the tests set and read on this fake.

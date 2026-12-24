@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A85B-A493-8302-910C
+// uses-cert: stamp-file GOLD FDFE-6A68-3550-B8D9
 /// @file
 /// What the radio plays, to give it back after a calibration.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// A photograph of the tuner.
-// uses-cert: stamp GOLD A20A-D5F3-1FFC-0922
+// uses-cert: stamp GOLD DFAC-DCF6-4C64-707C
 struct Listening {
     /// Band that runs, None when the chip does not.
     std::optional<Band> band{};
@@ -25,7 +25,7 @@ struct Listening {
     std::optional<DabServiceRef> service{};
 
     /// Whether a channel is tuned.
-    // uses-cert: stamp GOLD F0A2-23CA-E78B-EB21
+    // uses-cert: stamp GOLD 4B5B-A70A-6ECE-2198
     [[nodiscard]] bool isTuned() const noexcept
     {
         return fm.has_value() || dab.has_value();

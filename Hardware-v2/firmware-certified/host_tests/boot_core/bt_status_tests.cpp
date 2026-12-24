@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCB7-1414-CDC1-9A33
+// uses-cert: stamp-file GOLD A9D1-6757-F6D3-8042
 /// @file
 /// Tests of the shared status of the Bluetooth module.
 #include <gtest/gtest.h>
@@ -6,7 +6,7 @@
 #include "boot/bt_status.hpp"
 
 /// A new cell says the service has not started.
-// uses-cert: stamp GOLD 64D1-F61C-D1C3-B60F
+// uses-cert: stamp GOLD 8BB1-EE79-FF58-AB40
 TEST(BtStatusCellTest, StartsAsNotStarted)
 {
     const boot::BtStatusCell cell;
@@ -15,7 +15,7 @@ TEST(BtStatusCellTest, StartsAsNotStarted)
 }
 
 /// The cell gives back the status last set.
-// uses-cert: stamp GOLD 6C77-186B-B414-E4D7
+// uses-cert: stamp GOLD BAF2-C2EF-71CC-1EC0
 TEST(BtStatusCellTest, GivesBackTheLastStatus)
 {
     boot::BtStatusCell cell;

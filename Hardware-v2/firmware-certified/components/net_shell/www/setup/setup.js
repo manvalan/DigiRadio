@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6E1-6B64-648E-DBB7
+// uses-cert: stamp-file GOLD A9F8-8844-7403-1252
 /// @file
 /// The setup page: list the networks nearby and save the chosen one. Names
 /// of networks are written by strangers, so they are only ever shown as text.
@@ -9,25 +9,25 @@
   const SETUP = DR.setupConfig;
 
   /** Shows one line to the person. */
-  // uses-cert: stamp GOLD E055-9547-5DA2-D897
+  // uses-cert: stamp GOLD A16E-8191-4232-559D
   function showMessage(text) {
       document.getElementById("status").textContent = text;
   }
 
   /** Puts a network in the form, ready for its password. */
-  // uses-cert: stamp GOLD 031D-74EF-5E11-F156
+  // uses-cert: stamp GOLD DADD-5EAC-CB95-7442
   function pickNetwork(ssid) {
       document.getElementById("ssid").value = ssid;
       document.getElementById("password").focus();
   }
 
   /** One entry of the list: a button named after the network. */
-  // uses-cert: stamp GOLD 1A01-1F39-C11B-96BE
+  // uses-cert: stamp GOLD F654-D432-7062-0F79
   function networkEntry(network) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = `${network.ssid} (${network.rssi_dbm} dBm)`;
-      // uses-cert: stamp GOLD C651-B698-486E-D8F2
+      // uses-cert: stamp GOLD D12C-A600-198A-D9D6
       button.addEventListener("click", () => pickNetwork(network.ssid));
       const entry = document.createElement("li");
       entry.appendChild(button);
@@ -35,7 +35,7 @@
   }
 
   /** Replaces the list with the networks of a scan. */
-  // uses-cert: stamp GOLD 751E-800C-E932-8214
+  // uses-cert: stamp GOLD 8B9E-4FA7-AE00-316E
   function showNetworks(networks) {
       const list = document.getElementById("networks");
       list.replaceChildren(...networks.map(networkEntry));
@@ -43,14 +43,14 @@
   }
 
   /** Asks again later while the radio is busy joining. */
-  // uses-cert: stamp GOLD 1C93-626C-0A51-5600
+  // uses-cert: stamp GOLD 6F1F-1489-D3CB-7917
   function retryScan(retriesLeft) {
-      // uses-cert: stamp GOLD 987F-7278-17DD-923B
+      // uses-cert: stamp GOLD FCCF-1F6E-E695-3AB3
       setTimeout(() => requestScan(retriesLeft - 1), SETUP.retryDelayMs);
   }
 
   /** Asks the radio for the networks and shows them. */
-  // uses-cert: stamp GOLD 6314-9874-3FDA-CD07
+  // uses-cert: stamp GOLD D552-C087-9F04-7B49
   async function requestScan(retriesLeft = SETUP.scanRetries) {
       showMessage(SETUP.scanning);
       try {
@@ -68,18 +68,18 @@
   }
 
   /** What to say of a save the radio refused. */
-  // uses-cert: stamp GOLD CA93-C63A-301B-3B4A
+  // uses-cert: stamp GOLD 4AEB-6DAE-DD6F-1B19
   async function refusalText(response) {
       if (response.status === SETUP.busyStatus) {
           return SETUP.busy;
       }
-      // uses-cert: stamp GOLD 3665-0FE0-D6C2-B096
+      // uses-cert: stamp GOLD 5694-0BF3-A261-741D
       const answer = await response.json().catch(() => ({}));
       return SETUP.reasons[answer.reason] || SETUP.failed;
   }
 
   /** Sends the network of the form to the radio. */
-  // uses-cert: stamp GOLD 0E4E-2A67-C6B0-2151
+  // uses-cert: stamp GOLD 1678-F408-B547-9535
   function postNetwork() {
       const body = JSON.stringify({
           ssid: document.getElementById("ssid").value,
@@ -90,7 +90,7 @@
   }
 
   /** Saves the form and says how it went. */
-  // uses-cert: stamp GOLD 0D79-951D-4D15-D261
+  // uses-cert: stamp GOLD 080B-2BD9-1D40-20BC
   async function saveNetwork(event) {
       event.preventDefault();
       showMessage(SETUP.saving);
@@ -109,7 +109,7 @@
 
   document.getElementById("wifi").addEventListener("submit", saveNetwork);
   document.getElementById("rescan")
-      // uses-cert: stamp GOLD 2FE2-60BF-C1F9-ECCC
+      // uses-cert: stamp GOLD 1714-102D-5ACA-541E
       .addEventListener("click", () => requestScan());
   requestScan();
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F89-D3FE-BC04-F115
+// uses-cert: stamp-file GOLD 3E9E-72B7-D900-5594
 /// @file
 /// Tests of the record of the last accepted join.
 #include <gtest/gtest.h>
@@ -8,7 +8,7 @@
 namespace {
 
 /// An open network of the given name.
-// uses-cert: stamp GOLD 9B8E-AFF8-B7AE-836F
+// uses-cert: stamp GOLD 3772-C720-810C-73FE
 boot::WifiCredentials named(const char* ssid)
 {
     return *boot::WifiCredentials::create(ssid, "");
@@ -16,7 +16,7 @@ boot::WifiCredentials named(const char* ssid)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B8CA-17C7-11CC-5246
+// uses-cert: stamp GOLD 8806-B2A1-621A-E0B1
 TEST(JoinedNetworkRecord, StartsEmpty)
 {
     const boot::JoinedNetworkRecord record;
@@ -24,7 +24,7 @@ TEST(JoinedNetworkRecord, StartsEmpty)
     EXPECT_FALSE(record.credentials().has_value());
 }
 
-// uses-cert: stamp GOLD 9B12-4C7A-30EE-0DAA
+// uses-cert: stamp GOLD C8CF-5ED5-004F-190B
 TEST(JoinedNetworkRecord, KeepsTheLastNetwork)
 {
     boot::JoinedNetworkRecord record;
@@ -36,7 +36,7 @@ TEST(JoinedNetworkRecord, KeepsTheLastNetwork)
     EXPECT_EQ(record.credentials()->ssid(), "second");
 }
 
-// uses-cert: stamp GOLD 888B-8D1A-7500-4174
+// uses-cert: stamp GOLD 6EC6-819A-89F0-A3F6
 TEST(JoinedNetworkRecord, EveryKeepIsANewGeneration)
 {
     boot::JoinedNetworkRecord record;
@@ -48,7 +48,7 @@ TEST(JoinedNetworkRecord, EveryKeepIsANewGeneration)
     EXPECT_NE(record.generation(), first);
 }
 
-// uses-cert: stamp GOLD 5036-22C5-9AAA-23A2
+// uses-cert: stamp GOLD DF99-90F8-FB28-89BE
 TEST(JoinedNetworkRecord, ForgetsTheNetwork)
 {
     boot::JoinedNetworkRecord record;
@@ -60,7 +60,7 @@ TEST(JoinedNetworkRecord, ForgetsTheNetwork)
 }
 
 /// The link that was up when the join was asked proves nothing about it.
-// uses-cert: stamp GOLD 8151-7C73-50F5-7392
+// uses-cert: stamp GOLD 6CAF-D69D-DABE-C0E4
 TEST(JoinedNetworkRecord, AJoinMadeWhileUpIsProvenOnlyAfterADrop)
 {
     boot::JoinedNetworkRecord record;

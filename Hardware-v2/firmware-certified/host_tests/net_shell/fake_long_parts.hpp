@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9431-3A04-F0A6-8687
+// uses-cert: stamp-file GOLD 197C-0E22-1FEF-7ACA
 /// @file
 /// Fakes of the long route and worker tests: the held requests, the signal,
 /// the stop condition and the endpoint.
@@ -24,11 +24,11 @@ namespace net_shell_test {
 enum class Client { Connected, Gone };
 
 /// One held request: its answer and how often it was released.
-// uses-cert: stamp GOLD 688B-7C79-C443-CB7F
+// uses-cert: stamp GOLD 14E3-578A-AE87-ECBD
 class FakeDeferredExchange final : public boot_shell::IDeferredExchange {
 public:
     /// Signals the semaphore when released.
-    // uses-cert: stamp GOLD FF7C-3819-18D1-57A4
+    // uses-cert: stamp GOLD 7C0D-9218-AE2E-746A
     FakeDeferredExchange(std::counting_semaphore<>& released,
                          Client client) noexcept
         : released_(released), client_(client)
@@ -42,7 +42,7 @@ public:
     int releases = 0;
 
     /// Keeps the answer; fails, keeping nothing, when the client has gone.
-    // uses-cert: stamp GOLD 9F1D-F83D-9D83-B334
+    // uses-cert: stamp GOLD 8846-4F34-441D-B4F3
     [[nodiscard]] boot_shell::EspResult<void> reply(
         const boot::HttpResponse& response) override
     {
@@ -54,7 +54,7 @@ public:
     }
 
     /// Counts the release.
-    // uses-cert: stamp GOLD 17AF-52F1-7F3E-7DE2
+    // uses-cert: stamp GOLD 200E-731A-4711-6F2E
     void release() noexcept override
     {
         ++releases;
@@ -63,7 +63,7 @@ public:
 
 private:
     /// Keeps the answer that was sent.
-    // uses-cert: stamp GOLD FFBF-997D-0B85-8D33
+    // uses-cert: stamp GOLD 3732-1785-7340-5432
     void keep(const boot::HttpResponse& response) { answer = response; }
 
     std::counting_semaphore<>& released_;
@@ -71,7 +71,7 @@ private:
 };
 
 /// Holds every request it is given, unless told to fail.
-// uses-cert: stamp GOLD 8A72-3917-F63A-B4CA
+// uses-cert: stamp GOLD 0B90-344C-3D03-5ECD
 class FakeDeferringApi final : public boot_shell::IDeferringApi {
 public:
     /// The next requests can not be held.
@@ -84,7 +84,7 @@ public:
     std::deque<FakeDeferredExchange> held;
 
     /// Holds one more request.
-    // uses-cert: stamp GOLD 0E73-2E25-7D31-85E8
+    // uses-cert: stamp GOLD 4AD8-8D37-AA97-8BBB
     [[nodiscard]] boot_shell::EspResult<boot_shell::IDeferredExchange*> defer(
         boot_shell::IEspHttpExchange& /*exchange*/) override
     {
@@ -96,7 +96,7 @@ public:
 
     /// Waits until one more request has been released. What was written to
     /// it before is then safe to read.
-    // uses-cert: stamp GOLD 9396-59CC-17C8-7C02
+    // uses-cert: stamp GOLD 7E6A-D617-02A4-C972
     void awaitRelease() { released_.acquire(); }
 
 private:
@@ -104,15 +104,15 @@ private:
 };
 
 /// The signal of the worker on the build machine.
-// uses-cert: stamp GOLD F0DC-D6A2-0FE4-C40E
+// uses-cert: stamp GOLD C6F6-A77B-8927-EF9D
 class FakeWorkSignal final : public net_shell::IWorkSignal {
 public:
     /// Raises the signal.
-    // uses-cert: stamp GOLD 1963-A464-D7D8-9341
+    // uses-cert: stamp GOLD 0C7D-0A68-3DB8-3268
     void raise() override { raised_.release(); }
 
     /// Waits for a raise.
-    // uses-cert: stamp GOLD 34D6-5CAE-026E-A801
+    // uses-cert: stamp GOLD EEC0-FC7E-DBFB-B3A5
     void wait() override { raised_.acquire(); }
 
 private:
@@ -120,15 +120,15 @@ private:
 };
 
 /// Runs until asked to stop.
-// uses-cert: stamp GOLD 14AC-8322-14FA-4192
+// uses-cert: stamp GOLD 3DDB-72EC-3DD2-5129
 class StoppableRun final : public boot::IRunCondition {
 public:
     /// Asks the loop to end.
-    // uses-cert: stamp GOLD 43E0-1D43-896C-6533
+    // uses-cert: stamp GOLD A690-5627-544F-218C
     void stop() noexcept { stopped_.store(true); }
 
     /// True until stopped.
-    // uses-cert: stamp GOLD A86B-388E-BD3C-1928
+    // uses-cert: stamp GOLD C979-8EC9-AD39-A658
     [[nodiscard]] bool keepRunning() const override
     {
         return !stopped_.load();
@@ -140,13 +140,13 @@ private:
 
 /// A port that answers Timeout when the deadline is shorter than the time
 /// its operation needs.
-// uses-cert: stamp GOLD 3306-9D7C-A56D-05AD
+// uses-cert: stamp GOLD 6349-64A6-F551-8CA9
 struct SlowPort {
     /// Time the operation needs.
     core::Delay<core::ms> needs{0};
 
     /// Runs the operation within the deadline.
-    // uses-cert: stamp GOLD 76E1-8DA3-F884-BC8B
+    // uses-cert: stamp GOLD 0EA7-D3C5-BBF7-ECD8
     [[nodiscard]] std::expected<void, api::PortFailure> scan(
         core::Delay<core::ms> deadline) const
     {
@@ -158,7 +158,7 @@ struct SlowPort {
 };
 
 /// A long endpoint over the slow port, as the scan endpoints will be.
-// uses-cert: stamp GOLD 6AC3-B0B2-0EC2-85A0
+// uses-cert: stamp GOLD D4E8-002A-EE0C-E40F
 class FakeLongEndpoint final : public api::ILongEndpoint {
 public:
     /// What refusal() answers.
@@ -168,7 +168,7 @@ public:
     SlowPort port;
 
     /// The chosen refusal.
-    // uses-cert: stamp GOLD D523-A7B9-77F8-1542
+    // uses-cert: stamp GOLD 6ACC-965B-59CE-0A64
     [[nodiscard]] std::optional<boot::HttpResponse> refusal(
         const boot::HttpRequest& /*request*/) const override
     {
@@ -176,7 +176,7 @@ public:
     }
 
     /// Scans; a scan done answers with the body of the request.
-    // uses-cert: stamp GOLD 6B3C-B21C-A8AE-867A
+    // uses-cert: stamp GOLD 6D80-275B-E790-B1F9
     [[nodiscard]] boot::HttpResponse complete(
         const boot::HttpRequest& request) override
     {
@@ -190,14 +190,14 @@ public:
 };
 
 /// A worker that completes every work before submit() returns.
-// uses-cert: stamp GOLD D764-FE0F-2A56-493A
+// uses-cert: stamp GOLD 6D53-B99E-CC46-EEDA
 class InlineWorker final : public net_shell::ILongWorker {
 public:
     /// Works taken.
     std::size_t works = 0;
 
     /// Completes the work, answers it and releases its request.
-    // uses-cert: stamp GOLD 7E90-EC8C-F430-D1F4
+    // uses-cert: stamp GOLD 75F5-6F67-D3CB-C84A
     [[nodiscard]] std::expected<void, api::PortFailure> submit(
         const net_shell::LongWork& work) override
     {

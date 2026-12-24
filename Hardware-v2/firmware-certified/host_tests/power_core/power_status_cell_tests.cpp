@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D8E-FE26-ED51-A059
+// uses-cert: stamp-file GOLD B04C-C3CA-0A52-BB7D
 /// @file
 /// Host tests of the status shared between the services and HTTP tasks.
 
@@ -15,7 +15,7 @@ using power::BatteryFitted;
 using power::ChargerHealth;
 
 /// The decision that goes with a status: on with a battery, off without.
-// uses-cert: stamp GOLD 1402-C645-8BB0-C330
+// uses-cert: stamp GOLD 3EDA-7495-D2E4-F9FE
 power::ChargeDecision decisionOf(BatteryFitted fitted)
 {
     const bool yes = fitted == BatteryFitted::Yes;
@@ -24,7 +24,7 @@ power::ChargeDecision decisionOf(BatteryFitted fitted)
 }
 
 /// True when the status and the decision are of two different rounds.
-// uses-cert: stamp GOLD 6A67-8BE8-B972-D887
+// uses-cert: stamp GOLD 02C5-917C-8887-AB01
 bool isMixed(const power::PowerReport& seen)
 {
     const bool on = seen.charge.state == power::ChargeState::On;
@@ -33,7 +33,7 @@ bool isMixed(const power::PowerReport& seen)
 }
 
 /// Two statuses a reader must never see mixed.
-// uses-cert: stamp GOLD 7E56-4A0B-6AC9-99C8
+// uses-cert: stamp GOLD BC42-DB9E-7912-7FD2
 power::PowerStatus statusOf(ChargerHealth health, BatteryFitted fitted)
 {
     power::PowerStatus status;
@@ -44,7 +44,7 @@ power::PowerStatus statusOf(ChargerHealth health, BatteryFitted fitted)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A8ED-C4DA-1EF4-61C2
+// uses-cert: stamp GOLD 5052-7886-A336-36D5
 TEST(PowerStatusCell, KnowsNothingBeforeTheFirstRound)
 {
     const power::PowerStatusCell cell;
@@ -52,7 +52,7 @@ TEST(PowerStatusCell, KnowsNothingBeforeTheFirstRound)
     EXPECT_FALSE(cell.latest().reading.has_value());
 }
 
-// uses-cert: stamp GOLD 4008-8EFD-37E2-BBAD
+// uses-cert: stamp GOLD AF7A-FC89-CB3A-A111
 TEST(PowerStatusCell, GivesACopyOfTheLastRound)
 {
     power::PowerStatusCell cell;
@@ -61,14 +61,14 @@ TEST(PowerStatusCell, GivesACopyOfTheLastRound)
     EXPECT_EQ(cell.latest().battery, BatteryFitted::Yes);
 }
 
-// uses-cert: stamp GOLD 2D1A-E464-2B18-F16C
+// uses-cert: stamp GOLD 6B26-C3E3-8C64-2A2B
 TEST(PowerStatusCell, HasNoReportBeforeTheFirstRound)
 {
     const power::PowerStatusCell cell;
     EXPECT_FALSE(cell.report().has_value());
 }
 
-// uses-cert: stamp GOLD C78B-36B7-6942-260A
+// uses-cert: stamp GOLD 5214-8A95-DB84-A231
 TEST(PowerStatusCell, NeverMixesTwoRoundsAcrossTasks)
 {
     power::PowerStatusCell cell;
@@ -89,7 +89,7 @@ TEST(PowerStatusCell, NeverMixesTwoRoundsAcrossTasks)
     writer.join();
 }
 
-// uses-cert: stamp GOLD BCE4-B460-1673-92AD
+// uses-cert: stamp GOLD 7477-14F5-C241-5865
 TEST(PowerStatusCell, CopiesTheBatteryStateWithTheRoundAcrossTasks)
 {
     power::PowerStatusCell cell;

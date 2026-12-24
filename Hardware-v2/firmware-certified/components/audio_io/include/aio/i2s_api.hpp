@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C768-A049-AF68-F1A8
+// uses-cert: stamp-file GOLD 3439-EE8F-DC7E-C40A
 /// @file
 /// Seam toward the I2S driver of the chip.
 #pragma once
@@ -15,7 +15,7 @@
 namespace aio {
 
 /// The I2S driver as the link uses it: one slave channel pair.
-// uses-cert: stamp GOLD C873-8F97-2B8A-EED6
+// uses-cert: stamp GOLD 74A8-FFB4-42DD-8C8A
 class II2sApi {
 public:
     /// Lets the concrete driver release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10EA-08C3-75B9-639E
+// uses-cert: stamp-file GOLD DB92-71C4-35B5-0DBD
 /// @file
 /// The NVS namespaces the production may write. The namespace of the safe
 /// firmware is never in this list: the production only reads it.
@@ -38,7 +38,7 @@ constexpr auto kProductionNamespaces = std::to_array<std::string_view>(
      kBluetoothNamespace, kBoardApNamespace});
 
 /// True for the namespaces the production writes and erases keys of.
-// uses-cert: stamp GOLD 28A5-5691-AD51-6109
+// uses-cert: stamp GOLD E9C1-8728-488F-A487
 constexpr bool isProductionNamespace(std::string_view name) noexcept
 {
     return std::ranges::find(kProductionNamespaces, name) !=

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F67B-41FE-A9AC-C590
+// uses-cert: stamp-file GOLD 14D8-F7BC-F6B8-7CD7
 /// @file
 /// Builders of the MSC data groups of the host tests.
 #pragma once
@@ -16,14 +16,14 @@ namespace radio_test {
 using Octets = std::vector<std::byte>;
 
 /// Appends the low byte of the value.
-// uses-cert: stamp GOLD E990-DFD1-FB9D-F98E
+// uses-cert: stamp GOLD 01D5-A34F-6178-5A19
 inline void putByte(Octets& out, unsigned value)
 {
     out.push_back(static_cast<std::byte>(value & kByteMask));
 }
 
 /// Appends two bytes, the most significant first.
-// uses-cert: stamp GOLD 95D6-F932-C736-2575
+// uses-cert: stamp GOLD B009-78DB-3244-8C17
 inline void putWord(Octets& out, unsigned value)
 {
     putByte(out, value >> kByteBits);
@@ -31,7 +31,7 @@ inline void putWord(Octets& out, unsigned value)
 }
 
 /// The bytes of a text.
-// uses-cert: stamp GOLD 817B-55A2-B2DA-A4E9
+// uses-cert: stamp GOLD 0D9B-A602-72BD-9E14
 inline Octets octetsOf(std::string_view text)
 {
     Octets out;
@@ -42,7 +42,7 @@ inline Octets octetsOf(std::string_view text)
 }
 
 /// The CRC of a data group, written apart from the one under test.
-// uses-cert: stamp GOLD 3228-E908-DEB6-AD3B
+// uses-cert: stamp GOLD 59EE-0C8C-5476-3D8C
 inline std::uint16_t groupCrc(std::span<const std::byte> bytes)
 {
     std::uint16_t crc = kGroupCrcPreset;
@@ -59,7 +59,7 @@ inline std::uint16_t groupCrc(std::span<const std::byte> bytes)
 }
 
 /// The group with its CRC at the end.
-// uses-cert: stamp GOLD 5E1D-781E-EBF2-8190
+// uses-cert: stamp GOLD EB78-147D-3EFA-879E
 inline Octets sealed(Octets group)
 {
     putWord(group, groupCrc(group));
@@ -67,7 +67,7 @@ inline Octets sealed(Octets group)
 }
 
 /// What one group says.
-// uses-cert: stamp GOLD 7401-1E3E-4584-4B78
+// uses-cert: stamp GOLD C38B-7173-D6A5-768E
 struct GroupSpec {
     /// Data group type.
     std::uint8_t type{kTypeBody};
@@ -82,7 +82,7 @@ struct GroupSpec {
 };
 
 /// Header, session and segmentation header in front of the segment.
-// uses-cert: stamp GOLD CE91-27AC-BD91-DB0D
+// uses-cert: stamp GOLD F72B-CDF7-3C72-2A3B
 inline Octets unsealedOf(const GroupSpec& spec, const Octets& segment)
 {
     Octets out;
@@ -100,7 +100,7 @@ inline Octets unsealedOf(const GroupSpec& spec, const Octets& segment)
 }
 
 /// A whole data group.
-// uses-cert: stamp GOLD 989A-97C5-E12B-3FDA
+// uses-cert: stamp GOLD E25A-E96A-A7AB-0205
 inline Octets groupOf(const GroupSpec& spec, const Octets& segment)
 {
     return sealed(unsealedOf(spec, segment));

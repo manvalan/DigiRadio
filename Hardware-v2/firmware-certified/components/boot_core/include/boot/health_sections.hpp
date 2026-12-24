@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A6F-D3B8-2799-64FF
+// uses-cert: stamp-file GOLD 556C-15B5-3A44-C2AA
 /// @file
 /// The sections of the health card, checked once at composition.
 #pragma once
@@ -24,7 +24,7 @@ enum class HealthSectionError : std::uint8_t {
 
 /// Immutable, bounded list of sections in the order they are written. It
 /// does not own them: they must outlive it and every copy of it.
-// uses-cert: stamp GOLD F337-4CA2-FFD6-C48E
+// uses-cert: stamp GOLD FB6A-8D89-AF18-DAE1
 class HealthSections {
 public:
     /// A list with no section.

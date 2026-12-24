@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2339-2D07-FC73-6F5C
+// uses-cert: stamp-file GOLD 4AB4-AFF2-15EC-FA47
 /// @file
 /// Every number of the tests of the battery reading has a name here.
 #pragma once

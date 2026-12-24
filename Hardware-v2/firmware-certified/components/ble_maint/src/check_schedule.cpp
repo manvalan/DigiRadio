@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28D5-ED1D-7D30-7001
+// uses-cert: stamp-file GOLD 4B98-96E0-77D8-1C9D
 /// @file
 /// Times of the checks of the maintenance service.
 
@@ -10,7 +10,7 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD 1C61-07D2-9734-A47E
+// uses-cert: stamp GOLD 2604-D57C-D930-D437
 bool CheckSchedule::isDue(boot::BleStatus state,
                           core::Instant<core::ms> now) const noexcept
 {
@@ -22,13 +22,13 @@ bool CheckSchedule::isDue(boot::BleStatus state,
     return now - lastCheck_ >= wait;
 }
 
-// uses-cert: stamp GOLD 8DDC-BD60-2D3C-DC95
+// uses-cert: stamp GOLD 6736-ADE9-7495-70C8
 void CheckSchedule::checked(core::Instant<core::ms> now) noexcept
 {
     lastCheck_ = now;
 }
 
-// uses-cert: stamp GOLD 6590-B3E2-B1D2-2747
+// uses-cert: stamp GOLD C442-B3F9-8D21-6B7E
 void CheckSchedule::stackFailed(core::Instant<core::ms> now) noexcept
 {
     lastCheck_ = now;
@@ -37,7 +37,7 @@ void CheckSchedule::stackFailed(core::Instant<core::ms> now) noexcept
                      : std::min(retryWait_ * 2, kBleRetryMaxWait);
 }
 
-// uses-cert: stamp GOLD F892-D21F-E12E-2DE1
+// uses-cert: stamp GOLD 5F93-E8F5-49B7-EF55
 void CheckSchedule::stackUp() noexcept
 {
     retryWait_ = core::Delay<core::ms>{0};

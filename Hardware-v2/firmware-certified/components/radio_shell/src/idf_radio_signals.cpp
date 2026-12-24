@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FD1-7E7E-D3C6-B1E0
+// uses-cert: stamp-file GOLD E1B9-2266-35B4-CF21
 /// @file
 /// FreeRTOS forwarder of the signals.
 
@@ -13,7 +13,7 @@ namespace radio_shell {
 namespace {
 
 /// The wait in ticks, rounded up.
-// uses-cert: stamp GOLD FFDD-0D7E-CDA5-0559
+// uses-cert: stamp GOLD AA58-5145-B4ED-1579
 TickType_t ticksOf(core::Delay<core::ms> wait) noexcept
 {
     const auto ms = static_cast<std::uint32_t>(wait.value());
@@ -24,7 +24,7 @@ TickType_t ticksOf(core::Delay<core::ms> wait) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 054E-7991-FB34-1D67
+// uses-cert: stamp GOLD 7AD2-5992-5E27-299C
 IdfRadioSignals::IdfRadioSignals() noexcept
 {
     work_.handle = xSemaphoreCreateBinaryStatic(&work_.memory);
@@ -33,26 +33,26 @@ IdfRadioSignals::IdfRadioSignals() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 379C-5D4C-0397-A4C3
+// uses-cert: stamp GOLD 3025-07C6-937F-1DBD
 void IdfRadioSignals::raiseWork()
 {
     static_cast<void>(xSemaphoreGive(work_.handle));
 }
 
-// uses-cert: stamp GOLD DE72-2FF6-5E5E-EE87
+// uses-cert: stamp GOLD F702-D6DE-81CE-3046
 void IdfRadioSignals::waitWork(core::Delay<core::ms> most)
 {
     static_cast<void>(xSemaphoreTake(work_.handle, ticksOf(most)));
 }
 
-// uses-cert: stamp GOLD 7336-52FF-5266-5869
+// uses-cert: stamp GOLD 949C-2070-9779-5D4A
 void IdfRadioSignals::raiseReply(ReplySlot slot)
 {
     static_cast<void>(
         xSemaphoreGive(replies_[std::to_underlying(slot)].handle));
 }
 
-// uses-cert: stamp GOLD C39B-CE91-4F33-C2BC
+// uses-cert: stamp GOLD FFA5-FB4A-9453-C747
 void IdfRadioSignals::waitReply(ReplySlot slot, core::Delay<core::ms> most)
 {
     static_cast<void>(xSemaphoreTake(

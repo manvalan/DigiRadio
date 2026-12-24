@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D20B-F065-0F75-CA5A
+// uses-cert: stamp-file GOLD 41F5-02E7-0512-D7F1
 /// @file
 /// Description of the OTA slots, read from the flash through the OTA seam.
 #pragma once
@@ -23,7 +23,7 @@ namespace boot_shell {
 ///
 /// Several tasks share one table (start, confirm, HTTP, BLE). The scanner
 /// and the block buffer are shared too, so one describe() runs at a time.
-// uses-cert: stamp GOLD F46E-B196-F424-6E8E
+// uses-cert: stamp GOLD F5B8-35C9-D062-6C66
 class IdfSlotTable final : public boot::ISlotTable {
 public:
     /// Describes the slots through the given OTA seam, which must outlive

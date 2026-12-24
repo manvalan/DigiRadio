@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90CB-5CA9-64DD-2CEA
+// uses-cert: stamp-file GOLD D4FE-C785-713F-A898
 /// @file
 /// Tests of the network the station reports as joined.
 #include <gtest/gtest.h>
@@ -24,7 +24,7 @@ using Delay = core::Delay<core::ms>;
 constexpr Delay kStart{0};
 
 /// Ticks made well inside one wait of the backoff.
-// uses-cert: stamp GOLD 71FB-139B-68A8-7CB5
+// uses-cert: stamp GOLD C341-8216-841D-16A7
 void tickSomeRounds(boot_shell::WifiStation& station, Delay after)
 {
     for (std::size_t round = 1; round <= boot_shell_test::kRounds; ++round) {
@@ -33,7 +33,7 @@ void tickSomeRounds(boot_shell::WifiStation& station, Delay after)
 }
 
 /// Number of entries of the call log that ask for new settings.
-// uses-cert: stamp GOLD 52F7-99D2-C364-333D
+// uses-cert: stamp GOLD BB18-9771-E51C-465C
 std::size_t countConfigures(const std::vector<std::string>& calls)
 {
     return static_cast<std::size_t>(std::count_if(
@@ -43,11 +43,11 @@ std::size_t countConfigures(const std::vector<std::string>& calls)
 }
 
 /// A station on the fake seam.
-// uses-cert: stamp GOLD 9252-D0ED-A17E-F1F1
+// uses-cert: stamp GOLD 65C7-B3DA-3B79-8BAE
 class WifiStationJoinedFixture : public ::testing::Test {
 protected:
     /// Connects to the network with the test passphrase; true when accepted.
-    // uses-cert: stamp GOLD E3A6-D9AF-B45F-EAF8
+    // uses-cert: stamp GOLD 5407-4222-99A5-F955
     bool connect(const char* ssid = boot_shell_test::kTestSsid)
     {
         return station_
@@ -57,7 +57,7 @@ protected:
     }
 
     /// The address arrives and a tick sees it: the join is over.
-    // uses-cert: stamp GOLD D85B-3273-519B-61CE
+    // uses-cert: stamp GOLD 2C49-DB31-9D3B-BB2D
     void linkUp()
     {
         api_.setAddress(boot_shell_test::kTestAddress);
@@ -65,7 +65,7 @@ protected:
     }
 
     /// A connect made while a scan holds the radio: the join waits.
-    // uses-cert: stamp GOLD AE4A-2D3A-E24F-B67B
+    // uses-cert: stamp GOLD D76D-C528-3CF1-D74B
     void putOffJoin()
     {
         ASSERT_TRUE(turn_.tryTake());
@@ -74,7 +74,7 @@ protected:
     }
 
     /// Name of the recorded network, empty when there is none.
-    // uses-cert: stamp GOLD 9DC1-C087-74D2-68C9
+    // uses-cert: stamp GOLD 3BB5-D7B1-D010-05A9
     std::string recorded() const
     {
         const auto& network = station_.joined().credentials();
@@ -91,7 +91,7 @@ using WifiStationTest = WifiStationJoinedFixture;
 
 }  // namespace
 
-// uses-cert: stamp GOLD A5D4-FBB2-2A12-8C93
+// uses-cert: stamp GOLD 10E7-BFD6-AD0A-C623
 TEST_F(WifiStationTest, AnAcceptedJoinKeepsItsNetwork)
 {
     EXPECT_FALSE(station_.joined().credentials().has_value());
@@ -102,7 +102,7 @@ TEST_F(WifiStationTest, AnAcceptedJoinKeepsItsNetwork)
 }
 
 /// The driver kept the settings it had, so the record keeps their network.
-// uses-cert: stamp GOLD F125-8917-8C55-D57D
+// uses-cert: stamp GOLD 7077-CF71-1664-80CD
 TEST_F(WifiStationTest, ARefusedConfigureKeepsTheAcceptedNetwork)
 {
     ASSERT_TRUE(connect());
@@ -115,7 +115,7 @@ TEST_F(WifiStationTest, ARefusedConfigureKeepsTheAcceptedNetwork)
 }
 
 /// The driver holds the new settings but does not join with them.
-// uses-cert: stamp GOLD 2B1E-579D-8049-D412
+// uses-cert: stamp GOLD D103-CE70-718E-8E21
 TEST_F(WifiStationTest, AConfiguredButRefusedJoinForgetsTheNetwork)
 {
     ASSERT_TRUE(connect());
@@ -129,7 +129,7 @@ TEST_F(WifiStationTest, AConfiguredButRefusedJoinForgetsTheNetwork)
 
 /// No settings are changed under a join in flight; the newer network is
 /// joined once the flight is over, here at the end of the grace.
-// uses-cert: stamp GOLD E37B-759A-7A87-BC5A
+// uses-cert: stamp GOLD 5D36-E890-934C-8146
 TEST_F(WifiStationTest, AConnectDuringTheFirstJoinWaitsForIt)
 {
     ASSERT_TRUE(connect());
@@ -146,7 +146,7 @@ TEST_F(WifiStationTest, AConnectDuringTheFirstJoinWaitsForIt)
     EXPECT_EQ(recorded(), boot_shell_test::kNewerTestSsid);
 }
 
-// uses-cert: stamp GOLD B7EE-BEBA-B063-134A
+// uses-cert: stamp GOLD 360E-937B-7E2A-89BE
 TEST_F(WifiStationTest, TheSameNetworkDuringTheJoinIsNotJoinedAgain)
 {
     ASSERT_TRUE(connect());
@@ -162,7 +162,7 @@ TEST_F(WifiStationTest, TheSameNetworkDuringTheJoinIsNotJoinedAgain)
 }
 
 /// The last connect wins: the network waiting for the flight is dropped.
-// uses-cert: stamp GOLD 491F-AE23-71AA-A08E
+// uses-cert: stamp GOLD 697B-ED33-CF55-DF81
 TEST_F(WifiStationTest, TheNetworkInFlightAskedAgainDropsTheOneWaiting)
 {
     ASSERT_TRUE(connect());
@@ -176,7 +176,7 @@ TEST_F(WifiStationTest, TheNetworkInFlightAskedAgainDropsTheOneWaiting)
 }
 
 /// A scan holds the radio: the join is kept only when it is really made.
-// uses-cert: stamp GOLD D956-32E2-BB0D-403F
+// uses-cert: stamp GOLD 30C8-A5B1-BD07-7457
 TEST_F(WifiStationTest, AJoinPutOffIsKeptOnlyOnceMade)
 {
     ASSERT_TRUE(turn_.tryTake());
@@ -192,7 +192,7 @@ TEST_F(WifiStationTest, AJoinPutOffIsKeptOnlyOnceMade)
 
 /// While the station retries, the join put off takes the place of the next
 /// retry: the driver is asked once per wait, never once per tick.
-// uses-cert: stamp GOLD EB34-73B7-D10E-6C3C
+// uses-cert: stamp GOLD D2CC-A2D9-0EB1-B145
 TEST_F(WifiStationTest, APendingJoinWhileWaitingWaitsForTheRetry)
 {
     ASSERT_TRUE(connect());
@@ -218,7 +218,7 @@ TEST_F(WifiStationTest, APendingJoinWhileWaitingWaitsForTheRetry)
 }
 
 // A station that holds its link has no retry to wait for.
-// uses-cert: stamp GOLD 85FF-D23C-3A74-FCF0
+// uses-cert: stamp GOLD 48A7-3469-FA0B-3A73
 TEST_F(WifiStationTest, APendingJoinOnceOnlineIsMadeAtTheNextTick)
 {
     ASSERT_TRUE(connect());
@@ -233,7 +233,7 @@ TEST_F(WifiStationTest, APendingJoinOnceOnlineIsMadeAtTheNextTick)
 
 /// The link is lost and the driver refuses the settings at once: from then
 /// on the join waits with the retries.
-// uses-cert: stamp GOLD D329-3403-4089-EF18
+// uses-cert: stamp GOLD 912A-A3E3-4B79-EAC0
 TEST_F(WifiStationTest, APendingJoinRefusedOnALostLinkWaitsForTheRetry)
 {
     ASSERT_TRUE(connect());

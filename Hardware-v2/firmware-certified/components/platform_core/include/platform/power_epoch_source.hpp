@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5585-FB59-1224-6C18
+// uses-cert: stamp-file GOLD B933-3FAF-3677-6CA5
 /// @file
 /// Port that tells whether the analog supply is usable and which power-on
 /// it is, for the platform's own drivers.
@@ -9,7 +9,7 @@
 namespace platform {
 
 /// Read-only view of the analog supply. It cannot switch it.
-// uses-cert: stamp GOLD 63EB-B5C6-7BB7-9F30
+// uses-cert: stamp GOLD 7022-78C3-CF0D-01ED
 class IPowerEpochSource {
 public:
     /// Lets the concrete source release its resources.

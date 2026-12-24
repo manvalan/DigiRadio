@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A767-96D1-F720-5FC0
+// uses-cert: stamp-file GOLD 9C35-1427-B4A9-C5B3
 /// @file
 /// Reading of the reply of DAB_DIGRAD_STATUS.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// Radio levels of the tuned channel.
-// uses-cert: stamp GOLD 7A57-A9F5-669E-253A
+// uses-cert: stamp GOLD 8691-2E1B-0F61-4FBA
 struct DabLevels {
     /// Received signal strength.
     SignalStrength rssi;
@@ -25,7 +25,7 @@ struct DabLevels {
 };
 
 /// State of the Fast Information Channel.
-// uses-cert: stamp GOLD 30AF-4BC4-D9C6-37D1
+// uses-cert: stamp GOLD 8525-D75B-B259-BF7F
 struct DabFic {
     /// Quality from 0 to 100.
     core::Ratio<core::percent> quality{0};
@@ -36,7 +36,7 @@ struct DabFic {
 };
 
 /// Whether the ensemble is received, and where.
-// uses-cert: stamp GOLD 04D3-BA35-3979-FC80
+// uses-cert: stamp GOLD A650-3A81-72A9-6273
 struct DabLock {
     /// The chip has acquired the ensemble.
     Acquisition acquisition;
@@ -47,7 +47,7 @@ struct DabLock {
 };
 
 /// Signal quality of the tuned DAB channel.
-// uses-cert: stamp GOLD 5F52-4688-B35C-B91C
+// uses-cert: stamp GOLD A150-6B94-A813-12D8
 struct DabSignal {
     /// Radio levels.
     DabLevels levels;

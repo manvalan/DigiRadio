@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A43D-B3AF-0A5E-C6F6
+// uses-cert: stamp-file GOLD 3ECA-009C-5246-DA94
 /// @file
 /// How far the trial of the running image has gone, read from what the
 /// confirm task publishes, so that any task may ask.
@@ -16,7 +16,7 @@ namespace boot {
 
 /// The trial at one instant. A confirmed image reads as a matured window
 /// with nothing pending.
-// uses-cert: stamp GOLD 15A6-B0FB-1E75-D2D7
+// uses-cert: stamp GOLD 6F3B-7743-803F-B0D8
 struct TrialSnapshot {
     /// Continuous analog-on time of this boot, at most the confirm window.
     core::Delay<core::s> audio;

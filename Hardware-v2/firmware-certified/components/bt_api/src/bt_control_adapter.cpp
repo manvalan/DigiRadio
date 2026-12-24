@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD47-3BE4-449A-3D4B
+// uses-cert: stamp-file GOLD 2C28-9B83-41E4-F6D6
 /// @file
 /// The commands of the API.
 
@@ -6,21 +6,21 @@
 
 namespace bt_api {
 
-// uses-cert: stamp GOLD C14C-FCB8-B030-8F14
+// uses-cert: stamp GOLD 42FA-200B-7F7B-F498
 BtControlAdapter::BtControlAdapter(const bt1058::BtMailboxes& mail,
                                    const boot::BtStatusCell& status) noexcept
     : mail_(mail), status_(status)
 {
 }
 
-// uses-cert: stamp GOLD 9B35-1BFF-B68F-92F5
+// uses-cert: stamp GOLD FBBB-E695-AE39-B520
 std::expected<void, api::PortFailure> BtControlAdapter::power(
     api::BtPower, core::Delay<core::ms>)
 {
     return std::unexpected(api::PortFailure::NotAvailable);
 }
 
-// uses-cert: stamp GOLD 60BC-3C57-AD32-A52A
+// uses-cert: stamp GOLD BB26-F843-69A4-F007
 std::expected<void, api::PortFailure> BtControlAdapter::pairing(
     api::PairingRequest request)
 {
@@ -31,7 +31,7 @@ std::expected<void, api::PortFailure> BtControlAdapter::pairing(
         [this] { mail_.pairRequest.requestOpen(); });
 }
 
-// uses-cert: stamp GOLD F58F-0133-3C0B-391B
+// uses-cert: stamp GOLD 671B-6B14-CA1E-9456
 std::expected<void, api::PortFailure> BtControlAdapter::disconnect()
 {
     const auto usable = ready();
@@ -48,21 +48,21 @@ std::expected<void, api::PortFailure> BtControlAdapter::disconnect()
     return {};
 }
 
-// uses-cert: stamp GOLD 5A53-1D57-F0BB-C427
+// uses-cert: stamp GOLD EB71-8CA6-8300-5AF3
 std::expected<void, api::PortFailure> BtControlAdapter::autoReconnect(
     api::ReconnectAttempts)
 {
     return std::unexpected(api::PortFailure::NotAvailable);
 }
 
-// uses-cert: stamp GOLD EAB4-54A8-69A7-B257
+// uses-cert: stamp GOLD 5DD0-C5C4-54AC-6D08
 std::expected<void, api::PortFailure> BtControlAdapter::codecs(
     api::A2dpCodecMask)
 {
     return std::unexpected(api::PortFailure::NotAvailable);
 }
 
-// uses-cert: stamp GOLD 7551-DD08-A3D8-DAAB
+// uses-cert: stamp GOLD 361C-2A8A-3536-3A05
 std::expected<void, api::PortFailure> BtControlAdapter::ready() const
 {
     const boot::BtStatus now = status_.get();

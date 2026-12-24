@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3A4-0C5C-EDCB-7823
+// uses-cert: stamp-file GOLD 6427-7607-11A5-BD0E
 /// @file
 /// The update flag of the boot path as the filesystem asks for it.
 #pragma once
@@ -9,17 +9,17 @@
 namespace storage_health {
 
 /// storage::IOtaState over boot::IOtaState.
-// uses-cert: stamp GOLD A721-57A7-B1B6-1F53
+// uses-cert: stamp GOLD 0741-6EEA-3B50-1EF7
 class BootOtaState final : public storage::IOtaState {
 public:
     /// Reads the flag, which must outlive this object.
-    // uses-cert: stamp GOLD CCC7-37C4-FC79-D70E
+    // uses-cert: stamp GOLD 3353-271F-8B32-C919
     explicit BootOtaState(const boot::IOtaState& update) noexcept
         : update_{update}
     {
     }
 
-    // uses-cert: stamp GOLD 3665-7C74-19B2-20D4
+    // uses-cert: stamp GOLD A272-3615-8B04-FE1D
     [[nodiscard]] storage::OtaActivity activity() const override
     {
         return update_.inProgress() ? storage::OtaActivity::Running

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB18-40D2-48F9-6BEE
+// uses-cert: stamp-file GOLD 823A-0960-70F3-7CD6
 /// @file
 /// The endpoint of the audio profile.
 #pragma once
@@ -13,11 +13,11 @@ namespace api {
 
 /// GET /api/audio/profile answers the profile and changes nothing; PUT
 /// applies and stores a whole one.
-// uses-cert: stamp GOLD F870-A97F-F7A5-B94E
+// uses-cert: stamp GOLD F950-287B-8A28-3CC3
 class AudioProfileEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD ECFB-B535-6881-FF97
+    // uses-cert: stamp GOLD 7F16-78D9-3AD9-24BF
     AudioProfileEndpoint(IAudioControl &audio,
         const ICommandGate &gate) noexcept
         : audio_(audio), gate_(gate)

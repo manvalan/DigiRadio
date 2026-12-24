@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F9B-C7D6-A291-2609
+// uses-cert: stamp-file GOLD 9DDF-00B3-4880-8193
 /// @file
 /// Byte blobs in one NVS namespace of the production. It reads any namespace
 /// but writes and erases keys only in the namespaces of the production, and
@@ -32,7 +32,7 @@ enum class BlobError {
 };
 
 /// Blobs of one namespace, through the NVS seam.
-// uses-cert: stamp GOLD 9189-A103-28AA-05EA
+// uses-cert: stamp GOLD BE08-812F-E3F3-42FD
 class NvsBlobStore final {
 public:
     /// Works in the namespace, which must outlive the store; the seam too.

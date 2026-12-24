@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A8A-FCAC-A32A-C889
+// uses-cert: stamp-file GOLD C1E1-F43A-F6AD-CD53
 /// @file
 /// Port through which the restore brings the source back.
 #pragma once
@@ -20,7 +20,7 @@ enum class SourceResumeError : std::uint8_t {
 
 /// What the restore needs from the source selection. The selection owns the
 /// mute: it unmutes only after the start-up volume is applied.
-// uses-cert: stamp GOLD A388-8BF0-F54A-4888
+// uses-cert: stamp GOLD 115B-BACD-2565-2A5D
 class ISourceResume {
 public:
     /// Lets the concrete selection release its resources.

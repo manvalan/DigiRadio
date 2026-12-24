@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA3A-ECDB-5320-63BD
+// uses-cert: stamp-file GOLD 5522-8F01-B277-C5EC
 /// @file
 /// Sample values of the radio adapter tests. Every value is synthetic.
 #pragma once

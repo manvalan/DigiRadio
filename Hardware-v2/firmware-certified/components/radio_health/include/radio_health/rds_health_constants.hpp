@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93FF-6FC0-3179-9F19
+// uses-cert: stamp-file GOLD 99E7-DF52-B47C-F183
 /// @file
 /// Names of the "rds" member of the health card.
 #pragma once

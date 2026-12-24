@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E44-5012-9053-36F9
+// uses-cert: stamp-file GOLD 6BCC-0B1B-64E5-E9D5
 /// @file
 /// Sample values of the DSP features contract tests.
 #pragma once
@@ -8,7 +8,7 @@
 namespace api_test {
 
 /// A key with a value at each limit and one just outside each.
-// uses-cert: stamp GOLD 5E36-681C-CC1A-4F38
+// uses-cert: stamp GOLD 1036-5B00-171A-1536
 struct KeyLimits {
     /// Name of the member.
     const char* key;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCFA-223F-DCF2-604C
+// uses-cert: stamp-file GOLD AAE5-A08E-6F4B-D529
 /// @file
 /// A secret text that leaves no copy behind.
 #pragma once
@@ -23,12 +23,12 @@ enum class SecretError : std::uint8_t {
 
 /// A secret text of at most N bytes, such as a passphrase. It moves but
 /// never copies, and its bytes are zeroed when it leaves them.
-// uses-cert: stamp GOLD 062F-BE2B-A83A-4AEC
+// uses-cert: stamp GOLD B9A0-77E0-7581-4186
 template <std::size_t N>
 class Secret {
 public:
     /// The secret holding the text, or TooLong.
-    // uses-cert: stamp GOLD F7AE-0D3B-BBB8-68B5
+    // uses-cert: stamp GOLD 1C5E-236C-A73F-6183
     [[nodiscard]] static std::expected<Secret, SecretError> make(
         std::string_view text) noexcept
     {
@@ -48,11 +48,11 @@ public:
     Secret &operator=(const Secret &) = delete;
 
     /// Takes the text and zeroes it in the source.
-    // uses-cert: stamp GOLD 5061-30D8-F30F-DE63
+    // uses-cert: stamp GOLD C3AC-48F2-FAE4-1AD8
     Secret(Secret &&other) noexcept { take(other); }
 
     /// Replaces the text with the one of the source, which is zeroed.
-    // uses-cert: stamp GOLD C5CA-D76C-6DB4-D058
+    // uses-cert: stamp GOLD FA9E-0555-4CDC-A8A3
     Secret &operator=(Secret &&other) noexcept
     {
         if (this != &other) {
@@ -62,19 +62,19 @@ public:
     }
 
     /// Zeroes the bytes.
-    // uses-cert: stamp GOLD F9D3-2528-9721-B3F3
+    // uses-cert: stamp GOLD 9708-9E56-3CF3-59EA
     ~Secret() { wipe(); }
 
     /// The text, for the one consumer that needs it; it lives as long as
     /// this object holds it.
-    // uses-cert: stamp GOLD 8D07-0D9B-24C7-3C84
+    // uses-cert: stamp GOLD 8581-96C1-541E-3D37
     [[nodiscard]] std::string_view view() const noexcept
     {
         return {buffer_.data(), length_};
     }
 
     /// Bytes of the text.
-    // uses-cert: stamp GOLD 8909-8AD7-8F4C-6305
+    // uses-cert: stamp GOLD D633-BD1E-6B67-A625
     [[nodiscard]] Size<bytes> length() const noexcept
     {
         return sizeOf(view());
@@ -83,7 +83,7 @@ public:
 private:
     Secret() noexcept = default;
 
-    // uses-cert: stamp GOLD 696B-2E12-867F-D34C
+    // uses-cert: stamp GOLD 9BCD-2AD7-0A36-46E7
     void take(Secret &other) noexcept
     {
         buffer_ = other.buffer_;
@@ -91,7 +91,7 @@ private:
         other.wipe();
     }
 
-    // uses-cert: stamp GOLD 53C7-8DF0-71F7-430E
+    // uses-cert: stamp GOLD DE3F-4613-F8DA-C07D
     void wipe() noexcept
     {
         // Volatile writes: the optimizer may not drop them as dead stores.

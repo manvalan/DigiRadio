@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D37-0F9A-298C-FAAC
+// uses-cert: stamp-file GOLD 8EFC-DE15-8AD6-5CE0
 /// @file
 /// JSON of the band sweep.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF1C-F2E2-2BF0-2B3F
+// uses-cert: stamp-file GOLD 6B1B-C206-11EF-2C39
 /// @file
 /// Drives one order as the session does.
 #pragma once
@@ -12,7 +12,7 @@
 namespace bt1058_test {
 
 /// Writes the pending line of the order, if any, and returns it.
-// uses-cert: stamp GOLD 670B-C4A6-B701-0DB5
+// uses-cert: stamp GOLD 4921-22BC-51F0-9719
 inline std::string writeLine(bt1058::IBtJobRun& run, std::uint32_t nowMs)
 {
     const auto line = run.nextLine(at(nowMs));
@@ -24,14 +24,14 @@ inline std::string writeLine(bt1058::IBtJobRun& run, std::uint32_t nowMs)
 }
 
 /// Gives the order one line of the module that is not OK or ERROR.
-// uses-cert: stamp GOLD 202A-2986-B6FE-7B40
+// uses-cert: stamp GOLD 95BA-D751-2B25-6BF0
 inline void say(bt1058::IBtJobRun& run, const std::string& line)
 {
     run.onEvent(bt1058::parseBtLine(line));
 }
 
 /// How the order failed; nothing while it runs or when it did well.
-// uses-cert: stamp GOLD 48AF-9EC6-9040-970F
+// uses-cert: stamp GOLD 8295-F20C-0164-D087
 inline std::optional<bt1058::BtJobFailure> failureOf(
     const bt1058::IBtJobRun& run)
 {

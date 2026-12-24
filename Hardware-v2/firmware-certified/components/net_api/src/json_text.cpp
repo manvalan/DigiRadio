@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AE8-4F5A-E0A0-6A94
+// uses-cert: stamp-file GOLD F57E-3E33-B725-A8EA
 /// @file
 /// Escapes and UTF-8 of a JSON string content.
 
@@ -17,7 +17,7 @@ namespace api {
 namespace {
 
 /// Whether a byte is one of the range.
-// uses-cert: stamp GOLD 383E-E019-9E09-8F89
+// uses-cert: stamp GOLD 1F18-7CD4-CE68-C30E
 bool isWithin(char byte, ByteRange range)
 {
     const auto value = static_cast<unsigned char>(byte);
@@ -26,7 +26,7 @@ bool isWithin(char byte, ByteRange range)
 
 /// Whether the text starts with a whole sequence of the form, its first
 /// byte already matched.
-// uses-cert: stamp GOLD 7B46-CFB4-7DB2-B420
+// uses-cert: stamp GOLD 9D5E-BC9F-88C8-6DC2
 bool continuesAs(std::string_view text, const Utf8Form &form)
 {
     if (text.size() < form.length || !isWithin(text[1], form.second)) {
@@ -38,7 +38,7 @@ bool continuesAs(std::string_view text, const Utf8Form &form)
 }
 
 /// Bytes of the well-formed character the text starts with, or zero.
-// uses-cert: stamp GOLD 3A52-7E08-5F35-3F85
+// uses-cert: stamp GOLD 591A-6B73-7FFD-E4D6
 std::size_t utf8Length(std::string_view text)
 {
     if (static_cast<unsigned char>(text.front()) < kUtf8TwoByteFirst) {
@@ -54,7 +54,7 @@ std::size_t utf8Length(std::string_view text)
 }
 
 /// Whether the whole text is well-formed UTF-8.
-// uses-cert: stamp GOLD 8143-46FF-8363-DE57
+// uses-cert: stamp GOLD 9950-4E75-0E50-9D89
 bool isWellFormedUtf8(std::string_view text)
 {
     while (!text.empty()) {
@@ -68,14 +68,14 @@ bool isWellFormedUtf8(std::string_view text)
 }
 
 /// Appends the continuation byte with the lowest bits of a code point.
-// uses-cert: stamp GOLD 0A9D-788B-411E-CAD9
+// uses-cert: stamp GOLD 889D-F129-9432-F2AE
 void appendContinuation(std::string &out, unsigned bits)
 {
     out += static_cast<char>(kUtf8Continuation | (bits & kUtf8PayloadMask));
 }
 
 /// Appends a code point of the basic plane as UTF-8.
-// uses-cert: stamp GOLD 8445-FFC7-9E18-7DB6
+// uses-cert: stamp GOLD 35AD-A88E-E6A1-02F9
 void appendUtf8(std::string &out, unsigned point)
 {
     if (point < kUtf8TwoByteFirst) {
@@ -95,7 +95,7 @@ void appendUtf8(std::string &out, unsigned point)
 
 /// Whether a text may not hold the code point: the null character, which
 /// would cut the text short for C code, or half of a surrogate pair.
-// uses-cert: stamp GOLD 70A8-8AFB-F69B-8BDC
+// uses-cert: stamp GOLD 6AD5-0AA7-2338-B13E
 bool isRefusedCodePoint(unsigned point)
 {
     return point == 0 ||
@@ -103,7 +103,7 @@ bool isRefusedCodePoint(unsigned point)
 }
 
 /// The code point written by the four digits at the cursor.
-// uses-cert: stamp GOLD 0ED9-2899-2B94-C082
+// uses-cert: stamp GOLD E9BF-9332-AAA4-72D3
 std::expected<unsigned, ApiError> readCodePoint(JsonCursor &cursor)
 {
     const std::string_view digits = cursor.rest().substr(0, kCodePointDigits);
@@ -121,7 +121,7 @@ std::expected<unsigned, ApiError> readCodePoint(JsonCursor &cursor)
 }
 
 /// Appends the character of the escape whose letter is at the cursor.
-// uses-cert: stamp GOLD 20A1-8631-1880-492B
+// uses-cert: stamp GOLD 83AE-B85F-678F-6779
 std::expected<void, ApiError> appendEscape(JsonCursor &cursor,
                                            std::string &out)
 {
@@ -141,7 +141,7 @@ std::expected<void, ApiError> appendEscape(JsonCursor &cursor,
 }
 
 /// Appends the next character of the content, decoding an escape.
-// uses-cert: stamp GOLD 30F9-AD80-8938-19A6
+// uses-cert: stamp GOLD 5141-3EBF-F50D-8157
 std::expected<void, ApiError> appendNext(JsonCursor &cursor, std::string &out)
 {
     const char symbol = cursor.peek();
@@ -158,7 +158,7 @@ std::expected<void, ApiError> appendNext(JsonCursor &cursor, std::string &out)
 
 }  // namespace
 
-// uses-cert: stamp GOLD D3B8-2528-F3C8-7399
+// uses-cert: stamp GOLD 22B9-40C6-ADE8-C9B4
 std::expected<std::string, ApiError> decodeJsonText(std::string_view raw)
 {
     // Escapes are ASCII, so the raw bytes can be checked before decoding.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F61-DA8E-E09D-ADFF
+// uses-cert: stamp-file GOLD B7F8-A46C-B716-098C
 /// @file
 /// Host tests of the check of the fuel gauge.
 
@@ -22,7 +22,7 @@ using platform::PlatformError;
 using power::GaugePresence;
 
 /// A reading of a gauge that answered with these figures.
-// uses-cert: stamp GOLD 10F0-084B-AF73-E433
+// uses-cert: stamp GOLD 9CF7-A9FE-9A31-20B5
 power::GaugeReading present(core::Voltage<core::mV> voltage,
                             std::uint16_t charge)
 {
@@ -31,7 +31,7 @@ power::GaugeReading present(core::Voltage<core::mV> voltage,
 }
 
 /// A reading of a charged battery.
-// uses-cert: stamp GOLD E19C-2440-856F-1519
+// uses-cert: stamp GOLD 4411-B34F-AF67-F5BD
 power::GaugeReading healthy()
 {
     return present(diag_test::kCellVoltage, diag_test::kChargeRegister);
@@ -39,14 +39,14 @@ power::GaugeReading healthy()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2032-C011-7360-B1BB
+// uses-cert: stamp GOLD 6180-0A57-937D-9E93
 TEST(GaugeCheck, IsNotReadBeforeAReading)
 {
     const GaugeCheck check;
     expectReading(check, Outcome::NotRun, "not_read");
 }
 
-// uses-cert: stamp GOLD 0F2E-C5AB-CD9C-02DF
+// uses-cert: stamp GOLD 0ADC-B8C7-B619-0C93
 TEST(GaugeCheck, IsWarmingInTheFirstSecond)
 {
     GaugeCheck check;
@@ -54,7 +54,7 @@ TEST(GaugeCheck, IsWarmingInTheFirstSecond)
     expectReading(check, Outcome::NotRun, "warming");
 }
 
-// uses-cert: stamp GOLD 08EF-CB76-C100-4194
+// uses-cert: stamp GOLD E2F4-5213-3919-4C04
 TEST(GaugeCheck, PassesOnAPlausibleReadingAfterTheWarmUp)
 {
     GaugeCheck check;
@@ -63,7 +63,7 @@ TEST(GaugeCheck, PassesOnAPlausibleReadingAfterTheWarmUp)
     EXPECT_EQ(check.read().takenAtMs, diag_test::kWarmedUpMs);
 }
 
-// uses-cert: stamp GOLD 5068-9054-FD12-C0B5
+// uses-cert: stamp GOLD A2C3-7655-3E3A-431D
 TEST(GaugeCheck, FailsWithoutAGauge)
 {
     GaugeCheck check;
@@ -73,7 +73,7 @@ TEST(GaugeCheck, FailsWithoutAGauge)
     expectReading(check, Outcome::Failed, "absent");
 }
 
-// uses-cert: stamp GOLD 593E-2C24-EE86-366C
+// uses-cert: stamp GOLD C3F8-B8C6-69D3-876C
 TEST(GaugeCheck, TellsAForeignDeviceFromABusError)
 {
     const std::pair<PlatformError, std::string_view> cases[] = {
@@ -87,7 +87,7 @@ TEST(GaugeCheck, TellsAForeignDeviceFromABusError)
     }
 }
 
-// uses-cert: stamp GOLD 34AB-E82D-268B-604C
+// uses-cert: stamp GOLD CCA6-D649-46CD-58AA
 TEST(GaugeCheck, FailsOnFiguresNoCellGives)
 {
     const power::GaugeReading cases[] = {
@@ -102,7 +102,7 @@ TEST(GaugeCheck, FailsOnFiguresNoCellGives)
     }
 }
 
-// uses-cert: stamp GOLD 2954-7C40-0912-B574
+// uses-cert: stamp GOLD ABEC-A385-D08A-1F91
 TEST(GaugeCheck, TakesAVoltageJustBelowTheFullScale)
 {
     GaugeCheck check;

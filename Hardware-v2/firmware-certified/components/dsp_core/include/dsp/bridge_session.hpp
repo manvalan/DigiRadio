@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC7A-553E-625F-0F81
+// uses-cert: stamp-file GOLD 9C8C-478B-303B-4323
 /// @file
 /// State machine of one opening of the bridge. Pure.
 #pragma once
@@ -13,7 +13,7 @@ namespace dsp {
 
 /// Closed, then Listening and Connected until a close. Nothing is stored:
 /// a restart finds it closed.
-// uses-cert: stamp GOLD 3A46-9FC7-9160-48B8
+// uses-cert: stamp GOLD A896-58A0-5764-7438
 class BridgeSession {
 public:
     /// Opens it, or AlreadyOpen: a second opening changes nothing.

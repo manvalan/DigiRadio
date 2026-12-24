@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E2E-1BD7-02EF-7B9C
+// uses-cert: stamp-file GOLD 29B9-5079-F3B6-8F5A
 /// @file
 /// The alternative frequencies of a station.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// Up to kAfCapacity different frequencies, in the order heard.
-// uses-cert: stamp GOLD 21B5-DAC6-A663-319B
+// uses-cert: stamp GOLD 10A0-E625-B219-26B6
 class AfList {
 public:
     /// Adds a frequency not yet held, while there is room.

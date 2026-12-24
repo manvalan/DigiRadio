@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CCA-1AF7-AEB5-100B
+// uses-cert: stamp-file GOLD C208-4298-1314-3FA1
 /// @file
 /// Values that the storage identity tests use. The tests name every number
 /// here, so that no literal other than 0, 1 and 2 appears in a test source.

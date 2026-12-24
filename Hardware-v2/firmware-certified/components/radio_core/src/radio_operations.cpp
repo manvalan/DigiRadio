@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F1E-39A4-3876-031A
+// uses-cert: stamp-file GOLD 7C94-68AA-A876-6714
 /// @file
 /// The long operations.
 
@@ -9,7 +9,7 @@ namespace radio {
 namespace {
 
 /// What the jobs work with.
-// uses-cert: stamp GOLD 2BDB-7622-764D-5A9B
+// uses-cert: stamp GOLD 075C-7510-0074-F016
 ScanContext contextOf(RadioHardware& radio, const OperationParts& parts)
 {
     // The receiver is rebuilt in place when the chip restarts, so the
@@ -20,7 +20,7 @@ ScanContext contextOf(RadioHardware& radio, const OperationParts& parts)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7ED0-02DF-217F-DFB0
+// uses-cert: stamp GOLD 576B-7FF1-97A9-9680
 RadioOperations::RadioOperations(RadioHardware& radio,
                                  const OperationParts& parts) noexcept
     : calibrator_(radio, parts.calibration),
@@ -29,19 +29,19 @@ RadioOperations::RadioOperations(RadioHardware& radio,
 {
 }
 
-// uses-cert: stamp GOLD 8063-F74A-D0FC-EC22
+// uses-cert: stamp GOLD C9E3-ACB4-ECA5-A75D
 CrystalCalibrator& RadioOperations::calibration() noexcept
 {
     return calibrator_;
 }
 
-// uses-cert: stamp GOLD 0A0D-C7D3-90B3-B08C
+// uses-cert: stamp GOLD F202-B60C-AEF9-7615
 ScanRunner& RadioOperations::scans() noexcept
 {
     return scans_;
 }
 
-// uses-cert: stamp GOLD 6907-457A-F417-B8C2
+// uses-cert: stamp GOLD 09F9-2123-2B57-89FB
 RadioStatus RadioOperations::calibrate(
     const command::Calibration& request,
     std::optional<CalibrationOutcome>& calibration)
@@ -54,7 +54,7 @@ RadioStatus RadioOperations::calibrate(
     return {};
 }
 
-// uses-cert: stamp GOLD 378A-885F-9D76-554A
+// uses-cert: stamp GOLD 4341-021B-55DB-418A
 ScanActivity RadioOperations::activity() const noexcept
 {
     return scans_.activity();

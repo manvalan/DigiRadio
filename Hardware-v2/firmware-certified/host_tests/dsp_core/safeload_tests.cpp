@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5555-5761-1CA1-ED1E
+// uses-cert: stamp-file GOLD 0B87-3C69-226A-90FD
 /// @file
 /// Host tests of the safeload plan of the ADAU1452 (Table 62).
 
@@ -14,7 +14,7 @@
 namespace {
 
 /// Plans a safeload of the first `count` test words.
-// uses-cert: stamp GOLD 1130-48C6-E9A7-9301
+// uses-cert: stamp GOLD 14FE-50CC-9823-6FAB
 auto planFirst(std::size_t count)
 {
     const std::span words{dsp::test::kSafeloadWords6};
@@ -23,7 +23,7 @@ auto planFirst(std::size_t count)
 }
 
 /// Checks one planned write.
-// uses-cert: stamp GOLD 9AD3-A77B-0B0E-BCB8
+// uses-cert: stamp GOLD 72AB-D9DA-AB8B-49F1
 void expectWrite(const dsp::CellWrite& write, std::size_t address,
                  std::int32_t value)
 {
@@ -34,7 +34,7 @@ void expectWrite(const dsp::CellWrite& write, std::size_t address,
 }  // namespace
 
 /// Data slots first, then the target address, the count last.
-// uses-cert: stamp GOLD 5D64-4FEA-5ABA-C817
+// uses-cert: stamp GOLD 1A49-F068-C846-CF60
 TEST(Safeload, DataThenTargetThenCountLast)
 {
     const auto plan = planFirst(dsp::test::kThreeWords);
@@ -48,7 +48,7 @@ TEST(Safeload, DataThenTargetThenCountLast)
 }
 
 /// Only the given slots are written: 3 words make 5 writes.
-// uses-cert: stamp GOLD 25D8-FC26-EF27-35ED
+// uses-cert: stamp GOLD 87B1-A00A-E7AE-83F3
 TEST(Safeload, OnlyGivenSlotsAreWritten)
 {
     const auto plan = planFirst(dsp::test::kThreeWords);
@@ -62,7 +62,7 @@ TEST(Safeload, OnlyGivenSlotsAreWritten)
 }
 
 /// The count register receives the number of words, from 1 to 5.
-// uses-cert: stamp GOLD 1F43-D43F-C757-C7ED
+// uses-cert: stamp GOLD 6EB0-9FA5-0842-43FD
 TEST(Safeload, CountEqualsTheNumberOfWords)
 {
     for (std::size_t n = 1; n <= dsp::test::kSafeloadWords; ++n) {
@@ -75,7 +75,7 @@ TEST(Safeload, CountEqualsTheNumberOfWords)
 }
 
 /// No word and six words are refused.
-// uses-cert: stamp GOLD 6037-1B7B-8302-8AB7
+// uses-cert: stamp GOLD 5631-7000-729E-2A39
 TEST(Safeload, ZeroAndSixWordsAreRefused)
 {
     for (const std::size_t n : {std::size_t{0},
@@ -87,7 +87,7 @@ TEST(Safeload, ZeroAndSixWordsAreRefused)
 }
 
 /// Cells go out big-endian, in two's complement.
-// uses-cert: stamp GOLD D763-3283-3E26-3762
+// uses-cert: stamp GOLD F7CB-1A19-1604-C04D
 TEST(Safeload, CellBytesAreBigEndian)
 {
     EXPECT_EQ(dsp::cellBytes(dsp::test::kPositiveCell),

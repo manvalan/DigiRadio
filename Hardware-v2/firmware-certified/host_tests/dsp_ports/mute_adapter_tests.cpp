@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDC1-F842-C0CD-A445
+// uses-cert: stamp-file GOLD 32CC-ED61-E64E-2C8F
 /// @file
 /// Host tests of the mute over the DSP task.
 
@@ -16,7 +16,7 @@ using dsp_ports::test::ScriptedDsp;
 }  // namespace
 
 /// mute() and unmute() each send their command.
-// uses-cert: stamp GOLD 527E-E202-9592-6D89
+// uses-cert: stamp GOLD F291-5DEB-E11A-111C
 TEST(MuteAdapter, SendsMuteAndUnmute)
 {
     dsp::AudioMailbox mailbox;
@@ -31,7 +31,7 @@ TEST(MuteAdapter, SendsMuteAndUnmute)
 }
 
 /// Without the supply both say AnalogOff.
-// uses-cert: stamp GOLD EB2E-1230-7DC3-B8C3
+// uses-cert: stamp GOLD AD99-5849-52A7-A6CF
 TEST(MuteAdapter, TellsAMissingSupply)
 {
     dsp::AudioMailbox mailbox;
@@ -42,7 +42,7 @@ TEST(MuteAdapter, TellsAMissingSupply)
 }
 
 /// Any other failure names the operation that failed.
-// uses-cert: stamp GOLD DA20-5A4D-0688-C035
+// uses-cert: stamp GOLD F5FB-99B7-5C8D-56BD
 TEST(MuteAdapter, NamesTheFailedOperation)
 {
     dsp::AudioMailbox mailbox;

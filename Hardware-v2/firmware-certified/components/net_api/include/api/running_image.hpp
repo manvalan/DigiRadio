@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C7B-1D68-6803-3CAB
+// uses-cert: stamp-file GOLD FD53-A71A-DF46-B243
 /// @file
 /// Port to the description of the image that runs.
 #pragma once
@@ -18,7 +18,7 @@ enum class BootSlot : std::uint8_t { Ota0, Ota1 };
 enum class TrialState : std::uint8_t { Trial, Confirmed };
 
 /// The running image, as the chip describes it.
-// uses-cert: stamp GOLD A295-DDDB-BFF7-13BE
+// uses-cert: stamp GOLD 7AAC-D668-1A66-443D
 struct RunningImageView {
     /// Board the firmware is built for.
     BoardModel board;
@@ -38,7 +38,7 @@ struct RunningImageView {
 };
 
 /// The running image. A read changes nothing.
-// uses-cert: stamp GOLD D6F4-C0AA-3C03-10A2
+// uses-cert: stamp GOLD B905-E704-D25D-ACA0
 class IRunningImage {
 public:
     /// Lets the concrete port release its resources.

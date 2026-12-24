@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D77A-867E-49EE-A971
+// uses-cert: stamp-file GOLD E58B-3FAA-BE48-93BB
 /// @file
 /// The dynamic label as it stands.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// What is shown of a dynamic label.
-// uses-cert: stamp GOLD C58C-D6F0-2519-365C
+// uses-cert: stamp GOLD 5AF1-3765-66AC-43F2
 struct DynamicLabelView {
     Utf8Text<kDlsUtf8Bytes> text{};
     ItemTags item{};
@@ -22,7 +22,7 @@ struct DynamicLabelView {
 };
 
 /// The current message and its DL Plus tags.
-// uses-cert: stamp GOLD FB9F-1810-FEDA-2758
+// uses-cert: stamp GOLD 7B54-0AD7-4882-DD04
 class DynamicLabelState {
 public:
     /// Takes one block: a new message drops the tags of the old one, a

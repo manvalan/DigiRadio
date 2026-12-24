@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4C3-02C3-F9AB-E569
+// uses-cert: stamp-file GOLD C404-79FE-8BAE-CB18
 /// @file
 /// The name of a speaker as the API takes it.
 #pragma once

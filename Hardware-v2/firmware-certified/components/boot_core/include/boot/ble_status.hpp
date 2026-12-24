@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5E2-D66B-2BD6-5C63
+// uses-cert: stamp-file GOLD 342D-E753-4E5D-4772
 /// @file
 /// Where the maintenance BLE is, shared between the BLE service that sets it
 /// and the health card that shows it.
@@ -38,7 +38,7 @@ using BleFailureCount = std::uint32_t;
 /// status and a count of failures, both atomic, so that neither side waits for
 /// the other. A reader that takes the status first sees a count at least as
 /// recent as that status.
-// uses-cert: stamp GOLD 3210-ED2E-FDA3-58C6
+// uses-cert: stamp GOLD F016-3DFB-94A3-8241
 class BleStatusCell {
 public:
     /// Starts at NotStarted.

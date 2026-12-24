@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 517A-2C7F-0C38-24E2
+// uses-cert: stamp-file GOLD F3C9-9482-8D36-D6AF
 /// @file
 /// Search for a bootable safe image and the boot into a chosen slot.
 
@@ -13,7 +13,7 @@ namespace {
 
 /// True for the safe image when it is not the one running now: booting the
 /// running image again would restart it into itself.
-// uses-cert: stamp GOLD EF73-A5C7-4E59-2E5F
+// uses-cert: stamp GOLD 3052-E40D-B148-0F42
 bool isRestorableSafe(const SlotInfo& slot) noexcept
 {
     return slot.content() == SlotContent::Safe && !slot.isRunning();
@@ -21,7 +21,7 @@ bool isRestorableSafe(const SlotInfo& slot) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD BF2C-DAA4-A000-C170
+// uses-cert: stamp GOLD C9DF-DE8E-2B63-BB4D
 std::expected<std::optional<core::SlotIndex>, BootError> findRestorableSafeSlot(
     ISlotTable& slots)
 {
@@ -37,7 +37,7 @@ std::expected<std::optional<core::SlotIndex>, BootError> findRestorableSafeSlot(
     return std::optional<core::SlotIndex>{};
 }
 
-// uses-cert: stamp GOLD 67EE-ED50-FC80-4290
+// uses-cert: stamp GOLD AC61-B0CF-8863-D416
 std::expected<void, BootError> bootIntoSlot(IBootControl& control,
                                             core::SlotIndex index)
 {

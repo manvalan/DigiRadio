@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B52B-D39E-B48C-10E9
+// uses-cert: stamp-file GOLD B253-8702-2EC0-9B91
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -130,7 +130,7 @@ constexpr char kControlEscape[] = "\\u00";
 constexpr char kHexDigits[] = "0123456789abcdef";
 
 /// Bounds of a whole number of a request, both accepted.
-// uses-cert: stamp GOLD 4F96-3A74-03D3-AD4F
+// uses-cert: stamp GOLD 8C41-0076-8D68-72A7
 struct IntegerRange {
     /// Smallest accepted value.
     std::int64_t min;
@@ -155,7 +155,7 @@ constexpr IntegerRange kDabIdRange{0, UINT32_MAX};
 constexpr IntegerRange kWordRange{0, UINT32_MAX};
 
 /// Bounds of a decimal number of a request, both accepted.
-// uses-cert: stamp GOLD 5D7F-EE44-C8A5-791A
+// uses-cert: stamp GOLD 5363-87A5-DFD2-4627
 struct DecimalRange {
     /// Smallest accepted value.
     double min;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6551-3E93-F368-18B5
+// uses-cert: stamp-file GOLD 7367-2A4C-1DAD-B5DE
 /// @file
 /// Bytes of the DAB commands.
 
@@ -11,7 +11,7 @@ namespace radio {
 namespace {
 
 /// Writes a 32-bit number, low byte first, and returns where it ends.
-// uses-cert: stamp GOLD 5697-0903-D550-E42B
+// uses-cert: stamp GOLD EA4F-12BF-0DE1-BC81
 DabFreqListCommand::iterator writeLe32(DabFreqListCommand::iterator out,
                                        std::uint32_t value) noexcept
 {
@@ -23,7 +23,7 @@ DabFreqListCommand::iterator writeLe32(DabFreqListCommand::iterator out,
 }
 
 /// START and STOP share the argument layout.
-// uses-cert: stamp GOLD B944-4699-BA00-3502
+// uses-cert: stamp GOLD 1EF4-981F-A1E9-61AF
 SiCommand serviceCommand(std::uint8_t opcode,
                          const DabServiceRef& service) noexcept
 {
@@ -36,7 +36,7 @@ SiCommand serviceCommand(std::uint8_t opcode,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0897-6466-24E2-586D
+// uses-cert: stamp GOLD 4B3D-FB2F-C7F2-B6A5
 SiCommand dabTuneFreq(DabChannel channel,
                       AntennaCapacitor capacitor) noexcept
 {
@@ -47,7 +47,7 @@ SiCommand dabTuneFreq(DabChannel channel,
     return command;
 }
 
-// uses-cert: stamp GOLD FDED-AF1A-1DD6-D09A
+// uses-cert: stamp GOLD 89D0-93B3-1F34-D8FE
 SiCommand dabDigradStatus(StcAck ack) noexcept
 {
     const std::uint8_t arg1 =
@@ -55,37 +55,37 @@ SiCommand dabDigradStatus(StcAck ack) noexcept
     return withArg1(kOpDabDigradStatus, arg1);
 }
 
-// uses-cert: stamp GOLD AAFD-6403-62DE-3588
+// uses-cert: stamp GOLD 8D58-7305-FCF1-E9D0
 SiCommand dabTakeEvents() noexcept
 {
     return withArg1(kOpDabGetEventStatus, kDabEventAckArg);
 }
 
-// uses-cert: stamp GOLD ECFB-2191-3D08-5573
+// uses-cert: stamp GOLD E97D-11C5-D24B-C15C
 SiCommand getDigitalServiceList() noexcept
 {
     return withoutArguments(kOpGetDigitalServiceList);
 }
 
-// uses-cert: stamp GOLD 5A78-4D01-86AA-0A5C
+// uses-cert: stamp GOLD 30ED-4B11-07CB-2270
 SiCommand dabGetEnsembleInfo() noexcept
 {
     return withoutArguments(kOpDabGetEnsembleInfo);
 }
 
-// uses-cert: stamp GOLD CF34-EC77-4F61-4B3C
+// uses-cert: stamp GOLD 1F93-EDCE-BEF1-7BEE
 SiCommand startDigitalService(const DabServiceRef& service) noexcept
 {
     return serviceCommand(kOpStartDigitalService, service);
 }
 
-// uses-cert: stamp GOLD FEBB-5E11-578C-A495
+// uses-cert: stamp GOLD 2629-54CB-C8DF-1DFC
 SiCommand stopDigitalService(const DabServiceRef& service) noexcept
 {
     return serviceCommand(kOpStopDigitalService, service);
 }
 
-// uses-cert: stamp GOLD A196-EA53-192A-B92E
+// uses-cert: stamp GOLD BF57-4F0D-642D-AEAD
 DabFreqListCommand dabSetFreqList() noexcept
 {
     DabFreqListCommand command{kOpDabSetFreqList,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C2C-F4A8-6CB6-CC98
+// uses-cert: stamp-file GOLD 98A9-BA89-F392-D3B2
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -120,7 +120,7 @@ using net_shell_test::kPresetSaveFake;
 using net_shell_test::kPresetEraseFake;
 using net_shell_test::kPresetDefaultsFake;
 
-// uses-cert: stamp GOLD 0421-DC01-5F52-9DD4
+// uses-cert: stamp GOLD 9918-198B-954D-278E
 class ApiServerTest : public ::testing::Test {
 protected:
     FakeEspHttpApi http_;
@@ -132,7 +132,7 @@ protected:
                     endpoints_.audio.bluetooth.longs.all())};
 
     /// Sends one request and returns the status answered, zero for none.
-    // uses-cert: stamp GOLD 1181-10AC-55A2-DFE4
+    // uses-cert: stamp GOLD 42BC-4D6B-5557-AC16
     std::uint16_t send(const api::ApiRoute& route, const std::string& body)
     {
         FakeHttpExchange exchange{body};
@@ -148,7 +148,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD D5A0-329C-E070-E0DA
+// uses-cert: stamp GOLD 0702-3810-F944-F66A
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -202,7 +202,7 @@ struct MappingRig {
                         longs[kBtReconnectLong]})};
 
     /// True when a request of the row reaches the endpoint it belongs to.
-    // uses-cert: stamp GOLD 0308-59D7-7601-5861
+    // uses-cert: stamp GOLD 7BD2-E50B-4604-30B1
     bool reachesItsEndpoint(std::size_t row) const
     {
         const api::ApiRoute& route = api::kApiRouteTable[row];
@@ -216,7 +216,7 @@ struct MappingRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD C615-4298-080C-39FB
+// uses-cert: stamp GOLD 99A8-552C-26D7-AF48
 TEST_F(ApiServerTest, RegistersEveryRowWithItsPathAndMethod)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -230,7 +230,7 @@ TEST_F(ApiServerTest, RegistersEveryRowWithItsPathAndMethod)
     }
 }
 
-// uses-cert: stamp GOLD 3D9F-C455-36E3-4CA7
+// uses-cert: stamp GOLD 2028-FC5A-C73D-3E4A
 TEST_F(ApiServerTest, EveryRouteAsksTheGateAboutItsRowCommand)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -248,7 +248,7 @@ TEST_F(ApiServerTest, EveryRouteAsksTheGateAboutItsRowCommand)
     }
 }
 
-// uses-cert: stamp GOLD AC6E-C624-7F6A-DBD5
+// uses-cert: stamp GOLD 1757-1702-1978-18FC
 TEST_F(ApiServerTest, EveryGetRouteReadsItsPortAndChangesNothing)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -272,7 +272,7 @@ TEST_F(ApiServerTest, EveryGetRouteReadsItsPortAndChangesNothing)
     EXPECT_EQ(endpoints_.ports.audio.calls.mutations, 0U);
 }
 
-// uses-cert: stamp GOLD C9B8-9A18-19C7-6090
+// uses-cert: stamp GOLD A695-58F0-546F-B7EB
 TEST_F(ApiServerTest, TheDiagnosticsAreRegisteredForGet)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -286,7 +286,7 @@ TEST_F(ApiServerTest, TheDiagnosticsAreRegisteredForGet)
     EXPECT_EQ(endpoints_.ports.diag.runs.count, 1U);
 }
 
-// uses-cert: stamp GOLD 11A9-DEFF-83E1-C099
+// uses-cert: stamp GOLD C89E-7577-5931-DE84
 TEST_F(ApiServerTest, TheDiagnosticsAreNotRegisteredForPost)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -299,7 +299,7 @@ TEST_F(ApiServerTest, TheDiagnosticsAreNotRegisteredForPost)
     EXPECT_EQ(endpoints_.ports.diag.runs.count, 0U);
 }
 
-// uses-cert: stamp GOLD CA44-5832-75DA-559C
+// uses-cert: stamp GOLD 8378-6F96-1DD4-ACB0
 TEST_F(ApiServerTest, AProfileLongerThanTheBootLimitIsStillApplied)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -316,7 +316,7 @@ TEST_F(ApiServerTest, AProfileLongerThanTheBootLimitIsStillApplied)
     EXPECT_EQ(endpoints_.ports.audio.calls.mutations, 1U);
 }
 
-// uses-cert: stamp GOLD E479-B71B-202D-57BC
+// uses-cert: stamp GOLD 9923-4F7D-4FD1-B686
 TEST_F(ApiServerTest, ABodyOverTheApiLimitIsRefused)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -329,7 +329,7 @@ TEST_F(ApiServerTest, ABodyOverTheApiLimitIsRefused)
     EXPECT_EQ(*status, boot::kHttpStatusPayloadTooLarge);
 }
 
-// uses-cert: stamp GOLD FF43-C8BE-7E40-43FB
+// uses-cert: stamp GOLD 5B40-B499-0A5D-BD39
 TEST_F(ApiServerTest, EveryRouteTakesABodyExactlyAtItsLimit)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -341,7 +341,7 @@ TEST_F(ApiServerTest, EveryRouteTakesABodyExactlyAtItsLimit)
     }
 }
 
-// uses-cert: stamp GOLD C364-B785-52C0-70A5
+// uses-cert: stamp GOLD AC52-B698-BB0E-2659
 TEST_F(ApiServerTest, EveryRouteRefusesABodyOneByteOverItsLimit)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -357,7 +357,7 @@ TEST_F(ApiServerTest, EveryRouteRefusesABodyOneByteOverItsLimit)
     }
 }
 
-// uses-cert: stamp GOLD 8F64-1768-F4A4-12F2
+// uses-cert: stamp GOLD AC73-D21D-E185-D29C
 TEST_F(ApiServerTest, IsServingOnlyAfterAnAnsweredRequest)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -369,7 +369,7 @@ TEST_F(ApiServerTest, IsServingOnlyAfterAnAnsweredRequest)
 }
 
 /// Serving is read from another task while the server task answers.
-// uses-cert: stamp GOLD F615-BBDB-D191-F593
+// uses-cert: stamp GOLD FD39-4F2B-FFFB-EE5D
 TEST_F(ApiServerTest, ServingIsReadWhileARequestIsServed)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -383,7 +383,7 @@ TEST_F(ApiServerTest, ServingIsReadWhileARequestIsServed)
     EXPECT_TRUE(server_.isServing());
 }
 
-// uses-cert: stamp GOLD CE6D-78D6-9A6B-A17A
+// uses-cert: stamp GOLD 2EA3-2723-F8CF-362C
 TEST_F(ApiServerTest, ARefusedRegistrationIsListenFailed)
 {
     http_.state.faults.route = boot_shell_test::kEspErrInvalidArg;
@@ -395,7 +395,7 @@ TEST_F(ApiServerTest, ARefusedRegistrationIsListenFailed)
     EXPECT_TRUE(http_.state.routes.empty());
 }
 
-// uses-cert: stamp GOLD 0A63-CF79-AC1E-9C0D
+// uses-cert: stamp GOLD 7A6F-A0DA-B0B8-79AA
 TEST(ApiServerMapping, EachRowReachesItsOwnEndpoint)
 {
     MappingRig rig;
@@ -407,7 +407,7 @@ TEST(ApiServerMapping, EachRowReachesItsOwnEndpoint)
     }
 }
 
-// uses-cert: stamp GOLD 1079-2760-B3B8-CDEA
+// uses-cert: stamp GOLD 55D6-C6DF-1823-F061
 TEST(ApiServerMapping, EachLongRowReachesItsOwnEndpoint)
 {
     MappingRig rig;
@@ -423,7 +423,7 @@ TEST(ApiServerMapping, EachLongRowReachesItsOwnEndpoint)
     }
 }
 
-// uses-cert: stamp GOLD 65B4-3FB2-0C2B-82A0
+// uses-cert: stamp GOLD 1034-D686-D492-D476
 TEST_F(ApiServerTest, TheResetIsRegisteredForPost)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -437,7 +437,7 @@ TEST_F(ApiServerTest, TheResetIsRegisteredForPost)
     EXPECT_EQ(endpoints_.ports.reset.resets, 1U);
 }
 
-// uses-cert: stamp GOLD 5C05-4515-C100-046D
+// uses-cert: stamp GOLD 170F-981C-EA8E-0CFD
 TEST_F(ApiServerTest, TheStationTuneIsRegisteredForPost)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -452,7 +452,7 @@ TEST_F(ApiServerTest, TheStationTuneIsRegisteredForPost)
     EXPECT_EQ(endpoints_.ports.tuner.calls.mutations, 1U);
 }
 
-// uses-cert: stamp GOLD 9B95-C86D-E37A-CB40
+// uses-cert: stamp GOLD 4BE7-DFE9-CFA3-3662
 TEST_F(ApiServerTest, TheAnalogRoutesReachTheDispatcherPorts)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -467,7 +467,7 @@ TEST_F(ApiServerTest, TheAnalogRoutesReachTheDispatcherPorts)
     EXPECT_EQ(fakes.store.writes, 2U);
 }
 
-// uses-cert: stamp GOLD 46E1-30EE-E8C5-C5E5
+// uses-cert: stamp GOLD 5486-1164-CBB0-881C
 TEST_F(ApiServerTest, TheWifiScanRunsOnTheLongWorker)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -483,7 +483,7 @@ TEST_F(ApiServerTest, TheWifiScanRunsOnTheLongWorker)
     EXPECT_TRUE(server_.isServing());
 }
 
-// uses-cert: stamp GOLD E0B8-B12B-AD86-0FD7
+// uses-cert: stamp GOLD 1ADC-CD1B-37F6-9778
 TEST_F(ApiServerTest, AFullLegacyAlarmTableIsRefusedAsNotAvailable)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -507,7 +507,7 @@ TEST_F(ApiServerTest, AFullLegacyAlarmTableIsRefusedAsNotAvailable)
     EXPECT_EQ(exchange.state.replyBody, R"({"error":"not_available"})");
 }
 
-// uses-cert: stamp GOLD E80C-1F6E-7B56-DF17
+// uses-cert: stamp GOLD B1C4-79CF-559A-B8C2
 TEST_F(ApiServerTest, NoImageConfirmationRouteExists)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -519,7 +519,7 @@ TEST_F(ApiServerTest, NoImageConfirmationRouteExists)
     }
 }
 
-// uses-cert: stamp GOLD BC90-5923-E38E-CFDC
+// uses-cert: stamp GOLD C62E-6EA7-8CC9-43C1
 TEST(ApiServerSlots, TheServerHasOneSlotForEveryRowOfTheTables)
 {
     EXPECT_EQ(boot_shell::kApplicationRouteSlots, api::kApiRouteCount);

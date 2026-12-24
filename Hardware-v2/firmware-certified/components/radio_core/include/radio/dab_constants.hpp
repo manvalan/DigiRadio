@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4937-374A-1456-7573
+// uses-cert: stamp-file GOLD A3D1-302D-4CDF-B644
 /// @file
 /// Numbers of the DAB side of the Si4684 (AN649) and the Band III plan.
 /// Nothing else in the DAB code holds a number.

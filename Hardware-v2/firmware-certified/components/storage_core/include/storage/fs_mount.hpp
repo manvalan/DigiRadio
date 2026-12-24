@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EA1-3EE8-BC39-4C34
+// uses-cert: stamp-file GOLD AC76-D26F-2040-E0C8
 /// @file
 /// Decides where the board filesystem lives from the identity of U3, and
 /// mounts it there. Only a blank part is formatted without a person's
@@ -40,7 +40,7 @@ enum class FsReason : std::uint8_t {
 };
 
 /// Target of the filesystem and, when there is none, why.
-// uses-cert: stamp GOLD 4F5C-320E-C4B5-76EA
+// uses-cert: stamp GOLD 1C57-7D41-B879-25D1
 struct FsDecision {
     /// Where to mount.
     FsTarget target;
@@ -49,7 +49,7 @@ struct FsDecision {
 };
 
 /// Result of the filesystem diagnostic.
-// uses-cert: stamp GOLD F817-55AB-8E48-4828
+// uses-cert: stamp GOLD 6186-F680-C7EC-1FFF
 struct FsDiag {
     /// Pass only when the target is mounted.
     Verdict verdict;
@@ -66,11 +66,11 @@ struct FsDiag {
 
 /// Mounts the board filesystem on the target that U3 calls for. The only
 /// format without a person is formatBlank, once for the life of the object.
-// uses-cert: stamp GOLD B341-19BC-F813-98D8
+// uses-cert: stamp GOLD 9629-D917-D581-A715
 class FsMount {
 public:
     /// Works on the given volume, which must outlive this object.
-    // uses-cert: stamp GOLD 31C6-2BD1-01A3-6A10
+    // uses-cert: stamp GOLD A5CF-B34B-033D-D4C0
     explicit FsMount(IFsVolume& volume) noexcept : volume_{volume} {}
 
     /// Decides the target from the probe of U3 and mounts it. With no

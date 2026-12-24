@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDD2-768B-0778-481D
+// uses-cert: stamp-file GOLD D137-7868-F55C-8A39
 /// @file
 /// Replacement of the start word of parameter cells in the program image.
 
@@ -17,7 +17,7 @@ namespace {
 
 /// Byte offset of the cell in a write of `size` bytes that starts at
 /// `first`; nothing when the write does not reach it.
-// uses-cert: stamp GOLD 3626-B0F6-CD12-C3BB
+// uses-cert: stamp GOLD 0BF4-72DF-74CF-B87A
 std::optional<std::size_t> cellOffset(
     std::uint16_t first, std::size_t size, std::uint16_t cell)
 {
@@ -32,7 +32,7 @@ std::optional<std::size_t> cellOffset(
 }
 
 /// True when some write of the image reaches the cell.
-// uses-cert: stamp GOLD 3D9C-3046-BF50-5B30
+// uses-cert: stamp GOLD 68CE-933E-C70C-A342
 bool imageSets(const ProgramImage& image, std::uint16_t cell)
 {
     return std::ranges::any_of(image.records(), [cell](const auto& record) {
@@ -44,7 +44,7 @@ bool imageSets(const ProgramImage& image, std::uint16_t cell)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5CAC-81F2-E75F-D2DE
+// uses-cert: stamp GOLD 9382-9178-E647-9353
 void applyCellOverride(std::span<std::uint8_t> block, std::uint16_t first,
     const CellOverride& replacement)
 {
@@ -58,7 +58,7 @@ void applyCellOverride(std::span<std::uint8_t> block, std::uint16_t first,
     }
 }
 
-// uses-cert: stamp GOLD 707E-1ADF-1C9C-5BF7
+// uses-cert: stamp GOLD 1CE6-3A25-A86E-8357
 std::expected<void, DspError> checkImageSetsCells(
     const ProgramImage& image, const StereoCells& cells)
 {

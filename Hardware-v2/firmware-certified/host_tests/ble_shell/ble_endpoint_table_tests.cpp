@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FCFE-E1D9-B701-E614
+// uses-cert: stamp-file GOLD 57FD-D799-CA45-FFA8
 /// @file
 /// The endpoints and the version text of the maintenance BLE, as the app
 /// that configures the radio reads them.
@@ -13,7 +13,7 @@
 namespace {
 
 /// True when the table holds an endpoint with that name.
-// uses-cert: stamp GOLD F58A-0F1A-3560-E70A
+// uses-cert: stamp GOLD 574F-E31E-38AE-E18A
 bool isListed(const std::string& name)
 {
     return std::ranges::any_of(
@@ -26,14 +26,14 @@ bool isListed(const std::string& name)
 }  // namespace
 
 /// The app asks proto-ver first: the stack must know it before it starts.
-// uses-cert: stamp GOLD A576-CDB1-E45C-0CBE
+// uses-cert: stamp GOLD 48ED-72D4-6591-0679
 TEST(BleEndpointTable, ProtoVerIsListed)
 {
     EXPECT_TRUE(isListed("proto-ver"));
 }
 
 /// Two endpoints never share a characteristic.
-// uses-cert: stamp GOLD 342F-61EA-91BB-9C46
+// uses-cert: stamp GOLD 6CB6-DA06-0203-5256
 TEST(BleEndpointTable, EveryUuidIsDifferent)
 {
     std::set<std::uint16_t> uuids;
@@ -44,7 +44,7 @@ TEST(BleEndpointTable, EveryUuidIsDifferent)
 }
 
 /// Security 2 with the moving IV; no capability: no scan yet.
-// uses-cert: stamp GOLD 9D37-F2D0-82F9-8E6F
+// uses-cert: stamp GOLD 0888-506B-AD13-4DCE
 TEST(BleEndpointTable, VersionAnnouncesSecurityTwoWithPatchOne)
 {
     EXPECT_STREQ(ble_shell::kProtoVersion,
@@ -53,7 +53,7 @@ TEST(BleEndpointTable, VersionAnnouncesSecurityTwoWithPatchOne)
 }
 
 /// As in IDF, the version is read before any session.
-// uses-cert: stamp GOLD 9FEE-98AD-EC55-F80C
+// uses-cert: stamp GOLD 828D-DD0D-CD0A-1243
 TEST(BleEndpointTable, ProtoVerNeedsNoSession)
 {
     for (const char* command : ble_shell::kCommandNames) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA57-247B-853B-6E8C
+// uses-cert: stamp-file GOLD 882C-60AE-3C7E-AE8B
 /// @file
 /// Host tests of the RDS in the radio service.
 
@@ -18,7 +18,7 @@ namespace {
 using radio_test::ServiceRig;
 
 /// The FM command of the tests.
-// uses-cert: stamp GOLD AF05-5A20-9F4F-B572
+// uses-cert: stamp GOLD 1140-D4D7-C8A4-4393
 radio::RadioCommand tuneFm()
 {
     return radio::command::TuneFm{
@@ -26,7 +26,7 @@ radio::RadioCommand tuneFm()
 }
 
 /// The DAB command of the tests.
-// uses-cert: stamp GOLD 5B08-4C86-F483-250A
+// uses-cert: stamp GOLD 677F-9B24-D777-3A77
 radio::RadioCommand tuneDab()
 {
     return radio::command::TuneDab{
@@ -34,11 +34,11 @@ radio::RadioCommand tuneDab()
 }
 
 /// A rig whose chip has one group with this PI in its FIFO.
-// uses-cert: stamp GOLD 9E2B-F29F-434C-0D8A
+// uses-cert: stamp GOLD 0A74-000A-9581-C963
 struct RdsRig {
     ServiceRig radio;
 
-    // uses-cert: stamp GOLD 99EC-87B5-51BC-7639
+    // uses-cert: stamp GOLD FE48-E63A-6199-4569
     RdsRig()
     {
         radio.chip.replies().answerWith(radio_test::kSeenFmRds,
@@ -50,21 +50,21 @@ struct RdsRig {
     radio::RdsJob job{box};
 
     /// One turn of the periodic job; true when it worked.
-    // uses-cert: stamp GOLD FA73-43F5-1563-F462
+    // uses-cert: stamp GOLD 3F55-A705-687A-AFAB
     bool poll()
     {
         return radio.service.poll(job).has_value();
     }
 
     /// Runs a command; true when it worked.
-    // uses-cert: stamp GOLD 5DDF-A36C-E008-50FB
+    // uses-cert: stamp GOLD D56B-626C-A1C1-1F8E
     bool run(const radio::RadioCommand& command)
     {
         return radio.service.handle(command).outcome.has_value();
     }
 
     /// Times FM_RDS_STATUS went to the chip.
-    // uses-cert: stamp GOLD E253-3787-188D-BCBD
+    // uses-cert: stamp GOLD 6B72-C5FA-E57A-8CF9
     [[nodiscard]] std::size_t rdsReads() const
     {
         const auto sent = radio.opcodes();
@@ -73,7 +73,7 @@ struct RdsRig {
     }
 
     /// The published PI, or zero.
-    // uses-cert: stamp GOLD 0F08-4577-A7D0-DD4D
+    // uses-cert: stamp GOLD BEEF-4E0C-0BA7-EAD2
     [[nodiscard]] std::uint16_t pi() const
     {
         const auto id = radio.service.publications().programme.station;
@@ -84,7 +84,7 @@ struct RdsRig {
 }  // namespace
 
 /// The job reads the RDS; the tune does not.
-// uses-cert: stamp GOLD 45C0-59AF-B37D-334F
+// uses-cert: stamp GOLD 4F9A-29CD-7B2D-4A9E
 TEST(RadioServiceRds, TheJobReadsTheStation)
 {
     RdsRig rig;
@@ -97,7 +97,7 @@ TEST(RadioServiceRds, TheJobReadsTheStation)
 }
 
 /// Right after a tune nothing of the station before is published.
-// uses-cert: stamp GOLD 1BA6-5F82-6922-D1CA
+// uses-cert: stamp GOLD D6B3-FB87-59C2-94C5
 TEST(RadioServiceRds, TuneForgetsTheStation)
 {
     RdsRig rig;
@@ -109,7 +109,7 @@ TEST(RadioServiceRds, TuneForgetsTheStation)
 }
 
 /// In DAB nothing of the RDS is read or published.
-// uses-cert: stamp GOLD 0AAD-BB75-1951-C799
+// uses-cert: stamp GOLD BF19-DA5A-6781-2B1E
 TEST(RadioServiceRds, DabReadsNoRds)
 {
     RdsRig rig;
@@ -123,7 +123,7 @@ TEST(RadioServiceRds, DabReadsNoRds)
 }
 
 /// With the analog side off no byte goes on the bus.
-// uses-cert: stamp GOLD D0EE-88F3-B1BE-D8DA
+// uses-cert: stamp GOLD 4FD1-36B8-0C2A-7450
 TEST(RadioServiceRds, AnalogOffUsesNoBus)
 {
     RdsRig rig;
@@ -138,7 +138,7 @@ TEST(RadioServiceRds, AnalogOffUsesNoBus)
 }
 
 /// The counters of the reception are published with the station.
-// uses-cert: stamp GOLD 4AB5-5B96-D02C-A43F
+// uses-cert: stamp GOLD 70CF-68C6-89F1-671C
 TEST(RadioServiceRds, PublishesTheCounters)
 {
     RdsRig rig;
@@ -148,7 +148,7 @@ TEST(RadioServiceRds, PublishesTheCounters)
 }
 
 /// The job publishes the station, and empties the box once DAB runs.
-// uses-cert: stamp GOLD 746F-194B-F3AB-2D56
+// uses-cert: stamp GOLD A8D3-3FD0-A6C3-8172
 TEST(RadioServiceRds, TheJobPublishesAndWithdraws)
 {
     RdsRig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05ED-A061-E34C-6AEC
+// uses-cert: stamp-file GOLD 6344-45AD-CC5D-5A57
 /// @file
 /// Routes a source of the services to the DSP selector.
 
@@ -12,7 +12,7 @@ namespace dsp_ports {
 namespace {
 
 /// Selector input that carries the source; the tuner is the radio input.
-// uses-cert: stamp GOLD 3696-DDA9-F868-0017
+// uses-cert: stamp GOLD 4A09-90FC-1477-1850
 dsp::SourceIndex inputOf(svc::AudioSource source)
 {
     switch (source) {
@@ -30,7 +30,7 @@ dsp::SourceIndex inputOf(svc::AudioSource source)
 }
 
 /// What the services are told about a failed route.
-// uses-cert: stamp GOLD 03CF-F73E-26F9-6FF0
+// uses-cert: stamp GOLD A3BB-6E83-B38B-DDD0
 svc::SourceError routeError(dsp::DspError cause)
 {
     return cause == dsp::DspError::NotPowered
@@ -40,7 +40,7 @@ svc::SourceError routeError(dsp::DspError cause)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B498-0276-868D-36EE
+// uses-cert: stamp GOLD A51C-ABCE-1339-627D
 std::expected<void, svc::SourceError> SourceRouteAdapter::route(
     svc::AudioSource source)
 {

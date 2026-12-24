@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB39-FA61-38A9-227E
+// uses-cert: stamp-file GOLD 87F4-960F-E2E6-6C85
 /// @file
 /// The sound profile of a source over the DSP task.
 #pragma once
@@ -16,11 +16,11 @@ namespace dsp_ports {
 /// wait, of at most kProfileCommandTimeout. It reaches only the mailbox and
 /// the published status, never the bus nor the source selector, whose mutex
 /// the caller holds.
-// uses-cert: stamp GOLD 1A25-4915-A1FD-17F2
+// uses-cert: stamp GOLD 609B-2A81-54D1-4483
 class SoundProfileSinkAdapter final : public svc::ISoundProfileSink {
 public:
     /// Mailbox and snapshot of the DSP task must outlive the adapter.
-    // uses-cert: stamp GOLD D70C-AB8C-8A96-ED25
+    // uses-cert: stamp GOLD 2C49-C690-3196-4BF9
     SoundProfileSinkAdapter(dsp::AudioMailbox& mailbox,
                             const dsp::AudioSnapshot& snapshot) noexcept
         : mailbox_(mailbox), snapshot_(snapshot) {}

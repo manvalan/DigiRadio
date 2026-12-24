@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2687-54C9-3396-934D
+// uses-cert: stamp-file GOLD 6B14-D2F8-9376-4C9E
 /// @file
 /// Host tests of the "recovery" section of the health card.
 
@@ -26,7 +26,7 @@ const boot::BrownoutTally kNothingCounted;
 }  // namespace
 
 /// The section has the fixed name of its member.
-// uses-cert: stamp GOLD 69C8-5B1E-C1AC-0CDF
+// uses-cert: stamp GOLD 5286-71FE-D85D-1F2A
 TEST(RecoverySectionTest, IsNamedRecovery)
 {
     const boot::SafeReturnStatusCell cell;
@@ -35,7 +35,7 @@ TEST(RecoverySectionTest, IsNamedRecovery)
 }
 
 /// With no failed request the return to the safe image is ok.
-// uses-cert: stamp GOLD 248C-23FA-4EA4-F23B
+// uses-cert: stamp GOLD CC7C-92D8-4BB0-F23B
 TEST(RecoverySectionTest, ReportsOkWhenNothingFailed)
 {
     const boot::SafeReturnStatusCell cell;
@@ -46,7 +46,7 @@ TEST(RecoverySectionTest, ReportsOkWhenNothingFailed)
 }
 
 /// A failure published after the composition is read at the next call.
-// uses-cert: stamp GOLD 2061-D5BF-00D8-BBFF
+// uses-cert: stamp GOLD 8225-DCA0-AE8E-E82F
 TEST(RecoverySectionTest, ReportsAFailedReturn)
 {
     boot::SafeReturnStatusCell cell;
@@ -58,7 +58,7 @@ TEST(RecoverySectionTest, ReportsAFailedReturn)
 }
 
 /// The minimal mode is told apart from a failed return.
-// uses-cert: stamp GOLD A5C6-A897-3DD5-18DA
+// uses-cert: stamp GOLD 0F55-25AF-6817-2855
 TEST(RecoverySectionTest, ReportsTheMinimalMode)
 {
     boot::SafeReturnStatusCell cell;
@@ -70,7 +70,7 @@ TEST(RecoverySectionTest, ReportsTheMinimalMode)
 }
 
 /// The brownouts counted at this boot are read only in the section.
-// uses-cert: stamp GOLD 28BA-4C79-C6CE-8E30
+// uses-cert: stamp GOLD 77AF-7C8F-5970-B600
 TEST(RecoverySectionTest, ReportsTheBrownoutCount)
 {
     const boot::SafeReturnStatusCell cell;
@@ -87,7 +87,7 @@ TEST(RecoverySectionTest, ReportsTheBrownoutCount)
 
 /// The whole answer of the health route carries the section, and the card
 /// accepts its name.
-// uses-cert: stamp GOLD B818-BE5D-A6FD-0EE4
+// uses-cert: stamp GOLD 377E-8E90-0223-2A4F
 TEST(RecoverySectionTest, HealthAnswerContainsTheSection)
 {
     boot::SafeReturnStatusCell cell;

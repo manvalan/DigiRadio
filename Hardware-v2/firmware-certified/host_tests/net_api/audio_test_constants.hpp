@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDF9-2BB9-064F-8ED0
+// uses-cert: stamp-file GOLD 2459-8006-D7C6-8676
 /// @file
 /// Values of the factory audio profile of the legacy firmware.
 #pragma once

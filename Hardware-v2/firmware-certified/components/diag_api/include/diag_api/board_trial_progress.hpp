@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA60-DEBC-7949-A03F
+// uses-cert: stamp-file GOLD EAFF-2FB8-4E83-7EBC
 /// @file
 /// The trial of the running image as GET /api/system/version reads it.
 #pragma once
@@ -15,7 +15,7 @@ namespace diag {
 /// api::ITrialProgress over the confirmation gate of the board: the snapshot
 /// of boot::trialSnapshot(), with each check under its diag name. It reads
 /// published values only, so any task may call it.
-// uses-cert: stamp GOLD 2539-E79F-188A-EBA5
+// uses-cert: stamp GOLD 6A95-A8B9-5D9F-CFD8
 class BoardTrialProgress final : public api::ITrialProgress {
 public:
     /// Reads the window, the progress and the clock, which must outlive it.

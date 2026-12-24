@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB59-2D8B-052A-9953
+// uses-cert: stamp-file GOLD FE59-0AF5-4657-805E
 /// @file
 /// Where a register sits inside the bytes of one write.
 
@@ -8,7 +8,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 3D85-B648-127A-6252
+// uses-cert: stamp GOLD 9889-6EA6-B481-05A2
 std::optional<std::size_t> registerOffset(std::uint16_t first,
     std::span<const std::uint8_t> data, std::uint16_t target)
 {

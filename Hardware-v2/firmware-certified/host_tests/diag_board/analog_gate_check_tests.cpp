@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89B8-5438-C442-F577
+// uses-cert: stamp-file GOLD 5CD4-1218-D810-65A2
 /// @file
 /// Host tests of the check of the analog gate, judged by the real policy.
 
@@ -23,7 +23,7 @@ constexpr auto kAnalogGateAt =
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1CD3-8490-A2EA-B803
+// uses-cert: stamp GOLD 8052-4A26-F75A-81CE
 TEST(AnalogGateCheck, IsNotReadBeforeBootSafe)
 {
     const diag::AnalogGateCheck check;
@@ -31,7 +31,7 @@ TEST(AnalogGateCheck, IsNotReadBeforeBootSafe)
     EXPECT_STREQ(check.read().detail.data(), "not_read");
 }
 
-// uses-cert: stamp GOLD 4FB9-3F0E-6799-9775
+// uses-cert: stamp GOLD 4847-E8FC-9F5B-96B9
 TEST(AnalogGateCheck, PassesWhenBootSafeSucceeded)
 {
     diag::AnalogGateCheck check;
@@ -41,7 +41,7 @@ TEST(AnalogGateCheck, PassesWhenBootSafeSucceeded)
     EXPECT_EQ(check.read().takenAtMs, 1U);
 }
 
-// uses-cert: stamp GOLD 463A-9190-7D91-E33D
+// uses-cert: stamp GOLD 5A82-67EF-C5FB-90CE
 TEST(AnalogGateCheck, FailsWithTheReasonOfBootSafe)
 {
     const std::array<std::string_view, diag_test::kErrorCount> words = {
@@ -58,7 +58,7 @@ TEST(AnalogGateCheck, FailsWithTheReasonOfBootSafe)
 }
 
 /// Errors added after the first table have their own words too.
-// uses-cert: stamp GOLD 85D3-D958-C4E0-FA68
+// uses-cert: stamp GOLD AA99-77E8-6600-4C8E
 TEST(AnalogGateCheck, NamesTheLaterErrorsOfBootSafe)
 {
     diag::AnalogGateCheck check;
@@ -74,7 +74,7 @@ TEST(AnalogGateCheck, NamesTheLaterErrorsOfBootSafe)
 }
 
 /// A failed bootSafe() holds the confirm back.
-// uses-cert: stamp GOLD 31A8-6595-DD93-BE1E
+// uses-cert: stamp GOLD 0189-FFD9-96C3-7D45
 TEST(AnalogGateCheck, AFailedBootSafeIsNotConfirmed)
 {
     diag_test::FilledRegistry filled{kAnalogGateAt};

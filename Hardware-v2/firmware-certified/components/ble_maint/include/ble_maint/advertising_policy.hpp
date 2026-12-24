@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54F7-6511-D768-7C41
+// uses-cert: stamp-file GOLD 9411-B22A-40D0-60C0
 /// @file
 /// Advertising policy of the maintenance BLE: when, and how often, it speaks.
 #pragma once
@@ -35,7 +35,7 @@ enum class AdvertisingMode {
 };
 
 /// Chooses the advertising mode from the password and the link state.
-// uses-cert: stamp GOLD 9C13-C577-653E-C425
+// uses-cert: stamp GOLD 5E9B-F296-6E71-989A
 class AdvertisingPolicy {
 public:
     /// Mode for the password state and the Wi-Fi link state. Without a

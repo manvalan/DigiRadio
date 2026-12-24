@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1FC-577D-2A82-EE1A
+// uses-cert: stamp-file GOLD 601C-D07B-0E41-505B
 /// @file
 /// The linker symbols of the pages that the build puts in the image.
 
@@ -28,19 +28,19 @@ extern const std::byte setupEnd[] asm("_binary_setup_html_gz_end");
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9382-7D78-3954-67AE
+// uses-cert: stamp GOLD D577-E589-FCD0-99F4
 std::span<const std::byte> boardPage() noexcept
 {
     return {pageStart, pageEnd};
 }
 
-// uses-cert: stamp GOLD 258F-EC8B-7354-B5FF
+// uses-cert: stamp GOLD 681B-0677-602B-0013
 std::span<const std::byte> updatePage() noexcept
 {
     return {updateStart, updateEnd};
 }
 
-// uses-cert: stamp GOLD DAE4-71C7-16AD-7D12
+// uses-cert: stamp GOLD 4FB0-5993-9ECD-BAF9
 std::span<const std::byte> setupPage() noexcept
 {
     return {setupStart, setupEnd};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2766-A337-6A36-02EF
+// uses-cert: stamp-file GOLD CF97-93F9-EA8B-0D6F
 /// @file
 /// Construction of a check reading.
 
@@ -9,7 +9,7 @@
 namespace diag {
 
 /// The array starts all NUL and its last byte is never written.
-// uses-cert: stamp GOLD D82A-173E-DB2D-3F0A
+// uses-cert: stamp GOLD 51E1-3E61-2FB6-CB10
 Reading makeReading(Outcome outcome, std::string_view detail,
                     std::optional<std::uint32_t> takenAtMs) noexcept
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8245-2771-E068-4A77
+// uses-cert: stamp-file GOLD 6CB2-70D2-2719-8F03
 /// @file
 /// Port to the address of the speaker to go back to.
 #pragma once
@@ -10,7 +10,7 @@
 namespace bt1058 {
 
 /// Tells the speaker the radio connects to by itself.
-// uses-cert: stamp GOLD 3FA1-7D04-829A-3345
+// uses-cert: stamp GOLD D51F-77B4-8B7C-9FF0
 class IBtLastSpeaker {
 public:
     /// Lets the concrete port release its resources.

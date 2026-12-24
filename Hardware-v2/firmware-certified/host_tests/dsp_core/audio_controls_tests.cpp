@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3B7-5F73-EE94-FDB1
+// uses-cert: stamp-file GOLD 1F79-4232-3E2C-303A
 /// @file
 /// Host tests of the audio controls: volume ramp, mute and source.
 
@@ -28,14 +28,14 @@ using dsp::test::loads;
 using dsp::test::sourceMute;
 
 /// Words the left volume cell received.
-// uses-cert: stamp GOLD 4799-957D-2D8D-66C1
+// uses-cert: stamp GOLD C358-549D-6D56-4814
 std::vector<std::int32_t> leftVolume(const Bench& bench)
 {
     return dsp::test::wordsOf(bench.bus, dsp::test::kMasterVolLeftCell);
 }
 
 /// Checks that no word differs from the one before by more than a step.
-// uses-cert: stamp GOLD B8FA-7AD4-9DC5-3804
+// uses-cert: stamp GOLD 1282-B10F-99B0-3E88
 void expectSmallSteps(std::int32_t from,
                       const std::vector<std::int32_t>& words,
                       double limit = dsp::test::kStepRatioLimit)
@@ -49,14 +49,14 @@ void expectSmallSteps(std::int32_t from,
 }
 
 /// The linear word of a gain in dB.
-// uses-cert: stamp GOLD E49B-1921-2393-F9C6
+// uses-cert: stamp GOLD DBFC-A618-2DA0-43A7
 std::int32_t wordFor(double db)
 {
     return dsp::gainDbToFixed824(db).value_or(dsp::test::kSilenceWord);
 }
 
 /// Number of log entries equal to the wait of this length.
-// uses-cert: stamp GOLD 621A-CC11-2529-0716
+// uses-cert: stamp GOLD 999E-E336-3023-8B46
 std::ptrdiff_t waits(const Bench& bench, std::uint32_t milliseconds)
 {
     return std::count(bench.log.begin(), bench.log.end(),
@@ -66,7 +66,7 @@ std::ptrdiff_t waits(const Bench& bench, std::uint32_t milliseconds)
 }  // namespace
 
 /// -6 to -30 dB: monotonic steps of at most 3 dB that end on the target.
-// uses-cert: stamp GOLD B0D4-AA6B-8E5E-0FA3
+// uses-cert: stamp GOLD BE19-72F8-6E0C-0859
 TEST(AudioVolume, RampDownIsMonotonicAndEndsOnTarget)
 {
     Bench bench;
@@ -81,7 +81,7 @@ TEST(AudioVolume, RampDownIsMonotonicAndEndsOnTarget)
 
 /// The loudness starts off: each step loads left and right with the same
 /// word and leaves the loudness cell as the program ships it.
-// uses-cert: stamp GOLD EE90-87D1-A41B-AF0E
+// uses-cert: stamp GOLD 9529-DA4F-AC4F-2A00
 TEST(AudioVolume, StepLoadsBothChannelsAndLeavesTheLoudness)
 {
     Bench bench;
@@ -96,7 +96,7 @@ TEST(AudioVolume, StepLoadsBothChannelsAndLeavesTheLoudness)
 }
 
 /// With the loudness on, each step loads the loudness with its word too.
-// uses-cert: stamp GOLD 8341-008E-6FEA-13A6
+// uses-cert: stamp GOLD 1A0F-CD08-6F3D-D849
 TEST(AudioVolume, LoudnessOnFollowsEachStep)
 {
     Bench bench;
@@ -110,7 +110,7 @@ TEST(AudioVolume, LoudnessOnFollowsEachStep)
 }
 
 /// The wait is between steps, not after the last one.
-// uses-cert: stamp GOLD 441C-BED0-FFDF-CCFD
+// uses-cert: stamp GOLD BE85-5859-24A0-047E
 TEST(AudioVolume, WaitsBetweenSteps)
 {
     Bench bench;
@@ -122,7 +122,7 @@ TEST(AudioVolume, WaitsBetweenSteps)
 }
 
 /// Up to the limit of 0 dB, in small steps.
-// uses-cert: stamp GOLD 0687-3B61-86B1-0EC5
+// uses-cert: stamp GOLD 7479-8400-798D-5F56
 TEST(AudioVolume, RampUpReachesZeroDb)
 {
     Bench bench;
@@ -134,7 +134,7 @@ TEST(AudioVolume, RampUpReachesZeroDb)
 }
 
 /// Above 0 dB and NaN are refused without a write.
-// uses-cert: stamp GOLD 4475-91E3-59D0-C07F
+// uses-cert: stamp GOLD 4BBA-C48D-C805-FC8C
 TEST(AudioVolume, AboveTheTopAndNanAreRefused)
 {
     Bench bench;
@@ -149,7 +149,7 @@ TEST(AudioVolume, AboveTheTopAndNanAreRefused)
 }
 
 /// Below -80 dB the cells end at linear zero.
-// uses-cert: stamp GOLD DE66-FFC4-70E0-6A85
+// uses-cert: stamp GOLD 13D6-4F09-42EA-9C83
 TEST(AudioVolume, BelowTheFloorIsSilence)
 {
     Bench bench;
@@ -161,7 +161,7 @@ TEST(AudioVolume, BelowTheFloorIsSilence)
 }
 
 /// Out of silence the volume climbs from the floor, not in one jump.
-// uses-cert: stamp GOLD F5F2-8C3C-B241-8B34
+// uses-cert: stamp GOLD D058-FC5B-9969-7E79
 TEST(AudioVolume, LeavingSilenceStartsAtTheFloor)
 {
     Bench bench;
@@ -173,7 +173,7 @@ TEST(AudioVolume, LeavingSilenceStartsAtTheFloor)
 }
 
 /// The floor itself is still audible.
-// uses-cert: stamp GOLD 099C-2456-23A3-5F0C
+// uses-cert: stamp GOLD E054-F403-DC24-2B75
 TEST(AudioVolume, TheFloorIsNotSilence)
 {
     Bench bench;
@@ -182,7 +182,7 @@ TEST(AudioVolume, TheFloorIsNotSilence)
 }
 
 /// A bus error ends the ramp and only whole steps count.
-// uses-cert: stamp GOLD AC64-689F-34AC-422C
+// uses-cert: stamp GOLD 0846-DFF4-8365-4A11
 TEST(AudioVolume, BusErrorStopsTheRamp)
 {
     Bench bench;
@@ -197,7 +197,7 @@ TEST(AudioVolume, BusErrorStopsTheRamp)
 }
 
 /// After a half-written step no channel is raised to bring them together.
-// uses-cert: stamp GOLD FB9E-587B-2A47-FE1F
+// uses-cert: stamp GOLD 396B-D1A9-5AD9-4BB6
 TEST(AudioVolume, HalfWrittenStepIsRealignedDownwards)
 {
     Bench bench;
@@ -213,7 +213,7 @@ TEST(AudioVolume, HalfWrittenStepIsRealignedDownwards)
 }
 
 /// The ramp starts from the volume the chip holds, not from the default.
-// uses-cert: stamp GOLD D648-B2E1-E430-C0EA
+// uses-cert: stamp GOLD 12F9-5DD4-C7A2-9D1A
 TEST(AudioReadback, RampStartsFromTheChipVolume)
 {
     Bench bench;
@@ -230,7 +230,7 @@ TEST(AudioReadback, RampStartsFromTheChipVolume)
 }
 
 /// A silent chip is raised from the floor in small steps.
-// uses-cert: stamp GOLD 41D7-6E94-9B99-8FA0
+// uses-cert: stamp GOLD 8596-3E07-B7CB-713D
 TEST(AudioReadback, SilentChipRampsUpFromTheFloor)
 {
     Bench bench;
@@ -246,7 +246,7 @@ TEST(AudioReadback, SilentChipRampsUpFromTheFloor)
 }
 
 /// A word under the audible range counts as silence.
-// uses-cert: stamp GOLD A1DC-D72F-8395-EF43
+// uses-cert: stamp GOLD EA6A-9FDD-02B8-13F8
 TEST(AudioReadback, UnderTheFloorCountsAsSilence)
 {
     Bench bench;
@@ -258,7 +258,7 @@ TEST(AudioReadback, UnderTheFloorCountsAsSilence)
 
 /// Uneven channels are first brought to the lower one, even when that is
 /// already the target.
-// uses-cert: stamp GOLD 5370-1C83-6850-DE43
+// uses-cert: stamp GOLD 5604-C04A-B0F8-1FC2
 TEST(AudioReadback, UnevenChannelsMeetAtTheLowerOne)
 {
     const auto low = wordFor(dsp::test::kMidDb);
@@ -276,7 +276,7 @@ TEST(AudioReadback, UnevenChannelsMeetAtTheLowerOne)
 }
 
 /// Every ramp reads again, so a chip reloaded in between is not jumped.
-// uses-cert: stamp GOLD 7039-75C4-C93C-0D0B
+// uses-cert: stamp GOLD C3E5-7011-622E-6F84
 TEST(AudioReadback, EveryRampReadsTheChipAgain)
 {
     Bench bench;
@@ -290,7 +290,7 @@ TEST(AudioReadback, EveryRampReadsTheChipAgain)
 }
 
 /// A failed read of either cell is returned and nothing is written.
-// uses-cert: stamp GOLD B5B7-6899-2D5F-6185
+// uses-cert: stamp GOLD C54F-67D6-7780-0185
 TEST(AudioReadback, ReadErrorWritesNothing)
 {
     for (const std::size_t call :
@@ -305,7 +305,7 @@ TEST(AudioReadback, ReadErrorWritesNothing)
 }
 
 /// A floating line or a volume above 0 dB proves a bad read: no write.
-// uses-cert: stamp GOLD 5521-50D8-E78B-04D3
+// uses-cert: stamp GOLD 6E67-027A-FC17-B562
 TEST(AudioReadback, ImplausibleReadWritesNothing)
 {
     for (const std::int32_t word :
@@ -323,7 +323,7 @@ TEST(AudioReadback, ImplausibleReadWritesNothing)
 }
 
 /// Mute loads zero and unmute unity on both source cells.
-// uses-cert: stamp GOLD B62E-68A1-DCC0-94EB
+// uses-cert: stamp GOLD 5D46-1E8C-4381-9494
 TEST(AudioMute, MuteAndUnmuteLoadTheSourceCells)
 {
     Bench bench;
@@ -335,7 +335,7 @@ TEST(AudioMute, MuteAndUnmuteLoadTheSourceCells)
 }
 
 /// Switching is mute, index, unmute, with time for the mute to slew.
-// uses-cert: stamp GOLD CE41-5585-17F9-FF11
+// uses-cert: stamp GOLD 8769-8B65-80C8-3560
 TEST(AudioSource, SelectMutesThenSwitchesThenUnmutes)
 {
     Bench bench;
@@ -352,7 +352,7 @@ TEST(AudioSource, SelectMutesThenSwitchesThenUnmutes)
 }
 
 /// The index of each source is the one of the DSP selector.
-// uses-cert: stamp GOLD 5F0E-D997-5D87-E8E9
+// uses-cert: stamp GOLD 1706-4D0A-27E2-3403
 TEST(AudioSource, IndexesMatchTheSelector)
 {
     const std::vector<std::pair<dsp::SourceIndex, std::int32_t>> cases{
@@ -369,7 +369,7 @@ TEST(AudioSource, IndexesMatchTheSelector)
 }
 
 /// Switching the source never lifts a mute asked by the user.
-// uses-cert: stamp GOLD 6A3C-F193-BA58-55F3
+// uses-cert: stamp GOLD 8B47-1D1C-0A9B-6687
 TEST(AudioSource, SelectKeepsAUserMute)
 {
     Bench bench;
@@ -382,7 +382,7 @@ TEST(AudioSource, SelectKeepsAUserMute)
 }
 
 /// A bus error while switching leaves the source muted.
-// uses-cert: stamp GOLD 4E74-042C-C8EF-1CE6
+// uses-cert: stamp GOLD 51E7-ECD5-C5D3-78E9
 TEST(AudioSource, BusErrorLeavesTheSourceMuted)
 {
     Bench bench;
@@ -392,7 +392,7 @@ TEST(AudioSource, BusErrorLeavesTheSourceMuted)
 }
 
 /// With the core stopped no command touches the bus.
-// uses-cert: stamp GOLD 8876-078F-BB13-F069
+// uses-cert: stamp GOLD B525-D096-AC5D-DE98
 TEST(AudioControls, NothingIsWrittenWhileTheCoreIsStopped)
 {
     Bench bench;
@@ -409,7 +409,7 @@ TEST(AudioControls, NothingIsWrittenWhileTheCoreIsStopped)
 
 /// routeTo writes the index and the beep cell only: the caller mutes around
 /// it.
-// uses-cert: stamp GOLD 6C27-A187-162F-D791
+// uses-cert: stamp GOLD 6E20-1F55-00C5-219E
 TEST(AudioSource, RouteDoesNotMute)
 {
     Bench bench;
@@ -419,7 +419,7 @@ TEST(AudioSource, RouteDoesNotMute)
 }
 
 /// With the core stopped routeTo does not touch the bus.
-// uses-cert: stamp GOLD 8383-FE3C-AB00-DE7F
+// uses-cert: stamp GOLD C233-E7CD-1CC9-B62A
 TEST(AudioSource, RouteNeedsARunningCore)
 {
     Bench bench;
@@ -431,7 +431,7 @@ TEST(AudioSource, RouteNeedsARunningCore)
 }
 
 /// +12 dB, the top of the app's range, is written and read back.
-// uses-cert: stamp GOLD 72A8-7BF2-EA6A-31CF
+// uses-cert: stamp GOLD F8DB-265C-629C-B659
 TEST(AudioVolume, TheTopIsTwelveDb)
 {
     Bench bench;

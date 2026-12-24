@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F91-E6CD-7AE7-E127
+// uses-cert: stamp-file GOLD 49CC-D091-F197-3C3E
 /// @file
 /// Translation of a saved target into requests of the tuner.
 
@@ -14,7 +14,7 @@ namespace api {
 namespace {
 
 /// The recall of an FM frequency.
-// uses-cert: stamp GOLD F827-54D3-4738-C5B9
+// uses-cert: stamp GOLD 38AE-BC10-B6A8-9C27
 StationRecall fmRecall(core::Frequency<core::kHz> frequency)
 {
     TuneRequest tune;
@@ -24,7 +24,7 @@ StationRecall fmRecall(core::Frequency<core::kHz> frequency)
 }
 
 /// The programme of a DAB target, when it is fully named.
-// uses-cert: stamp GOLD 6457-AD37-5CAB-85EA
+// uses-cert: stamp GOLD 0C69-3A03-EE67-A968
 std::optional<PlayRequest> programmeOf(const svc::DabTarget &target)
 {
     if (!target.serviceId || !target.componentId) {
@@ -34,7 +34,7 @@ std::optional<PlayRequest> programmeOf(const svc::DabTarget &target)
 }
 
 /// The recall of a DAB target.
-// uses-cert: stamp GOLD 2D49-61BE-D8FF-9B15
+// uses-cert: stamp GOLD 3B90-5AED-4972-352B
 StationRecall dabRecall(const svc::DabTarget &target)
 {
     TuneRequest tune;
@@ -44,7 +44,7 @@ StationRecall dabRecall(const svc::DabTarget &target)
 }
 
 /// The target when a station could hold it.
-// uses-cert: stamp GOLD E8F0-DBB4-A5B4-B545
+// uses-cert: stamp GOLD 16FD-D3C6-E8DE-BB59
 std::optional<svc::TuneTarget> checked(const svc::TuneTarget &target)
 {
     if (!svc::checkTuneTarget(target)) {
@@ -54,7 +54,7 @@ std::optional<svc::TuneTarget> checked(const svc::TuneTarget &target)
 }
 
 /// The ensemble of a DAB request, without its service.
-// uses-cert: stamp GOLD 3DC7-6EFE-3293-8720
+// uses-cert: stamp GOLD AFF6-9CAD-6F05-EE46
 std::optional<svc::TuneTarget> ensembleOf(const TuneRequest &tune)
 {
     const auto channel = radio::DabChannel::fromIndex(tune.freqIndex);
@@ -66,7 +66,7 @@ std::optional<svc::TuneTarget> ensembleOf(const TuneRequest &tune)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B85F-E3AE-42AA-CD0F
+// uses-cert: stamp GOLD F012-917C-1B77-BA22
 StationRecall recallOf(const svc::TuneTarget &target)
 {
     if (const auto *dab = std::get_if<svc::DabTarget>(&target)) {
@@ -75,7 +75,7 @@ StationRecall recallOf(const svc::TuneTarget &target)
     return fmRecall(std::get<core::Frequency<core::kHz>>(target));
 }
 
-// uses-cert: stamp GOLD 1EE8-77DB-BCFE-3EB0
+// uses-cert: stamp GOLD F874-E902-3735-3AAA
 std::optional<svc::TuneTarget> targetOf(const TuneRequest &tune)
 {
     if (tune.band == TunerBand::Dab) {

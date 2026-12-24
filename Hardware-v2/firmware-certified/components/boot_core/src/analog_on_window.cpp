@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EFD-D4B8-33D0-7D78
+// uses-cert: stamp-file GOLD 58CE-CF99-C6DA-234C
 /// @file
 /// Continuous analog-on time: restarted by every off, every new power-on and
 /// every restart().
@@ -7,7 +7,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 4498-52B9-EFCD-B4E4
+// uses-cert: stamp GOLD B353-B83D-BC06-3B13
 AnalogSample sampleOf(const IAnalogView& view)
 {
     const AnalogState state =
@@ -15,7 +15,7 @@ AnalogSample sampleOf(const IAnalogView& view)
     return AnalogSample{state, view.powerEpoch()};
 }
 
-// uses-cert: stamp GOLD 90FA-EDF2-B73A-7F35
+// uses-cert: stamp GOLD FAAF-67B3-7793-E150
 void AnalogOnWindow::observe(AnalogSample sample, core::Instant<core::ms> now)
 {
     const std::lock_guard lock(mutex_);
@@ -27,14 +27,14 @@ void AnalogOnWindow::observe(AnalogSample sample, core::Instant<core::ms> now)
     powerEpoch_ = sample.powerEpoch;
 }
 
-// uses-cert: stamp GOLD 67A3-0A5F-6122-A0A8
+// uses-cert: stamp GOLD 4601-EFA0-216E-48DD
 void AnalogOnWindow::restart()
 {
     const std::lock_guard lock(mutex_);
     since_.reset();
 }
 
-// uses-cert: stamp GOLD E8D5-3551-3300-FD67
+// uses-cert: stamp GOLD 7DF6-954E-0CAD-5EDF
 core::Delay<core::s> AnalogOnWindow::matured(
     core::Instant<core::ms> now) const
 {

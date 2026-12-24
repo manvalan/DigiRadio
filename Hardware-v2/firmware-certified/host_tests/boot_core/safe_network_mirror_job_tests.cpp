@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A25E-5E83-391C-60C8
+// uses-cert: stamp-file GOLD B54E-C547-31FA-5645
 /// @file
 /// Tests of the job that copies the proven network: when it writes, and the
 /// many cases in which it writes nothing.
@@ -21,7 +21,7 @@ using Delay = core::Delay<core::ms>;
 constexpr Delay kStart{0};
 
 /// A network with a password of the shortest length.
-// uses-cert: stamp GOLD EB59-F486-B58F-BD6E
+// uses-cert: stamp GOLD 409A-93D3-1CC5-6BAB
 boot::WifiCredentials network(const std::string& ssid,
                               const char* password = "password-a")
 {
@@ -29,13 +29,13 @@ boot::WifiCredentials network(const std::string& ssid,
 }
 
 /// What the station accepted and what it is associated with.
-// uses-cert: stamp GOLD 5FAB-3E22-54E7-7731
+// uses-cert: stamp GOLD BC18-4D96-8F48-767C
 struct Joining {
     boot::JoinedNetworkRecord joined;
     boot_test::LinkedFake linked;
 
     /// The station accepts the network and associates with it.
-    // uses-cert: stamp GOLD 4574-6B2A-71BE-7C0C
+    // uses-cert: stamp GOLD 9F0E-C749-445B-4AF6
     void join(const boot::WifiCredentials& accepted)
     {
         joined.keep(accepted, boot::LinkAtJoin::Down);
@@ -44,10 +44,10 @@ struct Joining {
 };
 
 /// The job over fakes, with a station that joined "home" and is online.
-// uses-cert: stamp GOLD 7243-E330-3803-1064
+// uses-cert: stamp GOLD CCCF-1063-47F1-07D6
 class SafeNetworkMirrorJobFixture : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD 1CC1-7AC7-BFD2-8921
+    // uses-cert: stamp GOLD 1722-CAE7-4E48-D5E9
     SafeNetworkMirrorJobFixture()
     {
         link_.joinNetwork();
@@ -55,11 +55,11 @@ protected:
     }
 
     /// Ticks the job at this distance from the boot.
-    // uses-cert: stamp GOLD 6F70-E343-AFF9-A514
+    // uses-cert: stamp GOLD 063C-9A1C-0FC0-780B
     void tickAt(Delay sinceBoot) { job_.tick(at(sinceBoot)); }
 
     /// Starts the count at the instant and ticks again once it is over.
-    // uses-cert: stamp GOLD 8CC2-F7E4-2BF0-88B6
+    // uses-cert: stamp GOLD 2CAA-2EF3-A8E6-6D39
     void settleFrom(Delay start)
     {
         tickAt(start);
@@ -79,7 +79,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3A3E-CC9F-BB9D-B027
+// uses-cert: stamp GOLD BE91-FC32-648C-0211
 TEST_F(SafeNetworkMirrorJobFixture, CopiesAfterThirtySecondsAndNotBefore)
 {
     tickAt(kStart);
@@ -96,7 +96,7 @@ TEST_F(SafeNetworkMirrorJobFixture, CopiesAfterThirtySecondsAndNotBefore)
     EXPECT_EQ(safe_.state.stored->ssid(), "home");
 }
 
-// uses-cert: stamp GOLD DAD9-42F2-734A-BB95
+// uses-cert: stamp GOLD BE78-41CD-4B66-D175
 TEST_F(SafeNetworkMirrorJobFixture, ALinkThatIsDownWritesNothingForHours)
 {
     link_.loseNetwork();
@@ -110,7 +110,7 @@ TEST_F(SafeNetworkMirrorJobFixture, ALinkThatIsDownWritesNothingForHours)
 }
 
 /// A refused connect leaves the record empty, whatever the link does.
-// uses-cert: stamp GOLD 648D-22B7-3BA6-0DD2
+// uses-cert: stamp GOLD 5723-53D4-2CAE-4C87
 TEST_F(SafeNetworkMirrorJobFixture, ALinkWithNoAcceptedJoinWritesNothing)
 {
     station_.joined.forget();
@@ -121,7 +121,7 @@ TEST_F(SafeNetworkMirrorJobFixture, ALinkWithNoAcceptedJoinWritesNothing)
     EXPECT_EQ(status_.get(), MirrorOutcome::NotSettled);
 }
 
-// uses-cert: stamp GOLD FF93-3AAD-B64C-112A
+// uses-cert: stamp GOLD B914-8196-2A08-7CE6
 TEST_F(SafeNetworkMirrorJobFixture, ADropStartsTheCountAgain)
 {
     tickAt(kStart);
@@ -137,7 +137,7 @@ TEST_F(SafeNetworkMirrorJobFixture, ADropStartsTheCountAgain)
     EXPECT_EQ(safe_.state.writes, 1);
 }
 
-// uses-cert: stamp GOLD DE39-CFD9-6220-35DE
+// uses-cert: stamp GOLD B6F4-E0CC-DB00-8805
 TEST_F(SafeNetworkMirrorJobFixture, ANewJoinStartsTheCountAgain)
 {
     tickAt(kStart);
@@ -152,7 +152,7 @@ TEST_F(SafeNetworkMirrorJobFixture, ANewJoinStartsTheCountAgain)
     EXPECT_EQ(safe_.state.stored->ssid(), "other");
 }
 
-// uses-cert: stamp GOLD 1BDC-96E2-A32B-8EB6
+// uses-cert: stamp GOLD E30B-AA0B-942B-BC99
 TEST_F(SafeNetworkMirrorJobFixture, TheSameNetworkIsNotWrittenAgain)
 {
     safe_.state.stored = network("home");
@@ -163,7 +163,7 @@ TEST_F(SafeNetworkMirrorJobFixture, TheSameNetworkIsNotWrittenAgain)
     EXPECT_EQ(status_.get(), MirrorOutcome::SameAlready);
 }
 
-// uses-cert: stamp GOLD 753C-0F21-177C-D823
+// uses-cert: stamp GOLD 84FE-BB48-7D16-E1B1
 TEST_F(SafeNetworkMirrorJobFixture, AChangedPasswordIsWritten)
 {
     safe_.state.stored = network("home", "password-b");
@@ -174,7 +174,7 @@ TEST_F(SafeNetworkMirrorJobFixture, AChangedPasswordIsWritten)
     EXPECT_EQ(status_.get(), MirrorOutcome::Copied);
 }
 
-// uses-cert: stamp GOLD 5C7D-BBCC-9AA3-2329
+// uses-cert: stamp GOLD E58C-DD79-80B6-DDF1
 TEST_F(SafeNetworkMirrorJobFixture, NothingIsWrittenDuringAnUpdate)
 {
     update_.busy = true;
@@ -189,7 +189,7 @@ TEST_F(SafeNetworkMirrorJobFixture, NothingIsWrittenDuringAnUpdate)
     EXPECT_EQ(status_.get(), MirrorOutcome::Copied);
 }
 
-// uses-cert: stamp GOLD 2C32-99A5-5AB6-4DFE
+// uses-cert: stamp GOLD DC83-3B0F-B3DD-43EB
 TEST_F(SafeNetworkMirrorJobFixture, ANameTheSafeImageWouldCutIsNotWritten)
 {
     station_.join(network(std::string(boot_test::kLongestSafeSsid + 1, 'a')));
@@ -200,7 +200,7 @@ TEST_F(SafeNetworkMirrorJobFixture, ANameTheSafeImageWouldCutIsNotWritten)
     EXPECT_EQ(status_.get(), MirrorOutcome::SsidTooLong);
 }
 
-// uses-cert: stamp GOLD C5C3-1741-01B8-B636
+// uses-cert: stamp GOLD 5725-CE82-F269-9C4E
 TEST_F(SafeNetworkMirrorJobFixture, AfterAFailedWriteItWritesNoMore)
 {
     safe_.state.failure = boot::MirrorError::WriteFailed;
@@ -219,7 +219,7 @@ TEST_F(SafeNetworkMirrorJobFixture, AfterAFailedWriteItWritesNoMore)
     EXPECT_EQ(status_.get(), MirrorOutcome::StoreFailed);
 }
 
-// uses-cert: stamp GOLD 2C56-BA2D-61FC-D3E3
+// uses-cert: stamp GOLD 36CB-FDCC-250C-8DD3
 TEST_F(SafeNetworkMirrorJobFixture, AWriteThatDoesNotReadBackHasFailed)
 {
     safe_.state.sticks = false;
@@ -230,7 +230,7 @@ TEST_F(SafeNetworkMirrorJobFixture, AWriteThatDoesNotReadBackHasFailed)
 }
 
 /// One compare read and one read back, however long the link holds.
-// uses-cert: stamp GOLD 3098-44F0-48E5-B813
+// uses-cert: stamp GOLD 9C45-390D-A03C-41B2
 TEST_F(SafeNetworkMirrorJobFixture, ASettledLinkIsReadAndWrittenOnce)
 {
     settleFrom(kStart);
@@ -245,7 +245,7 @@ TEST_F(SafeNetworkMirrorJobFixture, ASettledLinkIsReadAndWrittenOnce)
 
 /// The record names a network the station is not associated with: it is not
 /// proven, and the count starts when the link carries it.
-// uses-cert: stamp GOLD EAF8-DFEB-87C4-D4F0
+// uses-cert: stamp GOLD D324-765C-4B19-93D6
 TEST_F(SafeNetworkMirrorJobFixture, ALinkThatCarriesAnotherNetworkCopiesNothing)
 {
     station_.joined.keep(network("other"), boot::LinkAtJoin::Down);

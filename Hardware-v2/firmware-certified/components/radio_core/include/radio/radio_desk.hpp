@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C411-0E1A-5210-320B
+// uses-cert: stamp-file GOLD DA12-DCBC-EDFC-851F
 /// @file
 /// Takes the radio for a calibration and gives it back.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio {
 
 /// The tuning steps of a calibration, on the radio task only.
-// uses-cert: stamp GOLD 164C-DFC4-FA1F-16F5
+// uses-cert: stamp GOLD BEEE-68C5-DD67-8260
 class RadioDesk {
 public:
     /// Both must outlive the desk.

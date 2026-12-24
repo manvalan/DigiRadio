@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B04-EBB3-E420-8A64
+// uses-cert: stamp-file GOLD 6749-A0CC-F140-2C55
 /// @file
 /// Fields of the "xtal" object.
 
@@ -11,7 +11,7 @@
 
 namespace radio_health {
 
-// uses-cert: stamp GOLD 0E33-CA18-18E3-94B5
+// uses-cert: stamp GOLD FF05-D8E4-7044-9398
 std::string renderXtalMember(const radio::ResolvedCrystal& crystal)
 {
     boot::JsonObjectBuilder json;

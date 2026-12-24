@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CCC1-E326-764C-1546
+// uses-cert: stamp-file GOLD 122C-4937-E9B5-A179
 /// @file
 /// Check and text form of the EUI-64.
 #include "storage/eui64.hpp"
@@ -11,7 +11,7 @@ namespace storage {
 namespace {
 
 /// Whether every byte has the value.
-// uses-cert: stamp GOLD CC1E-9FD5-A04F-A72E
+// uses-cert: stamp GOLD 450A-480E-49A5-3780
 bool isFilledWith(std::span<const std::uint8_t> raw, std::uint8_t value)
 {
     return std::ranges::all_of(
@@ -20,7 +20,7 @@ bool isFilledWith(std::span<const std::uint8_t> raw, std::uint8_t value)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A3E3-E595-F501-48B7
+// uses-cert: stamp GOLD 4C91-2ADA-D575-1B7B
 platform::PlatformResult<Eui64> Eui64::parse(
     std::span<const std::uint8_t, kEui64Bytes> raw)
 {
@@ -32,7 +32,7 @@ platform::PlatformResult<Eui64> Eui64::parse(
     return Eui64{copy};
 }
 
-// uses-cert: stamp GOLD B93D-4AFA-B9CB-9FD0
+// uses-cert: stamp GOLD 533F-D45E-7EBB-5270
 std::array<char, kEui64TextSize> Eui64::toText() const noexcept
 {
     std::array<char, kEui64TextSize> text{};
@@ -46,7 +46,7 @@ std::array<char, kEui64TextSize> Eui64::toText() const noexcept
     return text;
 }
 
-// uses-cert: stamp GOLD 1C41-8D9B-9D41-3DC5
+// uses-cert: stamp GOLD BBE2-F180-D533-76D4
 const std::array<std::uint8_t, kEui64Bytes>& Eui64::bytes() const noexcept
 {
     return bytes_;

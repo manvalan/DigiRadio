@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24FB-9B15-E024-8FFB
+// uses-cert: stamp-file GOLD 265C-5692-F7E0-99B3
 /// @file
 /// Host tests of the parametric EQ design: peaking filter, band validation,
 /// stages and the 8.24 words in memory order.
@@ -17,7 +17,7 @@
 namespace {
 
 /// Checks the five coefficients of a filter against expected ones.
-// uses-cert: stamp GOLD 3A11-66A3-A865-10CC
+// uses-cert: stamp GOLD 6EE7-D5E8-6C7F-A00D
 void expectNear(const dsp::Biquad& found, const dsp::Biquad& wanted)
 {
     EXPECT_NEAR(found.b0, wanted.b0, dsp::test::kEqTolerance);
@@ -28,7 +28,7 @@ void expectNear(const dsp::Biquad& found, const dsp::Biquad& wanted)
 }
 
 /// The reference filter of the test constants.
-// uses-cert: stamp GOLD 2930-29E5-549C-CDEC
+// uses-cert: stamp GOLD E4EE-555E-F83B-4702
 dsp::Biquad referenceFilter()
 {
     return dsp::peaking(dsp::test::kEqRateHz, dsp::test::kRefCenterHz,
@@ -38,7 +38,7 @@ dsp::Biquad referenceFilter()
 }  // namespace
 
 /// 0 dB changes nothing: b0 is 1 and every other coefficient 0.
-// uses-cert: stamp GOLD 51A5-3725-0462-EF58
+// uses-cert: stamp GOLD 0B4E-8326-4A8E-F618
 TEST(EqDesign, ZeroGainIsTheIdentity)
 {
     expectNear(dsp::peaking(dsp::test::kEqRateHz, dsp::test::kRefCenterHz,
@@ -47,7 +47,7 @@ TEST(EqDesign, ZeroGainIsTheIdentity)
 }
 
 /// The cookbook filter, normalised by a0.
-// uses-cert: stamp GOLD D667-FFBE-05DE-E991
+// uses-cert: stamp GOLD 4859-75C3-96A9-9369
 TEST(EqDesign, PeakingMatchesTheCookbook)
 {
     expectNear(referenceFilter(),
@@ -57,7 +57,7 @@ TEST(EqDesign, PeakingMatchesTheCookbook)
 
 /// The feedback terms are added by the program, so a1 is positive here and
 /// a2 negative, the opposite of the cookbook.
-// uses-cert: stamp GOLD 0C59-5375-409D-8A54
+// uses-cert: stamp GOLD 5E96-44DC-48F0-7124
 TEST(EqDesign, FeedbackTermsCarryTheProgramSign)
 {
     const auto filter = referenceFilter();
@@ -66,7 +66,7 @@ TEST(EqDesign, FeedbackTermsCarryTheProgramSign)
 }
 
 /// Every limit is accepted and kept.
-// uses-cert: stamp GOLD 3BBC-30FA-FE21-9FA5
+// uses-cert: stamp GOLD A93A-4114-9A1F-CB7B
 TEST(EqBand, LimitsAreAccepted)
 {
     for (const auto& band : dsp::test::kGoodBands) {
@@ -80,7 +80,7 @@ TEST(EqBand, LimitsAreAccepted)
 }
 
 /// Anything outside a range or not finite is a bad argument.
-// uses-cert: stamp GOLD 5FFA-9132-4B86-581B
+// uses-cert: stamp GOLD 102A-DACE-AE9C-C3F3
 TEST(EqBand, OutOfRangeAndNotFiniteAreRefused)
 {
     for (const auto& band : dsp::test::kBadBands) {
@@ -93,7 +93,7 @@ TEST(EqBand, OutOfRangeAndNotFiniteAreRefused)
 }
 
 /// Stages 0 to 9 exist; only stage 0 is locked.
-// uses-cert: stamp GOLD 0994-E856-2DDE-FF5F
+// uses-cert: stamp GOLD 7B96-8868-C906-9B9A
 TEST(EqStage, TenStagesAndTheFirstIsLocked)
 {
     for (std::size_t index = 0; index < dsp::test::kEqStages; ++index) {
@@ -108,7 +108,7 @@ TEST(EqStage, TenStagesAndTheFirstIsLocked)
 }
 
 /// The words come in the memory order of the cells.
-// uses-cert: stamp GOLD F989-2A41-3AE9-DF57
+// uses-cert: stamp GOLD 74DA-895F-532A-E5BA
 TEST(EqWords, FollowTheMemoryOrder)
 {
     const auto words = dsp::eqWords(referenceFilter());
@@ -117,7 +117,7 @@ TEST(EqWords, FollowTheMemoryOrder)
 }
 
 /// A coefficient that would saturate or is not a number is refused.
-// uses-cert: stamp GOLD 8AD3-F4C5-193B-7D65
+// uses-cert: stamp GOLD 8A1D-3CBE-A4B9-C99A
 TEST(EqWords, SaturationAndNanAreRefused)
 {
     for (const double bad :
@@ -130,7 +130,7 @@ TEST(EqWords, SaturationAndNanAreRefused)
 
 /// A pole on or outside the unit circle is refused, at every edge of the
 /// stability triangle.
-// uses-cert: stamp GOLD B5F3-3141-50B3-867C
+// uses-cert: stamp GOLD E899-23C4-6CEA-1CD7
 TEST(EqWords, UnstableFiltersAreRefused)
 {
     for (const dsp::Biquad& filter : dsp::test::kUnstableFilters) {
@@ -141,7 +141,7 @@ TEST(EqWords, UnstableFiltersAreRefused)
 }
 
 /// One LSB inside the triangle is still a stable filter.
-// uses-cert: stamp GOLD A8A5-BF51-BAC4-8771
+// uses-cert: stamp GOLD 955E-682D-0F7A-B20E
 TEST(EqWords, FiltersJustInsideTheTriangleAreAccepted)
 {
     for (const dsp::Biquad& filter : dsp::test::kBarelyStableFilters) {

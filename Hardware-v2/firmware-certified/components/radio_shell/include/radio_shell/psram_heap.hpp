@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 287E-AD49-E079-9D89
+// uses-cert: stamp-file GOLD FD38-A1C0-DEC6-E22C
 /// @file
 /// Port of the external RAM.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio_shell {
 
 /// Gives blocks of the external RAM.
-// uses-cert: stamp GOLD D2B0-4175-FCF2-59DD
+// uses-cert: stamp GOLD 429E-F08A-7532-F359
 class IPsramHeap {
 public:
     /// Lets the concrete heap release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20DF-1390-CA09-7096
+// uses-cert: stamp-file GOLD 5DB4-F0B8-CF7C-50A6
 /// @file
 /// The saved audio profile, applied again over the DSP task.
 #pragma once
@@ -18,7 +18,7 @@
 namespace dsp_ports {
 
 /// What the adapter reads and drives; all must outlive it.
-// uses-cert: stamp GOLD 6AF8-B802-9C47-F234
+// uses-cert: stamp GOLD 3A09-9272-6A79-F33B
 struct StoredProfilePorts {
     /// Keeps the source still while it is written again.
     svc::ISourceHold& source;
@@ -38,11 +38,11 @@ struct StoredProfilePorts {
 /// have changed it, such as a new download of the program. It never sets the
 /// volume: that is for whoever owns svc::IVolume. It reaches the chip only
 /// through the commands of the DSP task, and stores nothing.
-// uses-cert: stamp GOLD D7C4-9BC0-F42B-8F82
+// uses-cert: stamp GOLD 0693-F657-0D0D-895A
 class StoredProfileAdapter final : public api::IStoredAudioProfile {
 public:
     /// Every port must outlive the adapter.
-    // uses-cert: stamp GOLD 0F05-5CC1-857B-C0B1
+    // uses-cert: stamp GOLD E197-C480-C762-E428
     explicit StoredProfileAdapter(StoredProfilePorts ports) noexcept
         : ports_(ports) {}
 

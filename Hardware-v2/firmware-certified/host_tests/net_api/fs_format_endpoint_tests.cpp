@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BA7-1E44-B8AE-F742
+// uses-cert: stamp-file GOLD A3FA-93C3-547B-111B
 /// @file
 /// POST /api/fs/format over a fake port.
 
@@ -20,10 +20,10 @@ using boot::HttpStatus;
 constexpr std::string_view kConfirmed = R"({"confirm":"erase-filesystem"})";
 
 /// Port that records the command it got.
-// uses-cert: stamp GOLD 4691-0F30-7394-A242
+// uses-cert: stamp GOLD A353-BA43-E648-9FE1
 class FakeFsControl final : public api::IFsControl {
 public:
-    // uses-cert: stamp GOLD 4976-A042-34D2-BE42
+    // uses-cert: stamp GOLD 9CE2-5DF8-B997-A812
     [[nodiscard]] std::expected<void, api::PortFailure> requestFormat(
         const platform::ExplicitCommand& command) override
     {
@@ -35,7 +35,7 @@ public:
     std::expected<void, api::PortFailure> answer{};
 };
 
-// uses-cert: stamp GOLD 5748-224B-00BC-6B21
+// uses-cert: stamp GOLD C824-CA98-7B3E-DE0D
 class FsFormatEndpointTest : public ::testing::Test {
 protected:
     FakeFsControl port;
@@ -43,7 +43,7 @@ protected:
     commands::CommandDispatcher dispatcher;
     api::FsFormatEndpoint endpoint{port, gate, dispatcher};
 
-    // uses-cert: stamp GOLD 31C6-E39F-FC1A-B1F7
+    // uses-cert: stamp GOLD FA30-E538-2998-BD17
     boot::HttpResponse post(std::string_view body)
     {
         return endpoint.handle(
@@ -51,7 +51,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD C43E-0F3A-5D86-D803
+// uses-cert: stamp GOLD 771F-1E51-C002-7206
 TEST_F(FsFormatEndpointTest, TheConfirmedRequestIsAcceptedAsHttp)
 {
     const auto response = post(kConfirmed);
@@ -62,7 +62,7 @@ TEST_F(FsFormatEndpointTest, TheConfirmedRequestIsAcceptedAsHttp)
     EXPECT_EQ(port.source, platform::CommandSource::Http);
 }
 
-// uses-cert: stamp GOLD 68D9-F1CA-5F21-77BD
+// uses-cert: stamp GOLD F647-4B59-E81B-CC1D
 TEST_F(FsFormatEndpointTest, AMissingOrWrongWordNeverReachesThePort)
 {
     for (const std::string_view body :
@@ -76,7 +76,7 @@ TEST_F(FsFormatEndpointTest, AMissingOrWrongWordNeverReachesThePort)
     EXPECT_FALSE(port.source.has_value());
 }
 
-// uses-cert: stamp GOLD D075-7832-3DDE-179C
+// uses-cert: stamp GOLD FB4E-E345-1EAA-CADB
 TEST_F(FsFormatEndpointTest, ARefusalOfThePortIsAConflictOrUnavailable)
 {
     port.answer = std::unexpected{api::PortFailure::Rejected};
@@ -85,7 +85,7 @@ TEST_F(FsFormatEndpointTest, ARefusalOfThePortIsAConflictOrUnavailable)
     EXPECT_EQ(post(kConfirmed).status, HttpStatus::ServiceUnavailable);
 }
 
-// uses-cert: stamp GOLD FBB0-7488-F8E6-2811
+// uses-cert: stamp GOLD 76EB-E8AD-C682-7ADB
 TEST_F(FsFormatEndpointTest, ADeniedCommandDoesNotReachThePort)
 {
     gate.answer = commands::Verdict::Denied;
@@ -94,7 +94,7 @@ TEST_F(FsFormatEndpointTest, ADeniedCommandDoesNotReachThePort)
     EXPECT_FALSE(port.source.has_value());
 }
 
-// uses-cert: stamp GOLD 9D02-D254-E61C-BF18
+// uses-cert: stamp GOLD 7DAA-18EC-5D6F-8B63
 TEST_F(FsFormatEndpointTest, OtherMethodsAreNotServed)
 {
     api_test::expectNotServed(endpoint, HttpMethod::Get);

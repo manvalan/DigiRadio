@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3EC4-3CDD-357E-1F8B
+// uses-cert: stamp-file GOLD CA58-7877-4112-78B7
 /// @file
 /// Ranges of the limits of the JSON recogniser.
 #pragma once
@@ -11,7 +11,7 @@
 namespace core::json {
 
 /// How many containers may be open at once.
-// uses-cert: stamp GOLD 5452-BA01-3DDF-5D30
+// uses-cert: stamp GOLD D8C8-B409-0E0C-26B0
 struct NestingDepthRange {
     /// Only values that hold no other value.
     static constexpr std::uint8_t kMin{0};
@@ -20,7 +20,7 @@ struct NestingDepthRange {
 };
 
 /// How many members or elements one container may hold.
-// uses-cert: stamp GOLD C72A-5B2B-66AB-6CA6
+// uses-cert: stamp GOLD 407C-90D7-87E6-A895
 struct MemberCountRange {
     /// Only empty containers.
     static constexpr std::uint16_t kMin{0};

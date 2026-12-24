@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 25CC-1FBD-78A8-7F43
+// uses-cert: stamp-file GOLD D6B6-0AC9-ABFB-A55F
 /// @file
 /// Ranges of the bounded identifiers shared by the components.
 #pragma once
@@ -10,7 +10,7 @@
 namespace core {
 
 /// The OTA application slots.
-// uses-cert: stamp GOLD B1A5-064B-9161-4859
+// uses-cert: stamp GOLD 1009-77FB-9CD0-8F2D
 struct SlotRange {
     /// First slot.
     static constexpr Id<SlotTag> kMin{kMinSlotIndex};
@@ -19,7 +19,7 @@ struct SlotRange {
 };
 
 /// The TCP ports a service may use.
-// uses-cert: stamp GOLD 9AD6-FA3A-F0AE-468A
+// uses-cert: stamp GOLD 3036-C6A4-9EB4-6156
 struct TcpPortRange {
     /// Lowest port.
     static constexpr Id<TcpPortTag> kMin{kMinTcpPort};
@@ -28,7 +28,7 @@ struct TcpPortRange {
 };
 
 /// The 2.4 GHz Wi-Fi channels.
-// uses-cert: stamp GOLD 1860-D3C5-4B2D-E25C
+// uses-cert: stamp GOLD 4265-8B61-347C-61E1
 struct WifiChannelRange {
     /// First channel.
     static constexpr Id<WifiChannelTag> kMin{kMinWifiChannel};
@@ -37,7 +37,7 @@ struct WifiChannelRange {
 };
 
 /// The priorities of the application tasks.
-// uses-cert: stamp GOLD 9111-79F6-B707-6B94
+// uses-cert: stamp GOLD DBF0-360E-8414-CB2C
 struct TaskPriorityRange {
     /// Just above the idle task.
     static constexpr Id<TaskPriorityTag> kMin{kMinTaskPriority};
@@ -46,7 +46,7 @@ struct TaskPriorityRange {
 };
 
 /// The CPU cores of the chip.
-// uses-cert: stamp GOLD 2D91-6193-4C93-0812
+// uses-cert: stamp GOLD 9241-3C41-ADAA-6D94
 struct CpuCoreRange {
     /// First core.
     static constexpr Id<CpuCoreTag> kMin{kMinCpuCore};

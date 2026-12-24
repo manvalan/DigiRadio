@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA86-8CD4-5951-63AF
+// uses-cert: stamp-file GOLD 7BC4-4372-92A7-3897
 /// @file
 /// Whole files, replaced atomically and only when they change.
 #pragma once
@@ -17,7 +17,7 @@
 namespace storage {
 
 /// What a user of the filesystem may do with its files.
-// uses-cert: stamp GOLD 1C46-8F11-C7DD-A39D
+// uses-cert: stamp GOLD 9559-5386-112F-36B7
 class IFileStore {
 public:
     /// Implementations are released through this interface.
@@ -37,11 +37,11 @@ public:
 };
 
 /// The store over the raw files. Not safe between tasks: FsService is.
-// uses-cert: stamp GOLD 485D-797A-3ED5-5A60
+// uses-cert: stamp GOLD 6F91-6568-8BB3-9B39
 class FileStore final : public IFileStore {
 public:
     /// Uses the files and the volume, which must outlive the store.
-    // uses-cert: stamp GOLD B19F-CABA-060F-ABEE
+    // uses-cert: stamp GOLD 8DFC-2CF1-54F9-B549
     FileStore(IFileIo& io, const IFsVolume& volume) noexcept
         : io_{io}, volume_{volume}
     {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA39-4023-DFF0-3E8A
+// uses-cert: stamp-file GOLD 8DC9-8524-5EE7-9FAD
 /// @file
 /// Work for the long worker that answers no request.
 #pragma once
@@ -10,7 +10,7 @@
 namespace net_shell {
 
 /// A work that may block and reports by itself, not over HTTP.
-// uses-cert: stamp GOLD 1A89-094C-3464-9C42
+// uses-cert: stamp GOLD 4D2B-5F12-704D-0735
 class IBackgroundJob {
 public:
     /// Lets the concrete job release its resources.
@@ -21,7 +21,7 @@ public:
 };
 
 /// The slot of the long worker as who has a job to run sees it.
-// uses-cert: stamp GOLD 3E28-CDB6-7829-03BA
+// uses-cert: stamp GOLD F2C1-315D-47EB-699C
 class IJobSlot {
 public:
     /// Lets the concrete slot release its resources.

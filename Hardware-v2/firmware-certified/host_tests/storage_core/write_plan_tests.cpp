@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F1C-04CB-42E8-A4AC
+// uses-cert: stamp-file GOLD 22FD-8D16-202B-52F6
 /// @file
 /// Host tests of the write plan.
 
@@ -23,21 +23,21 @@ constexpr Geometry kSmall{storage_test::kSectorBytes,
                           storage_test::kPageBytes};
 
 /// Data of the given size with every byte erased.
-// uses-cert: stamp GOLD 6D3C-8B48-B5E8-8C1C
+// uses-cert: stamp GOLD A353-552C-95EA-42AE
 Bytes erased(std::size_t size)
 {
     return Bytes(size, storage::kErasedByte);
 }
 
 /// Data of the given size with every byte programmed.
-// uses-cert: stamp GOLD E129-0E06-9410-4811
+// uses-cert: stamp GOLD A507-2330-B5E9-3B9B
 Bytes programmed(std::size_t size)
 {
     return Bytes(size, storage_test::kData);
 }
 
 /// Plan for data that the small geometry accepts.
-// uses-cert: stamp GOLD FB78-B2A6-9712-7A22
+// uses-cert: stamp GOLD 659C-A7EF-B212-27B4
 Plan planFor(const Bytes& current, const Bytes& wanted)
 {
     const auto plan = storage::planWrite({current, wanted, kSmall});
@@ -46,7 +46,7 @@ Plan planFor(const Bytes& current, const Bytes& wanted)
 }
 
 /// Expects that the input is refused as a bad argument.
-// uses-cert: stamp GOLD D37C-8FD5-FEC5-53DD
+// uses-cert: stamp GOLD 7D1C-60C6-2EA8-F0F3
 void expectRefused(const storage::PlanInput& input)
 {
     const auto plan = storage::planWrite(input);
@@ -55,14 +55,14 @@ void expectRefused(const storage::PlanInput& input)
 }
 
 /// Erase of a sector.
-// uses-cert: stamp GOLD D913-567F-B5A5-9767
+// uses-cert: stamp GOLD C29E-E4AD-BFAC-DC0E
 PlannedOp erase(std::uint32_t sector)
 {
     return {FlashOp::EraseSector, sector};
 }
 
 /// Program of a page.
-// uses-cert: stamp GOLD 9163-1E9C-004B-4102
+// uses-cert: stamp GOLD D950-35C7-FB4D-36B5
 PlannedOp program(std::uint32_t page)
 {
     return {FlashOp::ProgramPage, page};
@@ -70,20 +70,20 @@ PlannedOp program(std::uint32_t page)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 36F9-3873-A8D2-D8A2
+// uses-cert: stamp GOLD E939-2D0C-DB5F-263C
 TEST(WritePlan, IdenticalDataPlansNothing)
 {
     const Bytes data = programmed(storage_test::kTwoSectorsBytes);
     EXPECT_EQ(planFor(data, data), Plan{});
 }
 
-// uses-cert: stamp GOLD 9F7E-10CC-DDD2-184F
+// uses-cert: stamp GOLD BBD0-BA1D-6392-A6C6
 TEST(WritePlan, EmptyDataPlansNothing)
 {
     EXPECT_EQ(planFor({}, {}), Plan{});
 }
 
-// uses-cert: stamp GOLD A89F-2AB4-C871-B18D
+// uses-cert: stamp GOLD E611-0CDE-0076-5DFE
 TEST(WritePlan, ErasedFlashProgramsOnlyThePagesThatDiffer)
 {
     Bytes wanted = erased(storage_test::kTwoSectorsBytes);
@@ -91,7 +91,7 @@ TEST(WritePlan, ErasedFlashProgramsOnlyThePagesThatDiffer)
     EXPECT_EQ(planFor(erased(wanted.size()), wanted), Plan{program(1)});
 }
 
-// uses-cert: stamp GOLD 2C3F-7DFB-2813-5ECB
+// uses-cert: stamp GOLD 7A78-E628-6B87-B1F8
 TEST(WritePlan, ClearingBitsNeedsNoErase)
 {
     const Bytes current = programmed(storage_test::kSectorBytes);
@@ -100,7 +100,7 @@ TEST(WritePlan, ClearingBitsNeedsNoErase)
     EXPECT_EQ(planFor(current, wanted), Plan{program(0)});
 }
 
-// uses-cert: stamp GOLD 634A-8B51-0E15-E3BF
+// uses-cert: stamp GOLD C207-7396-C4E6-EE83
 TEST(WritePlan, SettingOneBitErasesAndProgramsTheWholeSector)
 {
     const Bytes current = programmed(storage_test::kSectorBytes);
@@ -110,7 +110,7 @@ TEST(WritePlan, SettingOneBitErasesAndProgramsTheWholeSector)
     EXPECT_EQ(planFor(current, wanted), expected);
 }
 
-// uses-cert: stamp GOLD AC93-E8F2-BBF7-A160
+// uses-cert: stamp GOLD D6A5-2AF3-F09B-A89B
 TEST(WritePlan, PagesLeftErasedAreNotProgrammedAfterTheErase)
 {
     const Bytes current = programmed(storage_test::kSectorBytes);
@@ -120,14 +120,14 @@ TEST(WritePlan, PagesLeftErasedAreNotProgrammedAfterTheErase)
     EXPECT_EQ(planFor(current, wanted), expected);
 }
 
-// uses-cert: stamp GOLD 0495-8522-67AF-0D23
+// uses-cert: stamp GOLD BE46-06C0-6F24-6775
 TEST(WritePlan, AWantedBlankSectorIsOnlyErased)
 {
     const Bytes current = programmed(storage_test::kSectorBytes);
     EXPECT_EQ(planFor(current, erased(current.size())), Plan{erase(0)});
 }
 
-// uses-cert: stamp GOLD 1313-0F29-E524-FF4B
+// uses-cert: stamp GOLD 2D56-B687-E3CE-9658
 TEST(WritePlan, ASectorThatIsRightIsNotTouched)
 {
     const Bytes current = programmed(storage_test::kTwoSectorsBytes);
@@ -138,7 +138,7 @@ TEST(WritePlan, ASectorThatIsRightIsNotTouched)
     EXPECT_EQ(planFor(current, wanted), expected);
 }
 
-// uses-cert: stamp GOLD B4E0-DFD2-255D-6EFF
+// uses-cert: stamp GOLD 6EA4-E283-4CE2-4CF7
 TEST(WritePlan, OperationsAreOrderedByAddress)
 {
     const Bytes current = programmed(storage_test::kTwoSectorsBytes);
@@ -149,7 +149,7 @@ TEST(WritePlan, OperationsAreOrderedByAddress)
     EXPECT_EQ(planFor(current, wanted), expected);
 }
 
-// uses-cert: stamp GOLD 50E6-B00A-B975-50C5
+// uses-cert: stamp GOLD 5E2B-8639-1BFD-2291
 TEST(WritePlan, APartialLastSectorStaysWithinTheData)
 {
     const Bytes current = programmed(storage_test::kPartialBytes);
@@ -160,7 +160,7 @@ TEST(WritePlan, APartialLastSectorStaysWithinTheData)
     EXPECT_EQ(planFor(current, wanted), expected);
 }
 
-// uses-cert: stamp GOLD 0650-86CD-988C-DAE2
+// uses-cert: stamp GOLD 279E-D178-1502-BC4A
 TEST(WritePlan, APartialLastPageIsProgrammedWhenItDiffers)
 {
     const Bytes current = erased(storage_test::kPartialBytes);
@@ -170,7 +170,7 @@ TEST(WritePlan, APartialLastPageIsProgrammedWhenItDiffers)
               Plan{program(storage_test::kFourthPage)});
 }
 
-// uses-cert: stamp GOLD 5DDA-BB00-07A0-B8AE
+// uses-cert: stamp GOLD 4F09-C190-C793-D494
 TEST(WritePlan, DifferentSizesAreRefused)
 {
     const Bytes current = erased(storage_test::kSectorBytes);
@@ -178,21 +178,21 @@ TEST(WritePlan, DifferentSizesAreRefused)
     expectRefused({current, wanted, kSmall});
 }
 
-// uses-cert: stamp GOLD 72E7-473D-6A2B-4CC2
+// uses-cert: stamp GOLD 8DAD-735D-FC73-D023
 TEST(WritePlan, AZeroSectorSizeIsRefused)
 {
     const Bytes data = erased(storage_test::kSectorBytes);
     expectRefused({data, data, {0, storage_test::kPageBytes}});
 }
 
-// uses-cert: stamp GOLD 21A9-784B-A507-B013
+// uses-cert: stamp GOLD 9977-09E1-99DC-E9E8
 TEST(WritePlan, AZeroPageSizeIsRefused)
 {
     const Bytes data = erased(storage_test::kSectorBytes);
     expectRefused({data, data, {storage_test::kSectorBytes, 0}});
 }
 
-// uses-cert: stamp GOLD 7BEF-C427-ADEF-A931
+// uses-cert: stamp GOLD 59E0-A376-A069-1AC4
 TEST(WritePlan, APageSizeThatDoesNotDivideTheSectorIsRefused)
 {
     const Bytes data = erased(storage_test::kSectorBytes);
@@ -201,7 +201,7 @@ TEST(WritePlan, APageSizeThatDoesNotDivideTheSectorIsRefused)
                     storage_test::kUnevenPageBytes}});
 }
 
-// uses-cert: stamp GOLD BC51-DD8E-2243-78BB
+// uses-cert: stamp GOLD 42D9-A98E-0B49-F6BD
 TEST(WritePlan, TheBoardGeometryProgramsOnePageOfAnErasedSector)
 {
     const Geometry board{storage::kSectorBytes, storage::kPageBytes};

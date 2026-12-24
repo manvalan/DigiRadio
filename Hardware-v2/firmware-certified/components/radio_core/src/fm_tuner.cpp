@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31E2-710E-033C-9E39
+// uses-cert: stamp-file GOLD C0CB-8AB4-9121-8BDF
 /// @file
 /// The FM tuner.
 
@@ -10,7 +10,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD E1CE-28AB-598C-D4BD
+// uses-cert: stamp GOLD D968-7756-51DC-18F6
 FmTuner::FmTuner(SiTransport& transport,
                  const IBootStatus& boot,
                  StcWaiter& stc) noexcept
@@ -18,7 +18,7 @@ FmTuner::FmTuner(SiTransport& transport,
 {
 }
 
-// uses-cert: stamp GOLD 8D15-E896-9F1D-B613
+// uses-cert: stamp GOLD 0A6C-5BFA-0982-05BE
 RadioStatus FmTuner::tune(const FmFrequency& frequency,
                           AntennaCapacitor capacitor)
 {
@@ -28,7 +28,7 @@ RadioStatus FmTuner::tune(const FmFrequency& frequency,
         .and_then([&] { return measure(StcAck::Clear); });
 }
 
-// uses-cert: stamp GOLD 173F-A70E-A0D2-C778
+// uses-cert: stamp GOLD 693D-0CC9-D474-94C0
 RadioStatus FmTuner::refresh()
 {
     signal_.reset();
@@ -37,13 +37,13 @@ RadioStatus FmTuner::refresh()
     });
 }
 
-// uses-cert: stamp GOLD AF2B-DC96-338B-4A4D
+// uses-cert: stamp GOLD 285B-596B-0737-F519
 std::optional<FmSignal> FmTuner::signal() const noexcept
 {
     return signal_;
 }
 
-// uses-cert: stamp GOLD 04DF-7FC9-F6E0-7741
+// uses-cert: stamp GOLD AC00-3FC5-2F45-424C
 RadioStatus FmTuner::startTune(const FmFrequency& frequency,
                                AntennaCapacitor capacitor)
 {
@@ -52,7 +52,7 @@ RadioStatus FmTuner::startTune(const FmFrequency& frequency,
         .and_then([&] { return link_.waitStc(kFmStcTimeout); });
 }
 
-// uses-cert: stamp GOLD D9A9-73B0-DF42-6E2C
+// uses-cert: stamp GOLD 7CF0-FF6E-D996-7FEE
 RadioStatus FmTuner::measure(StcAck ack)
 {
     std::array<std::uint8_t, kFmRsqReplyBytes> buffer{};

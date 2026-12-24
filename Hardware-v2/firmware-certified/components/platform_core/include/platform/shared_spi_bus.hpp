@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA12-3042-DC53-3E11
+// uses-cert: stamp-file GOLD 26B8-4B40-A798-2F50
 /// @file
 /// The single owner of the SPI host that the radio and the DSP share.
 #pragma once
@@ -20,7 +20,7 @@
 namespace platform {
 
 /// What the bus works through. Both must outlive it.
-// uses-cert: stamp GOLD 027C-C11F-9781-FA73
+// uses-cert: stamp GOLD 8364-1FE6-1346-7C8B
 struct SharedSpiSeams {
     /// Driver of the host.
     ISpiHostApi& api;
@@ -32,7 +32,7 @@ struct SharedSpiSeams {
 /// them from the host, so the host and every device are set up again before
 /// the first frame of each power-on. While the supply is not usable the
 /// driver is not called. Any task may move frames: they run one at a time.
-// uses-cert: stamp GOLD 71D6-BA28-4743-F1DA
+// uses-cert: stamp GOLD BCE4-A68C-589E-8E65
 class SharedSpiBus {
 public:
     /// No pin is touched before a transfer.
@@ -56,7 +56,7 @@ private:
 };
 
 /// One chip of a shared bus, as its driver sees it.
-// uses-cert: stamp GOLD CF4D-FCF5-E853-FEE9
+// uses-cert: stamp GOLD BC53-45A9-EB55-0FA7
 class SharedSpiDevice final : public ISpiDevice {
 public:
     /// The bus must outlive the device.

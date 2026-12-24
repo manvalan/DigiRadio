@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 118C-D1AB-A775-BCC3
+// uses-cert: stamp-file GOLD 15D4-9185-310D-FF34
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -40,7 +40,7 @@ using u3_watch_test::FakeIdentity;
 using u3_watch_test::goodLook;
 
 /// What the filesystem service works on.
-// uses-cert: stamp GOLD 4B74-015D-6603-E560
+// uses-cert: stamp GOLD D788-1094-7DCF-8F60
 struct FakeStorage {
     storage_test::FakeFsVolume volume;
     storage_test::FakeFileIo io;
@@ -49,9 +49,9 @@ struct FakeStorage {
 };
 
 /// The watch over a service whose volume is a fake.
-// uses-cert: stamp GOLD 6C5F-AAB4-3BD9-9333
+// uses-cert: stamp GOLD 4FE1-E089-E7B9-036A
 struct Rig {
-    // uses-cert: stamp GOLD 786D-534E-997F-C2F5
+    // uses-cert: stamp GOLD 441C-D141-20ED-3558
     Rig()
     {
         fakes.volume.usageResult = storage::FsUsage::make(
@@ -59,7 +59,7 @@ struct Rig {
     }
 
     /// Boots with the look and runs the first step of the service.
-    // uses-cert: stamp GOLD 5C22-1CF5-DE6D-2F81
+    // uses-cert: stamp GOLD A3A5-A299-BB7E-4C8E
     void boot(const storage::U3Look& look)
     {
         service.start(look.probe);
@@ -68,7 +68,7 @@ struct Rig {
     }
 
     /// Boots a blank part: the first step hands its format over.
-    // uses-cert: stamp GOLD E6E0-D20F-AC06-17BD
+    // uses-cert: stamp GOLD BC21-6339-62C5-6429
     void bootBlank(const storage::U3Look& look)
     {
         makeBlank();
@@ -78,7 +78,7 @@ struct Rig {
     /// Makes the mount forget its volume and records the probe again over
     /// a blank one. No path of the service leads from a mounted volume to a
     /// format: this reaches it, to hold the latch in that state too.
-    // uses-cert: stamp GOLD 1274-84FA-2AE2-7A55
+    // uses-cert: stamp GOLD FD57-FEFB-F4D1-CF51
     void bootAgainBlank(const storage::U3Look& look)
     {
         std::destroy_at(&mount);
@@ -89,7 +89,7 @@ struct Rig {
     }
 
     /// The volume does not mount and holds nothing.
-    // uses-cert: stamp GOLD 24B3-869C-8075-16DD
+    // uses-cert: stamp GOLD 4B69-2109-F2BB-146B
     void makeBlank()
     {
         fakes.volume.mountResult =
@@ -98,7 +98,7 @@ struct Rig {
     }
 
     /// Writes a file while the volume fails.
-    // uses-cert: stamp GOLD 2A12-DB32-C89C-7A2F
+    // uses-cert: stamp GOLD 21B5-C280-2DE1-338E
     void failAWrite()
     {
         fakes.io.writeResult = std::unexpected{storage::FsFileError::Io};
@@ -109,7 +109,7 @@ struct Rig {
     }
 
     /// One round of the fs task.
-    // uses-cert: stamp GOLD 16EB-08D2-4A0E-12AB
+    // uses-cert: stamp GOLD F02A-6C3F-E289-32D5
     void work()
     {
         storage::FsWorker{fakes.jobs, service}.tick(
@@ -129,14 +129,14 @@ struct Rig {
 };
 
 /// Expects the boot pass, taken at the given uptime.
-// uses-cert: stamp GOLD AC3A-52E3-351F-9E49
+// uses-cert: stamp GOLD A1E7-C521-FBD5-C1B6
 void expectPassAt(const Rig& rig, std::uint32_t ms)
 {
     expectReading(rig.flash, Outcome::Passed, "ok C84018");
     EXPECT_EQ(rig.flash.read().takenAtMs, ms);
 }
 
-// uses-cert: stamp GOLD DA54-11CE-12A2-C2AE
+// uses-cert: stamp GOLD EE59-25BE-8022-DDF8
 TEST(U3Watch, DoesNothingBeforeTheBoot)
 {
     Rig rig;
@@ -144,7 +144,7 @@ TEST(U3Watch, DoesNothingBeforeTheBoot)
     expectReading(rig.flash, Outcome::NotRun, "not_read");
 }
 
-// uses-cert: stamp GOLD AFFE-931D-0A9C-9FB1
+// uses-cert: stamp GOLD 386C-2479-8E34-58A6
 TEST(U3Watch, GivesTheBootIdentityToTheCheck)
 {
     Rig rig;
@@ -152,7 +152,7 @@ TEST(U3Watch, GivesTheBootIdentityToTheCheck)
     expectPassAt(rig, diag_test::kFirstReadMs);
 }
 
-// uses-cert: stamp GOLD 28DA-D9F1-8093-60FC
+// uses-cert: stamp GOLD 5E8F-8503-A1CB-A8D2
 TEST(U3Watch, GivesTheDoSampleOfTheLookToTheCheck)
 {
     Rig rig;
@@ -165,7 +165,7 @@ TEST(U3Watch, GivesTheDoSampleOfTheLookToTheCheck)
     expectReading(rig.flash, Outcome::Failed, "absent ff ff ff do=1/1");
 }
 
-// uses-cert: stamp GOLD 65B3-03B6-173D-3020
+// uses-cert: stamp GOLD 715E-A5DC-EF33-7D13
 TEST(U3Watch, RepublishesThePassEveryMinuteWhileMounted)
 {
     Rig rig;
@@ -176,7 +176,7 @@ TEST(U3Watch, RepublishesThePassEveryMinuteWhileMounted)
     expectPassAt(rig, diag_test::kAtRefreshMs);
 }
 
-// uses-cert: stamp GOLD FEA8-8F91-16F6-3BCB
+// uses-cert: stamp GOLD 4794-FE71-79CB-0807
 TEST(U3Watch, DoesNotRefreshBeforeTheVolumeIsKnown)
 {
     Rig rig;
@@ -185,7 +185,7 @@ TEST(U3Watch, DoesNotRefreshBeforeTheVolumeIsKnown)
     expectPassAt(rig, diag_test::kFirstReadMs);
 }
 
-// uses-cert: stamp GOLD 3877-A803-F330-925A
+// uses-cert: stamp GOLD F881-1D77-FBA6-5EF6
 TEST(U3Watch, FailsWhenTheVolumeDoesNotMount)
 {
     Rig rig;
@@ -198,7 +198,7 @@ TEST(U3Watch, FailsWhenTheVolumeDoesNotMount)
     expectReading(rig.flash, Outcome::Failed, "volume_unavailable");
 }
 
-// uses-cert: stamp GOLD B4AF-184C-AB91-BBBB
+// uses-cert: stamp GOLD DD64-046D-FAD1-9453
 TEST(U3Watch, FailsAtOnceAfterAnIoFailure)
 {
     Rig rig;
@@ -208,7 +208,7 @@ TEST(U3Watch, FailsAtOnceAfterAnIoFailure)
     expectReading(rig.flash, Outcome::Failed, "volume_io");
 }
 
-// uses-cert: stamp GOLD CBA7-DF66-AEF8-42E8
+// uses-cert: stamp GOLD 635B-699A-C2CF-1F37
 TEST(U3Watch, FailsAMountedVolumeThatDoesNotTellItsRoom)
 {
     Rig rig;
@@ -219,7 +219,7 @@ TEST(U3Watch, FailsAMountedVolumeThatDoesNotTellItsRoom)
     expectReading(rig.flash, Outcome::Failed, "volume_io");
 }
 
-// uses-cert: stamp GOLD 19ED-57B6-5992-DD0F
+// uses-cert: stamp GOLD 5FA2-A60A-1B5A-9A29
 TEST(U3Watch, PassesAgainOnceACommandedFormatMounts)
 {
     Rig rig;
@@ -238,7 +238,7 @@ TEST(U3Watch, PassesAgainOnceACommandedFormatMounts)
     expectPassAt(rig, diag_test::kAtRefreshMs);
 }
 
-// uses-cert: stamp GOLD FAA1-C00C-2BBA-EDC6
+// uses-cert: stamp GOLD 8160-A4DF-C08E-CABE
 TEST(U3Watch, KeepsTheBootFailureWithAHealthyVolume)
 {
     Rig rig;
@@ -250,7 +250,7 @@ TEST(U3Watch, KeepsTheBootFailureWithAHealthyVolume)
     EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kFirstReadMs);
 }
 
-// uses-cert: stamp GOLD F9A7-A3A5-9A17-67FF
+// uses-cert: stamp GOLD C115-6F22-12C6-0260
 TEST(U3Watch, KeepsTheBootFailureWithNoVolume)
 {
     Rig rig;
@@ -260,7 +260,7 @@ TEST(U3Watch, KeepsTheBootFailureWithNoVolume)
     EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kFirstReadMs);
 }
 
-// uses-cert: stamp GOLD 9978-F7CE-5D44-20A1
+// uses-cert: stamp GOLD C0A0-E111-AF69-8CA9
 TEST(U3Watch, ReadsTheIdentityAgainBeforeItRenewsThePass)
 {
     Rig rig;
@@ -272,7 +272,7 @@ TEST(U3Watch, ReadsTheIdentityAgainBeforeItRenewsThePass)
     expectPassAt(rig, diag_test::kAtRefreshMs);
 }
 
-// uses-cert: stamp GOLD B73F-B04F-0D2D-D948
+// uses-cert: stamp GOLD 2CA3-0669-A364-0817
 TEST(U3Watch, FailsWhenAnotherIdAnswersAfterTheAttach)
 {
     Rig rig;
@@ -283,7 +283,7 @@ TEST(U3Watch, FailsWhenAnotherIdAnswersAfterTheAttach)
     EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kAtRefreshMs);
 }
 
-// uses-cert: stamp GOLD D551-A71D-0C81-5634
+// uses-cert: stamp GOLD CD5D-4E78-DF08-132A
 TEST(U3Watch, FailsWhenTheIdentityCannotBeRead)
 {
     Rig rig;
@@ -293,7 +293,7 @@ TEST(U3Watch, FailsWhenTheIdentityCannotBeRead)
     expectReading(rig.flash, Outcome::Failed, "read_failed read_errors=1");
 }
 
-// uses-cert: stamp GOLD C655-26D5-64E3-574A
+// uses-cert: stamp GOLD 05D1-7FF0-6126-2AF9
 TEST(U3Watch, ReadsAgainAPeriodAfterAFailedRead)
 {
     Rig rig;
@@ -308,7 +308,7 @@ TEST(U3Watch, ReadsAgainAPeriodAfterAFailedRead)
     EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kAtThirdMs);
 }
 
-// uses-cert: stamp GOLD E45A-03F8-E987-E598
+// uses-cert: stamp GOLD B974-0581-66EB-B4B2
 TEST(U3Watch, CountsEveryFailedRead)
 {
     Rig rig;
@@ -324,7 +324,7 @@ TEST(U3Watch, CountsEveryFailedRead)
 
 /// A part that answered another ID once is not trusted again in this boot,
 /// so the image cannot confirm in it.
-// uses-cert: stamp GOLD A81D-8881-CF51-C48F
+// uses-cert: stamp GOLD 1772-C7F8-2AF1-F4C0
 TEST(U3Watch, StaysFailedAfterAChangedIdentity)
 {
     Rig rig;
@@ -338,7 +338,7 @@ TEST(U3Watch, StaysFailedAfterAChangedIdentity)
     EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kAtRefreshMs);
 }
 
-// uses-cert: stamp GOLD 7744-5117-8E83-1A8D
+// uses-cert: stamp GOLD 4ECE-FA0F-6F8F-E86F
 TEST(U3Watch, LeavesTheAgeWhileTheDriverIsBusy)
 {
     Rig rig;
@@ -351,7 +351,7 @@ TEST(U3Watch, LeavesTheAgeWhileTheDriverIsBusy)
     expectPassAt(rig, diag_test::kBeforeThirdMs);
 }
 
-// uses-cert: stamp GOLD 258C-4074-48C5-C12E
+// uses-cert: stamp GOLD 595E-7C17-CAC9-6077
 TEST(U3Watch, LetsThePassGoStaleWhenBusyLastsTooLong)
 {
     Rig rig;
@@ -367,7 +367,7 @@ TEST(U3Watch, LetsThePassGoStaleWhenBusyLastsTooLong)
     expectPassAt(rig, diag_test::kFirstReadMs);
 }
 
-// uses-cert: stamp GOLD E379-7127-9F98-FD77
+// uses-cert: stamp GOLD 5DA7-B97B-702A-47A6
 TEST(U3Watch, DoesNotReadWhileAFormatRuns)
 {
     Rig rig;
@@ -391,7 +391,7 @@ TEST(U3Watch, DoesNotReadWhileAFormatRuns)
 
 /// The boot pass must not stand, nor be renewed, while the blank part is
 /// formatted; the first good read after the format passes again.
-// uses-cert: stamp GOLD 9ECE-63B3-3530-FC36
+// uses-cert: stamp GOLD 043A-E91C-DA21-94CC
 TEST(U3Watch, SaysFormattingUntilTheFirstReadAfterTheFormat)
 {
     Rig rig;
@@ -408,7 +408,7 @@ TEST(U3Watch, SaysFormattingUntilTheFirstReadAfterTheFormat)
     EXPECT_EQ(rig.identity.count.reads, 1);
 }
 
-// uses-cert: stamp GOLD 6337-6F5E-A892-F933
+// uses-cert: stamp GOLD 7EA4-2F89-0F05-6D0D
 TEST(U3Watch, KeepsTheBootFailureWhileFormatting)
 {
     Rig rig;
@@ -421,7 +421,7 @@ TEST(U3Watch, KeepsTheBootFailureWhileFormatting)
 }
 
 /// Another ID is seen only on a mounted volume; see bootAgainBlank().
-// uses-cert: stamp GOLD 542F-5B42-EEC7-CD30
+// uses-cert: stamp GOLD 6EA9-B0F8-DA70-B10B
 TEST(U3Watch, KeepsAChangedIdentityWhileFormatting)
 {
     Rig rig;
@@ -434,7 +434,7 @@ TEST(U3Watch, KeepsAChangedIdentityWhileFormatting)
     expectReading(rig.flash, Outcome::Failed, "identity_changed");
 }
 
-// uses-cert: stamp GOLD 0EE2-A2B9-6944-2687
+// uses-cert: stamp GOLD 3816-CE88-6438-16EE
 TEST(U3Watch, DoesNotReadWithoutAVolume)
 {
     Rig rig;
@@ -446,7 +446,7 @@ TEST(U3Watch, DoesNotReadWithoutAVolume)
     expectReading(rig.flash, Outcome::Failed, "volume_unavailable");
 }
 
-// uses-cert: stamp GOLD 31B1-1227-E21F-DE41
+// uses-cert: stamp GOLD 7F16-D0C0-7C28-8F4E
 TEST(U3Watch, DoesNotReadAfterAFailedBootLook)
 {
     Rig rig;
@@ -456,7 +456,7 @@ TEST(U3Watch, DoesNotReadAfterAFailedBootLook)
     expectReading(rig.flash, Outcome::Failed, "spi_error");
 }
 
-// uses-cert: stamp GOLD ED88-C414-A309-18D3
+// uses-cert: stamp GOLD 3B53-3423-90E7-60F8
 TEST(U3Watch, FollowsAVolumeGivenAfterTheBoot)
 {
     Rig owner;

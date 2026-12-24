@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A08B-CC64-4F27-E612
+// uses-cert: stamp-file GOLD 6105-69BC-5BBA-9E90
 /// @file
 /// Decision to move to a stronger node of the same network.
 #pragma once
@@ -14,7 +14,7 @@
 namespace boot {
 
 /// What the policy looks at on each reading.
-// uses-cert: stamp GOLD ACC0-FE38-7571-9619
+// uses-cert: stamp GOLD 8F53-8A3A-72AB-AF50
 struct RoamInput {
     /// The node the station is joined to.
     LinkInfo link;
@@ -28,7 +28,7 @@ struct RoamInput {
 
 /// Pure rule of the roaming: weak signal for several readings, a node that
 /// is better by the hysteresis, a pause between moves, never during an update.
-// uses-cert: stamp GOLD C634-C4CB-808F-8C01
+// uses-cert: stamp GOLD F8AF-C6DE-4073-A938
 class RoamPolicy {
 public:
     /// Starts with no weak reading and no earlier move.

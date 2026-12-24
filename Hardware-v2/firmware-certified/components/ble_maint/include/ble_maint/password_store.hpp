@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C56-F5F8-DAB2-D68B
+// uses-cert: stamp-file GOLD 82FA-1C0D-9BF1-01EF
 /// @file
 /// Seam over the place where the password record is kept.
 #pragma once
@@ -23,7 +23,7 @@ enum class StoreError {
 };
 
 /// Keeps the password record across restarts.
-// uses-cert: stamp GOLD 4189-19ED-E600-2E4D
+// uses-cert: stamp GOLD A303-721C-A009-6837
 class IPasswordStore {
 public:
     /// Lets the concrete store release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B938-7526-2D31-9171
+// uses-cert: stamp-file GOLD AE42-388B-C831-54DC
 /// @file
 /// A UART that shows the lines of the module in the log.
 
@@ -8,13 +8,13 @@
 
 namespace bt_api {
 
-// uses-cert: stamp GOLD C55A-0CD4-CF0C-DFF0
+// uses-cert: stamp GOLD 3212-35BB-9CDB-E5FC
 LoggingUart::LoggingUart(platform::IUart& inner, IBtLineLog& log) noexcept
     : inner_(inner), log_(log)
 {
 }
 
-// uses-cert: stamp GOLD 20E5-DF74-0739-3B62
+// uses-cert: stamp GOLD 9232-358E-524B-D709
 platform::PlatformResult<core::Size<core::bytes>> LoggingUart::write(
     std::span<const std::uint8_t> data)
 {
@@ -26,7 +26,7 @@ platform::PlatformResult<core::Size<core::bytes>> LoggingUart::write(
     return sent;
 }
 
-// uses-cert: stamp GOLD FE7F-13D2-CB24-4C77
+// uses-cert: stamp GOLD 8DC2-8EFD-7131-41E9
 platform::PlatformResult<core::Size<core::bytes>> LoggingUart::read(
     std::span<std::uint8_t> buffer, platform::RxTimeout timeout)
 {
@@ -38,7 +38,7 @@ platform::PlatformResult<core::Size<core::bytes>> LoggingUart::read(
     return got;
 }
 
-// uses-cert: stamp GOLD 8B08-E23E-D376-C39E
+// uses-cert: stamp GOLD BAD0-2835-E87D-AD8A
 void LoggingUart::show(bt1058::BtLineAssembler& lines,
                        BtLineDirection direction,
                        std::span<const std::uint8_t> bytes)

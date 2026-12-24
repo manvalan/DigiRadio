@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C759-8A50-3B17-4029
+// uses-cert: stamp-file GOLD B0C2-CA7D-4143-D4C2
 /// @file
 /// States, faults and commands of the access point.
 #pragma once

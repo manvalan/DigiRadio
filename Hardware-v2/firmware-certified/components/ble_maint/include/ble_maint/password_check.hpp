@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34CB-413C-674A-8492
+// uses-cert: stamp-file GOLD 91D3-B531-A2A0-0C69
 /// @file
 /// Port of the password check: the only place where the SRP math is touched.
 #pragma once
@@ -19,7 +19,7 @@ enum class PasswordMatch {
 
 /// Compares a password with the stored SRP verifier. Implemented by the SRP
 /// adapter; the policies depend only on this interface.
-// uses-cert: stamp GOLD 0575-63E3-F6A8-4A65
+// uses-cert: stamp GOLD 9446-3B37-1067-6EA7
 class IPasswordCheck {
 public:
     /// Destroys the implementation through the interface.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75ED-6303-82ED-63BC
+// uses-cert: stamp-file GOLD DB5F-7D4F-3612-E0AF
 /// @file
 /// A fake store that lets the test act while a value is being written.
 #pragma once
@@ -16,19 +16,19 @@
 namespace svc_test {
 
 /// The fake store, with a hook run inside each write.
-// uses-cert: stamp GOLD 0AF0-FC85-CB5F-778F
+// uses-cert: stamp GOLD 9E8F-43AB-3DB3-57C5
 class HookedStore final : public svc::IKeyValueStore {
 public:
     /// Reads from the fake underneath.
     std::expected<std::optional<std::vector<std::uint8_t>>, svc::StoreError>
-    // uses-cert: stamp GOLD B40E-63BE-D628-FDB4
+    // uses-cert: stamp GOLD CAD7-7F76-52A9-90A9
     read(svc::StoreKey key) const override
     {
         return inner.read(key);
     }
 
     /// Runs the hook, then writes.
-    // uses-cert: stamp GOLD F6EA-A6B3-9B01-9EA5
+    // uses-cert: stamp GOLD 58A6-102C-CEC3-ED79
     std::expected<void, svc::StoreError> write(
         svc::StoreKey key, std::span<const std::uint8_t> bytes) override
     {

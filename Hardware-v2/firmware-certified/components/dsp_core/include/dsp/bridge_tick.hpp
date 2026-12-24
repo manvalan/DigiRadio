@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11DD-9383-83D8-B260
+// uses-cert: stamp-file GOLD 0C81-1D94-CABB-3E68
 /// @file
 /// The part of the bridge that runs in the DSP task.
 #pragma once
@@ -13,11 +13,11 @@ namespace dsp {
 
 /// The only place where a bridge request reaches the bus, so it belongs to
 /// the task that owns the bus. Call it between two ticks of the DSP task.
-// uses-cert: stamp GOLD DC9C-1323-5517-1A7E
+// uses-cert: stamp GOLD 804D-7B21-B0EE-58BE
 class BridgeTick {
 public:
     /// Everything must outlive this object.
-    // uses-cert: stamp GOLD F679-227A-E33E-0574
+    // uses-cert: stamp GOLD EFBC-539C-06C7-4383
     BridgeTick(BridgeController& control, BridgeExchange& exchange,
         SigmaBridgeCore& core) noexcept
         : control_(control), exchange_(exchange), core_(core) {}

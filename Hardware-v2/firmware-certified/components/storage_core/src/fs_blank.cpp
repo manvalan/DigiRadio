@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8EF3-6F9C-80CF-6CF1
+// uses-cert: stamp-file GOLD 315D-C6BB-54FD-38FA
 /// @file
 /// The sample of U3.
 #include "storage/fs_blank.hpp"
@@ -13,7 +13,7 @@ namespace storage {
 namespace {
 
 /// What the sample at the offset holds.
-// uses-cert: stamp GOLD 9699-5115-81DC-6308
+// uses-cert: stamp GOLD 4283-5C20-4C07-4CCA
 platform::PlatformResult<FsContent> contentAt(IBlockReader& reader,
                                               std::uint32_t offset)
 {
@@ -32,7 +32,7 @@ platform::PlatformResult<FsContent> contentAt(IBlockReader& reader,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 463D-5FD0-5581-6022
+// uses-cert: stamp GOLD D373-B70E-9365-3FB9
 platform::PlatformResult<FsContent> sampledContent(IBlockReader& reader)
 {
     const auto end =

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E443-2FBA-2999-F43B
+// uses-cert: stamp-file GOLD 816F-C891-7F64-0727
 /// @file
 /// GET /api/system/battery: the gauge and the charger as the power monitor
 /// read them last. It never touches the bus.
@@ -12,7 +12,7 @@
 namespace api {
 
 /// What the battery reading reads; everything outlives the endpoint.
-// uses-cert: stamp GOLD ACB0-2D8D-59ED-6FB0
+// uses-cert: stamp GOLD 17EE-6EAE-738E-571A
 struct BatteryReadingPorts {
     /// The stored declaration.
     const power::IBatteryFitment& fitment;
@@ -23,11 +23,11 @@ struct BatteryReadingPorts {
 };
 
 /// Read-only; serializeBattery() describes the body.
-// uses-cert: stamp GOLD 50C6-4C6A-07B6-402B
+// uses-cert: stamp GOLD 6DE4-F153-C2CE-A1BF
 class BatteryReadingEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the ports.
-    // uses-cert: stamp GOLD 9222-C357-91DE-0583
+    // uses-cert: stamp GOLD 623A-4711-005A-103A
     explicit BatteryReadingEndpoint(const BatteryReadingPorts& ports) noexcept
         : ports_(ports)
     {

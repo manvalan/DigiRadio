@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C892-CD34-3F48-7D5A
+// uses-cert: stamp-file GOLD 554C-CC82-E857-6316
 /// @file
 /// Where a firmware image of the chip comes from.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// One firmware image, read in pieces so that it never has to be in RAM.
-// uses-cert: stamp GOLD DC0B-7BB4-50D2-8A02
+// uses-cert: stamp GOLD E82F-F56E-FD05-380F
 class IImageSource {
 public:
     virtual ~IImageSource() = default;

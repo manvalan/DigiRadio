@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FD5-4157-5578-F6FA
+// uses-cert: stamp-file GOLD 8D08-A427-1E97-2BF8
 /// @file
 /// Port to the slide received over DAB, given by the owner of its memory.
 #pragma once
@@ -15,7 +15,7 @@
 namespace api {
 
 /// Family of the numbers that tell one slide from the next.
-// uses-cert: stamp GOLD A583-09E9-114B-38A5
+// uses-cert: stamp GOLD D6E5-D602-0CBA-AAC7
 struct SlideIdTag {
     /// Integer that holds the number.
     using Rep = std::uint32_t;
@@ -28,7 +28,7 @@ using SlideId = core::Id<SlideIdTag>;
 enum class ImageType : std::uint8_t { Jpeg, Png };
 
 /// The slide that is there.
-// uses-cert: stamp GOLD CCA1-60DD-7D46-5CD2
+// uses-cert: stamp GOLD 0C94-86E9-9301-9546
 struct SlideInfo {
     /// Its number.
     SlideId id{0};
@@ -41,7 +41,7 @@ struct SlideInfo {
 /// The last slide of the playing service. Both methods answer from memory
 /// within kPortReplyTimeoutMs and change nothing: reading does not renew
 /// the slide.
-// uses-cert: stamp GOLD 1A63-3A42-9F12-C8A9
+// uses-cert: stamp GOLD 0393-AC7C-B28B-6770
 class ISlideStore {
 public:
     /// Lets the concrete store release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7161-CFC3-740C-9D22
+// uses-cert: stamp-file GOLD 6730-127A-C3CA-C226
 /// @file
 /// Changes of the alarm table and what fires when.
 
@@ -11,13 +11,13 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD D7A7-4726-3313-DA40
+// uses-cert: stamp GOLD 39BA-B4EB-AAD2-2B83
 const std::vector<Alarm>& AlarmSchedule::alarms() const noexcept
 {
     return alarms_;
 }
 
-// uses-cert: stamp GOLD F639-F246-1E1B-78D3
+// uses-cert: stamp GOLD 1122-EA69-FC21-8E17
 std::expected<void, AlarmScheduleError> AlarmSchedule::add(const Alarm& alarm)
 {
     if (alarms_.size() >= kMaxAlarms) {
@@ -27,7 +27,7 @@ std::expected<void, AlarmScheduleError> AlarmSchedule::add(const Alarm& alarm)
     return {};
 }
 
-// uses-cert: stamp GOLD 2542-1E77-51CB-A1C1
+// uses-cert: stamp GOLD 0015-7358-E90B-1844
 std::expected<void, AlarmScheduleError> AlarmSchedule::removeAt(
     AlarmPosition position)
 {
@@ -39,7 +39,7 @@ std::expected<void, AlarmScheduleError> AlarmSchedule::removeAt(
     return {};
 }
 
-// uses-cert: stamp GOLD D8E9-9433-E337-5322
+// uses-cert: stamp GOLD 1981-C3B9-C5CD-4A46
 std::expected<void, AlarmScheduleError> AlarmSchedule::replaceAt(
     AlarmPosition position, const Alarm& alarm)
 {
@@ -50,7 +50,7 @@ std::expected<void, AlarmScheduleError> AlarmSchedule::replaceAt(
     return {};
 }
 
-// uses-cert: stamp GOLD 041E-0F40-B6D2-1D6D
+// uses-cert: stamp GOLD 77E1-A15B-DBFB-8B06
 std::optional<AlarmPosition> AlarmSchedule::due(LocalTime now) const
 {
     for (std::size_t index = 0; index < alarms_.size(); ++index) {
@@ -62,7 +62,7 @@ std::optional<AlarmPosition> AlarmSchedule::due(LocalTime now) const
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD A41A-13C0-CCAF-590C
+// uses-cert: stamp GOLD F360-C4FC-8773-6F03
 std::optional<NextAlarm> AlarmSchedule::next(LocalTime now) const
 {
     std::optional<NextAlarm> soonest;

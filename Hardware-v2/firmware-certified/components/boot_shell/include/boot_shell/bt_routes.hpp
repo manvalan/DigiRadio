@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DA7-7933-4724-0BAD
+// uses-cert: stamp-file GOLD 94FF-B149-C6A5-F62D
 /// @file
 /// The two HTTP routes of the Bluetooth commands.
 #pragma once
@@ -13,7 +13,7 @@ namespace boot_shell {
 
 /// The endpoints of the Bluetooth commands. A build that does not compose the
 /// Bluetooth leaves them null, and their routes serve nothing.
-// uses-cert: stamp GOLD 900F-7CC3-E770-6C2B
+// uses-cert: stamp GOLD EC8D-ED02-4D5B-5C30
 struct BtHttpEndpoints {
     /// State of the Bluetooth, on GET.
     boot::IEndpoint* status = nullptr;
@@ -22,7 +22,7 @@ struct BtHttpEndpoints {
 };
 
 /// Serves bt-status and bt-pair on their paths.
-// uses-cert: stamp GOLD CABA-7B63-2C07-F2AA
+// uses-cert: stamp GOLD 6387-AC17-47BE-A8E0
 class BtRoutes {
 public:
     /// Serves the endpoints that are not null; they must outlive the routes.

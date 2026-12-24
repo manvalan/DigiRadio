@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 529C-7BD6-5B26-8167
+// uses-cert: stamp-file GOLD 6FA5-7C20-829C-A3CC
 /// @file
 /// The U14 operation on fake hardware, inside the DSP task.
 #pragma once
@@ -14,7 +14,7 @@
 namespace dsp::test {
 
 /// A command as the dispatcher would hand it on.
-// uses-cert: stamp GOLD 1F65-984D-8F37-040D
+// uses-cert: stamp GOLD E575-E88B-38DC-8D03
 inline platform::ExplicitCommand commandFrom(platform::CommandSource source)
 {
     return platform::CommandAuthority::fromCommand(
@@ -22,10 +22,10 @@ inline platform::ExplicitCommand commandFrom(platform::CommandSource source)
 }
 
 /// Update state that a test sets.
-// uses-cert: stamp GOLD F971-D52A-8BED-60B9
+// uses-cert: stamp GOLD 55E0-16EE-72EB-EA3A
 class FakeOta : public boot::IOtaState {
 public:
-    // uses-cert: stamp GOLD 9C50-CF85-9E54-B0CC
+    // uses-cert: stamp GOLD BA3C-D895-FB6F-DE8E
     bool inProgress() const override { return receiving; }
 
     /// Whether an update is being received.
@@ -33,10 +33,10 @@ public:
 };
 
 /// Bridge state that a test sets.
-// uses-cert: stamp GOLD 997B-DB63-1DF1-837F
+// uses-cert: stamp GOLD 07EA-4114-87BB-8835
 class FakeBridge : public dsp::IBridgeActivity {
 public:
-    // uses-cert: stamp GOLD 7592-A03D-282F-6108
+    // uses-cert: stamp GOLD 2B93-EE83-9726-24E8
     dsp::BridgeState state() const override { return now; }
 
     /// What the bridge says.
@@ -44,7 +44,7 @@ public:
 };
 
 /// The committed image and writer, parsed.
-// uses-cert: stamp GOLD 523B-1C58-DB8C-0317
+// uses-cert: stamp GOLD 21C5-ADEF-B6AD-C8AA
 struct U14Data {
     /// Bytes of the self boot image.
     Buffer bootBytes = committedSelfBoot();
@@ -57,7 +57,7 @@ struct U14Data {
 };
 
 /// The EEPROM behind the writer and the job that reads it.
-// uses-cert: stamp GOLD 2A04-31BF-3510-1C86
+// uses-cert: stamp GOLD 4877-2793-2536-498F
 struct U14Chip {
     /// The fake chip.
     FakeU14Link link;
@@ -68,7 +68,7 @@ struct U14Chip {
 };
 
 /// What may speak against an operation.
-// uses-cert: stamp GOLD DE30-C3B1-EBF2-F801
+// uses-cert: stamp GOLD 57D9-4AF5-636C-A1BE
 struct U14Conditions {
     /// The update state.
     FakeOta ota;
@@ -77,10 +77,10 @@ struct U14Conditions {
 };
 
 /// The DSP side: the writer and the lending of the chip.
-// uses-cert: stamp GOLD 93C0-77DE-CEF6-3CA0
+// uses-cert: stamp GOLD 0B06-8C70-E277-0D71
 struct U14Lending {
     /// Puts the writer in the DSP of the bench.
-    // uses-cert: stamp GOLD 04B7-F9DD-DF4C-5C46
+    // uses-cert: stamp GOLD 1C3C-A846-C602-A754
     U14Lending(TaskBench& bench, const dsp::ProgramImage& writer)
         : session{bench.parts.boot, bench.parts.loader, writer},
           maintenance{bench.service, bench.controls} {}
@@ -92,7 +92,7 @@ struct U14Lending {
 };
 
 /// The service, the chip behind the writer and the task that steps them.
-// uses-cert: stamp GOLD 85E3-3CE4-9726-31A3
+// uses-cert: stamp GOLD 5D17-D2D4-B6D5-CD81
 struct U14Bench {
     /// The DSP and its task, without a job.
     TaskBench dsp;
@@ -114,7 +114,7 @@ struct U14Bench {
         dsp.sweeper};
 
     /// Accepts a read, as a command over HTTP does.
-    // uses-cert: stamp GOLD 1145-398C-EA8D-40E3
+    // uses-cert: stamp GOLD 4E01-4447-3AB3-CA38
     std::expected<void, dsp::U14Refusal> request()
     {
         return u14.request(*dsp::U14Check::make(
@@ -122,7 +122,7 @@ struct U14Bench {
     }
 
     /// Ticks the task until the operation ends.
-    // uses-cert: stamp GOLD 6DAD-2F4C-3525-E816
+    // uses-cert: stamp GOLD EDF8-EC16-963D-76F6
     void finish()
     {
         while (u14.activity() != dsp::U14Activity::Idle) {

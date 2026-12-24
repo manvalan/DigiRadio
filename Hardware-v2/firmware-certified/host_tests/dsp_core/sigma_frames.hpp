@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 464D-00E3-D244-5ACF
+// uses-cert: stamp-file GOLD 5952-FA78-F6EF-2AF2
 /// @file
 /// Builds SigmaStudio+ frames for the bridge tests.
 #pragma once
@@ -15,7 +15,7 @@ namespace dsp::test {
 using Frame = std::vector<std::uint8_t>;
 
 /// Puts a number into the frame, high byte first, over `width` bytes.
-// uses-cert: stamp GOLD C1B8-8BFF-BB17-D7FE
+// uses-cert: stamp GOLD F410-4CD2-B885-FB84
 inline void putNumber(
     std::span<std::uint8_t> field, std::size_t value)
 {
@@ -26,14 +26,14 @@ inline void putNumber(
 }
 
 /// The bytes of a frame given as an array.
-// uses-cert: stamp GOLD 3FFA-37AD-E86A-7211
+// uses-cert: stamp GOLD EC1D-459F-DD99-AC35
 inline Frame frameOf(std::span<const std::uint8_t> bytes)
 {
     return Frame{bytes.begin(), bytes.end()};
 }
 
 /// A write of `size` zero bytes to the address, with matching lengths.
-// uses-cert: stamp GOLD 2141-A9E6-B510-C4C1
+// uses-cert: stamp GOLD 5F47-104A-67BC-B580
 inline Frame writeFrame(std::uint16_t address, std::size_t size)
 {
     Frame frame = frameOf(std::span{kSigmaWriteFrame}.first(kSigmaHeaderSize));
@@ -47,7 +47,7 @@ inline Frame writeFrame(std::uint16_t address, std::size_t size)
 }
 
 /// The same write, asking for safeload.
-// uses-cert: stamp GOLD 95C0-8696-AF50-A73A
+// uses-cert: stamp GOLD 7216-B805-9A85-E79A
 inline Frame safeloadFrame(std::uint16_t address, std::size_t size)
 {
     Frame frame = writeFrame(address, size);
@@ -56,7 +56,7 @@ inline Frame safeloadFrame(std::uint16_t address, std::size_t size)
 }
 
 /// A read of `size` bytes at the address.
-// uses-cert: stamp GOLD C625-DECA-1E59-B53A
+// uses-cert: stamp GOLD 4B5B-774C-806A-6CE2
 inline Frame readFrame(std::uint16_t address, std::size_t size)
 {
     Frame frame = frameOf(kSigmaReadFrame);

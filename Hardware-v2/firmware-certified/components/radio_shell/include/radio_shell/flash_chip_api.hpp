@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97DC-F0FF-9452-9475
+// uses-cert: stamp-file GOLD 5369-0C4C-5C53-A8BB
 /// @file
 /// Seam over the read of the ESP32 flash chip. It has no write and no erase.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio_shell {
 
 /// Read access to the main flash chip by absolute address.
-// uses-cert: stamp GOLD 46A2-2BB1-D4E6-B7A3
+// uses-cert: stamp GOLD 9B0A-DF7D-643A-715C
 class IFlashChipApi {
 public:
     /// Lets the concrete seam release its resources.

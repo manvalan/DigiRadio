@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D287-66EB-8757-746E
+// uses-cert: stamp-file GOLD A3FC-3566-3218-E547
 /// @file
 /// Fixture of the tests of the conversation with a powered BT1058.
 #pragma once
@@ -31,20 +31,20 @@ constexpr std::string_view kPairOn = "AT+PAIR=1\r\n";
 constexpr std::string_view kPairOff = "AT+PAIR=0\r\n";
 
 /// Fixture: a session ticked by hand, and every line it wrote.
-// uses-cert: stamp GOLD 9E5C-7C00-F158-4BD1
+// uses-cert: stamp GOLD 6502-86D6-0015-A4AC
 class SessionFixture : public ::testing::Test {
 protected:
     bt1058::BtModuleSession session_;
     std::vector<std::string> written_;
     std::uint32_t nowMs_ = kStartMs;
 
-    // uses-cert: stamp GOLD 35DB-E0B4-B225-7772
+    // uses-cert: stamp GOLD 17D8-848C-9C8E-99B5
     void say(std::string_view line)
     {
         session_.onEvent(bt1058::parseBtLine(line), at(nowMs_));
     }
 
-    // uses-cert: stamp GOLD C67F-3BF6-FFDC-DAAF
+    // uses-cert: stamp GOLD C8AC-9D5C-F5A5-E430
     void tickAt(std::uint32_t nowMs, BtPhase phase = BtPhase::Ready)
     {
         nowMs_ = nowMs;
@@ -52,7 +52,7 @@ protected:
     }
 
     /// Writes the pending line, if any, and returns it.
-    // uses-cert: stamp GOLD 5116-098A-120E-76B3
+    // uses-cert: stamp GOLD 9926-96EE-71C3-8C03
     std::string write()
     {
         const auto out = session_.nextLine(at(nowMs_));
@@ -65,7 +65,7 @@ protected:
     }
 
     /// Runs the given ticks with a module that answers at once.
-    // uses-cert: stamp GOLD CC4C-59E5-9A35-5ADC
+    // uses-cert: stamp GOLD 59D1-6E78-A190-8B7A
     void converse(ModuleModel& model, std::uint32_t steps)
     {
         for (std::uint32_t step = 0; step < steps; ++step) {
@@ -78,7 +78,7 @@ protected:
     }
 
     /// Writes the version question and answers it, as every round starts.
-    // uses-cert: stamp GOLD D9AA-9EF6-129D-D607
+    // uses-cert: stamp GOLD 2EB9-FA6C-8E7F-A458
     void identify()
     {
         ModuleModel model;
@@ -86,7 +86,7 @@ protected:
         answer(model, kVersionGet);
     }
 
-    // uses-cert: stamp GOLD FAB0-8AA2-6ADF-868F
+    // uses-cert: stamp GOLD FBC2-6A4A-590C-5BD5
     void answer(ModuleModel& model, std::string_view line)
     {
         bt1058_test::Replies replies;
@@ -96,17 +96,17 @@ protected:
         }
     }
 
-    // uses-cert: stamp GOLD 9BB2-B46A-0C24-AF4E
+    // uses-cert: stamp GOLD 01C5-F344-F564-9A89
     auto count(std::string_view line) const
     {
         return std::ranges::count(written_, line);
     }
 
-    // uses-cert: stamp GOLD 3032-2E97-293B-C30D
+    // uses-cert: stamp GOLD 991A-F121-8077-1238
     BtStatus status() const { return session_.status(BtPhase::Ready); }
 
     /// Brings right settings to Done, all at the start time.
-    // uses-cert: stamp GOLD 339B-8C6A-EDDA-3735
+    // uses-cert: stamp GOLD DF78-CE98-D868-B183
     void settle()
     {
         ModuleModel model;
@@ -117,7 +117,7 @@ protected:
     }
 
     /// Settles and writes the first query of the A2DP state.
-    // uses-cert: stamp GOLD 5F98-E94A-4F24-AFD5
+    // uses-cert: stamp GOLD 6B01-281C-F65C-E6BE
     void reachPoll()
     {
         settle();
@@ -126,7 +126,7 @@ protected:
     }
 
     /// Writes the lines of a model with wrong settings up to the reboot.
-    // uses-cert: stamp GOLD AE52-122C-42C8-89E5
+    // uses-cert: stamp GOLD 7778-5DA7-EF5E-605C
     void reachRestart(ModuleModel& model)
     {
         tickAt(kStartMs);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 695C-5921-51D2-7F3D
+// uses-cert: stamp-file GOLD 3935-5FEF-D288-29B7
 /// @file
 /// Logic level of a pin.
 #pragma once

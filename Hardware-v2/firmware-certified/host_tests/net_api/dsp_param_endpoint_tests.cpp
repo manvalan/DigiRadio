@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D98F-B8F2-DB6D-3AD4
+// uses-cert: stamp-file GOLD 1872-49BB-257C-E540
 /// @file
 /// GET /api/dsp/params and PUT /api/dsp/param.
 #include <gtest/gtest.h>
@@ -27,19 +27,19 @@ constexpr auto kBadBodies = std::to_array<const char*>(
      R"({"name":1,"value":1})"});
 
 /// The endpoint over its fakes.
-// uses-cert: stamp GOLD 38B6-D0C4-70D6-7551
+// uses-cert: stamp GOLD 399C-47C8-CB86-E085
 struct Rig {
     api_test::FakeDspParams params;
     api_test::FakeCommandGate gate;
     api::DspParamEndpoint endpoint{params, gate};
 
-    // uses-cert: stamp GOLD 90BF-66D4-0993-B6E5
+    // uses-cert: stamp GOLD 8475-C222-2469-34D7
     boot::HttpResponse get()
     {
         return endpoint.handle(requestOf(HttpMethod::Get));
     }
 
-    // uses-cert: stamp GOLD 3C3B-94D9-65C8-A398
+    // uses-cert: stamp GOLD C96C-9708-44E0-43A7
     boot::HttpResponse put(const std::string& body)
     {
         return endpoint.handle(requestOf(HttpMethod::Put, body));
@@ -47,7 +47,7 @@ struct Rig {
 };
 
 /// A write body of a name of that many bytes.
-// uses-cert: stamp GOLD A31A-08C6-FDCB-DFBC
+// uses-cert: stamp GOLD 71D6-7925-5422-05E2
 std::string writeOfName(std::size_t bytes)
 {
     return R"({"name":")" + std::string(bytes, 'a') + R"(","value":1})";
@@ -55,7 +55,7 @@ std::string writeOfName(std::size_t bytes)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2E17-A49D-EEC9-D7D8
+// uses-cert: stamp GOLD 2718-8453-04AE-4D66
 TEST(DspParamApi, TheListOfTheS31IsEmpty)
 {
     Rig rig;
@@ -67,7 +67,7 @@ TEST(DspParamApi, TheListOfTheS31IsEmpty)
     EXPECT_TRUE(rig.params.writes.empty());
 }
 
-// uses-cert: stamp GOLD F3D7-0C00-E95D-DF51
+// uses-cert: stamp GOLD E49D-B57E-7467-51CD
 TEST(DspParamApi, ANamedCellIsListedWithItsAddress)
 {
     Rig rig;
@@ -78,7 +78,7 @@ TEST(DspParamApi, ANamedCellIsListedWithItsAddress)
               R"({"params":[{"name":"vol","address":24576}]})");
 }
 
-// uses-cert: stamp GOLD C01A-9357-8ACE-1407
+// uses-cert: stamp GOLD EB14-D99F-9EA5-07E3
 TEST(DspParamApi, AWriteReachesThePortAndAnswersSaved)
 {
     Rig rig;
@@ -92,7 +92,7 @@ TEST(DspParamApi, AWriteReachesThePortAndAnswersSaved)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::DspWrite);
 }
 
-// uses-cert: stamp GOLD 516C-F6DC-9118-7D3A
+// uses-cert: stamp GOLD 4F7C-1FFB-7843-79EF
 TEST(DspParamApi, AnUnknownNameIsUnknownParam)
 {
     Rig rig;
@@ -105,7 +105,7 @@ TEST(DspParamApi, AnUnknownNameIsUnknownParam)
               R"({"status":"error","reason":"unknown_param"})");
 }
 
-// uses-cert: stamp GOLD 658B-A7B5-809D-DCF7
+// uses-cert: stamp GOLD 4470-C925-271E-038F
 TEST(DspParamApi, ABodyWithoutNameAndFiniteValueWritesNothing)
 {
     Rig rig;
@@ -120,7 +120,7 @@ TEST(DspParamApi, ABodyWithoutNameAndFiniteValueWritesNothing)
     EXPECT_TRUE(rig.params.writes.empty());
 }
 
-// uses-cert: stamp GOLD A263-B55E-3C78-4982
+// uses-cert: stamp GOLD FDD8-85A9-D82A-18A7
 TEST(DspParamApi, TheNameIsAtMost32BytesOfPlainText)
 {
     Rig rig;
@@ -132,7 +132,7 @@ TEST(DspParamApi, TheNameIsAtMost32BytesOfPlainText)
               HttpStatus::BadRequest);
 }
 
-// uses-cert: stamp GOLD 2D72-B079-4CA2-D0A8
+// uses-cert: stamp GOLD 5E4C-E764-8CA8-638D
 TEST(DspParamApi, APortFailureKeepsItsRow)
 {
     Rig rig;
@@ -146,7 +146,7 @@ TEST(DspParamApi, APortFailureKeepsItsRow)
               R"({"status":"error","reason":"dsp_failed"})");
 }
 
-// uses-cert: stamp GOLD 69DC-5DAE-9961-414B
+// uses-cert: stamp GOLD ABA9-C2BF-F953-AA2F
 TEST(DspParamApi, ARefusedCommandAndAPostReachNoPort)
 {
     Rig rig;

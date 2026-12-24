@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B330-A6FD-768A-9348
+// uses-cert: stamp-file GOLD 7132-6F23-D6DE-E81B
 /// @file
 /// The checks of a peer name and of a scan duration.
 #include <algorithm>
@@ -11,7 +11,7 @@ namespace api {
 namespace {
 
 /// True for a byte that is not a control character.
-// uses-cert: stamp GOLD DE09-8A05-29DC-40D2
+// uses-cert: stamp GOLD A218-AEAA-DEDA-1139
 bool isPrintableByte(char symbol)
 {
     const auto byte = static_cast<unsigned char>(symbol);
@@ -21,7 +21,7 @@ bool isPrintableByte(char symbol)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 847B-E71C-42C4-5AE3
+// uses-cert: stamp GOLD 065C-77BE-76E7-3881
 std::expected<BtPeerName, ApiError> BtPeerName::make(std::string_view text)
 {
     if (text.size() > kMaxPeerNameBytes ||
@@ -31,7 +31,7 @@ std::expected<BtPeerName, ApiError> BtPeerName::make(std::string_view text)
     return BtPeerName(std::string(text));
 }
 
-// uses-cert: stamp GOLD 73AB-6136-E86E-EC58
+// uses-cert: stamp GOLD 1477-B4B2-66F0-B2BC
 std::expected<BtScanDuration, ApiError> BtScanDuration::make(
     core::Delay<core::s> duration)
 {

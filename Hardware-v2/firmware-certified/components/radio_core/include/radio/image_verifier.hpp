@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 087E-F681-6B4D-AB26
+// uses-cert: stamp-file GOLD E194-B1B5-AA6A-8B44
 /// @file
 /// Check of a firmware image against its CRC-32, before it goes to the chip.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// Reads an image in pieces and compares its CRC-32.
-// uses-cert: stamp GOLD CCB5-0FC0-577C-6366
+// uses-cert: stamp GOLD DB62-856D-7276-DC29
 class ImageVerifier {
 public:
     /// Ok when the image has the expected CRC; ImageCorrupt when it does

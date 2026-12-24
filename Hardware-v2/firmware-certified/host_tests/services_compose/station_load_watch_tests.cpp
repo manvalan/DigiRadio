@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C069-541C-5A10-7625
+// uses-cert: stamp-file GOLD 59FE-7B4C-93F7-0C2C
 /// @file
 /// Tests of the watch that says when the list may be read by another task.
 #include <gtest/gtest.h>
@@ -17,7 +17,7 @@ using svc::StationListCondition;
 }  // namespace
 
 /// Nothing is settled while every load fails; the first good one settles.
-// uses-cert: stamp GOLD B5BA-B4E6-2B10-B15C
+// uses-cert: stamp GOLD 556E-F98A-A35B-2C78
 TEST(StationLoadWatch, SettlesOnlyWhenTheListIsNoLongerNotLoaded)
 {
     compose_test::StoreRig rig;
@@ -32,7 +32,7 @@ TEST(StationLoadWatch, SettlesOnlyWhenTheListIsNoLongerNotLoaded)
 }
 
 /// A damaged list settles too: the reloader never touches it again.
-// uses-cert: stamp GOLD 3C52-7432-B677-9FDD
+// uses-cert: stamp GOLD 1827-B94C-D1B9-9BE4
 TEST(StationLoadWatch, SettlesOnAnUnreadableList)
 {
     compose_test::StoreRig rig;
@@ -43,7 +43,7 @@ TEST(StationLoadWatch, SettlesOnAnUnreadableList)
 }
 
 /// Once settled, another task may read the list the services task loaded.
-// uses-cert: stamp GOLD 3AA8-83F6-48CE-63E5
+// uses-cert: stamp GOLD C04C-9601-BE74-3C0F
 TEST(StationLoadWatch, PublishesTheListToAnotherTask)
 {
     compose_test::StoreRig rig;

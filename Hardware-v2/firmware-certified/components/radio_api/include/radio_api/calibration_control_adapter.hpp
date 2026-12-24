@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA8E-2645-D5E9-4D62
+// uses-cert: stamp-file GOLD 5D72-5119-7543-C929
 /// @file
 /// The radio behind the calibration port of the HTTP layer.
 #pragma once
@@ -21,7 +21,7 @@ namespace radio_api {
 /// its deadline is never carried out. It remembers what the last measure
 /// proposed: a failed measure, a new power-on of the analog side or a stored
 /// application forget it.
-// uses-cert: stamp GOLD D74C-B3B9-FC33-1A29
+// uses-cert: stamp GOLD 450B-98CF-96BB-FEEF
 class CalibrationControlAdapter final : public api::IRadioCalibration {
 public:
     /// All must outlive the adapter.

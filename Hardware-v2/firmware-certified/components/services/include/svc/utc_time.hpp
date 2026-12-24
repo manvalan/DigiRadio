@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A83-DC87-0F62-1A1B
+// uses-cert: stamp-file GOLD 1AF3-DD19-00FD-573B
 /// @file
 /// Wall clock time in UTC. core has no such type yet: this one is local to
 /// the services until core offers it.
@@ -10,7 +10,7 @@
 namespace svc {
 
 /// Origin of the wall clock: 1970-01-01 00:00:00 UTC.
-// uses-cert: stamp GOLD 7DDE-173F-21AF-353A
+// uses-cert: stamp GOLD 2DC8-CF34-6CD1-F45B
 struct UnixOrigin {};
 
 /// An instant of UTC, in seconds from the origin; negative before it.

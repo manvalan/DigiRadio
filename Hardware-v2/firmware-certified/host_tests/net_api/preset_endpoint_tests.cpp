@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B59B-C5AD-9D6B-1BB3
+// uses-cert: stamp-file GOLD A2B3-D452-5204-F8F2
 /// @file
 /// The five sound preset routes.
 #include <gtest/gtest.h>
@@ -21,7 +21,7 @@ using boot::HttpStatus;
 constexpr char kMissing[] = R"({"status":"error","reason":"missing_field"})";
 
 /// The five endpoints over one fake bank.
-// uses-cert: stamp GOLD 300F-FAAD-F496-AF87
+// uses-cert: stamp GOLD 72A9-12E7-E260-DFDF
 struct Rig {
     api_test::FakeSoundPresets presets;
     api_test::FakeCommandGate gate;
@@ -32,14 +32,14 @@ struct Rig {
     api::PresetDefaultsEndpoint defaults{presets, gate};
 };
 
-// uses-cert: stamp GOLD D7E7-CCD2-3FDA-60E5
+// uses-cert: stamp GOLD AE45-1E7E-8764-F2F8
 boot::HttpResponse post(boot::IEndpoint& endpoint, const char* body)
 {
     return endpoint.handle(requestOf(HttpMethod::Post, body));
 }
 
 /// Each body asks for its write and is answered with the list.
-// uses-cert: stamp GOLD 0E01-5128-AFCE-E1E1
+// uses-cert: stamp GOLD C172-535B-2D8C-E0B6
 void expectWrites(Rig& rig, boot::IEndpoint& endpoint,
                   std::span<const api_test::PresetWrite> cases)
 {
@@ -53,7 +53,7 @@ void expectWrites(Rig& rig, boot::IEndpoint& endpoint,
 }
 
 /// Each body is refused as the legacy refused it.
-// uses-cert: stamp GOLD 7113-F9C8-AE1F-D5F1
+// uses-cert: stamp GOLD 184F-BAB5-BCDE-FEE5
 void expectRefused(Rig& rig, boot::IEndpoint& endpoint,
                    std::span<const char* const> bodies)
 {
@@ -67,7 +67,7 @@ void expectRefused(Rig& rig, boot::IEndpoint& endpoint,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0B6A-173C-39C4-DFB2
+// uses-cert: stamp GOLD 2E45-24BE-BDEE-C61B
 TEST(PresetApi, TheBankIsListedAsTheLegacyDid)
 {
     Rig rig;
@@ -81,63 +81,63 @@ TEST(PresetApi, TheBankIsListedAsTheLegacyDid)
     EXPECT_TRUE(rig.presets.writes.empty());
 }
 
-// uses-cert: stamp GOLD 3650-998D-AFAB-5B20
+// uses-cert: stamp GOLD 2528-12BC-02D5-F7C9
 TEST(PresetApi, ARecallTakesFactoryAndUserIds)
 {
     Rig rig;
     expectWrites(rig, rig.apply, api_test::kApplies);
 }
 
-// uses-cert: stamp GOLD B63D-1979-2C2E-2946
+// uses-cert: stamp GOLD 93E5-C306-5FD2-D576
 TEST(PresetApi, ASaveTakesASlotAndAShortName)
 {
     Rig rig;
     expectWrites(rig, rig.save, api_test::kSaves);
 }
 
-// uses-cert: stamp GOLD 8D5A-20EB-51D1-91D4
+// uses-cert: stamp GOLD B97A-1063-6A73-7030
 TEST(PresetApi, AnEraseTakesASlot)
 {
     Rig rig;
     expectWrites(rig, rig.erase, api_test::kErases);
 }
 
-// uses-cert: stamp GOLD 2A64-93B5-9641-F7AD
+// uses-cert: stamp GOLD DFFD-3C4A-C4C0-49A5
 TEST(PresetApi, TheDefaultsTakeAnIdOrNull)
 {
     Rig rig;
     expectWrites(rig, rig.defaults, api_test::kDefaults);
 }
 
-// uses-cert: stamp GOLD 3BA4-5586-9CC9-22B4
+// uses-cert: stamp GOLD 334D-0D44-C930-6BE0
 TEST(PresetApi, ABadRecallAsksNothing)
 {
     Rig rig;
     expectRefused(rig, rig.apply, api_test::kBadIds);
 }
 
-// uses-cert: stamp GOLD 69B0-5CD2-3677-18D3
+// uses-cert: stamp GOLD 08EF-03AA-2691-7BC9
 TEST(PresetApi, ABadSaveAsksNothing)
 {
     Rig rig;
     expectRefused(rig, rig.save, api_test::kBadSaves);
 }
 
-// uses-cert: stamp GOLD 1042-45B7-169C-43CA
+// uses-cert: stamp GOLD 582B-35A9-089E-290C
 TEST(PresetApi, ABadEraseAsksNothing)
 {
     Rig rig;
     expectRefused(rig, rig.erase, api_test::kBadSlots);
 }
 
-// uses-cert: stamp GOLD F857-C0CF-05ED-709F
+// uses-cert: stamp GOLD EC75-3D9B-862A-D7A6
 TEST(PresetApi, BadDefaultsAskNothing)
 {
     Rig rig;
     expectRefused(rig, rig.defaults, api_test::kBadDefaults);
 }
 
-// uses-cert: stamp GOLD 49AB-845B-7BB1-FDCE
+// uses-cert: stamp GOLD BB88-DABE-08FB-076A
 TEST(PresetApi, AnEmptySlotIsNamedSo)
 {
     Rig rig;
@@ -150,7 +150,7 @@ TEST(PresetApi, AnEmptySlotIsNamedSo)
               R"({"status":"error","reason":"empty_slot"})");
 }
 
-// uses-cert: stamp GOLD A164-F978-D115-B5BD
+// uses-cert: stamp GOLD DA46-0F2D-84BB-25C4
 TEST(PresetApi, AFailureOfTheStoreOrTheAnalogKeepsItsRow)
 {
     Rig rig;
@@ -164,7 +164,7 @@ TEST(PresetApi, AFailureOfTheStoreOrTheAnalogKeepsItsRow)
                             api::PortFailure::AnalogOff);
 }
 
-// uses-cert: stamp GOLD 4865-5A42-D51E-B5E2
+// uses-cert: stamp GOLD 03D2-FA3C-254D-FA86
 TEST(PresetApi, OtherMethodsReachNoPort)
 {
     Rig rig;
@@ -176,7 +176,7 @@ TEST(PresetApi, OtherMethodsReachNoPort)
     EXPECT_TRUE(rig.presets.writes.empty());
 }
 
-// uses-cert: stamp GOLD 37D8-F973-6BEF-21A0
+// uses-cert: stamp GOLD 4E4E-DC30-A4DE-2D98
 TEST(PresetApi, ARefusedCommandReachesNoPort)
 {
     Rig rig;

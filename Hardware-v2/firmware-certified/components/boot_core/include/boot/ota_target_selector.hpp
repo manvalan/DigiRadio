@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90AE-6233-1CBE-34FD
+// uses-cert: stamp-file GOLD 3E0D-5326-9A7A-022D
 /// @file
 /// Choice of the OTA slot that receives a new firmware image.
 #pragma once
@@ -17,7 +17,7 @@ enum class RefusalReason { NoSafeSlotReachable, NoWritableSlot, InvalidTable };
 ///
 /// The running slot is never written, and the safe image is never
 /// overwritten, so that a failed update always leaves a way back.
-// uses-cert: stamp GOLD 0067-E1D7-DD5A-D6AD
+// uses-cert: stamp GOLD 7477-3F5A-BA41-F81E
 class OtaTargetSelector {
 public:
     /// Returns the index of the slot to write, or the reason for refusing.

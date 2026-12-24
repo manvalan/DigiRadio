@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28CC-957A-634B-8B44
+// uses-cert: stamp-file GOLD ED6A-7980-7E4D-275A
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 308F-05D3-BF30-4BF4
+// uses-cert: stamp-file GOLD 8BD4-FE8A-5872-41CE
 /// @file
 /// Values used only by the tests of the positions.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 564B-B80D-295A-BE25
+// uses-cert: stamp-file GOLD D3BB-0052-9523-0EBB
 /// @file
 /// The dynamic bass boost of the program.
 
@@ -21,7 +21,7 @@ namespace {
 /// The words of a filter or curve at this level, between the flat words
 /// and the shipped ones.
 template <std::size_t Size>
-// uses-cert: stamp GOLD 759A-0202-9F28-D4E1
+// uses-cert: stamp GOLD 469F-65F6-22CD-5476
 std::array<std::int32_t, Size> atLevel(
     const std::array<ParamWord, Size>& shipped,
     const std::array<std::int32_t, Size>& flat, EnhanceLevel level)
@@ -35,7 +35,7 @@ std::array<std::int32_t, Size> atLevel(
 }
 
 /// Writes the filter and the curve of one channel.
-// uses-cert: stamp GOLD B30D-3FBB-B8E9-48E9
+// uses-cert: stamp GOLD C3CA-D4AD-0456-18A7
 std::expected<void, DspError> writeChannel(SafeloadWriter& writer,
     const BassChannel& channel, EnhanceLevel level)
 {
@@ -53,7 +53,7 @@ std::expected<void, DspError> writeChannel(SafeloadWriter& writer,
 
 }  // namespace
 
-// uses-cert: stamp GOLD A708-1D24-CB94-E562
+// uses-cert: stamp GOLD CF54-20BB-4ABE-D938
 std::expected<void, DspError> BassBoost::set(EnhanceLevel level)
 {
     return silent_.run([this, level] {

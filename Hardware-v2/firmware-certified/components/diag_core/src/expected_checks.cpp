@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F77-6E66-3A99-6B85
+// uses-cert: stamp-file GOLD AF45-8CF7-A715-4EB5
 /// @file
 /// The one rule that says which checks an image needs.
 
@@ -6,14 +6,14 @@
 
 namespace diag {
 
-// uses-cert: stamp GOLD 7D4D-D047-FDD2-FFF5
+// uses-cert: stamp GOLD FFBB-CC58-448B-8F18
 bool ExpectedChecks::contains(PeripheralCheck check) const noexcept
 {
     const auto index = static_cast<std::size_t>(check);
     return index < set_.size() && set_[index];
 }
 
-// uses-cert: stamp GOLD 07FD-B975-98D8-744E
+// uses-cert: stamp GOLD 4066-7125-9A77-215F
 CheckRole ExpectedChecks::roleOf(PeripheralCheck check) const noexcept
 {
     const auto index = static_cast<std::size_t>(check);
@@ -21,19 +21,19 @@ CheckRole ExpectedChecks::roleOf(PeripheralCheck check) const noexcept
                                                 : CheckRole::Required;
 }
 
-// uses-cert: stamp GOLD A112-1D14-C722-0825
+// uses-cert: stamp GOLD DD82-BB6E-5D98-46C4
 bool ExpectedChecks::blocksConfirm(PeripheralCheck check) const noexcept
 {
     return contains(check) && roleOf(check) == CheckRole::Required;
 }
 
-// uses-cert: stamp GOLD 6974-B9CB-1544-2AA7
+// uses-cert: stamp GOLD 6B3A-ECA4-A938-5285
 std::size_t ExpectedChecks::count() const noexcept
 {
     return set_.count();
 }
 
-// uses-cert: stamp GOLD 7C7E-8FF7-900F-5E14
+// uses-cert: stamp GOLD 712E-7179-4B4E-850B
 ExpectedChecks expectedChecks(power::BatteryFitted fitted) noexcept
 {
     std::bitset<kPeripheralCheckCount> set;

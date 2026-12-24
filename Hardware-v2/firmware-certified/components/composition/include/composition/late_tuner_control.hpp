@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 107D-0924-A139-9D76
+// uses-cert: stamp-file GOLD 4B2C-B13B-6FBB-3940
 /// @file
 /// The tuner port the routes are built over before the start builds the
 /// radio.
@@ -15,7 +15,7 @@ namespace composition {
 /// NVS and the EEPROM and so cannot exist with the board. Before attach()
 /// every call answers Unavailable and touches nothing; after it, every call
 /// goes to the tuner.
-// uses-cert: stamp GOLD FAFB-A3BC-9500-E059
+// uses-cert: stamp GOLD AA9E-2349-D7E9-DFDA
 class LateTunerControl final : public api::ITunerControl {
 public:
     /// Sends every later call to the tuner; it must outlive this port.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5405-3A23-B4B7-7B4C
+// uses-cert: stamp-file GOLD AF4E-DB6F-DCFB-5956
 /// @file
 /// Tests of the two crystal records over the NVS and the I2C fakes.
 
@@ -22,20 +22,20 @@ namespace {
 constexpr char kStored[] = "dr_radio/xtal";
 
 /// Clock and yield of the EEPROM driver: time does not matter to a read.
-// uses-cert: stamp GOLD F936-C645-EFCC-0D36
+// uses-cert: stamp GOLD B730-54A1-5F5B-DE99
 class StillTime final : public storage::IClock, public storage::IYield {
 public:
     /// See the interface.
-    // uses-cert: stamp GOLD FCE0-8036-AE7A-0EFF
+    // uses-cert: stamp GOLD 7BF3-6C93-D3A4-A0B8
     [[nodiscard]] std::uint32_t nowMs() const override { return 0; }
 
     /// See the interface.
-    // uses-cert: stamp GOLD 7016-D13B-FD98-9D73
+    // uses-cert: stamp GOLD 4AE5-7A20-6C2E-E1E9
     void yieldFor(std::uint32_t) override {}
 };
 
 /// The EEPROM driver over the fake device.
-// uses-cert: stamp GOLD 3BE6-F5DD-520E-D1C4
+// uses-cert: stamp GOLD 2043-912F-6080-BDA6
 struct EepromRig {
     storage_test::FakeEepromBus bus;
     StillTime time;
@@ -43,7 +43,7 @@ struct EepromRig {
     radio_shell::EepromXtalRecord record{eeprom};
 
     /// Puts the legacy image at its address.
-    // uses-cert: stamp GOLD 8CA1-07B6-1DDA-B208
+    // uses-cert: stamp GOLD 9433-10E0-02F3-C060
     void write()
     {
         std::ranges::copy(
@@ -53,7 +53,7 @@ struct EepromRig {
 };
 
 /// The NVS store over the fake.
-// uses-cert: stamp GOLD 24B4-0702-01D5-05DB
+// uses-cert: stamp GOLD FF8B-0AA6-EDC0-B8B6
 struct NvsRig {
     boot_shell_test::FakeEspNvsApi nvs;
     radio_shell::NvsXtalStore store{nvs};
@@ -61,14 +61,14 @@ struct NvsRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD FCE4-AE74-76C5-536E
+// uses-cert: stamp GOLD 324E-9483-7437-D290
 TEST(NvsXtalStore, ReadsAbsentWithoutARecord)
 {
     const NvsRig rig;
     EXPECT_EQ(rig.store.read().state(), radio::RecordState::Absent);
 }
 
-// uses-cert: stamp GOLD 310B-96D0-0008-C344
+// uses-cert: stamp GOLD 388E-84AC-3C3C-5FC1
 TEST(NvsXtalStore, ReadsBackWhatItSaved)
 {
     NvsRig rig;
@@ -78,7 +78,7 @@ TEST(NvsXtalStore, ReadsBackWhatItSaved)
     EXPECT_EQ(rig.nvs.state.blobs.commits, 1);
 }
 
-// uses-cert: stamp GOLD 9459-28FC-41E3-00A1
+// uses-cert: stamp GOLD 60F1-0EC0-111C-101A
 TEST(NvsXtalStore, ReportsAFailedCommit)
 {
     NvsRig rig;
@@ -88,7 +88,7 @@ TEST(NvsXtalStore, ReportsAFailedCommit)
     EXPECT_EQ(saved.error(), radio::XtalError::SaveFailed);
 }
 
-// uses-cert: stamp GOLD 99B8-CCDB-554E-8B60
+// uses-cert: stamp GOLD 284E-955D-574D-F8C4
 TEST(NvsXtalStore, TakesATruncatedRecordAsCorrupt)
 {
     NvsRig rig;
@@ -96,7 +96,7 @@ TEST(NvsXtalStore, TakesATruncatedRecordAsCorrupt)
     EXPECT_EQ(rig.store.read().state(), radio::RecordState::Corrupt);
 }
 
-// uses-cert: stamp GOLD A7B2-1FD9-CF68-B9F0
+// uses-cert: stamp GOLD 1E05-39D5-E5BF-DF0B
 TEST(NvsXtalStore, TakesALongerRecordAsCorrupt)
 {
     NvsRig rig;
@@ -105,7 +105,7 @@ TEST(NvsXtalStore, TakesALongerRecordAsCorrupt)
     EXPECT_EQ(rig.store.read().state(), radio::RecordState::Corrupt);
 }
 
-// uses-cert: stamp GOLD D03A-A47E-B2D9-788A
+// uses-cert: stamp GOLD 63B0-61DF-98EC-DE77
 TEST(NvsXtalStore, TellsAFailedAccessApart)
 {
     NvsRig rig;
@@ -113,7 +113,7 @@ TEST(NvsXtalStore, TellsAFailedAccessApart)
     EXPECT_EQ(rig.store.read().state(), radio::RecordState::Unreadable);
 }
 
-// uses-cert: stamp GOLD F45E-6C53-5FEE-62A0
+// uses-cert: stamp GOLD 42F5-B684-F5B5-1A85
 TEST(EepromXtalRecord, ReadsTheLegacyRecordWithoutWriting)
 {
     EepromRig rig;
@@ -122,7 +122,7 @@ TEST(EepromXtalRecord, ReadsTheLegacyRecordWithoutWriting)
     EXPECT_TRUE(rig.bus.writes().empty());
 }
 
-// uses-cert: stamp GOLD E06A-0D98-1B89-4B4F
+// uses-cert: stamp GOLD D0C8-A6BC-854A-5A30
 TEST(EepromXtalRecord, TakesAFailingBusAsUnreadable)
 {
     EepromRig rig;
@@ -131,7 +131,7 @@ TEST(EepromXtalRecord, TakesAFailingBusAsUnreadable)
     EXPECT_TRUE(rig.bus.writes().empty());
 }
 
-// uses-cert: stamp GOLD 92BA-D06D-5DC7-4BBB
+// uses-cert: stamp GOLD 0C3E-8117-EA07-A6A8
 TEST(CrystalBoot, StartsFromTheEepromWithoutAnNvsRecord)
 {
     const NvsRig nvs;
@@ -143,7 +143,7 @@ TEST(CrystalBoot, StartsFromTheEepromWithoutAnNvsRecord)
     EXPECT_EQ(chosen.params, radio_test::kRecordParams);
 }
 
-// uses-cert: stamp GOLD C81F-BD63-5D9E-39E6
+// uses-cert: stamp GOLD CE8D-D3CB-28BF-C424
 TEST(CrystalBoot, FallsBackToTheFactoryValuesWithoutABus)
 {
     const NvsRig nvs;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F86B-ED3C-48B2-6C16
+// uses-cert: stamp-file GOLD FA77-6539-6192-FD64
 /// @file
 /// Which erase and program operations turn the flash content into the
 /// wanted one. A byte that is already right is never written again.
@@ -13,7 +13,7 @@
 namespace storage {
 
 /// Erase and program block sizes of a flash.
-// uses-cert: stamp GOLD BEF4-678F-E437-B36D
+// uses-cert: stamp GOLD A8E2-6C5D-A5C1-BA5A
 struct Geometry {
     /// Bytes that one erase clears.
     std::uint32_t sectorBytes;
@@ -30,7 +30,7 @@ enum class FlashOp : std::uint8_t {
 };
 
 /// One operation of a plan.
-// uses-cert: stamp GOLD 73C4-9DAD-B60E-D775
+// uses-cert: stamp GOLD 01F4-7B5C-D60B-017B
 struct PlannedOp {
     /// What to do.
     FlashOp op;
@@ -43,7 +43,7 @@ struct PlannedOp {
 };
 
 /// What the flash holds, what it must hold, and its block sizes.
-// uses-cert: stamp GOLD 5540-4E1F-B4EB-3ABF
+// uses-cert: stamp GOLD 262D-252C-10F8-4721
 struct PlanInput {
     /// Bytes read from the flash, starting on a sector boundary.
     std::span<const std::uint8_t> current;

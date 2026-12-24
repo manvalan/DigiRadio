@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C694-977B-7A1F-6B4A
+// uses-cert: stamp-file GOLD CC0B-7319-A5B5-CD95
 /// @file
 /// Host tests of the read of U3 by hand, pin by pin.
 
@@ -39,7 +39,7 @@ const Events kOneRead{"claim",   "wait 50", "cs 0", "out 05", "in",
                       "in",      "in",      "cs 1", "park"};
 
 /// Makes U3 answer this status and ID.
-// uses-cert: stamp GOLD 5FC3-5B40-1DDB-8ADB
+// uses-cert: stamp GOLD 0F9E-1CB7-0558-ECEE
 void answer(FakeU3BitBang& pins, std::uint8_t status,
             const storage::JedecId& id)
 {
@@ -47,7 +47,7 @@ void answer(FakeU3BitBang& pins, std::uint8_t status,
 }
 
 /// The look on a part that answers this.
-// uses-cert: stamp GOLD 5AF0-0174-DBEF-CBF7
+// uses-cert: stamp GOLD EB25-4AD1-637B-D164
 storage::U3Look lookAt(std::uint8_t status, const storage::JedecId& id)
 {
     FakeU3BitBang pins;
@@ -56,7 +56,7 @@ storage::U3Look lookAt(std::uint8_t status, const storage::JedecId& id)
     return reader.look();
 }
 
-// uses-cert: stamp GOLD A327-A81B-F99F-09CF
+// uses-cert: stamp GOLD B178-39E8-3A33-07C9
 TEST(U3Reader, ReadsStatusThenIdAndLetsThePadsGo)
 {
     FakeU3BitBang pins;
@@ -68,7 +68,7 @@ TEST(U3Reader, ReadsStatusThenIdAndLetsThePadsGo)
     EXPECT_EQ(pins.events, kOneRead);
 }
 
-// uses-cert: stamp GOLD 9F8A-3EB7-BBFB-0608
+// uses-cert: stamp GOLD A521-D5B8-F82E-EE9C
 TEST(U3Reader, LetsThePadsGoAfterEveryRead)
 {
     FakeU3BitBang pins;
@@ -82,7 +82,7 @@ TEST(U3Reader, LetsThePadsGoAfterEveryRead)
     EXPECT_EQ(pins.events.back(), "park");
 }
 
-// uses-cert: stamp GOLD 1EC3-0B23-1ABF-A9FC
+// uses-cert: stamp GOLD FB2F-92F5-88BC-33DD
 TEST(U3Reader, RestsWithCsHigh)
 {
     FakeU3BitBang pins;
@@ -93,7 +93,7 @@ TEST(U3Reader, RestsWithCsHigh)
     EXPECT_TRUE(std::ranges::contains(lastLow, "cs 1"));
 }
 
-// uses-cert: stamp GOLD E787-F90C-5733-EC78
+// uses-cert: stamp GOLD 011D-17A0-B86F-C71D
 TEST(U3Reader, TheLookRunsTheRecoveryFirst)
 {
     FakeU3BitBang pins;
@@ -107,7 +107,7 @@ TEST(U3Reader, TheLookRunsTheRecoveryFirst)
     EXPECT_TRUE(id < pins.events.end());
 }
 
-// uses-cert: stamp GOLD A15B-C320-9234-08EB
+// uses-cert: stamp GOLD 02B0-FBD0-CCEF-7BB3
 TEST(U3Reader, AnyValueOfACommandStaysARead)
 {
     FakeU3BitBang pins;
@@ -118,7 +118,7 @@ TEST(U3Reader, AnyValueOfACommandStaysARead)
     EXPECT_EQ(pins.events, (Events{"cs 0", "out 05", "in", "cs 1"}));
 }
 
-// uses-cert: stamp GOLD E2E1-F0C6-D697-4A84
+// uses-cert: stamp GOLD 243C-B63D-FB5D-6D0C
 TEST(U3Reader, PassesAGoodPart)
 {
     const auto look =
@@ -131,7 +131,7 @@ TEST(U3Reader, PassesAGoodPart)
     EXPECT_EQ(look.idle->pulledUp, PinLevel::High);
 }
 
-// uses-cert: stamp GOLD 0A5A-E048-2463-D820
+// uses-cert: stamp GOLD 2D2D-9B40-BAB3-08F7
 TEST(U3Reader, ASilentPartKeepsItsBytesAndNoPart)
 {
     const storage::JedecId silent{storage_test::kSilentLow,
@@ -143,7 +143,7 @@ TEST(U3Reader, ASilentPartKeepsItsBytesAndNoPart)
     EXPECT_FALSE(look.identity.part);
 }
 
-// uses-cert: stamp GOLD 6814-1CF7-F3CB-4BC3
+// uses-cert: stamp GOLD DD2C-F202-AAB5-B18E
 TEST(U3Reader, APartOfAnotherPlaceIsRefused)
 {
     const auto look =
@@ -152,7 +152,7 @@ TEST(U3Reader, APartOfAnotherPlaceIsRefused)
     EXPECT_FALSE(look.identity.part);
 }
 
-// uses-cert: stamp GOLD 4F42-1BCF-55C2-CF5F
+// uses-cert: stamp GOLD 2F32-046A-156F-7AE1
 TEST(U3Reader, ABusyPartIsNotAccepted)
 {
     const auto look =
@@ -161,7 +161,7 @@ TEST(U3Reader, ABusyPartIsNotAccepted)
     EXPECT_EQ(look.probe.status(), ProbeStatus::Busy);
 }
 
-// uses-cert: stamp GOLD 1C0F-1FBC-B364-FF0D
+// uses-cert: stamp GOLD F422-7CB9-97FB-D52B
 TEST(U3Reader, PadsThatCannotBeClaimedReadNothing)
 {
     FakeU3BitBang pins;
@@ -175,7 +175,7 @@ TEST(U3Reader, PadsThatCannotBeClaimedReadNothing)
 }
 
 /// Microseconds of one "wait N" step; nothing for the other steps.
-// uses-cert: stamp GOLD 76B9-7F75-E0A3-4179
+// uses-cert: stamp GOLD 8597-22CB-3D02-366C
 std::int64_t waitOf(const std::string& event)
 {
     const std::string word{"wait "};
@@ -183,7 +183,7 @@ std::int64_t waitOf(const std::string& event)
                                    : 0;
 }
 
-// uses-cert: stamp GOLD 6C1B-CF4E-9030-5EE2
+// uses-cert: stamp GOLD 1C6F-8327-6C8F-0EB1
 TEST(U3Reader, OneReadStaysInsideItsTimeBudget)
 {
     FakeU3BitBang pins;

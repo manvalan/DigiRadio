@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47B2-6C4C-8B37-C169
+// uses-cert: stamp-file GOLD B46B-CD0B-C036-25BA
 /// @file
 /// ESP-IDF implementation of the task seam. Compiled for the target only.
 #pragma once
@@ -8,7 +8,7 @@
 namespace boot_shell {
 
 /// Forwards the task calls to FreeRTOS through ESP-IDF.
-// uses-cert: stamp GOLD B2B0-3444-DCE4-C11A
+// uses-cert: stamp GOLD 7EAB-E42B-A1DC-7CF3
 class IdfTaskApi final : public IEspTaskApi {
 public:
     /// Starts a task described by the spec.

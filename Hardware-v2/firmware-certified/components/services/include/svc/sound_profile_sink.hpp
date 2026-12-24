@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C0D-773D-F48F-C5F2
+// uses-cert: stamp-file GOLD 6EF8-05DB-96C2-0FAD
 /// @file
 /// Port that writes a sound profile into the DSP.
 #pragma once
@@ -27,7 +27,7 @@ enum class SinkError : std::uint8_t {
 
 /// Writes a whole profile. It is called with the source mutex held, from the
 /// tasks that change the source or the profile.
-// uses-cert: stamp GOLD D58F-27BD-18FE-DAC5
+// uses-cert: stamp GOLD 4DC0-D2A2-5891-16A4
 class ISoundProfileSink {
 public:
     /// Lets the concrete sink release its resources.

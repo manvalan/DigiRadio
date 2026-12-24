@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5853-CD71-B135-676B
+// uses-cert: stamp-file GOLD 844A-DDFD-8F08-D06C
 /// @file
 /// Sends the answer of a boot endpoint through an HTTP exchange.
 #pragma once

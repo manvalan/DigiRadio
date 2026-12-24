@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 49AF-71FC-DF1B-6802
+// uses-cert: stamp-file GOLD 48ED-E163-760E-51CC
 /// @file
 /// Port to the stored Wi-Fi credentials, given by the owner of the Wi-Fi.
 #pragma once
@@ -12,7 +12,7 @@ namespace api {
 
 /// Changes the credentials the radio joins its network with. Every method
 /// answers within kPortReplyTimeoutMs and never logs the passphrase.
-// uses-cert: stamp GOLD 5780-80A4-F333-CD30
+// uses-cert: stamp GOLD FBF8-1FAC-3FD8-CAB7
 class IWifiSetup {
 public:
     /// Lets the concrete port release its resources.

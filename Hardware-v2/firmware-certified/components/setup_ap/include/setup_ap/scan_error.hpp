@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6187-9387-B29B-5473
+// uses-cert: stamp-file GOLD 6A8D-825A-E335-FBE8
 /// @file
 /// Why a scan of the networks nearby gave no records.
 #pragma once

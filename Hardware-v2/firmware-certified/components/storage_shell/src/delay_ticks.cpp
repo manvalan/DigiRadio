@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2BBE-7017-757F-C2A5
+// uses-cert: stamp-file GOLD 2A03-C0AA-2487-7DDB
 /// @file
 /// Tick rounding.
 
@@ -11,7 +11,7 @@
 
 namespace storage_shell {
 
-// uses-cert: stamp GOLD 8AD5-8944-76BE-CA15
+// uses-cert: stamp GOLD D67E-20CB-565D-2E72
 std::uint32_t delayTicks(std::uint32_t ms, std::uint32_t tickRateHz) noexcept
 {
     const std::uint64_t scaled = std::uint64_t{ms} * tickRateHz;

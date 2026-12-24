@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7EC8-47B7-1E26-B0F9
+// uses-cert: stamp-file GOLD 224E-2694-ADBE-EA79
 /// @file
 /// Host tests of the transport of Si4684 commands over SPI.
 
@@ -16,7 +16,7 @@
 namespace {
 
 /// A transport without INTB over a fake chip and a fake clock.
-// uses-cert: stamp GOLD 49B9-F291-C1D6-91F3
+// uses-cert: stamp GOLD 3DEF-ACEE-B8B3-6C19
 struct Rig {
     radio_test::FakeRadioTime time;
     radio_test::FakeRadioSpi spi{time};
@@ -27,7 +27,7 @@ struct Rig {
 }  // namespace
 
 /// The command bytes go out first, then the chip is polled until ready.
-// uses-cert: stamp GOLD 4CF2-BE0F-032F-33E5
+// uses-cert: stamp GOLD 51FB-F8FB-E45A-60A8
 TEST(SiTransport, SendWritesThenWaitsForCts)
 {
     Rig rig;
@@ -42,7 +42,7 @@ TEST(SiTransport, SendWritesThenWaitsForCts)
 }
 
 /// A long wait is passed explicitly and replaces the default.
-// uses-cert: stamp GOLD 2ADC-DCBF-467A-EBFF
+// uses-cert: stamp GOLD BAA7-5A30-C8D3-8BDC
 TEST(SiTransport, SendUsesTheGivenTimeout)
 {
     Rig rig;
@@ -56,7 +56,7 @@ TEST(SiTransport, SendUsesTheGivenTimeout)
 }
 
 /// When the write fails nothing is polled.
-// uses-cert: stamp GOLD 8A6C-00D5-6F88-61ED
+// uses-cert: stamp GOLD 7834-2FA7-19AE-ACD9
 TEST(SiTransport, SendOnBrokenBusDoesNotPoll)
 {
     Rig rig;
@@ -68,7 +68,7 @@ TEST(SiTransport, SendOnBrokenBusDoesNotPoll)
 }
 
 /// Header and payload leave in one transfer, followed by the CTS poll.
-// uses-cert: stamp GOLD 80B9-A74E-E0E8-EE58
+// uses-cert: stamp GOLD E462-03CD-8CBA-C271
 TEST(SiTransport, HostLoadIsOneTransfer)
 {
     Rig rig;
@@ -87,7 +87,7 @@ TEST(SiTransport, HostLoadIsOneTransfer)
 }
 
 /// The largest payload of the datasheet fits.
-// uses-cert: stamp GOLD EC70-F0D2-6D1C-4B5D
+// uses-cert: stamp GOLD 2B8C-65A7-8664-EDD4
 TEST(SiTransport, HostLoadTakesTheLargestPayload)
 {
     Rig rig;
@@ -102,7 +102,7 @@ TEST(SiTransport, HostLoadTakesTheLargestPayload)
 }
 
 /// Too much or no payload is refused before the bus is used.
-// uses-cert: stamp GOLD 2EA0-65C9-297D-7FED
+// uses-cert: stamp GOLD 0D6C-E473-D197-CCC5
 TEST(SiTransport, HostLoadRefusesBadSizes)
 {
     Rig rig;
@@ -120,7 +120,7 @@ TEST(SiTransport, HostLoadRefusesBadSizes)
 }
 
 /// Only a header of the host load size is accepted.
-// uses-cert: stamp GOLD 3D02-F119-6C49-5D4B
+// uses-cert: stamp GOLD C32F-8722-1B77-C583
 TEST(SiTransport, HostLoadRefusesAnotherCommandAsHeader)
 {
     Rig rig;
@@ -132,7 +132,7 @@ TEST(SiTransport, HostLoadRefusesAnotherCommandAsHeader)
 }
 
 /// A failed host load write is a bus error and is not polled.
-// uses-cert: stamp GOLD 0AF7-0360-3586-854D
+// uses-cert: stamp GOLD 920A-86B1-265F-37D2
 TEST(SiTransport, HostLoadOnBrokenBusDoesNotPoll)
 {
     Rig rig;
@@ -149,7 +149,7 @@ TEST(SiTransport, HostLoadOnBrokenBusDoesNotPoll)
 }
 
 /// A reply is as long as the buffer and is parsed into status and payload.
-// uses-cert: stamp GOLD D169-4EFC-B381-1F4F
+// uses-cert: stamp GOLD A429-7C9E-C64C-F220
 TEST(SiTransport, ReadReplyReadsTheBufferLength)
 {
     Rig rig;
@@ -163,7 +163,7 @@ TEST(SiTransport, ReadReplyReadsTheBufferLength)
 }
 
 /// Only zeros are clocked out, also after a host load used the same memory.
-// uses-cert: stamp GOLD 3156-DCB4-4B7B-377B
+// uses-cert: stamp GOLD FCD5-6199-7422-DE91
 TEST(SiTransport, ReadReplyClocksOutZeros)
 {
     Rig rig;
@@ -182,7 +182,7 @@ TEST(SiTransport, ReadReplyClocksOutZeros)
 }
 
 /// A mute chip is reported by the read itself.
-// uses-cert: stamp GOLD 0B91-D229-F798-AC8F
+// uses-cert: stamp GOLD 1CB5-8B5B-C6D6-B8E6
 TEST(SiTransport, ReadReplyDetectsAMuteChip)
 {
     Rig rig;
@@ -194,7 +194,7 @@ TEST(SiTransport, ReadReplyDetectsAMuteChip)
 }
 
 /// A failed transfer is a bus error.
-// uses-cert: stamp GOLD FBF8-F6E0-3907-B0D7
+// uses-cert: stamp GOLD 313C-16A5-F99E-CFFC
 TEST(SiTransport, ReadReplyOnBrokenBusIsBusError)
 {
     Rig rig;
@@ -206,7 +206,7 @@ TEST(SiTransport, ReadReplyOnBrokenBusIsBusError)
 }
 
 /// A buffer larger than the transport memory is refused.
-// uses-cert: stamp GOLD E96B-D37E-E323-1948
+// uses-cert: stamp GOLD 5783-0AEA-A84C-E62C
 TEST(SiTransport, ReadReplyRefusesAHugeBuffer)
 {
     Rig rig;
@@ -218,7 +218,7 @@ TEST(SiTransport, ReadReplyRefusesAHugeBuffer)
 }
 
 /// A command built elsewhere goes out as it is, then the chip is polled.
-// uses-cert: stamp GOLD D738-2060-EE44-8E81
+// uses-cert: stamp GOLD 2FF4-61A5-DA89-D3DD
 TEST(SiTransport, SendBytesWritesThenWaitsForCts)
 {
     Rig rig;
@@ -231,7 +231,7 @@ TEST(SiTransport, SendBytesWritesThenWaitsForCts)
 }
 
 /// No bytes and more than a transfer are refused before the bus is used.
-// uses-cert: stamp GOLD 152C-AF4A-2EBF-CB03
+// uses-cert: stamp GOLD FDBB-32F1-85C1-5C32
 TEST(SiTransport, SendBytesRefusesBadSizes)
 {
     Rig rig;

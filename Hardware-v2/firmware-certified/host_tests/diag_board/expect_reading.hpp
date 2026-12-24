@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 121B-4CBC-A663-B683
+// uses-cert: stamp-file GOLD 5AE4-F8DC-D54C-2A66
 /// @file
 /// Assertion on the reading of a check.
 #pragma once
@@ -12,7 +12,7 @@
 namespace diag_test {
 
 /// Expects the outcome and the detail of the reading of the check.
-// uses-cert: stamp GOLD 6F79-7D7C-2158-D35B
+// uses-cert: stamp GOLD AB37-5BDC-B440-B5E7
 inline void expectReading(const diag::IDiagCheck& check,
                           diag::Outcome outcome, std::string_view detail)
 {

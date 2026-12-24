@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BE9-05DD-DD12-7BDF
+// uses-cert: stamp-file GOLD 5C45-E6D0-DFB6-5A35
 /// @file
 /// Joins with newly saved Wi-Fi credentials, without a restart.
 #pragma once
@@ -16,7 +16,7 @@ namespace boot {
 /// a link that works is left alone. A join the station refuses is asked
 /// again at the next tick. No restart: a restart of an image still on trial
 /// would send the board to the safe image.
-// uses-cert: stamp GOLD C89E-6D63-D5C6-F6FC
+// uses-cert: stamp GOLD BE8A-876A-AABD-E49B
 class SavedCredentialsJoin final : public core::IPeriodic {
 public:
     /// The cell, the source, the station and the presence shown by the health

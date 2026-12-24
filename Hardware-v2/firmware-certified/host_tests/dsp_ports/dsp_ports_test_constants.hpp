@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BB6-56B8-EBD9-3C90
+// uses-cert: stamp-file GOLD EBAF-1D21-4E8C-A5AF
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE6A-3650-7F87-E7B8
+// uses-cert: stamp-file GOLD 70F7-956A-9D76-5308
 /// @file
 /// One client over a TCP socket of lwIP (BSD sockets).
 #pragma once
@@ -9,7 +9,7 @@
 namespace sigma_shell {
 
 /// Sends without delay and gives up a send after kSendTimeout.
-// uses-cert: stamp GOLD F73C-BE4C-C4D0-12EB
+// uses-cert: stamp GOLD 672E-5941-8E4C-79D3
 class LwipSigmaConnection final : public dsp::ISigmaConnection {
 public:
     /// Takes the connected socket and sets it up.

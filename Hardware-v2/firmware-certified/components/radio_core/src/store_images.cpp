@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF7B-5535-C1D7-C012
+// uses-cert: stamp-file GOLD 4F24-06E4-8D55-5CA4
 /// @file
 /// The three images of the store.
 
@@ -11,7 +11,7 @@ namespace radio {
 namespace {
 
 /// The entry of an image; an empty one when there is no header.
-// uses-cert: stamp GOLD B223-641A-FD02-F8A8
+// uses-cert: stamp GOLD 12C5-8D40-80DD-E29F
 BlobEntry entryOf(const RadioResult<StoreHeader>& header, BlobId id)
 {
     return header ? header->entry(id) : BlobEntry{};
@@ -19,13 +19,13 @@ BlobEntry entryOf(const RadioResult<StoreHeader>& header, BlobId id)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B582-8A74-AC14-0106
+// uses-cert: stamp GOLD D6A6-FBED-E220-A734
 StoreImages::StoreImages(const IFlashReader& flash)
     : StoreImages(flash, readStoreHeader(flash))
 {
 }
 
-// uses-cert: stamp GOLD B0BF-6169-F9C9-D467
+// uses-cert: stamp GOLD 8D62-7355-7117-E150
 StoreImages::StoreImages(const IFlashReader& flash,
                          const RadioResult<StoreHeader>& header)
     : patch_(flash, entryOf(header, BlobId::RomPatch)),
@@ -34,7 +34,7 @@ StoreImages::StoreImages(const IFlashReader& flash,
 {
 }
 
-// uses-cert: stamp GOLD C0BB-8D01-ADBD-2677
+// uses-cert: stamp GOLD FCB4-8366-722C-4216
 BootImages StoreImages::images() const noexcept
 {
     return BootImages{patch_, fm_, dab_};

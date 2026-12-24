@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA03-9CEF-DD0C-79DB
+// uses-cert: stamp-file GOLD 3316-7EA6-8C32-70CB
 /// @file
 /// Values that the SPI NOR flash tests use. This file holds values only.
 #pragma once

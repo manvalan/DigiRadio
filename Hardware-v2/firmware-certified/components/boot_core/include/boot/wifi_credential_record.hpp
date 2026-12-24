@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39A9-80F0-64F9-6631
+// uses-cert: stamp-file GOLD 7931-EF8C-4175-5B81
 /// @file
 /// Stored form of the Wi-Fi credentials: one record, written whole.
 #pragma once

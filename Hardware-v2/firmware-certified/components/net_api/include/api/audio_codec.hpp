@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86A1-4AE0-3C40-83CF
+// uses-cert: stamp-file GOLD F782-744E-A51D-0BBE
 /// @file
 /// JSON of /api/audio/profile, as the legacy firmware writes and reads it.
 #pragma once

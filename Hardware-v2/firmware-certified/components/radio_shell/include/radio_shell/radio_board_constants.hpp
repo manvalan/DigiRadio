@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FE0-9B39-3FED-510D
+// uses-cert: stamp-file GOLD 3317-E386-E2A0-DF39
 /// @file
 /// How the board is wired to the Si4684, as the legacy firmware drove it.
 #pragma once

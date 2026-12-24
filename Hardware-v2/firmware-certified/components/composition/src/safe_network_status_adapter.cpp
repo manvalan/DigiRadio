@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D6B-153F-30CE-2B8A
+// uses-cert: stamp-file GOLD EBF5-6E5D-702F-9F3E
 /// @file
 /// The state of the copy, from the values of the job to those of the port.
 
@@ -29,14 +29,14 @@ static_assert(kStates.size() ==
 
 }  // namespace
 
-// uses-cert: stamp GOLD 197F-A4E0-8114-2A31
+// uses-cert: stamp GOLD CA40-083A-94A5-7558
 SafeNetworkStatusAdapter::SafeNetworkStatusAdapter(
     const boot::MirrorStatusCell& status) noexcept
     : status_(status)
 {
 }
 
-// uses-cert: stamp GOLD CD01-D0CB-BBCC-484E
+// uses-cert: stamp GOLD F75B-4ED1-798B-AE10
 api::SafeNetworkState SafeNetworkStatusAdapter::state() const noexcept
 {
     return kStates[std::to_underlying(status_.get())];

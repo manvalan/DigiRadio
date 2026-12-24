@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7473-BDCA-2B1F-CE92
+// uses-cert: stamp-file GOLD 0E27-9CA3-BC1D-5805
 /// @file
 /// The escapes of a string, surrogate pairs included.
 
@@ -13,14 +13,14 @@ namespace core::json::detail {
 namespace {
 
 /// The failure of an escape that stands for no character.
-// uses-cert: stamp GOLD 4CEA-B44B-8453-E213
+// uses-cert: stamp GOLD AB01-1D63-EE0C-01B1
 std::unexpected<SyntaxError> badEscape()
 {
     return std::unexpected(SyntaxError::BadEscape);
 }
 
 /// Reads the four hexadecimal digits of a code unit.
-// uses-cert: stamp GOLD 9189-2128-D3F1-4011
+// uses-cert: stamp GOLD 789A-19FD-8E68-61FE
 Character takeHexUnit(std::string_view &rest)
 {
     const std::string_view digits = rest.substr(0, kHexDigits);
@@ -38,7 +38,7 @@ Character takeHexUnit(std::string_view &rest)
 }
 
 /// Moves past the start of the second half of a surrogate pair.
-// uses-cert: stamp GOLD 1FF9-1E66-E884-A463
+// uses-cert: stamp GOLD 36F7-E1DC-4966-BE76
 Step expectSecondEscape(std::string_view &rest)
 {
     if (rest.starts_with(kUnicodePrefix)) {
@@ -52,7 +52,7 @@ Step expectSecondEscape(std::string_view &rest)
 }
 
 /// Reads the second half that must follow a first half.
-// uses-cert: stamp GOLD 4846-0D34-A639-618C
+// uses-cert: stamp GOLD D30C-CA4A-90B4-7E5B
 Character takeLowHalf(std::string_view &rest, char32_t high)
 {
     if (const Step opened = expectSecondEscape(rest); !opened) {
@@ -72,7 +72,7 @@ Character takeLowHalf(std::string_view &rest, char32_t high)
 /// Reads what follows the u: one unit, or a surrogate pair. The null
 /// character is a character like any other (RFC 8259): a caller that hands
 /// the decoded text to C code must refuse it where it decodes.
-// uses-cert: stamp GOLD 865F-DB94-3834-8D6B
+// uses-cert: stamp GOLD 467D-9837-3AA0-1075
 Character takeUnicode(std::string_view &rest)
 {
     const Character unit = takeHexUnit(rest);
@@ -90,7 +90,7 @@ Character takeUnicode(std::string_view &rest)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9868-8E6E-40DF-86C4
+// uses-cert: stamp GOLD CF04-AF18-048E-F699
 Character takeEscape(std::string_view &rest)
 {
     rest.remove_prefix(1);
