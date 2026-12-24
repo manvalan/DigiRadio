@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DA2-7E4E-6CDD-6C1F
+// uses-cert: stamp-file GOLD 1700-8BD5-FFF4-EAA1
 /// @file
 /// The tuner endpoints that command the radio.
 #pragma once
@@ -7,21 +7,24 @@
 #include <optional>
 
 #include "api/command_gate.hpp"
+#include "api/listen_answers.hpp"
 #include "api/long_endpoint.hpp"
 #include "api/tuner_control.hpp"
 #include "boot/endpoint.hpp"
 
 namespace api {
 
-/// POST /api/tuner/tune: tunes and answers the state after it.
-// uses-cert: stamp GOLD B4FC-3BEF-7B66-6EFA
+/// POST /api/tuner/tune: tunes and answers the state after it. With the
+/// analog side off it powers it on instead and answers 202 starting: the
+/// radio then resumes the frequency or the ensemble asked for.
+// uses-cert: stamp GOLD 4288-CB80-FA54-6A62
 class TunerTuneEndpoint final : public boot::IEndpoint {
 public:
-    /// Uses the port and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD C1AC-7803-3A6C-BA03
-    TunerTuneEndpoint(ITunerControl &tuner,
-        const ICommandGate &gate) noexcept
-        : tuner_(tuner), gate_(gate)
+    /// Uses the ports and the gate, which must outlive the endpoint.
+    // uses-cert: stamp GOLD 6ED4-D28D-D9BB-D2FD
+    TunerTuneEndpoint(ITunerControl &tuner, const ICommandGate &gate,
+        const ListenPorts &listen) noexcept
+        : tuner_(tuner), gate_(gate), listen_(listen)
     {
     }
 
@@ -30,19 +33,24 @@ public:
         const boot::HttpRequest &request) override;
 
 private:
+    [[nodiscard]] boot::HttpResponse tuneTo(const TuneRequest &tune);
+
     ITunerControl &tuner_;
     const ICommandGate &gate_;
+    ListenPorts listen_;
 };
 
-/// POST /api/tuner/play: plays a DAB service.
-// uses-cert: stamp GOLD F0CE-DC6F-1214-926D
+/// POST /api/tuner/play: plays a DAB service. With the analog side off it
+/// powers it on instead and answers 202 starting: the radio then resumes
+/// the last station.
+// uses-cert: stamp GOLD B9D9-E6FF-1D8E-106D
 class TunerPlayEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 46D0-A97D-12D7-F9DB
-    TunerPlayEndpoint(ITunerControl &tuner,
-        const ICommandGate &gate) noexcept
-        : tuner_(tuner), gate_(gate)
+    // uses-cert: stamp GOLD 50B9-AD1B-9E4D-22D3
+    TunerPlayEndpoint(ITunerControl &tuner, const ICommandGate &gate,
+        const ListenPorts &listen) noexcept
+        : tuner_(tuner), gate_(gate), listen_(listen)
     {
     }
 
@@ -51,8 +59,11 @@ public:
         const boot::HttpRequest &request) override;
 
 private:
+    [[nodiscard]] boot::HttpResponse playOn(const PlayRequest &play);
+
     ITunerControl &tuner_;
     const ICommandGate &gate_;
+    ListenPorts listen_;
 };
 
 /// POST /api/tuner/seek, a long route: seeks an FM station within

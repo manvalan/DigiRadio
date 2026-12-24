@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E9BB-A951-A8DB-862B
+// uses-cert: stamp-file GOLD 0D35-C921-BF60-23A0
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -294,6 +294,8 @@ constexpr std::string_view kOff = "off";
 
 /// A request that a later step serves.
 constexpr std::string_view kAccepted = "accepted";
+/// A listening command waiting for the analog side to come on.
+constexpr std::string_view kStarting = "starting";
 
 /// Values of "band".
 constexpr std::string_view kBandFm = "fm";

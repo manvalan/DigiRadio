@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0082-50D3-BA6E-5BCA
+// uses-cert: stamp-file GOLD AA89-329C-30B3-FF7F
 /// @file
 /// The request bodies the iOS app sends, through the endpoints that read
 /// them.
@@ -16,6 +16,7 @@
 #include "audio_test_constants.hpp"
 #include "endpoint_test_support.hpp"
 #include "fake_audio_control.hpp"
+#include "fake_listen_start.hpp"
 #include "fake_tuner_control.hpp"
 
 namespace {
@@ -36,13 +37,14 @@ void expectAccepted(boot::IEndpoint &endpoint, HttpMethod method,
 }
 
 /// The tuner endpoints over one fake port.
-// uses-cert: stamp GOLD C411-ED05-5B60-75C5
+// uses-cert: stamp GOLD 7A82-2DAB-7888-5D99
 class AppTunerRequestTest : public ::testing::Test {
 protected:
     api_test::FakeTunerControl tuner;
     api_test::FakeCommandGate gate;
-    api::TunerTuneEndpoint tune{tuner, gate};
-    api::TunerPlayEndpoint play{tuner, gate};
+    api_test::ListenWorld listen;
+    api::TunerTuneEndpoint tune{tuner, gate, listen.ports};
+    api::TunerPlayEndpoint play{tuner, gate, listen.ports};
     api::TunerSeekEndpoint longSeek{tuner, gate};
     api_test::LongAsEndpoint seek{longSeek};
 

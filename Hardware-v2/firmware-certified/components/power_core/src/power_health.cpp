@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EFF-0A10-4340-96E9
+// uses-cert: stamp-file GOLD 80B0-952F-F935-5D38
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -116,15 +116,28 @@ void addBattery(boot::JsonObjectBuilder& json, BatteryState state)
                  state == BatteryState::Critical ? "yes" : "no");
 }
 
+/// The stored automatic power-on; null while no preference is bound.
+// uses-cert: stamp GOLD 4DC4-9D30-1B4B-AFB0
+void addPreference(boot::JsonObjectBuilder& json,
+                   const IAnalogPreference* preference)
+{
+    if (preference == nullptr) {
+        json.addLiteral("analog_auto", boot::kJsonNull);
+        return;
+    }
+    const bool on = preference->current() == AutoPreference::On;
+    json.addText("analog_auto", on ? "on" : "off");
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 7031-3A39-6F05-8A26
+// uses-cert: stamp GOLD D335-4643-03CF-66C7
 boot::SectionName PowerHealth::name() const
 {
     return boot::SectionName::fixed(kPowerSectionName);
 }
 
-// uses-cert: stamp GOLD C8C2-E27B-6B5F-A55B
+// uses-cert: stamp GOLD DBBE-92FF-6A2F-7296
 std::optional<boot::SectionValue> PowerHealth::renderValue() const
 {
     const auto report = cell_.report();
@@ -137,13 +150,20 @@ std::optional<boot::SectionValue> PowerHealth::renderValue() const
     addLevel(json, report->status.level);
     json.addText("gauge", wordOf(kGaugeWords, report->status.gauge));
     addBattery(json, report->battery);
+    addPreference(json, preference_);
     return boot::sectionValueOrNone(json.str());
 }
 
-// uses-cert: stamp GOLD 2125-F1AC-C736-E22B
+// uses-cert: stamp GOLD 95ED-5C62-C34B-2EAA
 PowerStatusCell& PowerHealth::cell() noexcept
 {
     return cell_;
+}
+
+// uses-cert: stamp GOLD D580-E54C-5AA7-5825
+void PowerHealth::bindPreference(const IAnalogPreference& preference) noexcept
+{
+    preference_ = &preference;
 }
 
 }  // namespace power

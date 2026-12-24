@@ -1182,7 +1182,7 @@ target_link_libraries(power_status_cell_tests PRIVATE power_core
 add_test(NAME power_status_cell_tests COMMAND power_status_cell_tests)
 
 add_executable(power_health_tests power_core/power_health_tests.cpp)
-target_include_directories(power_health_tests PRIVATE platform_core)
+target_include_directories(power_health_tests PRIVATE platform_core net_api)
 target_link_libraries(power_health_tests PRIVATE power_core
   GTest::gtest_main)
 add_test(NAME power_health_tests COMMAND power_health_tests)
@@ -1693,6 +1693,7 @@ add_library(net_api
   ../components/net_api/src/station_recall.cpp
   ../components/net_api/src/station_tune_endpoint.cpp
   ../components/net_api/src/station_recaller.cpp
+  ../components/net_api/src/listen_answers.cpp
   ../components/net_api/src/analog_endpoints.cpp
   ../components/net_api/src/wifi_codec.cpp
   ../components/net_api/src/wifi_endpoints.cpp

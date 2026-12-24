@@ -1,12 +1,14 @@
-// uses-cert: stamp-file GOLD 1718-71E2-0529-CF92
+// uses-cert: stamp-file GOLD 5D52-1FBA-88C1-AC68
 /// @file
-/// The tuner commands: gate, body, one call of the port, answer.
+/// The tuner commands: gate, body, start of listening, one call of the
+/// port, answer.
 
 #include "api/tuner_command_endpoints.hpp"
 
 #include "api/endpoint_answers.hpp"
 #include "api/json_keys.hpp"
 #include "api/long_constants.hpp"
+#include "api/station_recall.hpp"
 #include "api/status_answers.hpp"
 #include "api/tuner_codec.hpp"
 
@@ -20,7 +22,7 @@ constexpr Route kCommandRoute{boot::HttpMethod::Post,
 
 }  // namespace
 
-// uses-cert: stamp GOLD E018-E2F6-F82B-B241
+// uses-cert: stamp GOLD 7F11-BD6A-A1BC-1E6E
 boot::HttpResponse TunerTuneEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -31,14 +33,24 @@ boot::HttpResponse TunerTuneEndpoint::handle(
     if (!tune) {
         return requestErrorResponse(BodyRule::AlwaysInvalidJson, tune.error());
     }
-    const auto status = tuner_.tune(*tune);
+    return tuneTo(*tune);
+}
+
+// uses-cert: stamp GOLD C60A-60B4-D495-3965
+boot::HttpResponse TunerTuneEndpoint::tuneTo(const TuneRequest &tune)
+{
+    if (const auto stop = listenStop(listen_, targetOf(tune))) {
+        return *stop;
+    }
+    const auto status = tuner_.tune(tune);
     if (!status) {
         return portFailureResponse(PortDomain::Tuner, status.error());
     }
+    listenedOver(listen_);
     return okResponse(serializeTunerStatus(*status));
 }
 
-// uses-cert: stamp GOLD C686-9450-503E-742C
+// uses-cert: stamp GOLD 2D5A-46D4-5A5A-E048
 boot::HttpResponse TunerPlayEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -49,10 +61,20 @@ boot::HttpResponse TunerPlayEndpoint::handle(
     if (!play) {
         return requestErrorResponse(BodyRule::AlwaysInvalidJson, play.error());
     }
-    const auto played = tuner_.play(*play);
+    return playOn(*play);
+}
+
+// uses-cert: stamp GOLD 3F39-F18E-51C9-1A06
+boot::HttpResponse TunerPlayEndpoint::playOn(const PlayRequest &play)
+{
+    if (const auto stop = listenStop(listen_, std::nullopt)) {
+        return *stop;
+    }
+    const auto played = tuner_.play(play);
     if (!played) {
         return portFailureResponse(PortDomain::Tuner, played.error());
     }
+    listenedOver(listen_);
     return okResponse(statusAnswer(tokens::kPlaying));
 }
 

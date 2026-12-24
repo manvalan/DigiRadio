@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 780E-2303-7088-CCBB
+// uses-cert: stamp-file GOLD 1F91-E6CD-7AE7-E127
 /// @file
 /// Translation of a saved target into requests of the tuner.
 
@@ -6,6 +6,8 @@
 
 #include <cstdint>
 #include <variant>
+
+#include "radio/dab_channel.hpp"
 
 namespace api {
 
@@ -41,6 +43,27 @@ StationRecall dabRecall(const svc::DabTarget &target)
     return StationRecall{tune, programmeOf(target)};
 }
 
+/// The target when a station could hold it.
+// uses-cert: stamp GOLD E8F0-DBB4-A5B4-B545
+std::optional<svc::TuneTarget> checked(const svc::TuneTarget &target)
+{
+    if (!svc::checkTuneTarget(target)) {
+        return std::nullopt;
+    }
+    return target;
+}
+
+/// The ensemble of a DAB request, without its service.
+// uses-cert: stamp GOLD 3DC7-6EFE-3293-8720
+std::optional<svc::TuneTarget> ensembleOf(const TuneRequest &tune)
+{
+    const auto channel = radio::DabChannel::fromIndex(tune.freqIndex);
+    if (!channel) {
+        return std::nullopt;
+    }
+    return checked(svc::DabTarget{*channel});
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD B85F-E3AE-42AA-CD0F
@@ -50,6 +73,16 @@ StationRecall recallOf(const svc::TuneTarget &target)
         return dabRecall(*dab);
     }
     return fmRecall(std::get<core::Frequency<core::kHz>>(target));
+}
+
+// uses-cert: stamp GOLD 1EE8-77DB-BCFE-3EB0
+std::optional<svc::TuneTarget> targetOf(const TuneRequest &tune)
+{
+    if (tune.band == TunerBand::Dab) {
+        return ensembleOf(tune);
+    }
+    return checked(core::Frequency<core::kHz>{
+        static_cast<std::int32_t>(tune.frequencyKhz)});
 }
 
 }  // namespace api

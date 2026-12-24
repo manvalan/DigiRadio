@@ -1,7 +1,6 @@
-// uses-cert: stamp-file GOLD 1CF5-BDB4-A1CA-E4A9
+// uses-cert: stamp-file GOLD 9E1E-8E81-64DA-21D1
 /// @file
-/// Every real endpoint of net_api over its fake port, as the ApiServer tests
-/// compose them.
+/// Every real endpoint of net_api over its fake port, as ApiServer tests use.
 #pragma once
 
 #include "api/alarms_endpoints.hpp"
@@ -51,6 +50,7 @@
 #include "fake_level_meters.hpp"
 #include "fake_sound_presets.hpp"
 #include "fake_last_station.hpp"
+#include "fake_listen_start.hpp"
 #include "fake_long_parts.hpp"
 #include "fake_radio_calibration.hpp"
 #include "fake_radio_scan.hpp"
@@ -73,11 +73,12 @@ namespace net_shell_test {
 
 using boot_shell_test::FakeEndpoint;
 
-/// The two ports only the station recall uses.
-// uses-cert: stamp GOLD 3015-E2FB-31D5-E9BF
+/// The ports only the listening commands use.
+// uses-cert: stamp GOLD 6DF2-5A39-A108-AC00
 struct RecallPorts {
     api_test::FakeStoredAudioProfile profile;
     api_test::FakeLastStation last;
+    api_test::ListenWorld listen;
 };
 
 /// The fake ports and gate under the real endpoints.
@@ -93,14 +94,14 @@ struct Ports {
 };
 
 /// The real tuner endpoints of net_api.
-// uses-cert: stamp GOLD 0A13-3DA7-8707-0172
+// uses-cert: stamp GOLD BB53-C754-EEED-0DC2
 struct TunerSide {
-    // uses-cert: stamp GOLD E5AD-7849-0E07-5601
+    // uses-cert: stamp GOLD 27B9-F89D-EC33-F76C
     explicit TunerSide(Ports& ports)
         : status(ports.tuner, ports.gate),
           services(ports.tuner, ports.gate),
-          tune(ports.tuner, ports.gate),
-          play(ports.tuner, ports.gate),
+          tune(ports.tuner, ports.gate, ports.recall.listen.ports),
+          play(ports.tuner, ports.gate, ports.recall.listen.ports),
           seek(ports.tuner, ports.gate)
     {
     }
@@ -113,16 +114,16 @@ struct TunerSide {
 };
 
 /// The real station endpoints of net_api.
-// uses-cert: stamp GOLD B1E0-D86E-838C-D881
+// uses-cert: stamp GOLD CD7A-DD57-9887-5DE7
 struct StationSide {
-    // uses-cert: stamp GOLD 8ACF-F07E-9D7F-0DC0
+    // uses-cert: stamp GOLD 1FB9-33C3-651B-1175
     explicit StationSide(Ports& ports)
         : list(ports.stations, ports.gate),
           remove(ports.stations, ports.gate),
           reorder(ports.stations, ports.gate),
           reset(ports.reset, ports.gate),
           recaller(ports.tuner, ports.recall.profile, ports.recall.last),
-          tune(ports.stations, recaller, ports.gate)
+          tune(ports.stations, recaller, ports.gate, ports.recall.listen.ports)
     {
     }
 

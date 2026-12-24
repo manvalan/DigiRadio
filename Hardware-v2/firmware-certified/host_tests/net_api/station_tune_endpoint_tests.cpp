@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84FC-DD15-9C81-88C7
+// uses-cert: stamp-file GOLD EA6D-6089-E8AC-A04F
 /// @file
 /// The recall of a saved station over a fake store and fake ports.
 
@@ -11,6 +11,7 @@
 #include "api/station_tune_endpoint.hpp"
 #include "endpoint_test_support.hpp"
 #include "fake_last_station.hpp"
+#include "fake_listen_start.hpp"
 #include "fake_station_store.hpp"
 #include "fake_stored_audio_profile.hpp"
 #include "fake_tuner_control.hpp"
@@ -58,10 +59,17 @@ std::string errorBody(std::string_view reason)
     return R"({"status":"error","reason":")" + std::string(reason) + R"("})";
 }
 
+/// The start of listening the recall goes through.
+// uses-cert: stamp GOLD D95D-0E66-7097-5E31
+class ListenFixture : public ::testing::Test {
+protected:
+    api_test::ListenWorld listen;
+};
+
 /// The fakes and the endpoint over them; the store holds an FM station and
 /// then a DAB one.
-// uses-cert: stamp GOLD EE6F-9DAE-E537-2B55
-class StationTuneTest : public ::testing::Test {
+// uses-cert: stamp GOLD 2A51-7B4C-4D03-AD32
+class StationTuneTest : public ListenFixture {
 protected:
     api_test::FakeStationStore store;
     api_test::FakeTunerControl tuner;
@@ -69,7 +77,7 @@ protected:
     api_test::FakeLastStation last;
     api_test::FakeCommandGate gate;
     api::StationRecaller recaller{tuner, profile, last};
-    api::StationTuneEndpoint endpoint{store, recaller, gate};
+    api::StationTuneEndpoint endpoint{store, recaller, gate, listen.ports};
 
     // uses-cert: stamp GOLD B0F5-C1A5-2346-6E06
     void SetUp() override
@@ -272,6 +280,63 @@ TEST_F(StationTuneTest, OtherMethodsAreNotServed)
 
     expectNoRecall();
     EXPECT_EQ(store.calls.reads, 0U);
+}
+
+/// With the analog side off, a recall powers it on and keeps the station.
+// uses-cert: stamp GOLD 090A-159D-7D85-1062
+TEST_F(StationTuneTest, ARecallWithTheAnalogOffAnswersStarting)
+{
+    listen.start.answer = api::ListenStart::Starting;
+
+    const auto response = post(kSecond);
+
+    EXPECT_EQ(response.status, HttpStatus::Accepted);
+    EXPECT_EQ(response.body, R"({"status":"starting"})");
+    EXPECT_EQ(listen.start.calls.target,
+              api_test::bbcStation().tuneTarget());
+    EXPECT_EQ(listen.start.calls.channel, commands::Channel::Http);
+    expectNoRecall();
+}
+
+/// A refused power-on answers as POST /api/analog/on and recalls nothing.
+// uses-cert: stamp GOLD FC44-AACE-0654-FDCF
+TEST_F(StationTuneTest, ARefusedStartRecallsNothing)
+{
+    listen.start.answer =
+        std::unexpected(platform::PlatformError::OtaInProgress);
+
+    expectUntouched(post(kFirst), HttpStatus::Conflict, "ota_in_progress");
+    EXPECT_EQ(listen.start.calls.listens, 0U);
+}
+
+/// A recall with the analog side on is listened once it succeeds.
+// uses-cert: stamp GOLD FE64-2E81-C277-C4C4
+TEST_F(StationTuneTest, ARecallThatRanIsListened)
+{
+    EXPECT_EQ(post(kFirst).status, HttpStatus::Ok);
+
+    EXPECT_EQ(listen.start.calls.listens, 1U);
+    EXPECT_EQ(listen.start.calls.channel, commands::Channel::Http);
+}
+
+/// A recall that failed is not listened.
+// uses-cert: stamp GOLD D140-0C52-961B-6E2A
+TEST_F(StationTuneTest, AFailedRecallIsNotListened)
+{
+    tuner.failure = PortFailure::Rejected;
+
+    static_cast<void>(post(kFirst));
+
+    EXPECT_EQ(listen.start.calls.listens, 0U);
+}
+
+/// A station past the end never asks for the analog side.
+// uses-cert: stamp GOLD 5255-88F3-909F-2058
+TEST_F(StationTuneTest, AMissingStationDoesNotStart)
+{
+    static_cast<void>(post(kBeyond));
+
+    EXPECT_EQ(listen.start.calls.starts, 0U);
 }
 
 }  // namespace

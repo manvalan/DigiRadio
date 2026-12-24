@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FF1-FCE6-8DBB-16FA
+// uses-cert: stamp-file GOLD 0BDF-C295-5314-7FB3
 /// @file
 /// Host tests of the "power" health member.
 
@@ -6,6 +6,7 @@
 
 #include <gtest/gtest.h>
 
+#include "fake_analog_ports.hpp"
 #include "fake_battery_fitment.hpp"
 #include "fake_gpio_pin.hpp"
 #include "fake_i2c_bus.hpp"
@@ -142,4 +143,17 @@ TEST(PowerHealth, ShowsACriticalBatteryThatHoldsTheAnalog)
     health.cell().onBattery(power::BatteryState::Low);
     EXPECT_NE(textOf(health).find(power_test::kLowBatteryText),
               std::string::npos);
+}
+
+// The preference is read at each render, so a change shows at once.
+// uses-cert: stamp GOLD 304E-9FD7-0CF9-850F
+TEST(PowerHealth, ShowsTheBoundAutomaticPowerOn)
+{
+    power::PowerHealth health;
+    api_test::FakeAutoStore store;
+    health.bindPreference(store);
+    health.cell().onRound({}, {});
+    EXPECT_TRUE(textOf(health).ends_with(power_test::kAutoOffText));
+    store.value = power::AutoPreference::On;
+    EXPECT_TRUE(textOf(health).ends_with(power_test::kAutoOnText));
 }

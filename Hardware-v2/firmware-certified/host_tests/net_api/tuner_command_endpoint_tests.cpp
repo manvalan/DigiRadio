@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD C572-58E8-DB0A-39D1
+// uses-cert: stamp-file GOLD AD4D-BA08-D82B-0B66
 /// @file
 /// POST /api/tuner/tune, /api/tuner/play and /api/tuner/seek.
 
 #include <array>
+#include <string>
+#include <variant>
 
 #include <gtest/gtest.h>
 
@@ -11,6 +13,7 @@
 #include "api/tuner_command_endpoints.hpp"
 #include "api_test_constants.hpp"
 #include "endpoint_test_support.hpp"
+#include "fake_listen_start.hpp"
 #include "fake_tuner_control.hpp"
 
 namespace {
@@ -31,13 +34,14 @@ struct Post {
 };
 
 /// The fakes and the three endpoints over them.
-// uses-cert: stamp GOLD 6808-A7D1-3E7B-7D97
+// uses-cert: stamp GOLD 534A-B577-2F95-5D6D
 class TunerCommandEndpointTest : public ::testing::Test {
 protected:
     api_test::FakeTunerControl tuner;
     api_test::FakeCommandGate gate;
-    api::TunerTuneEndpoint tune{tuner, gate};
-    api::TunerPlayEndpoint play{tuner, gate};
+    api_test::ListenWorld listen;
+    api::TunerTuneEndpoint tune{tuner, gate, listen.ports};
+    api::TunerPlayEndpoint play{tuner, gate, listen.ports};
     api::TunerSeekEndpoint longSeek{tuner, gate};
     api_test::LongAsEndpoint seek{longSeek};
 
@@ -189,6 +193,114 @@ TEST_F(TunerCommandEndpointTest, DeniedCommandDoesNotReachThePort)
             endpoint->handle(requestOf(HttpMethod::Post, body)));
     }
     EXPECT_EQ(tuner.calls.mutations, 0U);
+}
+
+/// The answer of a command that waits for the analog side.
+constexpr const char *kStartingBody = R"({"status":"starting"})";
+
+/// With the analog side off, a tune powers it on and keeps the frequency.
+// uses-cert: stamp GOLD 5217-04BE-ACBB-1DB0
+TEST_F(TunerCommandEndpointTest, ATuneWithTheAnalogOffAnswersStarting)
+{
+    listen.start.answer = api::ListenStart::Starting;
+
+    const auto response =
+        tune.handle(requestOf(HttpMethod::Post, kTuneBody));
+
+    EXPECT_EQ(response.status, boot::HttpStatus::Accepted);
+    EXPECT_EQ(response.body, kStartingBody);
+    EXPECT_EQ(tuner.calls.mutations, 0U);
+    const svc::TuneTarget asked{core::Frequency<core::kHz>{api_test::kFmKhz}};
+    EXPECT_EQ(listen.start.calls.target, asked);
+    EXPECT_EQ(listen.start.calls.channel, commands::Channel::Http);
+    EXPECT_EQ(listen.start.calls.listens, 0U);
+}
+
+/// A DAB tune keeps the ensemble, without a service.
+// uses-cert: stamp GOLD 7003-86F1-EBE2-435F
+TEST_F(TunerCommandEndpointTest, ADabTuneKeepsTheEnsemble)
+{
+    listen.start.answer = api::ListenStart::Starting;
+
+    static_cast<void>(
+        tune.handle(requestOf(HttpMethod::Post,
+                                 std::string(api_test::kAppTuneDab))));
+
+    ASSERT_TRUE(listen.start.calls.target.has_value());
+    const auto *dab =
+        std::get_if<svc::DabTarget>(&*listen.start.calls.target);
+    ASSERT_NE(dab, nullptr);
+    EXPECT_EQ(dab->channel.index().value(), api_test::kDabIndex);
+    EXPECT_FALSE(dab->serviceId.has_value());
+}
+
+/// With the analog side off, a play resumes the last station.
+// uses-cert: stamp GOLD A2FC-AAE0-3CF4-A196
+TEST_F(TunerCommandEndpointTest, APlayWithTheAnalogOffResumesTheLast)
+{
+    listen.start.answer = api::ListenStart::Starting;
+
+    const auto response =
+        play.handle(requestOf(HttpMethod::Post, kPlayBody));
+
+    EXPECT_EQ(response.status, boot::HttpStatus::Accepted);
+    EXPECT_EQ(response.body, kStartingBody);
+    EXPECT_EQ(listen.start.calls.starts, 1U);
+    EXPECT_FALSE(listen.start.calls.target.has_value());
+    EXPECT_EQ(tuner.calls.mutations, 0U);
+}
+
+/// A refused power-on answers as POST /api/analog/on, without the tuner.
+// uses-cert: stamp GOLD 6646-45F4-1C31-884F
+TEST_F(TunerCommandEndpointTest, ARefusedStartAnswersAsTheAnalogRoute)
+{
+    listen.start.answer =
+        std::unexpected(platform::PlatformError::BatteryCritical);
+
+    for (boot::IEndpoint *endpoint : {static_cast<boot::IEndpoint *>(&tune),
+             static_cast<boot::IEndpoint *>(&play)}) {
+        const auto response = endpoint->handle(requestOf(HttpMethod::Post,
+            endpoint == &tune ? kTuneBody : kPlayBody));
+        EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
+        EXPECT_EQ(response.body,
+                  R"({"status":"error","reason":"battery_critical"})");
+    }
+    EXPECT_EQ(tuner.calls.mutations, 0U);
+    EXPECT_EQ(listen.start.calls.listens, 0U);
+}
+
+/// A command run with the analog side on is listened over HTTP, once.
+// uses-cert: stamp GOLD CAA9-4F8A-AA6C-23AE
+TEST_F(TunerCommandEndpointTest, ACommandThatRanIsListened)
+{
+    static_cast<void>(tune.handle(requestOf(HttpMethod::Post, kTuneBody)));
+    static_cast<void>(play.handle(requestOf(HttpMethod::Post, kPlayBody)));
+
+    EXPECT_EQ(listen.start.calls.starts, 2U);
+    EXPECT_EQ(listen.start.calls.listens, 2U);
+    EXPECT_EQ(listen.start.calls.channel, commands::Channel::Http);
+}
+
+/// A command the tuner refused is not listened.
+// uses-cert: stamp GOLD 3CC2-BCCA-5C8B-B8A2
+TEST_F(TunerCommandEndpointTest, AFailedCommandIsNotListened)
+{
+    tuner.failure = api::PortFailure::Rejected;
+
+    static_cast<void>(tune.handle(requestOf(HttpMethod::Post, kTuneBody)));
+    static_cast<void>(play.handle(requestOf(HttpMethod::Post, kPlayBody)));
+
+    EXPECT_EQ(listen.start.calls.listens, 0U);
+}
+
+/// A bad body is refused before the analog side is asked.
+// uses-cert: stamp GOLD 350B-68BA-688C-8813
+TEST_F(TunerCommandEndpointTest, ABadBodyDoesNotStart)
+{
+    expectRefused(tune, "", "invalid_json");
+    expectRefused(play, "", "invalid_json");
+
+    EXPECT_EQ(listen.start.calls.starts, 0U);
 }
 
 }  // namespace
