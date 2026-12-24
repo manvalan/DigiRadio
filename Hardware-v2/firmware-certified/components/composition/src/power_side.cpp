@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D87F-FF66-8901-43A1
+// uses-cert: stamp-file GOLD CBDC-0D22-3DD9-25D5
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -10,41 +10,44 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD BEBD-3915-6430-BE8F
-PowerRuntime::PowerRuntime(const PowerParts& parts,
-                           power::BootPresetLatch& latch,
-                           const StartFacts& facts) noexcept
+// uses-cert: stamp GOLD 67C3-0999-1DB2-277C
+PowerRuntime::PowerRuntime(
+    const PowerParts& parts, PowerLatches& latches, const StartFacts& facts,
+    const commands::CommandDispatcher& dispatcher) noexcept
     : keeper(power::ChargeKeeperParts{.charger = parts.charger,
                                       .fitment = parts.fitment,
                                       .safety = facts.charge}),
       monitor(parts.charger, parts.gauge, parts.alert, keeper),
       control(parts.gate, facts.charge,
               power::PresetSources{.preference = parts.preference,
-                                   .latch = latch}),
+                                   .latch = latches.preset,
+                                   .battery = latches.battery}),
       autoPolicy(power::AnalogAutoParts{.preference = parts.preference,
                                         .charge = facts.charge,
                                         .gate = parts.gate,
                                         .guard = facts.guard,
-                                        .preset = latch})
+                                        .preset = latches.preset}),
+      cutoff(facts.cutoff, AnalogOffPath{dispatcher, control},
+             BatteryListeners{latches.battery, facts.observers.battery})
 {
     monitor.observe(facts.observers);
 }
 
-// uses-cert: stamp GOLD DD90-4B0F-B6A5-1FB9
+// uses-cert: stamp GOLD 5CD8-0388-0ABB-FB54
 PowerSide::PowerSide(const PowerParts& parts,
                      const commands::CommandDispatcher& dispatcher) noexcept
     : parts_{parts}, dispatcher_{dispatcher}, late_{parts.preference}
 {
 }
 
-// uses-cert: stamp GOLD 31B0-0E24-0737-C838
+// uses-cert: stamp GOLD 3360-22C1-A621-A2A7
 void PowerSide::start(const StartFacts& facts)
 {
-    runtime_.emplace(parts_, latch_, facts);
+    runtime_.emplace(parts_, latches_, facts, dispatcher_);
     late_.attach(runtime_->control);
 }
 
-// uses-cert: stamp GOLD DF40-5425-8A0F-C71D
+// uses-cert: stamp GOLD 9773-2DB6-EC37-BFFB
 platform::PlatformStatus PowerSide::markBootComplete(
     core::Instant<core::ms> now)
 {
@@ -54,13 +57,13 @@ platform::PlatformStatus PowerSide::markBootComplete(
     return runtime_->autoPolicy.markBootComplete(now);
 }
 
-// uses-cert: stamp GOLD 41F3-44FB-EC85-FEDC
+// uses-cert: stamp GOLD 4850-D9B7-7BAC-DBCF
 power::IAnalogControl& PowerSide::control() noexcept
 {
     return late_;
 }
 
-// uses-cert: stamp GOLD 70B5-A721-9DC7-1DAE
+// uses-cert: stamp GOLD CDB4-5131-7EEF-9C69
 void PowerSide::tick(core::Instant<core::ms> now)
 {
     if (!runtime_) {
@@ -68,10 +71,11 @@ void PowerSide::tick(core::Instant<core::ms> now)
     }
     static_cast<void>(runtime_->monitor.poll(
         static_cast<std::uint32_t>(now.fromOrigin().value())));
+    runtime_->cutoff.apply(runtime_->monitor.last(), now);
     applyBootPreset(now);
 }
 
-// uses-cert: stamp GOLD 5920-B04D-5EB6-0020
+// uses-cert: stamp GOLD C835-DF3B-0B7A-6669
 void PowerSide::applyBootPreset(core::Instant<core::ms> now)
 {
     const auto token = dispatcher_.presetToken(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A729-5C9A-BD6D-00C8
+// uses-cert: stamp-file GOLD 77AD-0783-6F82-53AF
 /// @file
 /// POST /api/analog/on, off, auto/on and auto/off.
 
@@ -39,6 +39,8 @@ constexpr auto kErrorRows = std::to_array<ErrorRow>({
      R"({"status":"error","reason":"ota_in_progress"})"},
     {PlatformError::NotPowered, HttpStatus::Conflict,
      R"({"status":"error","reason":"charge_not_safe"})"},
+    {PlatformError::BatteryCritical, HttpStatus::Conflict,
+     R"({"status":"error","reason":"battery_critical"})"},
     {PlatformError::Timeout, HttpStatus::InternalError, kPinBody},
     {PlatformError::Nack, HttpStatus::InternalError, kPinBody},
     {PlatformError::Busy, HttpStatus::InternalError, kPinBody},

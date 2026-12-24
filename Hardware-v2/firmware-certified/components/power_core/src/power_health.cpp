@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D9AD-68EA-D54E-996C
+// uses-cert: stamp-file GOLD 4919-3748-FD41-994A
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -33,6 +33,10 @@ constexpr auto kHoldWords = std::to_array<std::string_view>(
 /// Words of GaugePresence, in its order.
 constexpr auto kGaugeWords =
     std::to_array<std::string_view>({"unknown", "present", "absent"});
+
+/// Words of BatteryState, in its order.
+constexpr auto kBatteryWords = std::to_array<std::string_view>(
+    {"unknown", "normal", "low", "critical"});
 
 /// Words of VbusPresence, in its order.
 constexpr auto kSourceWords =
@@ -101,6 +105,15 @@ void addLevel(boot::JsonObjectBuilder& json,
                    static_cast<std::uint64_t>(level->voltage.value()));
 }
 
+/// The low battery, and whether it holds the analog domain off.
+// uses-cert: stamp GOLD 51E8-A125-1589-84F6
+void addBattery(boot::JsonObjectBuilder& json, BatteryState state)
+{
+    json.addText("battery", wordOf(kBatteryWords, state));
+    json.addText("analog_held",
+                 state == BatteryState::Critical ? "yes" : "no");
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 7031-3A39-6F05-8A26
@@ -109,7 +122,7 @@ boot::SectionName PowerHealth::name() const
     return boot::SectionName::fixed(kPowerSectionName);
 }
 
-// uses-cert: stamp GOLD 889D-8898-DC33-C57D
+// uses-cert: stamp GOLD C8C2-E27B-6B5F-A55B
 std::optional<boot::SectionValue> PowerHealth::renderValue() const
 {
     const auto report = cell_.report();
@@ -121,6 +134,7 @@ std::optional<boot::SectionValue> PowerHealth::renderValue() const
     addCharger(json, report->status.reading);
     addLevel(json, report->status.level);
     json.addText("gauge", wordOf(kGaugeWords, report->status.gauge));
+    addBattery(json, report->battery);
     return boot::sectionValueOrNone(json.str());
 }
 

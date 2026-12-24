@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BBA-C611-0459-F3F6
+// uses-cert: stamp-file GOLD 28AD-F247-A505-DDA8
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -130,7 +130,7 @@ constexpr core::Delay<core::ms> kTick{1};
 constexpr std::string_view kUnreadPowerText =
     R"({"battery_fitted":"no","charge":"unknown","hold_reason":"none",)"
     R"("faults":null,"source":null,"soc":null,"cell_mv":null,)"
-    R"("gauge":"unknown"})";
+    R"("gauge":"unknown","battery":"unknown","analog_held":"no"})";
 /// A cell at 57 % and 3912 mV.
 constexpr power::BatteryLevel kShownLevel{
     core::Voltage<core::mV>{3912}, power::StateOfCharge{57 * 256}};
@@ -138,11 +138,18 @@ constexpr power::BatteryLevel kShownLevel{
 constexpr std::string_view kFaultedPowerText =
     R"({"battery_fitted":"yes","charge":"off","hold_reason":"fault",)"
     R"("faults":"0x08","source":"none","soc":57,"cell_mv":3912,)"
-    R"("gauge":"present"})";
+    R"("gauge":"present","battery":"unknown","analog_held":"no"})";
 /// The member of an unidentified charger with USB attached.
 constexpr std::string_view kUnidentifiedPowerText =
     R"({"battery_fitted":"yes","charge":"unknown",)"
     R"("hold_reason":"not_identified","faults":"0x00","source":"usb",)"
-    R"("soc":null,"cell_mv":null,"gauge":"absent"})";
+    R"("soc":null,"cell_mv":null,"gauge":"absent",)"
+    R"("battery":"unknown","analog_held":"no"})";
+/// The battery members while a critical battery holds the analog off.
+constexpr std::string_view kHeldBatteryText =
+    R"("battery":"critical","analog_held":"yes")";
+/// The battery members of a low battery.
+constexpr std::string_view kLowBatteryText =
+    R"("battery":"low","analog_held":"no")";
 
 }  // namespace power_test

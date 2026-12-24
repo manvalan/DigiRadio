@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E319-D966-60DC-EAC1
+// uses-cert: stamp-file GOLD 296C-3777-95A3-A0BE
 /// @file
 /// Proof that a call comes from a person's command.
 #pragma once
@@ -26,6 +26,8 @@ enum class CommandSource : std::uint8_t {
     UserPreset,
     /// An alarm firing under that stored preference.
     Alarm,
+    /// The low battery protection. It only ever switches off.
+    BatteryGuard,
 };
 
 /// True when a person is sending the command now. Calls that change stored

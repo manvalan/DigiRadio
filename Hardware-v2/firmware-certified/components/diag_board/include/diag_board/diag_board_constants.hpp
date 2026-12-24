@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D745-28B5-4C80-8E38
+// uses-cert: stamp-file GOLD 4764-5231-F802-3DD9
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -18,6 +18,7 @@ inline constexpr std::array kBootSafeDetails = {
     "bootsafe_not_powered",     "bootsafe_driver",
     "bootsafe_ota_in_progress", "bootsafe_wrong_device",
     "bootsafe_write_protected", "bootsafe_charger_not_identified",
+    "bootsafe_battery_critical",
     "bootsafe_denied"};
 
 /// Detail of a failed safe charge configuration, indexed by
@@ -28,6 +29,7 @@ inline constexpr std::array kSafeConfigDetails = {
     "safe_config_not_powered",     "safe_config_driver",
     "safe_config_ota_in_progress", "safe_config_wrong_device",
     "safe_config_write_protected", "safe_config_charger_not_identified",
+    "safe_config_battery_critical",
     "safe_config_denied"};
 
 /// Detail of a chip whose bus was not opened.

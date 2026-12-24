@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FD5-5F10-8899-D0A7
+// uses-cert: stamp-file GOLD 3CDB-2436-DDFE-E32C
 /// @file
 /// Host tests of the automatic power-on: policy, preset token and control.
 
@@ -40,7 +40,7 @@ const platform::PlatformResult<power::StartupReport> kBootFailed{
     std::unexpected(PlatformError::Nack)};
 
 /// A policy and a control over the fake domain, with the preference On.
-// uses-cert: stamp GOLD 348B-EE1F-4076-6740
+// uses-cert: stamp GOLD 817C-7522-71AB-475A
 struct AutoRig {
     // uses-cert: stamp GOLD 826E-BE44-49C5-D9DD
     explicit AutoRig(
@@ -62,10 +62,11 @@ struct AutoRig {
     platform_test::FakePowerDomain domain;
     power_test::FakeAnalogPreference preference;
     power::BootPresetLatch preset;
+    power::BatteryLatch battery;
     power::AnalogAutoPolicy policy;
     power::AnalogControl control{
         domain.gate, power::ChargeSafety::fromBoot(kBootOk),
-        {preference, preset}};
+        {preference, preset, battery}};
 };
 
 /// Whether a control can be asked to power on without a token.
