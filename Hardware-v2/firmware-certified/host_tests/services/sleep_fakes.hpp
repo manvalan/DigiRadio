@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B969-08D8-572A-151F
+// uses-cert: stamp-file GOLD A1BA-5A41-C6DC-50E0
 /// @file
 /// Fake output of the sleep and the memory the chosen volume is read from.
 #pragma once
@@ -11,13 +11,14 @@
 #include "fake_key_value_store.hpp"
 #include "sleep_test_constants.hpp"
 #include "svc/playback_memory.hpp"
+#include "svc/sleep_end.hpp"
 #include "svc/sleep_output.hpp"
 #include "svc/source_control.hpp"
 
 namespace svc_test {
 
 /// The commands a sleep can give.
-enum class Order : std::uint8_t { Volume, Enter, Leave };
+enum class Order : std::uint8_t { Volume, Enter, Leave, End };
 
 /// One command, with its volume when it sets one.
 // uses-cert: stamp GOLD DF91-0C46-E21F-D82E
@@ -32,6 +33,8 @@ struct Command {
 /// The command that enters standby, and the one that leaves it.
 constexpr Command kEnter{Order::Enter};
 constexpr Command kLeave{Order::Leave};
+/// The ordered switch-off asked at the end of the time.
+constexpr Command kEnd{Order::End};
 
 /// What was asked of the board and how many of the next calls fail.
 // uses-cert: stamp GOLD 5017-C411-DD53-D312
@@ -106,6 +109,25 @@ private:
     }
 
     BoardState state_;
+};
+
+/// Records each end of a sleep among the commands of the board.
+// uses-cert: stamp GOLD ECB2-C2E1-B3B1-D194
+class FakeSleepEnd final : public svc::ISleepEnd {
+public:
+    /// The board must outlive this.
+    // uses-cert: stamp GOLD 8347-D864-8036-8758
+    explicit FakeSleepEnd(FakeSleepBoard& board) noexcept : board_{board} {}
+
+    /// Notes the end.
+    // uses-cert: stamp GOLD 24D7-2676-DB8B-1BD7
+    void sleepEnded(core::Instant<core::ms>) override
+    {
+        board_.state().log.push_back(kEnd);
+    }
+
+private:
+    FakeSleepBoard& board_;
 };
 
 /// The board and a playback memory whose listener chose kQuietChoice.

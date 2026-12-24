@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEF6-1A4E-3573-28C4
+// uses-cert: stamp-file GOLD C644-523A-19AE-D7A2
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -300,14 +300,14 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 4C51-D21B-7CEB-6AB4
+// uses-cert: stamp GOLD 0D54-7A28-34F9-09CB
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views.power),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work),
       loop(power.side, audio.loop,
-           {parts.link.clock, audio.services.library.playback,
-            power.dispatcher, power.side.control(), power.preference}),
+           listenPartsOf(parts.link.clock, audio, power, views.system.update),
+           sleepSourcesOf(audio, views.analog)),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
@@ -321,11 +321,10 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
                     audio.dsp.exchange.meters.port,
                     stationPortsOf(audio, parts.link.clock),
-                    views.bluetooth, loop.listening.starter},
+                    views.bluetooth, loop.listening.controls(loop.sleep.desk)},
           ApiStart{views.system, upkeep.longWork})
 {
 }
-
 
 /// The groups every other group stands on, in dependency order.
 // uses-cert: stamp GOLD 2934-C988-23C9-DB80
@@ -386,8 +385,8 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 
 }  // namespace
 
-/// Builds the groups in dependency order; the health reads the preference.
-// uses-cert: stamp GOLD 8CC9-9A53-CCB8-5618
+/// Builds the groups in dependency order; then binds what the health reads.
+// uses-cert: stamp GOLD A1ED-28B5-0304-1232
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -405,6 +404,7 @@ Board::Board()
                      supervision})
 {
     web.power.bindPreference(services.power.preference);
+    web.power.bindListening(services.loop.listening.keeper, base.link.clock);
 }
 
 /// Initialises the NVS storage. It never erases: a storage that cannot start
@@ -461,7 +461,7 @@ void runPlatformSteps(Board& board)
 /// continue. U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up. The restart after
 /// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD B0FD-8E0E-ECB6-DF64
+// uses-cert: stamp GOLD 94EF-B661-D414-D742
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -473,7 +473,7 @@ void startServices(Board& board)
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot,
         .cutoff = {services.audio.services.listening.standby,
-                   board.base.roaming.update},
+                   board.base.roaming.update, services.loop.desk},
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
                       &services.power.status, &services.power.status,
