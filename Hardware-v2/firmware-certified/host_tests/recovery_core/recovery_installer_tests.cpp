@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 53D4-24DE-B387-5EDA
+// uses-cert: stamp-file GOLD A268-0C87-8D3C-C5AF
 /// @file
 /// Host tests of the installer of the recovery image, one move at a time.
 
@@ -350,6 +350,52 @@ TEST(RecoveryInstaller, RecordsTheEndAgainAfterARecordThatFailed)
     EXPECT_EQ(bench.restart(), InstallRefusal::AlreadyInstalled);
 
     EXPECT_EQ(bench.recordedStage(), InstallStage::Done);
+}
+
+// uses-cert: stamp GOLD 71E4-B74E-37C6-238F
+TEST(RecoveryInstaller, ReadsTheSlotEmptyAfterEveryFailedReadBack)
+{
+    Bench bench;
+    for (std::uint8_t made = 1; made <= kAllAttempts; ++made) {
+        auto installer = bench.installer();
+        tick(installer, kTicksUntilSealed);
+        bench.radio.flash.corrupt(kChunk);
+
+        ASSERT_FALSE(installer.tick().has_value());
+
+        EXPECT_EQ(bench.radio.flash.describe(), boot::SlotContent::Empty)
+            << static_cast<int>(made);
+        EXPECT_EQ(bench.tries(), made);
+    }
+    EXPECT_EQ(bench.recordedStage(), InstallStage::Failed);
+}
+
+// uses-cert: stamp GOLD B143-730F-38DA-2366
+TEST(RecoveryInstaller, ErasesTheFirstSectorOfAnImageThatReadsBackWrong)
+{
+    Bench bench;
+    auto installer = bench.installer();
+    tick(installer, kTicksUntilSealed);
+    bench.radio.flash.report(otherDigest());
+
+    ASSERT_FALSE(installer.tick().has_value());
+
+    const Operation last = {Move::Erase, kNoBytes, kSector};
+    EXPECT_EQ(bench.radio.flash.log().back(), last);
+    EXPECT_EQ(bench.radio.flash.describe(), boot::SlotContent::Empty);
+}
+
+// uses-cert: stamp GOLD 496C-9BAD-17E2-63C2
+TEST(RecoveryInstaller, ReadsTheSlotEmptyAfterAFirstSectorThatFailed)
+{
+    Bench bench;
+    auto installer = bench.installer();
+    tick(installer, kTicksUntilSealed - 1);
+    bench.radio.flash.breakDown();
+
+    ASSERT_FALSE(installer.tick().has_value());
+
+    EXPECT_EQ(bench.radio.flash.describe(), boot::SlotContent::Empty);
 }
 
 }  // namespace

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C91-BC68-23EC-158F
+// uses-cert: stamp-file GOLD 0B83-4A7F-DA6A-16A7
 /// @file
 /// The order of the operations on the recovery slot.
 
@@ -19,25 +19,26 @@ constexpr auto kChunkLength =
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6946-B528-A73D-9F6E
+// uses-cert: stamp GOLD 3224-C92F-5A4C-58C7
 SlotImageWriter::SlotImageWriter(ISlotFlash& flash, const RecoveryEntry& entry,
                                  std::span<const std::byte> image) noexcept
     : flash_(&flash), entry_(&entry), image_(image)
 {
 }
 
-// uses-cert: stamp GOLD EFAF-2472-F32F-07F7
+// uses-cert: stamp GOLD D12B-D206-E997-F2A9
 std::expected<InstallStage, InstallRefusal> SlotImageWriter::step()
 {
     const Outcome made = perform();
     if (!made) {
+        unseal();
         return std::unexpected(made.error());
     }
     advance();
     return stage_;
 }
 
-// uses-cert: stamp GOLD 0A48-D953-32D7-559F
+// uses-cert: stamp GOLD 7C2B-D007-1A64-CA4E
 SlotImageWriter::Outcome SlotImageWriter::perform() const
 {
     if (stage_ == InstallStage::Done) {
@@ -52,7 +53,7 @@ SlotImageWriter::Outcome SlotImageWriter::perform() const
     return {};
 }
 
-// uses-cert: stamp GOLD 612A-98CF-B7D5-2664
+// uses-cert: stamp GOLD F012-EBB0-140E-F7B0
 ISlotFlash::Result SlotImageWriter::change() const
 {
     if (stage_ == InstallStage::Erasing) {
@@ -65,7 +66,7 @@ ISlotFlash::Result SlotImageWriter::change() const
                          image_.first(headLength()));
 }
 
-// uses-cert: stamp GOLD 8A74-5214-9BC1-1033
+// uses-cert: stamp GOLD D6C5-B358-BB89-99BB
 SlotImageWriter::Outcome SlotImageWriter::readBack() const
 {
     const auto held = flash_->fileDigest(entry_->size());
@@ -78,7 +79,7 @@ SlotImageWriter::Outcome SlotImageWriter::readBack() const
     return readBackImage();
 }
 
-// uses-cert: stamp GOLD EC4F-073B-AF81-7C72
+// uses-cert: stamp GOLD 0A95-78DB-AD2E-00EB
 SlotImageWriter::Outcome SlotImageWriter::readBackImage() const
 {
     const auto held = flash_->imageDigest();
@@ -92,14 +93,14 @@ SlotImageWriter::Outcome SlotImageWriter::readBackImage() const
     return {};
 }
 
-// uses-cert: stamp GOLD 412E-5508-0710-DF52
+// uses-cert: stamp GOLD C5D5-C619-8657-DE8E
 std::span<const std::byte> SlotImageWriter::bodyPiece() const noexcept
 {
     return image_.subspan(done_,
                           std::min(kChunkLength, image_.size() - done_));
 }
 
-// uses-cert: stamp GOLD D9B6-9E42-2F20-4C44
+// uses-cert: stamp GOLD 43C0-764A-8EA1-C0A9
 void SlotImageWriter::advance() noexcept
 {
     if (stage_ == InstallStage::Erasing) {
@@ -120,11 +121,21 @@ void SlotImageWriter::advance() noexcept
     }
 }
 
-// uses-cert: stamp GOLD D861-F3C1-086B-87DB
+// uses-cert: stamp GOLD 0EDC-7841-FF4A-DA24
 std::size_t SlotImageWriter::headLength() const noexcept
 {
     return std::min(static_cast<std::size_t>(kSectorBytes.value()),
                     image_.size());
+}
+
+// uses-cert: stamp GOLD F23C-D5C4-230E-29A7
+void SlotImageWriter::unseal() const
+{
+    if (stage_ == InstallStage::Sealing || stage_ == InstallStage::Checking) {
+        // The failure being reported stands, whatever this erase answers.
+        static_cast<void>(flash_->erase(SlotOffset{boot::byteSize(0)},
+                                        EraseChunk{kSectorBytes}));
+    }
 }
 
 }  // namespace recovery
