@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 688C-A984-283F-5673
+// uses-cert: stamp-file GOLD 99C2-53E3-D6F6-F7AB
 /// @file
 /// A temporary file kept in memory, with faults on request.
 #pragma once
@@ -14,7 +14,7 @@
 namespace storage_test {
 
 /// Faults the fake answers with.
-// uses-cert: stamp GOLD 69DC-F6E3-F47D-AF98
+// uses-cert: stamp GOLD B7FC-FEA3-2B4F-E87C
 struct TempFaults {
     /// Answer of append.
     std::expected<void, storage::FsFileError> append{};
@@ -22,10 +22,23 @@ struct TempFaults {
     std::expected<void, storage::FsFileError> commit{};
     /// When set, the read-back returns this byte in place of the first.
     std::optional<std::uint8_t> flipFirst;
+    /// When set, the read-back fills every byte but says it read that many
+    /// fewer.
+    std::optional<std::size_t> shortBy;
 };
 
+/// The count a read-back of count bytes says it read, under the faults.
+// uses-cert: stamp GOLD 82E8-0093-A102-4723
+inline core::Size<core::bytes> toldCount(std::size_t count,
+                                         const TempFaults& faults)
+{
+    const std::size_t missing = std::min(count, faults.shortBy.value_or(0));
+    return core::Size<core::bytes>(
+        static_cast<std::int64_t>(count - missing));
+}
+
 /// ITempFile over FakeFileIo: a commit stores the bytes as the file.
-// uses-cert: stamp GOLD 3FF4-91B1-7977-BE1D
+// uses-cert: stamp GOLD 1A9E-7A9F-46E1-AC6D
 class FakeTempFile final : public storage::ITempFile {
 public:
     /// The files that a commit fills; they must outlive the fake.
@@ -57,7 +70,7 @@ public:
     }
 
     [[nodiscard]] std::expected<core::Size<core::bytes>, storage::FsFileError>
-    // uses-cert: stamp GOLD C174-35E6-BA77-35E3
+    // uses-cert: stamp GOLD 13BF-66ED-E17F-E133
     readAt(core::Size<core::bytes> offset,
            std::span<std::uint8_t> out) const override
     {
@@ -67,7 +80,7 @@ public:
         if (faults.flipFirst && from == 0 && count > 0) {
             out[0] = *faults.flipFirst;
         }
-        return core::Size<core::bytes>(static_cast<std::int64_t>(count));
+        return toldCount(count, faults);
     }
 
     // uses-cert: stamp GOLD 7819-D7B3-A987-BD9F
