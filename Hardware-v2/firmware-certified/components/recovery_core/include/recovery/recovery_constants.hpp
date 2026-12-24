@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDF4-D11A-62DD-EC9F
+// uses-cert: stamp-file GOLD B105-54C0-E658-81EB
 /// @file
 /// Every value of the installer of the recovery image.
 #pragma once
@@ -29,6 +29,16 @@ constexpr std::string_view kParentSegment = "..";
 
 /// Longest address accepted.
 constexpr std::size_t kImageUrlMaxBytes = 256;
+
+/// What a version starts with.
+constexpr std::string_view kVersionPrefix = "v";
+
+/// What comes before the suffix of a version.
+constexpr char kSuffixSeparator = '-';
+
+/// Characters of the suffix of a version.
+constexpr std::string_view kSuffixCharacters =
+    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.";
 
 /// The hexadecimal digits of a digest, in the order of their values.
 constexpr std::string_view kHexDigits = "0123456789abcdef";
@@ -86,5 +96,28 @@ constexpr core::Size<core::bytes> kSectorBytes{4096};
 /// Bytes erased, or written, in one move, so the caller can give a heartbeat
 /// between two of them: a 64 KB block of the flash.
 constexpr core::Size<core::bytes> kEraseChunkBytes{0x10000};
+
+}  // namespace recovery
+
+namespace recovery {
+
+/// Bytes of the header of an image (esp_image_header_t).
+constexpr std::size_t kImageHeaderBytes = 24;
+
+/// Where the header counts the segments, and how many it may count.
+constexpr std::size_t kSegmentCountAt = 1;
+constexpr std::size_t kMaxSegments = 16;
+
+/// Where the header says whether a digest is appended, and how it says yes.
+constexpr std::size_t kHashAppendedAt = 23;
+constexpr std::byte kHashAppended{1};
+
+/// Bytes of the header of a segment, and where it says its length.
+constexpr std::size_t kSegmentHeaderBytes = 8;
+constexpr std::size_t kSegmentLengthAt = 4;
+
+/// The appended digest starts at the next multiple of this after the
+/// segments, which leaves room for the checksum byte.
+constexpr std::size_t kChecksumAlign = 16;
 
 }  // namespace recovery

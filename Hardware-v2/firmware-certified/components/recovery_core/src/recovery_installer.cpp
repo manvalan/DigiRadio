@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D298-6133-682E-827F
+// uses-cert: stamp-file GOLD DC13-8287-698D-DEA6
 /// @file
 /// The moves of the installer.
 
@@ -9,10 +9,10 @@
 
 namespace recovery {
 
-// uses-cert: stamp GOLD 4F65-0378-B646-A120
+// uses-cert: stamp GOLD 744E-349F-0410-A9D3
 RecoveryInstaller::RecoveryInstaller(const InstallerPorts& ports,
                                      const RecoveryEntry& entry) noexcept
-    : ports_(ports), entry_(&entry), journal_(ports.record, entry.digest())
+    : ports_(ports), entry_(&entry), journal_(ports.record, entry.fileDigest())
 {
 }
 

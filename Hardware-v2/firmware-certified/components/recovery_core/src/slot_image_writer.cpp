@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F8E-C76B-D6F5-BDA3
+// uses-cert: stamp-file GOLD 8CD0-51A8-1350-563E
 /// @file
 /// The order of the operations on the recovery slot.
 
@@ -64,14 +64,14 @@ ISlotFlash::Result SlotImageWriter::change() const
                          image_.first(headLength()));
 }
 
-// uses-cert: stamp GOLD 318E-3881-BF84-77EB
+// uses-cert: stamp GOLD E172-B089-BF71-BF5F
 SlotImageWriter::Outcome SlotImageWriter::readBack() const
 {
     const auto held = flash_->digest(entry_->size());
     if (!held) {
         return std::unexpected(InstallRefusal::Flash);
     }
-    if (*held != entry_->digest()) {
+    if (*held != entry_->fileDigest()) {
         return std::unexpected(InstallRefusal::Digest);
     }
     return {};

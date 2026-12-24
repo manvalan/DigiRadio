@@ -14,7 +14,7 @@
 namespace recovery {
 
 /// Reads what the conditions and the rule of the slot need, and judges them.
-// uses-cert: stamp GOLD 43F5-ADCF-08FA-BDEA
+// uses-cert: stamp GOLD 9F82-1DBB-2FA8-7AE5
 class InstallGate {
 public:
     /// Nothing, or the first condition that does not hold. The board is

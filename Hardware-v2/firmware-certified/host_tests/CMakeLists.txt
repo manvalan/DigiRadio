@@ -4336,6 +4336,8 @@ add_test(NAME chip_identity_source_tests COMMAND chip_identity_source_tests)
 add_library(recovery_core
   ../components/recovery_core/src/digest_hex.cpp
   ../components/recovery_core/src/image_url.cpp
+  ../components/recovery_core/src/image_version.cpp
+  ../components/recovery_core/src/app_image.cpp
   ../components/recovery_core/src/recovery_entry.cpp
   ../components/recovery_core/src/install_preconditions.cpp
   ../components/recovery_core/src/recovery_target.cpp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E027-EDFE-1612-D718
+// uses-cert: stamp-file GOLD BBD5-34EA-AA57-9CBA
 /// @file
 /// Reading the conditions of an installation.
 
@@ -9,7 +9,7 @@
 
 namespace recovery {
 
-// uses-cert: stamp GOLD 389F-714E-9247-589E
+// uses-cert: stamp GOLD 70B9-77CD-E4FC-3709
 std::expected<void, InstallRefusal> InstallGate::pass(
     const InstallerPorts& ports, const RecoveryEntry& entry)
 {
@@ -18,7 +18,7 @@ std::expected<void, InstallRefusal> InstallGate::pass(
         .and_then([&ports] { return checkTarget(ports.slots); })
         .and_then([&] {
             return InstallPreconditions::check(
-                {board, entry.digest(), ports.record.read(),
+                {board, entry.fileDigest(), ports.record.read(),
                  slotDigest(ports.flash, entry.size())});
         });
 }

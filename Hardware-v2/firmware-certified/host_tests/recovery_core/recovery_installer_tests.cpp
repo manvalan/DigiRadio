@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BC7-69DA-2474-7969
+// uses-cert: stamp-file GOLD 53D4-24DE-B387-5EDA
 /// @file
 /// Host tests of the installer of the recovery image, one move at a time.
 
@@ -223,14 +223,15 @@ TEST(RecoveryInstaller, CountsTheTriesCutByAPowerLoss)
     EXPECT_EQ(bench.recordedStage(), InstallStage::Failed);
 }
 
-// uses-cert: stamp GOLD B3C4-C817-70AD-6A65
+// uses-cert: stamp GOLD F20B-17E8-7CC3-DFAA
 TEST(RecoveryInstaller, GivesANewDigestThreeNewTries)
 {
     Bench bench;
     bench.radio.record.kept =
-        recordOf(bench.entry.digest(), kAllAttempts, InstallStage::Failed);
+        recordOf(bench.entry.fileDigest(), kAllAttempts, InstallStage::Failed);
     bench.radio.source.published = oldRecoveryImage();
     bench.radio.source.published[kBodyByte] = kErased;
+    seal(bench.radio.source.published);
     bench.entry = entryOf(bench.radio.source.published);
 
     EXPECT_EQ(bench.restart(), std::nullopt);

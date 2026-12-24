@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00C4-660B-163F-7F4B
+// uses-cert: stamp-file GOLD 7896-0B49-5404-BA65
 /// @file
 /// The checks of a downloaded recovery image, before the flash is touched.
 #pragma once
@@ -14,11 +14,12 @@
 namespace recovery {
 
 /// Says whether the bytes in memory are the recovery image of an entry.
-// uses-cert: stamp GOLD 5350-632F-1E0E-6E63
+// uses-cert: stamp GOLD ED7E-507A-8A87-0381
 class ImageCheck {
 public:
-    /// Nothing, or the first check the bytes fail: length, digest, magic of
-    /// the application, marker of a recovery image.
+    /// Nothing, or the first check the bytes fail: length, digest of the
+    /// file, magic of the application, marker of a recovery image, appended
+    /// digest that matches the content and is approved.
     [[nodiscard]] static std::expected<void, InstallRefusal> check(
         const RecoveryEntry& entry, std::span<const std::byte> image,
         const ISha256& sha);
@@ -26,6 +27,9 @@ public:
 private:
     [[nodiscard]] static std::expected<void, InstallRefusal> checkKind(
         std::span<const std::byte> image) noexcept;
+    [[nodiscard]] static std::expected<void, InstallRefusal> checkApproval(
+        const RecoveryEntry& entry, std::span<const std::byte> image,
+        const ISha256& sha);
     [[nodiscard]] static bool isApplication(
         std::span<const std::byte> image) noexcept;
     [[nodiscard]] static bool isRecovery(

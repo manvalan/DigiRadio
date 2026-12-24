@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D0DA-EE66-884D-82FD
+// uses-cert: stamp-file GOLD 3EAC-C105-1C74-9DCA
 /// @file
 /// Values of the host tests of recovery_core.
 #pragma once
@@ -46,6 +46,16 @@ constexpr std::array<std::string_view, 4> kRefusedDigests = {
     "00FF0123456789abcdef0123456789abcdef0123456789abcdef0123456789ab",
     "0gff0123456789abcdef0123456789abcdef0123456789abcdef0123456789ab"};
 
+/// The version the manifest offers, and others it may offer.
+constexpr std::string_view kVersion = "v1.2.3";
+constexpr std::array<std::string_view, 3> kAcceptedVersions = {
+    "v0.13.2", "v1.0.0-rc1", "v10.20.30-beta.2-hotfix"};
+
+/// Texts that are no version vX.Y.Z[-suffix].
+constexpr std::array<std::string_view, 10> kRefusedVersions = {
+    "",       "v",      "1.2.3",   "V1.2.3",     "v1.2",
+    "v1.2.3.", "v01.2.3", "v1.2.3-", "v1.2.3 rc1", "v1.2.3+1"};
+
 /// A length an image may have.
 constexpr core::Size<core::bytes> kImageBytes{0x2A123};
 
@@ -73,7 +83,7 @@ constexpr std::uint8_t kAllAttempts = 3;
 namespace recovery_test {
 
 /// Length of the image the tests build, as a count.
-constexpr std::size_t kImageLength = 0x2A123;
+constexpr std::size_t kImageLength = 0x2A130;
 
 /// Where its marker sits: across an edge of 64 KB.
 constexpr std::size_t kMarkerAt = 0x1FFF5;
@@ -94,6 +104,30 @@ constexpr std::byte kErased{0xFF};
 
 /// A byte of the body of the image.
 constexpr std::byte kBodyFill{0x5C};
+
+/// Where the header of an image says how many segments it has, and whether
+/// a digest follows them; where the length of the first segment is.
+constexpr std::size_t kSegmentCountAt = 1;
+constexpr std::size_t kHashAppendedAt = 23;
+constexpr std::size_t kSegmentLengthAt = 28;
+
+/// Where the data of the first segment starts.
+constexpr std::size_t kSegmentDataAt = 32;
+
+/// Bytes of the digest appended to an image.
+constexpr std::size_t kDigestLength = 32;
+
+/// The values of those header bytes in an image of one segment.
+constexpr std::byte kOneSegment{1};
+constexpr std::byte kTwoSegments{2};
+constexpr std::byte kHashAppended{1};
+constexpr std::byte kNoHash{0};
+
+/// A segment length that runs past the file.
+constexpr std::byte kHugeLengthByte{0x7F};
+
+/// Which byte of a segment length is the highest.
+constexpr std::size_t kHighByte = 3;
 
 /// The hash of the fake SHA-256: FNV-1a on 64 bits.
 constexpr std::uint64_t kFnvBasis = 0xCBF29CE484222325U;

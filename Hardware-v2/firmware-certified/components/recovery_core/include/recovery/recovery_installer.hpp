@@ -21,7 +21,7 @@ namespace recovery {
 ///
 /// What it must remember across a restart is in the record: a new installer
 /// starts from the conditions and finds where things are.
-// uses-cert: stamp GOLD 7D77-F97A-666D-0226
+// uses-cert: stamp GOLD 1154-61A8-0983-A876
 class RecoveryInstaller {
 public:
     /// The ports and the entry, which outlive the installer.

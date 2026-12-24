@@ -19,7 +19,7 @@ namespace recovery {
 /// sector is written the slot has no app descriptor and reads as empty.
 ///
 /// The entry and the bytes, which passed ImageCheck, outlive the writer.
-// uses-cert: stamp GOLD B3E1-A137-55E1-1B4A
+// uses-cert: stamp GOLD A53B-DBFF-F421-8628
 class SlotImageWriter {
 public:
     /// Starts at the first erase.
