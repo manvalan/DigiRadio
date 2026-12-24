@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 398D-7AC6-796D-C923
+// uses-cert: stamp-file GOLD DAC8-C46C-2B32-9015
 /// @file
 /// Writes the members of the battery management.
 
@@ -123,13 +123,14 @@ void addChargerManagement(JsonBuilder& body,
                  wordOf(kLimitWords, reading.regulation->input));
 }
 
-// uses-cert: stamp GOLD 6D4A-B754-6C0F-7B81
+// uses-cert: stamp GOLD 519D-CF4F-DAAE-9B19
 void addGaugeManagement(JsonBuilder& body, const power::BatteryLevel& level,
-                        std::optional<power::VbusPresence> input)
+                        std::optional<power::VbusPresence> input,
+                        const std::optional<power::FullCharge>& full)
 {
     const power::GaugeService& service = level.service;
     body.addUnsigned(keys::kPercentShown,
-                     power::shownCharge(level.charge).value());
+                     power::shownCharge(level.charge, full).value());
     body.addText(keys::kGaugeSetup, wordOf(kSetupWords, service.setup));
     if (service.flags.has_value()) {
         body.addArray(keys::kGaugeAlerts, alertNames(*service.flags));

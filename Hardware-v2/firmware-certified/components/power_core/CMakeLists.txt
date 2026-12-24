@@ -12,7 +12,7 @@ idf_component_register(SRCS "src/charge_limit.cpp" "src/bq25896.cpp"
         "src/analog_auto_policy.cpp"
         "src/low_battery_tracker.cpp"
         "src/charger_upkeep.cpp" "src/charge_temperature.cpp"
-        "src/charge_level.cpp"
+        "src/charge_level.cpp" "src/full_mark.cpp"
         "src/gauge_keeper.cpp" "src/battery_runtime.cpp"
         "src/idle_off.cpp"
     INCLUDE_DIRS "include" REQUIRES platform_core boot_core)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16E8-6F4D-DBD7-1C73
+// uses-cert: stamp-file GOLD 69D0-E5C5-2782-6C76
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -50,6 +50,7 @@
 #include "composition/peripheral_diagnostics.hpp"
 #include "composition/platform_steps.hpp"
 #include "composition/power_side.hpp"
+#include "power_shell/nvs_full_charge.hpp"
 #include "net_shell/api_server.hpp"
 #include "net_shell/idf_work_signal.hpp"
 #include "net_shell/long_worker_task.hpp"
@@ -77,9 +78,8 @@ struct Foundations;
 struct Link;
 struct StorageSeams;
 
-/// Members of the health route that the web side owns: the identity the
-/// app reads, the recovery, password record, radio, access point and
-/// services sections.
+/// Health members the web side owns: the identity the app reads, the
+/// recovery, password record, radio, access point and services sections.
 // uses-cert: stamp GOLD 5CA4-47E5-65D5-73D4
 struct HealthMembers {
     /// Reads the running image and binds the recovery and access point
@@ -134,7 +134,7 @@ struct PowerChecks {
 };
 
 /// Self-test of the board and the platform steps of the start.
-// uses-cert: stamp GOLD A66A-B672-A7B7-099F
+// uses-cert: stamp GOLD 1819-3297-AB7B-E31C
 struct Diagnostics {
     /// Builds the self-test, the peripherals and the platform steps.
     explicit Diagnostics(const DiagnosticsParts& parts);
@@ -142,9 +142,8 @@ struct Diagnostics {
     /// Self-test runner of chapter 1.
     boot_shell::SelfTestRunner checks;
     /// Peripheral registry, built once the start reads the declared battery,
-    /// and the self-test with the peripheral summary the confirm reads. A
-    /// peripheral no step registered reads NotRun, so nothing confirms
-    /// without it.
+    /// and the self-test with the summary the confirm reads. A peripheral
+    /// no step registered reads NotRun, so nothing confirms without it.
     composition::PeripheralDiagnostics peripherals;
     /// Checks the platform steps record.
     composition::PlatformChecks platformChecks;
@@ -158,7 +157,7 @@ struct Diagnostics {
 
 /// The power stores and the power side: the declared battery, the stored
 /// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 4666-A23D-7702-ADBB
+// uses-cert: stamp GOLD 057F-8E7F-4957-CB68
 struct PowerStores {
     /// Builds the stores over the NVS seam and the side over the platform;
     /// the status cell is the one the health section reads.
@@ -167,6 +166,8 @@ struct PowerStores {
 
     /// The declared battery, in NVS.
     power_shell::NvsBatteryFitment fitment;
+    /// The full charge the app shows as 100 %, in NVS.
+    power_shell::NvsFullCharge fullCharge;
     /// The automatic power-on preference, in NVS.
     power_shell::NvsAnalogPreference preference;
     /// Gives the token of the boot preset when the policy allows it.
