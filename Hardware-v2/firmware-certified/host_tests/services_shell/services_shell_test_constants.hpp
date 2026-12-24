@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B6A6-AE1E-1005-5077
+// uses-cert: stamp-file GOLD 8C13-9BF9-87D8-AC2F
 /// @file
 /// Values used by the tests of the services shell.
 #pragma once
@@ -21,6 +21,17 @@ inline constexpr std::uint8_t kValueByte = 0x5A;
 /// lose keys only one by one.
 inline constexpr std::array<std::string_view, 3> kWholeEraseCalls{
     "nvs_erase_all", "nvs_flash_erase", "esp_partition_erase_range"};
+
+/// The one source that may erase a range: the installer of the recovery
+/// image, whose adapter changes nothing but an OTA slot.
+inline constexpr std::string_view kRangeEraseCall =
+    "esp_partition_erase_range";
+inline constexpr std::string_view kRangeEraseSource =
+    "idf_recovery_flash_api.cpp";
+
+/// What that source must name, to keep the erase off the data partitions.
+inline constexpr std::string_view kRangeEraseGuard =
+    "ESP_PARTITION_TYPE_APP";
 
 /// Endings of the files that hold firmware source.
 inline constexpr std::array<std::string_view, 2> kSourceEndings{".cpp",

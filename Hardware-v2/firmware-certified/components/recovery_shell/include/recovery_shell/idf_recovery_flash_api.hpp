@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7038-9A30-E5E9-8253
+// uses-cert: stamp-file GOLD 9456-8815-73BB-6D93
 /// @file
 /// ESP-IDF forwarders of the recovery flash seam. Target only.
 #pragma once
@@ -7,11 +7,12 @@
 
 namespace recovery_shell {
 
-/// esp_partition calls. It refuses the running partition on its own too.
-// uses-cert: stamp GOLD C6D3-AC96-52BE-18A1
+/// esp_partition calls. On its own too, it changes nothing but an OTA slot
+/// that is not running.
+// uses-cert: stamp GOLD FDF6-BB6E-7FF7-AFB4
 class IdfRecoveryFlashApi final : public IEspRecoveryFlashApi {
 public:
-    /// esp_partition_erase_range.
+    /// Erases a range of the slot, never the whole of a partition.
     [[nodiscard]] boot_shell::EspResult<void> erase(
         boot_shell::PartitionRef partition, std::size_t offset,
         std::size_t length) override;

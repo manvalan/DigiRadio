@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75BF-6583-A417-6A91
+// uses-cert: stamp-file GOLD 09CC-0136-F0BB-A604
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -173,10 +173,11 @@ Link::Link(RadioSeams& radio, TimeSeams& time)
 
 /// The roaming reads the station through the seam; it never moves while an
 /// update is being received.
-// uses-cert: stamp GOLD 710B-D253-3F57-2334
+// uses-cert: stamp GOLD F66B-8663-3345-F447
 Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
                  boot::IOtaSink& sink)
     : update(sink),
+      guard(update),
       radio(radio.roaming, radio.scan.turn),
       service(this->radio, update, status),
       poll(service, boot::kRoamPoll),
@@ -186,11 +187,12 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The identity is read from the app descriptor in flash, so the route
 /// never reads it on a request.
-// uses-cert: stamp GOLD 297B-8C69-6E1E-34FC
+// uses-cert: stamp GOLD CF5A-1C69-4200-480B
 HealthMembers::HealthMembers(const Foundations& base)
     : identity(composition::readRunningImage()),
       recovery(base.maintenance.start.safeReturn,
-               base.maintenance.start.brownouts),
+               base.maintenance.start.brownouts,
+               base.maintenance.start.install),
       apSection(base.maintenance.start.apState)
 {
 }
@@ -220,14 +222,14 @@ Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 66F8-2A1E-973F-51F0
+// uses-cert: stamp GOLD 0AD1-5DED-8382-9C6D
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
                      members.identity.source,
                      healthSections(base, members, power)),
       recoveryEndpoint(base.persistence.table, base.persistence.control),
-      upload(base.persistence.table, base.roaming.update,
+      upload(base.persistence.table, base.roaming.guard.sink,
              base.persistence.control),
       server(radio.http,
              boot_shell::ServerEndpoints{
@@ -362,7 +364,7 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD 0B82-9D72-325D-2C57
+// uses-cert: stamp GOLD 2072-2ABD-F328-F16A
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -376,7 +378,11 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
                                        base.maintenance.start.safeCopy.cell},
                          base.confirmation.gate.site.job,
                          base.bluetooth.speaker.ports(),
-                         web.power.cell()};
+                         web.power.cell(),
+                         RecoveryViews{base.persistence.table,
+                                       base.persistence.control,
+                                       base.roaming.guard.claim,
+                                       base.maintenance.start.install}};
 }
 
 }  // namespace

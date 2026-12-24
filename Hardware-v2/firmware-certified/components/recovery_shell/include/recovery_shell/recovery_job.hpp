@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 50B7-F54F-4FA4-BE2E
+// uses-cert: stamp-file GOLD 034F-0A8C-D134-928D
 /// @file
 /// The installation of the recovery image, as a job of the long worker.
 #pragma once
 
+#include <expected>
 #include <optional>
 
 #include "api/site_recovery.hpp"
@@ -31,10 +32,11 @@ struct RecoveryJobParts {
 };
 
 /// One run reads what is offered and ticks the installer until it rests,
-/// with a pause between two moves. The lock is held from before the last
-/// check of the conditions until the installer rests, whatever the outcome.
+/// with a pause between two moves. The lock is held during every move that
+/// may change the flash, and without a gap from the last check of the
+/// conditions until the installer rests, whatever the outcome.
 /// An entry that ended Done or Failed is left alone until the file changes.
-// uses-cert: stamp GOLD 7C87-FADD-5CA4-A3EC
+// uses-cert: stamp GOLD 874F-2BA1-D17C-52CE
 class RecoveryJob final : public net_shell::IBackgroundJob {
 public:
     /// Works with the parts.
@@ -49,9 +51,13 @@ public:
 
 private:
     void adopt(recovery::RecoveryEntry offer);
+    using Move =
+        std::expected<recovery::InstallStage, recovery::InstallRefusal>;
+
     [[nodiscard]] bool settled() const;
     void drive();
     void move();
+    void note(const Move& made);
     void survey();
     void publish();
 

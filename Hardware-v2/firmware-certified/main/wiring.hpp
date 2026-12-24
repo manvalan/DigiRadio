@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F5F-7F1C-E32B-87C2
+// uses-cert: stamp-file GOLD 08FE-2127-74B9-F74F
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -40,6 +40,7 @@
 #include "boot/network_stack_status.hpp"
 #include "boot/ota_activity_sink.hpp"
 #include "boot/ota_endpoint.hpp"
+#include "recovery_shell/claiming_ota_sink.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot/recovery_endpoint.hpp"
 #include "boot/roaming_service.hpp"
@@ -188,9 +189,25 @@ struct Link {
     boot_shell::IdfTaskApi& tasks;
 };
 
+/// Keeps an upload and the installer of the recovery image off each other.
+// uses-cert: stamp GOLD 4E20-3778-7112-38D3
+struct FlashGuard {
+    /// The upload reaches the given sink only while it holds the slot.
+    // uses-cert: stamp GOLD 38B6-010E-34F7-93B0
+    explicit FlashGuard(boot::IOtaSink& inner) noexcept
+        : sink(inner, claim)
+    {
+    }
+
+    /// Who writes the other slot.
+    recovery_shell::SlotClaim claim;
+    /// The sink of the upload route.
+    recovery_shell::ClaimingOtaSink sink;
+};
+
 /// Roaming between the nodes of the network: the update state that it reads,
 /// the service and what the Wi-Fi task runs.
-// uses-cert: stamp GOLD CF57-7BD1-DCEF-C08F
+// uses-cert: stamp GOLD 85C3-4615-1D7F-C38E
 struct Roaming {
     /// Builds the roaming over the radio seams, the station and the sink of
     /// the firmware image.
@@ -199,6 +216,8 @@ struct Roaming {
 
     /// Tells whether an update is being received: wraps the sink.
     boot::OtaActivitySink update;
+    /// The claim of the other slot, over the update state.
+    FlashGuard guard;
     /// Roaming interface of the core over the seam.
     boot_shell::EspWifiRoaming radio;
     /// Wi-Fi status: written by the Wi-Fi task, read by the health card.
@@ -332,7 +351,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD E01C-A1E9-5FDB-BE47
+// uses-cert: stamp GOLD 182E-1F89-11DB-F154
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B32C-6A3C-DEB1-15C2
+// uses-cert: stamp-file GOLD 20B2-91B0-67E3-C697
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -50,6 +50,7 @@
 #include "net_shell/api_server.hpp"
 #include "net_shell/idf_work_signal.hpp"
 #include "net_shell/long_worker_task.hpp"
+#include "recovery_wiring.hpp"
 #include "boot_shell/idf_deferring_api.hpp"
 #include "net_shell/idf_mdns_api.hpp"
 #include "api/audio_endpoint.hpp"
@@ -435,7 +436,7 @@ struct ApiSide {
 
 /// What the services read of the start: the network stack, the analog gate
 /// and the Bluetooth speaker.
-// uses-cert: stamp GOLD 9954-1896-68A6-D238
+// uses-cert: stamp GOLD 1E34-08D6-A934-F35F
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -449,6 +450,8 @@ struct ServicesViews {
     BtPorts bluetooth;
     /// Where the power monitor publishes.
     power::PowerStatusCell& power;
+    /// What the installer of the recovery image takes of the start.
+    RecoveryViews recovery;
 };
 
 /// The announcement of the board on the local network, tried again at a slow
@@ -469,9 +472,9 @@ struct MdnsSide {
 };
 
 /// The slow works of the services loop that are not of the services: the
-/// announcement and the read of the release site, with the long worker that
-/// runs it and the long routes.
-// uses-cert: stamp GOLD 2214-662A-E3BD-63D1
+/// announcement, the read of the release site and the installer of the
+/// recovery image, with the long worker that runs them and the long routes.
+// uses-cert: stamp GOLD 991E-5E92-7C93-7F53
 struct UpkeepSide {
     /// Builds them; starts nothing.
     UpkeepSide(const ServicesParts& parts, const ServicesViews& views);
@@ -482,7 +485,11 @@ struct UpkeepSide {
     LongSide longWork;
     /// Submits the read while the image is on trial and the network is up.
     composition::SiteReadPeriodic siteRead;
+    /// The installer of the recovery image.
+    RecoverySide recovery;
     /// The announcement, then the read.
+    boot::PeriodicPair reads;
+    /// Those two, then the installer.
     boot::PeriodicPair work;
 };
 

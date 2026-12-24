@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E663-7C14-4085-1B0D
+// uses-cert: stamp-file GOLD A617-3084-A000-F324
 /// @file
 /// One visit of the installer.
 
@@ -30,7 +30,7 @@ bool mayWrite(recovery::InstallStage stage) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD C0F4-A8ED-2431-BEEE
+// uses-cert: stamp GOLD E0F8-602E-710E-BAE5
 void RecoveryJob::run()
 {
     if (auto offer = parts_.offer.read()) {
@@ -45,7 +45,7 @@ void RecoveryJob::run()
 
 /// The entry is replaced in place, so the installer of the same file keeps
 /// the wait after a failed download.
-// uses-cert: stamp GOLD 1296-4789-438A-B3F5
+// uses-cert: stamp GOLD 4993-A064-280C-08B2
 void RecoveryJob::adopt(recovery::RecoveryEntry offer)
 {
     if (entry_ && entry_->fileDigest() != offer.fileDigest()) {
@@ -57,7 +57,7 @@ void RecoveryJob::adopt(recovery::RecoveryEntry offer)
     }
 }
 
-// uses-cert: stamp GOLD D739-B373-6CE6-9DED
+// uses-cert: stamp GOLD FE28-B120-CD4F-C0AD
 bool RecoveryJob::settled() const
 {
     const recovery::InstallStage stage = installer_->stage();
@@ -65,7 +65,7 @@ bool RecoveryJob::settled() const
            stage == recovery::InstallStage::Failed;
 }
 
-// uses-cert: stamp GOLD F069-5E43-01FF-EDBA
+// uses-cert: stamp GOLD 2536-8CA4-610E-46F8
 void RecoveryJob::drive()
 {
     const ReleaseAtEnd released{parts_.lock};
@@ -76,24 +76,45 @@ void RecoveryJob::drive()
     }
 }
 
-/// A stage that writes changes the slot, so it is read again afterwards.
-// uses-cert: stamp GOLD 99C2-84AB-3621-FE76
+/// The lock is taken before every move that may change the flash: all but
+/// the download, since opening may erase a slot left by a try that did not
+/// end. It is kept only from the last check of the conditions on.
+// uses-cert: stamp GOLD 3286-8038-F4BC-2327
 void RecoveryJob::move()
 {
-    if (mayWrite(installer_->stage())) {
+    const recovery::InstallStage from = installer_->stage();
+    if (from != recovery::InstallStage::Fetching) {
         parts_.lock.take();
-        slot_.reset();
     }
     const auto made = installer_->tick();
-    last_.reset();
-    if (!made) {
-        last_ = made.error();
+    if (!mayWrite(installer_->stage())) {
+        parts_.lock.release();
+    }
+    note(made);
+    if (mayWrite(from)) {
+        slot_.reset();
     }
     publish();
 }
 
+/// Keeps why the move stopped. A flash error or a last try may have left
+/// the slot empty, so it is read again.
+// uses-cert: stamp GOLD 3B4E-3959-7222-CB0B
+void RecoveryJob::note(const Move& made)
+{
+    last_.reset();
+    if (made) {
+        return;
+    }
+    last_ = made.error();
+    if (made.error() == recovery::InstallRefusal::Flash ||
+        made.error() == recovery::InstallRefusal::AttemptsExhausted) {
+        slot_.reset();
+    }
+}
+
 /// Reads the slot that does not run, unless it is known.
-// uses-cert: stamp GOLD 8524-9AC4-7E80-C9BD
+// uses-cert: stamp GOLD F6D6-F5BA-9672-E0D2
 void RecoveryJob::survey()
 {
     if (slot_) {
@@ -108,7 +129,7 @@ void RecoveryJob::survey()
     }
 }
 
-// uses-cert: stamp GOLD B3CE-C7D7-C3F4-CF5A
+// uses-cert: stamp GOLD 7C1D-2C72-590E-7B73
 void RecoveryJob::publish()
 {
     parts_.observer.onInstall(

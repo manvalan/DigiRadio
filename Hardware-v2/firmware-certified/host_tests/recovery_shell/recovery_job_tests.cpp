@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC6F-E505-7E28-0393
+// uses-cert: stamp-file GOLD 6234-00A0-DC24-F313
 /// @file
 /// The visits of the installer over the facts, the gate and the claim of
 /// the board, with the flash and the site of recovery_core in memory.
@@ -69,16 +69,76 @@ public:
     void wait(core::Delay<core::ms>) override { ++waits; }
 };
 
-// uses-cert: stamp GOLD 1B1C-0473-41E5-B106
-struct Rig {
+/// The slot, noting whether the gate was locked at each change.
+// uses-cert: stamp GOLD 91F3-F3AA-0E02-388F
+class GateWatchedFlash final : public recovery::ISlotFlash {
+public:
+    // uses-cert: stamp GOLD 2577-2D76-DC8C-B59C
+    GateWatchedFlash(recovery::ISlotFlash& inner,
+                     const platform::AnalogGate& gate)
+        : inner_(inner), gate_(gate)
+    {
+    }
+
+    /// Changes asked, and those asked with the gate open.
+    std::size_t changes = 0;
+    std::size_t unlocked = 0;
+
+    // uses-cert: stamp GOLD DBD2-7688-DEC2-37D0
+    Result erase(recovery::SlotOffset at,
+                 recovery::EraseChunk chunk) override
+    {
+        note();
+        return inner_.erase(at, chunk);
+    }
+    // uses-cert: stamp GOLD CBB0-7D50-73B2-D89F
+    Result write(recovery::SlotOffset at,
+                 std::span<const std::byte> data) override
+    {
+        note();
+        return inner_.write(at, data);
+    }
+    // uses-cert: stamp GOLD BDFC-82EF-F0EF-E3C0
+    std::expected<core::Sha256Digest, recovery::SlotFlashError> fileDigest(
+        recovery::ImageSize length) const override
+    {
+        return inner_.fileDigest(length);
+    }
+    std::expected<core::Sha256Digest, recovery::SlotFlashError>
+    // uses-cert: stamp GOLD 0168-ABCC-1187-D1A2
+    imageDigest() const override
+    {
+        return inner_.imageDigest();
+    }
+
+private:
+    // uses-cert: stamp GOLD CE30-33DE-C377-5499
+    void note()
+    {
+        ++changes;
+        unlocked += gate_.otaLocked() ? 0 : 1;
+    }
+
+    recovery::ISlotFlash& inner_;
+    const platform::AnalogGate& gate_;
+};
+
+/// The site, the radio and the pause.
+// uses-cert: stamp GOLD A45B-A714-6F5C-C40B
+struct RigParts {
     recovery_test::Radio radio;
-    FakeBoard board;
     FakeOffer offer;
     FakeDelay delay;
+};
+
+// uses-cert: stamp GOLD A0A9-BC01-49C0-40F4
+struct Rig : RigParts {
+    FakeBoard board;
+    GateWatchedFlash flash{radio.flash, board.domain.gate};
     AnalogAsker observer{board.domain.gate};
     recovery_shell::RecoveryJob job{
         {offer,
-         {board.facts, radio.slots, radio.record, radio.source, radio.flash,
+         {board.facts, radio.slots, radio.record, radio.source, flash,
           radio.sha, radio.clock},
          board.lock, delay, observer}};
 
@@ -126,7 +186,7 @@ TEST(RecoveryJob, OneVisitInstallsAndReportsTheSlot)
     rig.expectReleased();
 }
 
-// uses-cert: stamp GOLD B067-A474-0BD7-D4A2
+// uses-cert: stamp GOLD 66F1-B9A3-B693-6AB7
 TEST(RecoveryJob, AnAnalogOnIsRefusedFromTheFirstEraseToTheEnd)
 {
     Rig rig;
@@ -136,7 +196,7 @@ TEST(RecoveryJob, AnAnalogOnIsRefusedFromTheFirstEraseToTheEnd)
     const std::set<InstallStage> wanted = {
         InstallStage::Erasing, InstallStage::Writing,
         InstallStage::Sealing, InstallStage::Checking,
-        InstallStage::Recording, InstallStage::Done};
+        InstallStage::Recording};
     EXPECT_EQ(rig.lockedStages(), wanted);
     EXPECT_FALSE(rig.board.domain.gate.analogEnabled());
 }
@@ -211,4 +271,31 @@ TEST(RecoveryJob, WithNothingOfferedOnlyTheSlotIsTold)
     EXPECT_EQ(rig.observer.last.stage, InstallStage::Idle);
     EXPECT_EQ(rig.observer.last.slot, boot::SlotContent::Empty);
     EXPECT_EQ(rig.radio.source.fetches, 0U);
+}
+
+// uses-cert: stamp GOLD FDB2-4969-8805-7384
+TEST(RecoveryJob, TheSlotOfAnInterruptedTryIsErasedUnderTheLock)
+{
+    Rig rig;
+    rig.radio.record.kept = recovery_test::recordOf(
+        rig.offer.offered->fileDigest(), kAllTries,
+        InstallStage::Erasing);
+
+    rig.job.run();
+
+    EXPECT_EQ(rig.flash.changes, 1U);
+    EXPECT_EQ(rig.flash.unlocked, 0U);
+    EXPECT_EQ(rig.observer.last.stage, InstallStage::Failed);
+    rig.expectReleased();
+}
+
+// uses-cert: stamp GOLD 519C-3A3C-1FDC-F32F
+TEST(RecoveryJob, EveryChangeOfTheFlashIsMadeUnderTheLock)
+{
+    Rig rig;
+
+    rig.job.run();
+
+    EXPECT_GT(rig.flash.changes, 0U);
+    EXPECT_EQ(rig.flash.unlocked, 0U);
 }
