@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71D1-C979-71CC-05EF
+// uses-cert: stamp-file GOLD 1C38-63F3-E050-F359
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -95,6 +95,8 @@ constexpr std::array<ApiRoute, kAnalogRouteCount> kAnalogRoutes{{
      commands::CommandId::AnalogAutoOn, kMaxBodyBytes},
     {kAnalogAutoOffPath, boot::HttpMethod::Post,
      commands::CommandId::AnalogAutoOff, kMaxBodyBytes},
+    {kListenStopPath, boot::HttpMethod::Post,
+     commands::CommandId::AnalogOff, kMaxBodyBytes},
 }};
 
 /// The routes of Wi-Fi answered on the server task.
