@@ -4,6 +4,7 @@ idf_component_register(SRCS
     "src/mixer_state.cpp"
     "src/mixer_rules.cpp"
     "src/mixer_names.cpp"
+    "src/mixer_chip_state.cpp"
     "src/trim_glide.cpp"
     "src/compressor.cpp"
     "src/compressor_setup.cpp"

@@ -818,6 +818,7 @@ add_library(dsp_core
   ../components/dsp_core/src/mixer_state.cpp
   ../components/dsp_core/src/mixer_rules.cpp
   ../components/dsp_core/src/mixer_names.cpp
+  ../components/dsp_core/src/mixer_chip_state.cpp
   ../components/dsp_core/src/trim_glide.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
@@ -908,6 +909,7 @@ add_executable(dsp_core_tests
   dsp_core/adau_boot_tests.cpp
   dsp_core/mixer_state_tests.cpp
   dsp_core/mixer_rules_tests.cpp
+  dsp_core/mixer_chip_state_tests.cpp
   dsp_core/trim_glide_tests.cpp
   dsp_core/adau_registers_tests.cpp
   dsp_core/dsp_service_start_tests.cpp

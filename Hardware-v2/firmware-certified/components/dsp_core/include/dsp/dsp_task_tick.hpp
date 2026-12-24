@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 63A3-F430-E15C-2B8E
+// uses-cert: stamp-file GOLD B476-5555-DF34-6D87
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
 #pragma once
 
 #include <expected>
+#include <optional>
 
 #include "dsp/audio_controls.hpp"
 #include "dsp/audio_mailbox.hpp"
@@ -14,6 +15,7 @@
 #include "dsp/dsp_service.hpp"
 #include "dsp/feature_applier.hpp"
 #include "dsp/meter_sweeper.hpp"
+#include "dsp/mixer_chip_state.hpp"
 #include "dsp/path_controls.hpp"
 #include "dsp/sound_controls.hpp"
 #include "dsp/program_origin.hpp"
@@ -62,7 +64,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD 3D35-9B27-8BB9-B532
+// uses-cert: stamp GOLD 1E4F-E99E-7614-E7BD
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick. The sweeper must outlive the
@@ -97,6 +99,7 @@ private:
         std::unexpected(DspError::NotPowered);
     std::expected<EnhancementLevels, DspError> enhancements_ =
         std::unexpected(DspError::NotPowered);
+    std::optional<MixerChipState> mixer_{};
 };
 
 }  // namespace dsp
