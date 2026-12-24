@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9901-9AC9-ABFA-97EA
+// uses-cert: stamp-file GOLD 9CA4-13C7-024E-F8A2
 /// @file
 /// The sleep timer over its parts.
 #include "sleep_side.hpp"
@@ -17,10 +17,10 @@ SleepSources sleepSourcesOf(
             audio.services.library.playback};
 }
 
-// uses-cert: stamp GOLD A056-2CC2-0D10-A826
-SleepSide::SleepSide(
-    const SleepSources& sources, ListenSide& listening) noexcept
-    : desk(sources.analog),
+// uses-cert: stamp GOLD B252-F065-E805-396B
+SleepSide::SleepSide(const SleepSources& sources, ListenSide& listening,
+                     svc::SleepDesk& mailbox) noexcept
+    : desk(mailbox),
       output(sources.volume, sources.standby, sources.analog, sources.view),
       ending({listening.starter, listening.quiet}),
       runner(desk, output, ending),

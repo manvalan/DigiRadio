@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FA8-2F7F-F4F9-9A93
+// uses-cert: stamp-file GOLD C35D-44EC-1C20-B5C7
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
@@ -23,6 +23,8 @@
 #include "power_chapter_test_constants.hpp"
 #include "power_core_test_constants.hpp"
 #include "recording_i2c_bus.hpp"
+#include "sleep_fakes.hpp"
+#include "svc/sleep_runner.hpp"
 
 namespace {
 
@@ -46,12 +48,15 @@ struct Chips {
 };
 
 /// The stores and the command layer of the side.
-// uses-cert: stamp GOLD C9AC-7F4B-FC02-D7BD
+// uses-cert: stamp GOLD 7066-A05A-C91C-4866
 struct Stores {
     power_test::FakeBatteryFitment fitment;
     power_test::FakeAnalogPreference preference;
     power_test::FakeCoreTemperature temperature;
     commands::CommandDispatcher dispatcher;
+    /// The chosen volume, read by a sleep.
+    station_test::FakeKeyValueStore store;
+    svc::PlaybackMemory memory{store};
 };
 
 /// What the low battery acts on and where it publishes.
@@ -246,6 +251,29 @@ TEST(BatteryCutoff, NeverActsWithUsb)
     fallToCritical(rig);
     expectUntouched(rig);
     EXPECT_EQ(rig.state(), BatteryState::Normal);
+}
+
+// uses-cert: stamp GOLD 862C-AF45-4244-B213
+TEST(BatteryCutoff, CancelsTheSleepTimer)
+{
+    BatteryRig rig;
+    powerOn(rig);
+    auto& fakes = rig.watched.cutoff;
+    svc_test::FakeSleepBoard board{};
+    svc_test::FakeSleepEnd end{board};
+    svc::SleepOutput output{board, board, board,
+                            rig.stores.memory};
+    svc::SleepRunner sleep{fakes.desk, output, end};
+    ASSERT_TRUE(fakes.desk.request(svc::SleepStart{svc_test::kTwoMinutes}));
+    sleep.tick(rig.now);
+    ASSERT_EQ(fakes.desk.status().phase, svc::SleepPhase::Running);
+    fallToCritical(rig);
+    ASSERT_FALSE(rig.analogOn());
+    sleep.tick(rig.now);
+    EXPECT_EQ(fakes.desk.status().phase, svc::SleepPhase::Idle);
+    sleep.tick(rig.now + svc_test::kTwoMinutesMs);
+
+    EXPECT_EQ(board.state().log, std::vector<svc_test::Command>{});
 }
 
 // A gauge that does not acknowledge its probe is Absent.

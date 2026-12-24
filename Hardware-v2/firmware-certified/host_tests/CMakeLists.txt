@@ -3431,7 +3431,7 @@ add_executable(power_side_tests composition/power_side_tests.cpp)
 target_include_directories(power_side_tests PRIVATE power_core
   platform_core)
 target_link_libraries(power_side_tests PRIVATE composition
-  GTest::gtest_main)
+  svc_sleep GTest::gtest_main)
 add_test(NAME power_side_tests COMMAND power_side_tests)
 
 target_sources(composition PRIVATE
@@ -4312,9 +4312,10 @@ add_test(NAME low_battery_tracker_tests COMMAND low_battery_tracker_tests)
 
 add_executable(battery_cutoff_tests composition/battery_cutoff_tests.cpp)
 target_include_directories(battery_cutoff_tests PRIVATE power_core
-  platform_core)
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}/services)
 target_link_libraries(battery_cutoff_tests PRIVATE composition
-  GTest::gtest_main)
+  svc_sleep GTest::gtest_main)
 add_test(NAME battery_cutoff_tests COMMAND battery_cutoff_tests)
 
 add_executable(gauge_setup_tests power_core/gauge_setup_tests.cpp)
@@ -4393,7 +4394,7 @@ add_executable(listen_starter_tests composition/listen_starter_tests.cpp)
 target_include_directories(listen_starter_tests PRIVATE power_core
   platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(listen_starter_tests PRIVATE composition compose_lib
-  GTest::gtest_main)
+  svc_sleep GTest::gtest_main)
 add_test(NAME listen_starter_tests COMMAND listen_starter_tests)
 
 # ---- ordered switch-off and idle switch-off (audio completo) ----
@@ -4401,7 +4402,7 @@ add_executable(idle_listening_tests composition/idle_listening_tests.cpp)
 target_include_directories(idle_listening_tests PRIVATE power_core
   platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(idle_listening_tests PRIVATE composition compose_lib
-  GTest::gtest_main)
+  svc_sleep GTest::gtest_main)
 add_test(NAME idle_listening_tests COMMAND idle_listening_tests)
 
 add_executable(sleep_off_tests composition/sleep_off_tests.cpp)

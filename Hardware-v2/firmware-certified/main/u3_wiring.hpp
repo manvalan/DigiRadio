@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BD4-3BF3-DA1C-CCA8
+// uses-cert: stamp-file GOLD 5484-18D1-EE21-7300
 /// @file
 /// U3 without a filesystem: read by hand through its pads at the boot and
 /// in the services loop, for the flash_u3 check. No SPI3 and no esp_flash.
@@ -12,6 +12,7 @@
 #include "sleep_side.hpp"
 #include "storage/u3_reader.hpp"
 #include "storage_shell/idf_u3_bit_bang.hpp"
+#include "svc/sleep_desk.hpp"
 
 namespace firmware {
 
@@ -36,7 +37,7 @@ struct U3Side final : public core::IPeriodic {
 };
 
 /// What the services task ticks, and U3 that is one of its steps.
-// uses-cert: stamp GOLD CF76-5B18-7B6D-C4BC
+// uses-cert: stamp GOLD AD40-3698-767C-C35A
 struct ServicesLoop {
     /// Builds the loop; starts nothing. The power side, the audio loop and
     /// the parts of the listening and of the sleep must outlive it.
@@ -46,6 +47,8 @@ struct ServicesLoop {
 
     /// U3, read by hand.
     U3Side u3;
+    /// What is asked of the sleep; before the listening, which ends it.
+    svc::SleepDesk desk;
     /// The switch-on by listening, one of the steps.
     ListenSide listening;
     /// The sleep timer, one of the steps.

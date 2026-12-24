@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E30-F9C7-C2ED-C467
+// uses-cert: stamp-file GOLD D9B1-4D93-0D82-D503
 /// @file
 /// The sleep timer: its mailbox for the route, its run on the services loop
 /// and the ordered switch-off at the end of its time.
@@ -37,13 +37,14 @@ struct SleepSources {
 
 /// The sleep over the listening side. The timer lives in memory: a restart
 /// forgets it.
-// uses-cert: stamp GOLD 8313-6BCE-829E-A11E
+// uses-cert: stamp GOLD E3F2-8059-58FA-CE9F
 struct SleepSide {
-    /// Builds it; touches nothing. Both must outlive it.
-    SleepSide(const SleepSources& sources, ListenSide& listening) noexcept;
+    /// Builds it; touches nothing. All must outlive it.
+    SleepSide(const SleepSources& sources, ListenSide& listening,
+              svc::SleepDesk& mailbox) noexcept;
 
     /// What the sleep route asks, from any task.
-    svc::SleepDesk desk;
+    svc::SleepDesk& desk;
     /// Fades and restores the volume.
     svc::SleepOutput output;
     /// Switches off in order when the time is up.

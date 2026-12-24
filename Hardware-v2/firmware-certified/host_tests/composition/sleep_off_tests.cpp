@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0438-4560-9FB1-733A
+// uses-cert: stamp-file GOLD E783-0943-6FBD-A1A0
 /// @file
 /// Host tests of the end of the sleep timer over the real switch-off: the
 /// radio goes off as after the stop of a person, on battery and on USB.
@@ -11,6 +11,7 @@
 #include "composition/sleep_off.hpp"
 #include "idle_test_constants.hpp"
 #include "listen_rig.hpp"
+#include "person_command.hpp"
 #include "sleep_fakes.hpp"
 #include "svc/sleep_desk.hpp"
 #include "svc/sleep_runner.hpp"
@@ -30,38 +31,10 @@ using namespace idle_test;
 /// The station of these tests.
 const svc::TuneTarget kStation{svc::kFmMin};
 
-/// The analog supply as the sleep asks it.
-// uses-cert: stamp GOLD 0CB6-BB0B-6DF9-B41F
-class DomainStatus final : public svc::IAnalogStatus {
-public:
-    // uses-cert: stamp GOLD 87CE-B890-6469-54F1
-    explicit DomainStatus(const power::IAnalogControl& control) noexcept
-        : control_{control}
-    {
-    }
-
-    // uses-cert: stamp GOLD A9A0-C8E0-44B7-1D6C
-    [[nodiscard]] bool analogOn() const override
-    {
-        return control_.state(kSettled).state != AnalogState::Off;
-    }
-
-    // uses-cert: stamp GOLD 99D6-14A6-2E49-5288
-    [[nodiscard]] core::PowerEpoch powerEpoch() const override
-    {
-        return core::PowerEpoch::first();
-    }
-
-private:
-    const power::IAnalogControl& control_;
-};
-
 /// The listening rig with the sleep on top.
-// uses-cert: stamp GOLD CC70-32DE-560C-A865
+// uses-cert: stamp GOLD 62C5-02FF-D75F-F6A9
 struct SleepRig : ListenRig {
-    DomainStatus status{domain.control};
     svc_test::FakeSleepBoard board{};
-    svc::SleepDesk desk{status};
     svc::SleepOutput faded{board, ledger, status, memory.playback};
     composition::SleepOff ending{{starter, quiet}};
     svc::SleepRunner sleep{desk, faded, ending};
@@ -99,6 +72,13 @@ struct SleepRig : ListenRig {
     {
         round(svc_test::kTwoMinutesMs);
         round(svc_test::kTwoMinutesMs + power::kQuietSettle);
+    }
+
+    /// The stop of a person, over HTTP.
+    // uses-cert: stamp GOLD 1C46-152F-B2CF-A8FA
+    [[nodiscard]] bool stop()
+    {
+        return stopper.stop(commands::Channel::Http, kSettled).has_value();
     }
 
     // uses-cert: stamp GOLD 06BE-AC54-D73B-B8CE
@@ -151,6 +131,76 @@ TEST(SleepOff, APlayDuringTheTimerDoesNotCancelIt)
 
     EXPECT_TRUE(rig.off());
     EXPECT_FALSE(rig.listening());
+}
+
+// uses-cert: stamp GOLD FFBD-0CCD-9178-DB79
+TEST(SleepOff, AStopOfAPersonCancelsTheTimer)
+{
+    SleepRig rig;
+    rig.playing();
+    rig.startSleep();
+    ASSERT_TRUE(rig.stop());
+    rig.round(Ms{1});
+    EXPECT_EQ(rig.desk.status().phase, svc::SleepPhase::Idle);
+    rig.quiet.tick(kQuiet);
+    ASSERT_TRUE(rig.play(kStation));
+    rig.log.clear();
+    rig.expire();
+
+    EXPECT_EQ(rig.log, Calls{});
+    EXPECT_FALSE(rig.off());
+}
+
+// uses-cert: stamp GOLD BC0F-3DC9-7CF5-7E8E
+TEST(SleepOff, AStopWithTheAnalogAlreadyOffCancelsTheTimer)
+{
+    SleepRig rig;
+    rig.playing();
+    rig.startSleep();
+    ASSERT_TRUE(rig.stop());
+    rig.quiet.tick(kQuiet);
+    ASSERT_TRUE(rig.off());
+    rig.round(Ms{1});
+    ASSERT_TRUE(rig.play(kStation));
+    rig.starter.tick(kSettled);
+    rig.startSleep();
+    ASSERT_TRUE(rig.control.turnOff(power_test::command()));
+    ASSERT_TRUE(rig.stop());
+    rig.round(Ms{2});
+
+    EXPECT_EQ(rig.desk.status().phase, svc::SleepPhase::Idle);
+}
+
+// uses-cert: stamp GOLD 921D-36AA-4399-3CA9
+TEST(SleepOff, AStopWithNoTimerChangesNothingOfTheSleep)
+{
+    SleepRig rig;
+    rig.playing();
+    ASSERT_TRUE(rig.stop());
+    rig.round(Ms{1});
+
+    EXPECT_EQ(rig.desk.status().phase, svc::SleepPhase::Idle);
+    EXPECT_EQ(rig.board.state().log, std::vector<svc_test::Command>{});
+    EXPECT_EQ(rig.log, Calls{"mute"});
+}
+
+// uses-cert: stamp GOLD E7A3-95C9-EE73-58EF
+TEST(SleepOff, AStopDuringTheFadeKeepsTheOutputMuted)
+{
+    SleepRig rig;
+    rig.playing();
+    rig.startSleep();
+    const Ms fading = svc_test::kTwoMinutesMs - Ms{1};
+    rig.round(fading);
+    ASSERT_EQ(rig.desk.status().phase, svc::SleepPhase::Fading);
+    rig.board.state().log.clear();
+    ASSERT_TRUE(rig.stop());
+    // The sleep alone: the supplies are still up, only the mute holds.
+    rig.sleep.tick(core::Instant<core::ms>{fading});
+
+    EXPECT_EQ(rig.log, Calls{"mute"});
+    EXPECT_EQ(rig.board.state().log.size(), 1U);
+    EXPECT_EQ(rig.desk.status().phase, svc::SleepPhase::Idle);
 }
 
 // uses-cert: stamp GOLD E9EB-45E8-14B0-00DD

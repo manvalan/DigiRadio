@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10CA-C963-081E-977E
+// uses-cert: stamp-file GOLD C8C8-309E-98D4-9765
 /// @file
 /// Composition of U3 without a filesystem and of the services loop.
 #include "u3_wiring.hpp"
@@ -36,12 +36,13 @@ void U3Side::tick(core::Instant<core::ms> now)
 }
 
 /// U3 comes last: its read never delays the power side.
-// uses-cert: stamp GOLD DA48-2231-0594-3A4B
+// uses-cert: stamp GOLD 7E93-C5DF-7FD1-0193
 ServicesLoop::ServicesLoop(core::IPeriodic& power, core::IPeriodic& audio,
                            const ListenSideParts& listen,
                            const SleepSources& timer) noexcept
-    : listening(listen),
-      sleep(timer, listening),
+    : desk(timer.analog),
+      listening(listen, desk),
+      sleep(timer, listening, desk),
       work(stepList({&power, &audio, &listening.starter, &sleep.paced,
                      &listening.quiet, &listening.keeper, &u3}))
 {

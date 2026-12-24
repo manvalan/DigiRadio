@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 77F9-7F23-AA6B-F225
+// uses-cert: stamp-file GOLD DD92-E2FF-8DF8-4EA7
 /// @file
 /// What is asked of a sleep and what it says about itself.
 #pragma once
@@ -36,8 +36,17 @@ struct SleepYield {
     bool operator==(const SleepYield&) const = default;
 };
 
+/// The radio is being switched off: the sleep is over. Unlike a cancel it
+/// puts the volume back and leaves standby alone, so nothing unmutes.
+// uses-cert: stamp GOLD F4A6-40B1-3A7A-B573
+struct SleepStop {
+    /// There is only one.
+    bool operator==(const SleepStop&) const = default;
+};
+
 /// One request to the sleep.
-using SleepRequest = std::variant<SleepStart, SleepCancel, SleepYield>;
+using SleepRequest =
+    std::variant<SleepStart, SleepCancel, SleepYield, SleepStop>;
 
 /// Where the sleep is.
 enum class SleepPhase : std::uint8_t {

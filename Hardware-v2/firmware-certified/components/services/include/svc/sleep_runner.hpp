@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE94-8E76-F99F-831A
+// uses-cert: stamp-file GOLD 8B30-3534-D66D-0C69
 /// @file
 /// The states of a sleep, moved by requests and by the monotonic clock.
 #pragma once
@@ -15,7 +15,7 @@ namespace svc {
 
 /// Runs the sleep on the one task of the services. A failed wake is tried
 /// again at the next tick.
-// uses-cert: stamp GOLD F3F7-06FD-8613-899E
+// uses-cert: stamp GOLD FB38-82D9-B938-EA38
 class SleepRunner final : public core::IPeriodic {
 public:
     /// All three must outlive this.
@@ -35,6 +35,10 @@ private:
 
     /// Gives the sleep up.
     void cancel();
+
+    /// Forgets the timer as the radio goes off: the volume goes back, the
+    /// standby stays.
+    void stop();
 
     /// Does what the clock asks for.
     void advance(core::Instant<core::ms> now);
