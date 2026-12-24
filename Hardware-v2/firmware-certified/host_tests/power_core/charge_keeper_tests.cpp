@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D8C-8FFF-07CD-217E
+// uses-cert: stamp-file GOLD 689A-E6D9-7EE7-5950
 /// @file
 /// Host tests of the charge enable that follows the declared battery.
 
@@ -37,12 +37,13 @@ std::optional<power::FaultReading> present(power::ChargerByte raw)
 }
 
 /// A keeper over a charger left as the start-up leaves it.
-// uses-cert: stamp GOLD BA0D-5987-351A-2C51
+// uses-cert: stamp GOLD 35A2-B18B-B646-2183
 struct KeeperRig {
-    // uses-cert: stamp GOLD F37A-3524-7894-2E90
+    // uses-cert: stamp GOLD 5029-7961-1F33-6EE2
     explicit KeeperRig(const platform::PlatformResult<power::StartupReport>&
                            boot = power::StartupReport{})
-        : keeper{{charger, fitment, power::ChargeSafety::fromBoot(boot)}}
+        : keeper{{charger, fitment, power::ChargeSafety::fromBoot(boot),
+                  *power::ChargeLimit::make(power::kMaxCharge)}}
     {
         (void)charger.configureSafeCharge(
             *power::ChargeLimit::make(power::kMaxCharge));

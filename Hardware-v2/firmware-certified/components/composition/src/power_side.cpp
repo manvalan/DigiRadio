@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBDC-0D22-3DD9-25D5
+// uses-cert: stamp-file GOLD F685-2FDF-D756-1F79
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -10,13 +10,14 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD 67C3-0999-1DB2-277C
+// uses-cert: stamp GOLD DCFA-6199-1857-2149
 PowerRuntime::PowerRuntime(
     const PowerParts& parts, PowerLatches& latches, const StartFacts& facts,
     const commands::CommandDispatcher& dispatcher) noexcept
     : keeper(power::ChargeKeeperParts{.charger = parts.charger,
                                       .fitment = parts.fitment,
-                                      .safety = facts.charge}),
+                                      .safety = facts.charge,
+                                      .limit = parts.limit}),
       monitor(parts.charger, parts.gauge, parts.alert, keeper),
       control(parts.gate, facts.charge,
               power::PresetSources{.preference = parts.preference,

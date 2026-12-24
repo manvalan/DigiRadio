@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0091-DE92-4F06-DC1E
+// uses-cert: stamp-file GOLD C08D-7AAD-29B6-BA38
 /// @file
 /// Register transfers of the BQ25896.
 #include "power/bq25896_io.hpp"
@@ -19,7 +19,7 @@ constexpr platform::I2cTimeout kTimeout = platform::kI2cDefaultTimeout;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 015E-EEF2-11E1-73E0
+// uses-cert: stamp GOLD 3F6A-73F4-E5F1-E675
 platform::PlatformResult<ChargerByte> Bq25896Io::read(ChargerRegister reg)
 {
     const std::array<std::uint8_t, 1> request{reg.value()};
@@ -35,7 +35,7 @@ platform::PlatformResult<ChargerByte> Bq25896Io::read(ChargerRegister reg)
     return ChargerByte{reply.front()};
 }
 
-// uses-cert: stamp GOLD ECDB-7F6C-0AA0-2AE3
+// uses-cert: stamp GOLD 68C6-81E9-EFC5-1651
 platform::PlatformStatus Bq25896Io::confirmIdentity()
 {
     if (identity_.load() == ChargerIdentity::Unread) {
@@ -55,7 +55,7 @@ platform::PlatformStatus Bq25896Io::confirmIdentity()
     return {};
 }
 
-// uses-cert: stamp GOLD B40F-A9C1-CC01-CC2A
+// uses-cert: stamp GOLD 5F1F-4CA4-C0FC-3F9E
 platform::PlatformStatus Bq25896Io::write(
     ChargerRegister reg, ChargerByte value)
 {
@@ -67,7 +67,7 @@ platform::PlatformStatus Bq25896Io::write(
     return bus_.write(platform::kAddrBq25896, data, kTimeout);
 }
 
-// uses-cert: stamp GOLD 07B2-558E-3A6A-D4C7
+// uses-cert: stamp GOLD B36A-1600-B675-30EE
 platform::PlatformStatus Bq25896Io::update(const FieldWrite& field)
 {
     const auto old = read(field.reg());
@@ -84,17 +84,30 @@ platform::PlatformStatus Bq25896Io::update(const FieldWrite& field)
     return verify(field);
 }
 
-// uses-cert: stamp GOLD 8518-1800-1CDD-B31F
+// uses-cert: stamp GOLD 3A09-6FD6-3668-2614
 platform::PlatformStatus Bq25896Io::verify(const FieldWrite& field)
+{
+    const auto match = compare(field);
+    if (!match.has_value()) {
+        return std::unexpected(match.error());
+    }
+    if (*match == FieldMatch::Differs) {
+        return std::unexpected(platform::PlatformError::Driver);
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD 61E1-EF0C-885E-FC10
+platform::PlatformResult<FieldMatch> Bq25896Io::compare(
+    const FieldWrite& field)
 {
     const auto actual = read(field.reg());
     if (!actual.has_value()) {
         return std::unexpected(actual.error());
     }
-    if ((actual->value() & field.mask().value()) != field.content().value()) {
-        return std::unexpected(platform::PlatformError::Driver);
-    }
-    return {};
+    return (actual->value() & field.mask().value()) == field.content().value()
+        ? FieldMatch::Same
+        : FieldMatch::Differs;
 }
 
 }  // namespace power

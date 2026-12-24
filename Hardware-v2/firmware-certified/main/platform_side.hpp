@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A742-86B3-644F-4AC8
+// uses-cert: stamp-file GOLD 4E60-9B68-9DF4-96C2
 /// @file
 /// The platform groups of the board: the analog power switch and pins, the
 /// gate over them, the I2C bus, the charger and the EEPROM.
@@ -48,12 +48,14 @@ struct BusSide {
 
 /// The charger and the power boot that leaves the analog domain off and
 /// the charge configured and off, with the gauge and the alert line.
-// uses-cert: stamp GOLD CB47-0846-1034-9AE8
+// uses-cert: stamp GOLD 70FE-73CF-E161-BA4E
 struct ChargeSide {
     /// Builds the charger over the bus and the boot over the gate.
     ChargeSide(platform::AnalogGate& gate, platform::II2cBus& bus);
     /// The charger.
     power::Bq25896 charger;
+    /// The charge current the boot and the charge keeper ask for.
+    power::ChargeLimit limit;
     /// Safe state of the power parts.
     power::PowerBoot boot;
     /// PWR_ALERT, an input pulled up by R11.

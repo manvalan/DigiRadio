@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD BF82-45B4-01DF-0D78
+// uses-cert: stamp-file GOLD FED1-FBE8-2DA3-3737
 /// @file
 /// What the charge keeper decided at its last round, and why.
 #pragma once
 
 #include <cstdint>
 
+#include "core/id.hpp"
 #include "power/i_battery_fitment.hpp"
 
 namespace power {
@@ -23,7 +24,20 @@ enum class ChargeHoldReason : std::uint8_t {
     Fault,
     /// The fault cleared less than kFaultCooling ago.
     FaultCooling,
+    /// The die temperature of the ESP32 is out of the charge window.
+    Temperature,
 };
+
+/// Family of the counts of new start-ups of the charger.
+// uses-cert: stamp GOLD B010-AA79-EFE2-D811
+struct ReapplyTag {
+    /// Width of the count.
+    using Rep = std::uint32_t;
+};
+
+/// Times the safe configuration was written again since the start: after
+/// the chip lost it, or after a failed start-up.
+using ReapplyCount = core::Id<ReapplyTag>;
 
 /// What is known of CHG_CONFIG after the round.
 enum class ChargeState : std::uint8_t {
@@ -37,7 +51,7 @@ enum class ChargeState : std::uint8_t {
 
 /// The outcome of one round of the keeper. By default, before the first
 /// round, nothing is known of the charge.
-// uses-cert: stamp GOLD 1BA6-33CA-2798-9AC8
+// uses-cert: stamp GOLD 2664-8621-6903-EA79
 struct ChargeDecision {
     /// CHG_CONFIG after the round.
     ChargeState state{ChargeState::Unknown};
@@ -45,6 +59,8 @@ struct ChargeDecision {
     ChargeHoldReason reason{ChargeHoldReason::None};
     /// The declaration the round acted on.
     BatteryFitted battery{BatteryFitted::No};
+    /// New start-ups of the charger so far.
+    ReapplyCount reapplied{0};
 };
 
 }  // namespace power

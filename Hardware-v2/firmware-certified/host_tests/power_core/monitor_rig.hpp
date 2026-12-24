@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 931D-E1E7-B3F9-699D
+// uses-cert: stamp-file GOLD 5B81-EB72-6F1B-5078
 /// @file
 /// A power monitor over a fake charger, gauge and alert line, shared by the
 /// tests of the monitor.
@@ -33,7 +33,7 @@ struct FakeBoard {
 };
 
 /// A monitor over a fake charger, gauge and alert line.
-// uses-cert: stamp GOLD 20DA-A2ED-98DF-7DCA
+// uses-cert: stamp GOLD C00D-B6D4-F5F4-CBD9
 struct MonitorRig : FakeBoard {
     // uses-cert: stamp GOLD 0377-0045-8E75-804B
     MonitorRig() { pin.setInputLevel(core::PinLevel::High); }
@@ -64,7 +64,8 @@ struct MonitorRig : FakeBoard {
     power_test::FakeBatteryFitment fitment;
     power::ChargeKeeper keeper{
         {charger, fitment,
-         power::ChargeSafety::fromBoot(power::StartupReport{})}};
+         power::ChargeSafety::fromBoot(power::StartupReport{}),
+         *power::ChargeLimit::make(power::kMaxCharge)}};
     power::PowerMonitor monitor{charger, gauge, alert, keeper};
 };
 

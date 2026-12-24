@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A6A-3560-E40F-626D
+// uses-cert: stamp-file GOLD D27A-8C9A-7987-82D5
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -25,10 +25,12 @@
 namespace composition {
 
 /// The drivers and stores the power side is built over. All outlive it.
-// uses-cert: stamp GOLD 8C63-40C6-DA05-CE98
+// uses-cert: stamp GOLD F360-51A7-BC79-1BD3
 struct PowerParts {
     /// The charger, configured by the start-up.
     power::Bq25896& charger;
+    /// The charge current the start-up asked for.
+    power::ChargeLimit limit;
     /// The fuel gauge.
     power::Max17048& gauge;
     /// The alert line of the charger and the gauge.
@@ -65,7 +67,7 @@ struct PowerLatches {
 };
 
 /// The parts that need the outcome of the start-up.
-// uses-cert: stamp GOLD B0A9-005F-0B7D-277B
+// uses-cert: stamp GOLD C644-DEAE-4FF8-2252
 struct PowerRuntime {
     /// Builds the keeper, the monitor and the control over the parts.
     PowerRuntime(const PowerParts& parts, PowerLatches& latches,

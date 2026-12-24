@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39E7-7BA9-D4C3-BEB3
+// uses-cert: stamp-file GOLD E790-EC78-175E-A6A5
 /// @file
 /// Host tests of the power side that the start completes: nothing runs
 /// before start(), an unsafe start-up keeps the domain off, a safe one lets
@@ -65,7 +65,7 @@ struct PowerChips {
 };
 
 /// The power side over the fake chips and the fake domain.
-// uses-cert: stamp GOLD AA0E-9B97-F522-6AFC
+// uses-cert: stamp GOLD 7E24-8C76-E26D-DBD5
 struct SideRig : PowerChips {
     /// True when the enable line of the analog domain is high.
     // uses-cert: stamp GOLD 212B-7883-5117-58AF
@@ -80,6 +80,8 @@ struct SideRig : PowerChips {
     commands::CommandDispatcher dispatcher;
     composition::PowerSide side{
         composition::PowerParts{.charger = charger,
+                                .limit = *power::ChargeLimit::make(
+                                    power::kMaxCharge),
                                 .gauge = gauge,
                                 .alert = alert,
                                 .fitment = fitment,

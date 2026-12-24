@@ -1060,7 +1060,9 @@ add_library(power_core
   ../components/power_core/src/power_boot.cpp
   ../components/power_core/src/analog_control.cpp
   ../components/power_core/src/analog_auto_policy.cpp
-  ../components/power_core/src/low_battery_tracker.cpp)
+  ../components/power_core/src/low_battery_tracker.cpp
+  ../components/power_core/src/charger_upkeep.cpp
+  ../components/power_core/src/charge_temperature.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
 target_link_libraries(power_core PUBLIC platform_core boot_core)

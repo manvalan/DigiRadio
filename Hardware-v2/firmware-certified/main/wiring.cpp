@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3675-82A7-26D5-658D
+// uses-cert: stamp-file GOLD F48B-2130-FC99-8852
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -272,13 +272,14 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 
 /// The stores read and write through the NVS seam; the side is built over
 /// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD 7C69-D32A-EF88-1AA2
+// uses-cert: stamp GOLD 3DB4-C87F-9809-0AE9
 PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
                          power::PowerStatusCell& cell)
     : fitment(nvs),
       preference(nvs),
       dispatcher(),
       side(composition::PowerParts{.charger = platform.charge.charger,
+                                   .limit = platform.charge.limit,
                                    .gauge = platform.charge.gauge,
                                    .alert = platform.charge.alert,
                                    .fitment = fitment,

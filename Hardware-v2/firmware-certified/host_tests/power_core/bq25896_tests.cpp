@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 427E-1D61-B325-A101
+// uses-cert: stamp-file GOLD 7286-22EB-62F3-A51A
 /// @file
 /// Host tests of the safe charge configuration of the BQ25896.
 
@@ -132,6 +132,93 @@ TEST(Bq25896, WritesTheSafeValuesAndKeepsTheOtherBits)
               power_test::kSafeConfigByte);
 }
 
+// uses-cert: stamp GOLD 6C76-5F6A-BA9D-92D0
+TEST(Bq25896, WritesTheChargeProfile)
+{
+    RecordingI2cBus bus;
+    ASSERT_TRUE(configure(bus).has_value());
+    EXPECT_EQ(bus.byteAt(power::kRegChargeTermination),
+              power_test::kSafeTerminationByte);
+    EXPECT_EQ(bus.byteAt(power::kRegThermalControl),
+              power_test::kSafeThermalByte);
+}
+
+// uses-cert: stamp GOLD D898-6C18-5B98-7DEA
+TEST(Bq25896, ProfileThatDoesNotStickLeavesTheChargeOff)
+{
+    expectEndsNotCharging({.stuckWrite = power::kRegThermalControl},
+                          PlatformError::Driver);
+    expectEndsNotCharging({.refusedWrite = power::kRegChargeTermination},
+                          PlatformError::Nack);
+}
+
+// uses-cert: stamp GOLD EDFC-D58D-5A6A-C860
+TEST(Bq25896Audit, IntactAfterTheStartUpAndWritesNothing)
+{
+    RecordingI2cBus bus;
+    power::Bq25896 charger{bus};
+    const auto limit = power::ChargeLimit::make(power::kMaxCharge);
+    ASSERT_TRUE(charger.configureSafeCharge(*limit).has_value());
+    const std::size_t before = bus.writes().size();
+    const auto audit = charger.auditSafeSettings(*limit);
+    ASSERT_TRUE(audit.has_value());
+    EXPECT_EQ(*audit, power::SettingsAudit::Intact);
+    EXPECT_EQ(bus.writes().size(), before);
+}
+
+// uses-cert: stamp GOLD 64C6-20DF-1EB3-9C98
+TEST(Bq25896Audit, ChargerBackAtItsDefaultsIsChanged)
+{
+    RecordingI2cBus bus;
+    power::Bq25896 charger{bus};
+    const auto limit = power::ChargeLimit::make(power::kMaxCharge);
+    ASSERT_TRUE(charger.configureSafeCharge(*limit).has_value());
+    bus.setByte(power::kRegChargeCurrent, power_test::kResetChargeByte);
+    const auto audit = charger.auditSafeSettings(*limit);
+    ASSERT_TRUE(audit.has_value());
+    EXPECT_EQ(*audit, power::SettingsAudit::Changed);
+}
+
+// uses-cert: stamp GOLD 3C1A-95F0-12E6-BE21
+TEST(Bq25896Audit, LostProfileIsChanged)
+{
+    RecordingI2cBus bus;
+    power::Bq25896 charger{bus};
+    const auto limit = power::ChargeLimit::make(power::kMaxCharge);
+    ASSERT_TRUE(charger.configureSafeCharge(*limit).has_value());
+    bus.setByte(power::kRegThermalControl, power_test::kResetThermalByte);
+    const auto audit = charger.auditSafeSettings(*limit);
+    ASSERT_TRUE(audit.has_value());
+    EXPECT_EQ(*audit, power::SettingsAudit::Changed);
+}
+
+// uses-cert: stamp GOLD EE64-A60B-3B43-B203
+TEST(Bq25896Audit, UnreadableRegisterIsItsError)
+{
+    RecordingI2cBus bus;
+    power::Bq25896 charger{bus};
+    const auto limit = power::ChargeLimit::make(power::kMaxCharge);
+    ASSERT_TRUE(charger.configureSafeCharge(*limit).has_value());
+    bus.inject({.refusedRead = power::kRegTimerControl,
+                .readError = PlatformError::Timeout});
+    const auto audit = charger.auditSafeSettings(*limit);
+    ASSERT_FALSE(audit.has_value());
+    EXPECT_EQ(audit.error(), PlatformError::Timeout);
+}
+
+// uses-cert: stamp GOLD 2E8F-01CF-90E9-B5FF
+TEST(Bq25896Audit, OtherPartIsWrongDevice)
+{
+    RecordingI2cBus bus;
+    bus.setByte(kPartRegister, power_test::kLowPartByte);
+    power::Bq25896 charger{bus};
+    const auto limit = power::ChargeLimit::make(power::kMaxCharge);
+    const auto audit = charger.auditSafeSettings(*limit);
+    ASSERT_FALSE(audit.has_value());
+    EXPECT_EQ(audit.error(), PlatformError::WrongDevice);
+    EXPECT_TRUE(bus.writes().empty());
+}
+
 // uses-cert: stamp GOLD D555-CC8E-8549-881A
 TEST(Bq25896, KeepsTheBitAboveTheChargeCurrent)
 {
@@ -142,14 +229,14 @@ TEST(Bq25896, KeepsTheBitAboveTheChargeCurrent)
               power_test::kSafePumpxChargeByte);
 }
 
-// uses-cert: stamp GOLD 4D8C-0F5A-289D-AC07
+// uses-cert: stamp GOLD 5839-6A6A-1AEA-C733
 TEST(Bq25896, LimitsTheCurrentBeforeAnythingElse)
 {
     RecordingI2cBus bus;
     ASSERT_TRUE(configure(bus).has_value());
     ASSERT_EQ(bus.writes().size(), power_test::kSafeWriteCount);
     EXPECT_EQ(bus.writes().front().reg, power::kRegChargeCurrent);
-    EXPECT_EQ(bus.writes().back().reg, power::kRegPowerOnConfig);
+    EXPECT_EQ(bus.writes().back().reg, power::kRegThermalControl);
     EXPECT_TRUE(chargeWritesAreSafe(bus));
 }
 
@@ -198,7 +285,7 @@ TEST(Bq25896, ChargeEnabledAgainBeforeTheWatchdogIsOffIsNotOk)
                   PlatformError::Driver, power_test::kWritesUpToWatchdog);
 }
 
-// uses-cert: stamp GOLD CB2B-4C02-A7AC-6C9A
+// uses-cert: stamp GOLD 48F0-1327-3C51-7A32
 TEST(Bq25896, SysMinThatDoesNotStickIsNotOk)
 {
     RecordingI2cBus bus;
@@ -208,7 +295,7 @@ TEST(Bq25896, SysMinThatDoesNotStickIsNotOk)
     const auto report = configure(bus);
     ASSERT_FALSE(report.has_value());
     EXPECT_EQ(report.error(), PlatformError::Driver);
-    EXPECT_EQ(bus.writes().size(), power_test::kSafeWriteCount + 1);
+    EXPECT_EQ(bus.writes().size(), power_test::kSysMinWrite + 1);
     EXPECT_TRUE(endsAskingChargeOff(bus));
 }
 

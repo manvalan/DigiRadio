@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F63A-B462-7B65-7117
+// uses-cert: stamp-file GOLD DB85-91E4-2DD9-AE28
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
@@ -60,7 +60,7 @@ struct Watched {
 };
 
 /// The power side on the battery alone, ticked once a second.
-// uses-cert: stamp GOLD 84D9-A006-46EC-423E
+// uses-cert: stamp GOLD A873-638E-E54F-81FD
 struct BatteryRig {
     // uses-cert: stamp GOLD A48E-0E1B-3717-89BD
     BatteryRig()
@@ -147,6 +147,8 @@ struct BatteryRig {
     Watched watched;
     composition::PowerSide side{
         composition::PowerParts{.charger = chips.charger,
+                                .limit = *power::ChargeLimit::make(
+                                    power::kMaxCharge),
                                 .gauge = chips.gauge,
                                 .alert = chips.alert,
                                 .fitment = stores.fitment,

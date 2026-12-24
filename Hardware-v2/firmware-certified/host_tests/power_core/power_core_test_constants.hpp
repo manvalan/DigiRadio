@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28AD-F247-A505-DDA8
+// uses-cert: stamp-file GOLD 2180-B9BA-C9AA-4F58
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -35,14 +35,23 @@ constexpr std::uint8_t kResetChargeByte = 0x20;
 constexpr std::uint8_t kResetTimerByte = 0x9D;
 /// REG03 byte after chip reset: SYS_MIN 3.5 V.
 constexpr std::uint8_t kResetConfigByte = 0x1A;
+/// REG05 byte after chip reset: IPRECHG 128 mA, ITERM 256 mA.
+constexpr std::uint8_t kResetTerminationByte = 0x13;
+/// REG05 byte expected: IPRECHG 128 mA, ITERM 128 mA.
+constexpr std::uint8_t kSafeTerminationByte = 0x11;
+/// REG08 byte after chip reset: TREG 120 degrees Celsius.
+constexpr std::uint8_t kResetThermalByte = 0x03;
+/// REG08 byte expected: TREG 80 degrees Celsius.
+constexpr std::uint8_t kSafeThermalByte = 0x01;
 /// REG04 byte with EN_PUMPX set and the reset current.
 constexpr std::uint8_t kPumpxChargeByte = 0xA0;
 /// REG04 byte expected from the chip reset value: 1024 mA.
 constexpr std::uint8_t kSafeChargeByte = 0x10;
 /// REG04 byte expected with EN_PUMPX kept: 1024 mA.
 constexpr std::uint8_t kSafePumpxChargeByte = 0x90;
-/// REG07 byte expected: watchdog off, other bits as after reset.
-constexpr std::uint8_t kSafeTimerByte = 0x8D;
+/// REG07 byte expected: watchdog off, safety timer on at 8 h, other bits
+/// as after reset.
+constexpr std::uint8_t kSafeTimerByte = 0x8B;
 /// REG03 byte expected: charge off, SYS_MIN 3.7 V, the rest as after reset.
 constexpr std::uint8_t kSafeConfigByte = 0x0E;
 /// REG03 byte expected once a fitted battery is charged.
@@ -68,12 +77,12 @@ constexpr std::uint8_t kMiddlePartByte = 0x12;
 /// REG14 byte with the highest bit of PN[2:0] (bit 5) set.
 constexpr std::uint8_t kHighPartByte = 0x22;
 /// Writes of a complete safe configuration.
-constexpr std::size_t kSafeWriteCount = 4;
+constexpr std::size_t kSafeWriteCount = 7;
 /// Writes up to the charge disable, the second one.
 constexpr std::size_t kWritesUpToChargeOff = 2;
 /// Writes up to the watchdog, the third one.
 constexpr std::size_t kWritesUpToWatchdog = 3;
-/// Ordinal of the SYS_MIN write, the last one of a safe configuration.
+/// Ordinal of the SYS_MIN write, the first one of the charge profile.
 constexpr std::size_t kSysMinWrite = 4;
 
 /// REG0B CHRG_STAT 00, every other bit clear: not charging.

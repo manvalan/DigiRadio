@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDFA-1AE0-B1CC-AFAA
+// uses-cert: stamp-file GOLD 43C0-3080-81CB-E19C
 /// @file
 /// Times of the power chapter. This file holds values only, so that every
 /// number has one name.
@@ -23,5 +23,9 @@ constexpr core::Delay<core::ms> kAnalogAutoDelay{10000};
 /// Time the charge stays off after a fault has cleared
 /// (gestione-alimentazione.md, section 3, level 3).
 constexpr core::Delay<core::ms> kFaultCooling{60000};
+
+/// Time between two new start-ups of a charger whose start-up failed
+/// (batteria/02-analisi-piano.md, 2.a).
+constexpr core::Delay<core::ms> kSafetyRetry{60000};
 
 }  // namespace power

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 73D2-42B7-DECB-6417
+// uses-cert: stamp-file GOLD 3B1F-A2F1-9109-91D7
 /// @file
 /// Host tests of the "power" health member.
 
@@ -52,7 +52,7 @@ struct FakeBoard {
 };
 
 /// A started charger with a declared battery, watched by a monitor.
-// uses-cert: stamp GOLD FEAA-5577-3D93-4307
+// uses-cert: stamp GOLD 332C-537E-2D54-DCE5
 struct MonitorRig : FakeBoard {
     // uses-cert: stamp GOLD 972C-4DFB-7BF4-37D3
     MonitorRig()
@@ -68,7 +68,8 @@ struct MonitorRig : FakeBoard {
     power_test::FakeBatteryFitment fitment;
     power::ChargeKeeper keeper{
         {charger, fitment,
-         power::ChargeSafety::fromBoot(power::StartupReport{})}};
+         power::ChargeSafety::fromBoot(power::StartupReport{}),
+         *power::ChargeLimit::make(power::kMaxCharge)}};
     power::PowerMonitor monitor{charger, gauge, alert, keeper};
 };
 
