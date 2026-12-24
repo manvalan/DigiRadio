@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B22-5946-D775-5005
+// uses-cert: stamp-file GOLD 6AC5-A1C6-F1CE-4AE9
 /// @file
 /// The diag check of the DSP, answered from the published status.
 #pragma once
@@ -16,7 +16,8 @@ namespace dsp_ports {
 /// NotRun, "starting", until the start of the DSP reports, so that it can be
 /// registered before any task runs. A program that does not parse makes it
 /// Failed, "bad_program". Once watching it is Passed only while the
-/// firmware's program runs on a core seen running, Failed with the reason
+/// firmware's program runs on a core seen running ("ok prog=" and the start
+/// of its digest), Failed with the reason
 /// otherwise, NotRun while the supply is off, the start has no verdict or
 /// the chip is lent. That reading carries the instant of the status, which
 /// the DSP task publishes at every period: the registry finds the pass of a

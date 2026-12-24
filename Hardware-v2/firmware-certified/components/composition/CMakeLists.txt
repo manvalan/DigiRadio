@@ -1,7 +1,8 @@
 idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src/board_diag_source.cpp"
+    "src/chip_identity_source.cpp"
     "src/idf_running_image.cpp" "src/idf_sta_mac.cpp"
-    "src/late_analog_control.cpp" "src/battery_update_power.cpp"
-    "src/mdns_periodic.cpp"
+    "src/late_analog_control.cpp" "src/late_restart_quiet.cpp"
+    "src/battery_update_power.cpp" "src/mdns_periodic.cpp"
     "src/late_i2c_bus.cpp" "src/late_tuner_control.cpp"
     "src/late_radio_scan.cpp"
     "src/safe_network_status_adapter.cpp"
@@ -14,5 +15,5 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     "src/battery_cutoff.cpp"
     INCLUDE_DIRS "include"
     REQUIRES boot_core commands diag_api diag_core net_api net_shell radio_core
-        platform_core power_core services storage_core
+        platform_core power_core storage_core services
     PRIV_REQUIRES esp_app_format esp_hw_support)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5237-C10F-3060-A4E6
+// uses-cert: stamp-file GOLD E763-43E7-934B-4270
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -294,12 +294,22 @@ constexpr char kJsonBtField[] = "bt";
 
 /// Member of "bt" with the PROFILE the module had before it was written.
 constexpr char kJsonProfileBeforeField[] = "profile_before";
+/// Members of "bt" about the stream the module told.
+constexpr char kJsonI2sRateField[] = "i2s_rate_hz";
+constexpr char kJsonA2dpRateField[] = "a2dp_rate_hz";
+constexpr char kJsonCodecField[] = "codec";
+constexpr char kJsonEarlyStreamField[] = "streaming_before_dsp";
+constexpr char kJsonDiscardedField[] = "discarded_lines";
+/// Names of the codecs, as "codec" writes them.
+constexpr char kJsonCodecSbc[] = "sbc";
+constexpr char kJsonCodecAac[] = "aac";
 
 /// Names of the states of the Bluetooth module, in the order of BtStatus.
 constexpr char kJsonBtNotStarted[] = "not_started";
 constexpr char kJsonBtAnalogOff[] = "analog_off";
 constexpr char kJsonBtResetting[] = "resetting";
 constexpr char kJsonBtWaitingModule[] = "waiting";
+constexpr char kJsonBtWaitingDsp[] = "waiting_dsp";
 constexpr char kJsonBtConfiguring[] = "configuring";
 constexpr char kJsonBtReady[] = "ready";
 constexpr char kJsonBtNoAnswer[] = "no_answer";
@@ -334,6 +344,18 @@ constexpr char kJsonConfirmStableWriteField[] = "confirm_stable_write";
 
 /// Member with the answer of the release site about the running image.
 constexpr char kJsonConfirmSiteField[] = "confirm_site";
+
+/// Member with what is wrong with the confirmation of the running image.
+constexpr char kJsonConfirmFaultField[] = "confirm_fault";
+
+/// Nothing is wrong.
+constexpr char kJsonConfirmFaultNone[] = "none";
+
+/// A Required check was not registered, or its registration was refused.
+constexpr char kJsonConfirmFaultMissing[] = "missing_required";
+
+/// The rejection failed: nothing more is tried until the next boot.
+constexpr char kJsonConfirmFaultReject[] = "reject_failed";
 
 /// The site has not been asked in this boot.
 constexpr char kJsonSiteNotAsked[] = "not_asked";

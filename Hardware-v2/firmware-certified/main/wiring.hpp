@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2386-F91D-309F-C2B5
+// uses-cert: stamp-file GOLD 18A6-17B1-40DE-3505
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -45,6 +45,7 @@
 #include "boot/roaming_service.hpp"
 #include "board_parts.hpp"
 #include "bt_speaker_side.hpp"
+#include "start_status.hpp"
 #include "composition/bt_check.hpp"
 #include "boot/stability_record.hpp"
 #include "boot_shell/board_health_source.hpp"
@@ -206,30 +207,6 @@ struct MaintenanceCrypto {
     ble_maint::HashPasswordCheck check;
 };
 
-/// The state of the copy of the network and its member of the card.
-// uses-cert: stamp GOLD 9B7B-4B15-9EC5-1A48
-struct SafeCopyReport {
-    /// Written by the Wi-Fi task.
-    boot::MirrorStatusCell cell;
-    /// Reads the cell.
-    boot::SafeCopySection section{cell};
-};
-
-/// What the start and the Wi-Fi task publish for the health card.
-// uses-cert: stamp GOLD 0FCA-60D3-F40E-B219
-struct StartStatus {
-    /// Whether the start found Wi-Fi credentials.
-    boot::CredentialPresenceCell wifiPresence;
-    /// Whether the network stack started.
-    boot::NetworkStackStatusCell stackStatus;
-    /// Whether a return to the safe image failed.
-    boot::SafeReturnStatusCell safeReturn;
-    /// State of the setup access point, also read by the pages.
-    setup_ap::ApStateCell apState;
-    /// Whether the safe image holds the network in use.
-    SafeCopyReport safeCopy;
-};
-
 // uses-cert: stamp GOLD 6B8E-9B68-D2AB-9CE1
 struct MaintenanceGuard {
     /// Builds the guard and the presence it reads, over the board clock.
@@ -313,7 +290,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD 0DBE-F0A6-6B9F-3937
+// uses-cert: stamp GOLD 495D-40D2-BE16-39E0
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -357,7 +334,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 1AB0-1C6F-935C-618C
+// uses-cert: stamp GOLD 664D-526F-D186-B5A1
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
@@ -451,7 +428,7 @@ struct BleSide {
 };
 
 /// The whole board; it lives in the frame of the parking entry point.
-// uses-cert: stamp GOLD 5089-3D59-AB69-EB48
+// uses-cert: stamp GOLD 729A-A954-82F0-1AA0
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

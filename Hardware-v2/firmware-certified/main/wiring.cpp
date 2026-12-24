@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 87EB-3D17-525C-8723
+// uses-cert: stamp-file GOLD BE2F-138A-62EB-19BF
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -91,7 +91,7 @@ boot_shell::PeriodicPlan blePlan()
 }
 
 /// What the confirm cycle reads of the confirmation of the image.
-// uses-cert: stamp GOLD 28B4-86F8-C3E4-C3AA
+// uses-cert: stamp GOLD A47D-063C-2BE1-EEFC
 boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 {
     return boot::ConfirmConditions{confirmation.analog,
@@ -99,7 +99,8 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
                                    confirmation.consent,
                                    confirmation.gate.progress,
                                    confirmation.gate.stability,
-                                   confirmation.siteHook};
+                                   confirmation.siteHook,
+                                   confirmation.gate.fallback.restart};
 }
 
 /// Members the components add to the health card. The list cannot be
@@ -121,7 +122,7 @@ boot::HealthSections healthSections(const Foundations& base,
 }
 
 /// Every collaborator of the boot path.
-// uses-cert: stamp GOLD 6F44-3793-1398-EEF3
+// uses-cert: stamp GOLD D71F-82FC-2471-8EA1
 boot::Services bootServices(const SupervisionParts& parts,
                             boot::IHealthSource& health,
                             Confirmation& confirmation)
@@ -131,7 +132,10 @@ boot::Services bootServices(const SupervisionParts& parts,
         boot::RecoveryServices{parts.persistence.button, parts.link.delay,
                                parts.persistence.table,
                                parts.persistence.control,
-                               parts.maintenance.start.safeReturn},
+                               parts.maintenance.start.safeReturn,
+                               {parts.persistence.history,
+                                parts.persistence.history,
+                                parts.maintenance.start.brownouts}},
         networkServices(parts),
         health,
         parts.diagnostics.peripherals,
@@ -182,10 +186,11 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The identity is read from the app descriptor in flash, so the route
 /// never reads it on a request.
-// uses-cert: stamp GOLD 0AB8-BDB2-BAA0-669D
+// uses-cert: stamp GOLD 297B-8C69-6E1E-34FC
 HealthMembers::HealthMembers(const Foundations& base)
     : identity(composition::readRunningImage()),
-      recovery(base.maintenance.start.safeReturn),
+      recovery(base.maintenance.start.safeReturn,
+               base.maintenance.start.brownouts),
       apSection(base.maintenance.start.apState)
 {
 }
@@ -215,10 +220,11 @@ Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 3604-39AB-EC91-E92C
+// uses-cert: stamp GOLD AAC1-B5E4-68D4-FD6E
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
-      healthEndpoint(bridge, boot::BuildInfo{kFirmwareName}, members.identity,
+      healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
+                     members.identity.source,
                      healthSections(base, members, power)),
       recoveryEndpoint(base.persistence.table, base.persistence.control),
       upload(base.persistence.table, base.roaming.update,
@@ -251,7 +257,7 @@ Diagnostics::Diagnostics(const DiagnosticsParts& parts)
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD C399-F935-85B6-3249
+// uses-cert: stamp GOLD F459-FAA3-0A16-3FE9
 Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -268,6 +274,7 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
                wifiPlan())
 {
     parts.web.bridge.bind(health);
+    parts.web.members.identity.source.bind(parts.diagnostics.peripherals);
 }
 
 /// The stores read and write through the NVS seam; the side is built over
@@ -293,7 +300,7 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD C3C7-B98F-8C3D-BDFA
+// uses-cert: stamp GOLD 3283-E719-8C0F-1231
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views.power),
       upkeep(parts, views),
@@ -310,6 +317,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
       radio(parts, views.analog),
       api(parts, power,
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
+                    audio.dsp.exchange.meters.port,
                     stationPortsOf(audio, parts.link.clock),
                     views.bluetooth},
           ApiStart{views.system, upkeep.longWork})
@@ -377,18 +385,19 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 }  // namespace
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 60C2-004E-40E9-D6C9
+// uses-cert: stamp GOLD 137A-2042-704C-FFB1
 Board::Board()
     : base(seams),
       web(base, seams.radio),
-      diagnostics(DiagnosticsParts{seams.storage, base, web.members.identity}),
+      diagnostics(DiagnosticsParts{seams.storage, base,
+                                   web.members.identity.cache}),
       supervision(SupervisionParts{seams.storage, base.persistence, base.link,
                                    web, diagnostics, base.roaming,
                                    base.maintenance},
                   base.confirmation),
       services(ServicesParts{base.platform, seams.storage, base.link,
                              supervision.run, seams.radio.http, diagnostics,
-                             web.members.identity},
+                             web.members.identity.cache},
                servicesViews(base, web, seams)),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
@@ -449,11 +458,15 @@ void runPlatformSteps(Board& board)
 /// continue.
 /// U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 5CE0-CB07-EC12-6F98
+/// The restart after a failed rejection gets the mute, before the confirm
+/// task starts.
+// uses-cert: stamp GOLD 65AF-A000-E3B9-7B7A
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
     Services& services = board.services;
+    board.base.confirmation.gate.fallback.quiet.attach(
+        services.audio.dsp.exchange.sources.mute);
     services.power.side.start(composition::StartFacts{
         .charge = power::ChargeSafety::fromBoot(
             board.diagnostics.platformSteps.startup()),

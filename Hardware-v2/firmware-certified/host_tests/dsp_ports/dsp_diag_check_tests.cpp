@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 02B9-6888-2AC0-7F12
+// uses-cert: stamp-file GOLD 86B1-212E-E293-D8D7
 /// @file
 /// Host tests of the diag check of the DSP, over the real task tick and the
 /// real registry.
@@ -7,10 +7,12 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <string>
 #include <string_view>
 #include <thread>
 
 #include "../diag_core/diag_fakes.hpp"
+#include "dsp/dsp_image_constants.hpp"
 #include "dsp/dsp_service_constants.hpp"
 #include "dsp_ports/dsp_diag_check.hpp"
 #include "dsp_ports/dsp_diag_constants.hpp"
@@ -75,6 +77,14 @@ struct CheckBench : PendingBench {
     }
 };
 
+/// The words of a passed check: "ok" and which program the firmware holds.
+// uses-cert: stamp GOLD 2016-5289-DA30-BA3E
+std::string runningDetail()
+{
+    return std::string{diag::kOkDetail} + " prog="
+        + std::string{dsp::kImageV5Sha256.substr(0, test::kShownHashDigits)};
+}
+
 /// Outcome and words of a reading.
 // uses-cert: stamp GOLD C389-48EC-29CA-CACD
 void expectReading(const diag::Reading& reading, Outcome outcome,
@@ -125,12 +135,12 @@ TEST(DspDiagCheck, DoesNotRunWhileRunningWithTheCoreNotYetSeen)
     expectReading(bench.reading(), Outcome::NotRun, kDspStartingDetail);
 }
 
-// uses-cert: stamp GOLD ED84-A9A7-2F55-3177
+// uses-cert: stamp GOLD F467-0EB3-EEA9-7268
 TEST(DspDiagCheck, PassesOnceTheProgramRuns)
 {
     CheckBench bench;
     bench.period();
-    expectReading(bench.reading(), Outcome::Passed, diag::kOkDetail);
+    expectReading(bench.reading(), Outcome::Passed, runningDetail());
 }
 
 // uses-cert: stamp GOLD 83CC-CC54-C693-2C12
@@ -179,7 +189,7 @@ TEST(DspDiagCheck, NamesEveryCauseOfAFailedState)
     }
 }
 
-// uses-cert: stamp GOLD 638D-AE07-2A71-943A
+// uses-cert: stamp GOLD B1C6-BAB1-EEE1-69C9
 TEST(DspDiagCheck, FailsWhileTheCoreIsNotSeenAndPassesWhenItIsBack)
 {
     CheckBench bench;
@@ -192,10 +202,10 @@ TEST(DspDiagCheck, FailsWhileTheCoreIsNotSeenAndPassesWhenItIsBack)
                   "core_not_running status=0x0000 pll=0x0001");
     bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kCoreRunning);
     bench.period();
-    expectReading(bench.reading(), Outcome::Passed, diag::kOkDetail);
+    expectReading(bench.reading(), Outcome::Passed, runningDetail());
 }
 
-// uses-cert: stamp GOLD 4A58-C640-90C8-4FC1
+// uses-cert: stamp GOLD E546-7E45-C928-36F5
 TEST(DspDiagCheck, FailsOnALostCoreUntilANewStartSucceeds)
 {
     CheckBench bench;
@@ -210,10 +220,10 @@ TEST(DspDiagCheck, FailsOnALostCoreUntilANewStartSucceeds)
     bench.period();
     bench.board.power.switchOn();
     bench.period();
-    expectReading(bench.reading(), Outcome::Passed, diag::kOkDetail);
+    expectReading(bench.reading(), Outcome::Passed, runningDetail());
 }
 
-// uses-cert: stamp GOLD 36B3-C345-F5D2-483B
+// uses-cert: stamp GOLD D4FB-A2D0-4C77-4392
 TEST(DspDiagCheck, FailsWhileTheChipHoldsAForeignProgram)
 {
     CheckBench bench;
@@ -223,7 +233,7 @@ TEST(DspDiagCheck, FailsWhileTheChipHoldsAForeignProgram)
     expectReading(bench.reading(), Outcome::Failed, "foreign_program");
     bench.origin.firmwareLoaded();
     bench.period();
-    expectReading(bench.reading(), Outcome::Passed, diag::kOkDetail);
+    expectReading(bench.reading(), Outcome::Passed, runningDetail());
 }
 
 // uses-cert: stamp GOLD 9163-FA1F-0840-C63A

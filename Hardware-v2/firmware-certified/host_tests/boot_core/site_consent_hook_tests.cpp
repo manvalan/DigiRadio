@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15C9-51AB-C6F0-6555
+// uses-cert: stamp-file GOLD 7345-B791-91E8-C246
 /// @file
 /// Host tests of the consent from the release site: asked at every step until
 /// the yes, only on trial, after the hour, the checks and the network.
@@ -318,7 +318,7 @@ TEST_F(SiteConsentTest, TheSiteIsAskedAboutTheAppendedNotTheElfDigest)
     EXPECT_NE(two.runningImageDigest(), fakes::runningImage());
 }
 
-// uses-cert: stamp GOLD E7AA-95F7-D728-9918
+// uses-cert: stamp GOLD 1FE9-239D-13BD-C63B
 TEST_F(SiteConsentTest, ADigestThatCannotBeReadGivesNoConsent)
 {
     board_.site.image.failRead();
@@ -330,7 +330,8 @@ TEST_F(SiteConsentTest, ADigestThatCannotBeReadGivesNoConsent)
     const StartClock clock;
     const boot::ConfirmSection section{
         boot::ConfirmReadings{board_.window, board_.consent,
-                              board_.stability, board_.site.hook},
+                              board_.stability, board_.site.hook,
+                              board_.progress},
         clock};
     EXPECT_NE(section.renderValue().value().text().find(
                   "\"confirm_site\":\"withheld\""),
@@ -367,7 +368,7 @@ TEST_F(SiteConsentTest, TheConsentWaitsForTheHeldProgress)
 
 /// A slow site must not hold the consent route: the read of the site is made
 /// with the progress released.
-// uses-cert: stamp GOLD CCDC-3BF5-D136-FCDA
+// uses-cert: stamp GOLD 2C94-23A9-B7F7-9AD1
 TEST_F(SiteConsentTest, TheSiteIsAskedWithTheProgressReleased)
 {
     const ProgressProbingApproval approval{board_.progress};
@@ -378,7 +379,8 @@ TEST_F(SiteConsentTest, TheSiteIsAskedWithTheProgressReleased)
             health_, selfTest_, control_,
             boot::ConfirmConditions{board_.analog, board_.window,
                                     board_.consent, board_.progress,
-                                    board_.stability, hook}},
+                                    board_.stability, hook,
+                                    board_.rejection.restart}},
         boot::kConfirmAnalogWindow};
     static_cast<void>(cycle.step(at(boot_test::kOneHourMs)));
     EXPECT_EQ(approval.seen(), SeenProgress::Free);

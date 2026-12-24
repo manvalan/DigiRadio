@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 928E-08B9-9869-4979
+// uses-cert: stamp-file GOLD BCD6-BF3F-3A5A-A46B
 /// @file
 /// Host tests of the translation of a sound profile into the DSP command.
 
@@ -83,7 +83,7 @@ TEST(SourceSoundMapping, TrimsTheInputOfTheSource)
 }
 
 /// The factory profile asks for the program alone.
-// uses-cert: stamp GOLD E6CF-0C2E-F861-A1A9
+// uses-cert: stamp GOLD B177-DD98-1238-AEBC
 TEST(SourceSoundMapping, TheFactoryProfileIsTheProgram)
 {
     const auto command =
@@ -95,7 +95,7 @@ TEST(SourceSoundMapping, TheFactoryProfileIsTheProgram)
         EXPECT_FALSE(stage);
     }
     EXPECT_EQ(command.trim.gain.decibels(), 0);
-    EXPECT_EQ(command.loudness.mode, dsp::LoudnessMode::On);
+    EXPECT_EQ(command.loudness.mode, dsp::LoudnessMode::Off);
     EXPECT_EQ(command.bass.mode, dsp::BassEnhancerMode::On);
 }
 
@@ -116,19 +116,19 @@ TEST(SourceSoundMapping, PutsEachBandInItsStage)
 }
 
 /// Level, loudness and bass enhancer follow the profile.
-// uses-cert: stamp GOLD 417E-4A64-D4E3-34F0
+// uses-cert: stamp GOLD 6F14-D82E-C9A2-8855
 TEST(SourceSoundMapping, CarriesLevelLoudnessAndBass)
 {
     const auto profile =
         core::SoundProfile::factory()
             .withLevel(core::TrimGain::make(values::kSourceLevel).value())
-            .withLoudness(core::LoudnessMode::Off)
+            .withLoudness(core::LoudnessMode::On)
             .withBass({core::BassEnhancerMode::Off,
                        core::BassIntensity::make(values::kSourceBass)
                            .value()});
     const auto command = commandFor(ProfiledSource::Dab, profile);
     EXPECT_EQ(command.trim.gain.decibels(), values::kSourceLevelDb);
-    EXPECT_EQ(command.loudness.mode, dsp::LoudnessMode::Off);
+    EXPECT_EQ(command.loudness.mode, dsp::LoudnessMode::On);
     EXPECT_EQ(command.bass.mode, dsp::BassEnhancerMode::Off);
     EXPECT_EQ(command.bass.intensity.percent(), values::kSourceBassPercent);
 }

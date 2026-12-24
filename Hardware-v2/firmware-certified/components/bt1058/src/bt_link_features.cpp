@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DD5-46CE-33A2-3072
+// uses-cert: stamp-file GOLD 86AB-DAA2-B86E-5A11
 /// @file
 /// Pairing window and A2DP state of the BT1058.
 
@@ -6,13 +6,13 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD 2A4A-75D4-4808-FCC8
+// uses-cert: stamp GOLD 0B9A-0C53-B7F3-1D9F
 void BtLinkFeatures::onEvent(const BtEvent& event) noexcept
 {
     tracker_.onEvent(event);
 }
 
-// uses-cert: stamp GOLD 0CC4-B8FD-FE4B-D9FA
+// uses-cert: stamp GOLD 11E9-01C3-D3DA-39BE
 void BtLinkFeatures::onAnswer(const BtCommandAnswer& answer) noexcept
 {
     if (answer.owner == BtCommandOwner::Audio) {
@@ -23,46 +23,50 @@ void BtLinkFeatures::onAnswer(const BtCommandAnswer& answer) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 59AA-6D77-8DB8-CEC3
-void BtLinkFeatures::tick(core::Instant<core::ms> now) noexcept
+// uses-cert: stamp GOLD 977F-7A13-8EC2-A7BE
+void BtLinkFeatures::tick(core::Instant<core::ms> now, DspClock dsp) noexcept
 {
+    tracker_.seeDspClock(dsp);
     pairing_.tick(now);
 }
 
-// uses-cert: stamp GOLD 7C9D-348B-A221-C03D
+// uses-cert: stamp GOLD 46CE-C1FE-02DB-1B88
 void BtLinkFeatures::openPairing(core::Instant<core::ms> now) noexcept
 {
     pairing_.open(now);
 }
 
-// uses-cert: stamp GOLD 4A61-4A90-171E-0A4B
-void BtLinkFeatures::closePairing() noexcept { pairing_.close(); }
-
-// uses-cert: stamp GOLD 8E17-CDED-E50D-C1AD
+// uses-cert: stamp GOLD F42C-4646-8A45-3BC4
 void BtLinkFeatures::dropPairing() noexcept { pairing_.forget(); }
 
-// uses-cert: stamp GOLD AC46-1362-4A4E-A502
+// uses-cert: stamp GOLD 0FAC-467C-1069-B9EC
 void BtLinkFeatures::closePairingAtStart() noexcept
 {
     pairing_.closeAtStart();
 }
 
-// uses-cert: stamp GOLD CDB0-6E95-2DFF-2CAC
+// uses-cert: stamp GOLD B0DE-B163-CA3E-E893
 void BtLinkFeatures::markPairingSent() noexcept { pairing_.markSent(); }
 
-// uses-cert: stamp GOLD E665-0BDD-3039-E6F6
+// uses-cert: stamp GOLD 8FA0-47B7-119B-6D3B
 void BtLinkFeatures::forgetModule() noexcept { tracker_.forgetModule(); }
 
-// uses-cert: stamp GOLD F14C-0DB5-DED0-9724
+// uses-cert: stamp GOLD 2189-4C8D-4ECA-268A
+void BtLinkFeatures::forgetFormat() noexcept { tracker_.forgetFormat(); }
+
+// uses-cert: stamp GOLD 0990-CBCA-4A83-1BEA
 const BtPairingWindow& BtLinkFeatures::pairing() const noexcept
 {
     return pairing_;
 }
 
-// uses-cert: stamp GOLD A7DB-C057-0E82-6F0B
-A2dpState BtLinkFeatures::a2dp() const noexcept { return tracker_.state(); }
+// uses-cert: stamp GOLD 779C-D9F2-2B76-6638
+const A2dpTracker& BtLinkFeatures::tracker() const noexcept
+{
+    return tracker_;
+}
 
-// uses-cert: stamp GOLD 7BC9-4AC4-D1D4-216C
+// uses-cert: stamp GOLD 75CB-2D07-801A-4889
 std::uint32_t BtLinkFeatures::pairingRefusals() const noexcept
 {
     return pairingRefusals_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13BE-F87A-81DC-F150
+// uses-cert: stamp-file GOLD 8963-3B3B-342C-E3C0
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -36,6 +36,15 @@ constexpr std::uint32_t kSettleSteps = 200;
 /// Ticks far beyond every wait of the module (200 s).
 constexpr std::uint32_t kManySteps = 2000;
 
+/// Time into a stream at which an unrequested change arrives, in ms.
+constexpr std::uint32_t kMidStreamMs = 5000;
+
+/// Ticks of ten minutes of streaming.
+constexpr std::uint32_t kTenMinutesSteps = 6000;
+
+/// Queries of ten minutes of streaming, one every 30 s.
+constexpr std::uint32_t kTenMinutesQueries = 20;
+
 /// Bytes of noise larger than what one tick may read.
 constexpr std::size_t kFloodBytes = 700;
 
@@ -70,5 +79,19 @@ constexpr std::uint32_t kAllTriesSteps = 6000;
 
 /// Tries of a connection by itself.
 constexpr std::uint32_t kAutoTries = 3;
+
+/// Ticks before a late DSP gives its clock (20 s).
+constexpr std::uint32_t kDspLateSteps = 200;
+
+}  // namespace bt1058_test
+
+namespace bt1058_test {
+
+/// Rates of the stream the tests tell, in Hz.
+constexpr std::uint32_t kRate48k = 48000;
+constexpr std::uint32_t kRate44k = 44100;
+
+/// One line with a value not valid for each member of the format.
+constexpr std::uint16_t kThreeLines = 3;
 
 }  // namespace bt1058_test

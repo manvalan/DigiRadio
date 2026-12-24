@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E013-EAA5-7187-EE3C
+// uses-cert: stamp-file GOLD F5CE-0BFE-544C-3982
 /// @file
 /// Tests of the periodic service of the BT1058 on fake UART, pins and supply.
 #include <gtest/gtest.h>
@@ -8,6 +8,7 @@
 #include "bt1058/bt_constants.hpp"
 #include "bt1058/bt_session_constants.hpp"
 #include "bt_service_rig.hpp"
+#include "composition/bt_check.hpp"
 
 namespace {
 
@@ -29,6 +30,17 @@ constexpr char kModeGet[] = "AT+MODCFG\r\n";
 constexpr char kPing[] = "AT\r\n";
 constexpr char kReboot[] = "AT+REBOOT\r\n";
 constexpr char kPoll[] = "AT+A2DPSTAT\r\n";
+
+/// A clock that stands still.
+// uses-cert: stamp GOLD 0BAB-6B60-AA5A-906F
+class StoppedClock final : public core::IMonotonicClock {
+public:
+    // uses-cert: stamp GOLD 4D9C-AEAA-DC6D-4221
+    core::Instant<core::ms> now() const override
+    {
+        return core::Instant<core::ms>{core::Delay<core::ms>{1}};
+    }
+};
 
 // uses-cert: stamp GOLD 8B42-42AC-5FFA-93D9
 TEST_F(ServiceFixture, AnalogOffMovesNoByteAndDrivesNoPin)
@@ -447,4 +459,26 @@ TEST_F(ServiceFixture, TheVersionIsPublished)
                       bt1058_test::v212());
     startWith(model, bt1058_test::kSettleSteps);
     EXPECT_EQ(board_.cell.firmware(), "FSC-BT1058,V2.1.2,20260923");
+}
+
+/// Ten minutes of audio: few queries, no ping, and the diag check of the
+/// module never leaves Passed.
+// uses-cert: stamp GOLD 6499-0169-5399-C8A8
+TEST_F(ServiceFixture, TheBtCheckStaysPassedForTenMinutesOfStreaming)
+{
+    ModuleModel model;
+    startWith(model, bt1058_test::kSettleSteps);
+    board_.log.incoming = "+A2DPSTAT=4\r\n";
+    step();
+    const StoppedClock clock;
+    const composition::BtCheck check{board_.cell, clock};
+    board_.log.written.clear();
+    for (std::uint32_t done = 0; done < bt1058_test::kTenMinutesSteps;
+         ++done) {
+        converse(model, 1);
+        ASSERT_EQ(check.read().outcome, diag::Outcome::Passed) << done;
+    }
+    EXPECT_EQ(count(kPing), 0);
+    EXPECT_LE(count(kPoll), bt1058_test::kTenMinutesQueries);
+    EXPECT_GE(count(kPoll), bt1058_test::kTenMinutesQueries - 1);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A059-EBE7-7A74-ED51
+// uses-cert: stamp-file GOLD CDAC-8FC1-1788-2D90
 /// @file
 /// The Bluetooth output of the board.
 #include "bt_wiring.hpp"
@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "boot_shell/nvs_namespaces.hpp"
+#include "audio_wiring.hpp"
 #include "bt_constants.hpp"
 #include "wiring.hpp"
 
@@ -61,6 +62,30 @@ std::optional<platform_shell::IdfUartLines> installedLines()
     return std::move(*installed);
 }
 
+/// The run state of the DSP; none when its program did not parse, and then
+/// the settings of the module wait for good.
+// uses-cert: stamp GOLD 1D7B-8413-9D55-9490
+const dsp::IDspRunState* dspRunState(const Board& board)
+{
+    const auto& running = board.services.audio.dsp.started.running;
+    return running ? &*running : nullptr;
+}
+
+/// Builds the service over the board, with the view of the DSP clock it
+/// looks at; the lines and the memo must be there.
+// uses-cert: stamp GOLD 379A-6079-FB62-35A8
+void buildService(Board& board)
+{
+    BtSide& bt = board.services.audio.bt;
+    Bluetooth& module = board.base.bluetooth;
+    bt.work.dspClock.emplace(dspRunState(board));
+    bt.service.emplace(bt1058::Bt1058ServiceParts{
+        bt.uart, *bt.lines, bt.pins,
+        bt1058::BtBoardViews{bt.analog, *bt.work.dspClock}, module.status,
+        bt1058::BtMailboxes{module.pairRequest, module.jobs},
+        bt1058::BtServiceRecords{module.link, &bt.profile->memo}});
+}
+
 /// The plan of the Bluetooth task.
 // uses-cert: stamp GOLD FC9D-A0DB-9D00-CFD8
 boot_shell::PeriodicPlan btPlan()
@@ -72,7 +97,7 @@ boot_shell::PeriodicPlan btPlan()
 
 }  // namespace
 
-// uses-cert: stamp GOLD BC36-C797-608C-7186
+// uses-cert: stamp GOLD D4E3-5740-208D-4445
 void startBluetooth(Board& board)
 {
     BtSide& bt = board.services.audio.bt;
@@ -81,13 +106,9 @@ void startBluetooth(Board& board)
         return;
     }
     bt.lines.emplace(std::move(*lines));
-    Bluetooth& module = board.base.bluetooth;
     bt.profile.emplace(board.seams.storage.nvs);
-    bt.service.emplace(bt1058::Bt1058ServiceParts{
-        bt.uart, *bt.lines, bt.pins, bt.analog, module.status,
-        bt1058::BtMailboxes{module.pairRequest, module.jobs},
-        bt1058::BtServiceRecords{module.link, &bt.profile->memo}});
-    bt.work.body.emplace(*bt.service, module.speaker.reconnect);
+    buildService(board);
+    bt.work.body.emplace(*bt.service, board.base.bluetooth.speaker.reconnect);
     Link& link = board.base.link;
     bt.work.task.emplace(
         link.tasks,

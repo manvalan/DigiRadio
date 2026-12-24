@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D1C-A6DF-92AA-1140
+// uses-cert: stamp-file GOLD F8A7-1456-C199-5B0B
 /// @file
 /// The reconciliation of the settings of the BT1058, with its waits.
 #pragma once
@@ -8,6 +8,7 @@
 
 #include "bt1058/bt_backoff.hpp"
 #include "bt1058/bt_command_channel.hpp"
+#include "bt1058/bt_dsp_clock_view.hpp"
 #include "bt1058/bt_event.hpp"
 #include "bt1058/bt_module_identity.hpp"
 #include "bt1058/bt_settings_reconciler.hpp"
@@ -20,7 +21,7 @@ namespace bt1058 {
 /// restart may take, and the growing pauses before trying again after no
 /// answer. A refusal or a setting that does not persist is final until
 /// begin() or newPowerUp().
-// uses-cert: stamp GOLD D32E-F324-93DD-F68D
+// uses-cert: stamp GOLD C0A0-E8C4-D64F-7937
 class BtSettingsSupervisor {
 public:
     /// Starts a pass over the settings; see BtSettingsReconciler::begin().
@@ -40,8 +41,12 @@ public:
     void markSent(core::Instant<core::ms> now) noexcept;
 
     /// Ends a restart that takes too long, and starts again after the pause
-    /// that follows no answer. To be called only while the module is ready.
-    void tick(core::Instant<core::ms> now) noexcept;
+    /// that follows no answer. Keeps the audio clock of the DSP. To be called
+    /// only while the module is ready.
+    void tick(core::Instant<core::ms> now, DspClock clock) noexcept;
+
+    /// Whether the line to write waits for the audio clock of the DSP.
+    [[nodiscard]] bool isHeld() const noexcept;
 
     /// What to do now.
     [[nodiscard]] ReconcileAction action() const noexcept;
@@ -62,6 +67,8 @@ private:
     BtBackoff backoff_;
     /// When the reboot was written, or when the answer was given up.
     core::Instant<core::ms> since_{core::Delay<core::ms>{0}};
+    /// The clock of the last tick; Absent before the first.
+    DspClock clock_ = DspClock::Absent;
 };
 
 }  // namespace bt1058

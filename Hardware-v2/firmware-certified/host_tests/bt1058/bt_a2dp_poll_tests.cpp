@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C272-7E45-E538-3BA2
+// uses-cert: stamp-file GOLD 240A-4218-C9D4-9C67
 /// @file
 /// Tests of the periodic query of the A2DP state of the BT1058.
 #include <gtest/gtest.h>
@@ -8,6 +8,7 @@
 
 #include "bt1058/bt_channel_constants.hpp"
 #include "bt1058/bt_constants.hpp"
+#include "bt1058/bt_session_constants.hpp"
 #include "bt_session_rig.hpp"
 
 namespace {
@@ -74,16 +75,17 @@ TEST_F(SessionFixture, RefusedSettingsAreNeverFollowedByAQuery)
     EXPECT_EQ(count(kPoll), 0);
 }
 
-// uses-cert: stamp GOLD 1850-8BED-7C00-6222
+// uses-cert: stamp GOLD 7E84-9ABB-EF7D-8DB7
 TEST_F(SessionFixture, TheAnswerToTheQueryTellsTheA2dpState)
 {
     reachPoll();
     say("+A2DPSTAT=4");
     say("OK");
-    EXPECT_EQ(session_.features().a2dp(), bt1058::A2dpState::Streaming);
+    EXPECT_EQ(session_.features().tracker().state(),
+              bt1058::A2dpState::Streaming);
 }
 
-// uses-cert: stamp GOLD 0B4F-0F48-E706-13CA
+// uses-cert: stamp GOLD 7359-6045-F304-8F7C
 TEST_F(SessionFixture, ACodeOutOfRangeLeavesTheA2dpState)
 {
     reachPoll();
@@ -93,7 +95,8 @@ TEST_F(SessionFixture, ACodeOutOfRangeLeavesTheA2dpState)
     ASSERT_EQ(write(), kPoll);
     say("+A2DPSTAT=7");
     say("OK");
-    EXPECT_EQ(session_.features().a2dp(), bt1058::A2dpState::Connected);
+    EXPECT_EQ(session_.features().tracker().state(),
+              bt1058::A2dpState::Connected);
 }
 
 // uses-cert: stamp GOLD 6D56-690B-AF1B-2B95
@@ -135,6 +138,70 @@ TEST_F(SessionFixture, AnAnsweredQueryForgetsTheMissedOnes)
     ASSERT_EQ(write(), kPoll);
     tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
     EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
+}
+
+/// While the audio runs the module is asked once every 30 s and nothing
+/// else is written.
+// uses-cert: stamp GOLD 3FD7-CECD-448B-8C5B
+TEST_F(SessionFixture, AStreamingModuleIsAskedOnceEveryThirtySeconds)
+{
+    reachPoll();
+    say("+A2DPSTAT=4");
+    say("OK");
+    const std::uint32_t period = bt1058::kBtStreamingProbePeriodMs;
+    for (std::uint32_t round = 0; round < 2; ++round) {
+        const std::uint32_t asked = nowMs_;
+        while (nowMs_ + kStepMs < asked + period) {
+            tickAt(nowMs_ + kStepMs);
+            ASSERT_EQ(write(), "") << nowMs_ - asked;
+        }
+        tickAt(asked + period);
+        ASSERT_EQ(write(), kPoll);
+        say("OK");
+        EXPECT_EQ(write(), "");
+    }
+}
+
+// uses-cert: stamp GOLD C211-5D9C-4D68-B9BE
+TEST_F(SessionFixture, AnUnrequestedStandbyBringsBackTheUsualCadence)
+{
+    reachPoll();
+    say("+A2DPSTAT=5");
+    say("OK");
+    tickAt(nowMs_ + bt1058_test::kMidStreamMs);
+    ASSERT_EQ(write(), "");
+    say("+A2DPSTAT=1");
+    EXPECT_EQ(write(), kPoll);
+    say("OK");
+    tickAt(nowMs_ + bt1058::kBtPingPeriodMs);
+    EXPECT_EQ(write(), kPing);
+}
+
+// uses-cert: stamp GOLD 9919-6C32-36A7-0EC1
+TEST_F(SessionFixture, AStreamingModuleGoneSilentIsLostAtTheUsualCadence)
+{
+    reachPoll();
+    say("+A2DPSTAT=4");
+    say("OK");
+    session_.consumeSignal();
+    tickAt(nowMs_ + bt1058::kBtStreamingProbePeriodMs);
+    for (std::uint32_t miss = 0; miss < bt1058::kBtPingMissesForLost;
+         ++miss) {
+        ASSERT_EQ(write(), kPoll);
+        EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
+        tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
+    }
+    EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Lost);
+}
+
+// uses-cert: stamp GOLD F339-DA52-CC2C-E733
+TEST_F(SessionFixture, ARestartIsAskedOnTimeEvenIfStreamingWasTold)
+{
+    ModuleModel model(bt1058_test::wrongSettings());
+    reachRestart(model);
+    say("+A2DPSTAT=4");
+    tickAt(kStartMs + bt1058::kBtRestartSettleMs);
+    EXPECT_EQ(write(), kPing);
 }
 
 }  // namespace

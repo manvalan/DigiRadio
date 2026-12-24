@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 672A-5857-C9C6-7548
+# uses-cert: stamp-file GOLD DFD0-0D3F-1F37-E29C
 """Values of the DSP cell map generator. Values only, no function."""
 
 PARAM_SUFFIX = "_PARAM.h"
@@ -15,6 +15,8 @@ DEFAULT_CURVE = "../../../dsp/build_digiradio_adau1452_v5.py"
 CELLS = (
     ("SOURCE_SELECT_INDEX", "kCellSourceSelectIndex",
      "Source selector, an integer."),
+    ("BEEP_BEEPPRESSED", "kCellBeepPressed",
+     "Gate of the beep, 8.24: 1.0 sounds it. The export ships it at 0."),
     ("SOURCEMUTE_L_MUTE", "kCellSourceMuteLeft",
      "Source mute, left."),
     ("SOURCEMUTE_R_MUTE", "kCellSourceMuteRight",
