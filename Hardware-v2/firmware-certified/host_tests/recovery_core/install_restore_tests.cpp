@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E3B9-48E7-5E22-12A5
+// uses-cert: stamp-file GOLD BA4F-AE8B-FF41-B2D9
 /// @file
 /// Host tests of the old image of the slot: kept before the first erase, put
 /// back after the last try, and tries with no end for a touched slot.
@@ -85,7 +85,7 @@ private:
 };
 
 /// One start of the radio: one installer, whose clock the test moves.
-// uses-cert: stamp GOLD 704C-3C47-A311-C821
+// uses-cert: stamp GOLD D1FE-2739-0262-E14F
 struct Boot {
     Radio radio;
     FailingFlash flash{radio.flash};
@@ -93,10 +93,11 @@ struct Boot {
     std::optional<RecoveryInstaller> installer;
 
     /// The installer of this start, over the failing slot.
-    // uses-cert: stamp GOLD 79DD-D50F-9963-0648
+    // uses-cert: stamp GOLD 14B3-D494-2EFF-3F84
     void start()
     {
-        installer.emplace(radio.portsOver({flash, radio.backup}), entry);
+        installer.emplace(radio.portsOver({flash, radio.backup, radio.arbiter}),
+            entry);
     }
 
     /// Moves until the installer rests: the refusal, if there was one.

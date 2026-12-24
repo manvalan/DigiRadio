@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C60-1962-A11C-A902
+// uses-cert: stamp-file GOLD 1517-8AE4-D3C6-6723
 /// @file
 /// The ports of the installer in memory: what survives a restart.
 #pragma once
@@ -192,17 +192,19 @@ private:
 };
 
 /// The parts of the radio that a restart does not keep, or that keep nothing.
-// uses-cert: stamp GOLD EC4A-87BD-E3D0-72E2
+// uses-cert: stamp GOLD 59A8-3181-1B4F-0312
 struct RadioRam {
     /// The copy of the old image.
     FakeBackup backup;
     /// The hasher.
     FakeSha256 sha;
+    /// Who has the safe slot.
+    boot::SafeSlotArbiter arbiter;
 };
 
 /// The radio: everything here survives the installer, and all but the backup
 /// survives a restart.
-// uses-cert: stamp GOLD 8A4D-6806-8789-578B
+// uses-cert: stamp GOLD FC4C-04EC-8977-D367
 struct Radio : RadioRam {
     /// The board.
     FakeFacts facts;
@@ -218,8 +220,11 @@ struct Radio : RadioRam {
     FakeClock clock;
 
     /// The ports of an installer on this radio.
-    // uses-cert: stamp GOLD 1288-CD02-AF77-9ED8
-    recovery::InstallerPorts ports() { return portsOver({flash, backup}); }
+    // uses-cert: stamp GOLD AC82-5ACF-D1C9-177C
+    recovery::InstallerPorts ports()
+    {
+        return portsOver({flash, backup, arbiter});
+    }
 
     /// The same, writing that slot.
     // uses-cert: stamp GOLD 1FAD-5176-80A3-2AA4

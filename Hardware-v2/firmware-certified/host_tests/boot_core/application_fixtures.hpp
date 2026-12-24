@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD72-71B7-1962-4C78
+// uses-cert: stamp-file GOLD 5586-8A22-F1BA-9037
 /// @file
 /// Fakes of one whole board and the fixture that wires the application over
 /// them, shared by the host tests of the start order.
@@ -67,7 +67,7 @@ public:
 
 /// Fakes of the recovery window: the button, the wait, the slots and the
 /// boot control.
-// uses-cert: stamp GOLD C4F1-F297-5250-0630
+// uses-cert: stamp GOLD F6A3-1A33-4374-6538
 class RecoveryFakes {
 public:
     /// Binds the fakes to the log, with a button that reads the given level.
@@ -78,11 +78,12 @@ public:
     }
 
     /// Collaborators of the recovery window, as the application takes them.
-    // uses-cert: stamp GOLD CF5F-6478-83EF-23EA
+    // uses-cert: stamp GOLD D371-D98D-8487-A3C9
     [[nodiscard]] boot::RecoveryServices services()
     {
         return boot::RecoveryServices{button, delay, slots, control,
-                                      safeReturn, brownouts.sources()};
+                                      safeReturn, brownouts.sources(),
+                                      safeSlot};
     }
 
     fakes::FakeButton button;
@@ -90,6 +91,8 @@ public:
     fakes::FakeSlotTable slots;
     fakes::FakeBootControl control;
     boot::SafeReturnStatusCell safeReturn;
+    /// Who has the safe slot.
+    boot::SafeSlotArbiter safeSlot;
     /// Brownout count of the board.
     BrownoutFakes brownouts;
 };

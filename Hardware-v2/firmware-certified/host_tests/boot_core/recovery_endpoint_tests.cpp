@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E1F-3271-C974-4AE3
+// uses-cert: stamp-file GOLD EF22-2B5E-84B0-3AEF
 /// @file
 /// Host tests of the recovery endpoint that boots the safe image on request.
 
@@ -52,7 +52,7 @@ boot::HttpRequest requestWith(boot::HttpMethod method)
 }  // namespace
 
 /// Fixture of the recovery endpoint on a board whose slots the test sets up.
-// uses-cert: stamp GOLD C080-484F-34FB-EB9F
+// uses-cert: stamp GOLD C06B-1872-7357-5D92
 class RecoveryEndpointTest : public ::testing::Test {
 protected:
     /// Board in which the production image runs and the safe image is idle.
@@ -70,7 +70,8 @@ protected:
     fakes::FakeSlotTable slots_{log_};
     fakes::FakeBootControl control_{log_};
     boot::InstallStatusCell install_;
-    boot::RecoveryEndpoint endpoint_{slots_, control_, install_};
+    boot::SafeSlotArbiter arbiter_;
+    boot::RecoveryEndpoint endpoint_{slots_, control_, install_, arbiter_};
 };
 
 /// With an idle safe image, the board boots it and restarts after the answer.
@@ -189,13 +190,14 @@ TEST_F(RecoveryEndpointTest, ASlotBeingRewrittenIsNotBooted)
 }
 
 /// While the slot is intact, or the installer rests, the request restarts.
-// uses-cert: stamp GOLD 6C0F-806A-988E-BD2D
+// uses-cert: stamp GOLD 3674-1DDA-71E0-C615
 TEST_F(RecoveryEndpointTest, AnIntactSlotIsBootedWhateverTheInstallerDoes)
 {
     setUpSafeIdle();
     for (const boot::InstallStage stage : kOtherStages) {
         fakes::FakeBootControl control{log_};
-        boot::RecoveryEndpoint endpoint{slots_, control, install_};
+        boot::SafeSlotArbiter arbiter;
+        boot::RecoveryEndpoint endpoint{slots_, control, install_, arbiter};
         install_.set({stage, std::nullopt, boot::CardSlot::Unknown});
 
         const auto response =

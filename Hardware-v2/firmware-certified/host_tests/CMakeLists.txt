@@ -129,6 +129,7 @@ add_library(boot_core
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
   ../components/boot_core/src/recovery_endpoint.cpp
+  ../components/boot_core/src/safe_slot_arbiter.cpp
   ../components/boot_core/src/health_endpoint.cpp
   ../components/boot_core/src/endpoint_response.cpp
   ../components/boot_core/src/safe_slot.cpp

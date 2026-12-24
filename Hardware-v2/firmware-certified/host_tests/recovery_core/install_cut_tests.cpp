@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91FB-DC0C-E9CB-6A52
+// uses-cert: stamp-file GOLD F381-FCAA-6A58-5CB6
 /// @file
 /// Host tests of the installer under a power cut at every step of every try.
 
@@ -32,7 +32,7 @@ struct Story {
 };
 
 /// A radio, the entry that offers the published image, and its restarts.
-// uses-cert: stamp GOLD B0CA-3347-1D4C-A597
+// uses-cert: stamp GOLD 1375-8BE3-32C3-8F07
 struct Bench {
     Radio radio;
     recovery::RecoveryEntry entry = entryOf(radio.source.published);
@@ -41,10 +41,10 @@ struct Bench {
     CutRecord record{radio.record, power};
 
     /// The ports of an installer whose slot and record draw the power.
-    // uses-cert: stamp GOLD 0FB8-3A7B-F5BF-356E
+    // uses-cert: stamp GOLD C47C-C867-DFEB-BCEF
     recovery::InstallerPorts ports()
     {
-        auto cut = radio.portsOver({flash, radio.backup});
+        auto cut = radio.portsOver({flash, radio.backup, radio.arbiter});
         return {cut.facts,  cut.slots, record,   cut.source,
                 cut.target, cut.sha,   cut.clock};
     }

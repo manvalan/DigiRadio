@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FA7-DD23-06F5-A62A
+// uses-cert: stamp-file GOLD 11A3-CBD1-FF23-FEFA
 /// @file
 /// The visits of the installer over the facts, the gate and the claim of
 /// the board, with the flash and the site of recovery_core in memory.
@@ -154,7 +154,7 @@ struct RigParts {
     FakeDelay delay;
 };
 
-// uses-cert: stamp GOLD 7B03-C2EB-1F8E-9BD1
+// uses-cert: stamp GOLD 5527-6F4D-CCE5-1B2F
 struct Rig : RigParts {
     FakeBoard board;
     GateWatchedFlash flash{radio.flash, board.domain.gate};
@@ -162,7 +162,7 @@ struct Rig : RigParts {
     recovery_shell::RecoveryJob job{
         {offer,
          {board.facts, radio.slots, radio.record, radio.source,
-          {flash, radio.backup}, radio.sha, radio.clock},
+          {flash, radio.backup, radio.arbiter}, radio.sha, radio.clock},
          board.lock, delay, observer}};
 
     // uses-cert: stamp GOLD 7642-88CE-81D4-6EE9

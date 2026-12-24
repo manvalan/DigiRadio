@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E14B-67AD-B15D-1297
+// uses-cert: stamp-file GOLD 2DE2-8249-5873-4D82
 /// @file
 /// Everything the installer asks of the radio.
 #pragma once
@@ -9,6 +9,7 @@
 #include <optional>
 #include <span>
 
+#include "boot/safe_slot_arbiter.hpp"
 #include "boot/slot_table.hpp"
 #include "core/monotonic_clock.hpp"
 #include "recovery/board_facts.hpp"
@@ -70,13 +71,16 @@ public:
     [[nodiscard]] virtual BoardFacts board() const = 0;
 };
 
-/// The slot that is written and the memory that keeps what it held.
-// uses-cert: stamp GOLD 42C9-E92D-EDE1-7D67
+/// The slot that is written, the memory that keeps what it held and who has
+/// the slot.
+// uses-cert: stamp GOLD 0F9A-C7E9-DC1F-F496
 struct TargetSlot {
     /// Its flash.
     ISlotFlash& flash;
     /// The copy of its old image.
     ISlotBackup& backup;
+    /// Taken before the slot is erased.
+    boot::SafeSlotArbiter& arbiter;
 };
 
 /// The ports of one installer. There is no boot control among them: the

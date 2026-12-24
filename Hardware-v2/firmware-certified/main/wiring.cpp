@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF51-7EB9-F581-FE1D
+// uses-cert: stamp-file GOLD 2A02-BA90-9B9E-520C
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -122,7 +122,7 @@ boot::HealthSections healthSections(const Foundations& base,
 }
 
 /// Every collaborator of the boot path.
-// uses-cert: stamp GOLD 1F73-A5E2-66BB-250F
+// uses-cert: stamp GOLD 8630-B15C-6273-93CE
 boot::Services bootServices(const SupervisionParts& parts,
                             boot::IHealthSource& health,
                             Confirmation& confirmation)
@@ -135,7 +135,8 @@ boot::Services bootServices(const SupervisionParts& parts,
                                parts.maintenance.start.safeReturn,
                                {parts.persistence.history,
                                 parts.persistence.history,
-                                parts.maintenance.start.brownouts}},
+                                parts.maintenance.start.brownouts},
+                               parts.roaming.guard.safeSlot},
         networkServices(parts),
         health,
         parts.diagnostics.peripherals,
@@ -208,14 +209,15 @@ Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 3B9D-2BE6-B77C-1663
+// uses-cert: stamp GOLD EC23-93B7-2B64-B20A
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
                      members.identity.source,
                      healthSections(base, members, power)),
       recoveryEndpoint(base.persistence.table, base.persistence.control,
-                       base.maintenance.start.install),
+                       base.maintenance.start.install,
+                       base.roaming.guard.safeSlot),
       upload(base.persistence.table, base.roaming.guard.sink,
              base.persistence.control, base.roaming.guard.power),
       server(radio.http,
@@ -359,7 +361,7 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD 8632-0F3B-0B2D-D5BA
+// uses-cert: stamp GOLD B218-AA2B-BFB5-3F66
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -377,7 +379,8 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
                          RecoveryViews{base.persistence.table,
                                        base.persistence.control,
                                        base.roaming.guard.claim,
-                                       base.maintenance.start.install}};
+                                       base.maintenance.start.install,
+                                       base.roaming.guard.safeSlot}};
 }
 
 }  // namespace

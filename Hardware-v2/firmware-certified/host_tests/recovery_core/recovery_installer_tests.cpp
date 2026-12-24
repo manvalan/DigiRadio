@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE54-0401-5B27-EC15
+// uses-cert: stamp-file GOLD B950-2F4D-B212-2B13
 /// @file
 /// Host tests of the installer of the recovery image, one move at a time.
 
@@ -44,16 +44,17 @@ std::optional<InstallRefusal> run(RecoveryInstaller& installer)
 }
 
 /// A radio and the entry that offers the published image.
-// uses-cert: stamp GOLD B2A7-EBC9-F33A-740E
+// uses-cert: stamp GOLD 3120-45A3-BABB-3486
 struct Bench {
     Radio radio;
     recovery::RecoveryEntry entry = entryOf(radio.source.published);
 
     /// A fresh installer, as after a restart, which empties the RAM.
-    // uses-cert: stamp GOLD A59C-89DF-2FF6-E34D
+    // uses-cert: stamp GOLD DF5C-190C-442F-9A53
     RecoveryInstaller installer()
     {
         radio.backup.discard();
+        radio.arbiter.release(boot::SafeSlotUse::Rewrite);
         return {radio.ports(), entry};
     }
 

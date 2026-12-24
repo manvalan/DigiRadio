@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7EB-53B8-28F3-8915
+// uses-cert: stamp-file GOLD 8FE3-4FE4-F028-1320
 /// @file
 /// Roaming between the nodes of the network, with the update state and the
 /// power an update needs.
@@ -7,6 +7,7 @@
 #include "boot/ota_activity_sink.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot/roaming_service.hpp"
+#include "boot/safe_slot_arbiter.hpp"
 #include "boot/wifi_status.hpp"
 #include "boot_shell/esp_wifi_roaming.hpp"
 #include "boot_shell/wifi_station.hpp"
@@ -19,7 +20,7 @@ struct RadioSeams;
 
 /// What an upload of the firmware passes: the battery, then the slot that the
 /// installer of the recovery image writes too.
-// uses-cert: stamp GOLD 89FC-6852-D0C1-EF45
+// uses-cert: stamp GOLD 9482-9ED0-C491-14E4
 struct FlashGuard {
     /// The upload reaches the given sink only while it holds the slot.
     // uses-cert: stamp GOLD A65B-C220-A6B4-FF6F
@@ -32,6 +33,8 @@ struct FlashGuard {
     composition::BatteryUpdatePower power;
     /// Who writes the other slot.
     recovery_shell::SlotClaim claim;
+    /// Who has the safe slot: a boot into it or the installer.
+    boot::SafeSlotArbiter safeSlot;
     /// The sink of the upload route.
     recovery_shell::ClaimingOtaSink sink;
 };

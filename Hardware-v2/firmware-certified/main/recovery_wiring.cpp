@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB7F-ADA5-A124-A01A
+// uses-cert: stamp-file GOLD 0B38-3B46-BE92-9129
 /// @file
 /// Construction of the installer of the recovery image.
 #include "wiring.hpp"
@@ -46,7 +46,7 @@ RecoverySchedule::RecoverySchedule(
 
 /// The job takes every port of the installer; none of them is a boot
 /// control that could change which slot starts.
-// uses-cert: stamp GOLD 880B-8623-2B35-3236
+// uses-cert: stamp GOLD 6615-35BC-B142-24B2
 RecoverySide::RecoverySide(const ServicesParts& parts,
                            const ServicesViews& views,
                            net_shell::IJobSlot& worker)
@@ -59,7 +59,8 @@ RecoverySide::RecoverySide(const ServicesParts& parts,
       report(views.recovery.status),
       job({download.offer,
            {facts, views.recovery.slots, state.record, download.source,
-            {flash.slot, flash.backup}, flash.sha, parts.link.clock},
+            {flash.slot, flash.backup, views.recovery.safeSlot}, flash.sha,
+            parts.link.clock},
            state.lock, parts.link.delay, report}),
       schedule({facts, worker, job})
 {

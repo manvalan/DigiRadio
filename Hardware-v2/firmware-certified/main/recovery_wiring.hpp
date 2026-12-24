@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCAD-C0F2-C70D-0CE5
+// uses-cert: stamp-file GOLD B640-DEE0-27F6-330F
 /// @file
 /// Composition of the installer of the recovery image.
 #pragma once
@@ -28,7 +28,7 @@ struct ServicesViews;
 
 /// What the installer takes of the start besides the parts of the services;
 /// all of it outlives the installer.
-// uses-cert: stamp GOLD FAC2-DD07-95DA-56AF
+// uses-cert: stamp GOLD 0217-14A7-2D0B-7CB7
 struct RecoveryViews {
     /// The two slots.
     boot::ISlotTable& slots;
@@ -38,6 +38,8 @@ struct RecoveryViews {
     recovery_shell::SlotClaim& claim;
     /// Where the health card reads the installation.
     boot::InstallStatusCell& status;
+    /// Who has the safe slot, shared with the ways into it.
+    boot::SafeSlotArbiter& safeSlot;
 };
 
 /// The other slot, its old image and the hashers.
@@ -106,7 +108,7 @@ struct RecoverySchedule {
 };
 
 /// The installer: its ports, the job of the long worker and its schedule.
-// uses-cert: stamp GOLD DFCF-AD42-6669-D20D
+// uses-cert: stamp GOLD 7F9A-4A70-7E48-BF98
 struct RecoverySide {
     /// Builds it; reads, writes and submits nothing.
     RecoverySide(const ServicesParts& parts, const ServicesViews& views,
