@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 27F0-7DCF-E100-AA7E
+// uses-cert: stamp-file GOLD 2750-51B4-56EC-CFBF
 /// @file
 /// Ports told about every real reading of the charger and of the gauge.
 #pragma once
@@ -9,6 +9,7 @@
 #include "power/battery_state.hpp"
 #include "power/charge_decision.hpp"
 #include "power/charger_status.hpp"
+#include "power/full_charge.hpp"
 #include "power/max17048.hpp"
 #include "power/power_status.hpp"
 
@@ -64,8 +65,19 @@ public:
     virtual void onBattery(BatteryState state) = 0;
 };
 
+/// Is told the recorded full charge at each tick of the power side.
+// uses-cert: stamp GOLD DEDF-AD57-73EB-7E44
+class IFullChargeObserver {
+public:
+    /// Lets the concrete observer release its resources.
+    virtual ~IFullChargeObserver() = default;
+
+    /// The full charge in force; nothing while none is recorded.
+    virtual void onFullCharge(const std::optional<FullCharge>& full) = 0;
+};
+
 /// Who is told; a null member is nobody. All must outlive the monitor.
-// uses-cert: stamp GOLD 8122-9B40-2B04-900D
+// uses-cert: stamp GOLD 1E31-74A7-50B6-3C06
 struct PowerObservers {
     /// Told the charger readings.
     IChargerObserver* charger = nullptr;
@@ -75,6 +87,8 @@ struct PowerObservers {
     IPowerStatusObserver* status = nullptr;
     /// Told the state of the battery, by the power side.
     IBatteryObserver* battery = nullptr;
+    /// Told the recorded full charge, by the power side.
+    IFullChargeObserver* full = nullptr;
 };
 
 }  // namespace power

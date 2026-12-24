@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24AD-8464-B460-EAEF
+// uses-cert: stamp-file GOLD D51D-2B26-6BCE-BD2E
 /// @file
 /// The level rule of the charge: held at kChargeStopCharge, started again
 /// below kChargeResumeCharge, from the charge the gauge reads.
@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "core/point.hpp"
+#include "power/full_charge.hpp"
 #include "power/max17048.hpp"
 
 namespace power {
@@ -48,9 +49,10 @@ private:
     std::optional<core::Instant<core::ms>> missingSince_{};
 };
 
-/// The charge as the app shows it: 0 to 100 over 0 to kChargeStopCharge,
-/// never above 100.
+/// The charge as the app shows it: 0 to 100 over 0 to the full charge, or
+/// over 0 to kChargeStopCharge while none is recorded; never above 100.
 [[nodiscard]] core::Ratio<core::percent> shownCharge(
-    StateOfCharge charge) noexcept;
+    StateOfCharge charge,
+    const std::optional<FullCharge>& full = std::nullopt) noexcept;
 
 }  // namespace power

@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD E2BE-A622-E3C3-9B8F
+// uses-cert: stamp-file GOLD 20D9-8065-3364-75C1
 /// @file
 /// The fields the board writes into the charger after the charge current
-/// and the watchdog, each read back: the system voltage, the pre-charge
+/// and the watchdog, each read back: the charge voltage limit, the system
+/// voltage, the pre-charge
 /// and termination currents, the safety timer and the thermal limit.
 #pragma once
 
@@ -12,6 +13,12 @@
 #include "power/field_write.hpp"
 
 namespace power {
+
+/// The charge voltage limit; BATLOWV and VRECHG keep what they hold.
+constexpr FieldWrite kChargeVoltageField = FieldWrite::within(
+    kRegChargeVoltage, kChargeVoltageMask,
+    ChargerByte{static_cast<std::uint8_t>(kChargeVoltageCode
+                                          << kChargeVoltageShift)});
 
 /// The lowest system voltage of the board.
 constexpr FieldWrite kSafeSysMinField = FieldWrite::within(
@@ -41,11 +48,11 @@ constexpr FieldWrite kThermalLimitField = FieldWrite::within(
     kRegThermalControl, kThermalLimitMask, ChargerByte{kThermalLimit80Code});
 
 /// Number of fields of the profile.
-constexpr std::size_t kChargeProfileFields = 4;
+constexpr std::size_t kChargeProfileFields = 5;
 
 /// The profile, in the order it is written.
 constexpr std::array<FieldWrite, kChargeProfileFields> kChargeProfile{
-    kSafeSysMinField, kTerminationField, kSafetyTimerField,
-    kThermalLimitField};
+    kChargeVoltageField, kSafeSysMinField, kTerminationField,
+    kSafetyTimerField, kThermalLimitField};
 
 }  // namespace power

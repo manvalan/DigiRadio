@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7D0-337A-21E3-2F7D
+// uses-cert: stamp-file GOLD F15F-9698-2B5A-A988
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -18,6 +18,8 @@
 #include "power/boot_preset.hpp"
 #include "power/charge_keeper.hpp"
 #include "power/charge_temperature.hpp"
+#include "power/full_charge.hpp"
+#include "power/full_mark.hpp"
 #include "power/i_battery_fitment.hpp"
 #include "power/gauge_keeper.hpp"
 #include "power/max17048.hpp"
@@ -26,13 +28,15 @@
 
 namespace composition {
 
-/// What the charge follows besides the faults. Both outlive the power side.
-// uses-cert: stamp GOLD FFAF-1447-C04E-80FF
+/// What the charge follows besides the faults. All outlive the power side.
+// uses-cert: stamp GOLD 08B2-74A6-D409-4BAC
 struct ChargeConditions {
     /// The declared battery.
     const power::IBatteryFitment& fitment;
     /// The die of the ESP32, which stands in for the cell temperature.
     power::ICoreTemperature& temperature;
+    /// The stored full charge.
+    power::IFullChargeStore& fullCharge;
 };
 
 /// The drivers and stores the power side is built over. All outlive it.
@@ -77,6 +81,15 @@ struct PowerLatches {
     power::BatteryLatch battery;
 };
 
+/// The full mark of the power side and who is told its value.
+// uses-cert: stamp GOLD 8C26-1935-A995-42BE
+struct FullMarkWatch {
+    /// Records the charge at each end of a charge.
+    power::FullMark mark;
+    /// Told the value at each tick; nobody by default.
+    power::IFullChargeObserver* listener{nullptr};
+};
+
 /// The parts that need the outcome of the start-up.
 // uses-cert: stamp GOLD 59F1-E14C-4901-209E
 struct PowerRuntime {
@@ -107,7 +120,7 @@ struct PowerRuntime {
 /// each tick of the services task reads the die temperature, polls the
 /// chips, acts on a critical battery and applies the boot preset when the
 /// policy allows it, once.
-// uses-cert: stamp GOLD F2AF-6915-D7DE-12F5
+// uses-cert: stamp GOLD 1F3D-15B2-A2F5-1206
 class PowerSide final : public core::IPeriodic {
 public:
     /// Takes the parts and the dispatcher; touches nothing.
@@ -135,6 +148,9 @@ public:
     void tick(core::Instant<core::ms> now) override;
 
 private:
+    /// Gives the round of the monitor to the full mark and tells its value.
+    void noteFullCharge();
+
     /// Reads the die once a round and tells the keeper, before it runs.
     void noteTemperature(core::Instant<core::ms> now);
 
@@ -146,6 +162,7 @@ private:
     PowerLatches latches_;
     LateAnalogControl late_;
     std::optional<PowerRuntime> runtime_;
+    FullMarkWatch full_;
 };
 
 }  // namespace composition

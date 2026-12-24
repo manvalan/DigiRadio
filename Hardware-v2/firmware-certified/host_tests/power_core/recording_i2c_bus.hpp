@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E20E-93C6-0A42-D727
+// uses-cert: stamp-file GOLD 7039-8E1F-AFCD-3A1E
 /// @file
 /// Test double that records the register writes and injects the faults of a
 /// charger: a refused write, a write that does not stick, a refused read and
@@ -55,11 +55,11 @@ struct BusFaults {
 };
 
 /// Charger on a fake bus, holding its reset registers.
-// uses-cert: stamp GOLD DE56-57B7-410E-F711
+// uses-cert: stamp GOLD D0D8-E1D2-8F08-9D77
 class RecordingI2cBus final : public platform::II2cBus {
 public:
     /// Adds a charger with its reset values.
-    // uses-cert: stamp GOLD 67F2-9E2F-8758-DD67
+    // uses-cert: stamp GOLD 9DC0-BA5D-54C3-2796
     RecordingI2cBus()
     {
         setByte(power::kRegChargeCurrent, kResetChargeByte);
@@ -67,6 +67,7 @@ public:
         setByte(power::kRegPowerOnConfig, kResetConfigByte);
         setByte(power::kRegChargeTermination, kResetTerminationByte);
         setByte(power::kRegThermalControl, kResetThermalByte);
+        setByte(power::kRegChargeVoltage, kResetVoltageByte);
         setByte(power::kRegStatus, kStatusIdleByte);
         setByte(power::kRegAdcControl, kAdcControlResetByte);
         setByte(power::ChargerRegister{kExpectedPartRegister},
