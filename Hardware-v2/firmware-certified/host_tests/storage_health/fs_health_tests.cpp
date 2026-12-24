@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B77-EBBF-3256-011F
+// uses-cert: stamp-file GOLD 2639-8832-86C7-DEDA
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -10,6 +10,7 @@
 
 #include "command_key_for_tests.hpp"
 #include "fake_file_io.hpp"
+#include "service_layers.hpp"
 #include "fake_fs_job_queue.hpp"
 #include "fake_fs_volume.hpp"
 #include "fake_ota_state.hpp"
@@ -40,7 +41,7 @@ struct Fakes {
 };
 
 /// The service over fakes.
-// uses-cert: stamp GOLD 2765-AD61-F9A6-2FF6
+// uses-cert: stamp GOLD D563-B559-F462-8D2D
 struct Rig : Fakes {
     // uses-cert: stamp GOLD 190D-2D44-FFC9-1579
     Rig()
@@ -65,11 +66,11 @@ struct Rig : Fakes {
             core::Instant<core::ms>{core::Delay<core::ms>{0}});
     }
 
-    storage::FsMount mount{volume};
-    storage::FileStore files{io, volume};
-    storage::FsService service{{.mount = mount, .files = files,
-                                .volume = volume, .io = io, .ota = ota,
-                                .jobs = jobs}};
+    storage_test::ServiceLayers layers{volume, io};
+    storage::FsService service{
+        {.mount = layers.mount, .files = layers.files,
+         .volume = volume, .io = io, .ota = ota,
+         .jobs = jobs, .access = layers.access}};
     storage_health::FsDiagCheck check{service};
 };
 

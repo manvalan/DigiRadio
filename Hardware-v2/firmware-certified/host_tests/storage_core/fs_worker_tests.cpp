@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9221-6111-7A66-5860
+// uses-cert: stamp-file GOLD A6E4-1FEA-803C-3A39
 /// @file
 /// Host tests of the format off the services loop: the step only queues it,
 /// the fs task runs it, and nothing waits for an erase meanwhile.
@@ -14,6 +14,7 @@
 #include "fake_fs_volume.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
+#include "service_layers.hpp"
 #include "storage/fs_service.hpp"
 #include "storage/fs_task_constants.hpp"
 #include "storage/fs_worker.hpp"
@@ -35,7 +36,7 @@ const platform::ExplicitCommand kPerson =
 constexpr core::Instant<core::ms> kNow{core::Delay<core::ms>{0}};
 
 /// A service with its worker, over a U3 that does not mount.
-// uses-cert: stamp GOLD 6346-BEBF-BF97-9586
+// uses-cert: stamp GOLD 1EB8-65F7-EE3D-A069
 struct Rig {
     // uses-cert: stamp GOLD 1174-CE08-1966-363A
     Rig()
@@ -67,11 +68,11 @@ struct Rig {
     storage_test::FakeFileIo io;
     storage_test::FakeOtaState ota;
     storage_test::FakeFsJobQueue jobs;
-    storage::FsMount mount{volume};
-    storage::FileStore files{io, volume};
-    storage::FsService service{{.mount = mount, .files = files,
-                                .volume = volume, .io = io, .ota = ota,
-                                .jobs = jobs}};
+    storage_test::ServiceLayers layers{volume, io};
+    storage::FsService service{
+        {.mount = layers.mount, .files = layers.files,
+         .volume = volume, .io = io, .ota = ota,
+         .jobs = jobs, .access = layers.access}};
 };
 
 // uses-cert: stamp GOLD CF1F-2198-6CAF-B9DA

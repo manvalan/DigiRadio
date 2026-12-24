@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 606D-68F8-FDEF-9447
+// uses-cert: stamp-file GOLD 0C27-A372-8D1A-8CE5
 /// @file
 /// Host tests of the filesystem service: what runs on a step, what a
 /// format request gets and how files behave meanwhile, also between tasks.
@@ -14,6 +14,7 @@
 #include "fake_fs_volume.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
+#include "service_layers.hpp"
 #include "storage/fs_service.hpp"
 #include "storage/fs_worker.hpp"
 #include "storage_test_constants.hpp"
@@ -46,7 +47,7 @@ U3Probe bomProbe()
 }
 
 /// The service over fakes.
-// uses-cert: stamp GOLD 65C1-38A6-B0EE-CFAC
+// uses-cert: stamp GOLD 6E38-6BDE-E818-59F0
 struct Rig {
     // uses-cert: stamp GOLD B8B4-8E6D-5E2B-BB5F
     Rig()
@@ -58,12 +59,12 @@ struct Rig {
     storage_test::FakeFsVolume volume;
     storage_test::FakeFileIo io;
     storage_test::FakeOtaState ota;
-    storage::FsMount mount{volume};
-    storage::FileStore files{io, volume};
     storage_test::FakeFsJobQueue jobs;
-    storage::FsService service{{.mount = mount, .files = files,
-                                .volume = volume, .io = io, .ota = ota,
-                                .jobs = jobs}};
+    storage_test::ServiceLayers layers{volume, io};
+    storage::FsService service{
+        {.mount = layers.mount, .files = layers.files,
+         .volume = volume, .io = io, .ota = ota,
+         .jobs = jobs, .access = layers.access}};
 
     /// One round of the fs task.
     // uses-cert: stamp GOLD 559C-0CC0-BA71-4706

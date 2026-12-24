@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A2F-1AFC-8F9C-2D7B
+// uses-cert: stamp-file GOLD 65A0-F9CD-A23A-79FE
 /// @file
 /// The one owner of the filesystem: it mounts on the step of the services,
 /// formats on the fs task, and serves files and state to every task.
@@ -6,29 +6,28 @@
 
 #include <cstdint>
 #include <expected>
-#include <mutex>
 #include <optional>
 #include <span>
 
 #include "platform/explicit_command.hpp"
 #include "platform/platform_error.hpp"
 #include "storage/file_store.hpp"
+#include "storage/fs_access.hpp"
 #include "storage/format_slot.hpp"
 #include "storage/fs_job.hpp"
 #include "storage/fs_mount.hpp"
 #include "storage/fs_state.hpp"
 #include "storage/ota_state.hpp"
-#include "storage/snapshot_box.hpp"
 #include "storage/u3_probe.hpp"
 
 namespace storage {
 
 /// Serialises mount, format and files.
-// uses-cert: stamp GOLD D433-3BEF-98C5-91D3
+// uses-cert: stamp GOLD 66A8-0E3B-0118-9F6F
 class FsService final : public IFileStore {
 public:
     /// What the service works with. All must outlive it.
-    // uses-cert: stamp GOLD 99C7-826D-7351-EE3C
+    // uses-cert: stamp GOLD CEE2-3658-B7BC-0695
     struct Parts {
         /// Decides, mounts and formats.
         FsMount& mount;
@@ -42,6 +41,8 @@ public:
         const IOtaState& ota;
         /// Carries a format to the fs task.
         IFsJobQueue& jobs;
+        /// The lock and the state, shared with the file ports.
+        FsAccess& access;
     };
 
     /// Takes the parts without touching them.
@@ -68,8 +69,10 @@ public:
         const platform::ExplicitCommand& command);
 
     /// The latest state. It does not block on a mount or a format.
-    // uses-cert: stamp GOLD 2635-5AB8-DAEB-7057
-    [[nodiscard]] FsSnapshot snapshot() const { return box_.read(); }
+    // uses-cert: stamp GOLD A802-74E0-6B40-A5AC
+    [[nodiscard]] FsSnapshot snapshot() const {
+        return parts_.access.box().read();
+    }
 
     [[nodiscard]] std::expected<ReplaceOutcome, FsFileError> replace(
         const FileName& name, std::span<const std::uint8_t> data) override;
@@ -95,11 +98,8 @@ private:
     void publish();
 
     Parts parts_;
-    mutable std::mutex lock_;
     std::optional<U3Probe> probe_;
     FormatSlot slot_;
-    /// Mutable: a failed read marks it.
-    mutable SnapshotBox box_;
 };
 
 }  // namespace storage
