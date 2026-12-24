@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C350-6606-F05B-396B
+// uses-cert: stamp-file GOLD 90CB-5CA9-64DD-2CEA
 /// @file
 /// Tests of the network the station reports as joined.
 #include <gtest/gtest.h>
@@ -19,7 +19,18 @@ namespace {
 
 using test_time::at;
 
-constexpr core::Delay<core::ms> kStart{0};
+using Delay = core::Delay<core::ms>;
+
+constexpr Delay kStart{0};
+
+/// Ticks made well inside one wait of the backoff.
+// uses-cert: stamp GOLD 71FB-139B-68A8-7CB5
+void tickSomeRounds(boot_shell::WifiStation& station, Delay after)
+{
+    for (std::size_t round = 1; round <= boot_shell_test::kRounds; ++round) {
+        station.tick(at(after + Delay{static_cast<std::int64_t>(round)}));
+    }
+}
 
 /// Number of entries of the call log that ask for new settings.
 // uses-cert: stamp GOLD 52F7-99D2-C364-333D
@@ -32,7 +43,7 @@ std::size_t countConfigures(const std::vector<std::string>& calls)
 }
 
 /// A station on the fake seam.
-// uses-cert: stamp GOLD EE53-E3C2-18F6-A3F2
+// uses-cert: stamp GOLD 9252-D0ED-A17E-F1F1
 class WifiStationJoinedFixture : public ::testing::Test {
 protected:
     /// Connects to the network with the test passphrase; true when accepted.
@@ -51,6 +62,15 @@ protected:
     {
         api_.setAddress(boot_shell_test::kTestAddress);
         station_.tick(at(kStart));
+    }
+
+    /// A connect made while a scan holds the radio: the join waits.
+    // uses-cert: stamp GOLD AE4A-2D3A-E24F-B67B
+    void putOffJoin()
+    {
+        ASSERT_TRUE(turn_.tryTake());
+        ASSERT_TRUE(connect(boot_shell_test::kNewerTestSsid));
+        turn_.release();
     }
 
     /// Name of the recorded network, empty when there is none.
@@ -109,7 +129,7 @@ TEST_F(WifiStationTest, AConfiguredButRefusedJoinForgetsTheNetwork)
 
 /// No settings are changed under a join in flight; the newer network is
 /// joined once the flight is over, here at the end of the grace.
-// uses-cert: stamp GOLD 6846-EA7B-DB6B-82A2
+// uses-cert: stamp GOLD E37B-759A-7A87-BC5A
 TEST_F(WifiStationTest, AConnectDuringTheFirstJoinWaitsForIt)
 {
     ASSERT_TRUE(connect());
@@ -121,7 +141,7 @@ TEST_F(WifiStationTest, AConnectDuringTheFirstJoinWaitsForIt)
     EXPECT_EQ(recorded(), boot_shell_test::kTestSsid);
 
     station_.tick(at(boot::kWifiFirstJoinGrace));
-    station_.tick(at(boot::kWifiFirstJoinGrace));
+    station_.tick(at(boot::kWifiFirstJoinGrace + boot::kReconnectBaseDelay));
     EXPECT_EQ(countConfigures(api_.state.calls), 2U);
     EXPECT_EQ(recorded(), boot_shell_test::kNewerTestSsid);
 }
@@ -168,4 +188,64 @@ TEST_F(WifiStationTest, AJoinPutOffIsKeptOnlyOnceMade)
     turn_.release();
     station_.tick(at(kStart));
     EXPECT_TRUE(station_.joined().credentials().has_value());
+}
+
+/// While the station retries, the join put off takes the place of the next
+/// retry: the driver is asked once per wait, never once per tick.
+// uses-cert: stamp GOLD EB34-73B7-D10E-6C3C
+TEST_F(WifiStationTest, APendingJoinWhileWaitingWaitsForTheRetry)
+{
+    ASSERT_TRUE(connect());
+    linkUp();
+    api_.clearAddress();
+    station_.tick(at(kStart));
+    putOffJoin();
+    api_.state.faults.configure = boot_shell_test::kEspErrWifiState;
+
+    tickSomeRounds(station_, kStart);
+    EXPECT_EQ(countConfigures(api_.state.calls), 1U);
+
+    station_.tick(at(boot::kReconnectBaseDelay));
+    tickSomeRounds(station_, boot::kReconnectBaseDelay);
+    EXPECT_EQ(countConfigures(api_.state.calls), 2U);
+
+    api_.state.faults.configure = boot_shell::kEspOk;
+    // The second wait is twice the first.
+    station_.tick(at(boot::kReconnectBaseDelay * 2
+                     + boot::kReconnectBaseDelay));
+    EXPECT_EQ(countConfigures(api_.state.calls), 2U + 1U);
+    EXPECT_EQ(recorded(), boot_shell_test::kNewerTestSsid);
+}
+
+// A station that holds its link has no retry to wait for.
+// uses-cert: stamp GOLD 85FF-D23C-3A74-FCF0
+TEST_F(WifiStationTest, APendingJoinOnceOnlineIsMadeAtTheNextTick)
+{
+    ASSERT_TRUE(connect());
+    linkUp();
+    putOffJoin();
+
+    station_.tick(at(kStart));
+
+    EXPECT_EQ(countConfigures(api_.state.calls), 2U);
+    EXPECT_EQ(recorded(), boot_shell_test::kNewerTestSsid);
+}
+
+/// The link is lost and the driver refuses the settings at once: from then
+/// on the join waits with the retries.
+// uses-cert: stamp GOLD D329-3403-4089-EF18
+TEST_F(WifiStationTest, APendingJoinRefusedOnALostLinkWaitsForTheRetry)
+{
+    ASSERT_TRUE(connect());
+    linkUp();
+    putOffJoin();
+    api_.clearAddress();
+    api_.state.faults.configure = boot_shell_test::kEspErrWifiState;
+
+    station_.tick(at(kStart));
+    tickSomeRounds(station_, kStart);
+    EXPECT_EQ(countConfigures(api_.state.calls), 2U);
+
+    station_.tick(at(boot::kReconnectBaseDelay));
+    EXPECT_EQ(countConfigures(api_.state.calls), 2U + 1U);
 }

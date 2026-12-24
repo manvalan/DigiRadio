@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 151E-6A8C-E6A0-1E7D
+// uses-cert: stamp-file GOLD 28CC-957A-634B-8B44
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -159,6 +159,9 @@ constexpr std::size_t kRepeatedProbes = 1000;
 
 /// Number of failed joins the backoff test observes in a row.
 constexpr std::size_t kBackoffSteps = 8;
+
+/// Ticks a test makes inside one wait of the backoff.
+constexpr std::size_t kRounds = 10;
 
 /// Size of a deliberately small read buffer, so that a body needs blocks.
 constexpr std::size_t kTinyBlockBytes = 2;
