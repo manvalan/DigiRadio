@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A1F-749F-09A1-C9FA
+// uses-cert: stamp-file GOLD A5E2-25A1-5346-24C6
 // The served file: built from its sources, self-contained.
 "use strict";
 const test = require("node:test");
@@ -6,7 +6,7 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { digestOf, makeImage, makeManifest } = require("./fixtures.js");
+const { makeImage, makeManifest } = require("./fixtures.js");
 const { FakeWorld } = require("./fake_world.js");
 
 const www = path.join(__dirname, "../../components/net_shell/www");
@@ -78,125 +78,150 @@ function fakePage() {
   };
 }
 
-// uses-cert: stamp GOLD 7CBD-A1F6-54B0-4AD9
-async function open(world) {
+// Timers of the page on the world's clock: the time moves when one fires,
+// so a request answered first never moves it.
+// uses-cert: stamp GOLD 6A61-6BCD-A019-20C8
+function worldTimers(world) {
+  return {
+    // uses-cert: stamp GOLD B11A-0D1A-93F0-B551
+    // uses-cert: stamp GOLD F624-1D59-032B-436C
+    setTimeout: (callback, ms = 0) => setTimeout(() => {
+      world.sleep(ms);
+      callback();
+    }, 0),
+    // uses-cert: stamp GOLD 7A93-C200-C6DF-9899
+    clearTimeout: (id) => clearTimeout(id),
+  };
+}
+
+// uses-cert: stamp GOLD 29CD-F2C2-C0CD-AF41
+async function open(world, storage = world.storage) {
   const script = read("update.html").split("<script>")[1]
     .split("</script>")[0];
   const document = fakePage();
   const context = vm.createContext({
     document, fetch: world.fetch, Response, AbortController, TextDecoder,
-    TextEncoder, Uint8Array, DataView, Blob, URL, setTimeout, clearTimeout,
-        // uses-cert: stamp GOLD 7F80-AA37-8480-B2B2
-        Date: { now: () => world.time },
-    navigator: {},
-        // uses-cert: stamp GOLD C3A9-3CD9-1F1A-2BB2
-        location: { hostname: "192.168.1.20", port: "", replace() {} },
-        // uses-cert: stamp GOLD EE96-4237-008D-56D1
-        addEventListener() {},
+    TextEncoder, Uint8Array, DataView, Blob, URL, ...worldTimers(world),
+    // uses-cert: stamp GOLD BF9A-FB68-76C7-09C3
+    Date: { now: () => world.time },
+    navigator: {}, localStorage: storage,
+    // uses-cert: stamp GOLD AAD9-C44A-59EA-1885
+    location: { hostname: "192.168.1.20", port: "", replace() {} },
+    // uses-cert: stamp GOLD 3262-2F0A-A6DD-C091
+    addEventListener() {},
   });
   context.window = context;
   vm.runInContext(script, context);
-      // uses-cert: stamp GOLD 6FE6-FA32-B99B-20C5
-      // uses-cert: stamp GOLD 8519-BB24-4A4D-75D6
-      const settle = () => new Promise((done) => setTimeout(done, 50));
-  await settle();
-    // uses-cert: stamp GOLD F9FF-B995-CAD4-E787
-    const at = (id) => document.getElementById(id);
-    // uses-cert: stamp GOLD D867-EB17-3865-1154
-    const press = async (id) => {
-    await at(id).listeners.click();
-    await settle();
-  };
+  await settle(world);
+  // uses-cert: stamp GOLD 69BC-E011-1214-5895
+  const at = (id) => document.getElementById(id);
+  // uses-cert: stamp GOLD 265F-C072-CFE6-9401
+  const press = (id) => at(id).listeners.click();
   return { at, press };
 }
 
-// uses-cert: stamp GOLD B9E8-4D95-8D8D-0B88
-async function downloaded(world) {
-  const page = await open(world);
-  await page.press("accept");
-  await page.press("download");
-  return page;
+// Waits until the page has stopped asking.
+// uses-cert: stamp GOLD 63FB-C460-44C9-E732
+async function settle(world) {
+  let before = -1;
+  while (before !== world.log.length) {
+    before = world.log.length;
+    // uses-cert: stamp GOLD 4BD3-3226-EC27-6F06
+    await new Promise((done) => setTimeout(done, 20));
+  }
 }
 
-// uses-cert: stamp GOLD EEB7-32BF-2D1B-0F57
-test("the screen: the warning comes first and asks a yes", async () => {
+// uses-cert: stamp GOLD 9B88-D1F9-5AA8-8858
+test("the screen: one warning and one button", async () => {
   const page = await open(new FakeWorld());
   assert.match(page.at("running").textContent, /v1\.2\.0/);
   assert.match(page.at("offer").textContent, /v1\.3\.0/);
   assert.strictEqual(page.at("notes").textContent, "Correzioni varie.");
   assert.strictEqual(page.at("warning").textContent,
-    "Dopo l'aggiornamento serve un'ora di ascolto senza staccare la " +
-    "spina; comincia quando puoi.\nDurante l'aggiornamento il telefono " +
-    "dovrà collegarsi per un minuto alla rete Wi-Fi della radio.");
-  assert.strictEqual(page.at("download").hidden, true);
-  await page.press("accept");
-  assert.strictEqual(page.at("accept").hidden, true);
-  assert.strictEqual(page.at("download").hidden, false);
+    "Dopo l'aggiornamento lascia la radio accesa su una stazione per " +
+    "un'ora, senza staccare la spina.\nTieni questa pagina aperta fino " +
+    "alla fine: ci vogliono alcuni minuti.");
+  assert.strictEqual(page.at("install").hidden, false);
+  for (const id of ["resume", "save", "rescue", "result"]) {
+    assert.strictEqual(page.at(id).hidden, true, id);
+  }
+});
+
+// uses-cert: stamp GOLD 7A7C-E4A9-8D26-FAA4
+test("the screen: one tap, then the big final screen", async () => {
+  const world = new FakeWorld();
+  const page = await open(world);
+  await page.press("install");
+  assert.strictEqual(page.at("result").hidden, false);
+  assert.match(page.at("result").textContent,
+    /^Aggiornata alla versione v1\.3\.0\. Lascia la radio accesa su una /);
+  for (const id of ["install", "resume", "save", "warning", "rescue"]) {
+    assert.strictEqual(page.at(id).hidden, true, id);
+  }
+  assert.strictEqual(world.posts("/api/system/ota").length, 1);
+});
+
+// uses-cert: stamp GOLD E8D6-7C1D-CD87-E5EA
+test("the screen: opened again, it says how it ended", async () => {
+  const world = new FakeWorld();
+  await (await open(world)).press("install");
+  const page = await open(world);
+  assert.match(page.at("result").textContent, /versione v1\.3\.0/);
   assert.strictEqual(page.at("install").hidden, true);
 });
 
-// uses-cert: stamp GOLD 184E-0A1C-36FF-B6D5
-test("the screen: download, save, update, then Continue", async () => {
+// uses-cert: stamp GOLD 914F-3594-1F39-4696
+test("the screen: a safe image never seen at home", async () => {
   const world = new FakeWorld();
-  const page = await downloaded(world);
-  assert.strictEqual(page.at("save").hidden, false);
-  assert.strictEqual(page.at("install").hidden, false);
-  assert.strictEqual(page.at("digest").hidden, false);
-  assert.strictEqual(page.at("digest").textContent,
-    `impronta dell'immagine: ${digestOf(world.image)}`);
+  world.safeAtHome = false;
+  const page = await open(world);
   await page.press("install");
+  assert.match(page.at("result").textContent, /DigiRadio-SAFE-A1B2/);
   assert.strictEqual(page.at("resume").hidden, false);
-  assert.strictEqual(page.at("install").hidden, true);
-  assert.match(page.at("status").textContent, /DigiRadio-SAFE-A1B2/);
+  assert.strictEqual(page.at("save").hidden, false);
   assert.match(page.at("rescue").textContent, /192\.168\.4\.1/);
   assert.match(page.at("rescue").textContent, /password digiradio/);
 });
 
-// uses-cert: stamp GOLD 34A4-6503-DABB-17E4
+// uses-cert: stamp GOLD FAED-7D73-E942-323F
 test("the screen: a refused file offers no update", async () => {
   const world = new FakeWorld(
     { image: makeImage({ project: "digiradio_v2" }) });
-  const page = await downloaded(world);
+  const page = await open(world);
+  await page.press("install");
   assert.match(page.at("status").textContent, /non è per questa radio/);
-  assert.strictEqual(page.at("install").hidden, true);
-  assert.strictEqual(page.at("save").hidden, true);
+  // uses-cert: stamp GOLD A204-4F34-BCCC-A75A
+  assert.strictEqual(world.log.filter((e) => e.method === "POST").length, 0);
 });
 
-// uses-cert: stamp GOLD AF96-41A8-58F0-7C4B
+// uses-cert: stamp GOLD 7BE8-4466-B045-92FF
 test("the screen: a version that is not approved", async () => {
   const image = makeImage();
   const manifest = makeManifest(image, { approved: [] });
-  const page = await downloaded(new FakeWorld({ image, manifest }));
+  const world = new FakeWorld({ image, manifest });
+  const page = await open(world);
+  await page.press("install");
   assert.match(page.at("status").textContent,
     /questa versione non è approvata/);
-  assert.strictEqual(page.at("install").hidden, true);
-  assert.strictEqual(page.at("save").hidden, true);
+  // uses-cert: stamp GOLD 2465-67BB-E7C8-9414
+  assert.strictEqual(world.log.filter((e) => e.method === "POST").length, 0);
 });
 
-// uses-cert: stamp GOLD 304E-49E1-6582-1DDD
-test("the screen: Continue off the radio's network asks again", async () => {
-  const page = await downloaded(new FakeWorld());
-  await page.press("install");
-  await page.press("resume");
-  assert.match(page.at("status").textContent, /Non trovo la radio/);
-  assert.strictEqual(page.at("resume").hidden, false);
-});
-
-// uses-cert: stamp GOLD F60F-7C26-4AA1-B623
+// uses-cert: stamp GOLD E193-9841-1B77-6AA3
 test("the screen: what stays after each result", () => {
   const DR = require("./load.js")();
   const view = new DR.View(fakePage());
-  // uses-cert: stamp GOLD 7A60-374C-E53E-21DF
+  // uses-cert: stamp GOLD BB24-7719-5287-8CBD
   const shown = (result) => {
     view.result({ message: "", ...result });
-    return ["install", "resume", "warning", "rescue"]
-      // uses-cert: stamp GOLD 99C4-24AA-0C9C-3075
+    return ["install", "resume", "save", "warning", "rescue"]
+      // uses-cert: stamp GOLD 36EF-7AEC-5335-FB83
       .filter((id) => !view.at(id).hidden).join(" ");
   };
-  assert.strictEqual(shown({ status: "joinAp" }), "resume warning rescue");
-  assert.strictEqual(shown({ status: "fallback" }), "resume rescue");
-  assert.strictEqual(shown({ status: "failed", retry: true }),
-    "install rescue");
-  assert.strictEqual(shown({ status: "failed", retry: false }), "rescue");
+  assert.strictEqual(shown({ status: "joinAp" }),
+    "resume save warning rescue");
+  assert.strictEqual(shown({ status: "fallback" }), "resume save rescue");
+  assert.strictEqual(shown({ status: "failed", retry: true }), "install");
+  assert.strictEqual(shown({ status: "failed", retry: false }), "");
   assert.strictEqual(shown({ status: "updated" }), "");
 });

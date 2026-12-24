@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB75-0A05-0890-2862
+// uses-cert: stamp-file GOLD 35AC-F055-0276-EB5F
 // Before the radio is touched: what stops the update.
 "use strict";
 const test = require("node:test");
@@ -62,46 +62,52 @@ test("nothing is downloaded before the yes", async () => {
   assert.ok(!world.log.some((entry) => entry.url.endsWith(".bin")));
 });
 
-// uses-cert: stamp GOLD 7946-5CB5-D260-A6E2
-test("nothing is sent before the download", async () => {
-  const world = new FakeWorld();
-  const flow = new DR.UpdateFlow(world.deps());
-  await flow.start(atIp);
-  await assert.rejects(flow.install(), DR.UpdateError);
-  await assert.rejects(flow.resume(), DR.UpdateError);
-  // uses-cert: stamp GOLD CEED-2610-CB08-F5F2
-  assert.strictEqual(world.log.filter((e) => e.method === "POST").length, 0);
-});
 
-// uses-cert: stamp GOLD 1F83-EA14-2BE9-BCE2
-test("a foreign image is never sent", async () => {
-  const image = makeImage({ project: "digiradio_v2" });
-  const world = new FakeWorld({ image });
+
+
+// uses-cert: stamp GOLD 8985-BAF1-BA54-464D
+test("a version that is not newer sends nothing", async () => {
+  const world = new FakeWorld({ running: "v1.3.0" });
   const flow = new DR.UpdateFlow(world.deps());
   await flow.start(atIp);
-  flow.accept();
-  await assert.rejects(flow.download(), /non è per questa radio/);
-  await assert.rejects(flow.install(), DR.UpdateError);
+  // uses-cert: stamp GOLD A889-9ADB-B9A7-1307
+  // uses-cert: stamp GOLD 59AC-E60F-F249-7D21
+  await assert.rejects(flow.update(() => {}, () => {}), DR.UpdateError);
   await assert.rejects(flow.resume(), DR.UpdateError);
   // uses-cert: stamp GOLD 4986-9765-C4D8-5948
   assert.strictEqual(world.log.filter((e) => e.method === "POST").length, 0);
 });
 
-// uses-cert: stamp GOLD DCE8-4D94-6F31-67B3
+// uses-cert: stamp GOLD 9094-9E7D-DCC1-9246
+test("a foreign image is never sent", async () => {
+  const image = makeImage({ project: "digiradio_v2" });
+  const world = new FakeWorld({ image });
+  const flow = new DR.UpdateFlow(world.deps());
+  await flow.start(atIp);
+  // uses-cert: stamp GOLD 93FA-DF28-06E3-C6A1
+  // uses-cert: stamp GOLD F724-379E-CB7D-5489
+  await assert.rejects(flow.update(() => {}, () => {}),
+    /non è per questa radio/);
+  await assert.rejects(flow.resume(), DR.UpdateError);
+  // uses-cert: stamp GOLD 5A31-EF04-2586-CDF7
+  assert.strictEqual(world.log.filter((e) => e.method === "POST").length, 0);
+});
+
+// uses-cert: stamp GOLD 818F-3947-7DDC-E5B5
 test("an image that is not approved is never sent", async () => {
   const image = makeImage();
   const manifest = makeManifest(image, { approved: [] });
   const world = new FakeWorld({ image, manifest });
   const flow = new DR.UpdateFlow(world.deps());
   await flow.start(atIp);
-  flow.accept();
-  await assert.rejects(flow.download(), /non è approvata/);
-  await assert.rejects(flow.install(), DR.UpdateError);
-  // uses-cert: stamp GOLD 7E7D-9BD2-8DC9-96AF
+  // uses-cert: stamp GOLD 60AC-025B-DECE-30F8
+  // uses-cert: stamp GOLD B62C-CC2A-6184-C8D7
+  await assert.rejects(flow.update(() => {}, () => {}), /non è approvata/);
+  // uses-cert: stamp GOLD 0824-2199-86EF-642C
   assert.strictEqual(world.log.filter((e) => e.method === "POST").length, 0);
 });
 
-// uses-cert: stamp GOLD 01FB-9B01-76B5-F52D
+// uses-cert: stamp GOLD 3AE2-9D9E-D986-863B
 test("a download longer than announced is cut", async () => {
   const image = makeImage();
   const manifest = makeManifest(image, { size: 1000 });
@@ -112,20 +118,20 @@ test("a download longer than announced is cut", async () => {
   await assert.rejects(flow.download(), /troppo grande/);
 });
 
-// uses-cert: stamp GOLD 5CA3-94EA-1103-335D
+// uses-cert: stamp GOLD B831-4F5F-18EE-5A5E
 test("download reports progress up to the size", async () => {
   const world = new FakeWorld();
   const flow = new DR.UpdateFlow(world.deps());
   await flow.start(atIp);
   flow.accept();
   const seen = [];
-  // uses-cert: stamp GOLD 75E9-647F-E94D-8677
+  // uses-cert: stamp GOLD F8CC-13DD-F63F-EBF1
   await flow.download((done, total) => seen.push([done, total]));
   assert.deepStrictEqual(seen.at(-1),
     [world.image.length, world.image.length]);
 });
 
-// uses-cert: stamp GOLD 97E2-6CC3-2F11-E93F
+// uses-cert: stamp GOLD 2271-08E8-B94C-54A1
 test("site unreachable and radio unreachable are said", async () => {
   const world = new FakeWorld();
   // uses-cert: stamp GOLD 5217-C225-4FC9-8DE7
@@ -142,7 +148,7 @@ test("site unreachable and radio unreachable are said", async () => {
   await assert.rejects(other.start(atIp), /radio non risponde/);
 });
 
-// uses-cert: stamp GOLD F3E8-5182-B6A1-E1D7
+// uses-cert: stamp GOLD 3D62-DCA2-9848-22D3
 test("a silent download is abandoned", async () => {
   const whole = DR.times;
   DR.times = { ...whole, stallTimeoutMs: 20 };
@@ -156,7 +162,7 @@ test("a silent download is abandoned", async () => {
       // uses-cert: stamp GOLD 9506-8288-C797-E2D4
       start(controller) {
         options.signal.addEventListener("abort",
-          // uses-cert: stamp GOLD B0AC-E3FD-4F48-F4E6
+          // uses-cert: stamp GOLD 0643-3696-22B8-ACDF
           () => controller.error(new Error("aborted")));
       },
     }));

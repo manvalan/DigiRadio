@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07DB-39BE-3511-951F
+// uses-cert: stamp-file GOLD 4B89-9E6D-C530-00BC
 /// @file
 /// The manifest of a release, good and broken member by member.
 #include <gtest/gtest.h>
@@ -86,6 +86,17 @@ TEST(ReleaseManifest, AGoodManifestGivesItsNotesAndApprovals)
 TEST(ReleaseManifest, UnknownMembersAreIgnored)
 {
     EXPECT_EQ(errorWith("minimum", jsonText("1.0.0")), std::nullopt);
+}
+
+/// The recovery image a later release announces beside its own image.
+// uses-cert: stamp GOLD 4171-678C-ABE5-C667
+TEST(ReleaseManifest, AnUnknownObjectWithAListIsIgnored)
+{
+    const std::string recovery = "{\"version\":" + jsonText("1.0.0") +
+                                 ",\"url\":" + jsonText("x.bin") +
+                                 ",\"size\":1,\"approved\":" +
+                                 listOf(1) + "}";
+    EXPECT_EQ(errorWith("recovery", recovery), std::nullopt);
 }
 
 // uses-cert: stamp GOLD B109-F8F6-AF41-2C58
