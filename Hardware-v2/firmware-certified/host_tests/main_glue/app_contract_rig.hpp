@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 253A-F47F-9740-3424
+// uses-cert: stamp-file GOLD BD81-845E-B658-FBB9
 /// @file
 /// The volume flow of the app over what main/ composes: the audio profile
 /// route, the recording port, the DSP ports and the DSP task on a fake chip.
@@ -133,16 +133,15 @@ inline firmware::ServicesSideParts partsOf(glue_test::Board& board,
 }
 
 /// The radio as the app reaches it; the NVS of the board outlives it.
-// uses-cert: stamp GOLD 92FF-C003-CEE4-E4D5
+// uses-cert: stamp GOLD FBAD-ECD1-60DA-583B
 struct AppRadio {
     /// Composes and loads, as at a start.
-    // uses-cert: stamp GOLD 82FE-ED0E-5161-E97A
+    // uses-cert: stamp GOLD ED45-4552-EC62-18B5
     explicit AppRadio(glue_test::Board& board)
         : clock(board.clock),
           side(partsOf(board, chip, chip.mute)),
           mixer({chip.bench.mailbox, chip.bench.snapshot,
-                 side.listening.selector, side.library.playback,
-                 side.listening.standby}),
+                 side.listening.selector, side.library.playback}),
           ports({board.tuner, chip.audio, side, board.clock, mixer})
     {
         static_cast<void>(firmware::loadServices(side));

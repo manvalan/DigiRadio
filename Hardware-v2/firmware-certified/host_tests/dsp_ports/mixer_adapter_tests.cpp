@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 02CC-A3AB-7551-B05E
+// uses-cert: stamp-file GOLD 42FC-9CDF-3C85-7F41
 /// @file
 /// Host tests of the mixer over the DSP task.
 
@@ -194,21 +194,9 @@ TEST(MixerAdapter, IsBusyUntilTheChipRuns)
     EXPECT_TRUE(busyWithNothingSent(bench, kTrimChange));
 }
 
-/// A standby shut the output: no request may reopen or move it.
-// uses-cert: stamp GOLD 5D5B-F2F2-EED7-6F05
-TEST(MixerAdapter, IsBusyWhileAStandbyHoldsTheOutput)
-{
-    MixerBench bench;
-    runMuted(bench);
-    bench.standby.shut = true;
-    for (const MixerChange& change : kOneOfEachKind) {
-        EXPECT_TRUE(busyWithNothingSent(bench, {change}));
-    }
-}
-
-/// The same requests go through once no standby holds the output.
-// uses-cert: stamp GOLD 5353-1AF2-9A93-C0EF
-TEST(MixerAdapter, TakesEveryRequestWithoutAStandby)
+/// A request of each kind goes through on a running chip.
+// uses-cert: stamp GOLD B4DE-2312-E64C-45BB
+TEST(MixerAdapter, TakesEveryRequestOnARunningChip)
 {
     for (const MixerChange& change : kOneOfEachKind) {
         MixerBench bench;
@@ -217,16 +205,6 @@ TEST(MixerAdapter, TakesEveryRequestWithoutAStandby)
         EXPECT_TRUE(bench.mixer.apply(std::vector<MixerChange>{change}));
         EXPECT_EQ(chip.commands().size(), 1);
     }
-}
-
-/// The supply off is told before the standby.
-// uses-cert: stamp GOLD A0EE-96A2-7576-FE88
-TEST(MixerAdapter, TellsTheSupplyOffBeforeTheStandby)
-{
-    MixerBench bench;
-    bench.standby.shut = true;
-    EXPECT_EQ(refusedWithNothingQueued(bench, kTrimChange),
-              MixerRefusal::AnalogOff);
 }
 
 /// A full queue is busy.

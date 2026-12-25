@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A26B-E0FD-9D22-A379
+// uses-cert: stamp-file GOLD DC20-65AD-02E1-5831
 /// @file
 /// Values of the tests of the composed mixer route.
 #pragma once
@@ -22,5 +22,13 @@ constexpr char kRaiseSpeaker[] =
     R"({"outputs":[{"id":"bt_speaker","level_db":-5}]})";
 constexpr char kLowerTrim[] =
     R"({"inputs":[{"id":"bluetooth","level_db":-6}]})";
+
+/// The radio and the speaker closed with the speaker lowered, and the radio
+/// opened again.
+constexpr char kCloseAndLower[] =
+    R"({"inputs":[{"id":"radio","muted":true}],)"
+    R"("outputs":[{"id":"bt_speaker","level_db":-50,"muted":true}]})";
+constexpr char kOpenRadio[] =
+    R"({"inputs":[{"id":"radio","muted":false}]})";
 
 }  // namespace app_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 104C-7F5E-D3E1-C135
+// uses-cert: stamp-file GOLD F466-0CAE-0695-C46C
 /// @file
 /// Remembers whether the radio is in standby, for who may not ask the
 /// selector without waiting.
@@ -10,14 +10,12 @@
 
 #include "svc/analog_cycle.hpp"
 #include "svc/source_control.hpp"
-#include "svc/standby_view.hpp"
 
 namespace compose {
 
 /// The standby every actor uses; it records what succeeded.
-// uses-cert: stamp GOLD 9535-A1CF-3F9F-B0C6
-class StandbyLedger final : public svc::IStandby,
-                            public svc::IStandbyView {
+// uses-cert: stamp GOLD 03B0-267A-EBDA-4EAF
+class StandbyLedger final : public svc::IStandby {
 public:
     /// Both must outlive this.
     StandbyLedger(svc::IStandby& standby,
@@ -31,7 +29,7 @@ public:
 
     /// True from a successful enter until leave or the next power-off; any
     /// task may ask and none waits.
-    [[nodiscard]] bool held() const override;
+    [[nodiscard]] bool held() const;
 
 private:
     svc::IStandby& standby_;

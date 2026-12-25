@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E546-0358-8CC2-EC10
+// uses-cert: stamp-file GOLD DB25-76D4-301B-42A9
 /// @file
 /// The mixer of the HTTP layer over the DSP task.
 #pragma once
@@ -13,12 +13,11 @@
 #include "svc/audio_source.hpp"
 #include "svc/playback_view.hpp"
 #include "svc/source_hold.hpp"
-#include "svc/standby_view.hpp"
 
 namespace dsp_ports {
 
 /// What the mixer reads and drives; all must outlive it.
-// uses-cert: stamp GOLD B231-C858-0B80-1A4D
+// uses-cert: stamp GOLD 10B7-69F4-8BE2-2290
 struct MixerAdapterPorts {
     /// Commands of the DSP task.
     dsp::AudioMailbox& mailbox;
@@ -28,15 +27,13 @@ struct MixerAdapterPorts {
     svc::ISourceHold& source;
     /// The chosen volume, shown while the chip cannot be read.
     const svc::IPlaybackView& saved;
-    /// Whether the output is held shut by a standby.
-    const svc::IStandbyView& standby;
 };
 
 /// Keeps nothing of its own: every call reads the ports again. Only the mute
 /// of the listened input exists, as the mute of the source; the other inputs
 /// have none, and no input has one while the beep plays. It records nothing:
 /// that belongs to the services.
-// uses-cert: stamp GOLD 0CBC-D3ED-A083-168C
+// uses-cert: stamp GOLD A8BA-B095-234B-85C3
 class MixerAdapter final : public api::IMixer {
 public:
     /// Every port must outlive the adapter.
@@ -47,8 +44,8 @@ public:
     /// Waits for a change of source under way.
     [[nodiscard]] api::MixerView view() const override;
 
-    /// Holds the source while the commands are carried out. Busy, with
-    /// nothing sent, while a standby holds the output shut.
+    /// Holds the source while the commands are carried out. What a held
+    /// sound refuses is told by the DSP task.
     [[nodiscard]] std::expected<void, api::MixerFailure> apply(
         std::span<const dsp::MixerChange> changes) override;
 

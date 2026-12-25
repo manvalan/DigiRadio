@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6137-3EDE-593F-EB65
+// uses-cert: stamp-file GOLD B859-E940-55AA-4978
 /// @file
 /// The mixer of the app over what main/ composes: the route, the recording
 /// port, the DSP adapter and the DSP task on a fake chip.
@@ -159,4 +159,28 @@ TEST(AppMixerContract, AHeldSoundRefusesEveryTrim)
 
     EXPECT_EQ(held.body,
               R"({"error":"sound_held","reason":"restart_pending"})");
+}
+
+/// As the ordered switch-off leaves it, standby taken and sound held: what
+/// closes or lowers passes, and what opens waits for the hold to end.
+// uses-cert: stamp GOLD D565-6CCA-EA69-449E
+TEST(AppMixerContract, AStoppingRadioStillTakesWhatClosesOrLowers)
+{
+    glue_test::Board board;
+    MixedRadio mixed(board);
+    mixed.radio.chip.bench.hold.hold(dsp::HoldReason::Stopping);
+    ASSERT_TRUE(mixed.radio.side.listening.standby.enter());
+
+    const auto closed =
+        mixed.ask(boot::HttpMethod::Put, app_test::kCloseAndLower);
+    const auto opened =
+        mixed.ask(boot::HttpMethod::Put, app_test::kOpenRadio);
+
+    EXPECT_EQ(closed.status, boot::HttpStatus::Ok) << closed.body;
+    EXPECT_EQ(opened.body,
+              R"({"error":"sound_held","reason":"stopping"})");
+    mixed.radio.chip.bench.hold.release(dsp::HoldReason::Stopping);
+    EXPECT_EQ(
+        mixed.ask(boot::HttpMethod::Put, app_test::kOpenRadio).status,
+        boot::HttpStatus::Ok);
 }

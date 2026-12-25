@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4404-CAD2-FF79-C7E6
+// uses-cert: stamp-file GOLD D484-6210-699F-4A2C
 /// @file
 /// The mixer of the HTTP layer over the DSP task.
 
@@ -153,13 +153,13 @@ api::MixerFailure failureOf(dsp::DspError cause)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7FC0-FD98-B737-61D9
+// uses-cert: stamp GOLD 7259-327D-DC98-30A5
 api::MixerView MixerAdapter::view() const
 {
     return seen(ports_.source.hold());
 }
 
-// uses-cert: stamp GOLD AA47-B0F9-84DB-AAF8
+// uses-cert: stamp GOLD CCF0-92B8-AF9F-7C91
 std::expected<void, api::MixerFailure> MixerAdapter::apply(
     std::span<const dsp::MixerChange> changes)
 {
@@ -183,7 +183,7 @@ std::expected<void, api::MixerFailure> MixerAdapter::apply(
 }
 
 /// The mixer with the source held as given.
-// uses-cert: stamp GOLD C9FC-44C2-E2D4-A99F
+// uses-cert: stamp GOLD AD83-BB2A-19D8-0BD2
 api::MixerView MixerAdapter::seen(const svc::SourceHold& held) const
 {
     const auto listened = stripOf(held.current);
@@ -204,15 +204,11 @@ api::MixerView MixerAdapter::seen(const svc::SourceHold& held) const
 }
 
 /// Whether a change may be asked of the chip now.
-// uses-cert: stamp GOLD 1F09-D897-BAB6-42DD
+// uses-cert: stamp GOLD 1240-CC56-FA6A-78BC
 std::expected<void, dsp::MixerRefusal> MixerAdapter::ready() const
 {
     if (ports_.snapshot.latest().state == dsp::DspState::AnalogOff) {
         return std::unexpected(dsp::MixerRefusal::AnalogOff);
-    }
-    // A command now would reopen or move what the standby shut.
-    if (ports_.standby.held()) {
-        return std::unexpected(dsp::MixerRefusal::Busy);
     }
     if (!heldOf(ports_.snapshot)) {
         return std::unexpected(dsp::MixerRefusal::Busy);
@@ -221,7 +217,7 @@ std::expected<void, dsp::MixerRefusal> MixerAdapter::ready() const
 }
 
 /// Carries out one action.
-// uses-cert: stamp GOLD 43EA-C810-59CE-7A0F
+// uses-cert: stamp GOLD EE3C-F55E-28C5-3B25
 std::expected<void, api::MixerFailure> MixerAdapter::send(
     const dsp::MixerAction& action)
 {
