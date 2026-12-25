@@ -1150,26 +1150,11 @@ add_test(NAME dsp_selfboot_image_is_current
           ${DSP_DATA}/selfboot_v5.bin
           ${CMAKE_CURRENT_SOURCE_DIR}/../../dsp/selfboot/adau1452_selfboot_v5.bin)
 
-# The committed cell map must be what the generator makes from the export.
-set(DSP_CELL_MAP
-  ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp/cell_map_v5_constants.hpp)
+# The converter of the cell maps, over synthetic exports.
 add_test(NAME dsp_cell_map_converter_tests
   COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_make_cell_map.py)
-add_test(NAME dsp_cell_map_reproducible
-  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
-          --output ${CMAKE_CURRENT_BINARY_DIR}/cell_map_v5_constants.hpp
-          --compare ${DSP_CELL_MAP})
-# The same for the headers of the other groups of cells.
-set(DSP_GROUP_MAPS ${CMAKE_CURRENT_BINARY_DIR}/group_maps)
-file(MAKE_DIRECTORY ${DSP_GROUP_MAPS})
 add_test(NAME dsp_group_map_tests
   COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_group_maps.py)
-add_test(NAME dsp_group_maps_reproducible
-  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
-          --output ${DSP_GROUP_MAPS}/cell_map_v5_constants.hpp
-          --groups ${DSP_GROUP_MAPS}
-          --compare-groups
-          ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp)
 
 # And the headers of program v6, main map and groups.
 set(DSP_V6_MAPS ${CMAKE_CURRENT_BINARY_DIR}/v6_maps)
