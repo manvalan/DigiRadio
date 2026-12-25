@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14BE-7D7C-749A-3EAF
+// uses-cert: stamp-file GOLD 399C-623E-2DE6-DEE7
 /// @file
 /// Edges written by the tests, in milliseconds since the boot.
 #pragma once
@@ -7,6 +7,7 @@
 #include <cstdint>
 
 #include "button/button_types.hpp"
+#include "button/edge_ring.hpp"
 #include "button_test_constants.hpp"
 
 namespace button_test {
@@ -30,6 +31,16 @@ inline button::Edge down(std::int64_t ms) noexcept
 inline button::Edge up(std::int64_t ms) noexcept
 {
     return {atMs(ms), boot::ButtonLevel::Released};
+}
+
+/// The interrupt of the thread tests: kRaceEdges edges, each later than the
+/// one before.
+// uses-cert: stamp GOLD 2014-6FBA-5F9F-AB16
+inline void writeIncreasing(button::EdgeRing& ring) noexcept
+{
+    for (std::int64_t at = 1; at <= kRaceEdges; ++at) {
+        ring.push(at, boot::ButtonLevel::Pressed);
+    }
 }
 
 }  // namespace button_test

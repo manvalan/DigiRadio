@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 682F-E5D4-BC5A-3836
+// uses-cert: stamp-file GOLD 24B5-2BFA-1D3C-1A49
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -104,7 +104,7 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 881E-6C0E-D771-B4C7
+// uses-cert: stamp GOLD 99CB-805F-5A9B-C589
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members,
                                     const boot::IHealthSection& power)
@@ -112,8 +112,8 @@ boot::HealthSections healthSections(const Foundations& base,
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
          &members.recovery, &members.record, &members.radioSection,
-         &members.apSection, &members.services, &power,
-         &base.maintenance.start.safeCopy.section});
+         &members.apSection, &members.bound.services, &power,
+         &base.maintenance.start.safeCopy.section, &members.bound.button});
     static_assert(std::tuple_size_v<decltype(list)> <=
                   boot::kMaxHealthSections);
     return boot::HealthSections::create(list).value_or(
@@ -366,7 +366,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 }  // namespace
 
 /// Builds the groups in dependency order; then binds what the health reads.
-// uses-cert: stamp GOLD A1ED-28B5-0304-1232
+// uses-cert: stamp GOLD A798-F4A6-EFFC-1F20
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -385,6 +385,7 @@ Board::Board()
 {
     web.power.bindPreference(services.power.preference);
     web.power.bindListening(services.loop.listening.keeper, base.link.clock);
+    web.members.bound.button.bind(services.loop.button.job);
 }
 
 /// Initialises the NVS storage. It never erases: a storage that cannot start
@@ -466,6 +467,17 @@ void startServices(Board& board)
     static_cast<void>(services.api.server.start());
 }
 
+/// The confirm task, the end of the boot for the analog preset and, from
+/// there on, the BOOT button.
+// uses-cert: stamp GOLD 1C83-DB1D-13BB-5C4D
+void completeBoot(Board& board)
+{
+    static_cast<void>(board.supervision.confirm.start());
+    static_cast<void>(board.services.power.side.markBootComplete(
+        board.base.link.clock.now()));
+    board.services.loop.button.job.start(board.base.persistence.button);
+}
+
 }  // namespace
 
 /// Starts the Wi-Fi task. In minimal mode the access point stays dormant:
@@ -483,7 +495,7 @@ void startWifi(Supervision& supervision, boot::StartOutcome outcome)
 /// starts the Wi-Fi, BLE, services and confirm tasks. They start only when
 /// the boot stays in this image; in minimal mode there are no checks, no
 /// services, so the charge stays off, and no confirm task.
-// uses-cert: stamp GOLD 9946-B0D2-9E1E-47CC
+// uses-cert: stamp GOLD 406B-756A-5DEA-2CD2
 void runBoot(Board& board)
 {
     board.diagnostics.analogGate.onBootSafe(
@@ -504,9 +516,7 @@ void runBoot(Board& board)
     board.diagnostics.checks.runBootChecks();
     startAudio(board);
     startServices(board);
-    static_cast<void>(board.supervision.confirm.start());
-    static_cast<void>(board.services.power.side.markBootComplete(
-        board.base.link.clock.now()));
+    completeBoot(board);
 }
 
 }  // namespace firmware

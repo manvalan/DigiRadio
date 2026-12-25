@@ -4472,3 +4472,14 @@ target_include_directories(button_toggle_tests PRIVATE power_core
 target_link_libraries(button_toggle_tests PRIVATE composition compose_lib
   svc_sleep button_core GTest::gtest_main)
 add_test(NAME button_toggle_tests COMMAND button_toggle_tests)
+
+# The interrupt of the BOOT button over its seam, the test as interrupt.
+target_sources(boot_shell_logic PRIVATE
+  ../components/boot_shell/src/idf_button_edges.cpp)
+target_link_libraries(boot_shell_logic PUBLIC button_core)
+add_executable(idf_button_edges_tests boot_shell/idf_button_edges_tests.cpp)
+target_include_directories(idf_button_edges_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(idf_button_edges_tests PRIVATE boot_shell_logic
+  GTest::gtest_main)
+add_test(NAME idf_button_edges_tests COMMAND idf_button_edges_tests)

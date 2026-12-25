@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5EC6-E789-1438-9907
+// uses-cert: stamp-file GOLD F05A-61A1-88A1-1ED6
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -31,6 +31,7 @@
 #include "composition/late_tuner_control.hpp"
 #include "composition/radio_ports.hpp"
 #include "api/listen_answers.hpp"
+#include "button/button_health.hpp"
 #include "api/sleep_endpoint.hpp"
 #include "listen_controls.hpp"
 #include "api/tuner_command_endpoints.hpp"
@@ -79,10 +80,19 @@ struct Foundations;
 struct Link;
 struct StorageSeams;
 
+/// The sections of the health route bound while the board starts.
+// uses-cert: stamp GOLD 2774-8FC3-BD1D-FA1E
+struct BoundSections {
+    /// "services", bound once the start loaded the services.
+    ServicesHealthBridge services;
+    /// "button", bound with the services loop.
+    button::ButtonHealth button;
+};
+
 /// Members of the health route that the web side owns: the identity the
 /// app reads, the recovery, password record, radio, access point and
 /// services sections.
-// uses-cert: stamp GOLD 5CA4-47E5-65D5-73D4
+// uses-cert: stamp GOLD 0B14-2119-A755-E881
 struct HealthMembers {
     /// Reads the running image and binds the recovery and access point
     /// sections to what the start publishes.
@@ -102,9 +112,8 @@ struct HealthMembers {
     radio_health::RadioHealthSection radioSection{radio};
     /// "setup_ap" section: state and fault of the access point.
     setup_ap::SetupApSection apSection;
-    /// "services" section of the health route, bound once the start loaded
-    /// the services.
-    ServicesHealthBridge services;
+    /// The sections bound once the start has built what they show.
+    BoundSections bound;
 };
 
 /// What the self-test and the platform steps are built over.

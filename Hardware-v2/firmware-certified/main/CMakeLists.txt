@@ -24,7 +24,7 @@ idf_component_register(
         "setup_ap_wiring.cpp"
     INCLUDE_DIRS "."
     REQUIRES core boot_core boot_shell ble_maint ble_shell commands diag_core composition platform_core platform_shell diag_board diag_radio analog_views radio_shell radio_health dsp_core dsp_shell dsp_ports bt1058 bt_api net_api net_shell diag_api power_core power_shell storage_core storage_shell services services_shell services_compose
-        setup_ap setup_ap_shell)
+        setup_ap setup_ap_shell button_core)
 
 # The test site of the emulator: see test_site.cmake.
 option(DIGIRADIO_TEST_BUILD "Emulator test build, never released" OFF)

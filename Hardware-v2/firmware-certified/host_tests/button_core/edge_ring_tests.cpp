@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0C8-FE07-4FE8-3B8E
+// uses-cert: stamp-file GOLD C315-DAA9-E877-D731
 /// @file
 /// Host tests of the ring between the interrupt and the loop, with a writer
 /// that stands for the interrupt. The thread test runs under TSan too.
@@ -38,15 +38,6 @@ void write(EdgeRing& ring, std::int64_t fromUs, std::size_t count)
 {
     for (std::size_t at = 0; at < count; ++at) {
         ring.push(fromUs + static_cast<std::int64_t>(at), levelOf(at));
-    }
-}
-
-/// The interrupt of the thread test: each edge later than the one before.
-// uses-cert: stamp GOLD D287-8FD7-C23A-B1ED
-void writeIncreasing(EdgeRing& ring)
-{
-    for (std::int64_t at = 1; at <= kRaceEdges; ++at) {
-        ring.push(at, ButtonLevel::Pressed);
     }
 }
 
