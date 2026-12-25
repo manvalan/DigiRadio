@@ -28,6 +28,8 @@ idf_component_register(SRCS
     "src/gain_glide.cpp"
     "src/input_strip_writer.cpp"
     "src/output_strip_writer.cpp"
+    "src/bypass_controls.cpp"
+    "src/after_download.cpp"
     "src/compressor.cpp"
     "src/compressor_setup.cpp"
     "src/toslink_delay_control.cpp"
