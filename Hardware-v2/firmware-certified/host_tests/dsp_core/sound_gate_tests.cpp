@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10F2-042A-8AF9-0109
+// uses-cert: stamp-file GOLD FCEA-C14A-8F51-AC60
 /// @file
 /// Host tests of the one gate of the sound: the reasons, the rule and what
 /// the DSP task refuses.
@@ -25,6 +25,9 @@ using dsp::test::kBelowStart;
 using dsp::test::kGateHigher;
 using dsp::test::kGateLower;
 using dsp::test::kGateNow;
+using dsp::test::kGateTrimHigher;
+using dsp::test::kGateTrimLower;
+using dsp::test::kGateTrimNow;
 
 /// A change of each kind of the sound.
 // uses-cert: stamp GOLD 472D-5B98-064C-B243
@@ -88,7 +91,62 @@ std::vector<dsp::AudioCommand> closing()
         dsp::PathCommand{dsp::SetDucking{dsp::DuckState::On, depth}}};
 }
 
+/// A trim of the radio input.
+// uses-cert: stamp GOLD 0280-5EAB-3C47-6D79
+dsp::AudioCommand radioTrim(double decibels)
+{
+    return dsp::PathCommand{dsp::SetSourceTrim{
+        dsp::TrimInput::Radio, dsp::TrimGain::make(decibels).value()}};
+}
+
+/// A chip whose inputs are all at one trim.
+// uses-cert: stamp GOLD B59F-0E7B-F380-F5BE
+dsp::MixerChipState chipAtTheTrim()
+{
+    const auto trim = dsp::TrimGain::make(kGateTrimNow).value();
+    return {{trim, trim, trim}, dsp::MuteState::Passing};
+}
+
 }  // namespace
+
+/// The level of an input is lowered through the mixer while the sound is
+/// held; raising it, or writing the same, is refused.
+// uses-cert: stamp GOLD 6BA6-D916-9290-2D65
+TEST(SoundGate, PassesOnlyATrimBelowWhatTheInputHas)
+{
+    const dsp::MixerChipState chip = chipAtTheTrim();
+    EXPECT_FALSE(
+        dsp::opensSound(radioTrim(kGateTrimLower), kGateNow, &chip));
+    EXPECT_TRUE(dsp::opensSound(radioTrim(kGateTrimNow), kGateNow, &chip));
+    EXPECT_TRUE(
+        dsp::opensSound(radioTrim(kGateTrimHigher), kGateNow, &chip));
+    EXPECT_TRUE(dsp::opensSound(radioTrim(kGateTrimLower), kGateNow));
+}
+
+// uses-cert: stamp GOLD 7C36-A57F-9B43-4245
+TEST(SoundGate, ALoweredInputPassesInTheTaskWhileHeld)
+{
+    TaskBench bench;
+    bench.task.tick();
+    bench.hold.hold(HoldReason::Stopping);
+    EXPECT_TRUE(bench.served(radioTrim(kGateTrimLower)));
+    EXPECT_EQ(bench.served(radioTrim(0)).error(), DspError::HeldStopping);
+}
+
+/// The change of source crosses two inputs: it is refused whole, so nothing
+/// of it reaches the chip.
+// uses-cert: stamp GOLD 17F4-32CF-1BA3-36DC
+TEST(SoundGate, ASourceChangeIsRefusedWholeWhileHeld)
+{
+    TaskBench bench;
+    bench.task.tick();
+    bench.hold.hold(HoldReason::SleepFade);
+    const auto before = bench.board.bus.writes().size();
+    EXPECT_EQ(bench.served(dsp::SetSourceIndex{dsp::SourceIndex::Bluetooth})
+                  .error(),
+        DspError::HeldSleepFade);
+    EXPECT_EQ(bench.board.bus.writes().size(), before);
+}
 
 // uses-cert: stamp GOLD 1BCD-EE37-B1F7-8FE8
 TEST(SoundHold, TellsTheFirstReasonAndKeepsTheOthers)

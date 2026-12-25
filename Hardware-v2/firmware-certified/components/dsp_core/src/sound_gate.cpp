@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A41-D5AD-AF82-ACA5
+// uses-cert: stamp-file GOLD 2E73-67AF-7BEC-DBB9
 /// @file
 /// Closing and lowering pass; everything else opens.
 
@@ -14,10 +14,12 @@ namespace {
 
 /// Answers whether one command opens the sound. The template is the answer
 /// to every command without its own: refused by default.
-// uses-cert: stamp GOLD D975-7B75-D8C8-6EAD
+// uses-cert: stamp GOLD 2ED3-5EA1-C0AF-5989
 struct Opens {
     /// Volume on the chip, nothing when unknown.
     std::optional<double> currentDb;
+    /// Trims of the inputs, null when unknown.
+    const MixerChipState* chip;
 
     /// Any command not named below.
     template <class Command>
@@ -43,6 +45,15 @@ struct Opens {
     bool operator()(const PathCommand& wanted) const
     {
         return std::visit(*this, wanted);
+    }
+
+    /// An input passes only below the trim it has.
+    // uses-cert: stamp GOLD 730A-4A09-2581-5C9B
+    bool operator()(const SetSourceTrim& wanted) const
+    {
+        return chip == nullptr
+            || !(wanted.gain.decibels()
+                < chip->trims[std::to_underlying(wanted.input)].decibels());
     }
 
     /// Muting the output closes.
@@ -71,11 +82,11 @@ static_assert(kHeldErrors.size()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 700D-4A08-F434-F743
-bool opensSound(
-    const AudioCommand& command, std::optional<double> currentDb)
+// uses-cert: stamp GOLD 30CA-E756-C1D3-DBE5
+bool opensSound(const AudioCommand& command,
+    std::optional<double> currentDb, const MixerChipState* chip)
 {
-    return std::visit(Opens{currentDb}, command);
+    return std::visit(Opens{currentDb, chip}, command);
 }
 
 // uses-cert: stamp GOLD 4DC5-57E6-4035-B945
