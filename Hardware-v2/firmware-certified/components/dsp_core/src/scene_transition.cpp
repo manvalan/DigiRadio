@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1382-846B-1148-56BC
+// uses-cert: stamp-file GOLD 583C-C40F-070C-8F85
 /// @file
 /// The rules of a change of scene, one helper each.
 
@@ -135,14 +135,53 @@ void addOutputOpen(MixerOutput output, const OutputStrip& from,
     }
 }
 
-/// Writes what changed of one output.
-// uses-cert: stamp GOLD B0E0-3A0F-D6CC-DBB9
-void addOutput(MixerOutput output, const OutputStrip& from,
+/// Writes what changed of one powered output.
+// uses-cert: stamp GOLD CC33-59F4-E11E-3785
+void addPowered(MixerOutput output, const OutputStrip& from,
                const OutputStrip& to, Steps& steps)
 {
     addOutputClose(output, from, to, steps);
     addOutputShape(output, from, to, steps);
     addOutputOpen(output, from, to, steps);
+}
+
+/// Mutes an output and switches it off.
+// uses-cert: stamp GOLD 875F-1964-EB81-9CEF
+void addPowerOff(MixerOutput output, Steps& steps)
+{
+    steps.emplace_back(WriteOutputMute{output, MuteState::Muted});
+    steps.emplace_back(SwitchOutputPower{output, OutputPower::Off});
+}
+
+/// Switches an output on and writes all of its strip, the mute last: what
+/// changed while it was off was never written.
+// uses-cert: stamp GOLD 548D-DA6C-8AB9-29F4
+void addPowerOn(MixerOutput output, const OutputStrip& to, Steps& steps)
+{
+    steps.emplace_back(SwitchOutputPower{output, OutputPower::On});
+    steps.emplace_back(WriteOutputLevel{output, to.level});
+    steps.emplace_back(WriteOutputRouting{output, crossOf(to.routing)});
+    steps.emplace_back(WriteOutputMute{output, to.mute});
+}
+
+/// Writes one output as its power allows: nothing reaches one that stays
+/// off.
+// uses-cert: stamp GOLD 4612-0D8B-57BB-4CFD
+void addOutput(MixerOutput output, const OutputStrip& from,
+               const OutputStrip& to, Steps& steps)
+{
+    const bool wasOn = from.power == OutputPower::On;
+    if (to.power == OutputPower::Off) {
+        if (wasOn) {
+            addPowerOff(output, steps);
+        }
+        return;
+    }
+    if (wasOn) {
+        addPowered(output, from, to, steps);
+        return;
+    }
+    addPowerOn(output, to, steps);
 }
 
 /// Writes every output.
