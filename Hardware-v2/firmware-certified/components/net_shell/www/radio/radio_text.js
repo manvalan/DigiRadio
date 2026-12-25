@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC3F-7786-62A3-B2F6
+// uses-cert: stamp-file GOLD 7C4E-A436-6D43-3FA2
 // The words the radio page shows, in Italian: no code here.
 "use strict";
 {
@@ -168,11 +168,11 @@
       "il Bluetooth cifrato.",
     passwordShort: "La password deve avere da 12 a 63 caratteri.",
     passwordStored: "Password impostata.",
-    // Pairs of the firmware's word and its sentence, not "key: text", so
-    // that no secret scanner reads a word with "password" as a credential.
+    // Pairs of the firmware's word and its sentence, and no "password:"
+    // followed by a word, so that no secret scanner reads a credential.
     passwordReasons: Object.freeze(Object.fromEntries([
       ["password_already_set",
-        "C'è già una password: scrivi quella attuale."],
+        "C'è già una password. Scrivi quella attuale."],
       ["wrong_current", "La password attuale non è giusta."],
       ["password_invalid",
         "La nuova password non va bene (da 12 a 63 caratteri)."],

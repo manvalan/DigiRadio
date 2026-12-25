@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AAB3-1970-472B-AECC
+// uses-cert: stamp-file GOLD F1B3-8245-9F31-B9CD
 // The maintenance password (P12b): the length rule, the body, every
 // answer of ble_maint read as a sentence, and the guard's wait.
 "use strict";
@@ -25,14 +25,14 @@ test("the current password goes only when typed", () => {
     { current: typedOld, password: typedNew });
 });
 
-// uses-cert: stamp GOLD 6F38-E2BE-D237-8F3E
+// uses-cert: stamp GOLD 5973-F984-0E4C-3070
 test("each answer of the endpoint has its sentence", () => {
   // uses-cert: stamp GOLD CDE0-8E58-A143-A3E4
   const failed = (reason, data) => DR.passwordOutcome({ ok: false,
     status: 409, reason, data });
   assert.strictEqual(DR.passwordOutcome({ ok: true, status: 200,
     data: { status: "stored" } }), "Password impostata.");
-  assert.match(failed("password_already_set"), /scrivi quella attuale/);
+  assert.match(failed("password_already_set"), /Scrivi quella attuale/);
   assert.match(failed("wrong_current"), /non è giusta/);
   assert.strictEqual(failed("wait", { retry_after_ms: 29001 }),
     "Troppi tentativi. Riprova tra 30 s");
