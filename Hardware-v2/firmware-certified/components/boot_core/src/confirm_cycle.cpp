@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D52-5FFF-D65A-A5F5
+// uses-cert: stamp-file GOLD 14BE-E048-0197-0982
 /// @file
 /// Confirm cycle: builds the snapshot, asks the policy, applies the answer.
 
@@ -165,12 +165,15 @@ std::expected<void, BootError> ConfirmCycle::confirm()
 /// fails settles the cycle too, is published for the health card and asks for
 /// the one restart of a trial image. The board is silenced before the
 /// rollback, which reboots from inside the call when it succeeds; a restart
-/// after a failed one silences it again, and both are idempotent.
-// uses-cert: stamp GOLD 13F6-ED90-4A3A-269A
+/// after a failed one silences it again, and both are idempotent. The reason
+/// is noted before the rollback for the same reboot; a note that cannot be
+/// written stops nothing.
+// uses-cert: stamp GOLD 3263-2317-4404-62D3
 std::expected<void, BootError> ConfirmCycle::reject()
 {
     settled_ = true;
     sources_.conditions.rejectRestart.silence();
+    static_cast<void>(sources_.switchNote.record(SafeSwitchReason::Rejected));
     const auto rejected = sources_.control.rejectRunning();
     if (!rejected) {
         sources_.conditions.progress.publishRejectFailure();

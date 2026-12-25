@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 034B-39D9-0550-BE8C
+// uses-cert: stamp-file GOLD CD0D-5904-2D84-23F4
 /// @file
 /// Host tests of the confirm cycle: it confirms only after one hour with the
 /// analog domain on, every check passed and the consent given; it rejects at
@@ -43,7 +43,7 @@ boot::HealthReport healthAt(core::Delay<core::ms> uptime)
 }  // namespace
 
 /// Fixture with every source of the cycle, and a healthy board.
-// uses-cert: stamp GOLD E971-631B-4A5B-4085
+// uses-cert: stamp GOLD 6E73-D88E-4272-9029
 class ConfirmCycleTest : public ::testing::Test {
 protected:
     /// The analog domain is on since the boot and the consent is given.
@@ -101,7 +101,7 @@ protected:
     std::optional<boot::ConfirmCycle> cycle_{
         std::in_place,
         boot::ConfirmSources{health_, selfTest_, control_,
-                             conditions_.conditions()},
+                             conditions_.conditions(), conditions_.switchNote},
         boot::kConfirmAnalogWindow};
 };
 
@@ -127,12 +127,12 @@ TEST_F(ConfirmCycleTest, HealthyBoardIsConfirmedAtTheWindow)
 }
 
 /// A window shorter than the approved one is raised to it.
-// uses-cert: stamp GOLD 698C-821E-426E-86AD
+// uses-cert: stamp GOLD 7FC2-3423-94B0-0802
 TEST_F(ConfirmCycleTest, AShorterWindowIsRaisedToTheApprovedOne)
 {
     cycle_.emplace(
         boot::ConfirmSources{health_, selfTest_, control_,
-                             conditions_.conditions()},
+                             conditions_.conditions(), conditions_.switchNote},
         core::Delay<core::s>{1});
     setHealthy(boot_test::kJustUnderOneHourMs);
     selfTest_.setReport(fixtures::passedReport());
@@ -288,7 +288,7 @@ TEST_F(ConfirmCycleTest, TheChecksAreRecheckedOncePerRecheckPeriod)
 }
 
 /// Fixture of the three conditions: a healthy board with nothing given yet.
-// uses-cert: stamp GOLD 3D07-9789-C0E9-9BE2
+// uses-cert: stamp GOLD 0DCD-F3CA-B13E-DDA5
 class ThreeConditionsTest : public ::testing::Test {
 protected:
     /// Every check passed and the board healthy.
@@ -335,7 +335,7 @@ protected:
     fakes::FakeConfirmation conditions_;
     boot::ConfirmCycle cycle_{
         boot::ConfirmSources{health_, selfTest_, control_,
-                             conditions_.conditions()},
+                             conditions_.conditions(), conditions_.switchNote},
         boot::kConfirmAnalogWindow};
 };
 

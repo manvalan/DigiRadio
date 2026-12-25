@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 529D-6B4C-35C1-5802
+// uses-cert: stamp-file GOLD 9A0A-8930-4CEB-139E
 /// @file
 /// Member and value names of the "recovery" health section.
 #pragma once
@@ -19,6 +19,15 @@ constexpr char kRecoveryBrownoutCountField[] = "brownout_count";
 
 /// Member telling, as true or false, whether the board is about to reboot.
 constexpr char kRecoveryRestartPendingField[] = "restart_pending";
+
+/// Member with the reason of the last switch to the safe image.
+constexpr char kRecoveryLastSwitchField[] = "last_switch";
+
+/// No switch was ever noted.
+constexpr char kRecoveryNoSwitch[] = "none";
+
+/// The note of the last switch cannot be read.
+constexpr char kRecoveryUnknownSwitch[] = "unknown";
 
 /// No return to the safe image failed.
 constexpr char kRecoverySafeReturnOk[] = "ok";

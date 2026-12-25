@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAAC-370E-71F3-B3EC
+// uses-cert: stamp-file GOLD 9DE6-F2E7-4171-7F9E
 /// @file
 /// Host tests of the cell that hands the Wi-Fi status from the Wi-Fi task to
 /// the tasks that report the health.
@@ -58,6 +58,17 @@ TEST(WifiStatusCell, GivesBackTheLastRoamingStatus)
     cell.publishRoaming(boot::RoamStats{2, boot::BootError::RoamFailed});
     EXPECT_EQ(cell.read().roaming.moves, 2U);
     EXPECT_EQ(cell.read().roaming.lastError, boot::BootError::RoamFailed);
+}
+
+/// The published origin is given back, and can be taken away.
+// uses-cert: stamp GOLD 2AB9-FD25-97E2-F13D
+TEST(WifiStatusCell, GivesBackTheOrigin)
+{
+    boot::WifiStatusCell cell;
+    cell.publishOrigin(boot::CredentialOrigin::SafeCopy);
+    EXPECT_EQ(cell.read().origin, boot::CredentialOrigin::SafeCopy);
+    cell.publishOrigin(std::nullopt);
+    EXPECT_EQ(cell.read().origin, std::nullopt);
 }
 
 /// One thread ticks the service while another reads the cell, as the Wi-Fi

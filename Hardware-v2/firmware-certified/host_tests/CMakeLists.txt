@@ -109,7 +109,10 @@ add_library(boot_core
   ../components/boot_core/src/secret.cpp
   ../components/boot_core/src/wifi_credentials.cpp
   ../components/boot_core/src/wifi_credential_record.cpp
-  ../components/boot_core/src/fallback_credential_source.cpp
+  ../components/boot_core/src/saved_networks.cpp
+  ../components/boot_core/src/network_chooser.cpp
+  ../components/boot_core/src/join_failure.cpp
+  ../components/boot_core/src/joined_origin_report.cpp
   ../components/boot_core/src/announcing_credential_sink.cpp
   ../components/boot_core/src/credential_revision_cell.cpp
   ../components/boot_core/src/saved_credentials_join.cpp
@@ -133,6 +136,7 @@ add_library(boot_core
   ../components/boot_core/src/health_endpoint.cpp
   ../components/boot_core/src/endpoint_response.cpp
   ../components/boot_core/src/safe_slot.cpp
+  ../components/boot_core/src/safe_switch.cpp
   ../components/boot_core/src/confirm_cycle.cpp
   ../components/boot_core/src/reject_restart.cpp
   ../components/boot_core/src/analog_on_window.cpp
@@ -161,7 +165,9 @@ add_library(boot_core
   ../components/boot_core/src/joined_network_record.cpp
   ../components/boot_core/src/mirror_status_cell.cpp
   ../components/boot_core/src/safe_network_mirror_job.cpp
-  ../components/boot_core/src/safe_copy_section.cpp)
+  ../components/boot_core/src/safe_copy_section.cpp
+  ../components/boot_core/src/rollback_note.cpp
+  ../components/boot_core/src/marking_credential_sink.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
 
@@ -239,12 +245,19 @@ target_link_libraries(wifi_credential_record_tests PRIVATE boot_core
 add_test(NAME wifi_credential_record_tests
   COMMAND wifi_credential_record_tests)
 
-add_executable(fallback_credential_source_tests
-  boot_core/fallback_credential_source_tests.cpp)
-target_link_libraries(fallback_credential_source_tests PRIVATE boot_core
+add_executable(saved_networks_tests boot_core/saved_networks_tests.cpp)
+target_link_libraries(saved_networks_tests PRIVATE boot_core
   GTest::gtest_main)
-add_test(NAME fallback_credential_source_tests
-  COMMAND fallback_credential_source_tests)
+add_test(NAME saved_networks_tests COMMAND saved_networks_tests)
+
+add_executable(network_chooser_tests boot_core/network_chooser_tests.cpp)
+target_link_libraries(network_chooser_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME network_chooser_tests COMMAND network_chooser_tests)
+
+add_executable(join_failure_tests boot_core/join_failure_tests.cpp)
+target_link_libraries(join_failure_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME join_failure_tests COMMAND join_failure_tests)
 
 add_executable(wifi_status_tests boot_core/wifi_status_tests.cpp)
 target_link_libraries(wifi_status_tests PRIVATE boot_core GTest::gtest_main)
@@ -337,6 +350,8 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/idf_boot_control.cpp
   ../components/boot_shell/src/nvs_reset_history.cpp
   ../components/boot_shell/src/nvs_reject_restart_note.cpp
+  ../components/boot_shell/src/nvs_safe_switch_note.cpp
+  ../components/boot_shell/src/nvs_rollback_seen.cpp
   ../components/boot_shell/src/idf_boot_button.cpp
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
@@ -344,10 +359,12 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/passphrase_failure.cpp
   ../components/boot_shell/src/nvs_blob_store.cpp
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
+  ../components/boot_shell/src/nvs_production_newer_mark.cpp
   ../components/boot_shell/src/wifi_station.cpp
   ../components/boot_shell/src/wifi_config_field.cpp
   ../components/boot_shell/src/esp_wifi_roaming.cpp
   ../components/boot_shell/src/roam_scanner.cpp
+  ../components/boot_shell/src/saved_network_scan.cpp
   ../components/boot_shell/src/scan_watch.cpp
   ../components/boot_shell/src/scan_turn.cpp
   ../components/boot_shell/src/endpoint_route.cpp
@@ -437,6 +454,17 @@ target_link_libraries(nvs_reject_restart_note_tests
   PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_reject_restart_note_tests
   COMMAND nvs_reject_restart_note_tests)
+
+add_executable(nvs_safe_switch_note_tests
+  boot_shell/nvs_safe_switch_note_tests.cpp)
+target_link_libraries(nvs_safe_switch_note_tests
+  PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_safe_switch_note_tests
+  COMMAND nvs_safe_switch_note_tests)
+
+add_executable(safe_switch_tests boot_core/safe_switch_tests.cpp)
+target_link_libraries(safe_switch_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME safe_switch_tests COMMAND safe_switch_tests)
 
 add_executable(idf_boot_button_tests boot_shell/idf_boot_button_tests.cpp)
 target_link_libraries(idf_boot_button_tests PRIVATE boot_shell_fakes GTest::gtest_main)
@@ -584,9 +612,17 @@ add_library(ble_maint
   ../components/ble_maint/src/record_health_section.cpp
   ../components/ble_maint/src/device_name.cpp
   ../components/ble_maint/src/board_password_writer.cpp
-  ../components/ble_maint/src/stored_ways_in.cpp)
+  ../components/ble_maint/src/stored_ways_in.cpp
+  ../components/ble_maint/src/access_health_section.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
+
+add_executable(access_health_section_tests
+  ble_maint/access_health_section_tests.cpp)
+target_link_libraries(access_health_section_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME access_health_section_tests
+  COMMAND access_health_section_tests)
 
 add_executable(maintenance_password_tests
   ble_maint/maintenance_password_tests.cpp)
@@ -2905,6 +2941,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/ota_update_activity.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
+  ../components/dsp_ports/src/radio_quiet_gate.cpp
   ../components/dsp_ports/src/routed_source_adapter.cpp
   ../components/dsp_ports/src/sound_hold_adapter.cpp
   ../components/dsp_ports/src/sound_profile_sink_adapter.cpp
@@ -4950,3 +4987,72 @@ target_include_directories(image_mirror_busy_tests PRIVATE radio_core
 target_link_libraries(image_mirror_busy_tests PRIVATE radio_shell_logic
   recovery_shell GTest::gtest_main)
 add_test(NAME image_mirror_busy_tests COMMAND image_mirror_busy_tests)
+
+# ---- the saved networks while offline ----
+add_executable(saved_network_scan_tests
+  boot_shell/saved_network_scan_tests.cpp)
+target_include_directories(saved_network_scan_tests PRIVATE boot_core)
+target_link_libraries(saved_network_scan_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME saved_network_scan_tests COMMAND saved_network_scan_tests)
+
+add_executable(wifi_station_plan_tests
+  boot_shell/wifi_station_plan_tests.cpp)
+target_link_libraries(wifi_station_plan_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME wifi_station_plan_tests COMMAND wifi_station_plan_tests)
+
+add_executable(radio_quiet_gate_tests dsp_ports/radio_quiet_gate_tests.cpp)
+target_link_libraries(radio_quiet_gate_tests PRIVATE dsp_ports
+  GTest::gtest_main)
+add_test(NAME radio_quiet_gate_tests COMMAND radio_quiet_gate_tests)
+
+add_executable(joined_origin_report_tests
+  boot_core/joined_origin_report_tests.cpp)
+target_link_libraries(joined_origin_report_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME joined_origin_report_tests COMMAND joined_origin_report_tests)
+
+add_executable(saved_network_join_tests
+  composition/saved_network_join_tests.cpp)
+target_include_directories(saved_network_join_tests PRIVATE boot_core)
+target_link_libraries(saved_network_join_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME saved_network_join_tests
+  COMMAND saved_network_join_tests)
+
+add_executable(mirror_decision_tests boot_core/mirror_decision_tests.cpp)
+target_link_libraries(mirror_decision_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME mirror_decision_tests COMMAND mirror_decision_tests)
+
+add_executable(marking_credential_sink_tests
+  boot_core/marking_credential_sink_tests.cpp)
+target_link_libraries(marking_credential_sink_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME marking_credential_sink_tests
+  COMMAND marking_credential_sink_tests)
+
+add_executable(nvs_production_newer_mark_tests
+  boot_shell/nvs_production_newer_mark_tests.cpp)
+target_link_libraries(nvs_production_newer_mark_tests
+  PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_production_newer_mark_tests
+  COMMAND nvs_production_newer_mark_tests)
+
+add_executable(newer_safe_network_tests
+  composition/newer_safe_network_tests.cpp)
+target_link_libraries(newer_safe_network_tests
+  PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME newer_safe_network_tests COMMAND newer_safe_network_tests)
+
+add_executable(rollback_note_tests boot_core/rollback_note_tests.cpp)
+target_link_libraries(rollback_note_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME rollback_note_tests COMMAND rollback_note_tests)
+
+add_executable(nvs_rollback_seen_tests
+  boot_shell/nvs_rollback_seen_tests.cpp)
+target_link_libraries(nvs_rollback_seen_tests
+  PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_rollback_seen_tests COMMAND nvs_rollback_seen_tests)

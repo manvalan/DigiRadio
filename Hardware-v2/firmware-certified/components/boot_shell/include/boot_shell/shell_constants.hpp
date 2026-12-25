@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54AB-D6AA-07E4-B5FE
+// uses-cert: stamp-file GOLD A8AF-D5B7-90BA-EABF
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -35,6 +35,14 @@ constexpr char kBrownoutCountKey[] = "brownouts";
 /// NVS key, in the boot guard's namespace, of the one restart made after a
 /// failed rejection: the SHA-256 of the ELF file of that image, a blob.
 constexpr char kRejectRestartKey[] = "rej_img";
+
+/// NVS key, in the boot guard's namespace, of the last rolled back image
+/// noted: the SHA-256 of the ELF file of that image, a blob.
+constexpr char kRollbackSeenKey[] = "rb_img";
+
+/// NVS key, in the boot guard's namespace, of the reason of the last switch
+/// to the safe image, one byte.
+constexpr char kSafeSwitchKey[] = "safe_why";
 
 /// Counter value reported when nothing usable is stored.
 constexpr std::uint8_t kNoStoredCount = 0;

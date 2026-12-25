@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F026-DEE3-4245-A7B1
+// uses-cert: stamp-file GOLD 380A-C01D-2338-5822
 /// @file
 /// Host tests of the safe-slot check while the installer rewrites the slot:
 /// what was read before its last step does not count, and a trial image with
@@ -70,7 +70,7 @@ boot::HealthReport healthyAtTheWindow()
 }
 
 /// The confirmation of a trial image: everything given but the checks.
-// uses-cert: stamp GOLD 0557-BEB7-A366-C3D2
+// uses-cert: stamp GOLD ADDF-65DB-4DA5-9108
 struct Trial {
     // uses-cert: stamp GOLD 008B-97FD-51A9-DD88
     explicit Trial(boot::ISelfTestSource& checks) : selfTest(checks)
@@ -105,7 +105,8 @@ struct Trial {
     fakes::FakeBootControl control{log};
     fakes::FakeConfirmation conditions;
     boot::ConfirmCycle cycle{
-        {health, selfTest, control, conditions.conditions()},
+        {health, selfTest, control, conditions.conditions(),
+         conditions.switchNote},
         boot::kConfirmAnalogWindow};
 };
 
