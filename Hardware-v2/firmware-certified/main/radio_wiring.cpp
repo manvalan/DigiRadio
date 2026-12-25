@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAEC-7FD4-3D90-ACEB
+// uses-cert: stamp-file GOLD 157E-0CAC-C842-F107
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -57,17 +57,17 @@ namespace {
 
 /// The start of listening, dated by the clock of the station recall and
 /// gated as the other routes are.
-// uses-cert: stamp GOLD 8F7B-2308-31C5-E537
+// uses-cert: stamp GOLD 708C-DC27-A8BD-31E0
 api::ListenPorts listenPortsOf(const PlayPorts& ports,
                                const api::ICommandGate& gate) noexcept
 {
-    return api::ListenPorts{ports.listen, ports.stations.clock, gate};
+    return api::ListenPorts{ports.listen.start, ports.stations.clock, gate};
 }
 
 }  // namespace
 
 /// The routes reach the radio and the DSP only through their ports.
-// uses-cert: stamp GOLD 5C11-2C83-9F1D-911F
+// uses-cert: stamp GOLD 2A4B-9BDC-22AB-17ED
 PlayRoutes::PlayRoutes(const PlayPorts& ports,
                        const api::ICommandGate& gate) noexcept
     : tuner(ports.tuner, gate, listenPortsOf(ports, gate)),
@@ -75,7 +75,8 @@ PlayRoutes::PlayRoutes(const PlayPorts& ports,
       profile(ports.audio, gate),
       stations(ports.stations, gate, listenPortsOf(ports, gate)),
       bluetooth(ports.bluetooth, gate),
-      meters(ports.meters, gate)
+      meters(ports.meters, gate),
+      sleep(ports.listen.sleep, gate)
 {
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 023F-7971-5014-99DB
+// uses-cert: stamp-file GOLD 034B-39D9-0550-BE8C
 /// @file
 /// Host tests of the confirm cycle: it confirms only after one hour with the
 /// analog domain on, every check passed and the consent given; it rejects at
@@ -498,21 +498,28 @@ TEST_F(ThreeConditionsTest, AWithdrawnConsentConfirmsNothing)
     EXPECT_EQ(confirmations(), 0U);
 }
 
-/// The step that reaches Ready asks the site, after its own decision: the yes
-/// is the consent the next step confirms with.
-// uses-cert: stamp GOLD FDF6-535E-3578-5215
-TEST_F(ThreeConditionsTest, TheSiteAnswerCountsFromTheNextStep)
+/// The site is asked once the short window is matured; its Approved yes is
+/// a Trial consent, which still waits for the hour.
+// uses-cert: stamp GOLD 4ADE-9EA6-D76E-C416
+TEST_F(ThreeConditionsTest, AnApprovalReadEarlyStillWaitsForTheHour)
 {
     conditions_.analog.powerOn();
     conditions_.site.approval.approve();
     runBetween(core::Delay<core::ms>{0}, boot_test::kJustUnderOneHourMs);
-    EXPECT_EQ(conditions_.site.approval.reads(), 0U);
-    runBetween(boot_test::kOneHourMs, boot_test::kOneHourMs);
     EXPECT_EQ(conditions_.site.approval.reads(), 1U);
-    EXPECT_EQ(confirmations(), 0U);
     EXPECT_EQ(conditions_.consent.consent(), boot::ConfirmConsent::Granted);
     EXPECT_EQ(conditions_.consent.source(), boot::ConsentSource::Site);
-    const auto next = boot_test::kOneHourMs + boot::kConfirmPoll;
-    runBetween(next, next);
+    EXPECT_EQ(confirmations(), 0U);
+    runBetween(boot_test::kOneHourMs, boot_test::kOneHourMs);
+    EXPECT_EQ(confirmations(), 1U);
+}
+
+/// A Released yes read at the short window confirms well before the hour.
+// uses-cert: stamp GOLD 9777-CB6B-AC64-6C7A
+TEST_F(ThreeConditionsTest, AReleaseReadEarlyConfirmsBeforeTheHour)
+{
+    conditions_.analog.powerOn();
+    conditions_.site.approval.release();
+    runBetween(core::Delay<core::ms>{0}, boot_test::kHalfHourMs);
     EXPECT_EQ(confirmations(), 1U);
 }

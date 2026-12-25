@@ -1,7 +1,13 @@
-// uses-cert: stamp-file GOLD 7131-E0C9-F5F9-8A82
+// uses-cert: stamp-file GOLD 117C-BD85-5BB2-6776
 // Writes manifest.json, next to the .bin, for a release of the firmware:
 //   node tools/release/make_manifest.js <image.bin> <version> <notes> <url>
+//        [--released <who said yes, and when>]
 // <url> is the folder of the site the .bin is served from, ending with "/".
+// --released lists the image as one Michele already tried: the radio then
+// confirms it after its checks, five minutes of listening and ten of
+// uptime, without the hour. Only a plain version ("v" and three numbers)
+// may be released, and the reference to his yes is written in the manifest
+// as "released_by".
 // The image is read and checked with the same code as the update page, so
 // that no value is copied by hand. Nothing is published.
 "use strict";
@@ -16,7 +22,10 @@ shared.forEach((name) => require(path.join(__dirname,
   "../../components/net_shell/www/src", name)));
 const DR = globalThis.DR;
 
-const usage = "Uso: make_manifest.js <immagine.bin> <versione> <note> <url>";
+const usage = "Uso: make_manifest.js <immagine.bin> <versione> <note> <url>" +
+  " [--released <riferimento al sì>]";
+const releasedFlag = "--released";
+const plainVersion = /^v\d+\.\d+\.\d+$/;
 
 // uses-cert: stamp GOLD 59D5-06DC-145D-7F05
 const fail = (message) => {
@@ -38,9 +47,24 @@ function approvalOf(image, version) {
   return DR.image.appendedDigest(image);
 }
 
+// The released members: none without a reference to Michele's yes.
+// uses-cert: stamp GOLD 786A-F3DF-BF33-0EFC
+function releaseOf(approved, version, releasedBy) {
+  if (releasedBy === undefined) {
+    return {};
+  }
+  if (!plainVersion.test(version)) {
+    fail(`La versione ${version} è di prova: non si rilascia.`);
+  }
+  if (releasedBy.trim() === "") {
+    fail("Manca il riferimento al sì di Michele.");
+  }
+  return { released: approved, released_by: releasedBy };
+}
+
 // The text of the manifest, as the radio and the page will read it.
-// uses-cert: stamp GOLD 065D-2FCE-0E97-9FB9
-function manifestText(image, { version, notes, url }) {
+// uses-cert: stamp GOLD E126-945D-E621-14EE
+function manifestText(image, { version, notes, url, releasedBy }) {
   const approved = [approvalOf(image, version)];
   const text = `${JSON.stringify({
     schema: 1,
@@ -52,24 +76,38 @@ function manifestText(image, { version, notes, url }) {
     url,
     notes,
     approved,
+    ...releaseOf(approved, version, releasedBy),
   }, null, 2)}\n`;
   DR.parseManifest(new TextEncoder().encode(text));
   return text;
 }
 
-// uses-cert: stamp GOLD 7D37-50D7-3A1A-5159
-function write(args) {
-  const [binary, version, notes, folder, ...extra] = args;
-  if (folder === undefined || extra.length > 0) {
+// The reference after --released, or undefined when the flag is absent.
+// uses-cert: stamp GOLD C0BA-ED7E-4868-D578
+function releasedByOf(extra) {
+  if (extra.length === 0) {
+    return undefined;
+  }
+  if (extra.length !== 2 || extra[0] !== releasedFlag) {
     fail(usage);
   }
+  return extra[1];
+}
+
+// uses-cert: stamp GOLD B132-B8CA-6EBE-0864
+function write(args) {
+  const [binary, version, notes, folder, ...extra] = args;
+  if (folder === undefined) {
+    fail(usage);
+  }
+  const releasedBy = releasedByOf(extra);
   if (!folder.endsWith("/")) {
     fail("L'indirizzo deve finire con \"/\".");
   }
   const image = new Uint8Array(fs.readFileSync(binary));
   const url = folder + path.basename(binary);
   fs.writeFileSync(path.join(path.dirname(binary), DR.config.manifestName),
-    manifestText(image, { version, notes, url }));
+    manifestText(image, { version, notes, url, releasedBy }));
 }
 
 try {

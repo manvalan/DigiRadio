@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 951E-52B6-14D8-707F
+// uses-cert: stamp-file GOLD AA71-A7AE-DA2F-5654
 /// @file
 /// Decision to confirm, wait for or reject the image that is running.
 #pragma once
@@ -18,32 +18,41 @@ enum class ConfirmDecision { Wait, Confirm, Reject };
 
 /// What the owner, the analog domain and the boot say about the
 /// confirmation.
-// uses-cert: stamp GOLD 7C23-15FC-B26B-1170
+// uses-cert: stamp GOLD DC16-8D26-3C09-9C5D
 struct ConfirmEvidence {
     /// Continuous time with the analog domain on in this boot.
     core::Delay<core::s> analogOn;
     /// Consent of the owner for the running image.
     ConfirmConsent consent;
+    /// What that consent allows: the hour, or the short window.
+    ConsentScope scope;
     /// Write that marks the boot as stable.
     StableWrite stableWrite;
 };
 
-/// Confirms a boot only after one hour with the analog domain on, with the
-/// stable boot written, every check passed and the consent given. A fault
-/// rejects at once and is never waited out.
-// uses-cert: stamp GOLD AACC-3042-31E5-1E45
+/// Confirms a boot only after the window of its consent with the analog
+/// domain on: one hour for a Trial, kReleaseAnalogWindow for a Release. The
+/// stable boot must be written, every check passed and the consent given. A
+/// fault rejects at once and is never waited out.
+// uses-cert: stamp GOLD C69B-A5B2-28EC-519D
 class BootConfirmPolicy {
 public:
     /// Sets the analog-on time a boot needs before it may be confirmed. A
     /// window shorter than the approved minimum is raised to that minimum.
     explicit BootConfirmPolicy(core::Delay<core::s> analogWindow) noexcept;
 
-    /// True when only the consent may still be missing: no fault, the hour
+    /// True when the owner may give the consent: no fault, the hour
     /// matured, the stable boot written, the board connected and every check
     /// passed.
     [[nodiscard]] bool isReady(const HealthSnapshot& health,
                                const SelfTestReport& report,
                                const ConfirmEvidence& evidence) const noexcept;
+
+    /// True when the site may be asked: the same conditions with the short
+    /// window. A Trial consent it gives still waits for the hour.
+    [[nodiscard]] bool isReadyToAsk(
+        const HealthSnapshot& health, const SelfTestReport& report,
+        const ConfirmEvidence& evidence) const noexcept;
 
     /// Decides what to do with the image, given the health, the self-test and
     /// the evidence.
@@ -51,7 +60,17 @@ public:
         const HealthSnapshot& health, const SelfTestReport& report,
         const ConfirmEvidence& evidence) const noexcept;
 
+    /// The analog-on time the scope needs: the hour for a Trial, the short
+    /// window for a Release.
+    [[nodiscard]] core::Delay<core::s> windowOf(
+        ConsentScope scope) const noexcept;
+
 private:
+    [[nodiscard]] bool meets(const HealthSnapshot& health,
+                             const SelfTestReport& report,
+                             const ConfirmEvidence& evidence,
+                             core::Delay<core::s> window) const noexcept;
+
     core::Delay<core::s> analogWindow_;
 };
 

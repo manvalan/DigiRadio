@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B10-3180-83B0-8DFD
+// uses-cert: stamp-file GOLD 2603-2C37-18F7-2EF2
 // The release tool: the manifest it writes from a .bin.
 "use strict";
 const test = require("node:test");
@@ -14,13 +14,14 @@ const tool = path.join(__dirname, "../../tools/release/make_manifest.js");
 const base = "https://digiradio.michelebigi.it/firmware/v2/";
 
 // Runs the tool on the image, in a directory of its own.
-// uses-cert: stamp GOLD ED47-96B6-003C-22BE
-function release(image, { version = "v1.3.0", url = base } = {}) {
+// uses-cert: stamp GOLD 7761-5147-246E-B363
+function release(image, { version = "v1.3.0", url = base, extra = [] } = {}) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "release-"));
   const bin = path.join(folder, "digiradio-v2-v1.3.0.bin");
   fs.writeFileSync(bin, image);
   const run = spawnSync(process.execPath,
-    [tool, bin, version, "Più stabile.", url], { encoding: "utf8" });
+    [tool, bin, version, "Più stabile.", url, ...extra],
+    { encoding: "utf8" });
   const file = path.join(folder, "manifest.json");
   const text = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
   fs.rmSync(folder, { recursive: true });
@@ -98,4 +99,50 @@ test("a missing argument", () => {
   const run = spawnSync(process.execPath, [tool], { encoding: "utf8" });
   assert.strictEqual(run.status, 1);
   assert.match(run.stderr, /Uso:/);
+});
+
+// Runs the tool with --released and the given reference.
+// uses-cert: stamp GOLD E3C6-8128-0AA9-714E
+const releaseWith = (image, reference, version = "v1.3.0") =>
+  release(image, { version, extra: ["--released", reference] });
+
+// uses-cert: stamp GOLD 24A6-57C5-F867-756C
+test("a manifest without --released releases nothing", () => {
+  const manifest = JSON.parse(release(makeImage()).text);
+  assert.strictEqual(manifest.released, undefined);
+  assert.strictEqual(manifest.released_by, undefined);
+});
+
+// uses-cert: stamp GOLD 492E-29A9-93A2-9B11
+test("a released image is listed with the reference to the yes", () => {
+  const image = makeImage();
+  const run = releaseWith(image, "Michele, 25/12 10:00 UTC");
+  assert.strictEqual(run.status, 0, run.errors);
+  const manifest = JSON.parse(run.text);
+  assert.deepStrictEqual(manifest.released, [digestOf(image)]);
+  assert.strictEqual(manifest.released_by, "Michele, 25/12 10:00 UTC");
+});
+
+// uses-cert: stamp GOLD 9BE3-0713-8326-485F
+test("the page still takes a released manifest", () => {
+  const image = makeImage();
+  const manifest = DR.parseManifest(new TextEncoder().encode(
+    releaseWith(image, "Michele").text));
+  assert.strictEqual(manifest.approved[0], digestOf(image));
+});
+
+// uses-cert: stamp GOLD 615B-0D93-EA29-F051
+test("a test version is never released", () => {
+  refused(releaseWith(makeImage({ version: "v1.3.0-sim" }), "Michele",
+    "v1.3.0-sim"), /di prova/);
+});
+
+// uses-cert: stamp GOLD C8A7-D568-DED3-30F4
+test("a release without the reference is refused", () => {
+  refused(releaseWith(makeImage(), " "), /riferimento/);
+});
+
+// uses-cert: stamp GOLD 65DA-CCBF-F060-D4A9
+test("a flag other than --released is refused", () => {
+  refused(release(makeImage(), { extra: ["--approved", "x"] }), /Uso/);
 });

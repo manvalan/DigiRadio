@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62FD-BFB2-6F6D-6F81
+// uses-cert: stamp-file GOLD 119C-2CE9-42C5-91C4
 // A fake radio, site and phone behind one fetch, on a fake clock. The
 // phone is on one network at a time: "home" or the safe image's "safeAp".
 // The safe image joins the home network on the radio's address unless
@@ -42,7 +42,7 @@ class FakeStorage {
 }
 
 class FakeWorld {
-  // uses-cert: stamp GOLD EE96-75D6-6181-E932
+  // uses-cert: stamp GOLD 4E89-E35F-DC2F-720D
   constructor({ image = makeImage(), manifest, running = "v1.2.0" } = {}) {
     Object.assign(this, { image, version: running, mode: "production",
       phone: "home", time: 0, pending: [], log: [], safeAtHome: true,
@@ -63,10 +63,10 @@ class FakeWorld {
       this.reboot("production", this.manifest.version);
       return new Response("OK");
     };
-    this.safeNetwork = { safe_network: "copied",
-      safe_network_reason: null };
-    this.trial = { trial: true, trial_audio_s: 300,
-      trial_required_s: 3600, checks_pending: ["tuner"] };
+    Object.assign(this, { recovery: null,
+      safeNetwork: { safe_network: "copied", safe_network_reason: null },
+      trial: { trial: true, trial_audio_s: 300, trial_required_s: 3600,
+        checks_pending: ["tuner"] } });
     this.fetch = this.fetch.bind(this);
     this.sleep = this.sleep.bind(this);
   }
@@ -110,7 +110,7 @@ class FakeWorld {
       : this.atHome(method, url.replace(home, ""), options);
   }
 
-  // uses-cert: stamp GOLD 1E44-F3BB-875D-7115
+  // uses-cert: stamp GOLD 1FED-70DD-E338-0185
   production(method, path) {
     if (this.mode !== "production") {
       throw unreachable();
@@ -118,10 +118,21 @@ class FakeWorld {
     if (method === "POST" && path === "/api/recovery/safe") {
       return this.safeAnswer();
     }
-    if (method === "GET" && path === "/api/system/version") {
+    const read = method === "GET" && this.read(path);
+    return read || new Response("Nothing matches the given URI",
+      { status: 404 });
+  }
+
+  // What a GET of the production image answers, or null for a 404. The
+  // health card has only this.recovery, and none while it is null, as
+  // before 0.13.6.
+  // uses-cert: stamp GOLD A277-5969-F8E3-85B5
+  read(path) {
+    if (path === "/api/system/version") {
       return json(this.info());
     }
-    return new Response("Nothing matches the given URI", { status: 404 });
+    return path === "/api/health" && this.recovery ?
+      json({ recovery: this.recovery }) : null;
   }
 
   // uses-cert: stamp GOLD B436-7B1A-44C4-1757

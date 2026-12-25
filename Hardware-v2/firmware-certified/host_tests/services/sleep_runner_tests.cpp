@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6AAE-6A16-F464-FE5B
+// uses-cert: stamp-file GOLD 861C-4CD1-9EFD-73D0
 /// @file
 /// Tests of the states of the sleep: running, fading and requests.
 #include <gtest/gtest.h>
@@ -13,8 +13,8 @@ using Commands = std::vector<Command>;
 
 const svc::SleepRequest kStart{svc::SleepStart{kTwoMinutes}};
 const svc::SleepRequest kCancel{svc::SleepCancel{}};
-const svc::SleepRequest kWake{svc::SleepWake{}};
 const svc::SleepRequest kYield{svc::SleepYield{}};
+const svc::SleepRequest kStop{svc::SleepStop{}};
 
 /// A sleep of two minutes half way through its fade out.
 // uses-cert: stamp GOLD 6D27-C062-3FF2-6F59
@@ -40,24 +40,23 @@ TEST(SleepRunner, StartsAndRestartsWithoutCommands)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD A7E6-FD48-8C84-8BD7
-TEST(SleepRunner, IgnoresCancelWakeAndYieldWhenIdle)
+// uses-cert: stamp GOLD 6205-1FCF-48CC-E716
+TEST(SleepRunner, IgnoresCancelAndYieldWhenIdle)
 {
     RunnerRig rig;
-    for (const auto& asked : {kCancel, kWake, kYield}) {
+    for (const auto& asked : {kCancel, kYield}) {
         rig.askAt(kAtOnce, asked);
         EXPECT_EQ(rig.phase(), SleepPhase::Idle);
     }
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD FFEA-624E-CA01-0910
+// uses-cert: stamp GOLD 5228-3D3B-2A40-CE98
 TEST(SleepRunner, CancelAndYieldStopARunningSleepInSilence)
 {
     RunnerRig rig;
     for (const auto& asked : {kCancel, kYield}) {
         rig.askAt(kAtOnce, kStart);
-        rig.askAt(kAtOnce, kWake);
         EXPECT_EQ(rig.phase(), SleepPhase::Running);
         rig.askAt(kAtOnce, asked);
         EXPECT_EQ(rig.phase(), SleepPhase::Idle);
@@ -66,13 +65,13 @@ TEST(SleepRunner, CancelAndYieldStopARunningSleepInSilence)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD 8298-F449-AB50-2880
+// uses-cert: stamp GOLD E566-D989-9582-5344
 TEST(SleepRunner, FadesFromTheVolumeChosenAtEachTick)
 {
     FadingRig rig;
     EXPECT_EQ(rig.phase(), SleepPhase::Fading);
     rig.choose(kFadeChoice);
-    rig.askAt(kHalfFadeAtMs, kWake);
+    rig.tickAt(kHalfFadeAtMs);
     EXPECT_EQ(rig.phase(), SleepPhase::Fading);
     EXPECT_EQ(rig.taken(),
               (Commands{{Order::Volume, kFadeChoiceAtHalf}}));
@@ -105,13 +104,37 @@ TEST(SleepRunner, YieldDuringTheFadeGivesNoCommand)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD A198-B4DF-0AE5-250F
+// The radio goes off under a mute: nothing may reopen the output.
+// uses-cert: stamp GOLD A8EB-398D-E9E4-2748
+TEST(SleepRunner, StopDuringTheFadeRestoresWithoutWaking)
+{
+    FadingRig rig;
+    rig.askAt(kHalfFadeAtMs, kStop);
+    EXPECT_EQ(rig.phase(), SleepPhase::Idle);
+    EXPECT_EQ(rig.taken(), (Commands{kRestore}));
+    rig.tickAt(kTwoMinutesMs);
+    EXPECT_TRUE(rig.taken().empty());
+}
+
+// uses-cert: stamp GOLD 499A-A4FB-F552-F7E3
+TEST(SleepRunner, StopEndsAWakeStillRetrying)
+{
+    FadingRig rig;
+    rig.board.state().leaveFailures = kThreeFailures;
+    rig.askAt(kHalfFadeAtMs, kCancel);
+    static_cast<void>(rig.taken());
+    rig.askAt(kHalfFadeAtMs, kStop);
+    EXPECT_EQ(rig.phase(), SleepPhase::Idle);
+    EXPECT_EQ(rig.taken(), (Commands{kRestore}));
+}
+
+// uses-cert: stamp GOLD 0F40-D9FE-6AD5-0A36
 TEST(SleepRunner, WaitsForTheResumeBeforeFadingAgain)
 {
     FadingRig rig;
     rig.board.state().leaveFailures = kThreeFailures;
     rig.askAt(kHalfFadeAtMs, kCancel);
-    rig.askAt(kHalfFadeAtMs, kWake);
+    rig.tickAt(kHalfFadeAtMs);
     rig.askAt(kHalfFadeAtMs, kCancel);
     EXPECT_EQ(rig.phase(), SleepPhase::Resuming);
     rig.tickAt(kHalfFadeAtMs);
@@ -151,6 +174,17 @@ TEST(SleepRunner, PublishesTheSecondsLeftRoundedUp)
     EXPECT_EQ(rig.desk.status().remaining, kTwoMinutesLeft);
     rig.tickAt(kHalfFadeAtMs);
     EXPECT_EQ(rig.desk.status().remaining, kSecondsAtHalfFade);
+}
+
+// The status says the minutes chosen, until the sleep is given up.
+// uses-cert: stamp GOLD 1FFA-8B0E-78BB-6F85
+TEST(SleepRunner, PublishesTheChosenMinutes)
+{
+    RunnerRig rig;
+    rig.askAt(kAtOnce, kStart);
+    EXPECT_EQ(rig.desk.status().chosen, kTwoMinutes.value());
+    rig.askAt(kOneMs, kCancel);
+    EXPECT_EQ(rig.desk.status().chosen, kNoMinutes);
 }
 
 }  // namespace
