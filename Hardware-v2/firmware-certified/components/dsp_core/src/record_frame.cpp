@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8182-7B60-0644-8350
+// uses-cert: stamp-file GOLD 3BB3-EF60-0081-3CDA
 /// @file
 /// The frame of the stored sound records.
 
@@ -24,12 +24,20 @@ bool undamaged(std::span<const std::uint8_t> record)
     return core::crc32(record.first(body)) == core::readU32Le(record, body);
 }
 
+/// The version written now for that kind.
+// uses-cert: stamp GOLD 0196-8412-B737-F433
+std::uint8_t newestVersionOf(RecordKind kind)
+{
+    return kind == RecordKind::ActiveSound ? kActiveRecordVersion
+                                           : kRecordVersion;
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 02C9-E6AD-B53B-BFE4
+// uses-cert: stamp GOLD 93FB-562D-B022-6A34
 std::vector<std::uint8_t> openRecord(RecordKind kind)
 {
-    return {static_cast<std::uint8_t>(kind), kRecordVersion};
+    return {static_cast<std::uint8_t>(kind), newestVersionOf(kind)};
 }
 
 // uses-cert: stamp GOLD F036-2F80-041A-AFCA
@@ -39,7 +47,7 @@ std::vector<std::uint8_t> sealedRecord(std::vector<std::uint8_t> record)
     return record;
 }
 
-// uses-cert: stamp GOLD 341E-2A02-3680-D3FB
+// uses-cert: stamp GOLD 8BBF-0723-B88C-9FAB
 std::expected<std::span<const std::uint8_t>, RecordError> payloadOf(
     std::span<const std::uint8_t> record, RecordKind kind)
 {
@@ -47,10 +55,10 @@ std::expected<std::span<const std::uint8_t>, RecordError> payloadOf(
                                   static_cast<std::uint8_t>(kind)) {
         return std::unexpected(RecordError::Corrupt);
     }
-    if (record[kRecordVersionOffset] > kRecordVersion) {
+    if (record[kRecordVersionOffset] > newestVersionOf(kind)) {
         return std::unexpected(RecordError::NewerVersion);
     }
-    if (record[kRecordVersionOffset] != kRecordVersion) {
+    if (record[kRecordVersionOffset] < kOldestRecordVersion) {
         return std::unexpected(RecordError::Corrupt);
     }
     return record.subspan(kRecordHeaderBytes,

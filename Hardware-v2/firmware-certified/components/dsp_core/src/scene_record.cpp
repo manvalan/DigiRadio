@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4307-9128-4B1A-9BC6
+// uses-cert: stamp-file GOLD 1B42-E8CB-76FF-9568
 /// @file
 /// Byte layout of a stored scene.
 
@@ -114,20 +114,13 @@ std::optional<MixScene> withOutputs(const MixScene& scene, Bytes payload)
 }
 
 /// The scene of a whole payload, or Corrupt.
-// uses-cert: stamp GOLD 82DA-9FD2-9910-FBCB
+// uses-cert: stamp GOLD C446-5785-CF09-76A3
 std::expected<std::optional<MixScene>, RecordError> sceneOf(Bytes payload)
 {
     if (payload.empty()) {
         return std::nullopt;
     }
-    if (payload.size() != kScenePayloadBytes) {
-        return std::unexpected(RecordError::Corrupt);
-    }
-    const auto scene =
-        withInputs(mixer::factoryScene(mixer::FactoryScene::Radio), payload)
-            .and_then([payload](const MixScene& inputs) {
-                return withOutputs(inputs, payload);
-            });
+    const auto scene = SceneRecord::fromPayload(payload);
     if (!scene) {
         return std::unexpected(RecordError::Corrupt);
     }
@@ -136,29 +129,50 @@ std::expected<std::optional<MixScene>, RecordError> sceneOf(Bytes payload)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B9EA-0895-88D5-553E
+// uses-cert: stamp GOLD AE46-CFD2-A872-F134
 std::vector<std::uint8_t> SceneRecord::encode(const mixer::MixScene& scene)
 {
     Record record = openRecord(RecordKind::Scene);
-    for (const MixerInput input : kStoredInputs) {
-        appendGain(record, scene.input(input).level);
-    }
-    appendSwitches(record, scene.output(MixerOutput::BtSpeaker));
-    for (const MixerOutput output : kStoredLevelledOutputs) {
-        appendGain(record, scene.output(output).level);
-        appendSwitches(record, scene.output(output));
-    }
+    appendPayload(record, scene);
     return sealedRecord(record);
 }
 
-// uses-cert: stamp GOLD 4A06-6DF9-6E19-A5F5
+// uses-cert: stamp GOLD 93CC-06C3-2667-D90F
+void SceneRecord::appendPayload(std::vector<std::uint8_t>& out,
+                                const mixer::MixScene& scene)
+{
+    for (const MixerInput input : kStoredInputs) {
+        appendGain(out, scene.input(input).level);
+    }
+    appendSwitches(out, scene.output(MixerOutput::BtSpeaker));
+    for (const MixerOutput output : kStoredLevelledOutputs) {
+        appendGain(out, scene.output(output).level);
+        appendSwitches(out, scene.output(output));
+    }
+}
+
+// uses-cert: stamp GOLD 9E2E-D774-7C0F-26FC
+std::optional<mixer::MixScene> SceneRecord::fromPayload(
+    std::span<const std::uint8_t> payload)
+{
+    if (payload.size() != kScenePayloadBytes) {
+        return std::nullopt;
+    }
+    return withInputs(mixer::factoryScene(mixer::FactoryScene::Radio),
+                      payload)
+        .and_then([payload](const MixScene& inputs) {
+            return withOutputs(inputs, payload);
+        });
+}
+
+// uses-cert: stamp GOLD 068E-B70C-3494-5CDF
 std::vector<std::uint8_t> SceneRecord::empty()
 {
     return sealedRecord(openRecord(RecordKind::Scene));
 }
 
 std::expected<std::optional<mixer::MixScene>, RecordError>
-// uses-cert: stamp GOLD 6FB4-86B1-BF1A-FC0E
+// uses-cert: stamp GOLD 5FB2-CDB9-497C-DC2F
 SceneRecord::decode(std::span<const std::uint8_t> bytes)
 {
     return payloadOf(bytes, RecordKind::Scene).and_then(sceneOf);

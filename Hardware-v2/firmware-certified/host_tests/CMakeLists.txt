@@ -828,6 +828,7 @@ add_library(dsp_core
   ../components/dsp_core/src/headroom_rule.cpp
   ../components/dsp_core/src/routing_matrix.cpp
   ../components/dsp_core/src/scene_transition.cpp
+  ../components/dsp_core/src/scene_apply.cpp
   ../components/dsp_core/src/scene_rules.cpp
   ../components/dsp_core/src/eq_curve.cpp
   ../components/dsp_core/src/curve_boost.cpp
@@ -837,6 +838,7 @@ add_library(dsp_core
   ../components/dsp_core/src/preset_book.cpp
   ../components/dsp_core/src/record_frame.cpp
   ../components/dsp_core/src/active_sound_record.cpp
+  ../components/dsp_core/src/custom_scene.cpp
   ../components/dsp_core/src/preset_record.cpp
   ../components/dsp_core/src/scene_record.cpp
   ../components/dsp_core/src/trim_glide.cpp

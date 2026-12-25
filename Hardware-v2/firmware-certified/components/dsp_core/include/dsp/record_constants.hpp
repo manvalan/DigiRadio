@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 839F-6B6A-F8FE-CFC7
+// uses-cert: stamp-file GOLD 588C-02E2-5087-60C1
 /// @file
 /// The frame of the stored sound records: kind, version, payload and the
 /// CRC-32 (little endian) of all the bytes before it. Values only: no
@@ -17,9 +17,16 @@ enum class RecordKind : std::uint8_t {
     ActiveSound = 'A',
 };
 
-/// Second byte of a record: the version of its payload. A higher one was
-/// written by a newer firmware. The frame itself never changes.
+/// Second byte of a record: the version of its payload. A higher one than
+/// its kind has was written by a newer firmware. The frame itself never
+/// changes. This one is the version of scenes and presets.
 constexpr std::uint8_t kRecordVersion = 1;
+
+/// The version of the active state: 2 added its custom forms.
+constexpr std::uint8_t kActiveRecordVersion = 2;
+
+/// The oldest version still read.
+constexpr std::uint8_t kOldestRecordVersion = 1;
 
 /// Offsets of the kind and of the version.
 constexpr std::size_t kRecordKindOffset = 0;

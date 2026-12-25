@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6EF2-0794-8167-5EBC
+// uses-cert: stamp-file GOLD 8DA6-9E91-40CA-3BD2
 /// @file
 /// Byte layout of the stored active state.
 
@@ -8,6 +8,9 @@
 #include <variant>
 
 #include "dsp/active_sound_record_constants.hpp"
+#include "dsp/preset_record.hpp"
+#include "dsp/preset_record_constants.hpp"
+#include "dsp/scene_record.hpp"
 #include "dsp/scene_record_constants.hpp"
 
 namespace dsp {
@@ -52,43 +55,170 @@ std::optional<std::variant<Factory, Slot>> nameAt(
     return *slot;
 }
 
-/// The state of a whole payload, or Corrupt.
-// uses-cert: stamp GOLD EAC1-601D-1861-1ECC
-std::expected<ActiveSoundState, RecordError> stateOf(Bytes payload)
+/// Appends the kind of a custom form, which has no value.
+// uses-cert: stamp GOLD FDEB-36C0-B681-DE7F
+void appendCustomKind(Record& out)
 {
-    if (payload.size() != kActivePayloadBytes) {
-        return std::unexpected(RecordError::Corrupt);
+    out.push_back(static_cast<std::uint8_t>(StoredNameKind::Custom));
+    out.push_back(0);
+}
+
+/// Appends the name of the scene, or that it is a custom one.
+// uses-cert: stamp GOLD 5B88-5B7C-B895-2E41
+void appendSceneName(Record& out, const ActiveScene& scene)
+{
+    if (const auto* name = std::get_if<mixer::SceneId>(&scene)) {
+        appendName(out, *name, kStoredFactoryScenes);
+        return;
     }
-    const auto scene = nameAt<mixer::FactoryScene, mixer::UserSceneSlot>(
-        payload.subspan(kActiveSceneOffset), kStoredFactoryScenes);
-    const auto preset = nameAt<FactoryPreset, UserPresetSlot>(
-        payload.subspan(kActivePresetOffset), kStoredFactoryPresets);
+    appendCustomKind(out);
+}
+
+/// Appends the name of the curve, or that it is a custom one.
+// uses-cert: stamp GOLD C5CD-30BE-A49D-9FFE
+void appendCurveName(Record& out, const ActiveCurve& curve)
+{
+    if (const auto* name = std::get_if<PresetId>(&curve)) {
+        appendName(out, *name, kStoredFactoryPresets);
+        return;
+    }
+    appendCustomKind(out);
+}
+
+/// Appends the custom forms the state has, the scene first.
+// uses-cert: stamp GOLD 36CE-F3BB-31FB-9921
+void appendCustomForms(Record& out, const ActiveSoundState& state)
+{
+    if (const auto* custom = std::get_if<CustomScene>(&state.scene)) {
+        SceneRecord::appendPayload(out, custom->scene());
+    }
+    if (const auto* curve = std::get_if<EqCurve>(&state.curve)) {
+        PresetRecord::appendBands(out, *curve);
+    }
+}
+
+/// Whether the stored kind says that the thing itself follows.
+// uses-cert: stamp GOLD 9C07-499D-638B-5F99
+bool isCustom(Bytes name)
+{
+    return name[kStoredNameKindOffset] ==
+           static_cast<std::uint8_t>(StoredNameKind::Custom);
+}
+
+/// The payload cut in its parts; a custom form not there is empty.
+// uses-cert: stamp GOLD ECD2-EDF5-E483-4159
+struct Parts {
+    Bytes head;
+    Bytes scene;
+    Bytes curve;
+};
+
+/// The parts, if the length is the one the kinds ask for.
+// uses-cert: stamp GOLD C349-EF98-A4DA-FE44
+std::optional<Parts> partsOf(Bytes payload)
+{
+    if (payload.size() < kActiveHeadBytes) {
+        return std::nullopt;
+    }
+    const std::size_t scene =
+        isCustom(payload.subspan(kActiveSceneOffset)) ? kScenePayloadBytes
+                                                      : 0;
+    const std::size_t curve =
+        isCustom(payload.subspan(kActivePresetOffset)) ? kStoredCurveBytes
+                                                       : 0;
+    if (payload.size() != kActiveHeadBytes + scene + curve) {
+        return std::nullopt;
+    }
+    return Parts{payload.first(kActiveHeadBytes),
+                 payload.subspan(kActiveHeadBytes, scene),
+                 payload.subspan(kActiveHeadBytes + scene)};
+}
+
+/// The stored scene, by name or whole, if it is valid.
+// uses-cert: stamp GOLD 6903-EE1E-DE2D-B0A2
+std::optional<ActiveScene> sceneAt(Bytes name, Bytes custom)
+{
+    if (!isCustom(name)) {
+        return nameAt<mixer::FactoryScene, mixer::UserSceneSlot>(
+            name, kStoredFactoryScenes);
+    }
+    const auto scene = SceneRecord::fromPayload(custom);
+    if (name[kStoredNameValueOffset] != 0 || !scene) {
+        return std::nullopt;
+    }
+    return CustomScene::of(*scene);
+}
+
+/// The stored curve, by name or whole, if it is valid.
+// uses-cert: stamp GOLD AC3B-64A0-787B-AAD2
+std::optional<ActiveCurve> curveAt(Bytes name, Bytes custom)
+{
+    if (!isCustom(name)) {
+        return nameAt<FactoryPreset, UserPresetSlot>(name,
+                                                     kStoredFactoryPresets);
+    }
+    const auto curve = PresetRecord::fromBands(custom);
+    if (name[kStoredNameValueOffset] != 0 || !curve) {
+        return std::nullopt;
+    }
+    return *curve;
+}
+
+/// The state of the parts, if every value is valid.
+// uses-cert: stamp GOLD 27C7-8CDD-8D73-D741
+std::optional<ActiveSoundState> stateOf(const Parts& parts)
+{
+    const auto scene =
+        sceneAt(parts.head.subspan(kActiveSceneOffset), parts.scene);
+    const auto curve =
+        curveAt(parts.head.subspan(kActivePresetOffset), parts.curve);
     const auto optical =
-        choiceAt(kStoredPowers, payload[kActiveOpticalOffset]);
-    if (!scene || !preset || !optical) {
+        choiceAt(kStoredPowers, parts.head[kActiveOpticalOffset]);
+    if (!scene || !curve || !optical) {
+        return std::nullopt;
+    }
+    return ActiveSoundState{*scene, *curve, *optical};
+}
+
+/// The state of a whole payload of that version, or Corrupt.
+// uses-cert: stamp GOLD 5402-7479-E376-A72C
+std::expected<ActiveSoundState, RecordError> stateIn(Bytes payload,
+                                                     std::uint8_t version)
+{
+    // The first version had no custom form.
+    const bool tooLong = version == kOldestRecordVersion &&
+                         payload.size() != kActiveHeadBytes;
+    const auto parts = partsOf(payload);
+    const auto state =
+        parts && !tooLong ? stateOf(*parts) : std::nullopt;
+    if (!state) {
         return std::unexpected(RecordError::Corrupt);
     }
-    return ActiveSoundState{*scene, *preset, *optical};
+    return *state;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3638-4EFD-70D9-A483
+// uses-cert: stamp GOLD 6C2F-9D0D-130C-56C9
 std::vector<std::uint8_t> ActiveSoundRecord::encode(
     const ActiveSoundState& state)
 {
     Record record = openRecord(RecordKind::ActiveSound);
-    appendName(record, state.scene, kStoredFactoryScenes);
-    appendName(record, state.preset, kStoredFactoryPresets);
+    appendSceneName(record, state.scene);
+    appendCurveName(record, state.curve);
     record.push_back(byteOf(kStoredPowers, state.optical));
+    appendCustomForms(record, state);
     return sealedRecord(record);
 }
 
-// uses-cert: stamp GOLD FEF6-CC94-9623-BBC1
+// uses-cert: stamp GOLD 8248-5D00-BCD5-EC01
 std::expected<ActiveSoundState, RecordError> ActiveSoundRecord::decode(
     std::span<const std::uint8_t> bytes)
 {
-    return payloadOf(bytes, RecordKind::ActiveSound).and_then(stateOf);
+    return payloadOf(bytes, RecordKind::ActiveSound)
+        .and_then([bytes](Bytes payload) {
+            return stateIn(payload, bytes[kRecordVersionOffset]);
+        });
 }
 
 }  // namespace dsp

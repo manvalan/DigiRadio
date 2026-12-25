@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 57DA-2F1E-CE26-37D9
+// uses-cert: stamp-file GOLD F5B1-F491-D464-CB09
 /// @file
 /// Host tests of the stored form of the active sound state.
 
@@ -8,6 +8,12 @@
 #include <gtest/gtest.h>
 
 #include "dsp/active_sound_record.hpp"
+#include "dsp/preset_record.hpp"
+#include "dsp/preset_record_constants.hpp"
+#include "dsp/scene_record.hpp"
+#include "dsp/scene_record_constants.hpp"
+#include "record_test_preset.hpp"
+#include "record_test_scene.hpp"
 #include "record_test_support.hpp"
 
 namespace {
@@ -15,6 +21,7 @@ namespace {
 using namespace record_test;
 using dsp::ActiveSoundRecord;
 using dsp::ActiveSoundState;
+using dsp::CustomScene;
 using dsp::FactoryPreset;
 using dsp::RecordError;
 using dsp::mixer::FactoryScene;
@@ -48,6 +55,46 @@ ActiveSoundState roundTrip(const ActiveSoundState& state)
 {
     return ActiveSoundRecord::decode(ActiveSoundRecord::encode(state))
         .value();
+}
+
+/// The strips of the test scene, moved by hand.
+// uses-cert: stamp GOLD 3B0C-B574-E388-4E0C
+CustomScene movedScene()
+{
+    return CustomScene::of(testScene(dsp::MuteState::Muted, kSpeakerGain));
+}
+
+/// A state whose scene and curve are both the listener's own.
+// uses-cert: stamp GOLD 6B4F-E9B2-0B58-C031
+ActiveSoundState customState()
+{
+    return {movedScene(), testPreset().curve, OutputPower::On};
+}
+
+/// The payload of another record: what lies between its header and CRC.
+// uses-cert: stamp GOLD CFB6-2A47-C19B-B8EB
+Bytes payloadIn(const Bytes& record)
+{
+    return {record.begin() + dsp::kRecordHeaderBytes,
+            record.end() - dsp::kRecordCrcBytes};
+}
+
+/// The bands as a preset record holds them.
+// uses-cert: stamp GOLD 89E7-BAB9-78F9-E0C9
+Bytes storedBands()
+{
+    const Bytes preset = payloadIn(dsp::PresetRecord::encode(testPreset()));
+    return {preset.begin() + dsp::kPresetBandsOffset, preset.end()};
+}
+
+/// Whether the record of the custom state with that byte changed is
+/// refused.
+// uses-cert: stamp GOLD 8F98-56F4-B7DC-1237
+bool customRefusedWith(const ActiveSoundState& state, std::size_t at,
+                       std::uint8_t value)
+{
+    return isCorrupt<ActiveSoundRecord>(
+        resealed(ActiveSoundRecord::encode(state), at, value));
 }
 
 }  // namespace
@@ -130,12 +177,115 @@ TEST(ActiveSoundRecord, AnUnknownPowerIsCorrupt)
     EXPECT_TRUE(refusedWith(kOpticalAt, kUnknownName));
 }
 
-// uses-cert: stamp GOLD 22CE-E033-2C7E-6FEA
+// uses-cert: stamp GOLD 100B-767A-6F4A-4241
 TEST(ActiveSoundRecord, ANewerRecordSaysSo)
 {
     const Bytes newer = resealed(stored(), dsp::kRecordVersionOffset,
-                                 kNewerVersion);
+                                 kNewerActiveVersion);
 
     EXPECT_EQ(ActiveSoundRecord::decode(newer).error(),
               RecordError::NewerVersion);
+}
+
+/// A record written before the custom form loads with its names.
+// uses-cert: stamp GOLD DB35-4AAD-8EFC-EC37
+TEST(ActiveSoundRecord, AnOlderRecordKeepsItsNames)
+{
+    const Bytes old = resealed(stored(), dsp::kRecordVersionOffset,
+                               kOldActiveVersion);
+
+    EXPECT_EQ(ActiveSoundRecord::decode(old).value(), userSceneState());
+}
+
+/// Version zero was never written.
+// uses-cert: stamp GOLD 2318-4DAB-C0C9-CE65
+TEST(ActiveSoundRecord, VersionZeroIsCorrupt)
+{
+    EXPECT_TRUE(refusedWith(dsp::kRecordVersionOffset, kVersionZero));
+}
+
+/// A custom scene keeps no mute, no speaker level and no optical power:
+/// each has its own owner.
+// uses-cert: stamp GOLD 6F51-4CD6-EF35-DD1E
+TEST(CustomScene, KeepsOnlyWhatIsItsOwn)
+{
+    using dsp::mixer::StereoRouting;
+    const auto kept = testScene().withOutput(
+        dsp::MixerOutput::Toslink,
+        {kToslinkGain, dsp::MuteState::Passing, StereoRouting::RightOnly,
+         OutputPower::Off});
+
+    EXPECT_EQ(movedScene().scene(), kept.value());
+    EXPECT_EQ(movedScene(), CustomScene::of(testScene()));
+}
+
+/// A custom scene and a custom curve come back whole.
+// uses-cert: stamp GOLD 24F7-2EC3-704F-4BAE
+TEST(ActiveSoundRecord, TheCustomFormsComeBack)
+{
+    const ActiveSoundState scene{movedScene(), FactoryPreset::Jazz,
+                                 OutputPower::Off};
+    const ActiveSoundState curve{FactoryScene::Radio, testPreset().curve,
+                                 OutputPower::Off};
+
+    EXPECT_EQ(roundTrip(scene), scene);
+    EXPECT_EQ(roundTrip(curve), curve);
+    EXPECT_EQ(roundTrip(customState()), customState());
+}
+
+/// After the five bytes of the names come the payload of the scene record
+/// and the bands of the preset record.
+// uses-cert: stamp GOLD 6509-8BAD-0B66-DA0F
+TEST(ActiveSoundRecord, TheCustomFormsFollowTheDocumentedLayout)
+{
+    const Bytes bytes = ActiveSoundRecord::encode(customState());
+    const Bytes scene =
+        payloadIn(dsp::SceneRecord::encode(movedScene().scene()));
+    const Bytes head{'A',         dsp::kActiveRecordVersion,
+                     kCustomName, 0,
+                     kCustomName, 0,
+                     1};
+    Bytes want = head;
+    want.insert(want.end(), scene.begin(), scene.end());
+    const Bytes bands = storedBands();
+    want.insert(want.end(), bands.begin(), bands.end());
+
+    ASSERT_EQ(bytes.size(), want.size() + dsp::kRecordCrcBytes);
+    EXPECT_TRUE(std::ranges::equal(want,
+                                   std::span(bytes).first(want.size())));
+}
+
+/// Every damage to a record with the custom forms is found.
+// uses-cert: stamp GOLD 9233-AF81-3178-DF37
+TEST(ActiveSoundRecord, DamageToACustomFormIsCorrupt)
+{
+    EXPECT_TRUE(refusesEveryDamage<ActiveSoundRecord>(
+        ActiveSoundRecord::encode(customState())));
+}
+
+/// A custom name has no value, and what follows it must be in range.
+// uses-cert: stamp GOLD 3C80-9E7A-EDCA-C3D6
+TEST(ActiveSoundRecord, ARefusedCustomValueIsCorrupt)
+{
+    const ActiveSoundState scene{movedScene(), FactoryPreset::Jazz,
+                                 OutputPower::Off};
+    const ActiveSoundState curve{FactoryScene::Radio, testPreset().curve,
+                                 OutputPower::Off};
+
+    EXPECT_TRUE(customRefusedWith(scene, kSceneValueAt, 1));
+    EXPECT_TRUE(customRefusedWith(curve, kPresetValueAt, 1));
+    EXPECT_TRUE(customRefusedWith(scene, kCustomAt + 1, kFarHighByte));
+    EXPECT_TRUE(
+        customRefusedWith(curve, kCustomAt + kBandTypeAt, kUnknownBandType));
+}
+
+/// A name that says custom with nothing after it, and a custom form in a
+/// record of the older version, are refused.
+// uses-cert: stamp GOLD 8594-A29A-C863-A428
+TEST(ActiveSoundRecord, AMissingOrUnexpectedCustomFormIsCorrupt)
+{
+    EXPECT_TRUE(refusedWith(kSceneKindAt, kCustomName));
+    EXPECT_TRUE(refusedWith(kPresetKindAt, kCustomName));
+    EXPECT_TRUE(customRefusedWith(
+        customState(), dsp::kRecordVersionOffset, kOldActiveVersion));
 }

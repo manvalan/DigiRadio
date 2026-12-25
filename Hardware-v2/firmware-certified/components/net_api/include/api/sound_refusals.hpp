@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F06B-4D7F-2B44-B4CD
+// uses-cert: stamp-file GOLD 0E98-2A6F-1A1C-C012
 /// @file
 /// Why a request of the v6 sound routes is refused, and how a body that
 /// cannot be taken says so.
@@ -23,8 +23,6 @@ enum class SoundRefusal : std::uint8_t {
     Busy,
     /// An output other than the optical one was to be switched off.
     AlwaysOn,
-    /// The speaker was to go above its ceiling.
-    AboveCeiling,
     /// The two channels of a strip differ.
     UnpairedLevels,
     /// No such scene, or nothing saved there.

@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 12FB-AD34-8344-51FF
+// uses-cert: stamp-file GOLD 38F5-1285-DC5D-27D3
 /// @file
 /// Host tests of the headroom kept ahead of the sum of the v6 mixer.
 
 #include <gtest/gtest.h>
 
+#include "dsp/curve_boost.hpp"
+#include "dsp/factory_presets.hpp"
 #include "dsp/headroom_rule.hpp"
 #include "headroom_test_constants.hpp"
 #include "mix_scene_test_constants.hpp"
@@ -62,22 +64,41 @@ TEST(MixHeadroomRule, RoomForEachFurtherInput)
               room(dsp::test::kRoomTwoCauses));
 }
 
-/// A boost up to the free one asks for nothing; a stronger one asks for
-/// all of it but the credit, so the room starts with a step.
-// uses-cert: stamp GOLD FCD3-4670-0BD3-6C75
-TEST(MixHeadroomRule, RoomForAStrongBoost)
+/// Only the part of a boost above the free one asks for room: it starts
+/// from nothing, without a step.
+// uses-cert: stamp GOLD 2C0B-FAAF-AEE6-C31F
+TEST(MixHeadroomRule, RoomForTheBoostAboveTheFreeOne)
 {
     const auto one = dsp::test::kOneOpenInput;
     EXPECT_EQ(roomFor(one, dsp::test::kBoostFree),
               room(dsp::test::kRoomNone));
     EXPECT_EQ(roomFor(one, dsp::test::kBoostJustOver),
               room(dsp::test::kRoomJustOver));
-    EXPECT_EQ(roomFor(one, dsp::test::kBoostSixAndHalf),
-              room(dsp::test::kRoomSixAndHalf));
+    EXPECT_EQ(roomFor(one, dsp::test::kBoostSix),
+              room(dsp::test::kRoomOneCause));
+    EXPECT_EQ(roomFor(one, dsp::test::kBoostEightAndFifth),
+              room(dsp::test::kRoomEightAndFifth));
     EXPECT_EQ(roomFor(one, dsp::test::kBoostStrong),
               room(dsp::test::kRoomTwoCauses));
     EXPECT_EQ(roomFor(one, dsp::test::kBoostHighest),
               room(dsp::test::kRoomThreeCauses));
+}
+
+/// The room of the strongest factory curves, with one input open.
+// uses-cert: stamp GOLD 4888-BB35-7EFC-1C45
+TEST(MixHeadroomRule, RoomForTheFactoryCurves)
+{
+    const auto roomOfPreset = [](dsp::FactoryPreset preset) {
+        const auto boost = dsp::largestBoost(dsp::factoryCurve(preset));
+        return roomFor(dsp::test::kOneOpenInput, boost.value());
+    };
+
+    EXPECT_EQ(roomOfPreset(dsp::FactoryPreset::Pop),
+              room(dsp::test::kRoomPop));
+    EXPECT_EQ(roomOfPreset(dsp::FactoryPreset::Bass),
+              room(dsp::test::kRoomBass));
+    EXPECT_EQ(roomOfPreset(dsp::FactoryPreset::Live),
+              room(dsp::test::kRoomLive));
 }
 
 /// The two causes add.

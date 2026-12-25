@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5772-EAC0-D02B-4064
+// uses-cert: stamp-file GOLD 884F-B057-D593-6C60
 /// @file
 /// Payload of a stored scene (record kind Scene, little endian):
 ///
@@ -6,6 +6,10 @@
 ///   6..7   speaker: routing, power (its level belongs to the volume)
 ///   8..11  ESP32 output: level (int16, 0.1 dB), routing, power
 ///   12..15 optical output: level (int16, 0.1 dB), routing, power
+///
+/// The power of the optical output is stored but ignored when the scene is
+/// applied (dsp/scene_apply.hpp): the active state owns it. The byte is kept
+/// for a future use.
 ///
 /// Mutes are never stored. An empty payload is a cleared slot. Values only:
 /// no function lives here.

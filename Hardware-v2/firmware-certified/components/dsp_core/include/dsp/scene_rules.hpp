@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7B8-60C8-F9C3-9CBA
+// uses-cert: stamp-file GOLD 23A2-B9DD-0941-323C
 /// @file
 /// What the changes of one request do to a v6 scene. Pure: nothing is
 /// written.
@@ -20,8 +20,6 @@ namespace dsp::mixer::scene {
 enum class SceneRefusal : std::uint8_t {
     /// An output other than the optical one was to be switched off.
     OutputAlwaysOn,
-    /// The speaker was to go above its ceiling.
-    AboveSpeakerCeiling,
 };
 
 /// What accepted changes give.

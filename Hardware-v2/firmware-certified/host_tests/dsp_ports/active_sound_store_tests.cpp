@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA79-80E3-A6F5-59BE
+// uses-cert: stamp-file GOLD 2EF9-E76C-BA57-0120
 /// @file
 /// Host tests of the active sound state and of its delayed writing.
 
@@ -8,6 +8,8 @@
 #include <gtest/gtest.h>
 
 #include "dsp/active_sound_record.hpp"
+#include "dsp_core/record_test_preset.hpp"
+#include "dsp_core/record_test_scene.hpp"
 #include "dsp_core/record_test_support.hpp"
 #include "dsp_ports/active_sound_store.hpp"
 #include "instant_at.hpp"
@@ -35,6 +37,14 @@ constexpr ActiveSoundState kRock{dsp::mixer::FactoryScene::Bluetooth,
 constexpr ActiveSoundState kJazz{dsp::mixer::FactoryScene::WebRadio,
                                  dsp::FactoryPreset::Jazz,
                                  dsp::mixer::OutputPower::Off};
+
+/// A state with the listener's own strips and curve, the strips so muted.
+// uses-cert: stamp GOLD 566C-9C2E-F88F-B404
+ActiveSoundState customState(dsp::MuteState mute)
+{
+    return {dsp::CustomScene::of(record_test::testScene(mute)),
+            record_test::testPreset().curve, dsp::mixer::OutputPower::Off};
+}
 
 /// The store of the active state over a hooked fake.
 // uses-cert: stamp GOLD ADD6-1C3D-5039-501F
@@ -119,12 +129,12 @@ TEST_F(ActiveSoundStoreTest, ACorruptRecordGivesTheFactoryState)
     EXPECT_EQ(stored(), kJazz);
 }
 
-// uses-cert: stamp GOLD 3D99-CF3F-6F0A-A4E7
+// uses-cert: stamp GOLD C3E3-18EC-FE2F-46D2
 TEST_F(ActiveSoundStoreTest, ANewerRecordIsNeverWrittenOver)
 {
     keep(record_test::resealed(ActiveSoundRecord::encode(kRock),
                                dsp::kRecordVersionOffset,
-                               record_test::kNewerVersion));
+                               record_test::kNewerActiveVersion));
     store_.load();
 
     EXPECT_EQ(store_.take(kJazz, at(kStart)).error(),
@@ -251,4 +261,49 @@ TEST_F(ActiveSoundStoreTest, AChangeAReaderAndTheTickMayMeet)
     store_.tick(at(kLater));
 
     EXPECT_EQ(stored(), store_.state());
+}
+
+/// The listener's own strips and curve are written like the names, once
+/// they stop moving.
+// uses-cert: stamp GOLD 8A2B-8153-1EDB-C40E
+TEST_F(ActiveSoundStoreTest, ACustomStateIsWrittenWholeAfterTheQuietTime)
+{
+    store_.load();
+    choose(kRock, kStart);
+    choose(customState(dsp::MuteState::Passing), kSecondChange);
+
+    store_.tick(at(kWriteDue));
+
+    EXPECT_EQ(flash().writes, 1U);
+    EXPECT_EQ(stored(), customState(dsp::MuteState::Passing));
+}
+
+/// Mutes are never kept, so muting a custom scene is no change.
+// uses-cert: stamp GOLD AD9A-F6BF-6620-B075
+TEST_F(ActiveSoundStoreTest, MutingACustomSceneWritesNothing)
+{
+    keep(ActiveSoundRecord::encode(customState(dsp::MuteState::Passing)));
+    store_.load();
+    choose(customState(dsp::MuteState::Muted), kStart);
+
+    store_.tick(at(kLater));
+
+    EXPECT_EQ(flash().writes, 0U);
+}
+
+/// An older record is read and left as it is until something changes.
+// uses-cert: stamp GOLD 0B07-CD53-F405-7F74
+TEST_F(ActiveSoundStoreTest, AnOlderRecordIsNotRewrittenByTheLoad)
+{
+    keep(record_test::resealed(ActiveSoundRecord::encode(kRock),
+                               dsp::kRecordVersionOffset,
+                               record_test::kOldActiveVersion));
+    store_.load();
+    store_.tick(at(kLater));
+
+    EXPECT_EQ(store_.state(), kRock);
+    EXPECT_EQ(flash().writes, 0U);
+    choose(kJazz, kStart);
+    store_.tick(at(kLater));
+    EXPECT_EQ(stored(), kJazz);
 }

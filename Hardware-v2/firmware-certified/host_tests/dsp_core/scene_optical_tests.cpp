@@ -1,9 +1,14 @@
-// uses-cert: stamp-file GOLD C75E-1E77-5086-C25E
+// uses-cert: stamp-file GOLD CF99-0A8F-0DD3-4ACF
 /// @file
 /// Host tests of the steps that power the optical output.
 
+#include <algorithm>
+#include <array>
+#include <variant>
+
 #include <gtest/gtest.h>
 
+#include "dsp/scene_apply.hpp"
 #include "scene_bench.hpp"
 
 namespace {
@@ -70,6 +75,33 @@ const OutputStrip kChangedOff = strip(
 const OutputStrip kChangedOn = strip(
     OutputPower::On, kSceneSoft, MuteState::Muted, StereoRouting::Mono);
 
+/// Every factory scene.
+constexpr std::array kFactory{FactoryScene::Radio, FactoryScene::Bluetooth,
+                              FactoryScene::WebRadio,
+                              FactoryScene::RadioPlusPhone};
+
+/// Whether a step switches the power of an output.
+// uses-cert: stamp GOLD 5A83-5DD8-3476-CE78
+bool switchesPower(const dsp::mixer::scene::SceneStep& step)
+{
+    return std::holds_alternative<SwitchOutputPower>(step);
+}
+
+/// Applies each factory scene over one whose optical output is so, and
+/// expects the power to stay and no step to switch it.
+// uses-cert: stamp GOLD BF34-A85B-6E24-3BC6
+void expectPowerKept(const OutputStrip& over)
+{
+    const MixScene current = optical(over);
+    for (const FactoryScene which : kFactory) {
+        const MixScene next = dsp::mixer::scene::appliedOver(
+            current, dsp::mixer::factoryScene(which));
+        EXPECT_EQ(next.output(MixerOutput::Toslink).power, over.power);
+        EXPECT_TRUE(std::ranges::none_of(flatSteps(current, next),
+                                         switchesPower));
+    }
+}
+
 }  // namespace
 
 /// Power on first, then every value of the strip, the mute last.
@@ -117,4 +149,32 @@ TEST(SceneOptical, RememberedValuesArriveAtPowerOn)
                      opticalLevel(kSceneSoft),
                      opticalRouting(StereoRouting::Mono),
                      opticalMute(MuteState::Muted)}));
+}
+
+/// Applying a scene leaves a switched on optical output on.
+// uses-cert: stamp GOLD 68F3-D3BC-62F8-F7EC
+TEST(SceneOptical, ApplyingASceneKeepsTheOpticalOn)
+{
+    expectPowerKept(kOn);
+}
+
+/// Applying a scene never switches the optical output on.
+// uses-cert: stamp GOLD 12FA-91E7-E614-26FF
+TEST(SceneOptical, ApplyingASceneKeepsTheOpticalOff)
+{
+    expectPowerKept(kOff);
+}
+
+/// Everything but the power comes from the applied scene, also for the
+/// optical output; while it stays off nothing of it reaches the program.
+// uses-cert: stamp GOLD 9585-8584-B1E2-5646
+TEST(SceneOptical, AnAppliedSceneGivesEverythingButThePower)
+{
+    const MixScene applied = optical(kChangedOn);
+
+    const MixScene next =
+        dsp::mixer::scene::appliedOver(radioScene(), applied);
+
+    EXPECT_EQ(next, optical(kChangedOff));
+    EXPECT_EQ(flatSteps(radioScene(), next), Steps{});
 }
