@@ -832,6 +832,7 @@ add_library(dsp_core
   ../components/dsp_core/src/factory_presets.cpp
   ../components/dsp_core/src/preset_book.cpp
   ../components/dsp_core/src/record_frame.cpp
+  ../components/dsp_core/src/active_sound_record.cpp
   ../components/dsp_core/src/preset_record.cpp
   ../components/dsp_core/src/scene_record.cpp
   ../components/dsp_core/src/trim_glide.cpp
@@ -928,6 +929,7 @@ add_executable(dsp_core_tests
   dsp_core/record_frame_tests.cpp
   dsp_core/scene_record_tests.cpp
   dsp_core/preset_record_tests.cpp
+  dsp_core/active_sound_record_tests.cpp
   dsp_core/mixer_state_tests.cpp
   dsp_core/mixer_rules_tests.cpp
   dsp_core/mixer_chip_state_tests.cpp
