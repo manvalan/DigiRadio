@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD EA35-D5F8-27E5-15C9
+// uses-cert: stamp-file GOLD CAB1-96BF-6A43-677C
 /// @file
 /// Host tests of the rules of the mixer and of its names.
 
 #include <gtest/gtest.h>
 
+#include <string>
 #include <variant>
 #include <vector>
 
@@ -19,6 +20,7 @@ using dsp::MixerOutput;
 using dsp::MixerRefusal;
 using dsp::MuteState;
 namespace mix = dsp::mixer;
+using Kinds = std::vector<std::string>;
 
 /// What the rules of program v5.1 make of those changes to that state.
 // uses-cert: stamp GOLD B1F1-21E4-A57A-A29F
@@ -44,6 +46,35 @@ const Action* onlyAction(const dsp::MixerOutcome& outcome)
     return outcome.actions.size() == 1
         ? std::get_if<Action>(&outcome.actions.front())
         : nullptr;
+}
+
+/// The name of each kind of action.
+// uses-cert: stamp GOLD A594-40FD-EF99-52FB
+struct KindName {
+    // uses-cert: stamp GOLD E44A-B9E2-F8B2-A60F
+    std::string operator()(const dsp::SetSourceTrim&) const { return "trim"; }
+    // uses-cert: stamp GOLD 0F54-757A-4D0F-34E6
+    std::string operator()(const dsp::Mute&) const { return "mute"; }
+    // uses-cert: stamp GOLD B95F-BB74-7515-427E
+    std::string operator()(const dsp::Unmute&) const { return "unmute"; }
+    // uses-cert: stamp GOLD 9C9F-F3F5-525E-24CC
+    std::string operator()(const dsp::SetVolumeDb&) const { return "volume"; }
+    // uses-cert: stamp GOLD 0020-338B-707E-919E
+    std::string operator()(const dsp::SetOutputMute&) const
+    {
+        return "output_mute";
+    }
+};
+
+/// The kinds of the actions of an outcome, in order.
+// uses-cert: stamp GOLD C0FF-6A80-23D0-C1CA
+std::vector<std::string> kindsOf(const dsp::MixerOutcome& outcome)
+{
+    std::vector<std::string> kinds;
+    for (const dsp::MixerAction& action : outcome.actions) {
+        kinds.push_back(std::visit(KindName{}, action));
+    }
+    return kinds;
 }
 
 /// The usual state with the input muted.
@@ -222,19 +253,43 @@ TEST(MixerRules, RefusesLevelsOutOfRange)
               MixerRefusal::OutOfRange);
 }
 
-/// Several changes are carried out in the order given.
-// uses-cert: stamp GOLD CE00-9DB6-DC60-A593
-TEST(MixerRules, KeepsTheOrderOfTheActions)
+/// Mutes and lowerings come first, openings and raisings after; each group
+/// in the order given.
+// uses-cert: stamp GOLD 2EF1-4739-F02F-C57B
+TEST(MixerRules, ClosesBeforeItOpens)
 {
     const auto done = applied(dsp::test::usualState(),
-        {mix::SetOutputMute{MixerOutput::BtSpeaker, MuteState::Muted},
-         mix::SetInputLevel{MixerInput::Radio, dsp::test::kNewTrim}});
+        {mix::SetInputLevel{MixerInput::Radio, dsp::test::kNewTrim},
+         mix::SetOutputLevel{MixerOutput::BtSpeaker,
+                             dsp::test::kNewSpeakerLevel},
+         mix::SetOutputMute{MixerOutput::BtSpeaker, MuteState::Muted},
+         mix::SetInputLevel{MixerInput::Bluetooth, dsp::test::kNewTrim}});
     ASSERT_TRUE(done);
-    ASSERT_EQ(done->actions.size(), 2);
-    EXPECT_TRUE(std::holds_alternative<dsp::SetOutputMute>(
-        done->actions.front()));
-    EXPECT_TRUE(std::holds_alternative<dsp::SetSourceTrim>(
-        done->actions.back()));
+    ASSERT_EQ(kindsOf(*done),
+        (Kinds{"output_mute", "trim", "trim", "volume"}));
+    EXPECT_EQ(std::get<dsp::SetSourceTrim>(done->actions[1]).input,
+              dsp::TrimInput::Bluetooth);
+}
+
+/// The source mute closes first too, and its opening waits.
+// uses-cert: stamp GOLD CD30-01E0-2D25-6BF2
+TEST(MixerRules, TheOrderOfTheRequestDoesNotMatter)
+{
+    const MixerChange mute =
+        mix::SetInputMute{MixerInput::Radio, MuteState::Muted};
+    const MixerChange raise = mix::SetOutputLevel{
+        MixerOutput::BtSpeaker, dsp::test::kNewSpeakerLevel};
+    const Kinds both{"mute", "volume"};
+    for (const auto& changes : {std::vector{mute, raise},
+                                std::vector{raise, mute}}) {
+        EXPECT_EQ(kindsOf(applied(dsp::test::usualState(), changes).value()),
+                  both);
+    }
+    const auto open = applied(withMuted(MixerInput::Radio),
+        {mix::SetInputMute{MixerInput::Radio, MuteState::Passing},
+         mix::SetOutputMute{MixerOutput::BtSpeaker, MuteState::Muted}});
+    EXPECT_EQ(kindsOf(open.value()),
+        (Kinds{"output_mute", "unmute"}));
 }
 
 /// One refused change refuses the whole list: no state, no action.

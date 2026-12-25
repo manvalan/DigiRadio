@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F7E4-1C4A-077C-AC64
+// uses-cert: stamp-file GOLD C351-04D3-7333-753C
 /// @file
 /// Port through which the HTTP layer reaches the mixer.
 #pragma once
@@ -28,7 +28,7 @@ using MixerFailure = std::variant<dsp::MixerRefusal, PortFailure>;
 
 /// The mixer. No call switches the analog supply on, and every call answers
 /// within kPortReplyTimeoutMs.
-// uses-cert: stamp GOLD 9258-69FF-0C95-8BD6
+// uses-cert: stamp GOLD BFFE-9E70-2B88-DE26
 class IMixer {
 public:
     /// Lets the concrete port release its resources.
@@ -38,7 +38,8 @@ public:
     /// stored, with every mute open. It changes nothing.
     [[nodiscard]] virtual MixerView view() const = 0;
 
-    /// Makes all the changes or, on a refusal of the rules, none. AnalogOff
+    /// Makes all the changes or, on a refusal of the rules, none; what mutes
+    /// or lowers is made first. AnalogOff
     /// without the supply and Busy while the DSP cannot take them: then
     /// nothing is queued. While the sound is held, what would open or raise
     /// it fails with the Held failure of the reason; what closes or lowers

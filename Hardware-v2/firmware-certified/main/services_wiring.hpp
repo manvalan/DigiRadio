@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDA2-33B9-12D0-7B40
+// uses-cert: stamp-file GOLD E2AE-A4B2-1D7E-E279
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its wait after the mute, the resume of the saved playback
@@ -374,7 +374,7 @@ private:
 /// The mixer port of the routes: the DSP port carries the changes out, and
 /// a moved speaker level is a volume command, ended and recorded as the one
 /// of the audio profile.
-// uses-cert: stamp GOLD DC32-DFEE-9F72-68C5
+// uses-cert: stamp GOLD 3E6D-85EA-8365-3AA9
 class RecordingMixer final : public api::IMixer {
 public:
     /// Both must outlive the port.
@@ -383,11 +383,14 @@ public:
     /// The DSP's mixer.
     [[nodiscard]] api::MixerView view() const override;
 
-    /// Applies the changes; a refused request records nothing.
+    /// Applies the changes. A moved speaker level is recorded when the
+    /// speaker has it, also in a request refused further on; else nothing.
     [[nodiscard]] std::expected<void, api::MixerFailure> apply(
         std::span<const dsp::MixerChange> changes) override;
 
 private:
+    [[nodiscard]] bool speakerAt(core::Level<core::ddB> level) const;
+
     api::IMixer& mixer_;
     ListenerDesk& desk_;
 };

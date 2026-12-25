@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE3E-CE67-4807-0791
+// uses-cert: stamp-file GOLD C776-7581-CC07-662D
 /// @file
 /// GET and PUT /api/audio/mixer.
 
@@ -216,15 +216,18 @@ TEST(MixerApi, ATextCannotCarryANumberThatIsNotFinite)
 }
 
 // NOLINTNEXTLINE
-// uses-cert: stamp GOLD 048D-39D2-7AE1-68AF
+// uses-cert: stamp GOLD C222-B1E8-3722-DE1D
 TEST(MixerApi, AHeldSoundIs409SoundHeldWithItsReason)
 {
     Rig rig;
+    rig.meters.bars = api_test::sampleVu();
     rig.mixer.refusal = api::PortFailure::HeldOta;
 
     const auto response =
         put(rig, R"({"inputs":[{"id":"radio","muted":false}]})");
 
     EXPECT_EQ(response.status, HttpStatus::Conflict);
-    EXPECT_EQ(response.body, R"({"error":"sound_held","reason":"ota"})");
+    EXPECT_EQ(response.body,
+        std::string{R"({"error":"sound_held","reason":"ota","mixer":)"}
+            + kMixer + "}");
 }

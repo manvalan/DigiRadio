@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F2E-C1ED-D2C3-AF75
+// uses-cert: stamp-file GOLD A490-3825-6B6B-A1A3
 /// @file
 /// What a change of the mixer does on the program. Pure: nothing is written.
 #pragma once
@@ -19,16 +19,18 @@ using MixerAction = std::variant<SetSourceTrim, Mute, Unmute, SetVolumeDb,
     SetOutputMute>;
 
 /// What accepted changes give.
-// uses-cert: stamp GOLD 19D8-C6F8-1BFE-E96C
+// uses-cert: stamp GOLD 4B10-10B5-C63C-A1E1
 struct MixerOutcome {
     /// The state after them.
     MixerState state;
-    /// What to do, in order.
+    /// What to do, in order: the mutes and the lowerings, then the openings
+    /// and the raisings, each in the order asked. Whoever stops at a refused
+    /// opening has so closed all that was to close.
     std::vector<MixerAction> actions;
 };
 
 /// The rules under the capabilities of one program.
-// uses-cert: stamp GOLD B264-5243-99A7-94F8
+// uses-cert: stamp GOLD AF7F-3E2B-5F9F-09DD
 class MixerRules {
 public:
     /// The capabilities must outlive this object.

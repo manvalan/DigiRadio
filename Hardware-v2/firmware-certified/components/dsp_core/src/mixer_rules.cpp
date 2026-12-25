@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 1517-D669-B7CE-BCCF
+// uses-cert: stamp-file GOLD 2AB3-D049-D172-51A8
 /// @file
 /// The rules of the mixer.
 
 #include "dsp/mixer_rules.hpp"
 
+#include <algorithm>
 #include <cstddef>
+#include <utility>
 
 #include "dsp/mixer_inputs.hpp"
 
@@ -57,6 +59,61 @@ std::expected<SetSourceTrim, MixerRefusal> trimOf(
     return SetSourceTrim{trimInputOf(input), *gain};
 }
 
+/// Whether an action only mutes or lowers the state it starts from.
+// uses-cert: stamp GOLD 0DC1-F327-B5DF-1C7B
+struct Closes {
+    /// The state before the request.
+    const MixerStateParts& before;
+
+    /// The source mute closes.
+    // uses-cert: stamp GOLD 451D-3FB5-6C4E-575B
+    bool operator()(const Mute& /*wanted*/) const { return true; }
+
+    /// Its end opens.
+    // uses-cert: stamp GOLD 6FE1-9C7E-8B89-8B0A
+    bool operator()(const Unmute& /*wanted*/) const { return false; }
+
+    /// The output mute closes when it mutes.
+    // uses-cert: stamp GOLD CAB3-083C-C508-86FB
+    bool operator()(const SetOutputMute& wanted) const
+    {
+        return wanted.state == MuteState::Muted;
+    }
+
+    /// A trim closes when it lowers its input.
+    // uses-cert: stamp GOLD 5CA1-7D69-2D6F-5DA7
+    bool operator()(const SetSourceTrim& wanted) const
+    {
+        const auto& held = before.inputs[std::to_underlying(wanted.input)];
+        return wanted.gain.decibels() < decibelsOf(held.level.value());
+    }
+
+    /// A volume closes when it lowers the speaker.
+    // uses-cert: stamp GOLD A800-A0D4-5599-3A0D
+    bool operator()(const SetVolumeDb& wanted) const
+    {
+        const auto& speaker = before.outputs[
+            std::to_underlying(MixerOutput::BtSpeaker)];
+        return wanted.db < decibelsOf(speaker.level.value());
+    }
+};
+
+static_assert(std::to_underlying(TrimInput::Esp32)
+                  == std::to_underlying(MixerInput::Esp32),
+              "a trimmed input and its strip share their value");
+
+/// Every action, what closes first; each group keeps its order.
+// uses-cert: stamp GOLD BCD9-4F04-317B-C0B8
+std::vector<MixerAction> closingFirst(
+    std::vector<MixerAction> actions, const MixerStateParts& before)
+{
+    std::ranges::stable_partition(actions,
+        [&before](const MixerAction& action) {
+            return std::visit(Closes{before}, action);
+        });
+    return actions;
+}
+
 /// The source mute as that state of the listened input wants it.
 // uses-cert: stamp GOLD AC63-AC6F-CA29-80B9
 MixerAction sourceMuteFor(MuteState mute)
@@ -69,7 +126,7 @@ MixerAction sourceMuteFor(MuteState mute)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2A88-E9DF-33F5-3D1A
+// uses-cert: stamp GOLD 8E7B-DEF7-9813-C975
 std::expected<MixerOutcome, MixerRefusal> MixerRules::apply(
     const MixerState& state, std::span<const MixerChange> changes) const
 {
@@ -85,8 +142,9 @@ std::expected<MixerOutcome, MixerRefusal> MixerRules::apply(
         }
     }
     return MixerState::make(draft.parts, capabilities_)
-        .transform([&draft](const MixerState& next) {
-            return MixerOutcome{next, std::move(draft.actions)};
+        .transform([&state, &draft](const MixerState& next) {
+            return MixerOutcome{next,
+                closingFirst(std::move(draft.actions), state.parts())};
         });
 }
 

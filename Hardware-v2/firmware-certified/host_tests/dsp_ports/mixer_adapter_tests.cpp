@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6450-3937-6CFA-D731
+// uses-cert: stamp-file GOLD 22CA-7BC7-0744-9013
 /// @file
 /// Host tests of the mixer over the DSP task.
 
@@ -137,9 +137,10 @@ TEST(MixerAdapter, HasNoInputMuteWhileTheBeepPlays)
     EXPECT_EQ(view.capabilities.inputs[0].mute, dsp::MuteKind::Unavailable);
 }
 
-/// Each change becomes its command of the DSP task, in order.
-// uses-cert: stamp GOLD 03C7-E43A-63C7-1321
-TEST(MixerAdapter, SendsTheCommandsInOrder)
+/// Each change becomes its command of the DSP task: the two mutes first,
+/// then the two raisings.
+// uses-cert: stamp GOLD EE2F-806F-4C1A-0378
+TEST(MixerAdapter, SendsTheCommandsClosingFirst)
 {
     MixerBench bench;
     bench.run();
@@ -154,13 +155,14 @@ TEST(MixerAdapter, SendsTheCommandsInOrder)
     EXPECT_TRUE(bench.mixer.apply(changes));
     const auto seen = chip.commands();
     ASSERT_EQ(seen.size(), changes.size());
+    EXPECT_TRUE(std::holds_alternative<dsp::Mute>(seen[0]));
+    EXPECT_TRUE(std::holds_alternative<dsp::SetOutputMute>(
+        std::get<dsp::PathCommand>(seen[1])));
     const auto& trim = std::get<dsp::SetSourceTrim>(
-        std::get<dsp::PathCommand>(seen[0]));
+        std::get<dsp::PathCommand>(seen[2]));
     EXPECT_DOUBLE_EQ(trim.gain.decibels(), dsp_ports::test::kWantedTrimDb);
-    EXPECT_TRUE(std::holds_alternative<dsp::Mute>(seen[1]));
-    EXPECT_DOUBLE_EQ(std::get<dsp::SetVolumeDb>(seen[seen.size() - 2]).db,
+    EXPECT_DOUBLE_EQ(std::get<dsp::SetVolumeDb>(seen.back()).db,
                      dsp_ports::test::kWantedVolumeDb);
-    EXPECT_TRUE(std::holds_alternative<dsp::PathCommand>(seen.back()));
 }
 
 /// A refused change stops the whole request.

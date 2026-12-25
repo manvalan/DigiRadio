@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E40-65A1-0525-0245
+// uses-cert: stamp-file GOLD B0BF-2BB5-4F95-0FFA
 /// @file
 /// The HTTP answers the application endpoints share.
 
@@ -127,6 +127,15 @@ boot::HttpResponse requestErrorResponse(BodyRule rule, ApiError error)
 {
     return errorResponse(HttpStatus::BadRequest,
                          requestErrorToken(rule, error));
+}
+
+// uses-cert: stamp GOLD BE64-53A5-A19D-A930
+std::optional<std::string_view> heldReasonOf(PortFailure failure)
+{
+    if (failure < PortFailure::HeldStopping) {
+        return std::nullopt;
+    }
+    return kFailureRows[static_cast<std::size_t>(failure)].reason;
 }
 
 // uses-cert: stamp GOLD C7E9-63F8-C1F3-DA5A

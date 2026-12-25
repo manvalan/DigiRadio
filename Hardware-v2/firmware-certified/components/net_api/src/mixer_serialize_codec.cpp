@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55B5-F596-791D-1A1F
+// uses-cert: stamp-file GOLD 3946-2BAF-ED1A-3135
 /// @file
 /// The mixer as the app reads it.
 
@@ -121,8 +121,15 @@ JsonBuilder outputBody(const MixerView& view, dsp::MixerOutput output)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E528-4316-7C31-1F88
+// uses-cert: stamp GOLD 232E-07B6-3A4A-ED5C
 std::string serializeMixer(
+    const MixerView& view, const std::optional<DspVuView>& meters)
+{
+    return mixerBody(view, meters).str();
+}
+
+// uses-cert: stamp GOLD B1D2-F74E-D6B3-D920
+JsonBuilder mixerBody(
     const MixerView& view, const std::optional<DspVuView>& meters)
 {
     JsonArrayBuilder inputs;
@@ -138,7 +145,7 @@ std::string serializeMixer(
     body.addBool(keys::kSum, {view.capabilities.sum == dsp::SumKind::Sum});
     body.addArray(keys::kInputs, inputs);
     body.addArray(keys::kOutputs, outputs);
-    return body.str();
+    return body;
 }
 
 }  // namespace api

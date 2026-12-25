@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0F4-8C2E-2E53-4EFB
+// uses-cert: stamp-file GOLD DD69-0320-7A70-FBB6
 /// @file
 /// The mixer of the app over what main/ composes: the route, the recording
 /// port, the DSP adapter and the DSP task on a fake chip.
@@ -120,6 +120,10 @@ struct StandbyRadio : MixedRadio {
         dispatcher, domain, stopping, standby}};
 };
 
+/// How the mixer route starts its refusal in standby.
+constexpr std::string_view kMixerHeldInStandby =
+    R"({"error":"sound_held","reason":"standby",)";
+
 /// The body of a write refused in standby.
 constexpr std::string_view kHeldInStandby =
     R"({"error":"sound_held","reason":"standby"})";
@@ -127,7 +131,7 @@ constexpr std::string_view kHeldInStandby =
 }  // namespace
 
 /// In standby a change that opens is told why and nothing reaches the chip.
-// uses-cert: stamp GOLD 604C-77F6-2A13-85F6
+// uses-cert: stamp GOLD 9397-10D1-8F8B-C2C9
 TEST(AppMixerContract, StandbyTakesNothingThatOpens)
 {
     glue_test::Board board;
@@ -147,8 +151,8 @@ TEST(AppMixerContract, StandbyTakesNothingThatOpens)
     standing.stop();
 
     EXPECT_EQ(opened.status, boot::HttpStatus::Conflict);
-    EXPECT_EQ(opened.body, kHeldInStandby);
-    EXPECT_EQ(raised.body, kHeldInStandby);
+    EXPECT_TRUE(opened.body.starts_with(kMixerHeldInStandby)) << opened.body;
+    EXPECT_TRUE(raised.body.starts_with(kMixerHeldInStandby)) << raised.body;
     EXPECT_EQ(profile.body, kHeldInStandby);
     EXPECT_EQ(bus.writes().size(), before);
 }
@@ -239,7 +243,7 @@ TEST(AppMixerContract, ARefusedRequestWritesNothing)
 }
 
 /// A held sound is not raised, and says why; the same request passes after.
-// uses-cert: stamp GOLD F847-009C-4AF6-B2E7
+// uses-cert: stamp GOLD 51B0-9EB8-F6A0-E911
 TEST(AppMixerContract, AHeldSoundRefusesToRaiseWithItsReason)
 {
     glue_test::Board board;
@@ -251,8 +255,8 @@ TEST(AppMixerContract, AHeldSoundRefusesToRaiseWithItsReason)
         mixed.ask(boot::HttpMethod::Put, app_test::kRaiseSpeaker);
 
     EXPECT_EQ(held.status, boot::HttpStatus::Conflict);
-    EXPECT_EQ(held.body,
-              R"({"error":"sound_held","reason":"sleep_fade"})");
+    EXPECT_TRUE(held.body.starts_with(
+        R"({"error":"sound_held","reason":"sleep_fade",)")) << held.body;
     EXPECT_DOUBLE_EQ(app_test::savedDb(mixed.radio), before);
     mixed.radio.chip.bench.hold.release(dsp::HoldReason::SleepFade);
     EXPECT_EQ(
@@ -261,7 +265,7 @@ TEST(AppMixerContract, AHeldSoundRefusesToRaiseWithItsReason)
 }
 
 /// While the sound is held a trim passes only when it lowers its input.
-// uses-cert: stamp GOLD E958-2037-5EEC-12D6
+// uses-cert: stamp GOLD F77F-72DD-EB9E-EE26
 TEST(AppMixerContract, AHeldSoundTakesOnlyALowerTrim)
 {
     glue_test::Board board;
@@ -274,13 +278,56 @@ TEST(AppMixerContract, AHeldSoundTakesOnlyALowerTrim)
         mixed.ask(boot::HttpMethod::Put, app_test::kRaiseTrim);
 
     EXPECT_EQ(lowered.status, boot::HttpStatus::Ok) << lowered.body;
-    EXPECT_EQ(raised.body,
-              R"({"error":"sound_held","reason":"restart_pending"})");
+    EXPECT_TRUE(raised.body.starts_with(
+        R"({"error":"sound_held","reason":"restart_pending",)")) << raised.body;
+}
+
+/// The mute of a request is applied although its raise is refused, and the
+/// answer shows the mixer as it then is.
+// uses-cert: stamp GOLD C267-E45F-AFD6-047B
+TEST(AppMixerContract, ARefusedRaiseDoesNotStopTheMuteOfItsRequest)
+{
+    glue_test::Board board;
+    MixedRadio mixed(board);
+    mixed.radio.chip.bench.hold.hold(dsp::HoldReason::Restart);
+
+    const auto held =
+        mixed.ask(boot::HttpMethod::Put, app_test::kMuteAndRaise);
+    const auto now = mixed.ask(boot::HttpMethod::Get).body;
+    mixed.stop();
+
+    EXPECT_EQ(held.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(held.body,
+        R"({"error":"sound_held","reason":"restart_pending","mixer":)" + now
+            + "}");
+    EXPECT_NE(now.find(R"({"id":"bt_speaker","level_db":-6.0,)"
+                       R"("muted":true,)"),
+              std::string::npos) << now;
+    EXPECT_NE(now.find(R"({"id":"bluetooth","level_db":0.0,)"),
+              std::string::npos) << now;
+    EXPECT_EQ(mixed.lastWord(dsp::kOutputMuteCells.left), dsp::kMuteClosed);
+}
+
+/// A lower speaker level applied before a refusal is saved as after a
+/// success.
+// uses-cert: stamp GOLD CB93-42E7-7B78-BAE1
+TEST(AppMixerContract, ALowerSpeakerLevelAppliedByARefusedRequestIsSaved)
+{
+    glue_test::Board board;
+    MixedRadio mixed(board);
+    mixed.radio.chip.bench.hold.hold(dsp::HoldReason::Restart);
+
+    const auto held =
+        mixed.ask(boot::HttpMethod::Put, app_test::kLowerAndRaise);
+
+    EXPECT_EQ(held.status, boot::HttpStatus::Conflict);
+    EXPECT_DOUBLE_EQ(app_test::savedDb(mixed.radio),
+                     app_test::kLoweredVolumeDb);
 }
 
 /// As the ordered switch-off leaves it, standby taken and sound held: what
 /// closes or lowers passes, and what opens waits for the hold to end.
-// uses-cert: stamp GOLD D565-6CCA-EA69-449E
+// uses-cert: stamp GOLD BE12-DF41-0032-F84E
 TEST(AppMixerContract, AStoppingRadioStillTakesWhatClosesOrLowers)
 {
     glue_test::Board board;
@@ -294,8 +341,8 @@ TEST(AppMixerContract, AStoppingRadioStillTakesWhatClosesOrLowers)
         mixed.ask(boot::HttpMethod::Put, app_test::kOpenRadio);
 
     EXPECT_EQ(closed.status, boot::HttpStatus::Ok) << closed.body;
-    EXPECT_EQ(opened.body,
-              R"({"error":"sound_held","reason":"stopping"})");
+    EXPECT_TRUE(opened.body.starts_with(
+        R"({"error":"sound_held","reason":"stopping",)")) << opened.body;
     mixed.radio.chip.bench.hold.release(dsp::HoldReason::Stopping);
     EXPECT_EQ(
         mixed.ask(boot::HttpMethod::Put, app_test::kOpenRadio).status,

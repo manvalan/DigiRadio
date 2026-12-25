@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C37-0DE1-EE22-285F
+// uses-cert: stamp-file GOLD 573B-265F-C806-A18F
 /// @file
 /// Composition of the ports of the routes: what the listener asks is brought
 /// to the radio and the DSP and recorded.
@@ -280,22 +280,28 @@ api::MixerView RecordingMixer::view() const
     return mixer_.view();
 }
 
-// uses-cert: stamp GOLD D624-CCA3-2C8C-C7EB
+// uses-cert: stamp GOLD 6207-E8DB-849F-8620
 std::expected<void, api::MixerFailure> RecordingMixer::apply(
     std::span<const dsp::MixerChange> changes)
 {
     const auto wanted = speakerLevelOf(changes);
-    const bool moved = wanted
-        && *wanted != mixer_.view().state.output(dsp::MixerOutput::BtSpeaker)
-                          .level.value();
+    const bool moved = wanted && !speakerAt(*wanted);
     if (moved) {
         desk_.takeVolume();
     }
     const auto applied = mixer_.apply(changes);
-    if (applied && moved) {
+    // A refusal leaves made what came before it: the speaker tells.
+    if (moved && (applied || speakerAt(*wanted))) {
         desk_.volumeChosen(decibelsOf(*wanted));
     }
     return applied;
+}
+
+// uses-cert: stamp GOLD ED33-931B-2C28-8E6C
+bool RecordingMixer::speakerAt(core::Level<core::ddB> level) const
+{
+    const auto state = mixer_.view().state;
+    return state.output(dsp::MixerOutput::BtSpeaker).level.value() == level;
 }
 
 // uses-cert: stamp GOLD E98C-7408-1FFB-9D70

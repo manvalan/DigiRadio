@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 115E-EA37-3CA0-BE33
+// uses-cert: stamp-file GOLD DE12-1908-6D50-0D61
 /// @file
 /// Values of the tests of the composed mixer route.
 #pragma once
@@ -24,6 +24,15 @@ constexpr char kLowerTrim[] =
     R"({"inputs":[{"id":"bluetooth","level_db":-6}]})";
 constexpr char kRaiseTrim[] =
     R"({"inputs":[{"id":"bluetooth","level_db":-3}]})";
+
+/// An input raised from unity, with the speaker muted or lowered.
+constexpr char kMuteAndRaise[] =
+    R"({"inputs":[{"id":"bluetooth","level_db":3}],)"
+    R"("outputs":[{"id":"bt_speaker","muted":true}]})";
+constexpr char kLowerAndRaise[] =
+    R"({"inputs":[{"id":"bluetooth","level_db":3}],)"
+    R"("outputs":[{"id":"bt_speaker","level_db":-50}]})";
+constexpr double kLoweredVolumeDb = -50.0;
 
 /// The radio and the speaker closed with the speaker lowered, and the radio
 /// opened again.

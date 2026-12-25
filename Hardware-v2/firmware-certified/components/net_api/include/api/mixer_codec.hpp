@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADCF-0821-D308-2519
+// uses-cert: stamp-file GOLD C0C4-0B24-1E70-29DF
 /// @file
 /// JSON of /api/audio/mixer.
 #pragma once
@@ -10,12 +10,17 @@
 #include <vector>
 
 #include "api/api_error.hpp"
+#include "api/json_builder.hpp"
 #include "api/level_meters.hpp"
 #include "api/mixer.hpp"
 #include "core/quantity.hpp"
 #include "dsp/mixer_change.hpp"
 
 namespace api {
+
+/// The members of the body of GET, to nest in another answer.
+[[nodiscard]] JsonBuilder mixerBody(
+    const MixerView& view, const std::optional<DspVuView>& meters);
 
 /// Body of GET: every strip with what it lets be done; the meters of the
 /// inputs are null when there are none. A strip that cannot be muted says

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B150-16AE-F874-CF11
+// uses-cert: stamp-file GOLD 8325-9C98-B5EA-9F18
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -81,6 +81,10 @@ struct Route {
 ///     TuneFailed   409    409    500           tune_failed
 ///     Held...      409    409    409           see below
 ///
+/// The reason a held sound is told with; nothing for any other failure.
+[[nodiscard]] std::optional<std::string_view> heldReasonOf(
+    PortFailure failure);
+
 /// A held sound answers {"error":"sound_held","reason":...} with stopping,
 /// sleep_fade, dsp_download, ota, restart_pending or standby.
 /// The tuner status column follows the legacy GET, which answers 500 with
