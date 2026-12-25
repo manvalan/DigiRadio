@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC86-ADD4-3F75-3E18
+// uses-cert: stamp-file GOLD C9CB-F712-FF53-D6AE
 /// @file
 /// The feature each route table stands for, and the features the composition
 /// registered, so that a client learns what the radio serves.
@@ -37,6 +37,7 @@ enum class Feature : std::uint8_t {
     Update,
     Battery,
     Alarms,
+    Electrical,
     Mixer
 };
 
@@ -44,7 +45,7 @@ enum class Feature : std::uint8_t {
 constexpr auto kFeatureNames = std::to_array<std::string_view>(
     {"tuner", "stations", "audio", "diag", "analog", "wifi", "system",
      "timer", "clock", "radio_tools", "dsp", "bluetooth", "speaker",
-     "page", "update", "battery", "alarms", "mixer"});
+     "page", "update", "battery", "alarms", "electrical", "mixer"});
 
 /// Same path and method.
 // uses-cert: stamp GOLD 31B4-EE96-7FF2-1822
@@ -165,6 +166,7 @@ constexpr auto kRouteGroups = std::to_array<RouteGroup>({
     {Feature::Battery, kBatteryRoutes},
     {Feature::Timer, kSleepRoutes},
     {Feature::Alarms, kAlarmRoutes},
+    {Feature::Electrical, kElectricalRoutes},
     {Feature::Clock, kClockRoutes},
     {Feature::RadioTools, kRadioRoutes},
     {Feature::Dsp, kOtherDspRoutes},

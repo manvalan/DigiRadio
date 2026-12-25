@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F74A-F838-334E-12BE
+// uses-cert: stamp-file GOLD C36A-CB3A-B563-5671
 /// @file
 /// The firmware sources never wipe a whole NVS namespace or partition, so
 /// no path (BLE reset, recovery, credential removal) can wipe dr_svc.
@@ -36,8 +36,16 @@ std::string textOf(const std::filesystem::path& path)
             std::istreambuf_iterator<char>()};
 }
 
+/// True for the range erase in the one source allowed to name it.
+// uses-cert: stamp GOLD 464B-EE15-B1B5-CB17
+bool isAllowed(const std::filesystem::path& source, std::string_view call)
+{
+    return call == services_shell_test::kRangeEraseCall &&
+           source.filename() == services_shell_test::kRangeEraseSource;
+}
+
 /// Adds to found the sources under root that name a whole-erase call.
-// uses-cert: stamp GOLD EA08-A016-379C-A889
+// uses-cert: stamp GOLD 7144-949F-120C-D3CA
 void collectWholeErases(const std::filesystem::path& root,
                         std::vector<std::string>& found)
 {
@@ -48,7 +56,8 @@ void collectWholeErases(const std::filesystem::path& root,
         }
         const std::string text = textOf(entry.path());
         for (std::string_view call : kWholeEraseCalls) {
-            if (text.find(call) != std::string::npos) {
+            if (text.find(call) != std::string::npos &&
+                !isAllowed(entry.path(), call)) {
                 found.push_back(entry.path().string());
             }
         }
@@ -82,4 +91,16 @@ TEST(NoWholeEraseTest, TheScanReadsTheSources)
 TEST(NoWholeEraseTest, NoSourceWipesANamespace)
 {
     EXPECT_EQ(sourcesNamingAWholeErase(), std::vector<std::string>{});
+}
+
+/// The source that may erase a range keeps to the application partitions.
+// uses-cert: stamp GOLD 78CD-FF47-6121-35B4
+TEST(NoWholeEraseTest, TheRangeEraseIsKeptOffTheData)
+{
+    const std::filesystem::path source =
+        std::filesystem::path(DIGIRADIO_COMPONENTS_DIR) / "recovery_shell" /
+        "src" / services_shell_test::kRangeEraseSource;
+
+    EXPECT_NE(textOf(source).find(services_shell_test::kRangeEraseGuard),
+              std::string::npos);
 }

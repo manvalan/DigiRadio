@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A708-02C3-8A1D-5CD8
+// uses-cert: stamp-file GOLD 688C-309B-6179-AAC4
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -27,8 +27,6 @@
 #include "composition/mdns_periodic.hpp"
 #include "composition/site_read_periodic.hpp"
 #include "composition/sta_mac.hpp"
-#include "composition/late_radio_scan.hpp"
-#include "composition/late_tuner_control.hpp"
 #include "composition/radio_ports.hpp"
 #include "api/listen_answers.hpp"
 #include "button/button_health.hpp"
@@ -38,14 +36,6 @@
 #include "api/tuner_query_endpoints.hpp"
 #include "radio_health/radio_health_bridge.hpp"
 #include "radio_health/radio_health_section.hpp"
-#include "radio_shell/eeprom_xtal_record.hpp"
-#include "radio_shell/idf_flash_chip_api.hpp"
-#include "radio_shell/idf_radio_signals.hpp"
-#include "radio_shell/idf_rtos_tick_api.hpp"
-#include "radio_shell/nvs_af_settings_store.hpp"
-#include "radio_shell/nvs_antenna_store.hpp"
-#include "radio_shell/nvs_xtal_store.hpp"
-#include "radio_shell/radio_stack.hpp"
 #include "setup_ap/setup_ap_section.hpp"
 #include "svc/speaker_listening.hpp"
 #include "composition/board_diag_source.hpp"
@@ -56,6 +46,7 @@
 #include "net_shell/api_server.hpp"
 #include "net_shell/idf_work_signal.hpp"
 #include "net_shell/long_worker_task.hpp"
+#include "upkeep_side.hpp"
 #include "boot_shell/idf_deferring_api.hpp"
 #include "net_shell/idf_mdns_api.hpp"
 #include "api/audio_endpoint.hpp"
@@ -63,11 +54,12 @@
 #include "diag_board/charger_check.hpp"
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
-#include "diag_radio/radio_checks.hpp"
 #include "audio_wiring.hpp"
 #include "battery_routes.hpp"
+#include "electrical_route.hpp"
 #include "bt_speaker_side.hpp"
 #include "fs_wiring.hpp"
+#include "radio_side.hpp"
 #include "health_members.hpp"
 #include "power_stores.hpp"
 #include "services_views.hpp"
@@ -152,63 +144,6 @@ struct ServicesParts {
     const Diagnostics& diagnostics;
     /// Identity with the identifier the start read.
     const composition::AppIdentityCache& identity;
-};
-
-/// The records the radio keeps across restarts.
-// uses-cert: stamp GOLD 54D7-16A6-1CA8-5A57
-struct RadioStores {
-    /// Builds the records over the NVS seam and the EEPROM U1.
-    RadioStores(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
-
-    /// Record of a crystal calibration.
-    radio_shell::NvsXtalStore crystal;
-    /// Legacy crystal record of the EEPROM U1, read once.
-    radio_shell::EepromXtalRecord legacy;
-    /// Settings of the service following.
-    radio_shell::NvsAfSettingsStore following;
-    /// Antenna capacitors of the stations.
-    radio_shell::NvsAntennaCapStore antennas;
-};
-
-/// The IDF seams of the radio and the records it keeps.
-// uses-cert: stamp GOLD 6D8B-F894-E21B-DA4C
-struct RadioSeamParts {
-    /// Builds the records over the NVS seam and the EEPROM U1.
-    RadioSeamParts(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
-
-    /// Main flash, which holds the image store.
-    radio_shell::IdfFlashChipApi flash;
-    /// Ticks of the RTOS.
-    radio_shell::IdfRtosTickApi ticks;
-    /// Signals of the mailbox.
-    radio_shell::IdfRadioSignals signals;
-    /// The records.
-    RadioStores stores;
-};
-
-/// The radio: its seams, the answers the board gives it, the tuner and scan
-/// ports the routes are built over, and the stack, built by the start once
-/// the NVS and the EEPROM bus are ready.
-// uses-cert: stamp GOLD EF7A-E08E-EAB9-6D01
-struct RadioSide {
-    /// Builds the seams and the ports; the stack is not built.
-    RadioSide(const ServicesParts& parts, const boot::IAnalogView& analog);
-
-    /// The IDF seams and the records.
-    RadioSeamParts seams;
-    /// The analog state, from the view of the gate.
-    composition::RadioAnalogState analog;
-    /// The use of the radio until the selector is composed.
-    composition::RadioUseBeforeSelector use;
-    /// The tuner port of the routes; Unavailable until the stack exists.
-    composition::LateTunerControl tuner;
-    /// The scan port of the routes; Unavailable until the stack exists.
-    composition::LateRadioScan scan;
-    /// The checks of the radio and of its images; not built until the start
-    /// binds the health of the stack.
-    diag::RadioChecks diagnosis;
-    /// The radio, from the start on.
-    std::optional<radio_shell::RadioStack> stack;
 };
 
 /// The four tuner routes: state, DAB programmes, tune and play.
@@ -320,22 +255,6 @@ struct NotComposed {
     composition::NoSlideStore slide;
 };
 
-/// The worker that completes the long routes and the way a request waits
-/// for it.
-// uses-cert: stamp GOLD B28F-D4AD-433D-2E69
-struct LongSide {
-    /// Builds the worker over the board tasks; it starts with the API.
-    LongSide(boot_shell::IEspTaskApi& tasks,
-             const boot::IRunCondition& run) noexcept;
-
-    /// Wakes the worker.
-    net_shell::IdfWorkSignal signal;
-    /// The task of the long work.
-    net_shell::LongWorkerTask worker;
-    /// Holds a request while it is completed.
-    boot_shell::IdfDeferringApi deferring;
-};
-
 /// GET /api/diag and what it reads.
 // uses-cert: stamp GOLD 9574-0977-D268-63D4
 struct DiagRoute {
@@ -352,12 +271,21 @@ struct DiagRoute {
     api::DiagEndpoint endpoint;
 };
 
+/// What the routes of the board take of the power side.
+// uses-cert: stamp GOLD 8BB4-19E2-F94C-2A25
+struct BoardPower {
+    /// The stores and the side.
+    PowerStores& stores;
+    /// What the loads of the electrical figures are read from.
+    power::LoadViews loads;
+};
+
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD 1539-C240-F5C3-D7AF
+// uses-cert: stamp GOLD 3F87-499F-ABBB-CEBA
 struct BoardRoutes {
-    /// Builds all three over the start, the command gate and the power stores.
+    /// Builds them over the start, the command gate and the power side.
     BoardRoutes(const ServicesParts& parts, const ApiStart& start,
-                const api::ICommandGate& gate, PowerStores& power);
+                const api::ICommandGate& gate, const BoardPower& power);
 
     /// GET /api/diag.
     DiagRoute diag;
@@ -365,10 +293,12 @@ struct BoardRoutes {
     SystemRoutes system;
     /// The declared battery and GET /api/system/battery.
     BatteryRoute battery;
+    /// The history and GET /api/system/electrical.
+    ElectricalRoute electrical;
 };
 
 /// What the API takes of the start besides the parts of the services.
-// uses-cert: stamp GOLD 8E38-B3B1-D57D-8350
+// uses-cert: stamp GOLD 5023-2237-7A54-5DD1
 struct ApiStart {
     /// What the system routes take.
     const SystemSources& system;
@@ -376,6 +306,8 @@ struct ApiStart {
     LongSide& longWork;
     /// The filesystem, one entry of the diagnostics.
     const FsSide& fs;
+    /// The analog domain, one of the loads of the electrical figures.
+    const boot::IAnalogView& analog;
 };
 
 /// The application API of this image: diagnostics, analog, tuner, seek,
@@ -403,41 +335,6 @@ struct ApiSide {
     LongSide& longWork;
     /// Adds the routes to the server; started after the boot server.
     net_shell::ApiServer server;
-};
-
-/// The announcement of the board on the local network, tried again at a slow
-/// pace until it succeeds.
-// uses-cert: stamp GOLD 74B6-369B-E1C0-34B6
-struct MdnsSide {
-    /// Builds the announcement over the status of the network stack.
-    explicit MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept;
-
-    /// The mDNS responder.
-    net_shell::IdfMdnsApi api;
-    /// The station address the name is made of.
-    composition::IdfStaMac mac;
-    /// Announces once the stack runs.
-    composition::MdnsPeriodic announcement;
-    /// Spaces the attempts of the announcement.
-    boot::ThrottledPeriodic paced;
-};
-
-/// The slow works of the services loop that are not of the services: the
-/// announcement and the read of the release site, with the long worker that
-/// runs it and the long routes.
-// uses-cert: stamp GOLD EF99-545E-CFBF-2923
-struct UpkeepSide {
-    /// Builds them; starts nothing.
-    UpkeepSide(const ServicesParts& parts, const ServicesViews& views);
-
-    /// The announcement on the local network.
-    MdnsSide mdns;
-    /// The worker of the long routes and of the read of the site.
-    LongSide longWork;
-    /// Submits the read while the image is on trial and the network is up.
-    composition::SiteReadPeriodic siteRead;
-    /// The announcement, then the read.
-    boot::PeriodicPair work;
 };
 
 /// The services task, the power side, the loop it ticks and the API.

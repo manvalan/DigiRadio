@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FB5-23FB-F5EA-8686
+// uses-cert: stamp-file GOLD DB24-B458-2165-3A5A
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -21,6 +21,7 @@
 #include "boot/network_stack_status.hpp"
 #include "boot/no_access_path_policy.hpp"
 #include "boot/recovery_button_timeline.hpp"
+#include "boot/safe_slot_arbiter.hpp"
 #include "boot/safe_return_status.hpp"
 #include "boot/self_test_source.hpp"
 #include "boot/slot_table.hpp"
@@ -35,7 +36,7 @@ namespace boot {
 enum class StartOutcome { Continued, SafeRequested, MinimalMode };
 
 /// Collaborators of the recovery window and of the boot decision to safe.
-// uses-cert: stamp GOLD AE6A-6B2D-C1EA-7FA2
+// uses-cert: stamp GOLD FBCB-4082-495B-7A2E
 struct RecoveryServices {
     /// BOOT button sampled during the window.
     IButton& button;
@@ -49,6 +50,8 @@ struct RecoveryServices {
     SafeReturnStatusCell& safeReturn;
     /// Count of the boots that followed a brownout, shown by the health card.
     BrownoutSources brownouts;
+    /// Taken before the safe slot is chosen.
+    SafeSlotArbiter& safeSlot;
 };
 
 /// Collaborators of the network start.

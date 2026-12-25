@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51DD-3882-2E63-8E3C
+// uses-cert: stamp-file GOLD 95E3-9966-615B-B2E7
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -14,6 +14,7 @@
 #include "boot/boot_constants.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/heartbeat_monitor.hpp"
+#include "boot/install_status.hpp"
 #include "boot/ota_endpoint.hpp"
 #include "boot_shell/health_probe.hpp"
 #include "boot_shell/http_server.hpp"
@@ -64,7 +65,7 @@ public:
 };
 
 /// Reset history and guard, with the call log every fake writes to.
-// uses-cert: stamp GOLD 0A87-F162-B21E-5960
+// uses-cert: stamp GOLD 87C1-96BA-DA3C-0331
 class RecordRig {
 public:
     /// Builds the guard over the history, which writes to the shared log.
@@ -80,6 +81,8 @@ public:
     fakes::FakeBrownoutLog brownoutLog;
     /// Count of this boot.
     boot::BrownoutTally brownouts;
+    /// Where the installer of the recovery image is; it never started.
+    boot::InstallStatusCell install;
 };
 
 /// Board runtime: the storage, the link, the clock and the heartbeats.
@@ -134,9 +137,18 @@ struct NetworkRig {
     fakes::FakeWaysIn waysIn;
 };
 
+/// What the return to the safe image publishes and takes.
+// uses-cert: stamp GOLD 4924-C89E-DD61-586B
+struct SafeReturnCells {
+    /// Where the start publishes a failed return to the safe image.
+    boot::SafeReturnStatusCell status;
+    /// Who has the safe slot.
+    boot::SafeSlotArbiter slot;
+};
+
 /// Application over the rigs: the services of the boot path, with fake
 /// button, delay, credentials, station and listener on the shared log.
-// uses-cert: stamp GOLD 3B26-CC1C-CBB1-5D11
+// uses-cert: stamp GOLD 78F5-E482-1226-25B2
 class AppRig {
 public:
     /// Builds the application over the wiring it is given.
@@ -150,8 +162,8 @@ public:
     fakes::FakeButton button;
     /// Fake delay of the recovery window.
     fakes::FakeDelay recoveryDelay;
-    /// Where the start publishes a failed return to the safe image.
-    boot::SafeReturnStatusCell safeReturn;
+    /// The cells of the return to the safe image.
+    SafeReturnCells safe;
     /// Fakes of the network start.
     NetworkRig network;
     /// Real application over the fakes and the real guard and server.

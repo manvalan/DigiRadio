@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E96-8CCC-EA65-7A56
+// uses-cert: stamp-file GOLD 0851-A996-FD1E-94EB
 /// @file
 /// Transfer of one firmware image into an OTA slot.
 
@@ -8,7 +8,20 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 6E72-6F1F-B85F-A67D
+namespace {
+
+/// Why the session ends when the sink does not begin.
+// uses-cert: stamp GOLD 2BDB-7C16-8EBF-3F75
+OtaSessionError beginFailure(SinkError error) noexcept
+{
+    return error == SinkError::RecoveryInstalling
+               ? OtaSessionError::RecoveryInstalling
+               : OtaSessionError::SinkFailed;
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD EDB6-F1D9-DD16-356F
 OtaSession::OtaSession(IOtaSink& sink,
                        core::Size<core::bytes> slotCapacity) noexcept
     : sink_(sink),
@@ -19,7 +32,7 @@ OtaSession::OtaSession(IOtaSink& sink,
 {
 }
 
-// uses-cert: stamp GOLD 5638-78F7-07D1-02D5
+// uses-cert: stamp GOLD A98D-0D8A-C61E-2FE9
 std::expected<void, OtaSessionError> OtaSession::start(
     SlotNumber slot, core::Size<core::bytes> declaredSize)
 {
@@ -30,8 +43,9 @@ std::expected<void, OtaSessionError> OtaSession::start(
     if (!sized) {
         return sized;
     }
-    if (!sink_.begin(slot, declaredSize)) {
-        return abortWith(OtaSessionError::SinkFailed);
+    const auto begun = beginSink(slot, declaredSize);
+    if (!begun) {
+        return abortWith(begun.error());
     }
     declared_ = declaredSize;
     received_ = byteSize(0);
@@ -39,7 +53,14 @@ std::expected<void, OtaSessionError> OtaSession::start(
     return {};
 }
 
-// uses-cert: stamp GOLD 7432-F3D0-48E5-B7DF
+// uses-cert: stamp GOLD BE39-67F9-2BE9-CE7D
+std::expected<void, OtaSessionError> OtaSession::beginSink(
+    SlotNumber slot, core::Size<core::bytes> size)
+{
+    return sink_.begin(slot, size).transform_error(beginFailure);
+}
+
+// uses-cert: stamp GOLD 3F46-F34F-BABE-85D8
 std::expected<void, OtaSessionError> OtaSession::push(
     std::span<const std::uint8_t> block)
 {
@@ -56,7 +77,7 @@ std::expected<void, OtaSessionError> OtaSession::push(
     return {};
 }
 
-// uses-cert: stamp GOLD B62F-8E5D-2222-90EB
+// uses-cert: stamp GOLD 45C6-A67C-3942-B587
 std::expected<void, OtaSessionError> OtaSession::finish()
 {
     if (state_ != OtaState::Receiving) {
@@ -72,7 +93,7 @@ std::expected<void, OtaSessionError> OtaSession::finish()
     return {};
 }
 
-// uses-cert: stamp GOLD E2C0-B41C-5652-3AFF
+// uses-cert: stamp GOLD 4A3F-E37A-B559-419A
 void OtaSession::cancel() noexcept
 {
     if (state_ == OtaState::Receiving) {
@@ -80,19 +101,19 @@ void OtaSession::cancel() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 5BDA-EC57-4A64-F199
+// uses-cert: stamp GOLD 8BBA-DFF9-33B5-8260
 OtaState OtaSession::state() const noexcept
 {
     return state_;
 }
 
-// uses-cert: stamp GOLD 4C2D-98C6-91BB-6617
+// uses-cert: stamp GOLD 36E6-E39C-C898-A332
 core::Size<core::bytes> OtaSession::received() const noexcept
 {
     return received_;
 }
 
-// uses-cert: stamp GOLD 07F5-C1BA-EB83-A0CA
+// uses-cert: stamp GOLD 9FAD-790E-3E71-DBD0
 std::expected<void, OtaSessionError> OtaSession::checkDeclaredSize(
     core::Size<core::bytes> declaredSize) const noexcept
 {
@@ -105,7 +126,7 @@ std::expected<void, OtaSessionError> OtaSession::checkDeclaredSize(
     return {};
 }
 
-// uses-cert: stamp GOLD 1957-680F-34DE-A918
+// uses-cert: stamp GOLD D1E9-B48B-C98A-A45E
 std::expected<void, OtaSessionError> OtaSession::abortWith(
     OtaSessionError reason) noexcept
 {
@@ -113,7 +134,7 @@ std::expected<void, OtaSessionError> OtaSession::abortWith(
     return std::unexpected(reason);
 }
 
-// uses-cert: stamp GOLD DB94-80DA-356D-5B16
+// uses-cert: stamp GOLD 3B77-1A5F-68DD-CCFF
 void OtaSession::abortTransfer() noexcept
 {
     sink_.abort();

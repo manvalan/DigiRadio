@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8CFD-66AF-CF06-35C0
+// uses-cert: stamp-file GOLD E77B-669A-21E4-75C7
 /// @file
 /// Host tests of the self-test runner: each of the six checks records the
 /// outcome the board really shows, and a check that did not run stays NotRun.
@@ -54,7 +54,7 @@ constexpr boot::ConfirmEvidence kAllGiven{boot::kConfirmAnalogWindow,
 
 /// Fixture: the runner over fake sources, with a real HTTP server, probe,
 /// monitor and slot table, so that every check reads a real condition.
-// uses-cert: stamp GOLD C9FD-955F-2DCD-5161
+// uses-cert: stamp GOLD 3718-01EB-C3D4-D431
 class SelfTestRunnerFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Outcome the runner recorded for the check.
@@ -105,7 +105,7 @@ protected:
     boot_shell::HealthProbe probe_{rig_.http};
     boot_shell::SelfTestRunner runner_{boot_shell::SelfTestInputs{
         runtime_.nvs, runtime_.station, probe_, runtime_.monitor,
-        runtime_.clock, records_.guard, table_}};
+        runtime_.clock, records_.guard, {table_, records_.install}}};
 };
 
 /// Before any run, every check reports NotRun, which counts as failed.

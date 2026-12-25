@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3CE-BDB6-014E-CAA9
+// uses-cert: stamp-file GOLD A127-3B58-256B-4ACA
 /// @file
 /// ESP-IDF forwarders of the held requests.
 
@@ -33,12 +33,12 @@ void IdfDeferredExchange::release() noexcept
     delete this;
 }
 
-// uses-cert: stamp GOLD 642B-3F45-B4FB-1B74
+// uses-cert: stamp GOLD C93F-5C27-6052-02B4
 EspResult<IDeferredExchange*> IdfDeferringApi::defer(
     IEspHttpExchange& exchange)
 {
     httpd_req_t* const request =
-        static_cast<IdfHttpExchange&>(exchange).request();
+        static_cast<IdfHttpExchange&>(exchange).request;
     httpd_req_t* copy = nullptr;
     const esp_err_t begun = httpd_req_async_handler_begin(request, &copy);
     if (begun != ESP_OK) {

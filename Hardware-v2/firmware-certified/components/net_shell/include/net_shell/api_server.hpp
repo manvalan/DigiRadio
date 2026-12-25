@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 103F-4C5C-5DE6-06B0
+// uses-cert: stamp-file GOLD 00FB-68B9-E4BC-0049
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -103,7 +103,7 @@ struct StationApiEndpoints {
 };
 
 /// The endpoints of the battery: its declaration and its reading.
-// uses-cert: stamp GOLD 5BBA-A370-6D8B-DA7D
+// uses-cert: stamp GOLD 98A0-5CE0-7A84-E34B
 struct BatteryApiEndpoints {
     /// POST that a battery is fitted.
     boot::IEndpoint& yes;
@@ -111,6 +111,8 @@ struct BatteryApiEndpoints {
     boot::IEndpoint& no;
     /// GET the reading of the gauge and of the charger.
     boot::IEndpoint& reading;
+    /// GET the electrical figures.
+    boot::IEndpoint& electrical;
 };
 
 /// The sources of the gzip pages; they outlive the server.

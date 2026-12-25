@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA55-AD2C-0685-BF4C
+// uses-cert: stamp-file GOLD 3A81-2F97-E1AC-4DE2
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -148,7 +148,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 939D-10CF-AB5D-1F84
+// uses-cert: stamp GOLD 5D6C-CCCD-2D75-A6D1
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -188,7 +188,8 @@ struct MappingRig {
                {fakes[kWifiProvisionFake], fakes[kWifiResetFake],
                 fakes[kSafeFake], fakes[kPowerFake],
                 {fakes[kBatteryYesFake], fakes[kBatteryNoFake],
-                 fakes[net_shell_test::kBatteryReadingFake]},
+                 fakes[net_shell_test::kBatteryReadingFake],
+                 fakes[net_shell_test::kElectricalFake]},
                 fakes[net_shell_test::kVersionFake],
                 net_shell_test::fakePages()},
                {fakes[kSleepFake], fakes[kAlarmsFake],
@@ -216,11 +217,10 @@ struct MappingRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 99A8-552C-26D7-AF48
+// uses-cert: stamp GOLD 0AC1-F351-6A7E-13FF
 TEST_F(ApiServerTest, RegistersEveryRowWithItsPathAndMethod)
 {
     ASSERT_TRUE(server_.start().has_value());
-
     ASSERT_EQ(http_.state.routes.size(), api::kApiRouteCount);
     for (std::size_t row = 0; row < api::kApiRouteCount; ++row) {
         EXPECT_EQ(http_.state.routes[row].path,
