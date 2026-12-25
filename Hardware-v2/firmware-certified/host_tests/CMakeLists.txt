@@ -849,6 +849,7 @@ add_library(dsp_core
   ../components/dsp_core/src/bypass_controls.cpp
   ../components/dsp_core/src/after_download.cpp
   ../components/dsp_core/src/scene_step_player.cpp
+  ../components/dsp_core/src/source_crossfade.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
   ../components/dsp_core/src/toslink_delay_control.cpp
@@ -955,6 +956,7 @@ add_executable(dsp_core_tests
   dsp_core/bypass_controls_tests.cpp
   dsp_core/after_download_tests.cpp
   dsp_core/scene_step_player_tests.cpp
+  dsp_core/source_crossfade_tests.cpp
   dsp_core/scene_input_tests.cpp
   dsp_core/scene_output_tests.cpp
   dsp_core/scene_optical_tests.cpp

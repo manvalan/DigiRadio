@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3636
+      "gold": 3639
     },
     "class": {
-      "gold": 4002
+      "gold": 4007
     },
     "function": {
-      "gold": 15325
+      "gold": 15355
     }
   },
   "failures": {},
@@ -112370,6 +112370,146 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/include/dsp/source_crossfade.hpp",
+      "path": "components/dsp_core/include/dsp/source_crossfade.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        85
+      ],
+      "sha256": "c35d590dd60cd5dabaeb213a85c3d5dec08d737cdad59bcf255aee2f22cfd704",
+      "metrics": {
+        "length_lines": 80,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1FF4-4666-07D2-EE41",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::mixer::SourceChange",
+          "path": "components/dsp_core/include/dsp/source_crossfade.hpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            29
+          ],
+          "sha256": "623ccec63bd184190e475cd8232f5fcf221f1a2a4d0c4c9b82a82ca0f8a3afe3",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "32A3-C464-2A6F-E804",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::mixer::CrossfadeCourse",
+          "path": "components/dsp_core/include/dsp/source_crossfade.hpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            46
+          ],
+          "sha256": "bb75a7498854ed408d8bd7dccc42a8abea0565c220948ea082f74f613257e774",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 0,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4A66-6F8A-C43E-B404",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::mixer::SourceCrossfade",
+          "path": "components/dsp_core/include/dsp/source_crossfade.hpp",
+          "language": "cpp",
+          "lines": [
+            53,
+            83
+          ],
+          "sha256": "6dbe9a7885cf36bb2c3e52844404bcdb8282812a058ae4db8a1cd93e0f95a0b7",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 5,
+            "length_lines": 30,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2E5C-FEA8-E6DB-8511",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::mixer::SourceCrossfade::SourceCrossfade",
+              "path": "components/dsp_core/include/dsp/source_crossfade.hpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                58
+              ],
+              "sha256": "beb0f85ad02a5547f5dda270271f3de6b3f97cfd6eb0e2ae2ea9d39b1f233d78",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E065-FAF0-808E-C2DE",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/include/dsp/source_trims.hpp",
       "path": "components/dsp_core/include/dsp/source_trims.hpp",
       "language": "cpp",
@@ -136090,6 +136230,403 @@
               "level": "gold",
               "certified": true,
               "stamp": "20EB-509A-E886-B2D6",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/src/source_crossfade.cpp",
+      "path": "components/dsp_core/src/source_crossfade.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        148
+      ],
+      "sha256": "232e913d72b1f83ddb481f54c76798f3cf3bb721ebe18c9316127cb3fb29a371",
+      "metrics": {
+        "length_lines": 137,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FEB6-476A-6C90-2F30",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp::mixer::startOf",
+          "path": "components/dsp_core/src/source_crossfade.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            23
+          ],
+          "sha256": "206b37ac24b5d54b5c873fd44f543c86be18068c8d5507c9e430b82fec518d15",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0678-DB01-4DEB-D97F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::mixer::courseOf",
+          "path": "components/dsp_core/src/source_crossfade.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            39
+          ],
+          "sha256": "c2cda45f6da7d7f8796596d18c0e8765fb4074482fba3cfe7d1906498d422de6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "length_lines": 13,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 6,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C118-2421-983E-155C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::mixer::movingLanes",
+          "path": "components/dsp_core/src/source_crossfade.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            48
+          ],
+          "sha256": "e6c9273313208b4a966297d5b0e50cb50db7e1725e7bceff81828b22e857d534",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2E44-4566-81BC-307F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::mixer::moveRoom",
+          "path": "components/dsp_core/src/source_crossfade.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            59
+          ],
+          "sha256": "689d08e561cd97dab96f1b88e4cb78cdb1ca89939d1a2a5f3768c510bc3e758f",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "length_lines": 8,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B8F1-2972-E9E6-EB44",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::mixer::openEntering",
+          "path": "components/dsp_core/src/source_crossfade.cpp",
+          "language": "cpp",
+          "lines": [
+            63,
+            73
+          ],
+          "sha256": "03ab1de15aecf7211afc4c9e696b39f7d199bc418ab4d4404691edd1b732623c",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "40B5-7761-D219-BEBA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::mixer::closeEntering",
+          "path": "components/dsp_core/src/source_crossfade.cpp",
+          "language": "cpp",
+          "lines": [
+            77,
+            88
+          ],
+          "sha256": "7c5c9d41b9d0de8d39c7e16ab355da78ad14779a1e6f55fac400321e749cb0f3",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2E39-BA08-587E-6D5B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::mixer::SourceCrossfade",
+          "path": "components/dsp_core/src/source_crossfade.cpp",
+          "language": "cpp",
+          "lines": [
+            93,
+            146
+          ],
+          "sha256": "edc763fbd3474d1acf483ddb2e4556595951e84e40936f5181a56c04665b0d23",
+          "metrics": {
+            "length_lines": 51
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A729-F42F-DBE3-36CB",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::mixer::SourceCrossfade::sceneAfter",
+              "path": "components/dsp_core/src/source_crossfade.cpp",
+              "language": "cpp",
+              "lines": [
+                93,
+                100
+              ],
+              "sha256": "4f8c1ec950767b2555e6049085969b91a8c52451cf7317c25059a633558a6f83",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3FFF-3A98-3AF9-A161",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::mixer::SourceCrossfade::fade",
+              "path": "components/dsp_core/src/source_crossfade.cpp",
+              "language": "cpp",
+              "lines": [
+                103,
+                110
+              ],
+              "sha256": "ab26a4400f5836148e4344629220e87ec77a380119d538d835d766c588afa94a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 8,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AB9A-86D5-83AE-2079",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::mixer::SourceCrossfade::carry",
+              "path": "components/dsp_core/src/source_crossfade.cpp",
+              "language": "cpp",
+              "lines": [
+                113,
+                125
+              ],
+              "sha256": "716ccaf4595462c34b201ddf8018b9242ce5ae8ea16adfadae052599bdf1c80a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 13,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FD77-923A-724A-2F19",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::mixer::SourceCrossfade::settle",
+              "path": "components/dsp_core/src/source_crossfade.cpp",
+              "language": "cpp",
+              "lines": [
+                128,
+                146
+              ],
+              "sha256": "8e35568cb1c27d65003cca066c17f54917c2ee9e9d67f5cc65d6ce99bb26ab5c",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 19,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0E7B-6E43-D040-D8AC",
               "children": []
             }
           ]
@@ -505975,6 +506512,724 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_core/source_crossfade_tests.cpp",
+      "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        254
+      ],
+      "sha256": "fd95d99f01aea329e3830550430a541d7ced69922704643a0828aaab194491a8",
+      "metrics": {
+        "length_lines": 233,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EA1F-8AC5-CA30-295A",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Crossfade",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            75
+          ],
+          "sha256": "25b63fd8bca306a26190eaaab7d99473423676ce48d6f75103fce3d1b0ef39ff",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 5,
+            "length_lines": 47,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "72CB-327C-F564-4CE1",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Crossfade::radioAt",
+              "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                41
+              ],
+              "sha256": "3d5834c498e82ce43d1e26dd96b1296ffbb598a75e0c019ed0006823d4507ad9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "03F1-5A29-A405-A263",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Crossfade::bothOpen",
+              "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                45,
+                49
+              ],
+              "sha256": "60e128b78009a95c0d78bf061af70cb32c2f574076e2596e242d75ed84b0ca92",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "421F-351E-5B69-5701",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Crossfade::toPhone",
+              "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                52,
+                55
+              ],
+              "sha256": "f672db0cd78aeefb150c315cf1f55cb967013a409ac6a3adab6c0518b5285593",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CDEE-2603-95D4-B2A7",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Crossfade::heldIn",
+              "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                59,
+                64
+              ],
+              "sha256": "8a3b52e62598002ecd1b318f84803651c3694846641fe6eda105704424e7b7e4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0D82-6335-A4CE-A2D4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Crossfade::fadeFailingAt",
+              "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                68,
+                74
+              ],
+              "sha256": "bbc02425179a8e46cc87ad5f66e3e24d4ce607a3d86a1b631cb9272f57d7f571",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "32BC-A9BB-1915-B46E",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,RadioToPhoneIsThisSequenceOfCellsAndWords)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            78,
+            93
+          ],
+          "sha256": "0ed9d58d56211aa58c213b3d04aa0f134b61fd4adae9f386c939e009de803e89",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2716-C772-1B9A-8159",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,AtUnityItTakes54StepsAndWaitsBetweenThem)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            96,
+            111
+          ],
+          "sha256": "bd1baed331ce6a06a2615baea0b5040a3ef1cd2e67a366747b8525aee55fbca8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A5C8-85D0-4499-0ACE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,NothingOutsideTheInputsIsWritten)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            114,
+            125
+          ],
+          "sha256": "f49a036de56a6e71e1a7d1520ad6bb3ee74d6a68e0627318702a43b62acb6af2",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FB81-FF91-EB7A-00CD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,MoreOpenInputsTakeTheirRoomBeforeTheRise)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            128,
+            136
+          ],
+          "sha256": "e7e1dd1473af08eec0f8cd16bbfa22bef0d020ddb1087f228ce5087b3dd49d8e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8B63-7EBB-2AB2-B3AF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,FewerOpenInputsGiveTheRoomBackAfterTheFall)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            139,
+            149
+          ],
+          "sha256": "ce4518923fb1044030ca5a3cf600f9a7a56322ebe47cffa0d6225f9d4d20846d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "58C2-FB63-DB6C-2271",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,AMutedNewInputIsClosedThenUnmutedThenRaised)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            152,
+            164
+          ],
+          "sha256": "aa8af14be5b51ed87ec763b52cf196349e43b4ff04617dc675f6590a982d8e2f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F110-DCFB-2905-5D55",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,TheSameInputOnlyMovesItsGain)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            167,
+            174
+          ],
+          "sha256": "100a05ac107609178a585618146f2273a5753bbf04bfed661514130cc3424e02",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "36EE-D9CB-4E50-84F9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,TheSceneAfterHasTheOldClosedAndTheNewOpen)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            177,
+            185
+          ],
+          "sha256": "142d5a1d0901f5fd2b6b261569ca609b052158d7c6c470bb8809f5e78e6911fd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "275C-6637-D113-1C46",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,TheFirstBusErrorEndsTheFade)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            188,
+            192
+          ],
+          "sha256": "2334a8725329b93a8ea6ac55d6bb239c7d5c61fc365851a906721767905babe2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C593-5911-2E3B-6D7C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,SettleBringsTheOldSourceBack)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            195,
+            204
+          ],
+          "sha256": "c76b32824ba373ee45db60e599ffba002abb7e6ceb36b0cc0c0e1c0ca4cc702e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3C94-D5F4-8393-B06D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,SettleRestoresTheMuteAndTheRoom)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            207,
+            219
+          ],
+          "sha256": "b844de452c12f5f9bab2501f3e827e8e91205d58e5c240124e728ebb3f8bf099",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0C0D-976E-6F3A-8BDD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,AFailedSettleCanBeRepeated)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            222,
+            230
+          ],
+          "sha256": "27a22ca018b657f2dc4fc8dc6e43e042d2757378545be3a5d6832f67f2440e42",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6D9B-82CF-C646-32E4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,SettleWithNothingPendingWritesNothing)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            233,
+            241
+          ],
+          "sha256": "8a1cf4bfe0d6ac682699766155e470cf7a73cf006229377548819ed4757b6855",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BC17-4A5A-B1C0-C9C6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(Crossfade,ANewFadeSettlesTheFailedOneFirst)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            244,
+            252
+          ],
+          "sha256": "bc39b979e879f08073fad4195b9b2c10edb58d5ee8d03627c144866860e0847d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2B82-D36C-E0CB-3965",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/dsp_core/source_sound_tests.cpp",
       "path": "host_tests/dsp_core/source_sound_tests.cpp",
       "language": "cpp",
@@ -507343,12 +508598,12 @@
       "language": "cpp",
       "lines": [
         2,
-        49
+        58
       ],
-      "sha256": "fb61232e5e95670cbab8e0bd25efc13a202030006016dd6a7bd763b0e00c5748",
+      "sha256": "6e7393780c8dda36240cb0d005648b515ad2105f62352efaa28351c89134ee55",
       "metrics": {
-        "length_lines": 48,
-        "max_line_width": 73,
+        "length_lines": 57,
+        "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -507358,7 +508613,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "772A-87BB-2710-2D07",
+      "stamp": "3226-199A-91C5-6769",
       "children": []
     },
     {
@@ -732256,5 +733511,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "BFA9-3168-4313-5D26"
+  "certificate_id": "87BD-8D8E-A3FC-DF5E"
 }

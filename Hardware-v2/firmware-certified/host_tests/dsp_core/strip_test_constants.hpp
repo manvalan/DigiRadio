@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 772A-87BB-2710-2D07
+// uses-cert: stamp-file GOLD 3226-199A-91C5-6769
 /// @file
 /// Levels, words and counts of the tests of the v6 strip writers. Values
 /// only: no function lives here.
@@ -17,6 +17,15 @@ constexpr core::Level<core::ddB> kStripMinus1p5{-15};
 constexpr core::Level<core::ddB> kStripMinus3{-30};
 constexpr core::Level<core::ddB> kStripMinus6{-60};
 constexpr core::Level<core::ddB> kStripPlus6{60};
+
+/// A gain whose way to closed is a whole number of largest steps.
+constexpr core::Level<core::ddB> kStripQuiet{-350};
+constexpr std::int32_t kStepsQuietToClosed = 30;
+
+/// A transfer in the middle of a fade at unity, and one of the settle after
+/// it.
+constexpr std::size_t kTransferMidFade = 100;
+constexpr std::size_t kTransferInSettle = 20;
 
 /// The largest step of a strip gain, in tenths of a dB.
 constexpr std::int32_t kStripLargestStep = 15;
