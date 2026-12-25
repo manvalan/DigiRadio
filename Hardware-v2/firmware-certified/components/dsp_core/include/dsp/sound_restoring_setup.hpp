@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E61B-4D9A-D9EE-47A8
+// uses-cert: stamp-file GOLD A5D2-77A6-6398-41A9
 /// @file
 /// The wanted equalizer and input levels as part of the DSP start-up.
 #pragma once
@@ -15,7 +15,7 @@ namespace dsp {
 /// Completes the program with another setup first, then writes the wanted
 /// equalizer into it and the level of the input it listens to, so that the
 /// chip is Running only with all in.
-// uses-cert: stamp GOLD E0A5-5B4A-AAF3-23F7
+// uses-cert: stamp GOLD 9090-A9F0-11FF-9DFC
 class SoundRestoringSetup final : public IProgramSetup {
 public:
     /// All must outlive this object.
@@ -26,8 +26,9 @@ public:
 
     /// A failure of the first setup is returned and nothing else is written.
     /// A band that cannot be written does not fail the start-up: it stays
-    /// marked and the DSP task tries it again. Nor does a level: the next
-    /// change of source writes it.
+    /// marked and the DSP task tries it again. A level of the input heard
+    /// that cannot be written does: nothing would write it again, and the
+    /// input would be heard louder than the user left it.
     [[nodiscard]] std::expected<void, DspError> apply() override;
 
 private:

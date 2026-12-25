@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA48-56FA-4028-F864
+// uses-cert: stamp-file GOLD 2887-32CD-B4D6-EB0E
 /// @file
 /// The download of program v6 as the firmware makes it: the master volume,
 /// shipped above silence, reaches the chip silent.
@@ -72,7 +72,32 @@ std::int32_t loudestMaster(dsp::test::Bench& bench)
                     heldIn(bench, dsp::test::kMasterVolRightCellV6));
 }
 
+/// A started program whose radio input was given a level below 0 dB.
+// uses-cert: stamp GOLD BBBB-CE2B-AE7C-D1AE
+void startWithRadioLevel(dsp::test::Bench& bench)
+{
+    bench.step();
+    const auto level = *dsp::TrimGain::make(-dsp::test::kRadioCutDb);
+    ASSERT_TRUE(bench.sound.desk.trim({dsp::TrimInput::Radio, level}));
+}
+
 }  // namespace
+
+/// A level of the radio that cannot be written after a download does not
+/// pass in silence: the setup fails, and the start with it, as for a strip.
+// uses-cert: stamp GOLD 289F-B02A-937F-5EE9
+TEST(V6Start, AFailedRadioLevelFailsTheSetup)
+{
+    dsp::test::Bench whole;
+    startWithRadioLevel(whole);
+    const std::size_t before = transfers(whole);
+    ASSERT_TRUE(whole.sound.startup.apply());
+    dsp::test::Bench bench;
+    startWithRadioLevel(bench);
+    // The level of the radio is the last thing the setup writes.
+    bench.board.bus.failOnCall(transfers(whole) - before + transfers(bench));
+    EXPECT_FALSE(bench.sound.startup.apply());
+}
 
 /// After the whole start-up the radio input is open, as shipped: the silence
 /// until the first command is the master volume's.
