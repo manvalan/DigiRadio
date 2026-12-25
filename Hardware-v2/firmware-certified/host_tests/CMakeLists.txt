@@ -2171,7 +2171,8 @@ add_library(net_shell_logic
   ../components/net_shell/src/mdns_announcer.cpp
   ../components/net_shell/src/page_tag.cpp
   ../components/net_shell/src/page_envelope.cpp
-  ../components/net_shell/src/double_buffered_page.cpp)
+  ../components/net_shell/src/double_buffered_page.cpp
+  ../components/net_shell/src/page_source_cell.cpp)
 target_include_directories(net_shell_logic PUBLIC
   ../components/net_shell/include)
 target_link_libraries(net_shell_logic PUBLIC core net_api boot_shell_logic)
@@ -2186,6 +2187,11 @@ add_executable(double_buffered_page_tests
 target_link_libraries(double_buffered_page_tests PRIVATE net_shell_logic
   GTest::gtest_main Threads::Threads)
 add_test(NAME double_buffered_page_tests COMMAND double_buffered_page_tests)
+
+add_executable(page_source_cell_tests net_shell/page_source_cell_tests.cpp)
+target_link_libraries(page_source_cell_tests PRIVATE net_shell_logic
+  GTest::gtest_main Threads::Threads)
+add_test(NAME page_source_cell_tests COMMAND page_source_cell_tests)
 
 add_executable(api_server_tests net_shell/api_server_tests.cpp)
 target_include_directories(api_server_tests PRIVATE net_api boot_shell
@@ -4388,6 +4394,17 @@ target_sources(composition PRIVATE
   ../components/composition/src/site_read_schedule.cpp
   ../components/composition/src/site_read_periodic.cpp)
 target_link_libraries(composition PUBLIC net_api net_shell_logic)
+
+# ---- the radio page from U3, on the fs task ----
+target_sources(composition PRIVATE
+  ../components/composition/src/page_loader.cpp)
+target_link_libraries(composition PUBLIC storage_core)
+
+add_executable(page_loader_tests composition/page_loader_tests.cpp)
+target_include_directories(page_loader_tests PRIVATE net_shell)
+target_link_libraries(page_loader_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME page_loader_tests COMMAND page_loader_tests)
 
 add_executable(site_read_tests composition/site_read_tests.cpp)
 target_include_directories(site_read_tests PRIVATE net_api)

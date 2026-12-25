@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F4A-BA28-9040-5814
+// uses-cert: stamp-file GOLD 7EAA-CF1C-036A-48B0
 /// @file
 /// Numbers of the page file tests.
 #pragma once
@@ -25,6 +25,9 @@ constexpr std::size_t kSmallPage = 64;
 /// Bytes of a staged page in the thread test: large enough for a torn copy
 /// to show.
 constexpr std::size_t kLargePage = 32 * 1024;
+
+/// Changes of the page source in its thread test.
+constexpr std::size_t kCellChanges = 20000;
 
 /// Pages the loader stages in the thread test.
 constexpr std::size_t kStagedPages = 40;
