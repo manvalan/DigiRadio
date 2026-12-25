@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6721-CDD8-5EEE-BC14
+// uses-cert: stamp-file GOLD 5B38-45FD-6160-04D9
 /// @file
 /// Changes the curve of the v6 equalizer through its silent bank.
 
@@ -14,9 +14,8 @@
 #include "dsp/eq_bank_constants.hpp"
 #include "dsp/eq_designer.hpp"
 #include "dsp/eq_words.hpp"
-#include "dsp/safeload.hpp"
 #include "dsp/shipped_strip_constants.hpp"
-#include "dsp/stage_readback.hpp"
+#include "dsp/stage_load.hpp"
 
 namespace dsp::mixer {
 
@@ -60,27 +59,14 @@ std::expected<BankWords, DspError> wordsOf(const EqCurve& curve)
     return bank;
 }
 
-/// One stage in one safeload, then read back.
-// uses-cert: stamp GOLD 67D8-9FB5-0EDF-9318
-Done loadStage(const EqBankPorts& ports, std::uint16_t cell,
-    const EqWords& words)
-{
-    return planSafeload(cell, words)
-        .and_then([&ports](const SafeloadPlan& plan) {
-            return ports.writer.apply(plan);
-        })
-        .and_then([&ports, cell, &words] {
-            return verifyStage(ports.bus, cell, words);
-        });
-}
-
 /// Every stage of the curve into the bank.
-// uses-cert: stamp GOLD D358-9CF1-3ED7-2EBF
+// uses-cert: stamp GOLD 1F6D-6D5A-901A-5ECD
 Done loadBank(const EqBankPorts& ports, EqBank bank, const BankWords& words)
 {
     const auto& cells = kEqBankStages[static_cast<std::size_t>(bank)];
     for (std::size_t stage = 0; stage < words.size(); ++stage) {
-        const Done done = loadStage(ports, cells[stage], words[stage]);
+        const Done done = loadStage(
+            {ports.writer, ports.bus}, cells[stage], words[stage]);
         if (!done) {
             return done;
         }

@@ -25,7 +25,7 @@
       "gold": 3850
     },
     "class": {
-      "gold": 4257
+      "gold": 4258
     },
     "function": {
       "gold": 16606
@@ -118138,17 +118138,17 @@
     },
     {
       "kind": "module",
-      "name": "components/dsp_core/include/dsp/stage_readback.hpp",
-      "path": "components/dsp_core/include/dsp/stage_readback.hpp",
+      "name": "components/dsp_core/include/dsp/stage_load.hpp",
+      "path": "components/dsp_core/include/dsp/stage_load.hpp",
       "language": "cpp",
       "lines": [
         1,
-        19
+        28
       ],
-      "sha256": "92b1653a2b4d4e842dbe343d1eff2102efcd00ece178ee537c38dcfe486cb0d6",
+      "sha256": "71c98f68e122c9ab13d90d61616027f7342b8556cb52917631958fe8cc8c2936",
       "metrics": {
-        "length_lines": 19,
-        "max_line_width": 77,
+        "length_lines": 28,
+        "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -118158,8 +118158,35 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CED3-95B5-8AD4-822A",
-      "children": []
+      "stamp": "98A7-5977-5B71-8A91",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::StagePorts",
+          "path": "components/dsp_core/include/dsp/stage_load.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            21
+          ],
+          "sha256": "e3760db1b6cc3f93e9d4dabf017d9a30cf1af4a9d7ad3f9b25f1f7aa08cb96a7",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A431-B6DC-E229-9A18",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -127463,11 +127490,11 @@
       "language": "cpp",
       "lines": [
         2,
-        232
+        218
       ],
-      "sha256": "56ab8070fad52c22b4facaeba534b347e5e971e5748ef5b143fc9ad215744644",
+      "sha256": "bb6799f52015adef1cd22dab78e095661f8dd3bdc0d8cf6bd994e2b7b4f2cb30",
       "metrics": {
-        "length_lines": 217,
+        "length_lines": 204,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -127478,7 +127505,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6721-CDD8-5EEE-BC14",
+      "stamp": "5B38-45FD-6160-04D9",
       "children": [
         {
           "kind": "function",
@@ -127486,8 +127513,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            42,
-            45
+            41,
+            44
           ],
           "sha256": "27b8378c6989a72334aaf37e71d3b7d03c0da4875e69ee025ff8982fe9d2bc7e",
           "metrics": {
@@ -127521,8 +127548,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            49,
-            61
+            48,
+            60
           ],
           "sha256": "38bacac80cd568f7b2bc997faf8c5a18dff0c09a7aa422c57c9f5d8e79df7f5d",
           "metrics": {
@@ -127552,53 +127579,18 @@
         },
         {
           "kind": "function",
-          "name": "dsp::mixer::loadStage",
-          "path": "components/dsp_core/src/eq_bank_switch.cpp",
-          "language": "cpp",
-          "lines": [
-            65,
-            75
-          ],
-          "sha256": "7bb059dd3e9e4e3a767d987110995a699e1e4d779f771c0306cc33c7d56444e1",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 3,
-            "length_lines": 11,
-            "max_line_width": 60,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 1,
-            "boolean_parameters": 0,
-            "activated_objects": 3,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "67D8-9FB5-0EDF-9318",
-          "children": []
-        },
-        {
-          "kind": "function",
           "name": "dsp::mixer::loadBank",
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            79,
-            89
+            64,
+            75
           ],
-          "sha256": "6c3389a0b415591614ebefdfd93c4bbb749c96a78e2ccea7ac75fcc3f3dac993",
+          "sha256": "bba4ada2587f87ac757cd5e4dd30d53addaaab5fd8310f79185832a7cb841492",
           "metrics": {
             "cyclomatic_complexity": 3,
             "parameter_count": 3,
-            "length_lines": 11,
+            "length_lines": 12,
             "max_line_width": 76,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -127617,7 +127609,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D358-9CF1-3ED7-2EBF",
+          "stamp": "1F6D-6D5A-901A-5ECD",
           "children": []
         },
         {
@@ -127626,8 +127618,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            93,
-            96
+            79,
+            82
           ],
           "sha256": "4d22195ffca42a7c3753846c9ec8d66ce1ca9f949f0435da1d1b9f8e97e65518",
           "metrics": {
@@ -127652,8 +127644,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            101,
-            114
+            87,
+            100
           ],
           "sha256": "cdc84dc290f952bacc344162dd9f9bfd17f62007b53c4ae44fbdc4c789d8871f",
           "metrics": {
@@ -127687,8 +127679,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            119,
-            126
+            105,
+            112
           ],
           "sha256": "7dec93e209a3b271a25bf79a296e8d48cf7bbbcea35d6916cedfdf543c6f6936",
           "metrics": {
@@ -127722,8 +127714,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            130,
-            137
+            116,
+            123
           ],
           "sha256": "5ae43538bbc11dc768aa5e7436028a81ada63af9238aa8a5cbccdfae4415a4a2",
           "metrics": {
@@ -127753,7 +127745,7 @@
               "value": 4,
               "threshold": 3,
               "operator": "<=",
-              "line": 130,
+              "line": 116,
               "suppressed": false
             }
           ],
@@ -127769,8 +127761,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            142,
-            230
+            128,
+            216
           ],
           "sha256": "ce113811046fe9beb56c460a40e5d529cdbaf1e8843e8096043ace13c4706d9c",
           "metrics": {
@@ -127788,8 +127780,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                142,
-                157
+                128,
+                143
               ],
               "sha256": "92f3461b0ffd0adaafac11f26f80a348d0e35a17e4657d40bb407f65c7fd2ccb",
               "metrics": {
@@ -127823,8 +127815,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                160,
-                174
+                146,
+                160
               ],
               "sha256": "d7de634215019a44b2b52ba7e52214ddae7f9a8ffe4b0be3c9e3479e1c886be7",
               "metrics": {
@@ -127858,8 +127850,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                177,
-                191
+                163,
+                177
               ],
               "sha256": "5d71b9346440dc61c82bcfe40c98b8c4c7fa7de3a4adb7fa3d2db4b02737c88b",
               "metrics": {
@@ -127893,8 +127885,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                194,
-                208
+                180,
+                194
               ],
               "sha256": "5e5f13b1d9a9f6b78830b6816dd2c02a105739dfdb360071f8709005cc6767ce",
               "metrics": {
@@ -127928,8 +127920,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                211,
-                222
+                197,
+                208
               ],
               "sha256": "bb3a62cfb2c4a4013f58422f244d10b75d495f25dc238994bf416ef4e57a24ea",
               "metrics": {
@@ -127963,8 +127955,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                225,
-                230
+                211,
+                216
               ],
               "sha256": "88cf47f785037c35493a62cd774c0ced744efb0bf04a1067a634e059ead21b53",
               "metrics": {
@@ -143906,17 +143898,17 @@
     },
     {
       "kind": "module",
-      "name": "components/dsp_core/src/stage_readback.cpp",
-      "path": "components/dsp_core/src/stage_readback.cpp",
+      "name": "components/dsp_core/src/stage_load.cpp",
+      "path": "components/dsp_core/src/stage_load.cpp",
       "language": "cpp",
       "lines": [
         1,
-        25
+        44
       ],
-      "sha256": "7725315ba77a634a04405410d34e25411aa9b1c91dcfc56387be5a6b3a22b91b",
+      "sha256": "40be791d21f2c3a2fce77a692c851ce461f36fd9fbad5797727f222c4a50c747",
       "metrics": {
-        "length_lines": 25,
-        "max_line_width": 63,
+        "length_lines": 44,
+        "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -143926,23 +143918,23 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C98B-08E6-B732-8C42",
+      "stamp": "8163-B7AE-47BD-DD29",
       "children": [
         {
           "kind": "function",
           "name": "dsp::verifyStage",
-          "path": "components/dsp_core/src/stage_readback.cpp",
+          "path": "components/dsp_core/src/stage_load.cpp",
           "language": "cpp",
           "lines": [
-            10,
-            23
+            16,
+            28
           ],
-          "sha256": "ba9e3bcefc23cc6562ed3e3730058fdb32137aed60e87766e99df9a430c0a4e3",
+          "sha256": "c574c82b693ea455d32b935d51dd7d64296ce9169eaf810c801030fff4b07a6a",
           "metrics": {
             "cyclomatic_complexity": 4,
             "parameter_count": 3,
-            "length_lines": 14,
-            "max_line_width": 63,
+            "length_lines": 13,
+            "max_line_width": 73,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -143950,6 +143942,41 @@
             "return_count": 3,
             "boolean_parameters": 0,
             "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0824-DB9E-FB6C-5FD8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::loadStage",
+          "path": "components/dsp_core/src/stage_load.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            42
+          ],
+          "sha256": "e0026b1fa3c4b20f7fd33c9a3c443c56e9acbaded3dcb8562da10d00c0dda0e6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "length_lines": 11,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": false,
@@ -143960,7 +143987,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8A6D-C435-EA90-DBC8",
+          "stamp": "2870-9380-FCA7-FDD6",
           "children": []
         }
       ]
@@ -785653,5 +785680,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "54B5-35BC-DD33-5D68"
+  "certificate_id": "5583-EB4C-B9DA-E45B"
 }
