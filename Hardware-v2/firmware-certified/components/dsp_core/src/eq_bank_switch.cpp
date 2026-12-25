@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ABDD-826F-2CC8-5BF0
+// uses-cert: stamp-file GOLD 6721-CDD8-5EEE-BC14
 /// @file
 /// Changes the curve of the v6 equalizer through its silent bank.
 
@@ -10,13 +10,13 @@
 
 #include "dsp/biquad.hpp"
 #include "dsp/cell_pair.hpp"
-#include "dsp/cell_read.hpp"
 #include "dsp/curve_boost.hpp"
 #include "dsp/eq_bank_constants.hpp"
 #include "dsp/eq_designer.hpp"
 #include "dsp/eq_words.hpp"
 #include "dsp/safeload.hpp"
 #include "dsp/shipped_strip_constants.hpp"
+#include "dsp/stage_readback.hpp"
 
 namespace dsp::mixer {
 
@@ -58,22 +58,6 @@ std::expected<BankWords, DspError> wordsOf(const EqCurve& curve)
         bank[stage] = *words;
     }
     return bank;
-}
-
-/// ReadbackMismatch unless the cells from `cell` hold the words.
-// uses-cert: stamp GOLD 207D-D94D-4CDB-EB7A
-Done verifyStage(IAdauBus& bus, std::uint16_t cell, const EqWords& words)
-{
-    for (const std::int32_t word : words) {
-        const auto held = readCellWord(bus, cell++);
-        if (!held) {
-            return std::unexpected(held.error());
-        }
-        if (*held != word) {
-            return std::unexpected(DspError::ReadbackMismatch);
-        }
-    }
-    return {};
 }
 
 /// One stage in one safeload, then read back.

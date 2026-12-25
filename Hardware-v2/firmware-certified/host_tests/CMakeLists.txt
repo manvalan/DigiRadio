@@ -855,6 +855,7 @@ add_library(dsp_core
   ../components/dsp_core/src/scene_step_player.cpp
   ../components/dsp_core/src/source_crossfade.cpp
   ../components/dsp_core/src/eq_bank_switch.cpp
+  ../components/dsp_core/src/stage_readback.cpp
   ../components/dsp_core/src/toslink_enable_register.cpp
   ../components/dsp_core/src/toslink_power.cpp
   ../components/dsp_core/src/compressor.cpp

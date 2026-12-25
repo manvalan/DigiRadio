@@ -22,7 +22,7 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3848
+      "gold": 3850
     },
     "class": {
       "gold": 4257
@@ -118138,6 +118138,31 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/include/dsp/stage_readback.hpp",
+      "path": "components/dsp_core/include/dsp/stage_readback.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        19
+      ],
+      "sha256": "92b1653a2b4d4e842dbe343d1eff2102efcd00ece178ee537c38dcfe486cb0d6",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CED3-95B5-8AD4-822A",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/include/dsp/stereo_image.hpp",
       "path": "components/dsp_core/include/dsp/stereo_image.hpp",
       "language": "cpp",
@@ -127438,11 +127463,11 @@
       "language": "cpp",
       "lines": [
         2,
-        248
+        232
       ],
-      "sha256": "84d6e0dc03897010fdb02584ed69e45d05a8c832f3ae0950159cb321a893ed79",
+      "sha256": "56ab8070fad52c22b4facaeba534b347e5e971e5748ef5b143fc9ad215744644",
       "metrics": {
-        "length_lines": 232,
+        "length_lines": 217,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -127453,7 +127478,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "ABDD-826F-2CC8-5BF0",
+      "stamp": "6721-CDD8-5EEE-BC14",
       "children": [
         {
           "kind": "function",
@@ -127527,47 +127552,12 @@
         },
         {
           "kind": "function",
-          "name": "dsp::mixer::verifyStage",
-          "path": "components/dsp_core/src/eq_bank_switch.cpp",
-          "language": "cpp",
-          "lines": [
-            65,
-            77
-          ],
-          "sha256": "c574c82b693ea455d32b935d51dd7d64296ce9169eaf810c801030fff4b07a6a",
-          "metrics": {
-            "cyclomatic_complexity": 4,
-            "parameter_count": 3,
-            "length_lines": 13,
-            "max_line_width": 73,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 2,
-            "return_count": 3,
-            "boolean_parameters": 0,
-            "activated_objects": 5,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "207D-D94D-4CDB-EB7A",
-          "children": []
-        },
-        {
-          "kind": "function",
           "name": "dsp::mixer::loadStage",
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            81,
-            91
+            65,
+            75
           ],
           "sha256": "7bb059dd3e9e4e3a767d987110995a699e1e4d779f771c0306cc33c7d56444e1",
           "metrics": {
@@ -127601,8 +127591,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            95,
-            105
+            79,
+            89
           ],
           "sha256": "6c3389a0b415591614ebefdfd93c4bbb749c96a78e2ccea7ac75fcc3f3dac993",
           "metrics": {
@@ -127636,8 +127626,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            109,
-            112
+            93,
+            96
           ],
           "sha256": "4d22195ffca42a7c3753846c9ec8d66ce1ca9f949f0435da1d1b9f8e97e65518",
           "metrics": {
@@ -127662,8 +127652,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            117,
-            130
+            101,
+            114
           ],
           "sha256": "cdc84dc290f952bacc344162dd9f9bfd17f62007b53c4ae44fbdc4c789d8871f",
           "metrics": {
@@ -127697,8 +127687,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            135,
-            142
+            119,
+            126
           ],
           "sha256": "7dec93e209a3b271a25bf79a296e8d48cf7bbbcea35d6916cedfdf543c6f6936",
           "metrics": {
@@ -127732,8 +127722,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            146,
-            153
+            130,
+            137
           ],
           "sha256": "5ae43538bbc11dc768aa5e7436028a81ada63af9238aa8a5cbccdfae4415a4a2",
           "metrics": {
@@ -127763,7 +127753,7 @@
               "value": 4,
               "threshold": 3,
               "operator": "<=",
-              "line": 146,
+              "line": 130,
               "suppressed": false
             }
           ],
@@ -127779,8 +127769,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            158,
-            246
+            142,
+            230
           ],
           "sha256": "ce113811046fe9beb56c460a40e5d529cdbaf1e8843e8096043ace13c4706d9c",
           "metrics": {
@@ -127798,8 +127788,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                158,
-                173
+                142,
+                157
               ],
               "sha256": "92f3461b0ffd0adaafac11f26f80a348d0e35a17e4657d40bb407f65c7fd2ccb",
               "metrics": {
@@ -127833,8 +127823,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                176,
-                190
+                160,
+                174
               ],
               "sha256": "d7de634215019a44b2b52ba7e52214ddae7f9a8ffe4b0be3c9e3479e1c886be7",
               "metrics": {
@@ -127868,8 +127858,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                193,
-                207
+                177,
+                191
               ],
               "sha256": "5d71b9346440dc61c82bcfe40c98b8c4c7fa7de3a4adb7fa3d2db4b02737c88b",
               "metrics": {
@@ -127903,8 +127893,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                210,
-                224
+                194,
+                208
               ],
               "sha256": "5e5f13b1d9a9f6b78830b6816dd2c02a105739dfdb360071f8709005cc6767ce",
               "metrics": {
@@ -127938,8 +127928,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                227,
-                238
+                211,
+                222
               ],
               "sha256": "bb3a62cfb2c4a4013f58422f244d10b75d495f25dc238994bf416ef4e57a24ea",
               "metrics": {
@@ -127973,8 +127963,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                241,
-                246
+                225,
+                230
               ],
               "sha256": "88cf47f785037c35493a62cd774c0ced744efb0bf04a1067a634e059ead21b53",
               "metrics": {
@@ -143910,6 +143900,67 @@
           "level": "gold",
           "certified": true,
           "stamp": "2878-27CC-4A71-F7D9",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/src/stage_readback.cpp",
+      "path": "components/dsp_core/src/stage_readback.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        25
+      ],
+      "sha256": "7725315ba77a634a04405410d34e25411aa9b1c91dcfc56387be5a6b3a22b91b",
+      "metrics": {
+        "length_lines": 25,
+        "max_line_width": 63,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C98B-08E6-B732-8C42",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp::verifyStage",
+          "path": "components/dsp_core/src/stage_readback.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            23
+          ],
+          "sha256": "ba9e3bcefc23cc6562ed3e3730058fdb32137aed60e87766e99df9a430c0a4e3",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 3,
+            "length_lines": 14,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8A6D-C435-EA90-DBC8",
           "children": []
         }
       ]
@@ -162666,8 +162717,8 @@
       "path": "components/net_api/include/api/held_source.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        32
+        2,
+        34
       ],
       "sha256": "b3fcae015d1b38d5be2e277e2ab9c80d1f777e4f2e13f071c4daef36f2139594",
       "metrics": {
@@ -162690,8 +162741,8 @@
           "path": "components/net_api/include/api/held_source.hpp",
           "language": "cpp",
           "lines": [
-            20,
-            30
+            22,
+            32
           ],
           "sha256": "990683697086236d402cf74350011c5fa9b158d3fa2b1120d047020f4600da42",
           "metrics": {
@@ -785602,5 +785653,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "706F-C64C-1B56-2296"
+  "certificate_id": "54B5-35BC-DD33-5D68"
 }
