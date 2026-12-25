@@ -42,6 +42,7 @@ idf_component_register(
          "src/service_list_box.cpp"
          "src/analog_window.cpp" "src/gated_reset_pin.cpp"
          "src/smode_reset_pin.cpp" "src/store_images.cpp"
+         "src/chosen_images.cpp" "src/switched_images.cpp"
          "src/gated_spi_device.cpp"
          "src/running_application.cpp"
          "src/broadcast_text.cpp"

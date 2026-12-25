@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4B4-7663-119B-3FB7
+// uses-cert: stamp-file GOLD 7614-18E3-6643-19BA
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -255,7 +255,7 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 3536-168B-2D7F-D168
+// uses-cert: stamp GOLD 9C0F-F438-55DC-C279
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
@@ -271,7 +271,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
                                     kServicesTaskStackWords,
                                     kServicesTaskPriority,
                                     svc_shell::kServicesPeriod}),
-      radio(parts, views.analog),
+      radio(parts, views, loop.fs),
       api(parts, power,
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
                     audio.dsp.exchange.meters.port,
@@ -322,7 +322,7 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD 30E2-2CC1-B7D9-5802
+// uses-cert: stamp GOLD FCF7-24B7-EE78-BCF1
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -337,7 +337,8 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
                          base.confirmation.gate.site.job,
                          base.bluetooth.speaker.ports(),
                          {web.power.cell(),
-                          base.persistence.boot.restartPending},
+                          base.persistence.boot.restartPending,
+                          base.roaming.updatePower},
                          base.bluetooth.cells.speakerListening};
 }
 

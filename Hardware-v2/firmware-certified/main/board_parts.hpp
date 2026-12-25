@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A8AE-8294-A086-3316
+// uses-cert: stamp-file GOLD 1B8A-9F9A-D38C-0695
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -27,8 +27,6 @@
 #include "composition/mdns_periodic.hpp"
 #include "composition/site_read_periodic.hpp"
 #include "composition/sta_mac.hpp"
-#include "composition/late_radio_scan.hpp"
-#include "composition/late_tuner_control.hpp"
 #include "composition/radio_ports.hpp"
 #include "api/listen_answers.hpp"
 #include "button/button_health.hpp"
@@ -38,14 +36,6 @@
 #include "api/tuner_query_endpoints.hpp"
 #include "radio_health/radio_health_bridge.hpp"
 #include "radio_health/radio_health_section.hpp"
-#include "radio_shell/eeprom_xtal_record.hpp"
-#include "radio_shell/idf_flash_chip_api.hpp"
-#include "radio_shell/idf_radio_signals.hpp"
-#include "radio_shell/idf_rtos_tick_api.hpp"
-#include "radio_shell/nvs_af_settings_store.hpp"
-#include "radio_shell/nvs_antenna_store.hpp"
-#include "radio_shell/nvs_xtal_store.hpp"
-#include "radio_shell/radio_stack.hpp"
 #include "setup_ap/setup_ap_section.hpp"
 #include "svc/speaker_listening.hpp"
 #include "composition/board_diag_source.hpp"
@@ -63,12 +53,12 @@
 #include "diag_board/charger_check.hpp"
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
-#include "diag_radio/radio_checks.hpp"
 #include "audio_wiring.hpp"
 #include "battery_routes.hpp"
 #include "electrical_route.hpp"
 #include "bt_speaker_side.hpp"
 #include "fs_wiring.hpp"
+#include "radio_side.hpp"
 #include "health_members.hpp"
 #include "power_stores.hpp"
 #include "services_views.hpp"
@@ -153,63 +143,6 @@ struct ServicesParts {
     const Diagnostics& diagnostics;
     /// Identity with the identifier the start read.
     const composition::AppIdentityCache& identity;
-};
-
-/// The records the radio keeps across restarts.
-// uses-cert: stamp GOLD 54D7-16A6-1CA8-5A57
-struct RadioStores {
-    /// Builds the records over the NVS seam and the EEPROM U1.
-    RadioStores(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
-
-    /// Record of a crystal calibration.
-    radio_shell::NvsXtalStore crystal;
-    /// Legacy crystal record of the EEPROM U1, read once.
-    radio_shell::EepromXtalRecord legacy;
-    /// Settings of the service following.
-    radio_shell::NvsAfSettingsStore following;
-    /// Antenna capacitors of the stations.
-    radio_shell::NvsAntennaCapStore antennas;
-};
-
-/// The IDF seams of the radio and the records it keeps.
-// uses-cert: stamp GOLD 6D8B-F894-E21B-DA4C
-struct RadioSeamParts {
-    /// Builds the records over the NVS seam and the EEPROM U1.
-    RadioSeamParts(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
-
-    /// Main flash, which holds the image store.
-    radio_shell::IdfFlashChipApi flash;
-    /// Ticks of the RTOS.
-    radio_shell::IdfRtosTickApi ticks;
-    /// Signals of the mailbox.
-    radio_shell::IdfRadioSignals signals;
-    /// The records.
-    RadioStores stores;
-};
-
-/// The radio: its seams, the answers the board gives it, the tuner and scan
-/// ports the routes are built over, and the stack, built by the start once
-/// the NVS and the EEPROM bus are ready.
-// uses-cert: stamp GOLD EF7A-E08E-EAB9-6D01
-struct RadioSide {
-    /// Builds the seams and the ports; the stack is not built.
-    RadioSide(const ServicesParts& parts, const boot::IAnalogView& analog);
-
-    /// The IDF seams and the records.
-    RadioSeamParts seams;
-    /// The analog state, from the view of the gate.
-    composition::RadioAnalogState analog;
-    /// The use of the radio until the selector is composed.
-    composition::RadioUseBeforeSelector use;
-    /// The tuner port of the routes; Unavailable until the stack exists.
-    composition::LateTunerControl tuner;
-    /// The scan port of the routes; Unavailable until the stack exists.
-    composition::LateRadioScan scan;
-    /// The checks of the radio and of its images; not built until the start
-    /// binds the health of the stack.
-    diag::RadioChecks diagnosis;
-    /// The radio, from the start on.
-    std::optional<radio_shell::RadioStack> stack;
 };
 
 /// The four tuner routes: state, DAB programmes, tune and play.

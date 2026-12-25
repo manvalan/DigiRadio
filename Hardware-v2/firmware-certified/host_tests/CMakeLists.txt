@@ -1415,6 +1415,8 @@ add_library(radio_core
   ../components/radio_core/src/gated_reset_pin.cpp
   ../components/radio_core/src/smode_reset_pin.cpp
   ../components/radio_core/src/store_images.cpp
+  ../components/radio_core/src/chosen_images.cpp
+  ../components/radio_core/src/switched_images.cpp
   ../components/radio_core/src/gated_spi_device.cpp
   ../components/radio_core/src/running_application.cpp
   ../components/radio_core/src/post_boot_plan.cpp
@@ -1563,6 +1565,7 @@ add_library(radio_health
   ../components/radio_health/src/store_member.cpp
   ../components/radio_health/src/xtal_member.cpp
   ../components/radio_health/src/radio_health_section.cpp
+  ../components/radio_health/src/mirrored_health.cpp
   ../components/radio_health/src/radio_health_bridge.cpp
   ../components/radio_health/src/rds_health_section.cpp
   ../components/radio_health/src/scan_health_section.cpp)
@@ -1692,6 +1695,12 @@ target_link_libraries(radio_service_analog_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME radio_service_analog_tests COMMAND radio_service_analog_tests)
 
+add_executable(image_fallback_tests radio_core/image_fallback_tests.cpp)
+target_include_directories(image_fallback_tests PRIVATE radio_core)
+target_link_libraries(image_fallback_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME image_fallback_tests COMMAND image_fallback_tests)
+
 add_executable(radio_service_fault_tests
   radio_core/radio_service_fault_tests.cpp)
 target_include_directories(radio_service_fault_tests PRIVATE radio_core)
@@ -1706,6 +1715,8 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/radio_task.cpp
   ../components/radio_shell/src/radio_delay.cpp
   ../components/radio_shell/src/store_flash_reader.cpp
+  ../components/radio_shell/src/u3_image_file.cpp
+  ../components/radio_shell/src/image_mirror.cpp
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
   ../components/radio_shell/src/nvs_af_settings_store.cpp
@@ -1722,6 +1733,12 @@ add_executable(radio_delay_tests radio_shell/radio_delay_tests.cpp)
 target_link_libraries(radio_delay_tests PRIVATE radio_shell_logic
   GTest::gtest_main)
 add_test(NAME radio_delay_tests COMMAND radio_delay_tests)
+
+add_executable(image_mirror_tests radio_shell/image_mirror_tests.cpp)
+target_include_directories(image_mirror_tests PRIVATE radio_core)
+target_link_libraries(image_mirror_tests PRIVATE radio_shell_logic
+  GTest::gtest_main)
+add_test(NAME image_mirror_tests COMMAND image_mirror_tests)
 
 add_executable(store_flash_reader_tests
   radio_shell/store_flash_reader_tests.cpp)
@@ -3112,6 +3129,11 @@ add_executable(smode_reset_pin_tests radio_core/smode_reset_pin_tests.cpp)
 target_link_libraries(smode_reset_pin_tests PRIVATE radio_core platform_core
   GTest::gtest_main)
 add_test(NAME smode_reset_pin_tests COMMAND smode_reset_pin_tests)
+
+add_executable(chosen_images_tests radio_core/chosen_images_tests.cpp)
+target_include_directories(chosen_images_tests PRIVATE radio_core)
+target_link_libraries(chosen_images_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME chosen_images_tests COMMAND chosen_images_tests)
 
 add_executable(store_images_tests radio_core/store_images_tests.cpp)
 target_include_directories(store_images_tests PRIVATE radio_core)
