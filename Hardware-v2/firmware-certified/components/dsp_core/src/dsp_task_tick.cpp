@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6AB6-B1A1-5E5B-E611
+// uses-cert: stamp-file GOLD 20F6-51B9-57BF-7AC4
 /// @file
 /// One period of the DSP task.
 
@@ -124,7 +124,7 @@ void DspTaskTick::tick()
 }
 
 /// The work of a tick on a running program of the firmware.
-// uses-cert: stamp GOLD A963-FCCB-FB97-A246
+// uses-cert: stamp GOLD F77C-5BC5-9E56-F49F
 void DspTaskTick::serveRunning()
 {
     if (!audio_ || !enhancements_) {
@@ -132,8 +132,11 @@ void DspTaskTick::serveRunning()
         // Just started, or unreadable: the meters wait.
         meters_.hold();
     }
-    // A failure leaves the stages marked: the next tick tries again.
-    static_cast<void>(ports_.sounds.features.reapply());
+    // A failure leaves the stages marked: the next tick tries again. While
+    // the sound is held the wanted bands wait, as any other opening does.
+    if (!ports_.sharers.hold.reason()) {
+        static_cast<void>(ports_.sounds.features.reapply());
+    }
     for (std::size_t done = 0; done < kCommandsPerTick; ++done) {
         serveOne();
     }
