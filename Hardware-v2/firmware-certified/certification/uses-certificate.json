@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3662
+      "gold": 3655
     },
     "class": {
-      "gold": 4054
+      "gold": 4046
     },
     "function": {
-      "gold": 15551
+      "gold": 15528
     }
   },
   "failures": {},
@@ -107943,11 +107943,11 @@
       "language": "cpp",
       "lines": [
         2,
-        50
+        42
       ],
-      "sha256": "9c1a4c31235a994509268e8521fe3a46a3057ac639e00e93a564bd27215fe0d8",
+      "sha256": "d7f5051def091b631246737daf4f1d7f2c6d980c529b4f1a78532676f9385023",
       "metrics": {
-        "length_lines": 48,
+        "length_lines": 40,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -107958,7 +107958,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "359E-4F48-3DD3-7B09",
+      "stamp": "9268-FD9C-BBC1-E320",
       "children": [
         {
           "kind": "class",
@@ -112779,94 +112779,6 @@
     },
     {
       "kind": "module",
-      "name": "components/dsp_core/include/dsp/source_trims.hpp",
-      "path": "components/dsp_core/include/dsp/source_trims.hpp",
-      "language": "cpp",
-      "lines": [
-        2,
-        29
-      ],
-      "sha256": "5db72251379fda22dbe6aada3346981a2e9c8bc9eb92e374d4029f3685b0f4ce",
-      "metrics": {
-        "length_lines": 26,
-        "max_line_width": 78,
-        "todo_count": 0,
-        "magic_numbers": 0,
-        "mutable_globals": 0,
-        "commented_code_lines": 0
-      },
-      "violations": [],
-      "score": 100,
-      "level": "gold",
-      "certified": true,
-      "stamp": "72C2-55B6-B4D5-86F4",
-      "children": [
-        {
-          "kind": "class",
-          "name": "dsp::SourceTrims",
-          "path": "components/dsp_core/include/dsp/source_trims.hpp",
-          "language": "cpp",
-          "lines": [
-            16,
-            27
-          ],
-          "sha256": "2f8faafdbd263ebc091ea9e0190e56ff8104e68f100b3dcb06aba96d8937ed7b",
-          "metrics": {
-            "field_count": 1,
-            "method_count": 2,
-            "length_lines": 11,
-            "has_docstring": true,
-            "is_public": true,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 2
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "4802-F522-37AE-08BC",
-          "children": [
-            {
-              "kind": "function",
-              "name": "dsp::SourceTrims::SourceTrims",
-              "path": "components/dsp_core/include/dsp/source_trims.hpp",
-              "language": "cpp",
-              "lines": [
-                20,
-                20
-              ],
-              "sha256": "ab30e73b33241dba55d22146f951be8a083457ecab8163266682224b936aef15",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 1,
-                "max_line_width": 78,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": true,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "3D9E-CB0E-2B2B-7FFF",
-              "children": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "kind": "module",
       "name": "components/dsp_core/include/dsp/speaker_correction.hpp",
       "path": "components/dsp_core/include/dsp/speaker_correction.hpp",
       "language": "cpp",
@@ -114004,288 +113916,6 @@
           "children": []
         }
       ]
-    },
-    {
-      "kind": "module",
-      "name": "components/dsp_core/include/dsp/trim_glide.hpp",
-      "path": "components/dsp_core/include/dsp/trim_glide.hpp",
-      "language": "cpp",
-      "lines": [
-        2,
-        81
-      ],
-      "sha256": "46f810234327701160b547d93edc6ad20201974def3c0a5246f3d7abb80c852d",
-      "metrics": {
-        "length_lines": 73,
-        "max_line_width": 75,
-        "todo_count": 0,
-        "magic_numbers": 0,
-        "mutable_globals": 0,
-        "commented_code_lines": 0
-      },
-      "violations": [],
-      "score": 100,
-      "level": "gold",
-      "certified": true,
-      "stamp": "99B9-CE64-95B6-C6A9",
-      "children": [
-        {
-          "kind": "class",
-          "name": "dsp::ITrimGate",
-          "path": "components/dsp_core/include/dsp/trim_glide.hpp",
-          "language": "cpp",
-          "lines": [
-            23,
-            29
-          ],
-          "sha256": "e3b21fd7e084c4a77a45a6dbf906f9b6a5721cbcd177dbc642237f33ab36293e",
-          "metrics": {
-            "field_count": 0,
-            "method_count": 2,
-            "length_lines": 7,
-            "has_docstring": true,
-            "is_public": true,
-            "undocumented_public_members": 1,
-            "weighted_complexity": 0
-          },
-          "violations": [
-            {
-              "rule_id": "CC-015",
-              "severity": "info",
-              "title": "Public members of a class are documented",
-              "metric": "undocumented_public_members",
-              "value": 1,
-              "threshold": 0,
-              "operator": "==",
-              "line": 23,
-              "suppressed": false
-            }
-          ],
-          "score": 98,
-          "level": "gold",
-          "certified": true,
-          "stamp": "B1FF-7304-82AC-209C",
-          "children": []
-        },
-        {
-          "kind": "class",
-          "name": "dsp::TrimGlidePorts",
-          "path": "components/dsp_core/include/dsp/trim_glide.hpp",
-          "language": "cpp",
-          "lines": [
-            33,
-            38
-          ],
-          "sha256": "7c210b056dbb5ddce8b291d5385873025582deab5ef2eb6075e75f18167cfd4d",
-          "metrics": {
-            "field_count": 2,
-            "method_count": 0,
-            "length_lines": 6,
-            "has_docstring": true,
-            "is_public": true,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "4E44-F2BA-099D-2CC5",
-          "children": []
-        },
-        {
-          "kind": "class",
-          "name": "dsp::TrimGlide",
-          "path": "components/dsp_core/include/dsp/trim_glide.hpp",
-          "language": "cpp",
-          "lines": [
-            43,
-            79
-          ],
-          "sha256": "901d7353519d8c3df679a9b6ed8792010f98c90914171ac09a6832a61c1d6cf8",
-          "metrics": {
-            "field_count": 3,
-            "method_count": 8,
-            "length_lines": 33,
-            "has_docstring": true,
-            "is_public": true,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 12
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "887C-5630-7228-BE4D",
-          "children": [
-            {
-              "kind": "function",
-              "name": "dsp::TrimGlide::TrimGlide",
-              "path": "components/dsp_core/include/dsp/trim_glide.hpp",
-              "language": "cpp",
-              "lines": [
-                47,
-                48
-              ],
-              "sha256": "18d3455e17dee0559b7ba4794565138e49528b847e4bc7605529657e0ac8854c",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 2,
-                "length_lines": 2,
-                "max_line_width": 71,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": true,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "1146-4D5E-E806-46CA",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "dsp::TrimGlide::aim",
-              "path": "components/dsp_core/include/dsp/trim_glide.hpp",
-              "language": "cpp",
-              "lines": [
-                52,
-                52
-              ],
-              "sha256": "ad53c8f973453064fafd5b239b7d3fde9989a4a27359a917167a7e0071da2e3e",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 1,
-                "max_line_width": 51,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": true,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "E117-CDC8-3406-8D2A",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "dsp::TrimGlide::idle",
-              "path": "components/dsp_core/include/dsp/trim_glide.hpp",
-              "language": "cpp",
-              "lines": [
-                63,
-                66
-              ],
-              "sha256": "34f240aa1e7c00378cf8f8d2b4fb38da471ce929b6674a2ab989ea624b110c99",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 4,
-                "max_line_width": 59,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": true,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "3060-8C1F-5DDB-58F1",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "dsp::TrimGlide::gain",
-              "path": "components/dsp_core/include/dsp/trim_glide.hpp",
-              "language": "cpp",
-              "lines": [
-                70,
-                70
-              ],
-              "sha256": "ce6c176309f8e9d2d5823e29de5ee9f9a15f74fd60a165d89290bc79fa8f22a4",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 1,
-                "max_line_width": 62,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": true,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "D2D1-79BA-BDEC-B745",
-              "children": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "kind": "module",
-      "name": "components/dsp_core/include/dsp/trim_glide_constants.hpp",
-      "path": "components/dsp_core/include/dsp/trim_glide_constants.hpp",
-      "language": "cpp",
-      "lines": [
-        2,
-        14
-      ],
-      "sha256": "6f2318829b13d020498f02533232e8a3b62df3124edfd86649feba1ec97f2932",
-      "metrics": {
-        "length_lines": 13,
-        "max_line_width": 58,
-        "todo_count": 0,
-        "magic_numbers": 0,
-        "mutable_globals": 0,
-        "commented_code_lines": 0
-      },
-      "violations": [],
-      "score": 100,
-      "level": "gold",
-      "certified": true,
-      "stamp": "E193-EC9D-7B33-D6B4",
-      "children": []
     },
     {
       "kind": "module",
@@ -138242,88 +137872,6 @@
     },
     {
       "kind": "module",
-      "name": "components/dsp_core/src/source_trims.cpp",
-      "path": "components/dsp_core/src/source_trims.cpp",
-      "language": "cpp",
-      "lines": [
-        2,
-        26
-      ],
-      "sha256": "1622da39c4d164c05aa5b62112af9d85286c6d6ee47f698cc37c4df05410259d",
-      "metrics": {
-        "length_lines": 24,
-        "max_line_width": 75,
-        "todo_count": 0,
-        "magic_numbers": 0,
-        "mutable_globals": 0,
-        "commented_code_lines": 0
-      },
-      "violations": [],
-      "score": 100,
-      "level": "gold",
-      "certified": true,
-      "stamp": "9F15-3A65-5AD9-B08F",
-      "children": [
-        {
-          "kind": "class",
-          "name": "dsp::SourceTrims",
-          "path": "components/dsp_core/src/source_trims.cpp",
-          "language": "cpp",
-          "lines": [
-            15,
-            24
-          ],
-          "sha256": "11c64a280f2f17570d6ead392f793ced4899a0551387cc1b68190fa24a1bca85",
-          "metrics": {
-            "length_lines": 10
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "6160-26C7-ED7B-82A5",
-          "children": [
-            {
-              "kind": "function",
-              "name": "dsp::SourceTrims::set",
-              "path": "components/dsp_core/src/source_trims.cpp",
-              "language": "cpp",
-              "lines": [
-                15,
-                24
-              ],
-              "sha256": "1ed1ac9a4f4f48292eb83c7c72cd076fc4a4e86e80e6c07cb319ad0e3b3075e8",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 10,
-                "max_line_width": 75,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 3,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "2933-6C65-5B13-C986",
-              "children": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "kind": "module",
       "name": "components/dsp_core/src/speaker_correction.cpp",
       "path": "components/dsp_core/src/speaker_correction.cpp",
       "language": "cpp",
@@ -139724,193 +139272,6 @@
               "level": "gold",
               "certified": true,
               "stamp": "5B2A-274C-CC8E-EEBA",
-              "children": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "kind": "module",
-      "name": "components/dsp_core/src/trim_glide.cpp",
-      "path": "components/dsp_core/src/trim_glide.cpp",
-      "language": "cpp",
-      "lines": [
-        2,
-        54
-      ],
-      "sha256": "a7ac3d34cb03d9ffe9bda4ce400128a1136d51f185bf1ee458d7e7439418c62c",
-      "metrics": {
-        "length_lines": 49,
-        "max_line_width": 72,
-        "todo_count": 0,
-        "magic_numbers": 0,
-        "mutable_globals": 0,
-        "commented_code_lines": 0
-      },
-      "violations": [],
-      "score": 100,
-      "level": "gold",
-      "certified": true,
-      "stamp": "F882-6FBF-A3B5-972F",
-      "children": [
-        {
-          "kind": "class",
-          "name": "dsp::TrimGlide",
-          "path": "components/dsp_core/src/trim_glide.cpp",
-          "language": "cpp",
-          "lines": [
-            14,
-            52
-          ],
-          "sha256": "7716afb03d919dfc5654bd6ae2b79dbe81f977254910b3a678c44f541e16a339",
-          "metrics": {
-            "length_lines": 36
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "C1D6-8E3E-23F3-B57C",
-          "children": [
-            {
-              "kind": "function",
-              "name": "dsp::TrimGlide::assume",
-              "path": "components/dsp_core/src/trim_glide.cpp",
-              "language": "cpp",
-              "lines": [
-                14,
-                18
-              ],
-              "sha256": "cff8600e8891cf641ca4348a81fe1732b26f678347dd3681aaad64f283583eaf",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 5,
-                "max_line_width": 37,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 3,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "DCF3-D934-EBF8-7D06",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "dsp::TrimGlide::step",
-              "path": "components/dsp_core/src/trim_glide.cpp",
-              "language": "cpp",
-              "lines": [
-                21,
-                32
-              ],
-              "sha256": "1514b18f8d4bc438d5452444efec704d4ba80a2eff53138fc8a3602510d05268",
-              "metrics": {
-                "cyclomatic_complexity": 4,
-                "parameter_count": 0,
-                "length_lines": 12,
-                "max_line_width": 61,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 1,
-                "return_count": 2,
-                "boolean_parameters": 0,
-                "activated_objects": 4,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "EDA4-1C80-A4DF-8385",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "dsp::TrimGlide::next",
-              "path": "components/dsp_core/src/trim_glide.cpp",
-              "language": "cpp",
-              "lines": [
-                36,
-                44
-              ],
-              "sha256": "e76e11e60b5179c55d5326c3f19a75cc2cf37b21a3f3decdcdc67cef51682131",
-              "metrics": {
-                "cyclomatic_complexity": 2,
-                "parameter_count": 0,
-                "length_lines": 9,
-                "max_line_width": 72,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 1,
-                "return_count": 2,
-                "boolean_parameters": 0,
-                "activated_objects": 4,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "0850-F250-ED5A-0593",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "dsp::TrimGlide::write",
-              "path": "components/dsp_core/src/trim_glide.cpp",
-              "language": "cpp",
-              "lines": [
-                48,
-                52
-              ],
-              "sha256": "8c1d11e08fb848ea257e8a1e7b851d2e264ba32ecbc6fd437d6df127b170cd63",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 5,
-                "max_line_width": 61,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 3,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "73B8-79A1-10C1-BEEE",
               "children": []
             }
           ]
@@ -515295,566 +514656,6 @@
     },
     {
       "kind": "module",
-      "name": "host_tests/dsp_core/trim_glide_test_constants.hpp",
-      "path": "host_tests/dsp_core/trim_glide_test_constants.hpp",
-      "language": "cpp",
-      "lines": [
-        2,
-        28
-      ],
-      "sha256": "398d643c15e6d0fe36b8f739172fcc9e463de0da6d7bff5baa3bd70cc54497d7",
-      "metrics": {
-        "length_lines": 27,
-        "max_line_width": 68,
-        "todo_count": 0,
-        "magic_numbers": 0,
-        "mutable_globals": 0,
-        "commented_code_lines": 0
-      },
-      "violations": [],
-      "score": 100,
-      "level": "gold",
-      "certified": true,
-      "stamp": "7667-8470-343C-E15C",
-      "children": []
-    },
-    {
-      "kind": "module",
-      "name": "host_tests/dsp_core/trim_glide_tests.cpp",
-      "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-      "language": "cpp",
-      "lines": [
-        2,
-        172
-      ],
-      "sha256": "e85ce244e2557e78f0ce4c94d724a0b110f7449f161626cef0a9ef60651f6d0d",
-      "metrics": {
-        "length_lines": 156,
-        "max_line_width": 76,
-        "todo_count": 0,
-        "magic_numbers": 0,
-        "mutable_globals": 0,
-        "commented_code_lines": 0
-      },
-      "violations": [],
-      "score": 100,
-      "level": "gold",
-      "certified": true,
-      "stamp": "0E92-EEE8-2A08-A1A1",
-      "children": [
-        {
-          "kind": "class",
-          "name": "FakeTrimGate",
-          "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            19,
-            31
-          ],
-          "sha256": "ac37ca7a61f08c599ea41ed98838e34393409f1c182b186d2bb3bd33a2c57096",
-          "metrics": {
-            "field_count": 1,
-            "method_count": 2,
-            "length_lines": 11,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 2
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "0585-E087-76E6-EAFC",
-          "children": [
-            {
-              "kind": "function",
-              "name": "FakeTrimGate::say",
-              "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                23,
-                23
-              ],
-              "sha256": "75867c4c95703ebf2669e88cc5ec6dc87ce113bab46bcc8985236dba734fcac1",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 1,
-                "max_line_width": 53,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "308E-6C23-BA53-6F93",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "FakeTrimGate::permit",
-              "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                27,
-                27
-              ],
-              "sha256": "458e45c5a22e25a424896e4823fc86ed0588f775e8c82beced3a9ea76104b839",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 1,
-                "max_line_width": 72,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "5930-F9F5-D878-55D3",
-              "children": []
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "gain",
-          "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            35,
-            38
-          ],
-          "sha256": "ce9049f9733eac656a119136274cf4a8baa7708dad2150a6752d5c28f5d28836",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 1,
-            "length_lines": 4,
-            "max_line_width": 49,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 1,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "8CAF-8204-371B-CBA9",
-          "children": []
-        },
-        {
-          "kind": "class",
-          "name": "GlideBench",
-          "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            42,
-            67
-          ],
-          "sha256": "5553098b6aaf550759838b9ccbe442c487a924d069cc0813c45c9fdd71e48527",
-          "metrics": {
-            "field_count": 7,
-            "method_count": 2,
-            "length_lines": 24,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 2
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "B0D4-7DC3-3352-5B27",
-          "children": [
-            {
-              "kind": "function",
-              "name": "GlideBench::GlideBench",
-              "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                44,
-                45
-              ],
-              "sha256": "130f0b32e83dd29fc6100a904faff9ed4f4357b47dd8481e3d356f37f175877b",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 2,
-                "max_line_width": 72,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "DF99-859A-7906-BECE",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "GlideBench::stepped",
-              "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                49,
-                58
-              ],
-              "sha256": "7af4ef5da356e31629bcb353959ac095e4745e608b3ce6b48654048b53cd4c09",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 10,
-                "max_line_width": 75,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 3,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "13F9-A1CE-F0B4-F138",
-              "children": []
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "word",
-          "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            71,
-            74
-          ],
-          "sha256": "0cdfa9736ca294460359b27479c322a09a8f22c186d1ae70c6bd6baaf4fe03fe",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 1,
-            "length_lines": 4,
-            "max_line_width": 51,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 1,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "F932-1E85-0C1E-F93B",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "TEST(TrimGlide,StartsIdle)",
-          "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            80,
-            86
-          ],
-          "sha256": "98626158bb688150a1bc9b0c35403fdf9f95923d951350163dd0730fd3e9d53c",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 2,
-            "length_lines": 7,
-            "max_line_width": 44,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "6667-B856-57F2-1153",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "TEST(TrimGlide,MovesByStepsAndArrives)",
-          "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            90,
-            100
-          ],
-          "sha256": "2e1de0727ec2e2e3805603fca3dbef8ca2062285ec2d984fb7076df95cbb09c6",
-          "metrics": {
-            "cyclomatic_complexity": 2,
-            "parameter_count": 2,
-            "length_lines": 11,
-            "max_line_width": 76,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 1,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 2,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "A048-0186-8A83-3E6F",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "TEST(TrimGlide,OneStepWhenTheEndIsOneStepAway)",
-          "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            104,
-            110
-          ],
-          "sha256": "2b9f8d178278459a682d3ffbc2b5a0ccd0ffd7411c4c7937bfd8a800d050b7f7",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 2,
-            "length_lines": 7,
-            "max_line_width": 62,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "FB0F-62CA-6D95-49C5",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "TEST(TrimGlide,TurnsFromTheCurrentGain)",
-          "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            114,
-            124
-          ],
-          "sha256": "db106cf466f48e3b4a24c0d022a109c5a7b936c0feac2d62aa6b8167ab93d9ba",
-          "metrics": {
-            "cyclomatic_complexity": 2,
-            "parameter_count": 2,
-            "length_lines": 11,
-            "max_line_width": 59,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 1,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 2,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "6B8C-98AE-E418-433C",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "TEST(TrimGlide,StopsOnABusError)",
-          "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            128,
-            141
-          ],
-          "sha256": "2ee171d5b1e22654a196eab709c993ce6802e7b0da3e9f133986c536ca36ed80",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 2,
-            "length_lines": 14,
-            "max_line_width": 55,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 3,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "9980-4510-8C47-5AA5",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "TEST(TrimGlide,WaitsWhileTheGateSaysSo)",
-          "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            145,
-            158
-          ],
-          "sha256": "a4591de670be9451b8870321e00fb9f33c0b585cbf5ca5d8f0fe11ed23f3dbd4",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 2,
-            "length_lines": 14,
-            "max_line_width": 67,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 2,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "8938-FFF0-7E16-F159",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "TEST(TrimGlide,TakesOverAGainWrittenElsewhere)",
-          "path": "host_tests/dsp_core/trim_glide_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            162,
-            172
-          ],
-          "sha256": "f4db2e300c3a1499385c88bb077960d346b03b5a5bf1a36fa4e5e9048ace9f7b",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 2,
-            "length_lines": 11,
-            "max_line_width": 70,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "E62A-F23B-CE0F-525E",
-          "children": []
-        }
-      ]
-    },
-    {
-      "kind": "module",
       "name": "host_tests/dsp_core/u14_bench.hpp",
       "path": "host_tests/dsp_core/u14_bench.hpp",
       "language": "cpp",
@@ -517569,7 +516370,7 @@
       "language": "cpp",
       "lines": [
         2,
-        156
+        157
       ],
       "sha256": "609726c4a5af14919dbd945ebbb670ea99ea635b66918e91f1abee60487b407e",
       "metrics": {
@@ -517837,8 +516638,8 @@
           "path": "host_tests/dsp_core/v6_start_tests.cpp",
           "language": "cpp",
           "lines": [
-            104,
-            110
+            105,
+            111
           ],
           "sha256": "93e6c0c65b155c01d58d443406d765187a862de46d4754d0738a0824955d9417",
           "metrics": {
@@ -517872,8 +516673,8 @@
           "path": "host_tests/dsp_core/v6_start_tests.cpp",
           "language": "cpp",
           "lines": [
-            115,
-            121
+            116,
+            122
           ],
           "sha256": "dfe3eec71e4c88edbc53eb2773d54907e7c62ce6bf9db316fa61cef81e2aafd2",
           "metrics": {
@@ -517907,8 +516708,8 @@
           "path": "host_tests/dsp_core/v6_start_tests.cpp",
           "language": "cpp",
           "lines": [
-            126,
-            142
+            127,
+            143
           ],
           "sha256": "56415f865110a7a570d904e08413f5d3bb1d56de7673c88ba9b8d66f73a35c24",
           "metrics": {
@@ -517942,8 +516743,8 @@
           "path": "host_tests/dsp_core/v6_start_tests.cpp",
           "language": "cpp",
           "lines": [
-            146,
-            156
+            147,
+            157
           ],
           "sha256": "1d429993c1598658ecd27e89ea63e943f8d19c67203473c91290dfbbc0ae2b32",
           "metrics": {
@@ -740325,7 +739126,7 @@
       "language": "python",
       "lines": [
         2,
-        128
+        129
       ],
       "sha256": "c09e874fe572793e476c3a3c7e2ba465bb5f5fbf0714c8b1cc54a06edcb5f799",
       "metrics": {
@@ -740349,7 +739150,7 @@
           "language": "python",
           "lines": [
             21,
-            124
+            125
           ],
           "sha256": "6d28ba5f4a7391f69296c11866ba8d97079ace3e773f41ff3de64f6bded528aa",
           "metrics": {
@@ -740511,8 +739312,8 @@
               "path": "tools/dsp_image/test_make_cell_map.py",
               "language": "python",
               "lines": [
-                58,
-                64
+                59,
+                65
               ],
               "sha256": "47b7e073dab0db03354c05f03c42ffb7a57293ba08218d2100edbf182f1a351f",
               "metrics": {
@@ -740546,8 +739347,8 @@
               "path": "tools/dsp_image/test_make_cell_map.py",
               "language": "python",
               "lines": [
-                67,
-                79
+                68,
+                80
               ],
               "sha256": "d6ccc6d2f230eb20f46ba53a3d7686dc1b8b6a29325a22ece7e90d41a053b486",
               "metrics": {
@@ -740581,8 +739382,8 @@
               "path": "tools/dsp_image/test_make_cell_map.py",
               "language": "python",
               "lines": [
-                82,
-                93
+                83,
+                94
               ],
               "sha256": "fe931a0541e9300a1c2ed0894f521a929979683bad7018d0dae072f2069dc319",
               "metrics": {
@@ -740616,8 +739417,8 @@
               "path": "tools/dsp_image/test_make_cell_map.py",
               "language": "python",
               "lines": [
-                96,
-                102
+                97,
+                103
               ],
               "sha256": "6df877ff05347c81773757e9e6e04e1dfa19db0a1da8294b4f1e45f83c7a3027",
               "metrics": {
@@ -740651,8 +739452,8 @@
               "path": "tools/dsp_image/test_make_cell_map.py",
               "language": "python",
               "lines": [
-                105,
-                114
+                106,
+                115
               ],
               "sha256": "b9b8ac00b5d4bbeb296c074dbbc7dbce89a44dc8ae79f876bd3f60ce814faa1b",
               "metrics": {
@@ -740686,8 +739487,8 @@
               "path": "tools/dsp_image/test_make_cell_map.py",
               "language": "python",
               "lines": [
-                117,
-                124
+                118,
+                125
               ],
               "sha256": "3a30bc8f73a35a82f895a3c556ab9fc7192e239b2f0c25afeb83455d03157f1c",
               "metrics": {
@@ -742187,5 +740988,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "1A11-77F6-74F7-DBBF"
+  "certificate_id": "B8F3-DAAC-DE02-43D5"
 }

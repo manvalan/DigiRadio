@@ -845,7 +845,6 @@ add_library(dsp_core
   ../components/dsp_core/src/custom_scene.cpp
   ../components/dsp_core/src/preset_record.cpp
   ../components/dsp_core/src/scene_record.cpp
-  ../components/dsp_core/src/trim_glide.cpp
   ../components/dsp_core/src/cell_pair.cpp
   ../components/dsp_core/src/gain_glide.cpp
   ../components/dsp_core/src/input_strip_writer.cpp
@@ -861,7 +860,6 @@ add_library(dsp_core
   ../components/dsp_core/src/compressor_setup.cpp
   ../components/dsp_core/src/toslink_delay_control.cpp
   ../components/dsp_core/src/test_signal_control.cpp
-  ../components/dsp_core/src/source_trims.cpp
   ../components/dsp_core/src/sound_values.cpp
   ../components/dsp_core/src/beep_route.cpp
   ../components/dsp_core/src/listening_desk.cpp
@@ -986,7 +984,6 @@ add_executable(dsp_core_tests
   dsp_core/speaker_correction_tests.cpp
   dsp_core/factory_presets_tests.cpp
   dsp_core/preset_book_tests.cpp
-  dsp_core/trim_glide_tests.cpp
   dsp_core/adau_registers_tests.cpp
   dsp_core/dsp_service_start_tests.cpp
   dsp_core/audio_controls_tests.cpp
