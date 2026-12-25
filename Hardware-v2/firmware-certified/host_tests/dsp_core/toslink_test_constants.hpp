@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67B9-9638-3146-4BDD
+// uses-cert: stamp-file GOLD B321-A430-457A-F7A3
 /// @file
 /// Register, words and log entries of the tests of the optical power. Values
 /// only: no function lives here.
@@ -28,5 +28,11 @@ constexpr const char* kLoggedTxOff = "txen.write off";
 
 /// Writes of a command whose readback never agrees.
 constexpr std::size_t kTxAttempts = 2;
+
+/// Bus writes of a mute of the optical output: two safeloads of one cell.
+constexpr std::size_t kTxMuteWrites = 6;
+
+/// Reasons to refuse a command.
+constexpr std::size_t kTxRefusals = 4;
 
 }  // namespace dsp::test

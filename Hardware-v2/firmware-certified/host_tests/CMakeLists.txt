@@ -852,6 +852,7 @@ add_library(dsp_core
   ../components/dsp_core/src/source_crossfade.cpp
   ../components/dsp_core/src/eq_bank_switch.cpp
   ../components/dsp_core/src/toslink_enable_register.cpp
+  ../components/dsp_core/src/toslink_power.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
   ../components/dsp_core/src/toslink_delay_control.cpp
@@ -961,6 +962,7 @@ add_executable(dsp_core_tests
   dsp_core/source_crossfade_tests.cpp
   dsp_core/eq_bank_switch_tests.cpp
   dsp_core/toslink_enable_register_tests.cpp
+  dsp_core/toslink_power_tests.cpp
   dsp_core/scene_input_tests.cpp
   dsp_core/scene_output_tests.cpp
   dsp_core/scene_optical_tests.cpp
@@ -2521,6 +2523,10 @@ add_test(NAME no_whole_erase_tests COMMAND no_whole_erase_tests)
 add_test(NAME command_authority_callers COMMAND ${CMAKE_COMMAND}
   -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
   -P ${CMAKE_CURRENT_SOURCE_DIR}/check_command_callers.cmake)
+# SPDIF_TX_EN has one user; no other control register write appears.
+add_test(NAME toslink_register_users COMMAND ${CMAKE_COMMAND}
+  -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
+  -P ${CMAKE_CURRENT_SOURCE_DIR}/check_toslink_register_users.cmake)
 target_sources(bt1058 PRIVATE
   ../components/bt1058/src/bt_command_channel.cpp)
 

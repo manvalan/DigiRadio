@@ -34,6 +34,7 @@ idf_component_register(SRCS
     "src/source_crossfade.cpp"
     "src/eq_bank_switch.cpp"
     "src/toslink_enable_register.cpp"
+    "src/toslink_power.cpp"
     "src/compressor.cpp"
     "src/compressor_setup.cpp"
     "src/toslink_delay_control.cpp"
