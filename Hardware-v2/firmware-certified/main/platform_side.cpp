@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBA3-FFBA-2986-AD27
+// uses-cert: stamp-file GOLD B49D-4B70-5D94-AEFF
 /// @file
 /// Construction of the platform groups, without any I/O but the bus open.
 
@@ -36,12 +36,12 @@ MemorySide::MemorySide(platform::II2cBus& bus)
 
 /// The gate is built over the switch and the pins; the drivers over the
 /// late bus, so nothing here touches a pin or the bus.
-// uses-cert: stamp GOLD 8044-15B0-E3B1-E3F2
-PlatformSide::PlatformSide()
+// uses-cert: stamp GOLD 4B7B-8D51-AFF0-6746
+PlatformSide::PlatformSide(const core::IRestartPending& restart)
     : enable(platform::kPinEnableAnalog),
       rails(enable),
       analog(),
-      gate(rails, analog.pins()),
+      gate(rails, analog.pins(), restart),
       bus(),
       charge(gate, bus.late),
       memory(bus.late)

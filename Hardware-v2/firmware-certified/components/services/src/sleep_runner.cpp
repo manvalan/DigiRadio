@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF3E-523D-C95B-CB60
+// uses-cert: stamp-file GOLD D7CE-FDAF-20EC-EC10
 /// @file
 /// The state machine of the sleep.
 
@@ -8,14 +8,14 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 9B81-3759-7A92-4CC3
+// uses-cert: stamp GOLD 3EED-4E50-94C4-4954
 SleepRunner::SleepRunner(ISleepInbox& inbox, SleepOutput& output,
-                         ISleepEnd& end) noexcept
-    : inbox_(inbox), output_(output), end_(end)
+                         ISleepEnd& end, ISoundHold& fading) noexcept
+    : inbox_(inbox), output_(output), end_(end), fading_(fading)
 {
 }
 
-// uses-cert: stamp GOLD FFB0-42C8-B0E1-DFA2
+// uses-cert: stamp GOLD 4BC9-43CA-6DCF-726C
 void SleepRunner::tick(core::Instant<core::ms> now)
 {
     if (const auto asked = inbox_.take()) {
@@ -25,10 +25,13 @@ void SleepRunner::tick(core::Instant<core::ms> now)
     if (phase_ == SleepPhase::Resuming) {
         rouse();
     }
+    if (phase_ != SleepPhase::Fading) {
+        fading_.release();
+    }
     publish(now);
 }
 
-// uses-cert: stamp GOLD A1AA-5FA1-FD0A-4F1B
+// uses-cert: stamp GOLD 2D35-84D9-E96B-663E
 void SleepRunner::accept(const SleepRequest& asked,
                          core::Instant<core::ms> now)
 {
@@ -44,7 +47,7 @@ void SleepRunner::accept(const SleepRequest& asked,
     }
 }
 
-// uses-cert: stamp GOLD A9E7-FFE3-1DD2-A972
+// uses-cert: stamp GOLD 0758-4131-326C-8383
 void SleepRunner::start(SleepMinutes length, core::Instant<core::ms> now)
 {
     timer_.start(length, now);
@@ -53,7 +56,7 @@ void SleepRunner::start(SleepMinutes length, core::Instant<core::ms> now)
     phase_ = untouched ? SleepPhase::Running : SleepPhase::Resuming;
 }
 
-// uses-cert: stamp GOLD 35C6-46E3-5C7F-22BE
+// uses-cert: stamp GOLD E569-7A9D-2D65-EBC5
 void SleepRunner::cancel()
 {
     timer_.cancel();
@@ -62,19 +65,19 @@ void SleepRunner::cancel()
     phase_ = untouched ? SleepPhase::Idle : SleepPhase::Resuming;
 }
 
-// uses-cert: stamp GOLD BC0B-016A-758D-E1E5
+// uses-cert: stamp GOLD 24B0-A31B-6D26-18B3
 void SleepRunner::stop()
 {
     const bool faded =
         phase_ == SleepPhase::Fading || phase_ == SleepPhase::Resuming;
     timer_.cancel();
     phase_ = SleepPhase::Idle;
-    if (faded && !output_.restore()) {
-        ++failures_;
+    if (faded) {
+        restoreVolume();
     }
 }
 
-// uses-cert: stamp GOLD 3F63-840A-3264-0AD7
+// uses-cert: stamp GOLD 9B26-6120-9362-0CDB
 void SleepRunner::advance(core::Instant<core::ms> now)
 {
     const SleepStep step = timer_.tick(now);
@@ -86,13 +89,20 @@ void SleepRunner::advance(core::Instant<core::ms> now)
     if (fading == nullptr || phase_ == SleepPhase::Resuming) {
         return;
     }
+    fadeTo(fading->progress);
+}
+
+// uses-cert: stamp GOLD 9569-0450-A13A-41E3
+void SleepRunner::fadeTo(FadeProgress progress)
+{
     phase_ = SleepPhase::Fading;
-    if (!output_.fade(fading->progress)) {
+    fading_.hold();
+    if (!output_.fade(progress)) {
         ++failures_;
     }
 }
 
-// uses-cert: stamp GOLD DBCD-D36F-7ACD-E158
+// uses-cert: stamp GOLD 9792-4BC1-CB5A-C30B
 void SleepRunner::finish(core::Instant<core::ms> now)
 {
     phase_ = SleepPhase::Idle;
@@ -101,14 +111,23 @@ void SleepRunner::finish(core::Instant<core::ms> now)
     }
     // The switch-off mutes first, so the volume goes back unheard.
     end_.sleepEnded(now);
+    restoreVolume();
+}
+
+// uses-cert: stamp GOLD BFBD-0A7F-DE2F-CE83
+void SleepRunner::restoreVolume()
+{
+    fading_.release();
     if (!output_.restore()) {
         ++failures_;
+        phase_ = SleepPhase::Resuming;
     }
 }
 
-// uses-cert: stamp GOLD A1D3-5E58-9F96-60CC
+// uses-cert: stamp GOLD 3109-556D-D48F-F965
 void SleepRunner::rouse()
 {
+    fading_.release();
     if (!output_.resume()) {
         ++failures_;
         return;
@@ -116,7 +135,7 @@ void SleepRunner::rouse()
     phase_ = timer_.active() ? SleepPhase::Running : SleepPhase::Idle;
 }
 
-// uses-cert: stamp GOLD 5596-898A-B67D-6EF8
+// uses-cert: stamp GOLD C13B-5B06-EAB4-A4EE
 void SleepRunner::publish(core::Instant<core::ms> now)
 {
     const auto left =

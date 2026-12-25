@@ -108,7 +108,7 @@ struct RecoverySchedule {
 };
 
 /// The installer: its ports, the job of the long worker and its schedule.
-// uses-cert: stamp GOLD 7F9A-4A70-7E48-BF98
+// uses-cert: stamp GOLD 667B-8093-08C5-890F
 struct RecoverySide {
     /// Builds it; reads, writes and submits nothing.
     RecoverySide(const ServicesParts& parts, const ServicesViews& views,

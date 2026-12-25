@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE87-3580-6149-F0E6
+// uses-cert: stamp-file GOLD CC2E-F366-EF63-DFA7
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -11,6 +11,7 @@
 #include "ble_maint/ble_service.hpp"
 #include "bt1058/bt_endpoints.hpp"
 #include "bt1058/bt_remote_cells.hpp"
+#include "bt_api/speaker_listening_adapter.hpp"
 #include "ble_maint/brute_force_guard.hpp"
 #include "ble_maint/compact_status_endpoint.hpp"
 #include "ble_maint/hash_password_check.hpp"
@@ -44,6 +45,7 @@
 #include "boot/recovery_endpoint.hpp"
 #include "boot/roaming_service.hpp"
 #include "board_parts.hpp"
+#include "boot_switch.hpp"
 #include "bt_speaker_side.hpp"
 #include "start_status.hpp"
 #include "composition/bt_check.hpp"
@@ -146,15 +148,15 @@ struct TimeSeams {
 
 /// Flash-backed state of the boot: slots, boot control, OTA sink, reset
 /// history with its guard, safe credentials and the BOOT button.
-// uses-cert: stamp GOLD 856A-151D-1E97-D83F
+// uses-cert: stamp GOLD 32C6-3BAC-0E6F-4187
 struct Persistence {
     /// Builds the state over the storage and radio seams.
     Persistence(StorageSeams& storage, RadioSeams& radio);
 
     /// Slot table over the OTA seam.
     boot_shell::IdfSlotTable table;
-    /// Boot control: select, confirm, reject, restart.
-    boot_shell::IdfBootControl control;
+    /// Boot control and its pending restart.
+    BootSwitch boot;
     /// Sink of the firmware upload, which checks the slots first.
     boot_shell::IdfOtaSink sink;
     /// Reset history in the boot guard's NVS namespace.
@@ -245,7 +247,7 @@ struct Maintenance {
 
 /// What reads the published state of the module by itself: its two routes of
 /// the boot server and its diag check.
-// uses-cert: stamp GOLD 6FFA-4078-A4EA-C942
+// uses-cert: stamp GOLD BE20-18A7-9348-AA35
 struct BtModuleViews {
     /// Builds them over the cells.
     BtModuleViews(const boot::BtStatusCell& status,
@@ -261,10 +263,21 @@ struct BtModuleViews {
     composition::BtCheck check;
 };
 
+/// What the task of the module publishes of the link, and the port over it.
+// uses-cert: stamp GOLD 6492-D8B4-5CC3-0683
+struct BtLinkCells {
+    /// The A2DP state and the pairing window.
+    bt1058::BtLinkStateCell state;
+    /// Whether the speaker is listening, and since when.
+    bt1058::BtListeningCell listening;
+    /// The same, as the services read it: the port for the power policy.
+    bt_api::SpeakerListeningAdapter speakerListening{listening};
+};
+
 /// The Bluetooth module as the rest of the board sees it: where it is, the
 /// member of the health card that shows it, the orders to its task and the
 /// speaker side.
-// uses-cert: stamp GOLD 3BA9-7F0F-D775-7186
+// uses-cert: stamp GOLD D359-20B9-5386-6A93
 struct Bluetooth {
     /// Builds the views and the speaker side over the cells; reads and
     /// writes nothing.
@@ -274,12 +287,12 @@ struct Bluetooth {
 
     /// Where the module is, written by its service.
     boot::BtStatusCell status;
+    /// The link and the speaker, written by the service.
+    BtLinkCells cells;
     /// The "bt" member of the health card.
-    boot::BtHealthSection section{status};
+    boot::BtHealthSection section{status, cells.listening};
     /// Where bt-pair leaves the request for the task of the module.
     bt1058::BtPairRequestCell pairRequest;
-    /// The A2DP state and the pairing window, written by the service.
-    bt1058::BtLinkStateCell link;
     /// The orders to the task of the module.
     bt1058::BtJobBoard jobs;
     /// The routes of the boot server and the diag check.
@@ -290,7 +303,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD 2466-D928-E506-9455
+// uses-cert: stamp GOLD 4542-5969-A758-969E
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -369,7 +382,7 @@ struct Seams {
 
 /// The groups every other group stands on: persistence, link, roaming,
 /// maintenance, Bluetooth, platform and confirmation.
-// uses-cert: stamp GOLD 696F-72DC-93D3-6ACA
+// uses-cert: stamp GOLD 768C-8556-49DB-031E
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
@@ -428,7 +441,7 @@ struct BleSide {
 };
 
 /// The whole board; it lives in the frame of the parking entry point.
-// uses-cert: stamp GOLD D40C-A047-80FD-7D94
+// uses-cert: stamp GOLD 5164-796E-257F-C0BA
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
