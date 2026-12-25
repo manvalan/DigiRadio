@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 4CC0-2D6D-92D4-5410
+# uses-cert: stamp-file GOLD 4669-E936-1699-F52B
 """What the cell maps of each DSP program hold: the names listed here must
 all exist in its export. Values only, no function."""
 
@@ -11,14 +11,15 @@ import group_map_v6_constants as groups_v6
 import program_constants as programs
 
 
-# uses-cert: stamp GOLD 40AA-FE5A-45C9-D8A7
+# uses-cert: stamp GOLD EC51-7CEB-3B31-E001
 class CellProgram(NamedTuple):
     """The cell maps of one program. Without banks the main map holds the
-    single equalizer of the block EQ."""
+    single equalizer of the block EQ. A program without cell_map has no
+    header in the firmware."""
 
     release: str
     namespace: str
-    cell_map: str
+    cell_map: str | None
     group_file: str
     cells: tuple
     banks: tuple
@@ -28,7 +29,7 @@ class CellProgram(NamedTuple):
 CELL_PROGRAMS = {
     programs.DEFAULT_PROGRAM: CellProgram(
         release="v5", namespace="dsp",
-        cell_map=cells.DEFAULT_OUTPUT, group_file=groups.HEADER_FILE,
+        cell_map=None, group_file=groups.HEADER_FILE,
         cells=cells.CELLS, banks=(), groups=groups.GROUPS),
     "v6": CellProgram(
         release="v6", namespace="dsp::v6",

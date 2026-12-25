@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0675-85BD-68BF-F879
+// uses-cert: stamp-file GOLD 5654-9FB9-7590-C2A8
 /// @file
 /// Cells of program v6 written by the audio controls, repeated on purpose.
 /// Values only: no function lives here.
@@ -24,6 +24,9 @@ constexpr std::uint16_t kInputBluetoothLeftCell = 117;
 /// A speaker volume, in tenths of a dB and in dB.
 constexpr std::int32_t kSpeakerTenths = -125;
 constexpr double kSpeakerDb = -12.5;
+
+/// The master volume the v6 export ships, in dB.
+constexpr double kShippedMasterDb = -30.0;
 
 /// A level below 0 dB for the radio input.
 constexpr double kRadioCutDb = 6.0;

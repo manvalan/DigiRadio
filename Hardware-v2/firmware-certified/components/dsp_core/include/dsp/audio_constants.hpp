@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B24-DC84-C429-CD5A
+// uses-cert: stamp-file GOLD 51C6-5F06-B4EF-CC28
 /// @file
 /// Levels, waits and cell pairs of the audio controls. Values only: no
 /// function lives here.
@@ -18,9 +18,10 @@ namespace dsp {
 /// word of a level gives that level again.
 constexpr double kReadStepsPerDb = 100.0;
 
-/// Volume the export gives the program. The download replaces it with silence
-/// (kStartSilent); VolumeRamp::volumeDb() reports it before the first ramp.
-constexpr double kStartVolumeDb = -6.0;
+/// Volume the v6 export gives the program (MASTERVOL, 0x0008186E). The
+/// download replaces it with silence (kStartSilent); VolumeRamp::volumeDb()
+/// reports it before the first ramp.
+constexpr double kStartVolumeDb = -30.0;
 
 /// Lowest audible volume; anything below it is silence.
 constexpr double kMinVolumeDb = -80.0;

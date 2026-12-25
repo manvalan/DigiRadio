@@ -1,12 +1,8 @@
-# uses-cert: stamp-file GOLD 96C5-AFC5-AD11-E361
+# uses-cert: stamp-file GOLD 84AA-1ABD-5806-BA9E
 """Values of the DSP cell map generator. Values only, no function."""
 
 PARAM_SUFFIX = "_PARAM.h"
 ADDRESS_PATTERN = r"MOD_{name}_ADDR"
-
-# Relative to the folder that holds the generator.
-DEFAULT_OUTPUT = (
-    "../../components/dsp_core/include/dsp/cell_map_v5_constants.hpp")
 
 # The project builder, which states the compressor curve.
 DEFAULT_CURVE = "../../../dsp/build_digiradio_adau1452_v5.py"

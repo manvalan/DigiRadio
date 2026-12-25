@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2887-32CD-B4D6-EB0E
+// uses-cert: stamp-file GOLD 19AC-477E-4F67-91D4
 /// @file
 /// The download of program v6 as the firmware makes it: the master volume,
 /// shipped above silence, reaches the chip silent.
@@ -97,6 +97,17 @@ TEST(V6Start, AFailedRadioLevelFailsTheSetup)
     // The level of the radio is the last thing the setup writes.
     bench.board.bus.failOnCall(transfers(whole) - before + transfers(bench));
     EXPECT_FALSE(bench.sound.startup.apply());
+}
+
+/// Before the first volume command the controls tell the level the export
+/// ships, -30 dB.
+// uses-cert: stamp GOLD D5E3-BA1B-B51D-DE77
+TEST(V6Start, BeforeTheFirstRampTheVolumeIsTheShippedOne)
+{
+    dsp::test::Bench bench;
+    const dsp::AudioControls controls{
+        {bench.parts.bus, bench.board.delay, bench.parts.probe}};
+    EXPECT_EQ(controls.volumeDb(), dsp::test::kShippedMasterDb);
 }
 
 /// After the whole start-up the radio input is open, as shipped: the silence

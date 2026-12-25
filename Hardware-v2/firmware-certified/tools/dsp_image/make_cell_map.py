@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD C2D9-7A0C-3694-B131
+# uses-cert: stamp-file GOLD 895D-034A-A20C-AFF7
 """Writes the C++ header of the DSP parameter cells from the PARAM header of
 the SigmaStudio+ export.
 
@@ -90,13 +90,14 @@ def _options(argv):
     return _completed(parser.parse_args(argv))
 
 
-# uses-cert: stamp GOLD F76D-1AFF-4B76-6923
+# uses-cert: stamp GOLD 7D48-13AF-2B4D-833B
 def _completed(options):
     """Takes from the program what the command line did not name."""
     program = maps.CELL_PROGRAMS[options.program]
     options.export = (
         options.export or HERE / programs.PROGRAMS[options.program].export)
-    options.output = options.output or HERE / program.cell_map
+    if program.cell_map:
+        options.output = options.output or HERE / program.cell_map
     return options
 
 
@@ -113,10 +114,14 @@ def _write_groups(options, text):
                 header, options.compare_groups / name)
 
 
-# uses-cert: stamp GOLD 3FCB-452B-56DB-33E1
+# uses-cert: stamp GOLD DCDF-FD97-9DA9-CB22
 def main(argv=None):
     """Writes the header; returns 1 on a bad export or a difference."""
     options = _options(argv)
+    if options.output is None:
+        print("make_cell_map: the firmware keeps no cell map of this "
+              "program: name --output", file=sys.stderr)
+        return 1
     stem = programs.PROGRAMS[options.program].stem
     source = options.export / (stem + cells.PARAM_SUFFIX)
     try:
