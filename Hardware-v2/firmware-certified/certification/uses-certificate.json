@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3644
+      "gold": 3650
     },
     "class": {
-      "gold": 4014
+      "gold": 4018
     },
     "function": {
-      "gold": 15392
+      "gold": 15400
     }
   },
   "failures": {},
@@ -113457,6 +113457,31 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/include/dsp/toslink_constants.hpp",
+      "path": "components/dsp_core/include/dsp/toslink_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        22
+      ],
+      "sha256": "32a687e30a028afc60f5c506c08a14ec698a0873d0431b652fdbae8087c49bbd",
+      "metrics": {
+        "length_lines": 22,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D8A4-CBB2-05D3-3EEF",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/include/dsp/toslink_delay_control.hpp",
       "path": "components/dsp_core/include/dsp/toslink_delay_control.hpp",
       "language": "cpp",
@@ -113540,6 +113565,146 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/toslink_enable_register.hpp",
+      "path": "components/dsp_core/include/dsp/toslink_enable_register.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        32
+      ],
+      "sha256": "125c7a00c9e0f13095cfcbc46d638119b003b0e3e5ec3bec5f6db22effe5d7a7",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EADA-4ADA-8F14-8C34",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::mixer::ToslinkEnableRegister",
+          "path": "components/dsp_core/include/dsp/toslink_enable_register.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            30
+          ],
+          "sha256": "800c4db5c0e35d2d7823a03d40143ff9bc34f88e41ea2c8f96a708ba97c011f8",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D41A-09CE-5D6C-ECC9",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::mixer::ToslinkEnableRegister::ToslinkEnableRegister",
+              "path": "components/dsp_core/include/dsp/toslink_enable_register.hpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                19
+              ],
+              "sha256": "cac4b8de72c5430c7e3b21d085799b8c5e0decbcac7f138628ec007ee0a6249f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5DF1-E268-BAEB-EBB8",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/toslink_register_port.hpp",
+      "path": "components/dsp_core/include/dsp/toslink_register_port.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        27
+      ],
+      "sha256": "2855fb16f78819e42bc02eb8467605ecb2ff6407ad94986b7cb172970cf69c31",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1400-23EC-E066-60C6",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::mixer::IToslinkEnableRegister",
+          "path": "components/dsp_core/include/dsp/toslink_register_port.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            25
+          ],
+          "sha256": "902cf0c36a7d9fca42096d600f60f663b7747d8d4cf3329ec525918882f84c6a",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 3,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D390-4FA2-8582-A5A6",
+          "children": []
         }
       ]
     },
@@ -138305,6 +138470,123 @@
               "level": "gold",
               "certified": true,
               "stamp": "E8DC-4BBC-A24D-6B57",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/src/toslink_enable_register.cpp",
+      "path": "components/dsp_core/src/toslink_enable_register.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        33
+      ],
+      "sha256": "586d069cedcc4cd87a8d122271f544a4648dfcb460d6562234e3a7851d1a8148",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6DF3-23BB-E92E-C2CC",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::mixer::ToslinkEnableRegister",
+          "path": "components/dsp_core/src/toslink_enable_register.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            31
+          ],
+          "sha256": "03df0ae2d951c384b1d97eac069113dac9a6da825b3113e2718db01820d704a3",
+          "metrics": {
+            "length_lines": 20
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "70D3-6EB4-DF4C-B8DC",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::mixer::ToslinkEnableRegister::read",
+              "path": "components/dsp_core/src/toslink_enable_register.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                25
+              ],
+              "sha256": "21606ca1a77ced6d4e574a385d146311901802155c8e22f23984d20dcc143f9e",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 14,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AB84-154B-E4A2-5D37",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::mixer::ToslinkEnableRegister::write",
+              "path": "components/dsp_core/src/toslink_enable_register.cpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                31
+              ],
+              "sha256": "adde2273db8b7dbc2a92c87b08ce820bdf4415e7163c03b66431280cf1028772",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "88AB-F262-D748-8F68",
               "children": []
             }
           ]
@@ -482300,7 +482582,7 @@
       "language": "cpp",
       "lines": [
         2,
-        302
+        303
       ],
       "sha256": "2bfeb000a930837967aebc7c39fd814ea67cf64f22d799e7e494d5101ab39e82",
       "metrics": {
@@ -482481,7 +482763,7 @@
           "language": "cpp",
           "lines": [
             94,
-            150
+            151
           ],
           "sha256": "bfd73b0769b5a5c70ba3366d5d4c8e0507df77d9dd6611ea6e3d2ffceb76a604",
           "metrics": {
@@ -482610,8 +482892,8 @@
               "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
               "language": "cpp",
               "lines": [
-                128,
-                132
+                129,
+                133
               ],
               "sha256": "beb0373ed51c8be66bc31358f4e095ee52d982bb1e7d40b68670243fa0e4bf6b",
               "metrics": {
@@ -482645,8 +482927,8 @@
               "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
               "language": "cpp",
               "lines": [
-                136,
-                140
+                137,
+                141
               ],
               "sha256": "65ccff9b16ca50e0d65e584b013c7829418845700be0ad2ef783104ec51d6d4d",
               "metrics": {
@@ -482680,8 +482962,8 @@
               "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
               "language": "cpp",
               "lines": [
-                145,
-                149
+                146,
+                150
               ],
               "sha256": "a35c27ca22f0bccaa76dd11a16ccd727857d1f66b6ff963fe63b5adc8aa0bc4e",
               "metrics": {
@@ -482717,8 +482999,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            153,
-            170
+            154,
+            171
           ],
           "sha256": "086fed685bd3d334b84288238faa045f83ae09eb5d1ca9cc734c96fdda777943",
           "metrics": {
@@ -482752,8 +483034,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            173,
-            182
+            174,
+            183
           ],
           "sha256": "8c1ec71ed319bc1617dd2c8c454edf4af5118aa995395ad0faf618bee1f69c88",
           "metrics": {
@@ -482787,8 +483069,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            185,
-            199
+            186,
+            200
           ],
           "sha256": "7f656484dd5025580aab5a368bc1bf9394a092e352f75e662fa4d33039c5f154",
           "metrics": {
@@ -482822,8 +483104,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            202,
-            210
+            203,
+            211
           ],
           "sha256": "f9eb0362d55caac99916d61719c346185f4fa1f18fe87b1a1138fb3fe145572d",
           "metrics": {
@@ -482857,8 +483139,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            213,
-            223
+            214,
+            224
           ],
           "sha256": "f619c0f58ecc3d4e931d06b439a975372c472715e3cb6de5a0fe77348bbf52b4",
           "metrics": {
@@ -482892,8 +483174,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            226,
-            236
+            227,
+            237
           ],
           "sha256": "3013c4750f724c6e44530ee8583736e13efa240f06cde767b6ff8640130ec2c4",
           "metrics": {
@@ -482927,8 +483209,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            239,
-            246
+            240,
+            247
           ],
           "sha256": "fe23c9bfaa749fcd987b12752d7e60a64acc93dfc97ae70b74758ab1a8975f01",
           "metrics": {
@@ -482962,8 +483244,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            249,
-            255
+            250,
+            256
           ],
           "sha256": "25ac407e98c1ce1f805f2dca223c299b2282ba3cafdf5054e3c7afe99ff50c30",
           "metrics": {
@@ -482997,8 +483279,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            258,
-            266
+            259,
+            267
           ],
           "sha256": "fc7546b03d01083bd14ca5bd220f261bc667617b577f1d17dbdbe52f69ecdcf3",
           "metrics": {
@@ -483032,8 +483314,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            269,
-            277
+            270,
+            278
           ],
           "sha256": "5149503dc4852d238eecbe5d057373856323565f9caf655fe015d7a01dd64d25",
           "metrics": {
@@ -483067,8 +483349,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            280,
-            287
+            281,
+            288
           ],
           "sha256": "94fd051be493c762216dfa63f93e06dbd873c5289cdb3c10b2478bd1ddcf0a37",
           "metrics": {
@@ -483102,8 +483384,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            290,
-            300
+            291,
+            301
           ],
           "sha256": "d537cdee3bf61e386b9c5f2eeb6200b542d122a901ac2be98abc20084ed10e52",
           "metrics": {
@@ -510487,6 +510769,259 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_core/toslink_enable_register_tests.cpp",
+      "path": "host_tests/dsp_core/toslink_enable_register_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        62
+      ],
+      "sha256": "d2b7bba878ecb1b4363258e1745f8c742db054c6fa88cd2dabe9768c13ca3c69",
+      "metrics": {
+        "length_lines": 62,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2BC1-76B4-B165-525E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "ToslinkRegister",
+          "path": "host_tests/dsp_core/toslink_enable_register_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            30
+          ],
+          "sha256": "5bf91998bdcb737f8b5215ddb359079bc53cd7c280282bb0d1ad5ecc55bd0814",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 15,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CADA-8C6A-DC45-112B",
+          "children": [
+            {
+              "kind": "function",
+              "name": "ToslinkRegister::readOf",
+              "path": "host_tests/dsp_core/toslink_enable_register_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                29
+              ],
+              "sha256": "e35c608341ecb463bdc3708cb6d96511a00a70efd6ac92949a3b5c316af2f2b3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6B3F-A4CE-2CF5-707E",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ToslinkRegister,OnIsOneAtTheTransmitterEnable)",
+          "path": "host_tests/dsp_core/toslink_enable_register_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            42
+          ],
+          "sha256": "f5f2833e337e9f7e51080fbd6b04cf8e83e1515cb090a5369dc47a592e5e2cba",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AE7E-502D-056F-7C31",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ToslinkRegister,ItReadsOnAndOff)",
+          "path": "host_tests/dsp_core/toslink_enable_register_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            48
+          ],
+          "sha256": "5f734dfcf233d0179820312211547cc2a6d6adaebed03f886869ccc31610a4b3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A5A5-A128-3C13-6CCF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ToslinkRegister,AWordTheRegisterCannotHoldIsUnhealthy)",
+          "path": "host_tests/dsp_core/toslink_enable_register_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            50,
+            54
+          ],
+          "sha256": "26acd482178f256261072ea6085fdedb298a014d18d5b9daa27a05c4f3b6e052",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4315-CE27-95E3-F7CB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ToslinkRegister,ABusErrorIsPassedOn)",
+          "path": "host_tests/dsp_core/toslink_enable_register_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            60
+          ],
+          "sha256": "e5528bfad456786f8a6254aff129f8183d4dd586eb5cebceeee882b31e64315f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0657-C2BA-EA82-403F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_core/toslink_test_constants.hpp",
+      "path": "host_tests/dsp_core/toslink_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        31
+      ],
+      "sha256": "3b8ec2547e06b676009063563ca1e04617c1b75226f0ab16e521b68b83234b47",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "67B9-9638-3146-4BDD",
+      "children": []
     },
     {
       "kind": "module",
@@ -735113,5 +735648,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "A697-C19A-6A06-7DB2"
+  "certificate_id": "3385-8952-1213-73DF"
 }
