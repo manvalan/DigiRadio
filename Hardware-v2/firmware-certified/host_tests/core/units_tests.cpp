@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5995-C5B2-8C72-ECA4
+// uses-cert: stamp-file GOLD 9C03-ED40-5DD5-B1F9
 /// @file
 /// Host tests of the units and of the quantities.
 
@@ -93,6 +93,18 @@ static_assert(FromChronoValid<ms, std::chrono::seconds>);
 static_assert(!FromChronoValid<s, std::chrono::milliseconds>);
 static_assert(!FromChronoValid<ms, std::chrono::duration<double>>);
 
+static_assert(std::is_same_v<Power<mW>, Quantity<mW>>);
+static_assert(std::is_same_v<Charge<mAh>, Quantity<mAh>>);
+static_assert(std::is_same_v<Energy<mWh>, Quantity<mWh>>);
+static_assert(sizeof(Power<mW>) == sizeof(std::int32_t));
+static_assert(!Addable<Power<mW>, Current<mA>>);
+static_assert(!Addable<Charge<mAh>, Energy<mWh>>);
+static_assert(!EqualComparable<Power<mW>, Energy<mWh>>);
+static_assert(!EqualComparable<Charge<mAh>, Current<mA>>);
+static_assert(!ExactlyConvertible<mWh, mAh>);
+static_assert(!Truncatable<mW, mWh>);
+static_assert(!ExactlyConvertible<mA, mAh>);
+
 // uses-cert: stamp GOLD 47D3-1FF3-A43A-8086
 TEST(Quantity, AddsSubtractsAndScalesTheSameUnit)
 {
@@ -157,6 +169,15 @@ TEST(Quantity, CrossesToChronoAndBack)
     EXPECT_EQ(fromChrono<ms>(time), Delay<ms>{kLongMs});
     EXPECT_EQ(fromChrono<ms>(std::chrono::seconds(kSeconds)).value(),
               kSecondsInMs);
+}
+
+// uses-cert: stamp GOLD BAAC-A62F-7174-3D09
+TEST(Quantity, PowerChargeAndEnergyAddAndConvertInTheirOwnUnit)
+{
+    constexpr Power<mW> load{kLoadMw};
+    static_assert((load + load).value() == kTwoLoadsMw);
+    EXPECT_EQ(convertTo<mAh>(Charge<mAh>{kCellMah}).value(), kCellMah);
+    EXPECT_EQ(truncateTo<mWh>(Energy<mWh>{-kCellMwh}).value(), -kCellMwh);
 }
 
 }  // namespace

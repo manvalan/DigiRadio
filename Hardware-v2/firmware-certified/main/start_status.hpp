@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 5AF8-5F7C-332E-9C18
+// uses-cert: stamp-file GOLD 0D5E-AEB6-4B0D-9991
 /// @file
 /// Cells the start path and the Wi-Fi task write and the health card reads.
 #pragma once
 
 #include "boot/brownout_tally.hpp"
 #include "boot/credential_presence.hpp"
+#include "boot/install_status.hpp"
 #include "boot/mirror_status_cell.hpp"
 #include "boot/network_stack_status.hpp"
 #include "boot/safe_copy_section.hpp"
@@ -23,7 +24,7 @@ struct SafeCopyReport {
 };
 
 /// What the start and the Wi-Fi task publish for the health card.
-// uses-cert: stamp GOLD 68F9-2601-604E-D420
+// uses-cert: stamp GOLD 4945-1C98-10A6-E8B4
 struct StartStatus {
     /// Whether the start found Wi-Fi credentials.
     boot::CredentialPresenceCell wifiPresence;
@@ -37,6 +38,8 @@ struct StartStatus {
     setup_ap::ApStateCell apState;
     /// Whether the safe image holds the network in use.
     SafeCopyReport safeCopy;
+    /// Where the installer of the recovery image is.
+    boot::InstallStatusCell install;
 };
 
 }  // namespace firmware

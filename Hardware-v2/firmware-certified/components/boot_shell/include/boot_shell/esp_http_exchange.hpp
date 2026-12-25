@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E5C-AF3E-38B2-234D
+// uses-cert: stamp-file GOLD 2FF9-045A-20EF-B473
 /// @file
 /// One HTTP request and its answer, as the ESP-IDF server hands it over.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <span>
+#include <string>
 #include <string_view>
 
 #include "boot/http_types.hpp"
@@ -15,11 +16,14 @@
 namespace boot_shell {
 
 /// The request being served. Reading the body consumes it block by block.
-// uses-cert: stamp GOLD 2860-5790-2B10-EE51
+// uses-cert: stamp GOLD 2B6C-4343-62A5-E7CC
 class IEspHttpExchange {
 public:
     /// Lets the concrete exchange release its resources.
     virtual ~IEspHttpExchange() = default;
+
+    /// The query of the request, without the "?"; empty when there is none.
+    [[nodiscard]] virtual std::string queryText() const = 0;
 
     /// Declared length of the request body, from its header.
     [[nodiscard]] virtual std::size_t contentLength() const = 0;

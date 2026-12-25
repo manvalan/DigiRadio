@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A10-393C-4487-85CC
+// uses-cert: stamp-file GOLD 2750-3F31-499A-FE4A
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -151,11 +151,10 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 99A8-552C-26D7-AF48
+// uses-cert: stamp GOLD 0AC1-F351-6A7E-13FF
 TEST_F(ApiServerTest, RegistersEveryRowWithItsPathAndMethod)
 {
     ASSERT_TRUE(server_.start().has_value());
-
     ASSERT_EQ(http_.state.routes.size(), api::kApiRouteCount);
     for (std::size_t row = 0; row < api::kApiRouteCount; ++row) {
         EXPECT_EQ(http_.state.routes[row].path,

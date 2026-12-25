@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8AA9-304C-2735-4A96
+// uses-cert: stamp-file GOLD A6F9-E9AB-1777-42F8
 /// @file
 /// Endpoint that receives a firmware image and boots it from the other slot.
 #pragma once
@@ -23,7 +23,7 @@ namespace boot {
 /// neither running nor safe. The write is checked twice, once when the slot
 /// is chosen and once right before the first byte, so a changed table can
 /// never send bytes into the safe image.
-// uses-cert: stamp GOLD 243C-D3D7-3F00-B322
+// uses-cert: stamp GOLD 9BF1-C0BE-9372-AB52
 class OtaEndpoint {
 public:
     /// Binds the endpoint to the slot table, the sink, the boot control and
@@ -35,7 +35,8 @@ public:
     /// With a restart pending the answer is a conflict and nothing is
     /// written: the slot just activated must stay as it is. On a low
     /// battery the answer is a conflict too: an update cut short by a flat
-    /// cell would leave half an image.
+    /// cell would leave half an image. While the recovery image is being
+    /// installed the answer is the conflict recovery_installing.
     [[nodiscard]] HttpResponse upload(IBodyReader& body);
 
 private:

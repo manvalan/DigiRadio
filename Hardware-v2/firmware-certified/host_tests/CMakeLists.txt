@@ -133,6 +133,7 @@ add_library(boot_core
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
   ../components/boot_core/src/recovery_endpoint.cpp
+  ../components/boot_core/src/safe_slot_arbiter.cpp
   ../components/boot_core/src/health_endpoint.cpp
   ../components/boot_core/src/endpoint_response.cpp
   ../components/boot_core/src/safe_slot.cpp
@@ -154,6 +155,7 @@ add_library(boot_core
   ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
+  ../components/boot_core/src/install_status.cpp
   ../components/boot_core/src/boot_restart_pending.cpp
   ../components/boot_core/src/brownout_tally.cpp
   ../components/boot_core/src/app_identity.cpp
@@ -527,6 +529,12 @@ add_executable(self_test_runner_tests boot_shell/self_test_runner_tests.cpp)
 target_link_libraries(self_test_runner_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME self_test_runner_tests COMMAND self_test_runner_tests)
+add_executable(self_test_installer_tests
+  boot_shell/self_test_installer_tests.cpp)
+target_link_libraries(self_test_installer_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME self_test_installer_tests
+  COMMAND self_test_installer_tests)
 add_executable(nvs_blob_store_tests boot_shell/nvs_blob_store_tests.cpp)
 target_link_libraries(nvs_blob_store_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
@@ -1238,7 +1246,13 @@ add_library(power_core
   ../components/power_core/src/charge_level.cpp
   ../components/power_core/src/full_mark.cpp
   ../components/power_core/src/gauge_keeper.cpp
-  ../components/power_core/src/battery_runtime.cpp)
+  ../components/power_core/src/battery_runtime.cpp
+  ../components/power_core/src/electrical_history.cpp
+  ../components/power_core/src/history_cell.cpp
+  ../components/power_core/src/history_sampler.cpp
+  ../components/power_core/src/status_fanout.cpp
+  ../components/power_core/src/drain_estimate.cpp
+  ../components/power_core/src/board_loads.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
 target_link_libraries(power_core PUBLIC platform_core boot_core)
@@ -1301,6 +1315,39 @@ add_executable(power_monitor_tests power_core/power_monitor_tests.cpp
 target_include_directories(power_monitor_tests PRIVATE platform_core)
 target_link_libraries(power_monitor_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME power_monitor_tests COMMAND power_monitor_tests)
+
+add_executable(electrical_history_tests
+  power_core/electrical_history_tests.cpp)
+target_include_directories(electrical_history_tests PRIVATE platform_core power_core)
+target_link_libraries(electrical_history_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME electrical_history_tests COMMAND electrical_history_tests)
+
+add_executable(history_sampler_tests
+  power_core/history_sampler_tests.cpp)
+target_include_directories(history_sampler_tests PRIVATE platform_core power_core .)
+target_link_libraries(history_sampler_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME history_sampler_tests COMMAND history_sampler_tests)
+
+add_executable(drain_estimate_tests
+  power_core/drain_estimate_tests.cpp)
+target_include_directories(drain_estimate_tests PRIVATE platform_core power_core .)
+target_link_libraries(drain_estimate_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME drain_estimate_tests COMMAND drain_estimate_tests)
+
+add_executable(board_loads_tests
+  power_core/board_loads_tests.cpp)
+target_include_directories(board_loads_tests PRIVATE platform_core power_core .)
+target_link_libraries(board_loads_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME board_loads_tests COMMAND board_loads_tests)
+
+add_executable(input_limit_tests power_core/input_limit_tests.cpp)
+target_include_directories(input_limit_tests PRIVATE platform_core)
+target_link_libraries(input_limit_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME input_limit_tests COMMAND input_limit_tests)
 
 add_executable(power_status_cell_tests power_core/power_status_cell_tests.cpp)
 target_link_libraries(power_status_cell_tests PRIVATE power_core
@@ -1492,6 +1539,8 @@ add_library(radio_core
   ../components/radio_core/src/gated_reset_pin.cpp
   ../components/radio_core/src/smode_reset_pin.cpp
   ../components/radio_core/src/store_images.cpp
+  ../components/radio_core/src/chosen_images.cpp
+  ../components/radio_core/src/switched_images.cpp
   ../components/radio_core/src/gated_spi_device.cpp
   ../components/radio_core/src/running_application.cpp
   ../components/radio_core/src/post_boot_plan.cpp
@@ -1640,6 +1689,7 @@ add_library(radio_health
   ../components/radio_health/src/store_member.cpp
   ../components/radio_health/src/xtal_member.cpp
   ../components/radio_health/src/radio_health_section.cpp
+  ../components/radio_health/src/mirrored_health.cpp
   ../components/radio_health/src/radio_health_bridge.cpp
   ../components/radio_health/src/rds_health_section.cpp
   ../components/radio_health/src/scan_health_section.cpp)
@@ -1769,6 +1819,12 @@ target_link_libraries(radio_service_analog_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME radio_service_analog_tests COMMAND radio_service_analog_tests)
 
+add_executable(image_fallback_tests radio_core/image_fallback_tests.cpp)
+target_include_directories(image_fallback_tests PRIVATE radio_core)
+target_link_libraries(image_fallback_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME image_fallback_tests COMMAND image_fallback_tests)
+
 add_executable(radio_service_fault_tests
   radio_core/radio_service_fault_tests.cpp)
 target_include_directories(radio_service_fault_tests PRIVATE radio_core)
@@ -1783,6 +1839,8 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/radio_task.cpp
   ../components/radio_shell/src/radio_delay.cpp
   ../components/radio_shell/src/store_flash_reader.cpp
+  ../components/radio_shell/src/u3_image_file.cpp
+  ../components/radio_shell/src/image_mirror.cpp
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
   ../components/radio_shell/src/nvs_af_settings_store.cpp
@@ -1799,6 +1857,12 @@ add_executable(radio_delay_tests radio_shell/radio_delay_tests.cpp)
 target_link_libraries(radio_delay_tests PRIVATE radio_shell_logic
   GTest::gtest_main)
 add_test(NAME radio_delay_tests COMMAND radio_delay_tests)
+
+add_executable(image_mirror_tests radio_shell/image_mirror_tests.cpp)
+target_include_directories(image_mirror_tests PRIVATE radio_core)
+target_link_libraries(image_mirror_tests PRIVATE radio_shell_logic
+  GTest::gtest_main)
+add_test(NAME image_mirror_tests COMMAND image_mirror_tests)
 
 add_executable(store_flash_reader_tests
   radio_shell/store_flash_reader_tests.cpp)
@@ -1850,6 +1914,11 @@ add_library(net_api
   ../components/net_api/src/battery_declaration.cpp
   ../components/net_api/src/battery_reading_codec.cpp
   ../components/net_api/src/battery_management_codec.cpp
+  ../components/net_api/src/electrical_codec.cpp
+  ../components/net_api/src/electrical_drain_codec.cpp
+  ../components/net_api/src/electrical_endpoint.cpp
+  ../components/net_api/src/electrical_history_page.cpp
+  ../components/net_api/src/electrical_query.cpp
   ../components/net_api/src/battery_reading_endpoint.cpp
   ../components/net_api/src/timer_codec.cpp
   ../components/net_api/src/sleep_endpoint.cpp
@@ -1900,6 +1969,8 @@ add_library(net_api
   ../components/net_api/src/release_types.cpp
   ../components/net_api/src/release_manifest.cpp
   ../components/net_api/src/site_approval.cpp
+  ../components/net_api/src/recovery_member.cpp
+  ../components/net_api/src/site_recovery.cpp
   ../components/net_api/src/route_features.cpp
   ../components/net_api/src/safe_ap_name.cpp
   ../components/net_api/src/version_codec.cpp
@@ -1907,7 +1978,7 @@ add_library(net_api
   ../components/net_api/src/version_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
-  power_core dsp_core bt1058)
+  power_core dsp_core bt1058 recovery_core)
 
 add_executable(release_types_tests net_api/release_types_tests.cpp)
 target_link_libraries(release_types_tests PRIVATE net_api GTest::gtest_main)
@@ -3232,6 +3303,11 @@ add_executable(smode_reset_pin_tests radio_core/smode_reset_pin_tests.cpp)
 target_link_libraries(smode_reset_pin_tests PRIVATE radio_core platform_core
   GTest::gtest_main)
 add_test(NAME smode_reset_pin_tests COMMAND smode_reset_pin_tests)
+
+add_executable(chosen_images_tests radio_core/chosen_images_tests.cpp)
+target_include_directories(chosen_images_tests PRIVATE radio_core)
+target_link_libraries(chosen_images_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME chosen_images_tests COMMAND chosen_images_tests)
 
 add_executable(store_images_tests radio_core/store_images_tests.cpp)
 target_include_directories(store_images_tests PRIVATE radio_core)
@@ -4641,6 +4717,18 @@ target_link_libraries(boot_format_window_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME boot_format_window_tests COMMAND boot_format_window_tests)
 
+add_executable(electrical_tests net_api/electrical_tests.cpp)
+target_include_directories(electrical_tests PRIVATE power_core . net_api)
+target_link_libraries(electrical_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME electrical_tests COMMAND electrical_tests)
+
+add_executable(electrical_round_tests net_api/electrical_round_tests.cpp)
+target_include_directories(electrical_round_tests PRIVATE power_core .
+  net_api platform_core)
+target_link_libraries(electrical_round_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME electrical_round_tests COMMAND electrical_round_tests)
+
 add_executable(battery_management_tests net_api/battery_management_tests.cpp)
 target_include_directories(battery_management_tests PRIVATE power_core)
 target_link_libraries(battery_management_tests PRIVATE net_api
@@ -4726,6 +4814,187 @@ target_link_libraries(listen_starter_tests PRIVATE composition compose_lib
   svc_sleep GTest::gtest_main)
 add_test(NAME listen_starter_tests COMMAND listen_starter_tests)
 
+# ---- installer of the recovery image (immagine-di-recupero.md, 5) ----
+add_library(recovery_core
+  ../components/recovery_core/src/digest_hex.cpp
+  ../components/recovery_core/src/image_url.cpp
+  ../components/recovery_core/src/image_version.cpp
+  ../components/recovery_core/src/app_image.cpp
+  ../components/recovery_core/src/recovery_entry.cpp
+  ../components/recovery_core/src/install_preconditions.cpp
+  ../components/recovery_core/src/recovery_target.cpp
+  ../components/recovery_core/src/image_check.cpp
+  ../components/recovery_core/src/slot_image_writer.cpp
+  ../components/recovery_core/src/install_journal.cpp
+  ../components/recovery_core/src/install_gate.cpp
+  ../components/recovery_core/src/recovery_installer.cpp
+  ../components/recovery_core/src/install_timer.cpp
+  ../components/recovery_core/src/interrupted_slot.cpp
+  ../components/recovery_core/src/slot_preservation.cpp)
+target_include_directories(recovery_core PUBLIC
+  ../components/recovery_core/include)
+target_link_libraries(recovery_core PUBLIC core boot_core)
+
+add_executable(recovery_entry_tests recovery_core/recovery_entry_tests.cpp)
+target_link_libraries(recovery_entry_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME recovery_entry_tests COMMAND recovery_entry_tests)
+
+add_executable(install_preconditions_tests
+  recovery_core/install_preconditions_tests.cpp)
+target_link_libraries(install_preconditions_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME install_preconditions_tests COMMAND install_preconditions_tests)
+
+add_executable(recovery_target_tests recovery_core/recovery_target_tests.cpp)
+target_link_libraries(recovery_target_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME recovery_target_tests COMMAND recovery_target_tests)
+
+add_executable(image_check_tests recovery_core/image_check_tests.cpp)
+target_link_libraries(image_check_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME image_check_tests COMMAND image_check_tests)
+
+add_executable(slot_image_writer_tests
+  recovery_core/slot_image_writer_tests.cpp)
+target_link_libraries(slot_image_writer_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME slot_image_writer_tests COMMAND slot_image_writer_tests)
+
+add_executable(recovery_installer_tests
+  recovery_core/recovery_installer_tests.cpp)
+target_link_libraries(recovery_installer_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME recovery_installer_tests COMMAND recovery_installer_tests)
+
+add_executable(install_restore_tests
+  recovery_core/install_restore_tests.cpp)
+target_link_libraries(install_restore_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME install_restore_tests COMMAND install_restore_tests)
+
+add_executable(install_deadline_tests
+  recovery_core/install_deadline_tests.cpp)
+target_link_libraries(install_deadline_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME install_deadline_tests COMMAND install_deadline_tests)
+
+add_executable(install_cut_tests recovery_core/install_cut_tests.cpp)
+target_link_libraries(install_cut_tests PRIVATE recovery_core
+  GTest::gtest_main)
+# One entry per try keeps each under the time limit of slow sanitizer runs.
+# The last entry takes every test the others do not, so none is left out.
+set(cut_tries AtTheFirstTry AtTheSecondTry AtTheThirdTry)
+foreach(try IN LISTS cut_tries)
+  add_test(NAME install_cut_tests_${try}
+    COMMAND install_cut_tests --gtest_filter=*${try})
+endforeach()
+list(TRANSFORM cut_tries PREPEND "*" OUTPUT_VARIABLE cut_filters)
+list(JOIN cut_filters ":" cut_others)
+add_test(NAME install_cut_tests
+  COMMAND install_cut_tests --gtest_filter=-${cut_others})
+
+add_executable(install_safe_race_tests
+  recovery_core/install_safe_race_tests.cpp)
+target_link_libraries(install_safe_race_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME install_safe_race_tests COMMAND install_safe_race_tests)
+
+# ---- board side of the recovery installer ----
+add_library(recovery_shell
+  ../components/recovery_shell/src/esp_sha256.cpp
+  ../components/recovery_shell/src/idf_slot_flash.cpp
+  ../components/recovery_shell/src/psram_image.cpp
+  ../components/recovery_shell/src/psram_backup.cpp
+  ../components/recovery_shell/src/https_image_fetch.cpp
+  ../components/recovery_shell/src/slot_claim.cpp
+  ../components/recovery_shell/src/claiming_ota_sink.cpp
+  ../components/recovery_shell/src/install_lock.cpp
+  ../components/recovery_shell/src/nvs_install_record.cpp
+  ../components/recovery_shell/src/board_install_facts.cpp
+  ../components/recovery_shell/src/recovery_job.cpp
+  ../components/recovery_shell/src/recovery_periodic.cpp
+  ../components/recovery_shell/src/health_install_report.cpp)
+target_include_directories(recovery_shell PUBLIC
+  ../components/recovery_shell/include
+  ../components/net_shell/include)
+target_link_libraries(recovery_shell PUBLIC recovery_core boot_shell_logic
+  platform_core power_core net_api)
+
+add_executable(idf_slot_flash_tests
+  recovery_shell/idf_slot_flash_tests.cpp)
+target_link_libraries(idf_slot_flash_tests PRIVATE recovery_shell
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_slot_flash_tests COMMAND idf_slot_flash_tests)
+
+add_executable(image_fetch_tests recovery_shell/image_fetch_tests.cpp)
+target_link_libraries(image_fetch_tests PRIVATE recovery_shell
+  boot_shell_fakes net_api GTest::gtest_main)
+add_test(NAME image_fetch_tests COMMAND image_fetch_tests)
+
+add_executable(slot_claim_tests recovery_shell/slot_claim_tests.cpp)
+target_include_directories(slot_claim_tests PRIVATE platform_core power_core)
+target_link_libraries(slot_claim_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME slot_claim_tests COMMAND slot_claim_tests)
+
+add_executable(install_record_tests
+  recovery_shell/install_record_tests.cpp)
+target_link_libraries(install_record_tests PRIVATE recovery_shell
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME install_record_tests COMMAND install_record_tests)
+
+add_executable(recovery_member_tests net_api/recovery_member_tests.cpp)
+target_link_libraries(recovery_member_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME recovery_member_tests COMMAND recovery_member_tests)
+
+add_executable(board_install_facts_tests
+  recovery_shell/board_install_facts_tests.cpp)
+target_include_directories(board_install_facts_tests PRIVATE platform_core
+  power_core)
+target_link_libraries(board_install_facts_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME board_install_facts_tests COMMAND board_install_facts_tests)
+
+add_executable(recovery_job_tests recovery_shell/recovery_job_tests.cpp)
+target_include_directories(recovery_job_tests PRIVATE platform_core
+  power_core)
+target_link_libraries(recovery_job_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME recovery_job_tests COMMAND recovery_job_tests)
+
+add_executable(recovery_worker_tests
+  recovery_shell/recovery_worker_tests.cpp)
+target_include_directories(recovery_worker_tests PRIVATE platform_core
+  power_core boot_shell)
+target_link_libraries(recovery_worker_tests PRIVATE recovery_shell
+  net_shell_logic boot_shell_fakes GTest::gtest_main Threads::Threads)
+add_test(NAME recovery_worker_tests COMMAND recovery_worker_tests)
+
+add_executable(recovery_periodic_tests
+  recovery_shell/recovery_periodic_tests.cpp)
+target_link_libraries(recovery_periodic_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME recovery_periodic_tests COMMAND recovery_periodic_tests)
+
+add_executable(health_install_report_tests
+  recovery_shell/health_install_report_tests.cpp)
+target_link_libraries(health_install_report_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME health_install_report_tests
+  COMMAND health_install_report_tests)
+
+# The real board adapter of the recovery flash, over stand-ins of ESP-IDF.
+add_executable(recovery_flash_guard_tests
+  recovery_shell/recovery_flash_guard_tests.cpp
+  ../components/recovery_shell/src/idf_recovery_flash_api.cpp)
+target_include_directories(recovery_flash_guard_tests PRIVATE
+  recovery_shell/idf_stubs)
+target_link_libraries(recovery_flash_guard_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME recovery_flash_guard_tests COMMAND recovery_flash_guard_tests)
 # ---- the pending restart port (job 8c) ----
 add_executable(boot_restart_pending_tests
   boot_core/boot_restart_pending_tests.cpp)

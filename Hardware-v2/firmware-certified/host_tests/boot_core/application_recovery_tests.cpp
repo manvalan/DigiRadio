@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 42F5-3935-C47A-36CC
+// uses-cert: stamp-file GOLD 5258-80B4-8B0B-504F
 /// @file
 /// Host tests of the start order around the recovery: how long the button is
 /// followed after the window.
@@ -101,7 +101,7 @@ private:
 };
 
 /// A board whose BOOT button plays its presses over the recovery window.
-// uses-cert: stamp GOLD D027-7C42-F181-894C
+// uses-cert: stamp GOLD A590-71FB-F433-7D85
 class TimedPressTest : public ApplicationTest {
 protected:
     /// Runs the start order with the button following the presses.
@@ -118,13 +118,13 @@ protected:
     }
 
 private:
-    // uses-cert: stamp GOLD DF8F-672A-3182-09A6
+    // uses-cert: stamp GOLD 427F-4DF8-A02F-77A7
     [[nodiscard]] boot::RecoveryServices recoveryWith(boot::IButton& button)
     {
         boot::RecoveryServices recovery = recovery_.services();
         return boot::RecoveryServices{button, recovery.delay, recovery.slots,
                                       recovery.control, recovery.safeReturn,
-                                      recovery.brownouts};
+                                      recovery.brownouts, recovery.safeSlot};
     }
 };
 
@@ -368,6 +368,24 @@ TEST_F(FailedSafeReturnTest, ButtonWithRefusedActivationContinues)
 {
     failSelect();
     expectBootContinued(startWith(heldFrom(core::Delay<core::ms>{0})));
+}
+
+/// The button asks for safe while the installer rewrites the slot.
+// uses-cert: stamp GOLD 3289-7377-37FD-3C45
+TEST_F(FailedSafeReturnTest, ASlotBeingRewrittenIsNotChosen)
+{
+    ASSERT_TRUE(recovery_.safeSlot.claim(boot::SafeSlotUse::Rewrite));
+    expectBootContinued(startWith(heldFrom(core::Delay<core::ms>{0})));
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
+}
+
+/// Where no safe image is chosen the slot is given back.
+// uses-cert: stamp GOLD 75BB-AFFA-1131-041A
+TEST_F(FailedSafeReturnTest, AnUnchosenSlotIsGivenBack)
+{
+    failSelect();
+    expectBootContinued(startWith(heldFrom(core::Delay<core::ms>{0})));
+    EXPECT_TRUE(recovery_.safeSlot.claim(boot::SafeSlotUse::Rewrite));
 }
 
 /// The guard asks for safe and the slot cannot be read.

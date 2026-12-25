@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D1A-1E9D-45D4-E4EC
+// uses-cert: stamp-file GOLD DFD4-DF96-656A-5864
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
@@ -73,15 +73,15 @@ std::vector<std::uint32_t> bootOf(radio::Band band)
 }  // namespace
 
 /// Before any command: analog as read, store inspected, nothing booted.
-// uses-cert: stamp GOLD 85AC-D520-829B-F2C8
+// uses-cert: stamp GOLD 520D-C0BA-D2C3-3C6A
 TEST(RadioService, PublishesTheStoreAtConstruction)
 {
     const ServiceRig rig;
     const radio::RadioHealth health = rig.service.health();
     EXPECT_EQ(health.analog, radio::AnalogSupply::On);
     EXPECT_EQ(health.chip.run, radio::ChipRun::NotBooted);
-    ASSERT_TRUE(health.store.has_value());
-    EXPECT_EQ(health.store->state, radio::StoreState::Valid);
+    ASSERT_TRUE(health.images.has_value());
+    EXPECT_EQ(health.images->store.state, radio::StoreState::Valid);
     EXPECT_EQ(rig.chip.transfers(), 0);
 }
 

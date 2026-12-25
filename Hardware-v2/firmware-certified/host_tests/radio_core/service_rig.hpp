@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4530-960C-32AE-627D
+// uses-cert: stamp-file GOLD CD68-5C9D-E5EE-E225
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -9,8 +9,10 @@
 #include "crystal_values.hpp"
 #include "fake_identity.hpp"
 #include "fake_flash_reader.hpp"
+#include "fake_u3_store.hpp"
 #include "fake_xtal_stores.hpp"
 #include "image_test_constants.hpp"
+#include "radio/chosen_images.hpp"
 #include "radio/crystal_settings.hpp"
 #include "radio/gated_reset_pin.hpp"
 #include "radio/gated_spi_device.hpp"
@@ -40,7 +42,7 @@ struct ScanSeams {
 };
 
 /// Flash, analog side and watchdog.
-// uses-cert: stamp GOLD 20FB-C61B-AB91-BC74
+// uses-cert: stamp GOLD 0C74-A672-073A-399D
 struct ServiceSeams {
     /// Prepares the store.
     // uses-cert: stamp GOLD BEDE-4B5A-6261-542D
@@ -74,6 +76,8 @@ struct ServiceSeams {
 
     /// Image store.
     FakeFlashReader flash;
+    /// Image file on U3, not mounted.
+    FakeU3Store u3;
     /// Analog section.
     FakeAnalog analog;
     /// Watchdog.
@@ -140,13 +144,32 @@ struct ServiceWires {
     radio::PostBootConfigurator setup;
 };
 
+/// The images of the rig: the synthetic ones of the boot and the choice
+/// between the copies of the store.
+// uses-cert: stamp GOLD C6A5-0F00-CAFB-5ABE
+struct ServiceImages {
+    /// Chooses over the store as the seams prepared it, in this order.
+    // uses-cert: stamp GOLD 6B2E-ED78-6DB6-7BCE
+    ServiceImages(const ServiceSeams& seams, radio::SourcePriority priority)
+        : chosen{{seams.flash, seams.u3}, priority}
+    {
+    }
+
+    /// Synthetic images of the boot.
+    Images synthetic;
+    /// The copies of the store.
+    radio::ChosenImages chosen;
+};
+
 /// The service and everything around it.
-// uses-cert: stamp GOLD C420-AF09-39D8-EFCC
+// uses-cert: stamp GOLD BD11-50DE-6356-481E
 struct ServiceRig {
-    /// A rig with this store.
-    // uses-cert: stamp GOLD 0A94-36E8-4F8F-F5C9
-    explicit ServiceRig(StoreSetup setup = StoreSetup::Good)
-        : seams(setup, bench.time)
+    /// A rig with this store, whose copies are tried in this order.
+    // uses-cert: stamp GOLD B16F-0FE0-580F-5A12
+    explicit ServiceRig(
+        StoreSetup setup = StoreSetup::Good,
+        radio::SourcePriority priority = radio::SourcePriority::InternalFirst)
+        : seams(setup, bench.time), images(seams, priority)
     {
     }
 
@@ -158,17 +181,18 @@ struct ServiceRig {
     ServiceSeams seams;
     /// Lines and transport.
     ServiceWires wires{bench, chip, seams.analog};
-    /// Synthetic images of the boot.
-    Images images;
+    /// Images of the boot and of the store.
+    ServiceImages images;
     /// Boot of the chip.
     radio::BootLoader loader{
         {wires.transport, wires.gates.rstb, wires.delay, bench.time,
          wires.setup},
-        {images.patch, images.fm, images.dab},
+        {images.synthetic.patch, images.synthetic.fm,
+         images.synthetic.dab},
         seams.crystal};
     /// The unit under test.
     radio::RadioService service{{loader, wires.transport, wires.stc,
-                                 seams.flash, wires.gates.window,
+                                 images.chosen, wires.gates.window,
                                  seams.alive,
                                  {{seams.crystal, seams.store,
                                    wires.delay},

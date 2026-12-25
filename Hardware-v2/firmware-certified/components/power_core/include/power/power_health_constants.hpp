@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 388C-AE3E-9D21-5F8C
+// uses-cert: stamp-file GOLD 3881-F695-9590-FEC2
 /// @file
 /// Names and digits of the "power" member of the health card. This file
 /// holds values only, so that every number has one name.
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <string_view>
 
@@ -23,5 +24,9 @@ constexpr std::uint8_t kLowDigitMask = 0x0F;
 
 /// Tenths in one percent, for the full charge with one decimal.
 constexpr std::uint32_t kTenthsPerPercent = 10;
+
+/// Words of ListeningState, in its order.
+inline constexpr auto kListeningWords = std::to_array<std::string_view>(
+    {"off", "starting", "listening", "idle", "stopping"});
 
 }  // namespace power

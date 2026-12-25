@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 26EB-D0CE-79E5-E321
+// uses-cert: stamp-file GOLD 31AA-5A22-A860-11BA
 /// @file
 /// The upkeep of the services loop: the announcement on the local network
 /// and the read of the release site on the long worker.
@@ -8,15 +8,17 @@
 
 namespace firmware {
 
-/// The read of the site goes to the worker of the long routes, from the same
-/// loop as the announcement.
-// uses-cert: stamp GOLD 449A-7B54-5BE6-794E
+/// The read of the site and the installer go to the worker of the long
+/// routes, from the same loop as the announcement.
+// uses-cert: stamp GOLD 0C30-965B-B00A-2BAD
 UpkeepSide::UpkeepSide(const ServicesParts& parts, const ServicesViews& views)
     : mdns(views.stack),
       longWork(parts.link.tasks, parts.run),
       siteRead({views.system.confirmation.gate.image, parts.link.station,
                 longWork.worker, views.siteJob}),
-      work(mdns.paced, siteRead)
+      recovery(parts, views, longWork.worker),
+      reads(mdns.paced, siteRead),
+      work(reads, recovery.schedule.paced)
 {
 }
 

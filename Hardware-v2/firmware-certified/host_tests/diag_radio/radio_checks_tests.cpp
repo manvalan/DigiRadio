@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D654-9C81-9FE3-D49B
+// uses-cert: stamp-file GOLD 3B46-A413-91A9-1AE3
 /// @file
 /// Host tests of the checks of the radio and of its image store.
 
@@ -155,42 +155,47 @@ TEST_F(RadioChecksTest, StoreNotInspectedIsNotRun)
     expectReading(checks.store.read(), Outcome::NotRun, "not_inspected");
 }
 
-// uses-cert: stamp GOLD 7851-F885-C036-AAFB
+// uses-cert: stamp GOLD 8FE6-346D-2DB9-E56D
 TEST_F(RadioChecksTest, AbsentStoreFails)
 {
-    source.value.store = radio::StoreReport{};
+    source.value.images = radio::ImagesReport{radio::SourceChoice::internal(
+        radio::FallbackReason::Priority)};
     expectReading(checks.store.read(), Outcome::Failed, "absent");
 }
 
-// uses-cert: stamp GOLD 967C-2676-4B15-B69D
+// uses-cert: stamp GOLD C356-6D07-2F2F-1F2E
 TEST_F(RadioChecksTest, BadCrcStoreFails)
 {
-    source.value.store = goodStore();
-    source.value.store->state = radio::StoreState::CrcBad;
+    source.value.images = radio::ImagesReport{radio::SourceChoice::internal(
+        radio::FallbackReason::Priority), goodStore()};
+    source.value.images->store.state = radio::StoreState::CrcBad;
     expectReading(checks.store.read(), Outcome::Failed, "crc_bad");
 }
 
-// uses-cert: stamp GOLD 943D-116C-39CB-7E61
+// uses-cert: stamp GOLD 5199-EDC5-0514-4A7F
 TEST_F(RadioChecksTest, ValidStateWithABadImageFails)
 {
-    source.value.store = goodStore();
-    source.value.store->images.back().verdict = radio::ImageVerdict::Bad;
+    source.value.images = radio::ImagesReport{radio::SourceChoice::internal(
+        radio::FallbackReason::Priority), goodStore()};
+    source.value.images->store.images.back().verdict = radio::ImageVerdict::Bad;
     expectReading(checks.store.read(), Outcome::Failed, "crc_bad");
 }
 
-// uses-cert: stamp GOLD 11D3-28BE-72CE-3EB9
+// uses-cert: stamp GOLD 27C3-601A-DE7C-BBF7
 TEST_F(RadioChecksTest, ValidStorePassesWithTheAnalogSideOff)
 {
-    source.value.store = goodStore();
+    source.value.images = radio::ImagesReport{radio::SourceChoice::internal(
+        radio::FallbackReason::Priority), goodStore()};
     expectReading(checks.store.read(), Outcome::Passed, "valid");
     EXPECT_EQ(checks.store.read().takenAtMs, kNowMs);
 }
 
-// uses-cert: stamp GOLD 4C35-51DE-DCCA-9905
+// uses-cert: stamp GOLD 54A0-8036-627A-0208
 TEST_F(RadioChecksTest, ReadOnlyQueriesTheSource)
 {
     source.value = bootedOn(radio::Band::Fm);
-    source.value.store = goodStore();
+    source.value.images = radio::ImagesReport{radio::SourceChoice::internal(
+        radio::FallbackReason::Priority), goodStore()};
     const auto first = checks.radio.read();
     static_cast<void>(checks.store.read());
     const auto second = checks.radio.read();
@@ -210,10 +215,12 @@ void publishRounds(radio::HealthBox& box)
     }
 }
 
-// uses-cert: stamp GOLD ACC3-58B2-6561-BFDB
+// uses-cert: stamp GOLD 43F2-5F97-4664-C2F6
 TEST(RadioChecksThreads, ReadWhileTheOwnerBindsAndPublishes)
 {
-    radio::HealthBox box{goodStore()};
+    radio::HealthBox box{{radio::SourceChoice::internal(
+                              radio::FallbackReason::Priority),
+                          goodStore()}};
     const diag_test::FakeClock clock;
     diag::RadioChecks checks{clock};
     std::thread owner([&checks, &box] {

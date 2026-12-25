@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B65-9046-8A5A-EBAB
+// uses-cert: stamp-file GOLD 442B-A663-F98F-DFA9
 /// @file
 /// Health of the radio at one instant, as plain values.
 #pragma once
@@ -11,6 +11,7 @@
 #include "radio/crystal_resolver.hpp"
 #include "radio/dab_signal.hpp"
 #include "radio/fm_signal.hpp"
+#include "radio/image_source_choice.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/store_report.hpp"
 
@@ -46,7 +47,7 @@ struct RadioBoot {
 /// Health of the radio. With the analog side off only the store and the
 /// crystal mean something: they are read from the ESP32 memories and the
 /// EEPROM, while no one may touch the bus of the chip for the rest.
-// uses-cert: stamp GOLD 261A-1842-C007-018A
+// uses-cert: stamp GOLD 8A4A-72CD-4737-C51F
 struct RadioHealth {
     /// Power of the analog side.
     AnalogSupply analog = AnalogSupply::Off;
@@ -58,8 +59,8 @@ struct RadioHealth {
     std::optional<FmSignal> fm{};
     /// Last DAB measure, when one was taken.
     std::optional<DabSignal> dab{};
-    /// State of the image store, when it was inspected.
-    std::optional<StoreReport> store{};
+    /// The copy of the images in use and its store, when it was inspected.
+    std::optional<ImagesReport> images{};
     /// The crystal values in use and their records; known with the analog
     /// side off too.
     std::optional<ResolvedCrystal> crystal{};

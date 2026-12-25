@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2766-E1DC-FDF1-F735
+// uses-cert: stamp-file GOLD E5EB-8947-ABEF-3DFF
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -39,15 +39,29 @@
 namespace fakes {
 
 /// Firmware image sink that stores nothing and can fail at a chosen step.
-// uses-cert: stamp GOLD 60F4-D520-464C-B658
+// uses-cert: stamp GOLD E508-1074-A58F-6CC4
 class FakeOtaSink : public boot::IOtaSink {
 public:
     /// Steps of a transfer at which the sink can be made to fail.
-    enum class FailAt { Never, Begin, Write, Finish };
+    enum class FailAt { Never, Begin, Claim, Write, Finish };
 
     /// Binds the sink to the shared call log.
     // uses-cert: stamp GOLD 5508-3321-BB9E-73D0
     explicit FakeOtaSink(CallLog& log) noexcept : log_(log) {}
+
+    /// Has the recovery installer at work from now on.
+    // uses-cert: stamp GOLD D6B1-8EE8-81C7-0FE6
+    void installRecovery() noexcept { installing_ = true; }
+
+    /// Refused while the recovery installer is at work.
+    // uses-cert: stamp GOLD E4CB-0894-2C4E-CE1C
+    std::expected<void, boot::SinkError> ready() const override
+    {
+        if (installing_) {
+            return std::unexpected(boot::SinkError::RecoveryInstalling);
+        }
+        return {};
+    }
 
     /// Makes the sink fail at the given step.
     // uses-cert: stamp GOLD F466-86AF-CF48-A45E
@@ -76,7 +90,7 @@ public:
     [[nodiscard]] bool aborted() const noexcept { return aborted_; }
 
     /// Prepares the slot; fails when the sink is set to fail at begin.
-    // uses-cert: stamp GOLD E2CC-F939-F5A4-3990
+    // uses-cert: stamp GOLD F31C-0B61-F317-ECBB
     std::expected<void, boot::SinkError> begin(
         boot::SlotNumber slot, core::Size<core::bytes> size) override
     {
@@ -84,6 +98,9 @@ public:
         log_.record("sink.begin");
         if (failAt_ == FailAt::Begin) {
             return std::unexpected(boot::SinkError::StorageFailed);
+        }
+        if (failAt_ == FailAt::Claim) {
+            return std::unexpected(boot::SinkError::RecoveryInstalling);
         }
         begunSlot_ = slot.value();
         return {};
@@ -129,6 +146,7 @@ private:
     std::size_t stored_ = 0;
     bool finished_ = false;
     bool aborted_ = false;
+    bool installing_ = false;
 };
 
 /// Request body with a declared length, served in fixed-size blocks.

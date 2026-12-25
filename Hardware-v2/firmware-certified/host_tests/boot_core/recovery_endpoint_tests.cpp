@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B6E-79FE-E158-132D
+// uses-cert: stamp-file GOLD A772-690C-6620-ED82
 /// @file
 /// Host tests of the recovery endpoint that boots the safe image on request.
 
@@ -22,6 +22,23 @@ constexpr std::uint8_t kFirstSlot = 0;
 /// Index of the second OTA slot.
 constexpr std::uint8_t kSecondSlot = 1;
 
+/// Body of an answer that the installer is rewriting the slot.
+constexpr char kInstallingBody[] =
+    "{\"error\":\"recovery_installing\","
+    "\"message\":\"installazione del recupero in corso: riprova dopo\"}";
+
+/// The stages from the first erase until the slot is read back.
+constexpr boot::InstallStage kRewritingStages[] = {
+    boot::InstallStage::Erasing,  boot::InstallStage::Writing,
+    boot::InstallStage::Sealing,  boot::InstallStage::Checking,
+    boot::InstallStage::Recording, boot::InstallStage::Restoring};
+
+/// Every other stage.
+constexpr boot::InstallStage kOtherStages[] = {
+    boot::InstallStage::Idle,     boot::InstallStage::Fetching,
+    boot::InstallStage::Verified, boot::InstallStage::Done,
+    boot::InstallStage::Failed,   boot::InstallStage::Retrying};
+
 /// Body of an answer that the board restarts into the safe image.
 constexpr char kRestartingBody[] = "{\"status\":\"restarting\"}";
 
@@ -35,7 +52,7 @@ boot::HttpRequest requestWith(boot::HttpMethod method)
 }  // namespace
 
 /// Fixture of the recovery endpoint on a board whose slots the test sets up.
-// uses-cert: stamp GOLD 4BA8-3418-0BF8-7928
+// uses-cert: stamp GOLD C06B-1872-7357-5D92
 class RecoveryEndpointTest : public ::testing::Test {
 protected:
     /// Board in which the production image runs and the safe image is idle.
@@ -52,7 +69,9 @@ protected:
     fakes::CallLog log_;
     fakes::FakeSlotTable slots_{log_};
     fakes::FakeBootControl control_{log_};
-    boot::RecoveryEndpoint endpoint_{slots_, control_};
+    boot::InstallStatusCell install_;
+    boot::SafeSlotArbiter arbiter_;
+    boot::RecoveryEndpoint endpoint_{slots_, control_, install_, arbiter_};
 };
 
 /// With an idle safe image, the board boots it and restarts after the answer.
@@ -151,4 +170,76 @@ TEST_F(RecoveryEndpointTest, PendingRestartIsConflict)
     EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
     EXPECT_NE(response.body.find("restart_pending"), std::string::npos);
     EXPECT_TRUE(log_.calls().empty());
+}
+
+/// From the first erase the slot is no image to boot, marked or not.
+// uses-cert: stamp GOLD ED4B-732B-B5B4-184D
+TEST_F(RecoveryEndpointTest, ASlotBeingRewrittenIsNotBooted)
+{
+    setUpSafeIdle();
+    for (const boot::InstallStage stage : kRewritingStages) {
+        install_.set({stage, std::nullopt, boot::CardSlot::Unknown});
+
+        const boot::HttpResponse response = post();
+
+        EXPECT_EQ(response.status, boot::HttpStatus::Conflict)
+            << nameOf(stage);
+        EXPECT_EQ(response.body, kInstallingBody) << nameOf(stage);
+    }
+    EXPECT_TRUE(log_.calls().empty());
+}
+
+/// While the slot is intact, or the installer rests, the request restarts.
+// uses-cert: stamp GOLD 3674-1DDA-71E0-C615
+TEST_F(RecoveryEndpointTest, AnIntactSlotIsBootedWhateverTheInstallerDoes)
+{
+    setUpSafeIdle();
+    for (const boot::InstallStage stage : kOtherStages) {
+        fakes::FakeBootControl control{log_};
+        boot::SafeSlotArbiter arbiter;
+        boot::RecoveryEndpoint endpoint{slots_, control, install_, arbiter};
+        install_.set({stage, std::nullopt, boot::CardSlot::Unknown});
+
+        const auto response =
+            endpoint.handle(requestWith(boot::HttpMethod::Post));
+
+        EXPECT_EQ(response.body, kRestartingBody) << nameOf(stage);
+    }
+    EXPECT_EQ(log_.countOf("control.restart"), std::size(kOtherStages));
+}
+
+/// The installer takes the slot before its status says so.
+// uses-cert: stamp GOLD 7A1E-D2AB-6718-41B5
+TEST_F(RecoveryEndpointTest, ASlotTakenForRewriteIsNotChosen)
+{
+    setUpSafeIdle();
+    ASSERT_TRUE(arbiter_.claim(boot::SafeSlotUse::Rewrite));
+
+    const boot::HttpResponse response = post();
+
+    EXPECT_EQ(response.body, kInstallingBody);
+    EXPECT_TRUE(log_.calls().empty());
+}
+
+/// Nothing was chosen, so the installer may still write.
+// uses-cert: stamp GOLD 4FBA-4740-987E-066F
+TEST_F(RecoveryEndpointTest, AFailedChoiceGivesTheSlotBack)
+{
+    setUpSafeIdle();
+    control_.failSelect();
+
+    EXPECT_EQ(post().status, boot::HttpStatus::InternalError);
+
+    EXPECT_TRUE(arbiter_.claim(boot::SafeSlotUse::Rewrite));
+}
+
+/// A chosen slot stays taken until the board restarts.
+// uses-cert: stamp GOLD 69F1-DA9F-9CCF-121F
+TEST_F(RecoveryEndpointTest, AChosenSlotStaysTaken)
+{
+    setUpSafeIdle();
+
+    EXPECT_EQ(post().status, boot::HttpStatus::Ok);
+
+    EXPECT_FALSE(arbiter_.claim(boot::SafeSlotUse::Rewrite));
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FEB-9ADF-2E0A-C96E
+// uses-cert: stamp-file GOLD C768-8360-E0A2-6F4D
 /// @file
 /// Reads the manifest of a release, member by member.
 
@@ -10,6 +10,7 @@
 
 #include "api/json_keys.hpp"
 #include "api/json_reader.hpp"
+#include "api/recovery_member.hpp"
 
 namespace api {
 
@@ -235,7 +236,7 @@ Parsed<DigestLists> listsOf(const JsonObject& object)
 }
 
 /// Every member of the manifest, checked.
-// uses-cert: stamp GOLD FA82-8F9F-FB2D-6FE5
+// uses-cert: stamp GOLD E4E5-A71F-324D-4B74
 Parsed<ReleaseManifest> manifestOf(const JsonObject& object)
 {
     const auto board = boardOfManifest(object);
@@ -253,7 +254,8 @@ Parsed<ReleaseManifest> manifestOf(const JsonObject& object)
     return listsOf(object).transform([&](DigestLists lists) {
         return ReleaseManifest{*board, *image, *notes,
                                std::move(lists.approved),
-                               std::move(lists.released)};
+                               std::move(lists.released),
+                               recoveryMemberOf(object)};
     });
 }
 

@@ -1,16 +1,18 @@
-// uses-cert: stamp-file GOLD 3519-9EE4-B42D-B247
+// uses-cert: stamp-file GOLD C2C4-0610-5869-94C6
 /// @file
 /// The manifest of the release published on the project site.
 #pragma once
 
 #include <cstdint>
 #include <expected>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
 
 #include "api/release_types.hpp"
 #include "core/quantity.hpp"
+#include "recovery/recovery_entry.hpp"
 
 namespace api {
 
@@ -37,7 +39,7 @@ struct ReleaseImage {
 };
 
 /// A manifest of schema 1 whose every member has been checked.
-// uses-cert: stamp GOLD 88FD-E5A3-AF1C-21CE
+// uses-cert: stamp GOLD 94E6-1A32-8334-DA06
 struct ReleaseManifest {
     /// Board the release is for.
     BoardModel board;
@@ -52,6 +54,9 @@ struct ReleaseManifest {
     /// every radio: each one confirms after the short window. Empty when
     /// the manifest has no "released".
     std::vector<ImageDigest> released;
+    /// The recovery image offered, when "recovery" is there and passes
+    /// every rule of recovery::RecoveryEntry.
+    std::optional<recovery::RecoveryEntry> recovery;
 };
 
 /// Why a text gives no manifest.
