@@ -25,7 +25,7 @@
       "gold": 3474
     },
     "class": {
-      "gold": 3954
+      "gold": 3956
     },
     "function": {
       "gold": 14830
@@ -698936,11 +698936,11 @@
       "language": "cpp",
       "lines": [
         2,
-        99
+        123
       ],
-      "sha256": "11a1e9e8c373fafaeb4317e6021aaa0818fd2b56003daa09651ab338e5cbe638",
+      "sha256": "1972dcba6873c2c14fc849c5189bbf91ff8f0d2e45ce54bd863ffd86e0f82a0e",
       "metrics": {
-        "length_lines": 95,
+        "length_lines": 120,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -698951,7 +698951,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D2C8-C64B-D25F-B065",
+      "stamp": "A313-09A8-756C-9657",
       "children": [
         {
           "kind": "class",
@@ -698959,8 +698959,8 @@
           "path": "main/radio_side.hpp",
           "language": "cpp",
           "lines": [
-            34,
-            46
+            37,
+            49
           ],
           "sha256": "982e3c0b120a3059c94b24ae9ed4c3bea0a35148e9df3c8c8e7a2fa08808fb55",
           "metrics": {
@@ -698981,18 +698981,18 @@
         },
         {
           "kind": "class",
-          "name": "firmware::RadioSeamParts",
+          "name": "firmware::RadioImageSources",
           "path": "main/radio_side.hpp",
           "language": "cpp",
           "lines": [
-            50,
-            70
+            52,
+            57
           ],
-          "sha256": "cb614f5a0ef51b8a8165aadd505a02044d92a07dda784a8a27b8d60b44cb9f29",
+          "sha256": "2677574d4a3595e9af8d2badddfb5e19bd76f126a831ec531fd6b2f2eeca7adc",
           "metrics": {
-            "field_count": 7,
-            "method_count": 1,
-            "length_lines": 21,
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -699002,7 +699002,59 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "608A-DE3E-8B84-7ADF",
+          "stamp": "A3F2-B053-647F-4C41",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::RadioImageParts",
+          "path": "main/radio_side.hpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            75
+          ],
+          "sha256": "1ddb0feca081c90ac8ba6bb55137f72cd74156bfd1c4084a5cc1a623bcdc3640",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3885-BF6F-DE59-09C4",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::RadioSeamParts",
+          "path": "main/radio_side.hpp",
+          "language": "cpp",
+          "lines": [
+            78,
+            94
+          ],
+          "sha256": "a2bcb4d4798c3077bbed2bd52d04d18047bb4d4bbf71f5aaf233fb8f63c53849",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 1,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "12CA-8FAD-FA3B-7DFF",
           "children": []
         },
         {
@@ -699011,10 +699063,10 @@
           "path": "main/radio_side.hpp",
           "language": "cpp",
           "lines": [
-            76,
-            97
+            100,
+            121
           ],
-          "sha256": "04e0cb11ea55112b404ee5dbecb9b121a7cf0ca28ea2b94662277eb4be604463",
+          "sha256": "ec7faec28a2f823ce217441408a7db2290d078c462500621d7a87c766773fdce",
           "metrics": {
             "field_count": 7,
             "method_count": 1,
@@ -699028,7 +699080,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "12FA-9E3E-DB19-F0E3",
+          "stamp": "ACDC-CD7F-E4F4-24FC",
           "children": []
         }
       ]
@@ -709410,5 +709462,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "E7B2-AC18-7586-8BD8"
+  "certificate_id": "98FD-E935-A82D-1731"
 }
