@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6EFA-8DAF-3617-BF8A
+// uses-cert: stamp-file GOLD 1382-846B-1148-56BC
 /// @file
 /// The rules of a change of scene, one helper each.
 
@@ -12,6 +12,8 @@ namespace {
 
 constexpr std::array kInputs{MixerInput::Radio, MixerInput::Bluetooth,
                              MixerInput::Esp32};
+constexpr std::array kOutputs{MixerOutput::BtSpeaker, MixerOutput::Toslink,
+                              MixerOutput::Esp32};
 
 using Steps = std::vector<SceneStep>;
 
@@ -88,9 +90,73 @@ void addInputs(const MixScene& from, const MixScene& to, Move wanted,
     }
 }
 
+/// Whether an output is rerouted while it will be heard: it then needs its
+/// own mute around the change.
+// uses-cert: stamp GOLD 4FA1-5530-C81C-5A68
+bool reroutedAloud(const OutputStrip& from, const OutputStrip& to)
+{
+    return from.routing != to.routing && to.mute == MuteState::Passing;
+}
+
+/// Mutes an output that ends muted, or that is about to be rerouted aloud.
+// uses-cert: stamp GOLD B907-F70C-EF22-BDB8
+void addOutputClose(MixerOutput output, const OutputStrip& from,
+                    const OutputStrip& to, Steps& steps)
+{
+    const bool closes =
+        from.mute != to.mute && to.mute == MuteState::Muted;
+    if (closes || reroutedAloud(from, to)) {
+        steps.emplace_back(WriteOutputMute{output, MuteState::Muted});
+    }
+}
+
+/// Writes the level and the routing that changed.
+// uses-cert: stamp GOLD F020-F348-BD36-DA21
+void addOutputShape(MixerOutput output, const OutputStrip& from,
+                    const OutputStrip& to, Steps& steps)
+{
+    if (from.level != to.level) {
+        steps.emplace_back(WriteOutputLevel{output, to.level});
+    }
+    if (from.routing != to.routing) {
+        steps.emplace_back(WriteOutputRouting{output, crossOf(to.routing)});
+    }
+}
+
+/// Opens an output that ends heard, if it was muted or has just been.
+// uses-cert: stamp GOLD C1CF-2ED1-F0A0-FFA1
+void addOutputOpen(MixerOutput output, const OutputStrip& from,
+                   const OutputStrip& to, Steps& steps)
+{
+    const bool opens =
+        from.mute != to.mute && to.mute == MuteState::Passing;
+    if (opens || reroutedAloud(from, to)) {
+        steps.emplace_back(WriteOutputMute{output, MuteState::Passing});
+    }
+}
+
+/// Writes what changed of one output.
+// uses-cert: stamp GOLD B0E0-3A0F-D6CC-DBB9
+void addOutput(MixerOutput output, const OutputStrip& from,
+               const OutputStrip& to, Steps& steps)
+{
+    addOutputClose(output, from, to, steps);
+    addOutputShape(output, from, to, steps);
+    addOutputOpen(output, from, to, steps);
+}
+
+/// Writes every output.
+// uses-cert: stamp GOLD 1C14-5530-80E2-FC99
+void addOutputs(const MixScene& from, const MixScene& to, Steps& steps)
+{
+    for (const MixerOutput output : kOutputs) {
+        addOutput(output, from.output(output), to.output(output), steps);
+    }
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 4BF0-AB87-7044-936D
+// uses-cert: stamp GOLD 4EC8-D5B1-4CF5-7DB9
 std::vector<SceneStep> transition(
     const MixScene& from, const MixScene& to, EqBoost boost)
 {
@@ -99,6 +165,7 @@ std::vector<SceneStep> transition(
     addHeadroom(room, HeadroomOrder::BeforeStrips, steps);
     addInputs(from, to, Move::NotRising, steps);
     addInputs(from, to, Move::Rising, steps);
+    addOutputs(from, to, steps);
     addHeadroom(room, HeadroomOrder::AfterStrips, steps);
     return steps;
 }

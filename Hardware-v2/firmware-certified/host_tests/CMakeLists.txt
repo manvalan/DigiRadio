@@ -929,6 +929,7 @@ add_executable(dsp_core_tests
   dsp_core/headroom_rule_tests.cpp
   dsp_core/routing_matrix_tests.cpp
   dsp_core/scene_input_tests.cpp
+  dsp_core/scene_output_tests.cpp
   dsp_core/eq_curve_tests.cpp
   dsp_core/curve_boost_tests.cpp
   dsp_core/eq_designer_tests.cpp
