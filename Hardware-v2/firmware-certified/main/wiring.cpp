@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E1E-58D0-767D-F6B1
+// uses-cert: stamp-file GOLD 803A-9F55-D5AD-4931
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -440,12 +440,10 @@ void runPlatformSteps(Board& board)
 /// Builds the power side from the outcome of the charger start-up, then
 /// starts the services task that ticks it and adds the API routes to the
 /// boot server, which the start order started. The guard let the boot
-/// continue.
-/// U3 is looked at before the services task, which watches it.
-/// The alert line is made an input first: R11 pulls it up.
-/// The restart after a failed rejection gets the mute, before the confirm
-/// task starts.
-// uses-cert: stamp GOLD BB12-4AD7-1356-7AF7
+/// continue. U3 is looked at before the services task, which watches it.
+/// The alert line is made an input first: R11 pulls it up. The restart after
+/// a failed rejection gets the mute, before the confirm task starts.
+// uses-cert: stamp GOLD 94EF-B661-D414-D742
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -460,7 +458,8 @@ void startServices(Board& board)
                    board.base.roaming.update, services.loop.desk},
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
-                      &services.power.status, &services.power.status}});
+                      &services.power.status, &services.power.status,
+                      &services.power.status}});
     board.base.roaming.updatePower.attach(services.power.side.battery());
     services.loop.u3.start(board.base.link.clock);
     static_cast<void>(services.task.start());

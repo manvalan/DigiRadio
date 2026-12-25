@@ -1114,6 +1114,7 @@ add_library(power_core
   ../components/power_core/src/charger_upkeep.cpp
   ../components/power_core/src/charge_temperature.cpp
   ../components/power_core/src/charge_level.cpp
+  ../components/power_core/src/full_mark.cpp
   ../components/power_core/src/gauge_keeper.cpp
   ../components/power_core/src/battery_runtime.cpp)
 target_include_directories(power_core PUBLIC
@@ -2645,7 +2646,8 @@ add_test(NAME analog_auto_policy_tests COMMAND analog_auto_policy_tests)
 
 add_library(power_shell_logic
   ../components/power_shell/src/nvs_analog_preference.cpp
-  ../components/power_shell/src/nvs_battery_fitment.cpp)
+  ../components/power_shell/src/nvs_battery_fitment.cpp
+  ../components/power_shell/src/nvs_full_charge.cpp)
 target_include_directories(power_shell_logic PUBLIC
   ../components/power_shell/include)
 target_link_libraries(power_shell_logic PUBLIC power_core boot_shell_logic)
@@ -4388,6 +4390,24 @@ add_test(NAME chip_identity_source_tests COMMAND chip_identity_source_tests)
 add_executable(charge_level_tests power_core/charge_level_tests.cpp)
 target_link_libraries(charge_level_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME charge_level_tests COMMAND charge_level_tests)
+
+# ---- the charge voltage limit and the full mark (v0.13.6) ----
+add_executable(charge_voltage_tests power_core/charge_voltage_tests.cpp)
+target_include_directories(charge_voltage_tests PRIVATE platform_core)
+target_link_libraries(charge_voltage_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME charge_voltage_tests COMMAND charge_voltage_tests)
+
+add_executable(full_mark_tests power_core/full_mark_tests.cpp)
+target_link_libraries(full_mark_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME full_mark_tests COMMAND full_mark_tests)
+
+add_executable(nvs_full_charge_tests power_shell/nvs_full_charge_tests.cpp)
+target_include_directories(nvs_full_charge_tests PRIVATE platform_core
+  boot_shell power_core)
+target_link_libraries(nvs_full_charge_tests PRIVATE power_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_full_charge_tests COMMAND nvs_full_charge_tests)
 
 # ---- the switch-on by a listening command (v0.13.5) ----
 target_sources(composition PRIVATE

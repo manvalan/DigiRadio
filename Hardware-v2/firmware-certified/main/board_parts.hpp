@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15E2-DC80-4C3F-4A36
+// uses-cert: stamp-file GOLD 45BF-0C09-DEB6-2921
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -146,7 +146,7 @@ struct PowerChecks {
 };
 
 /// Self-test of the board and the platform steps of the start.
-// uses-cert: stamp GOLD A66A-B672-A7B7-099F
+// uses-cert: stamp GOLD 1819-3297-AB7B-E31C
 struct Diagnostics {
     /// Builds the self-test, the peripherals and the platform steps.
     explicit Diagnostics(const DiagnosticsParts& parts);
@@ -154,9 +154,8 @@ struct Diagnostics {
     /// Self-test runner of chapter 1.
     boot_shell::SelfTestRunner checks;
     /// Peripheral registry, built once the start reads the declared battery,
-    /// and the self-test with the peripheral summary the confirm reads. A
-    /// peripheral no step registered reads NotRun, so nothing confirms
-    /// without it.
+    /// and the self-test with the summary the confirm reads. A peripheral
+    /// no step registered reads NotRun, so nothing confirms without it.
     composition::PeripheralDiagnostics peripherals;
     /// Checks the platform steps record.
     composition::PlatformChecks platformChecks;
