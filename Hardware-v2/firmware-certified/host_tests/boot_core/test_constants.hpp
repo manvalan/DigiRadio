@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90E1-6914-26A2-E18A
+// uses-cert: stamp-file GOLD 2377-E6AC-8169-1905
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -208,5 +208,9 @@ constexpr int kDrops = 10;
 
 /// Ticks of a link that stays up.
 constexpr int kManyTicks = 1000;
+
+
+/// Step of a simulation that ticks the application once a second.
+constexpr core::Delay<core::ms> kOneSecondStep{1000};
 
 }  // namespace boot_test

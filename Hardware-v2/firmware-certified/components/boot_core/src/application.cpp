@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD69-0C9A-2FA0-5C62
+// uses-cert: stamp-file GOLD DE24-3D5A-25D5-479D
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -17,6 +17,15 @@ ConfirmSources confirmSourcesOf(const Services& services) noexcept
 {
     return ConfirmSources{services.health, services.selfTest,
                           services.recovery.control, services.conditions};
+}
+
+/// Only a confirmed image is trusted to stay without a way in; an image on
+/// trial, or in a state that cannot be told, is not.
+// uses-cert: stamp GOLD 0D0D-2426-2236-3412
+ImageTrust trustOf(ConfirmStage stage) noexcept
+{
+    return stage == ConfirmStage::Confirmed ? ImageTrust::Confirmed
+                                            : ImageTrust::OnTrial;
 }
 
 /// Finds the safe image and asks to boot it; Continued where there is none.
@@ -41,7 +50,7 @@ std::expected<StartOutcome, BootError> requestSafeImage(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 41B3-C7C4-6AAD-8035
+// uses-cert: stamp GOLD 5BB6-A841-718F-E2BE
 Application::Application(Services services) noexcept
     : services_(services),
       timeline_(kRecoveryWindow, kRecoveryHold),
@@ -49,7 +58,7 @@ Application::Application(Services services) noexcept
 {
 }
 
-// uses-cert: stamp GOLD D203-0ED3-7D39-8894
+// uses-cert: stamp GOLD 1DD6-EA6F-82CF-6A51
 std::expected<StartOutcome, BootError> Application::startOrder()
 {
     services_.guard.recordBoot();
@@ -71,7 +80,7 @@ std::expected<StartOutcome, BootError> Application::startOrder()
     return outcome_;
 }
 
-// uses-cert: stamp GOLD A958-2A83-FB14-250E
+// uses-cert: stamp GOLD CDBF-8696-7952-D223
 std::expected<void, BootError> Application::confirmTick(
     core::Instant<core::ms> now)
 {
@@ -87,7 +96,7 @@ std::expected<void, BootError> Application::confirmTick(
 /// The guard measures that the boot holds, not that the image is good: the
 /// count is cleared whatever the confirmation does. A write that fails is
 /// tried again at every tick.
-// uses-cert: stamp GOLD 5F9D-149F-94A1-C83C
+// uses-cert: stamp GOLD F433-6683-78DC-36CA
 void Application::markStability(core::Instant<core::ms> now)
 {
     StabilityRecord& stability = services_.conditions.stability;
@@ -100,7 +109,7 @@ void Application::markStability(core::Instant<core::ms> now)
     stability.record(cleared ? StableWrite::Recorded : StableWrite::Failed);
 }
 
-// uses-cert: stamp GOLD 60D2-9C11-73E4-FC61
+// uses-cert: stamp GOLD 13A8-6191-280E-8738
 bool Application::runRecoveryWindow()
 {
     for (core::Delay<core::ms> elapsed{0}; elapsed < kRecoverySamplingLimit;
@@ -114,7 +123,7 @@ bool Application::runRecoveryWindow()
     return timeline_.action() == ButtonAction::GoToSafe;
 }
 
-// uses-cert: stamp GOLD 5AC4-5D50-7B60-84F5
+// uses-cert: stamp GOLD 9211-8EBE-9338-2D13
 std::expected<StartOutcome, BootError> Application::goToSafe()
 {
     const auto requested = requestSafeImage(services_.recovery);
@@ -127,7 +136,7 @@ std::expected<StartOutcome, BootError> Application::goToSafe()
 /// A server that cannot start leaves the board unreachable, so the start asks
 /// for the safe image. Where there is none to go to, the boot goes on and the
 /// self-test of the server fails the image at its window.
-// uses-cert: stamp GOLD 24FA-43E1-017D-6A6C
+// uses-cert: stamp GOLD 7064-7744-1B4B-D949
 std::expected<StartOutcome, BootError> Application::startNetworkOrSafe()
 {
     const auto network = startNetwork();
@@ -141,7 +150,7 @@ std::expected<StartOutcome, BootError> Application::startNetworkOrSafe()
     return restartOrStay(safe.error());
 }
 
-// uses-cert: stamp GOLD B127-CC4C-433A-45A8
+// uses-cert: stamp GOLD AA1C-3B0B-E39A-2D0F
 std::expected<StartOutcome, BootError> Application::startNetwork()
 {
     const auto stack = services_.network.stack.start();
@@ -157,7 +166,7 @@ std::expected<StartOutcome, BootError> Application::startNetwork()
     return StartOutcome::Continued;
 }
 
-// uses-cert: stamp GOLD F106-06F7-33C4-3EB4
+// uses-cert: stamp GOLD D4A5-D761-860C-8A61
 void Application::connectWifi()
 {
     const auto credentials = services_.network.credentials.read();
@@ -170,7 +179,7 @@ void Application::connectWifi()
 
 /// The verdict is acted on until the safe slot has been asked for, or found
 /// missing, once. A failure is tried again at the next period.
-// uses-cert: stamp GOLD D70E-183E-EDD9-0730
+// uses-cert: stamp GOLD 8962-5952-3535-1E94
 std::expected<void, BootError> Application::superviseAccess(
     core::Instant<core::ms> now)
 {
@@ -180,7 +189,8 @@ std::expected<void, BootError> Application::superviseAccess(
     const NetworkReach reach = services_.network.wifi.isConnected()
                                    ? NetworkReach::Online
                                    : NetworkReach::Offline;
-    noAccess_.observe(reach, ImageTrust::OnTrial, services_.waysIn, now);
+    const ImageTrust trust = trustOf(services_.conditions.progress.stage());
+    noAccess_.observe(reach, trust, services_.waysIn, now);
     if (noAccess_.verdict() == NoAccessVerdict::Stay) {
         return {};
     }
@@ -190,7 +200,7 @@ std::expected<void, BootError> Application::superviseAccess(
 
 /// The failed boot is counted before the restart, which the next boot sees
 /// as a normal one; at the limit there is no restart.
-// uses-cert: stamp GOLD A58C-1368-FA00-A794
+// uses-cert: stamp GOLD B3E1-3BA7-3117-9196
 std::expected<StartOutcome, BootError> Application::restartOrStay(
     BootError cause)
 {
@@ -205,7 +215,7 @@ std::expected<StartOutcome, BootError> Application::restartOrStay(
 
 /// From here on confirmTick() does nothing: no confirmation, no rejection and
 /// no return to the safe image, so nothing restarts the board by itself.
-// uses-cert: stamp GOLD 4D7B-8A91-F7DE-BFFC
+// uses-cert: stamp GOLD 2EB5-6EA7-DF07-CCD1
 void Application::enterMinimalMode()
 {
     outcome_ = StartOutcome::MinimalMode;

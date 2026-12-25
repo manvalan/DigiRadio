@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FB5-23FB-F5EA-8686
+// uses-cert: stamp-file GOLD 6764-DCC4-4EFC-FA39
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -90,7 +90,7 @@ struct Services {
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD A362-6DD8-B33E-89B2
+// uses-cert: stamp GOLD CC97-5728-6DD1-B346
 class Application {
 public:
     /// Wires the application to its services.
@@ -104,8 +104,8 @@ public:
 
     /// Gives the guard, the confirm cycle and the rule of the board with no
     /// way in the instant of the clock, once per period. In minimal mode it
-    /// does nothing. A board with a way in never leaves for safe for lack of
-    /// a network.
+    /// does nothing. A confirmed image, and a board with a way in, never
+    /// leave for safe for lack of a network.
     [[nodiscard]] std::expected<void, BootError> confirmTick(
         core::Instant<core::ms> now);
 
