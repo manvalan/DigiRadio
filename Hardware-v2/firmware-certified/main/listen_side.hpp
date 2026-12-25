@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E68F-A3B4-EDE7-E528
+// uses-cert: stamp-file GOLD DD3C-C4BD-FBE1-2DD3
 /// @file
 /// The listening side: the switch-on by listening, the ordered switch-off
 /// and the idle switch-off.
@@ -18,6 +18,7 @@
 #include "power/i_analog_preference.hpp"
 #include "svc/last_station_memory.hpp"
 #include "svc/listener_choice.hpp"
+#include "svc/sound_hold_port.hpp"
 
 namespace firmware {
 
@@ -35,7 +36,7 @@ struct IdleSources {
 };
 
 /// What the listening side is built over. All of it outlives the side.
-// uses-cert: stamp GOLD 2612-7412-C1FF-0FC3
+// uses-cert: stamp GOLD 6AF6-369A-F36C-9766
 struct ListenSideParts {
     /// Dates the last station.
     const core::IMonotonicClock& uptime;
@@ -49,6 +50,8 @@ struct ListenSideParts {
     power::IAnalogPreference& preference;
     /// Standby, supply, battery and update.
     IdleSources idle;
+    /// Holds the sound while the ordered switch-off runs.
+    svc::ISoundHold& stopping;
 };
 
 struct AudioSide;
@@ -60,7 +63,7 @@ struct PowerStores;
     const boot::IOtaState& update) noexcept;
 
 /// The starter, the stopper and the idle keeper over one quiet sequence.
-// uses-cert: stamp GOLD FF8B-E548-68EA-E369
+// uses-cert: stamp GOLD 32E4-0063-788C-F6C2
 struct ListenSide {
     /// Builds them; touches nothing. The stop ends that sleep.
     ListenSide(const ListenSideParts& parts,

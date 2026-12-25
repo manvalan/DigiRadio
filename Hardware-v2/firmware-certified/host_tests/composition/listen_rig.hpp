@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D44-9540-C48F-1A5B
+// uses-cert: stamp-file GOLD 46A1-346A-390C-B634
 /// @file
 /// The starter over the real dispatcher, analog control and gate, with the
 /// playback memory and the restore that reads it.
@@ -18,6 +18,7 @@
 #include "fake_millis_clock.hpp"
 #include "fake_resume_board.hpp"
 #include "gate_rig.hpp"
+#include "../sound_hold_fake.hpp"
 #include "platform/board_constants.hpp"
 #include "power/analog_control.hpp"
 #include "svc/last_station_memory.hpp"
@@ -255,12 +256,14 @@ struct RadioParts {
 };
 
 /// The output standby over the domain.
-// uses-cert: stamp GOLD E12F-B816-DED2-12B7
+// uses-cert: stamp GOLD 2622-4A58-20D6-E393
 struct OutputParts : RadioParts {
     using RadioParts::RadioParts;
 
     /// The mutes and switch-offs, in order.
     std::vector<std::string> log{};
+    /// The hold of the stop.
+    hold_test::FakeSoundHold held;
     /// The standby of the selector.
     NotedOutput output{log};
     /// The supply as the record asks it.
@@ -274,7 +277,7 @@ struct OutputParts : RadioParts {
 };
 
 /// The starter over its real parts.
-// uses-cert: stamp GOLD C414-63C2-4245-DA25
+// uses-cert: stamp GOLD A3AB-F1E8-9D41-9B2F
 struct ListenRig : OutputParts {
     /// A charger start-up that worked, unless told otherwise.
     // uses-cert: stamp GOLD F07B-F592-09DF-FBE2
@@ -285,7 +288,8 @@ struct ListenRig : OutputParts {
     }
 
     /// The ordered switch-off.
-    composition::QuietSequence quiet{{ledger, dispatcher, control}};
+    composition::QuietSequence quiet{
+        {ledger, dispatcher, control, held}};
     /// The switch-on by listening.
     composition::ListenStarter starter{composition::ListenPorts{
         dispatcher, control, memory.last, preference, quiet}};

@@ -1,9 +1,12 @@
-// uses-cert: stamp-file GOLD 0C6F-0EB0-A883-F4FF
+// uses-cert: stamp-file GOLD C9DD-2BF4-1513-F329
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values.
 
 #include "dsp_ports/profile_mapping.hpp"
+
+#include <array>
+#include <utility>
 
 #include "dsp/audio_constants.hpp"
 #include "dsp_ports/dsp_ports_constants.hpp"
@@ -77,7 +80,32 @@ dsp::SourceIndex inputOf(api::AudioSource source)
     return dsp::SourceIndex::Radio;
 }
 
-// uses-cert: stamp GOLD 968A-9064-2D83-6C34
+namespace {
+
+/// The failures of a held sound, in the order of the Held errors.
+constexpr std::array kHeldFailures{api::PortFailure::HeldStopping,
+    api::PortFailure::HeldSleepFade, api::PortFailure::HeldDspDownload,
+    api::PortFailure::HeldOta, api::PortFailure::HeldRestart};
+
+static_assert(kHeldFailures.size()
+                  == std::to_underlying(dsp::DspError::HeldRestart)
+                      - std::to_underlying(dsp::DspError::HeldStopping) + 1,
+              "every held error needs its failure");
+
+/// The held failure of a Held error; Rejected for any other cause.
+// uses-cert: stamp GOLD BE30-0295-6D3E-25B3
+api::PortFailure heldOrRejected(dsp::DspError cause)
+{
+    if (cause < dsp::DspError::HeldStopping) {
+        return api::PortFailure::Rejected;
+    }
+    return kHeldFailures.at(std::to_underlying(cause)
+        - std::to_underlying(dsp::DspError::HeldStopping));
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 0F0E-5595-E828-1CE6
 api::PortFailure portFailureOf(dsp::DspError cause)
 {
     switch (cause) {
@@ -90,7 +118,7 @@ api::PortFailure portFailureOf(dsp::DspError cause)
     case dsp::DspError::ForeignProgram:
         return api::PortFailure::Unavailable;
     default:
-        return api::PortFailure::Rejected;
+        return heldOrRejected(cause);
     }
 }
 

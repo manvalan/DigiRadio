@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E9A-F081-9027-EB97
+// uses-cert: stamp-file GOLD 59D0-A3FE-4EC2-B0E9
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -28,6 +28,16 @@ public:
     void step(dsp::BootInstant /*now*/) override {}
 };
 
+/// Whether an image is being received, as the test sets it.
+// uses-cert: stamp GOLD 0D3E-5A5B-931A-B095
+class FakeUpdate : public dsp::IUpdateActivity {
+public:
+    // uses-cert: stamp GOLD 3D51-F08B-5CDF-4C4F
+    bool inProgress() const override { return receiving; }
+
+    bool receiving{false};
+};
+
 /// The service with the meters: their demand and their sweeper.
 // uses-cert: stamp GOLD BC63-F6B0-4AB5-2C03
 struct MeterBench : dsp::test::Bench {
@@ -37,9 +47,18 @@ struct MeterBench : dsp::test::Bench {
     dsp::MeterSweeper sweeper{{parts.bus, board.delay, board.clock, demand}};
 };
 
+/// The meters with what the gate of the sound asks.
+// uses-cert: stamp GOLD 3AAB-AABC-B762-ED6A
+struct GateBench : MeterBench {
+    /// The reasons that hold the sound.
+    dsp::SoundHold hold;
+    /// The update the gate asks about.
+    FakeUpdate update;
+};
+
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD 692C-34C4-82CC-F6CC
-struct TaskBench : MeterBench {
+// uses-cert: stamp GOLD 17C2-61F4-C9F4-6D2B
+struct TaskBench : GateBench {
     /// A chip holding the start volume, with the source not muted.
     // uses-cert: stamp GOLD 4559-C6F2-4602-59FD
     TaskBench()
@@ -85,7 +104,8 @@ struct TaskBench : MeterBench {
     NoJob job;
     /// The tick under test.
     dsp::DspTaskTick task{{service, controls, mailbox, snapshot, board.clock,
-                           {effects, paths, sound.features}, {origin, job}},
+                           {effects, paths, sound.features},
+                           {origin, job, hold, update}},
                           sweeper};
 };
 

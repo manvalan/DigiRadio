@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B30-3534-D66D-0C69
+// uses-cert: stamp-file GOLD 1FDF-9D61-682F-DD6F
 /// @file
 /// The states of a sleep, moved by requests and by the monotonic clock.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "core/periodic.hpp"
+#include "svc/sound_hold_port.hpp"
 #include "svc/sleep_end.hpp"
 #include "svc/sleep_output.hpp"
 #include "svc/sleep_ports.hpp"
@@ -14,13 +15,13 @@
 namespace svc {
 
 /// Runs the sleep on the one task of the services. A failed wake is tried
-/// again at the next tick.
-// uses-cert: stamp GOLD FB38-82D9-B938-EA38
+/// again at the next tick. The sound is held while the fade is under way.
+// uses-cert: stamp GOLD F840-84B4-488A-E208
 class SleepRunner final : public core::IPeriodic {
 public:
-    /// All three must outlive this.
-    SleepRunner(ISleepInbox& inbox, SleepOutput& output,
-                ISleepEnd& end) noexcept;
+    /// All four must outlive this.
+    SleepRunner(ISleepInbox& inbox, SleepOutput& output, ISleepEnd& end,
+                ISoundHold& fading) noexcept;
 
     /// Takes the request, lets the time pass, retries a pending wake and
     /// publishes the status.
@@ -43,9 +44,16 @@ private:
     /// Does what the clock asks for.
     void advance(core::Instant<core::ms> now);
 
+    /// Holds the sound and takes the fade that far.
+    void fadeTo(FadeProgress progress);
+
     /// Asks the switch-off, then sets the chosen volume back under the
     /// mute. Nothing with the supply off.
     void finish(core::Instant<core::ms> now);
+
+    /// Releases the sound and sets the chosen volume back; refused, it
+    /// wakes again at the next ticks.
+    void restoreVolume();
 
     /// Tries to bring the sound back.
     void rouse();
@@ -56,6 +64,7 @@ private:
     ISleepInbox& inbox_;
     SleepOutput& output_;
     ISleepEnd& end_;
+    ISoundHold& fading_;
     SleepTimer timer_;
     SleepPhase phase_{SleepPhase::Idle};
     std::size_t failures_{0};
