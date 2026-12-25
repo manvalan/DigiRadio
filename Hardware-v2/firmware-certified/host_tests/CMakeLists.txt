@@ -997,6 +997,7 @@ add_executable(dsp_core_tests
   dsp_core/source_sound_tests.cpp
   dsp_core/startup_order_tests.cpp
   dsp_core/program_image_tests.cpp
+  dsp_core/program_v6_image_tests.cpp
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
@@ -1066,6 +1067,35 @@ add_test(NAME dsp_image_reproducible
           ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v5.bin ${DSP_PROGRAM_V5})
 set_tests_properties(dsp_image_reproducible PROPERTIES
   FIXTURES_REQUIRED dsp_image)
+
+# Program v6 is built beside v5.1: the tests read its image and its export,
+# and it must be what the converter makes from that export. The firmware does
+# not embed it yet.
+set(DSP_PROGRAM_V6
+  ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/data/dsp_program_v6.bin)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  ${DSP_PROGRAM_V6})
+file(SHA256 ${DSP_PROGRAM_V6} DSP_PROGRAM_V6_SHA256)
+string(CONCAT DSP_V6_EXPORT_STEM
+  ${CMAKE_CURRENT_SOURCE_DIR}/../../dsp/v6/export/
+  DigiRadio_ADAU1452_v6_ADAU145xSchematic_0)
+target_compile_definitions(dsp_core_tests PRIVATE
+  DSP_PROGRAM_V6_PATH="${DSP_PROGRAM_V6}"
+  DSP_PROGRAM_V6_SHA256="${DSP_PROGRAM_V6_SHA256}"
+  DSP_V6_EXPORT_STEM="${DSP_V6_EXPORT_STEM}")
+add_test(NAME dsp_program_v6_tool_tests
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_program_v6.py)
+add_test(NAME dsp_image_v6_generate
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_dsp_image.py
+          --program v6
+          --output ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v6.bin)
+set_tests_properties(dsp_image_v6_generate PROPERTIES
+  FIXTURES_SETUP dsp_image_v6)
+add_test(NAME dsp_image_v6_reproducible
+  COMMAND ${CMAKE_COMMAND} -E compare_files
+          ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v6.bin ${DSP_PROGRAM_V6})
+set_tests_properties(dsp_image_v6_reproducible PROPERTIES
+  FIXTURES_REQUIRED dsp_image_v6)
 
 # The EEPROM writer program must be what the converter makes from the export
 # of its own SigmaStudio+ project; the self boot image is the one that project
