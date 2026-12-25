@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A6C-7119-E82B-F9CF
+// uses-cert: stamp-file GOLD 9D52-5FFF-D65A-A5F5
 /// @file
 /// Confirm cycle: builds the snapshot, asks the policy, applies the answer.
 
@@ -9,6 +9,25 @@
 #include "boot/self_test_report.hpp"
 
 namespace boot {
+
+namespace {
+
+/// The longest window matured with every condition met.
+// uses-cert: stamp GOLD 4894-2C5D-871D-067F
+ConfirmReadiness readinessOf(const BootConfirmPolicy& policy,
+                             const HealthSnapshot& health,
+                             const SelfTestReport& report,
+                             const ConfirmEvidence& evidence) noexcept
+{
+    if (policy.isReady(health, report, evidence)) {
+        return ConfirmReadiness::Ready;
+    }
+    return policy.isReadyToAsk(health, report, evidence)
+               ? ConfirmReadiness::Asking
+               : ConfirmReadiness::NotReady;
+}
+
+}  // namespace
 
 // uses-cert: stamp GOLD 60E8-F5FC-66A4-EB49
 ConfirmCycle::ConfirmCycle(ConfirmSources sources,
@@ -58,7 +77,7 @@ std::expected<void, BootError> ConfirmCycle::decide(
 
 /// Publishes the checks and whether the consent may be given, and returns
 /// the decision.
-// uses-cert: stamp GOLD 8745-47FA-86FA-86A4
+// uses-cert: stamp GOLD CD86-FFBD-D10C-BB54
 ConfirmDecision ConfirmCycle::judge(core::Instant<core::ms> now)
 {
     const SelfTestReport selfTest = sources_.selfTest.report();
@@ -66,9 +85,10 @@ ConfirmDecision ConfirmCycle::judge(core::Instant<core::ms> now)
     sources_.conditions.progress.publishChecks(selfTest);
     const HealthSnapshot health = snapshotAt(now);
     const ConfirmEvidence evidence = evidenceAt(now);
-    const bool ready = policy_.isReady(health, selfTest, evidence);
-    sources_.conditions.progress.publish(ready ? ConfirmReadiness::Ready
-                                               : ConfirmReadiness::NotReady);
+    sources_.conditions.progress.publishWindow(
+        policy_.windowOf(evidence.scope));
+    sources_.conditions.progress.publish(
+        readinessOf(policy_, health, selfTest, evidence));
     return policy_.evaluate(health, selfTest, evidence);
 }
 
@@ -89,11 +109,12 @@ std::expected<void, BootError> ConfirmCycle::act(ConfirmDecision decision)
     return {};
 }
 
-// uses-cert: stamp GOLD 9ABA-097C-C45B-B61F
+// uses-cert: stamp GOLD 1662-5E25-FA64-418D
 ConfirmEvidence ConfirmCycle::evidenceAt(core::Instant<core::ms> now) const
 {
+    const IConfirmConsent& consent = sources_.conditions.consent;
     return ConfirmEvidence{sources_.conditions.window.matured(now),
-                           sources_.conditions.consent.consent(),
+                           consent.consent(), consent.scope(),
                            sources_.conditions.stability.write()};
 }
 

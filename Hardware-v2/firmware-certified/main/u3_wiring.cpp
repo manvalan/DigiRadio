@@ -1,53 +1,39 @@
-// uses-cert: stamp-file GOLD BA61-C207-95A8-8F49
+// uses-cert: stamp-file GOLD 674A-001C-9E50-EAFB
 /// @file
-/// Composition of U3 without a filesystem and of the services loop.
+/// Composition of U3: its pads, its transport and its watch.
 #include "u3_wiring.hpp"
 
-#include <cstddef>
-
-#include "boot/periodic_constants.hpp"
+#include "wiring.hpp"
 
 namespace firmware {
 
-namespace {
-
-/// The list of the steps written in place. It cannot be refused: the count
-/// is checked when compiled and each entry is the address of an object.
-template <std::size_t N>
-// uses-cert: stamp GOLD 8346-CB69-4BDE-EA7B
-boot::PeriodicList stepList(core::IPeriodic* const (&steps)[N])
+/// The yield and the heartbeat are built before the transport that uses
+/// them.
+// uses-cert: stamp GOLD 36D4-FC53-DEDC-9B2F
+U3Transport::U3Transport(storage::IU3ReadPins& pins, Link& link) noexcept
+    : heart(link.monitor, link.clock),
+      io(storage_shell::BitBangFlashParts{.pins = pins, .lock = lock,
+                                          .heartbeat = heart, .yield = yield,
+                                          .clock = link.clock})
 {
-    static_assert(N <= boot::kMaxPeriodicJobs, "too many service steps");
-    return *boot::PeriodicList::make(steps);
 }
 
-}  // namespace
+/// Nothing here talks to U3.
+// uses-cert: stamp GOLD 71EA-85EB-1388-46BF
+U3Side::U3Side(Link& link) noexcept : transport(pins, link) {}
 
-// uses-cert: stamp GOLD 34D0-66B3-F762-E677
+/// The look runs before any other task, so it needs no lock.
+// uses-cert: stamp GOLD F6FA-B621-F2AA-63CC
 void U3Side::start(const core::IMonotonicClock& time)
 {
-    watch.booted(reader.look(), time.now());
+    found = reader.look();
+    watch.booted(*found, time.now());
 }
 
-// uses-cert: stamp GOLD CACF-BFFA-A9C1-05FA
+// uses-cert: stamp GOLD D673-AF6A-D303-71FD
 void U3Side::tick(core::Instant<core::ms> now)
 {
     watch.tick(now);
-}
-
-/// U3 comes last: its read never delays the power side.
-// uses-cert: stamp GOLD 47AC-5E82-70BF-6EEE
-ServicesLoop::ServicesLoop(core::IPeriodic& power, core::IPeriodic& audio,
-                           const ListenSideParts& listen,
-                           const SleepSources& timer) noexcept
-    : desk(timer.analog),
-      listening(listen, desk),
-      button({listening.starter, listening.stopper, listen.control,
-              listen.idle.update}),
-      sleep(timer, listening, desk),
-      work(stepList({&power, &audio, &button.job, &listening.starter,
-                     &sleep.paced, &listening.quiet, &listening.keeper, &u3}))
-{
 }
 
 }  // namespace firmware

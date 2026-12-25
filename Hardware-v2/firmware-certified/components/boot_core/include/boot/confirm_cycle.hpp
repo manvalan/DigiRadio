@@ -63,7 +63,7 @@ struct ConfirmSources {
 /// are only published. Once it has confirmed, or tried to reject, it does
 /// nothing more: a fault after confirmation is left to the watchdog and to
 /// the boot guard.
-// uses-cert: stamp GOLD 1939-34EB-9886-169A
+// uses-cert: stamp GOLD BEF0-15FD-A553-89D9
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the analog-on window.

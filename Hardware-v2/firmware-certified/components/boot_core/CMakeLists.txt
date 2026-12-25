@@ -7,7 +7,7 @@ idf_component_register(SRCS "src/safe_image_scanner.cpp" "src/slot_info.cpp" "sr
         "src/trial_snapshot.cpp"
         "src/confirm_section.cpp"
         "src/image_approval.cpp"
-        "src/site_consent_hook.cpp"
+        "src/site_consent_hook.cpp" "src/release_version.cpp"
         "src/stability_record.cpp"
         "src/safe_return_status.cpp"
         "src/recovery_section.cpp"

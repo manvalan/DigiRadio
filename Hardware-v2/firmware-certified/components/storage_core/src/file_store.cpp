@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 79DC-DA04-19E3-0DDB
+// uses-cert: stamp-file GOLD F7F9-4FF3-6A72-C3C7
 /// @file
 /// Compare, check the room, write a temporary file, rename it.
 #include "storage/file_store.hpp"
 
 #include <algorithm>
+
+#include "storage/file_room.hpp"
 
 namespace storage {
 namespace {
@@ -24,11 +26,11 @@ std::unexpected<FsFileError> failed(FsFileError error) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0EFC-8D3B-9BEF-900D
+// uses-cert: stamp GOLD 7AC2-8B57-609F-7B4E
 std::expected<ReplaceOutcome, FsFileError> FileStore::replace(
     const FileName& name, std::span<const std::uint8_t> data)
 {
-    const auto same = requireAccepted(data).and_then(
+    const auto same = requireMounted().and_then(
         [&] { return holds(name, data); });
     if (!same) {
         return failed(same.error());
@@ -36,13 +38,13 @@ std::expected<ReplaceOutcome, FsFileError> FileStore::replace(
     if (*same) {
         return ReplaceOutcome::Unchanged;
     }
-    return requireRoom(name, data)
+    return requireRoom({.io = io_, .volume = volume_}, name, sizeOf(data))
         .and_then([&] { return io_.writeTemp(name, data); })
         .and_then([&] { return io_.commitTemp(name); })
         .transform([] { return ReplaceOutcome::Written; });
 }
 
-// uses-cert: stamp GOLD FA47-82E8-85DE-DA31
+// uses-cert: stamp GOLD FD35-5C65-65CE-2106
 std::expected<core::Size<core::bytes>, FsFileError> FileStore::read(
     const FileName& name, std::span<std::uint8_t> out) const
 {
@@ -57,7 +59,7 @@ std::expected<core::Size<core::bytes>, FsFileError> FileStore::read(
     return io_.readAt(name, core::Size<core::bytes>{0}, out.first(bytes));
 }
 
-// uses-cert: stamp GOLD 2E3E-5915-6FF1-DF0D
+// uses-cert: stamp GOLD 7CD2-9D3D-4D9B-9497
 std::expected<core::Size<core::bytes>, FsFileError> FileStore::storedSize(
     const FileName& name) const
 {
@@ -74,7 +76,7 @@ std::expected<core::Size<core::bytes>, FsFileError> FileStore::storedSize(
     return **size;
 }
 
-// uses-cert: stamp GOLD 33AB-DCF7-FA3D-CBAF
+// uses-cert: stamp GOLD 2451-6070-D504-40E4
 std::expected<void, FsFileError> FileStore::remove(const FileName& name)
 {
     if (!volume_.usage()) {
@@ -83,20 +85,16 @@ std::expected<void, FsFileError> FileStore::remove(const FileName& name)
     return io_.remove(name);
 }
 
-// uses-cert: stamp GOLD 873B-83E9-BFB0-3145
-std::expected<void, FsFileError> FileStore::requireAccepted(
-    std::span<const std::uint8_t> data) const
+// uses-cert: stamp GOLD 2FA9-3FEA-9C83-82B2
+std::expected<void, FsFileError> FileStore::requireMounted() const
 {
     if (!volume_.usage()) {
         return failed(FsFileError::NotMounted);
     }
-    if (data.size() > kMaxFileBytes) {
-        return failed(FsFileError::TooLarge);
-    }
     return {};
 }
 
-// uses-cert: stamp GOLD A23A-B625-8F2B-039F
+// uses-cert: stamp GOLD A4A3-F5DF-DF63-28C6
 std::expected<bool, FsFileError> FileStore::holds(
     const FileName& name, std::span<const std::uint8_t> data)
 {
@@ -110,7 +108,7 @@ std::expected<bool, FsFileError> FileStore::holds(
     return holdsAll(name, data);
 }
 
-// uses-cert: stamp GOLD F74A-B873-A704-1C52
+// uses-cert: stamp GOLD B477-B54D-3A88-D9BE
 std::expected<bool, FsFileError> FileStore::holdsAll(
     const FileName& name, std::span<const std::uint8_t> data)
 {
@@ -124,7 +122,7 @@ std::expected<bool, FsFileError> FileStore::holdsAll(
     return same;
 }
 
-// uses-cert: stamp GOLD 4EAC-5E0D-30F9-4A5C
+// uses-cert: stamp GOLD 78AE-0BE6-BE27-8122
 std::expected<bool, FsFileError> FileStore::holdsBlock(
     const FileName& name, core::Size<core::bytes> offset,
     std::span<const std::uint8_t> part)
@@ -135,35 +133,6 @@ std::expected<bool, FsFileError> FileStore::holdsBlock(
         return failed(got.error());
     }
     return *got == sizeOf(part) && std::ranges::equal(held, part);
-}
-
-// uses-cert: stamp GOLD 155B-FF02-3230-D550
-std::expected<void, FsFileError> FileStore::requireRoom(
-    const FileName& name, std::span<const std::uint8_t> data) const
-{
-    const auto usage = volume_.usage();
-    if (!usage) {
-        return failed(FsFileError::NotMounted);
-    }
-    if (usage->free() < sizeOf(data) + sizeOf(data)) {
-        return failed(FsFileError::Full);
-    }
-    return requireSlot(name);
-}
-
-// uses-cert: stamp GOLD 286F-2B9F-6474-96AA
-std::expected<void, FsFileError> FileStore::requireSlot(
-    const FileName& name) const
-{
-    const auto present = io_.size(name);
-    const auto count = io_.fileCount();
-    if (!present || !count) {
-        return failed(FsFileError::Io);
-    }
-    if (!*present && count->value() >= kMaxFiles) {
-        return failed(FsFileError::Full);
-    }
-    return {};
 }
 
 }  // namespace storage

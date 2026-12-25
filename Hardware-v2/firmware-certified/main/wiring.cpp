@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10D0-6909-7CDA-ED2D
+// uses-cert: stamp-file GOLD 5F59-A716-111E-41CD
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -104,15 +104,15 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 99CB-805F-5A9B-C589
+// uses-cert: stamp GOLD 0748-4AE7-005D-DAD9
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members,
                                     const boot::IHealthSection& power)
 {
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
-         &members.recovery, &members.record, &members.radioSection,
-         &members.apSection, &members.bound.services, &power,
+         &members.recovery, &members.record, &members.radio.section,
+         &members.fs, &members.apSection, &members.bound.services, &power,
          &base.maintenance.start.safeCopy.section, &members.bound.button});
     static_assert(std::tuple_size_v<decltype(list)> <=
                   boot::kMaxHealthSections);
@@ -255,12 +255,12 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 389B-1EEF-5D3E-7476
+// uses-cert: stamp GOLD F48F-8C4D-434C-30F3
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work),
-      loop(power.side, audio.loop,
+      loop({parts.link, views.system, power.side, audio.loop},
            listenPartsOf(parts.link.clock, audio, power, views),
            sleepSourcesOf(audio, views.analog)),
       task(parts.link.tasks,
@@ -277,7 +277,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
                     audio.dsp.exchange.meters.port,
                     stationPortsOf(audio, parts.link.clock),
                     views.bluetooth, loop.listening.controls(loop.sleep.desk)},
-          ApiStart{views.system, upkeep.longWork})
+          ApiStart{views.system, upkeep.longWork, loop.fs})
 {
 }
 
@@ -420,7 +420,7 @@ void runPlatformSteps(Board& board)
 /// continue. U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up. The restart after
 /// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD 94EF-B661-D414-D742
+// uses-cert: stamp GOLD AD3E-D084-E790-4328
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -438,7 +438,7 @@ void startServices(Board& board)
                       &services.power.status, &services.power.status,
                       &services.power.status}});
     board.base.roaming.updatePower.attach(services.power.side.battery());
-    services.loop.u3.start(board.base.link.clock);
+    services.loop.start(board.base.link, board.supervision.run);
     static_cast<void>(services.task.start());
     static_cast<void>(services.upkeep.longWork.worker.start());
     static_cast<void>(services.api.server.start());

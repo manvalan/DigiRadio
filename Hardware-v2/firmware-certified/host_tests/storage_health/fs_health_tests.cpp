@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A53-059C-CBF1-3C0E
+// uses-cert: stamp-file GOLD 414A-DB4D-74F7-FB03
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -10,8 +10,10 @@
 
 #include "command_key_for_tests.hpp"
 #include "fake_file_io.hpp"
+#include "service_layers.hpp"
 #include "fake_fs_job_queue.hpp"
 #include "fake_fs_volume.hpp"
+#include "fake_format_window.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
 #include "boot/health_section_constants.hpp"
@@ -31,16 +33,17 @@ using storage::FsState;
 using storage::U3Probe;
 
 /// The fakes under the service.
-// uses-cert: stamp GOLD 81D1-0A7B-7A8D-3A76
+// uses-cert: stamp GOLD 7810-E6AC-233B-0D07
 struct Fakes {
     storage_test::FakeFsVolume volume;
     storage_test::FakeFileIo io;
     storage_test::FakeOtaState ota;
+    storage_test::FakeFormatWindow window;
     storage_test::FakeFsJobQueue jobs;
 };
 
 /// The service over fakes.
-// uses-cert: stamp GOLD BE83-7053-E529-02AA
+// uses-cert: stamp GOLD CF8F-4CCE-4421-FB70
 struct Rig : Fakes {
     // uses-cert: stamp GOLD 373A-34BE-54EF-8678
     Rig()
@@ -65,11 +68,12 @@ struct Rig : Fakes {
             core::Instant<core::ms>{core::Delay<core::ms>{0}});
     }
 
-    storage::FsMount mount{volume};
-    storage::FileStore files{io, volume};
-    storage::FsService service{{.mount = mount, .files = files,
-                                .volume = volume, .io = io, .ota = ota,
-                                .jobs = jobs}};
+    storage_test::ServiceLayers layers{volume, io};
+    storage::FsService service{
+        {.mount = layers.mount, .files = layers.files,
+         .volume = volume, .io = io,
+         .guards = {.ota = ota, .window = window}, .jobs = jobs,
+         .access = layers.access}};
     storage_health::FsDiagCheck check{service};
 };
 
@@ -190,6 +194,22 @@ TEST(FsControlTest, MapsTheRefusalsToPortFailures)
     rig.boot(storage_test::kGd25q128Answer);
     EXPECT_EQ(control.requestFormat(command).error(),
               api::PortFailure::Rejected);
+}
+
+// uses-cert: stamp GOLD CC2D-5621-DA4A-6496
+TEST(FsControlTest, NamesARefusalOnALowBattery)
+{
+    const auto command = platform::CommandAuthority::fromCommand(
+        platform_test::CommandKeyForTests::make(),
+        platform::CommandSource::Http);
+    Rig rig;
+    rig.volume.mountResult =
+        std::unexpected{platform::PlatformError::Driver};
+    rig.boot(storage_test::kGd25q128Answer);
+    rig.window.hold = storage::FormatHold::LowPower;
+    storage_health::FsControl control{rig.service};
+    EXPECT_EQ(control.requestFormat(command).error(),
+              api::PortFailure::BatteryLow);
 }
 
 // uses-cert: stamp GOLD 1E44-6EFF-F95B-98B2

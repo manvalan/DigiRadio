@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B722-AF35-A03C-CA0D
+// uses-cert: stamp-file GOLD 90E1-6914-26A2-E18A
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -7,6 +7,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 
 #include "core/quantity.hpp"
 
@@ -162,6 +163,10 @@ constexpr std::chrono::microseconds kRacePostPause{100};
 
 /// Byte that fills the digest of the image the fake board runs.
 constexpr std::uint8_t kRunningImageByte = 0xA5;
+/// Version of a release image: a released verdict shortens its window.
+constexpr std::string_view kCleanVersionText = "v1.2.0";
+/// Version of a test image: it always waits the hour.
+constexpr std::string_view kTestVersionText = "v1.2.0-sim";
 
 /// Byte that fills the ELF digest of that image, a different one.
 constexpr std::uint8_t kElfImageByte = 0x3C;

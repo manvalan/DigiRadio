@@ -21,7 +21,7 @@ namespace composition {
 /// Reads the manifest once per run and keeps what it found in an atomic
 /// cell. The confirm task and the HTTP server read the cell, and never wait
 /// for the network. Once the outcome settles, a run does nothing.
-// uses-cert: stamp GOLD F3C5-5047-20D6-9AC4
+// uses-cert: stamp GOLD A99C-815A-E14F-8A86
 class SiteReadJob final : public net_shell::IBackgroundJob,
                           public boot::IImageApproval,
                           public api::ISiteApprovalStatus {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 697E-E5E5-D311-8C71
+// uses-cert: stamp-file GOLD C845-C2F1-EAD1-84E6
 // What the page says to the person about a delivery, and the results that
 // carry it.
 "use strict";
@@ -60,11 +60,22 @@
       ` Mancano ${left} minuti di ascolto.` : "";
   }
 
+  // How long the trial wants, as the radio says: a version Michele already
+  // tried asks minutes, the others the hour.
+  // uses-cert: stamp GOLD 7C60-1C01-5CC5-09E0
+  function trialSpan(info) {
+    const required = info.trial_required_s;
+    return Number.isInteger(required) && required > 0 &&
+      required < DR.times.trialHourS ?
+      `per ${Math.ceil(required / DR.times.secondsPerMinute)} minuti` :
+      "per un'ora";
+  }
+
   // The one final screen of an update that arrived, read from the radio.
-  // uses-cert: stamp GOLD 28D9-BD37-E57F-D13D
+  // uses-cert: stamp GOLD 8B76-E2DF-643F-04F3
   const updated = (info) => ({ status: "updated",
     message: `Aggiornata alla versione ${info.version}. Lascia la radio ` +
-      `accesa su una stazione per un'ora.${minutesLeft(info)}` });
+      `accesa su una stazione ${trialSpan(info)}.${minutesLeft(info)}` });
 
   const silentRadio = "La radio non risponde. Controlla che sia accesa e " +
     "che il telefono sia sulla stessa rete Wi-Fi.";
@@ -87,6 +98,8 @@
     trialText,
     silentRadio,
     notCopied,
+    noRecovery: "Recupero assente: aggiornamento non disponibile. La " +
+      "radio non ha ancora la sua immagine di recupero; riprova più tardi.",
     // uses-cert: stamp GOLD 1B51-7B4A-63C8-E892
     unheard: () => failed(silentRadio, true),
     // uses-cert: stamp GOLD 1322-5BAD-D55A-B6AC
