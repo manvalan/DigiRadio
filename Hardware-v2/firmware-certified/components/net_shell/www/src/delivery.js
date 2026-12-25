@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18D2-432C-3C0E-6C40
+// uses-cert: stamp-file GOLD E605-D113-387E-9F25
 // The way of an image into the radio: to the safe image, through its
 // access point into the other slot, then back to the home network.
 "use strict";
@@ -84,12 +84,15 @@
     }
 
     // One POST of the image to the safe image on the same address, then the
-    // wait for the new version.
-    // uses-cert: stamp GOLD 567B-89D7-AB25-3DD6
+    // wait for the new version; none while the recovery image is written.
+    // uses-cert: stamp GOLD 3CD0-9451-41F2-CE44
     async handOver(release, onStep) {
       onStep(DR.messages.sending);
-      const answered = await this.radio.deliver(release.image);
-      onStep(answered ? DR.messages.installing : DR.messages.checking);
+      const answer = await this.radio.deliver(release.image);
+      if (answer === "installing") {
+        return DR.messages.installingRecovery();
+      }
+      onStep(answer === "ok" ? DR.messages.installing : DR.messages.checking);
       return this.comeBack(release);
     }
 

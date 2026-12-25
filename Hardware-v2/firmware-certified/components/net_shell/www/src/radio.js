@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B1FB-8146-1747-0360
+// uses-cert: stamp-file GOLD 9A13-5267-DA4B-B95E
 // The production image, as the page sees it on the home network.
 "use strict";
 {
@@ -86,9 +86,11 @@
       }
     }
 
-    // True when the safe image on the page's own address stored the image.
-    // Same origin: the answer can be read and no CORS is needed.
-    // uses-cert: stamp GOLD 1208-21E3-C13C-173E
+    // What the image on the page's own address said of the image: "ok" when
+    // it stored it, "installing" for a 409 recovery_installing (nothing
+    // written), "unsure" for any other answer or none. Same origin: the
+    // answer can be read and no CORS is needed.
+    // uses-cert: stamp GOLD BF35-5A77-3F9D-9D67
     async deliver(image) {
       try {
         const reply = await DR.exchange(this.fetch, {
@@ -98,9 +100,13 @@
             headers: { "Content-Type": "application/octet-stream" },
             body: image.slice().buffer },
         });
-        return reply.status === DR.http.ok;
+        if (reply.status === DR.http.ok) {
+          return "ok";
+        }
+        return reply.status === DR.http.conflict &&
+          conflictOf(reply) === "installing" ? "installing" : "unsure";
       } catch (error) {
-        return false;
+        return "unsure";
       }
     }
 
