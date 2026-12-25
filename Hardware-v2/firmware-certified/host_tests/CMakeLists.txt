@@ -109,7 +109,7 @@ add_library(boot_core
   ../components/boot_core/src/secret.cpp
   ../components/boot_core/src/wifi_credentials.cpp
   ../components/boot_core/src/wifi_credential_record.cpp
-  ../components/boot_core/src/fallback_credential_source.cpp
+  ../components/boot_core/src/saved_networks.cpp
   ../components/boot_core/src/announcing_credential_sink.cpp
   ../components/boot_core/src/credential_revision_cell.cpp
   ../components/boot_core/src/saved_credentials_join.cpp
@@ -237,12 +237,10 @@ target_link_libraries(wifi_credential_record_tests PRIVATE boot_core
 add_test(NAME wifi_credential_record_tests
   COMMAND wifi_credential_record_tests)
 
-add_executable(fallback_credential_source_tests
-  boot_core/fallback_credential_source_tests.cpp)
-target_link_libraries(fallback_credential_source_tests PRIVATE boot_core
+add_executable(saved_networks_tests boot_core/saved_networks_tests.cpp)
+target_link_libraries(saved_networks_tests PRIVATE boot_core
   GTest::gtest_main)
-add_test(NAME fallback_credential_source_tests
-  COMMAND fallback_credential_source_tests)
+add_test(NAME saved_networks_tests COMMAND saved_networks_tests)
 
 add_executable(wifi_status_tests boot_core/wifi_status_tests.cpp)
 target_link_libraries(wifi_status_tests PRIVATE boot_core GTest::gtest_main)

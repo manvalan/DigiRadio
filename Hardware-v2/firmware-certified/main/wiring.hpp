@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC2E-F366-EF63-DFA7
+// uses-cert: stamp-file GOLD 2543-CEAC-ED28-FD24
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -32,7 +32,6 @@
 #include "boot/credential_revision_cell.hpp"
 #include "boot/saved_credentials_join.hpp"
 #include "boot/safe_copy_section.hpp"
-#include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/bt_health_section.hpp"
 #include "boot/bt_status.hpp"
