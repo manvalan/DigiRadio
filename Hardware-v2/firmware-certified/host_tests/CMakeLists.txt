@@ -2834,6 +2834,7 @@ add_executable(dsp_ports_tests
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/mixer_adapter_tests.cpp
+  dsp_ports/mix_scene_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
   dsp_ports/source_change_wait_tests.cpp
