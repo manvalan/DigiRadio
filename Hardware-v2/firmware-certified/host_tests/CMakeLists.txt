@@ -1122,7 +1122,8 @@ add_library(power_core
   ../components/power_core/src/electrical_history.cpp
   ../components/power_core/src/history_cell.cpp
   ../components/power_core/src/history_sampler.cpp
-  ../components/power_core/src/status_fanout.cpp)
+  ../components/power_core/src/status_fanout.cpp
+  ../components/power_core/src/drain_estimate.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
 target_link_libraries(power_core PUBLIC platform_core boot_core)
@@ -1199,6 +1200,13 @@ target_include_directories(history_sampler_tests PRIVATE platform_core power_cor
 target_link_libraries(history_sampler_tests PRIVATE power_core
   GTest::gtest_main)
 add_test(NAME history_sampler_tests COMMAND history_sampler_tests)
+
+add_executable(drain_estimate_tests
+  power_core/drain_estimate_tests.cpp)
+target_include_directories(drain_estimate_tests PRIVATE platform_core power_core .)
+target_link_libraries(drain_estimate_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME drain_estimate_tests COMMAND drain_estimate_tests)
 
 add_executable(input_limit_tests power_core/input_limit_tests.cpp)
 target_include_directories(input_limit_tests PRIVATE platform_core)
