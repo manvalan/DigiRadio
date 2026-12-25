@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 2BC1-76B4-B165-525E
+// uses-cert: stamp-file GOLD FCB4-FE12-8E54-4B5B
 /// @file
 /// Host tests of the transmitter enable register on the ADAU bus.
 
 #include <gtest/gtest.h>
 
+#include "dsp/datasheet_register_constants.hpp"
 #include "dsp/toslink_enable_register.hpp"
 #include "fakes.hpp"
 #include "toslink_test_constants.hpp"
@@ -31,6 +32,15 @@ protected:
         return enable_.read();
     }
 };
+
+/// The one register address written by hand is that of the data sheet.
+// uses-cert: stamp GOLD 17FF-1FE4-2D96-8FEB
+TEST(DatasheetRegisters, TheTransmitterEnableIsThatOfTheDataSheet)
+{
+    EXPECT_EQ(dsp::kRegSpdifTxEn, kTxEnableAddress);
+    EXPECT_EQ(dsp::kSpdifTxEnabled, 1);
+    EXPECT_EQ(dsp::kSpdifTxDisabled, 0);
+}
 
 // uses-cert: stamp GOLD AE7E-502D-056F-7C31
 TEST_F(ToslinkRegister, OnIsOneAtTheTransmitterEnable)

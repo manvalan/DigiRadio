@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DF3-23BB-E92E-C2CC
+// uses-cert: stamp-file GOLD 0052-F14C-6CBC-CE1C
 /// @file
 /// The transmitter enable of the optical output over the ADAU registers.
 
@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-#include "dsp/toslink_constants.hpp"
+#include "dsp/datasheet_register_constants.hpp"
 
 namespace dsp::mixer {
 

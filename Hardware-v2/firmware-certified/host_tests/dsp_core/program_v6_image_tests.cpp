@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8527-3F4B-119F-6115
+// uses-cert: stamp-file GOLD 6C80-D603-B09D-1263
 /// @file
 /// Host tests of the committed image of program v6 against its export.
 
@@ -7,11 +7,14 @@
 #include <algorithm>
 #include <fstream>
 #include <iterator>
+#include <optional>
 #include <regex>
 #include <string>
 #include <string_view>
 #include <vector>
 
+#include "dsp/datasheet_register_constants.hpp"
+#include "dsp/dsp_constants.hpp"
 #include "dsp/dsp_image_constants.hpp"
 #include "dsp/program_image.hpp"
 #include "export_v6_text.hpp"
@@ -71,7 +74,60 @@ Buffer asTxBytes(const dsp::ProgramImage& image)
     return bytes;
 }
 
+/// The address the export defines with that pattern.
+// uses-cert: stamp GOLD 2179-BA60-351D-0B43
+std::uint16_t definedAddress(const char* define)
+{
+    const std::string text = dsp::test::exportV6(dsp::test::kHeaderSuffix);
+    std::smatch found;
+    EXPECT_TRUE(std::regex_search(text, found, std::regex{define}));
+    return static_cast<std::uint16_t>(std::stoul(found.str(1)));
+}
+
+/// What the download leaves in a control register; nothing when no write
+/// reaches it. A block write goes on to the registers that follow.
+// uses-cert: stamp GOLD C336-927A-640F-4DDF
+std::optional<std::uint16_t> downloaded(std::uint16_t target)
+{
+    const Buffer bytes = committedImage();
+    const auto image = dsp::ProgramImage::parse(bytes);
+    EXPECT_TRUE(image);
+    std::optional<std::uint16_t> word;
+    for (const dsp::ImageRecord& record : image->records()) {
+        const std::size_t count =
+            record.data.size() / dsp::test::kControlRegisterBytes;
+        if (record.address < dsp::kRegPllCtrl0 || target < record.address
+            || target >= record.address + count) {
+            continue;
+        }
+        const std::size_t at = (target - record.address)
+            * dsp::test::kControlRegisterBytes;
+        word = static_cast<std::uint16_t>(
+            (record.data[at] << dsp::kByteBits) | record.data[at + 1]);
+    }
+    return word;
+}
+
 }  // namespace
+
+/// The transmitter enable is the firmware's alone.
+// uses-cert: stamp GOLD 0AB7-1276-9660-6779
+TEST(ProgramImageV6, TheDownloadNeverWritesTheTransmitterEnable)
+{
+    EXPECT_EQ(downloaded(dsp::kRegSpdifTxEn), std::nullopt);
+}
+
+/// TXEN alone starts the optical output: the program feeds and powers it.
+// uses-cert: stamp GOLD EE5C-374D-AF34-B36C
+TEST(ProgramImageV6, TheDownloadFeedsAndPowersTheTransmitter)
+{
+    EXPECT_EQ(downloaded(definedAddress(dsp::test::kSpdifTxInputDefine)),
+              dsp::test::kSpdifTxFromCore);
+    const auto power =
+        downloaded(definedAddress(dsp::test::kPowerEnableDefine));
+    ASSERT_TRUE(power);
+    EXPECT_NE(*power & dsp::test::kTransmitterPowerBit, 0);
+}
 
 /// The committed file is the one whose digest the firmware names.
 // uses-cert: stamp GOLD 6820-A5A9-7471-18EE

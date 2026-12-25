@@ -12,7 +12,7 @@ set(adapter "${dsp}/include/dsp/toslink_enable_register.hpp"
   "${dsp}/src/toslink_enable_register.cpp")
 set(user "${dsp}/include/dsp/toslink_power.hpp"
   "${dsp}/src/toslink_power.cpp")
-set(address "${dsp}/include/dsp/toslink_constants.hpp"
+set(address "${dsp}/include/dsp/datasheet_register_constants.hpp"
   "${dsp}/src/toslink_enable_register.cpp")
 # The download stops the PLL; the adapter writes SPDIF_TX_EN.
 set(register_writers "${dsp}/src/adau_boot.cpp"
