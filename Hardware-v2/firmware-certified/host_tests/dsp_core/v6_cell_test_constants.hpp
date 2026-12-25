@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE6E-3E6E-12E8-65A2
+// uses-cert: stamp-file GOLD E381-CE6B-FCA6-642A
 /// @file
 /// Cells of program v6 written by the audio controls, repeated on purpose.
 /// Values only: no function lives here.
@@ -20,6 +20,10 @@ constexpr std::uint16_t kBeepPressedCellV6 = 51;
 /// The left volume cells of the radio and of the Bluetooth input.
 constexpr std::uint16_t kInputRadioLeftCell = 139;
 constexpr std::uint16_t kInputBluetoothLeftCell = 117;
+
+/// A speaker volume, in tenths of a dB and in dB.
+constexpr std::int32_t kSpeakerTenths = -125;
+constexpr double kSpeakerDb = -12.5;
 
 /// The left volume cell of the ESP32 input.
 constexpr std::uint16_t kInputEsp32LeftCell = 95;

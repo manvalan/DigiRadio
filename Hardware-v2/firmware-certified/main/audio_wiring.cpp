@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C014-7A4A-311A-B0FB
+// uses-cert: stamp-file GOLD AC7E-3B02-E871-34AC
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -81,29 +81,43 @@ DspMixParts::DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
 {
 }
 
+/// The speaker volume is the master volume of the program.
+// uses-cert: stamp GOLD 74A7-FC86-7337-E978
+DspStripParts::DspStripParts(const DspStripPorts& ports) noexcept
+    : controls(dsp::AudioPorts{ports.chip.bus, ports.chip.delay,
+                               ports.probe}),
+      speaker(controls),
+      outputs({ports.safeload, ports.chip.delay, speaker}),
+      conditions(ports.power, ports.probe),
+      transmitter(ports.registers),
+      toslink({transmitter, conditions, outputs})
+{
+}
+
 /// Every writer goes through the gated slave port.
-// uses-cert: stamp GOLD F1C0-D5DF-D7B4-37D1
-DspSoundParts::DspSoundParts(DspChip& chip,
-                             const dsp::AdauRegisters& registers) noexcept
+// uses-cert: stamp GOLD DAC4-7C08-4C35-A25B
+DspSoundParts::DspSoundParts(DspChip& chip, dsp::AdauRegisters& registers,
+                             const dsp::IAnalogPower& power) noexcept
     : probe(registers),
       safeload(chip.bus, chip.delay),
       mix(chip, safeload, probe),
       compressor(chip.bus, chip.delay),
-      setup(compressor, mix.features, mix.desk)
+      setup(compressor, mix.features, mix.desk),
+      strips({chip, registers, safeload, probe, power}),
+      start(setup, strips.outputs, strips.toslink)
 {
 }
 
 /// The image of the program part must hold a value.
-// uses-cert: stamp GOLD 677B-56EF-550E-7835
+// uses-cert: stamp GOLD A3F1-9C93-F93E-8A49
 DspCore::DspCore(const DspCoreParts& parts) noexcept
     : service(dsp::DspServicePorts{parts.power, parts.program.boot,
                                    parts.program.loader,
                                    *parts.program.image, options,
                                    parts.program.registers,
                                    parts.chip.pins},
-              parts.sound.probe, dsp::ProgramHooks{origin, parts.sound.setup}),
-      controls(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
-                               parts.sound.probe}),
+              parts.sound.probe, dsp::ProgramHooks{origin, parts.sound.start}),
+      controls(parts.sound.strips.controls),
       sound(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
                             parts.sound.probe},
             controls),
@@ -162,14 +176,14 @@ DspTask::DspTask(const DspTaskParts& parts)
 }
 
 /// The DSP asks the analog supply from the view of the gate.
-// uses-cert: stamp GOLD 55C4-F7D2-9E33-6B91
+// uses-cert: stamp GOLD B0C3-22FA-44AF-164D
 DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
                  const analog_views::AnalogGateView& analog,
                  const core::IMonotonicClock& uptime)
     : clock(uptime),
       chip(device, side, analog),
       program(chip, analog),
-      sound(chip, program.registers),
+      sound(chip, program.registers, analog),
       exchange(clock),
       health(exchange.snapshot, analog)
 {

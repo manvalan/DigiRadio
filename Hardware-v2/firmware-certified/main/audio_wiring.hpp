@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5D1-249E-4710-8507
+// uses-cert: stamp-file GOLD 4C91-7334-18DA-B3B6
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -13,6 +13,7 @@
 #include "dsp/audio_controls.hpp"
 #include "dsp/audio_mailbox.hpp"
 #include "dsp/audio_snapshot.hpp"
+#include "dsp/chip_toslink_conditions.hpp"
 #include "dsp/compressor_setup.hpp"
 #include "dsp/core_probe.hpp"
 #include "dsp/dsp_service.hpp"
@@ -26,15 +27,20 @@
 #include "dsp/listening_desk.hpp"
 #include "dsp/meter_demand.hpp"
 #include "dsp/meter_sweeper.hpp"
+#include "dsp/output_strip_writer.hpp"
 #include "dsp/path_controls.hpp"
 #include "dsp/program_image.hpp"
 #include "dsp/program_loader.hpp"
 #include "dsp/program_origin.hpp"
+#include "dsp/ramped_speaker_level.hpp"
 #include "dsp/safeload_writer.hpp"
 #include "dsp/snapshot_run_state.hpp"
 #include "dsp/sound_controls.hpp"
 #include "dsp/sound_restoring_setup.hpp"
 #include "dsp/spi_adau_bus.hpp"
+#include "dsp/strip_start_setup.hpp"
+#include "dsp/toslink_enable_register.hpp"
+#include "dsp/toslink_power.hpp"
 #include "api/mixer_endpoint.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_diag_check.hpp"
@@ -141,11 +147,47 @@ struct DspMixParts {
     dsp::ListeningDesk desk;
 };
 
+/// What the writers of the outputs stand on. All must outlive them.
+// uses-cert: stamp GOLD 7A47-0D32-E914-C141
+struct DspStripPorts {
+    /// The chip.
+    DspChip& chip;
+    /// Its registers.
+    dsp::AdauRegisters& registers;
+    /// Safeload of the parameters.
+    dsp::SafeloadWriter& safeload;
+    /// Whether the core runs.
+    const dsp::ICoreProbe& probe;
+    /// The analog supply, only asked.
+    const dsp::IAnalogPower& power;
+};
+
+/// The output strips and the power of the optical output.
+// uses-cert: stamp GOLD 5A19-9245-E4B5-9167
+struct DspStripParts {
+    /// Builds the writers over the chip.
+    explicit DspStripParts(const DspStripPorts& ports) noexcept;
+
+    /// Commands on the running program; the speaker volume is one of them.
+    dsp::AudioControls controls;
+    /// The volume of the speaker over the controls.
+    dsp::RampedSpeakerLevel speaker;
+    /// Writer of the output strips.
+    dsp::mixer::OutputStripWriter outputs;
+    /// When the optical transmitter may be touched.
+    dsp::ChipToslinkConditions conditions;
+    /// SPDIF_TX_EN, only for ToslinkPower.
+    dsp::mixer::ToslinkEnableRegister transmitter;
+    /// The optical output.
+    dsp::mixer::ToslinkPower toslink;
+};
+
 /// What writes the sound of the running program.
-// uses-cert: stamp GOLD 90D0-BD06-1369-1949
+// uses-cert: stamp GOLD FB5C-0EFD-3847-6201
 struct DspSoundParts {
     /// Builds the writers over the slave port of the chip.
-    DspSoundParts(DspChip& chip, const dsp::AdauRegisters& registers) noexcept;
+    DspSoundParts(DspChip& chip, dsp::AdauRegisters& registers,
+                  const dsp::IAnalogPower& power) noexcept;
 
     /// Whether the core runs.
     dsp::CoreProbe probe;
@@ -157,6 +199,10 @@ struct DspSoundParts {
     dsp::CompressorSetup compressor;
     /// Compressor, then the features and levels, after each download.
     dsp::SoundRestoringSetup setup;
+    /// The output strips.
+    DspStripParts strips;
+    /// The strips and then the setup: what completes a download.
+    dsp::StripStartSetup start;
 };
 
 /// The parts the service of the chip stands on.
@@ -177,7 +223,7 @@ struct DspCoreParts {
 };
 
 /// The service of the chip and the commands on its program.
-// uses-cert: stamp GOLD FEBA-215A-0739-680F
+// uses-cert: stamp GOLD 1C91-C680-3615-2DF5
 struct DspCore {
     /// Builds the service; touches nothing until the first tick.
     explicit DspCore(const DspCoreParts& parts) noexcept;
@@ -189,7 +235,7 @@ struct DspCore {
     /// One start for each power-on, then watch over the core.
     dsp::DspService service;
     /// Commands on the running program.
-    dsp::AudioControls controls;
+    dsp::AudioControls& controls;
     /// Enhancement and dynamics.
     dsp::SoundControls sound;
     /// Paths and outputs.
@@ -299,7 +345,7 @@ struct DspStarted {
 
 /// The DSP: chip, program and sound built with the board; service and task
 /// only once the program parsed.
-// uses-cert: stamp GOLD 4619-DDA0-A0C9-3643
+// uses-cert: stamp GOLD 4F67-59BD-3C93-9593
 struct DspSide {
     /// Builds the chip, the program and the sound writers.
     DspSide(platform::ISpiDevice& device, PlatformSide& side,
