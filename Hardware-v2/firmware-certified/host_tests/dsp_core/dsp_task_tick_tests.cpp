@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C253-9D76-8008-D048
+// uses-cert: stamp-file GOLD 7F93-F89B-678A-42C7
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -142,6 +142,23 @@ TEST(DspTaskTick, SourceCommandDoesNotMute)
         dsp::test::wordsOf(bus, dsp::test::kSourceMuteLeftCellV6).empty());
     EXPECT_EQ(bench.snapshot.latest().audio->source,
               dsp::SourceIndex::Bluetooth);
+}
+
+/// The source selector mutes around its command: the cross works under that
+/// mute and leaves it to the unmute.
+// uses-cert: stamp GOLD 2707-7E0E-ACFB-BAC0
+TEST(DspTaskTick, ASourceCommandUnderTheMuteStaysMuted)
+{
+    TaskBench bench;
+    bench.task.tick();
+    ASSERT_TRUE(bench.served(dsp::Mute{}));
+    ASSERT_TRUE(bench.served(
+        dsp::SetSourceIndex{dsp::SourceIndex::Bluetooth}));
+    EXPECT_TRUE(bench.snapshot.latest().audio->muted);
+    EXPECT_EQ(bench.snapshot.latest().audio->source,
+              dsp::SourceIndex::Bluetooth);
+    ASSERT_TRUE(bench.served(dsp::Unmute{}));
+    EXPECT_FALSE(bench.snapshot.latest().audio->muted);
 }
 
 /// One command for each tick, oldest first.

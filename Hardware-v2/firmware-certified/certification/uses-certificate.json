@@ -28,7 +28,7 @@
       "gold": 4042
     },
     "function": {
-      "gold": 15483
+      "gold": 15484
     }
   },
   "failures": {},
@@ -482231,11 +482231,11 @@
       "language": "cpp",
       "lines": [
         2,
-        310
+        327
       ],
-      "sha256": "5fd26c3ed95bde61d889c3ddad8d746f3e157dd69d4278c0ef4f84587bacfc83",
+      "sha256": "10129313cbb149c97bf6ad229fb248d9b62a2c73c2041db0df68f585dfb79304",
       "metrics": {
-        "length_lines": 290,
+        "length_lines": 306,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -482246,7 +482246,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C253-9D76-8008-D048",
+      "stamp": "7F93-F89B-678A-42C7",
       "children": [
         {
           "kind": "function",
@@ -482530,12 +482530,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST(DspTaskTick,ASourceCommandUnderTheMuteStaysMuted)",
+          "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            150,
+            162
+          ],
+          "sha256": "014efb9825d6b9f75cd60e0239a4f0ae1c07318d88852d9590484edcaa144d14",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2707-7E0E-ACFB-BAC0",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(DspTaskTick,CarriesOutOneCommandPerTick)",
           "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
           "language": "cpp",
           "lines": [
-            149,
-            161
+            166,
+            178
           ],
           "sha256": "88a241cb9807553a9076da44adbde629a8a9ea1c8153d3c5e81f90d9bd176aee",
           "metrics": {
@@ -482569,8 +482604,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
           "language": "cpp",
           "lines": [
-            165,
-            176
+            182,
+            193
           ],
           "sha256": "cbd429e9fe278984475f1ba9ea51a3336d371dafcabaaf76b114048cbf1e8679",
           "metrics": {
@@ -482604,8 +482639,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
           "language": "cpp",
           "lines": [
-            180,
-            188
+            197,
+            205
           ],
           "sha256": "3f3957566250241c68e5fe43d17c5822e01c259354558d51318f2b7439f75393",
           "metrics": {
@@ -482639,8 +482674,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
           "language": "cpp",
           "lines": [
-            192,
-            201
+            209,
+            218
           ],
           "sha256": "2e83942191d12ece6d510d22c60f5a384d34a7f83977a0f35012d431dc5c345e",
           "metrics": {
@@ -482674,8 +482709,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
           "language": "cpp",
           "lines": [
-            205,
-            215
+            222,
+            232
           ],
           "sha256": "e2d0e3833e4db1ad3a1ff157546c0b1b6d5c67c3c4ee3ac8b827ed6c09b1c685",
           "metrics": {
@@ -482709,8 +482744,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
           "language": "cpp",
           "lines": [
-            219,
-            227
+            236,
+            244
           ],
           "sha256": "c7329f842e7afda99001630ba1d2e5b1356a6d5455c670ce7506e473c8d93087",
           "metrics": {
@@ -482744,8 +482779,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
           "language": "cpp",
           "lines": [
-            232,
-            251
+            249,
+            268
           ],
           "sha256": "c1b6fed4d08f829634bf7a447cfb311a5a2d315b07bce7731dd50e0bd66a55ca",
           "metrics": {
@@ -482779,8 +482814,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
           "language": "cpp",
           "lines": [
-            255,
-            264
+            272,
+            281
           ],
           "sha256": "c300ca537c1e23ef52457522f893ce3e675a636bb8ed94873a359f8db46da913",
           "metrics": {
@@ -482814,8 +482849,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
           "language": "cpp",
           "lines": [
-            268,
-            281
+            285,
+            298
           ],
           "sha256": "46298a08a826c3eb34f29f7ea7791e8b4a9712fed26baabb451c967194b932df",
           "metrics": {
@@ -482849,8 +482884,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
           "language": "cpp",
           "lines": [
-            285,
-            295
+            302,
+            312
           ],
           "sha256": "c572848b6303c53819ea5876fd284681323f861da0d6c0dcb345d591d4646c3f",
           "metrics": {
@@ -482884,8 +482919,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
           "language": "cpp",
           "lines": [
-            299,
-            309
+            316,
+            326
           ],
           "sha256": "f36d44ec7006cfb5b7adc8cf9e4d5ee7f15b7aaaf69b35ee3b2e3795d865352d",
           "metrics": {
@@ -739355,5 +739390,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "3A7A-BB3A-2DC4-F8C8"
+  "certificate_id": "2A5B-A80F-4F07-714E"
 }
