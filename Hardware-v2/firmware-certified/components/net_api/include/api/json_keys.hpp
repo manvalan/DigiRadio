@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 175D-CA00-D26B-C93D
+// uses-cert: stamp-file GOLD 1A77-3C72-1E5F-C9FC
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -357,6 +357,8 @@ constexpr std::string_view kOtaInProgress = "ota_in_progress";
 constexpr std::string_view kChargeNotSafe = "charge_not_safe";
 constexpr std::string_view kPinError = "pin_error";
 constexpr std::string_view kBatteryCritical = "battery_critical";
+/// Reason of a format refused on a battery too low for it.
+constexpr std::string_view kBatteryLow = "battery_low";
 
 /// Reasons of the Wi-Fi routes.
 constexpr std::string_view kInvalidSsid = "invalid_ssid";

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 573D-8535-3293-F4CA
+// uses-cert: stamp-file GOLD 75B3-EF49-A374-657A
 /// @file
 /// Why a port of the HTTP layer could not serve a call.
 #pragma once
@@ -27,7 +27,10 @@ enum class PortFailure {
     NotAvailable,
     /// The tuner found no station before its deadline; it stopped there and
     /// is back on the frequency it had.
-    TuneFailed
+    TuneFailed,
+    /// The battery is too low for what was asked: a cut could leave it half
+    /// done.
+    BatteryLow
 };
 
 }  // namespace api

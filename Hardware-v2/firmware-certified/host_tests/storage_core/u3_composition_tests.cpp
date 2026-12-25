@@ -1,8 +1,8 @@
-// uses-cert: stamp-file GOLD 569A-BE8B-F0E0-E605
+// uses-cert: stamp-file GOLD 69D4-34D5-B414-4CA4
 /// @file
-/// The image of U3 without a filesystem, looked at in its sources: nothing
-/// composed opens SPI3 or attaches esp_flash, and only the recovery and the
-/// reader clock a byte out to U3.
+/// U3 looked at in the sources: nothing composed opens SPI3 or attaches
+/// esp_flash, and only the recovery, the reader and the transport by hand
+/// clock a byte out to U3.
 
 #include <algorithm>
 #include <array>
@@ -23,10 +23,11 @@ constexpr auto kSpi3Names = std::to_array<std::string_view>(
     {"SpiHostId::ExtFlash", "SPI3_HOST", "U3BootLook", "IdfU3Pads",
      "ExternalFlashAttach", "IdfEspFlashApi", "EspFlashIdentity"});
 
-/// The sources that may clock a byte out to U3, and the port they use.
+/// The sources that may clock a byte out to U3, and the port they use:
+/// the recovery and the look of the boot, and the one transport after it.
 constexpr auto kByteSenders = std::to_array<std::string_view>(
     {"u3_bit_bang.hpp", "idf_u3_bit_bang.hpp", "idf_u3_bit_bang.cpp",
-     "u3_recovery.cpp", "u3_reader.cpp"});
+     "u3_recovery.cpp", "u3_reader.cpp", "bit_bang_flash_io.cpp"});
 
 /// Expects none of the names of SPI3 in the file.
 // uses-cert: stamp GOLD FD34-45D1-4A17-0265
@@ -60,14 +61,16 @@ TEST(U3Composition, MainNeverReachesSpi3)
     EXPECT_GT(seen, 0);
 }
 
-// uses-cert: stamp GOLD 03F7-2BF1-872F-129C
-TEST(U3Composition, TheWatchRereadsThroughTheReaderByHand)
+// uses-cert: stamp GOLD 174F-15BB-A9EE-EBA5
+TEST(U3Composition, TheWatchRereadsThroughTheTransportByHand)
 {
     const std::string wiring = textOf(
         std::filesystem::path{DIGIRADIO_MAIN_DIR} / "u3_wiring.hpp");
     EXPECT_NE(wiring.find("storage::U3BitBangReader reader{pins};"),
               std::string::npos);
-    EXPECT_NE(wiring.find("diag::U3Watch watch{check, reader};"),
+    EXPECT_NE(wiring.find("storage::FlashIoIdentity identity{transport.io};"),
+              std::string::npos);
+    EXPECT_NE(wiring.find("diag::U3Watch watch{check, identity};"),
               std::string::npos);
 }
 

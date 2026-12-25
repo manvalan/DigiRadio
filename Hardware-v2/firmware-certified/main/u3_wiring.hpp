@@ -1,26 +1,54 @@
-// uses-cert: stamp-file GOLD 5484-18D1-EE21-7300
+// uses-cert: stamp-file GOLD 5DEB-D6F7-BA7E-71A9
 /// @file
-/// U3 without a filesystem: read by hand through its pads at the boot and
-/// in the services loop, for the flash_u3 check. No SPI3 and no esp_flash.
+/// U3 read and written through its pads by hand: the look at the boot, the
+/// transport of the filesystem and the watch of flash_u3. No SPI3 and no
+/// esp_flash.
 #pragma once
 
-#include "boot/periodic_compose.hpp"
+#include <optional>
+
 #include "core/monotonic_clock.hpp"
+#include "core/periodic.hpp"
 #include "diag_board/flash_u3_check.hpp"
 #include "diag_board/u3_watch.hpp"
-#include "listen_side.hpp"
-#include "sleep_side.hpp"
+#include "storage/flash_io_identity.hpp"
+#include "storage/u3_boot_look.hpp"
+#include "storage/u3_pad_lock.hpp"
 #include "storage/u3_reader.hpp"
+#include "storage_shell/bit_bang_flash_io.hpp"
 #include "storage_shell/idf_u3_bit_bang.hpp"
-#include "svc/sleep_desk.hpp"
+#include "storage_shell/idf_yield.hpp"
+#include "storage_shell/monitor_heartbeat.hpp"
 
 namespace firmware {
 
+struct Link;
+
+/// The one transport of U3 after the boot, under the lock of its pads.
+// uses-cert: stamp GOLD 1348-2AD6-F5D8-FD43
+struct U3Transport {
+    /// The transport beats the fs task in the monitor of the link; the pads
+    /// and the link must outlive it.
+    U3Transport(storage::IU3ReadPins& pins, Link& link) noexcept;
+
+    /// The one owner of the pads.
+    storage::U3PadLock lock;
+    /// Gives the processor away while U3 is busy.
+    storage_shell::IdfYield yield;
+    /// The sign of life of the fs task.
+    storage_shell::MonitorHeartbeat heart;
+    /// Reads, programs and erases with a read back.
+    storage_shell::BitBangFlashIo io;
+};
+
 /// U3 of the board. Its tick keeps the verdict of flash_u3 true.
-// uses-cert: stamp GOLD 3855-F12A-1AF7-6962
+// uses-cert: stamp GOLD 1A67-4B85-49B2-D650
 struct U3Side final : public core::IPeriodic {
-    /// Looks at U3 and gives the check its verdict. Call it once, from the
-    /// boot task, before the services task.
+    /// Builds the pads and the transport; touches nothing.
+    explicit U3Side(Link& link) noexcept;
+
+    /// Looks at U3, keeps what it found and gives the check its verdict.
+    /// Call it once, from the boot task, before the services task.
     void start(const core::IMonotonicClock& time);
 
     /// Watches U3.
@@ -28,34 +56,18 @@ struct U3Side final : public core::IPeriodic {
 
     /// The pads of U3.
     storage_shell::IdfU3BitBang pins;
-    /// Status and ID, read only.
+    /// The look of the boot: recovery, status and ID, read only.
     storage::U3BitBangReader reader{pins};
+    /// The transport that the filesystem and the watch share.
+    U3Transport transport;
+    /// The ID for the watch, through the transport and its lock.
+    storage::FlashIoIdentity identity{transport.io};
     /// The flash_u3 check.
     diag::FlashU3Check check;
     /// Reads the ID again.
-    diag::U3Watch watch{check, reader};
-};
-
-/// What the services task ticks, and U3 that is one of its steps.
-// uses-cert: stamp GOLD AD40-3698-767C-C35A
-struct ServicesLoop {
-    /// Builds the loop; starts nothing. The power side, the audio loop and
-    /// the parts of the listening and of the sleep must outlive it.
-    ServicesLoop(core::IPeriodic& power, core::IPeriodic& audio,
-                 const ListenSideParts& listen,
-                 const SleepSources& timer) noexcept;
-
-    /// U3, read by hand.
-    U3Side u3;
-    /// What is asked of the sleep; before the listening, which ends it.
-    svc::SleepDesk desk;
-    /// The switch-on by listening, one of the steps.
-    ListenSide listening;
-    /// The sleep timer, one of the steps.
-    SleepSide sleep;
-    /// The steps of the loop, all ticked in order at every period. The list
-    /// is written in the constructor: add a step there, as one more entry.
-    boot::PeriodicList work;
+    diag::U3Watch watch{check, identity};
+    /// What the look of the boot found, once start() ran.
+    std::optional<storage::U3Look> found;
 };
 
 }  // namespace firmware
