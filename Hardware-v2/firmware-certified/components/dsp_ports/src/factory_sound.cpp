@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 99B9-BCE6-9323-F505
+// uses-cert: stamp-file GOLD BA7F-27B9-35BB-A456
 /// @file
 /// The sound section of a device whose equalizer cannot be written yet.
 
@@ -40,12 +40,11 @@ api::EqBandView shown(const dsp::EqDefaultHighPass& stage)
             atResolution(stage.quality.factor(), kQStepsPerUnit), true};
 }
 
-/// A peaking stage as the app sees it.
-// uses-cert: stamp GOLD 4C46-556B-6839-C477
+/// A peaking stage as the app sees it. Program v6 ships its equalizer flat.
+// uses-cert: stamp GOLD B3DE-B3A3-A71C-7B2A
 api::EqBandView shown(const dsp::EqDefaultPeak& stage)
 {
-    return {atResolution(stage.boost.decibels(), kGainStepsPerDb),
-            wholeHz(stage.centre),
+    return {0, wholeHz(stage.centre),
             atResolution(stage.quality.factor(), kQStepsPerUnit), false};
 }
 

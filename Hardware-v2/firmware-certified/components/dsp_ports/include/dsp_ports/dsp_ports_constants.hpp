@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D53-FABE-D5B3-04BF
+// uses-cert: stamp-file GOLD BFAC-4FA7-0B39-7BEA
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -59,10 +59,9 @@ static_assert(kSwitchCommandsPerChange * kSwitchCommandTimeout
                   <= std::chrono::milliseconds{api::kPortReplyTimeoutMs},
               "a change of source must end within the time of its ports");
 
-/// Steps in one unit of the numbers of the audio profile, as the JSON writes
-/// them: api::kMaxDecimals decimals for a gain, api::kFineDecimals for a Q.
-/// What the app is shown is rounded so, and comes back equal.
-constexpr double kGainStepsPerDb = 100;
+/// Steps in one unit of a Q of the audio profile, as the JSON writes it:
+/// api::kFineDecimals decimals. What the app is shown is rounded so, and
+/// comes back equal.
 constexpr double kQStepsPerUnit = 1000;
 
 /// Volume the app is shown for a silent chip: the bottom of the range it
