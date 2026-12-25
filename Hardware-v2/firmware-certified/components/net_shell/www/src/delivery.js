@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E7B-52CE-658C-242C
+// uses-cert: stamp-file GOLD 18D2-432C-3C0E-6C40
 // The way of an image into the radio: to the safe image, through its
 // access point into the other slot, then back to the home network.
 "use strict";
@@ -94,11 +94,14 @@
     }
 
     // The one request that moves the radio.
-    // uses-cert: stamp GOLD 51C1-7BCA-51C4-355C
+    // uses-cert: stamp GOLD C9FD-A2D9-5EB7-8AA2
     async depart(release) {
       const answer = await this.radio.enterSafe();
       if (answer === "refused") {
         return DR.messages.refused();
+      }
+      if (answer === "installing") {
+        return DR.messages.installingRecovery();
       }
       if (answer === "error") {
         return DR.messages.error();
