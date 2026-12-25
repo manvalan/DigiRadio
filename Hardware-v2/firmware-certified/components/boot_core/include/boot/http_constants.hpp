@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E678-42B4-2B43-A00A
+// uses-cert: stamp-file GOLD B925-E78D-A233-A139
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -43,6 +43,9 @@ constexpr core::Delay<core::s> kOtaReportedRebootDelay{3};
 
 /// HTTP status code of a successful answer.
 constexpr std::uint16_t kHttpStatusOk = 200;
+
+/// HTTP status code of a page the client already holds, unchanged.
+constexpr std::uint16_t kHttpStatusNotModified = 304;
 
 /// HTTP status code of a request taken in and not finished yet.
 constexpr std::uint16_t kHttpStatusAccepted = 202;

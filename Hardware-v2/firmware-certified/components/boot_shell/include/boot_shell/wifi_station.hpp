@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D826-EC20-071C-6EC6
+// uses-cert: stamp-file GOLD 409A-C28E-38F2-6505
 /// @file
 /// The Wi-Fi station of the board: joins the home network and retries with
 /// the backoff of ReconnectPolicy, driven by the link events.
@@ -24,7 +24,7 @@ namespace boot_shell {
 /// a lost link is joined again after the backoff delay of ReconnectPolicy.
 /// No event handler of the driver is involved. Every join is asked in a turn
 /// of the radio, so that it does not cut a scan short.
-// uses-cert: stamp GOLD 8B52-F342-E9EA-21CF
+// uses-cert: stamp GOLD 70DA-6B33-CFC6-25FF
 class WifiStation final : public boot::IWifi,
                           public boot::IStationRadio,
                           public core::IPeriodic {
@@ -62,7 +62,9 @@ public:
     /// left for a later tick, and no attempt is counted. The first sample
     /// after connect starts a grace in which a
     /// missing address is not counted. A join that connect had to put off
-    /// comes before all this. Does nothing before connect.
+    /// comes before all this when the station is online or has not joined
+    /// yet; while retrying it takes the place of the next retry. A missing
+    /// address is told to the record. Does nothing before connect.
     void tick(core::Instant<core::ms> now) override;
 
 private:
@@ -77,7 +79,7 @@ private:
 
     [[nodiscard]] std::expected<void, boot::BootError> joinWith(
         const boot::WifiCredentials& credentials);
-    void joinPendingIfFree();
+    void joinPendingIfFree(core::Instant<core::ms> now);
     void advance(core::Instant<core::ms> now);
     void armRetry(core::Instant<core::ms> now);
     void retryIfDue(core::Instant<core::ms> now);

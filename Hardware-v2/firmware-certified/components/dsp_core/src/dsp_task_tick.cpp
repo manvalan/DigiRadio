@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F1D-DD5F-DB89-746A
+// uses-cert: stamp-file GOLD 20F6-51B9-57BF-7AC4
 /// @file
 /// One period of the DSP task.
 
@@ -8,6 +8,7 @@
 #include <variant>
 
 #include "dsp/audio_mailbox_constants.hpp"
+#include "dsp/sound_gate.hpp"
 
 namespace dsp {
 
@@ -103,12 +104,13 @@ DspError refusalIn(DspState state)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 50DD-A250-2667-D279
+// uses-cert: stamp GOLD 8CA1-1D85-B604-20B0
 void DspTaskTick::tick()
 {
     ports_.service.step(ports_.clock.now());
     ports_.sharers.job.step(ports_.clock.now());
     const DspState state = ports_.service.state();
+    followChip(state);
     if (state != DspState::Running
         || ports_.service.core().seen != CoreSeen::Running) {
         refuseAll(state);
@@ -122,7 +124,7 @@ void DspTaskTick::tick()
 }
 
 /// The work of a tick on a running program of the firmware.
-// uses-cert: stamp GOLD A915-F055-FC8C-C024
+// uses-cert: stamp GOLD F77C-5BC5-9E56-F49F
 void DspTaskTick::serveRunning()
 {
     if (!audio_ || !enhancements_) {
@@ -130,8 +132,11 @@ void DspTaskTick::serveRunning()
         // Just started, or unreadable: the meters wait.
         meters_.hold();
     }
-    // A failure leaves the stages marked: the next tick tries again.
-    static_cast<void>(ports_.sounds.features.reapply());
+    // A failure leaves the stages marked: the next tick tries again. While
+    // the sound is held the wanted bands wait, as any other opening does.
+    if (!ports_.sharers.hold.reason()) {
+        static_cast<void>(ports_.sounds.features.reapply());
+    }
     for (std::size_t done = 0; done < kCommandsPerTick; ++done) {
         serveOne();
     }
@@ -140,11 +145,15 @@ void DspTaskTick::serveRunning()
 }
 
 /// Carries out the oldest command, reads the chip again and answers.
-// uses-cert: stamp GOLD 0ADF-C027-054F-E4A2
+// uses-cert: stamp GOLD 35BA-2920-ECFE-531C
 void DspTaskTick::serveOne()
 {
     const auto next = ports_.mailbox.takeNext();
     if (!next) {
+        return;
+    }
+    if (const auto refusal = heldRefusal(next->command)) {
+        ports_.mailbox.complete(next->ticket, std::unexpected(*refusal));
         return;
     }
     const auto outcome = std::visit(
@@ -155,7 +164,7 @@ void DspTaskTick::serveOne()
     ports_.mailbox.complete(next->ticket, outcome);
 }
 
-// uses-cert: stamp GOLD 5DC6-7404-0CB9-CC84
+// uses-cert: stamp GOLD 3BA8-F385-8AE8-24CA
 void DspTaskTick::readChip()
 {
     audio_ = ports_.controls.settings();
@@ -164,7 +173,7 @@ void DspTaskTick::readChip()
 
 /// Forgets the audio and answers what waits or was taken. It does so in one
 /// pass, so that a busy producer cannot hold the tick.
-// uses-cert: stamp GOLD 6562-0D12-429F-9E0B
+// uses-cert: stamp GOLD 8EB6-DEB3-5E4C-BBD7
 void DspTaskTick::refuseAll(DspState state)
 {
     const DspError refusal = refusalIn(state);
@@ -180,7 +189,7 @@ void DspTaskTick::refuseAll(DspState state)
 }
 
 /// The cells of a foreign program are unknown: nothing is read or written.
-// uses-cert: stamp GOLD 9214-9C2D-AFD8-C6B7
+// uses-cert: stamp GOLD A641-3A28-E65C-109E
 void DspTaskTick::refuseForeign()
 {
     audio_ = std::unexpected(DspError::ForeignProgram);
@@ -190,7 +199,7 @@ void DspTaskTick::refuseForeign()
     ports_.mailbox.abandonInFlight(DspError::ForeignProgram);
 }
 
-// uses-cert: stamp GOLD 5507-04A4-51BC-8750
+// uses-cert: stamp GOLD EE10-C551-FABE-0ED9
 void DspTaskTick::publish()
 {
     // Timed here: a start or a command may have taken long.
@@ -199,6 +208,47 @@ void DspTaskTick::publish()
         ports_.clock.now(), enhancements_,
         ports_.sounds.features.desired()});
     ports_.snapshot.publishMeters(meters_.latest());
+}
+
+/// Holds the sound while the chip is being loaded or is lent.
+// uses-cert: stamp GOLD 4E44-5973-0940-EC94
+void DspTaskTick::followChip(DspState state)
+{
+    const bool away = state == DspState::Booting
+        || state == DspState::Loading || state == DspState::Maintenance;
+    if (away) {
+        ports_.sharers.hold.hold(HoldReason::DspDownload);
+    } else {
+        ports_.sharers.hold.release(HoldReason::DspDownload);
+    }
+    followUpdate();
+}
+
+/// Holds the sound while an image is being received.
+// uses-cert: stamp GOLD 8294-B66B-86F0-6C9A
+void DspTaskTick::followUpdate()
+{
+    if (ports_.sharers.update.inProgress()) {
+        ports_.sharers.hold.hold(HoldReason::Ota);
+    } else {
+        ports_.sharers.hold.release(HoldReason::Ota);
+    }
+}
+
+/// The gate: every command reaches the chip through here. The current volume
+/// is what the chip was last read to hold, not what was last asked.
+// uses-cert: stamp GOLD EC3F-E79B-B966-1F18
+std::optional<DspError> DspTaskTick::heldRefusal(const AudioCommand& command)
+{
+    // Asked again: an update may have begun since the tick started.
+    followUpdate();
+    const auto reason = ports_.sharers.hold.reason();
+    const std::optional<double> current =
+        audio_ ? std::optional{audio_->volumeDb} : std::nullopt;
+    if (!reason || !opensSound(command, current)) {
+        return std::nullopt;
+    }
+    return heldError(*reason);
 }
 
 }  // namespace dsp

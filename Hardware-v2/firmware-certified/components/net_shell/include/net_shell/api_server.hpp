@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08F3-31B8-6C54-691B
+// uses-cert: stamp-file GOLD C7A6-722A-923F-2C98
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -25,6 +25,7 @@
 #include "net_shell/long_route.hpp"
 #include "net_shell/slide_route.hpp"
 #include "net_shell/static_page_route.hpp"
+#include "net_shell/tagged_page.hpp"
 #include "net_shell/long_worker.hpp"
 
 namespace net_shell {
@@ -102,7 +103,7 @@ struct StationApiEndpoints {
 };
 
 /// The endpoints of the battery: its declaration and its reading.
-// uses-cert: stamp GOLD 5BBA-A370-6D8B-DA7D
+// uses-cert: stamp GOLD 98A0-5CE0-7A84-E34B
 struct BatteryApiEndpoints {
     /// POST that a battery is fitted.
     boot::IEndpoint& yes;
@@ -110,17 +111,19 @@ struct BatteryApiEndpoints {
     boot::IEndpoint& no;
     /// GET the reading of the gauge and of the charger.
     boot::IEndpoint& reading;
+    /// GET the electrical figures.
+    boot::IEndpoint& electrical;
 };
 
 /// The sources of the gzip pages; they outlive the server.
-// uses-cert: stamp GOLD 8B31-EFE4-E124-A86D
+// uses-cert: stamp GOLD 1CD5-058D-1E4F-A3CC
 struct PageContents {
     /// Served by GET /; the composition gives a SwitchedPage here.
-    const IPageSource& board;
+    const ITaggedPageSource& board;
     /// Served by GET /update.
-    const IPageSource& update;
+    const ITaggedPageSource& update;
     /// Served by GET /setup.
-    const IPageSource& setup;
+    const ITaggedPageSource& setup;
 };
 
 /// The endpoints of Wi-Fi and system, all on the server task.

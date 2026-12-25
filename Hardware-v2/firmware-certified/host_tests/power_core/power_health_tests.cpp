@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D80D-8CAE-4075-0915
+// uses-cert: stamp-file GOLD 2F1E-861A-26BB-890D
 /// @file
 /// Host tests of the "power" health member.
 
@@ -132,6 +132,16 @@ TEST(PowerHealth, NamesAnUnidentifiedCharger)
     health.cell().onRound(
         status, {.reason = ChargeHoldReason::NotIdentified});
     EXPECT_EQ(textOf(health), power_test::kUnidentifiedPowerText);
+}
+
+// uses-cert: stamp GOLD CCDA-E9D1-6425-F0A4
+TEST(PowerHealth, NamesATemperatureHold)
+{
+    power::PowerHealth health;
+    health.cell().onRound({}, {.state = ChargeState::Off,
+                               .reason = ChargeHoldReason::Temperature});
+    EXPECT_NE(textOf(health).find(power_test::kTemperatureHoldText),
+              std::string::npos);
 }
 
 // The state of the battery arrives after the round; the copy keeps it.

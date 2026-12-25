@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0078-5E74-7B97-4155
+// uses-cert: stamp-file GOLD D6EA-A1EB-73A6-4E04
 /// @file
 /// Value types of the HTTP requests and answers the boot path handles.
 #pragma once
@@ -18,6 +18,7 @@ enum class HttpMethod { Get, Post, Put, Delete };
 enum class HttpStatus : std::uint16_t {
     Ok = kHttpStatusOk,
     Accepted = kHttpStatusAccepted,
+    NotModified = kHttpStatusNotModified,
     BadRequest = kHttpStatusBadRequest,
     Forbidden = kHttpStatusForbidden,
     NotFound = kHttpStatusNotFound,
@@ -32,7 +33,7 @@ enum class HttpStatus : std::uint16_t {
 
 /// A request as an endpoint sees it. The body is text; a firmware image is
 /// streamed through IBodyReader instead.
-// uses-cert: stamp GOLD 67BB-0435-A76E-A079
+// uses-cert: stamp GOLD 758E-BB2A-03B8-62D1
 struct HttpRequest {
     /// Method the client used.
     HttpMethod method;
@@ -40,6 +41,8 @@ struct HttpRequest {
     std::string path;
     /// Text body of the request; empty for a GET.
     std::string body;
+    /// Query of the request, without the "?"; empty when there is none.
+    std::string query{};
 };
 
 /// An answer of an endpoint: a status and a text body.

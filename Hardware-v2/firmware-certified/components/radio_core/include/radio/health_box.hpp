@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3496-5A3F-79FF-64D5
+// uses-cert: stamp-file GOLD 6FA0-3C80-A748-D391
 /// @file
 /// The health of the radio as last published, safe to read from any task.
 #pragma once
@@ -10,6 +10,7 @@
 #include "radio/radio_error.hpp"
 #include "radio/radio_health.hpp"
 #include "radio/radio_health_source.hpp"
+#include "radio/image_source_choice.hpp"
 #include "radio/store_report.hpp"
 
 namespace radio {
@@ -22,13 +23,17 @@ enum class BootActivity : std::uint8_t {
     Booting,
 };
 
-/// Keeps the store report and the last failure, and hands out copies of
+/// Keeps the report of the images and the last failure, and hands out copies of
 /// the health. Only the radio task writes; any task may read health().
-// uses-cert: stamp GOLD 8220-391D-B18A-DA0A
+// uses-cert: stamp GOLD 85F4-B887-7B71-D86E
 class HealthBox final : public IRadioHealthSource {
 public:
-    /// Until the first publish only the store is known.
-    explicit HealthBox(const StoreReport& store);
+    /// Until the first publish only the images are known.
+    explicit HealthBox(const ImagesReport& images);
+
+    /// The copy of the images chosen for a boot, published with the next
+    /// health.
+    void noteImages(const ImagesReport& images);
 
     /// The outcome of a command: a success forgets the last failure. So
     /// does AnalogOff, which is a state of the board and not a failure.
@@ -52,11 +57,11 @@ public:
     /// The last published health.
     [[nodiscard]] RadioHealth health() const override;
 
-    /// What the image store held when it was inspected.
+    /// What the store of the chosen copy held when it was inspected.
     [[nodiscard]] const StoreReport& storeReport() const noexcept;
 
 private:
-    const StoreReport store_;
+    ImagesReport images_;
     std::optional<RadioError> lastError_;
     mutable std::mutex mutex_;
     RadioHealth published_;

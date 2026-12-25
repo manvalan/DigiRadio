@@ -30,7 +30,7 @@ private:
 };
 
 /// Holds requests through the asynchronous handlers of the server.
-// uses-cert: stamp GOLD 2059-DCB7-4DF8-59B8
+// uses-cert: stamp GOLD 7AA2-E5FB-B65F-2FAF
 class IdfDeferringApi final : public IDeferringApi {
 public:
     /// Copies the request. The exchange must be the one of the ESP-IDF

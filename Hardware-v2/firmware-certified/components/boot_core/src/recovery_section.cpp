@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00EF-4D38-80D4-4EEA
+// uses-cert: stamp-file GOLD E347-9E9C-F1D2-9878
 /// @file
 /// JSON value of the "recovery" health section.
 
@@ -54,35 +54,49 @@ void addInstall(JsonObjectBuilder& json, const InstallStatus& status)
     json.addText(kRecoverySlotField, nameOf(status.slot));
 }
 
+/// Writes whether a restart is pending.
+// uses-cert: stamp GOLD FECF-E805-263D-D16A
+void addRestartPending(JsonObjectBuilder& json,
+                       const core::IRestartPending& view)
+{
+    const bool pending = view.pending() == core::RestartPending::Yes;
+    json.addLiteral(kRecoveryRestartPendingField,
+                    pending ? kJsonTrue : kJsonFalse);
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 9722-02DA-BD8D-0A1C
-RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
-                                 const BrownoutTally& brownouts)
-    : safeReturn_(safeReturn), brownouts_(brownouts)
-{
-}
-
-// uses-cert: stamp GOLD 53E5-B2E4-00AD-F48B
+// uses-cert: stamp GOLD 4274-60A0-FC1F-A271
 RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
                                  const BrownoutTally& brownouts,
-                                 const InstallStatusCell& install)
-    : safeReturn_(safeReturn), brownouts_(brownouts), install_(&install)
+                                 const core::IRestartPending& restart)
+    : safeReturn_(safeReturn), brownouts_(brownouts), restart_(restart)
 {
 }
 
-// uses-cert: stamp GOLD A6DA-F889-290D-6452
+// uses-cert: stamp GOLD 0444-5886-AE98-D23D
+RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
+                                 const BrownoutTally& brownouts,
+                                 const core::IRestartPending& restart,
+                                 const InstallStatusCell& install)
+    : safeReturn_(safeReturn), brownouts_(brownouts), restart_(restart),
+      install_(&install)
+{
+}
+
+// uses-cert: stamp GOLD B503-23FA-7FA0-251D
 SectionName RecoverySection::name() const
 {
     return SectionName::fixed(kRecoverySectionName);
 }
 
-// uses-cert: stamp GOLD 3BBD-90EE-9C1E-EA89
+// uses-cert: stamp GOLD FD23-36BE-B8B2-611A
 std::optional<SectionValue> RecoverySection::renderValue() const
 {
     JsonObjectBuilder json;
     json.addText(kRecoverySafeReturnField, safeReturnText(safeReturn_.get()));
     addBrownoutCount(json, brownouts_);
+    addRestartPending(json, restart_);
     if (install_ != nullptr) {
         addInstall(json, install_->get());
     }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C5C-5930-0BDE-AF5A
+// uses-cert: stamp-file GOLD 9BF1-9BAB-877F-27F2
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -78,6 +78,9 @@ constexpr char kSystemPowerPath[] = "/api/system/power";
 
 /// The battery as the gauge and the charger see it.
 constexpr char kSystemBatteryPath[] = "/api/system/battery";
+
+/// The electrical figures, measured and estimated, and their history.
+constexpr char kSystemElectricalPath[] = "/api/system/electrical";
 
 /// Declares that a battery is fitted.
 constexpr char kBatteryYesPath[] = "/api/battery/fitted/yes";
@@ -256,12 +259,23 @@ constexpr std::size_t kSystemControlRouteCount = 6;
 /// Rows of the battery reading.
 constexpr std::size_t kBatteryRouteCount = 1;
 
+/// Rows of the electrical reading.
+constexpr std::size_t kElectricalRouteCount = 1;
+
 /// Rows of the Wi-Fi and system routes answered on the server task.
 constexpr std::size_t kSystemRouteCount =
-    kWifiRouteCount + kSystemControlRouteCount + kBatteryRouteCount;
+    kWifiRouteCount + kSystemControlRouteCount + kBatteryRouteCount +
+    kElectricalRouteCount;
+
+/// Rows of the sleep timer routes.
+constexpr std::size_t kSleepRouteCount = 2;
+
+/// Rows of the alarm routes.
+constexpr std::size_t kAlarmRouteCount = 2;
 
 /// Rows of the sleep timer and alarm routes.
-constexpr std::size_t kSleepAlarmRouteCount = 4;
+constexpr std::size_t kSleepAlarmRouteCount =
+    kSleepRouteCount + kAlarmRouteCount;
 
 /// Rows of the clock routes.
 constexpr std::size_t kClockRouteCount = 2;

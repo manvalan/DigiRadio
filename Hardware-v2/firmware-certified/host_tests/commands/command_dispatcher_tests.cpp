@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F85B-633E-907C-E90F
+// uses-cert: stamp-file GOLD 3B96-073D-3C48-D556
 /// @file
 /// Host tests of the command dispatcher.
 
@@ -69,15 +69,82 @@ public:
     platform::CommandSource source{};
 };
 
+/// Every command but the two the button gives.
+constexpr std::array kNotForTheButton{
+    CommandId::Status,           CommandId::Diag,
+    CommandId::WifiSet,          CommandId::SafeRestart,
+    CommandId::Ota,              CommandId::ConfirmImage,
+    CommandId::WriteSlot,        CommandId::EraseNvs,
+    CommandId::WriteEeprom,      CommandId::WriteExternalFlash,
+    CommandId::RadioRead,        CommandId::RadioControl,
+    CommandId::StationsRead,     CommandId::StationsWrite,
+    CommandId::AudioRead,        CommandId::AudioWrite,
+    CommandId::AnalogAutoOn,     CommandId::AnalogAutoOff,
+    CommandId::BatteryFittedSet, CommandId::DspEepromRead,
+    CommandId::BoardOptionWrite, CommandId::DspEepromWrite,
+    CommandId::BridgeOpen,       CommandId::BridgeOpenProgram,
+    CommandId::BridgeClose,      CommandId::NetworkRead,
+    CommandId::WifiForget,       CommandId::SystemRead,
+    CommandId::PowerControl,     CommandId::TimerRead,
+    CommandId::TimerWrite,       CommandId::RadioCalibrate,
+    CommandId::DspRead,          CommandId::DspWrite,
+    CommandId::BluetoothRead,    CommandId::BluetoothControl,
+    CommandId::ClockRead,        CommandId::ClockWrite,
+    CommandId::GrantConfirmConsent, CommandId::BtStatus,
+    CommandId::BtPair,           CommandId::FsFormat};
+
+static_assert(kNotForTheButton.size() + 2 == commands::kCommandCount,
+              "every command but AnalogOn and AnalogOff");
+
 }  // namespace
 
-// uses-cert: stamp GOLD C7A5-0098-280F-1008
+// uses-cert: stamp GOLD ECA8-1EDE-A7E9-CBEE
+TEST(CommandDispatcher, TheButtonGivesNoOtherCommand)
+{
+    const CommandDispatcher dispatcher;
+    for (const CommandId id : kNotForTheButton) {
+        EXPECT_EQ(commands::allows(id, Channel::Button),
+                  commands::Verdict::Denied);
+        EXPECT_FALSE(dispatcher.token(id, Channel::Button).has_value());
+    }
+}
+
+// uses-cert: stamp GOLD 14C1-4B0B-92B0-B62D
+TEST(CommandDispatcher, TheButtonSwitchesAsAPerson)
+{
+    const CommandDispatcher dispatcher;
+    for (const CommandId id : {CommandId::AnalogOn, CommandId::AnalogOff}) {
+        const auto command = dispatcher.token(id, Channel::Button);
+
+        ASSERT_TRUE(command.has_value());
+        EXPECT_EQ(command->source(), platform::CommandSource::Button);
+        EXPECT_TRUE(platform::isPersonCommand(command->source()));
+    }
+}
+
+// uses-cert: stamp GOLD 1911-B19E-77E6-EB43
+TEST(CommandDispatcher, AnOffFromTheButtonIsRememberedAsOff)
+{
+    FakeAnalogControl control;
+    power_test::FakeAnalogPreference preference;
+    preference.value = power::AutoPreference::On;
+    const CommandDispatcher dispatcher{preference};
+
+    EXPECT_TRUE(dispatcher.handleAnalog(CommandId::AnalogOff, Channel::Button,
+                                        control, kNow));
+
+    EXPECT_EQ(preference.value, power::AutoPreference::Off);
+    EXPECT_EQ(preference.source, platform::CommandSource::Button);
+}
+
+// uses-cert: stamp GOLD 2F8F-AF06-7C9A-4A74
 TEST(CommandDispatcher, GivesATokenExactlyWhenTheTableAllows)
 {
     const CommandDispatcher dispatcher;
     for (std::size_t index = 0; index < commands::kCommandCount; ++index) {
         const auto id = static_cast<CommandId>(index);
-        for (const Channel channel : {Channel::Http, Channel::Ble}) {
+        for (const Channel channel :
+             {Channel::Http, Channel::Ble, Channel::Button}) {
             EXPECT_EQ(dispatcher.token(id, channel).has_value(),
                       commands::allows(id, channel)
                           == commands::Verdict::Allowed);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 148D-0A98-D594-57F3
+// uses-cert: stamp-file GOLD 7907-45E9-0373-9F69
 /// @file
 /// Host tests of the temperature rule of the charge.
 
@@ -53,7 +53,7 @@ TEST(ChargeTemperatureRule, ARoomTemperatureAllows)
     EXPECT_EQ(after({power_test::kWarmRoomDie}), TemperatureVerdict::Allowed);
 }
 
-// uses-cert: stamp GOLD 4CB7-2858-1294-CB2C
+// uses-cert: stamp GOLD 45DB-7EA0-2AD3-7765
 TEST(ChargeTemperatureRule, ColdStopsAndResumesOnlyPastTheMargin)
 {
     EXPECT_EQ(after({power_test::kBelowColdStop}),
@@ -61,9 +61,28 @@ TEST(ChargeTemperatureRule, ColdStopsAndResumesOnlyPastTheMargin)
     EXPECT_EQ(after({power_test::kBelowColdStop, power_test::kInColdBand}),
               TemperatureVerdict::TooCold);
     EXPECT_EQ(after({power_test::kBelowColdStop,
+                     power_test::kHighInColdBand}),
+              TemperatureVerdict::TooCold);
+    EXPECT_EQ(after({power_test::kBelowColdStop,
                      power_test::kAboveColdResume}),
               TemperatureVerdict::Allowed);
     EXPECT_EQ(after({power_test::kInColdBand}), TemperatureVerdict::Allowed);
+}
+
+// uses-cert: stamp GOLD 393B-3B2E-E568-A190
+TEST(ChargeTemperatureRule, TheColdEdgesBelongToTheBand)
+{
+    EXPECT_EQ(after({power_test::kAtColdStop}), TemperatureVerdict::Allowed);
+    EXPECT_EQ(after({power_test::kBelowColdStop, power_test::kAtColdResume}),
+              TemperatureVerdict::TooCold);
+}
+
+// uses-cert: stamp GOLD 61E2-245D-F996-F801
+TEST(ChargeTemperatureRule, ARoomReadingOfBoardThreeAllows)
+{
+    EXPECT_EQ(after({power_test::kHouseDie}), TemperatureVerdict::Allowed);
+    EXPECT_EQ(after({power_test::kBelowColdStop, power_test::kHouseDie}),
+              TemperatureVerdict::Allowed);
 }
 
 // uses-cert: stamp GOLD 98BF-0E01-AF46-F7CF
@@ -75,6 +94,23 @@ TEST(ChargeTemperatureRule, HeatStopsAndResumesOnlyPastTheMargin)
     EXPECT_EQ(after({power_test::kAboveHotStop, power_test::kBelowHotResume}),
               TemperatureVerdict::Allowed);
     EXPECT_EQ(after({power_test::kInHotBand}), TemperatureVerdict::Allowed);
+}
+
+// uses-cert: stamp GOLD 1931-7662-D28F-D58A
+TEST(ChargeTemperatureRule, TheHotEdgesBelongToTheBand)
+{
+    EXPECT_EQ(after({power_test::kBelowHotStop}), TemperatureVerdict::Allowed);
+    EXPECT_EQ(after({power_test::kAtHotStop}), TemperatureVerdict::Allowed);
+    EXPECT_EQ(after({power_test::kAboveHotStop, power_test::kAtHotResume}),
+              TemperatureVerdict::TooHot);
+}
+
+// uses-cert: stamp GOLD 6BB2-B9E8-733D-01A8
+TEST(ChargeTemperatureRule, ASummerDieHoldsTheCharge)
+{
+    EXPECT_EQ(after({power_test::kSummerDie}), TemperatureVerdict::TooHot);
+    EXPECT_EQ(after({power_test::kFormerlyAllowedHotDie}),
+              TemperatureVerdict::TooHot);
 }
 
 // uses-cert: stamp GOLD CA94-43C0-37CA-52A9

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D81-14B2-F47A-DDC8
+// uses-cert: stamp-file GOLD 69D5-4519-2FD5-87B2
 /// @file
 /// Member-by-member construction of objects and lists.
 
@@ -105,37 +105,49 @@ void JsonBuilder::addMember(std::string_view name, std::string_view valueText)
     appendItem(members_, member);
 }
 
-// uses-cert: stamp GOLD BC44-2547-AA50-0F35
+// uses-cert: stamp GOLD 731A-A454-D49D-3AE2
 void JsonArrayBuilder::addObject(const JsonBuilder &object)
 {
     appendItem(elements_, object.str());
 }
 
-// uses-cert: stamp GOLD 37CA-A6E4-80FB-025D
+// uses-cert: stamp GOLD 3A5F-623A-A4E8-8E8E
 void JsonArrayBuilder::addText(std::string_view text)
 {
     appendItem(elements_, quotedText(text));
 }
 
-// uses-cert: stamp GOLD 9264-2E73-B8C6-AD10
+// uses-cert: stamp GOLD 4AAA-AE18-55BA-95E0
+void JsonArrayBuilder::addArray(const JsonArrayBuilder &list)
+{
+    appendItem(elements_, list.str());
+}
+
+// uses-cert: stamp GOLD 7985-F48C-2AD4-BEC8
+void JsonArrayBuilder::addBool(JsonBool flag)
+{
+    appendItem(elements_, flag.value ? kTrueLiteral : kFalseLiteral);
+}
+
+// uses-cert: stamp GOLD 10B6-45D8-0C1B-4677
 void JsonArrayBuilder::addNull()
 {
     appendItem(elements_, kNullLiteral);
 }
 
-// uses-cert: stamp GOLD 5C18-48E6-EBAA-6337
+// uses-cert: stamp GOLD 52A9-1C50-A258-0C65
 void JsonArrayBuilder::addSigned(std::int64_t number)
 {
     appendItem(elements_, std::to_string(number));
 }
 
-// uses-cert: stamp GOLD B8A4-E9F9-6DDE-3006
+// uses-cert: stamp GOLD 0FC6-9FAE-3553-D76D
 void JsonArrayBuilder::addNumber(FormattedNumber number)
 {
     appendItem(elements_, styledText(number));
 }
 
-// uses-cert: stamp GOLD 5A94-4563-D87E-22C7
+// uses-cert: stamp GOLD 3229-C95D-6D81-3A6A
 std::string JsonArrayBuilder::str() const
 {
     return enclosed(kArrayOpen, elements_, kArrayClose);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B78-7730-D685-8D8E
+// uses-cert: stamp-file GOLD 69D7-8F2D-7BB3-6A2F
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -308,6 +308,14 @@ constexpr char kJsonCodecField[] = "codec";
 constexpr char kJsonEarlyStreamField[] = "streaming_before_dsp";
 constexpr char kJsonDiscardedField[] = "discarded_lines";
 /// Names of the codecs, as "codec" writes them.
+/// The speaker on the "bt" card.
+constexpr char kJsonSpeakerField[] = "speaker";
+constexpr char kJsonSpeakerSinceField[] = "speaker_since_ms";
+constexpr char kJsonSpeakerUnknown[] = "unknown";
+constexpr char kJsonSpeakerNone[] = "none";
+constexpr char kJsonSpeakerLinked[] = "linked";
+constexpr char kJsonSpeakerListening[] = "listening";
+constexpr char kJsonSpeakerPaused[] = "paused";
 constexpr char kJsonCodecSbc[] = "sbc";
 constexpr char kJsonCodecAac[] = "aac";
 

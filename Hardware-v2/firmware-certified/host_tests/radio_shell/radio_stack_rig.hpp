@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92FC-082A-5F3F-7450
+// uses-cert: stamp-file GOLD 864E-CD4F-B16D-841E
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
@@ -12,6 +12,7 @@
 #include "fake_rtos_tick_api.hpp"
 #include "../radio_core/fake_af_store.hpp"
 #include "../radio_core/fake_radio_use.hpp"
+#include "../radio_core/fake_u3_store.hpp"
 #include "../radio_core/fake_xtal_stores.hpp"
 #include "platform/shared_spi_bus.hpp"
 #include "platform/spi_constants.hpp"
@@ -82,7 +83,7 @@ struct RigSpi {
 };
 
 /// Fakes of the lines of the chip and of the flash.
-// uses-cert: stamp GOLD FC39-681F-7858-8811
+// uses-cert: stamp GOLD 757E-10D1-1A28-433A
 struct RigBoard {
     /// Analog side, off until the test powers it.
     SetAnalog analog;
@@ -96,6 +97,8 @@ struct RigBoard {
     RigSpi spi{analog};
     /// Flash with the image store.
     StoreChipApi flash;
+    /// The image file on U3, not mounted.
+    radio_test::FakeU3Store u3;
 };
 
 /// Fakes of time and tasks.
@@ -127,7 +130,7 @@ struct RigSettings {
 };
 
 /// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD 1DD2-B54F-469D-169A
+// uses-cert: stamp GOLD 7283-4921-27C1-B2DB
 struct RadioStackRig {
     /// The board.
     RigBoard board;
@@ -142,7 +145,7 @@ struct RadioStackRig {
     /// What the user listens to.
     radio_test::FakeRadioUse use;
     /// What the stack takes from the board.
-    // uses-cert: stamp GOLD FD78-E4E0-04C6-C6FA
+    // uses-cert: stamp GOLD EA9E-B1DB-6845-C472
     [[nodiscard]] radio_shell::RadioBoardSeams boardSeams()
     {
         return {board.analog,
@@ -150,7 +153,7 @@ struct RadioStackRig {
                 board.smode,
                 board.intb,
                 board.spi.device,
-                board.flash,
+                {board.flash, board.u3},
                 {{store, legacy}, settings.following, settings.antennas}};
     }
 

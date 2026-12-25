@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F7C-F94C-B34B-10CB
+// uses-cert: stamp-file GOLD 8C1B-D6B4-EFA4-6818
 /// @file
 /// The Bluetooth output of the board.
 #include "bt_wiring.hpp"
@@ -12,6 +12,29 @@
 #include "wiring.hpp"
 
 namespace firmware {
+
+/// The routes read and write the same cells as the service of the module.
+// uses-cert: stamp GOLD FCC4-EEED-4C68-CB2A
+BtModuleViews::BtModuleViews(const boot::BtStatusCell& status,
+                             const bt1058::BtLinkStateCell& link,
+                             bt1058::BtPairRequestCell& pairRequest,
+                             const core::IMonotonicClock& clock) noexcept
+    : statusEndpoint({status, link}),
+      pairEndpoint({pairRequest, status}),
+      check(status, clock)
+{
+}
+
+/// The speaker side stands on the same cells, and on the NVS seam.
+// uses-cert: stamp GOLD CE52-E95E-8552-6104
+Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
+                     const core::IMonotonicClock& clock,
+                     boot::IDelay& delay) noexcept
+    : views(status, cells.state, pairRequest, clock),
+      speaker(BtSpeakerParts{nvs, clock, delay, status, cells.state,
+                             {pairRequest, jobs}})
+{
+}
 
 // uses-cert: stamp GOLD B4CD-5B83-9259-6FBA
 BtProfileStore::BtProfileStore(boot_shell::IEspNvsApi& nvs)
@@ -73,7 +96,7 @@ const dsp::IDspRunState* dspRunState(const Board& board)
 
 /// Builds the service over the board, with the view of the DSP clock it
 /// looks at; the lines and the memo must be there.
-// uses-cert: stamp GOLD DD97-DE28-3B3E-CE03
+// uses-cert: stamp GOLD 1FDA-E27A-EEC1-BE84
 void buildService(Board& board)
 {
     BtSide& bt = board.services.audio.bt;
@@ -83,7 +106,9 @@ void buildService(Board& board)
         bt.uart, *bt.lines, bt.pins,
         bt1058::BtBoardViews{bt.analog, *bt.work.dspClock}, module.status,
         bt1058::BtMailboxes{module.pairRequest, module.jobs},
-        bt1058::BtServiceRecords{module.link, &bt.profile->memo}});
+        bt1058::BtServiceRecords{
+            module.cells.state, bt1058::SpeakerWatch{module.cells.listening},
+            &bt.profile->memo}});
 }
 
 /// The plan of the Bluetooth task.

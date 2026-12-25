@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F77D-BCEC-5ED6-5815
+// uses-cert: stamp-file GOLD 70DD-BE99-D560-0C91
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -12,6 +12,7 @@
 #include "boot/run_condition.hpp"
 #include "boot/analog_view.hpp"
 #include "boot/recovery_section.hpp"
+#include "core/restart_pending.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
 #include "boot_shell/periodic_task.hpp"
 #include "boot_shell/self_test_runner.hpp"
@@ -26,31 +27,22 @@
 #include "composition/mdns_periodic.hpp"
 #include "composition/site_read_periodic.hpp"
 #include "composition/sta_mac.hpp"
-#include "composition/late_radio_scan.hpp"
-#include "composition/late_tuner_control.hpp"
 #include "composition/radio_ports.hpp"
 #include "api/listen_answers.hpp"
+#include "button/button_health.hpp"
 #include "api/sleep_endpoint.hpp"
 #include "listen_controls.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
 #include "radio_health/radio_health_bridge.hpp"
 #include "radio_health/radio_health_section.hpp"
-#include "radio_shell/eeprom_xtal_record.hpp"
-#include "radio_shell/idf_flash_chip_api.hpp"
-#include "radio_shell/idf_radio_signals.hpp"
-#include "radio_shell/idf_rtos_tick_api.hpp"
-#include "radio_shell/nvs_af_settings_store.hpp"
-#include "radio_shell/nvs_antenna_store.hpp"
-#include "radio_shell/nvs_xtal_store.hpp"
-#include "radio_shell/radio_stack.hpp"
 #include "setup_ap/setup_ap_section.hpp"
+#include "svc/speaker_listening.hpp"
 #include "composition/board_diag_source.hpp"
 #include "composition/not_composed_endpoint.hpp"
 #include "composition/peripheral_diagnostics.hpp"
 #include "composition/platform_steps.hpp"
 #include "composition/power_side.hpp"
-#include "power_shell/nvs_full_charge.hpp"
 #include "net_shell/api_server.hpp"
 #include "net_shell/idf_work_signal.hpp"
 #include "net_shell/long_worker_task.hpp"
@@ -62,12 +54,15 @@
 #include "diag_board/charger_check.hpp"
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
-#include "diag_radio/radio_checks.hpp"
 #include "audio_wiring.hpp"
 #include "battery_routes.hpp"
+#include "electrical_route.hpp"
 #include "bt_speaker_side.hpp"
 #include "fs_wiring.hpp"
+#include "radio_side.hpp"
 #include "health_members.hpp"
+#include "power_stores.hpp"
+#include "services_views.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
 #include "platform_side.hpp"
@@ -132,29 +127,6 @@ struct Diagnostics {
     std::optional<PowerChecks> power;
 };
 
-/// The power stores and the power side: the declared battery, the stored
-/// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 057F-8E7F-4957-CB68
-struct PowerStores {
-    /// Builds the stores over the NVS seam and the side over the platform;
-    /// the status cell is the one the health section reads.
-    PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
-                power::PowerStatusCell& cell);
-
-    /// The declared battery, in NVS.
-    power_shell::NvsBatteryFitment fitment;
-    /// The full charge the app shows as 100 %, in NVS.
-    power_shell::NvsFullCharge fullCharge;
-    /// The automatic power-on preference, in NVS.
-    power_shell::NvsAnalogPreference preference;
-    /// Gives the token of the boot preset when the policy allows it.
-    commands::CommandDispatcher dispatcher;
-    /// Charge keeper, power monitor and analog control.
-    composition::PowerSide side;
-    /// The last report of the monitor, for the battery reading and health.
-    power::PowerStatusCell& status;
-};
-
 /// What the services task is built over.
 // uses-cert: stamp GOLD 5D71-0AC7-76B5-73C7
 struct ServicesParts {
@@ -172,63 +144,6 @@ struct ServicesParts {
     const Diagnostics& diagnostics;
     /// Identity with the identifier the start read.
     const composition::AppIdentityCache& identity;
-};
-
-/// The records the radio keeps across restarts.
-// uses-cert: stamp GOLD 54D7-16A6-1CA8-5A57
-struct RadioStores {
-    /// Builds the records over the NVS seam and the EEPROM U1.
-    RadioStores(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
-
-    /// Record of a crystal calibration.
-    radio_shell::NvsXtalStore crystal;
-    /// Legacy crystal record of the EEPROM U1, read once.
-    radio_shell::EepromXtalRecord legacy;
-    /// Settings of the service following.
-    radio_shell::NvsAfSettingsStore following;
-    /// Antenna capacitors of the stations.
-    radio_shell::NvsAntennaCapStore antennas;
-};
-
-/// The IDF seams of the radio and the records it keeps.
-// uses-cert: stamp GOLD 6D8B-F894-E21B-DA4C
-struct RadioSeamParts {
-    /// Builds the records over the NVS seam and the EEPROM U1.
-    RadioSeamParts(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
-
-    /// Main flash, which holds the image store.
-    radio_shell::IdfFlashChipApi flash;
-    /// Ticks of the RTOS.
-    radio_shell::IdfRtosTickApi ticks;
-    /// Signals of the mailbox.
-    radio_shell::IdfRadioSignals signals;
-    /// The records.
-    RadioStores stores;
-};
-
-/// The radio: its seams, the answers the board gives it, the tuner and scan
-/// ports the routes are built over, and the stack, built by the start once
-/// the NVS and the EEPROM bus are ready.
-// uses-cert: stamp GOLD EF7A-E08E-EAB9-6D01
-struct RadioSide {
-    /// Builds the seams and the ports; the stack is not built.
-    RadioSide(const ServicesParts& parts, const boot::IAnalogView& analog);
-
-    /// The IDF seams and the records.
-    RadioSeamParts seams;
-    /// The analog state, from the view of the gate.
-    composition::RadioAnalogState analog;
-    /// The use of the radio until the selector is composed.
-    composition::RadioUseBeforeSelector use;
-    /// The tuner port of the routes; Unavailable until the stack exists.
-    composition::LateTunerControl tuner;
-    /// The scan port of the routes; Unavailable until the stack exists.
-    composition::LateRadioScan scan;
-    /// The checks of the radio and of its images; not built until the start
-    /// binds the health of the stack.
-    diag::RadioChecks diagnosis;
-    /// The radio, from the start on.
-    std::optional<radio_shell::RadioStack> stack;
 };
 
 /// The four tuner routes: state, DAB programmes, tune and play.
@@ -356,12 +271,21 @@ struct DiagRoute {
     api::DiagEndpoint endpoint;
 };
 
+/// What the routes of the board take of the power side.
+// uses-cert: stamp GOLD 8BB4-19E2-F94C-2A25
+struct BoardPower {
+    /// The stores and the side.
+    PowerStores& stores;
+    /// What the loads of the electrical figures are read from.
+    power::LoadViews loads;
+};
+
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD 1539-C240-F5C3-D7AF
+// uses-cert: stamp GOLD 3F87-499F-ABBB-CEBA
 struct BoardRoutes {
-    /// Builds all three over the start, the command gate and the power stores.
+    /// Builds them over the start, the command gate and the power side.
     BoardRoutes(const ServicesParts& parts, const ApiStart& start,
-                const api::ICommandGate& gate, PowerStores& power);
+                const api::ICommandGate& gate, const BoardPower& power);
 
     /// GET /api/diag.
     DiagRoute diag;
@@ -369,10 +293,12 @@ struct BoardRoutes {
     SystemRoutes system;
     /// The declared battery and GET /api/system/battery.
     BatteryRoute battery;
+    /// The history and GET /api/system/electrical.
+    ElectricalRoute electrical;
 };
 
 /// What the API takes of the start besides the parts of the services.
-// uses-cert: stamp GOLD 8E38-B3B1-D57D-8350
+// uses-cert: stamp GOLD 5023-2237-7A54-5DD1
 struct ApiStart {
     /// What the system routes take.
     const SystemSources& system;
@@ -380,6 +306,8 @@ struct ApiStart {
     LongSide& longWork;
     /// The filesystem, one entry of the diagnostics.
     const FsSide& fs;
+    /// The analog domain, one of the loads of the electrical figures.
+    const boot::IAnalogView& analog;
 };
 
 /// The application API of this image: diagnostics, analog, tuner, seek,
@@ -409,28 +337,8 @@ struct ApiSide {
     net_shell::ApiServer server;
 };
 
-/// What the services read of the start: the network stack, the analog gate
-/// and the Bluetooth speaker.
-// uses-cert: stamp GOLD 8D10-8D34-6160-B4B4
-struct ServicesViews {
-    /// Whether the network stack started.
-    const boot::NetworkStackStatusCell& stack;
-    /// The view of the analog gate.
-    const analog_views::AnalogGateView& analog;
-    /// What the system routes of the API take.
-    SystemSources system;
-    /// The read of the release site, submitted to the long worker.
-    composition::SiteReadJob& siteJob;
-    /// The Bluetooth speaker, built with the board.
-    BtPorts bluetooth;
-    /// Where the power monitor publishes.
-    power::PowerStatusCell& power;
-    /// What the installer of the recovery image takes of the start.
-    RecoveryViews recovery;
-};
-
 /// The services task, the power side, the loop it ticks and the API.
-// uses-cert: stamp GOLD D97B-B34B-03A1-E80A
+// uses-cert: stamp GOLD E886-9E7F-F027-58D9
 struct Services {
     /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.
@@ -443,8 +351,7 @@ struct Services {
     /// SPI2, the DSP and the services of the radio; before the loop, whose
     /// work ends in them.
     AudioSide audio;
-    /// U3 and the steps of the loop, whose list points at the members
-    /// above.
+    /// U3 and the steps of the loop, whose list points at the members above.
     ServicesLoop loop;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;
