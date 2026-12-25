@@ -3875,7 +3875,8 @@ add_executable(dsp_shell_tests
 target_include_directories(dsp_shell_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_definitions(dsp_shell_tests PRIVATE
-  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}")
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
+  DSP_PROGRAM_V6_PATH="${DSP_PROGRAM_V6}")
 target_link_libraries(dsp_shell_tests PRIVATE dsp_shell_logic platform_core
   boot_shell_fakes
   GTest::gtest_main)
@@ -4323,6 +4324,7 @@ target_include_directories(app_contract_tests PRIVATE
   ../components/radio_api/include ../components/composition/include)
 target_compile_definitions(app_contract_tests PRIVATE
   DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
+  DSP_PROGRAM_V6_PATH="${DSP_PROGRAM_V6}"
   SELFBOOT_V5_PATH="${DSP_DATA}/selfboot_v5.bin"
   EEPROM_WRITER_PATH="${DSP_DATA}/eeprom_writer.bin")
 target_link_libraries(app_contract_tests PRIVATE dsp_ports compose_lib

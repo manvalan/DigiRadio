@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66A1-5DAD-8DE5-5BC3
+// uses-cert: stamp-file GOLD 7667-8470-343C-E15C
 /// @file
 /// Gains and cells of the trim glide tests.
 #pragma once
@@ -8,9 +8,9 @@
 
 namespace dsp::test {
 
-/// Trim cells of the radio in program v5.
-constexpr std::uint16_t kRadioTrimLeftCell = 1347;
-constexpr std::uint16_t kRadioTrimRightCell = 1346;
+/// Trim cells of the radio in program v6.
+constexpr std::uint16_t kRadioTrimLeftCell = 1801;
+constexpr std::uint16_t kRadioTrimRightCell = 1800;
 
 /// A course ending between two steps, and the gains written on it.
 constexpr double kGlideEndDb = -2.5;

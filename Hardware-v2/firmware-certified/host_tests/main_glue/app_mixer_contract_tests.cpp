@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A62-996A-1433-F07D
+// uses-cert: stamp-file GOLD BEBD-210F-0CEE-3BF5
 /// @file
 /// The mixer of the app over what main/ composes: the route, the recording
 /// port, the DSP adapter and the DSP task on a fake chip.
@@ -9,8 +9,6 @@
 
 #include "api/mixer_endpoint.hpp"
 #include "dsp/audio_constants.hpp"
-#include "dsp/fixed_point.hpp"
-#include "dsp/path_constants.hpp"
 #include "dsp_ports/level_meters_adapter.hpp"
 #include "main_glue/app_contract_rig.hpp"
 #include "main_glue/mixer_glue_constants.hpp"
@@ -60,7 +58,8 @@ struct MixedRadio {
 }  // namespace
 
 /// A request moves the trim, the source mute and the speaker, and no more.
-// uses-cert: stamp GOLD 081C-F060-FEE6-381D
+/// The Bluetooth input is not the one heard: its level is kept for it.
+// uses-cert: stamp GOLD 6B1E-A5C5-3C9A-4113
 TEST(AppMixerContract, WritesTheCellsOfTheStripsItNames)
 {
     glue_test::Board board;
@@ -71,11 +70,9 @@ TEST(AppMixerContract, WritesTheCellsOfTheStripsItNames)
     EXPECT_EQ(put.status, boot::HttpStatus::Ok) << put.body;
     mixed.stop();
 
-    const auto trim = *dsp::gainDbToFixed824(app_test::kAskedTrimDb);
-    const auto& cells = dsp::kTrimCells[static_cast<std::size_t>(
-        dsp::TrimInput::Bluetooth)];
-    EXPECT_EQ(mixed.lastWord(dsp::addressOf(cells.front())), trim);
-    EXPECT_EQ(mixed.lastWord(dsp::addressOf(cells.back())), trim);
+    EXPECT_EQ(mixed.radio.chip.bench.sound.desk.levels().at(1).decibels(),
+              app_test::kAskedTrimDb);
+    EXPECT_EQ(mixed.lastWord(dsp::test::kInputBluetoothLeftCell), -1);
     EXPECT_EQ(mixed.lastWord(dsp::kSourceMuteCells.left), dsp::kMuteClosed);
     EXPECT_EQ(mixed.lastWord(dsp::kOutputMuteCells.left), dsp::kMuteClosed);
     EXPECT_EQ(mixed.lastWord(dsp::kOutputMuteCells.right),

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E499-3BD7-473A-46FB
+// uses-cert: stamp-file GOLD 359E-4F48-3DD3-7B09
 /// @file
 /// Ranges and cells of the image and path commands. Values only: no function
 /// lives here.
@@ -8,7 +8,6 @@
 #include <chrono>
 #include <cstdint>
 
-#include "dsp/cell_map_paths_constants.hpp"
 #include "dsp/cell_map_v6_paths_constants.hpp"
 
 namespace dsp {
@@ -40,11 +39,12 @@ constexpr std::int32_t kSamplesPerMs = 48;
 /// Level of the test tone the project builder states.
 constexpr double kTestToneDb = -20;
 
-/// Cells of each trimmed input, in the order of TrimInput.
+/// Cells of the factory calibration of each input, in the order of
+/// TrimInput.
 constexpr std::array<std::array<CellAddress, 2>, 3> kTrimCells{{
-    {kCellTrimRadioLeft, kCellTrimRadioRight},
-    {kCellTrimBluetoothLeft, kCellTrimBluetoothRight},
-    {kCellTrimEsp32Left, kCellTrimEsp32Right},
+    {v6::kCellTrimRadioLeft, v6::kCellTrimRadioRight},
+    {v6::kCellTrimBluetoothLeft, v6::kCellTrimBluetoothRight},
+    {v6::kCellTrimEsp32Left, v6::kCellTrimEsp32Right},
 }};
 
 }  // namespace dsp

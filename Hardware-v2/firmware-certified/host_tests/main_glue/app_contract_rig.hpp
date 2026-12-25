@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 253A-F47F-9740-3424
+// uses-cert: stamp-file GOLD C073-FD5E-5311-97B9
 /// @file
 /// The volume flow of the app over what main/ composes: the audio profile
 /// route, the recording port, the DSP ports and the DSP task on a fake chip.
@@ -88,7 +88,7 @@ struct DspPorts {
 };
 
 /// The DSP side of main/: the task on a fake chip and its ports.
-// uses-cert: stamp GOLD B1D3-7AEC-C10D-3105
+// uses-cert: stamp GOLD FAB7-10BD-6542-75CD
 struct Chip {
     /// Ticks once and then keeps ticking in its own thread.
     // uses-cert: stamp GOLD BC50-ACCA-4B36-637D
@@ -100,15 +100,11 @@ struct Chip {
                               std::ref(bench.task));
     }
 
-    /// Every trim at unity and the output open, as the program ships.
-    // uses-cert: stamp GOLD 5ADF-C5AF-A269-3F16
+    /// The radio open at unity and the outputs open, as the program ships.
+    // uses-cert: stamp GOLD C5BB-8630-0E07-2DDB
     void holdMixerAsShipped()
     {
-        for (const auto& trim : dsp::kTrimCells) {
-            for (const dsp::CellAddress cell : trim) {
-                bench.preload(dsp::addressOf(cell), dsp::test::kUnityCell);
-            }
-        }
+        bench.preload(dsp::test::kInputRadioLeftCell, dsp::test::kUnityCell);
         bench.preload(dsp::kOutputMuteCells.left, dsp::kMuteOpen);
         bench.preload(dsp::kOutputMuteCells.right, dsp::kMuteOpen);
     }
