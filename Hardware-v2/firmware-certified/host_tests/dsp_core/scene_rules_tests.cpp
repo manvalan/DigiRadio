@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4AD-CF4B-76DC-8BED
+// uses-cert: stamp-file GOLD E988-177A-4F99-F76A
 /// @file
 /// Host tests of the changes one request asks of a v6 scene.
 
@@ -6,6 +6,7 @@
 
 #include <initializer_list>
 
+#include "core/unit_ranges.hpp"
 #include "dsp/scene_rules.hpp"
 #include "scene_bench.hpp"
 
@@ -67,8 +68,6 @@ MixScene withOutput(MixerOutput output, const OutputStrip& strip)
 
 const SceneChange kSoftRadio =
     SetInputLevel{MixerInput::Radio, gainOf(kSceneSoft)};
-const SceneChange kLoudSpeaker =
-    SetOutputLevel{MixerOutput::BtSpeaker, gainOf(kSceneLoud)};
 const SceneChange kSpeakerOff =
     SetOutputPower{MixerOutput::BtSpeaker, OutputPower::Off};
 
@@ -132,17 +131,17 @@ TEST(SceneRulesApply, TheOtherOutputsStayOn)
                   SceneRefusal::OutputAlwaysOn);
 }
 
-/// The speaker stops at its ceiling; the other outputs go further.
-// uses-cert: stamp GOLD 8601-7EA9-F537-AC8C
-TEST(SceneRulesApply, TheSpeakerHasACeiling)
+/// The speaker takes every level of the volume range: it has no ceiling of
+/// its own.
+// uses-cert: stamp GOLD F4E6-7599-AF04-81E1
+TEST(SceneRulesApply, TheSpeakerHasTheWholeVolumeRange)
 {
-    expectRefused({kLoudSpeaker}, SceneRefusal::AboveSpeakerCeiling);
-    EXPECT_TRUE(apply({SetOutputLevel{MixerOutput::BtSpeaker,
-                                      gainOf(kSceneUnity)}})
-                    .has_value());
-    EXPECT_TRUE(apply({SetOutputLevel{MixerOutput::Esp32,
-                                      gainOf(kSceneLoud)}})
-                    .has_value());
+    for (const auto level :
+         {core::VolumeRange::kMin, core::VolumeRange::kMax}) {
+        EXPECT_TRUE(apply({SetOutputLevel{MixerOutput::BtSpeaker,
+                                          gainOf(level)}})
+                        .has_value());
+    }
 }
 
 /// The speaker may be closed.
@@ -154,15 +153,12 @@ TEST(SceneRulesApply, TheSpeakerMayBeClosed)
                     .has_value());
 }
 
-/// One change that cannot be made refuses the request, with the first
-/// refusal.
-// uses-cert: stamp GOLD A7A9-A684-68F5-90EB
+/// One change that cannot be made refuses the whole request.
+// uses-cert: stamp GOLD 0408-C72E-D3E9-0AB3
 TEST(SceneRulesApply, AllOrNothing)
 {
-    expectRefused({kSoftRadio, kSpeakerOff, kLoudSpeaker},
+    expectRefused({kSoftRadio, kSpeakerOff},
                   SceneRefusal::OutputAlwaysOn);
-    expectRefused({kLoudSpeaker, kSpeakerOff},
-                  SceneRefusal::AboveSpeakerCeiling);
 }
 
 /// A later change of the same value wins, and only the net change is done.

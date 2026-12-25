@@ -1,16 +1,21 @@
-// uses-cert: stamp-file GOLD DD45-6057-D9BA-D2AF
+// uses-cert: stamp-file GOLD 9F50-BD67-6AE0-8802
 /// @file
 /// The names of the refusals of the v6 sound routes.
 
 #include <gtest/gtest.h>
 
 #include "api/sound_refusals.hpp"
+#include "api/sound_v6_keys.hpp"
 #include "fake_equalizer.hpp"
 #include "fake_outputs.hpp"
 #include "fake_scene_mixer.hpp"
 #include "sound_refusals_test_constants.hpp"
 
 namespace {
+
+// No name without its refusal, and no refusal left out of the test.
+static_assert(api::words::kRefusals.size() ==
+              api_test::kNamedRefusals.size());
 
 // uses-cert: stamp GOLD E94C-8D27-5DC1-9276
 TEST(SoundRefusals, EveryRefusalHasItsName)

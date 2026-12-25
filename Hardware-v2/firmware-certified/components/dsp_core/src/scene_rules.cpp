@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93B3-5D2F-6FF8-06B8
+// uses-cert: stamp-file GOLD 82E2-E60C-FE8E-7347
 /// @file
 /// The rules of the changes of a scene.
 
@@ -6,12 +6,18 @@
 
 #include <variant>
 
-#include "dsp/scene_rules_constants.hpp"
+#include "core/unit_ranges.hpp"
 #include "dsp/scene_transition.hpp"
 
 namespace dsp::mixer::scene {
 
 namespace {
+
+// The level of the speaker is the volume, whose range is core::VolumeRange.
+// Every gain of a strip is inside it, so no request is refused for it; should
+// the two ranges part, this stops the build and asks for a refusal.
+static_assert(ChannelGainRange::kMin >= core::VolumeRange::kMin &&
+              ChannelGainRange::kMax <= core::VolumeRange::kMax);
 
 /// A draft after one change, or why it cannot be made.
 using Draft = std::expected<MixScene, SceneRefusal>;
@@ -45,21 +51,10 @@ Draft changed(const MixScene& draft, const SetInputMute& wanted)
     return draft.withInput(wanted.input, strip);
 }
 
-/// Whether that output may be given that level.
-// uses-cert: stamp GOLD 8F46-2A56-4B34-E24F
-bool levelAllowed(MixerOutput output, ChannelGain level)
-{
-    return output != MixerOutput::BtSpeaker ||
-           level.value() <= kSpeakerCeiling;
-}
-
 /// The draft with another output level.
-// uses-cert: stamp GOLD E459-1B61-7BAB-1F01
+// uses-cert: stamp GOLD 671A-FF62-6D4B-D33C
 Draft changed(const MixScene& draft, const SetOutputLevel& wanted)
 {
-    if (!levelAllowed(wanted.output, wanted.level)) {
-        return std::unexpected(SceneRefusal::AboveSpeakerCeiling);
-    }
     OutputStrip strip = draft.output(wanted.output);
     strip.level = wanted.level;
     return withStrip(draft, wanted.output, strip);
