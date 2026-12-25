@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3468
+      "gold": 3470
     },
     "class": {
-      "gold": 3856
+      "gold": 3858
     },
     "function": {
-      "gold": 14601
+      "gold": 14622
     }
   },
   "failures": {},
@@ -477566,6 +477566,312 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_core/scene_replay_tests.cpp",
+      "path": "host_tests/dsp_core/scene_replay_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        122
+      ],
+      "sha256": "91841ccb241a4723a95703a5eb8682f8fe5bc230b26077a7d98732d145d32e07",
+      "metrics": {
+        "length_lines": 113,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C2FF-62D5-E078-7944",
+      "children": [
+        {
+          "kind": "function",
+          "name": "factoryScenes",
+          "path": "host_tests/dsp_core/scene_replay_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            33
+          ],
+          "sha256": "e2356ec32ceab75ec54b724ca38d96209b134b673080776b1116cd4287bd8787",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 8,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4F7E-DB4E-B6F6-A4CD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "withBoth",
+          "path": "host_tests/dsp_core/scene_replay_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            48
+          ],
+          "sha256": "3884b94086abee2ecd3a33c8931688745a03ce15d57d92fe07079352747f94a7",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E84E-97A6-A5B2-2D39",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "everyOpenSet",
+          "path": "host_tests/dsp_core/scene_replay_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            59
+          ],
+          "sha256": "5e016785d98e16a30f85f3452cbf04388fe1a67327ec17f6cb95973d77a039a5",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 0,
+            "length_lines": 8,
+            "max_line_width": 47,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0229-7529-4CFC-0C05",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "expectReplay",
+          "path": "host_tests/dsp_core/scene_replay_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            75
+          ],
+          "sha256": "515c13468706d0033effa56436565df087797e332a581e83cc929b0bc1d3e9c1",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "length_lines": 12,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 6,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "83C3-3A55-E503-9930",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "busyScene",
+          "path": "host_tests/dsp_core/scene_replay_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            89
+          ],
+          "sha256": "6408946e82e913e30643384ebe6cfed65afa7853ea0eb5b26757dd92bfeec52e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 11,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4D26-980B-E1F7-B2E4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneReplay,BetweenTheFactoryScenes)",
+          "path": "host_tests/dsp_core/scene_replay_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            95,
+            102
+          ],
+          "sha256": "e3d645506cd2e9b8ef28f4e28ab7aa6676c468451fea7be00fa3001d4248fe20",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "09CD-497A-8D1A-7EC8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneReplay,TheRoomIsNeverShort)",
+          "path": "host_tests/dsp_core/scene_replay_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            107,
+            115
+          ],
+          "sha256": "44ce40c24e14485ce6170a71f4abe986c17a1e4ec1baa1776f808ff14b9f2399",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E28E-EB0E-B82B-436C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneReplay,IntoAPoweredOpticalOutput)",
+          "path": "host_tests/dsp_core/scene_replay_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            119,
+            122
+          ],
+          "sha256": "2189d9679f6b9a40b1b0c0b5b1260f2209ccb57a5fd036ad4156fe4eb6f36152",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D03D-3C11-2443-8A78",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/dsp_core/scene_rules_tests.cpp",
       "path": "host_tests/dsp_core/scene_rules_tests.cpp",
       "language": "cpp",
@@ -478041,6 +478347,539 @@
           "level": "gold",
           "certified": true,
           "stamp": "BAE5-34F1-0884-43B1",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_core/scene_simulator.hpp",
+      "path": "host_tests/dsp_core/scene_simulator.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        156
+      ],
+      "sha256": "c999a6a38419d1daa863d08e99b377d75a3350138ae6e7287cb6fd1cb83520bc",
+      "metrics": {
+        "length_lines": 140,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4C8E-EE9E-238E-2320",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::test::SimulatedOutput",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            29
+          ],
+          "sha256": "b9cebf7dc64d0d44c79a089f1a9a7c383da1e731f073313c358ec9034e91db50",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6A99-D09F-0FE1-4230",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::test::SimulatedProgram",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            43
+          ],
+          "sha256": "8f775dffa9e07c41adde1ec16676777963049cb124be450f7ee32288e98ee429",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 1,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D2D7-73BD-9105-D0F9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::outputOf",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            51
+          ],
+          "sha256": "934e593d790b1232a7d4308a3d172fab03c1c913b1279815b089e6d90df9c038",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0645-93C4-D1DA-6E44",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::programOf",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            63
+          ],
+          "sha256": "8b1badee7b3611d2f0dc0a101a13aa71b9caa6cb2572aad3f7b2de803411e925",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DF3A-F346-270E-4E42",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::at(SimulatedProgram&,MixerInput)",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            67,
+            70
+          ],
+          "sha256": "d60ffa75bd6b45de6f33ec4dfafe1c2069de4da9d97dd84eb9da2f7447b3e3f4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B026-59F7-0616-50E1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::at(SimulatedProgram&,MixerOutput)",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            77
+          ],
+          "sha256": "dfbe636952e88f0087bbf50d1211b51195ce3abd26d6f35e06ee108d6595f60c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5A23-4837-F7CB-CD88",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::take(SimulatedProgram&,const mixer::scene::WriteHeadroom&)",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            81,
+            85
+          ],
+          "sha256": "ce5b8ef0a2899caee10bec36e413e5612df18946c818d2e83602329f94b30c00",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5110-9DCB-F4E5-1690",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::take(SimulatedProgram&,const mixer::scene::WriteInputLevel&)",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            93
+          ],
+          "sha256": "be22961cd20970c88276806e57f2a58c19b152e4cb628bef17567048841d34b6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9B71-E06C-C52D-76F7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::take(SimulatedProgram&,const mixer::scene::WriteInputMute&)",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            97,
+            101
+          ],
+          "sha256": "d5bb87e9f6bae6b8b67d44542d489404dabcf254a4d947458897dc8352da90f5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "391C-2E0F-22DA-E0EF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::take(SimulatedProgram&,const mixer::scene::WriteOutputLevel&)",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            105,
+            109
+          ],
+          "sha256": "7841092828a1d66c52c4c7b14db60acc0f56ff615c9951f1d341872741b9b84f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "244D-746A-768A-58B7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::take(SimulatedProgram&,const mixer::scene::WriteOutputMute&)",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            113,
+            117
+          ],
+          "sha256": "0db8b116fcb2540b8daf3c034357d646c38bbe247cca5062e44f4613773ea35e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "41AB-59DA-59E3-C1F2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::take(SimulatedProgram&,const mixer::scene::WriteOutputRouting&)",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            121,
+            125
+          ],
+          "sha256": "27664a15e38b02998beee152fc415b0e3533360885b36a7ac9623b765520ea17",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "915B-175B-D394-B539",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::take(SimulatedProgram&,const mixer::scene::SwitchOutputPower&)",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            129,
+            133
+          ],
+          "sha256": "c90b00606fedb2fb8570932ece3cabe85c1d580f97299e645f04c3933b5a6bdd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "00E6-0180-DA6B-DF75",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::write",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            137,
+            142
+          ],
+          "sha256": "d5de00ab98ca2f512a7077e3de768a60c4c4caf325dfd41e3bf051240081c83d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AA1A-133F-B72B-D935",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::hasRoom",
+          "path": "host_tests/dsp_core/scene_simulator.hpp",
+          "language": "cpp",
+          "lines": [
+            147,
+            154
+          ],
+          "sha256": "c1d53876332da1c40d24c7cbc76e1bf3416def2d9ec5e4eb95693ce509b0ba43",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E6A3-6DAE-0C8A-F7BB",
           "children": []
         }
       ]
@@ -698706,5 +699545,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "8BE6-BC03-C06E-67DE"
+  "certificate_id": "57E8-F966-39B2-1A52"
 }
