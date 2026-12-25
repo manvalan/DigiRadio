@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 3DC7-D5AE-6D8E-EEC9
+// uses-cert: stamp-file GOLD E932-A7F5-4720-B207
 /// @file
 /// The members of the health route that the web side owns.
 #pragma once
 
 #include "ble_maint/record_health_section.hpp"
 #include "boot/recovery_section.hpp"
+#include "button/button_health.hpp"
 #include "composition/chip_identity_source.hpp"
 #include "radio_health/radio_health_bridge.hpp"
 #include "radio_health/radio_health_section.hpp"
@@ -25,10 +26,19 @@ struct RadioHealthMember {
     radio_health::RadioHealthSection section{bridge};
 };
 
+/// The sections of the health route bound while the board starts.
+// uses-cert: stamp GOLD E12E-CE34-B597-96AD
+struct BoundSections {
+    /// "services", bound once the start loaded the services.
+    ServicesHealthBridge services;
+    /// "button", bound with the services loop.
+    button::ButtonHealth button;
+};
+
 /// Members of the health route that the web side owns: the identity the
 /// app reads, the recovery, password record, radio, filesystem, access
-/// point and services sections.
-// uses-cert: stamp GOLD 9D97-1DA5-76BB-844E
+/// point, services and button sections.
+// uses-cert: stamp GOLD BD4D-115C-9E49-CB25
 struct HealthMembers {
     /// Reads the running image and binds the recovery and access point
     /// sections to what the start publishes.
@@ -48,9 +58,8 @@ struct HealthMembers {
     FsHealthCard fs;
     /// "setup_ap" section: state and fault of the access point.
     setup_ap::SetupApSection apSection;
-    /// "services" section of the health route, bound once the start loaded
-    /// the services.
-    ServicesHealthBridge services;
+    /// The sections bound once the start has built what they show.
+    BoundSections bound;
 };
 
 }  // namespace firmware

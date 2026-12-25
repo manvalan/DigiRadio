@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1739-AA5B-BEC7-E1B6
+// uses-cert: stamp-file GOLD AF16-D105-41AA-65AA
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -348,6 +348,8 @@ constexpr std::string_view kNotFound = "not_found";
 constexpr std::string_view kTimeout = "timeout";
 constexpr std::string_view kAnalogOff = "analog_off";
 constexpr std::string_view kForbidden = "forbidden";
+/// The board is about to reboot, so nothing new starts.
+constexpr std::string_view kRestartPending = "restart_pending";
 constexpr std::string_view kUnavailable = "unavailable";
 constexpr std::string_view kRejected = "rejected";
 /// Reasons of a refused change of the station list; with kNotFound.

@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 59D0-A3FE-4EC2-B0E9
+// uses-cert: stamp-file SILVER 4962-16F1-7B61-5143
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
 #pragma once
 
 #include <chrono>
+#include <cstddef>
 #include <cstdint>
 #include <expected>
 
@@ -29,13 +30,24 @@ public:
 };
 
 /// Whether an image is being received, as the test sets it.
-// uses-cert: stamp GOLD 0D3E-5A5B-931A-B095
+// uses-cert: stamp SILVER D7A2-BC96-78C0-70D4
 class FakeUpdate : public dsp::IUpdateActivity {
 public:
-    // uses-cert: stamp GOLD 3D51-F08B-5CDF-4C4F
-    bool inProgress() const override { return receiving; }
+    // uses-cert: stamp SILVER B015-E992-CFB0-E1CC
+    /// Receiving when set, or once the watched bus has taken a write more
+    /// than it had when the watch began.
+    bool inProgress() const override
+    {
+        return receiving
+            || (watched && watched->writes().size() > writesAtWatch);
+    }
 
+    /// Receiving from the start.
     bool receiving{false};
+    /// The bus whose next write starts the update; none when empty.
+    const dsp::fakes::FakeAdauBus* watched{nullptr};
+    /// Its writes when the watch began.
+    std::size_t writesAtWatch{0};
 };
 
 /// The service with the meters: their demand and their sweeper.

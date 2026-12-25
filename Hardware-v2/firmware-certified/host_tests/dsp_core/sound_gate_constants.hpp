@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F965-4818-403D-5FD5
+// uses-cert: stamp-file GOLD C696-04B0-9C98-F19A
 /// @file
 /// Volumes of the tests of the gate of the sound, in dB.
 #pragma once

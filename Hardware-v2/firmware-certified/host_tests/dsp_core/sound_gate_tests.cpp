@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB3F-1CAE-BA3C-35EE
+// uses-cert: stamp-file GOLD 56B9-BD69-E612-ED9C
 /// @file
 /// Host tests of the one gate of the sound: the reasons, the rule and what
 /// the DSP task refuses.
@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "dsp/sound_gate.hpp"
+#include "eq_test_constants.hpp"
 #include "sound_gate_constants.hpp"
 #include "task_bench.hpp"
 
@@ -203,4 +204,21 @@ TEST(SoundGate, TheTaskHoldsWhileTheChipIsLent)
     bench.task.tick();
     bench.task.tick();
     EXPECT_EQ(bench.hold.reason(), std::nullopt);
+}
+
+/// An update that begins after the start of the tick still refuses the
+/// command of that tick: the gate asks again just before the command. Here
+/// it begins with the first write of the tick, the bands written again.
+TEST(SoundGate, AnUpdateBegunWithinTheTickRefusesItsCommand)
+{
+    TaskBench bench;
+    bench.task.tick();
+    dsp::ProfileBands bands;
+    bands.stages.front() = dsp::EqBandSetting::make(dsp::test::kRefCenterHz,
+        dsp::test::kRefQ, dsp::test::kRefGainDb).value();
+    ASSERT_TRUE(bench.served(dsp::ChangeFeature{bands}));
+    bench.sound.features.invalidate();
+    bench.update.watched = &bench.board.bus;
+    bench.update.writesAtWatch = bench.board.bus.writes().size();
+    EXPECT_EQ(bench.served(dsp::Unmute{}).error(), DspError::HeldOta);
 }

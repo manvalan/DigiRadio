@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C6B-DD73-1871-871D
+// uses-cert: stamp-file GOLD DA6D-AF5D-4056-8273
 /// @file
 /// Reads and writes of the preference: every session is closed on every path.
 #include "power_shell/nvs_analog_preference.hpp"
@@ -21,12 +21,14 @@ std::expected<power::AutoPreference, platform::PlatformError> offOrFailure(
     return std::unexpected(platform::PlatformError::Driver);
 }
 
-/// Only a person changes the preference, and only HTTP turns it on.
-// uses-cert: stamp GOLD 7E26-BDCA-7A24-D5BF
+/// Only a person changes the preference, and only one who may switch the
+/// radio on turns it on: over HTTP or at the button.
+// uses-cert: stamp GOLD 9328-2C1C-830A-C740
 bool mayChange(platform::CommandSource source,
                power::AutoPreference preference) noexcept
 {
     return source == platform::CommandSource::Http
+        || source == platform::CommandSource::Button
         || (platform::isPersonCommand(source)
             && preference == power::AutoPreference::Off);
 }

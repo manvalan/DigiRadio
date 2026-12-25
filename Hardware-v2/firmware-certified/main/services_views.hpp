@@ -1,0 +1,46 @@
+// uses-cert: stamp-file GOLD 84FC-DECD-D437-4AD7
+/// @file
+/// What the services read of the groups built before them.
+#pragma once
+
+#include "analog_views/analog_gate_view.hpp"
+#include "boot/network_stack_status.hpp"
+#include "core/restart_pending.hpp"
+#include "bt_speaker_side.hpp"
+#include "composition/site_read_job.hpp"
+#include "power/power_status_cell.hpp"
+#include "svc/speaker_listening.hpp"
+#include "system_routes.hpp"
+
+namespace firmware {
+
+/// What the power side takes of the start.
+// uses-cert: stamp GOLD 8EF5-C677-3431-2377
+struct PowerViews {
+    /// Where the power monitor publishes.
+    power::PowerStatusCell& status;
+    /// Whether the board is about to reboot.
+    const core::IRestartPending& restartPending;
+};
+
+/// What the services read of the start: the network stack, the analog gate
+/// and the Bluetooth speaker.
+// uses-cert: stamp GOLD 0C2C-98A0-E0B7-974D
+struct ServicesViews {
+    /// Whether the network stack started.
+    const boot::NetworkStackStatusCell& stack;
+    /// The view of the analog gate.
+    const analog_views::AnalogGateView& analog;
+    /// What the system routes of the API take.
+    SystemSources system;
+    /// The read of the release site, submitted to the long worker.
+    composition::SiteReadJob& siteJob;
+    /// The Bluetooth speaker, built with the board.
+    BtPorts bluetooth;
+    /// The health cell and the pending restart, for the power side.
+    PowerViews power;
+    /// The Bluetooth speaker, for the idle switch-off.
+    const svc::ISpeakerListening& speaker;
+};
+
+}  // namespace firmware

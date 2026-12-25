@@ -42,3 +42,6 @@ CONFIG_LWIP_SNTP_MAX_SERVERS=3
 # against the full certificate bundle of ESP-IDF.
 CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
 CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL=y
+
+# The interrupt of the BOOT button runs from IRAM and reads its pin.
+CONFIG_GPIO_CTRL_FUNC_IN_IRAM=y

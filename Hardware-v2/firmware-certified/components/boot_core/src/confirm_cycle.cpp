@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B9F-CD72-B2EB-594B
+// uses-cert: stamp-file GOLD 9D52-5FFF-D65A-A5F5
 /// @file
 /// Confirm cycle: builds the snapshot, asks the policy, applies the answer.
 
@@ -29,7 +29,7 @@ ConfirmReadiness readinessOf(const BootConfirmPolicy& policy,
 
 }  // namespace
 
-// uses-cert: stamp GOLD CDDB-F8B4-CCE5-D9DF
+// uses-cert: stamp GOLD 60E8-F5FC-66A4-EB49
 ConfirmCycle::ConfirmCycle(ConfirmSources sources,
                            core::Delay<core::s> analogWindow) noexcept
     : sources_(sources), policy_(analogWindow)
@@ -38,7 +38,7 @@ ConfirmCycle::ConfirmCycle(ConfirmSources sources,
 
 /// The checks are read again once per recheck period, not at every poll: the
 /// first step always rechecks, then the period is counted from the last one.
-// uses-cert: stamp GOLD 400C-BA2C-27AC-2A67
+// uses-cert: stamp GOLD 6B1B-9FB6-9836-A869
 void ConfirmCycle::recheckIfDue(core::Instant<core::ms> now)
 {
     if (lastRecheck_ && now - *lastRecheck_ < kRecheckPeriod) {
@@ -51,7 +51,7 @@ void ConfirmCycle::recheckIfDue(core::Instant<core::ms> now)
 /// The site is asked after the decision, with the progress released: a slow
 /// answer does not hold the route, and the consent it gives is used by the
 /// next step.
-// uses-cert: stamp GOLD 5DD5-0040-D62E-3C07
+// uses-cert: stamp GOLD AF3C-605B-1916-B273
 std::expected<void, BootError> ConfirmCycle::step(core::Instant<core::ms> now)
 {
     if (settled_) {
@@ -67,7 +67,7 @@ std::expected<void, BootError> ConfirmCycle::step(core::Instant<core::ms> now)
 
 /// The consent cannot change between its reading and the confirmation: the
 /// progress is held for both.
-// uses-cert: stamp GOLD 7FAE-B105-4544-A6B0
+// uses-cert: stamp GOLD 7078-5ADE-0BA6-9FDB
 std::expected<void, BootError> ConfirmCycle::decide(
     core::Instant<core::ms> now)
 {
@@ -77,7 +77,7 @@ std::expected<void, BootError> ConfirmCycle::decide(
 
 /// Publishes the checks and whether the consent may be given, and returns
 /// the decision.
-// uses-cert: stamp GOLD D5F5-77CC-B016-128E
+// uses-cert: stamp GOLD CD86-FFBD-D10C-BB54
 ConfirmDecision ConfirmCycle::judge(core::Instant<core::ms> now)
 {
     const SelfTestReport selfTest = sources_.selfTest.report();
@@ -94,7 +94,7 @@ ConfirmDecision ConfirmCycle::judge(core::Instant<core::ms> now)
 
 /// A confirmed image is left alone: there is nothing to confirm, and a
 /// rejection would not be a rollback. Its faults are only published.
-// uses-cert: stamp GOLD E055-5620-52AD-16B9
+// uses-cert: stamp GOLD FE9D-B2DC-EEA0-A30D
 std::expected<void, BootError> ConfirmCycle::act(ConfirmDecision decision)
 {
     if (sources_.conditions.progress.stage() == ConfirmStage::Confirmed) {
@@ -109,7 +109,7 @@ std::expected<void, BootError> ConfirmCycle::act(ConfirmDecision decision)
     return {};
 }
 
-// uses-cert: stamp GOLD A203-C5C8-4DF4-75FD
+// uses-cert: stamp GOLD 1662-5E25-FA64-418D
 ConfirmEvidence ConfirmCycle::evidenceAt(core::Instant<core::ms> now) const
 {
     const IConfirmConsent& consent = sources_.conditions.consent;
@@ -120,7 +120,7 @@ ConfirmEvidence ConfirmCycle::evidenceAt(core::Instant<core::ms> now) const
 
 /// The hour counts only while the analog domain is on and the peripherals
 /// have passed: anything else, also a stale or missing pass, drops it.
-// uses-cert: stamp GOLD 3824-4D0C-3DF6-8E9C
+// uses-cert: stamp GOLD C61C-38C7-F096-61AA
 void ConfirmCycle::countHour(const SelfTestReport& report,
                              core::Instant<core::ms> now)
 {
@@ -133,14 +133,14 @@ void ConfirmCycle::countHour(const SelfTestReport& report,
 
 /// Read at every step, settled or not, so that the window shown by the health
 /// card never outlives the analog domain.
-// uses-cert: stamp GOLD A83F-3F1F-126F-E567
+// uses-cert: stamp GOLD 6A08-9105-7057-E478
 void ConfirmCycle::observeAnalog(core::Instant<core::ms> now)
 {
     sources_.conditions.window.observe(sampleOf(sources_.conditions.analog),
                                        now);
 }
 
-// uses-cert: stamp GOLD C159-1803-027C-7918
+// uses-cert: stamp GOLD CE5F-EB75-4B65-2014
 HealthSnapshot ConfirmCycle::snapshotAt(core::Instant<core::ms> now) const
 {
     const HealthSnapshot current = sources_.health.report().snapshot;
@@ -149,7 +149,7 @@ HealthSnapshot ConfirmCycle::snapshotAt(core::Instant<core::ms> now) const
                           current.historyWrite};
 }
 
-// uses-cert: stamp GOLD 5DFA-F9C7-89EF-FB9A
+// uses-cert: stamp GOLD 592B-8A47-14D4-875E
 std::expected<void, BootError> ConfirmCycle::confirm()
 {
     const auto outcome = sources_.control.confirmRunning();
@@ -163,11 +163,14 @@ std::expected<void, BootError> ConfirmCycle::confirm()
 /// One attempt for each boot: when the rollback fails, with no image to go
 /// back to, asking again would fail and log at every step. A rejection that
 /// fails settles the cycle too, is published for the health card and asks for
-/// the one restart of a trial image.
-// uses-cert: stamp GOLD DCF8-66A4-2085-0DF4
+/// the one restart of a trial image. The board is silenced before the
+/// rollback, which reboots from inside the call when it succeeds; a restart
+/// after a failed one silences it again, and both are idempotent.
+// uses-cert: stamp GOLD 13F6-ED90-4A3A-269A
 std::expected<void, BootError> ConfirmCycle::reject()
 {
     settled_ = true;
+    sources_.conditions.rejectRestart.silence();
     const auto rejected = sources_.control.rejectRunning();
     if (!rejected) {
         sources_.conditions.progress.publishRejectFailure();

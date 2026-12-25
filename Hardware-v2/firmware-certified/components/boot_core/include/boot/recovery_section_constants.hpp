@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C76-A5DD-C71A-03D8
+// uses-cert: stamp-file GOLD 0A88-FF5E-F680-3CF3
 /// @file
 /// Member and value names of the "recovery" health section.
 #pragma once
@@ -13,6 +13,9 @@ constexpr char kRecoverySafeReturnField[] = "safe_return";
 
 /// Member with the boots that followed a brownout.
 constexpr char kRecoveryBrownoutCountField[] = "brownout_count";
+
+/// Member telling, as true or false, whether the board is about to reboot.
+constexpr char kRecoveryRestartPendingField[] = "restart_pending";
 
 /// No return to the safe image failed.
 constexpr char kRecoverySafeReturnOk[] = "ok";
