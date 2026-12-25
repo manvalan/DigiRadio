@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3476
+      "gold": 3481
     },
     "class": {
-      "gold": 3858
+      "gold": 3860
     },
     "function": {
-      "gold": 14644
+      "gold": 14670
     }
   },
   "failures": {},
@@ -105931,6 +105931,83 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/include/dsp/scene_record.hpp",
+      "path": "components/dsp_core/include/dsp/scene_record.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        36
+      ],
+      "sha256": "fc4c74bd1a0944e073dab6355e94f2a4b90eaf15d129623c844a4c4a3d7880ce",
+      "metrics": {
+        "length_lines": 34,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1013-3A89-C06B-C2F2",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::SceneRecord",
+          "path": "components/dsp_core/include/dsp/scene_record.hpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            34
+          ],
+          "sha256": "3801489a3153edbfb311bd017bbe599f2978fd7b975da79acfcfacc726c6db85",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 3,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "334A-C864-BB13-2DF1",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/scene_record_constants.hpp",
+      "path": "components/dsp_core/include/dsp/scene_record_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        66
+      ],
+      "sha256": "3f7c607f98c5de9a8b4e37cf486fa60ecdad299f81bbfa05df12074f103f436c",
+      "metrics": {
+        "length_lines": 65,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5772-EAC0-D02B-4064",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/include/dsp/scene_rules.hpp",
       "path": "components/dsp_core/include/dsp/scene_rules.hpp",
       "language": "cpp",
@@ -125136,6 +125213,438 @@
               "level": "gold",
               "certified": true,
               "stamp": "0268-3110-A4D1-C797",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/src/scene_record.cpp",
+      "path": "components/dsp_core/src/scene_record.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        167
+      ],
+      "sha256": "1c2a387fb879e7e7e1832642cdfef5460dee8065b37167ab6319efcda1ecb046",
+      "metrics": {
+        "length_lines": 155,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4307-9128-4B1A-9BC6",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp::appendGain",
+          "path": "components/dsp_core/src/scene_record.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            27
+          ],
+          "sha256": "2ea0c6f3a70ccd7312abf31a17129038889457e301cf2b2ef470243eab603df0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B4CE-2DC5-70D3-0DD2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::appendSwitches",
+          "path": "components/dsp_core/src/scene_record.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            35
+          ],
+          "sha256": "317af8ca21e286e5e6000042bc2f230916280e8b169f1053271d247c43287958",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F498-F639-37A4-D6BC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::gainAt",
+          "path": "components/dsp_core/src/scene_record.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            48
+          ],
+          "sha256": "6a34e952623d204a1b16c93ca931aca2e4aed61aad468af6c258190efd24b8c8",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D7A4-3DA9-7DDB-59E9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::outputAt",
+          "path": "components/dsp_core/src/scene_record.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            63
+          ],
+          "sha256": "ab19e99172efcb19d1f69cd625a9f0db20c797085d7f3219c5c0ab70964f5e52",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 3,
+            "length_lines": 12,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B0B7-E571-ACAE-7133",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::withStored",
+          "path": "components/dsp_core/src/scene_record.cpp",
+          "language": "cpp",
+          "lines": [
+            67,
+            78
+          ],
+          "sha256": "aea0be5eea3871f0fcefe2732f7875fd46d891e22af36c2b9647d2ab53160fd9",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 3,
+            "length_lines": 12,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A448-2F45-3D7D-B9C5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::withInputs",
+          "path": "components/dsp_core/src/scene_record.cpp",
+          "language": "cpp",
+          "lines": [
+            82,
+            94
+          ],
+          "sha256": "8cdb936d4b9b17d9d08cf6c97e04667197d211969e2d1ebd2354dceff58ba741",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B59A-27B8-8728-3F6F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::withOutputs",
+          "path": "components/dsp_core/src/scene_record.cpp",
+          "language": "cpp",
+          "lines": [
+            98,
+            114
+          ],
+          "sha256": "56e39b2875d6e044b4b144e77fba0c5c985c0942be35fad697dc8621a263659d",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A84D-B684-BC3E-9300",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::sceneOf",
+          "path": "components/dsp_core/src/scene_record.cpp",
+          "language": "cpp",
+          "lines": [
+            118,
+            135
+          ],
+          "sha256": "9b09676f25a3c7aca2aac4ae1bee023918ba3e2dfd5011b36f845f5dc728ee2b",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 18,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 4,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "82DA-9FD2-9910-FBCB",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::SceneRecord",
+          "path": "components/dsp_core/src/scene_record.cpp",
+          "language": "cpp",
+          "lines": [
+            140,
+            165
+          ],
+          "sha256": "f08cbb53504fa86680198de22b3a10c72703fba3ce1651d4ff6605bd7d3672da",
+          "metrics": {
+            "length_lines": 24
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7E64-D782-1F02-1FAC",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::SceneRecord::encode",
+              "path": "components/dsp_core/src/scene_record.cpp",
+              "language": "cpp",
+              "lines": [
+                140,
+                152
+              ],
+              "sha256": "6bc7a9ca7f81ddfb6913c6750e290e21cf5d28749bc26aeed94fc34d5828e7c2",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 13,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B9EA-0895-88D5-553E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::SceneRecord::empty",
+              "path": "components/dsp_core/src/scene_record.cpp",
+              "language": "cpp",
+              "lines": [
+                155,
+                158
+              ],
+              "sha256": "f9ee66870df005dfcbc7a1f96927c650d079db9bad78b134adbbd0a6dd648fcd",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4A06-6DF9-6E19-A5F5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::SceneRecord::decode",
+              "path": "components/dsp_core/src/scene_record.cpp",
+              "language": "cpp",
+              "lines": [
+                162,
+                165
+              ],
+              "sha256": "71d6f3131b3526d4789d3bf6ffa2430107c6205892859a2846119ae2e02dbe42",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6FB4-86B1-BF1A-FC0E",
               "children": []
             }
           ]
@@ -475802,12 +476311,12 @@
       "language": "cpp",
       "lines": [
         2,
-        29
+        67
       ],
-      "sha256": "d8cfadad4d53756c495d77b799b9d6d614c31e77ee3e66df9f9fc30c5ca582bc",
+      "sha256": "edfc32ce87e73a690e506deb6a8dc042d9d509b7f393dc06bdf5b902eb4ba7cd",
       "metrics": {
-        "length_lines": 28,
-        "max_line_width": 70,
+        "length_lines": 66,
+        "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -475817,8 +476326,69 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "473F-FD2D-B296-FBEA",
+      "stamp": "6F47-D151-AAD1-80CA",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_core/record_test_scene.hpp",
+      "path": "host_tests/dsp_core/record_test_scene.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        28
+      ],
+      "sha256": "24df6e12c37d5fd668d40d564a6212b46338daf230a7ddd076acfadb20783377",
+      "metrics": {
+        "length_lines": 26,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "69DC-74D5-430D-57EA",
+      "children": [
+        {
+          "kind": "function",
+          "name": "record_test::testScene",
+          "path": "host_tests/dsp_core/record_test_scene.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            26
+          ],
+          "sha256": "bb37203d724240e33474d86e93e5c61d7d71dd3d67307ac42cfec4c549c7f8ac",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F602-94B7-6F72-698C",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -475827,11 +476397,11 @@
       "language": "cpp",
       "lines": [
         2,
-        45
+        55
       ],
-      "sha256": "e877ec0b5363dfe004a767e664b433c2fb9011fe22e9f5dbcb24a7144e3811d5",
+      "sha256": "35f29adbdca39e6bfaf6f9366fa8b81c1961d2d422e298b0c1df16f1d1643bc2",
       "metrics": {
-        "length_lines": 41,
+        "length_lines": 50,
         "max_line_width": 70,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -475842,7 +476412,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "09D0-FC74-166E-03B8",
+      "stamp": "9D2F-13FB-604C-F324",
       "children": [
         {
           "kind": "function",
@@ -475947,6 +476517,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "9A2D-D0F6-ADAB-A390",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "record_test::lengthened",
+          "path": "host_tests/dsp_core/record_test_support.hpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            53
+          ],
+          "sha256": "57f415403f4cc88afb60c9786cfc1208ced26d3807db163791abc1fd87f16522",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8304-887A-175D-6DFF",
           "children": []
         }
       ]
@@ -478484,6 +479089,487 @@
           "level": "gold",
           "certified": true,
           "stamp": "304A-847C-EB14-7E92",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_core/scene_record_tests.cpp",
+      "path": "host_tests/dsp_core/scene_record_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        146
+      ],
+      "sha256": "af54ea4ac1e3b20980a2479dcbcfd34d8a84df24c0e30e4b8cb27d18f6254af8",
+      "metrics": {
+        "length_lines": 132,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F1ED-D12A-FCAB-0771",
+      "children": [
+        {
+          "kind": "function",
+          "name": "isCorrupt",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            30
+          ],
+          "sha256": "5a59493963b13a98c26962731669a7090314334d6f9814a2398b9d2cd9a2194f",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7039-AE26-9F91-272B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "stored",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            37
+          ],
+          "sha256": "9c3a20a20f67cd15c6fcc50f2dda4f45d9941c419d8ee30a172401dc1e373346",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 44,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D54D-289E-A9E1-FC0C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneRecord,TheBytesFollowTheDocumentedLayout)",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            49
+          ],
+          "sha256": "cc62f077ccc0a4ea03a6fdbd414214a08d1e11611fcb088b56c8204dc8075972",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "083F-AC9D-3978-4822",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneRecord,ASceneComesBack)",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            58
+          ],
+          "sha256": "fb642129b3dd29e3bac7727a0d5ec80004d809ed3abce2361d0a4076401d02c9",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0229-375A-3924-4F72",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneRecord,EveryFactorySceneComesBack)",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            69
+          ],
+          "sha256": "4b6f3b8509a7db50e6c72118e7c68a4403c62ce32f06370ca12e7963184a1f1c",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3A38-6941-BB75-6A3A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneRecord,MutesAreNotStored)",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            72,
+            77
+          ],
+          "sha256": "0a98d18f1747db00b526b89c285fb34c7f6d09ebf51c88ff1bb771e59da5c2f6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FB47-065A-E7E5-F44B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneRecord,TheSpeakerLevelIsNotStored)",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            80,
+            88
+          ],
+          "sha256": "6c2aef65cdcfabd2fb4d62552d4e3cbe86738cb918a802633aedb63554cf1973",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1D08-CABF-6DFC-8BE3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneRecord,AnEmptyRecordHoldsNoScene)",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            91,
+            97
+          ],
+          "sha256": "b1e7bc4a93190407b372660ad655fed7ae13c8b729a2ee02962e9c03f800c8a6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4922-DEAC-671E-D4B7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneRecord,DamageIsCorrupt)",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            107
+          ],
+          "sha256": "120ab44f70e947fe77798190cbaf3d7ec9106f5092fd7fe4a4cef6156ffd5aad",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "93BA-DA95-5E87-F1C8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneRecord,ALevelOutOfRangeIsCorrupt)",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            110,
+            116
+          ],
+          "sha256": "d7b9d788e99042a3025a0d498b2c75af454615e8302aa2ba116373f8192e9842",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4FFE-376A-23E3-79E9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneRecord,AnUnknownRoutingOrPowerIsCorrupt)",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            119,
+            127
+          ],
+          "sha256": "5166f2236b7b42717c07aaa8d1bd3e4bbf4e2c000b78981b53843827b4f3dab3",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9E96-0FDD-0884-F3C2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneRecord,AnOutputThatMayNotBeOffIsCorrupt)",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            130,
+            136
+          ],
+          "sha256": "f30f506f6d784549fea643a3b137e711ef8e5f5be181c9e91392456dfede2477",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "71C7-F3AF-9A80-C8FD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SceneRecord,ANewerRecordSaysSo)",
+          "path": "host_tests/dsp_core/scene_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            139,
+            146
+          ],
+          "sha256": "51fff644a912bb7066a2f1229cae80f1e524a87b7ec719bae8b5f69bb58e8044",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D959-2096-B9B9-14C3",
           "children": []
         }
       ]
@@ -700469,5 +701555,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "0669-03E3-1E04-AB69"
+  "certificate_id": "17AA-E8F4-F461-B3B9"
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 09D0-FC74-166E-03B8
+// uses-cert: stamp-file GOLD 9D2F-13FB-604C-F324
 /// @file
 /// Damages records, or changes them and closes them again.
 #pragma once
@@ -39,6 +39,16 @@ inline Bytes flipped(Bytes bytes, std::size_t at)
 inline Bytes truncated(Bytes bytes)
 {
     bytes.pop_back();
+    return bytes;
+}
+
+/// The record with one more payload byte and a CRC that matches.
+// uses-cert: stamp GOLD 8304-887A-175D-6DFF
+inline Bytes lengthened(Bytes bytes)
+{
+    bytes.resize(bytes.size() - dsp::kRecordCrcBytes);
+    bytes.push_back(0);
+    core::appendU32Le(bytes, core::crc32(bytes));
     return bytes;
 }
 

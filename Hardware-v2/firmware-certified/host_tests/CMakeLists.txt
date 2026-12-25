@@ -832,6 +832,7 @@ add_library(dsp_core
   ../components/dsp_core/src/factory_presets.cpp
   ../components/dsp_core/src/preset_book.cpp
   ../components/dsp_core/src/record_frame.cpp
+  ../components/dsp_core/src/scene_record.cpp
   ../components/dsp_core/src/trim_glide.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
@@ -924,6 +925,7 @@ add_executable(dsp_core_tests
   dsp_core/adau_spi_device_tests.cpp
   dsp_core/adau_boot_tests.cpp
   dsp_core/record_frame_tests.cpp
+  dsp_core/scene_record_tests.cpp
   dsp_core/mixer_state_tests.cpp
   dsp_core/mixer_rules_tests.cpp
   dsp_core/mixer_chip_state_tests.cpp
