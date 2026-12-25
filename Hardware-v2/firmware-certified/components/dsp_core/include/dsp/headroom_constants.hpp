@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C96-2719-52B4-68ED
+// uses-cert: stamp-file GOLD 18CF-E32A-E5CE-2265
 /// @file
 /// How much headroom each cause asks for. Values only: no function lives
 /// here.
@@ -14,12 +14,9 @@ namespace dsp::mixer {
 /// Room asked by each open input beyond the first.
 constexpr core::Level<core::ddB> kHeadroomPerInput{30};
 
-/// Strongest boost of the equalizer that asks for no room.
-constexpr core::Level<core::ddB> kFreeEqBoost{60};
-
-/// Part of a stronger boost that asks for no room: a stronger boost asks for
-/// itself less this.
-constexpr core::Level<core::ddB> kEqBoostCredit{30};
+/// Part of the boost of the equalizer that asks for no room: a stronger
+/// boost asks for what is above it.
+constexpr core::Level<core::ddB> kFreeEqBoost{30};
 
 /// Largest boost of an equalizer curve.
 // uses-cert: stamp GOLD 385C-6BBB-049E-688C
