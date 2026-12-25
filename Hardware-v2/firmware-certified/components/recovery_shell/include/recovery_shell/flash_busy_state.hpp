@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11C9-E1ED-F937-9203
+// uses-cert: stamp-file GOLD AD59-483F-72F2-D0AB
 /// @file
 /// Whether the flash is busy, as the rest of the firmware asks it.
 #pragma once
@@ -8,8 +8,8 @@
 
 namespace recovery_shell {
 
-/// What roaming, the access point, the battery cut-off and the filesystem
-/// of U3 stop for, asked as the state of an update.
+/// What roaming, the access point, the sound, the battery cut-off and U3
+/// stop for, asked as the state of an update.
 // uses-cert: stamp GOLD E086-C5C4-DF60-BC4E
 class FlashBusyState final : public boot::IOtaState {
 public:

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB48-83AD-33A2-F325
+// uses-cert: stamp-file GOLD AAF8-3AA3-8D5D-98E3
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -191,7 +191,7 @@ void registerDspCheck(Board& board)
         diag::PeripheralCheck::Dsp, board.services.audio.dsp.health));
 }
 
-// uses-cert: stamp GOLD 1B19-DE3A-77BF-259C
+// uses-cert: stamp GOLD 97E8-0DD3-B5D5-771A
 void startDsp(Board& board)
 {
     Services& services = board.services;
@@ -209,7 +209,7 @@ void startDsp(Board& board)
     started.task.emplace(
         DspTaskParts{*started.core, dsp.sound, dsp.exchange, dsp.clock,
                      board.base.link, board.supervision.run, analog},
-        board.base.roaming.update);
+        board.base.roaming.guard.busy);
     dsp.health.watch();
     started.running.emplace(dsp.exchange.snapshot, analog, dsp.clock,
                             started.core->origin);
