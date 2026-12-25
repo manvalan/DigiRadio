@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6AFB-913B-C7E5-6D2A
+// uses-cert: stamp-file GOLD D399-F53B-2C02-240E
 /// @file
 /// Bring-up command, waits and bus of U3. This file holds values only.
 #pragma once
@@ -21,6 +21,10 @@ inline constexpr std::uint8_t kOpReleasePowerDown = 0xAB;
 /// research (FS12) and is in the microseconds; 20 ms is two ticks at HZ
 /// 100, so at least one whole tick passes.
 inline constexpr std::uint32_t kReleaseWaitMs = 20;
+
+/// Pause between two tries at the pads of U3 while another user holds
+/// them; on the board it rounds up to one tick.
+inline constexpr core::Delay<core::ms> kPadRetryStep{1};
 
 /// The parts that may hold the filesystem.
 inline constexpr std::array kU3Parts{FlashPart::Gd25q128,
