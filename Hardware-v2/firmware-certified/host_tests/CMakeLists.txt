@@ -2086,6 +2086,7 @@ add_test(NAME locked_playback_memory_tests
 add_library(svc_source
   ../components/services/src/source_selector.cpp
   ../components/services/src/output_gate.cpp
+  ../components/services/src/switch_policy.cpp
   ../components/services/src/route_keeper.cpp)
 target_include_directories(svc_source PUBLIC ../components/services/include)
 target_link_libraries(svc_source PUBLIC core radio_core)

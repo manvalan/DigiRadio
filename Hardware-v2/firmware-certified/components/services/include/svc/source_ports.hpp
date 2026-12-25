@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4CE-0860-C49B-E110
+// uses-cert: stamp-file GOLD C2DE-23D7-002F-FB13
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -12,6 +12,8 @@
 #include "svc/volume_port.hpp"
 
 namespace svc {
+
+class ISwitchPolicy;
 
 /// Why a source selection did not fully succeed.
 enum class SourceError : std::uint8_t {
@@ -91,16 +93,16 @@ public:
 };
 
 /// The ports the source selection drives; all must outlive the selector.
-// uses-cert: stamp GOLD 1217-288D-C8FD-5A86
+// uses-cert: stamp GOLD 1B0A-5672-A299-BBFE
 struct SourcePorts {
     /// Connects the chosen source.
     ISourceRoute& route;
-    /// Silences the output during a change.
+    /// Silences the output, for standby and as the policy asks.
     IMute& mute;
     /// Says whether the analog supply is on.
     const IAnalogStatus& analog;
-    /// Lets the mute settle.
-    IWait& wait;
+    /// What happens to the output around a new route.
+    ISwitchPolicy& switching;
     /// Sets the volume of a DSP just powered.
     IVolume& volume;
     /// The volume to set, before the start-up ceiling.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 861B-7E7C-0BCE-4D13
+// uses-cert: stamp-file GOLD 6BCE-6367-C9A5-A275
 /// @file
 /// Fake ports of the source selection; all write into one log, so that a
 /// test can check the order of the calls.
@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "svc/source_ports.hpp"
+#include "svc/switch_policy.hpp"
 
 namespace svc_test {
 
@@ -195,14 +196,14 @@ public:
 };
 
 /// Every fake port of a selector, over one log.
-// uses-cert: stamp GOLD 22CE-6485-2A63-CDAE
+// uses-cert: stamp GOLD DD84-B9D6-D691-60CC
 class FakeBoard : public FakeShaping {
 public:
     /// The fakes as the selector takes them.
-    // uses-cert: stamp GOLD 746D-4BDE-F9AE-E1D1
+    // uses-cert: stamp GOLD A197-FB7A-C53C-9D70
     svc::SourcePorts ports()
     {
-        return {route_, mute_,   analog_, wait_,
+        return {route_,  mute_,   analog_, around_,
                 volume_, chosen_, profile_};
     }
 
@@ -210,6 +211,7 @@ public:
     FakeMute mute_{log_};
     FakeAnalog analog_;
     FakeWait wait_{log_};
+    svc::MuteAround around_{wait_};
     FakeVolume volume_{log_};
     FakeChosenVolume chosen_;
 };
