@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7512-ACEA-B9C2-B7E9
+// uses-cert: stamp-file GOLD 66F7-5E75-3A65-91B1
 /// @file
 /// Gains of v6 strips that move together in small steps.
 #pragma once
@@ -30,10 +30,9 @@ struct GainLane {
 };
 
 /// Moves the lanes to their targets in the same number of steps, none larger
-/// than kStripGainStep unless another is asked, with a wait between two
-/// steps. A lane already there is written too, so that every target reaches
-/// the chip.
-// uses-cert: stamp GOLD 6269-F1AB-882F-671E
+/// than kStripGainStep, with a wait between two steps. A lane already there
+/// is written too, so that every target reaches the chip.
+// uses-cert: stamp GOLD 74EB-962A-14BD-6C67
 class GainGlide {
 public:
     /// Uses both, which must outlive this object.
@@ -46,10 +45,6 @@ public:
     /// `held` the levels of the step before.
     [[nodiscard]] std::expected<void, DspError> run(
         std::span<GainLane> lanes);
-
-    /// The same with steps no larger than the one asked.
-    [[nodiscard]] std::expected<void, DspError> run(
-        std::span<GainLane> lanes, core::Level<core::ddB> largest);
 
 private:
     SafeloadWriter& writer_;

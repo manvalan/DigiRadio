@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6344-45AD-CC5D-5A57
+// uses-cert: stamp-file GOLD 0ADC-1F0E-E867-693F
 /// @file
 /// Routes a source of the services to the DSP selector.
 
@@ -40,12 +40,12 @@ svc::SourceError routeError(dsp::DspError cause)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A51C-ABCE-1339-627D
+// uses-cert: stamp GOLD 78E2-77CA-8342-8F0D
 std::expected<void, svc::SourceError> SourceRouteAdapter::route(
     svc::AudioSource source)
 {
     return carryOut(mailbox_, dsp::SetSourceIndex{inputOf(source)},
-                    kSwitchCommandTimeout)
+                    kRouteCommandTimeout)
         .transform_error(routeError);
 }
 

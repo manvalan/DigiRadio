@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA87-20A4-5CBB-A894
+// uses-cert: stamp-file GOLD AD56-11D6-0AE0-7937
 /// @file
 /// The saved audio profile, applied again over the DSP task.
 
@@ -12,7 +12,7 @@
 
 namespace dsp_ports {
 
-static_assert(kSwitchCommandTimeout + kProfileReplyBound
+static_assert(kRouteCommandTimeout + kProfileReplyBound
                   < std::chrono::milliseconds{api::kPortReplyTimeoutMs},
               "reapply must answer within the reply time of the port");
 

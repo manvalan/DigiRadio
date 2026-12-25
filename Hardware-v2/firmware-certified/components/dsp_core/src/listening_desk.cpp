@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2ABA-5CC6-B7C8-DEA8
+// uses-cert: stamp-file GOLD 0677-9DA1-AB18-8039
 /// @file
 /// What the listener hears on program v6: one input or the beep.
 
@@ -114,19 +114,18 @@ std::expected<void, DspError> ListeningDesk::listenTo(MixerInput input)
     });
 }
 
-/// A failed cross is settled inside the same command, unless an older one was
-/// already pending: then both repairs would not fit in its time, and the next
-/// command settles first.
-// uses-cert: stamp GOLD D3A5-FFC3-4277-942E
+/// A failed cross is settled inside the same command. An older one still
+/// pending is settled first by the cross itself, and a failure there is
+/// tried again here.
+// uses-cert: stamp GOLD 3BD9-80EB-31CA-178F
 std::expected<void, DspError> ListeningDesk::cross(MixerInput input)
 {
     const mixer::SourceChange change = changeTo(input);
-    const bool older = crossfade_.pending();
     const auto done =
         crossfade_.fade(scene_, change, ports_.banks.soundingBoost());
     if (done) {
         adopt(change);
-    } else if (!older) {
+    } else {
         static_cast<void>(crossfade_.settle());
     }
     return done;

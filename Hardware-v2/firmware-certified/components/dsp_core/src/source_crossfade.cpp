@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92FA-3533-AA3C-CEB1
+// uses-cert: stamp-file GOLD FEB6-476A-6C90-2F30
 /// @file
 /// Changes the listened input of program v6 by crossing the input volumes.
 
@@ -89,7 +89,7 @@ Done closeEntering(InputStripWriter& writer, const CrossfadeCourse& course)
 
 }  // namespace
 
-// uses-cert: stamp GOLD DC1B-7953-8EA3-36EC
+// uses-cert: stamp GOLD CACA-BE03-AF7C-53E8
 MixScene SourceCrossfade::sceneAfter(
     const MixScene& playing, const SourceChange& change)
 {
@@ -99,7 +99,7 @@ MixScene SourceCrossfade::sceneAfter(
         .withInput(change.to, {change.level, MuteState::Passing});
 }
 
-// uses-cert: stamp GOLD 1683-3C47-3D13-B301
+// uses-cert: stamp GOLD 7749-3C01-26CC-8F91
 std::expected<void, DspError> SourceCrossfade::fade(
     const MixScene& playing, const SourceChange& change, EqBoost boost)
 {
@@ -109,7 +109,7 @@ std::expected<void, DspError> SourceCrossfade::fade(
     });
 }
 
-// uses-cert: stamp GOLD DE80-07A9-0369-1463
+// uses-cert: stamp GOLD 459E-C2EB-612E-CD85
 std::expected<void, DspError> SourceCrossfade::carry()
 {
     CrossfadeCourse& course = *course_;
@@ -124,7 +124,7 @@ std::expected<void, DspError> SourceCrossfade::carry()
         .transform([this] { course_.reset(); });
 }
 
-// uses-cert: stamp GOLD 69EE-3968-C9F2-F780
+// uses-cert: stamp GOLD D313-35EB-ACFE-6AF5
 std::expected<void, DspError> SourceCrossfade::settle()
 {
     if (!course_) {
@@ -135,7 +135,7 @@ std::expected<void, DspError> SourceCrossfade::settle()
     course.lanes.back().target = startOf(course.entering);
     return writer_.headroom(std::min(course.roomBefore, course.roomAfter))
         .and_then([this, &course] {
-            return writer_.recover(movingLanes(course));
+            return writer_.glide(movingLanes(course));
         })
         .and_then(
             [this, &course] { return closeEntering(writer_, course); })

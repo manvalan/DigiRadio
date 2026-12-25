@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 50B7-F127-9553-D4C6
+// uses-cert: stamp-file GOLD 13CE-92E3-2561-D826
 /// @file
 /// Host tests of the crossfade of the listened input of program v6.
 
@@ -201,6 +201,18 @@ TEST_F(Crossfade, SettleBringsTheOldSourceBack)
     EXPECT_EQ(heldIn(radio_.right), kWordPassing);
     EXPECT_EQ(heldIn(phone_.left), kWordClosedGain);
     EXPECT_EQ(heldIn(phone_.right), kWordClosedGain);
+}
+
+/// A repair has no step of its own: it moves like any change. It goes back
+/// from the last step recorded, the one before the step that failed.
+// uses-cert: stamp GOLD 2706-21A4-F699-84E8
+TEST_F(Crossfade, TheRepairMovesInTheSameStepsAsAChange)
+{
+    ASSERT_FALSE(fadeFailingAt(kTransferLastOfUnityFade));
+    const std::size_t before = wordsOf(chip_.bus, radio_.left).size();
+    ASSERT_TRUE(crossfade_.settle());
+    EXPECT_EQ(wordsOf(chip_.bus, radio_.left).size() - before,
+              kStepsClosedToUnity - 1);
 }
 
 // uses-cert: stamp GOLD 0C0D-976E-6F3A-8BDD

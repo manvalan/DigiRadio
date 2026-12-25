@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF16-7669-238C-74B6
+// uses-cert: stamp-file GOLD 8E45-3D58-F890-B94B
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -101,6 +101,9 @@ constexpr std::size_t kConcurrentSets = 20;
 /// Longest waits agreed for the steps of a change of source: mute, route and
 /// unmute each; the profile, inside the 400 ms of its port; the volume.
 constexpr std::chrono::milliseconds kAgreedSwitchWait{250};
+
+/// Longest wait the route command is given, the one that crosses.
+constexpr std::chrono::milliseconds kAgreedRouteWait{430};
 constexpr std::chrono::milliseconds kAgreedProfileWait{380};
 constexpr std::chrono::milliseconds kAgreedProfileBound{400};
 constexpr std::chrono::milliseconds kAgreedVolumeWait{800};

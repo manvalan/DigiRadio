@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFAC-4FA7-0B39-7BEA
+// uses-cert: stamp-file GOLD 627F-035B-5B11-CE47
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -17,8 +17,19 @@ namespace dsp_ports {
 /// sent by the audio control of the HTTP layer.
 constexpr std::chrono::milliseconds kCommandTimeout{900};
 
-/// Longest wait of one command of a change of source: mute, route or unmute.
+/// Longest wait of a mute or unmute command of a change of source.
 constexpr std::chrono::milliseconds kSwitchCommandTimeout{250};
+
+/// Longest wait of the route command, the one that crosses the inputs. Worst
+/// case measured on the host bench (crossfade_timing_tests): the longest
+/// cross, from a +12 dB input to a muted +12 dB one, failing on any of its
+/// transfers and brought back in the same steps of 3 dB, is 366 ms of waits
+/// and transfers; the gate and duck of a beep left add 4 ms; the tick that
+/// takes the command, 50 ms: 420 ms. A cross that must first settle an older
+/// failed repair and then fails too takes about 550 ms: the DSP task ends it
+/// all the same, and the waiter, told of a failed route either way, has given
+/// up before.
+constexpr std::chrono::milliseconds kRouteCommandTimeout{430};
 
 /// Longest wait for the answer to a change of the sound: a few ticks of the
 /// task, its writes included. With two commands of kCommandTimeout, the most
@@ -48,12 +59,13 @@ constexpr std::array<core::Level<core::ddB>, 3> kInputCalibration{
 /// Longest wait of a volume set, which the services and the HTTP layer ask.
 constexpr std::chrono::milliseconds kVolumeTimeout{800};
 
-/// A change of source asks mute, route, the profile, unmute and the volume,
-/// one after the other. Even when each takes all it may, with this margin
-/// for the work between them, it ends within the reply time of the ports.
-constexpr int kSwitchCommandsPerChange = 3;
+/// A change of source on program v6 asks the volume when due, the route, the
+/// profile and, for an output left muted, the unmute, one after the other:
+/// nothing is muted before the route (svc::Crossfade). Even when each takes
+/// all it may, with this margin for the work between them, it ends within
+/// the reply time of the ports.
 constexpr std::chrono::milliseconds kSourceChangeMargin{20};
-static_assert(kSwitchCommandsPerChange * kSwitchCommandTimeout
+static_assert(kRouteCommandTimeout + kSwitchCommandTimeout
                       + kProfileReplyBound + kVolumeTimeout
                       + kSourceChangeMargin
                   <= std::chrono::milliseconds{api::kPortReplyTimeoutMs},

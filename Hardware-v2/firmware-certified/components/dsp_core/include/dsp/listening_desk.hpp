@@ -40,7 +40,7 @@ struct DeskPorts {
 /// the only open one, at the level the user gave it. It belongs to the task
 /// that owns the bus. It never touches the source mute: a change asked while
 /// the source is muted is heard at the unmute.
-// uses-cert: stamp GOLD 98CD-7AFF-6F53-F7A7
+// uses-cert: stamp GOLD C6D8-9D17-C5ED-E827
 class ListeningDesk {
 public:
     /// The state of a downloaded program: the radio is listened, every input

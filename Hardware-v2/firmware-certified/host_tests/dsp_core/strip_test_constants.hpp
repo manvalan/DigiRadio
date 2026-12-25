@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F0F-1CB0-FE36-DACC
+// uses-cert: stamp-file GOLD 0000-3B53-88AD-FA30
 /// @file
 /// Levels, words and counts of the tests of the v6 strip writers. Values
 /// only: no function lives here.
@@ -32,6 +32,10 @@ constexpr std::int32_t kStripLargestStep = 30;
 
 /// Steps of a glide between closed and unity.
 constexpr std::size_t kStepsClosedToUnity = 27;
+
+/// The last transfer of the fade between two inputs at unity: four cells a
+/// step, three writes a cell.
+constexpr std::size_t kTransferLastOfUnityFade = 324;
 
 /// Words of a mute cell and of a closed gain (-80 dB).
 constexpr std::int32_t kWordMuted = 0;

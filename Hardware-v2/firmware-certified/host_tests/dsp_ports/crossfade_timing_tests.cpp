@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3F1-CBC8-F3D7-FB8F
+// uses-cert: stamp-file GOLD 3BA2-63BA-1F1F-4C5E
 /// @file
 /// Host tests that a crossfade of program v6 fits in the time of one command
 /// of a change of source. They live here: the waits are of dsp_core and the
@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "crossfade_timing_test_constants.hpp"
+#include "dsp/beep_route.hpp"
 #include "dsp/source_crossfade.hpp"
 #include "dsp_ports/dsp_ports_constants.hpp"
 #include "scene_bench.hpp"
@@ -84,7 +85,7 @@ TEST_F(CrossfadeTiming, RadioToPhoneAtUnityWaitsAbout135Milliseconds)
 }
 
 /// The longest way of both inputs, and a new input that must be unmuted.
-// uses-cert: stamp GOLD A6AC-14FC-757B-A23E
+// uses-cert: stamp GOLD D2DB-1C8A-42E2-54A6
 TEST_F(CrossfadeTiming, TheLongestCrossfadeEndsWithinTheSwitchCommand)
 {
     const auto playing = radioScene()
@@ -93,32 +94,81 @@ TEST_F(CrossfadeTiming, TheLongestCrossfadeEndsWithinTheSwitchCommand)
         .withInput(MixerInput::Bluetooth,
                    {stripGain(kLoudestStrip), MuteState::Muted});
     EXPECT_LT(waitedToPhone(playing, kLoudestStrip),
-              dsp_ports::kSwitchCommandTimeout);
+              dsp_ports::kRouteCommandTimeout);
     EXPECT_EQ(std::ranges::max(waitsOf(chip_)),
               dsp_ports::test::kLongestFadeWait);
 }
 
-/// The worst command of a change of source: the longest crossfade fails at
-/// its last transfer and is brought back inside the same command.
-// uses-cert: stamp GOLD 7D16-C155-56B3-2C66
-TEST_F(CrossfadeTiming, AFailedCrossfadeAndItsRepairEndInTheSwitchCommand)
+/// What the bus took for that log: its waits and its transfers.
+// uses-cert: stamp GOLD AF53-8D5D-DA98-F6D4
+std::chrono::microseconds costOf(const StripChip& chip)
 {
-    const auto playing = radioScene()
+    std::chrono::microseconds total{0};
+    for (const auto wait : waitsOf(chip)) {
+        total += wait;
+    }
+    const auto transfers = chip.logged("bus.write") + chip.logged("bus.read");
+    return total + dsp_ports::test::kTransferAllowance * transfers;
+}
+
+/// Radio to a muted phone, both at the highest boost: the longest way of
+/// both inputs, and a new input that must be opened.
+// uses-cert: stamp GOLD D26C-E838-C607-5AB9
+MixScene loudestScene()
+{
+    return radioScene()
         .withInput(MixerInput::Radio,
                    {stripGain(kLoudestStrip), MuteState::Passing})
         .withInput(MixerInput::Bluetooth,
                    {stripGain(kLoudestStrip), MuteState::Muted});
-    const SourceChange change{MixerInput::Radio, MixerInput::Bluetooth,
-                              stripGain(kLoudestStrip)};
-    chip_.bus.failOnCall(transfersOf(playing, change));
-    ASSERT_FALSE(
-        crossfade_.fade(playing, change, boostOf(kSceneNoBoost)));
-    ASSERT_TRUE(crossfade_.settle());
-    std::chrono::milliseconds total{0};
-    for (const auto wait : waitsOf(chip_)) {
-        total += wait;
+}
+
+/// That change failing on that transfer and brought back; its cost.
+// uses-cert: stamp GOLD 07BF-4C70-3BD9-918E
+std::chrono::microseconds failedAndSettled(std::size_t failing)
+{
+    StripChip chip;
+    dsp::mixer::InputStripWriter inputs{chip.safeload, chip.delay};
+    dsp::mixer::SourceCrossfade crossfade{inputs};
+    chip.bus.failOnCall(failing);
+    EXPECT_FALSE(crossfade.fade(loudestScene(), {MixerInput::Radio,
+        MixerInput::Bluetooth, stripGain(kLoudestStrip)},
+        boostOf(kSceneNoBoost)));
+    EXPECT_TRUE(crossfade.settle());
+    return costOf(chip);
+}
+
+/// What the gate of the beep and its duck add to the command that leaves it.
+// uses-cert: stamp GOLD DB50-97DB-1350-D21C
+std::chrono::microseconds beepCost()
+{
+    StripChip chip;
+    dsp::BeepRoute beep{chip.safeload};
+    EXPECT_TRUE(beep.start());
+    const auto started = costOf(chip);
+    EXPECT_TRUE(beep.stop());
+    EXPECT_TRUE(beep.release());
+    return costOf(chip) - started;
+}
+
+/// The worst command of a change of source: the longest crossfade fails on
+/// any of its transfers and is brought back inside the same command, with
+/// the writes of the beep and a margin for the tick of the task.
+// uses-cert: stamp GOLD 3DA3-D15E-1B9E-DE65
+TEST_F(CrossfadeTiming, TheWorstCommandOfAChangeEndsInTheRouteTimeout)
+{
+    const std::size_t transfers = transfersOf(loudestScene(),
+        {MixerInput::Radio, MixerInput::Bluetooth,
+         stripGain(kLoudestStrip)});
+    std::chrono::microseconds worst{0};
+    for (std::size_t failing = 1; failing <= transfers; ++failing) {
+        worst = std::max(worst, failedAndSettled(failing));
     }
-    EXPECT_LT(total, dsp_ports::kSwitchCommandTimeout);
+    const auto needed = worst + beepCost() + dsp_ports::test::kTaskMargin;
+    RecordProperty("worst_us", static_cast<int>(needed.count()));
+    EXPECT_LE(needed, dsp_ports::kRouteCommandTimeout);
+    EXPECT_GT(needed + dsp_ports::test::kTimeoutSlack,
+              dsp_ports::kRouteCommandTimeout);
 }
 
 }  // namespace

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9547-7AD5-264E-69F0
+// uses-cert: stamp-file GOLD 7A6E-72C4-96B2-A82C
 /// @file
 /// Changes the listened input of program v6 by crossing the input volumes.
 #pragma once
@@ -49,7 +49,7 @@ struct CrossfadeCourse {
 /// the new one rises, neither ever passes its target or its start, and the
 /// headroom is never the smaller of the two needed while both move. Not for
 /// use from two tasks.
-// uses-cert: stamp GOLD 5EF5-DD68-DC58-B1DA
+// uses-cert: stamp GOLD D8EB-F6EB-3724-79B5
 class SourceCrossfade {
 public:
     /// Uses the writer, which must outlive this object.
@@ -73,7 +73,7 @@ public:
     /// Brings a failed change back to the scene it started from: the old
     /// input at its gain, the new one as it was. It writes nothing when no
     /// change is pending; after an error it can be called again. Its steps are
-    /// three times those of the change, see kStripRecoveryStep.
+    /// those of any change.
     [[nodiscard]] std::expected<void, DspError> settle();
 
     /// Whether a failed change still waits to be brought back.

@@ -13,7 +13,7 @@ namespace dsp_ports {
 /// Source route over the DSP task. It does not mute: the DSP task crosses
 /// from the old input to the new one (svc::Crossfade is the selector's
 /// policy).
-// uses-cert: stamp GOLD 5330-CE2E-E14D-6E70
+// uses-cert: stamp GOLD 7516-FC6A-F2B4-28F9
 class SourceRouteAdapter final : public svc::ISourceRoute {
 public:
     /// The mailbox of the DSP task must outlive the adapter.

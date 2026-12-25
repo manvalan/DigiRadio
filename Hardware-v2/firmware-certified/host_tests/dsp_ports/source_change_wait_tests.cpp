@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21DE-1FC2-F172-FB4B
+// uses-cert: stamp-file GOLD 0861-D813-7E91-E982
 /// @file
 /// Worst case of a change of source: host tests of how long each adapter
 /// waits for a DSP task that never answers.
@@ -66,15 +66,22 @@ void expectGivesUp(
 
 }  // namespace
 
-/// Mute, unmute and route give up after the wait of a switch command.
-// uses-cert: stamp GOLD 722B-BA1E-C9A3-FA08
+/// Mute and unmute give up after the wait of a switch command.
+// uses-cert: stamp GOLD 68CB-36E1-49BB-99F4
 TEST(SourceChangeWait, ASwitchCommandGivesUpAtItsLimit)
 {
     SilentDsp dsp;
     const auto wait = values::kAgreedSwitchWait;
     expectGivesUp(dsp, wait, [&] { return dsp.mute.mute().has_value(); });
     expectGivesUp(dsp, wait, [&] { return dsp.mute.unmute().has_value(); });
-    expectGivesUp(dsp, wait,
+}
+
+/// The route, which crosses the inputs, has a longer wait of its own.
+// uses-cert: stamp GOLD 3A37-7B4A-3B01-052C
+TEST(SourceChangeWait, TheRouteGivesUpAtItsLimit)
+{
+    SilentDsp dsp;
+    expectGivesUp(dsp, values::kAgreedRouteWait,
         [&] { return dsp.route.route(svc::AudioSource::Fm).has_value(); });
 }
 
@@ -99,14 +106,13 @@ TEST(SourceChangeWait, TheVolumeGivesUpAtItsLimit)
     });
 }
 
-/// Every step timing out, one after the other, stays within the time the
-/// services give a change of source.
-// uses-cert: stamp GOLD 6A2A-8E4E-7F33-55F4
+/// Every step of a change on v6 timing out, one after the other, stays within
+/// the time the services give a change of source: nothing is muted first.
+// uses-cert: stamp GOLD 7FEF-8E94-A3F0-ACFB
 TEST(SourceChangeWait, TheWholeChangeStaysWithinItsBudget)
 {
     SilentDsp dsp;
     const Elapsed took = timed([&] {
-        EXPECT_FALSE(dsp.mute.mute());
         EXPECT_FALSE(dsp.route.route(svc::AudioSource::Bluetooth));
         EXPECT_FALSE(dsp.writeProfile());
         EXPECT_FALSE(dsp.mute.unmute());

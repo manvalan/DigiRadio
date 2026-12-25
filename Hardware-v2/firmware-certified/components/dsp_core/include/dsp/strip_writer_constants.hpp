@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89CD-18FE-72C4-5A20
+// uses-cert: stamp-file GOLD 13AD-230D-612C-265A
 /// @file
 /// Cells, words and steps of the writers of the v6 strips. Values only: no
 /// function lives here.
@@ -24,12 +24,6 @@ constexpr double kTenthsPerDecibel = 10.0;
 /// speaker volume, kVolumeStepDb, in tenths of a dB.
 constexpr core::Level<core::ddB> kStripGainStep{
     static_cast<std::int32_t>(kVolumeStepDb * kTenthsPerDecibel)};
-
-/// Largest change of one step while a failed cross is brought back: three
-/// steps in one, so that the failed command and its repair together still end
-/// within the time of one command of the bus.
-constexpr core::Level<core::ddB> kStripRecoveryStep{
-    kStripGainStep.value() + kStripGainStep.value() + kStripGainStep.value()};
 
 /// Wait between two steps of a strip: one audio frame, as after a safeload.
 constexpr std::uint32_t kStripStepWaitMs = kSafeloadSettleMs;

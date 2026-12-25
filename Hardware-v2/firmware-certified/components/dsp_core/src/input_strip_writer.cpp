@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2016-4593-25F9-633B
+// uses-cert: stamp-file GOLD F0E3-8FDE-7B6C-6C59
 /// @file
 /// Writes the input strips of the v6 mixer and the headroom of their sum.
 
@@ -12,14 +12,14 @@
 
 namespace dsp::mixer {
 
-// uses-cert: stamp GOLD 7FCC-4868-C9FE-BB29
+// uses-cert: stamp GOLD 0E15-6C79-077F-CBEF
 GainLane InputStripWriter::lane(
     MixerInput input, ChannelGain from, ChannelGain to)
 {
     return {kInputVolumeCells[static_cast<std::size_t>(input)], from, to};
 }
 
-// uses-cert: stamp GOLD 2F33-357B-EDE6-343A
+// uses-cert: stamp GOLD 3484-C951-9C1F-ED01
 std::expected<void, DspError> InputStripWriter::write(MixerInput input,
     const InputStrip& held, const InputStrip& wanted)
 {
@@ -34,7 +34,7 @@ std::expected<void, DspError> InputStripWriter::write(MixerInput input,
         });
 }
 
-// uses-cert: stamp GOLD F3F3-0850-567F-9733
+// uses-cert: stamp GOLD 5F0D-50FD-E783-059B
 std::expected<void, DspError> InputStripWriter::level(
     MixerInput input, ChannelGain from, ChannelGain to)
 {
@@ -42,7 +42,7 @@ std::expected<void, DspError> InputStripWriter::level(
     return glide(lanes);
 }
 
-// uses-cert: stamp GOLD 0937-5FFC-D0D2-AFAE
+// uses-cert: stamp GOLD 5E04-AEC8-F1E5-958C
 std::expected<void, DspError> InputStripWriter::mute(
     MixerInput input, MuteState state)
 {
@@ -50,7 +50,7 @@ std::expected<void, DspError> InputStripWriter::mute(
         kInputMuteCells[static_cast<std::size_t>(input)], state);
 }
 
-// uses-cert: stamp GOLD AB4E-FBE3-DD19-950F
+// uses-cert: stamp GOLD 11A3-D78C-B988-F165
 std::expected<void, DspError> InputStripWriter::headroom(Headroom room)
 {
     return levelWord(room.value()).and_then([this](ParamWord word) {
@@ -58,18 +58,11 @@ std::expected<void, DspError> InputStripWriter::headroom(Headroom room)
     });
 }
 
-// uses-cert: stamp GOLD 364F-4BDE-9EF3-825A
+// uses-cert: stamp GOLD 0553-E319-958C-64EF
 std::expected<void, DspError> InputStripWriter::glide(
     std::span<GainLane> lanes)
 {
     return glide_.run(lanes);
-}
-
-// uses-cert: stamp GOLD ED69-BC24-205E-7535
-std::expected<void, DspError> InputStripWriter::recover(
-    std::span<GainLane> lanes)
-{
-    return glide_.run(lanes, kStripRecoveryStep);
 }
 
 }  // namespace dsp::mixer

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C07E-24CA-1937-C88B
+// uses-cert: stamp-file GOLD 65EF-C944-1A12-54B7
 /// @file
 /// Cells, words and levels of the tests of the beep and of the listening
 /// desk. Values only: no function lives here.
@@ -27,5 +27,8 @@ constexpr double kDeskOtherTrimDb = 3;
 /// A transfer inside the cross of a change of source, counted from the start
 /// of the command, after the gate of the beep is closed.
 constexpr std::size_t kTransferInDeskCross = 100;
+
+/// A transfer inside the repair of that cross.
+constexpr std::size_t kTransferInDeskRepair = 110;
 
 }  // namespace dsp::test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C52F-3E13-C619-A2B5
+// uses-cert: stamp-file GOLD E59B-75C7-6046-F8A4
 /// @file
 /// Host tests of what the listener hears on program v6.
 
@@ -79,6 +79,27 @@ TEST(ListeningDesk, AFailedCrossIsBroughtBackAtOnce)
     EXPECT_EQ(bench.held(MixerInput::Radio), kWordPassing);
     EXPECT_EQ(bench.held(MixerInput::Bluetooth), kWordClosedGain);
     EXPECT_EQ(bench.words(kDuckLeftCell).back(), kWordNotDucked);
+}
+
+/// The command after a repair that failed settles the old one, and its own
+/// failure is brought back inside it too.
+// uses-cert: stamp GOLD 9690-F7D7-244B-1FF1
+TEST(ListeningDesk, AFailureWithAnOlderRepairPendingIsBroughtBackToo)
+{
+    DeskBench whole;
+    DeskBench bench;
+    for (DeskBench* desk : {&whole, &bench}) {
+        desk->chip.bus.failOnCall(
+            kTransferInDeskCross, kTransferInDeskRepair);
+        ASSERT_FALSE(desk->desk.listen(SourceIndex::Bluetooth));
+    }
+    const std::size_t before = bench.chip.bus.writes().size();
+    ASSERT_TRUE(whole.desk.listen(SourceIndex::Bluetooth));
+    const std::size_t command = whole.chip.bus.writes().size() - before;
+    bench.chip.bus.failOnCall(before + command);
+    ASSERT_FALSE(bench.desk.listen(SourceIndex::Bluetooth));
+    EXPECT_EQ(bench.held(MixerInput::Radio), kWordPassing);
+    EXPECT_EQ(bench.held(MixerInput::Bluetooth), kWordClosedGain);
 }
 
 /// While the sources cross no input goes over where it starts or ends.
