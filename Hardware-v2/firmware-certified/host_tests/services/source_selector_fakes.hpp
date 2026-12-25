@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB12-44BA-0396-1F48
+// uses-cert: stamp-file GOLD 1736-2062-64B7-3028
 /// @file
 /// Fake ports of the source selection; all write into one log, so that a
 /// test can check the order of the calls.
@@ -30,7 +30,7 @@ using CallLog = std::vector<Call>;
 using Answer = std::expected<void, SourceError>;
 
 /// Route that writes down each call and refuses the sources it is told to.
-// uses-cert: stamp GOLD 77F3-DB92-4669-3282
+// uses-cert: stamp GOLD 193F-7FFF-59BA-14CD
 class FakeRoute final : public svc::ISourceRoute {
 public:
     /// Writes into the log the test reads.
@@ -38,19 +38,21 @@ public:
     explicit FakeRoute(CallLog& log) : log_(log) {}
 
     /// Records the call and the routed source.
-    // uses-cert: stamp GOLD 71F3-4755-0229-1F35
+    // uses-cert: stamp GOLD 9651-5030-1B82-BC09
     Answer route(AudioSource source) override
     {
         log_.push_back(Call::Route);
         routed.push_back(source);
         if (std::ranges::find(refused, source) != refused.end()) {
-            return std::unexpected(SourceError::RouteFailed);
+            return std::unexpected(cause);
         }
         return {};
     }
 
     std::vector<AudioSource> refused;
     std::vector<AudioSource> routed;
+    /// What a refused source is answered.
+    SourceError cause = SourceError::RouteFailed;
 
 private:
     CallLog& log_;

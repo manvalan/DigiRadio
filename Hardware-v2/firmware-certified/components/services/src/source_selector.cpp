@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F65-2A3E-CA01-A42D
+// uses-cert: stamp-file GOLD 324B-744D-F63C-16CE
 /// @file
 /// Change of the audio source.
 
@@ -25,13 +25,14 @@ bool isSelectable(AudioSource source)
 
 /// What a change reports: a refused route matters most, then a mute left
 /// on, then the profile.
-// uses-cert: stamp GOLD 6318-E00F-FF5E-635C
+// uses-cert: stamp GOLD 035A-6189-EE47-4248
 std::expected<void, SourceError> firstFailure(
     const std::expected<void, SourceError>& routed,
     const std::expected<void, SourceError>& opened)
 {
-    const bool refused =
-        !routed && routed.error() == SourceError::RouteFailed;
+    const bool refused = !routed
+        && (routed.error() == SourceError::RouteFailed
+            || isHeld(routed.error()));
     if (!refused && !opened) {
         return opened;
     }

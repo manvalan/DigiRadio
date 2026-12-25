@@ -1,8 +1,11 @@
-// uses-cert: stamp-file GOLD 0ADC-1F0E-E867-693F
+// uses-cert: stamp-file GOLD AF51-0A59-8FE6-71A9
 /// @file
 /// Routes a source of the services to the DSP selector.
 
 #include "dsp_ports/source_route_adapter.hpp"
+
+#include <array>
+#include <utility>
 
 #include "dsp_ports/command_call.hpp"
 #include "dsp_ports/dsp_ports_constants.hpp"
@@ -29,13 +32,28 @@ dsp::SourceIndex inputOf(svc::AudioSource source)
     return dsp::SourceIndex::Radio;
 }
 
+/// The failures of a held sound, in the order of the Held errors.
+constexpr std::array kHeldSources{svc::SourceError::HeldStopping,
+    svc::SourceError::HeldSleepFade, svc::SourceError::HeldDspDownload,
+    svc::SourceError::HeldOta, svc::SourceError::HeldRestart};
+
+static_assert(kHeldSources.size()
+                  == std::to_underlying(dsp::DspError::HeldRestart)
+                      - std::to_underlying(dsp::DspError::HeldStopping) + 1,
+              "every held error needs its failure");
+
 /// What the services are told about a failed route.
-// uses-cert: stamp GOLD A3BB-6E83-B38B-DDD0
+// uses-cert: stamp GOLD C518-4B35-2F37-3B8D
 svc::SourceError routeError(dsp::DspError cause)
 {
-    return cause == dsp::DspError::NotPowered
-        ? svc::SourceError::AnalogOff
-        : svc::SourceError::RouteFailed;
+    if (cause == dsp::DspError::NotPowered) {
+        return svc::SourceError::AnalogOff;
+    }
+    if (cause < dsp::DspError::HeldStopping) {
+        return svc::SourceError::RouteFailed;
+    }
+    return kHeldSources.at(std::to_underlying(cause)
+        - std::to_underlying(dsp::DspError::HeldStopping));
 }
 
 }  // namespace

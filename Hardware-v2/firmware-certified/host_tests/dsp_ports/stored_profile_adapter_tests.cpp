@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C0A-9D52-6277-7BAD
+// uses-cert: stamp-file GOLD 56B2-74D9-7A71-D934
 /// @file
 /// Host tests of the reapplication of the saved profile, against the real
 /// selector and the real DSP task on a fake chip. Also run under
@@ -226,13 +226,15 @@ TEST(StoredProfile, RoutesTheBeepWithoutSound)
 }
 
 /// A route that fails ends the call: no sound is written.
-// uses-cert: stamp GOLD AFBC-694A-09E0-7227
+// uses-cert: stamp GOLD BFC3-B5FF-8197-88BC
 TEST(StoredProfile, StopsAtARefusedRoute)
 {
     for (const auto& [cause, failure] :
          {std::pair{dsp::DspError::NotPowered, PortFailure::AnalogOff},
           std::pair{dsp::DspError::Timeout, PortFailure::Unavailable},
-          std::pair{dsp::DspError::Unhealthy, PortFailure::Unavailable}}) {
+          std::pair{dsp::DspError::Unhealthy, PortFailure::Unavailable},
+          std::pair{dsp::DspError::HeldSleepFade,
+                    PortFailure::HeldSleepFade}}) {
         ScriptRig rig;
         values::ScriptedDsp chip{rig.dsp.mailbox, std::unexpected(cause)};
         EXPECT_EQ(rig.adapter.reapply(), std::unexpected(failure));

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBFC-B287-B3C5-687B
+// uses-cert: stamp-file GOLD D974-66A4-BB2C-6C0F
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -27,7 +27,21 @@ enum class SourceError : std::uint8_t {
     VolumeFailed,
     /// The profile of the source could not be applied; the source is heard.
     ProfileFailed,
+    /// The sound is held and the route was not asked of the chip: the old
+    /// source stays. One value for each reason, last, in their order.
+    HeldStopping,
+    HeldSleepFade,
+    HeldDspDownload,
+    HeldOta,
+    HeldRestart,
 };
+
+/// Whether the failure is a held sound.
+// uses-cert: stamp GOLD 8F83-C533-57A4-32F9
+[[nodiscard]] constexpr bool isHeld(SourceError error) noexcept
+{
+    return error >= SourceError::HeldStopping;
+}
 
 /// Connects one source to the audio output.
 // uses-cert: stamp GOLD 9275-1D09-52A4-B994

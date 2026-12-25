@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 1023-373D-E414-F0E5
+// uses-cert: stamp-file GOLD 760F-D80A-3AD9-4DD1
 /// @file
 /// Composition of the ports of the routes: what the listener asks is brought
 /// to the radio and the DSP and recorded.
 #include "services_wiring.hpp"
+
+#include "api/held_source.hpp"
 
 #include <cmath>
 
@@ -30,7 +32,7 @@ svc::AudioSource sourceOf(api::AudioSource asked,
 }
 
 /// Why the source of a profile was not taken, as the route says it.
-// uses-cert: stamp GOLD 0483-A644-B998-D85A
+// uses-cert: stamp GOLD 38B9-4BD0-9976-6529
 api::PortFailure portFailureOf(svc::SourceError error) noexcept
 {
     switch (error) {
@@ -39,7 +41,8 @@ api::PortFailure portFailureOf(svc::SourceError error) noexcept
     case svc::SourceError::Unavailable:
         return api::PortFailure::Rejected;
     default:
-        return api::PortFailure::Unavailable;
+        return api::heldFailureOf(error).value_or(
+            api::PortFailure::Unavailable);
     }
 }
 

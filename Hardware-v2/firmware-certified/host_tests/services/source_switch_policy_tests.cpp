@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBD1-2AF4-E08C-3912
+// uses-cert: stamp-file GOLD C38A-2894-4E28-7AFD
 /// @file
 /// The change of source under each switch policy: what is common to the two
 /// and what each does to the mute.
@@ -125,6 +125,41 @@ TEST_P(SwitchPolicy, ARefusedRouteLeavesTheOldSourceSelected)
     EXPECT_EQ(route_.routed,
               (Sources{AudioSource::Dab, AudioSource::Fm}));
     EXPECT_EQ(selector_.current(), AudioSource::Fm);
+}
+
+/// A route the held sound refuses is told as such. The old one is not
+/// written again: the gate would refuse that too, and it was never left.
+// uses-cert: stamp GOLD 3D63-E047-A1B5-EF07
+TEST_P(SwitchPolicy, AHeldRouteIsReportedAndTheOldSourceStays)
+{
+    svc_test::routeAndForget(*this, selector_);
+    route_.refused = {AudioSource::Dab};
+    route_.cause = SourceError::HeldOta;
+    mute_.unmuteAnswer = std::unexpected(SourceError::UnmuteFailed);
+
+    EXPECT_EQ(selector_.select(AudioSource::Dab),
+              std::unexpected(SourceError::HeldOta));
+
+    EXPECT_EQ(route_.routed, Sources{AudioSource::Dab});
+    EXPECT_EQ(selector_.current(), AudioSource::Fm);
+    route_.routed.clear();
+    static_cast<void>(selector_.sync());
+    EXPECT_EQ(route_.routed, Sources{});
+}
+
+/// A first route held is taken by the sync once the sound is free.
+// uses-cert: stamp GOLD 1910-5538-A42B-A8B3
+TEST_P(SwitchPolicy, AHeldFirstRouteIsTakenOnceReleased)
+{
+    route_.refused = {AudioSource::Fm};
+    route_.cause = SourceError::HeldDspDownload;
+    EXPECT_EQ(selector_.sync(),
+              std::unexpected(SourceError::HeldDspDownload));
+    route_.refused.clear();
+
+    EXPECT_TRUE(selector_.sync().has_value());
+
+    EXPECT_EQ(route_.routed, (Sources{AudioSource::Fm, AudioSource::Fm}));
 }
 
 // uses-cert: stamp GOLD AF34-C25F-76BF-5447
