@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7493-B3DE-2F1A-5485
+// uses-cert: stamp-file GOLD 872E-DA3D-A526-6793
 /// @file
 /// Host tests of the check of the charger.
 
@@ -84,7 +84,7 @@ TEST(ChargerCheck, PassesWhenConfiguredAndReadClean)
     EXPECT_EQ(check.read().takenAtMs, diag_test::kLaterReadMs);
 }
 
-// uses-cert: stamp GOLD D357-D29B-E14B-062B
+// uses-cert: stamp GOLD 31A3-4CEE-BAA5-504D
 TEST(ChargerCheck, FailsWithTheErrorOfTheConfiguration)
 {
     const std::pair<PlatformError, std::string_view> cases[] = {
@@ -98,6 +98,7 @@ TEST(ChargerCheck, FailsWithTheErrorOfTheConfiguration)
         {PlatformError::WriteProtected, "safe_config_write_protected"},
         {PlatformError::ChargerNotIdentified,
          "safe_config_charger_not_identified"},
+        {PlatformError::RestartPending, "safe_config_restart_pending"},
         {PlatformError::Denied, "safe_config_denied"},
         {PlatformError::NotPowered, "bus_unavailable"}};
     for (const auto& [error, word] : cases) {

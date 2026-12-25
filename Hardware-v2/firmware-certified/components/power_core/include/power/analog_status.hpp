@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1015-56EE-0722-8B6B
+// uses-cert: stamp-file GOLD 565A-BBC8-F727-2507
 /// @file
 /// What the analog domain control reports, and its names for health.
 #pragma once
@@ -33,6 +33,8 @@ enum class Refusal : std::uint8_t {
     PresetSpent,
     /// The battery is critical and there is no input.
     BatteryCritical,
+    /// The board is about to reboot.
+    RestartPending,
 };
 
 /// Who asked for the last power-on.
@@ -86,6 +88,8 @@ constexpr char kRefusalPinText[] = "pin_error";
 constexpr char kRefusalPresetText[] = "preset_spent";
 /// Name of Refusal::BatteryCritical.
 constexpr char kRefusalBatteryText[] = "battery_critical";
+/// Name of Refusal::RestartPending.
+constexpr char kRefusalRestartText[] = "restart_pending";
 
 /// Name of PowerOrigin::None.
 constexpr char kOriginNoneText[] = "none";
@@ -125,7 +129,8 @@ constexpr std::array kRefusalTexts{
     static_cast<const char*>(kRefusalOtaText),
     static_cast<const char*>(kRefusalPinText),
     static_cast<const char*>(kRefusalPresetText),
-    static_cast<const char*>(kRefusalBatteryText)};
+    static_cast<const char*>(kRefusalBatteryText),
+    static_cast<const char*>(kRefusalRestartText)};
 
 /// Name of the state, as health reports it.
 // uses-cert: stamp GOLD 51F6-F560-2284-2D91

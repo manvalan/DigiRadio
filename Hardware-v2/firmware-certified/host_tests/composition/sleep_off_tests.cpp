@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E783-0943-6FBD-A1A0
+// uses-cert: stamp-file GOLD 52E5-AFD3-1201-3508
 /// @file
 /// Host tests of the end of the sleep timer over the real switch-off: the
 /// radio goes off as after the stop of a person, on battery and on USB.
@@ -32,12 +32,13 @@ using namespace idle_test;
 const svc::TuneTarget kStation{svc::kFmMin};
 
 /// The listening rig with the sleep on top.
-// uses-cert: stamp GOLD 62C5-02FF-D75F-F6A9
+// uses-cert: stamp GOLD 56F2-ECBE-8F73-C66D
 struct SleepRig : ListenRig {
     svc_test::FakeSleepBoard board{};
     svc::SleepOutput faded{board, ledger, status, memory.playback};
     composition::SleepOff ending{{starter, quiet}};
-    svc::SleepRunner sleep{desk, faded, ending};
+    hold_test::FakeSoundHold fading;
+    svc::SleepRunner sleep{desk, faded, ending, fading};
 
     /// A radio playing, its preference stored.
     // uses-cert: stamp GOLD 22DF-762E-6C1E-36EE

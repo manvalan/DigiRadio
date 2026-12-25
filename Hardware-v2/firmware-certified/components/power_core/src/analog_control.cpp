@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18E0-FF81-1E8F-A376
+// uses-cert: stamp-file GOLD 1ABC-DFCC-BB3B-D0E9
 /// @file
 /// Rules of the explicit switching of the analog domain.
 #include "power/analog_control.hpp"
@@ -8,11 +8,14 @@ namespace power {
 namespace {
 
 /// Why the gate refused to power the domain on.
-// uses-cert: stamp GOLD DF86-93AA-6B24-FA31
+// uses-cert: stamp GOLD 2A80-0449-4732-2973
 Refusal refusalOf(const platform::PlatformStatus& answer) noexcept
 {
     if (answer.has_value()) {
         return Refusal::None;
+    }
+    if (answer.error() == platform::PlatformError::RestartPending) {
+        return Refusal::RestartPending;
     }
     return answer.error() == platform::PlatformError::OtaInProgress
         ? Refusal::Ota

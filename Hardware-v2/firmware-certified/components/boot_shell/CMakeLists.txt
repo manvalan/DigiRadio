@@ -8,6 +8,8 @@ idf_component_register(
         "src/nvs_reset_history.cpp"
         "src/nvs_reject_restart_note.cpp"
         "src/idf_boot_button.cpp"
+        "src/idf_button_edges.cpp"
+        "src/idf_gpio_isr_api.cpp"
         "src/idf_ota_api.cpp"
         "src/idf_boot_state_query.cpp"
         "src/idf_nvs_api.cpp"
@@ -74,7 +76,7 @@ idf_component_register(
         "src/idf_ap_record_api.cpp"
         "src/idf_linked_network.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES core boot_core bt1058 net_api esp_partition app_update nvs_flash
+    REQUIRES core boot_core button_core bt1058 net_api esp_partition app_update nvs_flash
              esp_driver_gpio
              esp_app_format esp_system esp_hw_support
              freertos esp_wifi esp_netif esp_event esp_http_server

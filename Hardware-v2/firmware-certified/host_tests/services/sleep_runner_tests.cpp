@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 861C-4CD1-9EFD-73D0
+// uses-cert: stamp-file GOLD 3A4E-843C-3A56-B825
 /// @file
 /// Tests of the states of the sleep: running, fading and requests.
 #include <gtest/gtest.h>
@@ -154,11 +154,13 @@ TEST(SleepRunner, IgnoresTheFadeWhileItIsResuming)
     EXPECT_EQ(rig.taken(), (Commands{kRestore, kLeave}));
 }
 
-// uses-cert: stamp GOLD AC14-EE49-F80A-2D7B
+// uses-cert: stamp GOLD 4861-DB64-AFBB-2AD6
 TEST(SleepRunner, CountsAFailedFadeStepAndTriesAgain)
 {
     FadingRig rig;
     rig.board.state().volumeFailures = 1;
+    // Another chosen volume, so that the step has a new level to write.
+    rig.choose(kFadeChoice);
     rig.tickAt(kHalfFadeAtMs);
     rig.tickAt(kHalfFadeAtMs);
     EXPECT_EQ(rig.desk.status().failures, 1);
@@ -185,6 +187,48 @@ TEST(SleepRunner, PublishesTheChosenMinutes)
     EXPECT_EQ(rig.desk.status().chosen, kTwoMinutes.value());
     rig.askAt(kOneMs, kCancel);
     EXPECT_EQ(rig.desk.status().chosen, kNoMinutes);
+}
+
+/// The sound is held while the fade is under way, and only then.
+// uses-cert: stamp GOLD A3FF-1458-1599-10D7
+TEST(SleepRunner, HoldsTheSoundWhileFading)
+{
+    RunnerRig rig;
+    rig.askAt(kAtOnce, kStart);
+    EXPECT_FALSE(rig.fading.held);
+    rig.tickAt(kHalfFadeAtMs);
+    EXPECT_TRUE(rig.fading.held);
+    for (const auto& asked : {kCancel, kStop, kYield}) {
+        rig.askAt(kAtOnce, kStart);
+        rig.tickAt(kHalfFadeAtMs);
+        rig.askAt(kHalfFadeAtMs, asked);
+        EXPECT_FALSE(rig.fading.held);
+    }
+}
+
+/// The end of the time releases the fade and keeps trying the volume that a
+/// switch-off under way refuses.
+// uses-cert: stamp GOLD EB31-AFB0-977E-D2C8
+TEST(SleepRunner, TriesTheVolumeAgainWhenTheEndCannotRestoreIt)
+{
+    FadingRig rig;
+    rig.board.state().volumeFailures = 1;
+    rig.tickAt(kTwoMinutesMs);
+    EXPECT_FALSE(rig.fading.held);
+    EXPECT_EQ(rig.phase(), SleepPhase::Idle);
+    EXPECT_EQ(rig.taken(),
+              (Commands{kEnd, kRestore, kRestore, kLeave}));
+}
+
+/// Every write of a fade lowers: the level already there is not written.
+// uses-cert: stamp GOLD CF8F-CA36-F628-2197
+TEST(SleepRunner, WritesEachFadedLevelOnce)
+{
+    FadingRig rig;
+    rig.tickAt(kHalfFadeAtMs);
+    static_cast<void>(rig.taken());
+    rig.tickAt(kHalfFadeAtMs);
+    EXPECT_TRUE(rig.taken().empty());
 }
 
 }  // namespace

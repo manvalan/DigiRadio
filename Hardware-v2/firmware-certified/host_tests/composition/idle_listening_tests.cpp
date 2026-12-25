@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D2C-C7A4-E68E-98C5
+// uses-cert: stamp-file GOLD 6ABA-84E7-1E84-7EE2
 /// @file
 /// Host tests of the ordered switch-off, of the stop of a person, of the
 /// idle switch-off and of the boot preset after them.
@@ -203,6 +203,33 @@ TEST(Stop, APlayWhileMutingWins)
     EXPECT_EQ(rig.log, (Calls{"mute", "unmute"}));
     EXPECT_EQ(domainAt(rig, kQuiet), AnalogState::On);
     EXPECT_TRUE(rig.listening());
+}
+
+// Switching off is always allowed: a pending restart refuses no stop.
+// uses-cert: stamp GOLD 5497-0EF5-945B-D345
+TEST(Stop, APendingRestartStillSwitchesOff)
+{
+    IdleRig rig;
+    playing(rig);
+    rig.restart.value = core::RestartPending::Yes;
+
+    const auto answer = rig.stopper.stop(commands::Channel::Http, kStop);
+    rig.quiet.tick(kQuiet);
+
+    EXPECT_EQ(answer, api::ListenStopped::Stopping);
+    EXPECT_EQ(domainAt(rig, kQuiet), AnalogState::Off);
+}
+
+// With the domain off the stop is answered too.
+// uses-cert: stamp GOLD A96D-53D2-60C5-3D3D
+TEST(Stop, APendingRestartStillAnswersAStopWithTheDomainOff)
+{
+    IdleRig rig;
+    rig.restart.value = core::RestartPending::Yes;
+
+    const auto answer = rig.stopper.stop(commands::Channel::Http, kStop);
+
+    EXPECT_EQ(answer, api::ListenStopped::AlreadyOff);
 }
 
 // uses-cert: stamp GOLD 536A-D025-C568-C269

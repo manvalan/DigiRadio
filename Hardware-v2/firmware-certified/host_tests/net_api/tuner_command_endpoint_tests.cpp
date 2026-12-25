@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA4B-2203-F450-9917
+// uses-cert: stamp-file GOLD 65AF-A698-88CB-5B36
 /// @file
 /// POST /api/tuner/tune, /api/tuner/play and /api/tuner/seek.
 
@@ -267,6 +267,22 @@ TEST_F(TunerCommandEndpointTest, ARefusedStartAnswersAsTheAnalogRoute)
     }
     EXPECT_EQ(tuner.calls.mutations, 0U);
     EXPECT_EQ(listen.start.calls.listens, 0U);
+}
+
+/// A start refused for a pending restart answers 409 restart_pending.
+// uses-cert: stamp GOLD C3AF-E794-0AD0-C92B
+TEST_F(TunerCommandEndpointTest, APendingRestartAnswersRestartPending)
+{
+    listen.start.answer =
+        std::unexpected(platform::PlatformError::RestartPending);
+
+    const auto response =
+        tune.handle(requestOf(HttpMethod::Post, kTuneBody));
+
+    EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(response.body,
+              R"({"status":"error","reason":"restart_pending"})");
+    EXPECT_EQ(tuner.calls.mutations, 0U);
 }
 
 /// A command run with the analog side on is listened over HTTP, once.

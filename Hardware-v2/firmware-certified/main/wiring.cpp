@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4E5-4845-9590-4B33
+// uses-cert: stamp-file GOLD 9E34-2F16-E7AF-61A2
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -104,7 +104,7 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 3B24-EB70-2AEB-538B
+// uses-cert: stamp GOLD 0748-4AE7-005D-DAD9
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members,
                                     const boot::IHealthSection& power)
@@ -112,8 +112,8 @@ boot::HealthSections healthSections(const Foundations& base,
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
          &members.recovery, &members.record, &members.radio.section,
-         &members.fs, &members.apSection, &members.services, &power,
-         &base.maintenance.start.safeCopy.section});
+         &members.fs, &members.apSection, &members.bound.services, &power,
+         &base.maintenance.start.safeCopy.section, &members.bound.button});
     static_assert(std::tuple_size_v<decltype(list)> <=
                   boot::kMaxHealthSections);
     return boot::HealthSections::create(list).value_or(
@@ -121,7 +121,7 @@ boot::HealthSections healthSections(const Foundations& base,
 }
 
 /// Every collaborator of the boot path.
-// uses-cert: stamp GOLD 1F73-A5E2-66BB-250F
+// uses-cert: stamp GOLD 306A-C30B-4AB8-6376
 boot::Services bootServices(const SupervisionParts& parts,
                             boot::IHealthSource& health,
                             Confirmation& confirmation)
@@ -130,7 +130,7 @@ boot::Services bootServices(const SupervisionParts& parts,
         parts.persistence.guard,
         boot::RecoveryServices{parts.persistence.button, parts.link.delay,
                                parts.persistence.table,
-                               parts.persistence.control,
+                               parts.persistence.boot.control,
                                parts.maintenance.start.safeReturn,
                                {parts.persistence.history,
                                 parts.persistence.history,
@@ -145,10 +145,10 @@ boot::Services bootServices(const SupervisionParts& parts,
 }  // namespace
 
 /// The state is built from the seams it reads and writes through.
-// uses-cert: stamp GOLD AAA3-B5B1-A6FD-43F7
+// uses-cert: stamp GOLD A3B5-BF49-5B36-A178
 Persistence::Persistence(StorageSeams& storage, RadioSeams& radio)
     : table(storage.ota),
-      control(storage.ota, storage.restart),
+      boot(storage.ota, storage.restart),
       sink(storage.ota, table),
       history(storage.reset, storage.nvs, storage.app),
       guard(history, boot::kMaxAbnormalResets),
@@ -185,49 +185,27 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The identity is read from the app descriptor in flash, so the route
 /// never reads it on a request.
-// uses-cert: stamp GOLD 5DEF-C160-F843-0BFD
+// uses-cert: stamp GOLD 1501-AF9D-F0A5-BDA6
 HealthMembers::HealthMembers(const Foundations& base)
     : identity(composition::readRunningImage()),
       recovery(base.maintenance.start.safeReturn,
-               base.maintenance.start.brownouts),
+               base.maintenance.start.brownouts,
+               base.persistence.boot.restartPending),
       apSection(base.maintenance.start.apState)
-{
-}
-
-/// The routes read and write the same cells as the service of the module.
-// uses-cert: stamp GOLD D602-CB42-D33A-C061
-BtModuleViews::BtModuleViews(const boot::BtStatusCell& status,
-                             const bt1058::BtLinkStateCell& link,
-                             bt1058::BtPairRequestCell& pairRequest,
-                             const core::IMonotonicClock& clock) noexcept
-    : statusEndpoint({status, link}),
-      pairEndpoint({pairRequest, status}),
-      check(status, clock)
-{
-}
-
-/// The speaker side stands on the same cells, and on the NVS seam.
-// uses-cert: stamp GOLD 6BD9-A86D-1C3D-5DD3
-Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
-                     const core::IMonotonicClock& clock,
-                     boot::IDelay& delay) noexcept
-    : views(status, link, pairRequest, clock),
-      speaker(BtSpeakerParts{nvs, clock, delay, status, link,
-                             {pairRequest, jobs}})
 {
 }
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 4F4D-2F51-4DD5-97BF
+// uses-cert: stamp GOLD 6064-1A79-D411-4E09
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
                      members.identity.source,
                      healthSections(base, members, power)),
-      recoveryEndpoint(base.persistence.table, base.persistence.control),
+      recoveryEndpoint(base.persistence.table, base.persistence.boot.control),
       upload(base.persistence.table, base.roaming.update,
-             base.persistence.control, base.roaming.updatePower),
+             base.persistence.boot.control, base.roaming.updatePower),
       server(radio.http,
              boot_shell::ServerEndpoints{
                  healthEndpoint, recoveryEndpoint, upload,
@@ -276,37 +254,14 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     parts.web.members.identity.source.bind(parts.diagnostics.peripherals);
 }
 
-/// The stores read and write through the NVS seam; the side is built over
-/// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD A2DD-BBAF-D5C3-5284
-PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
-                         power::PowerStatusCell& cell)
-    : fitment(nvs),
-      fullCharge(nvs),
-      preference(nvs),
-      dispatcher(preference),
-      side(composition::PowerParts{.charger = platform.charge.charger,
-                                   .limit = platform.charge.limit,
-                                   .gauge = platform.charge.gauge,
-                                   .alert = platform.charge.alert,
-                                   .conditions = {fitment,
-                                       platform.charge.dieTemperature,
-                                       fullCharge},
-                                   .gate = platform.gate,
-                                   .preference = preference},
-           dispatcher),
-      status(cell)
-{
-}
-
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD A553-90DF-AC42-D003
+// uses-cert: stamp GOLD 387A-2736-D977-4FED
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
-    : power(parts.platform, parts.storage.nvs, views.power),
+    : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work),
       loop({parts.link, views.system, power.side, audio.loop},
-           listenPartsOf(parts.link.clock, audio, power, views.system.update),
+           listenPartsOf(parts.link.clock, audio, power, views),
            sleepSourcesOf(audio, views.analog)),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
@@ -327,13 +282,14 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
 }
 
 /// The groups every other group stands on, in dependency order.
-// uses-cert: stamp GOLD 2934-C988-23C9-DB80
+// uses-cert: stamp GOLD 7346-A35A-205F-15DC
 Foundations::Foundations(Seams& seams)
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
       roaming(seams.radio, link.station, persistence.sink),
       maintenance(seams.storage, persistence, link),
       bluetooth(seams.storage.nvs, link.clock, link.delay),
+      platform(persistence.boot.restartPending),
       confirmation(seams.storage, link.clock, platform.gate)
 {
 }
@@ -366,7 +322,7 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD 2509-29F3-6F73-7EF4
+// uses-cert: stamp GOLD FCF7-24B7-EE78-BCF1
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -380,13 +336,16 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
                                        base.maintenance.start.safeCopy.cell},
                          base.confirmation.gate.site.job,
                          base.bluetooth.speaker.ports(),
-                         web.power.cell(), base.roaming.updatePower};
+                         {web.power.cell(),
+                          base.persistence.boot.restartPending,
+                          base.roaming.updatePower},
+                         base.bluetooth.cells.speakerListening};
 }
 
 }  // namespace
 
 /// Builds the groups in dependency order; then binds what the health reads.
-// uses-cert: stamp GOLD A1ED-28B5-0304-1232
+// uses-cert: stamp GOLD A798-F4A6-EFFC-1F20
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -405,6 +364,7 @@ Board::Board()
 {
     web.power.bindPreference(services.power.preference);
     web.power.bindListening(services.loop.listening.keeper, base.link.clock);
+    web.members.bound.button.bind(services.loop.button.job);
 }
 
 /// Initialises the NVS storage. It never erases: a storage that cannot start
@@ -485,6 +445,17 @@ void startServices(Board& board)
     static_cast<void>(services.api.server.start());
 }
 
+/// The confirm task, the end of the boot for the analog preset and, from
+/// there on, the BOOT button.
+// uses-cert: stamp GOLD 1C83-DB1D-13BB-5C4D
+void completeBoot(Board& board)
+{
+    static_cast<void>(board.supervision.confirm.start());
+    static_cast<void>(board.services.power.side.markBootComplete(
+        board.base.link.clock.now()));
+    board.services.loop.button.job.start(board.base.persistence.button);
+}
+
 }  // namespace
 
 /// Starts the Wi-Fi task. In minimal mode the access point stays dormant:
@@ -502,7 +473,7 @@ void startWifi(Supervision& supervision, boot::StartOutcome outcome)
 /// starts the Wi-Fi, BLE, services and confirm tasks. They start only when
 /// the boot stays in this image; in minimal mode there are no checks, no
 /// services, so the charge stays off, and no confirm task.
-// uses-cert: stamp GOLD 9946-B0D2-9E1E-47CC
+// uses-cert: stamp GOLD 406B-756A-5DEA-2CD2
 void runBoot(Board& board)
 {
     board.diagnostics.analogGate.onBootSafe(
@@ -523,9 +494,7 @@ void runBoot(Board& board)
     board.diagnostics.checks.runBootChecks();
     startAudio(board);
     startServices(board);
-    static_cast<void>(board.supervision.confirm.start());
-    static_cast<void>(board.services.power.side.markBootComplete(
-        board.base.link.clock.now()));
+    completeBoot(board);
 }
 
 }  // namespace firmware

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA2A-8655-7EBF-068C
+// uses-cert: stamp-file GOLD FDC9-1807-EE4A-DA13
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -34,11 +34,11 @@ RadioSeamParts::RadioSeamParts(boot_shell::IEspNvsApi& nvs,
 /// The radio reads the analog gate through the same view as the confirm,
 /// and its images on U3 through the reader of the fs side, which runs the
 /// first copy once the volume is mounted, before the services task starts.
-// uses-cert: stamp GOLD 59F0-1591-93B0-A933
+// uses-cert: stamp GOLD 933D-430C-2A0C-7603
 RadioSide::RadioSide(const ServicesParts& parts, const ServicesViews& views,
                      FsSide& fs)
     : seams(parts.storage.nvs, parts.platform.memory.eeprom,
-            {fs.files.reader, views.updatePower}),
+            {fs.files.reader, views.power.updatePower}),
       analog(views.analog),
       diagnosis(parts.link.clock)
 {

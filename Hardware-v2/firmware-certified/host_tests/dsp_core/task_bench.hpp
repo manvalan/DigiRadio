@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 6E9A-F081-9027-EB97
+// uses-cert: stamp-file GOLD 92B3-C812-ACF4-8398
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
 #pragma once
 
 #include <chrono>
+#include <cstddef>
 #include <cstdint>
 #include <expected>
 
@@ -28,6 +29,27 @@ public:
     void step(dsp::BootInstant /*now*/) override {}
 };
 
+/// Whether an image is being received, as the test sets it.
+// uses-cert: stamp GOLD 9405-3751-706F-0CF6
+class FakeUpdate : public dsp::IUpdateActivity {
+public:
+    /// Receiving when set, or once the watched bus has taken a write more
+    /// than it had when the watch began.
+    // uses-cert: stamp GOLD EEAA-45F8-328A-32AC
+    bool inProgress() const override
+    {
+        return receiving
+            || (watched && watched->writes().size() > writesAtWatch);
+    }
+
+    /// Receiving from the start.
+    bool receiving{false};
+    /// The bus whose next write starts the update; none when empty.
+    const dsp::fakes::FakeAdauBus* watched{nullptr};
+    /// Its writes when the watch began.
+    std::size_t writesAtWatch{0};
+};
+
 /// The service with the meters: their demand and their sweeper.
 // uses-cert: stamp GOLD BC63-F6B0-4AB5-2C03
 struct MeterBench : dsp::test::Bench {
@@ -37,9 +59,18 @@ struct MeterBench : dsp::test::Bench {
     dsp::MeterSweeper sweeper{{parts.bus, board.delay, board.clock, demand}};
 };
 
+/// The meters with what the gate of the sound asks.
+// uses-cert: stamp GOLD 3AAB-AABC-B762-ED6A
+struct GateBench : MeterBench {
+    /// The reasons that hold the sound.
+    dsp::SoundHold hold;
+    /// The update the gate asks about.
+    FakeUpdate update;
+};
+
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD 692C-34C4-82CC-F6CC
-struct TaskBench : MeterBench {
+// uses-cert: stamp GOLD 17C2-61F4-C9F4-6D2B
+struct TaskBench : GateBench {
     /// A chip holding the start volume, with the source not muted.
     // uses-cert: stamp GOLD 4559-C6F2-4602-59FD
     TaskBench()
@@ -85,7 +116,8 @@ struct TaskBench : MeterBench {
     NoJob job;
     /// The tick under test.
     dsp::DspTaskTick task{{service, controls, mailbox, snapshot, board.clock,
-                           {effects, paths, sound.features}, {origin, job}},
+                           {effects, paths, sound.features},
+                           {origin, job, hold, update}},
                           sweeper};
 };
 
