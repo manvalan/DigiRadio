@@ -1835,7 +1835,7 @@ target_link_libraries(wifi_station_address_tests PRIVATE boot_shell_release
   GTest::gtest_main)
 add_test(NAME wifi_station_address_tests COMMAND wifi_station_address_tests)
 
-foreach(page update setup)
+foreach(page update setup radio)
   add_test(NAME ${page}_page_gzip_is_reproducible
     COMMAND ${CMAKE_COMMAND}
       -DPACK=${CMAKE_CURRENT_SOURCE_DIR}/../components/net_shell/gzip_page.cmake
@@ -4033,6 +4033,34 @@ foreach(page_test api models password page)
 endforeach()
 add_test(NAME release_tool_tests COMMAND ${NODE_EXECUTABLE}
   --test ${CMAKE_CURRENT_SOURCE_DIR}/js/make_manifest.test.js)
+add_test(NAME page_file_tool_js_tests COMMAND ${NODE_EXECUTABLE}
+  --test ${CMAKE_CURRENT_SOURCE_DIR}/js/make_page_file.test.js)
+
+# Round trip of the page file: the release tool writes it from the radio
+# page packed as the firmware packs it, and the firmware's parser reads it.
+set(page_dir ${CMAKE_CURRENT_SOURCE_DIR}/../components/net_shell)
+set(tool_gzip ${CMAKE_CURRENT_BINARY_DIR}/page_tool/radio.html.gz)
+set(tool_file ${CMAKE_CURRENT_BINARY_DIR}/page_tool/radio-page.pg)
+add_custom_command(OUTPUT ${tool_gzip} ${tool_file}
+  COMMAND ${CMAKE_COMMAND} -E make_directory
+    ${CMAKE_CURRENT_BINARY_DIR}/page_tool
+  COMMAND ${CMAKE_COMMAND} -DPAGE=${page_dir}/www/radio.html
+    -DPACKED=${tool_gzip} -P ${page_dir}/gzip_page.cmake
+  COMMAND ${NODE_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/../tools/release/make_page_file.js
+    ${tool_gzip} ${tool_file}
+  DEPENDS ${page_dir}/www/radio.html ${page_dir}/gzip_page.cmake
+    ${CMAKE_CURRENT_SOURCE_DIR}/../tools/release/make_page_file.js
+    ${CMAKE_CURRENT_SOURCE_DIR}/../tools/release/page_file_constants.js
+  VERBATIM)
+add_custom_target(page_tool_file DEPENDS ${tool_file})
+add_executable(page_file_tool_tests net_shell/page_file_tool_tests.cpp)
+add_dependencies(page_file_tool_tests page_tool_file)
+target_compile_definitions(page_file_tool_tests PRIVATE
+  PAGE_GZIP_PATH="${tool_gzip}" PAGE_FILE_PATH="${tool_file}")
+target_link_libraries(page_file_tool_tests PRIVATE net_shell_logic
+  GTest::gtest_main)
+add_test(NAME page_file_tool_tests COMMAND page_file_tool_tests)
 add_executable(site_consent_hook_tests boot_core/site_consent_hook_tests.cpp)
 target_link_libraries(site_consent_hook_tests
   PRIVATE boot_core GTest::gtest_main Threads::Threads)
