@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDFB-4B1A-7F73-4292
+// uses-cert: stamp-file GOLD ADCF-0821-D308-2519
 /// @file
 /// JSON of /api/audio/mixer.
 #pragma once
@@ -12,6 +12,7 @@
 #include "api/api_error.hpp"
 #include "api/level_meters.hpp"
 #include "api/mixer.hpp"
+#include "core/quantity.hpp"
 #include "dsp/mixer_change.hpp"
 
 namespace api {
@@ -21,6 +22,18 @@ namespace api {
 /// "muted" only if it is an input.
 [[nodiscard]] std::string serializeMixer(
     const MixerView& view, const std::optional<DspVuView>& meters);
+
+/// A number of dB as a body gives it, not yet checked.
+// uses-cert: stamp GOLD E69C-B9EE-D10A-0AC8
+struct ReadDecibels {
+    /// Value in dB.
+    double db;
+};
+
+/// The level of that number, to the tenth, held within what a level of the
+/// mixer can carry. OutOfRange for NaN and both infinities.
+[[nodiscard]] std::expected<core::Level<core::ddB>, ApiError> mixerLevelOf(
+    ReadDecibels read);
 
 /// The changes of a PUT: "inputs" and "outputs", each optional but not both,
 /// of objects with an "id" and "level_db", "muted" or both. MissingField

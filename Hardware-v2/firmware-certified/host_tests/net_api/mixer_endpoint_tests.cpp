@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 4B15-4771-7FE1-533F
+// uses-cert: stamp-file GOLD D73F-FD42-112D-5EA7
 /// @file
 /// GET and PUT /api/audio/mixer.
 
 #include <gtest/gtest.h>
 
+#include <limits>
 #include <string>
 #include <variant>
 
@@ -186,4 +187,30 @@ TEST(MixerApi, ARefusedCommandAsksNothing)
     api_test::expectNotServed(rig.endpoint, HttpMethod::Post);
     EXPECT_EQ(rig.mixer.applied, 0);
     EXPECT_EQ(rig.meters.reads, 0);
+}
+
+// uses-cert: stamp GOLD 698A-E7B3-2F2E-120E
+TEST(MixerApi, ANumberThatIsNotFiniteIsNotALevel)
+{
+    using Limits = std::numeric_limits<double>;
+    for (const double db : {Limits::quiet_NaN(), Limits::infinity(),
+                            -Limits::infinity()}) {
+        const auto level = api::mixerLevelOf({db});
+
+        ASSERT_FALSE(level) << db;
+        EXPECT_EQ(level.error(), api::ApiError::OutOfRange) << db;
+    }
+}
+
+// The reader takes only the numbers of JSON: no text gives NaN or infinity.
+// uses-cert: stamp GOLD 1110-B3C7-459A-F2EB
+TEST(MixerApi, ATextCannotCarryANumberThatIsNotFinite)
+{
+    for (const std::string text : {"NaN", "Infinity", "-Infinity", "-nan"}) {
+        expectBadRequest(R"({"inputs":[{"id":"radio","level_db":)" + text +
+                             "}]}",
+                         "invalid_json");
+    }
+    expectBadRequest(R"({"inputs":[{"id":"radio","level_db":1e400}]})",
+                     "missing_field");
 }

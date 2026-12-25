@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1669-DC38-A894-98D3
+// uses-cert: stamp-file GOLD F1C8-59F7-0815-AFDC
 /// @file
 /// The changes of the mixer the app sends.
 
@@ -53,27 +53,20 @@ std::expected<std::size_t, ApiError> takeStrip(
     return std::unexpected(ApiError::OutOfRange);
 }
 
-/// The level of a number of dB, to the tenth.
-// uses-cert: stamp GOLD BFD0-369B-FA8B-CE9C
-core::Level<core::ddB> levelOf(double db)
-{
-    using Tenth = core::ddB::Scale;
-    const double tenths = std::clamp(db * Tenth::den / Tenth::num,
-        -kMixerReadBoundDeciDb, kMixerReadBoundDeciDb);
-    return core::Level<core::ddB>{
-        static_cast<core::Level<core::ddB>::Rep>(std::lround(tenths))};
-}
-
 /// Adds the level of an entry, if it has one.
 template <typename Strip>
-// uses-cert: stamp GOLD 6079-7DF7-354E-476B
+// uses-cert: stamp GOLD 1973-C78D-20E4-1389
 Step readLevel(const JsonObject& entry, typename Strip::Id id,
                Changes& changes)
 {
     const auto db = entry.decimal(keys::kLevelInDb);
     if (db) {
+        const auto level = mixerLevelOf({*db});
+        if (!level) {
+            return std::unexpected(level.error());
+        }
         using Change = typename Strip::SetLevel;
-        changes.emplace_back(Change{id, levelOf(*db)});
+        changes.emplace_back(Change{id, *level});
     } else if (db.error() != ApiError::MissingField) {
         return std::unexpected(db.error());
     }
@@ -175,6 +168,20 @@ std::expected<Changes, ApiError> changesOf(const JsonObject& body)
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD 74A2-DA00-5578-B5AF
+std::expected<core::Level<core::ddB>, ApiError> mixerLevelOf(
+    ReadDecibels read)
+{
+    if (!std::isfinite(read.db)) {
+        return std::unexpected(ApiError::OutOfRange);
+    }
+    using Tenth = core::ddB::Scale;
+    const double tenths = std::clamp(read.db * Tenth::den / Tenth::num,
+        -kMixerReadBoundDeciDb, kMixerReadBoundDeciDb);
+    return core::Level<core::ddB>{
+        static_cast<core::Level<core::ddB>::Rep>(std::lround(tenths))};
+}
 
 // uses-cert: stamp GOLD 5B16-CD4B-4A0D-217F
 std::expected<std::vector<dsp::MixerChange>, ApiError> parseMixerChanges(

@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 3E63-3622-2509-5443
+// uses-cert: stamp-file GOLD 55B5-F596-791D-1A1F
 /// @file
 /// The mixer as the app reads it.
 
 #include <cstddef>
+#include <tuple>
 
 #include "api/json_builder.hpp"
 #include "api/json_keys.hpp"
@@ -13,6 +14,26 @@
 namespace api {
 
 namespace {
+
+// serializeMixer walks both lists with the one count, and indexes the
+// strips and the meters by the value of the enum.
+static_assert(std::tuple_size_v<decltype(dsp::MixerCapabilities::inputs)> ==
+                  dsp::kMixerStripCount &&
+              std::tuple_size_v<decltype(dsp::MixerCapabilities::outputs)> ==
+                  dsp::kMixerStripCount,
+              "as many inputs as outputs, and as the count walked");
+static_assert(static_cast<std::size_t>(dsp::MixerInput::Radio) == 0 &&
+              static_cast<std::size_t>(dsp::MixerInput::Bluetooth) == 1 &&
+              static_cast<std::size_t>(dsp::MixerInput::Esp32) == 2 &&
+              dsp::kMixerStripCount ==
+                  static_cast<std::size_t>(dsp::MixerInput::Esp32) + 1,
+              "the meters of the inputs are listed radio, Bluetooth, ESP32");
+static_assert(static_cast<std::size_t>(dsp::MixerOutput::BtSpeaker) == 0 &&
+              static_cast<std::size_t>(dsp::MixerOutput::Toslink) == 1 &&
+              static_cast<std::size_t>(dsp::MixerOutput::Esp32) == 2 &&
+              dsp::kMixerStripCount ==
+                  static_cast<std::size_t>(dsp::MixerOutput::Esp32) + 1,
+              "the outputs are 0 to the count walked");
 
 /// A level of the mixer in dB, with its one decimal.
 // uses-cert: stamp GOLD 92C1-84E9-4367-2758
