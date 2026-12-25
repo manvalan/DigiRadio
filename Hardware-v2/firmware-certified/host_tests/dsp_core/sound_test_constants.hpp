@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F0A-5A1A-FD3B-7DC4
+// uses-cert: stamp-file GOLD B5CB-B000-ADA4-289A
 /// @file
 /// Expected cells and words of the sound and path commands, repeated as
 /// literals on purpose.
@@ -32,24 +32,12 @@ constexpr std::int32_t kBassTableShippedLast = 0x00D43286;
 constexpr std::int32_t kBassFilterB0Word = 0x000002C8;
 constexpr std::size_t kBassTableWordCount = 40;
 
-/// Bass enhancer cells and words.
-constexpr std::uint16_t kEnhancerSwitchCell = 24813;
-constexpr std::uint16_t kEnhancerIntensityCell = 24802;
-constexpr std::int32_t kEnhancerCompiledIntensity = 0x014CCCCD;
-constexpr std::int32_t kEnhancerDoubleIntensity = 0x0299999A;
-
-/// The switch word the program image ships (1.0, the enhancer active).
-constexpr std::array<std::uint8_t, 4> kEnhancerSwitchShippedBytes{
-    0x01, 0x00, 0x00, 0x00};
-
 /// Levels given to the commands.
 constexpr int kLevelNone = 0;
 constexpr int kLevelHalf = 50;
 constexpr int kLevelFull = 100;
 constexpr int kLevelOver = 101;
 constexpr int kLevelUnder = -1;
-constexpr int kIntensityDouble = 200;
-constexpr int kIntensityOver = 201;
 
 /// Transfers after the first tick that fall inside the bass table.
 constexpr std::size_t kWritesBeforeTable = 40;

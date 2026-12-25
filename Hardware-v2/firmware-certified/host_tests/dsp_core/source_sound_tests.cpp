@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D8E-D82A-2FE9-B6E9
+// uses-cert: stamp-file GOLD B753-304F-8F46-207A
 /// @file
 /// Host tests of the one command that writes the sound of a source.
 
@@ -28,8 +28,8 @@ dsp::EqBandSetting band()
 }
 
 /// The reference band in the first stage of the profile and in the first
-/// free one, a Bluetooth trim of 0 dB, no loudness and no enhancer.
-// uses-cert: stamp GOLD A4B9-70A1-6015-503E
+/// free one, a Bluetooth trim of 0 dB and no loudness.
+// uses-cert: stamp GOLD 2CAA-1D12-1488-E7A6
 dsp::ApplySourceSound sourceSound()
 {
     dsp::EqBands eq;
@@ -37,9 +37,7 @@ dsp::ApplySourceSound sourceSound()
     eq.free.stages.front() = band();
     return {eq,
             {dsp::TrimInput::Bluetooth, dsp::TrimGain::make(0).value()},
-            {dsp::LoudnessMode::Off},
-            {dsp::BassEnhancerMode::Off,
-             dsp::BassIntensity::make(0).value()}};
+            {dsp::LoudnessMode::Off}};
 }
 
 /// The word the chip holds in a cell.
@@ -51,9 +49,8 @@ std::int32_t held(TaskBench& bench, std::uint16_t cell)
 
 }  // namespace
 
-/// One command writes both groups of bands, the trim, the loudness and the
-/// enhancer.
-// uses-cert: stamp GOLD 7C83-04CB-306B-8325
+/// One command writes both groups of bands, the trim and the loudness.
+// uses-cert: stamp GOLD 4D8A-AD07-4CEC-1295
 TEST(SourceSound, WritesTheWholeSoundInOneCommand)
 {
     TaskBench bench;
@@ -67,7 +64,6 @@ TEST(SourceSound, WritesTheWholeSoundInOneCommand)
     EXPECT_EQ(held(bench, dsp::test::kTrimBtLeftCell),
               dsp::test::kUnityCell);
     EXPECT_EQ(held(bench, dsp::test::kLoudnessCell), dsp::kLoudnessFlat);
-    EXPECT_EQ(held(bench, dsp::test::kEnhancerSwitchCell), 0);
 }
 
 /// A band that does not read back ends the command before the trim.

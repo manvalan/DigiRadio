@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A0EB-248C-0801-A699
+// uses-cert: stamp-file GOLD 3F36-2185-06EA-0608
 /// @file
 /// Translation of a sound profile into the command of the DSP task.
 
@@ -113,21 +113,6 @@ std::expected<dsp::EqBands, svc::SinkError> bandsOf(
         .transform([&bands] { return bands; });
 }
 
-/// The command of the bass enhancer of the profile.
-// uses-cert: stamp GOLD B67E-3162-8E26-E960
-std::expected<dsp::SetBassEnhancer, svc::SinkError> bassOf(
-    const core::BassEnhancer& bass)
-{
-    const auto mode = bass.mode == core::BassEnhancerMode::On
-        ? dsp::BassEnhancerMode::On
-        : dsp::BassEnhancerMode::Off;
-    return dsp::BassIntensity::make(bass.intensity.value().value())
-        .transform([mode](dsp::BassIntensity intensity) {
-            return dsp::SetBassEnhancer{mode, intensity};
-        })
-        .transform_error(refused);
-}
-
 }  // namespace
 
 // uses-cert: stamp GOLD 76D5-9419-1CD9-17FA
@@ -150,7 +135,7 @@ std::expected<dsp::TrimGain, svc::SinkError> trimOf(
     return dsp::TrimGain::make(decibelsOf(wanted)).transform_error(refused);
 }
 
-// uses-cert: stamp GOLD CD18-761B-D86D-097A
+// uses-cert: stamp GOLD 267F-FC6C-9116-E8F0
 std::expected<dsp::ApplySourceSound, svc::SinkError> sourceSoundOf(
     svc::ProfiledSource source, const core::SoundProfile& profile)
 {
@@ -159,15 +144,13 @@ std::expected<dsp::ApplySourceSound, svc::SinkError> sourceSoundOf(
     const auto trim = trimOf(
         profile.level(),
         kInputCalibration[static_cast<std::size_t>(input)]);
-    const auto bass = bassOf(profile.bass());
-    if (!bands || !trim || !bass) {
+    if (!bands || !trim) {
         return std::unexpected(svc::SinkError::Rejected);
     }
     const auto loudness = profile.loudness() == core::LoudnessMode::On
         ? dsp::LoudnessMode::On
         : dsp::LoudnessMode::Off;
-    return dsp::ApplySourceSound{
-        *bands, {input, *trim}, {loudness}, *bass};
+    return dsp::ApplySourceSound{*bands, {input, *trim}, {loudness}};
 }
 
 // uses-cert: stamp GOLD 857F-9CC9-467C-855C

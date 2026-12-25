@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6027-329B-4F70-6852
+// uses-cert: stamp-file GOLD 8C60-5CB6-4F13-53A3
 /// @file
 /// Ranges and switch words of the sound commands. Values only: no function
 /// lives here.
@@ -8,7 +8,6 @@
 #include <cstddef>
 
 #include "dsp/cell_map_bass_boost_constants.hpp"
-#include "dsp/cell_map_dynamics_constants.hpp"
 #include "dsp/dsp_constants.hpp"
 #include "dsp/param_word.hpp"
 
@@ -16,16 +15,6 @@ namespace dsp {
 
 /// Level of an enhancement as the program is compiled.
 constexpr int kEnhanceFull = 100;
-
-/// Strongest bass enhancer: twice the compiled intensity.
-constexpr int kBassIntensityMax = 200;
-
-/// Words of the bass enhancer switch. The export compiles the block with
-/// Bypass_ON=False and gives its cell 1.0, so 1.0 runs the enhancer and 0
-/// bypasses it. The dsp README says the opposite and the SigmaStudio+ page
-/// states no polarity: to be heard on the board.
-constexpr ParamWord kBassEnhancerRunning = kShippedBassEnhancerSwitch;
-constexpr ParamWord kBassEnhancerBypassed{0};
 
 /// Words of the bass boost filter and of its curve.
 constexpr std::size_t kBassFilterWords = kShippedBassFilterLeft.size();

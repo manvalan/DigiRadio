@@ -52,7 +52,6 @@ idf_component_register(SRCS
     "src/meter_id.cpp"
     "src/meter_level.cpp"
     "src/meter_sweeper.cpp"
-    "src/bass_enhancer.cpp"
     "src/bass_boost.cpp"
     "src/adau_registers.cpp"
     "src/audio_controls.cpp"

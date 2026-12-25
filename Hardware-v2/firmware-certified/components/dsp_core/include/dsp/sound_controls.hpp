@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBEB-45F8-8C26-6B6F
+// uses-cert: stamp-file GOLD B62C-8EE9-BE3F-7131
 /// @file
 /// Carries out the sound commands on the running program.
 #pragma once
@@ -15,7 +15,7 @@ namespace dsp {
 
 /// Owner of the enhancements and dynamics. With the core stopped a command
 /// gives CoreNotRunning and writes nothing.
-// uses-cert: stamp GOLD 9D87-197B-9068-18A7
+// uses-cert: stamp GOLD FB5F-DF4F-2581-FBB7
 class SoundControls {
 public:
     /// The ports and the audio controls must outlive this object.
@@ -36,7 +36,6 @@ public:
 
 private:
     std::expected<void, DspError> apply(const SetLoudness& wanted);
-    std::expected<void, DspError> apply(const SetBassEnhancer& wanted);
     std::expected<void, DspError> apply(const SetBassBoost& wanted);
     std::expected<void, DspError> apply(const SetSpread& wanted);
     std::expected<void, DspError> apply(const SetMatrix& wanted);

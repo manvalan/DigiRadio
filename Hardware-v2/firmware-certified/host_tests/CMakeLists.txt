@@ -874,7 +874,6 @@ add_library(dsp_core
   ../components/dsp_core/src/meter_id.cpp
   ../components/dsp_core/src/meter_level.cpp
   ../components/dsp_core/src/meter_sweeper.cpp
-  ../components/dsp_core/src/bass_enhancer.cpp
   ../components/dsp_core/src/bass_boost.cpp
   ../components/dsp_core/src/adau_registers.cpp
   ../components/dsp_core/src/audio_controls.cpp
@@ -986,7 +985,6 @@ add_executable(dsp_core_tests
   dsp_core/audio_controls_tests.cpp
   dsp_core/audio_beep_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
-  dsp_core/bass_enhancer_startup_tests.cpp
   dsp_core/bridge_exchange_tests.cpp
   dsp_core/bridge_session_tests.cpp
   dsp_core/bridge_tick_tests.cpp

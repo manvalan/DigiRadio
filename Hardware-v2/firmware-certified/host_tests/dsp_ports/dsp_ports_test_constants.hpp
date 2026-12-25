@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBAF-1D21-4E8C-A5AF
+// uses-cert: stamp-file GOLD 1B41-F0CC-5150-65C5
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -75,7 +75,6 @@ constexpr double kTrimBottomDb = -24.0;
 
 /// Bass intensity of a source, in percent of the compiled one.
 constexpr core::Quantity<core::percent> kSourceBass{150};
-constexpr int kSourceBassPercent = 150;
 
 /// Stage that holds a free band in the profile of the tests.
 constexpr std::uint8_t kFreeBandStage = 7;

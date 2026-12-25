@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 321B-28E2-954E-2993
+// uses-cert: stamp-file GOLD 2F8F-5631-6EBA-349B
 /// @file
-/// Host tests of the bass enhancer, bass boost and spread commands.
+/// Host tests of the bass boost and spread commands.
 
 #include <gtest/gtest.h>
 
@@ -36,14 +36,11 @@ dsp::EnhanceLevel level(int percent)
 }  // namespace
 
 /// Outside the range there is no level.
-// uses-cert: stamp GOLD D7B9-14FE-79ED-232F
+// uses-cert: stamp GOLD 4513-DCEE-FEDF-E7A6
 TEST(EnhancementCommand, LevelsOutsideTheRangeAreRefused)
 {
     EXPECT_FALSE(dsp::EnhanceLevel::make(dsp::test::kLevelOver));
     EXPECT_FALSE(dsp::EnhanceLevel::make(dsp::test::kLevelUnder));
-    EXPECT_FALSE(dsp::BassIntensity::make(dsp::test::kIntensityOver));
-    EXPECT_FALSE(dsp::BassIntensity::make(dsp::test::kLevelUnder));
-    EXPECT_TRUE(dsp::BassIntensity::make(dsp::test::kIntensityDouble));
 }
 
 /// Level 0 is a flat filter and curve, level 100 the compiled words.
@@ -121,24 +118,6 @@ TEST(EnhancementCommand, SpreadScalesLevelAndFilter)
     ASSERT_TRUE(bench.served(dsp::SetSpread{level(dsp::test::kLevelHalf)}));
     EXPECT_EQ(held(bench, dsp::test::kSpreadCell),
               dsp::test::kSpreadHalfWord);
-}
-
-/// The enhancer: switch and intensity.
-// uses-cert: stamp GOLD 6693-F467-6D66-9183
-TEST(EnhancementCommand, BassEnhancerSwitchAndIntensity)
-{
-    TaskBench bench;
-    const auto twice =
-        dsp::BassIntensity::make(dsp::test::kIntensityDouble).value();
-    ASSERT_TRUE(bench.served(
-        dsp::SetBassEnhancer{dsp::BassEnhancerMode::Off, twice}));
-    EXPECT_EQ(held(bench, dsp::test::kEnhancerSwitchCell), 0);
-    EXPECT_EQ(held(bench, dsp::test::kEnhancerIntensityCell),
-              dsp::test::kEnhancerDoubleIntensity);
-    ASSERT_TRUE(bench.served(
-        dsp::SetBassEnhancer{dsp::BassEnhancerMode::On, twice}));
-    EXPECT_EQ(held(bench, dsp::test::kEnhancerSwitchCell),
-              dsp::test::kUnityCell);
 }
 
 /// The snapshot shows what the chip holds, also after a change.

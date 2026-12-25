@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C88-4EDB-96E9-A4BD
+// uses-cert: stamp-file GOLD 4BD0-C5E8-22C8-7580
 /// @file
 /// The commands other tasks may give to the DSP task.
 #pragma once
@@ -42,9 +42,9 @@ struct ChangeFeature {
 };
 
 /// Make one input sound its own way. It is one command, so that it is
-/// waited for once: the bands, then the trim, the loudness and the bass
-/// enhancer; the first failure ends it and leaves what was written.
-// uses-cert: stamp GOLD 4048-8837-A146-33D8
+/// waited for once: the bands, then the trim and the loudness;
+/// the first failure ends it and leaves what was written.
+// uses-cert: stamp GOLD 7360-3F60-98C7-5E8F
 struct ApplySourceSound {
     /// Every band that may be changed.
     EqBands eq;
@@ -52,8 +52,6 @@ struct ApplySourceSound {
     SetSourceTrim trim;
     /// Loudness.
     SetLoudness loudness;
-    /// Bass enhancer.
-    SetBassEnhancer bass;
 };
 
 /// One command for the DSP task.
