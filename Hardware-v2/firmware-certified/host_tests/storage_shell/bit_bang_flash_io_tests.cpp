@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 173D-1DFD-7C54-2B1F
+// uses-cert: stamp-file GOLD 1280-B2A7-FE25-4D1F
 /// @file
 /// Host tests of the hand-driven transport of U3 over a fake NOR flash, and
 /// the scenario of the block device losing power mid-page and mid-erase.
@@ -8,12 +8,14 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <thread>
 #include <vector>
 
 #include "../storage_core/fake_ota_state.hpp"
 #include "bit_bang_flash_test_constants.hpp"
 #include "fake_nor_pins.hpp"
+#include "storage_shell/bit_bang_flash_constants.hpp"
 #include "storage_shell/bit_bang_flash_io.hpp"
 #include "storage_shell/u3_block_ops.hpp"
 
@@ -204,30 +206,61 @@ TEST(BitBangFlashIo, AnswersTheIdOfThePart)
     EXPECT_EQ(*id, (JedecId{kMakerGigaDevice, kTypeQ, kCapacity128Mbit}));
 }
 
-// uses-cert: stamp GOLD F5C9-B920-DDDF-0E10
-TEST(BitBangFlashIo, IsBusyWhileAnotherUserHoldsThePads)
+/// Runs call while another task holds the pads of the rig, and gives back
+/// what it returned.
+template <typename Call>
+// uses-cert: stamp GOLD 9AB6-A27B-A0D4-2959
+auto whileHeldElsewhere(Rig& rig, Call call)
 {
-    Rig rig;
     std::atomic<bool> held{false};
     std::atomic<bool> done{false};
     std::thread other{[&] {
-        auto lease = rig.lock.acquire(core::Delay<core::ms>{1});
+        auto lease = rig.lock.acquire(kPlannedPadLeaseWait);
         held = true;
         while (!done) {
         }
     }};
     while (!held) {
     }
-    std::array<std::uint8_t, kPageBytes> seen{};
-    EXPECT_EQ(rig.io.identity().error(), PlatformError::Busy);
-    EXPECT_EQ(rig.io.read(page().address(), seen).error(),
-              PlatformError::Busy);
-    EXPECT_EQ(rig.io.program(page(), fullPage()).error(),
-              PlatformError::Busy);
-    EXPECT_EQ(rig.io.eraseSector(sector()).error(), PlatformError::Busy);
-    EXPECT_EQ(rig.pins.claims, 0);
+    const auto result = call();
     done = true;
     other.join();
+    return result;
+}
+
+// uses-cert: stamp GOLD A4D5-9992-7D59-F0A1
+TEST(BitBangFlashIo, WaitsForThePadsASecondAndNoMore)
+{
+    EXPECT_EQ(storage_shell::kPadLeaseWait, kPlannedPadLeaseWait);
+    Rig rig;
+    const auto waited = whileHeldElsewhere(rig, [&] {
+        std::array<std::uint8_t, kPageBytes> seen{};
+        const auto start = std::chrono::steady_clock::now();
+        EXPECT_EQ(rig.io.read(page().address(), seen).error(),
+                  PlatformError::Busy);
+        return std::chrono::steady_clock::now() - start;
+    });
+    EXPECT_GE(waited, core::toChrono(kPlannedPadLeaseWait));
+    EXPECT_LT(waited, core::toChrono(kPlannedPadLeaseWait) +
+                          core::toChrono(kPadGiveUpSlack));
+}
+
+// uses-cert: stamp GOLD 1185-AD67-7A4A-9F7C
+TEST(BitBangFlashIo, IsBusyWhileAnotherUserHoldsThePads)
+{
+    Rig rig;
+    const int claims = whileHeldElsewhere(rig, [&] {
+        std::array<std::uint8_t, kPageBytes> seen{};
+        EXPECT_EQ(rig.io.identity().error(), PlatformError::Busy);
+        EXPECT_EQ(rig.io.read(page().address(), seen).error(),
+                  PlatformError::Busy);
+        EXPECT_EQ(rig.io.program(page(), fullPage()).error(),
+                  PlatformError::Busy);
+        EXPECT_EQ(rig.io.eraseSector(sector()).error(),
+                  PlatformError::Busy);
+        return rig.pins.claims;
+    });
+    EXPECT_EQ(claims, 0);
 }
 
 /// The block operations of esp_littlefs over the transport and the part.

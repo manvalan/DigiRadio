@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11BA-1B94-B815-2509
+// uses-cert: stamp-file GOLD 9A13-5267-DA4B-B95E
 // The production image, as the page sees it on the home network.
 "use strict";
 {
@@ -9,6 +9,15 @@
   function infoOf(reply) {
     const info = reply.status === DR.http.ok && DR.parseJson(reply.bytes);
     return info && info.board === DR.config.board ? info : null;
+  }
+
+  // What a 409 of /api/recovery/safe means: "installing" while the recovery
+  // image is being written, "refused" for any other reason.
+  // uses-cert: stamp GOLD AF07-8BB8-C365-A0C1
+  function conflictOf(reply) {
+    const answer = DR.parseJson(reply.bytes);
+    return answer && answer.error === DR.config.recoveryInstallingError ?
+      "installing" : "refused";
   }
 
   class Radio {
@@ -55,28 +64,33 @@
       }
     }
 
-    // Whether the radio can be brought back if the update goes wrong: false
-    // when /api/health says the recovery slot is empty, or its installation
-    // is being retried or the old safe is being written again. A radio
-    // whose card has no such member, or that does
-    // not answer, is not refused here: its other steps decide.
-    // uses-cert: stamp GOLD A0C0-7D4C-F412-04EA
-    async hasRecovery() {
+    // Whether the radio can be brought back if the update goes wrong, as
+    // /api/health says: "absent" when the recovery slot is empty,
+    // "installing" while the recovery image is being written, and "ready"
+    // otherwise. A radio whose card has no such member, or that does not
+    // answer, is "ready" here: its other steps decide.
+    // uses-cert: stamp GOLD F083-4A30-19D1-A7AC
+    async recoveryState() {
       try {
         const reply = await this.send("/api/health", {});
         const health = reply.status === DR.http.ok &&
           DR.parseJson(reply.bytes);
         const recovery = (health && health.recovery) || {};
-        return recovery.slot !== DR.config.recoveryEmptySlot &&
-          !DR.config.recoveryBusyStages.includes(recovery.stage);
+        if (recovery.slot === DR.config.recoveryEmptySlot) {
+          return "absent";
+        }
+        return DR.config.recoveryBusyStages.includes(recovery.stage) ?
+          "installing" : "ready";
       } catch (error) {
-        return true;
+        return "ready";
       }
     }
 
-    // True when the safe image on the page's own address stored the image.
-    // Same origin: the answer can be read and no CORS is needed.
-    // uses-cert: stamp GOLD 1208-21E3-C13C-173E
+    // What the image on the page's own address said of the image: "ok" when
+    // it stored it, "installing" for a 409 recovery_installing (nothing
+    // written), "unsure" for any other answer or none. Same origin: the
+    // answer can be read and no CORS is needed.
+    // uses-cert: stamp GOLD BF35-5A77-3F9D-9D67
     async deliver(image) {
       try {
         const reply = await DR.exchange(this.fetch, {
@@ -86,25 +100,31 @@
             headers: { "Content-Type": "application/octet-stream" },
             body: image.slice().buffer },
         });
-        return reply.status === DR.http.ok;
+        if (reply.status === DR.http.ok) {
+          return "ok";
+        }
+        return reply.status === DR.http.conflict &&
+          conflictOf(reply) === "installing" ? "installing" : "unsure";
       } catch (error) {
-        return false;
+        return "unsure";
       }
     }
 
-    // "ok", "refused" (409), "error" or "lost" (no answer).
-    // uses-cert: stamp GOLD D745-1F1B-C428-192D
+    // "ok", "installing" (409 recovery_installing), "refused" (any other
+    // 409), "error" or "lost" (no answer).
+    // uses-cert: stamp GOLD 3B8A-D683-8B68-BDE0
     async enterSafe() {
       try {
-        const { status } = await this.send("/api/recovery/safe", {
+        const reply = await this.send("/api/recovery/safe", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: "{}",
         });
-        if (status === DR.http.ok) {
+        if (reply.status === DR.http.ok) {
           return "ok";
         }
-        return status === DR.http.conflict ? "refused" : "error";
+        return reply.status === DR.http.conflict ? conflictOf(reply) :
+          "error";
       } catch (error) {
         return "lost";
       }

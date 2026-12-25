@@ -38,7 +38,7 @@ jobs:
       - run: uses-certifier check
       - run: |
           cmake -S host_tests -B "$RUNNER_TEMP/host-build"
-          cmake --build "$RUNNER_TEMP/host-build"
+          cmake --build "$RUNNER_TEMP/host-build" --parallel "$(nproc)"
           ctest --test-dir "$RUNNER_TEMP/host-build" --output-on-failure
   tsan:
     runs-on: ubuntu-latest
@@ -64,5 +64,32 @@ jobs:
           cmake -S host_tests -B "$RUNNER_TEMP/tsan-build" \
             -DCMAKE_CXX_FLAGS="-fsanitize=thread -g" \
             -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=thread"
-          cmake --build "$RUNNER_TEMP/tsan-build"
+          cmake --build "$RUNNER_TEMP/tsan-build" --parallel "$(nproc)"
           ctest --test-dir "$RUNNER_TEMP/tsan-build" --output-on-failure
+  asan-release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Hardware-v2/firmware-certified
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "git+https://github.com/manvalan/uses-certifier@f23ede6b3a9fdbbaa5fe67dc768fdd72edb64720"  # 0.9.0
+      - run: uses-certifier fetch-rules --ref "$(cat RULES_REF)"
+        env:
+          USES_RULES_CACHE: ${{ github.workspace }}/Hardware-v2/firmware-certified/.uses-rules
+      # Host tests again optimised like the firmware (-O2), with
+      # AddressSanitizer and UndefinedBehaviorSanitizer: a dangling
+      # reference that a -O0 build hides (image_fixtures.hpp seal(), PR 271)
+      # fails the job. An extra check: no threshold or rule changes.
+      - run: |
+          cmake -S host_tests -B "$RUNNER_TEMP/asan-build" \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DCMAKE_CXX_FLAGS="-O2 -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer" \
+            -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+          cmake --build "$RUNNER_TEMP/asan-build" --parallel "$(nproc)"
+          ctest --test-dir "$RUNNER_TEMP/asan-build" --output-on-failure
+        env:
+          ASAN_OPTIONS: detect_stack_use_after_return=1:strict_init_order=1

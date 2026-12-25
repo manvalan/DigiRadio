@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 269E-2C03-4628-AC1F
+// uses-cert: stamp-file GOLD 55B7-E270-1B7C-3195
 // Every address, limit, time and offset of the update page: no code here.
 "use strict";
 {
@@ -18,10 +18,15 @@
     // What the network is called when the radio did not say its name.
     safeApPrefix: "DigiRadio-SAFE",
     // What /api/health says of a radio without its recovery image: the slot
-    // is empty, or its installation is being tried again, or the old safe
-    // is being written again and no slot is sure.
+    // is empty. While the image is being installed (the stages of
+    // boot::nameOf, from the download on), tried again, or the old safe
+    // written again, no slot is sure either; the radio then refuses with
+    // recovery_installing.
     recoveryEmptySlot: "empty",
-    recoveryBusyStages: Object.freeze(["retrying", "restoring"]),
+    recoveryBusyStages: Object.freeze(["fetching", "verified", "erasing",
+      "writing", "sealing", "checking", "recording", "retrying",
+      "restoring"]),
+    recoveryInstallingError: "recovery_installing",
   });
 
   DR.limits = Object.freeze({

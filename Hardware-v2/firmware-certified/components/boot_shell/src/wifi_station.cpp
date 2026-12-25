@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEBF-309F-85AD-EAD3
+// uses-cert: stamp-file GOLD AA66-9F35-8B47-1D63
 /// @file
 /// Wi-Fi station: start once, configure, join; the link is sampled by tick.
 
@@ -45,6 +45,16 @@ bool isInFlight(StationPhase phase) noexcept
     return phase == StationPhase::JustJoined || phase == StationPhase::Grace;
 }
 
+/// No join in flight and no retry to wait for: a join put off is made at
+/// once.
+template <class StationPhase>
+// uses-cert: stamp GOLD F798-4737-8AB1-8459
+bool isIdle(StationPhase phase) noexcept
+{
+    return phase == StationPhase::NotJoined
+           || phase == StationPhase::Online;
+}
+
 /// True when the record holds exactly this network and password.
 // uses-cert: stamp GOLD 274F-03FE-265D-943A
 bool isRecorded(const boot::JoinedNetworkRecord& record,
@@ -56,13 +66,13 @@ bool isRecorded(const boot::JoinedNetworkRecord& record,
 
 }  // namespace
 
-// uses-cert: stamp GOLD DA1A-A4DD-5602-3398
+// uses-cert: stamp GOLD B0A7-F059-A843-0BAA
 WifiStation::WifiStation(IEspWifiApi& api, ScanTurn& turn) noexcept
     : api_(api), turn_(turn)
 {
 }
 
-// uses-cert: stamp GOLD FA60-12AD-5FA0-AC12
+// uses-cert: stamp GOLD ACEF-0A4E-3F7C-9F15
 std::expected<void, boot::BootError> WifiStation::connect(
     const boot::WifiCredentials& credentials)
 {
@@ -86,29 +96,32 @@ std::expected<void, boot::BootError> WifiStation::connect(
     return joined;
 }
 
-// uses-cert: stamp GOLD EEE0-800B-FDA4-5213
+// uses-cert: stamp GOLD 63D5-947C-6889-5C33
 bool WifiStation::isConnected() const
 {
     return !api_.ipAddress().empty();
 }
 
-// uses-cert: stamp GOLD 4C65-6A09-70D2-2DDB
+// uses-cert: stamp GOLD 1785-ADCF-D9BB-3108
 std::string WifiStation::ipAddress() const
 {
     return api_.ipAddress();
 }
 
-// uses-cert: stamp GOLD 2979-E483-8E10-0CC8
+// uses-cert: stamp GOLD CD42-1133-E946-2AF6
 const boot::JoinedNetworkRecord& WifiStation::joined() const noexcept
 {
     return joins_.accepted;
 }
 
-// uses-cert: stamp GOLD 0A73-EE04-8A64-14B2
+// uses-cert: stamp GOLD 733D-48B6-1C7B-6A00
 void WifiStation::tick(core::Instant<core::ms> now)
 {
-    if (joins_.pending && !isInFlight(phase_)) {
-        joinPendingIfFree();
+    if (!isConnected()) {
+        joins_.accepted.sawLinkDown();
+    }
+    if (joins_.pending && isIdle(phase_)) {
+        joinPendingIfFree(now);
         return;
     }
     if (phase_ == Phase::NotJoined) {
@@ -125,7 +138,7 @@ void WifiStation::tick(core::Instant<core::ms> now)
 /// A link that is not up moves the station along: the first sample starts
 /// the grace, the end of the grace or a lost link arms the first retry, an
 /// armed retry joins again once it is due.
-// uses-cert: stamp GOLD 9457-386B-23D6-320D
+// uses-cert: stamp GOLD AC96-7D13-8518-48F4
 void WifiStation::advance(core::Instant<core::ms> now)
 {
     switch (phase_) {
@@ -149,7 +162,7 @@ void WifiStation::advance(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 1489-26B7-E2B1-F61A
+// uses-cert: stamp GOLD D5AA-62E4-BD09-1134
 std::expected<void, boot::BootError> WifiStation::ensureStarted()
 {
     if (started_) {
@@ -166,10 +179,12 @@ std::expected<void, boot::BootError> WifiStation::ensureStarted()
 
 /// The record follows the settings of the driver: refused settings leave it
 /// as it was, settings taken with a refused join empty it.
-// uses-cert: stamp GOLD 4ED0-E175-9D9A-681A
+// uses-cert: stamp GOLD F3A6-3C58-3611-02D0
 std::expected<void, boot::BootError> WifiStation::joinWith(
     const boot::WifiCredentials& credentials)
 {
+    const auto link =
+        isConnected() ? boot::LinkAtJoin::Up : boot::LinkAtJoin::Down;
     const auto configured = api_.configure(credentials.ssid(),
                                            credentials.password().reveal());
     if (!configured) {
@@ -181,26 +196,29 @@ std::expected<void, boot::BootError> WifiStation::joinWith(
         return std::unexpected(connectFailed(joined.error()));
     }
     phase_ = Phase::JustJoined;
-    joins_.accepted.keep(credentials);
+    joins_.accepted.keep(credentials, link);
     return {};
 }
 
-/// The join stays due until the driver takes it. A put off or refused join
-/// is no failed attempt: the backoff does not move.
-// uses-cert: stamp GOLD D8D5-26A2-0E8C-B08C
-void WifiStation::joinPendingIfFree()
+/// The join stays due until the driver takes it. A put off join is no
+/// failed attempt, and neither is a refused one, unless the link is already
+/// lost: then the join goes on waiting with the retries.
+// uses-cert: stamp GOLD EFF9-46DF-01A0-4253
+void WifiStation::joinPendingIfFree(core::Instant<core::ms> now)
 {
     if (!turn_.tryTake()) {
         return;
     }
     if (joinWith(*joins_.pending)) {
         joins_.pending.reset();
+    } else if (phase_ == Phase::Online && !isConnected()) {
+        armRetry(now);
     }
     turn_.release();
 }
 
 /// The first wait of a lost link counts from the sample that saw it lost.
-// uses-cert: stamp GOLD CA80-F12C-85E3-C882
+// uses-cert: stamp GOLD 7D36-FF24-C616-51BB
 void WifiStation::armRetry(core::Instant<core::ms> now)
 {
     nextJoin_ = now + policy_.nextDelay();
@@ -214,14 +232,19 @@ void WifiStation::armRetry(core::Instant<core::ms> now)
 /// covers the call only and is given back as soon as esp_wifi_connect
 /// returns, not when the link is up: holding it until then would leave the
 /// setup page without a scan for many seconds, and with wrong credentials
-/// for ever.
-// uses-cert: stamp GOLD 6363-FD76-A7DD-413A
+/// for ever. A join put off takes the place of the retry, so that the driver
+/// is never given settings more often than the backoff allows.
+// uses-cert: stamp GOLD 8420-76BB-0B07-47FF
 void WifiStation::retryIfDue(core::Instant<core::ms> now)
 {
     if (!isDue(now, nextJoin_) || !turn_.tryTake()) {
         return;
     }
-    static_cast<void>(api_.join());
+    if (!joins_.pending) {
+        static_cast<void>(api_.join());
+    } else if (joinWith(*joins_.pending)) {
+        joins_.pending.reset();
+    }
     turn_.release();
     nextJoin_ = now + policy_.nextDelay();
     policy_.recordFailure();

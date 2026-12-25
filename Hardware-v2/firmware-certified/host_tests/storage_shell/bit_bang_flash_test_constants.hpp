@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 62E9-41C2-AB9F-20C7
+// uses-cert: stamp-file GOLD 7AD4-453C-BE90-929C
 /// @file
 /// Values of the tests of the hand-driven transport of U3. This file holds
 /// values only.
 #pragma once
 
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace storage_test {
 
@@ -26,5 +28,11 @@ inline constexpr std::int64_t kYieldStepMs = 5;
 inline constexpr int kHalfPage = 128;
 /// Bytes of a sector that are erased before the power fails.
 inline constexpr int kHalfSector = 2048;
+
+/// The longest wait for the pads that the plan of the filesystem gives
+/// (filesystem.md): kPadLeaseWait must stay at it.
+inline constexpr core::Delay<core::ms> kPlannedPadLeaseWait{1000};
+/// What a give-up may come after the end of its wait, on a busy host.
+inline constexpr core::Delay<core::ms> kPadGiveUpSlack{300};
 
 }  // namespace storage_test

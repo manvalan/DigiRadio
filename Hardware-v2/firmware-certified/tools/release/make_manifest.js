@@ -1,13 +1,18 @@
-// uses-cert: stamp-file GOLD 117C-BD85-5BB2-6776
+// uses-cert: stamp-file GOLD 7A3D-243C-C2E1-357B
 // Writes manifest.json, next to the .bin, for a release of the firmware:
 //   node tools/release/make_manifest.js <image.bin> <version> <notes> <url>
 //        [--released <who said yes, and when>]
+//        [--recovery <recovery.bin> <its version>] [--previous <manifest>]
 // <url> is the folder of the site the .bin is served from, ending with "/".
 // --released lists the image as one Michele already tried: the radio then
 // confirms it after its checks, five minutes of listening and ten of
 // uptime, without the hour. Only a plain version ("v" and three numbers)
 // may be released, and the reference to his yes is written in the manifest
 // as "released_by".
+// --recovery lists the recovery image, served from the same folder, under
+// "recovery". Once published that entry is never dropped, only replaced:
+// without --recovery, --previous (the manifest now on the site) gives the
+// entry that is copied.
 // The image is read and checked with the same code as the update page, so
 // that no value is copied by hand. Nothing is published.
 "use strict";
@@ -23,8 +28,14 @@ shared.forEach((name) => require(path.join(__dirname,
 const DR = globalThis.DR;
 
 const usage = "Uso: make_manifest.js <immagine.bin> <versione> <note> <url>" +
-  " [--released <riferimento al sì>]";
-const releasedFlag = "--released";
+  " [--released <riferimento al sì>]" +
+  " [--recovery <recupero.bin> <versione>] [--previous <manifest.json>]";
+// Each flag, with the names of the values that follow it.
+const flags = Object.freeze({
+  "--released": ["releasedBy"],
+  "--recovery": ["recoveryBinary", "recoveryVersion"],
+  "--previous": ["previous"],
+});
 const plainVersion = /^v\d+\.\d+\.\d+$/;
 
 // uses-cert: stamp GOLD 59D5-06DC-145D-7F05
@@ -62,9 +73,57 @@ function releaseOf(approved, version, releasedBy) {
   return { released: approved, released_by: releasedBy };
 }
 
+// A recovery entry the radio takes: served from the firmware folder of the
+// site, and no larger than an image.
+// uses-cert: stamp GOLD 1AB7-5CA3-9A57-4D3E
+function checkedRecovery(recovery) {
+  const folder = DR.config.siteBase + DR.config.firmwarePath;
+  if (typeof recovery.url !== "string" || !recovery.url.startsWith(folder)) {
+    fail(`Il recupero va servito da ${folder}.`);
+  }
+  if (!(recovery.size > 0 && recovery.size <= DR.limits.imageBytes)) {
+    fail("Il recupero è troppo grande.");
+  }
+  return recovery;
+}
+
+// The entry of a recovery image served from the folder.
+// uses-cert: stamp GOLD 04F4-B7BD-B0CC-9FEE
+function recoveryOf(binary, version, folder) {
+  const image = new Uint8Array(fs.readFileSync(binary));
+  if (!DR.image.isApp(image)) {
+    fail("Il recupero non è un firmware.");
+  }
+  if (DR.image.version(image) !== version) {
+    fail(`La versione nel recupero è ${DR.image.version(image)}.`);
+  }
+  return checkedRecovery({
+    version,
+    url: folder + path.basename(binary),
+    size: image.length,
+    sha256: DR.sha256Hex(image),
+    approved: [DR.image.appendedDigest(image)],
+  });
+}
+
+// The recovery member: the new image, or the entry already published.
+// uses-cert: stamp GOLD B2AD-A5DC-477F-1F6D
+function recoveryMember(options, folder) {
+  if (options.recoveryBinary !== undefined) {
+    return { recovery: recoveryOf(options.recoveryBinary,
+      options.recoveryVersion, folder) };
+  }
+  if (options.previous === undefined) {
+    return {};
+  }
+  const published = JSON.parse(fs.readFileSync(options.previous, "utf8"));
+  return published.recovery === undefined ? {}
+    : { recovery: checkedRecovery(published.recovery) };
+}
+
 // The text of the manifest, as the radio and the page will read it.
-// uses-cert: stamp GOLD E126-945D-E621-14EE
-function manifestText(image, { version, notes, url, releasedBy }) {
+// uses-cert: stamp GOLD 0964-BB67-7AF3-01C8
+function manifestText(image, { version, notes, url, releasedBy, recovery }) {
   const approved = [approvalOf(image, version)];
   const text = `${JSON.stringify({
     schema: 1,
@@ -77,37 +136,53 @@ function manifestText(image, { version, notes, url, releasedBy }) {
     notes,
     approved,
     ...releaseOf(approved, version, releasedBy),
+    ...recovery,
   }, null, 2)}\n`;
-  DR.parseManifest(new TextEncoder().encode(text));
+  const bytes = new TextEncoder().encode(text);
+  if (bytes.length > DR.limits.manifestBytes) {
+    fail(`Il manifest supera ${DR.limits.manifestBytes} byte.`);
+  }
+  DR.parseManifest(bytes);
   return text;
 }
 
-// The reference after --released, or undefined when the flag is absent.
-// uses-cert: stamp GOLD C0BA-ED7E-4868-D578
-function releasedByOf(extra) {
-  if (extra.length === 0) {
-    return undefined;
+// The values of the flags after the four arguments: each flag at most once,
+// with all its values.
+// uses-cert: stamp GOLD 1996-1AFD-31D1-F60E
+function optionsOf(extra) {
+  const options = {};
+  for (let at = 0; at < extra.length;) {
+    const names = flags[extra[at]];
+    if (names === undefined || names[0] in options ||
+        at + names.length >= extra.length) {
+      fail(usage);
+    }
+    // uses-cert: stamp GOLD 9928-2686-0C96-AF6A
+    names.forEach((name, index) => {
+      options[name] = extra[at + 1 + index];
+    });
+    at += 1 + names.length;
   }
-  if (extra.length !== 2 || extra[0] !== releasedFlag) {
-    fail(usage);
-  }
-  return extra[1];
+  return options;
 }
 
-// uses-cert: stamp GOLD B132-B8CA-6EBE-0864
+// uses-cert: stamp GOLD 3755-06A4-7DCE-72DC
 function write(args) {
   const [binary, version, notes, folder, ...extra] = args;
   if (folder === undefined) {
     fail(usage);
   }
-  const releasedBy = releasedByOf(extra);
+  const options = optionsOf(extra);
   if (!folder.endsWith("/")) {
     fail("L'indirizzo deve finire con \"/\".");
   }
   const image = new Uint8Array(fs.readFileSync(binary));
   const url = folder + path.basename(binary);
+  const text = manifestText(image, { version, notes, url,
+    releasedBy: options.releasedBy,
+    recovery: recoveryMember(options, folder) });
   fs.writeFileSync(path.join(path.dirname(binary), DR.config.manifestName),
-    manifestText(image, { version, notes, url, releasedBy }));
+    text);
 }
 
 try {
