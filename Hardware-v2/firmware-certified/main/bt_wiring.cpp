@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31FA-D6AC-CEED-4014
+// uses-cert: stamp-file GOLD 8C1B-D6B4-EFA4-6818
 /// @file
 /// The Bluetooth output of the board.
 #include "bt_wiring.hpp"
@@ -12,6 +12,29 @@
 #include "wiring.hpp"
 
 namespace firmware {
+
+/// The routes read and write the same cells as the service of the module.
+// uses-cert: stamp GOLD FCC4-EEED-4C68-CB2A
+BtModuleViews::BtModuleViews(const boot::BtStatusCell& status,
+                             const bt1058::BtLinkStateCell& link,
+                             bt1058::BtPairRequestCell& pairRequest,
+                             const core::IMonotonicClock& clock) noexcept
+    : statusEndpoint({status, link}),
+      pairEndpoint({pairRequest, status}),
+      check(status, clock)
+{
+}
+
+/// The speaker side stands on the same cells, and on the NVS seam.
+// uses-cert: stamp GOLD CE52-E95E-8552-6104
+Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
+                     const core::IMonotonicClock& clock,
+                     boot::IDelay& delay) noexcept
+    : views(status, cells.state, pairRequest, clock),
+      speaker(BtSpeakerParts{nvs, clock, delay, status, cells.state,
+                             {pairRequest, jobs}})
+{
+}
 
 // uses-cert: stamp GOLD B4CD-5B83-9259-6FBA
 BtProfileStore::BtProfileStore(boot_shell::IEspNvsApi& nvs)

@@ -247,7 +247,7 @@ struct Maintenance {
 
 /// What reads the published state of the module by itself: its two routes of
 /// the boot server and its diag check.
-// uses-cert: stamp GOLD 6FFA-4078-A4EA-C942
+// uses-cert: stamp GOLD BE20-18A7-9348-AA35
 struct BtModuleViews {
     /// Builds them over the cells.
     BtModuleViews(const boot::BtStatusCell& status,
@@ -277,7 +277,7 @@ struct BtLinkCells {
 /// The Bluetooth module as the rest of the board sees it: where it is, the
 /// member of the health card that shows it, the orders to its task and the
 /// speaker side.
-// uses-cert: stamp GOLD 7F15-8E4D-CF37-FC08
+// uses-cert: stamp GOLD D359-20B9-5386-6A93
 struct Bluetooth {
     /// Builds the views and the speaker side over the cells; reads and
     /// writes nothing.

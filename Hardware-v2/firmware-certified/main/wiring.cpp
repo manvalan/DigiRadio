@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 803A-9F55-D5AD-4931
+// uses-cert: stamp-file GOLD 10D0-6909-7CDA-ED2D
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -192,29 +192,6 @@ HealthMembers::HealthMembers(const Foundations& base)
                base.maintenance.start.brownouts,
                base.persistence.boot.restartPending),
       apSection(base.maintenance.start.apState)
-{
-}
-
-/// The routes read and write the same cells as the service of the module.
-// uses-cert: stamp GOLD D602-CB42-D33A-C061
-BtModuleViews::BtModuleViews(const boot::BtStatusCell& status,
-                             const bt1058::BtLinkStateCell& link,
-                             bt1058::BtPairRequestCell& pairRequest,
-                             const core::IMonotonicClock& clock) noexcept
-    : statusEndpoint({status, link}),
-      pairEndpoint({pairRequest, status}),
-      check(status, clock)
-{
-}
-
-/// The speaker side stands on the same cells, and on the NVS seam.
-// uses-cert: stamp GOLD 7DBC-CEB9-3023-4CB2
-Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
-                     const core::IMonotonicClock& clock,
-                     boot::IDelay& delay) noexcept
-    : views(status, cells.state, pairRequest, clock),
-      speaker(BtSpeakerParts{nvs, clock, delay, status, cells.state,
-                             {pairRequest, jobs}})
 {
 }
 

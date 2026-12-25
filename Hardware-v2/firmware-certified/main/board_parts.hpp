@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45BF-0C09-DEB6-2921
+// uses-cert: stamp-file GOLD 3ED5-0951-9CB0-1402
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -68,6 +68,7 @@
 #include "battery_routes.hpp"
 #include "bt_speaker_side.hpp"
 #include "power_stores.hpp"
+#include "services_views.hpp"
 #include "u3_wiring.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
@@ -430,35 +431,6 @@ struct ApiSide {
     LongSide& longWork;
     /// Adds the routes to the server; started after the boot server.
     net_shell::ApiServer server;
-};
-
-/// What the power side takes of the start.
-// uses-cert: stamp GOLD 7AD0-5726-2E7C-EAFC
-struct PowerViews {
-    /// Where the power monitor publishes.
-    power::PowerStatusCell& status;
-    /// Whether the board is about to reboot.
-    const boot::IRestartPending& restartPending;
-};
-
-/// What the services read of the start: the network stack, the analog gate
-/// and the Bluetooth speaker.
-// uses-cert: stamp GOLD 8C76-9DE7-AD76-EFAC
-struct ServicesViews {
-    /// Whether the network stack started.
-    const boot::NetworkStackStatusCell& stack;
-    /// The view of the analog gate.
-    const analog_views::AnalogGateView& analog;
-    /// What the system routes of the API take.
-    SystemSources system;
-    /// The read of the release site, submitted to the long worker.
-    composition::SiteReadJob& siteJob;
-    /// The Bluetooth speaker, built with the board.
-    BtPorts bluetooth;
-    /// The health cell and the pending restart, for the power side.
-    PowerViews power;
-    /// The Bluetooth speaker, for the idle switch-off.
-    const svc::ISpeakerListening& speaker;
 };
 
 /// The announcement of the board on the local network, tried again at a slow
