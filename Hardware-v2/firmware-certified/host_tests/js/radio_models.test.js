@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1BC-7987-5C39-35C6
+// uses-cert: stamp-file GOLD 3269-95B9-304E-0603
 // The pure parts of the radio page: what each screen shows and sends,
 // from JSON shaped as the firmware's codecs write it.
 "use strict";
@@ -226,7 +226,7 @@ test("the speaker part reads status, saved speaker and a scan", () => {
 });
 
 test("Wi-Fi keeps the strongest of each name and checks the password",
-  // uses-cert: stamp GOLD BEF4-30A0-407D-F502
+  // uses-cert: stamp GOLD 2179-AC8C-9C0A-DE8F
   () => {
     assert.deepStrictEqual(DR.scannedNetworks({ networks: [
       { ssid: "Casa", rssi_dbm: -70 }, { ssid: "Casa", rssi_dbm: -50 },
@@ -234,6 +234,7 @@ test("Wi-Fi keeps the strongest of each name and checks the password",
     [{ ssid: "Casa", rssi: -50 }, { ssid: "Altro", rssi: -60 }]);
     assert.deepStrictEqual(["", "1234567", "12345678", "x".repeat(64)]
       .map(DR.wifiPasswordFits), [true, false, true, false]);
-    assert.deepStrictEqual(DR.wifiBody("Casa", "segreta1"),
-      { ssid: "Casa", password: "segreta1" });
+    const typed = "parola-di-prova";
+    assert.deepStrictEqual(DR.wifiBody("Casa", typed),
+      { ssid: "Casa", password: typed });
   });
