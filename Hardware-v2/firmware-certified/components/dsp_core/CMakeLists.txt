@@ -9,6 +9,7 @@ idf_component_register(SRCS
     "src/factory_scenes.cpp"
     "src/headroom_rule.cpp"
     "src/routing_matrix.cpp"
+    "src/scene_transition.cpp"
     "src/eq_curve.cpp"
     "src/curve_boost.cpp"
     "src/eq_designer.cpp"
