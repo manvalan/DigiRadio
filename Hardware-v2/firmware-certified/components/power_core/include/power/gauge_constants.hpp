@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B07-5DE7-26DA-F8D3
+// uses-cert: stamp-file GOLD 53DF-450C-B6D7-D5CB
 /// @file
 /// Configuration of the MAX17048 on this board (batteria/02-analisi-
 /// piano.md, 2.c). Values only, so that every number has one name.
@@ -25,8 +25,14 @@ constexpr GaugeWord kBoardVoltageAlertWord{0xA5D7};
 /// VRESET/ID high byte: VRESET 2.52 V (63 x 40 mV), close to the 2.5 V the
 /// datasheet gives for a battery that is not removed (p.13): the gauge
 /// lives on BAT, so removing the cell resets it anyway; Dis 1 saves 0.5 uA
-/// in hibernate (p.13).
+/// in hibernate (p.13), which kBoardHibernateWord turns off.
 constexpr GaugeWord kBoardResetWord{0x7F00};
+
+/// HIBRT: both thresholds 0, the gauge never hibernates. Benefit: VCELL and
+/// SOC update every 250 ms instead of every 45 s. Cost: about 20 uA more
+/// (23 uA active against 3-4 uA in hibernate, MAX17048 datasheet p.2),
+/// about 0.5 mAh a day on the 3000 mAh cell.
+constexpr GaugeWord kBoardHibernateWord{0x0000};
 
 /// Lowest CRATE, in steps, that gives a time to empty or to full: below
 /// 0.5 %/h (3 x 0.208) the estimate is days away and means nothing.
