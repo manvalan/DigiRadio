@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7AC1-AC83-C2E6-2EF2
+// uses-cert: stamp-file GOLD 20C5-36E0-72E6-84FF
 // Before the radio is touched: what stops the update.
 "use strict";
 const test = require("node:test");
@@ -206,9 +206,9 @@ test("while its recovery image is written the radio is not updated",
   });
 
 test("a radio with its recovery image, or without the card, is offered",
-  // uses-cert: stamp GOLD A96F-2A61-ED41-E60F
+  // uses-cert: stamp GOLD BE28-5786-0D2F-1704
   async () => {
-    for (const recovery of [null, { stage: "idle", slot: "installed" }]) {
+    for (const recovery of [null, { stage: "idle", slot: "safe" }]) {
       const world = new FakeWorld();
       world.recovery = recovery;
       const flow = new DR.UpdateFlow(world.deps());
