@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 627F-035B-5B11-CE47
+// uses-cert: stamp-file GOLD 96B5-A855-6948-45A2
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "api/api_constants.hpp"
+#include "boot/boot_constants.hpp"
 #include "core/quantity.hpp"
 
 namespace dsp_ports {
@@ -35,6 +36,31 @@ constexpr std::chrono::milliseconds kRouteCommandTimeout{430};
 /// task, its writes included. With two commands of kCommandTimeout, the most
 /// one call needs, it stays within the reply time of the HTTP ports.
 constexpr std::chrono::milliseconds kSoundCommandTimeout{180};
+
+/// Longest wait for a change of strips or of scene. Worst case measured on
+/// the host bench (command_timing_tests): every strip from closed and muted
+/// to +12 dB, failing on any transfer and written back, with the switch of
+/// the optical power and the tick that takes the command: 634 ms.
+constexpr std::chrono::milliseconds kSceneCommandTimeout{700};
+
+/// Longest wait for a change of curve (command_timing_tests): ten stages
+/// loaded and read back, the cross of the banks and, failing, the way back,
+/// with the tick that takes the command: 177 ms.
+constexpr std::chrono::milliseconds kCurveCommandTimeout{250};
+
+/// Longest wait for a correction (command_timing_tests): the mute, eight
+/// stages and, failing, the old correction again, with the tick that takes
+/// the command: 123 ms.
+constexpr std::chrono::milliseconds kCorrectionCommandTimeout{200};
+
+/// No command of the DSP task may hold it for half of the time after which a
+/// silent task is restarted; it takes one command in each tick.
+static_assert(kSceneCommandTimeout
+                  < std::chrono::milliseconds{
+                        boot::kHeartbeatTimeout.value()} / 2
+              && kCurveCommandTimeout <= kSceneCommandTimeout
+              && kCorrectionCommandTimeout <= kSceneCommandTimeout,
+              "a mixer command must leave the heartbeat in time");
 
 /// Most commands of one change of the mixer: a trim for each input, the
 /// source mute, the volume and the output mute.

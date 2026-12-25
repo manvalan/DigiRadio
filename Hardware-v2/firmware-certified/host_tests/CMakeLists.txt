@@ -853,6 +853,11 @@ add_library(dsp_core
   ../components/dsp_core/src/bypass_controls.cpp
   ../components/dsp_core/src/after_download.cpp
   ../components/dsp_core/src/scene_step_player.cpp
+  ../components/dsp_core/src/scene_lowering.cpp
+  ../components/dsp_core/src/scene_undo.cpp
+  ../components/dsp_core/src/scene_playback.cpp
+  ../components/dsp_core/src/speaker_correction_writer.cpp
+  ../components/dsp_core/src/scene_desk.cpp
   ../components/dsp_core/src/source_crossfade.cpp
   ../components/dsp_core/src/eq_bank_switch.cpp
   ../components/dsp_core/src/stage_load.cpp
@@ -967,6 +972,9 @@ add_executable(dsp_core_tests
   dsp_core/bypass_controls_tests.cpp
   dsp_core/after_download_tests.cpp
   dsp_core/scene_step_player_tests.cpp
+  dsp_core/scene_playback_tests.cpp
+  dsp_core/speaker_correction_writer_tests.cpp
+  dsp_core/scene_desk_tests.cpp
   dsp_core/source_crossfade_tests.cpp
   dsp_core/beep_route_tests.cpp
   dsp_core/strip_start_tests.cpp
@@ -2986,6 +2994,7 @@ add_executable(dsp_ports_tests
   dsp_ports/bridge_health_section_tests.cpp
   dsp_ports/command_call_tests.cpp
   dsp_ports/crossfade_timing_tests.cpp
+  dsp_ports/command_timing_tests.cpp
   dsp_ports/dsp_diag_check_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
   dsp_ports/end_to_end_tests.cpp

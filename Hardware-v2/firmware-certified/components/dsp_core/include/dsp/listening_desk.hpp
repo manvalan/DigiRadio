@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF43-2E5F-6723-3FC1
+// uses-cert: stamp-file GOLD 75FB-3615-B413-9C53
 /// @file
 /// What the listener hears on program v6: one input or the beep.
 #pragma once
@@ -40,7 +40,7 @@ struct DeskPorts {
 /// the only open one, at the level the user gave it. It belongs to the task
 /// that owns the bus. It never touches the source mute: a change asked while
 /// the source is muted is heard at the unmute.
-// uses-cert: stamp GOLD C6D8-9D17-C5ED-E827
+// uses-cert: stamp GOLD A456-24F6-7B57-B90F
 class ListeningDesk {
 public:
     /// The state of a downloaded program: the radio is listened, every input
@@ -61,24 +61,38 @@ public:
     /// writes nothing.
     std::expected<void, DspError> restore();
 
-    /// The levels given.
-    // uses-cert: stamp GOLD D350-4B43-F9B7-EF51
-    [[nodiscard]] const InputLevels& levels() const noexcept
+    /// The levels given, held in the range of a trim.
+    [[nodiscard]] InputLevels levels() const;
+
+    /// Every strip as the program was last brought to hold it. The level of
+    /// the speaker is not its own: it is the volume's.
+    // uses-cert: stamp GOLD 0B52-E09F-F231-8A8C
+    [[nodiscard]] const mixer::MixScene& scene() const noexcept
     {
-        return levels_;
+        return scene_;
     }
+
+    /// The input of the source listened.
+    // uses-cert: stamp GOLD 9C4A-4E05-9703-5D67
+    [[nodiscard]] MixerInput listened() const noexcept { return listened_; }
+
+    /// Takes the scene another writer brought the program to: an input left
+    /// open keeps its gain as the level given to it.
+    void adopt(const mixer::MixScene& playing);
+
+    /// Brings back a cross left part way, before another writes the strips.
+    [[nodiscard]] std::expected<void, DspError> settle();
 
 private:
     std::expected<void, DspError> listenTo(MixerInput input);
     std::expected<void, DspError> cross(MixerInput input);
     mixer::SourceChange changeTo(MixerInput input) const;
-    void adopt(const mixer::SourceChange& change);
 
     DeskPorts ports_;
     mixer::SourceCrossfade crossfade_;
     BeepRoute beep_;
     mixer::MixScene scene_;
-    InputLevels levels_;
+    std::array<mixer::ChannelGain, kMixerStripCount> levels_;
     MixerInput listened_ = MixerInput::Radio;
 };
 

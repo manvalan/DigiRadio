@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37A1-8069-95E4-6E08
+// uses-cert: stamp-file GOLD F5CB-DFD7-C15C-68A1
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -20,6 +20,7 @@
 #include "dsp/meter_sweeper.hpp"
 #include "dsp/mixer_chip_state.hpp"
 #include "dsp/path_controls.hpp"
+#include "dsp/scene_desk.hpp"
 #include "dsp/sound_controls.hpp"
 #include "dsp/toslink_power.hpp"
 #include "dsp/program_origin.hpp"
@@ -29,7 +30,7 @@ namespace dsp {
 
 /// What acts on the sound of the running program. All of them must outlive
 /// the tick.
-// uses-cert: stamp GOLD AFD7-56DC-A2A0-6619
+// uses-cert: stamp GOLD 88BE-41EF-7895-F8D8
 struct SoundPorts {
     /// Enhancement and dynamics commands.
     SoundControls& sound;
@@ -37,8 +38,8 @@ struct SoundPorts {
     PathControls& paths;
     /// The wanted equalizer, over the same service.
     FeatureApplier& features;
-    /// What is heard: the input or the beep.
-    ListeningDesk& desk;
+    /// Mixer, equalizer and outputs, and the source listened.
+    mixer::SceneDesk& scenes;
     /// The optical output, to tell what it is known to be; may be absent.
     const mixer::ToslinkPower* optical = nullptr;
 };
@@ -77,7 +78,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD 187F-D33B-F9B5-194E
+// uses-cert: stamp GOLD B278-35FE-4DFA-76D7
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick. The sweeper must outlive the

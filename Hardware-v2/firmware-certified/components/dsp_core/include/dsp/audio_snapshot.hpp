@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC09-C280-4E30-6138
+// uses-cert: stamp-file GOLD EC00-38BB-DC82-25B5
 /// @file
 /// Copy of the DSP status for tasks that may not use the bus.
 #pragma once
@@ -18,6 +18,7 @@
 #include "dsp/sound_settings.hpp"
 
 #include "dsp/optical_state.hpp"
+#include "dsp/playing_sound.hpp"
 
 namespace dsp {
 
@@ -43,7 +44,7 @@ struct DspSnapshot {
 };
 
 /// Last published status. The DSP task publishes; any task reads.
-// uses-cert: stamp GOLD 7C77-B273-5AF8-C18D
+// uses-cert: stamp GOLD 9F36-3D83-D3D6-6F64
 class AudioSnapshot {
 public:
     /// Replaces the status.
@@ -68,6 +69,12 @@ public:
     /// What the optical output was known to be, if anybody switches it.
     [[nodiscard]] std::optional<mixer::OpticalState> optical() const;
 
+    /// Replaces the sound that plays.
+    void publishSound(const PlayingSound& playing);
+
+    /// The sound published last; none before the first tick that ran.
+    [[nodiscard]] std::optional<PlayingSound> sound() const;
+
     /// A copy of the status published last.
     [[nodiscard]] DspSnapshot latest() const;
 
@@ -77,6 +84,7 @@ private:
     std::optional<MeterSweep> meters_{};
     std::optional<MixerChipState> mixer_{};
     std::optional<mixer::OpticalState> optical_{};
+    std::optional<PlayingSound> sound_{};
 };
 
 }  // namespace dsp

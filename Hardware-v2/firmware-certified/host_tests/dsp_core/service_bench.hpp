@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7687-5EA1-A1CF-B278
+// uses-cert: stamp-file GOLD ACF6-DC53-7E8E-A7D0
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -11,6 +11,7 @@
 #include <utility>
 #include <vector>
 
+#include "mixing_bench.hpp"
 #include "dsp/compressor_setup.hpp"
 #include "dsp/core_probe.hpp"
 #include "dsp/dsp_service.hpp"
@@ -112,22 +113,33 @@ struct Parts {
 
 /// The equalizer of the running program, the owner of the wanted sound and
 /// the setup of a downloaded program.
-// uses-cert: stamp GOLD 901D-93FA-502D-4866
+// uses-cert: stamp GOLD 928E-E936-BC4D-BB50
 struct SoundBench {
     /// Over the bus and delay of the task.
-    // uses-cert: stamp GOLD 324B-DDE5-7492-810B
+    // uses-cert: stamp GOLD 937B-7238-4259-D96C
     SoundBench(dsp::IAdauBus& bus, dsp::IDspDelay& delay,
                const dsp::ICoreProbe& probe)
-        : safeload(bus, delay),
-          inputs(safeload, delay),
-          banks({safeload, bus, probe, delay, inputs}),
-          desk({safeload, inputs, banks, probe}),
-          compressor(bus, delay) {}
+        : writers(bus, delay),
+          banks({writers.safeload, bus, probe, delay, writers.inputs}),
+          desk({writers.safeload, writers.inputs, banks, probe}),
+          compressor(bus, delay),
+          mixing({writers.safeload, bus, delay, desk, features, banks,
+                  writers.inputs}) {}
 
-    /// Safeload over the bus.
-    dsp::SafeloadWriter safeload;
-    /// Writer of the input strips.
-    dsp::mixer::InputStripWriter inputs;
+    /// Safeload over the bus, and the writer of the input strips.
+    // uses-cert: stamp GOLD 30E5-6F66-9486-898A
+    struct Writers {
+        /// Over the bus and delay of the task.
+        // uses-cert: stamp GOLD 3E41-B846-D032-F0C4
+        Writers(dsp::IAdauBus& bus, dsp::IDspDelay& delay)
+            : safeload(bus, delay), inputs(safeload, delay) {}
+
+        dsp::SafeloadWriter safeload;
+        dsp::mixer::InputStripWriter inputs;
+    };
+
+    /// The writers.
+    Writers writers;
     /// The two banks of the equalizer.
     dsp::mixer::EqBankSwitch banks;
     /// The wanted sound.
@@ -136,6 +148,8 @@ struct SoundBench {
     dsp::ListeningDesk desk;
     /// The curve of a downloaded program.
     dsp::CompressorSetup compressor;
+    /// Mixer, equalizer and outputs.
+    MixingBench mixing;
     /// What completes the downloaded program.
     dsp::SoundRestoringSetup startup{compressor, features, desk};
 };

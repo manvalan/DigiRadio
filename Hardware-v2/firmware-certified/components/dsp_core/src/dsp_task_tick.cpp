@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BDC-6DF8-25DB-ADBC
+// uses-cert: stamp-file GOLD A942-A11B-323E-22C8
 /// @file
 /// One period of the DSP task.
 
@@ -15,7 +15,7 @@ namespace dsp {
 namespace {
 
 /// Carries out each kind of command on the controls.
-// uses-cert: stamp GOLD 0487-798A-36DD-7863
+// uses-cert: stamp GOLD 8552-34B3-2CF6-5026
 struct CommandRunner {
     /// The controls of the running program.
     AudioControls& controls;
@@ -44,11 +44,11 @@ struct CommandRunner {
     }
 
     /// Crosses to the source, with no mute of its own.
-    // uses-cert: stamp GOLD A695-AA0D-C6E8-290E
+    // uses-cert: stamp GOLD 2A96-936E-07A1-D3A2
     std::expected<void, DspError> operator()(
         const SetSourceIndex& wanted) const
     {
-        return sounds.desk.listen(wanted.source);
+        return sounds.scenes.listen(wanted.source);
     }
 
     /// Changes the sound.
@@ -70,6 +70,14 @@ struct CommandRunner {
     std::expected<void, DspError> operator()(const ChangeFeature& wanted) const
     {
         return sounds.features.change(wanted.change);
+    }
+
+    /// Changes the mixer, the equalizer or an output.
+    // uses-cert: stamp GOLD 0BC5-6882-8572-36A2
+    std::expected<void, DspError> operator()(
+        const mixer::MixCommand& wanted) const
+    {
+        return sounds.scenes.run(wanted);
     }
 
     /// Makes an input sound its own way, one owner after the other.
@@ -200,7 +208,7 @@ void DspTaskTick::refuseForeign()
     ports_.mailbox.abandonInFlight(DspError::ForeignProgram);
 }
 
-// uses-cert: stamp GOLD 7D6B-71A2-99B2-3BCC
+// uses-cert: stamp GOLD 31FA-DD92-2A20-E7BF
 void DspTaskTick::publish()
 {
     // Timed here: a start or a command may have taken long.
@@ -210,6 +218,7 @@ void DspTaskTick::publish()
         ports_.sounds.features.desired()});
     ports_.snapshot.publishMeters(meters_.latest());
     ports_.snapshot.publishMixer(mixer_);
+    ports_.snapshot.publishSound(ports_.sounds.scenes.playing());
     const mixer::ToslinkPower* optical = ports_.sounds.optical;
     ports_.snapshot.publishOptical(
         optical != nullptr ? std::optional{optical->state()} : std::nullopt);
@@ -243,7 +252,7 @@ void DspTaskTick::followUpdate()
 /// The gate: every command reaches the chip through here. The current volume
 /// and trims are what the chip was last read to hold, not what was last
 /// asked.
-// uses-cert: stamp GOLD FA43-9B70-2D8C-1EF3
+// uses-cert: stamp GOLD 16F6-67A2-D400-FCBF
 std::optional<DspError> DspTaskTick::heldRefusal(const AudioCommand& command)
 {
     // Asked again: an update may have begun since the tick started.
@@ -251,8 +260,9 @@ std::optional<DspError> DspTaskTick::heldRefusal(const AudioCommand& command)
     const auto reason = ports_.sharers.hold.reason();
     const std::optional<double> current =
         audio_ ? std::optional{audio_->volumeDb} : std::nullopt;
-    const MixerChipState* chip = mixer_ ? &*mixer_ : nullptr;
-    if (!reason || !opensSound(command, current, chip)) {
+    const mixer::MixScene playing = ports_.sounds.scenes.playing().scene;
+    if (!reason || !opensSound(
+            command, current, mixer_ ? &*mixer_ : nullptr, &playing)) {
         return std::nullopt;
     }
     return heldError(*reason);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E73-67AF-7BEC-DBB9
+// uses-cert: stamp-file GOLD 51F6-2833-5DAC-635E
 /// @file
 /// Closing and lowering pass; everything else opens.
 
@@ -8,18 +8,22 @@
 #include <utility>
 #include <variant>
 
+#include "dsp/scene_lowering.hpp"
+
 namespace dsp {
 
 namespace {
 
 /// Answers whether one command opens the sound. The template is the answer
 /// to every command without its own: refused by default.
-// uses-cert: stamp GOLD 2ED3-5EA1-C0AF-5989
+// uses-cert: stamp GOLD E590-B950-4C36-651C
 struct Opens {
     /// Volume on the chip, nothing when unknown.
     std::optional<double> currentDb;
     /// Trims of the inputs, null when unknown.
     const MixerChipState* chip;
+    /// The scene that plays, null when unknown.
+    const mixer::MixScene* playing;
 
     /// Any command not named below.
     template <class Command>
@@ -56,6 +60,18 @@ struct Opens {
                 < chip->trims[std::to_underlying(wanted.input)].decibels());
     }
 
+    /// A change of strips passes when it only closes or lowers; a scene, a
+    /// curve and a correction may raise.
+    // uses-cert: stamp GOLD D37C-A069-7DEB-2033
+    bool operator()(const mixer::MixCommand& wanted) const
+    {
+        const auto* edit = std::get_if<mixer::EditScene>(&wanted);
+        if (edit == nullptr) {
+            return true;
+        }
+        return !mixer::scene::onlyLowers(edit->changes, playing);
+    }
+
     /// Muting the output closes.
     // uses-cert: stamp GOLD EBC5-5DDA-5FFB-8737
     bool operator()(const SetOutputMute& wanted) const
@@ -82,11 +98,12 @@ static_assert(kHeldErrors.size()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 30CA-E756-C1D3-DBE5
+// uses-cert: stamp GOLD 16C2-2112-0A6E-2891
 bool opensSound(const AudioCommand& command,
-    std::optional<double> currentDb, const MixerChipState* chip)
+    std::optional<double> currentDb, const MixerChipState* chip,
+    const mixer::MixScene* playing)
 {
-    return std::visit(Opens{currentDb, chip}, command);
+    return std::visit(Opens{currentDb, chip, playing}, command);
 }
 
 // uses-cert: stamp GOLD 4DC5-57E6-4035-B945

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BCE-DC90-6518-EF41
+// uses-cert: stamp-file GOLD 3608-10C4-CEF5-4A86
 /// @file
 /// Copy of the DSP status for tasks that may not use the bus.
 
@@ -6,60 +6,74 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD CB62-4DD0-BEFA-1AC1
+// uses-cert: stamp GOLD 8319-8A08-D43C-5ABF
 void AudioSnapshot::publish(const DspSnapshot& status)
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     status_ = status;
 }
 
-// uses-cert: stamp GOLD 6B4D-838A-B5C3-622D
+// uses-cert: stamp GOLD 045B-A523-FF69-FF1E
 DspSnapshot AudioSnapshot::latest() const
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     return status_;
 }
 
-// uses-cert: stamp GOLD 8F8E-8A9C-7C27-31C9
+// uses-cert: stamp GOLD 3C1C-F3F8-07C1-1560
 void AudioSnapshot::publishMeters(const std::optional<MeterSweep>& sweep)
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     meters_ = sweep;
 }
 
-// uses-cert: stamp GOLD D0A8-FE58-D4F6-2B37
+// uses-cert: stamp GOLD 363D-C0E7-7B32-84F7
 std::optional<MeterSweep> AudioSnapshot::meters() const
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     return meters_;
 }
 
-// uses-cert: stamp GOLD BA1E-941B-9E85-051B
+// uses-cert: stamp GOLD F19E-52CD-68D8-4298
 void AudioSnapshot::publishMixer(const std::optional<MixerChipState>& held)
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     mixer_ = held;
 }
 
-// uses-cert: stamp GOLD A2D8-6B06-B168-999C
+// uses-cert: stamp GOLD EA75-B523-813A-9BC6
 std::optional<MixerChipState> AudioSnapshot::mixer() const
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     return mixer_;
 }
 
-// uses-cert: stamp GOLD 56E5-CDD5-BA24-7B35
+// uses-cert: stamp GOLD 6815-BB5E-73C8-1CBE
 void AudioSnapshot::publishOptical(std::optional<mixer::OpticalState> held)
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     optical_ = held;
 }
 
-// uses-cert: stamp GOLD AA24-68C8-0823-57BA
+// uses-cert: stamp GOLD 4B70-3750-CBF1-8A48
 std::optional<mixer::OpticalState> AudioSnapshot::optical() const
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     return optical_;
+}
+
+// uses-cert: stamp GOLD 7B27-4E24-81C0-0CBD
+void AudioSnapshot::publishSound(const PlayingSound& playing)
+{
+    const std::lock_guard lock(mutex_);
+    sound_ = playing;
+}
+
+// uses-cert: stamp GOLD 8BDD-02C0-BF80-F6C7
+std::optional<PlayingSound> AudioSnapshot::sound() const
+{
+    const std::lock_guard lock(mutex_);
+    return sound_;
 }
 
 }  // namespace dsp

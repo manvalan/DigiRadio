@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6154-D612-54DD-AA75
+// uses-cert: stamp-file GOLD C1BA-FCD8-6273-C994
 /// @file
 /// Carries out the path commands on the running program.
 #pragma once
@@ -16,7 +16,7 @@ namespace dsp {
 
 /// Owner of the signal paths and outputs. With the core stopped a command
 /// gives CoreNotRunning and writes nothing.
-// uses-cert: stamp GOLD 7479-5CDA-EC02-E929
+// uses-cert: stamp GOLD 74B8-9FAE-39C4-EB10
 class PathControls {
 public:
     /// The ports, the audio controls and the desk must outlive this object.
@@ -38,6 +38,8 @@ public:
         const;
 
 private:
+    /// Keeps the scene of the desk in step with the mute written.
+    void noteSpeakerMute(MuteState state);
     std::expected<void, DspError> apply(const SetOutputMute& wanted);
     std::expected<void, DspError> apply(const SetSourceTrim& wanted);
     std::expected<void, DspError> apply(const SetDucking& wanted);

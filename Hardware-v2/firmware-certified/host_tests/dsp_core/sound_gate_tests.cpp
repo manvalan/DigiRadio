@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FCEA-C14A-8F51-AC60
+// uses-cert: stamp-file GOLD 9E45-0473-1E0C-C829
 /// @file
 /// Host tests of the one gate of the sound: the reasons, the rule and what
 /// the DSP task refuses.
@@ -9,7 +9,11 @@
 #include <optional>
 #include <vector>
 
+#include "dsp/factory_presets.hpp"
+#include "dsp/factory_scenes.hpp"
 #include "dsp/sound_gate.hpp"
+#include "mix_desk_test_constants.hpp"
+#include "strip_bench.hpp"
 #include "eq_test_constants.hpp"
 #include "sound_gate_constants.hpp"
 #include "task_bench.hpp"
@@ -275,4 +279,101 @@ TEST(SoundGate, AnUpdateBegunWithinTheTickRefusesItsCommand)
     bench.update.watched = &bench.board.bus;
     bench.update.writesAtWatch = bench.board.bus.writes().size();
     EXPECT_EQ(bench.served(dsp::Unmute{}).error(), DspError::HeldOta);
+}
+
+namespace {
+
+namespace scene = dsp::mixer::scene;
+
+/// An edit of one change.
+// uses-cert: stamp GOLD 187A-EBE7-0198-7E9A
+dsp::AudioCommand editOf(scene::SceneChange change)
+{
+    return dsp::mixer::MixCommand{dsp::mixer::EditScene{{change}}};
+}
+
+/// Whether the command opens over the radio scene.
+// uses-cert: stamp GOLD 6482-3D6D-1EEF-EB9E
+bool opensOverRadio(const dsp::AudioCommand& command)
+{
+    const auto playing =
+        dsp::mixer::factoryScene(dsp::mixer::FactoryScene::Radio);
+    return dsp::opensSound(command, kGateNow, nullptr, &playing);
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 2FD5-82FE-2841-4C20
+TEST(SoundGate, ChangesOfStripsThatOnlyCloseOrLowerPass)
+{
+    const auto lower = dsp::test::stripGain(dsp::test::kMixLoweredLevel);
+    for (const scene::SceneChange& change :
+         {scene::SceneChange{scene::SetInputMute{dsp::MixerInput::Radio,
+                                                 dsp::MuteState::Muted}},
+          scene::SceneChange{scene::SetOutputMute{dsp::MixerOutput::Esp32,
+                                                  dsp::MuteState::Muted}},
+          scene::SceneChange{scene::SetOutputPower{
+              dsp::MixerOutput::Toslink, dsp::mixer::OutputPower::Off}},
+          scene::SceneChange{scene::SetInputLevel{dsp::MixerInput::Radio,
+                                                  lower}},
+          scene::SceneChange{scene::SetOutputLevel{dsp::MixerOutput::Esp32,
+                                                   lower}}}) {
+        EXPECT_FALSE(opensOverRadio(editOf(change))) << change.index();
+    }
+}
+
+// uses-cert: stamp GOLD A624-FFFB-FC09-C551
+TEST(SoundGate, ChangesOfStripsThatOpenOrRaiseDoNot)
+{
+    const auto higher = dsp::test::stripGain(dsp::test::kMixRaisedLevel);
+    for (const scene::SceneChange& change :
+         {scene::SceneChange{scene::SetInputMute{dsp::MixerInput::Radio,
+                                                 dsp::MuteState::Passing}},
+          scene::SceneChange{scene::SetOutputPower{
+              dsp::MixerOutput::Toslink, dsp::mixer::OutputPower::On}},
+          scene::SceneChange{scene::SetInputLevel{dsp::MixerInput::Radio,
+                                                  higher}},
+          scene::SceneChange{scene::SetOutputRouting{
+              dsp::MixerOutput::Esp32, dsp::mixer::StereoRouting::Mono}}}) {
+        EXPECT_TRUE(opensOverRadio(editOf(change))) << change.index();
+    }
+}
+
+// uses-cert: stamp GOLD B0B2-EE7B-2B8F-4B4F
+TEST(SoundGate, ASceneACurveAndACorrectionAreOpenings)
+{
+    const auto radio = dsp::mixer::FactoryScene::Radio;
+    EXPECT_TRUE(opensOverRadio(dsp::mixer::MixCommand{
+        dsp::mixer::RecallScene{radio, dsp::mixer::factoryScene(radio)}}));
+    EXPECT_TRUE(opensOverRadio(dsp::mixer::MixCommand{dsp::mixer::ShapeEq{
+        dsp::factoryCurve(dsp::FactoryPreset::Neutral), std::nullopt}}));
+    EXPECT_TRUE(opensOverRadio(dsp::mixer::MixCommand{
+        dsp::mixer::LoadCorrection{dsp::SpeakerCorrection::flat(
+            dsp::MixerOutput::Toslink)}}));
+}
+
+/// With the scene not known no change of level can be told a lowering.
+// uses-cert: stamp GOLD 3627-CD51-C3F7-F404
+TEST(SoundGate, ALevelOverAnUnknownSceneIsAnOpening)
+{
+    const auto lower = dsp::test::stripGain(dsp::test::kMixLoweredLevel);
+    EXPECT_TRUE(dsp::opensSound(editOf(scene::SetInputLevel{
+        dsp::MixerInput::Radio, lower}), kGateNow));
+}
+
+/// The task answers a mixer command of a held sound without touching the
+/// bus.
+// uses-cert: stamp GOLD DE68-9EE9-0A9B-05C2
+TEST(SoundGate, TheTaskRefusesASceneWhileTheSoundIsHeld)
+{
+    TaskBench bench;
+    bench.task.tick();
+    bench.hold.hold(HoldReason::Stopping);
+    const auto before = bench.board.bus.writes().size();
+    const auto radio = dsp::mixer::FactoryScene::Radio;
+    const auto done = bench.served(dsp::mixer::MixCommand{
+        dsp::mixer::RecallScene{radio, dsp::mixer::factoryScene(radio)}});
+    ASSERT_FALSE(done);
+    EXPECT_EQ(done.error(), DspError::HeldStopping);
+    EXPECT_EQ(bench.board.bus.writes().size(), before);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C102-9E5E-6ECC-4C44
+// uses-cert: stamp-file GOLD 0930-B24B-3128-B6D6
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -340,11 +340,11 @@ public:
 };
 
 /// The optical output over the chip of the bench, never commanded.
-// uses-cert: stamp GOLD 1731-BDAF-9334-27E8
+// uses-cert: stamp GOLD AAF7-6C46-2AB7-6CBB
 struct Optical {
-    // uses-cert: stamp GOLD 3F7D-64C6-7CBA-9B9D
+    // uses-cert: stamp GOLD B0C6-E876-629C-0373
     explicit Optical(TaskBench& bench) : speaker(bench.controls),
-        outputs({bench.sound.safeload, bench.board.delay, speaker}),
+        outputs({bench.sound.writers.safeload, bench.board.delay, speaker}),
         conditions(bench.board.power, bench.parts.probe, update),
         transmitter(bench.parts.registers),
         toslink({transmitter, conditions, outputs}) {}
@@ -360,7 +360,7 @@ struct Optical {
 }  // namespace
 
 /// What the optical output is known to be goes out with the status.
-// uses-cert: stamp GOLD F3A7-7A4D-FBFD-B457
+// uses-cert: stamp GOLD 82F7-0ECD-660F-948B
 TEST(DspTaskTick, PublishesWhatTheOpticalOutputIsKnownToBe)
 {
     TaskBench bench;
@@ -370,7 +370,7 @@ TEST(DspTaskTick, PublishesWhatTheOpticalOutputIsKnownToBe)
     dsp::DspTaskTick tick{{bench.service, bench.controls, bench.mailbox,
                            bench.snapshot, bench.board.clock,
                            {bench.effects, bench.paths, bench.sound.features,
-                            bench.sound.desk, &optical.toslink},
+                            bench.sound.mixing.scenes, &optical.toslink},
                            {bench.origin, bench.job, bench.hold, bench.update}},
                           bench.sweeper};
     tick.tick();

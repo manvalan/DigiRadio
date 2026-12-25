@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9838-8CD5-1BE9-B889
+// uses-cert: stamp-file GOLD C86F-4E77-CE9A-694E
 /// @file
 /// The U14 operation on fake hardware, inside the DSP task.
 #pragma once
@@ -92,7 +92,7 @@ struct U14Lending {
 };
 
 /// The service, the chip behind the writer and the task that steps them.
-// uses-cert: stamp GOLD 8A9A-6978-DBED-328A
+// uses-cert: stamp GOLD 8A77-ED03-8FCB-A0D2
 struct U14Bench {
     /// The DSP and its task, without a job.
     TaskBench dsp;
@@ -111,7 +111,7 @@ struct U14Bench {
     dsp::DspTaskTick task{{dsp.service, dsp.controls, dsp.mailbox,
         dsp.snapshot, dsp.board.clock,
         {dsp.effects, dsp.paths, dsp.sound.features,
-            dsp.sound.desk},
+            dsp.sound.mixing.scenes},
         {dsp.origin, u14, dsp.hold, dsp.update}},
         dsp.sweeper};
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79F7-61B8-BD46-55AD
+// uses-cert: stamp-file GOLD 6578-B649-216E-0635
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -34,6 +34,8 @@
 #include "dsp/program_origin.hpp"
 #include "dsp/ramped_speaker_level.hpp"
 #include "dsp/safeload_writer.hpp"
+#include "dsp/scene_desk.hpp"
+#include "dsp/speaker_correction_writer.hpp"
 #include "dsp/snapshot_run_state.hpp"
 #include "dsp/sound_controls.hpp"
 #include "dsp/sound_restoring_setup.hpp"
@@ -132,23 +134,6 @@ struct DspProgram {
     std::optional<dsp::ProgramImage> image;
 };
 
-/// What the listener changes while the program runs.
-// uses-cert: stamp GOLD 5758-0CD7-3A51-03FC
-struct DspMixParts {
-    /// Builds the writers over the chip; all must outlive them.
-    DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
-                const dsp::ICoreProbe& probe) noexcept;
-
-    /// Writer of the input strips and of their headroom.
-    dsp::mixer::InputStripWriter inputs;
-    /// The equalizer: its two banks.
-    dsp::mixer::EqBankSwitch banks;
-    /// The wanted features over the equalizer.
-    dsp::FeatureApplier features;
-    /// The input heard, or the beep.
-    dsp::ListeningDesk desk;
-};
-
 /// What the writers of the outputs stand on. All must outlive them.
 // uses-cert: stamp GOLD 4392-F972-261F-06CF
 struct DspStripPorts {
@@ -188,26 +173,48 @@ struct DspStripParts {
     dsp::mixer::ToslinkPower toslink;
 };
 
+/// What the listener changes while the program runs.
+// uses-cert: stamp GOLD 477E-7E2F-6CA6-DDEB
+struct DspMixParts {
+    /// Builds the writers over the chip; all must outlive them.
+    DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
+                const dsp::ICoreProbe& probe,
+                DspStripParts& strips);
+
+    /// Writer of the input strips and of their headroom.
+    dsp::mixer::InputStripWriter inputs;
+    /// The equalizer: its two banks.
+    dsp::mixer::EqBankSwitch banks;
+    /// The wanted features over the equalizer.
+    dsp::FeatureApplier features;
+    /// The input heard, or the beep.
+    dsp::ListeningDesk desk;
+    /// Writer of the corrections of the outputs.
+    dsp::mixer::SpeakerCorrectionWriter corrections;
+    /// Mixer, equalizer and outputs.
+    dsp::mixer::SceneDesk scenes;
+};
+
 /// What writes the sound of the running program.
-// uses-cert: stamp GOLD F9B3-A206-554C-FADF
+// uses-cert: stamp GOLD 1641-BE06-B755-2F35
 struct DspSoundParts {
     /// Builds the writers over the slave port of the chip.
     DspSoundParts(DspChip& chip, dsp::AdauRegisters& registers,
                   const dsp::IAnalogPower& power,
-                  const boot::IOtaState& update) noexcept;
+                  const boot::IOtaState& update);
 
     /// Whether the core runs.
     dsp::CoreProbe probe;
     /// Safeload of the parameters.
     dsp::SafeloadWriter safeload;
+    /// The output strips.
+    DspStripParts strips;
     /// What the listener changes.
     DspMixParts mix;
     /// The compressor set after each download.
     dsp::CompressorSetup compressor;
     /// Compressor, then the features and levels, after each download.
     dsp::SoundRestoringSetup setup;
-    /// The output strips.
-    DspStripParts strips;
     /// The strips and then the setup: what completes a download.
     dsp::StripStartSetup start;
 };
@@ -335,7 +342,7 @@ struct DspTaskParts {
 };
 
 /// The supervised task that owns the work on the chip.
-// uses-cert: stamp GOLD BDDF-B564-6C19-C4D1
+// uses-cert: stamp GOLD 3E1D-D9B8-AF45-3E3F
 struct DspTask {
     /// Builds the tick and the task; starts nothing.
     explicit DspTask(const DspTaskParts& parts);
