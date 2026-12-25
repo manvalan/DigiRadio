@@ -876,6 +876,7 @@ add_library(dsp_core
   ../components/dsp_core/src/bridge_exchange.cpp
   ../components/dsp_core/src/bridge_controller.cpp
   ../components/dsp_core/src/biquad.cpp
+  ../components/dsp_core/src/biquad_coeffs.cpp
   ../components/dsp_core/src/eq_settings.cpp
   ../components/dsp_core/src/eq_words.cpp
   ../components/dsp_core/src/eq_writer.cpp
@@ -927,6 +928,7 @@ add_executable(dsp_core_tests
   dsp_core/eq_curve_tests.cpp
   dsp_core/curve_boost_tests.cpp
   dsp_core/eq_designer_tests.cpp
+  dsp_core/biquad_coeffs_tests.cpp
   dsp_core/factory_presets_tests.cpp
   dsp_core/preset_book_tests.cpp
   dsp_core/trim_glide_tests.cpp
