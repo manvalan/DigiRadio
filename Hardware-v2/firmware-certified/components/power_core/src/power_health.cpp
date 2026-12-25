@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 532D-F9A6-0764-FA9D
+// uses-cert: stamp-file GOLD F6F0-DBFF-E829-278D
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -42,10 +42,6 @@ constexpr auto kBatteryWords = std::to_array<std::string_view>(
 /// Words of VbusPresence, in its order.
 constexpr auto kSourceWords =
     std::to_array<std::string_view>({"none", "usb"});
-
-/// Words of ListeningState, in its order.
-constexpr auto kListeningWords = std::to_array<std::string_view>(
-    {"off", "starting", "listening", "idle", "stopping"});
 
 /// Words of OffCause, in its order.
 constexpr auto kOffCauseWords = std::to_array<std::string_view>(

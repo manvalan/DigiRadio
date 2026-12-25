@@ -1761,6 +1761,11 @@ add_library(net_api
   ../components/net_api/src/battery_declaration.cpp
   ../components/net_api/src/battery_reading_codec.cpp
   ../components/net_api/src/battery_management_codec.cpp
+  ../components/net_api/src/electrical_codec.cpp
+  ../components/net_api/src/electrical_drain_codec.cpp
+  ../components/net_api/src/electrical_endpoint.cpp
+  ../components/net_api/src/electrical_history_page.cpp
+  ../components/net_api/src/electrical_query.cpp
   ../components/net_api/src/battery_reading_endpoint.cpp
   ../components/net_api/src/timer_codec.cpp
   ../components/net_api/src/sleep_endpoint.cpp
@@ -4422,6 +4427,11 @@ add_executable(boot_format_window_tests
 target_link_libraries(boot_format_window_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME boot_format_window_tests COMMAND boot_format_window_tests)
+
+add_executable(electrical_tests net_api/electrical_tests.cpp)
+target_include_directories(electrical_tests PRIVATE power_core . net_api)
+target_link_libraries(electrical_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME electrical_tests COMMAND electrical_tests)
 
 add_executable(battery_management_tests net_api/battery_management_tests.cpp)
 target_include_directories(battery_management_tests PRIVATE power_core)
