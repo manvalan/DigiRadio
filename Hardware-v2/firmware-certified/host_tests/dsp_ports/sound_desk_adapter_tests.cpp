@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CEE0-9C78-5FCD-C0B0
+// uses-cert: stamp-file GOLD 0D76-ACEF-D0E4-D195
 /// @file
 /// Host tests of the ports of the v6 sound over the DSP task.
 
@@ -90,8 +90,21 @@ TEST(SceneMixerAdapter, SplitsTheVolumeFromTheStrips)
     EXPECT_EQ(std::get<mix::EditScene>(sent[0]).changes.size(), 1U);
 }
 
-// uses-cert: stamp GOLD 3F39-7408-DB23-CA03
+// uses-cert: stamp GOLD F4B0-F868-7D7D-0701
 TEST(SceneMixerAdapter, PutsTheVolumeBackWhenTheStripsFail)
+{
+    SoundDeskBench bench;
+    bench.run();
+    ScriptedDsp chip{bench.side.mailbox,
+        std::unexpected(dsp::DspError::Busy)};
+    const std::vector changes{speakerChange(), inputChange()};
+    EXPECT_EQ(bench.mixer.apply(changes).error(), SoundRefusal::Busy);
+    EXPECT_EQ(bench.speaker.level, kShownVolume);
+}
+
+/// What a held sound closed stays closed: the lowering is not undone.
+// uses-cert: stamp GOLD BCEA-6887-3C41-026C
+TEST(SceneMixerAdapter, KeepsALoweringWhenAHeldSoundRefusesTheStrips)
 {
     SoundDeskBench bench;
     bench.run();
@@ -99,7 +112,34 @@ TEST(SceneMixerAdapter, PutsTheVolumeBackWhenTheStripsFail)
         std::unexpected(dsp::DspError::HeldOta)};
     const std::vector changes{speakerChange(), inputChange()};
     EXPECT_EQ(bench.mixer.apply(changes).error(), SoundRefusal::HeldOta);
-    EXPECT_EQ(bench.speaker.level, kShownVolume);
+    EXPECT_EQ(bench.speaker.level, kAskedVolume);
+}
+
+/// The task closes what closes: the strips still go to it.
+// uses-cert: stamp GOLD 79B8-3CF4-FC00-126F
+TEST(SceneMixerAdapter, SendsTheStripsOfARequestWhoseRaiseIsHeld)
+{
+    SoundDeskBench bench;
+    bench.run();
+    bench.speaker.refusal = dsp::MixerRefusal::HeldStandby;
+    ScriptedDsp chip{bench.side.mailbox};
+    const std::vector changes{speakerChange(), inputChange()};
+    EXPECT_EQ(bench.mixer.apply(changes).error(),
+              SoundRefusal::HeldStandby);
+    EXPECT_EQ(mixCommands(chip.commands()).size(), 1U);
+}
+
+/// Any other refusal of the volume ends the request.
+// uses-cert: stamp GOLD 245A-E20C-2F0B-B568
+TEST(SceneMixerAdapter, SendsNoStripsWhenTheVolumeFails)
+{
+    SoundDeskBench bench;
+    bench.run();
+    bench.speaker.refusal = dsp::MixerRefusal::Busy;
+    ScriptedDsp chip{bench.side.mailbox};
+    const std::vector changes{speakerChange(), inputChange()};
+    EXPECT_EQ(bench.mixer.apply(changes).error(), SoundRefusal::Busy);
+    EXPECT_TRUE(chip.commands().empty());
 }
 
 // uses-cert: stamp GOLD ECD3-13BE-8336-881E

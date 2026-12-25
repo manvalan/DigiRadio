@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3DA-7675-1C97-03FC
+// uses-cert: stamp-file GOLD B6A6-398B-ADBE-0F15
 /// @file
 /// Views, scene edits and scene slots.
 
@@ -56,6 +56,13 @@ Wanted split(std::span<const mixer::scene::SceneChange> changes)
         }
     }
     return wanted;
+}
+
+/// Whether the request was refused by the held sound.
+// uses-cert: stamp GOLD 527E-85B4-E74C-C65B
+bool isHeld(api::SoundRefusal refusal)
+{
+    return api::heldFailureOf(refusal).has_value();
 }
 
 /// What the rules say of the strips, before anything is asked.
@@ -116,7 +123,7 @@ api::SceneShelfView SceneMixerAdapter::scenes() const
     return shelf;
 }
 
-// uses-cert: stamp GOLD 1983-CAF1-4226-63BD
+// uses-cert: stamp GOLD 9897-133E-F281-FFD8
 Answer SceneMixerAdapter::apply(
     std::span<const mixer::scene::SceneChange> changes)
 {
@@ -126,16 +133,21 @@ Answer SceneMixerAdapter::apply(
         .and_then([this, &wanted] {
             return checked(playingOf(ports_.desk), wanted.strips);
         })
-        .and_then([this, &wanted, before] {
-            return moveVolume(wanted.volume.value_or(before));
-        })
-        .and_then([this, &wanted, before] {
-            return editStrips(wanted.strips, before);
+        .and_then([this, &wanted, before]() -> Answer {
+            const Answer moved =
+                moveVolume(wanted.volume.value_or(before));
+            if (!moved && !isHeld(moved.error())) {
+                return moved;
+            }
+            // A held sound refuses the raise, not what the strips close.
+            const Answer edited = editStrips(wanted.strips, before);
+            return moved ? edited : moved;
         });
 }
 
-/// The volume goes back where it was when the strips are refused.
-// uses-cert: stamp GOLD 9EC5-3E2E-B25B-31DC
+/// The volume goes back where it was when the strips are refused, except a
+/// lowering made while the sound is held: what closes stays.
+// uses-cert: stamp GOLD 4DF8-6CE0-4F30-D298
 Answer SceneMixerAdapter::editStrips(
     const std::vector<mixer::scene::SceneChange>& strips, Level before)
 {
@@ -144,7 +156,7 @@ Answer SceneMixerAdapter::editStrips(
     }
     const Answer done = sendToDesk(ports_.desk,
         mixer::MixCommand{mixer::EditScene{strips}}, kSceneCommandTimeout);
-    if (!done) {
+    if (!done && !(isHeld(done.error()) && volume() < before)) {
         static_cast<void>(moveVolume(before));
     }
     return done;

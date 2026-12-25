@@ -4553,6 +4553,7 @@ add_executable(app_contract_tests
   main_glue/app_contract_tests.cpp
   main_glue/app_meter_contract_tests.cpp
   main_glue/app_mixer_contract_tests.cpp
+  main_glue/app_scene_mixer_contract_tests.cpp
   main_glue/recording_mixer_tests.cpp
   ../main/services_wiring.cpp
   ../main/listener_wiring.cpp

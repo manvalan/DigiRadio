@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4383-3B17-9EDE-ECA3
+// uses-cert: stamp-file GOLD 94DF-0E40-259F-2763
 /// @file
 /// The v6 mixer as the app reads it.
 
@@ -62,8 +62,15 @@ JsonBuilder outputBody(const SceneMixerView& view, dsp::MixerOutput output)
 
 }  // namespace
 
-// uses-cert: stamp GOLD FE3E-7A61-C355-8CCF
+// uses-cert: stamp GOLD B9DC-51E3-B61C-2826
 std::string serializeSceneMixer(
+    const SceneMixerView& view, const std::optional<DspVuView>& meters)
+{
+    return sceneMixerBody(view, meters).str();
+}
+
+// uses-cert: stamp GOLD D5E2-C6B7-72C6-AFAB
+JsonBuilder sceneMixerBody(
     const SceneMixerView& view, const std::optional<DspVuView>& meters)
 {
     JsonArrayBuilder inputs;
@@ -81,7 +88,7 @@ std::string serializeSceneMixer(
     body.addArray(keys::kOutputs, outputs);
     body.addNumber(keys::kHeadroomDb, tenthsInDb(view.headroom.value()));
     body.addObject(keys::kScene, refBody(view.active, words::kFactoryScenes));
-    return body.str();
+    return body;
 }
 
 }  // namespace api

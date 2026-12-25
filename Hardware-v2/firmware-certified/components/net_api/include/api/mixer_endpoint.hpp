@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E6B-5A33-456E-DB1B
+// uses-cert: stamp-file GOLD B8C9-F701-B669-6BBA
 /// @file
 /// GET and PUT /api/audio/mixer.
 #pragma once
@@ -26,7 +26,7 @@ struct MixerPorts {
 /// raise a held sound answers 409 {"error":"sound_held","reason":...,
 /// "mixer":...}: what closes or lowers was made first, and "mixer" is the
 /// body of GET as it then is.
-// uses-cert: stamp GOLD CD1B-3A68-EBCE-88AC
+// uses-cert: stamp GOLD E773-5B5D-F50F-B764
 class MixerEndpoint final : public boot::IEndpoint {
 public:
     /// The ports and the gate must outlive the endpoint.
@@ -44,8 +44,6 @@ private:
     [[nodiscard]] boot::HttpResponse read(
         const boot::HttpRequest& request) const;
     [[nodiscard]] boot::HttpResponse write(const boot::HttpRequest& request);
-    [[nodiscard]] boot::HttpResponse refused(
-        dsp::MixerRefusal refusal) const;
     [[nodiscard]] JsonBuilder shown() const;
 
     MixerPorts ports_;

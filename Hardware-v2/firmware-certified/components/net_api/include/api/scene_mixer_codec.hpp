@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B98-B6DA-3D17-4356
+// uses-cert: stamp-file GOLD DA42-2FAA-2F9A-61C3
 /// @file
 /// JSON of /api/audio/mixer on program v6: all the v5.1 body has, plus
 /// routing, power, headroom and scene.
@@ -9,12 +9,17 @@
 #include <string_view>
 #include <vector>
 
+#include "api/json_builder.hpp"
 #include "api/level_meters.hpp"
 #include "api/scene_mixer.hpp"
 #include "api/sound_refusals.hpp"
 #include "dsp/scene_change.hpp"
 
 namespace api {
+
+/// The members of the body of GET, to nest in another answer.
+[[nodiscard]] JsonBuilder sceneMixerBody(
+    const SceneMixerView& view, const std::optional<DspVuView>& meters);
 
 /// Body of GET. The meters of the inputs are null when there are none.
 [[nodiscard]] std::string serializeSceneMixer(

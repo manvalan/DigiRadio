@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 22D6-7C01-D34B-9740
+// uses-cert: stamp-file GOLD EE1D-207D-E698-5440
 /// @file
 /// Scenes, equalizer and outputs.
 
@@ -71,7 +71,7 @@ boot::HttpResponse carried(const Parsed<Command>& parsed, Carry carry)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7A29-8637-7280-401C
+// uses-cert: stamp GOLD 419B-AB03-7518-1E68
 boot::HttpResponse SceneMixerEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -83,19 +83,40 @@ boot::HttpResponse SceneMixerEndpoint::handle(
     return writes ? write(request) : read();
 }
 
-// uses-cert: stamp GOLD 1176-C239-E200-DCF4
+// uses-cert: stamp GOLD F58E-A8B6-A8C7-5712
 boot::HttpResponse SceneMixerEndpoint::read() const
 {
-    const auto vu = ports_.meters.vu();
-    return okResponse(serializeSceneMixer(ports_.mixer.view(),
-        vu ? std::optional{*vu} : std::nullopt));
+    return okResponse(shown().str());
 }
 
-// uses-cert: stamp GOLD 4FD4-4ADD-9662-4F6D
+// uses-cert: stamp GOLD 29FF-05B8-E2CA-D1F7
 boot::HttpResponse SceneMixerEndpoint::write(const boot::HttpRequest& request)
 {
-    return carried(parseSceneChanges(request.body),
-        [this](const auto& changes) { return ports_.mixer.apply(changes); });
+    const auto changes = parseSceneChanges(request.body);
+    if (!changes) {
+        return bodyResponse(changes.error());
+    }
+    const auto done = ports_.mixer.apply(*changes);
+    return done ? okResponse(statusAnswer(tokens::kOk))
+                : refused(done.error());
+}
+
+/// A held sound also shows the mixer: part of the request may be made.
+// uses-cert: stamp GOLD 6BE4-568A-D8D8-782D
+boot::HttpResponse SceneMixerEndpoint::refused(SoundRefusal refusal) const
+{
+    const auto held = heldFailureOf(refusal);
+    return held ? heldMixerResponse(*held, shown())
+                : refusedResponse(refusal);
+}
+
+/// The mixer and its meters as GET gives them.
+// uses-cert: stamp GOLD 2F26-D0B7-31F6-9E43
+JsonBuilder SceneMixerEndpoint::shown() const
+{
+    const auto vu = ports_.meters.vu();
+    return sceneMixerBody(
+        ports_.mixer.view(), vu ? std::optional{*vu} : std::nullopt);
 }
 
 // uses-cert: stamp GOLD 2CD5-F47E-A981-E90B

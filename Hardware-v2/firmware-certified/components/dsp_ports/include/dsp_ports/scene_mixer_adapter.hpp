@@ -23,7 +23,7 @@ struct SceneMixerPortSet {
     MixSceneStore& scenes;
 };
 
-// uses-cert: stamp GOLD 1363-4328-1C60-BD4D
+// uses-cert: stamp GOLD 620C-893F-8D41-751D
 class SceneMixerAdapter final : public api::IMixerScenes {
 public:
     // uses-cert: stamp GOLD 27AD-2D43-B35E-1E21

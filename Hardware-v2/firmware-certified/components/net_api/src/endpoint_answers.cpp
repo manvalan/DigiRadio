@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0BF-2BB5-4F95-0FFA
+// uses-cert: stamp-file GOLD 0504-F880-A232-9089
 /// @file
 /// The HTTP answers the application endpoints share.
 
@@ -9,6 +9,7 @@
 #include <utility>
 
 #include "api/json_keys.hpp"
+#include "api/mixer_keys.hpp"
 #include "api/status_answers.hpp"
 #include "boot/endpoint_response.hpp"
 
@@ -136,6 +137,15 @@ std::optional<std::string_view> heldReasonOf(PortFailure failure)
         return std::nullopt;
     }
     return kFailureRows[static_cast<std::size_t>(failure)].reason;
+}
+
+// uses-cert: stamp GOLD A2CB-9980-6E85-8DB5
+boot::HttpResponse heldMixerResponse(
+    PortFailure held, const JsonBuilder& mixer)
+{
+    JsonBuilder body = soundHeldBody(heldReasonOf(held).value_or(""));
+    body.addObject(keys::kMixer, mixer);
+    return {boot::HttpStatus::Conflict, body.str()};
 }
 
 // uses-cert: stamp GOLD C7E9-63F8-C1F3-DA5A

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F7A8-C27E-EEE6-6769
+// uses-cert: stamp-file GOLD B955-B28A-45BE-FB9A
 /// @file
 /// The mixer of the app over what main/ composes: the route, the recording
 /// port, the DSP adapter and the DSP task on a fake chip.
@@ -8,14 +8,11 @@
 #include <string>
 
 #include "api/mixer_endpoint.hpp"
-#include "composition/quiet_sequence.hpp"
 #include "dsp/audio_constants.hpp"
 #include "dsp_ports/level_meters_adapter.hpp"
-#include "dsp_ports/sound_hold_adapter.hpp"
-#include "fake_analog_preference.hpp"
 #include "main_glue/app_contract_rig.hpp"
 #include "main_glue/mixer_glue_constants.hpp"
-#include "power/listening_constants.hpp"
+#include "main_glue/standby_switch.hpp"
 #include "safeload_log.hpp"
 
 namespace {
@@ -67,55 +64,14 @@ struct MixedRadio {
     api::MixerEndpoint route{{radio.ports.mixer, meters}, radio.gate};
 };
 
-/// An analog domain whose switch-off fails: it stays on.
-// uses-cert: stamp GOLD 7BAF-2391-8C2A-4A8E
-class StuckOn final : public power::IAnalogControl {
-public:
-    // uses-cert: stamp GOLD 502D-D267-3D2A-A3CC
-    platform::PlatformStatus turnOn(const platform::ExplicitCommand&,
-                                    core::Instant<core::ms>) override
-    {
-        return {};
-    }
-
-    // uses-cert: stamp GOLD ACD6-490C-5DCC-19F8
-    platform::PlatformStatus turnOff(
-        const platform::ExplicitCommand&) override
-    {
-        return std::unexpected(platform::PlatformError::Driver);
-    }
-
-    // uses-cert: stamp GOLD 9F7D-D8C4-E1AE-361C
-    power::AnalogStatus state(core::Instant<core::ms>) const override
-    {
-        return {power::AnalogState::On, {}, {}, {}};
-    }
-};
-
 /// The composed radio with the ordered switch-off of main/ over the gate.
-// uses-cert: stamp GOLD 2D7C-8725-DCBE-3040
+// uses-cert: stamp GOLD 444D-CB59-788C-7443
 struct StandbyRadio : MixedRadio {
-    using MixedRadio::MixedRadio;
+    // uses-cert: stamp GOLD D7D2-84B7-07A8-0417
+    explicit StandbyRadio(glue_test::Board& board)
+        : MixedRadio(board), switched(radio) {}
 
-    /// A person's stop whose cut fails: the radio stays in standby, on.
-    // uses-cert: stamp GOLD 218B-2933-EF36-FD12
-    void stopWithAFailedCut()
-    {
-        const core::Instant<core::ms> now{core::Delay<core::ms>{0}};
-        quiet.begin(
-            {power::OffCause::Person, commands::Channel::Http}, now);
-        quiet.tick(now + power::kQuietSettle);
-    }
-
-    power_test::FakeAnalogPreference preference;
-    commands::CommandDispatcher dispatcher{preference};
-    StuckOn domain;
-    dsp_ports::SoundHoldAdapter stopping{
-        radio.chip.bench.hold, dsp::HoldReason::Stopping};
-    dsp_ports::SoundHoldAdapter standby{
-        radio.chip.bench.hold, dsp::HoldReason::Standby};
-    composition::QuietSequence quiet{{radio.side.listening.standby,
-        dispatcher, domain, stopping, standby}};
+    app_test::StandbySwitch switched;
 };
 
 /// How the mixer route starts its refusal in standby.
@@ -129,12 +85,12 @@ constexpr std::string_view kHeldInStandby =
 }  // namespace
 
 /// In standby a change that opens is told why and nothing reaches the chip.
-// uses-cert: stamp GOLD 9397-10D1-8F8B-C2C9
+// uses-cert: stamp GOLD C0F1-6FEF-496C-4B26
 TEST(AppMixerContract, StandbyTakesNothingThatOpens)
 {
     glue_test::Board board;
     StandbyRadio standing(board);
-    standing.stopWithAFailedCut();
+    standing.switched.stopWithAFailedCut();
     standing.stop();
     const auto& bus = standing.radio.chip.bench.board.bus;
     const auto before = bus.writes().size();
@@ -157,14 +113,14 @@ TEST(AppMixerContract, StandbyTakesNothingThatOpens)
 
 /// The wake-up of a person opens the sound its own hold was keeping shut,
 /// and from then on the same change passes.
-// uses-cert: stamp GOLD 9F87-C6CB-51BF-B611
+// uses-cert: stamp GOLD 316F-F978-4F8C-5C93
 TEST(AppMixerContract, TheWakeUpOpensAndThenTheSameChangePasses)
 {
     glue_test::Board board;
     StandbyRadio standing(board);
-    standing.stopWithAFailedCut();
+    standing.switched.stopWithAFailedCut();
 
-    standing.quiet.playAsked();
+    standing.switched.quiet.playAsked();
 
     EXPECT_FALSE(standing.radio.side.listening.standby.held());
     const auto woken = standing.ask(boot::HttpMethod::Get).body;

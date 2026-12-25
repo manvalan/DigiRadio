@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE12-1908-6D50-0D61
+// uses-cert: stamp-file GOLD 9B16-7272-7F4A-D522
 /// @file
 /// Values of the tests of the composed mixer route.
 #pragma once
@@ -44,5 +44,23 @@ constexpr char kOpenRadio[] =
 
 /// A volume of the audio profile above the chip's, in dB as a body gives it.
 constexpr char kLoudProfileDb[] = "-5";
+
+/// Requests of the mixer of v6: the optical output muted with the speaker
+/// raised; the radio muted and Bluetooth opened with the speaker lowered.
+constexpr char kMuteOutputAndRaise[] =
+    R"({"outputs":[{"id":"toslink","muted":true},)"
+    R"({"id":"bt_speaker","level_db":-5}]})";
+constexpr char kMixedScene[] =
+    R"({"inputs":[{"id":"radio","muted":true},)"
+    R"({"id":"bluetooth","level_db":0}],)"
+    R"("outputs":[{"id":"bt_speaker","level_db":-50}]})";
+
+/// Strips as the body of GET of v6 starts them.
+constexpr char kToslinkShownMuted[] =
+    R"({"id":"toslink","level_db":0.0,"muted":true,)";
+constexpr char kRadioShownMuted[] =
+    R"({"id":"radio","level_db":0.0,"muted":true,)";
+constexpr char kBluetoothShownAsShipped[] =
+    R"({"id":"bluetooth","level_db":-80.0,)";
 
 }  // namespace app_test

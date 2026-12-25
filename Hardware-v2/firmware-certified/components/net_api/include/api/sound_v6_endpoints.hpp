@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 2E9C-F796-143F-A2DA
+// uses-cert: stamp-file GOLD 3BA8-8273-4C70-A81A
 /// @file
 /// The routes of the v6 sound: gate, body, one call of a port, answer.
 #pragma once
 
 #include "api/command_gate.hpp"
 #include "api/equalizer.hpp"
+#include "api/json_builder.hpp"
 #include "api/level_meters.hpp"
 #include "api/outputs.hpp"
 #include "api/scene_mixer.hpp"
@@ -21,8 +22,10 @@ struct SceneMixerEndpointPorts {
     const ILevelMeters& meters;
 };
 
-/// GET and PUT /api/audio/mixer on the v6 program.
-// uses-cert: stamp GOLD 59A1-6038-C579-EECE
+/// GET and PUT /api/audio/mixer on the v6 program. A held sound answers 409
+/// {"error":"sound_held","reason":...,"mixer":...}: what closes or lowers was
+/// made, and "mixer" is the body of GET as it then is.
+// uses-cert: stamp GOLD B81A-4C62-0CCF-F826
 class SceneMixerEndpoint final : public boot::IEndpoint {
 public:
     /// The ports and the gate must outlive the endpoint.
@@ -37,6 +40,8 @@ public:
 private:
     [[nodiscard]] boot::HttpResponse read() const;
     [[nodiscard]] boot::HttpResponse write(const boot::HttpRequest& request);
+    [[nodiscard]] boot::HttpResponse refused(SoundRefusal refusal) const;
+    [[nodiscard]] JsonBuilder shown() const;
 
     SceneMixerEndpointPorts ports_;
     const ICommandGate& gate_;

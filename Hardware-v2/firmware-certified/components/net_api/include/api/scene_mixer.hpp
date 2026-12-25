@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F387-C65B-0F85-EC08
+// uses-cert: stamp-file GOLD 945E-8F15-744A-4987
 /// @file
 /// Port through which the HTTP layer reaches the v6 mixer and its scenes.
 #pragma once
@@ -45,10 +45,10 @@ struct SceneShelfView {
     std::array<SlotUse, kUserSceneCount> user;
 };
 
-/// The v6 mixer and its scenes. No call switches the analog supply on, and
-/// every call answers within kPortReplyTimeoutMs. A call that is refused
-/// changes nothing: a scene is never applied in part.
-// uses-cert: stamp GOLD BC31-666A-B198-D368
+/// The v6 mixer and its scenes. No call switches the analog supply on. A call
+/// that is refused changes nothing, and a scene is never applied in part; the
+/// one exception is apply() over a held sound, which makes what closes.
+// uses-cert: stamp GOLD 3532-1489-3C9E-84F8
 class IMixerScenes {
 public:
     /// Lets the concrete port release its resources.
@@ -60,7 +60,9 @@ public:
     /// The scenes now. It always answers and changes nothing.
     [[nodiscard]] virtual SceneShelfView scenes() const = 0;
 
-    /// Makes all the changes or none.
+    /// Makes all the changes or none. While the sound is held a request that
+    /// would also open or raise it has what only mutes, lowers or switches
+    /// off made, and is answered with its Held value.
     [[nodiscard]] virtual std::expected<void, SoundRefusal> apply(
         std::span<const dsp::mixer::scene::SceneChange> changes) = 0;
 
