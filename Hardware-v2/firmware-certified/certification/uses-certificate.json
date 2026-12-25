@@ -28,7 +28,7 @@
       "gold": 4329
     },
     "function": {
-      "gold": 16867
+      "gold": 16869
     }
   },
   "failures": {},
@@ -128554,7 +128554,7 @@
       "language": "cpp",
       "lines": [
         2,
-        84
+        86
       ],
       "sha256": "3bd872e05b1c4b097912581ed71a70944d25a6bb27ac4b53f7f6668e401e53a3",
       "metrics": {
@@ -128624,8 +128624,8 @@
           "path": "components/dsp_core/src/enhancements_read.cpp",
           "language": "cpp",
           "lines": [
-            38,
-            50
+            39,
+            51
           ],
           "sha256": "3d0a5431001440b3052fc3bb2bceb09c983db77c4eded5a5fc7aa6479a159323",
           "metrics": {
@@ -128659,8 +128659,8 @@
           "path": "components/dsp_core/src/enhancements_read.cpp",
           "language": "cpp",
           "lines": [
-            53,
-            66
+            55,
+            68
           ],
           "sha256": "5e2e3d35c81121f7337072e6b87ed4c46e2148df9e7987bdf22618ac25f4c42f",
           "metrics": {
@@ -128694,8 +128694,8 @@
           "path": "components/dsp_core/src/enhancements_read.cpp",
           "language": "cpp",
           "lines": [
-            71,
-            82
+            73,
+            84
           ],
           "sha256": "1b37d5b533b8cde4b2c90c1591ac3bebd74d236f03b60dd1d41907662532cb99",
           "metrics": {
@@ -521365,7 +521365,7 @@
       "language": "cpp",
       "lines": [
         2,
-        185
+        186
       ],
       "sha256": "4ee3bd86dcad2e9c9a115bcbb17a28fb6c49cebd591c538eccbe2f07058326a7",
       "metrics": {
@@ -521808,8 +521808,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            178,
-            185
+            179,
+            186
           ],
           "sha256": "1b3ddbcc56047cae193416c989aa12618f42df944b5a9345621ed66b52506a2b",
           "metrics": {
@@ -559672,12 +559672,12 @@
       "language": "cpp",
       "lines": [
         2,
-        160
+        201
       ],
-      "sha256": "522b0eb79ecdc5d17f6800a2c6e1908400dc773fc5e4d67483d67be31b9867b7",
+      "sha256": "202de1e77c70d35eb9babfb61afd1541c2df381021d2565078d745ca18ec1e2e",
       "metrics": {
-        "length_lines": 149,
-        "max_line_width": 76,
+        "length_lines": 190,
+        "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -559687,7 +559687,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "091F-E886-8233-B81F",
+      "stamp": "6826-C65F-AA36-F4C2",
       "children": [
         {
           "kind": "class",
@@ -559695,8 +559695,8 @@
           "path": "host_tests/dsp_ports/command_timing_tests.cpp",
           "language": "cpp",
           "lines": [
-            34,
-            59
+            36,
+            61
           ],
           "sha256": "c11866984b9fa7ea267316d5aba2e8223fece62c5e179db9773bb420720ecc27",
           "metrics": {
@@ -559720,8 +559720,8 @@
               "path": "host_tests/dsp_ports/command_timing_tests.cpp",
               "language": "cpp",
               "lines": [
-                41,
-                52
+                43,
+                54
               ],
               "sha256": "5e4d9e30c41837237c66d0c9f91aaaf32edf6aa50abe004848fc267cd1a38820",
               "metrics": {
@@ -559755,8 +559755,8 @@
               "path": "host_tests/dsp_ports/command_timing_tests.cpp",
               "language": "cpp",
               "lines": [
-                55,
-                58
+                57,
+                60
               ],
               "sha256": "2b99374888eaf9584c08694d8691d7ca236a917ce03db458b415c9abb2c1a6e3",
               "metrics": {
@@ -559792,8 +559792,8 @@
           "path": "host_tests/dsp_ports/command_timing_tests.cpp",
           "language": "cpp",
           "lines": [
-            63,
-            77
+            65,
+            79
           ],
           "sha256": "510f4de39d025ce71dfa51c01f4eaf2329076a5027411c5a219709e06de3f8ef",
           "metrics": {
@@ -559827,8 +559827,8 @@
           "path": "host_tests/dsp_ports/command_timing_tests.cpp",
           "language": "cpp",
           "lines": [
-            81,
-            91
+            83,
+            93
           ],
           "sha256": "1400ce25508a4435ca8ef42ad76c3c7a721463886fe18c80e9b1bd0702be1300",
           "metrics": {
@@ -559862,8 +559862,8 @@
           "path": "host_tests/dsp_ports/command_timing_tests.cpp",
           "language": "cpp",
           "lines": [
-            95,
-            106
+            97,
+            108
           ],
           "sha256": "a00f8b986f0359a9a9e5313c08a3213e679ce28101af21095c455f717d0ea58d",
           "metrics": {
@@ -559897,8 +559897,8 @@
           "path": "host_tests/dsp_ports/command_timing_tests.cpp",
           "language": "cpp",
           "lines": [
-            110,
-            113
+            112,
+            115
           ],
           "sha256": "15c646f6d3936add7ebcd9c4f6f37638e1c6be7ce64137534b0d6a559585b329",
           "metrics": {
@@ -559928,12 +559928,82 @@
         },
         {
           "kind": "function",
+          "name": "restoreCost",
+          "path": "host_tests/dsp_ports/command_timing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            119,
+            134
+          ],
+          "sha256": "ed8335ad4ad31c7ae2c426f6becc52a647ed7785be4c5187f53be67207fd47af",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0A6A-FE84-F3B9-3F99",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CommandTiming,TheRestoreOfTheStoredSoundIsFarFromTheHeartbeat)",
+          "path": "host_tests/dsp_ports/command_timing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            139,
+            154
+          ],
+          "sha256": "f0f3726949a419f11ff93f8828b23841ae7142eee51e7b36cd1fc5ed4bdd29b3",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "64C3-517E-2BC6-8C81",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(CommandTiming,TheLongestChangeOfSceneEndsInTheSceneTimeout)",
           "path": "host_tests/dsp_ports/command_timing_tests.cpp",
           "language": "cpp",
           "lines": [
-            116,
-            131
+            157,
+            172
           ],
           "sha256": "a6b929259e59dba1a0f3cc5d8e3f083c6b803c889de626038717c0ccb0f2e2da",
           "metrics": {
@@ -559967,8 +560037,8 @@
           "path": "host_tests/dsp_ports/command_timing_tests.cpp",
           "language": "cpp",
           "lines": [
-            134,
-            145
+            175,
+            186
           ],
           "sha256": "26c06d83949208e7467425e7a509e680bb86b567678cd12e46c61fc1ad285ca3",
           "metrics": {
@@ -560002,8 +560072,8 @@
           "path": "host_tests/dsp_ports/command_timing_tests.cpp",
           "language": "cpp",
           "lines": [
-            148,
-            158
+            189,
+            199
           ],
           "sha256": "e65973804c6f6a89bff43dad5eeae12b092af81e77db592ca15c23c1a925bb3b",
           "metrics": {
@@ -798290,5 +798360,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "C657-CB7C-07B9-7F9D"
+  "certificate_id": "8232-7B66-C13E-F5CA"
 }

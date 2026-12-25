@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 091F-E886-8233-B81F
+// uses-cert: stamp-file GOLD 6826-C65F-AA36-F4C2
 /// @file
 /// Host tests that each mixer command fits in its timeout, its worst
 /// failure and repair included. They live here: the waits are of dsp_core
@@ -11,6 +11,8 @@
 #include <chrono>
 #include <functional>
 #include <string>
+#include <utility>
+#include <utility>
 
 #include "command_timing_test_constants.hpp"
 #include "crossfade_timing_test_constants.hpp"
@@ -110,6 +112,47 @@ std::chrono::microseconds worstOf(
 std::chrono::microseconds needOf(std::chrono::microseconds worst)
 {
     return worst + dsp_ports::test::kTaskMargin;
+}
+
+/// Writing the stored strips on a new program, failing on that transfer
+/// (none for 0).
+// uses-cert: stamp GOLD 0A6A-FE84-F3B9-3F99
+std::pair<std::chrono::microseconds, std::size_t> restoreCost(
+    const MixScene& stored, std::size_t failing)
+{
+    TimedBench bench;
+    bench.mixing.scenes.seed({stored, std::nullopt,
+        dsp::factoryCurve(dsp::FactoryPreset::Neutral), std::nullopt,
+        dsp::mixer::OutputPower::Off, dsp::SourceIndex::Bluetooth,
+        {dsp::SpeakerCorrection::flat(MixerOutput::BtSpeaker),
+         dsp::SpeakerCorrection::flat(MixerOutput::Toslink),
+         dsp::SpeakerCorrection::flat(MixerOutput::Esp32)}});
+    if (failing != 0) {
+        bench.chip.bus.failOnCall(failing);
+    }
+    static_cast<void>(bench.mixing.scenes.restore());
+    return {bench.cost(), bench.transfers()};
+}
+
+/// The restore is part of the start-up of the chip, in one tick of the task:
+/// with a correction of each output and the curve it stays far from the
+/// heartbeat.
+// uses-cert: stamp GOLD 64C3-517E-2BC6-8C81
+TEST(CommandTiming, TheRestoreOfTheStoredSoundIsFarFromTheHeartbeat)
+{
+    const MixScene stored = everyStripAt(
+        stripGain(dsp_ports::test::kLoudestStrip), dsp::MuteState::Passing,
+        dsp::mixer::StereoRouting::Mono);
+    auto [worst, transfers] = restoreCost(stored, 0);
+    for (std::size_t at = 1; at <= transfers; ++at) {
+        worst = std::max(worst, restoreCost(stored, at).first);
+    }
+    const auto needed = needOf(worst)
+        + dsp::kMixerStripCount * dsp_ports::kCorrectionCommandTimeout
+        + dsp_ports::kCurveCommandTimeout;
+    RecordProperty("need_us", static_cast<int>(worst.count()));
+    EXPECT_LT(needed, std::chrono::milliseconds{
+                          boot::kHeartbeatTimeout.value()} / 2);
 }
 
 // uses-cert: stamp GOLD 705C-5095-1722-FBEF
