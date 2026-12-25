@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44AE-7146-C14C-B4F4
+// uses-cert: stamp-file GOLD FE21-8DD5-05BA-2237
 /// @file
 /// Names, counts and outcomes of the files of the volume.
 #pragma once
@@ -19,7 +19,7 @@ enum class FsFileError : std::uint8_t {
     NotFound,
     /// The name is not one the store takes.
     BadName,
-    /// The file is larger than kMaxFileBytes.
+    /// More bytes than the writer was told to expect.
     TooLarge,
     /// No slot or no room is left.
     Full,
@@ -27,6 +27,14 @@ enum class FsFileError : std::uint8_t {
     BufferTooSmall,
     /// The volume failed.
     Io,
+    /// A written file did not read back as it was written; it was dropped.
+    VerifyFailed,
+    /// A firmware update is running, so nothing is written.
+    OtaRunning,
+    /// The writer already has a file open.
+    WriterBusy,
+    /// The writer has no file open.
+    NotOpen,
 };
 
 /// What replace did.

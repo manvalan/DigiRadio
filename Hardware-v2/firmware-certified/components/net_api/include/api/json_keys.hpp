@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2802-B86C-F9CD-718F
+// uses-cert: stamp-file GOLD 1A77-3C72-1E5F-C9FC
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -248,12 +248,14 @@ constexpr std::string_view kSize = "size";
 constexpr std::string_view kUrl = "url";
 constexpr std::string_view kNotes = "notes";
 constexpr std::string_view kApproved = "approved";
+constexpr std::string_view kReleased = "released";
 constexpr std::string_view kTrial = "trial";
 constexpr std::string_view kIp = "ip";
 constexpr std::string_view kSafeAp = "safe_ap";
 constexpr std::string_view kTrialAudioS = "trial_audio_s";
 constexpr std::string_view kTrialRequiredS = "trial_required_s";
 constexpr std::string_view kChecksPending = "checks_pending";
+constexpr std::string_view kTrialWaiting = "trial_waiting";
 constexpr std::string_view kSiteApproval = "site_approval";
 constexpr std::string_view kSafeNetwork = "safe_network";
 constexpr std::string_view kSafeNetworkReason = "safe_network_reason";
@@ -268,6 +270,7 @@ constexpr std::string_view kOta0 = "ota_0";
 /// What the release site last answered.
 constexpr std::string_view kNotChecked = "not_checked";
 constexpr std::string_view kApproved = "approved";
+constexpr std::string_view kReleased = "released";
 constexpr std::string_view kNotListed = "not_listed";
 constexpr std::string_view kUnreachable = "unreachable";
 constexpr std::string_view kInvalid = "invalid";
@@ -296,6 +299,8 @@ constexpr std::string_view kOff = "off";
 constexpr std::string_view kAccepted = "accepted";
 /// A listening command waiting for the analog side to come on.
 constexpr std::string_view kStarting = "starting";
+/// A stop waiting for the output to mute before the supplies go off.
+constexpr std::string_view kStopping = "stopping";
 
 /// Values of "band".
 constexpr std::string_view kBandFm = "fm";
@@ -352,6 +357,8 @@ constexpr std::string_view kOtaInProgress = "ota_in_progress";
 constexpr std::string_view kChargeNotSafe = "charge_not_safe";
 constexpr std::string_view kPinError = "pin_error";
 constexpr std::string_view kBatteryCritical = "battery_critical";
+/// Reason of a format refused on a battery too low for it.
+constexpr std::string_view kBatteryLow = "battery_low";
 
 /// Reasons of the Wi-Fi routes.
 constexpr std::string_view kInvalidSsid = "invalid_ssid";

@@ -9,7 +9,7 @@
 namespace storage_health {
 
 /// api::IFsControl over FsService.
-// uses-cert: stamp GOLD 3A59-870C-D9AB-1AD6
+// uses-cert: stamp GOLD 0237-45A6-5604-E8C3
 class FsControl final : public api::IFsControl {
 public:
     /// Asks the service, which must outlive this object.

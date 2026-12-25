@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D3D-2E23-22FA-1A70
+// uses-cert: stamp-file GOLD E701-27F5-F571-70C9
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -30,6 +30,8 @@
 #include "composition/late_tuner_control.hpp"
 #include "composition/radio_ports.hpp"
 #include "api/listen_answers.hpp"
+#include "api/sleep_endpoint.hpp"
+#include "listen_controls.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
 #include "radio_health/radio_health_bridge.hpp"
@@ -63,7 +65,8 @@
 #include "audio_wiring.hpp"
 #include "battery_routes.hpp"
 #include "bt_speaker_side.hpp"
-#include "u3_wiring.hpp"
+#include "fs_wiring.hpp"
+#include "health_members.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
 #include "platform_side.hpp"
@@ -73,36 +76,9 @@
 namespace firmware {
 
 struct Foundations;
+struct ApiStart;
 struct Link;
 struct StorageSeams;
-
-/// Members of the health route that the web side owns: the identity the
-/// app reads, the recovery, password record, radio, access point and
-/// services sections.
-// uses-cert: stamp GOLD 5CA4-47E5-65D5-73D4
-struct HealthMembers {
-    /// Reads the running image and binds the recovery and access point
-    /// sections to what the start publishes.
-    explicit HealthMembers(const Foundations& base);
-
-    /// Identity the app reads in the card: image now, EEPROM identifier
-    /// recorded by the start step that reads the EEPROM, chips from the
-    /// checks of the diagnostics.
-    composition::HealthIdentity identity;
-    /// "recovery" section of the health route, which holds it.
-    boot::RecoverySection recovery;
-    /// Health member of the password record, written by the BLE service.
-    ble_maint::RecordHealthSection record;
-    /// The radio health, bound once the start builds the radio.
-    radio_health::RadioHealthBridge radio;
-    /// "radio" section of the health route, over the bridge.
-    radio_health::RadioHealthSection radioSection{radio};
-    /// "setup_ap" section: state and fault of the access point.
-    setup_ap::SetupApSection apSection;
-    /// "services" section of the health route, bound once the start loaded
-    /// the services.
-    ServicesHealthBridge services;
-};
 
 /// What the self-test and the platform steps are built over.
 // uses-cert: stamp GOLD D2FF-0B5E-4DC8-DD8A
@@ -273,7 +249,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD 9CB5-D9A0-8765-345C
+// uses-cert: stamp GOLD 018D-3CB7-95C7-436F
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -287,8 +263,8 @@ struct PlayPorts {
     StationPorts stations;
     /// The Bluetooth speaker.
     BtPorts bluetooth;
-    /// What a listening route asks before it tunes or plays.
-    api::IListenStart& listen;
+    /// Start, stop and view of the listening, and the sleep timer.
+    ListenControls listen;
 };
 
 /// The station ports over the parts of the audio side: its stations, its
@@ -313,7 +289,7 @@ struct RadioLongRoutes {
 
 /// What plays: the tuner routes, the long radio routes, the audio profile
 /// and the Bluetooth output.
-// uses-cert: stamp GOLD 2EAB-5E54-6B45-A88A
+// uses-cert: stamp GOLD 9006-8014-8331-2D3E
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -330,19 +306,22 @@ struct PlayRoutes {
     BtApiRoutes bluetooth;
     /// The levels and the VU.
     MeterRoutes meters;
+    /// GET and POST /api/system/sleep.
+    api::SleepTimerEndpoint sleep;
 };
 
-/// The four analog routes: power on and off, automatic power-on on and off.
-// uses-cert: stamp GOLD B602-4ACE-6395-73CF
+/// The analog routes; power off and the listening stop are one ordered stop.
+// uses-cert: stamp GOLD FF2C-DD30-2044-AB14
 struct AnalogRoutes {
     /// Builds the routes over the ports.
     AnalogRoutes(const api::AnalogPowerPorts& power,
-                 const api::AnalogAutoPorts& automatic) noexcept;
+                 const api::AnalogAutoPorts& automatic,
+                 const api::ListenStopPorts& stopping) noexcept;
 
     /// POST /api/analog/on.
     api::AnalogPowerEndpoint on;
-    /// POST /api/analog/off.
-    api::AnalogPowerEndpoint off;
+    /// POST /api/analog/off and /api/listen/stop: mute, then off.
+    api::ListenStopEndpoint off;
     /// POST /api/analog/auto/on.
     api::AnalogAutoEndpoint autoOn;
     /// POST /api/analog/auto/off.
@@ -377,23 +356,26 @@ struct LongSide {
 };
 
 /// GET /api/diag and what it reads.
-// uses-cert: stamp GOLD DF61-49EB-BE39-83FE
+// uses-cert: stamp GOLD 9574-0977-D268-63D4
 struct DiagRoute {
-    /// Builds the source over the diagnostics and the route over the gate.
-    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate);
+    /// Builds the sources over the diagnostics and the filesystem, and the
+    /// route over the gate.
+    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate,
+              const FsSide& fs);
 
     /// What GET /api/diag reads.
     composition::BoardDiagSource source;
+    /// The same, followed by the filesystem.
+    FsDiagEntry report;
     /// GET /api/diag.
     api::DiagEndpoint endpoint;
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD BCAC-713F-7017-8F92
+// uses-cert: stamp GOLD 1539-C240-F5C3-D7AF
 struct BoardRoutes {
-    /// Builds all three over the start, the command gate and the power
-    /// stores.
-    BoardRoutes(const ServicesParts& parts, const SystemSources& start,
+    /// Builds all three over the start, the command gate and the power stores.
+    BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                 const api::ICommandGate& gate, PowerStores& power);
 
     /// GET /api/diag.
@@ -405,12 +387,14 @@ struct BoardRoutes {
 };
 
 /// What the API takes of the start besides the parts of the services.
-// uses-cert: stamp GOLD 0170-CAAD-952E-E728
+// uses-cert: stamp GOLD 8E38-B3B1-D57D-8350
 struct ApiStart {
     /// What the system routes take.
     const SystemSources& system;
     /// The long worker, built before the API.
     LongSide& longWork;
+    /// The filesystem, one entry of the diagnostics.
+    const FsSide& fs;
 };
 
 /// The application API of this image: diagnostics, analog, tuner, seek,
@@ -493,8 +477,7 @@ struct UpkeepSide {
     boot::PeriodicPair work;
 };
 
-/// The services task, the power side and the loop it ticks, and the
-/// application API.
+/// The services task, the power side, the loop it ticks and the API.
 // uses-cert: stamp GOLD D97B-B34B-03A1-E80A
 struct Services {
     /// Builds the power side, the loop, the task, the radio side

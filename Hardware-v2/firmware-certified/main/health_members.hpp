@@ -1,0 +1,56 @@
+// uses-cert: stamp-file GOLD 3DC7-D5AE-6D8E-EEC9
+/// @file
+/// The members of the health route that the web side owns.
+#pragma once
+
+#include "ble_maint/record_health_section.hpp"
+#include "boot/recovery_section.hpp"
+#include "composition/chip_identity_source.hpp"
+#include "radio_health/radio_health_bridge.hpp"
+#include "radio_health/radio_health_section.hpp"
+#include "setup_ap/setup_ap_section.hpp"
+#include "fs_wiring.hpp"
+#include "services_wiring.hpp"
+
+namespace firmware {
+
+struct Foundations;
+
+/// The radio health as the health route reads it.
+// uses-cert: stamp GOLD D236-7FD2-D1E1-CF95
+struct RadioHealthMember {
+    /// The radio health, bound once the start builds the radio.
+    radio_health::RadioHealthBridge bridge;
+    /// "radio" section of the health route, over the bridge.
+    radio_health::RadioHealthSection section{bridge};
+};
+
+/// Members of the health route that the web side owns: the identity the
+/// app reads, the recovery, password record, radio, filesystem, access
+/// point and services sections.
+// uses-cert: stamp GOLD 9D97-1DA5-76BB-844E
+struct HealthMembers {
+    /// Reads the running image and binds the recovery and access point
+    /// sections to what the start publishes.
+    explicit HealthMembers(const Foundations& base);
+
+    /// Identity the app reads in the card: image now, EEPROM identifier
+    /// recorded by the start step that reads the EEPROM, chips from the
+    /// checks of the diagnostics.
+    composition::HealthIdentity identity;
+    /// "recovery" section of the health route, which holds it.
+    boot::RecoverySection recovery;
+    /// Health member of the password record, written by the BLE service.
+    ble_maint::RecordHealthSection record;
+    /// The radio health and its section.
+    RadioHealthMember radio;
+    /// "fs" section of the health route, bound once the services exist.
+    FsHealthCard fs;
+    /// "setup_ap" section: state and fault of the access point.
+    setup_ap::SetupApSection apSection;
+    /// "services" section of the health route, bound once the start loaded
+    /// the services.
+    ServicesHealthBridge services;
+};
+
+}  // namespace firmware

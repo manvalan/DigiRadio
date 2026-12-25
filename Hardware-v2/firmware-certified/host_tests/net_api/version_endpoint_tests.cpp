@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 471E-B51E-67EE-B6BB
+// uses-cert: stamp-file GOLD A015-1664-215C-ECB6
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
@@ -26,7 +26,8 @@ constexpr std::string_view kFeatureList =
 
 /// The members of the trial while the image is confirmed.
 const std::string kNoTrial =
-    R"("trial_audio_s":null,"trial_required_s":3600,"checks_pending":[],)";
+    R"("trial_audio_s":null,"trial_required_s":3600,"checks_pending":[],)"
+    R"("trial_waiting":null,)";
 
 /// The member with the ELF digest, information only.
 const std::string kElf =
@@ -99,7 +100,7 @@ TEST(VersionEndpoint, AnswersTheContractBody)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::Status);
 }
 
-// uses-cert: stamp GOLD 028F-477D-AD6B-C75C
+// uses-cert: stamp GOLD AE70-0F31-0EFF-BA7F
 TEST(VersionEndpoint, SaysTheSlotAndTheTrial)
 {
     Rig rig;
@@ -112,7 +113,8 @@ TEST(VersionEndpoint, SaysTheSlotAndTheTrial)
               bodyWith(R"("slot":"ota_1","trial":true,)"
                        R"("ip":"192.168.1.20",)",
                        R"("trial_audio_s":300,"trial_required_s":3600,)"
-                       R"("checks_pending":["tuner","wifi"],)"));
+                       R"("checks_pending":["tuner","wifi"],)"
+                       R"("trial_waiting":"listening",)"));
 }
 
 // uses-cert: stamp GOLD A5EF-4028-EF55-2F8E

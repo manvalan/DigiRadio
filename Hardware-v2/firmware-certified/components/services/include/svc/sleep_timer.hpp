@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 840B-1E60-FA59-2960
+// uses-cert: stamp-file GOLD 7A0A-0E9A-F6CF-0B95
 /// @file
-/// Countdown to standby, with a fade out at its end.
+/// Countdown to the switch-off, with a fade out at its end.
 #pragma once
 
 #include <cstdint>
@@ -44,17 +44,17 @@ struct FadeStep {
 };
 
 /// The time is up.
-// uses-cert: stamp GOLD 7DDB-FFAA-92AD-533F
-struct StandbyStep {
+// uses-cert: stamp GOLD 4E4F-884F-B984-046E
+struct EndStep {
     /// There is only one.
-    bool operator==(const StandbyStep&) const = default;
+    bool operator==(const EndStep&) const = default;
 };
 
 /// What one tick asks for.
-using SleepStep = std::variant<NoStep, FadeStep, StandbyStep>;
+using SleepStep = std::variant<NoStep, FadeStep, EndStep>;
 
-/// Counts down to standby on the monotonic clock.
-// uses-cert: stamp GOLD AE49-9E5D-5E45-1FFD
+/// Counts down to the switch-off on the monotonic clock.
+// uses-cert: stamp GOLD E5F2-2732-D94C-41E8
 class SleepTimer {
 public:
     /// Starts, or restarts, a sleep.
@@ -64,7 +64,7 @@ public:
     /// up to the caller.
     void cancel() noexcept;
 
-    /// What to do now. Standby is answered once, then the timer is stopped.
+    /// What to do now. The end is answered once, then the timer is stopped.
     [[nodiscard]] SleepStep tick(core::Instant<core::ms> now);
 
     /// Whether a sleep is running.
@@ -74,12 +74,15 @@ public:
     [[nodiscard]] std::optional<core::Delay<core::ms>> remaining(
         core::Instant<core::ms> now) const;
 
+    /// The length asked of the running sleep; zero with none.
+    [[nodiscard]] core::Delay<minute> chosen() const noexcept;
+
 private:
     /// A running sleep.
-    // uses-cert: stamp GOLD 9C4E-9AFC-1658-7417
+    // uses-cert: stamp GOLD 9FCF-214D-71BE-16F9
     struct Countdown {
         core::Instant<core::ms> start;
-        core::Delay<core::ms> duration;
+        core::Delay<minute> length;
     };
 
     /// The time left of that sleep; an instant before its start counts as

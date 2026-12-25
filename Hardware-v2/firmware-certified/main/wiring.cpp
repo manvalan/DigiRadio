@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEF6-1A4E-3573-28C4
+// uses-cert: stamp-file GOLD 1C59-E899-EFA6-D296
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -104,15 +104,15 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 881E-6C0E-D771-B4C7
+// uses-cert: stamp GOLD 3B24-EB70-2AEB-538B
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members,
                                     const boot::IHealthSection& power)
 {
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
-         &members.recovery, &members.record, &members.radioSection,
-         &members.apSection, &members.services, &power,
+         &members.recovery, &members.record, &members.radio.section,
+         &members.fs, &members.apSection, &members.services, &power,
          &base.maintenance.start.safeCopy.section});
     static_assert(std::tuple_size_v<decltype(list)> <=
                   boot::kMaxHealthSections);
@@ -300,14 +300,14 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 4C51-D21B-7CEB-6AB4
+// uses-cert: stamp GOLD DF39-E76A-FB86-8D2A
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views.power),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work),
-      loop(power.side, audio.loop,
-           {parts.link.clock, audio.services.library.playback,
-            power.dispatcher, power.side.control(), power.preference}),
+      loop({parts.link, views.system, power.side, audio.loop},
+           listenPartsOf(parts.link.clock, audio, power, views.system.update),
+           sleepSourcesOf(audio, views.analog)),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
@@ -321,11 +321,10 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
                     audio.dsp.exchange.meters.port,
                     stationPortsOf(audio, parts.link.clock),
-                    views.bluetooth, loop.listening.starter},
-          ApiStart{views.system, upkeep.longWork})
+                    views.bluetooth, loop.listening.controls(loop.sleep.desk)},
+          ApiStart{views.system, upkeep.longWork, loop.fs})
 {
 }
-
 
 /// The groups every other group stands on, in dependency order.
 // uses-cert: stamp GOLD 2934-C988-23C9-DB80
@@ -386,8 +385,8 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 
 }  // namespace
 
-/// Builds the groups in dependency order; the health reads the preference.
-// uses-cert: stamp GOLD 8CC9-9A53-CCB8-5618
+/// Builds the groups in dependency order; then binds what the health reads.
+// uses-cert: stamp GOLD A1ED-28B5-0304-1232
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -405,6 +404,7 @@ Board::Board()
                      supervision})
 {
     web.power.bindPreference(services.power.preference);
+    web.power.bindListening(services.loop.listening.keeper, base.link.clock);
 }
 
 /// Initialises the NVS storage. It never erases: a storage that cannot start
@@ -461,7 +461,7 @@ void runPlatformSteps(Board& board)
 /// continue. U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up. The restart after
 /// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD B0FD-8E0E-ECB6-DF64
+// uses-cert: stamp GOLD AD3E-D084-E790-4328
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -473,13 +473,13 @@ void startServices(Board& board)
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot,
         .cutoff = {services.audio.services.listening.standby,
-                   board.base.roaming.update},
+                   board.base.roaming.update, services.loop.desk},
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
                       &services.power.status, &services.power.status,
                       &services.power.status}});
     board.base.roaming.updatePower.attach(services.power.side.battery());
-    services.loop.u3.start(board.base.link.clock);
+    services.loop.start(board.base.link, board.supervision.run);
     static_cast<void>(services.task.start());
     static_cast<void>(services.upkeep.longWork.worker.start());
     static_cast<void>(services.api.server.start());

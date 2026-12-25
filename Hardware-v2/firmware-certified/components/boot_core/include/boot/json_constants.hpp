@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67F9-9ED9-B9F9-8C74
+// uses-cert: stamp-file GOLD CE8B-7A40-FC19-4B29
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -365,6 +365,26 @@ constexpr char kJsonSiteApproved[] = "approved";
 
 /// The site was asked and gave no consent.
 constexpr char kJsonSiteWithheld[] = "withheld";
+
+/// The site released the running image and the consent was given for it.
+constexpr char kJsonSiteReleased[] = "released";
+
+/// Member of the confirm section: the scope of the consent in force.
+constexpr char kJsonConfirmScopeField[] = "confirm_scope";
+
+/// Member of the confirm section: what the trial waits for.
+constexpr char kJsonConfirmWaitingField[] = "confirm_waiting";
+
+/// Words of ConsentScope, in its order.
+constexpr char kJsonScopeTrial[] = "trial";
+constexpr char kJsonScopeRelease[] = "release";
+
+/// Words of TrialWaiting, in its order.
+constexpr char kJsonWaitingNone[] = "none";
+constexpr char kJsonWaitingListening[] = "listening";
+constexpr char kJsonWaitingChecks[] = "checks";
+constexpr char kJsonWaitingBoot[] = "boot";
+constexpr char kJsonWaitingSite[] = "site";
 
 /// Stable write not tried yet: the stable uptime is not reached.
 constexpr char kJsonStablePending[] = "pending";

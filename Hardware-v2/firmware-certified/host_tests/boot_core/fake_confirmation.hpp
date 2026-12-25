@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E482-4F7B-468C-D4D2
+// uses-cert: stamp-file GOLD ED16-7666-320E-EBD6
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -56,7 +56,7 @@ private:
 };
 
 /// Consent kept in memory, which can refuse to store it.
-// uses-cert: stamp GOLD 777A-FBBE-3EB5-2730
+// uses-cert: stamp GOLD FFE6-CEFE-79A6-1EF5
 class FakeConfirmConsent : public boot::IConfirmConsent {
 public:
     /// Makes every later change fail.
@@ -77,17 +77,25 @@ public:
         return source_;
     }
 
+    /// Scope of the consent in force.
+    // uses-cert: stamp GOLD A950-BF39-4D57-4FEF
+    [[nodiscard]] boot::ConsentScope scope() const override
+    {
+        return scope_;
+    }
+
     /// Changes asked so far, stored or not.
     // uses-cert: stamp GOLD CD15-C45C-EC40-579F
     [[nodiscard]] std::size_t writes() const noexcept { return writes_; }
 
     /// Takes the consent back, reporting the failure when set to fail.
-    // uses-cert: stamp GOLD FC7E-6BF5-E65F-B106
+    // uses-cert: stamp GOLD A0CD-8D0C-70D6-06C0
     std::expected<void, boot::ConsentError> withdraw() override
     {
         ++writes_;
         consent_ = boot::ConfirmConsent::Withheld;
         source_ = boot::ConsentSource::None;
+        scope_ = boot::ConsentScope::Trial;
         if (failing_) {
             return std::unexpected(boot::ConsentError::StoreFailed);
         }
@@ -95,22 +103,24 @@ public:
     }
 
     /// Gives the consent, unless set to fail.
-    // uses-cert: stamp GOLD 231B-317C-C678-DA1D
+    // uses-cert: stamp GOLD 64AA-E8FD-C067-54F4
     std::expected<void, boot::ConsentError> grant() override
     {
-        return keep(boot::ConsentSource::Owner);
+        return keep(boot::ConsentSource::Owner, boot::ConsentScope::Trial);
     }
 
     /// Gives the consent of the site, unless set to fail.
-    // uses-cert: stamp GOLD 142F-D230-3820-3B5E
-    std::expected<void, boot::ConsentError> grantFromSite() override
+    // uses-cert: stamp GOLD 1F1B-028E-C414-E5D4
+    std::expected<void, boot::ConsentError> grantFromSite(
+        boot::ConsentScope scope) override
     {
-        return keep(boot::ConsentSource::Site);
+        return keep(boot::ConsentSource::Site, scope);
     }
 
 private:
-    // uses-cert: stamp GOLD A282-270A-34A3-0F59
-    std::expected<void, boot::ConsentError> keep(boot::ConsentSource source)
+    // uses-cert: stamp GOLD 900C-7F6E-9CB1-03F0
+    std::expected<void, boot::ConsentError> keep(boot::ConsentSource source,
+                                                 boot::ConsentScope scope)
     {
         ++writes_;
         if (failing_) {
@@ -118,11 +128,13 @@ private:
         }
         consent_ = boot::ConfirmConsent::Granted;
         source_ = source;
+        scope_ = scope;
         return {};
     }
 
     boot::ConfirmConsent consent_ = boot::ConfirmConsent::Withheld;
     boot::ConsentSource source_ = boot::ConsentSource::None;
+    boot::ConsentScope scope_ = boot::ConsentScope::Trial;
     bool failing_ = false;
     std::size_t writes_ = 0;
 };
@@ -174,12 +186,16 @@ private:
 };
 
 /// Approval source that answers what the test sets, and counts the reads.
-// uses-cert: stamp GOLD 2060-BAA9-5B9E-2F2C
+// uses-cert: stamp GOLD 4069-BAFF-13DC-04EE
 class FakeImageApproval final : public boot::IImageApproval {
 public:
     /// Makes every later read answer Approved.
     // uses-cert: stamp GOLD B59A-2CF2-0CC0-8747
     void approve() noexcept { verdict_ = boot::ApprovalVerdict::Approved; }
+
+    /// Makes every later read answer Released: Michele tried it himself.
+    // uses-cert: stamp GOLD 379F-6D78-54E6-068A
+    void release() noexcept { verdict_ = boot::ApprovalVerdict::Released; }
 
     /// Reads made so far.
     // uses-cert: stamp GOLD 723F-FE71-EB12-A4AF
@@ -210,12 +226,14 @@ private:
 };
 
 /// The site of one board: its fake approval and the real hook over it.
-// uses-cert: stamp GOLD 462E-C713-C33D-2055
+// uses-cert: stamp GOLD EAA2-51A6-D36E-2D12
 struct FakeSite {
     /// Hook over the consent and the progress of the board.
-    // uses-cert: stamp GOLD 3294-875F-0080-53F3
+    // uses-cert: stamp GOLD 6AB2-57AC-8190-4370
     FakeSite(boot::IConfirmConsent& consent, boot::ConfirmProgress& progress)
-        : hook(boot::SiteConsentParts{approval, consent, progress, image})
+        : hook(boot::SiteConsentParts{
+              approval, consent, progress, image,
+              boot::ReleaseVersion::of(boot_test::kCleanVersionText)})
     {
     }
 

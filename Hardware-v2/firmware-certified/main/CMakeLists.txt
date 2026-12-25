@@ -14,7 +14,7 @@ idf_component_register(
         "bt_speaker_side.cpp"
         "api_wiring.cpp"
         "battery_routes.cpp"
-        "u3_wiring.cpp" "listen_side.cpp"
+        "u3_wiring.cpp" "fs_wiring.cpp" "listen_side.cpp" "sleep_side.cpp"
         "system_routes.cpp"
         "station_routes.cpp"
         "station_ports.cpp"
@@ -22,7 +22,7 @@ idf_component_register(
         "board_password_stores.cpp"
         "setup_ap_wiring.cpp"
     INCLUDE_DIRS "."
-    REQUIRES core boot_core boot_shell ble_maint ble_shell commands diag_core composition platform_core platform_shell diag_board diag_radio analog_views radio_shell radio_health dsp_core dsp_shell dsp_ports bt1058 bt_api net_api net_shell diag_api power_core power_shell storage_core storage_shell services services_shell services_compose
+    REQUIRES core boot_core boot_shell ble_maint ble_shell commands diag_core composition platform_core platform_shell diag_board diag_radio analog_views radio_shell radio_health dsp_core dsp_shell dsp_ports bt1058 bt_api net_api net_shell diag_api power_core power_shell storage_core storage_shell storage_health services services_shell services_compose
         setup_ap setup_ap_shell)
 
 # The test site of the emulator: see test_site.cmake.

@@ -2,7 +2,8 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     "src/chip_identity_source.cpp"
     "src/idf_running_image.cpp" "src/idf_sta_mac.cpp"
     "src/late_analog_control.cpp" "src/late_restart_quiet.cpp"
-    "src/battery_update_power.cpp" "src/mdns_periodic.cpp"
+    "src/battery_update_power.cpp" "src/boot_format_window.cpp"
+    "src/mdns_periodic.cpp"
     "src/late_i2c_bus.cpp" "src/late_tuner_control.cpp"
     "src/late_radio_scan.cpp"
     "src/safe_network_status_adapter.cpp"
@@ -13,7 +14,9 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     "src/not_composed_endpoint.cpp" "src/peripheral_diagnostics.cpp"
     "src/platform_steps.cpp" "src/power_side.cpp" "src/step_check.cpp"
     "src/battery_cutoff.cpp" "src/listen_starter.cpp"
+    "src/quiet_sequence.cpp" "src/listen_stopper.cpp"
+    "src/idle_off_keeper.cpp" "src/sleep_off.cpp"
     INCLUDE_DIRS "include"
     REQUIRES boot_core commands diag_api diag_core net_api net_shell radio_core
-        platform_core power_core storage_core services
+        platform_core power_core storage_core services services_compose
     PRIV_REQUIRES esp_app_format esp_hw_support)

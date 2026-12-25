@@ -61,7 +61,7 @@ struct ConsentGate {
 /// What the confirmation of the image waits for, and how it is shown and
 /// given: the analog-on window, the consent, its route, the site, the health
 /// member and the trial progress of the version route.
-// uses-cert: stamp GOLD 533A-9E42-00F2-B437
+// uses-cert: stamp GOLD B6DF-41F1-E652-164D
 struct Confirmation {
     /// Builds the confirmation over the storage seams, the board clock and
     /// the analog gate.
