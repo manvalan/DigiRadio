@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9095-870E-11B8-2BEE
+// uses-cert: stamp-file GOLD 4BE1-2FAB-B0B3-39FB
 /// @file
 /// Fakes of one whole board and the fixture that wires the application over
 /// them, shared by the host tests of the start order.
@@ -66,29 +66,46 @@ public:
     boot::BrownoutTally tally;
 };
 
+/// What the ways into the safe slot share: the arbiter and the note.
+// uses-cert: stamp GOLD 061F-69CB-5958-C10F
+struct SafeWayFakes {
+    /// The note logs its writes on the shared log.
+    // uses-cert: stamp GOLD 0295-AC44-7F64-46F8
+    explicit SafeWayFakes(fakes::CallLog& log) noexcept : note(log) {}
+
+    /// Both, as the application and the route take them.
+    // uses-cert: stamp GOLD BD34-C2FB-3EB3-0A9C
+    [[nodiscard]] boot::SafeSlotWay way() { return {arbiter, note}; }
+
+    /// Who has the safe slot.
+    boot::SafeSlotArbiter arbiter;
+    /// Note of the last switch to the safe image.
+    fakes::FakeSafeSwitchNote note;
+};
+
 /// Fakes of the recovery window: the button, the wait, the slots and the
 /// boot control.
-// uses-cert: stamp GOLD 2AA5-4E9F-9CD7-6F2D
+// uses-cert: stamp GOLD 2B85-815F-435F-55E0
 class RecoveryFakes {
 public:
     /// Binds the fakes to the log, with a button that reads the given level.
-    // uses-cert: stamp GOLD C965-0BB2-BD47-E090
+    // uses-cert: stamp GOLD 56D9-6B9C-C61A-4B62
     RecoveryFakes(fakes::CallLog& log, boot::ButtonLevel level)
         : button(log, level),
           delay(log),
           slots(log),
           control(log),
-          switchNote(log)
+          safeWay(log)
     {
     }
 
     /// Collaborators of the recovery window, as the application takes them.
-    // uses-cert: stamp GOLD D10D-599D-EF75-BDE1
+    // uses-cert: stamp GOLD 34D3-C61A-E865-F611
     [[nodiscard]] boot::RecoveryServices services()
     {
         return boot::RecoveryServices{button, delay, slots, control,
                                       safeReturn, brownouts.sources(),
-                                      switchNote};
+                                      safeWay.way()};
     }
 
     fakes::FakeButton button;
@@ -98,8 +115,8 @@ public:
     boot::SafeReturnStatusCell safeReturn;
     /// Brownout count of the board.
     BrownoutFakes brownouts;
-    /// Note of the last switch to the safe image.
-    fakes::FakeSafeSwitchNote switchNote;
+    /// The arbiter and the note of the ways into the safe slot.
+    SafeWayFakes safeWay;
 };
 
 /// Fakes of the network start: the credentials, the station and the server.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 325B-DF03-909F-3472
+// uses-cert: stamp-file GOLD 4E62-4451-BEBD-8F8A
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -15,6 +15,7 @@
 #include "boot/boot_constants.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/heartbeat_monitor.hpp"
+#include "boot/install_status.hpp"
 #include "boot/ota_endpoint.hpp"
 #include "boot_shell/health_probe.hpp"
 #include "boot_shell/http_server.hpp"
@@ -65,7 +66,7 @@ public:
 };
 
 /// Reset history and guard, with the call log every fake writes to.
-// uses-cert: stamp GOLD 0A87-F162-B21E-5960
+// uses-cert: stamp GOLD 87C1-96BA-DA3C-0331
 class RecordRig {
 public:
     /// Builds the guard over the history, which writes to the shared log.
@@ -81,6 +82,8 @@ public:
     fakes::FakeBrownoutLog brownoutLog;
     /// Count of this boot.
     boot::BrownoutTally brownouts;
+    /// Where the installer of the recovery image is; it never started.
+    boot::InstallStatusCell install;
 };
 
 /// Board runtime: the storage, the link, the clock and the heartbeats.
@@ -135,22 +138,24 @@ struct NetworkRig {
     fakes::FakeWaysIn waysIn;
 };
 
-/// What the start publishes and notes of a return to the safe image.
-// uses-cert: stamp GOLD EECB-134E-4ECE-2CE0
-struct ReturnRig {
+/// What the return to the safe image publishes, takes and notes.
+// uses-cert: stamp GOLD 03CC-CAFE-167A-CA1D
+struct SafeReturnCells {
     /// The note logs its writes on the given log.
-    // uses-cert: stamp GOLD 99B1-1806-E8F6-22F4
-    explicit ReturnRig(fakes::CallLog& log) noexcept : note(log) {}
+    // uses-cert: stamp GOLD 31DA-FE20-AD57-5EF1
+    explicit SafeReturnCells(fakes::CallLog& log) noexcept : note(log) {}
 
-    /// Where a failed return is published.
+    /// Where the start publishes a failed return to the safe image.
     boot::SafeReturnStatusCell status;
+    /// Who has the safe slot.
+    boot::SafeSlotArbiter slot;
     /// Note of the last switch.
     fakes::FakeSafeSwitchNote note;
 };
 
 /// Application over the rigs: the services of the boot path, with fake
 /// button, delay, credentials, station and listener on the shared log.
-// uses-cert: stamp GOLD D9E3-B969-0716-41E4
+// uses-cert: stamp GOLD 960B-89DB-6831-FA1E
 class AppRig {
 public:
     /// Builds the application over the wiring it is given.
@@ -164,8 +169,8 @@ public:
     fakes::FakeButton button;
     /// Fake delay of the recovery window.
     fakes::FakeDelay recoveryDelay;
-    /// Where the return to the safe image is published and noted.
-    ReturnRig returns;
+    /// The cells of the return to the safe image.
+    SafeReturnCells safe;
     /// Fakes of the network start.
     NetworkRig network;
     /// Real application over the fakes and the real guard and server.

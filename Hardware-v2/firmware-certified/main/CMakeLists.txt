@@ -2,6 +2,7 @@ idf_component_register(
     SRCS
         "app_main.cpp"
         "wiring.cpp" "health_wiring.cpp"
+        "roaming_side.cpp"
         "maintenance_wiring.cpp"
         "confirmation_wiring.cpp"
         "platform_side.cpp"
@@ -21,11 +22,13 @@ idf_component_register(
         "station_routes.cpp"
         "station_ports.cpp"
         "upkeep_wiring.cpp"
+        "recovery_wiring.cpp"
         "board_password_stores.cpp"
         "setup_ap_wiring.cpp" "saved_network_side.cpp"
     INCLUDE_DIRS "."
     REQUIRES core boot_core boot_shell ble_maint ble_shell commands diag_core composition platform_core platform_shell diag_board diag_radio analog_views radio_shell radio_health dsp_core dsp_shell dsp_ports bt1058 bt_api net_api net_shell diag_api power_core power_shell storage_core storage_shell storage_health services services_shell services_compose
-        setup_ap setup_ap_shell button_core)
+        setup_ap setup_ap_shell button_core
+        recovery_core recovery_shell)
 
 # The test site of the emulator: see test_site.cmake.
 option(DIGIRADIO_TEST_BUILD "Emulator test build, never released" OFF)

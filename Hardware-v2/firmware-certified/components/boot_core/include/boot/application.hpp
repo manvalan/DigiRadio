@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 599B-6C1E-0BFC-AC9A
+// uses-cert: stamp-file GOLD 249F-51DE-D6D3-8C99
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -36,7 +36,7 @@ namespace boot {
 enum class StartOutcome { Continued, SafeRequested, MinimalMode };
 
 /// Collaborators of the recovery window and of the boot decision to safe.
-// uses-cert: stamp GOLD FB76-BC51-B84B-3EC6
+// uses-cert: stamp GOLD 4CE4-B5C2-D378-C1D4
 struct RecoveryServices {
     /// BOOT button sampled during the window.
     IButton& button;
@@ -50,8 +50,8 @@ struct RecoveryServices {
     SafeReturnStatusCell& safeReturn;
     /// Count of the boots that followed a brownout, shown by the health card.
     BrownoutSources brownouts;
-    /// Where the reason of a switch to the safe image is noted.
-    ISafeSwitchNote& switchNote;
+    /// What a way into the safe slot takes and notes.
+    SafeSlotWay safeWay;
 };
 
 /// Collaborators of the network start.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0554-9139-0F89-025E
+// uses-cert: stamp-file GOLD 8557-DC2F-044E-FCAF
 /// @file
 /// Tests of the switch to the safe image: every path that makes one notes
 /// its reason before the restart.
@@ -20,7 +20,7 @@ using boot::SafeSwitchReason;
 using test_time::at;
 
 /// A board on trial whose note starts empty.
-// uses-cert: stamp GOLD 4FD5-5405-E154-EFB8
+// uses-cert: stamp GOLD DD51-B84F-1C96-57E1
 class SafeSwitchTest : public ApplicationTest {
 protected:
     /// Runs the start order once.
@@ -31,11 +31,11 @@ protected:
     }
 
     /// The reason that was noted, after exactly one switch.
-    // uses-cert: stamp GOLD D1D7-7BF1-9946-D300
+    // uses-cert: stamp GOLD C9B3-A0AA-0914-C8F8
     void expectOneSwitchFor(SafeSwitchReason reason)
     {
         EXPECT_EQ(log_.countOf("control.restart"), 1U);
-        EXPECT_EQ(recovery_.switchNote.held, reason);
+        EXPECT_EQ(recovery_.safeWay.note.held, reason);
     }
 
     boot::Application app_{services()};
@@ -92,26 +92,41 @@ TEST_F(SafeSwitchTest, AStackThatDoesNotStartIsNoted)
     expectOneSwitchFor(SafeSwitchReason::NetworkStack);
 }
 
-// uses-cert: stamp GOLD 7FB6-F9A2-BA01-F38D
+// uses-cert: stamp GOLD AA9D-EFAB-665D-A26B
 TEST_F(HeldButtonTest, TheButtonIsNoted)
 {
     auto app = application();
 
     static_cast<void>(app.startOrder());
 
-    EXPECT_EQ(recovery_.switchNote.held, SafeSwitchReason::BootButton);
+    EXPECT_EQ(recovery_.safeWay.note.held, SafeSwitchReason::BootButton);
 }
 
-// uses-cert: stamp GOLD 6A06-6C96-B414-6744
+// uses-cert: stamp GOLD F987-ECA9-D747-78BB
 TEST_F(SafeSwitchTest, ARequestOverTheRouteIsNoted)
 {
-    boot::RecoveryEndpoint endpoint{recovery_.slots, recovery_.control,
-                                    recovery_.switchNote};
+    const boot::InstallStatusCell install;
+    boot::RecoveryEndpoint endpoint{
+        recovery_.slots, recovery_.control, install,
+        recovery_.safeWay.way()};
 
     static_cast<void>(endpoint.handle(
         {boot::HttpMethod::Post, boot::kRecoveryPath, {}}));
 
     expectOneSwitchFor(SafeSwitchReason::Requested);
+}
+
+/// No way into a slot that is being rewritten, and nothing is noted of it.
+// uses-cert: stamp GOLD DEFF-BE08-40DD-72A3
+TEST_F(SafeSwitchTest, ASlotTakenForRewriteIsNotNoted)
+{
+    ASSERT_TRUE(
+        recovery_.safeWay.arbiter.claim(boot::SafeSlotUse::Rewrite));
+    network_.stack.failStart();
+
+    start();
+
+    EXPECT_EQ(recovery_.safeWay.note.held, std::nullopt);
 }
 
 /// The note is written after the slot is selected and before the restart.
@@ -129,10 +144,10 @@ TEST_F(SafeSwitchTest, TheNoteComesBeforeTheRestart)
     EXPECT_NE(restart, calls.end());
 }
 
-// uses-cert: stamp GOLD CA4E-166A-9345-A0CF
+// uses-cert: stamp GOLD 419D-0A90-00AE-BFC5
 TEST_F(SafeSwitchTest, AFailedNoteDoesNotStopTheSwitch)
 {
-    recovery_.switchNote.broken = true;
+    recovery_.safeWay.note.broken = true;
     network_.stack.failStart();
 
     start();
@@ -141,7 +156,7 @@ TEST_F(SafeSwitchTest, AFailedNoteDoesNotStopTheSwitch)
     EXPECT_EQ(log_.countOf("control.restart"), 1U);
 }
 
-// uses-cert: stamp GOLD B218-53DF-1106-9F09
+// uses-cert: stamp GOLD AE1E-D764-5FDF-F5CB
 TEST_F(SafeSwitchTest, NothingIsNotedWithoutASafeImage)
 {
     recovery_.slots.setRunning(kSecondSlot);
@@ -149,7 +164,7 @@ TEST_F(SafeSwitchTest, NothingIsNotedWithoutASafeImage)
 
     start();
 
-    EXPECT_EQ(recovery_.switchNote.held, std::nullopt);
+    EXPECT_EQ(recovery_.safeWay.note.held, std::nullopt);
 }
 
 // uses-cert: stamp GOLD 3F2B-FB53-CDE4-470D

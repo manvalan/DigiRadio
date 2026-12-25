@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CFA-80FC-D8A6-28D9
+// uses-cert: stamp-file GOLD F867-0F64-FA1C-2D8A
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -47,7 +47,7 @@ boot_shell::LiveSources liveSources(const SupervisionParts& parts)
 
 /// Records of the health: guard, history, slots, image state and what the
 /// start published.
-// uses-cert: stamp GOLD 936C-435D-A572-09E4
+// uses-cert: stamp GOLD 5A62-D9D9-39B7-C3D5
 boot_shell::RecordSources recordSources(
     const SupervisionParts& parts, const boot::IBootStateQuery& image)
 {
@@ -55,7 +55,8 @@ boot_shell::RecordSources recordSources(
         parts.persistence.guard, parts.persistence.history,
         parts.persistence.table, image,
         parts.maintenance.start.wifiPresence,
-        parts.maintenance.start.stackStatus};
+        parts.maintenance.start.stackStatus,
+        parts.maintenance.start.install};
 }
 
 /// Collaborators of the network start: the stack, the stored credentials,
@@ -104,7 +105,7 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 }
 
 /// Every collaborator of the boot path.
-// uses-cert: stamp GOLD 3409-FDB7-39AB-D507
+// uses-cert: stamp GOLD 5B26-BFBE-694D-F4B5
 boot::Services bootServices(const SupervisionParts& parts,
                             boot::IHealthSource& health,
                             Confirmation& confirmation)
@@ -118,7 +119,8 @@ boot::Services bootServices(const SupervisionParts& parts,
                                {parts.persistence.history,
                                 parts.persistence.history,
                                 parts.maintenance.start.brownouts},
-                               parts.persistence.boot.switchNote},
+                               {parts.roaming.guard.safeSlot,
+                                parts.persistence.boot.switchNote}},
         networkServices(parts),
         health,
         parts.diagnostics.peripherals,
@@ -154,44 +156,34 @@ Link::Link(RadioSeams& radio, TimeSeams& time)
 {
 }
 
-/// The roaming reads the station through the seam; it never moves while an
-/// update is being received.
-// uses-cert: stamp GOLD 3A69-C844-3CDE-C7AE
-Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
-                 boot::IOtaSink& sink)
-    : update(sink),
-      radio(radio.roaming, radio.scan.turn),
-      service(this->radio, update, status),
-      poll(service, boot::kRoamPoll),
-      loop(station, poll)
-{
-}
-
 /// The identity is read from the app descriptor in flash, so the route
 /// never reads it on a request.
-// uses-cert: stamp GOLD 3F34-A866-531A-FDAF
+// uses-cert: stamp GOLD 4F7E-49C7-F64C-01AC
 HealthMembers::HealthMembers(const Foundations& base)
     : identity(composition::readRunningImage()),
       recovery(base.maintenance.start.safeReturn,
                base.maintenance.start.brownouts,
                base.persistence.boot.restartPending,
-               base.persistence.boot.switchNote),
+               {base.persistence.boot.switchNote,
+                base.maintenance.start.install}),
       apSection(base.maintenance.start.apState)
 {
 }
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD AB91-DF25-BD24-4E79
+// uses-cert: stamp GOLD 340F-3158-1EB8-F07F
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
                      members.identity.source,
                      healthSections(base, members, power)),
       recoveryEndpoint(base.persistence.table, base.persistence.boot.control,
-                       base.persistence.boot.switchNote),
-      upload(base.persistence.table, base.roaming.update,
-             base.persistence.boot.control, base.roaming.updatePower),
+                       base.maintenance.start.install,
+                       {base.roaming.guard.safeSlot,
+                        base.persistence.boot.switchNote}),
+      upload(base.persistence.table, base.roaming.guard.sink,
+             base.persistence.boot.control, base.roaming.guard.power),
       server(radio.http,
              boot_shell::ServerEndpoints{
                  healthEndpoint, recoveryEndpoint, upload,
@@ -204,12 +196,14 @@ Web::Web(Foundations& base, RadioSeams& radio)
 
 /// The self-test reads the same storage, link and state as the boot does;
 /// the platform steps record into their checks and into the identity.
-// uses-cert: stamp GOLD 5A68-D508-67E6-702B
+// uses-cert: stamp GOLD BC5E-E8E4-5F91-056F
 Diagnostics::Diagnostics(const DiagnosticsParts& parts)
     : checks(boot_shell::SelfTestInputs{
           parts.storage.nvs, parts.base.link.station, parts.base.link.probe,
           parts.base.link.monitor, parts.base.link.clock,
-          parts.base.persistence.guard, parts.base.persistence.table}),
+          parts.base.persistence.guard,
+          {parts.base.persistence.table,
+           parts.base.maintenance.start.install}}),
       peripherals(checks, parts.base.link.clock),
       platformChecks(),
       platformSteps(composition::PlatformStepParts{
@@ -309,7 +303,7 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD FCF7-24B7-EE78-BCF1
+// uses-cert: stamp GOLD 1B29-BECF-6EB2-A26B
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -325,8 +319,13 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
                          base.bluetooth.speaker.ports(),
                          {web.power.cell(),
                           base.persistence.boot.restartPending,
-                          base.roaming.updatePower},
-                         base.bluetooth.cells.speakerListening};
+                          base.bluetooth.cells.speakerListening,
+                          base.roaming.guard.power},
+                         RecoveryViews{base.persistence.table,
+                                       base.persistence.boot.control,
+                                       base.roaming.guard.claim,
+                                       base.maintenance.start.install,
+                                       base.roaming.guard.safeSlot}};
 }
 
 }  // namespace
@@ -408,7 +407,7 @@ void runPlatformSteps(Board& board)
 /// continue. U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up. The restart after
 /// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD 356D-7B1F-4298-5057
+// uses-cert: stamp GOLD D07C-97A3-217C-B0AD
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -425,7 +424,7 @@ void startServices(Board& board)
                       &board.diagnostics.power->gauge,
                       &services.api.board.electrical.observer,
                       &services.power.status, &services.power.status}});
-    board.base.roaming.updatePower.attach(services.power.side.battery());
+    board.base.roaming.guard.power.attach(services.power.side.battery());
     services.loop.start(board.base.link, board.supervision.run);
     static_cast<void>(services.task.start());
     static_cast<void>(services.upkeep.longWork.worker.start());

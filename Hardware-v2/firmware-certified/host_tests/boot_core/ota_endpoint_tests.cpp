@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91E9-B833-2782-2F73
+// uses-cert: stamp-file GOLD D8A8-9197-D5A5-4722
 /// @file
 /// Host tests of the OTA endpoint: slot choice, streaming, error answers and
 /// the rule that the safe image is never written.
@@ -47,6 +47,10 @@ constexpr char kStoredBody[] = R"({"status":"stored","reboot_sec":3})";
 constexpr char kRestartPendingBody[] =
     "{\"error\":\"restart_pending\","
     "\"message\":\"riavvio già programmato\"}";
+
+/// Body of a refusal while the recovery image is being installed.
+constexpr char kRecoveryInstallingBody[] =
+    "{\"error\":\"recovery_installing\"}";
 
 /// Everything one upload produced, for the checks that need it.
 // uses-cert: stamp GOLD D9A0-BB44-2132-FF13
@@ -385,4 +389,30 @@ TEST_F(OtaEndpointTest, UploadOnALowBatteryIsRefusedWithoutWrite)
     EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
     EXPECT_NE(response.body.find("battery_low"), std::string::npos);
     EXPECT_FALSE(sink_.beganSlot().has_value());
+}
+
+/// While the recovery image is being installed the answer says so, before
+/// the slots are read: nobody is told to reboot into the slot being written.
+// uses-cert: stamp GOLD 6E78-5428-05F2-D8BF
+TEST_F(OtaEndpointTest, UploadDuringARecoveryInstallationSaysSo)
+{
+    setUpProductionRunningBesideSafe();
+    sink_.installRecovery();
+    const boot::HttpResponse response = uploadSample();
+    EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(response.body, kRecoveryInstallingBody);
+    EXPECT_TRUE(log_.calls().empty());
+}
+
+/// An installer that takes the slot right before the begin gets the same
+/// answer.
+// uses-cert: stamp GOLD 1415-BE04-39C4-42E4
+TEST_F(OtaEndpointTest, SlotTakenByTheInstallerAtTheBeginSaysSo)
+{
+    setUpSafeRunning();
+    sink_.failAt(fakes::FakeOtaSink::FailAt::Claim);
+    const boot::HttpResponse response = uploadSample();
+    EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(response.body, kRecoveryInstallingBody);
+    EXPECT_EQ(log_.countOf("control.selectSlot.0"), 0U);
 }

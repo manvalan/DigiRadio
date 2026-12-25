@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F13-258D-3B76-E28A
+// uses-cert: stamp-file GOLD B05E-5502-4F4E-25CC
 /// @file
 /// Upload of a firmware image: slot choice, streaming, commit and answers.
 
@@ -39,6 +39,7 @@ constexpr auto kSessionFailures = std::to_array<EndpointFailure>({
     EndpointFailure::BodyOverrun,
     EndpointFailure::WriteFailed,
     EndpointFailure::BodyIncomplete,
+    EndpointFailure::RecoveryInstalling,
 });
 
 /// Endpoint answer for each refusal of the slot choice, in the order of
@@ -65,7 +66,7 @@ EndpointFailure failureOf(RefusalReason reason) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5512-34B1-A823-EB29
+// uses-cert: stamp GOLD 05F5-8BD4-52B1-5483
 OtaEndpoint::OtaEndpoint(ISlotTable& slots, IOtaSink& sink,
                          IBootControl& control,
                          const IUpdatePower& power) noexcept
@@ -73,7 +74,7 @@ OtaEndpoint::OtaEndpoint(ISlotTable& slots, IOtaSink& sink,
 {
 }
 
-// uses-cert: stamp GOLD 8634-7271-E044-D463
+// uses-cert: stamp GOLD 8D2F-2303-FAC6-CE61
 HttpResponse OtaEndpoint::upload(IBodyReader& body)
 {
     if (control_.restartState() != RestartState::Idle) {
@@ -81,6 +82,9 @@ HttpResponse OtaEndpoint::upload(IBodyReader& body)
     }
     if (power_.now() == UpdatePower::TooLow) {
         return failureResponse(EndpointFailure::BatteryLow);
+    }
+    if (!sink_.ready()) {
+        return otaFailureResponse(EndpointFailure::RecoveryInstalling);
     }
     const core::Size<core::bytes> length = body.contentLength();
     if (length == kNoLength) {
@@ -93,7 +97,7 @@ HttpResponse OtaEndpoint::upload(IBodyReader& body)
     return otaStoredResponse(kOtaReportedRebootDelay);
 }
 
-// uses-cert: stamp GOLD 6645-802A-ACBE-C0F5
+// uses-cert: stamp GOLD FB92-DA5B-DC47-C17C
 std::expected<void, EndpointFailure> OtaEndpoint::transfer(
     IBodyReader& body, core::Size<core::bytes> length)
 {
@@ -113,7 +117,7 @@ std::expected<void, EndpointFailure> OtaEndpoint::transfer(
     return commit(session, *target);
 }
 
-// uses-cert: stamp GOLD 9187-69BC-D36E-D96B
+// uses-cert: stamp GOLD 9A42-8A4D-D716-1D6B
 std::expected<core::SlotIndex, EndpointFailure> OtaEndpoint::chooseTarget()
 {
     const auto first = describeSlot(kFirstSlot);
@@ -131,7 +135,7 @@ std::expected<core::SlotIndex, EndpointFailure> OtaEndpoint::chooseTarget()
     return confirmTarget(*selected);
 }
 
-// uses-cert: stamp GOLD 25EF-86E9-E152-BF7B
+// uses-cert: stamp GOLD BDCC-C196-2B0D-77ED
 std::expected<core::SlotIndex, EndpointFailure> OtaEndpoint::confirmTarget(
     core::SlotIndex target)
 {
@@ -145,7 +149,7 @@ std::expected<core::SlotIndex, EndpointFailure> OtaEndpoint::confirmTarget(
     return target;
 }
 
-// uses-cert: stamp GOLD 983A-6AFA-3F3D-8BE8
+// uses-cert: stamp GOLD 826D-9AE0-E092-2299
 std::expected<SlotInfo, EndpointFailure> OtaEndpoint::describeSlot(
     SlotNumber number)
 {
@@ -156,7 +160,7 @@ std::expected<SlotInfo, EndpointFailure> OtaEndpoint::describeSlot(
     return *described;
 }
 
-// uses-cert: stamp GOLD 6B4F-E5A4-48B4-FF0D
+// uses-cert: stamp GOLD 9B26-4C8D-EE16-23BB
 std::expected<void, EndpointFailure> OtaEndpoint::streamBody(
     IBodyReader& body, OtaSession& session)
 {
@@ -173,7 +177,7 @@ std::expected<void, EndpointFailure> OtaEndpoint::streamBody(
     return {};
 }
 
-// uses-cert: stamp GOLD 31A8-E258-CF68-C8CB
+// uses-cert: stamp GOLD D310-C6A4-062A-1334
 std::expected<void, EndpointFailure> OtaEndpoint::commit(OtaSession& session,
                                                          core::SlotIndex target)
 {

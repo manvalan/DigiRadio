@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B8A-9F9A-D38C-0695
+// uses-cert: stamp-file GOLD 70DD-BE99-D560-0C91
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -46,6 +46,7 @@
 #include "net_shell/api_server.hpp"
 #include "net_shell/idf_work_signal.hpp"
 #include "net_shell/long_worker_task.hpp"
+#include "upkeep_side.hpp"
 #include "boot_shell/idf_deferring_api.hpp"
 #include "net_shell/idf_mdns_api.hpp"
 #include "api/audio_endpoint.hpp"
@@ -254,22 +255,6 @@ struct NotComposed {
     composition::NoSlideStore slide;
 };
 
-/// The worker that completes the long routes and the way a request waits
-/// for it.
-// uses-cert: stamp GOLD B28F-D4AD-433D-2E69
-struct LongSide {
-    /// Builds the worker over the board tasks; it starts with the API.
-    LongSide(boot_shell::IEspTaskApi& tasks,
-             const boot::IRunCondition& run) noexcept;
-
-    /// Wakes the worker.
-    net_shell::IdfWorkSignal signal;
-    /// The task of the long work.
-    net_shell::LongWorkerTask worker;
-    /// Holds a request while it is completed.
-    boot_shell::IdfDeferringApi deferring;
-};
-
 /// GET /api/diag and what it reads.
 // uses-cert: stamp GOLD 9574-0977-D268-63D4
 struct DiagRoute {
@@ -350,41 +335,6 @@ struct ApiSide {
     LongSide& longWork;
     /// Adds the routes to the server; started after the boot server.
     net_shell::ApiServer server;
-};
-
-/// The announcement of the board on the local network, tried again at a slow
-/// pace until it succeeds.
-// uses-cert: stamp GOLD 74B6-369B-E1C0-34B6
-struct MdnsSide {
-    /// Builds the announcement over the status of the network stack.
-    explicit MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept;
-
-    /// The mDNS responder.
-    net_shell::IdfMdnsApi api;
-    /// The station address the name is made of.
-    composition::IdfStaMac mac;
-    /// Announces once the stack runs.
-    composition::MdnsPeriodic announcement;
-    /// Spaces the attempts of the announcement.
-    boot::ThrottledPeriodic paced;
-};
-
-/// The slow works of the services loop that are not of the services: the
-/// announcement and the read of the release site, with the long worker that
-/// runs it and the long routes.
-// uses-cert: stamp GOLD EF99-545E-CFBF-2923
-struct UpkeepSide {
-    /// Builds them; starts nothing.
-    UpkeepSide(const ServicesParts& parts, const ServicesViews& views);
-
-    /// The announcement on the local network.
-    MdnsSide mdns;
-    /// The worker of the long routes and of the read of the site.
-    LongSide longWork;
-    /// Submits the read while the image is on trial and the network is up.
-    composition::SiteReadPeriodic siteRead;
-    /// The announcement, then the read.
-    boot::PeriodicPair work;
 };
 
 /// The services task, the power side, the loop it ticks and the API.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9745-B6AC-2EDA-DBB3
+// uses-cert: stamp-file GOLD DAF4-3899-4B59-74A3
 /// @file
 /// What the services read of the groups built before them.
 #pragma once
@@ -10,18 +10,21 @@
 #include "bt_speaker_side.hpp"
 #include "composition/site_read_job.hpp"
 #include "power/power_status_cell.hpp"
+#include "recovery_wiring.hpp"
 #include "svc/speaker_listening.hpp"
 #include "system_routes.hpp"
 
 namespace firmware {
 
 /// What the power side takes of the start.
-// uses-cert: stamp GOLD F50C-FCF4-4CEE-D6DF
+// uses-cert: stamp GOLD F010-68CD-3928-2B5F
 struct PowerViews {
     /// Where the power monitor publishes.
     power::PowerStatusCell& status;
     /// Whether the board is about to reboot.
     const core::IRestartPending& restartPending;
+    /// The Bluetooth speaker, for the idle switch-off.
+    const svc::ISpeakerListening& speaker;
     /// Whether the battery lets the board write: the update and the first
     /// copy of the images to U3 read it.
     const boot::IUpdatePower& updatePower;
@@ -29,7 +32,7 @@ struct PowerViews {
 
 /// What the services read of the start: the network stack, the analog gate
 /// and the Bluetooth speaker.
-// uses-cert: stamp GOLD 0C2C-98A0-E0B7-974D
+// uses-cert: stamp GOLD 5F48-BA35-D809-271C
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -41,10 +44,10 @@ struct ServicesViews {
     composition::SiteReadJob& siteJob;
     /// The Bluetooth speaker, built with the board.
     BtPorts bluetooth;
-    /// The health cell and the pending restart, for the power side.
+    /// What the power side takes.
     PowerViews power;
-    /// The Bluetooth speaker, for the idle switch-off.
-    const svc::ISpeakerListening& speaker;
+    /// What the installer of the recovery image takes of the start.
+    RecoveryViews recovery;
 };
 
 }  // namespace firmware

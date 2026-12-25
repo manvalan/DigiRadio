@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4CD-D918-55BE-BAC8
+// uses-cert: stamp-file GOLD 929B-3D3F-7916-404A
 /// @file
 /// Assembly of the health report from its live and recorded sources.
 
@@ -19,15 +19,17 @@ BoardHealthSource::BoardHealthSource(LiveSources live,
 {
 }
 
-/// The report is the snapshot, the boot records and the last slot facts.
-// uses-cert: stamp GOLD FD34-BF9C-BC12-DEA8
+/// The report is the snapshot, the boot records and the last slot facts, with
+/// the safe image as the installer left it.
+// uses-cert: stamp GOLD ED9B-AFE0-75A3-8F5C
 boot::HealthReport BoardHealthSource::report() const
 {
     return boot::HealthReport{
         snapshot(), records_.history.lastReset(), abnormalCount(),
         historyError(),
         boot::SlotFacts{records_.slots.runningIndex(), facts_.runningContent,
-                        facts_.safeSlotAvailable},
+                        records_.install.get().safeImageStands().value_or(
+                            facts_.safeSlotAvailable)},
         isConfirmed(),
         boot::RadioHealth{
             live_.radio.linkInfo(), live_.wifiStatus.read().roaming,

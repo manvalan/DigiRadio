@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07BA-FFD1-1112-BE52
+// uses-cert: stamp-file GOLD 9861-35DD-E890-4326
 /// @file
 /// Recovery endpoint: boot the idle safe image or refuse with a reason.
 
@@ -9,14 +9,15 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 1AEE-1CDA-7764-35F5
+// uses-cert: stamp GOLD 001C-1757-4950-2723
 RecoveryEndpoint::RecoveryEndpoint(ISlotTable& slots, IBootControl& control,
-                                   ISafeSwitchNote& note) noexcept
-    : slots_(slots), control_(control), note_(note)
+                                   const InstallStatusCell& install,
+                                   SafeSlotWay way) noexcept
+    : slots_(slots), control_(control), install_(install), way_(way)
 {
 }
 
-// uses-cert: stamp GOLD 5A65-7864-BE66-DC00
+// uses-cert: stamp GOLD 3E89-2F94-3C4E-C085
 HttpResponse RecoveryEndpoint::handle(const HttpRequest& request)
 {
     if (request.method != HttpMethod::Post) {
@@ -25,25 +26,44 @@ HttpResponse RecoveryEndpoint::handle(const HttpRequest& request)
     if (control_.restartState() != RestartState::Idle) {
         return failureResponse(EndpointFailure::RestartPending);
     }
+    if (install_.get().isRewritingSlot()) {
+        return failureResponse(EndpointFailure::RecoveryInstalling);
+    }
     return bootSafeImage();
 }
 
-// uses-cert: stamp GOLD 28C6-83D5-2B74-C030
+/// The slot is taken before it is looked at, so the installer cannot erase
+/// what is being chosen; it stays taken once the restart is asked.
+// uses-cert: stamp GOLD D585-DCAB-4B37-0DFD
 HttpResponse RecoveryEndpoint::bootSafeImage()
+{
+    if (!way_.arbiter.claim(SafeSlotUse::Boot)) {
+        return failureResponse(EndpointFailure::RecoveryInstalling);
+    }
+    const auto chosen = chooseSafeImage();
+    if (!chosen) {
+        way_.arbiter.release(SafeSlotUse::Boot);
+        return failureResponse(chosen.error());
+    }
+    return restartingResponse();
+}
+
+// uses-cert: stamp GOLD 80FE-76C5-1B08-AFE5
+std::expected<void, EndpointFailure> RecoveryEndpoint::chooseSafeImage()
 {
     const auto safe = findRestorableSafeSlot(slots_);
     if (!safe) {
-        return failureResponse(EndpointFailure::SlotTableFailed);
+        return std::unexpected(EndpointFailure::SlotTableFailed);
     }
     if (!safe->has_value()) {
-        return failureResponse(EndpointFailure::NoSafeImage);
+        return std::unexpected(EndpointFailure::NoSafeImage);
     }
     const auto booted = bootIntoSafeSlot(
-        control_, note_, {safe->value(), SafeSwitchReason::Requested});
+        control_, way_.note, {safe->value(), SafeSwitchReason::Requested});
     if (!booted) {
-        return failureResponse(EndpointFailure::ActivationFailed);
+        return std::unexpected(EndpointFailure::ActivationFailed);
     }
-    return restartingResponse();
+    return {};
 }
 
 }  // namespace boot

@@ -1,7 +1,10 @@
-// uses-cert: stamp-file GOLD 1DD7-C714-D63C-FAF7
+// uses-cert: stamp-file GOLD 9A0A-8930-4CEB-139E
 /// @file
 /// Member and value names of the "recovery" health section.
 #pragma once
+
+#include <array>
+#include <string_view>
 
 namespace boot {
 
@@ -34,5 +37,19 @@ constexpr char kRecoverySafeReturnFailed[] = "failed";
 
 /// The safe image is needed and cannot be had: the board is in minimal mode.
 constexpr char kRecoverySafeReturnMinimal[] = "minimal_mode";
+
+/// Members with the installation of the recovery image.
+constexpr char kRecoveryStageField[] = "stage";
+constexpr char kRecoveryLastField[] = "last";
+constexpr char kRecoverySlotField[] = "slot";
+
+/// The words of the stages, in the order of boot::InstallStage.
+constexpr auto kRecoveryStageNames = std::to_array<std::string_view>(
+    {"idle", "fetching", "verified", "erasing", "writing", "sealing",
+     "checking", "recording", "done", "failed", "restoring", "retrying"});
+
+/// The words of the slot, in the order of boot::CardSlot.
+constexpr auto kRecoverySlotNames = std::to_array<std::string_view>(
+    {"unknown", "empty", "production", "safe"});
 
 }  // namespace boot

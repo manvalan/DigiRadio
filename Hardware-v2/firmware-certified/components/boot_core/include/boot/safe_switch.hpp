@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3697-2FD5-44CB-02DB
+// uses-cert: stamp-file GOLD 6F6D-19F0-0BF1-3A54
 /// @file
 /// Why production last switched to the safe image: the durable note of it,
 /// written before the board restarts there.
@@ -12,6 +12,7 @@
 #include "boot/boot_control.hpp"
 #include "boot/boot_error.hpp"
 #include "boot/reset_history.hpp"
+#include "boot/safe_slot_arbiter.hpp"
 #include "boot/slot_info.hpp"
 
 namespace boot {
@@ -53,6 +54,15 @@ public:
     /// Writes durably the reason of the switch that is about to happen.
     [[nodiscard]] virtual std::expected<void, HistoryError> record(
         SafeSwitchReason reason) noexcept = 0;
+};
+
+/// What every way into the safe slot shares.
+// uses-cert: stamp GOLD 3296-3316-3421-7598
+struct SafeSlotWay {
+    /// Taken before the safe slot is chosen.
+    SafeSlotArbiter& arbiter;
+    /// Where the reason of the switch is noted.
+    ISafeSwitchNote& note;
 };
 
 /// One switch to the safe image: where it goes and what is noted of it.

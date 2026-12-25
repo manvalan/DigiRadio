@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D42C-92C6-2091-1420
+// uses-cert: stamp-file GOLD DD2A-FB5F-FBCF-E142
 /// @file
 /// Construction of the test rigs: each one wires its members in order.
 
@@ -23,7 +23,7 @@ ServerRig::ServerRig(boot_shell::IEspOtaApi& ota, boot::ISlotTable& table)
 }
 
 /// The history logs every call; the guard decides over it.
-// uses-cert: stamp GOLD 9E30-C4D4-18BD-8D8A
+// uses-cert: stamp GOLD 3A25-98C7-0C16-3E52
 RecordRig::RecordRig()
     : history(log), guard(history, boot::kMaxAbnormalResets)
 {
@@ -39,20 +39,20 @@ NetworkRig::NetworkRig(fakes::CallLog& log)
 }
 
 /// The application over the fakes, the guard and the real server control.
-// uses-cert: stamp GOLD 1178-8FA0-6DFC-E75F
+// uses-cert: stamp GOLD 374C-8BC5-92B6-2C0B
 AppRig::AppRig(AppWiring wiring)
     : button(wiring.records.log, boot::ButtonLevel::Released),
       recoveryDelay(wiring.records.log),
-      returns(wiring.records.log),
+      safe(wiring.records.log),
       network(wiring.records.log),
       application(boot::Services{
           wiring.records.guard,
           boot::RecoveryServices{button, recoveryDelay, wiring.table,
-                                 wiring.server.control, returns.status,
+                                 wiring.server.control, safe.status,
                                  {wiring.records.history,
                                   wiring.records.brownoutLog,
                                   wiring.records.brownouts},
-                                 returns.note},
+                                 {safe.slot, safe.note}},
           boot::NetworkServices{network.stack, network.credentials,
                                 network.wifi, network.listener,
                                 network.presence, network.stackStatus},

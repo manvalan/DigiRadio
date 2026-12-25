@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ACE8-2954-559B-E900
+// uses-cert: stamp-file GOLD 5E88-4F8B-B62F-4CD6
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -12,12 +12,12 @@ namespace boot {
 namespace {
 
 /// Collaborators the confirm cycle needs, taken from the application's.
-// uses-cert: stamp GOLD B0FD-9605-324A-B752
+// uses-cert: stamp GOLD C03B-CD78-4478-254D
 ConfirmSources confirmSourcesOf(const Services& services) noexcept
 {
     return ConfirmSources{services.health, services.selfTest,
                           services.recovery.control, services.conditions,
-                          services.recovery.switchNote};
+                          services.recovery.safeWay.note};
 }
 
 /// Only a confirmed image is trusted to stay without a way in; an image on
@@ -41,8 +41,8 @@ SafeSwitchReason guardReason(const BootLoopGuard& guard) noexcept
 }
 
 /// Finds the safe image and asks to boot it; Continued where there is none.
-// uses-cert: stamp GOLD D06B-34B1-4673-7A89
-std::expected<StartOutcome, BootError> requestSafeImage(
+// uses-cert: stamp GOLD 96F0-D3A6-5604-0988
+std::expected<StartOutcome, BootError> chooseSafeImage(
     const RecoveryServices& recovery, SafeSwitchReason reason)
 {
     const auto safe = findRestorableSafeSlot(recovery.slots);
@@ -53,11 +53,27 @@ std::expected<StartOutcome, BootError> requestSafeImage(
         return StartOutcome::Continued;
     }
     const auto booted = bootIntoSafeSlot(
-        recovery.control, recovery.switchNote, {safe->value(), reason});
+        recovery.control, recovery.safeWay.note, {safe->value(), reason});
     if (!booted) {
         return std::unexpected(booted.error());
     }
     return StartOutcome::SafeRequested;
+}
+
+/// The same, with the slot taken first: the installer cannot erase what is
+/// being chosen. It stays taken only once the restart is asked.
+// uses-cert: stamp GOLD B06E-7D82-AB29-57FD
+std::expected<StartOutcome, BootError> requestSafeImage(
+    const RecoveryServices& recovery, SafeSwitchReason reason)
+{
+    if (!recovery.safeWay.arbiter.claim(SafeSlotUse::Boot)) {
+        return std::unexpected(BootError::SafeSlotBusy);
+    }
+    const auto chosen = chooseSafeImage(recovery, reason);
+    if (chosen != StartOutcome::SafeRequested) {
+        recovery.safeWay.arbiter.release(SafeSlotUse::Boot);
+    }
+    return chosen;
 }
 
 }  // namespace

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF60-4BE9-0FC5-9791
+// uses-cert: stamp-file GOLD 70DF-EC2E-1436-B697
 /// @file
 /// Host tests of the "recovery" section of the health card.
 
@@ -151,6 +151,52 @@ TEST(RecoverySectionTest, HealthAnswerContainsTheSection)
               std::string::npos)
         << response.body;
     EXPECT_TRUE(api::JsonReader::parse(response.body).has_value());
+}
+
+/// Before the installer has moved: idle, nothing stopped, slot not read.
+// uses-cert: stamp GOLD 9EAE-3251-38F6-9017
+TEST(RecoverySectionTest, ReportsTheInstallationNotStarted)
+{
+    const boot::SafeReturnStatusCell cell;
+    const boot::InstallStatusCell install;
+    const boot::RecoverySection section{cell, kNothingCounted, kNoRestart,
+                                        {kNoSwitch, install}};
+    EXPECT_EQ(section.renderValue().value().text(),
+              "{\"safe_return\":\"ok\",\"brownout_count\":null,"
+              "\"restart_pending\":false,\"last_switch\":\"none\","
+              "\"stage\":\"idle\",\"last\":null,\"slot\":\"unknown\"}");
+}
+
+/// The words the card writes for the stages.
+// uses-cert: stamp GOLD DC8F-025E-6F43-4438
+TEST(InstallStatusNames, NamesEveryStage)
+{
+    using boot::InstallStage;
+    const std::pair<InstallStage, std::string_view> wanted[] = {
+        {InstallStage::Idle, "idle"}, {InstallStage::Fetching, "fetching"},
+        {InstallStage::Verified, "verified"},
+        {InstallStage::Erasing, "erasing"},
+        {InstallStage::Writing, "writing"},
+        {InstallStage::Sealing, "sealing"},
+        {InstallStage::Checking, "checking"},
+        {InstallStage::Recording, "recording"},
+        {InstallStage::Done, "done"}, {InstallStage::Failed, "failed"},
+        {InstallStage::Restoring, "restoring"},
+        {InstallStage::Retrying, "retrying"}};
+    for (const auto& [stage, name] : wanted) {
+        EXPECT_EQ(boot::nameOf(stage), name);
+    }
+}
+
+/// The words the card writes for what the slot holds.
+// uses-cert: stamp GOLD 5DAC-D33B-6C4D-5068
+TEST(InstallStatusNames, NamesEverySlot)
+{
+    using boot::CardSlot;
+    EXPECT_EQ(boot::nameOf(CardSlot::Unknown), "unknown");
+    EXPECT_EQ(boot::nameOf(CardSlot::Empty), "empty");
+    EXPECT_EQ(boot::nameOf(CardSlot::Production), "production");
+    EXPECT_EQ(boot::nameOf(CardSlot::Safe), "safe");
 }
 
 /// A restart asked after the composition shows at the next call.
