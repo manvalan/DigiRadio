@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9598-745E-5F55-CECC
+// uses-cert: stamp-file GOLD B1CF-CF90-8D13-6657
 /// @file
 /// Sizes of the shell of the services.
 #pragma once
@@ -20,8 +20,12 @@ inline constexpr core::Size<core::bytes> kServicesBlobMaxBytes{1024};
 inline constexpr std::size_t kMaxNvsKeyChars = 15;
 
 /// NVS names of svc::StoreKey, in its order.
-inline constexpr std::array<const char*, 4> kServicesNvsKeys{
-    "stations", "playback", "alarms", "profiles"};
+inline constexpr std::array<const char*, 23> kServicesNvsKeys{
+    "stations",   "playback",   "alarms",     "profiles",   "sound_now",
+    "mix_scene1", "mix_scene2", "mix_scene3", "mix_scene4", "mix_scene5",
+    "mix_scene6", "mix_scene7", "mix_scene8", "eq_preset0", "eq_preset1",
+    "eq_preset2", "eq_preset3", "eq_preset4", "eq_preset5", "eq_preset6",
+    "eq_preset7", "eq_preset8", "eq_preset9"};
 
 static_assert(
     std::ranges::all_of(kServicesNvsKeys, [](std::string_view key) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE1F-6474-EB31-7589
+// uses-cert: stamp-file GOLD 3557-D879-2A9A-F4D6
 /// @file
 /// Tests of NvsServicesStore, over the fake NVS seam of the boot shell.
 
@@ -14,6 +14,7 @@
 #include "fake_esp_nvs_api.hpp"
 #include "services_shell_test_constants.hpp"
 #include "shell_test_constants.hpp"
+#include "sound_key_names.hpp"
 #include "svc_shell/nvs_services_store.hpp"
 #include "svc_shell/services_shell_constants.hpp"
 
@@ -69,6 +70,14 @@ TEST(NvsKeyOf, NamesEveryKeyAsStored)
     EXPECT_STREQ(svc_shell::nvsKeyOf(svc::StoreKey::Alarms), "alarms");
     EXPECT_STREQ(svc_shell::nvsKeyOf(svc::StoreKey::AudioProfiles),
                  "profiles");
+}
+
+// uses-cert: stamp GOLD 2AA3-CF5D-686E-3484
+TEST(NvsKeyOf, NamesTheKeysOfTheSoundByTheirSlot)
+{
+    for (const auto& [key, name] : kSoundKeyNames) {
+        EXPECT_EQ(svc_shell::nvsKeyOf(key), name);
+    }
 }
 
 // uses-cert: stamp GOLD BC14-CABB-9459-B15B

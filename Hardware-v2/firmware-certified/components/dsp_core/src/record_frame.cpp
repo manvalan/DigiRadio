@@ -1,0 +1,60 @@
+// uses-cert: stamp-file GOLD 8182-7B60-0644-8350
+/// @file
+/// The frame of the stored sound records.
+
+#include "dsp/record_frame.hpp"
+
+#include <utility>
+
+#include "core/crc32.hpp"
+#include "core/little_endian.hpp"
+
+namespace dsp {
+
+namespace {
+
+/// Whether the record is long enough and its CRC-32 matches.
+// uses-cert: stamp GOLD 821D-4136-9592-DCD1
+bool undamaged(std::span<const std::uint8_t> record)
+{
+    if (record.size() < kRecordFrameBytes) {
+        return false;
+    }
+    const std::size_t body = record.size() - kRecordCrcBytes;
+    return core::crc32(record.first(body)) == core::readU32Le(record, body);
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 02C9-E6AD-B53B-BFE4
+std::vector<std::uint8_t> openRecord(RecordKind kind)
+{
+    return {static_cast<std::uint8_t>(kind), kRecordVersion};
+}
+
+// uses-cert: stamp GOLD F036-2F80-041A-AFCA
+std::vector<std::uint8_t> sealedRecord(std::vector<std::uint8_t> record)
+{
+    core::appendU32Le(record, core::crc32(record));
+    return record;
+}
+
+// uses-cert: stamp GOLD 341E-2A02-3680-D3FB
+std::expected<std::span<const std::uint8_t>, RecordError> payloadOf(
+    std::span<const std::uint8_t> record, RecordKind kind)
+{
+    if (!undamaged(record) || record[kRecordKindOffset] !=
+                                  static_cast<std::uint8_t>(kind)) {
+        return std::unexpected(RecordError::Corrupt);
+    }
+    if (record[kRecordVersionOffset] > kRecordVersion) {
+        return std::unexpected(RecordError::NewerVersion);
+    }
+    if (record[kRecordVersionOffset] != kRecordVersion) {
+        return std::unexpected(RecordError::Corrupt);
+    }
+    return record.subspan(kRecordHeaderBytes,
+                          record.size() - kRecordFrameBytes);
+}
+
+}  // namespace dsp

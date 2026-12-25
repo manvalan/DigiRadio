@@ -831,6 +831,10 @@ add_library(dsp_core
   ../components/dsp_core/src/eq_preset.cpp
   ../components/dsp_core/src/factory_presets.cpp
   ../components/dsp_core/src/preset_book.cpp
+  ../components/dsp_core/src/record_frame.cpp
+  ../components/dsp_core/src/active_sound_record.cpp
+  ../components/dsp_core/src/preset_record.cpp
+  ../components/dsp_core/src/scene_record.cpp
   ../components/dsp_core/src/trim_glide.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
@@ -922,6 +926,10 @@ target_link_libraries(dsp_core PUBLIC core platform_core boot_core)
 add_executable(dsp_core_tests
   dsp_core/adau_spi_device_tests.cpp
   dsp_core/adau_boot_tests.cpp
+  dsp_core/record_frame_tests.cpp
+  dsp_core/scene_record_tests.cpp
+  dsp_core/preset_record_tests.cpp
+  dsp_core/active_sound_record_tests.cpp
   dsp_core/mixer_state_tests.cpp
   dsp_core/mixer_rules_tests.cpp
   dsp_core/mixer_chip_state_tests.cpp
@@ -2792,12 +2800,14 @@ add_test(NAME compact_status_tests COMMAND compact_status_tests)
 
 # ---- dsp_ports: adapters of the DSP task ----
 add_library(dsp_ports
+  ../components/dsp_ports/src/active_sound_store.cpp
   ../components/dsp_ports/src/audio_control_adapter.cpp
   ../components/dsp_ports/src/bridge_health_section.cpp
   ../components/dsp_ports/src/command_call.cpp
   ../components/dsp_ports/src/dsp_diag_check.cpp
   ../components/dsp_ports/src/dsp_sound.cpp
   ../components/dsp_ports/src/dsp_words_reading.cpp
+  ../components/dsp_ports/src/eq_preset_store.cpp
   ../components/dsp_ports/src/factory_sound.cpp
   ../components/dsp_ports/src/level_meters_adapter.cpp
   ../components/dsp_ports/src/mixer_adapter.cpp
@@ -2827,6 +2837,9 @@ add_executable(dsp_ports_tests
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/mixer_adapter_tests.cpp
+  dsp_ports/mix_scene_store_tests.cpp
+  dsp_ports/active_sound_store_tests.cpp
+  dsp_ports/eq_preset_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
   dsp_ports/source_change_wait_tests.cpp

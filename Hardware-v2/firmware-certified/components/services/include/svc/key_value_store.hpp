@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3DC-E6AC-A600-D18A
+// uses-cert: stamp-file GOLD 0E64-5972-F133-48B1
 /// @file
 /// Port to the byte values the services keep across resets. The namespace
 /// is chosen by the adapter, never by the caller, and the port has no
@@ -30,6 +30,28 @@ enum class StoreKey : std::uint8_t {
     Playback,
     Alarms,
     AudioProfiles,
+    /// The scene, the preset and the optical output last chosen.
+    ActiveSound,
+    /// One key per scene slot of the user, 1..8.
+    MixScene1,
+    MixScene2,
+    MixScene3,
+    MixScene4,
+    MixScene5,
+    MixScene6,
+    MixScene7,
+    MixScene8,
+    /// One key per preset slot of the user, 0..9.
+    EqPreset0,
+    EqPreset1,
+    EqPreset2,
+    EqPreset3,
+    EqPreset4,
+    EqPreset5,
+    EqPreset6,
+    EqPreset7,
+    EqPreset8,
+    EqPreset9,
 };
 
 /// Byte values under short keys, in the namespace of the services.
