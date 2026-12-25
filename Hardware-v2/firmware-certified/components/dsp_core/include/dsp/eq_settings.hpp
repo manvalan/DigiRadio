@@ -46,7 +46,7 @@ private:
 };
 
 /// One of the biquad stages of the EQ block.
-// uses-cert: stamp GOLD DBF8-CAEF-8EBE-A3F9
+// uses-cert: stamp GOLD BC1C-F09D-AFFD-C820
 class EqStage {
 public:
     /// The stage with this index, from 0; DspError::BadArgument beyond the

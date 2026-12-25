@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F36-2185-06EA-0608
+// uses-cert: stamp-file GOLD 4D17-32F8-45B8-D3C3
 /// @file
 /// Translation of a sound profile into the command of the DSP task.
 
@@ -14,7 +14,7 @@
 
 namespace dsp_ports {
 
-static_assert(core::kEqStageCount == dsp::kEqStageCount
+static_assert(core::kEqStageCount == dsp::v6::kEqStageCount
                   && core::kLockedStage == dsp::kEqLockedStage,
               "a profile and the program have the same equalizer");
 

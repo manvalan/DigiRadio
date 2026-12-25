@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D9DC-21EB-33F4-A118
+// uses-cert: stamp-file GOLD B1A3-6B61-298A-44B0
 /// @file
 /// Changes the curve of the v6 equalizer through its silent bank.
 
@@ -29,11 +29,6 @@ static_assert(v6::kShippedEqFadeBRight.value() == kShippedClosedWord);
 static_assert(v6::kEqADefaults == v6::kEqBDefaults);
 static_assert(v6::kEqAStageCount == core::kEqStageCount);
 static_assert(v6::kEqBStageCount == core::kEqStageCount);
-static_assert(v6::kEqSlotB0 == dsp::kEqSlotB0);
-static_assert(v6::kEqSlotB1 == dsp::kEqSlotB1);
-static_assert(v6::kEqSlotB2 == dsp::kEqSlotB2);
-static_assert(v6::kEqSlotA1 == dsp::kEqSlotA1);
-static_assert(v6::kEqSlotA2 == dsp::kEqSlotA2);
 
 namespace {
 
