@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3226-199A-91C5-6769
+// uses-cert: stamp-file GOLD 1F0F-1CB0-FE36-DACC
 /// @file
 /// Levels, words and counts of the tests of the v6 strip writers. Values
 /// only: no function lives here.
@@ -13,25 +13,25 @@ namespace dsp::test {
 
 constexpr core::Level<core::ddB> kStripClosed{-800};
 constexpr core::Level<core::ddB> kStripUnity{0};
-constexpr core::Level<core::ddB> kStripMinus1p5{-15};
 constexpr core::Level<core::ddB> kStripMinus3{-30};
 constexpr core::Level<core::ddB> kStripMinus6{-60};
 constexpr core::Level<core::ddB> kStripPlus6{60};
 
 /// A gain whose way to closed is a whole number of largest steps.
 constexpr core::Level<core::ddB> kStripQuiet{-350};
-constexpr std::int32_t kStepsQuietToClosed = 30;
+constexpr std::int32_t kStepsQuietToClosed = 15;
 
 /// A transfer in the middle of a fade at unity, and one of the settle after
 /// it.
 constexpr std::size_t kTransferMidFade = 100;
 constexpr std::size_t kTransferInSettle = 20;
 
-/// The largest step of a strip gain, in tenths of a dB.
-constexpr std::int32_t kStripLargestStep = 15;
+/// The largest step of a strip gain, in tenths of a dB: the 3 dB of the
+/// steps of the speaker volume.
+constexpr std::int32_t kStripLargestStep = 30;
 
 /// Steps of a glide between closed and unity.
-constexpr std::size_t kStepsClosedToUnity = 54;
+constexpr std::size_t kStepsClosedToUnity = 27;
 
 /// Words of a mute cell and of a closed gain (-80 dB).
 constexpr std::int32_t kWordMuted = 0;

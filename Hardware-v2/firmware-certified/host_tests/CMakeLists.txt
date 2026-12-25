@@ -2913,6 +2913,7 @@ add_executable(dsp_ports_tests
   dsp_ports/audio_control_adapter_tests.cpp
   dsp_ports/bridge_health_section_tests.cpp
   dsp_ports/command_call_tests.cpp
+  dsp_ports/crossfade_timing_tests.cpp
   dsp_ports/dsp_diag_check_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
   dsp_ports/end_to_end_tests.cpp

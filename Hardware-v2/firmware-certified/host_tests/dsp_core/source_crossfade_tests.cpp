@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA1F-8AC5-CA30-295A
+// uses-cert: stamp-file GOLD C996-4D06-9E8C-EA00
 /// @file
 /// Host tests of the crossfade of the listened input of program v6.
 
@@ -92,8 +92,8 @@ TEST_F(Crossfade, RadioToPhoneIsThisSequenceOfCellsAndWords)
     EXPECT_EQ(chip_.loaded(), want);
 }
 
-// uses-cert: stamp GOLD A5C8-85D0-4499-0ACE
-TEST_F(Crossfade, AtUnityItTakes54StepsAndWaitsBetweenThem)
+// uses-cert: stamp GOLD 8B6D-A92A-4184-E3D8
+TEST_F(Crossfade, AtUnityItTakes27StepsAndWaitsBetweenThem)
 {
     ASSERT_TRUE(crossfade_.fade(
         radioScene(), toPhone(kStripUnity), flat_));
@@ -163,14 +163,14 @@ TEST_F(Crossfade, AMutedNewInputIsClosedThenUnmutedThenRaised)
     EXPECT_EQ(loaded.back().word, kWordPassing);
 }
 
-// uses-cert: stamp GOLD 36EE-D9CB-4E50-84F9
+// uses-cert: stamp GOLD CF63-D62E-B327-57B1
 TEST_F(Crossfade, TheSameInputOnlyMovesItsGain)
 {
     const SourceChange change{MixerInput::Radio, MixerInput::Radio,
-                              stripGain(kStripMinus3)};
+                              stripGain(kStripMinus6)};
     ASSERT_TRUE(crossfade_.fade(radioScene(), change, flat_));
     EXPECT_EQ(chip_.loaded().size(), kCellsOfTwoPairs);
-    EXPECT_EQ(heldIn(radio_.left), wordAt(kStripMinus3));
+    EXPECT_EQ(heldIn(radio_.left), wordAt(kStripMinus6));
 }
 
 // uses-cert: stamp GOLD 275C-6637-D113-1C46

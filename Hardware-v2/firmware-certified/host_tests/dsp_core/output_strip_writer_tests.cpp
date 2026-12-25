@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F7D-1D5A-55AC-81DB
+// uses-cert: stamp-file GOLD E0D2-B3DF-26E8-EC03
 /// @file
 /// Host tests of the writer of the v6 output strips.
 
@@ -43,14 +43,14 @@ TEST_F(OutputStrips, ARefusalOfTheSpeakerOwnerIsPassedOn)
     EXPECT_EQ(done.error(), dsp::DspError::CoreNotRunning);
 }
 
-// uses-cert: stamp GOLD 150D-2609-5D0D-11D6
+// uses-cert: stamp GOLD 5F94-4DD8-16BB-6BF6
 TEST_F(OutputStrips, TheEsp32LevelIsSteppedOnItsOwnCells)
 {
     ASSERT_TRUE(writer_.level(MixerOutput::Esp32, stripGain(kStripUnity),
-                              stripGain(kStripMinus3)));
+                              stripGain(kStripMinus6)));
     const auto left = dsp::addressOf(v6::kCellOutVolEsp32Left);
     const auto right = dsp::addressOf(v6::kCellOutVolEsp32Right);
-    EXPECT_EQ(wordsOf(chip_.bus, left).back(), wordAt(kStripMinus3));
+    EXPECT_EQ(wordsOf(chip_.bus, left).back(), wordAt(kStripMinus6));
     EXPECT_EQ(wordsOf(chip_.bus, right).size(), 2);
     EXPECT_EQ(chip_.logged(kLoggedStepWait),
               chip_.loaded().size() + 1);

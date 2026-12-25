@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E496-C25D-0756-603E
+// uses-cert: stamp-file GOLD BE1D-52FD-C1F2-798D
 /// @file
 /// Host tests of the writer of the v6 input strips.
 
@@ -33,16 +33,16 @@ TEST_F(InputStrips, ClosedIsTheWordOfMinus80Db)
     EXPECT_EQ(wordAt(kStripClosed), v6::kShippedInVolBluetoothLeft.value());
 }
 
-// uses-cert: stamp GOLD 4C0B-24B8-598A-7ECB
+// uses-cert: stamp GOLD EA5F-E8F6-116F-B26B
 TEST_F(InputStrips, ALevelIsSteppedOnBothCellsLeftThenRight)
 {
     ASSERT_TRUE(writer_.level(MixerInput::Radio, stripGain(kStripUnity),
-                              stripGain(kStripMinus3)));
+                              stripGain(kStripMinus6)));
     const std::vector<Loaded> want{
-        {radio_.left, wordAt(kStripMinus1p5)},
-        {radio_.right, wordAt(kStripMinus1p5)},
         {radio_.left, wordAt(kStripMinus3)},
-        {radio_.right, wordAt(kStripMinus3)}};
+        {radio_.right, wordAt(kStripMinus3)},
+        {radio_.left, wordAt(kStripMinus6)},
+        {radio_.right, wordAt(kStripMinus6)}};
     EXPECT_EQ(chip_.loaded(), want);
     EXPECT_EQ(chip_.bus.writes().size(), kCellsOfTwoPairs * kBusWritesOneCell);
 }
