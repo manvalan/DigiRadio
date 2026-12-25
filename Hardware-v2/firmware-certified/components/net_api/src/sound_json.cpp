@@ -1,11 +1,10 @@
-// uses-cert: stamp-file GOLD 9116-147B-7A3B-34C1
+// uses-cert: stamp-file GOLD 5EA8-7CC6-74FB-244C
 /// @file
 /// What the codecs of the v6 sound routes share.
 
 #include "sound_json.hpp"
 
 #include <algorithm>
-
 
 namespace api {
 

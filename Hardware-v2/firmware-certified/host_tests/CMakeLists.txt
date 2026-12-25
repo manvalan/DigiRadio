@@ -4471,3 +4471,13 @@ target_link_libraries(scene_shelf_codec_tests PRIVATE net_api
 add_test(NAME scene_shelf_codec_tests COMMAND scene_shelf_codec_tests)
 target_sources(net_api PRIVATE
   ../components/net_api/src/scene_shelf_codec.cpp)
+
+add_executable(equalizer_codec_tests
+  net_api/equalizer_codec_tests.cpp)
+target_link_libraries(equalizer_codec_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME equalizer_codec_tests COMMAND equalizer_codec_tests)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/equalizer_serialize_codec.cpp)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/equalizer_parse_codec.cpp)
