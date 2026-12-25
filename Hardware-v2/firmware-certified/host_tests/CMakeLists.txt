@@ -1771,6 +1771,7 @@ add_library(net_api
   ../components/net_api/src/meter_endpoints.cpp
   ../components/net_api/src/mixer_serialize_codec.cpp
   ../components/net_api/src/mixer_parse_codec.cpp
+  ../components/net_api/src/mixer_json.cpp
   ../components/net_api/src/mixer_endpoint.cpp
   ../components/net_api/src/dsp_param_codec.cpp
   ../components/net_api/src/dsp_param_endpoint.cpp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E63-3622-2509-5443
+// uses-cert: stamp-file GOLD 01DD-C574-62A7-F540
 /// @file
 /// The mixer as the app reads it.
 
@@ -9,27 +9,19 @@
 #include "api/mixer_codec.hpp"
 #include "api/mixer_keys.hpp"
 #include "dsp/mixer_names.hpp"
+#include "mixer_json.hpp"
 
 namespace api {
 
 namespace {
 
-/// A level of the mixer in dB, with its one decimal.
-// uses-cert: stamp GOLD 92C1-84E9-4367-2758
-FormattedNumber decibels(core::Level<core::ddB> level)
-{
-    using Tenth = core::ddB::Scale;
-    return {static_cast<double>(level.value()) * Tenth::num / Tenth::den,
-            NumberStyle::OneDecimal};
-}
-
 /// The members every strip starts with.
-// uses-cert: stamp GOLD 6363-B282-44F6-3E98
+// uses-cert: stamp GOLD DCCF-D8E0-5E58-637B
 JsonBuilder stripBody(std::string_view id, core::Level<core::ddB> level)
 {
     JsonBuilder strip;
     strip.addText(keys::kId, id);
-    strip.addNumber(keys::kLevelInDb, decibels(level));
+    strip.addNumber(keys::kLevelInDb, tenthsInDb(level));
     return strip;
 }
 
@@ -48,26 +40,8 @@ void addKinds(JsonBuilder& strip, const dsp::StripCapability& capability)
     strip.addText(keys::kMute, dsp::nameOf(capability.mute));
 }
 
-/// Adds the two channels of the meter of an input, or null.
-// uses-cert: stamp GOLD 0B81-2340-E408-3D7F
-void addMeter(JsonBuilder& strip, dsp::MixerInput input,
-              const std::optional<DspVuView>& meters)
-{
-    if (!meters) {
-        strip.addNull(keys::kMeterDb);
-        return;
-    }
-    const std::array<StereoLevel, dsp::kMixerStripCount> levels{
-        meters->radio, meters->bluetooth, meters->esp32};
-    const StereoLevel& level = levels[static_cast<std::size_t>(input)];
-    JsonArrayBuilder pair;
-    pair.addNumber({level.left.db, NumberStyle::OneDecimal});
-    pair.addNumber({level.right.db, NumberStyle::OneDecimal});
-    strip.addArray(keys::kMeterDb, pair);
-}
-
 /// One input of the list.
-// uses-cert: stamp GOLD 4D47-D74B-7C1E-12E6
+// uses-cert: stamp GOLD B7B6-1F07-2C34-3482
 JsonBuilder inputBody(const MixerView& view, dsp::MixerInput input,
                       const std::optional<DspVuView>& meters)
 {
@@ -77,8 +51,8 @@ JsonBuilder inputBody(const MixerView& view, dsp::MixerInput input,
     JsonBuilder strip = stripBody(dsp::nameOf(input), held.level.value());
     addMuted(strip, held.mute);
     addKinds(strip, capability);
-    strip.addDecimal(keys::kMinDb, decibels(capability.span.lowest).value);
-    strip.addDecimal(keys::kMaxDb, decibels(capability.span.highest).value);
+    strip.addDecimal(keys::kMinDb, tenthsInDb(capability.span.lowest).value);
+    strip.addDecimal(keys::kMaxDb, tenthsInDb(capability.span.highest).value);
     addMeter(strip, input, meters);
     return strip;
 }

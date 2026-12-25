@@ -1,18 +1,15 @@
-// uses-cert: stamp-file GOLD 1669-DC38-A894-98D3
+// uses-cert: stamp-file GOLD 8DA5-6006-DDD6-838C
 /// @file
 /// The changes of the mixer the app sends.
 
-#include <algorithm>
 #include <array>
-#include <cmath>
 #include <cstddef>
 
 #include "api/json_keys.hpp"
 #include "api/json_reader.hpp"
 #include "api/mixer_codec.hpp"
-#include "api/mixer_constants.hpp"
 #include "api/mixer_keys.hpp"
-#include "dsp/mixer_names.hpp"
+#include "mixer_json.hpp"
 
 namespace api {
 
@@ -38,42 +35,16 @@ using Inputs = Kind<dsp::MixerInput, dsp::mixer::SetInputLevel,
 using Outputs = Kind<dsp::MixerOutput, dsp::mixer::SetOutputLevel,
                      dsp::mixer::SetOutputMute>;
 
-/// The number of the strip with that name among those not yet read.
-template <typename Id>
-// uses-cert: stamp GOLD E3A3-2CDE-5BD3-8192
-std::expected<std::size_t, ApiError> takeStrip(
-    const std::string& name, std::array<bool, dsp::kMixerStripCount>& read)
-{
-    for (std::size_t at = 0; at < dsp::kMixerStripCount; ++at) {
-        if (dsp::nameOf(static_cast<Id>(at)) == name && !read[at]) {
-            read[at] = true;
-            return at;
-        }
-    }
-    return std::unexpected(ApiError::OutOfRange);
-}
-
-/// The level of a number of dB, to the tenth.
-// uses-cert: stamp GOLD BFD0-369B-FA8B-CE9C
-core::Level<core::ddB> levelOf(double db)
-{
-    using Tenth = core::ddB::Scale;
-    const double tenths = std::clamp(db * Tenth::den / Tenth::num,
-        -kMixerReadBoundDeciDb, kMixerReadBoundDeciDb);
-    return core::Level<core::ddB>{
-        static_cast<core::Level<core::ddB>::Rep>(std::lround(tenths))};
-}
-
 /// Adds the level of an entry, if it has one.
 template <typename Strip>
-// uses-cert: stamp GOLD 6079-7DF7-354E-476B
+// uses-cert: stamp GOLD 1E9C-87AB-3642-5D7E
 Step readLevel(const JsonObject& entry, typename Strip::Id id,
                Changes& changes)
 {
     const auto db = entry.decimal(keys::kLevelInDb);
     if (db) {
         using Change = typename Strip::SetLevel;
-        changes.emplace_back(Change{id, levelOf(*db)});
+        changes.emplace_back(Change{id, levelFromDb(*db)});
     } else if (db.error() != ApiError::MissingField) {
         return std::unexpected(db.error());
     }
