@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC00-411E-A5CF-A945
+// uses-cert: stamp-file GOLD 2D92-7198-2061-436C
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -17,11 +17,12 @@
 #include "dsp/core_probe.hpp"
 #include "dsp/dsp_service.hpp"
 #include "dsp/dsp_task_tick.hpp"
-#include "dsp/eq_writer.hpp"
+#include "dsp/eq_bank_switch.hpp"
 #include "dsp/feature_applier.hpp"
 #include "dsp/gated_adau_bus.hpp"
 #include "dsp/gated_dsp_pins.hpp"
 #include "dsp/gpio_dsp_pins.hpp"
+#include "dsp/input_strip_writer.hpp"
 #include "dsp/meter_demand.hpp"
 #include "dsp/meter_sweeper.hpp"
 #include "dsp/path_controls.hpp"
@@ -33,7 +34,6 @@
 #include "dsp/sound_controls.hpp"
 #include "dsp/sound_restoring_setup.hpp"
 #include "dsp/spi_adau_bus.hpp"
-#include "dsp/verified_stage_writer.hpp"
 #include "api/mixer_endpoint.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_diag_check.hpp"
@@ -124,7 +124,7 @@ struct DspProgram {
 };
 
 /// What writes the sound of the running program.
-// uses-cert: stamp GOLD F4F4-92D7-155B-6F9B
+// uses-cert: stamp GOLD 49E0-50E8-CD27-8023
 struct DspSoundParts {
     /// Builds the writers over the slave port of the chip.
     DspSoundParts(DspChip& chip, const dsp::AdauRegisters& registers) noexcept;
@@ -133,10 +133,10 @@ struct DspSoundParts {
     dsp::CoreProbe probe;
     /// Safeload of the parameters.
     dsp::SafeloadWriter safeload;
-    /// Stages written and read back.
-    dsp::VerifiedStageWriter stages;
-    /// The equalizer.
-    dsp::EqWriter eq;
+    /// Writer of the input strips and of their headroom.
+    dsp::mixer::InputStripWriter inputs;
+    /// The equalizer: its two banks.
+    dsp::mixer::EqBankSwitch banks;
     /// The wanted features over the equalizer.
     dsp::FeatureApplier features;
     /// The compressor set after each download.

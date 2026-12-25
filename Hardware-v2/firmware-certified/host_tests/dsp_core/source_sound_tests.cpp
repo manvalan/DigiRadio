@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A5F-72F8-6642-C041
+// uses-cert: stamp-file GOLD F4F7-F573-6DE1-49D2
 /// @file
 /// Host tests of the one command that writes the sound of a source.
 
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "sounding_bank.hpp"
 #include "dsp/audio_constants.hpp"
 #include "dsp/cell_read.hpp"
 #include "dsp_test_constants.hpp"
@@ -51,16 +52,17 @@ std::int32_t held(TaskBench& bench, std::uint16_t cell)
 }  // namespace
 
 /// One command writes both groups of bands, the trim and the loudness.
-// uses-cert: stamp GOLD DC77-A616-A7E0-DE67
+// uses-cert: stamp GOLD FE01-0751-4DDC-2615
 TEST(SourceSound, WritesTheWholeSoundInOneCommand)
 {
     TaskBench bench;
     ASSERT_TRUE(bench.served(sourceSound()));
-    EXPECT_EQ(held(bench,
-                   dsp::test::kEqBases.at(dsp::test::kFirstProfileStage)),
+    const auto& banks = bench.sound.banks;
+    EXPECT_EQ(held(bench, dsp::test::soundingBase(
+                              banks, dsp::test::kFirstProfileStage)),
               dsp::test::kRefWords.front());
-    EXPECT_EQ(held(bench,
-                   dsp::test::kEqBases.at(dsp::test::kFirstFreeBandStage)),
+    EXPECT_EQ(held(bench, dsp::test::soundingBase(
+                              banks, dsp::test::kFirstFreeBandStage)),
               dsp::test::kRefWords.front());
     EXPECT_EQ(held(bench, dsp::test::kTrimBtLeftCell),
               dsp::test::kUnityCell);
@@ -68,14 +70,12 @@ TEST(SourceSound, WritesTheWholeSoundInOneCommand)
 }
 
 /// A band that does not read back ends the command before the trim.
-// uses-cert: stamp GOLD 7370-999A-D1A3-72B5
+// uses-cert: stamp GOLD 7005-CBF9-366F-F994
 TEST(SourceSound, AFailedBandWritesNoTrim)
 {
     TaskBench bench;
-    // Started first: the address is a compressor table of the start-up too.
-    bench.task.tick();
     bench.board.bus.corrupt(
-        dsp::test::kEqBases.at(dsp::test::kFirstFreeBandStage));
+        dsp::v6::kEqBBase.at(dsp::test::kFirstFreeBandStage));
     const auto done = bench.served(sourceSound());
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error(), dsp::DspError::ReadbackMismatch);

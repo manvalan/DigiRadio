@@ -1,29 +1,76 @@
-// uses-cert: stamp-file GOLD F3DB-89BB-D8C7-8433
+// uses-cert: stamp-file GOLD F146-189D-9FD1-AECC
 /// @file
 /// Host tests of the applier of the wanted sound: what is written, what is
 /// remembered and what a failure leaves behind.
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <vector>
 
 #include <gtest/gtest.h>
 
-#include "dsp/cell_read.hpp"
 #include "dsp/feature_applier.hpp"
 #include "dsp_test_constants.hpp"
+#include "eq_bank_test_constants.hpp"
 #include "eq_test_constants.hpp"
 #include "fakes.hpp"
+#include "sounding_bank.hpp"
 
 namespace {
 
+using dsp::mixer::EqBank;
+
+/// The fake bus, which can also stop answering altogether.
+// uses-cert: stamp GOLD 388A-A214-293D-2923
+class BreakableBus : public dsp::fakes::FakeAdauBus {
+public:
+    using FakeAdauBus::FakeAdauBus;
+
+    /// Makes every transfer from this one on fail, counted from 1.
+    // uses-cert: stamp GOLD B87A-2422-0234-B98F
+    void breakFrom(std::size_t ordinal) noexcept { from_ = ordinal; }
+
+    /// Answers again.
+    // uses-cert: stamp GOLD 695F-8CCA-C9D7-A6FB
+    void mend() noexcept { from_ = 0; }
+
+    // uses-cert: stamp GOLD 8B99-FF60-50C9-CD88
+    std::expected<void, dsp::DspError> write(
+        std::uint16_t address, std::span<const std::uint8_t> data) override
+    {
+        return outcomeOf(FakeAdauBus::write(address, data));
+    }
+
+    // uses-cert: stamp GOLD F52C-4FBF-AE6D-7190
+    std::expected<void, dsp::DspError> read(
+        std::uint16_t address, std::span<std::uint8_t> out) override
+    {
+        return outcomeOf(FakeAdauBus::read(address, out));
+    }
+
+private:
+    // uses-cert: stamp GOLD 5851-4F78-C44C-210D
+    std::expected<void, dsp::DspError> outcomeOf(
+        std::expected<void, dsp::DspError> done)
+    {
+        if (++calls_ >= from_ && from_ != 0) {
+            return std::unexpected(dsp::DspError::Spi);
+        }
+        return done;
+    }
+
+    std::size_t calls_ = 0;
+    std::size_t from_ = 0;
+};
+
 /// The fake chip.
-// uses-cert: stamp GOLD 3F67-B648-BB6A-8ED8
+// uses-cert: stamp GOLD 4178-C266-5478-1E95
 struct Chip {
     /// Shared call log.
     dsp::fakes::CallLog log;
     /// Recording bus.
-    dsp::fakes::FakeAdauBus bus{log};
+    BreakableBus bus{log};
     /// Recording delay.
     dsp::fakes::FakeDelay delay{log};
     /// Core that runs until stopped.
@@ -31,16 +78,32 @@ struct Chip {
 };
 
 /// The applier on the fake chip.
-// uses-cert: stamp GOLD 738F-8939-61DC-E9B7
+// uses-cert: stamp GOLD D887-D9B6-32A3-7090
 struct Bench : Chip {
     /// Safeload over the bus.
     dsp::SafeloadWriter safeload{bus, delay};
-    /// Loads the stages.
-    dsp::VerifiedStageWriter stages{safeload, bus, probe};
-    /// EQ of the program.
-    dsp::EqWriter eq{stages};
+    /// Writer of the headroom.
+    dsp::mixer::InputStripWriter inputs{safeload, delay};
+    /// The two banks of the equalizer.
+    dsp::mixer::EqBankSwitch banks{{safeload, bus, probe, delay, inputs}};
     /// Applier under test.
-    dsp::FeatureApplier applier{eq};
+    dsp::FeatureApplier applier{banks};
+
+    /// The bus transfers made so far.
+    // uses-cert: stamp GOLD 2B63-E91C-B4B8-1E46
+    std::size_t transfers()
+    {
+        return static_cast<std::size_t>(
+            std::ranges::count(log, "bus.write")
+            + std::ranges::count(log, "bus.read"));
+    }
+
+    /// Makes the bus fail on that transfer, counted from now.
+    // uses-cert: stamp GOLD DFD8-5C6E-0C03-EB92
+    void failAfter(std::size_t transfer)
+    {
+        bus.failOnCall(transfers() + transfer);
+    }
 };
 
 /// The five profile bands with the reference band in the first two.
@@ -57,16 +120,11 @@ dsp::ProfileBands twoBands()
     return bands;
 }
 
-/// The words the stage with this index holds on the chip.
-// uses-cert: stamp GOLD 5951-1CA9-0A38-4825
-std::vector<std::int32_t> held(Bench& bench, std::size_t index)
+/// The words the sounding bank holds for that stage.
+// uses-cert: stamp GOLD 3D7C-B170-7765-4425
+std::vector<std::int32_t> held(Bench& bench, std::size_t stage)
 {
-    std::vector<std::int32_t> words;
-    std::uint16_t cell = dsp::test::kEqBases.at(index);
-    for (std::size_t slot = 0; slot < dsp::kEqCoefficientCount; ++slot) {
-        words.push_back(dsp::readCellWord(bench.bus, cell++).value());
-    }
-    return words;
+    return dsp::test::heard(bench.bus, bench.banks, stage);
 }
 
 /// The words of the reference band.
@@ -76,83 +134,86 @@ std::vector<std::int32_t> reference()
     return {dsp::test::kRefWords.begin(), dsp::test::kRefWords.end()};
 }
 
-/// The shipped words of a stage.
-// uses-cert: stamp GOLD 7797-E20F-A30F-9954
-std::vector<std::int32_t> shipped(std::size_t index)
-{
-    std::vector<std::int32_t> words;
-    for (const std::uint32_t word : dsp::test::kEqShipped.at(index)) {
-        words.push_back(static_cast<std::int32_t>(word));
-    }
-    return words;
-}
-
 }  // namespace
 
-/// The changed stages are written, the others left alone, and the change is
-/// remembered.
-// uses-cert: stamp GOLD 5597-FF74-DA20-0C09
-TEST(FeatureApplier, WritesOnlyTheStagesThatChange)
+/// The whole curve goes to the bank that is not heard, which then sounds;
+/// asking the same again touches nothing.
+// uses-cert: stamp GOLD D166-FCB7-70FD-4FA2
+TEST(FeatureApplier, AChangeMovesTheWholeCurveToTheOtherBank)
 {
     Bench bench;
     ASSERT_TRUE(bench.applier.change(twoBands()));
-    EXPECT_EQ(bench.bus.writes().size(),
-              2 * dsp::test::kEqWrites);
+    EXPECT_EQ(bench.banks.sounding(), EqBank::B);
+    EXPECT_EQ(held(bench, 0), dsp::test::flat(0));
     EXPECT_EQ(held(bench, dsp::test::kFirstProfileStage), reference());
     EXPECT_EQ(held(bench, dsp::test::kSecondProfileStage), reference());
     EXPECT_EQ(bench.applier.desired().eq.at(dsp::test::kFirstProfileStage),
               twoBands().stages.at(0));
-    const auto writes = bench.bus.writes().size();
+    const auto before = bench.transfers();
     ASSERT_TRUE(bench.applier.change(twoBands()));
-    EXPECT_EQ(bench.bus.writes().size(), writes);
+    EXPECT_EQ(bench.transfers(), before);
 }
 
-/// A failure halfway leaves the wanted sound as it was, on the chip too.
-// uses-cert: stamp GOLD 03DA-30FE-DAF4-8091
-TEST(FeatureApplier, AFailureHalfwayPutsBackWhatWasThere)
+/// A failure while the silent bank is loaded leaves the wanted sound and the
+/// sounding bank as they were.
+// uses-cert: stamp GOLD 6CF9-20F9-1D68-62BC
+TEST(FeatureApplier, AFailedLoadKeepsTheWantedSound)
 {
     Bench bench;
-    bench.bus.failOnCall(dsp::test::kCallInSecondStage);
+    bench.failAfter(dsp::test::kTransferMidCoefficients);
     const auto done = bench.applier.change(twoBands());
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error(), dsp::DspError::Spi);
     EXPECT_FALSE(
         bench.applier.desired().eq.at(dsp::test::kFirstProfileStage));
-    EXPECT_EQ(held(bench, dsp::test::kFirstProfileStage),
-              shipped(dsp::test::kFirstProfileStage));
-    EXPECT_EQ(held(bench, dsp::test::kSecondProfileStage),
-              shipped(dsp::test::kSecondProfileStage));
+    EXPECT_EQ(bench.banks.sounding(), EqBank::A);
 }
 
-/// What could not be put back is written again by the next reapply.
-// uses-cert: stamp GOLD 587D-A14F-2A8A-5246
+/// A cross that fails half way is brought back inside the same command.
+// uses-cert: stamp GOLD 622D-2ACF-3D8C-F42A
+TEST(FeatureApplier, AFailedCrossIsSettledAtOnce)
+{
+    Bench bench;
+    bench.failAfter(dsp::test::kTransferMidBankFade);
+    ASSERT_FALSE(bench.applier.change(twoBands()));
+    const auto before = bench.transfers();
+    ASSERT_TRUE(bench.banks.settle());
+    ASSERT_TRUE(bench.applier.reapply());
+    EXPECT_EQ(bench.transfers(), before);
+    EXPECT_EQ(bench.banks.sounding(), EqBank::A);
+}
+
+/// What could not be brought back is loaded again by the next reapply.
+// uses-cert: stamp GOLD A94B-8EF9-43B3-47D6
 TEST(FeatureApplier, ReapplyFinishesAnInterruptedRepair)
 {
     Bench bench;
     ASSERT_TRUE(bench.applier.change(twoBands()));
-    bench.probe.stop();
-    EXPECT_FALSE(bench.applier.change(dsp::ProfileBands{}));
-    bench.probe.start();
-    const auto before = bench.bus.writes().size();
+    bench.bus.breakFrom(
+        bench.transfers() + dsp::test::kTransferMidBankFade);
+    ASSERT_FALSE(bench.applier.change(dsp::ProfileBands{}));
+    bench.bus.mend();
+    const auto before = bench.transfers();
     ASSERT_TRUE(bench.applier.reapply());
-    EXPECT_EQ(bench.bus.writes().size(), before + dsp::test::kEqWrites);
+    EXPECT_GT(bench.transfers(), before);
     EXPECT_EQ(held(bench, dsp::test::kFirstProfileStage), reference());
-    const auto writes = bench.bus.writes().size();
+    const auto after = bench.transfers();
     ASSERT_TRUE(bench.applier.reapply());
-    EXPECT_EQ(bench.bus.writes().size(), writes);
+    EXPECT_EQ(bench.transfers(), after);
 }
 
-/// After the chip lost its program, the custom stages are written again and
-/// only those.
-// uses-cert: stamp GOLD F7D0-2869-8BAF-2C85
+/// After the chip lost its program, bank A sounds again and the wanted curve
+/// is loaded once more.
+// uses-cert: stamp GOLD 8D1C-C909-D2FB-867F
 TEST(FeatureApplier, ReapplyAfterInvalidateRestoresTheWantedStages)
 {
     Bench bench;
     ASSERT_TRUE(bench.applier.change(twoBands()));
-    const auto writes = bench.bus.writes().size();
     bench.applier.invalidate();
+    EXPECT_EQ(bench.banks.sounding(), EqBank::A);
     ASSERT_TRUE(bench.applier.reapply());
-    EXPECT_EQ(bench.bus.writes().size(), writes + writes);
+    EXPECT_EQ(bench.banks.sounding(), EqBank::B);
+    EXPECT_EQ(held(bench, dsp::test::kFirstProfileStage), reference());
 }
 
 /// A freshly downloaded chip with nothing wanted gets no write.
@@ -167,7 +228,7 @@ TEST(FeatureApplier, InvalidateWritesNothingForTheShippedSound)
 
 /// Stages 6 to 9 take any band of the EQ, leave the profile alone and go back
 /// to the identity they ship with.
-// uses-cert: stamp GOLD 575F-985B-5777-72EE
+// uses-cert: stamp GOLD E189-6EEA-2596-A51F
 TEST(FeatureApplier, SetsAndRestoresTheFreeBands)
 {
     Bench bench;
@@ -182,10 +243,7 @@ TEST(FeatureApplier, SetsAndRestoresTheFreeBands)
     ASSERT_TRUE(bench.applier.change(dsp::FreeBands{}));
     for (std::size_t stage = dsp::test::kFirstFreeBandStage;
          stage < dsp::test::kEqStages; ++stage) {
-        EXPECT_EQ(held(bench, stage),
-                  std::vector<std::int32_t>(dsp::test::kIdentityWords.begin(),
-                                            dsp::test::kIdentityWords.end()))
-            << stage;
+        EXPECT_EQ(held(bench, stage), dsp::test::flat(stage)) << stage;
     }
     EXPECT_EQ(held(bench, dsp::test::kFirstProfileStage), reference());
 }

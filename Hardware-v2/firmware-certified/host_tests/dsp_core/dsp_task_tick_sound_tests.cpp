@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BD3-6ACB-456E-22E2
+// uses-cert: stamp-file GOLD 4449-86BC-E46B-174B
 /// @file
 /// Host tests of the sound changes carried out by the DSP task tick.
 
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "sounding_bank.hpp"
 #include "dsp/cell_read.hpp"
 #include "dsp_test_constants.hpp"
 #include "eq_test_constants.hpp"
@@ -41,13 +42,12 @@ dsp::AudioMailbox::Ticket submitted(TaskBench& bench)
 }
 
 /// The first word of the first profile stage on the chip.
-// uses-cert: stamp GOLD 3832-73BC-59A6-ED78
+// uses-cert: stamp GOLD 6FF7-4CF6-5B61-3690
 std::int32_t firstWord(TaskBench& bench)
 {
-    return dsp::readCellWord(
-               bench.board.bus,
-               dsp::test::kEqBases.at(dsp::test::kFirstProfileStage))
-        .value();
+    return dsp::test::heard(bench.board.bus, bench.sound.banks,
+                            dsp::test::kFirstProfileStage)
+        .front();
 }
 
 /// The wanted band of the first profile stage as published.
@@ -85,7 +85,7 @@ TEST(DspTaskTickSound, RefusesAChangeWithoutSupply)
 }
 
 /// A new download gets the wanted bands again, without a command.
-// uses-cert: stamp GOLD 8E1A-D151-50AD-4373
+// uses-cert: stamp GOLD 228F-D0AB-8BA3-C8FC
 TEST(DspTaskTickSound, ReappliesTheSoundAfterANewStart)
 {
     TaskBench bench;
@@ -94,7 +94,8 @@ TEST(DspTaskTickSound, ReappliesTheSoundAfterANewStart)
     bench.board.power.switchOff();
     bench.task.tick();
     EXPECT_EQ(published(bench), oneBand().stages.front());
-    bench.preload(dsp::test::kEqBases.at(dsp::test::kFirstProfileStage), 0);
+    bench.preload(
+        dsp::v6::kEqBBase.at(dsp::test::kFirstProfileStage), 0);
     bench.board.power.switchOn();
     bench.task.tick();
     EXPECT_EQ(firstWord(bench), dsp::test::kRefWords.front());

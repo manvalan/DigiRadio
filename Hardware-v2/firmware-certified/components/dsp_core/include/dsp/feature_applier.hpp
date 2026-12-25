@@ -1,41 +1,40 @@
-// uses-cert: stamp-file GOLD 06B1-FF72-8BBF-F435
+// uses-cert: stamp-file GOLD 5BA0-3F46-D0BA-1F8C
 /// @file
 /// Keeps the wanted sound and writes it on the running program.
 #pragma once
 
-#include <bitset>
-#include <cstddef>
 #include <expected>
 
-#include "dsp/cell_map_v5_constants.hpp"
 #include "dsp/dsp_error.hpp"
-#include "dsp/eq_writer.hpp"
+#include "dsp/eq_bank_switch.hpp"
 #include "dsp/sound_settings.hpp"
 
 namespace dsp {
 
 /// Owner of the wanted sound. It belongs to the task that owns the bus. A
-/// stage whose cells may not hold the wanted filter is marked, and written
-/// again by reapply().
-// uses-cert: stamp GOLD 0971-E420-A90E-51AA
+/// change goes to the program as one whole curve, through the bank that is
+/// not heard.
+// uses-cert: stamp GOLD 88E9-5973-5557-E787
 class FeatureApplier {
 public:
-    /// Uses the EQ writer, which must outlive this object. Nothing is wanted
-    /// yet: the sound is the one of the program.
-    // uses-cert: stamp GOLD B045-250B-69A1-EF9C
-    explicit FeatureApplier(EqWriter& eq) noexcept : eq_(eq) {}
+    /// Uses the bank switch, which must outlive this object. Nothing is
+    /// wanted yet: the sound is the one of the program.
+    // uses-cert: stamp GOLD 25D7-C1CA-8B4C-5884
+    explicit FeatureApplier(mixer::EqBankSwitch& banks) noexcept
+        : banks_(banks) {}
 
-    /// Writes the stages the change alters and adopts it. On the first
-    /// failure the wanted sound stays as it was, what was written is put
-    /// back as far as the chip allows, and the cause is returned.
+    /// Makes the curve with the change the sounding one and adopts it. On a
+    /// failure the wanted sound stays as it was, the bank that was sounding
+    /// is brought back at once, and the cause is returned.
     std::expected<void, DspError> change(const FeatureChange& change);
 
-    /// Writes the marked stages; the first failure ends it and leaves the
-    /// rest marked. With nothing marked it touches nothing.
+    /// Loads the wanted curve again if the chip may not hold it; with
+    /// nothing to do it touches nothing.
     std::expected<void, DspError> reapply();
 
-    /// For when the chip may have lost its program: every stage with a
-    /// wanted band is marked. It writes nothing.
+    /// For when the chip may have lost its program: the banks are those of a
+    /// downloaded program, and a wanted band must be loaded again. It writes
+    /// nothing.
     void invalidate() noexcept;
 
     /// The wanted sound.
@@ -46,13 +45,11 @@ public:
     }
 
 private:
-    std::expected<void, DspError> adopt(const SoundSettings& next);
-    std::expected<void, DspError> write(
-        std::size_t stage, const EqStageSetting& setting);
+    std::expected<void, DspError> load(const SoundSettings& sound);
 
-    EqWriter& eq_;
+    mixer::EqBankSwitch& banks_;
     SoundSettings desired_{};
-    std::bitset<kEqStageCount> stale_{};
+    bool stale_ = false;
 };
 
 }  // namespace dsp

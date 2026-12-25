@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 540E-9AE9-E322-3A73
+// uses-cert: stamp-file GOLD 4EA1-CC54-4B62-26A4
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -112,24 +112,25 @@ struct Parts {
 
 /// The equalizer of the running program, the owner of the wanted sound and
 /// the setup of a downloaded program.
-// uses-cert: stamp GOLD 7CCD-C480-C817-958A
+// uses-cert: stamp GOLD CD2F-3FDE-9C7D-02C3
 struct SoundBench {
     /// Over the bus and delay of the task.
-    // uses-cert: stamp GOLD C105-D4EB-B5A5-74E0
+    // uses-cert: stamp GOLD 73D2-4D44-08B1-4D2B
     SoundBench(dsp::IAdauBus& bus, dsp::IDspDelay& delay,
                const dsp::ICoreProbe& probe)
         : safeload(bus, delay),
-          stages(safeload, bus, probe),
+          inputs(safeload, delay),
+          banks({safeload, bus, probe, delay, inputs}),
           compressor(bus, delay) {}
 
     /// Safeload over the bus.
     dsp::SafeloadWriter safeload;
-    /// Loads the stages.
-    dsp::VerifiedStageWriter stages;
-    /// EQ of the program.
-    dsp::EqWriter eq{stages};
+    /// Writer of the input strips.
+    dsp::mixer::InputStripWriter inputs;
+    /// The two banks of the equalizer.
+    dsp::mixer::EqBankSwitch banks;
     /// The wanted sound.
-    dsp::FeatureApplier features{eq};
+    dsp::FeatureApplier features{banks};
     /// The curve of a downloaded program.
     dsp::CompressorSetup compressor;
     /// What completes the downloaded program.

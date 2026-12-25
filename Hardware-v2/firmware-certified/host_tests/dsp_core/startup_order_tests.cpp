@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97AA-6C20-33F5-8955
+// uses-cert: stamp-file GOLD 3DEB-57AC-7134-CAF7
 /// @file
 /// Host tests of the order of the DSP start-up: download, compressor curve,
 /// wanted equalizer, Running, and only then volume and unmute.
@@ -32,12 +32,13 @@ bool isCurve(const Loaded& loaded)
         != dsp::test::kCompressorTables.end();
 }
 
-/// True for the first cell of the first profile stage of the EQ.
-// uses-cert: stamp GOLD 9185-5CE9-12C3-65A7
+/// True for the first cell of the first profile stage in the bank that the
+/// first change of a downloaded program fills.
+// uses-cert: stamp GOLD 323D-391E-9850-6F75
 bool isWantedStage(const Loaded& loaded)
 {
     return loaded.cell
-        == dsp::test::kEqBases.at(dsp::test::kFirstProfileStage);
+        == dsp::v6::kEqBBase.at(dsp::test::kFirstProfileStage);
 }
 
 /// True for a master volume cell.
@@ -99,13 +100,13 @@ TEST(StartupOrder, CurveThenEqualizerThenRunningThenVolume)
 
 /// A new download overwrites the bands the chip held: they are written
 /// again, although no tick saw the chip away and marked them.
-// uses-cert: stamp GOLD 7CE3-DD5F-7CBE-008C
+// uses-cert: stamp GOLD F525-F67A-D067-9FF2
 TEST(StartupOrder, ANewDownloadGetsTheAppliedBandsAgain)
 {
     TaskBench bench;
     wantOneBand(bench);
     const auto cell =
-        dsp::test::kEqBases.at(dsp::test::kFirstProfileStage);
+        dsp::v6::kEqBBase.at(dsp::test::kFirstProfileStage);
     ASSERT_EQ(dsp::readCellWord(bench.board.bus, cell).value(),
               dsp::test::kRefWords.front());
     bench.board.power.switchOff();
@@ -120,14 +121,14 @@ TEST(StartupOrder, ANewDownloadGetsTheAppliedBandsAgain)
 }
 
 /// A band that cannot be written leaves the start-up good.
-// uses-cert: stamp GOLD 8778-66C5-9998-C22E
+// uses-cert: stamp GOLD 8154-F55A-70BE-AFAD
 TEST(StartupOrder, AFailedBandDoesNotFailTheStart)
 {
     TaskBench bench;
     wantOneBandThenPowerOff(bench);
     bench.board.power.switchOn();
     bench.board.bus.corrupt(
-        dsp::test::kEqBases.at(dsp::test::kFirstProfileStage));
+        dsp::v6::kEqBBase.at(dsp::test::kFirstProfileStage));
     bench.step();
     EXPECT_EQ(bench.service.state(), dsp::DspState::Running);
 }

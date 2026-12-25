@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9309-1383-63EE-90D5
+// uses-cert: stamp-file GOLD B467-0004-CDC0-219A
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -71,14 +71,14 @@ DspProgram::DspProgram(DspChip& chip, const dsp::IAnalogPower& power)
 }
 
 /// Every writer goes through the gated slave port.
-// uses-cert: stamp GOLD 2E39-8ADE-1D90-2051
+// uses-cert: stamp GOLD D7C2-E222-7385-D7B6
 DspSoundParts::DspSoundParts(DspChip& chip,
                              const dsp::AdauRegisters& registers) noexcept
     : probe(registers),
       safeload(chip.bus, chip.delay),
-      stages(safeload, chip.bus, probe),
-      eq(stages),
-      features(eq),
+      inputs(safeload, chip.delay),
+      banks({safeload, chip.bus, probe, chip.delay, inputs}),
+      features(banks),
       compressor(chip.bus, chip.delay),
       setup(compressor, features)
 {

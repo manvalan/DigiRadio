@@ -1,17 +1,23 @@
-// uses-cert: stamp-file GOLD 314D-0146-A3B6-B3CB
+// uses-cert: stamp-file GOLD E03E-EDCE-BB53-B30F
 /// @file
 /// Keeps the wanted sound and writes it on the running program.
 
 #include "dsp/feature_applier.hpp"
 
 #include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
 #include <variant>
 
+#include "core/eq_stage.hpp"
 #include "dsp/eq_constants.hpp"
+#include "dsp/eq_curve.hpp"
+#include "dsp/factory_presets.hpp"
 
 namespace dsp {
 
-static_assert(kEqFirstFreeStage + kEqFreeStages == kEqStageCount,
+static_assert(kEqFirstFreeStage + kEqFreeStages == core::kEqStageCount,
               "the free bands reach the end of the EQ block");
 
 namespace {
@@ -39,76 +45,80 @@ void merge(SoundSettings& sound, const EqBands& bands)
     merge(sound, bands.free);
 }
 
+/// The band of a curve for a wanted setting, to the steps of the curve: whole
+/// hertz, hundredths of q, tenths of dB. A setting is inside every range.
+// uses-cert: stamp GOLD 9841-6590-676F-455C
+CurveBand peakOf(const EqBandSetting& setting)
+{
+    const core::Frequency<core::Hz> centre{
+        static_cast<std::uint32_t>(std::lround(setting.centerHz()))};
+    const core::Level<core::ddB> gain{static_cast<std::int32_t>(
+        std::lround(setting.gainDb() * kEqGainStepsPerDb))};
+    return {CurveBandType::Peak, *core::EqFrequency::make(centre),
+            *core::QFactor::make(setting.q()), *core::EqGain::make(gain)};
+}
+
+/// The flat curve with the wanted bands in their stages.
+// uses-cert: stamp GOLD A8A8-99D3-0524-4D0B
+EqCurve curveOf(const SoundSettings& sound)
+{
+    EqCurve curve = factoryCurve(FactoryPreset::Neutral);
+    for (std::size_t stage = 0; stage < sound.eq.size(); ++stage) {
+        if (const auto& setting = sound.eq[stage]) {
+            curve = curve.withBand(
+                *core::EqStageIndex::make(static_cast<std::uint8_t>(stage)),
+                peakOf(*setting));
+        }
+    }
+    return curve;
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD C37A-AB53-8362-5072
+// uses-cert: stamp GOLD 0A31-BBFA-164D-EFE2
 std::expected<void, DspError> FeatureApplier::change(
     const FeatureChange& change)
 {
     SoundSettings next = desired_;
     std::visit([&next](const auto& group) { merge(next, group); }, change);
-    return adopt(next);
+    if (next.eq == desired_.eq) {
+        return {};
+    }
+    return load(next).transform([this, &next] {
+        desired_ = next;
+        stale_ = false;
+    });
 }
 
-// uses-cert: stamp GOLD E5B8-42B0-C064-435F
+// uses-cert: stamp GOLD A5A5-8A47-E260-A2E8
 std::expected<void, DspError> FeatureApplier::reapply()
 {
-    for (std::size_t stage = 0; stage < stale_.size(); ++stage) {
-        if (!stale_.test(stage)) {
-            continue;
-        }
-        const auto done = write(stage, desired_.eq[stage]);
-        if (!done) {
-            return done;
-        }
-        stale_.reset(stage);
+    if (!stale_) {
+        return {};
     }
-    return {};
+    return load(desired_).transform([this] { stale_ = false; });
 }
 
-// uses-cert: stamp GOLD 1870-7A27-E321-5FB8
+// uses-cert: stamp GOLD DE84-0786-D858-394A
 void FeatureApplier::invalidate() noexcept
 {
-    for (std::size_t stage = 0; stage < stale_.size(); ++stage) {
-        if (desired_.eq[stage]) {
-            stale_.set(stage);
-        }
-    }
+    banks_.reset();
+    stale_ = std::ranges::any_of(desired_.eq,
+        [](const EqStageSetting& setting) { return setting.has_value(); });
 }
 
-/// Writes what differs; a failure puts the stages touched back.
-// uses-cert: stamp GOLD 6D71-16F3-9879-08A4
-std::expected<void, DspError> FeatureApplier::adopt(const SoundSettings& next)
+/// One input is heard at a time. After a failure the sounding bank is brought
+/// back at once, so that no later command pays for both; if even that fails,
+/// the next reapply() does it.
+// uses-cert: stamp GOLD 20EB-736E-F243-7353
+std::expected<void, DspError> FeatureApplier::load(const SoundSettings& sound)
 {
-    std::bitset<kEqStageCount> touched;
-    for (std::size_t stage = 0; stage < touched.size(); ++stage) {
-        if (next.eq[stage] == desired_.eq[stage]) {
-            continue;
-        }
-        touched.set(stage);
-        const auto done = write(stage, next.eq[stage]);
-        if (!done) {
-            stale_ |= touched;
-            // The cause reported is the first one; what stays marked is
-            // tried again by the next reapply().
-            static_cast<void>(reapply());
-            return done;
-        }
+    const auto done = banks_.apply(
+        curveOf(sound), mixer::OpenInputCount::fixed(1));
+    if (!done && !banks_.settle()) {
+        stale_ = true;
     }
-    stale_ &= ~touched;
-    desired_ = next;
-    return {};
-}
-
-/// Writes one stage as wanted.
-// uses-cert: stamp GOLD D4BC-B8C2-D09A-DD60
-std::expected<void, DspError> FeatureApplier::write(
-    std::size_t stage, const EqStageSetting& setting)
-{
-    return EqStage::make(stage).and_then([this, &setting](EqStage found) {
-        return setting ? eq_.setBand(found, *setting)
-                       : eq_.restoreBand(found);
-    });
+    return done;
 }
 
 }  // namespace dsp

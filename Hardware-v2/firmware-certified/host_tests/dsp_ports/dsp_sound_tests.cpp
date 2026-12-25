@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE44-1039-85CB-0784
+// uses-cert: stamp-file GOLD 3235-C5E7-2C52-4FA5
 /// @file
 /// Host tests of the writable sound section, against a published status and
 /// against the real DSP task.
@@ -11,6 +11,7 @@
 #include <thread>
 #include <variant>
 
+#include "sounding_bank.hpp"
 #include "api/api_constants.hpp"
 #include "dsp/cell_read.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
@@ -151,7 +152,7 @@ TEST(DspSound, PassesOnTheFailureOfTheCommand)
 
 /// The applied band reaches the chip, shows in the profile and can be taken
 /// back.
-// uses-cert: stamp GOLD 6835-068D-D456-2B47
+// uses-cert: stamp GOLD C0B2-072B-CA8A-FFCE
 TEST(DspSoundEndToEnd, AppliesShowsAndRestoresABand)
 {
     LiveBench bench;
@@ -163,10 +164,9 @@ TEST(DspSoundEndToEnd, AppliesShowsAndRestoresABand)
     EXPECT_TRUE(bench.sound.features.desired().eq.at(kChangedBand));
     ASSERT_TRUE(appliedLive(bench, before));
     EXPECT_FALSE(bench.sound.features.desired().eq.at(kChangedBand));
-    EXPECT_EQ(dsp::readCellWord(bench.board.bus,
-                                dsp::test::kEqBases.at(kChangedBand)),
-              static_cast<std::int32_t>(
-                  dsp::test::kEqShipped.at(kChangedBand).front()));
+    EXPECT_EQ(dsp::test::heard(bench.board.bus, bench.sound.banks,
+                               kChangedBand),
+              dsp::test::flat(kChangedBand));
 }
 
 /// The whole apply answers within the reply time of the port.
@@ -183,14 +183,14 @@ TEST(DspSoundEndToEnd, AnswersInTimeEvenWithoutATask)
 }
 
 /// A bus failure while writing leaves the profile as it was.
-// uses-cert: stamp GOLD 2973-1D61-1C07-068A
+// uses-cert: stamp GOLD A994-4B26-C794-16C2
 TEST(DspSoundEndToEnd, AFailedWriteChangesNothing)
 {
     LiveBench bench;
     bench.task.tick();
     const auto before = bench.adapter.profile().value();
     const auto wanted = changedProfile(bench);
-    bench.board.bus.corrupt(dsp::test::kEqBases.at(kChangedBand));
+    bench.board.bus.corrupt(dsp::v6::kEqBBase.at(kChangedBand));
     EXPECT_EQ(appliedLive(bench, wanted).error(), PortFailure::Rejected);
     EXPECT_EQ(bench.adapter.profile()->eq.at(kChangedBand).gainDb,
               before.eq.at(kChangedBand).gainDb);
