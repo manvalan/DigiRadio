@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 406D-07D1-7962-8283
+// uses-cert: stamp-file GOLD 264B-9E8C-9637-4B88
 /// @file
 /// Host tests of the block reader and of the stream writer of the files.
 
@@ -189,7 +189,7 @@ TEST(FsFilePorts, AWrongReadBackKeepsTheOldFile)
     EXPECT_EQ(rig.temp.aborts, 1);
 }
 
-// uses-cert: stamp GOLD 2977-B7D7-7636-B775
+// uses-cert: stamp GOLD E0B1-4534-E3B3-1F4B
 TEST(FsFilePorts, HoldsToTheAnnouncedSize)
 {
     Rig rig;
@@ -200,6 +200,21 @@ TEST(FsFilePorts, HoldsToTheAnnouncedSize)
     ASSERT_TRUE(rig.writer.append(pattern(kSmallBlock)));
     EXPECT_EQ(rig.writer.commit().error(), FsFileError::VerifyFailed);
     EXPECT_TRUE(rig.io.files.empty());
+    // Refused on the count alone, before the sync and the read-back.
+    EXPECT_EQ(rig.temp.syncs, 0);
+}
+
+// uses-cert: stamp GOLD 16DD-6E7F-2F74-5F4C
+TEST(FsFilePorts, AShortReadBackKeepsTheOldFile)
+{
+    Rig rig;
+    const Content old = pattern(kSmallBlock);
+    rig.io.files["si4684.img"] = old;
+    rig.temp.faults.shortBy = 1;
+    EXPECT_EQ(rig.stream(pattern(kStreamBytes), kLargeBlock).error(),
+              FsFileError::VerifyFailed);
+    EXPECT_EQ(rig.io.files.at("si4684.img"), old);
+    EXPECT_EQ(rig.temp.aborts, 1);
 }
 
 // uses-cert: stamp GOLD 9A18-9D32-7F99-CE52

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C70E-B141-3F98-D5F1
+// uses-cert: stamp-file GOLD D2A9-E305-0BB0-A478
 /// @file
 /// The filesystem on U3 over the transport by hand, the fs task that is the
 /// only writer of U3, and the services loop that mounts it.
@@ -35,6 +35,8 @@
 #include "storage_shell/u3_block_device.hpp"
 #include "storage_shell/u3_block_ops.hpp"
 #include "listen_side.hpp"
+#include "sleep_side.hpp"
+#include "svc/sleep_desk.hpp"
 #include "u3_wiring.hpp"
 
 namespace composition {
@@ -269,11 +271,13 @@ struct ServicesLoopParts {
 
 /// What the services task ticks, with U3, one of its steps, and the
 /// filesystem it builds.
-// uses-cert: stamp GOLD F63F-420C-3154-7C7B
+// uses-cert: stamp GOLD 0555-D8EA-2E1E-1A7F
 struct ServicesLoop {
-    /// Builds the loop; starts nothing.
+    /// Builds the loop; starts nothing. The parts of the listening and of
+    /// the sleep must outlive it.
     ServicesLoop(const ServicesLoopParts& parts,
-                 const ListenSideParts& listen) noexcept;
+                 const ListenSideParts& listen,
+                 const SleepSources& timer) noexcept;
 
     /// Looks at U3, then builds the filesystem and starts its task, which
     /// mounts it. Call it once, from the boot task, before the services
@@ -284,8 +288,12 @@ struct ServicesLoop {
     U3Side u3;
     /// The filesystem on U3.
     FsSide fs;
+    /// What is asked of the sleep; before the listening, which ends it.
+    svc::SleepDesk desk;
     /// The switch-on by listening, one of the steps.
     ListenSide listening;
+    /// The sleep timer, one of the steps.
+    SleepSide sleep;
     /// The steps of the loop, all ticked in order at every period. The list
     /// is written in the constructor: add a step there, as one more entry.
     boot::PeriodicList work;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8495-0B34-95B6-4D88
+// uses-cert: stamp-file GOLD FC65-10CB-6BB7-689B
 /// @file
 /// Debounce and hysteresis of the low battery.
 #include "power/low_battery_tracker.hpp"
@@ -108,20 +108,18 @@ void LowBatteryTracker::reset() noexcept
     level_ = BatteryState::Normal;
 }
 
-// uses-cert: stamp GOLD B21F-650E-D2EC-586B
+// uses-cert: stamp GOLD 4416-DF27-2BB0-01B1
 BatteryState BatteryWatch::observe(
     const PowerStatus& status, Instant now) noexcept
 {
     const std::optional<VbusPresence> input = inputOf(status);
     if (input == VbusPresence::Present) {
         tracker_.reset();
+        return BatteryState::Normal;
     }
     if (!input.has_value() || !status.level.has_value()) {
         tracker_.interrupt();
         return BatteryState::Unknown;
-    }
-    if (*input == VbusPresence::Present) {
-        return BatteryState::Normal;
     }
     tracker_.observe(sampleOf(*status.level), now);
     return tracker_.level();

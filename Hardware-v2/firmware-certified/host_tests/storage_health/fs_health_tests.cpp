@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E9F-BF96-89D6-6E0E
+// uses-cert: stamp-file GOLD 414A-DB4D-74F7-FB03
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -194,6 +194,22 @@ TEST(FsControlTest, MapsTheRefusalsToPortFailures)
     rig.boot(storage_test::kGd25q128Answer);
     EXPECT_EQ(control.requestFormat(command).error(),
               api::PortFailure::Rejected);
+}
+
+// uses-cert: stamp GOLD CC2D-5621-DA4A-6496
+TEST(FsControlTest, NamesARefusalOnALowBattery)
+{
+    const auto command = platform::CommandAuthority::fromCommand(
+        platform_test::CommandKeyForTests::make(),
+        platform::CommandSource::Http);
+    Rig rig;
+    rig.volume.mountResult =
+        std::unexpected{platform::PlatformError::Driver};
+    rig.boot(storage_test::kGd25q128Answer);
+    rig.window.hold = storage::FormatHold::LowPower;
+    storage_health::FsControl control{rig.service};
+    EXPECT_EQ(control.requestFormat(command).error(),
+              api::PortFailure::BatteryLow);
 }
 
 // uses-cert: stamp GOLD 1E44-6EFF-F95B-98B2

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7879-FF51-7D56-DCEB
+// uses-cert: stamp-file GOLD 173D-1DFD-7C54-2B1F
 /// @file
 /// Host tests of the hand-driven transport of U3 over a fake NOR flash, and
 /// the scenario of the block device losing power mid-page and mid-erase.
@@ -204,7 +204,7 @@ TEST(BitBangFlashIo, AnswersTheIdOfThePart)
     EXPECT_EQ(*id, (JedecId{kMakerGigaDevice, kTypeQ, kCapacity128Mbit}));
 }
 
-// uses-cert: stamp GOLD 0C14-C158-A374-B65A
+// uses-cert: stamp GOLD F5C9-B920-DDDF-0E10
 TEST(BitBangFlashIo, IsBusyWhileAnotherUserHoldsThePads)
 {
     Rig rig;
@@ -218,7 +218,14 @@ TEST(BitBangFlashIo, IsBusyWhileAnotherUserHoldsThePads)
     }};
     while (!held) {
     }
+    std::array<std::uint8_t, kPageBytes> seen{};
     EXPECT_EQ(rig.io.identity().error(), PlatformError::Busy);
+    EXPECT_EQ(rig.io.read(page().address(), seen).error(),
+              PlatformError::Busy);
+    EXPECT_EQ(rig.io.program(page(), fullPage()).error(),
+              PlatformError::Busy);
+    EXPECT_EQ(rig.io.eraseSector(sector()).error(), PlatformError::Busy);
+    EXPECT_EQ(rig.pins.claims, 0);
     done = true;
     other.join();
 }

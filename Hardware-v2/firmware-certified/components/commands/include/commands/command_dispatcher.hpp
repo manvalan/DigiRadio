@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A9B-36A8-B784-21CF
+// uses-cert: stamp-file GOLD CB2C-F60D-D303-8B4A
 /// @file
 /// Turns a person's command or stored preference into command tokens.
 #pragma once
@@ -29,7 +29,7 @@ enum class PresetReason : std::uint8_t {
 /// and BLE front ends ask for a person's commands; the composition and the
 /// alarms ask for the stored preference, which the policy must allow. It
 /// keeps no state of its own.
-// uses-cert: stamp GOLD 0E53-71FC-F028-4306
+// uses-cert: stamp GOLD FE7B-304B-C10A-F3E8
 class CommandDispatcher {
 public:
     /// A dispatcher that stores nothing when a person switches off.
@@ -60,6 +60,12 @@ public:
     /// The analog off command of the low battery protection. It is not a
     /// person's: the pending boot preset stays. It can switch nothing on.
     [[nodiscard]] platform::PlatformStatus cutAnalogForBattery(
+        power::IAnalogControl& control) const;
+
+    /// The analog off command of the idle switch-off. It is not a person's,
+    /// so the preference stays; the pending boot preset is over, so that it
+    /// does not switch on again. It can switch nothing on.
+    [[nodiscard]] platform::PlatformStatus cutAnalogForIdle(
         power::IAnalogControl& control) const;
 
     /// Runs AnalogAutoOn or AnalogAutoOff on the preference. Any other

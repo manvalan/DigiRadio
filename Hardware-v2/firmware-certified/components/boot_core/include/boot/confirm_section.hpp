@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 30B1-EAE1-1268-3052
+// uses-cert: stamp-file GOLD 2DA3-3D25-606E-63D7
 /// @file
 /// The member of the health card about the confirmation of the image.
 #pragma once
@@ -33,7 +33,7 @@ struct ConfirmReadings {
 /// Writes "confirm": the matured analog-on seconds, the consent and who
 /// gave it, the stable boot write, the answer of the site and the fault,
 /// if any. It reads cached values only and changes nothing.
-// uses-cert: stamp GOLD 448B-1528-3936-6EFF
+// uses-cert: stamp GOLD C61F-DD7E-79E7-193C
 class ConfirmSection final : public IHealthSection {
 public:
     /// Reads the parts and the clock, which must outlive the section.
@@ -44,8 +44,9 @@ public:
     [[nodiscard]] SectionName name() const override;
 
     /// The object with "confirm_window_s", "confirm_consent",
-    /// "confirm_consent_from", "confirm_stable_write", "confirm_site" and
-    /// "confirm_fault".
+    /// "confirm_consent_from", "confirm_stable_write", "confirm_site",
+    /// "confirm_fault", "confirm_scope" (trial or release) and
+    /// "confirm_waiting" (none, listening, checks or site).
     [[nodiscard]] std::optional<SectionValue> renderValue() const override;
 
 private:

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2349-B888-0661-79FB
+// uses-cert: stamp-file GOLD 55AE-6727-3C6F-2336
 /// @file
 /// Host tests of the filesystem service: what runs on a step, what a
 /// format request gets and how files behave meanwhile, also between tasks.
@@ -172,6 +172,18 @@ TEST(FsService, RefusesARequestThatIsNotAPersons)
     }
     EXPECT_TRUE(rig.service.step());
     EXPECT_TRUE(rig.volume.calls.empty());
+}
+
+// uses-cert: stamp GOLD FF54-E264-953D-CD09
+TEST(FsService, RefusesAFormatOnALowBatteryButNotOnTrial)
+{
+    Rig rig;
+    startMissing(rig);
+    rig.window.hold = storage::FormatHold::LowPower;
+    EXPECT_EQ(rig.service.requestFormat(kPerson).error(),
+              FsRequestError::BatteryLow);
+    rig.window.hold = storage::FormatHold::ImageOnTrial;
+    EXPECT_TRUE(rig.service.requestFormat(kPerson));
 }
 
 // uses-cert: stamp GOLD 50AC-8DF5-6EBF-BC87

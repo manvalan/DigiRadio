@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD5D-62BC-365D-874E
+// uses-cert: stamp-file GOLD A051-D0A6-4A45-8C4D
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -29,6 +29,8 @@
 #include "composition/sta_mac.hpp"
 #include "composition/radio_ports.hpp"
 #include "api/listen_answers.hpp"
+#include "api/sleep_endpoint.hpp"
+#include "listen_controls.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
 #include "radio_health/radio_health_bridge.hpp"
@@ -181,7 +183,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD 9CB5-D9A0-8765-345C
+// uses-cert: stamp GOLD 018D-3CB7-95C7-436F
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -195,8 +197,8 @@ struct PlayPorts {
     StationPorts stations;
     /// The Bluetooth speaker.
     BtPorts bluetooth;
-    /// What a listening route asks before it tunes or plays.
-    api::IListenStart& listen;
+    /// Start, stop and view of the listening, and the sleep timer.
+    ListenControls listen;
 };
 
 /// The station ports over the parts of the audio side: its stations, its
@@ -221,7 +223,7 @@ struct RadioLongRoutes {
 
 /// What plays: the tuner routes, the long radio routes, the audio profile
 /// and the Bluetooth output.
-// uses-cert: stamp GOLD 2EAB-5E54-6B45-A88A
+// uses-cert: stamp GOLD 9006-8014-8331-2D3E
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -238,19 +240,22 @@ struct PlayRoutes {
     BtApiRoutes bluetooth;
     /// The levels and the VU.
     MeterRoutes meters;
+    /// GET and POST /api/system/sleep.
+    api::SleepTimerEndpoint sleep;
 };
 
-/// The four analog routes: power on and off, automatic power-on on and off.
-// uses-cert: stamp GOLD B602-4ACE-6395-73CF
+/// The analog routes; power off and the listening stop are one ordered stop.
+// uses-cert: stamp GOLD FF2C-DD30-2044-AB14
 struct AnalogRoutes {
     /// Builds the routes over the ports.
     AnalogRoutes(const api::AnalogPowerPorts& power,
-                 const api::AnalogAutoPorts& automatic) noexcept;
+                 const api::AnalogAutoPorts& automatic,
+                 const api::ListenStopPorts& stopping) noexcept;
 
     /// POST /api/analog/on.
     api::AnalogPowerEndpoint on;
-    /// POST /api/analog/off.
-    api::AnalogPowerEndpoint off;
+    /// POST /api/analog/off and /api/listen/stop: mute, then off.
+    api::ListenStopEndpoint off;
     /// POST /api/analog/auto/on.
     api::AnalogAutoEndpoint autoOn;
     /// POST /api/analog/auto/off.
@@ -301,10 +306,9 @@ struct DiagRoute {
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD 8D75-94FE-094E-AFCA
+// uses-cert: stamp GOLD 1539-C240-F5C3-D7AF
 struct BoardRoutes {
-    /// Builds all three over the start, the command gate and the power
-    /// stores.
+    /// Builds all three over the start, the command gate and the power stores.
     BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                 const api::ICommandGate& gate, PowerStores& power);
 
@@ -410,8 +414,7 @@ struct UpkeepSide {
     boot::PeriodicPair work;
 };
 
-/// The services task, the power side and the loop it ticks, and the
-/// application API.
+/// The services task, the power side, the loop it ticks and the API.
 // uses-cert: stamp GOLD D97B-B34B-03A1-E80A
 struct Services {
     /// Builds the power side, the loop, the task, the radio side
