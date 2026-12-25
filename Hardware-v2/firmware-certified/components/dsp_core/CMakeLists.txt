@@ -32,6 +32,7 @@ idf_component_register(SRCS
     "src/after_download.cpp"
     "src/scene_step_player.cpp"
     "src/source_crossfade.cpp"
+    "src/eq_bank_switch.cpp"
     "src/compressor.cpp"
     "src/compressor_setup.cpp"
     "src/toslink_delay_control.cpp"
