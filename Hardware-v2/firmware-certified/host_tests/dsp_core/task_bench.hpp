@@ -1,4 +1,4 @@
-// uses-cert: stamp-file SILVER 4962-16F1-7B61-5143
+// uses-cert: stamp-file GOLD 92B3-C812-ACF4-8398
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -30,12 +30,12 @@ public:
 };
 
 /// Whether an image is being received, as the test sets it.
-// uses-cert: stamp SILVER D7A2-BC96-78C0-70D4
+// uses-cert: stamp GOLD 9405-3751-706F-0CF6
 class FakeUpdate : public dsp::IUpdateActivity {
 public:
-    // uses-cert: stamp SILVER B015-E992-CFB0-E1CC
     /// Receiving when set, or once the watched bus has taken a write more
     /// than it had when the watch began.
+    // uses-cert: stamp GOLD EEAA-45F8-328A-32AC
     bool inProgress() const override
     {
         return receiving

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56B9-BD69-E612-ED9C
+// uses-cert: stamp-file GOLD C5E9-B285-06F0-3D81
 /// @file
 /// Host tests of the one gate of the sound: the reasons, the rule and what
 /// the DSP task refuses.
@@ -209,6 +209,7 @@ TEST(SoundGate, TheTaskHoldsWhileTheChipIsLent)
 /// An update that begins after the start of the tick still refuses the
 /// command of that tick: the gate asks again just before the command. Here
 /// it begins with the first write of the tick, the bands written again.
+// uses-cert: stamp GOLD 3AC1-1AA1-75B0-3177
 TEST(SoundGate, AnUpdateBegunWithinTheTickRefusesItsCommand)
 {
     TaskBench bench;
