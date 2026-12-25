@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEDF-5004-8FBF-B47F
+// uses-cert: stamp-file GOLD 4674-CC33-89E5-57EE
 /// @file
 /// Writes the version answer.
 
@@ -9,6 +9,7 @@
 
 #include "api/json_builder.hpp"
 #include "api/json_keys.hpp"
+#include "api/page_source_words.hpp"
 #include "boot/boot_constants.hpp"
 
 namespace api {
@@ -29,6 +30,16 @@ constexpr auto kSiteWords = std::to_array<std::string_view>(
 constexpr auto kSafeNetworkWords = std::to_array<std::string_view>(
     {tokens::kCopied, tokens::kNotTried, tokens::kSsidTooLong,
      tokens::kKeyIsHex64, tokens::kStoreFailed, tokens::kValueNotCopyable});
+
+/// Words of PageSource, indexed by its value.
+constexpr auto kPageSourceWords = std::to_array<std::string_view>(
+    {tokens::kPageFromU3, tokens::kPageInternal});
+
+/// Words of PageFallback, indexed by its value.
+constexpr auto kPageFallbackWords = std::to_array<std::string_view>(
+    {tokens::kPageLoading, tokens::kPageNoVolume, tokens::kPageNotFound,
+     tokens::kPageReadError, tokens::kPageBadEnvelope,
+     tokens::kPageTooLarge});
 
 /// The dotted text of an address.
 // uses-cert: stamp GOLD 2560-60E3-FA72-F566
@@ -106,9 +117,32 @@ void addSafeNetwork(JsonBuilder& body, SafeNetworkState state)
                  kSafeNetworkWords[std::to_underlying(state)]);
 }
 
+/// Where the page comes from, why, and its tag; null while not reported.
+// uses-cert: stamp GOLD B5D8-ED13-2644-08A2
+void addPageSource(JsonBuilder& body,
+                   const std::optional<PageSourceView>& page)
+{
+    if (!page) {
+        body.addNull(keys::kPageSource);
+        body.addNull(keys::kPageSourceReason);
+        body.addNull(keys::kPageTag);
+        return;
+    }
+    body.addText(keys::kPageSource,
+                 kPageSourceWords[std::to_underlying(page->source)]);
+    if (page->reason) {
+        body.addText(keys::kPageSourceReason,
+                     kPageFallbackWords[std::to_underlying(*page->reason)]);
+    } else {
+        body.addNull(keys::kPageSourceReason);
+    }
+    body.addText(keys::kPageTag,
+                 std::string_view{page->tag.data(), page->tag.size()});
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 805F-2274-B304-1507
+// uses-cert: stamp GOLD 8507-76A8-5C41-456A
 std::string serializeVersion(const VersionAnswer& answer,
                              std::span<const std::string_view> features)
 {
@@ -120,6 +154,7 @@ std::string serializeVersion(const VersionAnswer& answer,
     body.addText(keys::kSiteApproval,
                  kSiteWords[std::to_underlying(answer.siteApproval)]);
     addSafeNetwork(body, answer.safeNetwork);
+    addPageSource(body, answer.page);
     JsonArrayBuilder list;
     for (const std::string_view feature : features) {
         list.addText(feature);

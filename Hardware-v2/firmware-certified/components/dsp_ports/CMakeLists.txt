@@ -14,6 +14,7 @@ idf_component_register(SRCS
     "src/ota_update_activity.cpp"
     "src/profile_mapping.cpp"
     "src/routed_source_adapter.cpp"
+    "src/sound_hold_adapter.cpp"
     "src/sound_profile_sink_adapter.cpp"
     "src/source_route_adapter.cpp"
     "src/source_sound_mapping.cpp"

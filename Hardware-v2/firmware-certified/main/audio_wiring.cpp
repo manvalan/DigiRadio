@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F62-7C74-87E3-691C
+// uses-cert: stamp-file GOLD 43E5-7CAA-B228-5882
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -122,7 +122,7 @@ DspSourcePorts::DspSourcePorts(dsp::AudioMailbox& mailbox) noexcept
 }
 
 /// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD 439D-8C0C-DF6D-D3F4
+// uses-cert: stamp GOLD 3905-79C1-B403-F391
 DspExchange::DspExchange(const dsp::IDspClock& clock) noexcept
     : sound(mailbox, snapshot),
       control(mailbox, snapshot, sound),
@@ -132,14 +132,15 @@ DspExchange::DspExchange(const dsp::IDspClock& clock) noexcept
 }
 
 /// The task is pinned to the core of the DSP and fed to the heartbeat.
-// uses-cert: stamp GOLD EDF6-A66C-825E-D1D2
-DspTask::DspTask(const DspTaskParts& parts)
-    : tick(dsp::DspTaskPorts{
+// uses-cert: stamp GOLD 7C89-3312-0CCD-69E7
+DspTask::DspTask(const DspTaskParts& parts, const boot::IOtaState& ota)
+    : update(ota),
+      tick(dsp::DspTaskPorts{
           parts.core.service, parts.core.controls, parts.exchange.mailbox,
           parts.exchange.snapshot,
           parts.clock,
           {parts.core.sound, parts.core.paths, parts.sound.features},
-          {parts.core.origin, job}},
+          {parts.core.origin, job, parts.exchange.gate.hold, update}},
           parts.core.meters),
       periodic(tick),
       tasks(dsp_shell::kDspTaskCore),
@@ -208,7 +209,7 @@ void registerDspCheck(Board& board)
         diag::PeripheralCheck::Dsp, board.services.audio.dsp.health));
 }
 
-// uses-cert: stamp GOLD 2338-0C94-D8B2-775E
+// uses-cert: stamp GOLD 1B19-DE3A-77BF-259C
 void startDsp(Board& board)
 {
     Services& services = board.services;
@@ -223,16 +224,17 @@ void startDsp(Board& board)
     started.core.emplace(
         DspCoreParts{dsp.chip, dsp.program, dsp.sound, analog, dsp.clock,
                      dsp.exchange.meters.demand});
-    started.task.emplace(DspTaskParts{*started.core, dsp.sound, dsp.exchange,
-                                      dsp.clock, board.base.link,
-                                      board.supervision.run, analog});
+    started.task.emplace(
+        DspTaskParts{*started.core, dsp.sound, dsp.exchange, dsp.clock,
+                     board.base.link, board.supervision.run, analog},
+        board.base.roaming.update);
     dsp.health.watch();
     started.running.emplace(dsp.exchange.snapshot, analog, dsp.clock,
                             started.core->origin);
     static_cast<void>(started.task->task.start());
 }
 
-// uses-cert: stamp GOLD 8ADB-35C1-3E2B-A415
+// uses-cert: stamp GOLD 3BE2-E353-3349-DBE3
 void startAudio(Board& board)
 {
     startRadio(board);
@@ -247,7 +249,7 @@ void startAudio(Board& board)
     static_cast<void>(loadServices(audio.services));
     board.web.members.fs.bind(board.services.loop.fs);
     if (const auto& group = audio.services.sections.group) {
-        board.web.members.services.bind(*group);
+        board.web.members.bound.services.bind(*group);
     }
 }
 

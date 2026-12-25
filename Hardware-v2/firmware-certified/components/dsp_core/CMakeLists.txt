@@ -42,7 +42,7 @@ idf_component_register(SRCS
     "src/core_probe.cpp"
     "src/core_watch.cpp"
     "src/dsp_service.cpp"
-    "src/dsp_task_tick.cpp"
+    "src/dsp_task_tick.cpp" "src/sound_gate.cpp" "src/sound_hold.cpp"
     "src/eeprom_25aa1024.cpp"
     "src/big_endian.cpp"
     "src/sigma_server.cpp"

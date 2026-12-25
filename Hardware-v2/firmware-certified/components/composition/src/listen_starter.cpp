@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48D6-2AF3-9104-BADA
+// uses-cert: stamp-file GOLD 75D5-E2AD-8362-3750
 /// @file
 /// The switch-on asked by a listening command and the preference it leaves.
 
@@ -6,27 +6,30 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD 6648-43D8-60CA-8A87
+// uses-cert: stamp GOLD 518D-67DC-BC8D-E7F4
 ListenStarter::ListenStarter(const ListenPorts& ports) noexcept
     : ports_{ports}
 {
 }
 
-// uses-cert: stamp GOLD 7BC0-B2C1-40AA-C776
+// uses-cert: stamp GOLD 8D2F-0E3C-2072-1D23
 std::expected<api::ListenStart, platform::PlatformError> ListenStarter::start(
     const std::optional<svc::TuneTarget>& target, commands::Channel channel,
     core::Instant<core::ms> now)
 {
     const std::lock_guard held{mutex_};
+    if (restarting()) {
+        return std::unexpected(platform::PlatformError::RestartPending);
+    }
     ports_.quiet.playAsked();
     const auto found = raise(channel, now);
     if (found == api::ListenStart::Starting) {
-        expect(target);
+        expect(target, channel);
     }
     return found;
 }
 
-// uses-cert: stamp GOLD 4560-9F3C-2AE7-0595
+// uses-cert: stamp GOLD 608A-280F-75B1-4B45
 std::expected<api::ListenStart, platform::PlatformError> ListenStarter::raise(
     commands::Channel channel, core::Instant<core::ms> now)
 {
@@ -34,7 +37,8 @@ std::expected<api::ListenStart, platform::PlatformError> ListenStarter::raise(
     if (domain == power::AnalogState::On) {
         return api::ListenStart::AlreadyOn;
     }
-    if (channel != commands::Channel::Http) {
+    if (commands::allows(commands::CommandId::AnalogOn, channel) !=
+        commands::Verdict::Allowed) {
         return std::unexpected(platform::PlatformError::Denied);
     }
     if (domain != power::AnalogState::Settling) {
@@ -47,61 +51,68 @@ std::expected<api::ListenStart, platform::PlatformError> ListenStarter::raise(
     return api::ListenStart::Starting;
 }
 
-// uses-cert: stamp GOLD DC73-A423-0B8A-4864
+// uses-cert: stamp GOLD 15FD-0FFA-5953-C3E4
 void ListenStarter::listened(commands::Channel channel)
 {
-    if (channel != commands::Channel::Http) {
-        return;
-    }
     const std::lock_guard held{mutex_};
-    preferListening();
+    preferListening(channel);
 }
 
-// uses-cert: stamp GOLD FB89-EA4B-F5BA-642B
+// uses-cert: stamp GOLD 08AD-6E41-BF09-E8FE
 void ListenStarter::tick(core::Instant<core::ms> now)
 {
     const std::lock_guard held{mutex_};
-    if (!pending_) {
+    if (!asker_) {
         return;
     }
     const power::AnalogState domain = ports_.control.state(now).state;
     if (domain == power::AnalogState::Settling) {
         return;
     }
-    pending_ = false;
+    const commands::Channel asker = *asker_;
+    asker_.reset();
     if (domain == power::AnalogState::On) {
-        preferListening();
+        preferListening(asker);
     }
 }
 
-// uses-cert: stamp GOLD 90D9-BDD6-7058-C393
+// uses-cert: stamp GOLD A86F-400D-62A5-A9CF
 void ListenStarter::forget()
 {
     const std::lock_guard held{mutex_};
-    pending_ = false;
+    asker_.reset();
 }
 
-// uses-cert: stamp GOLD 3B0A-9054-DB5F-F79E
-void ListenStarter::expect(const std::optional<svc::TuneTarget>& target)
+// uses-cert: stamp GOLD 2CC3-C528-3860-28A5
+void ListenStarter::expect(const std::optional<svc::TuneTarget>& target,
+                           commands::Channel channel)
 {
     if (target) {
         // The switch-on is under way either way: a target the playback state
         // cannot hold leaves the last station, which then plays.
         static_cast<void>(ports_.lastStation.remember(*target));
     }
-    pending_ = true;
+    asker_ = channel;
 }
 
-// uses-cert: stamp GOLD D3BE-966F-FA7F-EABC
-void ListenStarter::preferListening()
+// uses-cert: stamp GOLD 5809-14D7-E106-2797
+void ListenStarter::preferListening(commands::Channel channel)
 {
-    if (ports_.preference.current() == power::AutoPreference::On) {
+    const auto command =
+        ports_.dispatcher.token(commands::CommandId::AnalogOn, channel);
+    if (!command || restarting() ||
+        ports_.preference.current() == power::AutoPreference::On) {
         return;
     }
     // A failed write only leaves the radio off at the next start.
-    static_cast<void>(ports_.dispatcher.handleAnalogAuto(
-        commands::CommandId::AnalogAutoOn, commands::Channel::Http,
-        ports_.preference));
+    static_cast<void>(
+        ports_.preference.set(*command, power::AutoPreference::On));
+}
+
+// uses-cert: stamp GOLD 222F-538C-6F8A-852B
+bool ListenStarter::restarting() const noexcept
+{
+    return ports_.restart.pending() == core::RestartPending::Yes;
 }
 
 }  // namespace composition

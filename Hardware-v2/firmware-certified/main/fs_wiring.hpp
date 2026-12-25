@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2A9-E305-0BB0-A478
+// uses-cert: stamp-file GOLD DFB8-2D84-167C-07EF
 /// @file
 /// The filesystem on U3 over the transport by hand, the fs task that is the
 /// only writer of U3, and the services loop that mounts it.
@@ -14,6 +14,7 @@
 #include "boot_shell/periodic_task.hpp"
 #include "composition/battery_update_power.hpp"
 #include "composition/boot_format_window.hpp"
+#include "button_side.hpp"
 #include "boot/boot_state_query.hpp"
 #include "power/battery_state.hpp"
 #include "storage/file_store.hpp"
@@ -271,7 +272,7 @@ struct ServicesLoopParts {
 
 /// What the services task ticks, with U3, one of its steps, and the
 /// filesystem it builds.
-// uses-cert: stamp GOLD 0555-D8EA-2E1E-1A7F
+// uses-cert: stamp GOLD C901-7289-0832-A8AE
 struct ServicesLoop {
     /// Builds the loop; starts nothing. The parts of the listening and of
     /// the sleep must outlive it.
@@ -292,6 +293,8 @@ struct ServicesLoop {
     svc::SleepDesk desk;
     /// The switch-on by listening, one of the steps.
     ListenSide listening;
+    /// The BOOT button, one of the steps.
+    ButtonSide button;
     /// The sleep timer, one of the steps.
     SleepSide sleep;
     /// The steps of the loop, all ticked in order at every period. The list

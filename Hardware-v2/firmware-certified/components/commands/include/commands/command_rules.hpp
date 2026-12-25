@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE7F-0CD8-1AF1-A9F3
+// uses-cert: stamp-file GOLD 381A-1967-B74B-C5A5
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -111,6 +111,9 @@ enum class Channel : std::uint8_t {
     Http,
     /// The BLE maintenance interface, which admits a few commands only.
     Ble,
+    /// The BOOT button of the board, pressed by a person in front of it. It
+    /// only switches the radio on and off.
+    Button,
 };
 
 /// Answer of the registry: the command is either run or refused.
@@ -188,9 +191,16 @@ private:
     std::uint8_t bits_;
 };
 
-/// Mask of the channels that admit every command.
+/// The two network channels: HTTP and BLE.
 constexpr ChannelMask kBothChannels =
     ChannelMask{Channel::Http}.with(Channel::Ble);
+
+/// The switch-on: a person over HTTP or at the button.
+constexpr ChannelMask kHttpAndButton =
+    ChannelMask{Channel::Http}.with(Channel::Button);
+
+/// The switch-off: a person over any channel.
+constexpr ChannelMask kEveryChannel = kBothChannels.with(Channel::Button);
 
 /// Mask of the channel that admits the command over HTTP only.
 constexpr ChannelMask kHttpOnly{Channel::Http};
@@ -224,8 +234,8 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::StationsWrite, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AudioRead, kHttpOnly, SideEffect::ReadOnly},
     {CommandId::AudioWrite, kHttpOnly, SideEffect::AudioControl},
-    {CommandId::AnalogOn, kHttpOnly, SideEffect::AnalogPower},
-    {CommandId::AnalogOff, kBothChannels, SideEffect::AnalogPower},
+    {CommandId::AnalogOn, kHttpAndButton, SideEffect::AnalogPower},
+    {CommandId::AnalogOff, kEveryChannel, SideEffect::AnalogPower},
     {CommandId::AnalogAutoOn, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AnalogAutoOff, kBothChannels, SideEffect::ConfigWrite},
     {CommandId::BatteryFittedSet, kHttpOnly, SideEffect::ConfigWrite},
@@ -370,5 +380,13 @@ static_assert(allows(CommandId::BtPair, Channel::Ble) == Verdict::Allowed,
               "BtPair must be admitted over BLE");
 static_assert(countAllowedOn(Channel::Ble) == kBleAllowedCount,
               "BLE must admit exactly the approved commands");
+static_assert(allows(CommandId::AnalogOn, Channel::Button)
+                  == Verdict::Allowed,
+              "AnalogOn must be admitted at the button");
+static_assert(allows(CommandId::AnalogOff, Channel::Button)
+                  == Verdict::Allowed,
+              "AnalogOff must be admitted at the button");
+static_assert(countAllowedOn(Channel::Button) == kButtonAllowedCount,
+              "the button only switches the radio on and off");
 
 }  // namespace commands

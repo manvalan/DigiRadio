@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6720-F631-A9F2-7253
+// uses-cert: stamp-file GOLD 4181-BB9D-0ABF-4FCE
 /// @file
 /// The ordered switch-off: mute, a short wait on the tick, then the
 /// analog off command. Nothing here blocks the wait.
@@ -14,6 +14,7 @@
 #include "core/periodic.hpp"
 #include "power/i_analog_control.hpp"
 #include "power/listening_types.hpp"
+#include "svc/sound_hold_port.hpp"
 
 namespace composition {
 
@@ -32,7 +33,7 @@ struct OffRequest {
 };
 
 /// What the sequence acts through. All of it outlives the sequence.
-// uses-cert: stamp GOLD 91FF-CE47-7789-CEEB
+// uses-cert: stamp GOLD 4BEB-5277-A982-DAD0
 struct QuietPorts {
     /// The standby every actor uses: it mutes through the output gate.
     compose::StandbyLedger& output;
@@ -40,24 +41,27 @@ struct QuietPorts {
     const commands::CommandDispatcher& dispatcher;
     /// The analog domain.
     power::IAnalogControl& control;
+    /// Holds the sound from the mute to the cut.
+    svc::ISoundHold& stopping;
 };
 
 /// Idle, or muting until kQuietSettle has passed. Any task may call it.
-// uses-cert: stamp GOLD 1768-58F8-7084-6D06
+// uses-cert: stamp GOLD B4EA-7D5A-736F-1AB4
 class QuietSequence final : public core::IPeriodic {
 public:
     /// Takes the ports; touches nothing.
     explicit QuietSequence(const QuietPorts& ports) noexcept;
 
-    /// Mutes and notes the instant; a failed mute does not stop the off.
+    /// Holds the sound, mutes and notes the instant; a failed mute does not
+    /// stop the off.
     /// While muting, a person takes over an idle request, not the reverse.
     void begin(const OffRequest& request, core::Instant<core::ms> now);
 
     /// Once kQuietSettle has passed, sends the off command of the request.
     void tick(core::Instant<core::ms> now) override;
 
-    /// A person asked to listen: a switch-off under way is dropped and the
-    /// output reopens.
+    /// A person asked to listen: a switch-off under way is dropped, the
+    /// sound is released and then the output reopens.
     void playAsked();
 
     /// Records a switch-off made by someone else.
@@ -83,7 +87,7 @@ private:
     /// Who holds the output shut.
     enum class Hold : std::uint8_t { None, Ours };
 
-    /// Takes the standby unless someone already holds it.
+    /// Holds the sound, then takes the standby unless someone holds it.
     void silence();
 
     /// Sends the off command and records the cause.

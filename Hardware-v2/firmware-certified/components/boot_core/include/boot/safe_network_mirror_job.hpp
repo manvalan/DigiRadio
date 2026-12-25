@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD2A-2947-85E4-2311
+// uses-cert: stamp-file GOLD 154E-8210-E051-AEF4
 /// @file
 /// Copies the proven home network into the safe Wi-Fi namespace.
 #pragma once
@@ -36,11 +36,12 @@ struct MirrorJobParts {
 };
 
 /// Runs on the Wi-Fi task. Once the station has held the link for
-/// kMirrorSettle with the same join, associated all along with the network
-/// that join named, it copies that network into the safe
-/// namespace, unless it holds it already, and reads it back. Never during an
-/// update. After a failed write it writes no more until the next boot.
-// uses-cert: stamp GOLD 9587-6753-829D-3161
+/// kMirrorSettle with the same join, by a link that join made, associated
+/// all along with the network that join named, it copies that network into
+/// the safe namespace, unless it holds it already, and reads it back. Never
+/// during an update. After a failed write it writes no more until the next
+/// boot.
+// uses-cert: stamp GOLD 2451-F6B4-39A6-85A1
 class SafeNetworkMirrorJob final : public core::IPeriodic {
 public:
     /// Works over the parts.
