@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A35-5F48-4299-6541
+// uses-cert: stamp-file GOLD 4904-A1B4-D237-2564
 // Every path, time, limit and number of the radio page: no code here.
 "use strict";
 {
@@ -34,6 +34,21 @@
     wifiScan: "/api/wifi/scan",
     password: "/api/maintenance/ble-password",
     update: "/update",
+  });
+
+  // The values the page reads and keeps, by name, and the GET of each.
+  DR.readPaths = Object.freeze({
+    health: DR.paths.health,
+    version: DR.paths.version,
+    battery: DR.paths.battery,
+    status: DR.paths.tunerStatus,
+    profile: DR.paths.profile,
+    stations: DR.paths.stations,
+    mixer: DR.paths.mixer,
+    sleep: DR.paths.sleep,
+    speaker: DR.paths.btStatus,
+    savedSpeaker: DR.paths.btSpeaker,
+    diag: DR.paths.diag,
   });
 
   // How long each kind of request may take, from net_api/long_constants.hpp

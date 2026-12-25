@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D76A-C18B-BB0B-BDCF
+// uses-cert: stamp-file GOLD 0CD1-4D2D-22CF-B033
 // Writes the pages of the radio that are built from several files:
 // update.html from src/, setup.html from setup/ and radio.html, the page of
 // the radio at its own address, from radio/. Each one is the
@@ -42,7 +42,9 @@ const pages = {
       "radio_api.js", "features.js", "poller.js", "listen_model.js",
       "stations_model.js", "radio_model.js", "sound_model.js",
       "outputs_model.js", "timer_model.js", "speaker_model.js",
-      "wifi_model.js", "password_model.js"],
+      "wifi_model.js", "password_model.js", "radio_state.js", "reader.js",
+      "dom.js", "listen_view.js", "stations_view.js", "radio_view.js",
+      "sheets_view.js", "setup_view.js", "router.js", "radio_page.js"],
   },
 };
 const mark = "/* SCRIPTS */\n";

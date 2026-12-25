@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7"
+  media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000"
+  media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="DigiRadio">
+<meta name="color-scheme" content="light dark">
+<title>DigiRadio</title>
+<style>
+  :root { --bg: #f2f2f7; --card: #ffffff; --text: #1c1c1e;
+    --muted: #6e6e73; --line: rgba(60, 60, 67, 0.18); --accent: #0a84ff;
+    --danger: #ff3b30; --bar: rgba(249, 249, 249, 0.78);
+    --radius: 14px; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000000; --card: #1c1c1e; --text: #f5f5f7;
+      --muted: #98989d; --line: rgba(84, 84, 88, 0.6);
+      --bar: rgba(29, 29, 31, 0.78); }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.35 -apple-system, BlinkMacSystemFont, system-ui,
+      "Segoe UI", sans-serif; }
+  [hidden] { display: none !important; }
+  main { max-width: 40rem; margin: 0 auto;
+    padding: 0 16px calc(96px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 34px; font-weight: 700; margin: 20px 4px 12px; }
+  h2 { font-size: 13px; font-weight: 400; text-transform: uppercase;
+    color: var(--muted); margin: 24px 16px 6px; }
+  .card { background: var(--card); border-radius: var(--radius);
+    padding: 16px; }
+  .title { font-size: 24px; font-weight: 600; margin: 0 0 4px; }
+  .muted { color: var(--muted); margin: 0; }
+  .status { color: var(--muted); min-height: 1.4em; margin: 10px 4px; }
+  button, .link { font: inherit; color: var(--accent); background: none;
+    border: 0; padding: 0; cursor: pointer; text-decoration: none; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  .primary { display: block; width: 100%; padding: 14px; color: #fff;
+    background: var(--accent); border-radius: var(--radius);
+    font-weight: 600; }
+  .listen { width: 132px; height: 132px; margin: 28px auto;
+    border-radius: 50%; display: block; font-size: 22px; }
+  .chips { display: flex; gap: 8px; justify-content: flex-end;
+    margin-top: 12px; }
+  .chip { padding: 6px 14px; border-radius: 999px; background: var(--card); }
+  .list { list-style: none; margin: 0; padding: 0; background: var(--card);
+    border-radius: var(--radius); overflow: hidden; }
+  .list > li { display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; border-top: 0.5px solid var(--line);
+    min-height: 44px; }
+  .list > li:first-child { border-top: 0; }
+  .grow { flex: 1; min-width: 0; }
+  .grow p { margin: 0; overflow: hidden; text-overflow: ellipsis; }
+  .row-button { flex: 1; text-align: left; color: var(--text); }
+  .row-button::after { content: "›"; float: right; color: var(--muted); }
+  .on-air { color: var(--accent); font-weight: 600; }
+  .danger { color: var(--danger); }
+  .segmented { display: flex; background: var(--line); border-radius: 9px;
+    padding: 2px; margin: 12px 0; }
+  .segmented button { flex: 1; padding: 6px; border-radius: 7px;
+    color: var(--text); }
+  .segmented button[aria-pressed="true"] { background: var(--card);
+    font-weight: 600; }
+  input[type="search"], input[type="text"], input[type="password"] {
+    width: 100%; font: inherit; padding: 10px 12px; border: 0;
+    border-radius: 10px; background: var(--card); color: var(--text); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  label { display: block; margin: 12px 0; }
+  dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr;
+    gap: 4px 12px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; text-align: right; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; display: flex;
+    justify-content: space-around; background: var(--bar);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-top: 0.5px solid var(--line);
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); z-index: 2; }
+  .tabs a { color: var(--muted); text-decoration: none; font-size: 13px;
+    padding: 4px 18px; font-weight: 600; }
+  .tabs a[aria-current="page"] { color: var(--accent); }
+  @media (min-width: 768px) {
+    .tabs { top: 0; right: auto; width: 200px; flex-direction: column;
+      justify-content: flex-start; border-top: 0;
+      border-right: 0.5px solid var(--line); padding: 24px 12px; }
+    .tabs a { font-size: 17px; padding: 10px 12px; border-radius: 9px; }
+    .tabs a[aria-current="page"] { background: var(--line); }
+    main { margin-left: 220px; padding-bottom: 32px; }
+  }
+  dialog { width: min(40rem, 100%); max-height: 88vh; margin: auto auto 0;
+    border: 0; border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--bg); color: var(--text); padding: 16px 16px
+    calc(24px + env(safe-area-inset-bottom)); }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
+  @media (min-width: 768px) {
+    dialog { margin: auto; border-radius: var(--radius); }
+  }
+  .sheet-head { display: flex; justify-content: space-between;
+    align-items: baseline; }
+  .sheet-head h1 { font-size: 22px; margin: 4px 0 12px; }
+  .warning { background: var(--card); border-left: 4px solid var(--danger);
+    padding: 10px 12px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="Schede">
+  <a href="#ascolta" data-tab="ascolta" data-part="listen">Ascolta</a>
+  <a href="#stazioni" data-tab="stazioni" data-part="stations">Stazioni</a>
+  <a href="#radio" data-tab="radio">Radio</a>
+</nav>
+<main>
+<section id="ascolta" data-screen data-part="listen">
+  <div class="chips">
+    <button type="button" class="chip" data-open="sound"
+      data-part="sound">Suono</button>
+    <button type="button" class="chip" data-open="outputs"
+      data-part="outputs">Uscite</button>
+    <button type="button" class="chip" data-open="timer"
+      data-part="timer">Timer</button>
+  </div>
+  <h1>Ascolta</h1>
+  <div class="card">
+    <p id="now-title" class="title">…</p>
+    <p id="now-detail" class="muted"></p>
+    <p id="now-extra" class="muted"></p>
+  </div>
+  <button id="listen" type="button" class="primary listen">Ascolta</button>
+  <label data-part="sound">Volume
+    <input id="volume" type="range" min="0" max="100" step="1" value="0">
+  </label>
+  <p id="listen-status" class="status" role="status" aria-live="polite"></p>
+</section>
+
+<section id="stazioni" data-screen data-part="stations" hidden>
+  <h1>Stazioni</h1>
+  <input id="station-search" type="search" placeholder="Cerca stazione"
+    autocomplete="off">
+  <div id="station-filters" class="segmented" role="group"></div>
+  <ul id="station-list" class="list"></ul>
+  <p id="stations-status" class="status" role="status" aria-live="polite">
+  </p>
+  <ul class="list">
+    <li><button id="station-add" type="button" class="row-button">Salva
+      quella in onda</button></li>
+    <li><button type="button" class="row-button" data-open="manual">Sintonia
+      a mano</button></li>
+  </ul>
+</section>
+
+<section id="radio" data-screen hidden>
+  <h1>Radio</h1>
+  <div class="card">
+    <p id="radio-name" class="title">DigiRadio</p>
+    <p id="radio-state" class="muted"></p>
+    <dl id="radio-rows"></dl>
+  </div>
+  <h2>Apparecchio</h2>
+  <ul class="list">
+    <li data-part="outputs"><button type="button" class="row-button"
+      data-open="outputs">Uscite e ingressi</button></li>
+    <li data-part="timer"><button type="button" class="row-button"
+      data-open="timer">Timer</button></li>
+    <li data-part="speaker"><button type="button" class="row-button"
+      data-open="speaker">Cassa Bluetooth</button></li>
+    <li data-part="wifi"><button type="button" class="row-button"
+      data-open="wifi">Wi-Fi</button></li>
+    <li><button type="button" class="row-button"
+      data-open="password">Password</button></li>
+    <li data-part="battery"><span class="grow">Batteria</span>
+      <span id="battery-line" class="muted"></span></li>
+    <li data-part="update"><a class="row-button link"
+      href="/update">Aggiornamento</a></li>
+    <li data-part="diag"><button type="button" class="row-button"
+      data-open="diag">Informazioni e diagnostica</button></li>
+  </ul>
+  <p id="radio-status" class="status" role="status" aria-live="polite"></p>
+</section>
+</main>
+
+<dialog id="sheet-sound" aria-labelledby="sound-title">
+  <div class="sheet-head"><h1 id="sound-title">Suono</h1>
+    <button type="button" data-close>Chiudi</button></div>
+  <h2>Sorgente</h2>
+  <div id="sound-sources" class="segmented" role="group"></div>
+  <h2>Equalizzatore</h2>
+  <div id="sound-eq" class="card"></div>
+  <p id="sound-status" class="status" role="status"></p>
+</dialog>
+
+<dialog id="sheet-outputs" aria-labelledby="outputs-title">
+  <div class="sheet-head"><h1 id="outputs-title">Uscite</h1>
+    <button type="button" data-close>Chiudi</button></div>
+  <div id="mixer-strips"></div>
+  <p id="outputs-status" class="status" role="status"></p>
+</dialog>
+
+<dialog id="sheet-timer" aria-labelledby="timer-title">
+  <div class="sheet-head"><h1 id="timer-title">Timer</h1>
+    <button type="button" data-close>Chiudi</button></div>
+  <p id="timer-state" class="title"></p>
+  <ul id="timer-choices" class="list"></ul>
+  <p id="timer-status" class="status" role="status"></p>
+</dialog>
+
+<dialog id="sheet-manual" aria-labelledby="manual-title">
+  <div class="sheet-head"><h1 id="manual-title">Sintonia a mano</h1>
+    <button type="button" data-close>Chiudi</button></div>
+  <label>Frequenza FM (MHz)
+    <input id="manual-frequency" type="text" inputmode="decimal"
+      placeholder="101,5" autocomplete="off"></label>
+  <button id="manual-tune" type="button" class="primary">Sintonizza</button>
+  <ul class="list" style="margin-top: 16px">
+    <li><button id="seek-down" type="button" class="row-button">Cerca
+      indietro</button></li>
+    <li><button id="seek-up" type="button" class="row-button">Cerca
+      avanti</button></li>
+  </ul>
+  <p id="manual-status" class="status" role="status"></p>
+</dialog>
+
+<dialog id="sheet-speaker" aria-labelledby="speaker-title">
+  <div class="sheet-head"><h1 id="speaker-title">Cassa Bluetooth</h1>
+    <button type="button" data-close>Chiudi</button></div>
+  <div class="card"><p id="speaker-state" class="title"></p>
+    <p id="speaker-saved" class="muted"></p></div>
+  <ul id="speaker-actions" class="list" style="margin-top: 16px"></ul>
+  <h2>Casse vicine</h2>
+  <ul id="speaker-found" class="list"></ul>
+  <p id="speaker-status" class="status" role="status"></p>
+</dialog>
+
+<dialog id="sheet-wifi" aria-labelledby="wifi-title">
+  <div class="sheet-head"><h1 id="wifi-title">Wi-Fi</h1>
+    <button type="button" data-close>Chiudi</button></div>
+  <button id="wifi-scan" type="button" class="primary">Cerca reti</button>
+  <ul id="wifi-networks" class="list" style="margin-top: 16px"></ul>
+  <label>Nome della rete
+    <input id="wifi-ssid" type="text" autocomplete="off"></label>
+  <label>Password della rete
+    <input id="wifi-password" type="password"
+      autocomplete="new-password"></label>
+  <p class="warning" id="wifi-warning"></p>
+  <button id="wifi-join" type="button" class="primary">Collega la radio a
+    questa rete</button>
+  <p id="wifi-status" class="status" role="status"></p>
+</dialog>
+
+<dialog id="sheet-password" aria-labelledby="password-title">
+  <div class="sheet-head"><h1 id="password-title">Password</h1>
+    <button type="button" data-close>Chiudi</button></div>
+  <p class="warning" id="password-warning"></p>
+  <label>Password attuale (se ce n'è una)
+    <input id="password-current" type="password"
+      autocomplete="new-password"></label>
+  <label>Nuova password (da 12 a 63 caratteri)
+    <input id="password-new" type="password"
+      autocomplete="new-password"></label>
+  <button id="password-save" type="button" class="primary">Imposta la
+    password</button>
+  <p id="password-status" class="status" role="status"></p>
+</dialog>
+
+<dialog id="sheet-diag" aria-labelledby="diag-title">
+  <div class="sheet-head"><h1 id="diag-title">Diagnostica</h1>
+    <button type="button" data-close>Chiudi</button></div>
+  <p id="diag-summary" class="muted"></p>
+  <ul id="diag-rows" class="list"></ul>
+</dialog>
+
+<noscript><p>Per usare la radio da qui serve JavaScript.</p></noscript>
+<script>
+// Every path, time, limit and number of the radio page: no code here.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  // The routes the page calls. Each one is a row of the firmware's route
+  // table (components/net_api/include/api/route_table.hpp).
+  DR.paths = Object.freeze({
+    health: "/api/health",
+    version: "/api/system/version",
+    battery: "/api/system/battery",
+    diag: "/api/diag",
+    tunerStatus: "/api/tuner/status",
+    tunerServices: "/api/tuner/services",
+    tunerTune: "/api/tuner/tune",
+    tunerPlay: "/api/tuner/play",
+    tunerSeek: "/api/tuner/seek",
+    stations: "/api/stations",
+    stationsRemove: "/api/stations/remove",
+    stationsReorder: "/api/stations/reorder",
+    stationsTune: "/api/stations/tune",
+    profile: "/api/audio/profile",
+    mixer: "/api/audio/mixer",
+    analogOff: "/api/analog/off",
+    sleep: "/api/system/sleep",
+    btStatus: "/api/bluetooth/status",
+    btSpeaker: "/api/bluetooth/speaker",
+    btScan: "/api/bluetooth/scan",
+    btConnect: "/api/bluetooth/connect",
+    btReconnect: "/api/bluetooth/reconnect",
+    btDisconnect: "/api/bluetooth/disconnect",
+    wifi: "/api/wifi",
+    wifiScan: "/api/wifi/scan",
+    password: "/api/maintenance/ble-password",
+    update: "/update",
+  });
+
+  // The values the page reads and keeps, by name, and the GET of each.
+  DR.readPaths = Object.freeze({
+    health: DR.paths.health,
+    version: DR.paths.version,
+    battery: DR.paths.battery,
+    status: DR.paths.tunerStatus,
+    profile: DR.paths.profile,
+    stations: DR.paths.stations,
+    mixer: DR.paths.mixer,
+    sleep: DR.paths.sleep,
+    speaker: DR.paths.btStatus,
+    savedSpeaker: DR.paths.btSpeaker,
+    diag: DR.paths.diag,
+  });
+
+  // How long each kind of request may take, from net_api/long_constants.hpp
+  // plus a margin, and how often the page reads the radio.
+  DR.radioTimes = Object.freeze({
+    readMs: 8000,
+    commandMs: 15000,
+    tuneDabMs: 45000,
+    seekMs: 20000,
+    btScanMs: 65000,
+    btConnectMs: 90000,
+    wifiScanMs: 15000,
+    tunerEveryMs: 3000,
+    healthEveryMs: 30000,
+    btScanSeconds: 45,
+    msPerSecond: 1000,
+  });
+
+  // Each part of the page and the feature of GET /api/system/version that
+  // shows it: a part whose feature is not declared is not drawn.
+  DR.partFeatures = Object.freeze({
+    listen: "tuner",
+    stations: "stations",
+    sound: "audio",
+    outputs: "mixer",
+    timer: "timer",
+    speaker: "speaker",
+    battery: "battery",
+    wifi: "wifi",
+    diag: "diag",
+    update: "update",
+  });
+
+  DR.radioHttp = Object.freeze({
+    accepted: 202,
+    unavailable: 503,
+    noAnswer: 0,
+  });
+
+  // The words of the firmware the page acts on.
+  DR.radioWords = Object.freeze({
+    notComposed: "not_composed",
+    unreachable: "unreachable",
+    invalidReply: "invalid_reply",
+    fm: "fm",
+    dab: "dab",
+    up: "up",
+    down: "down",
+    wait: "wait",
+  });
+
+  // Volume slider 0..100 to master dB, as the app maps it: straight lines
+  // between these points (rotte-app-minimo.md, point 5).
+  DR.volumeScale = Object.freeze([
+    Object.freeze({ slider: 0, db: -96 }),
+    Object.freeze({ slider: 12, db: -36 }),
+    Object.freeze({ slider: 50, db: 0 }),
+    Object.freeze({ slider: 100, db: 12 }),
+  ]);
+
+  DR.radioLimits = Object.freeze({
+    sliderMax: 100,
+    fmMinKhz: 87500,
+    fmMaxKhz: 108000,
+    fmStepKhz: 50,
+    khzPerMhz: 1000,
+    fmDecimals: 2,
+    dbDecimals: 1,
+    passwordMin: 12,
+    passwordMax: 63,
+    wifiPasswordMin: 8,
+    wifiPasswordMax: 63,
+    macHexDigits: 12,
+    sleepMinutes: Object.freeze([15, 30, 45, 60, 90]),
+    sleepOff: 0,
+    secondsPerMinute: 60,
+    percentMax: 100,
+    eqStepDb: 0.5,
+    eqMinDb: -12,
+    eqMaxDb: 12,
+    mixerStepDb: 0.5,
+    wideScreenPx: 768,
+  });
+
+  // Band III channels in freq_index order, as the firmware lists them
+  // (radio_core/include/radio/dab_constants.hpp, kDabChannelNames).
+  DR.dabChannels = Object.freeze([
+    "5A", "5B", "5C", "5D", "6A", "6B", "6C", "6D", "7A", "7B", "7C", "7D",
+    "8A", "8B", "8C", "8D", "9A", "9B", "9C", "9D", "10A", "10B", "10C",
+    "10D", "11A", "11B", "11C", "11D", "12A", "12B", "12C", "12D", "13A",
+    "13B", "13C", "13D", "13E", "13F",
+  ]);
+}
+// The words the radio page shows, in Italian: no code here.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  // Answers of the radio as the person reads them, by the firmware's word.
+  DR.reasonText = Object.freeze({
+    unreachable: "La radio non risponde. Controlla che sia accesa e sulla " +
+      "stessa rete.",
+    invalid_reply: "Risposta non valida dalla radio.",
+    not_composed: "Non disponibile in questa versione.",
+    analog_off: "L'audio è spento.",
+    battery_critical: "Batteria quasi scarica: l'audio non si accende.",
+    restart_pending: "La radio si sta riavviando. Riprova tra poco.",
+    busy: "La radio è occupata. Riprova tra poco.",
+    timeout: "La radio non ha finito in tempo. Riprova.",
+    full: "L'elenco è pieno: togli una stazione prima.",
+    duplicate: "Questa stazione c'è già.",
+    store_failed: "La radio non è riuscita a salvare.",
+  });
+
+  // What the page says when the radio's word is not in the table.
+  DR.unknownReason = "Non riuscito.";
+
+  // The Listen screen.
+  DR.listenText = Object.freeze({
+    play: "Ascolta",
+    stop: "Ferma",
+    wait: "Un momento…",
+    fm: "FM",
+    dab: "DAB",
+    mhz: "MHz",
+    channel: "canale",
+    noSignal: "Nessun segnale",
+    nothing: "Nessuna stazione",
+    separator: " · ",
+  });
+
+  // The Stations screen.
+  DR.stationsText = Object.freeze({
+    filters: Object.freeze({ all: "Tutte", fm: "FM", dab: "DAB" }),
+    search: "Cerca stazione",
+    empty: "Nessuna stazione salvata.",
+    noMatch: "Nessuna stazione con questo nome.",
+    playing: "In onda",
+    add: "Salva quella in onda",
+    remove: "Togli",
+    up: "Su",
+    down: "Giù",
+    manual: "Sintonia a mano",
+    frequency: "Frequenza FM (MHz)",
+    tune: "Sintonizza",
+    seekUp: "Cerca avanti",
+    seekDown: "Cerca indietro",
+    badFrequency: "Scrivi una frequenza FM da 87,5 a 108 MHz.",
+    seeking: "Cerco…",
+  });
+
+  // The Radio screen.
+  DR.radioText = Object.freeze({
+    name: "DigiRadio",
+    connected: "Connessa",
+    unreachable: "Non raggiungibile",
+    trial: "In prova",
+    version: "Versione",
+    address: "Indirizzo",
+    serial: "Numero di serie",
+    page: "Pagina",
+    pageSources: Object.freeze({
+      u3: "dalla memoria U3",
+      internal: "copia interna",
+    }),
+    pageReasons: Object.freeze({
+      loading: "in caricamento",
+      no_volume: "U3 assente",
+      not_found: "file mancante",
+      read_error: "errore di lettura",
+      envelope: "file non valido",
+      too_large: "file troppo grande",
+    }),
+    battery: "Batteria",
+    noBattery: "Nessuna batteria",
+    batteryUnknown: "Non letta",
+    charge: Object.freeze({
+      charging: "in carica",
+      precharge: "in carica",
+      full: "carica",
+      not_charging: "",
+    }),
+    onBattery: "a batteria",
+    percent: "%",
+    diag: "Informazioni e diagnostica",
+    checks: Object.freeze({ pass: "OK", fail: "Guasto", skip: "Saltato" }),
+    diagSummary: "Controlli superati",
+    update: "Aggiornamento",
+    updateOpen: "Apri la pagina di aggiornamento",
+  });
+
+  // The sheets of the Listen screen.
+  DR.sheetText = Object.freeze({
+    sound: "Suono",
+    outputs: "Uscite",
+    timer: "Timer",
+    close: "Chiudi",
+    source: "Sorgente",
+    sources: Object.freeze({ radio: "Radio", bluetooth: "Telefono" }),
+    volume: "Volume",
+    eq: "Equalizzatore",
+    hz: "Hz",
+    khz: "kHz",
+    db: "dB",
+    inputs: "Ingressi",
+    outputsTitle: "Uscite",
+    mute: "Silenzia",
+    fixed: "livello fisso",
+    strips: Object.freeze({
+      radio: "Radio",
+      bluetooth: "Telefono",
+      esp32: "ESP32",
+      bt_speaker: "Cassa Bluetooth",
+      toslink: "Ottica (TOSLINK)",
+    }),
+    sleepOff: "Spento",
+    sleepIn: "Si spegne tra",
+    minutes: "min",
+    cancel: "Annulla timer",
+  });
+
+  // The speaker, Wi-Fi and password parts of the Radio screen.
+  DR.setupText = Object.freeze({
+    speaker: "Cassa Bluetooth",
+    a2dp: Object.freeze({
+      standby: "Non collegata",
+      connecting: "Collegamento…",
+      connected: "Collegata",
+      streaming: "Collegata, suona",
+      paused: "Collegata, in pausa",
+    }),
+    btOff: "Modulo Bluetooth spento",
+    saved: "Cassa salvata",
+    scan: "Cerca casse",
+    scanning: "Cerco casse vicine (45 s)…",
+    noDevices: "Nessuna cassa trovata.",
+    connect: "Collega",
+    reconnect: "Ricollega",
+    disconnect: "Scollega",
+    forget: "Dimentica",
+    wifi: "Wi-Fi",
+    wifiScan: "Cerca reti",
+    wifiSsid: "Nome della rete",
+    wifiPassword: "Password della rete",
+    wifiJoin: "Collega la radio a questa rete",
+    wifiWarning: "La radio lascia questa rete: la pagina si chiude. " +
+      "Ritrovala dall'app o all'indirizzo nuovo.",
+    wifiBad: "Password Wi-Fi da 8 a 63 caratteri, oppure vuota per una " +
+      "rete aperta.",
+    password: "Password di manutenzione",
+    passwordCurrent: "Password attuale (se ce n'è una)",
+    passwordNew: "Nuova password (da 12 a 63 caratteri)",
+    passwordSave: "Imposta la password",
+    passwordPlain: "Attenzione: qui la pagina è http e la password viaggia " +
+      "in chiaro sulla Wi-Fi di casa. Se puoi, impostala dall'app, che usa " +
+      "il Bluetooth cifrato.",
+    passwordShort: "La password deve avere da 12 a 63 caratteri.",
+    passwordStored: "Password impostata.",
+    passwordReasons: Object.freeze({
+      password_already_set: "C'è già una password: scrivi quella attuale.",
+      wrong_current: "La password attuale non è giusta.",
+      password_invalid: "La nuova password non va bene (da 12 a 63 " +
+        "caratteri).",
+      current_invalid: "La password attuale non va bene.",
+      record_corrupt: "La password salvata è guasta: serve l'accesso alla " +
+        "scheda.",
+      newer_record: "La password è di una versione più nuova del firmware.",
+    }),
+    passwordWait: "Troppi tentativi. Riprova tra",
+    seconds: "s",
+  });
+}
+// One request at a time, in the order asked: the radio's HTTP server runs
+// on one task with seven sockets, and the app is another client.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  // Runs the tasks it is given one after the other. A task that fails does
+  // not stop the ones after it.
+  DR.RequestQueue = class RequestQueue {
+    // An empty queue.
+    constructor() {
+      this.tail = Promise.resolve();
+      this.waiting = 0;
+    }
+
+    // Resolves to what task() resolves to, once every earlier task ended.
+    run(task) {
+      this.waiting += 1;
+      const result = this.tail.then(() => task());
+      const done = () => {
+        this.waiting -= 1;
+      };
+      this.tail = result.then(done, done);
+      return result;
+    }
+
+    // How many tasks are queued or running.
+    pending() {
+      return this.waiting;
+    }
+  };
+}
+// The radio's routes, always through the queue and always with an end: a
+// request that gets no answer in its time is aborted.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const TIMES = DR.radioTimes;
+  const HTTP = DR.radioHttp;
+  const WORDS = DR.radioWords;
+
+  // An answer the page cannot use, with the radio's word for why.
+  function failure(status, reason, data) {
+    return { ok: false, status, reason, data };
+  }
+
+  // The JSON of a body, or undefined when it is not JSON.
+  function parsed(text) {
+    try {
+      return JSON.parse(text);
+    } catch (error) {
+      return undefined;
+    }
+  }
+
+  // The word an error body gives: "reason" in the certified firmware,
+  // "error" in the legacy one.
+  function reasonOf(data) {
+    const body = data || {};
+    const word = [body.reason, body.error]
+      .find((value) => typeof value === "string");
+    return word || WORDS.invalidReply;
+  }
+
+  // What fetch() gets for a request: JSON only when there is a body.
+  function optionsOf(request, signal) {
+    const options = { method: request.method, signal, cache: "no-store" };
+    if (request.body !== undefined) {
+      options.body = JSON.stringify(request.body);
+      options.headers = { "Content-Type": "application/json" };
+    }
+    return options;
+  }
+
+  // The answer of one response: ok with its data, or a failure.
+  async function answerOf(response) {
+    const data = parsed(await response.text());
+    if (response.ok && data !== undefined) {
+      return { ok: true, status: response.status, data };
+    }
+    const reason = response.ok ? WORDS.invalidReply : reasonOf(data);
+    return failure(response.status, reason, data);
+  }
+
+  // One request, aborted after its time.
+  async function exchange(fetchImpl, request) {
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), request.timeoutMs);
+    try {
+      const response = await fetchImpl(request.path,
+        optionsOf(request, abort.signal));
+      return await answerOf(response);
+    } catch (error) {
+      return failure(HTTP.noAnswer, WORDS.unreachable);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // The sentence for a failed answer, from DR.reasonText.
+  DR.reasonOf = (answer) =>
+    DR.reasonText[answer.reason] || DR.unknownReason;
+
+  // True when the firmware has the route in its table but not composed.
+  DR.isUnavailable = (answer) =>
+    !answer.ok && answer.status === HTTP.unavailable &&
+    answer.reason === WORDS.notComposed;
+
+  // The radio, reached through fetchImpl one request at a time.
+  DR.RadioApi = class RadioApi {
+    // fetchImpl is window.fetch in the page and a fake in the tests.
+    constructor(fetchImpl, queue) {
+      this.fetchImpl = fetchImpl;
+      this.queue = queue;
+    }
+
+    // A read: it never changes the radio.
+    get(path) {
+      return this.call({ method: "GET", path, timeoutMs: TIMES.readMs });
+    }
+
+    // A command with a JSON body; timeoutMs for the slow ones.
+    post(path, body, timeoutMs = TIMES.commandMs) {
+      return this.call({ method: "POST", path, body, timeoutMs });
+    }
+
+    // A whole object written again, as PUT does.
+    put(path, body) {
+      return this.call({ method: "PUT", path, body,
+        timeoutMs: TIMES.commandMs });
+    }
+
+    // A thing the radio forgets.
+    remove(path) {
+      return this.call({ method: "DELETE", path,
+        timeoutMs: TIMES.commandMs });
+    }
+
+    // Any request, queued behind the others.
+    call(request) {
+      return this.queue.run(() => exchange(this.fetchImpl, request));
+    }
+  };
+}
+// Which parts of the page the radio can serve, from the "features" of
+// GET /api/system/version: a part whose routes are not composed is not
+// drawn, as in the app.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  // The declared features; an empty set when the answer has none.
+  DR.featureSet = (version) => {
+    const list = version && Array.isArray(version.features) ?
+      version.features : [];
+    return new Set(list.filter((name) => typeof name === "string"));
+  };
+
+  // For each part of DR.partFeatures, whether it is shown.
+  DR.partsOf = (features) => Object.freeze(Object.fromEntries(
+    Object.entries(DR.partFeatures)
+      .map(([part, feature]) => [part, features.has(feature)])));
+}
+// Periodic reads of the radio: only while the page is visible, and never
+// during a long operation (a scan, a seek, the speaker), as in the app.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  // Runs each read at its period; the clock is the window's timers or a
+  // fake one in the tests.
+  DR.Poller = class Poller {
+    // No read yet; start() begins them.
+    constructor(clock) {
+      this.clock = clock;
+      this.jobs = [];
+      this.running = false;
+      this.holds = 0;
+      this.round = 0;
+    }
+
+    // Adds a read that runs every everyMs, the first one at start().
+    every(everyMs, read) {
+      this.jobs.push({ everyMs, read, timer: null });
+    }
+
+    // Runs every read now, then at its period. Starting twice is one start.
+    start() {
+      if (this.running) {
+        return;
+      }
+      this.running = true;
+      this.round += 1;
+      this.jobs.forEach((job) => this.schedule(job, 0));
+    }
+
+    // No read runs until the next start().
+    stop() {
+      this.running = false;
+      this.jobs.forEach((job) => this.clock.clearTimeout(job.timer));
+    }
+
+    // Runs work with the reads held, so that they do not wait in the queue
+    // behind it; resolves to what work resolves to.
+    async during(work) {
+      this.holds += 1;
+      try {
+        return await work();
+      } finally {
+        this.holds -= 1;
+      }
+    }
+
+    // The next round of one read, in the current start.
+    schedule(job, delayMs) {
+      const round = this.round;
+      job.timer = this.clock.setTimeout(() => this.tick(job, round),
+        delayMs);
+    }
+
+    // One round: the read, unless held, then the next round. A read that
+    // ends after a stop, or after a stop and a new start, schedules nothing:
+    // the new start already did.
+    async tick(job, round) {
+      if (this.holds === 0) {
+        await job.read();
+      }
+      if (this.running && round === this.round) {
+        this.schedule(job, job.everyMs);
+      }
+    }
+  };
+}
+// What the Listen screen shows, from the radio's JSON: pure functions, no
+// request and no document.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const SCALE = DR.volumeScale;
+  const LIMITS = DR.radioLimits;
+  const TEXT = DR.listenText;
+  const WORDS = DR.radioWords;
+
+  // The point of the line between a and b at x, from the field "from" to
+  // the field "to".
+  function between(a, b, x, axes) {
+    const span = b[axes.from] - a[axes.from];
+    const share = span === 0 ? 0 : (x - a[axes.from]) / span;
+    return a[axes.to] + share * (b[axes.to] - a[axes.to]);
+  }
+
+  // The volume scale read from one axis to the other, clamped at its ends.
+  function along(x, axes) {
+    const first = SCALE[0];
+    const last = SCALE[SCALE.length - 1];
+    const at = Math.min(Math.max(x, first[axes.from]), last[axes.from]);
+    const upper = SCALE.findIndex((point) => point[axes.from] >= at);
+    const lower = SCALE[Math.max(upper - 1, 0)];
+    return between(lower, SCALE[upper], at, axes);
+  }
+
+  // Master dB of a slider position 0..100, as the app maps it.
+  DR.dbOfVolume = (slider) => along(slider, { from: "slider", to: "db" });
+
+  // Slider position 0..100 of a master dB, rounded to a whole step.
+  DR.volumeOfDb = (db) =>
+    Math.round(along(db, { from: "db", to: "slider" }));
+
+  // The slider position of a profile: the louder of its two channels.
+  DR.volumeOfProfile = (profile) => {
+    const master = (profile && profile.master) || {};
+    const db = Math.max(Number(master.left_db), Number(master.right_db));
+    return Number.isFinite(db) ? DR.volumeOfDb(db) : 0;
+  };
+
+  // A copy of the profile with both channels at the slider's dB.
+  DR.withVolume = (profile, slider) => {
+    const db = DR.dbOfVolume(slider);
+    return { ...profile, master: { left_db: db, right_db: db } };
+  };
+
+  // "101,50 MHz" for 101500 kHz.
+  DR.mhzText = (khz) => (khz / LIMITS.khzPerMhz)
+    .toFixed(LIMITS.fmDecimals).replace(".", ",") + " " + TEXT.mhz;
+
+  // The name of the DAB channel of a freq_index, or the index itself.
+  DR.channelName = (index) => DR.dabChannels[index] || String(index);
+
+  // What plays on FM: the RDS name, else the frequency.
+  function fmPlaying(fm) {
+    const frequency = DR.mhzText(fm.frequency_khz);
+    return {
+      title: fm.station_name || frequency,
+      detail: TEXT.fm + TEXT.separator + frequency,
+      extra: fm.radiotext || "",
+    };
+  }
+
+  // The label of the service that plays, from the service list.
+  function serviceLabel(dab, services) {
+    const playing = (services || []).find((service) =>
+      service.service_id === dab.playing_service_id);
+    return playing ? playing.label : "";
+  }
+
+  // What plays on DAB: the service, its channel and its text.
+  function dabPlaying(dab, services) {
+    return {
+      title: serviceLabel(dab, services) || TEXT.dab,
+      detail: TEXT.dab + TEXT.separator + TEXT.channel + " " +
+        DR.channelName(dab.freq_index),
+      extra: dab.dynamic_label || "",
+    };
+  }
+
+  // Title, detail and extra line of what the tuner plays now.
+  DR.nowPlaying = (status, services) => {
+    const tuner = status || {};
+    const band = tuner[tuner.band];
+    if (!band) {
+      return { title: TEXT.nothing, detail: "", extra: "" };
+    }
+    const shown = tuner.band === WORDS.dab ? dabPlaying(band, services) :
+      fmPlaying(band);
+    return tuner.locked ? shown : { ...shown, extra: TEXT.noSignal };
+  };
+
+  // What the big button does in each state of health.power.listening.
+  const LISTEN_STATES = Object.freeze({
+    off: Object.freeze({ action: "play", label: TEXT.play }),
+    idle: Object.freeze({ action: "play", label: TEXT.play }),
+    listening: Object.freeze({ action: "stop", label: TEXT.stop }),
+    starting: Object.freeze({ action: "wait", label: TEXT.wait }),
+    stopping: Object.freeze({ action: "wait", label: TEXT.wait }),
+  });
+
+  // The button for the radio's state; "play" when health does not say.
+  DR.listenAction = (health) => {
+    const power = (health && health.power) || {};
+    return LISTEN_STATES[power.listening] || LISTEN_STATES.off;
+  };
+
+  // POST /api/tuner/play of the DAB service the tuner holds, or null.
+  function dabPlay(tuner) {
+    const dab = tuner.band === WORDS.dab ? tuner.dab : null;
+    return dab && Number.isInteger(dab.playing_service_id) ? {
+      path: DR.paths.tunerPlay, body: {
+        service_id: dab.playing_service_id,
+        component_id: dab.playing_component_id } } : null;
+  }
+
+  // POST /api/tuner/tune of the FM frequency the tuner holds, or null.
+  function fmTune(tuner) {
+    const fm = tuner.band === WORDS.fm ? tuner.fm : null;
+    return fm && Number.isInteger(fm.frequency_khz) ? {
+      path: DR.paths.tunerTune,
+      body: { band: WORDS.fm, frequency_khz: fm.frequency_khz } } : null;
+  }
+
+  // The request that starts listening to what the tuner holds: the DAB
+  // service, the FM frequency, else the first stored station. Each one
+  // powers the audio on, as the app's play does (v0.13.5).
+  DR.listenRequest = (status) => {
+    const tuner = status || {};
+    return dabPlay(tuner) || fmTune(tuner) ||
+      { path: DR.paths.stationsTune, body: { index: 0 } };
+  };
+
+  // The request that stops listening: always /api/analog/off (Michele).
+  DR.stopRequest = () => ({ path: DR.paths.analogOff, body: {} });
+}
+// What the Stations screen shows and sends, from the radio's JSON: pure
+// functions, no request and no document.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const LIMITS = DR.radioLimits;
+  const WORDS = DR.radioWords;
+  const TEXT = DR.listenText;
+
+  // True when the station is in the filter: "all", "fm" or "dab".
+  const inFilter = (station, filter) =>
+    filter === "all" || station.band === filter;
+
+  // True when the station's name holds the query, in any case.
+  const matches = (station, query) =>
+    String(station.name).toLowerCase()
+      .includes(String(query || "").trim().toLowerCase());
+
+  // The stored stations that pass the filter and the query, each with its
+  // place in the radio's list: the routes take that place.
+  DR.visibleStations = (stations, filter, query) =>
+    (stations || []).map((station, index) => ({ station, index }))
+      .filter(({ station }) => inFilter(station, filter) &&
+        matches(station, query));
+
+  // The second line of a station: its band and where it is.
+  DR.stationDetail = (station) => (station.band === WORDS.dab ?
+    TEXT.dab + TEXT.separator + TEXT.channel + " " +
+      DR.channelName(station.dab_freq_index) :
+    TEXT.fm + TEXT.separator + DR.mhzText(station.fm_frequency_khz));
+
+  // True when the tuner plays this station now.
+  DR.isPlaying = (station, status) => {
+    const tuner = status || {};
+    if (station.band !== tuner.band || !tuner[tuner.band]) {
+      return false;
+    }
+    return station.band === WORDS.dab ?
+      tuner.dab.playing_service_id === station.dab_service_id :
+      tuner.fm.frequency_khz === station.fm_frequency_khz;
+  };
+
+  // The DAB service that plays, as a station to store.
+  function dabStation(dab, services) {
+    const playing = (services || []).find((service) =>
+      service.service_id === dab.playing_service_id);
+    return playing ? { name: playing.label, band: WORDS.dab,
+      dab_freq_index: dab.freq_index, dab_service_id: playing.service_id,
+      dab_component_id: playing.component_id } : null;
+  }
+
+  // The FM frequency that plays, as a station to store.
+  function fmStation(fm) {
+    return Number.isInteger(fm.frequency_khz) ? { band: WORDS.fm,
+      name: fm.station_name || DR.mhzText(fm.frequency_khz),
+      fm_frequency_khz: fm.frequency_khz } : null;
+  }
+
+  // What plays now, as the body of POST /api/stations; null when nothing
+  // can be stored.
+  DR.stationOfNow = (status, services) => {
+    const tuner = status || {};
+    const band = tuner[tuner.band];
+    if (!band) {
+      return null;
+    }
+    return tuner.band === WORDS.dab ? dabStation(band, services) :
+      fmStation(band);
+  };
+
+  // The move of a station one place up (-1) or down (+1); null at an end.
+  DR.moveRequest = (index, step, count) => {
+    const to = index + step;
+    return to >= 0 && to < count ? { from: index, to } : null;
+  };
+
+  // The kHz of "101,5" or "101.50", on the FM grid; null when it is not
+  // an FM frequency.
+  DR.fmKhzOf = (text) => {
+    const mhz = Number(String(text).trim().replace(",", "."));
+    const khz = Math.round(mhz * LIMITS.khzPerMhz);
+    const inBand = khz >= LIMITS.fmMinKhz && khz <= LIMITS.fmMaxKhz;
+    return Number.isFinite(mhz) && inBand &&
+      khz % LIMITS.fmStepKhz === 0 ? khz : null;
+  };
+
+  // The body of POST /api/tuner/tune for an FM frequency in kHz.
+  DR.fmTuneBody = (khz) => ({ band: WORDS.fm, frequency_khz: khz });
+
+  // The body of POST /api/tuner/seek: "up" or "down".
+  DR.seekBody = (direction) => ({ direction });
+}
+// What the Radio screen shows about the apparatus, from the radio's JSON:
+// pure functions, no request and no document.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const TEXT = DR.radioText;
+  const LIMITS = DR.radioLimits;
+
+  // "copia interna (U3 assente)" from page_source and page_source_reason
+  // of the version; empty when the firmware does not say.
+  function pageLine(version) {
+    const source = TEXT.pageSources[version.page_source];
+    if (!source) {
+      return "";
+    }
+    const reason = TEXT.pageReasons[version.page_source_reason];
+    return reason ? `${source} (${reason})` : source;
+  }
+
+  // Name, state and the lines of the radio's card.
+  DR.radioSummary = (version, health) => {
+    const known = version || {};
+    const alive = Boolean(health);
+    return {
+      name: TEXT.name,
+      state: alive ? TEXT.connected : TEXT.unreachable,
+      trial: known.trial === true,
+      rows: [[TEXT.version, known.version], [TEXT.address, known.ip],
+        [TEXT.serial, alive ? health.serialNumber : undefined],
+        [TEXT.page, pageLine(known)]]
+        .filter(([, value]) => typeof value === "string" && value !== ""),
+    };
+  };
+
+  // The charge to show: the firmware's display value, else the raw one,
+  // never above 100.
+  function percentOf(battery) {
+    const shown = Number.isInteger(battery.percent_display) ?
+      battery.percent_display : battery.percent;
+    return Math.min(shown, LIMITS.percentMax);
+  }
+
+  // How the cell is being fed, in words.
+  function chargeWords(battery) {
+    if (!battery.charger_valid) {
+      return "";
+    }
+    const onBattery = battery.usb === false;
+    return onBattery ? TEXT.onBattery : TEXT.charge[battery.charge] || "";
+  }
+
+  // "82% · in carica", or why there is no number.
+  DR.batteryText = (battery) => {
+    if (!battery || battery.fitted !== true) {
+      return TEXT.noBattery;
+    }
+    if (battery.valid !== true || !Number.isInteger(battery.percent)) {
+      return TEXT.batteryUnknown;
+    }
+    const words = chargeWords(battery);
+    const percent = `${percentOf(battery)}${TEXT.percent}`;
+    return words ? percent + DR.listenText.separator + words : percent;
+  };
+
+  // One check of GET /api/diag as name, state and detail.
+  function rowOf(check) {
+    return {
+      name: String(check.name),
+      state: TEXT.checks[check.status] || String(check.status),
+      failed: check.status === "fail",
+      detail: String(check.detail || ""),
+    };
+  }
+
+  // The checks of GET /api/diag, in the radio's order.
+  DR.diagRows = (diag) => ((diag && diag.checks) || []).map(rowOf);
+
+  // "12 / 14" of the checks passed.
+  DR.diagSummary = (diag) => {
+    const known = diag || {};
+    const counted = [known.passed, known.failed, known.skipped]
+      .map((value) => (Number.isInteger(value) ? value : 0));
+    const total = counted.reduce((sum, value) => sum + value, 0);
+    return `${TEXT.diagSummary}: ${counted[0]} / ${total}`;
+  };
+}
+// The Sound sheet: source and equaliser of the audio profile. Pure
+// functions over the JSON of GET /api/audio/profile.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const LIMITS = DR.radioLimits;
+  const TEXT = DR.sheetText;
+
+  // "1 kHz" or "400 Hz" for a band centre.
+  DR.bandName = (hz) => (hz >= LIMITS.khzPerMhz ?
+    `${hz / LIMITS.khzPerMhz} ${TEXT.khz}` : `${hz} ${TEXT.hz}`);
+
+  // The bands the sheet draws: each with its place, name and gain; a
+  // locked band is shown but not moved.
+  DR.eqBands = (profile) => ((profile && profile.eq) || [])
+    .map((band, index) => ({ index, name: DR.bandName(band.center_hz),
+      gain: Number(band.gain_db), locked: band.locked === true }));
+
+  // A gain held within the sheet's range.
+  const clampGain = (db) =>
+    Math.min(Math.max(db, LIMITS.eqMinDb), LIMITS.eqMaxDb);
+
+  // A copy of the profile with one band at a new gain.
+  DR.withBandGain = (profile, index, db) => ({ ...profile,
+    eq: profile.eq.map((band, at) =>
+      (at === index ? { ...band, gain_db: clampGain(db) } : band)) });
+
+  // A copy of the profile listening to another source.
+  DR.withSource = (profile, source) => ({ ...profile,
+    active_source: source });
+
+  // The sources the sheet offers, in its order.
+  DR.soundSources = () => Object.keys(TEXT.sources);
+}
+// The Outputs sheet: the mixer of GET /api/audio/mixer (feature "mixer").
+// Pure functions over its JSON.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const TEXT = DR.sheetText;
+
+  // One strip as the sheet draws it.
+  function stripOf(strip, side) {
+    return {
+      side,
+      id: String(strip.id),
+      name: TEXT.strips[strip.id] || String(strip.id),
+      level: Number(strip.level_db),
+      min: Number(strip.min_db),
+      max: Number(strip.max_db),
+      adjustable: strip.level === "variable",
+      mutable: strip.mute !== "unavailable",
+      muted: strip.muted === true,
+    };
+  }
+
+  // The inputs, then the outputs, of the mixer.
+  DR.mixerStrips = (mixer) => {
+    const known = mixer || {};
+    const of = (list, side) => (list || []).map((strip) =>
+      stripOf(strip, side));
+    return [...of(known.inputs, "inputs"), ...of(known.outputs, "outputs")];
+  };
+
+  // The body of PUT /api/audio/mixer that changes one strip: only what it
+  // names changes.
+  DR.mixerChange = (strip, change) => ({
+    [strip.side]: [{ id: strip.id, ...change }],
+  });
+}
+// The Timer sheet: the sleep timer of GET /api/system/sleep. Pure
+// functions over its JSON.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const LIMITS = DR.radioLimits;
+  const TEXT = DR.sheetText;
+
+  // "Si spegne tra 25 min", or "Spento".
+  DR.sleepText = (sleep) => {
+    if (!sleep || sleep.active !== true) {
+      return TEXT.sleepOff;
+    }
+    const minutes = Math.ceil(Number(sleep.seconds_left) /
+      LIMITS.secondsPerMinute);
+    return `${TEXT.sleepIn} ${minutes} ${TEXT.minutes}`;
+  };
+
+  // The lengths the sheet offers, in minutes.
+  DR.sleepChoices = () => [...LIMITS.sleepMinutes];
+
+  // The body of POST /api/system/sleep; 0 cancels.
+  DR.sleepBody = (minutes) => ({ minutes });
+
+  // The body that cancels the timer.
+  DR.sleepCancelBody = () => DR.sleepBody(LIMITS.sleepOff);
+}
+// The speaker part of the Radio screen: the Bluetooth speaker of the
+// feature "speaker". Pure functions over its JSON.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const TEXT = DR.setupText;
+  const LIMITS = DR.radioLimits;
+  const TIMES = DR.radioTimes;
+
+  // The state line of GET /api/bluetooth/status.
+  DR.speakerState = (status) => {
+    if (!status || status.booted !== true) {
+      return TEXT.btOff;
+    }
+    const state = TEXT.a2dp[status.a2dp] || String(status.a2dp);
+    return status.device_name ? `${state}: ${status.device_name}` : state;
+  };
+
+  // The saved speaker of GET /api/bluetooth/speaker, or null.
+  DR.savedSpeaker = (speaker) => (speaker && speaker.configured === true ?
+    { name: String(speaker.name || speaker.mac), mac: String(speaker.mac) } :
+    null);
+
+  // A MAC as the radio wants it: 12 upper hex digits, no colons; null
+  // when it is not a MAC.
+  DR.macOf = (text) => {
+    const digits = String(text).replace(/[:-]/g, "").toUpperCase();
+    const hex = /^[0-9A-F]+$/.test(digits);
+    return hex && digits.length === LIMITS.macHexDigits ? digits : null;
+  };
+
+  // The speakers of a scan, the strongest first, without a bad MAC.
+  DR.scannedSpeakers = (scan) => ((scan && scan.devices) || [])
+    .map((device) => ({ name: String(device.name || device.mac),
+      mac: DR.macOf(device.mac), rssi: Number(device.rssi_dbm) }))
+    .filter((device) => device.mac !== null)
+    .sort((a, b) => b.rssi - a.rssi);
+
+  // The body of POST /api/bluetooth/scan.
+  DR.speakerScanBody = () => ({ seconds: TIMES.btScanSeconds });
+
+  // The body of POST /api/bluetooth/connect: the speaker is saved.
+  DR.speakerConnectBody = (device) =>
+    ({ mac: device.mac, name: device.name, save: true });
+}
+// The Wi-Fi part of the Radio screen. Network names are written by
+// strangers: they are only ever shown as text. Pure functions.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const LIMITS = DR.radioLimits;
+
+  // The networks of a scan, one per name, the strongest first.
+  DR.scannedNetworks = (scan) => {
+    const best = new Map();
+    ((scan && scan.networks) || []).forEach((network) => {
+      const ssid = String(network.ssid || "");
+      const kept = best.get(ssid);
+      if (ssid && (!kept || network.rssi_dbm > kept.rssi)) {
+        best.set(ssid, { ssid, rssi: Number(network.rssi_dbm) });
+      }
+    });
+    return [...best.values()].sort((a, b) => b.rssi - a.rssi);
+  };
+
+  // True for the password of an open network (empty) or of a WPA one.
+  DR.wifiPasswordFits = (password) => password === "" ||
+    (password.length >= LIMITS.wifiPasswordMin &&
+      password.length <= LIMITS.wifiPasswordMax);
+
+  // The body of POST /api/wifi.
+  DR.wifiBody = (ssid, password) => ({ ssid, password });
+}
+// The maintenance password of the Radio screen (P12b): it goes to POST
+// /api/maintenance/ble-password and nowhere else. The page never keeps it:
+// not in storage, not in the document after sending, not in a log.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const LIMITS = DR.radioLimits;
+  const TEXT = DR.setupText;
+  const TIMES = DR.radioTimes;
+
+  // True when the length fits the rule of ble_maint (12 to 63).
+  DR.passwordFits = (password) =>
+    typeof password === "string" &&
+    password.length >= LIMITS.passwordMin &&
+    password.length <= LIMITS.passwordMax;
+
+  // The body: the current password only when one was typed.
+  DR.passwordBody = (current, next) =>
+    (current ? { current, password: next } : { password: next });
+
+  // "Troppi tentativi. Riprova tra 30 s" from retry_after_ms.
+  function waitText(data) {
+    const ms = Number((data || {}).retry_after_ms);
+    const seconds = Number.isFinite(ms) ?
+      Math.ceil(ms / TIMES.msPerSecond) : 0;
+    return `${TEXT.passwordWait} ${seconds} ${TEXT.seconds}`;
+  }
+
+  // What the person reads after the answer.
+  DR.passwordOutcome = (answer) => {
+    if (answer.ok) {
+      return TEXT.passwordStored;
+    }
+    if (answer.reason === DR.radioWords.wait) {
+      return waitText(answer.data);
+    }
+    return TEXT.passwordReasons[answer.reason] || DR.reasonOf(answer);
+  };
+}
+// What the page knows of the radio, in one place: each screen draws from
+// it and is told when a value it draws changes.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  // Values by name, each with the functions that draw it.
+  DR.RadioState = class RadioState {
+    // Nothing known yet.
+    constructor() {
+      this.values = new Map();
+      this.listeners = new Map();
+    }
+
+    // The value of a name, or undefined when not read yet.
+    get(name) {
+      return this.values.get(name);
+    }
+
+    // Keeps a value and tells every listener of its name.
+    set(name, value) {
+      this.values.set(name, value);
+      (this.listeners.get(name) || []).forEach((listen) => listen(value));
+    }
+
+    // Calls listen(value) on every change of any of the names.
+    on(names, listen) {
+      names.forEach((name) => {
+        const list = this.listeners.get(name) || [];
+        this.listeners.set(name, [...list, () => listen(this)]);
+      });
+    }
+  };
+}
+// Reads a value of the radio into the page's state. Health is the sign of
+// life: a failed read of it means the radio is lost, so it becomes null.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  // GETs of DR.readPaths, kept in a RadioState.
+  DR.Reader = class Reader {
+    // Reads through api into state.
+    constructor(api, state) {
+      this.api = api;
+      this.state = state;
+    }
+
+    // Reads one value and keeps it; resolves to the answer. Only health
+    // is cleared by a failure: the other values keep the last good one.
+    async refresh(name) {
+      const answer = await this.api.get(DR.readPaths[name]);
+      if (answer.ok) {
+        this.state.set(name, answer.data);
+      } else if (name === "health") {
+        this.state.set(name, null);
+      }
+      return answer;
+    }
+
+    // Reads the values one after the other.
+    async refreshAll(names) {
+      for (const name of names) {
+        await this.refresh(name);
+      }
+    }
+  };
+}
+// Small helpers over the document. Text from the radio (station names,
+// networks, speakers) is only ever set with textContent.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  DR.dom = Object.freeze({
+    // The element with this id.
+    byId: (id) => document.getElementById(id),
+
+    // A new element with its text and class.
+    make: (tag, text = "", className = "") => {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      element.className = className;
+      return element;
+    },
+
+    // A button that calls onClick when pressed.
+    button: (text, onClick, className = "") => {
+      const element = DR.dom.make("button", text, className);
+      element.type = "button";
+      element.addEventListener("click", onClick);
+      return element;
+    },
+
+    // Shows or hides an element.
+    show: (element, visible) => {
+      element.hidden = !visible;
+    },
+
+    // One line for the person, in the status line of a screen.
+    say: (id, text) => {
+      DR.dom.byId(id).textContent = text;
+    },
+
+    // Replaces the children of the element with these.
+    fill: (element, children) => {
+      element.replaceChildren(...children);
+    },
+  });
+}
+// The Listen screen: what plays, the one big button and the volume.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const PATHS = DR.paths;
+  const TIMES = DR.radioTimes;
+  const WORDS = DR.radioWords;
+  const dom = DR.dom;
+
+  // Draws the screen from the state and sends its commands.
+  DR.ListenScreen = class ListenScreen {
+    // context holds api, reader and state.
+    constructor(context) {
+      this.context = context;
+    }
+
+    // Connects the controls and the drawing.
+    bind() {
+      const { state } = this.context;
+      dom.byId("listen").addEventListener("click", () => this.toggle());
+      dom.byId("volume").addEventListener("change",
+        (event) => this.setVolume(Number(event.target.value)));
+      state.on(["status", "services", "health"], () => this.draw());
+      state.on(["profile"], () => this.drawVolume());
+    }
+
+    // One periodic read: the tuner, and its services on a new ensemble.
+    async readTuner() {
+      const answer = await this.context.reader.refresh("status");
+      const status = answer.ok ? answer.data : null;
+      if (status && status.band === WORDS.dab && status.dab) {
+        await this.readServices(status.dab.freq_index);
+      }
+    }
+
+    // The service list of an ensemble, read once per ensemble.
+    async readServices(freqIndex) {
+      const { api, state } = this.context;
+      if (state.get("servicesOf") === freqIndex) {
+        return;
+      }
+      const answer = await api.get(PATHS.tunerServices);
+      if (answer.ok) {
+        state.set("servicesOf", freqIndex);
+        state.set("services", answer.data.services || []);
+      }
+    }
+
+    // What plays and what the big button does.
+    draw() {
+      const { state } = this.context;
+      const now = DR.nowPlaying(state.get("status"), state.get("services"));
+      dom.say("now-title", now.title);
+      dom.say("now-detail", now.detail);
+      dom.say("now-extra", now.extra);
+      const action = DR.listenAction(state.get("health"));
+      const button = dom.byId("listen");
+      button.textContent = action.label;
+      button.disabled = action.action === "wait";
+    }
+
+    // The slider at the profile's volume.
+    drawVolume() {
+      dom.byId("volume").value =
+        DR.volumeOfProfile(this.context.state.get("profile"));
+    }
+
+    // Starts or stops listening, as the button says; the radio's answer
+    // is read back from health.
+    async toggle() {
+      const { api, state, reader } = this.context;
+      const action = DR.listenAction(state.get("health")).action;
+      const request = action === "stop" ? DR.stopRequest() :
+        DR.listenRequest(state.get("status"));
+      dom.say("listen-status", "");
+      const answer = await api.post(request.path, request.body,
+        TIMES.tuneDabMs);
+      if (!answer.ok) {
+        dom.say("listen-status", DR.reasonOf(answer));
+      }
+      await reader.refresh("health");
+    }
+
+    // The audio profile, read when not known yet; null if unreadable.
+    async profile() {
+      const { state, reader } = this.context;
+      if (!state.get("profile")) {
+        await reader.refresh("profile");
+      }
+      return state.get("profile") || null;
+    }
+
+    // Writes the profile again with the new volume.
+    async setVolume(slider) {
+      const profile = await this.profile();
+      if (!profile) {
+        dom.say("listen-status", DR.reasonText.unreachable);
+        return;
+      }
+      const next = DR.withVolume(profile, slider);
+      const answer = await this.context.api.put(PATHS.profile, next);
+      if (answer.ok) {
+        this.context.state.set("profile", next);
+      }
+      dom.say("listen-status", answer.ok ? "" : DR.reasonOf(answer));
+    }
+  };
+}
+// The Stations screen: one list with filter and search, the manual tuning
+// sheet, and the station that plays stored with one tap.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const PATHS = DR.paths;
+  const TIMES = DR.radioTimes;
+  const TEXT = DR.stationsText;
+  const dom = DR.dom;
+
+  // Draws the stored stations and sends their commands.
+  DR.StationsScreen = class StationsScreen {
+    // context holds api, poller, reader and state.
+    constructor(context) {
+      this.context = context;
+      this.filter = "all";
+    }
+
+    // Connects the search, the filters, the buttons and the drawing.
+    bind() {
+      dom.byId("station-search").addEventListener("input", () => this.draw());
+      dom.byId("station-add").addEventListener("click", () => this.addNow());
+      dom.byId("manual-tune").addEventListener("click",
+        () => this.manualTune());
+      dom.byId("seek-up").addEventListener("click",
+        () => this.seek(DR.radioWords.up));
+      dom.byId("seek-down").addEventListener("click",
+        () => this.seek(DR.radioWords.down));
+      this.context.state.on(["stations", "status"], () => this.draw());
+      this.drawFilters();
+    }
+
+    // The segmented control of the bands.
+    drawFilters() {
+      const buttons = Object.entries(TEXT.filters).map(([filter, name]) => {
+        const button = dom.button(name, () => {
+          this.filter = filter;
+          this.drawFilters();
+          this.draw();
+        });
+        button.setAttribute("aria-pressed", String(filter === this.filter));
+        return button;
+      });
+      dom.fill(dom.byId("station-filters"), buttons);
+    }
+
+    // The list, as filter and search leave it.
+    draw() {
+      const { state } = this.context;
+      const stations = (state.get("stations") || {}).stations || [];
+      const shown = DR.visibleStations(stations, this.filter,
+        dom.byId("station-search").value);
+      dom.fill(dom.byId("station-list"),
+        shown.map((item) => this.entry(item, stations.length)));
+      const empty = stations.length === 0 ? TEXT.empty : TEXT.noMatch;
+      dom.say("stations-status", shown.length === 0 ? empty : "");
+    }
+
+    // One row: the name tunes it; up, down and remove act on its place.
+    entry({ station, index }, count) {
+      const row = dom.make("li");
+      const playing = DR.isPlaying(station, this.context.state.get("status"));
+      const name = dom.button(station.name, () => this.tune(index),
+        playing ? "row-button on-air" : "row-button");
+      name.setAttribute("aria-label",
+        `${station.name}, ${DR.stationDetail(station)}`);
+      row.append(name,
+        dom.button(TEXT.up, () => this.move(index, -1, count)),
+        dom.button(TEXT.down, () => this.move(index, 1, count)),
+        dom.button(TEXT.remove, () => this.change(PATHS.stationsRemove,
+          { index }), "danger"));
+      return row;
+    }
+
+    // Sends a command, says its outcome and reads back what it changed.
+    async change(path, body, timeoutMs = TIMES.commandMs) {
+      const answer = await this.context.api.post(path, body, timeoutMs);
+      dom.say("stations-status", answer.ok ? "" : DR.reasonOf(answer));
+      await this.context.reader.refreshAll(["stations", "status"]);
+      return answer;
+    }
+
+    // Listens to a stored station: it powers the audio on, as in the app.
+    async tune(index) {
+      await this.change(PATHS.stationsTune, { index }, TIMES.tuneDabMs);
+      await this.context.reader.refresh("health");
+    }
+
+    // Moves a station one place, when there is a place.
+    async move(index, step, count) {
+      const request = DR.moveRequest(index, step, count);
+      if (request) {
+        await this.change(PATHS.stationsReorder, request);
+      }
+    }
+
+    // Stores what plays now.
+    async addNow() {
+      const { state } = this.context;
+      const station = DR.stationOfNow(state.get("status"),
+        state.get("services"));
+      if (station) {
+        await this.change(PATHS.stations, station);
+      }
+    }
+
+    // Tunes the FM frequency typed in the manual sheet.
+    async manualTune() {
+      const khz = DR.fmKhzOf(dom.byId("manual-frequency").value);
+      if (khz === null) {
+        dom.say("manual-status", TEXT.badFrequency);
+        return;
+      }
+      const answer = await this.change(PATHS.tunerTune, DR.fmTuneBody(khz));
+      dom.say("manual-status", answer.ok ? "" : DR.reasonOf(answer));
+    }
+
+    // Seeks the next station up or down; the reads wait for it.
+    async seek(direction) {
+      dom.say("manual-status", TEXT.seeking);
+      const answer = await this.context.poller.during(() =>
+        this.change(PATHS.tunerSeek, DR.seekBody(direction), TIMES.seekMs));
+      dom.say("manual-status", answer.ok ? "" : DR.reasonOf(answer));
+    }
+  };
+}
+// The Radio screen: the card of the apparatus, its battery and the
+// diagnostics sheet. Everything here only reads.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const dom = DR.dom;
+
+  // Draws the radio's card from version, health and battery.
+  DR.RadioScreen = class RadioScreen {
+    // context holds reader and state.
+    constructor(context) {
+      this.context = context;
+    }
+
+    // Draws on every change of what the card shows.
+    bind() {
+      const { state } = this.context;
+      state.on(["version", "health"], () => this.drawCard());
+      state.on(["battery"], () => dom.say("battery-line",
+        DR.batteryText(state.get("battery"))));
+      state.on(["diag"], () => this.drawDiag());
+    }
+
+    // Name, state and the lines the radio gave.
+    drawCard() {
+      const { state } = this.context;
+      const card = DR.radioSummary(state.get("version"), state.get("health"));
+      dom.say("radio-name", card.name);
+      dom.say("radio-state", card.trial ?
+        `${card.state}${DR.listenText.separator}${DR.radioText.trial}` :
+        card.state);
+      dom.fill(dom.byId("radio-rows"), card.rows.flatMap(([name, value]) =>
+        [dom.make("dt", name), dom.make("dd", value)]));
+    }
+
+    // The checks of the last diagnosis.
+    drawDiag() {
+      const diag = this.context.state.get("diag");
+      dom.say("diag-summary", DR.diagSummary(diag));
+      dom.fill(dom.byId("diag-rows"), DR.diagRows(diag).map((row) => {
+        const item = dom.make("li");
+        const text = dom.make("div", "", "grow");
+        text.append(dom.make("p", row.name),
+          dom.make("p", row.detail, "muted"));
+        item.append(text, dom.make("span", row.state,
+          row.failed ? "danger" : "muted"));
+        return item;
+      }));
+    }
+
+    // Reads the diagnosis when its sheet opens.
+    openDiag() {
+      return this.context.reader.refresh("diag");
+    }
+  };
+}
+// The sheets of the Listen screen: Sound (source and equaliser), Outputs
+// (the mixer) and Timer (sleep).
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const PATHS = DR.paths;
+  const LIMITS = DR.radioLimits;
+  const TEXT = DR.sheetText;
+  const dom = DR.dom;
+
+  // A labelled slider that calls onChange with its value when let go.
+  function slider(name, range, onChange) {
+    const label = dom.make("label", name);
+    const input = document.createElement("input");
+    Object.assign(input, { type: "range", min: range.min, max: range.max,
+      step: range.step, value: range.value, disabled: range.locked });
+    input.addEventListener("change", () => onChange(Number(input.value)));
+    label.append(input);
+    return label;
+  }
+
+  // "Radio (-3 dB)": a name with its level.
+  const levelName = (name, db) => `${name} (${db} ${TEXT.db})`;
+
+  // Draws the three sheets and sends their changes.
+  DR.ListenSheets = class ListenSheets {
+    // context holds api, reader and state.
+    constructor(context) {
+      this.context = context;
+    }
+
+    // Draws each sheet on a change of what it shows.
+    bind() {
+      const { state } = this.context;
+      state.on(["profile"], () => this.drawSound());
+      state.on(["mixer"], () => this.drawMixer());
+      state.on(["sleep"], () => this.drawTimer());
+    }
+
+    // Writes a change, says its outcome and reads the value back.
+    async write(change) {
+      const { api, reader } = this.context;
+      const answer = change.method === "PUT" ?
+        await api.put(change.path, change.body) :
+        await api.post(change.path, change.body);
+      dom.say(change.status, answer.ok ? "" : DR.reasonOf(answer));
+      await reader.refresh(change.read);
+    }
+
+    // The source buttons and one slider per band.
+    drawSound() {
+      const profile = this.context.state.get("profile");
+      if (!profile) {
+        return;
+      }
+      const put = (body) => this.write({ method: "PUT", path: PATHS.profile,
+        body, status: "sound-status", read: "profile" });
+      dom.fill(dom.byId("sound-sources"), DR.soundSources().map((source) => {
+        const button = dom.button(TEXT.sources[source],
+          () => put(DR.withSource(profile, source)));
+        button.setAttribute("aria-pressed",
+          String(profile.active_source === source));
+        return button;
+      }));
+      dom.fill(dom.byId("sound-eq"), DR.eqBands(profile).map((band) =>
+        slider(levelName(band.name, band.gain), { min: LIMITS.eqMinDb,
+          max: LIMITS.eqMaxDb, step: LIMITS.eqStepDb, value: band.gain,
+          locked: band.locked },
+        (db) => put(DR.withBandGain(profile, band.index, db)))));
+    }
+
+    // One block per strip: its level, and its mute when it has one.
+    drawMixer() {
+      const put = (strip, change) => this.write({ method: "PUT",
+        path: PATHS.mixer, body: DR.mixerChange(strip, change),
+        status: "outputs-status", read: "mixer" });
+      const strips = DR.mixerStrips(this.context.state.get("mixer"));
+      dom.fill(dom.byId("mixer-strips"), strips.map((strip) => {
+        const block = dom.make("div", "", "card");
+        block.append(strip.adjustable ? slider(levelName(strip.name,
+          strip.level), { min: strip.min, max: strip.max,
+          step: LIMITS.mixerStepDb, value: strip.level, locked: false },
+        (db) => put(strip, { level_db: db })) :
+          dom.make("p", `${strip.name}: ${TEXT.fixed}`));
+        if (strip.mutable) {
+          block.append(dom.button(TEXT.mute, () => put(strip,
+            { muted: !strip.muted }), strip.muted ? "on-air" : ""));
+        }
+        return block;
+      }));
+    }
+
+    // The time left and one row per length, then cancel.
+    drawTimer() {
+      const post = (body) => this.write({ path: PATHS.sleep, body,
+        status: "timer-status", read: "sleep" });
+      dom.say("timer-state", DR.sleepText(this.context.state.get("sleep")));
+      const rows = DR.sleepChoices().map((minutes) => dom.button(
+        `${minutes} ${TEXT.minutes}`, () => post(DR.sleepBody(minutes)),
+        "row-button"));
+      rows.push(dom.button(TEXT.cancel, () => post(DR.sleepCancelBody()),
+        "row-button danger"));
+      dom.fill(dom.byId("timer-choices"), rows.map((button) => {
+        const item = dom.make("li");
+        item.append(button);
+        return item;
+      }));
+    }
+  };
+}
+// The speaker, Wi-Fi and password sheets of the Radio screen. Names of
+// speakers and networks come from strangers: they are only shown as text.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const PATHS = DR.paths;
+  const TIMES = DR.radioTimes;
+  const TEXT = DR.setupText;
+  const dom = DR.dom;
+
+  // A list row holding one button.
+  function rowOf(button) {
+    const item = dom.make("li");
+    item.append(button);
+    return item;
+  }
+
+  // Draws the three sheets and sends their commands.
+  DR.SetupSheets = class SetupSheets {
+    // context holds api, poller, reader and state.
+    constructor(context) {
+      this.context = context;
+    }
+
+    // Connects the buttons and the drawing.
+    bind() {
+      const { state } = this.context;
+      state.on(["speaker", "savedSpeaker"], () => this.drawSpeaker());
+      dom.byId("wifi-scan").addEventListener("click", () => this.scanWifi());
+      dom.byId("wifi-join").addEventListener("click", () => this.joinWifi());
+      dom.byId("password-save").addEventListener("click",
+        () => this.savePassword());
+      dom.say("wifi-warning", TEXT.wifiWarning);
+      dom.say("password-warning", TEXT.passwordPlain);
+    }
+
+    // A slow command with the reads held; says its outcome.
+    async slow(path, body, timeoutMs) {
+      const { api, poller } = this.context;
+      const answer = await poller.during(() =>
+        api.post(path, body, timeoutMs));
+      dom.say("speaker-status", answer.ok ? "" : DR.reasonOf(answer));
+      return answer;
+    }
+
+    // State, saved speaker and the commands that fit them.
+    drawSpeaker() {
+      const { state } = this.context;
+      const saved = DR.savedSpeaker(state.get("savedSpeaker"));
+      dom.say("speaker-state", DR.speakerState(state.get("speaker")));
+      dom.say("speaker-saved", saved ? `${TEXT.saved}: ${saved.name}` : "");
+      const act = (path) => () => this.speakerCommand(path);
+      const buttons = [dom.button(TEXT.scan, () => this.scanSpeakers(),
+        "row-button"), dom.button(TEXT.disconnect, act(PATHS.btDisconnect),
+        "row-button")];
+      if (saved) {
+        buttons.splice(1, 0, dom.button(TEXT.reconnect,
+          act(PATHS.btReconnect), "row-button"), dom.button(TEXT.forget,
+          () => this.forgetSpeaker(), "row-button danger"));
+      }
+      dom.fill(dom.byId("speaker-actions"), buttons.map(rowOf));
+    }
+
+    // Reconnect or disconnect, then the state again.
+    async speakerCommand(path) {
+      await this.slow(path, {}, TIMES.btConnectMs);
+      await this.context.reader.refreshAll(["speaker", "savedSpeaker"]);
+    }
+
+    // Forgets the saved speaker.
+    async forgetSpeaker() {
+      const answer = await this.context.api.remove(PATHS.btSpeaker);
+      dom.say("speaker-status", answer.ok ? "" : DR.reasonOf(answer));
+      await this.context.reader.refresh("savedSpeaker");
+    }
+
+    // Looks for speakers nearby and lists them; a tap connects one.
+    async scanSpeakers() {
+      dom.say("speaker-status", TEXT.scanning);
+      const answer = await this.slow(PATHS.btScan, DR.speakerScanBody(),
+        TIMES.btScanMs);
+      const found = answer.ok ? DR.scannedSpeakers(answer.data) : [];
+      dom.fill(dom.byId("speaker-found"), found.map((device) =>
+        rowOf(dom.button(device.name, async () => {
+          await this.slow(PATHS.btConnect, DR.speakerConnectBody(device),
+            TIMES.btConnectMs);
+          await this.context.reader.refreshAll(["speaker", "savedSpeaker"]);
+        }, "row-button"))));
+      if (answer.ok && found.length === 0) {
+        dom.say("speaker-status", TEXT.noDevices);
+      }
+    }
+
+    // Lists the networks nearby; a tap puts the name in the form.
+    async scanWifi() {
+      const answer = await this.context.poller.during(() =>
+        this.context.api.post(PATHS.wifiScan, {}, TIMES.wifiScanMs));
+      dom.say("wifi-status", answer.ok ? "" : DR.reasonOf(answer));
+      const networks = answer.ok ? DR.scannedNetworks(answer.data) : [];
+      dom.fill(dom.byId("wifi-networks"), networks.map((network) =>
+        rowOf(dom.button(network.ssid, () => {
+          dom.byId("wifi-ssid").value = network.ssid;
+          dom.byId("wifi-password").focus();
+        }, "row-button"))));
+    }
+
+    // Sends the network the form holds.
+    async joinWifi() {
+      const ssid = dom.byId("wifi-ssid").value;
+      const field = dom.byId("wifi-password");
+      if (!ssid || !DR.wifiPasswordFits(field.value)) {
+        dom.say("wifi-status", TEXT.wifiBad);
+        return;
+      }
+      const answer = await this.context.api.post(PATHS.wifi,
+        DR.wifiBody(ssid, field.value));
+      field.value = "";
+      dom.say("wifi-status", answer.ok ? "" : DR.reasonOf(answer));
+    }
+
+    // Sends the password and empties both fields at once: the page keeps
+    // no copy of it, not even in the document.
+    async savePassword() {
+      const current = dom.byId("password-current");
+      const next = dom.byId("password-new");
+      const body = DR.passwordBody(current.value, next.value);
+      const fits = DR.passwordFits(next.value);
+      current.value = "";
+      next.value = "";
+      if (!fits) {
+        dom.say("password-status", TEXT.passwordShort);
+        return;
+      }
+      const answer = await this.context.api.post(PATHS.password, body);
+      dom.say("password-status", DR.passwordOutcome(answer));
+    }
+  };
+}
+// The three tabs, by the address fragment (#ascolta, #stazioni, #radio),
+// and the sheets, opened by any button with data-open.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const dom = DR.dom;
+
+  // Shows one screen at a time and opens the sheets.
+  DR.Router = class Router {
+    // onSheet(name) is called when a sheet opens, to read what it shows.
+    constructor(onSheet) {
+      this.onSheet = onSheet;
+    }
+
+    // Connects the address, the sheet buttons and the close buttons.
+    bind() {
+      window.addEventListener("hashchange", () => this.show());
+      document.querySelectorAll("[data-open]").forEach((button) =>
+        button.addEventListener("click",
+          () => this.open(button.dataset.open)));
+      document.querySelectorAll("[data-close]").forEach((button) =>
+        button.addEventListener("click",
+          () => button.closest("dialog").close()));
+      this.show();
+    }
+
+    // The screens the radio can serve, in the order of the tabs.
+    screens() {
+      return [...document.querySelectorAll("[data-screen]")]
+        .filter((screen) => screen.dataset.part === undefined ||
+          !screen.dataset.hiddenPart);
+    }
+
+    // Shows the screen of the address, or the first one it can.
+    show() {
+      const screens = this.screens();
+      const wanted = window.location.hash.slice(1);
+      const shown = screens.find((screen) => screen.id === wanted) ||
+        screens[0];
+      document.querySelectorAll("[data-screen]").forEach((screen) =>
+        dom.show(screen, screen === shown));
+      document.querySelectorAll("[data-tab]").forEach((tab) =>
+        tab.setAttribute("aria-current",
+          tab.dataset.tab === shown.id ? "page" : "false"));
+    }
+
+    // Opens a sheet and asks for its values.
+    open(name) {
+      dom.byId(`sheet-${name}`).showModal();
+      this.onSheet(name);
+    }
+  };
+}
+// The page of the radio at its own address. On loading it only reads:
+// nothing is switched on until the person taps (Michele's rule).
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const TIMES = DR.radioTimes;
+  const dom = DR.dom;
+
+  // What each sheet reads when it opens.
+  const SHEET_READS = Object.freeze({
+    sound: ["profile"],
+    outputs: ["mixer"],
+    timer: ["sleep"],
+    speaker: ["speaker", "savedSpeaker"],
+    diag: ["diag"],
+  });
+
+  // Hides every element of a part the radio did not declare; a hidden
+  // screen is marked so that the router skips it.
+  function applyParts(parts) {
+    document.querySelectorAll("[data-part]").forEach((element) => {
+      const shown = parts[element.dataset.part] !== false;
+      dom.show(element, shown);
+      element.dataset.hiddenPart = shown ? "" : "yes";
+    });
+  }
+
+  // The reads that keep the page current, each at its period.
+  function schedule(context, listen, parts) {
+    const { poller, reader } = context;
+    if (parts.listen) {
+      poller.every(TIMES.tunerEveryMs, () => listen.readTuner());
+    }
+    const lifeSigns = parts.battery ? ["health", "battery"] : ["health"];
+    poller.every(TIMES.healthEveryMs, () => reader.refreshAll(lifeSigns));
+    document.addEventListener("visibilitychange", () =>
+      (document.hidden ? poller.stop() : poller.start()));
+    poller.start();
+  }
+
+  // The screens and sheets over one context.
+  function screensOf(context) {
+    return {
+      listen: new DR.ListenScreen(context),
+      stations: new DR.StationsScreen(context),
+      radio: new DR.RadioScreen(context),
+      sheets: new DR.ListenSheets(context),
+      setup: new DR.SetupSheets(context),
+    };
+  }
+
+  // Builds the page and starts reading the radio.
+  DR.startRadioPage = async () => {
+    const state = new DR.RadioState();
+    const api = new DR.RadioApi(window.fetch.bind(window),
+      new DR.RequestQueue());
+    const context = { api, state, reader: new DR.Reader(api, state),
+      poller: new DR.Poller(window) };
+    const screens = screensOf(context);
+    Object.values(screens).forEach((screen) => screen.bind());
+    await context.reader.refresh("version");
+    const parts = DR.partsOf(DR.featureSet(state.get("version")));
+    applyParts(parts);
+    new DR.Router((name) => context.reader.refreshAll(SHEET_READS[name] ||
+      [])).bind();
+    const first = parts.stations ? ["stations"] : [];
+    await context.reader.refreshAll(parts.sound ? [...first, "profile"] :
+      first);
+    schedule(context, screens.listen, parts);
+  };
+
+  if (typeof document !== "undefined" && document.getElementById("listen")) {
+    DR.startRadioPage();
+  }
+}
+</script>
+</body>
+</html>
