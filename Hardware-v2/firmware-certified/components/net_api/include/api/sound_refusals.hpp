@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46F7-22E1-FFDE-1ED3
+// uses-cert: stamp-file GOLD D735-97AC-9B8E-3B35
 /// @file
 /// Why a request of the v6 sound routes is refused, and how a body that
 /// cannot be taken says so.
@@ -48,11 +48,12 @@ enum class SoundRefusal : std::uint8_t {
     HeldDspDownload,
     HeldOta,
     HeldRestart,
+    HeldStandby,
 };
 
-static_assert(std::to_underlying(PortFailure::HeldRestart)
+static_assert(std::to_underlying(PortFailure::HeldStandby)
                       - std::to_underlying(PortFailure::HeldStopping)
-                  == std::to_underlying(SoundRefusal::HeldRestart)
+                  == std::to_underlying(SoundRefusal::HeldStandby)
                       - std::to_underlying(SoundRefusal::HeldStopping),
               "every held failure needs its refusal");
 

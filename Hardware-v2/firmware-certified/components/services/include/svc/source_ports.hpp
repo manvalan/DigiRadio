@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D974-66A4-BB2C-6C0F
+// uses-cert: stamp-file GOLD 535C-B4CE-79F6-BC50
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -34,6 +34,7 @@ enum class SourceError : std::uint8_t {
     HeldDspDownload,
     HeldOta,
     HeldRestart,
+    HeldStandby,
 };
 
 /// Whether the failure is a held sound.

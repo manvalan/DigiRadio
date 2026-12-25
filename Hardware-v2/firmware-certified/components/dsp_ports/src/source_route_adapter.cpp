@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 36F9-D8BC-512F-BE54
+// uses-cert: stamp-file GOLD 9679-8967-7A7A-CFB1
 /// @file
 /// Routes a source of the services to the DSP selector.
 
@@ -34,10 +34,11 @@ namespace {
 /// The failures of a held sound, in the order of the Held errors.
 constexpr std::array kHeldSources{svc::SourceError::HeldStopping,
     svc::SourceError::HeldSleepFade, svc::SourceError::HeldDspDownload,
-    svc::SourceError::HeldOta, svc::SourceError::HeldRestart};
+    svc::SourceError::HeldOta, svc::SourceError::HeldRestart,
+    svc::SourceError::HeldStandby};
 
 static_assert(kHeldSources.size()
-                  == std::to_underlying(dsp::DspError::HeldRestart)
+                  == std::to_underlying(dsp::DspError::HeldStandby)
                       - std::to_underlying(dsp::DspError::HeldStopping) + 1,
               "every held error needs its failure");
 

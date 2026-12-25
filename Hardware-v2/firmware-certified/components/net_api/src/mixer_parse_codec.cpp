@@ -1,13 +1,16 @@
-// uses-cert: stamp-file GOLD 8DA5-6006-DDD6-838C
+// uses-cert: stamp-file GOLD BB07-C130-4BA8-BFC5
 /// @file
 /// The changes of the mixer the app sends.
 
+#include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstddef>
 
 #include "api/json_keys.hpp"
 #include "api/json_reader.hpp"
 #include "api/mixer_codec.hpp"
+#include "api/mixer_constants.hpp"
 #include "api/mixer_keys.hpp"
 #include "mixer_json.hpp"
 
@@ -37,14 +40,18 @@ using Outputs = Kind<dsp::MixerOutput, dsp::mixer::SetOutputLevel,
 
 /// Adds the level of an entry, if it has one.
 template <typename Strip>
-// uses-cert: stamp GOLD 1E9C-87AB-3642-5D7E
+// uses-cert: stamp GOLD 1973-C78D-20E4-1389
 Step readLevel(const JsonObject& entry, typename Strip::Id id,
                Changes& changes)
 {
     const auto db = entry.decimal(keys::kLevelInDb);
     if (db) {
+        const auto level = mixerLevelOf({*db});
+        if (!level) {
+            return std::unexpected(level.error());
+        }
         using Change = typename Strip::SetLevel;
-        changes.emplace_back(Change{id, levelFromDb(*db)});
+        changes.emplace_back(Change{id, *level});
     } else if (db.error() != ApiError::MissingField) {
         return std::unexpected(db.error());
     }
@@ -146,6 +153,20 @@ std::expected<Changes, ApiError> changesOf(const JsonObject& body)
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD 74A2-DA00-5578-B5AF
+std::expected<core::Level<core::ddB>, ApiError> mixerLevelOf(
+    ReadDecibels read)
+{
+    if (!std::isfinite(read.db)) {
+        return std::unexpected(ApiError::OutOfRange);
+    }
+    using Tenth = core::ddB::Scale;
+    const double tenths = std::clamp(read.db * Tenth::den / Tenth::num,
+        -kMixerReadBoundDeciDb, kMixerReadBoundDeciDb);
+    return core::Level<core::ddB>{
+        static_cast<core::Level<core::ddB>::Rep>(std::lround(tenths))};
+}
 
 // uses-cert: stamp GOLD 5B16-CD4B-4A0D-217F
 std::expected<std::vector<dsp::MixerChange>, ApiError> parseMixerChanges(

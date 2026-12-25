@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 37AB-0648-CF52-688A
+// uses-cert: stamp-file GOLD 8E0A-0E6C-4804-9120
 /// @file
 /// The short bodies that only say how a request went.
 #pragma once
 
 #include <string>
 #include <string_view>
+
+#include "api/json_builder.hpp"
 
 namespace api {
 
@@ -18,6 +20,9 @@ namespace api {
 /// The body {"error":"sound_held","reason":reason} of a write refused while
 /// the sound is held.
 [[nodiscard]] std::string soundHeldAnswer(std::string_view reason);
+
+/// The members of that body, for a route that adds its own.
+[[nodiscard]] JsonBuilder soundHeldBody(std::string_view reason);
 
 /// The body {"error":token}, the error body of the legacy firmware. The
 /// token is a short word, never a secret.

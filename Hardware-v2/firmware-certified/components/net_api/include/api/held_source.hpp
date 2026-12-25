@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0060-9373-15E5-FE2F
+// uses-cert: stamp-file GOLD C9A1-2F82-C96D-120A
 /// @file
 /// A source change refused by the held sound, as the routes answer it.
 #pragma once
@@ -11,9 +11,9 @@
 
 namespace api {
 
-static_assert(std::to_underlying(PortFailure::HeldRestart)
+static_assert(std::to_underlying(PortFailure::HeldStandby)
                       - std::to_underlying(PortFailure::HeldStopping)
-                  == std::to_underlying(svc::SourceError::HeldRestart)
+                  == std::to_underlying(svc::SourceError::HeldStandby)
                       - std::to_underlying(svc::SourceError::HeldStopping),
               "every held route needs its failure");
 

@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 01DD-C574-62A7-F540
+// uses-cert: stamp-file GOLD 9046-927A-87A6-E901
 /// @file
 /// The mixer as the app reads it.
 
 #include <cstddef>
+#include <tuple>
 
 #include "api/json_builder.hpp"
 #include "api/json_keys.hpp"
@@ -14,6 +15,26 @@
 namespace api {
 
 namespace {
+
+// serializeMixer walks both lists with the one count, and indexes the
+// strips and the meters by the value of the enum.
+static_assert(std::tuple_size_v<decltype(dsp::MixerCapabilities::inputs)> ==
+                  dsp::kMixerStripCount &&
+              std::tuple_size_v<decltype(dsp::MixerCapabilities::outputs)> ==
+                  dsp::kMixerStripCount,
+              "as many inputs as outputs, and as the count walked");
+static_assert(static_cast<std::size_t>(dsp::MixerInput::Radio) == 0 &&
+              static_cast<std::size_t>(dsp::MixerInput::Bluetooth) == 1 &&
+              static_cast<std::size_t>(dsp::MixerInput::Esp32) == 2 &&
+              dsp::kMixerStripCount ==
+                  static_cast<std::size_t>(dsp::MixerInput::Esp32) + 1,
+              "the meters of the inputs are listed radio, Bluetooth, ESP32");
+static_assert(static_cast<std::size_t>(dsp::MixerOutput::BtSpeaker) == 0 &&
+              static_cast<std::size_t>(dsp::MixerOutput::Toslink) == 1 &&
+              static_cast<std::size_t>(dsp::MixerOutput::Esp32) == 2 &&
+              dsp::kMixerStripCount ==
+                  static_cast<std::size_t>(dsp::MixerOutput::Esp32) + 1,
+              "the outputs are 0 to the count walked");
 
 /// The members every strip starts with.
 // uses-cert: stamp GOLD DCCF-D8E0-5E58-637B
@@ -74,8 +95,15 @@ JsonBuilder outputBody(const MixerView& view, dsp::MixerOutput output)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E528-4316-7C31-1F88
+// uses-cert: stamp GOLD 232E-07B6-3A4A-ED5C
 std::string serializeMixer(
+    const MixerView& view, const std::optional<DspVuView>& meters)
+{
+    return mixerBody(view, meters).str();
+}
+
+// uses-cert: stamp GOLD B1D2-F74E-D6B3-D920
+JsonBuilder mixerBody(
     const MixerView& view, const std::optional<DspVuView>& meters)
 {
     JsonArrayBuilder inputs;
@@ -91,7 +119,7 @@ std::string serializeMixer(
     body.addBool(keys::kSum, {view.capabilities.sum == dsp::SumKind::Sum});
     body.addArray(keys::kInputs, inputs);
     body.addArray(keys::kOutputs, outputs);
-    return body.str();
+    return body;
 }
 
 }  // namespace api

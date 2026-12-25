@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10C6-1842-2FC3-AA56
+// uses-cert: stamp-file GOLD 1D3C-7EA3-4D90-6458
 /// @file
 /// The refusals of the v6 sound routes and the names the app reads.
 #pragma once
@@ -13,7 +13,7 @@ namespace api_test {
 
 using NamedRefusal = std::pair<api::SoundRefusal, std::string_view>;
 
-constexpr std::array<NamedRefusal, 20> kNamedRefusals{{
+constexpr std::array<NamedRefusal, 21> kNamedRefusals{{
     {api::SoundRefusal::FixedLevel, "fixed_level"},
     {api::SoundRefusal::NoMute, "no_mute"},
     {api::SoundRefusal::OutOfRange, "out_of_range"},
@@ -34,6 +34,7 @@ constexpr std::array<NamedRefusal, 20> kNamedRefusals{{
     {api::SoundRefusal::HeldDspDownload, "sound_held"},
     {api::SoundRefusal::HeldOta, "sound_held"},
     {api::SoundRefusal::HeldRestart, "sound_held"},
+    {api::SoundRefusal::HeldStandby, "sound_held"},
 }};
 
 }  // namespace api_test

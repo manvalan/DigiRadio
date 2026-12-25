@@ -1057,6 +1057,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_task_tick_meter_tests.cpp
   dsp_core/dsp_task_tick_sound_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
+  dsp_core/sound_gate_strip_tests.cpp
   dsp_core/sound_gate_tests.cpp
   dsp_core/u14_read_tests.cpp
   dsp_core/u14_service_tests.cpp
@@ -4560,6 +4561,7 @@ add_executable(app_contract_tests
 target_include_directories(app_contract_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
   ${CMAKE_CURRENT_SOURCE_DIR}/net_api
+  ${CMAKE_CURRENT_SOURCE_DIR}/power_core
   ${CMAKE_CURRENT_SOURCE_DIR}/services ../main
   ../components/radio_api/include ../components/composition/include)
 target_compile_definitions(app_contract_tests PRIVATE

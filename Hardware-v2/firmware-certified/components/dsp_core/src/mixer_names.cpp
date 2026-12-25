@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC14-CF86-6491-1DD3
+// uses-cert: stamp-file GOLD 4F93-026C-A6E8-EE67
 /// @file
 /// Names of the mixer.
 
@@ -18,10 +18,11 @@ constexpr std::array kRefusalNames{
     std::string_view{"out_of_range"}, std::string_view{"analog_off"},
     std::string_view{"busy"}, std::string_view{"sound_held"},
     std::string_view{"sound_held"}, std::string_view{"sound_held"},
-    std::string_view{"sound_held"}, std::string_view{"sound_held"}};
+    std::string_view{"sound_held"}, std::string_view{"sound_held"},
+    std::string_view{"sound_held"}};
 
 static_assert(kRefusalNames.size()
-                  == std::to_underlying(MixerRefusal::HeldRestart) + 1,
+                  == std::to_underlying(MixerRefusal::HeldStandby) + 1,
               "every refusal needs its name");
 
 }  // namespace

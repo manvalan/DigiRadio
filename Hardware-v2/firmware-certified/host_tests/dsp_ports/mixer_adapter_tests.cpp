@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD DBD4-89DA-EAE8-1A42
+// uses-cert: stamp-file GOLD 5562-C766-2650-F55E
 /// @file
 /// Host tests of the mixer over the DSP task.
 
 #include <gtest/gtest.h>
 
+#include <array>
+#include <utility>
 #include <variant>
 #include <vector>
 
@@ -135,9 +137,10 @@ TEST(MixerAdapter, HasNoInputMuteWhileTheBeepPlays)
     EXPECT_EQ(view.capabilities.inputs[0].mute, dsp::MuteKind::Unavailable);
 }
 
-/// Each change becomes its command of the DSP task, in order.
-// uses-cert: stamp GOLD 03C7-E43A-63C7-1321
-TEST(MixerAdapter, SendsTheCommandsInOrder)
+/// Each change becomes its command of the DSP task: the two mutes first,
+/// then the two raisings.
+// uses-cert: stamp GOLD EE2F-806F-4C1A-0378
+TEST(MixerAdapter, SendsTheCommandsClosingFirst)
 {
     MixerBench bench;
     bench.run();
@@ -152,13 +155,14 @@ TEST(MixerAdapter, SendsTheCommandsInOrder)
     EXPECT_TRUE(bench.mixer.apply(changes));
     const auto seen = chip.commands();
     ASSERT_EQ(seen.size(), changes.size());
+    EXPECT_TRUE(std::holds_alternative<dsp::Mute>(seen[0]));
+    EXPECT_TRUE(std::holds_alternative<dsp::SetOutputMute>(
+        std::get<dsp::PathCommand>(seen[1])));
     const auto& trim = std::get<dsp::SetSourceTrim>(
-        std::get<dsp::PathCommand>(seen[0]));
+        std::get<dsp::PathCommand>(seen[2]));
     EXPECT_DOUBLE_EQ(trim.gain.decibels(), dsp_ports::test::kWantedTrimDb);
-    EXPECT_TRUE(std::holds_alternative<dsp::Mute>(seen[1]));
-    EXPECT_DOUBLE_EQ(std::get<dsp::SetVolumeDb>(seen[seen.size() - 2]).db,
+    EXPECT_DOUBLE_EQ(std::get<dsp::SetVolumeDb>(seen.back()).db,
                      dsp_ports::test::kWantedVolumeDb);
-    EXPECT_TRUE(std::holds_alternative<dsp::PathCommand>(seen.back()));
 }
 
 /// A refused change stops the whole request.
@@ -205,42 +209,16 @@ TEST(MixerAdapter, TakesEveryRequestOfARunningChip)
     }
 }
 
-/// The refusal of a request whose command the DSP task answers so.
-// uses-cert: stamp GOLD EEF4-D3D6-3CE3-BF79
-MixerRefusal toldWhenTheDspAnswers(dsp::DspError cause)
-{
-    MixerBench bench;
-    bench.run();
-    const ScriptedDsp chip{bench.mailbox, std::unexpected(cause)};
-    return bench.mixer.apply(kTrimChange).error();
-}
-
-/// A held sound is told with the reason the DSP task gave.
-// uses-cert: stamp GOLD 28FA-F85C-E545-6957
-TEST(MixerAdapter, TellsAHeldSoundWithItsReason)
-{
-    using dsp::DspError;
-    EXPECT_EQ(toldWhenTheDspAnswers(DspError::HeldStopping),
-              MixerRefusal::HeldStopping);
-    EXPECT_EQ(toldWhenTheDspAnswers(DspError::HeldSleepFade),
-              MixerRefusal::HeldSleepFade);
-    EXPECT_EQ(toldWhenTheDspAnswers(DspError::HeldDspDownload),
-              MixerRefusal::HeldDspDownload);
-    EXPECT_EQ(toldWhenTheDspAnswers(DspError::HeldOta),
-              MixerRefusal::HeldOta);
-    EXPECT_EQ(toldWhenTheDspAnswers(DspError::HeldRestart),
-              MixerRefusal::HeldRestart);
-}
-
 /// A full queue is busy.
-// uses-cert: stamp GOLD 9441-573A-4EB4-1636
+// uses-cert: stamp GOLD 72A6-C1A9-FAD0-D923
 TEST(MixerAdapter, TellsAFullQueue)
 {
     MixerBench bench;
     bench.run();
     while (bench.mailbox.submit(dsp::Mute{})) {
     }
-    EXPECT_EQ(bench.mixer.apply(kTrimChange).error(), MixerRefusal::Busy);
+    EXPECT_EQ(bench.mixer.apply(kTrimChange).error(),
+              MixerRefusal::Busy);
 }
 
 /// A supply gone meanwhile is told as such.
@@ -253,4 +231,30 @@ TEST(MixerAdapter, TellsASupplyLostWhileSending)
         bench.mailbox, std::unexpected(dsp::DspError::NotPowered)};
     EXPECT_EQ(bench.mixer.apply(kTrimChange).error(),
               MixerRefusal::AnalogOff);
+}
+
+/// A command refused by the gate tells the reason of the hold.
+// NOLINTNEXTLINE
+// uses-cert: stamp GOLD 9F05-249D-9AA7-8362
+TEST(MixerAdapter, TellsWhyTheSoundIsHeld)
+{
+    constexpr std::array kTold{
+        std::pair{dsp::DspError::HeldStopping,
+                  MixerRefusal::HeldStopping},
+        std::pair{dsp::DspError::HeldSleepFade,
+                  MixerRefusal::HeldSleepFade},
+        std::pair{dsp::DspError::HeldDspDownload,
+                  MixerRefusal::HeldDspDownload},
+        std::pair{dsp::DspError::HeldOta, MixerRefusal::HeldOta},
+        std::pair{dsp::DspError::HeldRestart,
+                  MixerRefusal::HeldRestart},
+        std::pair{dsp::DspError::HeldStandby,
+                  MixerRefusal::HeldStandby}};
+    for (const auto& [cause, told] : kTold) {
+        MixerBench bench;
+        bench.run();
+        const ScriptedDsp chip{bench.mailbox, std::unexpected(cause)};
+        EXPECT_EQ(bench.mixer.apply(kTrimChange).error(),
+                  told);
+    }
 }

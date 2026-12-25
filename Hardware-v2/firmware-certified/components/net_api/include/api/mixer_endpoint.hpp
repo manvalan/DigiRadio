@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 12ED-A0DF-D93E-AA22
+// uses-cert: stamp-file GOLD 5E6B-5A33-456E-DB1B
 /// @file
 /// GET and PUT /api/audio/mixer.
 #pragma once
 
 #include "api/command_gate.hpp"
+#include "api/json_builder.hpp"
 #include "api/level_meters.hpp"
 #include "api/mixer.hpp"
 #include "boot/endpoint.hpp"
@@ -20,9 +21,12 @@ struct MixerPorts {
 };
 
 /// GET answers the mixer and changes nothing: it always answers, with the
-/// meters null when they cannot be read. PUT makes all the changes or
-/// answers 409 {"error":refusal}.
-// uses-cert: stamp GOLD 8D53-4292-99DE-E54C
+/// meters null when they cannot be read. PUT makes all the changes, or
+/// answers 409 {"error":refusal} with none made. A change that would open or
+/// raise a held sound answers 409 {"error":"sound_held","reason":...,
+/// "mixer":...}: what closes or lowers was made first, and "mixer" is the
+/// body of GET as it then is.
+// uses-cert: stamp GOLD CD1B-3A68-EBCE-88AC
 class MixerEndpoint final : public boot::IEndpoint {
 public:
     /// The ports and the gate must outlive the endpoint.
@@ -40,6 +44,9 @@ private:
     [[nodiscard]] boot::HttpResponse read(
         const boot::HttpRequest& request) const;
     [[nodiscard]] boot::HttpResponse write(const boot::HttpRequest& request);
+    [[nodiscard]] boot::HttpResponse refused(
+        dsp::MixerRefusal refusal) const;
+    [[nodiscard]] JsonBuilder shown() const;
 
     MixerPorts ports_;
     const ICommandGate& gate_;

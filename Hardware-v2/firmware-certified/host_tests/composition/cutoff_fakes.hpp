@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6975-A525-5C66-9155
+// uses-cert: stamp-file GOLD 14DD-16A9-357C-A8BA
 /// @file
 /// Test doubles of what the battery cut-off acts on: the standby and the
 /// state of the update.
@@ -7,6 +7,7 @@
 #include <expected>
 
 #include "boot/wifi_roaming.hpp"
+#include "../sound_hold_fake.hpp"
 #include "composition/battery_cutoff.hpp"
 #include "fake_gpio_pin.hpp"
 #include "svc/sleep_desk.hpp"
@@ -66,13 +67,18 @@ public:
 };
 
 /// All of them, with the ports the start is given.
-// uses-cert: stamp GOLD 3C21-E01D-6872-AD5C
+// uses-cert: stamp GOLD 6764-8D4D-81C4-FFE8
 struct FakeCutoff {
     /// The ports over the two fakes.
-    // uses-cert: stamp GOLD EBB8-A02E-F480-0B2F
-    composition::CutoffPorts ports() { return {standby, update, desk}; }
+    // uses-cert: stamp GOLD 1350-C3E4-6164-8831
+    composition::CutoffPorts ports()
+    {
+        return {standby, update, desk, asleep};
+    }
 
     RecordingStandby standby;
+    /// The hold of the standby.
+    hold_test::FakeSoundHold asleep;
     FakeOtaState update;
     PoweredSupply supply;
     /// The mailbox of the sleep timer.

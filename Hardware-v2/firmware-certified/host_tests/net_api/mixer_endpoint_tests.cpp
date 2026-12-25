@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 156A-1643-947D-E21F
+// uses-cert: stamp-file GOLD 5BE6-3E28-52CA-B82E
 /// @file
 /// GET and PUT /api/audio/mixer.
 
 #include <gtest/gtest.h>
 
+#include <limits>
 #include <string>
 #include <variant>
 
@@ -133,20 +134,6 @@ TEST(MixerApi, ARefusalIs409WithItsName)
     EXPECT_EQ(response.body, R"({"error":"fixed_level"})");
 }
 
-// uses-cert: stamp GOLD 20B2-E931-A453-3102
-TEST(MixerApi, AHeldSoundIs409SoundHeldWithItsReason)
-{
-    Rig rig;
-    rig.mixer.refusal = dsp::MixerRefusal::HeldSleepFade;
-
-    const auto response =
-        put(rig, R"({"inputs":[{"id":"radio","muted":false}]})");
-
-    EXPECT_EQ(response.status, HttpStatus::Conflict);
-    EXPECT_EQ(response.body,
-              R"({"error":"sound_held","reason":"sleep_fade"})");
-}
-
 // uses-cert: stamp GOLD D5AC-AE00-C2D7-DB92
 TEST(MixerApi, ALevelBeyondEveryStripIsStillALevel)
 {
@@ -200,4 +187,47 @@ TEST(MixerApi, ARefusedCommandAsksNothing)
     api_test::expectNotServed(rig.endpoint, HttpMethod::Post);
     EXPECT_EQ(rig.mixer.applied, 0);
     EXPECT_EQ(rig.meters.reads, 0);
+}
+
+// uses-cert: stamp GOLD 698A-E7B3-2F2E-120E
+TEST(MixerApi, ANumberThatIsNotFiniteIsNotALevel)
+{
+    using Limits = std::numeric_limits<double>;
+    for (const double db : {Limits::quiet_NaN(), Limits::infinity(),
+                            -Limits::infinity()}) {
+        const auto level = api::mixerLevelOf({db});
+
+        ASSERT_FALSE(level) << db;
+        EXPECT_EQ(level.error(), api::ApiError::OutOfRange) << db;
+    }
+}
+
+// The reader takes only the numbers of JSON: no text gives NaN or infinity.
+// uses-cert: stamp GOLD 1110-B3C7-459A-F2EB
+TEST(MixerApi, ATextCannotCarryANumberThatIsNotFinite)
+{
+    for (const std::string text : {"NaN", "Infinity", "-Infinity", "-nan"}) {
+        expectBadRequest(R"({"inputs":[{"id":"radio","level_db":)" + text +
+                             "}]}",
+                         "invalid_json");
+    }
+    expectBadRequest(R"({"inputs":[{"id":"radio","level_db":1e400}]})",
+                     "missing_field");
+}
+
+// NOLINTNEXTLINE
+// uses-cert: stamp GOLD D01E-7387-F569-F0C0
+TEST(MixerApi, AHeldSoundIs409SoundHeldWithItsReason)
+{
+    Rig rig;
+    rig.meters.bars = api_test::sampleVu();
+    rig.mixer.refusal = dsp::MixerRefusal::HeldOta;
+
+    const auto response =
+        put(rig, R"({"inputs":[{"id":"radio","muted":false}]})");
+
+    EXPECT_EQ(response.status, HttpStatus::Conflict);
+    EXPECT_EQ(response.body,
+        std::string{R"({"error":"sound_held","reason":"ota","mixer":)"}
+            + kMixer + "}");
 }

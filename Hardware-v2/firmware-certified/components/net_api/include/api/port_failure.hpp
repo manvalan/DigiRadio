@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6318-8717-0F60-D2EF
+// uses-cert: stamp-file GOLD 9378-BB1B-DB12-528E
 /// @file
 /// Why a port of the HTTP layer could not serve a call.
 #pragma once
@@ -37,7 +37,8 @@ enum class PortFailure {
     HeldSleepFade,
     HeldDspDownload,
     HeldOta,
-    HeldRestart
+    HeldRestart,
+    HeldStandby
 };
 
 }  // namespace api

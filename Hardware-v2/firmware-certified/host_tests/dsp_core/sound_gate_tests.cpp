@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E45-0473-1E0C-C829
+// uses-cert: stamp-file GOLD E7B8-42CD-3077-1740
 /// @file
 /// Host tests of the one gate of the sound: the reasons, the rule and what
 /// the DSP task refuses.
@@ -9,11 +9,7 @@
 #include <optional>
 #include <vector>
 
-#include "dsp/factory_presets.hpp"
-#include "dsp/factory_scenes.hpp"
 #include "dsp/sound_gate.hpp"
-#include "mix_desk_test_constants.hpp"
-#include "strip_bench.hpp"
 #include "eq_test_constants.hpp"
 #include "sound_gate_constants.hpp"
 #include "task_bench.hpp"
@@ -29,9 +25,33 @@ using dsp::test::kBelowStart;
 using dsp::test::kGateHigher;
 using dsp::test::kGateLower;
 using dsp::test::kGateNow;
-using dsp::test::kGateTrimHigher;
-using dsp::test::kGateTrimLower;
-using dsp::test::kGateTrimNow;
+
+/// A chip at kGateNow whose mixer was not read.
+// uses-cert: stamp GOLD 8796-31C5-704A-E230
+dsp::HeldLevels heldNow()
+{
+    return {dsp::ChipVolume{kGateNow}, std::nullopt, std::nullopt};
+}
+
+/// A chip read with the radio trimmed above Bluetooth.
+// uses-cert: stamp GOLD EB1E-8946-8D27-AC99
+dsp::HeldLevels heldTrims()
+{
+    const auto high = dsp::TrimGain::make(dsp::test::kRadioTrim).value();
+    const auto low = dsp::TrimGain::make(dsp::test::kBluetoothTrim).value();
+    return {dsp::ChipVolume{kGateNow},
+        dsp::MixerChipState{{high, low, low}, dsp::MuteState::Passing},
+        std::nullopt};
+}
+
+/// A trim of one input.
+// uses-cert: stamp GOLD 19E4-E2DF-DDCF-FACE
+dsp::AudioCommand trimTo(dsp::TrimInput input, double decibels)
+{
+    return dsp::PathCommand{dsp::SetSourceTrim{
+        input, dsp::TrimGain::make(decibels).value()}};
+}
+
 
 /// A change of each kind of the sound.
 // uses-cert: stamp GOLD 472D-5B98-064C-B243
@@ -85,6 +105,16 @@ std::vector<dsp::AudioCommand> opening()
     return all;
 }
 
+/// Every command that opens or raises the running bench.
+// uses-cert: stamp GOLD D788-D32C-5D7C-55AB
+std::vector<dsp::AudioCommand> openingOnTheBench()
+{
+    std::vector<dsp::AudioCommand> all = opening();
+    all.front() = dsp::SetVolumeDb{kAboveStart};
+    all.erase(std::next(all.begin()));
+    return all;
+}
+
 /// Every command that only closes or lowers.
 // uses-cert: stamp GOLD 4F28-009C-ED3F-BBEE
 std::vector<dsp::AudioCommand> closing()
@@ -95,62 +125,19 @@ std::vector<dsp::AudioCommand> closing()
         dsp::PathCommand{dsp::SetDucking{dsp::DuckState::On, depth}}};
 }
 
-/// A trim of the radio input.
-// uses-cert: stamp GOLD 0280-5EAB-3C47-6D79
-dsp::AudioCommand radioTrim(double decibels)
+/// The radio trimmed at kBluetoothTrim: above it is refused, below passes.
+// uses-cert: stamp GOLD 05E0-BE93-C3EE-0266
+void expectTrimHeldAt(TaskBench& bench)
 {
-    return dsp::PathCommand{dsp::SetSourceTrim{
-        dsp::TrimInput::Radio, dsp::TrimGain::make(decibels).value()}};
-}
-
-/// A chip whose inputs are all at one trim.
-// uses-cert: stamp GOLD B59F-0E7B-F380-F5BE
-dsp::MixerChipState chipAtTheTrim()
-{
-    const auto trim = dsp::TrimGain::make(kGateTrimNow).value();
-    return {{trim, trim, trim}, dsp::MuteState::Passing};
+    const auto above = bench.served(
+        trimTo(dsp::TrimInput::Radio, dsp::test::kBetweenTrims));
+    ASSERT_FALSE(above);
+    EXPECT_EQ(above.error(), DspError::HeldRestart);
+    EXPECT_TRUE(bench.served(
+        trimTo(dsp::TrimInput::Radio, dsp::test::kBelowBluetooth)));
 }
 
 }  // namespace
-
-/// The level of an input is lowered through the mixer while the sound is
-/// held; raising it, or writing the same, is refused.
-// uses-cert: stamp GOLD 6BA6-D916-9290-2D65
-TEST(SoundGate, PassesOnlyATrimBelowWhatTheInputHas)
-{
-    const dsp::MixerChipState chip = chipAtTheTrim();
-    EXPECT_FALSE(
-        dsp::opensSound(radioTrim(kGateTrimLower), kGateNow, &chip));
-    EXPECT_TRUE(dsp::opensSound(radioTrim(kGateTrimNow), kGateNow, &chip));
-    EXPECT_TRUE(
-        dsp::opensSound(radioTrim(kGateTrimHigher), kGateNow, &chip));
-    EXPECT_TRUE(dsp::opensSound(radioTrim(kGateTrimLower), kGateNow));
-}
-
-// uses-cert: stamp GOLD 7C36-A57F-9B43-4245
-TEST(SoundGate, ALoweredInputPassesInTheTaskWhileHeld)
-{
-    TaskBench bench;
-    bench.task.tick();
-    bench.hold.hold(HoldReason::Stopping);
-    EXPECT_TRUE(bench.served(radioTrim(kGateTrimLower)));
-    EXPECT_EQ(bench.served(radioTrim(0)).error(), DspError::HeldStopping);
-}
-
-/// The change of source crosses two inputs: it is refused whole, so nothing
-/// of it reaches the chip.
-// uses-cert: stamp GOLD 17F4-32CF-1BA3-36DC
-TEST(SoundGate, ASourceChangeIsRefusedWholeWhileHeld)
-{
-    TaskBench bench;
-    bench.task.tick();
-    bench.hold.hold(HoldReason::SleepFade);
-    const auto before = bench.board.bus.writes().size();
-    EXPECT_EQ(bench.served(dsp::SetSourceIndex{dsp::SourceIndex::Bluetooth})
-                  .error(),
-        DspError::HeldSleepFade);
-    EXPECT_EQ(bench.board.bus.writes().size(), before);
-}
 
 // uses-cert: stamp GOLD 1BCD-EE37-B1F7-8FE8
 TEST(SoundHold, TellsTheFirstReasonAndKeepsTheOthers)
@@ -168,29 +155,29 @@ TEST(SoundHold, TellsTheFirstReasonAndKeepsTheOthers)
     EXPECT_EQ(hold.reason(), std::nullopt);
 }
 
-// uses-cert: stamp GOLD D991-7AB9-3865-1BB2
+// uses-cert: stamp GOLD DA48-3FE9-75ED-C57F
 TEST(SoundGate, RefusesWhatOpensOrRaises)
 {
     for (const auto& command : opening()) {
-        EXPECT_TRUE(dsp::opensSound(command, kGateNow)) << command.index();
+        EXPECT_TRUE(dsp::opensSound(command, heldNow())) << command.index();
     }
 }
 
-// uses-cert: stamp GOLD 3924-4015-258C-9C4D
+// uses-cert: stamp GOLD 290D-AB23-448F-72B9
 TEST(SoundGate, PassesWhatClosesOrLowers)
 {
     for (const auto& command : closing()) {
-        EXPECT_FALSE(dsp::opensSound(command, kGateNow)) << command.index();
+        EXPECT_FALSE(dsp::opensSound(command, heldNow())) << command.index();
     }
 }
 
-// uses-cert: stamp GOLD C288-75E0-9A5C-9302
+// uses-cert: stamp GOLD E862-92C7-1052-296C
 TEST(SoundGate, RefusesAVolumeWhenTheCurrentOneIsUnknown)
 {
-    EXPECT_TRUE(dsp::opensSound(dsp::SetVolumeDb{kGateLower}, std::nullopt));
+    EXPECT_TRUE(dsp::opensSound(dsp::SetVolumeDb{kGateLower}, {}));
 }
 
-// uses-cert: stamp GOLD 9290-9C2F-5932-0FBC
+// uses-cert: stamp GOLD 51A3-E6AA-F732-B12F
 TEST(SoundGate, NamesAnErrorForEachReason)
 {
     EXPECT_EQ(dsp::heldError(HoldReason::Stopping), DspError::HeldStopping);
@@ -199,6 +186,87 @@ TEST(SoundGate, NamesAnErrorForEachReason)
         dsp::heldError(HoldReason::DspDownload), DspError::HeldDspDownload);
     EXPECT_EQ(dsp::heldError(HoldReason::Ota), DspError::HeldOta);
     EXPECT_EQ(dsp::heldError(HoldReason::Restart), DspError::HeldRestart);
+    EXPECT_EQ(dsp::heldError(HoldReason::Standby), DspError::HeldStandby);
+}
+
+/// In standby nothing opens or raises and nothing reaches the chip, while
+/// what closes or lowers passes.
+// uses-cert: stamp GOLD 9754-3A4B-EF1F-4605
+TEST(SoundGate, TheStandbyHoldsWhatOpens)
+{
+    TaskBench bench;
+    bench.task.tick();
+    bench.hold.hold(HoldReason::Standby);
+    const auto before = bench.board.bus.writes().size();
+    for (const auto& command : openingOnTheBench()) {
+        EXPECT_EQ(bench.served(command).error(), DspError::HeldStandby)
+            << command.index();
+    }
+    EXPECT_EQ(bench.board.bus.writes().size(), before);
+    EXPECT_TRUE(bench.served(dsp::Mute{}));
+    EXPECT_TRUE(bench.served(dsp::SetVolumeDb{kBelowStart}));
+}
+
+// uses-cert: stamp GOLD 68A9-BA12-A2C1-B933
+TEST(SoundGate, ATrimPassesOnlyBelowTheOneTheInputHas)
+{
+    using dsp::TrimInput;
+    const auto held = heldTrims();
+    EXPECT_FALSE(dsp::opensSound(
+        trimTo(TrimInput::Radio, dsp::test::kBetweenTrims), held));
+    EXPECT_TRUE(dsp::opensSound(
+        trimTo(TrimInput::Bluetooth, dsp::test::kBetweenTrims), held));
+    EXPECT_TRUE(dsp::opensSound(
+        trimTo(TrimInput::Radio, dsp::test::kRadioTrim), held));
+    EXPECT_TRUE(dsp::opensSound(
+        trimTo(TrimInput::Radio, dsp::test::kAboveRadio), held));
+    EXPECT_FALSE(dsp::opensSound(
+        trimTo(TrimInput::Esp32, dsp::test::kBelowBluetooth), held));
+}
+
+// uses-cert: stamp GOLD 9F56-A0D5-E4BB-295B
+TEST(SoundGate, RefusesATrimWhenTheMixerIsUnknown)
+{
+    EXPECT_TRUE(dsp::opensSound(
+        trimTo(dsp::TrimInput::Radio, dsp::test::kBelowBluetooth),
+        heldNow()));
+}
+
+/// The levels the gate knows of program v6 are those the firmware gave: a
+/// download writes them again, and what was not read since is not known.
+// uses-cert: stamp GOLD 1CF2-D828-3AB5-4A40
+TEST(SoundGate, KnowsTheTrimsAgainAfterADownload)
+{
+    TaskBench bench;
+    bench.task.tick();
+    ASSERT_TRUE(bench.served(
+        trimTo(dsp::TrimInput::Radio, dsp::test::kBluetoothTrim)));
+    bench.hold.hold(HoldReason::Restart);
+    ASSERT_TRUE(bench.service.beginMaintenance());
+    bench.task.tick();
+    EXPECT_EQ(bench.snapshot.mixer(), std::nullopt);
+    bench.service.endMaintenance();
+    bench.task.tick();
+    bench.task.tick();
+    expectTrimHeldAt(bench);
+}
+
+/// The same after the analog supply went and came back.
+// uses-cert: stamp GOLD 4FB2-0D4E-35D0-A608
+TEST(SoundGate, KnowsTheTrimsAgainAfterAPowerCycle)
+{
+    TaskBench bench;
+    bench.task.tick();
+    ASSERT_TRUE(bench.served(
+        trimTo(dsp::TrimInput::Radio, dsp::test::kBluetoothTrim)));
+    bench.hold.hold(HoldReason::Restart);
+    bench.board.power.switchOff();
+    bench.task.tick();
+    EXPECT_EQ(bench.snapshot.mixer(), std::nullopt);
+    bench.board.power.switchOn();
+    bench.task.tick();
+    bench.task.tick();
+    expectTrimHeldAt(bench);
 }
 
 // uses-cert: stamp GOLD A4D2-1ECE-0ACF-3C20
@@ -281,99 +349,29 @@ TEST(SoundGate, AnUpdateBegunWithinTheTickRefusesItsCommand)
     EXPECT_EQ(bench.served(dsp::Unmute{}).error(), DspError::HeldOta);
 }
 
-namespace {
-
-namespace scene = dsp::mixer::scene;
-
-/// An edit of one change.
-// uses-cert: stamp GOLD 187A-EBE7-0198-7E9A
-dsp::AudioCommand editOf(scene::SceneChange change)
-{
-    return dsp::mixer::MixCommand{dsp::mixer::EditScene{{change}}};
-}
-
-/// Whether the command opens over the radio scene.
-// uses-cert: stamp GOLD 6482-3D6D-1EEF-EB9E
-bool opensOverRadio(const dsp::AudioCommand& command)
-{
-    const auto playing =
-        dsp::mixer::factoryScene(dsp::mixer::FactoryScene::Radio);
-    return dsp::opensSound(command, kGateNow, nullptr, &playing);
-}
-
-}  // namespace
-
-// uses-cert: stamp GOLD 2FD5-82FE-2841-4C20
-TEST(SoundGate, ChangesOfStripsThatOnlyCloseOrLowerPass)
-{
-    const auto lower = dsp::test::stripGain(dsp::test::kMixLoweredLevel);
-    for (const scene::SceneChange& change :
-         {scene::SceneChange{scene::SetInputMute{dsp::MixerInput::Radio,
-                                                 dsp::MuteState::Muted}},
-          scene::SceneChange{scene::SetOutputMute{dsp::MixerOutput::Esp32,
-                                                  dsp::MuteState::Muted}},
-          scene::SceneChange{scene::SetOutputPower{
-              dsp::MixerOutput::Toslink, dsp::mixer::OutputPower::Off}},
-          scene::SceneChange{scene::SetInputLevel{dsp::MixerInput::Radio,
-                                                  lower}},
-          scene::SceneChange{scene::SetOutputLevel{dsp::MixerOutput::Esp32,
-                                                   lower}}}) {
-        EXPECT_FALSE(opensOverRadio(editOf(change))) << change.index();
-    }
-}
-
-// uses-cert: stamp GOLD A624-FFFB-FC09-C551
-TEST(SoundGate, ChangesOfStripsThatOpenOrRaiseDoNot)
-{
-    const auto higher = dsp::test::stripGain(dsp::test::kMixRaisedLevel);
-    for (const scene::SceneChange& change :
-         {scene::SceneChange{scene::SetInputMute{dsp::MixerInput::Radio,
-                                                 dsp::MuteState::Passing}},
-          scene::SceneChange{scene::SetOutputPower{
-              dsp::MixerOutput::Toslink, dsp::mixer::OutputPower::On}},
-          scene::SceneChange{scene::SetInputLevel{dsp::MixerInput::Radio,
-                                                  higher}},
-          scene::SceneChange{scene::SetOutputRouting{
-              dsp::MixerOutput::Esp32, dsp::mixer::StereoRouting::Mono}}}) {
-        EXPECT_TRUE(opensOverRadio(editOf(change))) << change.index();
-    }
-}
-
-// uses-cert: stamp GOLD B0B2-EE7B-2B8F-4B4F
-TEST(SoundGate, ASceneACurveAndACorrectionAreOpenings)
-{
-    const auto radio = dsp::mixer::FactoryScene::Radio;
-    EXPECT_TRUE(opensOverRadio(dsp::mixer::MixCommand{
-        dsp::mixer::RecallScene{radio, dsp::mixer::factoryScene(radio)}}));
-    EXPECT_TRUE(opensOverRadio(dsp::mixer::MixCommand{dsp::mixer::ShapeEq{
-        dsp::factoryCurve(dsp::FactoryPreset::Neutral), std::nullopt}}));
-    EXPECT_TRUE(opensOverRadio(dsp::mixer::MixCommand{
-        dsp::mixer::LoadCorrection{dsp::SpeakerCorrection::flat(
-            dsp::MixerOutput::Toslink)}}));
-}
-
-/// With the scene not known no change of level can be told a lowering.
-// uses-cert: stamp GOLD 3627-CD51-C3F7-F404
-TEST(SoundGate, ALevelOverAnUnknownSceneIsAnOpening)
-{
-    const auto lower = dsp::test::stripGain(dsp::test::kMixLoweredLevel);
-    EXPECT_TRUE(dsp::opensSound(editOf(scene::SetInputLevel{
-        dsp::MixerInput::Radio, lower}), kGateNow));
-}
-
-/// The task answers a mixer command of a held sound without touching the
-/// bus.
-// uses-cert: stamp GOLD DE68-9EE9-0A9B-05C2
-TEST(SoundGate, TheTaskRefusesASceneWhileTheSoundIsHeld)
+// uses-cert: stamp GOLD E07A-B13F-E0A0-BB04
+TEST(SoundGate, ALoweredInputPassesInTheTaskWhileHeld)
 {
     TaskBench bench;
     bench.task.tick();
     bench.hold.hold(HoldReason::Stopping);
+    EXPECT_TRUE(bench.served(trimTo(dsp::TrimInput::Radio,
+        dsp::test::kBelowBluetooth)));
+    EXPECT_EQ(bench.served(trimTo(dsp::TrimInput::Radio, 0)).error(),
+        DspError::HeldStopping);
+}
+
+/// The change of source crosses two inputs: it is refused whole, so nothing
+/// of it reaches the chip.
+// uses-cert: stamp GOLD 17F4-32CF-1BA3-36DC
+TEST(SoundGate, ASourceChangeIsRefusedWholeWhileHeld)
+{
+    TaskBench bench;
+    bench.task.tick();
+    bench.hold.hold(HoldReason::SleepFade);
     const auto before = bench.board.bus.writes().size();
-    const auto radio = dsp::mixer::FactoryScene::Radio;
-    const auto done = bench.served(dsp::mixer::MixCommand{
-        dsp::mixer::RecallScene{radio, dsp::mixer::factoryScene(radio)}});
-    ASSERT_FALSE(done);
-    EXPECT_EQ(done.error(), DspError::HeldStopping);
+    EXPECT_EQ(bench.served(dsp::SetSourceIndex{dsp::SourceIndex::Bluetooth})
+                  .error(),
+        DspError::HeldSleepFade);
     EXPECT_EQ(bench.board.bus.writes().size(), before);
 }

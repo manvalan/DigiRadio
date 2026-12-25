@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 12C2-19DE-7FCC-C82D
+// uses-cert: stamp-file GOLD 4202-EF89-8C00-4A80
 /// @file
 /// The strips of the mixer and what a program lets each of them do.
 #pragma once
@@ -41,6 +41,7 @@ enum class MixerRefusal : std::uint8_t {
     HeldDspDownload,
     HeldOta,
     HeldRestart,
+    HeldStandby,
 };
 
 /// The levels a strip may be at, both ends included.

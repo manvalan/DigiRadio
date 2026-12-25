@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0E4-EA0A-EB5B-64A8
+// uses-cert: stamp-file GOLD B68D-2A7B-B226-06B2
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -78,7 +78,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD F2DF-8A79-CB8C-3084
+// uses-cert: stamp GOLD 1F17-AD5E-0E42-4B35
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick. The sweeper must outlive the
@@ -98,7 +98,8 @@ public:
     /// left. The meters are swept, when due, only in Running and not within
     /// kMeterQuietAfterCommand of a command or of a start. While the sound
     /// is held a command that opensSound is answered with the Held error of
-    /// the reason, without touching the bus.
+    /// the reason: nothing of it reaches the bus but what closingPartOf it
+    /// gives, which is carried out first.
     void tick();
 
 private:
@@ -111,8 +112,16 @@ private:
     void publishOptical(const PlayingSound& playing);
     void followChip(DspState state);
     void followUpdate();
-    [[nodiscard]] std::optional<DspError> heldRefusal(
-        const AudioCommand& command);
+    /// A command as the gate lets it through.
+    // uses-cert: stamp GOLD C811-88D0-2807-80F4
+    struct Gated {
+        /// What to carry out: nothing, all of it or what of it closes.
+        std::optional<AudioCommand> run;
+        /// The answer of a command the held sound refuses.
+        std::optional<DspError> refusal;
+    };
+
+    [[nodiscard]] Gated gated(AudioCommand command);
 
     DspTaskPorts ports_;
     MeterSweeper& meters_;
