@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 3117-59DA-D9B2-2285
+// uses-cert: stamp-file GOLD 6D77-6BD7-7410-BDC0
 /// @file
 /// Poles, terms and points of the speaker correction tests.
 #pragma once
 
 #include <array>
 #include <cstddef>
+
+#include "core/quantity.hpp"
 
 namespace dsp::test {
 
@@ -34,5 +36,21 @@ constexpr double kDistinctA2 = -0.0625;
 
 /// A stage nothing like the pass-through.
 constexpr double kHalfGain = 0.5;
+
+/// A peak of +6 dB at 1 kHz, Q 1.41, at 48 kHz, in the text-book form of a
+/// room-correction tool (RBJ cookbook, worked out outside this code).
+constexpr double kRewB0 = 1.0315779106167673;
+constexpr double kRewB1 = -1.9199761435975966;
+constexpr double kRewB2 = 0.9049656314387664;
+constexpr double kRewA1 = -1.9199761435975966;
+constexpr double kRewA2 = 0.9365435420555338;
+
+/// The same band for the designer.
+constexpr core::Frequency<core::Hz> kRewCentre{1000};
+constexpr double kRewQ = 1.41;
+constexpr core::Level<core::ddB> kRewGain{60};
+
+/// How close the two responses must be: the words are rounded.
+constexpr double kImportToleranceDb = 0.001;
 
 }  // namespace dsp::test

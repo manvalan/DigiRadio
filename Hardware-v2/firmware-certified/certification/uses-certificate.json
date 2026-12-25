@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3449
+      "gold": 3452
     },
     "class": {
-      "gold": 3834
+      "gold": 3835
     },
     "function": {
-      "gold": 14500
+      "gold": 14506
     }
   },
   "failures": {},
@@ -101602,6 +101602,58 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/include/dsp/imported_biquad.hpp",
+      "path": "components/dsp_core/include/dsp/imported_biquad.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        38
+      ],
+      "sha256": "9c0be112412a75290fea267a8c8e47dd61832b73ff82e28565b106914844e954",
+      "metrics": {
+        "length_lines": 36,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "14F0-2B5F-7C2C-45BB",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::ImportedBiquad",
+          "path": "components/dsp_core/include/dsp/imported_biquad.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            29
+          ],
+          "sha256": "9b69dfd3fda89d6ca470b474afcd482a3a31627251b19f765368900d5575c45f",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1DB1-3F9D-BEB3-234E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/include/dsp/level_meter.hpp",
       "path": "components/dsp_core/include/dsp/level_meter.hpp",
       "language": "cpp",
@@ -119419,6 +119471,102 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/src/imported_biquad.cpp",
+      "path": "components/dsp_core/src/imported_biquad.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        23
+      ],
+      "sha256": "43adc6156086f6042b68a8ea5f35850a9793702cb8c210d79383f40bd59a08e8",
+      "metrics": {
+        "length_lines": 20,
+        "max_line_width": 64,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B7E4-930A-85B2-6BBE",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp::programBiquad",
+          "path": "components/dsp_core/src/imported_biquad.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            14
+          ],
+          "sha256": "0b62d22eed0891ed2a0145e6e550ab6f079465ab80fe6837ddfd55386481fc1e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AF43-C396-A98B-A896",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::importCoeffs",
+          "path": "components/dsp_core/src/imported_biquad.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            21
+          ],
+          "sha256": "51f697d3f7aab54ed24cb8c666eb40d59a42ae6f18f797c840905bb646265671",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "70CD-BF3E-09B1-D071",
+          "children": []
         }
       ]
     },
@@ -455557,12 +455705,12 @@
       "language": "cpp",
       "lines": [
         2,
-        38
+        56
       ],
-      "sha256": "db3b35821712b8dcda256bfb07434423c31bbd6699d12eb9f2bb3e4cc509b9e6",
+      "sha256": "2911a5027a21347716f124ccfc975ece2356c677352d67f090ab43b6754a5b40",
       "metrics": {
-        "length_lines": 37,
-        "max_line_width": 69,
+        "length_lines": 55,
+        "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -455572,7 +455720,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3117-59DA-D9B2-2285",
+      "stamp": "6D77-6BD7-7410-BDC0",
       "children": []
     },
     {
@@ -465674,6 +465822,172 @@
           "level": "gold",
           "certified": true,
           "stamp": "F0CC-D010-07FA-0DCE",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_core/imported_biquad_tests.cpp",
+      "path": "host_tests/dsp_core/imported_biquad_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        77
+      ],
+      "sha256": "3e4778292e0ce6d1ab343853201887e0b7a51b901f939f71de126f3eb46ce6c3",
+      "metrics": {
+        "length_lines": 72,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "55F2-6A73-F310-9941",
+      "children": [
+        {
+          "kind": "function",
+          "name": "designedPeak",
+          "path": "host_tests/dsp_core/imported_biquad_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            38
+          ],
+          "sha256": "a39a914667f204e07af7295d1d27591187fd3cb4f36d4f53314d74f8feda75dc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 9,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A7D0-CB34-D841-9FE4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "filterOfWords",
+          "path": "host_tests/dsp_core/imported_biquad_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            49
+          ],
+          "sha256": "1317f1a1100d55bf89f461ad492f4220584d0d46b5a4cbf631257fcc7c1ce20e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3AE9-3155-8495-20DC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ImportedBiquad,RespondsAsTheDesignedFilter)",
+          "path": "host_tests/dsp_core/imported_biquad_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            67
+          ],
+          "sha256": "3b01d4e21f9b12197725e347f5605b6e123792813a26ae6b166f9a68ae9cd629",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ADC5-2930-8399-3BDA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ImportedBiquad,RefusesAnUnstableStage)",
+          "path": "host_tests/dsp_core/imported_biquad_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            71,
+            77
+          ],
+          "sha256": "f0b5c729fd944f1544eeb3c9108494f9ffb0a9da05d8a1aca87b3b6369d92434",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C90E-6E16-10FF-D1F6",
           "children": []
         }
       ]
@@ -693985,5 +694299,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "AAF3-D780-122E-33BC"
+  "certificate_id": "1ED7-721E-625C-6CE9"
 }

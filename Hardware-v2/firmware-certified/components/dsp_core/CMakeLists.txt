@@ -63,6 +63,7 @@ idf_component_register(SRCS
     "src/bridge_controller.cpp"
     "src/biquad.cpp"
     "src/biquad_coeffs.cpp"
+    "src/imported_biquad.cpp"
     "src/eq_settings.cpp"
     "src/eq_words.cpp"
     "src/eq_writer.cpp"
