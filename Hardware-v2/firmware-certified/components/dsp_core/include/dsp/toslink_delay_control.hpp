@@ -14,7 +14,7 @@ namespace dsp {
 
 /// Writes the delay of both channels under the source mute, since a delay
 /// that changes while playing clicks.
-// uses-cert: stamp GOLD 024D-9F7C-40CA-DDDB
+// uses-cert: stamp GOLD 143D-EAA8-D2D5-0503
 class ToslinkDelayControl {
 public:
     /// Uses both, which must outlive this object.

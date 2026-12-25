@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C60-5CB6-4F13-53A3
+// uses-cert: stamp-file GOLD 24A7-8437-9152-D0E8
 /// @file
 /// Ranges and switch words of the sound commands. Values only: no function
 /// lives here.
@@ -7,7 +7,7 @@
 #include <array>
 #include <cstddef>
 
-#include "dsp/cell_map_bass_boost_constants.hpp"
+#include "dsp/cell_map_v6_bass_boost_constants.hpp"
 #include "dsp/dsp_constants.hpp"
 #include "dsp/param_word.hpp"
 
@@ -17,8 +17,8 @@ namespace dsp {
 constexpr int kEnhanceFull = 100;
 
 /// Words of the bass boost filter and of its curve.
-constexpr std::size_t kBassFilterWords = kShippedBassFilterLeft.size();
-constexpr std::size_t kBassTableWords = kShippedBassTableLeft.size();
+constexpr std::size_t kBassFilterWords = v6::kShippedBassFilterLeft.size();
+constexpr std::size_t kBassTableWords = v6::kShippedBassTableLeft.size();
 
 /// 1.0: the first coefficient of a flat filter and every gain of a flat
 /// curve.
@@ -37,9 +37,11 @@ struct BassChannel {
     std::array<ParamWord, kBassTableWords> tableWords;
 };
 
-constexpr BassChannel kBassLeft{kCellBassFilterLeft, kShippedBassFilterLeft,
-    kCellBassTableLeft, kShippedBassTableLeft};
-constexpr BassChannel kBassRight{kCellBassFilterRight,
-    kShippedBassFilterRight, kCellBassTableRight, kShippedBassTableRight};
+constexpr BassChannel kBassLeft{v6::kCellBassFilterLeft,
+    v6::kShippedBassFilterLeft,
+    v6::kCellBassTableLeft, v6::kShippedBassTableLeft};
+constexpr BassChannel kBassRight{v6::kCellBassFilterRight,
+    v6::kShippedBassFilterRight, v6::kCellBassTableRight,
+    v6::kShippedBassTableRight};
 
 }  // namespace dsp

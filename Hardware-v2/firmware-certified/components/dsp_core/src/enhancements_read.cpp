@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07EA-13DC-EEEF-EA5E
+// uses-cert: stamp-file GOLD 02DD-D6BF-70F3-64C4
 /// @file
 /// The enhancement levels the chip holds.
 
@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-#include "dsp/cell_map_image_constants.hpp"
+#include "dsp/cell_map_v6_image_constants.hpp"
 #include "dsp/cell_read.hpp"
 #include "dsp/dsp_constants.hpp"
 #include "dsp/sound_constants.hpp"
@@ -34,15 +34,16 @@ std::expected<EnhanceLevel, DspError> levelIn(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7023-D048-28A1-8CC2
+// uses-cert: stamp GOLD 4A57-47D2-D134-DE8E
 std::expected<EnhancementLevels, DspError> readEnhancements(IAdauBus& bus)
 {
     const auto last = static_cast<std::uint16_t>(
-        addressOf(kCellBassTableLeft) + kBassTableWords - 1);
-    return levelIn(bus, kCellSpread, ParamWord{0}, kShippedSpread.front())
+        addressOf(v6::kCellBassTableLeft) + kBassTableWords - 1);
+    return levelIn(bus, v6::kCellSpread, ParamWord{0},
+    v6::kShippedSpread.front())
         .and_then([&bus, last](EnhanceLevel stereo) {
             return levelIn(bus, CellAddress{last}, kFilterUnity,
-                           kShippedBassTableLeft.back())
+                           v6::kShippedBassTableLeft.back())
                 .transform([stereo](EnhanceLevel bass) {
                     return EnhancementLevels{stereo, bass};
                 });

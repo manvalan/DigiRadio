@@ -13,7 +13,7 @@ namespace dsp {
 
 /// Runs the wanted source, stops the other and selects the output. A
 /// download of the program always comes back to the programme.
-// uses-cert: stamp GOLD 9D83-64B0-1309-E278
+// uses-cert: stamp GOLD D79F-46FD-F14C-4105
 class TestSignalControl {
 public:
     /// Uses the writer, which must outlive this object.

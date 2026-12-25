@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0180-1A54-51D4-06DD
+// uses-cert: stamp-file GOLD D446-0AC5-2B02-DFF9
 /// @file
 /// Delay of the TOSLINK output.
 
@@ -8,12 +8,12 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD E8DC-4BBC-A24D-6B57
+// uses-cert: stamp GOLD 8F8F-270E-3A98-29A4
 std::expected<void, DspError> ToslinkDelayControl::set(ToslinkDelay delay)
 {
     return silent_.run([this, delay] {
-        const StereoCells cells{addressOf(kCellToslinkDelayLeft),
-            addressOf(kCellToslinkDelayRight)};
+        const StereoCells cells{addressOf(v6::kCellToslinkDelayLeft),
+            addressOf(v6::kCellToslinkDelayRight)};
         return writer_.writeStereo(cells, delay.samples());
     });
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E45A-CEB7-64EA-5DEB
+// uses-cert: stamp-file GOLD 9478-D733-ED84-92A1
 /// @file
 /// Ranges and cells of the image and path commands. Values only: no function
 /// lives here.
@@ -9,6 +9,7 @@
 #include <cstdint>
 
 #include "dsp/cell_map_paths_constants.hpp"
+#include "dsp/cell_map_v6_paths_constants.hpp"
 
 namespace dsp {
 

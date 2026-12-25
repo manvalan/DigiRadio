@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B753-304F-8F46-207A
+// uses-cert: stamp-file GOLD C5E2-8282-BB46-FC65
 /// @file
 /// Host tests of the one command that writes the sound of a source.
 
@@ -67,10 +67,12 @@ TEST(SourceSound, WritesTheWholeSoundInOneCommand)
 }
 
 /// A band that does not read back ends the command before the trim.
-// uses-cert: stamp GOLD D312-DB42-52AF-5AFC
+// uses-cert: stamp GOLD 7370-999A-D1A3-72B5
 TEST(SourceSound, AFailedBandWritesNoTrim)
 {
     TaskBench bench;
+    // Started first: the address is a compressor table of the start-up too.
+    bench.task.tick();
     bench.board.bus.corrupt(
         dsp::test::kEqBases.at(dsp::test::kFirstFreeBandStage));
     const auto done = bench.served(sourceSound());

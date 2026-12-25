@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3BB-0052-9523-0EBB
+// uses-cert: stamp-file GOLD D1E5-2F7B-0A39-D896
 /// @file
 /// The dynamic bass boost of the program.
 
@@ -9,7 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "dsp/cell_map_bass_boost_constants.hpp"
+#include "dsp/cell_map_v6_bass_boost_constants.hpp"
 #include "dsp/sound_constants.hpp"
 #include "dsp/table_write.hpp"
 #include "dsp/word_mix.hpp"

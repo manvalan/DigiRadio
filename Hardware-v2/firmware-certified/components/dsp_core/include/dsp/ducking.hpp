@@ -12,7 +12,7 @@
 namespace dsp {
 
 /// Writes the two duck gains; the chip ramps them.
-// uses-cert: stamp GOLD 0CBC-D898-10C3-ABC0
+// uses-cert: stamp GOLD 31AC-5FDA-E97C-41C0
 class Ducking {
 public:
     /// Uses the writer, which must outlive this object.
