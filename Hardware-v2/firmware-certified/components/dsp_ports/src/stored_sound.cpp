@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34D8-3AA2-6EA6-2EDF
+// uses-cert: stamp-file GOLD 5C4A-3DDC-121C-1296
 /// @file
 /// From the records to the sound, and from the sound to its record.
 
@@ -116,11 +116,16 @@ std::optional<dsp::SpeakerCorrection> correctionOf(
     return made ? std::optional{*made} : std::nullopt;
 }
 
-// uses-cert: stamp GOLD F886-988E-C4C4-B7F8
+// uses-cert: stamp GOLD 4619-0669-FC0E-C0E9
 StartSound startSound(const SoundSources& sources)
 {
     StartSound start{factorySeed(), std::nullopt};
     start.sound.source = sources.source;
+    // Every record the user wrote is read now, so that health can tell the
+    // ones that could not be.
+    sources.scenes.survey();
+    sources.presets.survey();
+    sources.outputs.survey();
     takeScene(sources, start.sound);
     takeCurve(sources, start.sound);
     start.sound.optical = sources.active.state().optical;

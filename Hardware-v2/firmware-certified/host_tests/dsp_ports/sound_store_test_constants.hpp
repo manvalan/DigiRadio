@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 159F-3120-85FB-212B
+// uses-cert: stamp-file GOLD 73BB-42F3-4E52-4FB1
 /// @file
 /// Values used by the tests of the sound stores.
 #pragma once
@@ -21,6 +21,9 @@ inline constexpr std::uint8_t kPresetSlot = 0;
 inline constexpr std::uint8_t kOtherPresetSlot = 9;
 inline constexpr std::uint8_t kEmptyPresetSlot = 4;
 inline constexpr std::uint8_t kPresetSlotAbove = 10;
+
+/// A byte that is no record.
+inline constexpr std::uint8_t kStrayByte = 90;
 
 /// Rounds of the test with two tasks.
 inline constexpr std::size_t kRounds = 200;

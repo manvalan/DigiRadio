@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33B1-13E0-A28D-92AF
+// uses-cert: stamp-file GOLD 8672-379C-3072-4CD6
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -197,7 +197,7 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 }
 
 /// The mixer reads what the DSP task publishes and the services chose.
-// uses-cert: stamp GOLD 79F8-C598-E865-B534
+// uses-cert: stamp GOLD 909B-BC72-E6AF-7A9A
 RoutePorts::RoutePorts(RadioAccess& tuner, DspExchange& exchange,
                        ServicesSide& services,
                        const core::IMonotonicClock& clock) noexcept
@@ -205,7 +205,7 @@ RoutePorts::RoutePorts(RadioAccess& tuner, DspExchange& exchange,
                 services.listening.selector, services.library.playback}),
       listener({tuner.routes, exchange.control, services, clock, dspMixer}),
       mixing({exchange.mailbox, exchange.snapshot}, listener.mixer,
-             services.library.values)
+             services.sound.records)
 {
 }
 
@@ -245,12 +245,12 @@ void registerDspCheck(Board& board)
 namespace {
 
 /// Hands the stored sound to the DSP task, before it starts.
-// uses-cert: stamp GOLD 5DCC-48CC-4080-8899
+// uses-cert: stamp GOLD D839-D775-4871-DE51
 void seedSound(AudioSide& audio, DspCore& core)
 {
     ServicesSide& services = audio.services;
     services.sound.store.load();
-    SoundRecords& records = audio.ports.mixing.records;
+    dsp_ports::SoundRecords& records = services.sound.records;
     const auto start = dsp_ports::startSound(
         {services.sound.store, records.scenes, records.presets,
          records.outputs,

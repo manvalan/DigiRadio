@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15C2-47E6-338A-6E58
+// uses-cert: stamp-file GOLD 166B-77F9-4246-AF51
 /// @file
 /// Host tests of the sound read at start-up and of the record kept of it.
 
@@ -23,23 +23,22 @@ using dsp::mixer::OutputPower;
 using test_time::at;
 
 /// The records over one fake store, the active one loaded.
-// uses-cert: stamp GOLD E250-1295-D2F4-AAD2
+// uses-cert: stamp GOLD 7C1E-631F-11AE-4A68
 struct Records {
     // uses-cert: stamp GOLD B263-2FB8-6033-FBB8
     Records() { active.load(); }
 
-    // uses-cert: stamp GOLD CE50-393B-CD29-6662
+    // uses-cert: stamp GOLD A3DC-AF06-28CE-B677
     dsp_ports::StartSound read()
     {
         return dsp_ports::startSound(
-            {active, scenes, presets, outputs, SourceIndex::Bluetooth});
+            {active, records.scenes, records.presets, records.outputs,
+             SourceIndex::Bluetooth});
     }
 
     station_test::FakeKeyValueStore store;
     dsp_ports::ActiveSoundStore active{store};
-    dsp_ports::MixSceneStore scenes{store};
-    dsp_ports::EqPresetStore presets{store};
-    dsp_ports::OutputSettingsStore outputs{store};
+    dsp_ports::SoundRecords records{store};
 };
 
 /// What a factory sound plays.
@@ -81,22 +80,24 @@ TEST(StoredSound, TheKeptStateComesBackByItsNames)
     EXPECT_EQ(start.sound.optical, OutputPower::On);
 }
 
-// uses-cert: stamp GOLD 9B61-9E7F-C7A3-3259
+// uses-cert: stamp GOLD 9827-AC40-5691-D241
 TEST(ActiveSoundKeeper, KeepsNothingBeforeTheSoundIsPublished)
 {
     Records records;
     dsp::AudioSnapshot snapshot;
-    dsp_ports::ActiveSoundKeeper keeper{snapshot, records.active};
+    dsp_ports::ActiveSoundKeeper keeper{
+        snapshot, records.active, records.records};
     keeper.tick(at(kStart));
     EXPECT_EQ(records.store.state().writes, 0);
 }
 
-// uses-cert: stamp GOLD B4F0-F609-7916-E3F9
+// uses-cert: stamp GOLD C8EF-60C9-19BD-F01B
 TEST(ActiveSoundKeeper, WritesThePublishedSoundOnceItIsQuiet)
 {
     Records records;
     dsp::AudioSnapshot snapshot;
-    dsp_ports::ActiveSoundKeeper keeper{snapshot, records.active};
+    dsp_ports::ActiveSoundKeeper keeper{
+        snapshot, records.active, records.records};
     snapshot.publishSound(factoryPlaying());
     keeper.tick(at(kStart));
     EXPECT_EQ(records.store.state().writes, 0);
@@ -104,12 +105,90 @@ TEST(ActiveSoundKeeper, WritesThePublishedSoundOnceItIsQuiet)
     EXPECT_EQ(records.store.state().writes, 1);
 }
 
-// uses-cert: stamp GOLD F433-6B96-6B7E-3832
+// uses-cert: stamp GOLD 32BB-F9F0-8A87-6901
 TEST(ActiveSoundKeeper, ShowsHowTheRecordWasLoadedAndWritten)
 {
     Records records;
     dsp::AudioSnapshot snapshot;
-    const dsp_ports::ActiveSoundKeeper keeper{snapshot, records.active};
+    const dsp_ports::ActiveSoundKeeper keeper{
+        snapshot, records.active, records.records};
     EXPECT_EQ(keeper.name().text(), "sound");
     ASSERT_TRUE(keeper.renderValue().has_value());
+}
+
+namespace {
+
+/// Whether the health part of the sound says that of the user's records.
+// uses-cert: stamp GOLD D646-C5D4-0314-6677
+bool recordsSay(Records& records, std::string_view word)
+{
+    const dsp::AudioSnapshot snapshot;
+    const dsp_ports::ActiveSoundKeeper keeper{
+        snapshot, records.active, records.records};
+    const auto value = keeper.renderValue();
+    return value && value->text().find(std::string{R"("records":")"}
+        + std::string{word} + '"') != std::string_view::npos;
+}
+
+/// Bytes that are no record, under that key, then read at start-up.
+// uses-cert: stamp GOLD 7697-7671-A8B3-9F8B
+void spoil(Records& records, svc::StoreKey key)
+{
+    records.store.state().values[key] = {kStrayByte};
+    static_cast<void>(records.read());
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 567F-F718-FAE3-1909
+TEST(SoundRecords, WithNothingSavedTheyAreOk)
+{
+    Records records;
+    static_cast<void>(records.read());
+    EXPECT_TRUE(recordsSay(records, "ok"));
+}
+
+// uses-cert: stamp GOLD 9DD5-CBE0-E8FF-A762
+TEST(SoundRecords, ACorruptSceneIsDeclaredUntilItIsSavedAgain)
+{
+    Records records;
+    spoil(records, dsp_ports::kMixSceneKeys.back());
+    EXPECT_TRUE(recordsSay(records, "corrupt"));
+    const auto slot = dsp::mixer::UserSceneSlot::make(kOtherSceneSlot);
+    ASSERT_TRUE(records.records.scenes.save(
+        *slot, dsp::mixer::factoryScene(FactoryScene::Radio)));
+    EXPECT_TRUE(recordsSay(records, "ok"));
+}
+
+// uses-cert: stamp GOLD 9EF9-AAD3-075F-CC5F
+TEST(SoundRecords, ACorruptPresetIsDeclaredUntilItIsSavedAgain)
+{
+    Records records;
+    spoil(records, dsp_ports::kEqPresetKeys.back());
+    EXPECT_TRUE(recordsSay(records, "corrupt"));
+    const auto slot = dsp::UserPresetSlot::make(kOtherPresetSlot);
+    ASSERT_TRUE(records.records.presets.save(*slot,
+        {*dsp::PresetName::make("x"),
+         dsp::factoryCurve(dsp::FactoryPreset::Rock)}));
+    EXPECT_TRUE(recordsSay(records, "ok"));
+}
+
+// uses-cert: stamp GOLD C534-FAA8-0BC4-E501
+TEST(SoundRecords, ACorruptOutputRecordIsDeclaredUntilItIsSavedAgain)
+{
+    Records records;
+    spoil(records, dsp_ports::kOutputKeys.back());
+    EXPECT_TRUE(recordsSay(records, "corrupt"));
+    ASSERT_TRUE(records.records.outputs.save(
+        dsp_ports::placeOf(MixerOutput::Esp32), dsp::flatOutputSettings()));
+    EXPECT_TRUE(recordsSay(records, "ok"));
+}
+
+// uses-cert: stamp GOLD 9875-4CBC-5464-5D1C
+TEST(SoundRecords, AnUnreadableRecordIsDeclared)
+{
+    Records records;
+    records.store.state().readFailure = svc::StoreError::ReadFailed;
+    static_cast<void>(records.read());
+    EXPECT_TRUE(recordsSay(records, "read_failed"));
 }

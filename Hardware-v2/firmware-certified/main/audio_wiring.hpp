@@ -409,7 +409,7 @@ struct DspSide {
 };
 
 /// The ports of the routes over the DSP and the services.
-// uses-cert: stamp GOLD A71F-6F38-F74C-D1E3
+// uses-cert: stamp GOLD 56C8-E4A7-811E-9473
 struct RoutePorts {
     /// Builds them; commands nothing. All must outlive them.
     RoutePorts(RadioAccess& tuner, DspExchange& exchange,

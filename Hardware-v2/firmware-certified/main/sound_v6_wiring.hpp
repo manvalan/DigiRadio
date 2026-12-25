@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5A1-E421-2D7D-3938
+// uses-cert: stamp-file GOLD A653-E2F2-C14F-8A7D
 /// @file
 /// The records and the ports of the v6 sound: mixer scenes, equalizer and
 /// outputs over the DSP task.
@@ -7,39 +7,21 @@
 #include "dsp_ports/equalizer_adapter.hpp"
 #include "dsp_ports/outputs_adapter.hpp"
 #include "dsp_ports/scene_mixer_adapter.hpp"
+#include "dsp_ports/sound_records.hpp"
 
 namespace firmware {
 
-/// The records of the v6 sound in the store of the services.
-// uses-cert: stamp GOLD 2817-F04F-004A-5A0B
-struct SoundRecords {
-    /// The store must outlive them.
-    // uses-cert: stamp GOLD 058B-F3C4-BB97-2932
-    explicit SoundRecords(svc::IKeyValueStore& store) noexcept
-        : scenes(store), presets(store), outputs(store) {}
-
-    /// Scenes of the user.
-    dsp_ports::MixSceneStore scenes;
-    /// Presets of the user.
-    dsp_ports::EqPresetStore presets;
-    /// Correction and delay of the outputs.
-    dsp_ports::OutputSettingsStore outputs;
-};
-
-/// Records and ports.
-// uses-cert: stamp GOLD 7CAA-0EDD-E700-FB0D
+/// The ports of the v6 sound.
+// uses-cert: stamp GOLD C72A-E344-F328-AC12
 struct SoundV6Side {
     /// All must outlive the side; commands nothing.
-    // uses-cert: stamp GOLD 5E6F-D10A-B99E-43C5
+    // uses-cert: stamp GOLD 89E6-6E88-E72C-5E5A
     SoundV6Side(const dsp_ports::DeskLink& desk, api::IMixer& speaker,
-                svc::IKeyValueStore& store) noexcept
-        : records(store),
-          mixer({desk, speaker, records.scenes}),
+                dsp_ports::SoundRecords& records) noexcept
+        : mixer({desk, speaker, records.scenes}),
           equalizer(desk, records.presets),
           outputs(desk, records.outputs) {}
 
-    /// What is written only on request.
-    SoundRecords records;
     /// Mixer and scenes.
     dsp_ports::SceneMixerAdapter mixer;
     /// Equalizer and presets.

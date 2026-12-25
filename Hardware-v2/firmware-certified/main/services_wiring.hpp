@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A55-A180-4575-CDD5
+// uses-cert: stamp-file GOLD B52D-0D3E-B844-B41E
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its crossfade policy, the resume of the saved playback
@@ -213,16 +213,19 @@ struct ListeningSide {
 };
 
 /// The record of the active sound and who keeps it.
-// uses-cert: stamp GOLD 7824-AE4E-C973-1C52
+// uses-cert: stamp GOLD 620B-BFBF-B1A2-E34E
 struct SoundKeeping {
     /// Both must outlive it; reads and writes nothing.
-    // uses-cert: stamp GOLD BA96-8F52-F1AD-ABA5
+    // uses-cert: stamp GOLD 602D-598C-ACAB-880E
     SoundKeeping(svc::IKeyValueStore& values,
                  const dsp::AudioSnapshot& snapshot)
-        : store(values), keeper(snapshot, store) {}
+        : store(values), records(values),
+          keeper(snapshot, store, records) {}
 
     /// The record.
     dsp_ports::ActiveSoundStore store;
+    /// What the user writes on request.
+    dsp_ports::SoundRecords records;
     /// Its periodic work and health part.
     dsp_ports::ActiveSoundKeeper keeper;
 };

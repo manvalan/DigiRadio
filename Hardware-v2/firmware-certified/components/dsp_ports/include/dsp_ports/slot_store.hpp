@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 8666-EA5F-A0FC-E3FC
+// uses-cert: stamp-file GOLD 7589-FA53-7E05-65B5
 /// @file
 /// The records the user saves in numbered slots, written at once on their
 /// command.
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <cstddef>
@@ -30,7 +31,7 @@ enum class SlotError : std::uint8_t {
 /// The slots of one kind of record. Format gives the Value, the Slot with
 /// its kFirstSlot, the key of every slot in kKeys and the Record codec.
 /// Any task may call it: changes take turns, condition() never waits.
-// uses-cert: stamp GOLD AF69-6A33-182C-5773
+// uses-cert: stamp GOLD 6E77-8A5C-E3D3-8E1A
 template <typename Format>
 class SlotStore {
 public:
@@ -87,6 +88,29 @@ public:
     [[nodiscard]] StoredCondition condition(Slot slot) const
     {
         return conditions_[indexOf(slot)].load();
+    }
+
+    /// Reads every slot, so that condition() and worst() tell about all.
+    // uses-cert: stamp GOLD 4518-2AC5-FC3C-A722
+    void survey()
+    {
+        const std::lock_guard lock(mutex_);
+        for (std::size_t at = 0; at < Format::kKeys.size(); ++at) {
+            look(*Slot::make(static_cast<std::uint8_t>(
+                Format::kFirstSlot + at)));
+        }
+    }
+
+    /// The worst condition among the slots, in the order of
+    /// StoredCondition; never waits.
+    // uses-cert: stamp GOLD C68E-CCBC-C708-54A2
+    [[nodiscard]] StoredCondition worst() const
+    {
+        StoredCondition found = StoredCondition::Unread;
+        for (const auto& condition : conditions_) {
+            found = std::max(found, condition.load());
+        }
+        return found;
     }
 
 private:

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FA0-3BE1-0B83-5959
+// uses-cert: stamp-file GOLD 80D6-EFB2-7CA7-3D30
 /// @file
 /// The sound of the records: read at start-up, written as it changes.
 #pragma once
@@ -41,8 +41,9 @@ struct StartSound {
     std::optional<dsp::ToslinkDelay> delay;
 };
 
-/// The stored sound. A scene or preset of the user that cannot be read is
-/// the factory one; so is a correction that cannot be taken, flat.
+/// The stored sound, after reading every record of the user. A scene or
+/// preset of the user that cannot be read is the factory one; so is a
+/// correction that cannot be taken, flat.
 [[nodiscard]] StartSound startSound(const SoundSources& sources);
 
 /// The words of the numbers kept for an output, when they are all taken.

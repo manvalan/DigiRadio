@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C7A-15FB-8668-181A
+// uses-cert: stamp-file GOLD D5F8-93B0-101C-03BA
 /// @file
 /// The presets the user saves, one key per slot.
 #pragma once
@@ -31,7 +31,7 @@ struct PresetSlotFormat {
 };
 
 /// The user's presets.
-// uses-cert: stamp GOLD F817-8DC6-D7D0-7729
+// uses-cert: stamp GOLD C0F7-5497-904B-9905
 class EqPresetStore {
 public:
     using Slot = dsp::UserPresetSlot;
@@ -53,6 +53,12 @@ public:
 
     /// What the slot held when last read or written.
     [[nodiscard]] StoredCondition condition(Slot slot) const;
+
+    /// Reads every slot; see SlotStore::survey.
+    void survey();
+
+    /// The worst condition among the slots.
+    [[nodiscard]] StoredCondition worst() const;
 
     /// A book with the preset of every slot that could be read; the
     /// condition of each slot says what happened to the others.
