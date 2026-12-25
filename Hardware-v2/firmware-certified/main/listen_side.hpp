@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E68F-A3B4-EDE7-E528
+// uses-cert: stamp-file GOLD B1D2-FBF4-E743-D4E6
 /// @file
 /// The listening side: the switch-on by listening, the ordered switch-off
 /// and the idle switch-off.
@@ -22,7 +22,7 @@
 namespace firmware {
 
 /// What the idle switch-off reads besides the analog domain.
-// uses-cert: stamp GOLD BA0A-44F7-C57F-F29C
+// uses-cert: stamp GOLD 6E06-7105-D2FE-6A10
 struct IdleSources {
     /// The standby every actor uses.
     compose::StandbyLedger& standby;
@@ -30,12 +30,12 @@ struct IdleSources {
     const power::PowerStatusCell& power;
     /// Whether a critical battery holds the domain off.
     const power::BatteryLatch& battery;
-    /// Whether an update is being received.
+    /// Whether the flash is busy.
     const boot::IOtaState& update;
 };
 
 /// What the listening side is built over. All of it outlives the side.
-// uses-cert: stamp GOLD 2612-7412-C1FF-0FC3
+// uses-cert: stamp GOLD 7119-11FE-7FE0-7A29
 struct ListenSideParts {
     /// Dates the last station.
     const core::IMonotonicClock& uptime;
@@ -47,7 +47,7 @@ struct ListenSideParts {
     power::IAnalogControl& control;
     /// The stored automatic power-on preference.
     power::IAnalogPreference& preference;
-    /// Standby, supply, battery and update.
+    /// Standby, supply, battery and busy flash.
     IdleSources idle;
 };
 

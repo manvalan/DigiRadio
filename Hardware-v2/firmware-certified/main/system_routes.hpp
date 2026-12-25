@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AB5-4ADF-E6AA-E2C0
+// uses-cert: stamp-file GOLD 9DE1-7188-D906-7AE2
 /// @file
 /// Composition of the system routes of the API: the version, the Wi-Fi
 /// provisioning and scan, the legacy path of the safe image and the pages.
@@ -31,13 +31,13 @@ namespace firmware {
 struct ServicesParts;
 
 /// What the system routes take of the start; all outlive the API.
-// uses-cert: stamp GOLD 6689-A3F1-AED3-7F03
+// uses-cert: stamp GOLD CB53-4DFE-136A-3C13
 struct SystemSources {
     /// Digest, trial and site answer of the running image.
     const Confirmation& confirmation;
     /// Where new credentials go: saved, then announced to the Wi-Fi task.
     boot::IWifiCredentialSink& sink;
-    /// Whether a firmware update is being received.
+    /// Whether the flash is busy.
     const boot::IOtaState& update;
     /// The recovery of the boot path.
     boot::IEndpoint& recovery;
@@ -85,9 +85,9 @@ struct VersionRoute {
 };
 
 /// The Wi-Fi routes: provisioning, reset and the long scan.
-// uses-cert: stamp GOLD D472-6A13-7ED6-2095
+// uses-cert: stamp GOLD 6D8F-9426-0C77-8116
 struct WifiRoutes {
-    /// Builds the routes over the production sink and the update state.
+    /// Builds the routes over the production sink and the busy flash.
     WifiRoutes(const SystemSources& start, const api::ICommandGate& gate);
 
     /// Saves the credentials; never erases them.

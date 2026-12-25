@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2A9-E305-0BB0-A478
+// uses-cert: stamp-file GOLD 0125-A1BD-671E-3E45
 /// @file
 /// The filesystem on U3 over the transport by hand, the fs task that is the
 /// only writer of U3, and the services loop that mounts it.
@@ -147,16 +147,16 @@ struct NoMountedWork final : public storage::IMountedHook {
                     const storage::IFileReader& reader) override;
 };
 
-/// What may hold a mount or a format: the update, and for a blank part the
+/// What may hold a mount or a format: the busy flash, and for a blank part the
 /// battery and the trial of the running image.
-// uses-cert: stamp GOLD 54C7-6793-925F-E621
+// uses-cert: stamp GOLD 7DB3-26B6-FD2B-C01E
 struct FsConditions {
     /// Reads the sources, which must outlive the conditions.
     FsConditions(const boot::IOtaState& update,
                  const power::BatteryLatch& battery,
                  const boot::IBootStateQuery& image) noexcept;
 
-    /// Whether an update is being received.
+    /// Whether the flash is busy.
     storage_health::BootOtaState ota;
     /// TooLow on a battery too low for an update.
     composition::BatteryUpdatePower power;

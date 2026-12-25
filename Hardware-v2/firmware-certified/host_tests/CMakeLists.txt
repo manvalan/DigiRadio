@@ -4573,6 +4573,7 @@ add_library(recovery_shell
   ../components/recovery_shell/src/slot_claim.cpp
   ../components/recovery_shell/src/claiming_ota_sink.cpp
   ../components/recovery_shell/src/install_lock.cpp
+  ../components/recovery_shell/src/flash_busy_state.cpp
   ../components/recovery_shell/src/nvs_install_record.cpp
   ../components/recovery_shell/src/board_install_facts.cpp
   ../components/recovery_shell/src/recovery_job.cpp
@@ -4600,6 +4601,12 @@ target_include_directories(slot_claim_tests PRIVATE platform_core power_core)
 target_link_libraries(slot_claim_tests PRIVATE recovery_shell
   GTest::gtest_main)
 add_test(NAME slot_claim_tests COMMAND slot_claim_tests)
+
+add_executable(flash_busy_state_tests
+  recovery_shell/flash_busy_state_tests.cpp)
+target_link_libraries(flash_busy_state_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME flash_busy_state_tests COMMAND flash_busy_state_tests)
 
 add_executable(install_record_tests
   recovery_shell/install_record_tests.cpp)

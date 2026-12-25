@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F2F-CF14-22A8-DC49
+// uses-cert: stamp-file GOLD DAF3-AFD9-02F6-DC9A
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -360,14 +360,14 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD B218-AA2B-BFB5-3F66
+// uses-cert: stamp GOLD FA27-3B61-DC62-71AF
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
                          base.confirmation.analog,
                          SystemSources{base.confirmation,
                                        base.maintenance.stores.sink,
-                                       base.roaming.update,
+                                       base.roaming.guard.busy,
                                        web.recoveryEndpoint,
                                        base.maintenance.start.apState,
                                        seams.radio.scan,
@@ -460,7 +460,7 @@ void runPlatformSteps(Board& board)
 /// continue. U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up. The restart after
 /// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD E11C-F890-0F9A-81C9
+// uses-cert: stamp GOLD 0A78-F81E-1D97-C942
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -472,7 +472,7 @@ void startServices(Board& board)
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot,
         .cutoff = {services.audio.services.listening.standby,
-                   board.base.roaming.update, services.loop.desk},
+                   board.base.roaming.guard.busy, services.loop.desk},
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
                       &services.power.status, &services.power.status,
