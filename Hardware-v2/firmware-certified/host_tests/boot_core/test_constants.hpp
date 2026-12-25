@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 472C-A81A-582D-EC16
+// uses-cert: stamp-file GOLD 959D-51D6-B18C-EC92
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -217,5 +217,16 @@ constexpr core::Level<core::dBm> kHeardStrong{-50};
 
 /// Step of a simulation that ticks the application once a second.
 constexpr core::Delay<core::ms> kOneSecondStep{1000};
+
+/// Reason codes of the driver for a refused password: MIC, four way
+/// handshake, authentication and handshake timeout.
+constexpr auto kRefusedReasons =
+    std::to_array<std::uint8_t>({14, 15, 202, 204});
+
+/// Reason code of a network not found.
+constexpr std::uint8_t kNotFoundReason = 201;
+
+/// Reason code of a lost beacon.
+constexpr std::uint8_t kBeaconLostReason = 200;
 
 }  // namespace boot_test

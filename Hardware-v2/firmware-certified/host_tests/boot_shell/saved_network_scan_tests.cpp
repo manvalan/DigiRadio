@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7FA-3DF7-3637-14BD
+// uses-cert: stamp-file GOLD 43C2-7B7E-4AC0-0968
 /// @file
 /// Host tests of the scan of the saved networks: one scan by name for each,
 /// the strongest wins, turns when none is heard, and no scan when not
@@ -148,4 +148,17 @@ TEST_F(SavedNetworkScanTest, ANewSurveyForgetsTheOldChoice)
     EXPECT_EQ(surveyed(), kNew);
     permit_.allowed = false;
     EXPECT_EQ(surveyed(), "");
+}
+
+/// A refused password moves the choice to the other heard network; when
+/// that one refuses too, back to the first.
+// uses-cert: stamp GOLD A6D7-035B-E1CA-8E21
+TEST_F(SavedNetworkScanTest, RefusedPasswordsAlternate)
+{
+    radio_.api.air.onAir = {{kOld, kHeardStrong}, {kNew, kHeardWeak}};
+    ASSERT_EQ(surveyed(), kOld);
+    scan_.noteFailure({network(kOld), boot::JoinFailureCause::Authentication});
+    EXPECT_EQ(surveyed(), kNew);
+    scan_.noteFailure({network(kNew), boot::JoinFailureCause::Authentication});
+    EXPECT_EQ(surveyed(), kOld);
 }

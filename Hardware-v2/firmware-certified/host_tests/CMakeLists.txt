@@ -111,6 +111,7 @@ add_library(boot_core
   ../components/boot_core/src/wifi_credential_record.cpp
   ../components/boot_core/src/saved_networks.cpp
   ../components/boot_core/src/network_chooser.cpp
+  ../components/boot_core/src/join_failure.cpp
   ../components/boot_core/src/joined_origin_report.cpp
   ../components/boot_core/src/announcing_credential_sink.cpp
   ../components/boot_core/src/credential_revision_cell.cpp
@@ -249,6 +250,10 @@ add_executable(network_chooser_tests boot_core/network_chooser_tests.cpp)
 target_link_libraries(network_chooser_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME network_chooser_tests COMMAND network_chooser_tests)
+
+add_executable(join_failure_tests boot_core/join_failure_tests.cpp)
+target_link_libraries(join_failure_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME join_failure_tests COMMAND join_failure_tests)
 
 add_executable(wifi_status_tests boot_core/wifi_status_tests.cpp)
 target_link_libraries(wifi_status_tests PRIVATE boot_core GTest::gtest_main)

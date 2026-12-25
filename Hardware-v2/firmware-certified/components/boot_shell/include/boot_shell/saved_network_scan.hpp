@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 636F-6601-0FCD-DE2C
+// uses-cert: stamp-file GOLD 8FA0-47EE-F4D7-9D4D
 /// @file
 /// The scan for each saved network while the station has no link, and the
 /// choice among those heard.
@@ -29,11 +29,14 @@ struct SavedScanParts {
 /// Scans once for each saved network and selects the one to join. With one
 /// network saved there is nothing to choose and nothing is scanned. While a
 /// scan is not allowed, or the radio is taken, nothing changes.
-// uses-cert: stamp GOLD 4620-10E5-2094-9CBA
+// uses-cert: stamp GOLD C065-AE2E-6911-E51E
 class SavedNetworkScan final : public boot::IJoinPlan {
 public:
     /// Works over the parts.
     explicit SavedNetworkScan(const SavedScanParts& parts) noexcept;
+
+    /// Remembers why a join failed, for the choice.
+    void noteFailure(const boot::JoinFailure& failure) override;
 
     /// Reads the saved networks, scans and selects.
     void survey() override;

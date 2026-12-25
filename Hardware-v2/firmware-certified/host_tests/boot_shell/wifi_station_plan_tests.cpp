@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5EA6-DDFF-80E7-6DA8
+// uses-cert: stamp-file GOLD 173F-4EAF-FFAC-2998
 /// @file
 /// Host tests of the station with a plan: each retry joins the network the
 /// plan names, a save waiting wins, and no survey while online.
@@ -31,13 +31,22 @@ boot::WifiCredentials network(const char* ssid)
 }
 
 /// A plan that names what the test says and counts its surveys.
-// uses-cert: stamp GOLD 42E0-204B-2C38-5DE4
+// uses-cert: stamp GOLD 9A32-A877-1B2B-C4A1
 class FakePlan final : public boot::IJoinPlan {
 public:
     /// The network named.
     std::optional<boot::WifiCredentials> named;
     /// Surveys asked.
     int surveys = 0;
+
+    /// Failures told, the last one.
+    std::optional<boot::JoinFailure> told;
+
+    // uses-cert: stamp GOLD 7C76-7186-2540-B744
+    void noteFailure(const boot::JoinFailure& failure) override
+    {
+        told = failure;
+    }
 
     // uses-cert: stamp GOLD 2826-AD83-57E2-FFDB
     void survey() override { ++surveys; }
@@ -140,4 +149,24 @@ TEST_F(WifiStationPlanTest, ASaveWaitingWins)
     runTo(Delay{boot_shell_test::kPlanFirstRetryMs});
     EXPECT_EQ(api_.state.configuredSsid, "home-saved-net");
     EXPECT_EQ(plan_.surveys, 0);
+}
+
+/// A join that ended in a refused password is told to the plan with the
+/// network that was tried.
+// uses-cert: stamp GOLD D4BF-61B1-DF7E-EB18
+TEST_F(WifiStationPlanTest, ARefusedPasswordIsToldWithItsNetwork)
+{
+    api_.state.failure = boot::JoinFailureCause::Authentication;
+    runTo(Delay{boot_shell_test::kPlanFirstRetryMs});
+    ASSERT_TRUE(plan_.told);
+    EXPECT_EQ(plan_.told->network.ssid(), kOld);
+    EXPECT_EQ(plan_.told->cause, boot::JoinFailureCause::Authentication);
+}
+
+/// With no failure reported nothing is told.
+// uses-cert: stamp GOLD D308-7939-B765-8602
+TEST_F(WifiStationPlanTest, NoFailureTellsNothing)
+{
+    runTo(Delay{boot_shell_test::kPlanFirstRetryMs});
+    EXPECT_FALSE(plan_.told);
 }

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 943C-A0C8-C6B4-1D1D
+// uses-cert: stamp-file GOLD 7772-25DD-2775-E31A
 /// @file
 /// Host tests of the choice of the network: the strongest heard, production
 /// on a tie, and the turns when none is heard.
 
 #include <array>
+#include <cstddef>
 #include <optional>
 
 #include <gtest/gtest.h>
@@ -33,6 +34,41 @@ protected:
     const std::array<boot::SavedNetwork, 2> both_{
         saved(CredentialOrigin::Production),
         saved(CredentialOrigin::SafeCopy)};
+    boot::NetworkChooser chooser_;
+};
+
+/// The same name with two passwords: two networks.
+// uses-cert: stamp GOLD 0724-239A-883D-DF6A
+boot::SavedNetwork keyed(CredentialOrigin origin, const char* words)
+{
+    return {*boot::WifiCredentials::create("home-net", words), origin};
+}
+
+/// The production and the safe network with different passwords, the
+/// production one heard stronger.
+// uses-cert: stamp GOLD 4C4D-1133-618E-415B
+class RefusedPasswordTest : public ::testing::Test {
+protected:
+    /// Says why the join of one of them failed.
+    // uses-cert: stamp GOLD 00EE-D01B-6E3E-0FD0
+    void fail(std::size_t which, boot::JoinFailureCause cause)
+    {
+        chooser_.noteFailure({both_.at(which).credentials, cause});
+    }
+
+    /// The choice with both heard.
+    // uses-cert: stamp GOLD 9289-14DF-8FDF-EAC2
+    [[nodiscard]] std::optional<CredentialOrigin> chosen() const
+    {
+        return chooser_.choose(both_, heard_);
+    }
+
+    const std::array<boot::SavedNetwork, 2> both_{
+        keyed(CredentialOrigin::Production, "first-network-words"),
+        keyed(CredentialOrigin::SafeCopy, "other-network-words")};
+    const std::array<boot::HeardNetwork, 2> heard_{
+        boot::HeardNetwork{CredentialOrigin::Production, kHeardStrong},
+        boot::HeardNetwork{CredentialOrigin::SafeCopy, kHeardWeak}};
     boot::NetworkChooser chooser_;
 };
 
@@ -83,4 +119,55 @@ TEST_F(NetworkChooserTest, NoneHeardTakesTurns)
 TEST_F(NetworkChooserTest, NothingSavedChoosesNothing)
 {
     EXPECT_EQ(chooser_.choose({}, {}), std::nullopt);
+}
+
+/// The next choice after a refused password is the other heard network, and
+/// after that one refuses too, the first again.
+// uses-cert: stamp GOLD D031-CA3D-4394-7612
+TEST_F(RefusedPasswordTest, RefusedNetworksAlternate)
+{
+    fail(0, boot::JoinFailureCause::Authentication);
+    EXPECT_EQ(chosen(), CredentialOrigin::SafeCopy);
+    fail(1, boot::JoinFailureCause::Authentication);
+    EXPECT_EQ(chosen(), CredentialOrigin::Production);
+    fail(0, boot::JoinFailureCause::Authentication);
+    EXPECT_EQ(chosen(), CredentialOrigin::SafeCopy);
+}
+
+/// A network not found, or lost, does not count.
+// uses-cert: stamp GOLD E97E-6019-2065-0674
+TEST_F(RefusedPasswordTest, OtherFailuresDoNotCount)
+{
+    fail(0, boot::JoinFailureCause::NoNetwork);
+    fail(0, boot::JoinFailureCause::Other);
+    EXPECT_EQ(chosen(), CredentialOrigin::Production);
+}
+
+/// A failure that is not a refusal keeps the last refusal.
+// uses-cert: stamp GOLD 2EC9-C1B7-E8DE-7558
+TEST_F(RefusedPasswordTest, ALaterLossKeepsTheRefusal)
+{
+    fail(0, boot::JoinFailureCause::Authentication);
+    fail(1, boot::JoinFailureCause::NoNetwork);
+    EXPECT_EQ(chosen(), CredentialOrigin::SafeCopy);
+}
+
+/// The only heard network is tried even when it refused.
+// uses-cert: stamp GOLD 06B3-1B6B-9278-1381
+TEST_F(RefusedPasswordTest, TheOnlyHeardIsTriedAgain)
+{
+    fail(0, boot::JoinFailureCause::Authentication);
+    const std::array<boot::HeardNetwork, 1> alone{heard_.at(0)};
+    EXPECT_EQ(chooser_.choose(both_, alone), CredentialOrigin::Production);
+}
+
+/// A new password saved for the refused network is not held against it.
+// uses-cert: stamp GOLD 3D4D-4719-FF31-66BB
+TEST_F(RefusedPasswordTest, ANewPasswordIsTried)
+{
+    chooser_.noteFailure(
+        {keyed(CredentialOrigin::Production, "older-network-words")
+             .credentials,
+         boot::JoinFailureCause::Authentication});
+    EXPECT_EQ(chosen(), CredentialOrigin::Production);
 }

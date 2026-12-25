@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD DE82-22A5-33DD-6575
+// uses-cert: stamp-file GOLD E07E-C53D-F27E-4FA2
 /// @file
 /// What the station asks before a new attempt: which network to join.
 #pragma once
 
 #include <optional>
 
+#include "boot/join_failure.hpp"
 #include "boot/wifi_credentials.hpp"
 
 namespace boot {
@@ -21,11 +22,14 @@ public:
 };
 
 /// Looks around before an attempt of the station and names the network.
-// uses-cert: stamp GOLD 1613-1D1A-974B-8C9B
+// uses-cert: stamp GOLD F40A-749C-20AD-A5FA
 class IJoinPlan {
 public:
     /// Lets the concrete plan release its resources.
     virtual ~IJoinPlan() = default;
+
+    /// Told before a survey when the last join failed.
+    virtual void noteFailure(const JoinFailure& failure) = 0;
 
     /// Looks for the saved networks. It may block for the time of the scans.
     virtual void survey() = 0;

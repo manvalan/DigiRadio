@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 6929-C752-3893-A14A
+// uses-cert: stamp-file GOLD F7FA-A6C0-CE23-FD66
 /// @file
 /// Strongest heard network, else the next one in turn.
 
 #include "boot/network_chooser.hpp"
 
 #include <algorithm>
+
+#include "boot/safe_copy_credentials.hpp"
 
 namespace boot {
 
@@ -20,9 +22,19 @@ bool isWeaker(const HeardNetwork& left, const HeardNetwork& right) noexcept
     return left.origin > right.origin;
 }
 
+/// True when the saved network of this origin is the refused one.
+// uses-cert: stamp GOLD 6188-34AE-A00F-69EC
+bool isRefused(std::span<const SavedNetwork> saved, CredentialOrigin origin,
+               const std::optional<WifiCredentials>& refused) noexcept
+{
+    return refused && std::ranges::any_of(saved, [&](const SavedNetwork& one) {
+        return one.origin == origin && sameNetwork(one.credentials, *refused);
+    });
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 4BDD-1D6C-692F-64DA
+// uses-cert: stamp GOLD DBA0-C073-CD80-C309
 std::optional<CredentialOrigin> NetworkChooser::choose(
     std::span<const SavedNetwork> saved,
     std::span<const HeardNetwork> heard) const noexcept
@@ -33,13 +45,28 @@ std::optional<CredentialOrigin> NetworkChooser::choose(
     if (heard.empty()) {
         return saved[turn_ % saved.size()].origin;
     }
-    return std::ranges::max(heard, isWeaker).origin;
+    const auto ranksBelow = [&](const HeardNetwork& left,
+                                const HeardNetwork& right) {
+        const bool refused = isRefused(saved, left.origin, refused_);
+        return refused != isRefused(saved, right.origin, refused_)
+                   ? refused
+                   : isWeaker(left, right);
+    };
+    return std::ranges::max(heard, ranksBelow).origin;
 }
 
-// uses-cert: stamp GOLD B663-1FA7-07DB-AC91
+// uses-cert: stamp GOLD DCD1-D321-93A7-0733
 void NetworkChooser::passTurn() noexcept
 {
     ++turn_;
+}
+
+// uses-cert: stamp GOLD CB29-44D2-2165-C660
+void NetworkChooser::noteFailure(const JoinFailure& failure)
+{
+    if (failure.cause == JoinFailureCause::Authentication) {
+        refused_ = failure.network;
+    }
 }
 
 }  // namespace boot

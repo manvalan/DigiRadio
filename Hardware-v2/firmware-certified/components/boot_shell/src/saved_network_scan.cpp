@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5887-D6DA-9D6C-AAF7
+// uses-cert: stamp-file GOLD 28B5-A7A9-6E92-BB30
 /// @file
 /// One scan for each saved network, then the choice.
 
@@ -22,13 +22,19 @@ static_assert(kWifiSamplePeriod + boot::kSavedScanTimeLimit +
                   kScanDrainLimit <
               boot::kHeartbeatTimeout);
 
-// uses-cert: stamp GOLD 32AA-E6A9-55F9-AA30
+// uses-cert: stamp GOLD F958-ADC0-FDD9-6B01
 SavedNetworkScan::SavedNetworkScan(const SavedScanParts& parts) noexcept
     : parts_(parts)
 {
 }
 
-// uses-cert: stamp GOLD 3407-A9A7-2104-99EE
+// uses-cert: stamp GOLD 99E1-3682-05E3-2A44
+void SavedNetworkScan::noteFailure(const boot::JoinFailure& failure)
+{
+    chooser_.noteFailure(failure);
+}
+
+// uses-cert: stamp GOLD 4B8B-465E-D20A-FF17
 void SavedNetworkScan::survey()
 {
     choice_.reset();
@@ -44,13 +50,13 @@ void SavedNetworkScan::survey()
     }
 }
 
-// uses-cert: stamp GOLD 88E5-C895-8A29-584D
+// uses-cert: stamp GOLD A2ED-E210-F5C5-4C3D
 std::optional<boot::WifiCredentials> SavedNetworkScan::choice() const
 {
     return choice_;
 }
 
-// uses-cert: stamp GOLD 80E6-34FB-D203-2125
+// uses-cert: stamp GOLD 6132-D30B-AFF0-09C7
 std::optional<std::vector<boot::HeardNetwork>> SavedNetworkScan::listen()
 {
     std::vector<boot::HeardNetwork> heard;
@@ -64,7 +70,7 @@ std::optional<std::vector<boot::HeardNetwork>> SavedNetworkScan::listen()
 
 /// A radio that is taken stops the look; any other failure of a scan means
 /// that the network was not heard.
-// uses-cert: stamp GOLD F8B9-2D41-4059-8494
+// uses-cert: stamp GOLD C3B8-2973-D20F-A282
 bool SavedNetworkScan::hear(const boot::SavedNetwork& network,
                             std::vector<boot::HeardNetwork>& heard)
 {
@@ -81,7 +87,7 @@ bool SavedNetworkScan::hear(const boot::SavedNetwork& network,
     return true;
 }
 
-// uses-cert: stamp GOLD 4486-560E-3975-256E
+// uses-cert: stamp GOLD 2582-7078-A981-597D
 void SavedNetworkScan::select(const std::vector<boot::HeardNetwork>& heard)
 {
     const auto networks = parts_.saved.list();

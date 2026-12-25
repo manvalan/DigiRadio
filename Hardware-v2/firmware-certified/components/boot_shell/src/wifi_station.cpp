@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B906-7B2A-8D03-6EE7
+// uses-cert: stamp-file GOLD AF69-AB64-D9CA-FD1A
 /// @file
 /// Wi-Fi station: start once, configure, join; the link is sampled by tick.
 
@@ -64,16 +64,28 @@ bool isRecorded(const boot::JoinedNetworkRecord& record,
     return held && boot::sameNetwork(*held, credentials);
 }
 
+/// Tells the plan why the recorded join failed, when the driver said so.
+template <class StationJoins>
+// uses-cert: stamp GOLD 3F09-13D2-36B8-F384
+void tellFailure(const StationJoins& joins, boot::JoinFailureCause cause)
+{
+    const auto& tried = joins.accepted.credentials();
+    if (cause != boot::JoinFailureCause::None && tried) {
+        joins.plan->noteFailure({*tried, cause});
+    }
+}
+
 /// Asks the plan for the network of the next attempt; one other than the
 /// recorded one is put down to be joined. A join already waiting wins. A
 /// template because the joins are a private type of the station.
 template <class StationJoins>
-// uses-cert: stamp GOLD 3B40-517F-B6B1-2C68
-void offerPlanned(StationJoins& joins)
+// uses-cert: stamp GOLD C390-B014-97CB-07FC
+void offerPlanned(StationJoins& joins, boot::JoinFailureCause failure)
 {
     if (joins.plan == nullptr || joins.pending) {
         return;
     }
+    tellFailure(joins, failure);
     joins.plan->survey();
     const auto choice = joins.plan->choice();
     if (choice && !isRecorded(joins.accepted, *choice)) {
@@ -259,13 +271,13 @@ void WifiStation::Backoff::wait(core::Instant<core::ms> now)
 /// setup page without a scan for many seconds, and with wrong credentials
 /// for ever. A join put off takes the place of the retry, so that the driver
 /// is never given settings more often than the backoff allows.
-// uses-cert: stamp GOLD 85B8-CE6A-FE01-802E
+// uses-cert: stamp GOLD 8BFF-1BB5-D9DE-7658
 void WifiStation::retryIfDue(core::Instant<core::ms> now)
 {
     if (!isDue(now, backoff_.next)) {
         return;
     }
-    offerPlanned(joins_);
+    offerPlanned(joins_, api_.joinFailure());
     if (!turn_.tryTake()) {
         return;
     }
