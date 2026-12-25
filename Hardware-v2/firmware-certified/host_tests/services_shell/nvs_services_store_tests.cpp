@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9452-6F42-06A9-42DB
+// uses-cert: stamp-file GOLD 3557-D879-2A9A-F4D6
 /// @file
 /// Tests of NvsServicesStore, over the fake NVS seam of the boot shell.
 
@@ -14,6 +14,7 @@
 #include "fake_esp_nvs_api.hpp"
 #include "services_shell_test_constants.hpp"
 #include "shell_test_constants.hpp"
+#include "sound_key_names.hpp"
 #include "svc_shell/nvs_services_store.hpp"
 #include "svc_shell/services_shell_constants.hpp"
 
