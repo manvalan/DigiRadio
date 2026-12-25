@@ -1,12 +1,16 @@
-// uses-cert: stamp-file GOLD C10C-A040-F83C-CE41
+// uses-cert: stamp-file GOLD 03CE-A7A3-0616-CA10
 /// @file
 /// Host tests of the write gate of U3 and of the lock of its pads.
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <array>
+#include <chrono>
 #include <future>
+#include <thread>
 #include <utility>
+#include <vector>
 
 #include "fake_flash_io.hpp"
 #include "fake_ota_state.hpp"
@@ -98,6 +102,72 @@ TEST(U3PadLock, GivesThePadsToOneUserAtATime)
     auto other = std::async(std::launch::async,
                             [&] { return lock.acquire(kPadWait); });
     EXPECT_FALSE(other.get());
+}
+
+// uses-cert: stamp GOLD D2DA-2E25-00F8-F14F
+TEST(U3PadLock, AWaiterGetsThePadsWhenTheyAreFreedInTime)
+{
+    U3PadLock lock;
+    auto first = lock.acquire(kPadWait);
+    ASSERT_TRUE(first);
+    auto other = std::async(std::launch::async, [&] {
+        return lock.acquire(kPadLongWait).has_value();
+    });
+    std::this_thread::sleep_for(core::toChrono(kPadHold));
+    first.reset();
+    EXPECT_TRUE(other.get());
+}
+
+// uses-cert: stamp GOLD CDF3-A326-37D4-B9D2
+TEST(U3PadLock, GivesUpAtTheEndOfItsWaitAndNotBefore)
+{
+    U3PadLock lock;
+    auto first = lock.acquire(kPadWait);
+    ASSERT_TRUE(first);
+    auto waited = std::async(std::launch::async, [&] {
+        const auto start = std::chrono::steady_clock::now();
+        static_cast<void>(lock.acquire(kPadWait));
+        return std::chrono::steady_clock::now() - start;
+    }).get();
+    EXPECT_GE(waited, core::toChrono(kPadWait));
+    EXPECT_LT(waited,
+              core::toChrono(kPadWait) + core::toChrono(kPadWaitSlack));
+}
+
+/// Takes the pads turns times and counts, while it holds them, how many
+/// users hold them too. The counts are plain: only the lock guards them.
+// uses-cert: stamp GOLD 4250-165A-4D5F-7366
+void competeForThePads(U3PadLock& lock, int& inside, int& most, int& turns)
+{
+    for (int turn = 0; turn < kPadTurns; ++turn) {
+        const auto lease = lock.acquire(kPadLongWait);
+        if (!lease) {
+            continue;
+        }
+        ++inside;
+        most = std::max(most, inside);
+        ++turns;
+        --inside;
+    }
+}
+
+// uses-cert: stamp GOLD AFD4-377D-CC5B-6471
+TEST(U3PadLock, KeepsOneUserAtATimeUnderContention)
+{
+    U3PadLock lock;
+    int inside = 0;
+    int most = 0;
+    int turns = 0;
+    std::vector<std::thread> users;
+    for (int user = 0; user < kPadUsers; ++user) {
+        users.emplace_back(
+            [&] { competeForThePads(lock, inside, most, turns); });
+    }
+    for (auto& user : users) {
+        user.join();
+    }
+    EXPECT_EQ(most, 1);
+    EXPECT_EQ(turns, kPadUsers * kPadTurns);
 }
 
 // uses-cert: stamp GOLD 2762-5BE4-DC0A-0E33
