@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8CEC-E4DF-826C-5409
+// uses-cert: stamp-file GOLD 21B4-377F-AFA3-0D40
 /// @file
 /// Runs of the history and the figures they give, for the tests of the
 /// estimates.
@@ -66,5 +66,21 @@ constexpr Run kPluggedAfter{33, 5, 12000, 0, power::VbusPresence::Present};
 
 /// Two minutes on the input right before kHalfHour.
 constexpr Run kPluggedBefore{0, 2, 12800, 0, power::VbusPresence::Present};
+
+/// Ten minutes with the SOC still, the start of the runs of the edge of the
+/// fall.
+constexpr Run kStillTenMinutes{0, 10, 12800, 0, power::VbusPresence::Absent};
+
+/// The eleventh minute four steps lower: the least fall that counts.
+constexpr Run kFourStepsLower{10, 1, 12796, 0, power::VbusPresence::Absent};
+
+/// The eleventh minute three steps lower: one step short.
+constexpr Run kThreeStepsLower{10, 1, 12797, 0, power::VbusPresence::Absent};
+
+/// The minute right after kHalfHour, whose VBUS was not read.
+constexpr std::uint32_t kUnreadVbusMinute = 33;
+
+/// Three minutes on battery right after that minute.
+constexpr Run kAfterTheUnread{34, 3, 12000, 21, power::VbusPresence::Absent};
 
 }  // namespace power_test

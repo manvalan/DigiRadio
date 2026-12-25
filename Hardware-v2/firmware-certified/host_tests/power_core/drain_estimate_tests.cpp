@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5E1-53C1-E74F-E0D0
+// uses-cert: stamp-file GOLD 15FF-DB91-48BA-30C4
 /// @file
 /// Host tests of the estimates of the current, power and energy on battery.
 
@@ -113,6 +113,38 @@ TEST(WindowEstimate, NeedsAFallOfFourSteps)
 {
     SamplerRig rig;
     run(rig, power_test::kStill);
+    EXPECT_FALSE(windowOf(rig).has_value());
+}
+
+// uses-cert: stamp GOLD C810-CAFD-6CD7-54AF
+TEST(WindowEstimate, CountsAFallOfExactlyFourSteps)
+{
+    SamplerRig rig;
+    run(rig, power_test::kStillTenMinutes);
+    run(rig, power_test::kFourStepsLower);
+    EXPECT_TRUE(windowOf(rig).has_value());
+}
+
+// uses-cert: stamp GOLD 6932-B5F3-D19A-9393
+TEST(WindowEstimate, LeavesOutAFallOfThreeSteps)
+{
+    SamplerRig rig;
+    run(rig, power_test::kStillTenMinutes);
+    run(rig, power_test::kThreeStepsLower);
+    EXPECT_FALSE(windowOf(rig).has_value());
+}
+
+/// A sample whose VBUS was not read ends the run: the window starts again
+/// after it, here too short to count.
+// uses-cert: stamp GOLD 831D-1C18-5BB1-1668
+TEST(WindowEstimate, StartsAgainAfterAnUnreadVbus)
+{
+    SamplerRig rig;
+    run(rig, power_test::kHalfHour);
+    rig.status = power_test::onBattery(kHalfCharge);
+    rig.status.reading->vbus.reset();
+    rig.roundAt(power_test::kUnreadVbusMinute * power_test::kMinuteMs);
+    run(rig, power_test::kAfterTheUnread);
     EXPECT_FALSE(windowOf(rig).has_value());
 }
 

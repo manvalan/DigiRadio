@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A9E-7EE0-E296-50B3
+// uses-cert: stamp-file GOLD D2B8-62C1-FDD1-1258
 /// @file
 /// GET /api/system/electrical: the figures, what is left out and why, and
 /// the pages of the history.
@@ -116,7 +116,7 @@ TEST(Electrical, NotesTheAdcThatSysMinStops)
     EXPECT_FALSE(holds(body, R"("system")"));
 }
 
-// uses-cert: stamp GOLD A9BA-C556-7021-6D08
+// uses-cert: stamp GOLD 9CFC-8336-E8D8-EA32
 TEST(Electrical, AddsTheSeriesOnlyWhenAsked)
 {
     ElectricalRig rig;
@@ -130,7 +130,7 @@ TEST(Electrical, AddsTheSeriesOnlyWhenAsked)
               R"("analog","listening"],"rows":[)"
               R"([0,12800,3800,-9984,3884,5000,0,true,false,false],)"));
     EXPECT_TRUE(holds(
-        body, R"([2,12800,3800,-9984,3884,null,0,false,false,false],)"));
+        body, R"([2,12800,3800,-9984,3884,null,null,false,false,false],)"));
     EXPECT_FALSE(holds(body, R"("next")"));
 }
 
@@ -142,6 +142,15 @@ TEST(Electrical, GivesNullForWhatASampleDidNotRead)
     EXPECT_TRUE(holds(
         rig.get("history=1").body,
         R"("rows":[[0,null,null,null,null,null,null,null,false,false]])"));
+}
+
+/// Without VBUS a row has no charge current, as the route has none.
+// uses-cert: stamp GOLD 9155-710B-D7D3-CF9E
+TEST(Electrical, GivesNoChargeCurrentInARowWithoutVbus)
+{
+    ElectricalRig rig;
+    rig.round(onBattery(api_test::kStartSoc), 0);
+    EXPECT_TRUE(holds(rig.get("history=1").body, R"(,null,null,false,)"));
 }
 
 // uses-cert: stamp GOLD 9DE1-3279-A890-077D

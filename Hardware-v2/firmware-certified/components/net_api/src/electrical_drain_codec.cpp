@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BC2-56E6-B57B-8273
+// uses-cert: stamp-file GOLD 948D-A05D-18A1-E4B0
 /// @file
 /// Writes the estimates and the series.
 
@@ -104,18 +104,20 @@ void addGaugeCells(JsonArrayBuilder& row, const power::ElectricalSample& s)
                 power::kRateStepMilliPercentPerHour);
 }
 
-/// The columns the charger gives; VBUS only when it was there.
-// uses-cert: stamp GOLD CD74-4B1D-E38D-CB18
+/// The columns the charger gives; VBUS and the charge current only when
+/// VBUS was there, as the route leaves charge_current out without it.
+// uses-cert: stamp GOLD 84E4-E83B-990F-CBD8
 void addChargerCells(JsonArrayBuilder& row, const power::ElectricalSample& s)
 {
     using power::SampleFlag;
     addCell(row, s.flags, SampleFlag::Adc, s.adc.system.get().value());
     if (s.flags.has(SampleFlag::VbusPresent)) {
         addCell(row, s.flags, SampleFlag::Adc, s.adc.input.get().value());
+        addCell(row, s.flags, SampleFlag::Adc, s.adc.charge.get().value());
     } else {
         row.addNull();
+        row.addNull();
     }
-    addCell(row, s.flags, SampleFlag::Adc, s.adc.charge.get().value());
 }
 
 /// One row, in the order of tokens::kHistoryColumns.
