@@ -4442,3 +4442,11 @@ target_include_directories(listen_starter_tests PRIVATE power_core
 target_link_libraries(listen_starter_tests PRIVATE composition compose_lib
   GTest::gtest_main)
 add_test(NAME listen_starter_tests COMMAND listen_starter_tests)
+
+add_executable(sound_refusals_tests
+  net_api/sound_refusals_tests.cpp)
+target_link_libraries(sound_refusals_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME sound_refusals_tests COMMAND sound_refusals_tests)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/sound_refusals.cpp)
