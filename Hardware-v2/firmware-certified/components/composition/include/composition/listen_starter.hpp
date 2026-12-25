@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C3C-1A2E-9054-EA83
+// uses-cert: stamp-file GOLD E085-C264-FEF0-56B3
 /// @file
 /// A listening command with the analog domain off switches it on; the
 /// preference to listen is stored once the domain has come up.
@@ -9,7 +9,7 @@
 #include <optional>
 
 #include "api/listen_start.hpp"
-#include "boot/restart_pending.hpp"
+#include "core/restart_pending.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "composition/quiet_sequence.hpp"
 #include "core/periodic.hpp"
@@ -20,7 +20,7 @@
 namespace composition {
 
 /// What the starter acts through. All of it outlives the starter.
-// uses-cert: stamp GOLD 5F55-8456-C03C-82E9
+// uses-cert: stamp GOLD 3FAD-D916-7E27-2120
 struct ListenPorts {
     /// Gives the tokens, so the refusals are those of the analog routes.
     const commands::CommandDispatcher& dispatcher;
@@ -33,13 +33,13 @@ struct ListenPorts {
     /// The ordered switch-off a play drops.
     QuietSequence& quiet;
     /// Whether the board is about to reboot.
-    const boot::IRestartPending& restart;
+    const core::IRestartPending& restart;
 };
 
 /// Starts the listening for the routes. The requested station is only
 /// recorded: the resume of the saved state tunes it when the domain is up.
 /// Routes call it from their task, tick() runs on the services task.
-// uses-cert: stamp GOLD 883A-E72C-ADFF-374E
+// uses-cert: stamp GOLD 4399-0DA9-25CD-2F2A
 class ListenStarter final : public api::IListenStart,
                             public core::IPeriodic {
 public:

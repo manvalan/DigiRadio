@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B8D-31C9-9375-B005
+// uses-cert: stamp-file GOLD 6ABA-84E7-1E84-7EE2
 /// @file
 /// Host tests of the ordered switch-off, of the stop of a person, of the
 /// idle switch-off and of the boot preset after them.
@@ -206,12 +206,12 @@ TEST(Stop, APlayWhileMutingWins)
 }
 
 // Switching off is always allowed: a pending restart refuses no stop.
-// uses-cert: stamp GOLD 3B53-01F6-9D31-0A08
+// uses-cert: stamp GOLD 5497-0EF5-945B-D345
 TEST(Stop, APendingRestartStillSwitchesOff)
 {
     IdleRig rig;
     playing(rig);
-    rig.restart.value = boot::RestartPending::Yes;
+    rig.restart.value = core::RestartPending::Yes;
 
     const auto answer = rig.stopper.stop(commands::Channel::Http, kStop);
     rig.quiet.tick(kQuiet);
@@ -221,11 +221,11 @@ TEST(Stop, APendingRestartStillSwitchesOff)
 }
 
 // With the domain off the stop is answered too.
-// uses-cert: stamp GOLD F2A8-1CDC-D3B5-C3E2
+// uses-cert: stamp GOLD A96D-53D2-60C5-3D3D
 TEST(Stop, APendingRestartStillAnswersAStopWithTheDomainOff)
 {
     IdleRig rig;
-    rig.restart.value = boot::RestartPending::Yes;
+    rig.restart.value = core::RestartPending::Yes;
 
     const auto answer = rig.stopper.stop(commands::Channel::Http, kStop);
 

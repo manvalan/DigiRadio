@@ -1,9 +1,9 @@
-// uses-cert: stamp-file GOLD 1257-8C73-A070-B061
+// uses-cert: stamp-file GOLD C22F-E9E9-8A4B-9E38
 /// @file
 /// The power stores and the power side built over them.
 #pragma once
 
-#include "boot/restart_pending.hpp"
+#include "core/restart_pending.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "composition/power_side.hpp"
@@ -20,7 +20,7 @@ struct ServicesViews;
 
 /// The power stores and the power side: the declared battery, the stored
 /// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 294D-A3B4-C3E5-F5B0
+// uses-cert: stamp GOLD D54C-921C-C997-7316
 struct PowerStores {
     /// Builds the stores over the NVS seam and the side over the platform;
     /// the status cell of the views is the one the health section reads.
@@ -41,7 +41,7 @@ struct PowerStores {
     power::PowerStatusCell& status;
     /// Whether the board is about to reboot: what may switch the analog
     /// domain on asks it first.
-    const boot::IRestartPending& restartPending;
+    const core::IRestartPending& restartPending;
 };
 
 }  // namespace firmware

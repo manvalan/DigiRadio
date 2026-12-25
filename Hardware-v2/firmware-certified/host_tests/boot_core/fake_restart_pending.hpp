@@ -1,25 +1,25 @@
-// uses-cert: stamp-file GOLD 730E-7CF8-D7A2-B733
+// uses-cert: stamp-file GOLD A3FB-EB10-1D27-189A
 /// @file
 /// A pending restart the test sets.
 #pragma once
 
-#include "boot/restart_pending.hpp"
+#include "core/restart_pending.hpp"
 
 namespace fakes {
 
 /// Answers what the test set; No until then.
-// uses-cert: stamp GOLD 40CE-1BA6-5C57-7081
-class FakeRestartPending final : public boot::IRestartPending {
+// uses-cert: stamp GOLD DE9C-656C-E72D-2616
+class FakeRestartPending final : public core::IRestartPending {
 public:
     /// The set answer.
-    // uses-cert: stamp GOLD D11B-B1A5-051F-2B28
-    [[nodiscard]] boot::RestartPending pending() const noexcept override
+    // uses-cert: stamp GOLD 9DEA-E957-F73E-9AFF
+    [[nodiscard]] core::RestartPending pending() const noexcept override
     {
         return value;
     }
 
     /// What pending() answers.
-    boot::RestartPending value{boot::RestartPending::No};
+    core::RestartPending value{core::RestartPending::No};
 };
 
 /// For the rigs that never restart.

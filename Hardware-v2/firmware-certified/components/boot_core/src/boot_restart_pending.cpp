@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9162-5CD3-E802-FC06
+// uses-cert: stamp-file GOLD D5A2-E13F-27E5-8707
 /// @file
 /// The pending restart read from the boot control.
 
@@ -6,17 +6,17 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 230B-59A5-998E-8EAC
+// uses-cert: stamp GOLD 32D2-7E8A-7CB6-B54B
 BootRestartPending::BootRestartPending(const IBootControl& control) noexcept
     : control_(control)
 {
 }
 
-// uses-cert: stamp GOLD 18A1-3A24-488F-85BD
-RestartPending BootRestartPending::pending() const noexcept
+// uses-cert: stamp GOLD 93AD-E291-BC5E-3B4E
+core::RestartPending BootRestartPending::pending() const noexcept
 {
-    return control_.restartState() == RestartState::Idle ? RestartPending::No
-                                                        : RestartPending::Yes;
+    const bool idle = control_.restartState() == RestartState::Idle;
+    return idle ? core::RestartPending::No : core::RestartPending::Yes;
 }
 
 }  // namespace boot

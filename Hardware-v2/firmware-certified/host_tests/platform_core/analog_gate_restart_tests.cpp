@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A969-498E-E787-CAEC
+// uses-cert: stamp-file GOLD D239-6E3E-BEDB-8470
 /// @file
 /// The analog gate while the board is about to reboot.
 
@@ -29,11 +29,11 @@ bool untouched(const FakePowerDomain& domain)
 }  // namespace
 
 // A board about to reboot powers nothing: not a pin is touched.
-// uses-cert: stamp GOLD 22E6-A4C0-30C2-AB43
+// uses-cert: stamp GOLD 182C-9DE0-02B1-EB03
 TEST(AnalogGateRestart, APendingRestartRefusesThePowerOnTouchingNoPin)
 {
     FakePowerDomain domain;
-    domain.restart.value = boot::RestartPending::Yes;
+    domain.restart.value = core::RestartPending::Yes;
 
     const auto answer = domain.gate.enableAnalog(command(), kPowerOn);
 
@@ -58,13 +58,13 @@ TEST(AnalogGateRestart, PowersOnAsUsualWithNoRestartPending)
 }
 
 // The switch-off is never refused.
-// uses-cert: stamp GOLD B0AD-686D-2B47-855E
+// uses-cert: stamp GOLD 9183-0237-5D2B-6860
 TEST(AnalogGateRestart, ShutsDownWithARestartPending)
 {
     FakePowerDomain domain;
     ASSERT_TRUE(
         domain.gate.enableAnalog(command(), kPowerOn).has_value());
-    domain.restart.value = boot::RestartPending::Yes;
+    domain.restart.value = core::RestartPending::Yes;
 
     EXPECT_TRUE(domain.gate.shutDown().has_value());
 

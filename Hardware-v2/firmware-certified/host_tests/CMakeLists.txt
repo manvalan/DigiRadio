@@ -758,8 +758,7 @@ add_library(platform_core
   ../components/platform_core/src/platform_core.cpp)
 target_include_directories(platform_core PUBLIC
   ../components/platform_core/include)
-# The gate asks the pending restart port of boot_core.
-target_link_libraries(platform_core PUBLIC core boot_core)
+target_link_libraries(platform_core PUBLIC core)
 
 add_executable(board_constants_tests platform_core/board_constants_tests.cpp)
 target_link_libraries(board_constants_tests PRIVATE platform_core

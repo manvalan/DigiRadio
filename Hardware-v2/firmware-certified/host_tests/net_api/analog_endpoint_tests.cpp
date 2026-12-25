@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3434-C3FA-B368-C2BC
+// uses-cert: stamp-file GOLD 20ED-1A66-239E-630B
 /// @file
 /// POST /api/analog/on, off, auto/on and auto/off.
 
@@ -221,11 +221,11 @@ TEST_F(AnalogEndpointTest, GetAndPutAreNotServed)
 
 // The whole chain: route, control, gate. A restart is pending, so the
 // domain stays off and the client is told why.
-// uses-cert: stamp GOLD 4643-834C-1C4D-5E86
+// uses-cert: stamp GOLD EC95-9E02-4D9D-A393
 TEST_F(AnalogEndpointTest, OnWithARestartPendingIsAConflict)
 {
     platform_test::FakePowerDomain domain;
-    domain.restart.value = boot::RestartPending::Yes;
+    domain.restart.value = core::RestartPending::Yes;
     power::BootPresetLatch latch;
     power::BatteryLatch battery;
     power::AnalogControl control{

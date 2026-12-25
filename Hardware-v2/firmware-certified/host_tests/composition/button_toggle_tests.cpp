@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B20D-A05E-C18A-9A30
+// uses-cert: stamp-file GOLD E91C-A6B8-16D0-0AE1
 /// @file
 /// Host tests of the touch of the button over the real starter, stopper,
 /// analog control and gate.
@@ -55,11 +55,11 @@ TEST(ButtonTouch, OnThenOffLeavesThePreferenceAsAPersonWould)
     EXPECT_EQ(rig.preference.source, platform::CommandSource::Button);
 }
 
-// uses-cert: stamp GOLD 5E41-827F-FCAE-3534
+// uses-cert: stamp GOLD E0AF-329F-BD07-CDF7
 TEST(ButtonTouch, BeforeARestartNothingSwitchesOn)
 {
     TouchRig rig;
-    rig.restart.value = boot::RestartPending::Yes;
+    rig.restart.value = core::RestartPending::Yes;
 
     EXPECT_EQ(rig.toggle.onTap(kAsked), ToggleOutcome::RefusedRestart);
 

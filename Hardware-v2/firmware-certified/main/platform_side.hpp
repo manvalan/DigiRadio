@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC87-8CDA-E88C-45A0
+// uses-cert: stamp-file GOLD 793D-0AE8-6CD8-090D
 /// @file
 /// The platform groups of the board: the analog power switch and pins, the
 /// gate over them, the I2C bus, the charger and the EEPROM.
@@ -7,7 +7,7 @@
 #include <array>
 #include <optional>
 
-#include "boot/restart_pending.hpp"
+#include "core/restart_pending.hpp"
 #include "composition/late_i2c_bus.hpp"
 #include "platform/analog_gate.hpp"
 #include "platform/analog_pin_bank.hpp"
@@ -85,11 +85,11 @@ struct MemorySide {
 
 /// The platform: the analog power switch and pins, the gate over them, the
 /// I2C bus, the charger and the EEPROM. Built without any I/O.
-// uses-cert: stamp GOLD 228B-0821-0828-606F
+// uses-cert: stamp GOLD 3F5F-C61B-48A4-236D
 struct PlatformSide {
     /// Builds the platform pieces in dependency order; the view of a pending
     /// restart outlives them.
-    explicit PlatformSide(const boot::IRestartPending& restart);
+    explicit PlatformSide(const core::IRestartPending& restart);
     /// ENABLE_ANALOG.
     platform_shell::IdfGpioPin enable;
     /// The analog power switch.

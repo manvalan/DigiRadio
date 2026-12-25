@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3ED5-0951-9CB0-1402
+// uses-cert: stamp-file GOLD EA2B-1BE2-5364-5661
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -12,7 +12,7 @@
 #include "boot/run_condition.hpp"
 #include "boot/analog_view.hpp"
 #include "boot/recovery_section.hpp"
-#include "boot/restart_pending.hpp"
+#include "core/restart_pending.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
 #include "boot_shell/periodic_task.hpp"
 #include "boot_shell/self_test_runner.hpp"

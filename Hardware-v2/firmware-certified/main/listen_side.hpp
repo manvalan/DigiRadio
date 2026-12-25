@@ -1,10 +1,10 @@
-// uses-cert: stamp-file GOLD A436-B8B0-B5FA-1133
+// uses-cert: stamp-file GOLD 3701-EC38-896E-7ADE
 /// @file
 /// The listening side: the switch-on by listening, the ordered switch-off
 /// and the idle switch-off.
 #pragma once
 
-#include "boot/restart_pending.hpp"
+#include "core/restart_pending.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "compose/monotonic_millis_clock.hpp"
 #include "composition/idle_off_keeper.hpp"
@@ -38,7 +38,7 @@ struct IdleSources {
 };
 
 /// What the listening side is built over. All of it outlives the side.
-// uses-cert: stamp GOLD A34C-3381-F638-9FCF
+// uses-cert: stamp GOLD 35F3-95D9-60ED-9CEF
 struct ListenSideParts {
     /// Dates the last station.
     const core::IMonotonicClock& uptime;
@@ -51,7 +51,7 @@ struct ListenSideParts {
     /// The stored automatic power-on preference.
     power::IAnalogPreference& preference;
     /// Whether the board is about to reboot.
-    const boot::IRestartPending& restart;
+    const core::IRestartPending& restart;
     /// Standby, supply, battery, update and speaker.
     IdleSources idle;
 };

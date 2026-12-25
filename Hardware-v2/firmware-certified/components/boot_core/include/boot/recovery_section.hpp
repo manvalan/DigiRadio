@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 96E2-AE12-FA09-B2E2
+// uses-cert: stamp-file GOLD 3CA9-CE0D-E12D-D7E7
 /// @file
 /// The "recovery" section of the health card: what the recovery gave.
 #pragma once
@@ -7,7 +7,7 @@
 
 #include "boot/brownout_tally.hpp"
 #include "boot/health_section.hpp"
-#include "boot/restart_pending.hpp"
+#include "core/restart_pending.hpp"
 #include "boot/safe_return_status.hpp"
 
 namespace boot {
@@ -15,13 +15,13 @@ namespace boot {
 /// Tells whether a return to the safe image failed, how many boots followed
 /// a brownout and whether a restart is pending; all must outlive the
 /// section.
-// uses-cert: stamp GOLD B743-D075-08E8-F417
+// uses-cert: stamp GOLD 6BDD-8339-38CF-E1A7
 class RecoverySection final : public IHealthSection {
 public:
     /// Reads the cell, the count and the restart view it is given.
     RecoverySection(const SafeReturnStatusCell& safeReturn,
                     const BrownoutTally& brownouts,
-                    const IRestartPending& restart);
+                    const core::IRestartPending& restart);
 
     /// The member name, "recovery".
     [[nodiscard]] SectionName name() const override;
@@ -33,7 +33,7 @@ public:
 private:
     const SafeReturnStatusCell& safeReturn_;
     const BrownoutTally& brownouts_;
-    const IRestartPending& restart_;
+    const core::IRestartPending& restart_;
 };
 
 }  // namespace boot

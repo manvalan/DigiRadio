@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1800-6DC6-D371-53B1
+// uses-cert: stamp-file GOLD 75D5-E2AD-8362-3750
 /// @file
 /// The switch-on asked by a listening command and the preference it leaves.
 
@@ -109,10 +109,10 @@ void ListenStarter::preferListening(commands::Channel channel)
         ports_.preference.set(*command, power::AutoPreference::On));
 }
 
-// uses-cert: stamp GOLD C3CD-E98B-6406-CA91
+// uses-cert: stamp GOLD 222F-538C-6F8A-852B
 bool ListenStarter::restarting() const noexcept
 {
-    return ports_.restart.pending() == boot::RestartPending::Yes;
+    return ports_.restart.pending() == core::RestartPending::Yes;
 }
 
 }  // namespace composition

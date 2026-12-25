@@ -9,7 +9,7 @@ namespace firmware {
 
 /// The stores read and write through the NVS seam; the side is built over
 /// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD FB03-3E6A-673F-86E5
+// uses-cert: stamp GOLD A9B2-6E11-AA56-4BFF
 PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
                          const ServicesViews& views)
     : fitment(nvs),

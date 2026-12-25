@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 225F-E6D4-BC27-D0EC
+// uses-cert: stamp-file GOLD C286-736C-96A1-561D
 /// @file
 /// Host tests of the explicit command control of the analog domain.
 
@@ -241,11 +241,11 @@ TEST(AnalogControl, RefusesAPowerOnWhileTheBatteryIsCritical)
 
 // The preset of the boot powers nothing while a restart is pending, and is
 // not spent by the refusal.
-// uses-cert: stamp GOLD AE34-870E-62AF-540B
+// uses-cert: stamp GOLD 9E9E-2D61-8D79-721C
 TEST(AnalogControl, APendingRestartRefusesTheBootPreset)
 {
     ControlRig rig;
-    rig.domain.restart.value = boot::RestartPending::Yes;
+    rig.domain.restart.value = core::RestartPending::Yes;
 
     const auto answer = rig.control.turnOn(
         platform::CommandAuthority::fromCommand(
@@ -262,12 +262,12 @@ TEST(AnalogControl, APendingRestartRefusesTheBootPreset)
 }
 
 // The turn-off of a person is always taken.
-// uses-cert: stamp GOLD F917-AFFD-3FC3-DF15
+// uses-cert: stamp GOLD 3C55-3D1C-C03A-CD56
 TEST(AnalogControl, TurnsOffWithARestartPending)
 {
     ControlRig rig;
     powerOnAndDrivePins(rig);
-    rig.domain.restart.value = boot::RestartPending::Yes;
+    rig.domain.restart.value = core::RestartPending::Yes;
 
     EXPECT_TRUE(rig.control.turnOff(command()).has_value());
 

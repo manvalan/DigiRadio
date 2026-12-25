@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A56F-8BB6-F366-611C
+// uses-cert: stamp-file GOLD 7EDA-E234-335D-FE01
 /// @file
 /// Host tests of the "recovery" section of the health card.
 
@@ -123,13 +123,13 @@ TEST(RecoverySectionTest, HealthAnswerContainsTheSection)
 }
 
 /// A restart asked after the composition shows at the next call.
-// uses-cert: stamp GOLD 70B1-6628-A3EC-5083
+// uses-cert: stamp GOLD BD21-116B-5686-4F69
 TEST(RecoverySectionTest, ReportsAPendingRestart)
 {
     const boot::SafeReturnStatusCell cell;
     fakes::FakeRestartPending restart;
     const boot::RecoverySection section{cell, kNothingCounted, restart};
-    restart.value = boot::RestartPending::Yes;
+    restart.value = core::RestartPending::Yes;
     EXPECT_EQ(section.renderValue().value().text(),
               "{\"safe_return\":\"ok\",\"brownout_count\":null,"
               "\"restart_pending\":true}");

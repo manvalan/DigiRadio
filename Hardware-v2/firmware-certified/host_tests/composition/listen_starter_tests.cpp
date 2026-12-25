@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D692-CD25-BC22-CBE8
+// uses-cert: stamp-file GOLD CBB8-EE47-994A-77F1
 /// @file
 /// Host tests of the switch-on by a listening command: what it asks, what it
 /// refuses, what it records and when the preference is written.
@@ -39,11 +39,11 @@ void expectRefused(ListenRig& rig, PlatformError error)
 
 /// A play with a restart pending: refused before anything is asked, with
 /// nothing recorded nor stored.
-// uses-cert: stamp GOLD 6CA4-BC5F-4B62-3487
+// uses-cert: stamp GOLD 4365-8F9F-6E34-1BF4
 void expectRefusedForRestart(ListenRig& rig, core::Instant<core::ms> now)
 {
     ASSERT_TRUE(rig.memory.last.remember(kFirst));
-    rig.restart.value = boot::RestartPending::Yes;
+    rig.restart.value = core::RestartPending::Yes;
     const int ons = rig.control.ons;
     const int reads = rig.control.reads;
     const auto answer =
@@ -294,22 +294,22 @@ TEST(ListenStarter, APendingRestartRefusesWithTheDomainOn)
     expectRefusedForRestart(rig, kSettled);
 }
 
-// uses-cert: stamp GOLD 42D2-C7D7-4D63-54B6
+// uses-cert: stamp GOLD 862D-8527-E7B9-4263
 TEST(ListenStarter, ADomainComingUpBeforeARestartStoresNothing)
 {
     ListenRig rig;
     ASSERT_TRUE(rig.play(kFirst));
-    rig.restart.value = boot::RestartPending::Yes;
+    rig.restart.value = core::RestartPending::Yes;
     rig.starter.tick(kSettled);
 
     EXPECT_EQ(rig.preference.writes, 0);
 }
 
-// uses-cert: stamp GOLD 5E43-A7C6-0926-9FC8
+// uses-cert: stamp GOLD 904B-D251-0587-3D53
 TEST(ListenStarter, ACommandThatRanBeforeARestartStoresNothing)
 {
     ListenRig rig;
-    rig.restart.value = boot::RestartPending::Yes;
+    rig.restart.value = core::RestartPending::Yes;
     rig.starter.listened(commands::Channel::Http);
 
     EXPECT_EQ(rig.preference.writes, 0);

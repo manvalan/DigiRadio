@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8621-279D-9B87-3009
+// uses-cert: stamp-file GOLD 35C7-6EB0-FBA5-65FA
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <mutex>
 
-#include "boot/restart_pending.hpp"
+#include "core/restart_pending.hpp"
 #include "core/gpio_number.hpp"
 #include "core/point.hpp"
 #include "core/power_epoch.hpp"
@@ -57,14 +57,14 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 /// const queries meanwhile; they do not wait. The grant of mayUseAnalogPins
 /// is withdrawn before the first pin floats, but a task already between
 /// asking and driving a pin is not waited for.
-// uses-cert: stamp GOLD 924C-9F84-8993-3F08
+// uses-cert: stamp GOLD A87D-FB60-0246-5E7A
 class AnalogGate {
 public:
     /// Takes the power switch, the analog pins and the view of a pending
     /// restart. The pins, the switch and the view outlive the gate.
-    // uses-cert: stamp GOLD AEFC-3E81-B77F-656D
+    // uses-cert: stamp GOLD FC5E-69FE-7C38-F469
     AnalogGate(PowerRails& rails, AnalogPins analogPins,
-               const boot::IRestartPending& restart) noexcept
+               const core::IRestartPending& restart) noexcept
         : rails_{rails}, analogPins_{analogPins}, restart_{restart}
     {
     }
@@ -129,7 +129,7 @@ private:
 
     PowerRails& rails_;
     AnalogPins analogPins_;
-    const boot::IRestartPending& restart_;
+    const core::IRestartPending& restart_;
     GateRecord record_;
     /// Held by every command, so that only one writes the pins at a time.
     std::mutex writer_;

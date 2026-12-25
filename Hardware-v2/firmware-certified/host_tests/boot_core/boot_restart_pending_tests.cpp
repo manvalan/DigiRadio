@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 49CF-B387-63C8-CFA8
+// uses-cert: stamp-file GOLD 30D1-ED43-2741-B9C7
 /// @file
 /// Host tests of the pending restart read from the boot control.
 
@@ -11,8 +11,8 @@
 namespace {
 
 /// The answer of the adapter with the control in the given state.
-// uses-cert: stamp GOLD 10F6-1BC4-8FE1-B63F
-boot::RestartPending pendingIn(boot::RestartState state)
+// uses-cert: stamp GOLD 5F65-1432-42D5-8238
+core::RestartPending pendingIn(boot::RestartState state)
 {
     fakes::CallLog calls;
     fakes::FakeBootControl control{calls};
@@ -23,28 +23,28 @@ boot::RestartPending pendingIn(boot::RestartState state)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F3C5-4F13-E289-7EFF
+// uses-cert: stamp GOLD 2308-E61D-9BCB-3041
 TEST(BootRestartPendingTest, IdleIsNotPending)
 {
-    EXPECT_EQ(pendingIn(boot::RestartState::Idle), boot::RestartPending::No);
+    EXPECT_EQ(pendingIn(boot::RestartState::Idle), core::RestartPending::No);
 }
 
-// uses-cert: stamp GOLD FE48-67F3-DFF5-079D
+// uses-cert: stamp GOLD EE59-2004-E7E1-1D0E
 TEST(BootRestartPendingTest, AScheduledRestartIsPending)
 {
     EXPECT_EQ(pendingIn(boot::RestartState::Scheduled),
-              boot::RestartPending::Yes);
+              core::RestartPending::Yes);
 }
 
-// uses-cert: stamp GOLD A796-27AC-4C65-2585
+// uses-cert: stamp GOLD 0048-B046-AD4B-4F66
 TEST(BootRestartPendingTest, AnImmediateRestartIsPending)
 {
     EXPECT_EQ(pendingIn(boot::RestartState::Immediate),
-              boot::RestartPending::Yes);
+              core::RestartPending::Yes);
 }
 
 /// The view is read at every call, not copied at construction.
-// uses-cert: stamp GOLD 4427-E114-E3A8-165D
+// uses-cert: stamp GOLD 7000-6428-737D-264B
 TEST(BootRestartPendingTest, ARestartAskedLaterIsSeen)
 {
     fakes::CallLog calls;
@@ -52,5 +52,5 @@ TEST(BootRestartPendingTest, ARestartAskedLaterIsSeen)
     const boot::BootRestartPending view{control};
     control.restart();
 
-    EXPECT_EQ(view.pending(), boot::RestartPending::Yes);
+    EXPECT_EQ(view.pending(), core::RestartPending::Yes);
 }

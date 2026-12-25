@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 0E6E-CF08-BBA6-65CA
+// uses-cert: stamp-file GOLD 245D-6486-DED5-9557
 /// @file
 /// Read-only view of whether the board is about to reboot.
 #pragma once
 
 #include <cstdint>
 
-namespace boot {
+namespace core {
 
 /// Whether a restart has been asked for and not yet happened.
 enum class RestartPending : std::uint8_t {
@@ -16,7 +16,7 @@ enum class RestartPending : std::uint8_t {
 };
 
 /// What whoever starts something asks first.
-// uses-cert: stamp GOLD A821-8735-E365-A74A
+// uses-cert: stamp GOLD B515-B5A5-F543-FE70
 class IRestartPending {
 public:
     /// Lets the concrete view release its resources.
@@ -32,4 +32,4 @@ protected:
     IRestartPending& operator=(const IRestartPending&) = delete;
 };
 
-}  // namespace boot
+}  // namespace core

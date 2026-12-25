@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 595F-C006-A3C2-B461
+// uses-cert: stamp-file GOLD 84FC-DECD-D437-4AD7
 /// @file
 /// What the services read of the groups built before them.
 #pragma once
 
 #include "analog_views/analog_gate_view.hpp"
 #include "boot/network_stack_status.hpp"
-#include "boot/restart_pending.hpp"
+#include "core/restart_pending.hpp"
 #include "bt_speaker_side.hpp"
 #include "composition/site_read_job.hpp"
 #include "power/power_status_cell.hpp"
@@ -15,12 +15,12 @@
 namespace firmware {
 
 /// What the power side takes of the start.
-// uses-cert: stamp GOLD 2B71-34E7-B57E-2661
+// uses-cert: stamp GOLD 8EF5-C677-3431-2377
 struct PowerViews {
     /// Where the power monitor publishes.
     power::PowerStatusCell& status;
     /// Whether the board is about to reboot.
-    const boot::IRestartPending& restartPending;
+    const core::IRestartPending& restartPending;
 };
 
 /// What the services read of the start: the network stack, the analog gate
