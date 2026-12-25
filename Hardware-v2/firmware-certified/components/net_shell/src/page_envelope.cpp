@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C509-2425-FC14-897D
+// uses-cert: stamp-file GOLD 750A-82B1-556D-DDB2
 /// @file
 /// The checks of a page file, in the order that names the first fault.
 
@@ -46,7 +46,7 @@ std::optional<PageFileError> headerFault(std::span<const std::uint8_t> file)
 
 }  // namespace
 
-// uses-cert: stamp GOLD BC76-6940-24A7-EF5D
+// uses-cert: stamp GOLD D08A-1934-CC99-6079
 std::expected<PageImage, PageFileError> PageEnvelope::parse(
     std::span<const std::uint8_t> file)
 {
@@ -62,6 +62,14 @@ std::expected<PageImage, PageFileError> PageEnvelope::parse(
         return std::unexpected(PageFileError::CrcMismatch);
     }
     return PageImage{std::as_bytes(body), PageTag{crc}};
+}
+
+// uses-cert: stamp GOLD 0D12-A4C2-6CAA-2352
+PageImage PageEnvelope::builtIn(std::span<const std::byte> gzip)
+{
+    const std::span<const std::uint8_t> bytes{
+        reinterpret_cast<const std::uint8_t*>(gzip.data()), gzip.size()};
+    return PageImage{gzip, PageTag{core::crc32(bytes)}};
 }
 
 }  // namespace net_shell

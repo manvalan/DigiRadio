@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFD0-5CB1-D31F-98A6
+// uses-cert: stamp-file GOLD B6A0-CAC2-9031-695C
 // The tool that writes the page file for U3.
 "use strict";
 const test = require("node:test");
@@ -63,4 +63,17 @@ test("without its two paths the tool says how to use it", () => {
   const result = spawnSync(process.execPath, [tool], { encoding: "utf8" });
   assert.notStrictEqual(result.status, 0);
   assert.match(result.stderr, /Uso:/);
+});
+
+// uses-cert: stamp GOLD 80F4-A7D2-78C0-CE35
+test("a node without zlib.crc32 is named, not a TypeError", () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "old-node-"));
+  const preload = path.join(folder, "no_crc32.js");
+  fs.writeFileSync(preload, "require('node:zlib').crc32 = undefined;\n");
+  const result = spawnSync(process.execPath, ["--require", preload, tool,
+    "a.gz", "b.pg"], { encoding: "utf8" });
+  fs.rmSync(folder, { recursive: true });
+  assert.notStrictEqual(result.status, 0);
+  assert.match(result.stderr, /node 22\.2/);
+  assert.doesNotMatch(result.stderr, /TypeError/);
 });
