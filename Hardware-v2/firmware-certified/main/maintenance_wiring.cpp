@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3536-539B-84EE-0A20
+// uses-cert: stamp-file GOLD 5A03-D80A-BB3F-F7A1
 /// @file
 /// Construction of the maintenance pieces: the password of the board, the
 /// production Wi-Fi credentials and the route that sets the password.
@@ -10,13 +10,14 @@ namespace firmware {
 
 /// The stores read and write through the NVS seam, in the namespaces of the
 /// production firmware; the safe credentials come after the production ones.
-// uses-cert: stamp GOLD C0B8-5B06-1DB5-21C4
+// uses-cert: stamp GOLD 025C-8260-7A8F-4603
 MaintenanceStores::MaintenanceStores(StorageSeams& storage,
                                      const boot::IWifiCredentialSource& safe)
     : password(storage.nvs),
       wifiBlobs(storage.nvs, boot_shell::kWifiProdNamespace),
       wifi(wifiBlobs),
-      credentials(wifi, safe)
+      credentials(wifi, safe),
+      access({password.records, password.apSecret, wifi, safe})
 {
 }
 

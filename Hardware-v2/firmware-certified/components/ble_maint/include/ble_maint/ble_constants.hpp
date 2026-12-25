@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A1F-A748-C828-91A5
+// uses-cert: stamp-file GOLD CD51-3126-C09D-0911
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
@@ -97,6 +97,22 @@ static_assert(kRecordReadBytes > kRecordMaxBytes);
 
 /// Name of the health member that tells what is wrong with the record.
 constexpr char kRecordHealthName[] = "ble_record";
+
+/// Name of the health member that tells which records the board holds.
+constexpr char kAccessHealthName[] = "access";
+
+/// Member telling whether there is a record of the BLE password.
+constexpr char kAccessBlePasswordField[] = "ble_password";
+
+/// Member telling whether there is a secret of the access point.
+constexpr char kAccessApSecretField[] = "ap_secret";
+
+/// Member telling whether the production saved a network. The card's "wifi"
+/// member is a boolean the app reads, so these two live here.
+constexpr char kAccessProductionField[] = "wifi_saved_production";
+
+/// Member telling whether the safe image holds a saved network.
+constexpr char kAccessSafeCopyField[] = "wifi_saved_safe_copy";
 
 /// Value of that member when a newer firmware wrote the record.
 constexpr char kRecordHealthNewer[] = "\"newer_record\"";

@@ -589,9 +589,17 @@ add_library(ble_maint
   ../components/ble_maint/src/record_health_section.cpp
   ../components/ble_maint/src/device_name.cpp
   ../components/ble_maint/src/board_password_writer.cpp
-  ../components/ble_maint/src/stored_ways_in.cpp)
+  ../components/ble_maint/src/stored_ways_in.cpp
+  ../components/ble_maint/src/access_health_section.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
+
+add_executable(access_health_section_tests
+  ble_maint/access_health_section_tests.cpp)
+target_link_libraries(access_health_section_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME access_health_section_tests
+  COMMAND access_health_section_tests)
 
 add_executable(maintenance_password_tests
   ble_maint/maintenance_password_tests.cpp)

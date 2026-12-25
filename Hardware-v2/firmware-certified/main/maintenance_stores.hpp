@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD FE7D-F9E3-6847-BDE0
+// uses-cert: stamp-file GOLD EA98-7429-F69B-9D93
 /// @file
 /// The NVS stores of the maintenance: board password and Wi-Fi credentials.
 #pragma once
 
+#include "ble_maint/access_health_section.hpp"
 #include "board_password_stores.hpp"
 #include "boot/announcing_credential_sink.hpp"
 #include "boot/credential_revision_cell.hpp"
@@ -16,7 +17,7 @@ namespace firmware {
 struct StorageSeams;
 
 /// The password of the board and the Wi-Fi credentials, kept in NVS.
-// uses-cert: stamp GOLD 34EE-65F0-42F0-8122
+// uses-cert: stamp GOLD 93FE-F6E7-9BBC-17F2
 struct MaintenanceStores {
     /// Builds the stores over the NVS seam; the safe credentials are the
     /// fallback of the production ones.
@@ -35,6 +36,8 @@ struct MaintenanceStores {
     boot::AnnouncingCredentialSink sink{wifi, revisions};
     /// Credentials the boot uses: the production ones first, then the safe.
     boot::FallbackCredentialSource credentials;
+    /// The "access" health member: which records the board holds.
+    ble_maint::AccessHealthSection access;
 };
 
 }  // namespace firmware
