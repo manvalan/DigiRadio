@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D00-B403-61B6-F65E
+// uses-cert: stamp-file GOLD 219B-9F1B-90E9-E57F
 /// @file
 /// The member of the health card about the Bluetooth module.
 #pragma once
@@ -7,15 +7,17 @@
 
 #include "boot/bt_status.hpp"
 #include "boot/health_section.hpp"
+#include "boot/speaker_listening.hpp"
 
 namespace boot {
 
 /// Writes "bt" as an object with the state last published in the cell.
-// uses-cert: stamp GOLD E9E3-9F2F-A38E-FEC6
+// uses-cert: stamp GOLD 9CEC-AF81-CCBA-723F
 class BtHealthSection final : public IHealthSection {
 public:
-    /// Reads the cell, which must outlive the section.
-    explicit BtHealthSection(const BtStatusCell& status) noexcept;
+    /// Reads both, which must outlive the section.
+    BtHealthSection(const BtStatusCell& status,
+                    const ISpeakerReading& speaker) noexcept;
 
     /// The name of the member, "bt".
     [[nodiscard]] SectionName name() const override;
@@ -25,11 +27,16 @@ public:
     /// PROFILE to put back, once one was replaced. Then "i2s_rate_hz",
     /// "a2dp_rate_hz" and "codec", null while not known, and
     /// "streaming_before_dsp", and "discarded_lines", the lines of the
-    /// format dropped as not valid since the module was powered.
+    /// format and the +PLAYSTAT dropped as not valid since the module was
+    /// powered. Last
+    /// "speaker", one of "unknown", "none", "linked", "listening" and
+    /// "paused", and "speaker_since_ms", the uptime of its last change, null
+    /// while unknown.
     [[nodiscard]] std::optional<SectionValue> renderValue() const override;
 
 private:
     const BtStatusCell& status_;
+    const ISpeakerReading& speaker_;
 };
 
 }  // namespace boot

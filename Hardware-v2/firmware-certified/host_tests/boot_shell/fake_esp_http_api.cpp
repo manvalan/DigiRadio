@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AAA0-E07F-370D-A7EA
+// uses-cert: stamp-file GOLD F795-29FA-A2B6-7B48
 /// @file
 /// Implementation of the fake HTTP server seam of the boot-shell tests.
 #include "fake_esp_http_api.hpp"
@@ -18,25 +18,25 @@
 
 namespace boot_shell_test {
 
-// uses-cert: stamp GOLD 8574-1C9C-3F34-E2C9
+// uses-cert: stamp GOLD B0CE-A750-2704-3B02
 FakeHttpExchange::FakeHttpExchange(std::string body)
 {
     state.body = std::move(body);
 }
 
-// uses-cert: stamp GOLD 2851-B319-FDE3-8D83
+// uses-cert: stamp GOLD 4199-7084-0BFE-08CF
 std::size_t FakeHttpExchange::contentLength() const
 {
     return state.body.size();
 }
 
-// uses-cert: stamp GOLD D0DC-CE88-B562-04FD
+// uses-cert: stamp GOLD 28E6-F25E-FB83-CCBC
 std::string FakeHttpExchange::queryText() const
 {
     return query;
 }
 
-// uses-cert: stamp GOLD 3963-0FFA-C0CF-FB31
+// uses-cert: stamp GOLD 1CED-B64E-0D75-F27D
 boot_shell::EspResult<void> FakeHttpExchange::readBody(
     std::span<std::uint8_t> buffer)
 {
@@ -53,13 +53,13 @@ boot_shell::EspResult<void> FakeHttpExchange::readBody(
     return {};
 }
 
-// uses-cert: stamp GOLD 08DE-93C6-D255-98EF
+// uses-cert: stamp GOLD 5A9A-DDC4-CDA8-7902
 std::size_t FakeHttpExchange::bytesRead() const
 {
     return state.bytesRead;
 }
 
-// uses-cert: stamp GOLD CC18-B5FF-A075-3629
+// uses-cert: stamp GOLD 288D-BD3D-A701-1E1E
 boot_shell::EspResult<void> FakeHttpExchange::reply(boot::HttpStatus status,
                                                     std::string_view body)
 {
@@ -73,7 +73,7 @@ boot_shell::EspResult<void> FakeHttpExchange::reply(boot::HttpStatus status,
     return {};
 }
 
-// uses-cert: stamp GOLD 973C-039F-3688-605F
+// uses-cert: stamp GOLD EC2B-DB3F-403F-234B
 boot_shell::EspResult<void> FakeHttpExchange::setContentType(
     boot_shell::ContentType type)
 {
@@ -82,7 +82,23 @@ boot_shell::EspResult<void> FakeHttpExchange::setContentType(
     return {};
 }
 
-// uses-cert: stamp GOLD 22D7-2290-9E18-A1A3
+// uses-cert: stamp GOLD B45C-B408-2603-0E6F
+bool FakeHttpExchange::headerIs(const char* name,
+                                std::string_view value) const
+{
+    const auto found = headers.find(std::string_view{name});
+    return found != headers.end() && found->second == value;
+}
+
+// uses-cert: stamp GOLD 9023-B136-2D35-C8A1
+boot_shell::EspResult<void> FakeHttpExchange::setEntityTag(
+    std::string_view value)
+{
+    stream.calls.push_back("header:ETag=" + std::string(value));
+    return {};
+}
+
+// uses-cert: stamp GOLD 5766-1EF8-1F0B-34B1
 boot_shell::EspResult<void> FakeHttpExchange::setHeader(
     boot_shell::HeaderField field)
 {
@@ -91,7 +107,7 @@ boot_shell::EspResult<void> FakeHttpExchange::setHeader(
     return {};
 }
 
-// uses-cert: stamp GOLD 5E7B-765B-2B69-15CC
+// uses-cert: stamp GOLD AE3F-367F-4511-697F
 boot_shell::EspResult<void> FakeHttpExchange::sendChunk(
     std::span<const std::byte> chunk)
 {
@@ -107,7 +123,7 @@ boot_shell::EspResult<void> FakeHttpExchange::sendChunk(
     return {};
 }
 
-// uses-cert: stamp GOLD 721A-908C-9976-2218
+// uses-cert: stamp GOLD 3422-61CF-5478-F33B
 boot_shell::EspResult<void> FakeHttpExchange::endChunks()
 {
     stream.calls.emplace_back("end");

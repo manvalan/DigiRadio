@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C29B-EDA7-8222-E208
+// uses-cert: stamp-file GOLD 7179-2281-A2B3-5829
 /// @file
 /// GET and PUT /api/audio/profile.
 
@@ -132,6 +132,27 @@ TEST_F(AudioProfileEndpointTest, DeniedCommandDoesNotReachThePort)
     api_test::expectForbidden(put(goodBody()));
     EXPECT_EQ(audio.calls.reads, 0U);
     EXPECT_EQ(audio.calls.mutations, 0U);
+}
+
+/// A write refused by a held sound answers 409 with the reason.
+// uses-cert: stamp GOLD 8D2B-034E-9A3C-C58B
+TEST_F(AudioProfileEndpointTest, AHeldSoundAnswersConflictWithTheReason)
+{
+    const auto held = std::to_array<std::pair<api::PortFailure, std::string>>({
+        {api::PortFailure::HeldStopping, "stopping"},
+        {api::PortFailure::HeldSleepFade, "sleep_fade"},
+        {api::PortFailure::HeldDspDownload, "dsp_download"},
+        {api::PortFailure::HeldOta, "ota"},
+        {api::PortFailure::HeldRestart, "restart_pending"}});
+    for (const auto &[failure, reason] : held) {
+        audio.failure = failure;
+
+        const auto response = put(goodBody());
+
+        EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
+        EXPECT_EQ(response.body,
+            R"({"error":"sound_held","reason":")" + reason + R"("})");
+    }
 }
 
 }  // namespace

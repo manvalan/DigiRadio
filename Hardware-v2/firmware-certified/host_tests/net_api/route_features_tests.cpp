@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9BB-9DFD-CE7B-4BB8
+// uses-cert: stamp-file GOLD 447B-353C-0954-1C89
 /// @file
 /// The features of the route tables.
 #include <gtest/gtest.h>
@@ -83,14 +83,14 @@ TEST(RouteFeatures, AMissingARepeatedOrAForeignRowIsFound)
     EXPECT_FALSE(api::groupsCoverTable(foreign, api::kClockRoutes));
 }
 
-// uses-cert: stamp GOLD 36E2-0A1B-3AFE-EB23
+// uses-cert: stamp GOLD A032-948C-B099-9329
 TEST(RouteFeatures, AreListedOnceEachInTheOrderOfTheContract)
 {
     const Names expected{"tuner",  "stations",  "audio",       "diag",
                          "analog", "wifi",      "system",      "timer",
                          "clock",  "radio_tools", "dsp",       "bluetooth",
                          "speaker", "page", "update", "battery",
-                         "electrical"};
+                         "alarms", "electrical"};
 
     EXPECT_EQ(featuresOf(api::kRouteGroups), expected);
 }

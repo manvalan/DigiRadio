@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C356-361D-3E7F-66CF
+// uses-cert: stamp-file GOLD 61FD-A79E-949D-42FB
 /// @file
 /// The page sources the ApiServer tests serve instead of the embedded ones.
 #pragma once
@@ -6,6 +6,7 @@
 #include <span>
 
 #include "net_shell/api_server.hpp"
+#include "net_shell/page_source.hpp"
 #include "net_shell_test_constants.hpp"
 
 namespace net_shell_test {

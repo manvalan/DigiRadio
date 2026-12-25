@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDAC-1B7E-8959-CCCB
+// uses-cert: stamp-file GOLD B54E-C547-31FA-5645
 /// @file
 /// Tests of the job that copies the proven network: when it writes, and the
 /// many cases in which it writes nothing.
@@ -29,16 +29,16 @@ boot::WifiCredentials network(const std::string& ssid,
 }
 
 /// What the station accepted and what it is associated with.
-// uses-cert: stamp GOLD 899B-5460-3321-CB0B
+// uses-cert: stamp GOLD BC18-4D96-8F48-767C
 struct Joining {
     boot::JoinedNetworkRecord joined;
     boot_test::LinkedFake linked;
 
     /// The station accepts the network and associates with it.
-    // uses-cert: stamp GOLD 1324-79A5-0D3F-868A
+    // uses-cert: stamp GOLD 9F0E-C749-445B-4AF6
     void join(const boot::WifiCredentials& accepted)
     {
-        joined.keep(accepted);
+        joined.keep(accepted, boot::LinkAtJoin::Down);
         linked.ssid = accepted.ssid();
     }
 };
@@ -245,10 +245,10 @@ TEST_F(SafeNetworkMirrorJobFixture, ASettledLinkIsReadAndWrittenOnce)
 
 /// The record names a network the station is not associated with: it is not
 /// proven, and the count starts when the link carries it.
-// uses-cert: stamp GOLD 04A7-4748-52E5-46FF
+// uses-cert: stamp GOLD D324-765C-4B19-93D6
 TEST_F(SafeNetworkMirrorJobFixture, ALinkThatCarriesAnotherNetworkCopiesNothing)
 {
-    station_.joined.keep(network("other"));
+    station_.joined.keep(network("other"), boot::LinkAtJoin::Down);
 
     settleFrom(kStart);
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA08-25B8-BEA7-1AE7
+// uses-cert: stamp-file GOLD E015-CF6E-CAF0-99D6
 /// @file
 /// The route groups this image composes, for the version route.
 #pragma once
@@ -13,7 +13,8 @@ namespace composition {
 /// 503 not_composed in all its routes is not here; the composition adds it
 /// when it composes it. The system control table is not here although its
 /// battery, safe and version routes are composed: standby is not, and the
-/// app takes a declared group as complete.
+/// app takes a declared group as complete. For the same reason the sleep
+/// timer is "timer" and the alarms, not composed, are a group of their own.
 constexpr auto kComposedRouteGroups = std::to_array<api::RouteGroup>({
     {api::Feature::Tuner, api::kTunerRoutes},
     {api::Feature::Stations, api::kStationRoutes},
@@ -27,6 +28,7 @@ constexpr auto kComposedRouteGroups = std::to_array<api::RouteGroup>({
     {api::Feature::Wifi, api::kWifiLongRoutes},
     {api::Feature::Speaker, api::kSpeakerRoutes},
     {api::Feature::Battery, api::kBatteryRoutes},
+    {api::Feature::Timer, api::kSleepRoutes},
     {api::Feature::Electrical, api::kElectricalRoutes},
 });
 

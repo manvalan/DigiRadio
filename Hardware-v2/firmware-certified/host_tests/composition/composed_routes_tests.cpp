@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D780-9EE4-B262-FA8E
+// uses-cert: stamp-file GOLD F936-3860-62FD-DB24
 /// @file
 /// The route groups the image composes: what GET /api/system/version lists.
 #include <gtest/gtest.h>
@@ -10,14 +10,14 @@
 #include "composition/composed_routes.hpp"
 
 // NOLINTNEXTLINE
-// uses-cert: stamp GOLD 581D-31FE-4F3B-8E1E
+// uses-cert: stamp GOLD E331-6F7D-860F-9D7C
 TEST(ComposedRoutes, ListOnlyTheGroupsTheImageComposes)
 {
     const api::ComposedFeatures features{composition::kComposedRouteGroups};
 
     const std::vector<std::string_view> expected{
-        "tuner",  "stations", "audio",   "diag", "analog",
-        "wifi",   "speaker",  "page",    "update", "battery",
+        "tuner",  "stations", "audio",  "diag",   "analog", "wifi",
+        "timer",  "speaker",  "page",   "update", "battery",
         "electrical"};
     EXPECT_EQ(features.names(), expected);
 }
@@ -25,14 +25,14 @@ TEST(ComposedRoutes, ListOnlyTheGroupsTheImageComposes)
 /// The app takes a declared group as complete, so a group with a route
 /// still not composed must stay out of the list.
 // NOLINTNEXTLINE
-// uses-cert: stamp GOLD C239-459F-DBED-B499
+// uses-cert: stamp GOLD 788D-6ABE-4422-085D
 TEST(ComposedRoutes, LeaveOutTheGroupsNotWhollyComposed)
 {
     const api::ComposedFeatures features{composition::kComposedRouteGroups};
     const std::vector<std::string_view> names = features.names();
 
     for (const std::string_view absent :
-         {std::string_view{"system"}, std::string_view{"timer"}}) {
+         {std::string_view{"system"}, std::string_view{"alarms"}}) {
         EXPECT_EQ(std::count(names.begin(), names.end(), absent), 0)
             << absent;
     }

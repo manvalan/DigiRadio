@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 23BC-0068-124E-DB2B
+// uses-cert: stamp-file GOLD 37B7-3214-5EAE-65AB
 /// @file
 /// Fake HTTP server seam of the boot-shell tests. Routes are kept in a list;
 /// a request delivered by a test reaches the handler of its route, as the
@@ -7,6 +7,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <functional>
+#include <map>
 #include <optional>
 #include <span>
 #include <string>
@@ -59,7 +61,7 @@ struct StreamRecord {
 };
 
 /// One request as the fake server holds it.
-// uses-cert: stamp GOLD 6451-4668-C7F0-B63A
+// uses-cert: stamp GOLD DA69-5B98-03E4-7761
 class FakeHttpExchange final : public boot_shell::IEspHttpExchange {
 public:
     /// Starts a request whose body is the given text.
@@ -76,6 +78,16 @@ public:
 
     /// The query of the request.
     [[nodiscard]] std::string queryText() const override;
+    /// Headers of the request, by name.
+    std::map<std::string, std::string, std::less<>> headers;
+
+    /// True when headers holds the name with this value.
+    [[nodiscard]] bool headerIs(const char* name,
+                                std::string_view value) const override;
+
+    /// Records the ETag.
+    [[nodiscard]] boot_shell::EspResult<void> setEntityTag(
+        std::string_view value) override;
 
     /// Declared length of the body, as its header says.
     [[nodiscard]] std::size_t contentLength() const override;

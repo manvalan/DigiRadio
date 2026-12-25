@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 755B-F6D9-7298-24DC
+// uses-cert: stamp-file GOLD A3B4-DD5D-F64D-83B1
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
 
 #include <array>
+#include <optional>
+#include <utility>
 #include <string>
 
 #include "api/route_features.hpp"
@@ -22,7 +24,7 @@ constexpr std::string_view kFeatureList =
     R"("features":["tuner","stations","audio","diag","analog","wifi",)"
     R"("system","timer","clock","radio_tools","dsp","bluetooth","speaker",)"
     R"("page",)"
-    R"("update","battery","electrical"]})";
+    R"("update","battery","alarms","electrical"]})";
 
 /// The members of the trial while the image is confirmed.
 const std::string kNoTrial =
@@ -40,6 +42,10 @@ const std::string kSafeAp = R"("safe_ap":"DigiRadio-SAFE-0A9F",)";
 /// The members of the copy of the home network while nothing was tried.
 constexpr std::string_view kNotTried =
     R"("safe_network":"not_copied","safe_network_reason":"not_tried",)";
+
+/// The page members while no page source is reported.
+constexpr std::string_view kNoPageSource =
+    R"("page_source":null,"page_source_reason":null,"page_tag":null,)";
 
 /// The features of a composition with every route group.
 const api::ComposedFeatures kEveryGroup{api::kRouteGroups};
@@ -72,7 +78,7 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD A19C-FF78-B568-43C3
+// uses-cert: stamp GOLD A584-3249-1A7B-8DE7
 std::string bodyWith(const std::string& middle,
                      const std::string& progress = kNoTrial,
                      std::string_view site = "not_checked")
@@ -81,7 +87,8 @@ std::string bodyWith(const std::string& middle,
            R"("version":"1.2.0","sha256":")" +
            std::string(api_test::kDigestHex) + "\"," + kElf + middle + kSafeAp +
            progress + R"("site_approval":")" + std::string(site) + "\"," +
-           std::string(kNotTried) + std::string(kFeatureList);
+           std::string(kNotTried) + std::string(kNoPageSource) +
+           std::string(kFeatureList);
 }
 
 }  // namespace
@@ -274,4 +281,84 @@ TEST(VersionEndpoint, TheStandInNeverSaysCopied)
     const api::NoSafeNetworkCopy standIn;
 
     EXPECT_EQ(standIn.state(), api::SafeNetworkState::NotTried);
+}
+
+namespace {
+
+/// A page source status that answers what the test sets.
+// uses-cert: stamp GOLD EC58-CF6B-60DD-8B69
+class FakePageSourceStatus final : public api::IPageSourceStatus {
+public:
+    /// What the port answers.
+    std::optional<api::PageSourceView> answer;
+
+    /// The scripted view.
+    // uses-cert: stamp GOLD 5906-677A-4791-B8B8
+    [[nodiscard]] std::optional<api::PageSourceView> pageSource()
+        const override
+    {
+        return answer;
+    }
+};
+
+/// The version body over the page source status.
+// uses-cert: stamp GOLD C806-7AA9-DAF6-D70B
+std::string bodyOverPage(const FakePageSourceStatus& page)
+{
+    Rig rig;
+    api::VersionEndpoint endpoint{
+        {rig.image, rig.station, rig.gate, rig.safeAp, rig.trial,
+         {rig.update.site, rig.update.safeNetwork}, kEveryGroup},
+        page};
+    return endpoint.handle(api_test::requestOf(HttpMethod::Get)).body;
+}
+
+/// The tag of the page tests.
+constexpr std::array<char, api::kPageTagChars> kTag{'0', 'a', '1', 'b',
+                                                    '2', 'c', '3', 'd'};
+
+}  // namespace
+
+// uses-cert: stamp GOLD 52D3-1B14-CA90-5FF7
+TEST(VersionEndpoint, SaysThePageComesFromU3WithItsTag)
+{
+    FakePageSourceStatus page;
+    page.answer = api::PageSourceView{api::PageSource::U3, std::nullopt,
+                                      kTag};
+
+    EXPECT_NE(bodyOverPage(page).find(
+                  R"("page_source":"u3","page_source_reason":null,)"
+                  R"("page_tag":"0a1b2c3d",)"),
+              std::string::npos);
+}
+
+// uses-cert: stamp GOLD 0D53-DCF2-6F1F-E78F
+TEST(VersionEndpoint, SaysWhyTheBuiltInPageIsServed)
+{
+    using api::PageFallback;
+    const std::pair<PageFallback, std::string_view> rows[] = {
+        {PageFallback::Loading, "loading"},
+        {PageFallback::NoVolume, "no_volume"},
+        {PageFallback::NotFound, "not_found"},
+        {PageFallback::ReadError, "read_error"},
+        {PageFallback::Envelope, "envelope"},
+        {PageFallback::TooLarge, "too_large"}};
+
+    for (const auto& [reason, word] : rows) {
+        FakePageSourceStatus page;
+        page.answer = api::PageSourceView{api::PageSource::Internal, reason,
+                                          kTag};
+        const std::string members =
+            R"("page_source":"internal","page_source_reason":")" +
+            std::string{word} + R"(","page_tag":"0a1b2c3d",)";
+
+        EXPECT_NE(bodyOverPage(page).find(members), std::string::npos)
+            << members;
+    }
+}
+
+// uses-cert: stamp GOLD A9EB-6F1E-47A2-62A5
+TEST(VersionEndpoint, TheStandInReportsNoPageSource)
+{
+    EXPECT_FALSE(api::noPageSourceStatus().pageSource().has_value());
 }

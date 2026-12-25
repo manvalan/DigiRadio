@@ -60,10 +60,15 @@
     // What the network is called when the radio did not say its name.
     safeApPrefix: "DigiRadio-SAFE",
     // What /api/health says of a radio without its recovery image: the slot
-    // is empty, or its installation is being tried again, or the old safe
-    // is being written again and no slot is sure.
+    // is empty. While the image is being installed (the stages of
+    // boot::nameOf, from the download on), tried again, or the old safe
+    // written again, no slot is sure either; the radio then refuses with
+    // recovery_installing.
     recoveryEmptySlot: "empty",
-    recoveryBusyStages: Object.freeze(["retrying", "restoring"]),
+    recoveryBusyStages: Object.freeze(["fetching", "verified", "erasing",
+      "writing", "sealing", "checking", "recording", "retrying",
+      "restoring"]),
+    recoveryInstallingError: "recovery_installing",
   });
 
   DR.limits = Object.freeze({
@@ -654,6 +659,14 @@
     return info && info.board === DR.config.board ? info : null;
   }
 
+  // What a 409 of /api/recovery/safe means: "installing" while the recovery
+  // image is being written, "refused" for any other reason.
+  function conflictOf(reply) {
+    const answer = DR.parseJson(reply.bytes);
+    return answer && answer.error === DR.config.recoveryInstallingError ?
+      "installing" : "refused";
+  }
+
   class Radio {
     constructor(fetchImpl) {
       this.fetch = fetchImpl;
@@ -694,26 +707,31 @@
       }
     }
 
-    // Whether the radio can be brought back if the update goes wrong: false
-    // when /api/health says the recovery slot is empty, or its installation
-    // is being retried or the old safe is being written again. A radio
-    // whose card has no such member, or that does
-    // not answer, is not refused here: its other steps decide.
-    async hasRecovery() {
+    // Whether the radio can be brought back if the update goes wrong, as
+    // /api/health says: "absent" when the recovery slot is empty,
+    // "installing" while the recovery image is being written, and "ready"
+    // otherwise. A radio whose card has no such member, or that does not
+    // answer, is "ready" here: its other steps decide.
+    async recoveryState() {
       try {
         const reply = await this.send("/api/health", {});
         const health = reply.status === DR.http.ok &&
           DR.parseJson(reply.bytes);
         const recovery = (health && health.recovery) || {};
-        return recovery.slot !== DR.config.recoveryEmptySlot &&
-          !DR.config.recoveryBusyStages.includes(recovery.stage);
+        if (recovery.slot === DR.config.recoveryEmptySlot) {
+          return "absent";
+        }
+        return DR.config.recoveryBusyStages.includes(recovery.stage) ?
+          "installing" : "ready";
       } catch (error) {
-        return true;
+        return "ready";
       }
     }
 
-    // True when the safe image on the page's own address stored the image.
-    // Same origin: the answer can be read and no CORS is needed.
+    // What the image on the page's own address said of the image: "ok" when
+    // it stored it, "installing" for a 409 recovery_installing (nothing
+    // written), "unsure" for any other answer or none. Same origin: the
+    // answer can be read and no CORS is needed.
     async deliver(image) {
       try {
         const reply = await DR.exchange(this.fetch, {
@@ -723,24 +741,30 @@
             headers: { "Content-Type": "application/octet-stream" },
             body: image.slice().buffer },
         });
-        return reply.status === DR.http.ok;
+        if (reply.status === DR.http.ok) {
+          return "ok";
+        }
+        return reply.status === DR.http.conflict &&
+          conflictOf(reply) === "installing" ? "installing" : "unsure";
       } catch (error) {
-        return false;
+        return "unsure";
       }
     }
 
-    // "ok", "refused" (409), "error" or "lost" (no answer).
+    // "ok", "installing" (409 recovery_installing), "refused" (any other
+    // 409), "error" or "lost" (no answer).
     async enterSafe() {
       try {
-        const { status } = await this.send("/api/recovery/safe", {
+        const reply = await this.send("/api/recovery/safe", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: "{}",
         });
-        if (status === DR.http.ok) {
+        if (reply.status === DR.http.ok) {
           return "ok";
         }
-        return status === DR.http.conflict ? "refused" : "error";
+        return reply.status === DR.http.conflict ? conflictOf(reply) :
+          "error";
       } catch (error) {
         return "lost";
       }
@@ -909,6 +933,11 @@
   const silentRadio = "La radio non risponde. Controlla che sia accesa e " +
     "che il telefono sia sulla stessa rete Wi-Fi.";
 
+  // The radio is installing its recovery image: nothing is wrong, it only
+  // has to finish first.
+  const recoveryBusy = "Sto aggiornando il recupero: riprova tra qualche " +
+    "minuto. Lascia la radio accesa.";
+
   // The home network could not be copied for the safe image for a reason
   // that no retry changes.
   const neverCopied = ["ssid_too_long", "key_is_hex64", "value_not_copyable"];
@@ -928,6 +957,7 @@
     notCopied,
     noRecovery: "Recupero assente: aggiornamento non disponibile. La " +
       "radio non ha ancora la sua immagine di recupero; riprova più tardi.",
+    recoveryBusy,
     unheard: () => failed(silentRadio, true),
     notFound: (name) => joinAp("Non trovo la radio. Controlla che il " +
       `telefono sia collegato al${network(name)}, poi premi Continua.`),
@@ -936,6 +966,7 @@
       false),
     error: () => failed("La radio ha risposto con un errore. Riprova.",
       true),
+    installingRecovery: () => failed(recoveryBusy, true),
     sent: "Fatto. Ricollega il telefono alla rete di casa.",
     // The phases of the one tap, one sentence each.
     downloading: "Scarico e controllo l'aggiornamento…",
@@ -1095,11 +1126,14 @@
     }
 
     // One POST of the image to the safe image on the same address, then the
-    // wait for the new version.
+    // wait for the new version; none while the recovery image is written.
     async handOver(release, onStep) {
       onStep(DR.messages.sending);
-      const answered = await this.radio.deliver(release.image);
-      onStep(answered ? DR.messages.installing : DR.messages.checking);
+      const answer = await this.radio.deliver(release.image);
+      if (answer === "installing") {
+        return DR.messages.installingRecovery();
+      }
+      onStep(answer === "ok" ? DR.messages.installing : DR.messages.checking);
       return this.comeBack(release);
     }
 
@@ -1108,6 +1142,9 @@
       const answer = await this.radio.enterSafe();
       if (answer === "refused") {
         return DR.messages.refused();
+      }
+      if (answer === "installing") {
+        return DR.messages.installingRecovery();
       }
       if (answer === "error") {
         return DR.messages.error();
@@ -1154,6 +1191,12 @@
   const ipv4 = /^\d{1,3}(\.\d{1,3}){3}$/;
 
   const isAddress = (host) => ipv4.test(host) || host.startsWith("[");
+
+  // Why a radio in this state of its recovery image is not updated.
+  const recoveryReasons = Object.freeze({
+    absent: DR.messages.noRecovery,
+    installing: DR.messages.recoveryBusy,
+  });
 
   // Why the announced version is not installed, or null when it is newer.
   function reasonToStop(manifest, running) {
@@ -1211,7 +1254,7 @@
       }
       return this.settle(running) ||
         this.consider(running, await this.site.manifest(),
-          await this.delivery.radio.hasRecovery());
+          await this.delivery.radio.recoveryState());
     }
 
     // A radio that is not in production now: an update this phone started
@@ -1244,10 +1287,10 @@
     }
 
     // Offers the release, unless it is not newer or the radio could not be
-    // brought back without its recovery image.
-    consider(running, manifest, recoverable = true) {
+    // brought back without its recovery image, missing or being written.
+    consider(running, manifest, recovery = "ready") {
       const reason = reasonToStop(manifest, running) ||
-        (recoverable ? null : DR.messages.noRecovery);
+        recoveryReasons[recovery] || null;
       this.offer = reason ? null : { running, manifest };
       return reason ? { status: "stop", running, manifest,
         message: stopMessage(reason, manifest, running) } :

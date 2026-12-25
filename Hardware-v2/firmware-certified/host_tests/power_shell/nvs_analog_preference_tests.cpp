@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FC1-0A83-73D9-EC2A
+// uses-cert: stamp-file GOLD B947-F760-4BCB-78E1
 /// @file
 /// Host tests of the preference stored in NVS.
 
@@ -105,6 +105,19 @@ TEST(NvsAnalogPreference, BleRemovesItButNeverSetsIt)
               PlatformError::Denied);
     EXPECT_EQ(rig.nvs.state.counts.writes, 0);
     EXPECT_TRUE(rig.store.set(ble, AutoPreference::Off).has_value());
+}
+
+// uses-cert: stamp GOLD A9C0-E6A0-1E3B-EB1C
+TEST(NvsAnalogPreference, APersonAtTheButtonStoresIt)
+{
+    StoreRig rig;
+    const auto button = from(CommandSource::Button);
+
+    ASSERT_TRUE(rig.store.set(button, AutoPreference::On).has_value());
+    EXPECT_EQ(rig.store.current(), AutoPreference::On);
+    ASSERT_TRUE(rig.store.set(button, AutoPreference::Off).has_value());
+
+    EXPECT_EQ(rig.store.current(), AutoPreference::Off);
 }
 
 // uses-cert: stamp GOLD 6E48-227F-D2E4-CA6D

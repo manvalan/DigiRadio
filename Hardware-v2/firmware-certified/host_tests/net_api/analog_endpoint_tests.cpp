@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5111-CFDA-4C1B-EA3C
+// uses-cert: stamp-file GOLD 20ED-1A66-239E-630B
 /// @file
 /// POST /api/analog/on, off, auto/on and auto/off.
 
@@ -10,6 +10,8 @@
 #include "api_test_constants.hpp"
 #include "endpoint_test_support.hpp"
 #include "fake_analog_ports.hpp"
+#include "gate_rig.hpp"
+#include "power/analog_control.hpp"
 
 namespace {
 
@@ -41,6 +43,8 @@ constexpr auto kErrorRows = std::to_array<ErrorRow>({
      R"({"status":"error","reason":"charge_not_safe"})"},
     {PlatformError::BatteryCritical, HttpStatus::Conflict,
      R"({"status":"error","reason":"battery_critical"})"},
+    {PlatformError::RestartPending, HttpStatus::Conflict,
+     R"({"status":"error","reason":"restart_pending"})"},
     {PlatformError::Timeout, HttpStatus::InternalError, kPinBody},
     {PlatformError::Nack, HttpStatus::InternalError, kPinBody},
     {PlatformError::Busy, HttpStatus::InternalError, kPinBody},
@@ -214,3 +218,27 @@ TEST_F(AnalogEndpointTest, GetAndPutAreNotServed)
 }
 
 }  // namespace
+
+// The whole chain: route, control, gate. A restart is pending, so the
+// domain stays off and the client is told why.
+// uses-cert: stamp GOLD EC95-9E02-4D9D-A393
+TEST_F(AnalogEndpointTest, OnWithARestartPendingIsAConflict)
+{
+    platform_test::FakePowerDomain domain;
+    domain.restart.value = core::RestartPending::Yes;
+    power::BootPresetLatch latch;
+    power::BatteryLatch battery;
+    power::AnalogControl control{
+        domain.gate, power::ChargeSafety::fromBoot(power::StartupReport{}),
+        {fakes.store, latch, battery}};
+    api::AnalogPowerPorts ports{fakes.dispatcher, control, fakes.clock,
+                                fakes.gate};
+    api::AnalogPowerEndpoint on{ports, AnalogSwitch::On};
+
+    const auto response = post(on);
+
+    EXPECT_EQ(response.status, HttpStatus::Conflict);
+    EXPECT_EQ(response.body,
+              R"({"status":"error","reason":"restart_pending"})");
+    EXPECT_TRUE(domain.enable.calls().empty());
+}

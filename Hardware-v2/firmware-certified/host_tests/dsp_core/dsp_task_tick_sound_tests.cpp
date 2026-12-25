@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BD3-6ACB-456E-22E2
+// uses-cert: stamp-file GOLD 74A3-A334-E1A8-10A3
 /// @file
 /// Host tests of the sound changes carried out by the DSP task tick.
 
@@ -96,6 +96,25 @@ TEST(DspTaskTickSound, ReappliesTheSoundAfterANewStart)
     EXPECT_EQ(published(bench), oneBand().stages.front());
     bench.preload(dsp::test::kEqBases.at(dsp::test::kFirstProfileStage), 0);
     bench.board.power.switchOn();
+    bench.task.tick();
+    EXPECT_EQ(firstWord(bench), dsp::test::kRefWords.front());
+}
+
+/// While the sound is held, bands the chip may have lost are not written
+/// again by the tick: an equalizer with gains would raise the sound. They
+/// come once the sound is released.
+// uses-cert: stamp GOLD A7EF-CB73-346D-76DD
+TEST(DspTaskTickSound, KeepsTheLostBandsWhileTheSoundIsHeld)
+{
+    TaskBench bench;
+    bench.task.tick();
+    ASSERT_TRUE(bench.mailbox.awaitResult(submitted(bench), kNoWait));
+    bench.hold.hold(dsp::HoldReason::Stopping);
+    bench.preload(dsp::test::kEqBases.at(dsp::test::kFirstProfileStage), 0);
+    bench.sound.features.invalidate();
+    bench.task.tick();
+    EXPECT_EQ(firstWord(bench), 0);
+    bench.hold.release(dsp::HoldReason::Stopping);
     bench.task.tick();
     EXPECT_EQ(firstWord(bench), dsp::test::kRefWords.front());
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74CC-B270-17FB-9394
+// uses-cert: stamp-file GOLD 8172-B1CF-2FB7-74E9
 /// @file
 /// Fakes of the whole analog pin list and of the gate over them.
 #pragma once
@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <array>
 
+#include "../boot_core/fake_restart_pending.hpp"
 #include "fake_gpio_pin.hpp"
 #include "listed_pin_source.hpp"
 #include "platform/analog_gate.hpp"
@@ -36,13 +37,15 @@ struct FakeAnalogPins {
 };
 
 /// The enable line, the power switch and the gate over fake analog pins.
-// uses-cert: stamp GOLD 4599-2D8F-FEFE-7D17
+// uses-cert: stamp GOLD DFB5-2C23-6B8B-CB6B
 struct FakePowerDomain {
     FakeGpioPin enable;
     platform::PowerRails rails{enable};
     FakeAnalogPins analog;
+    /// The pending restart the gate asks; No until a test sets it.
+    fakes::FakeRestartPending restart;
     platform::AnalogGate gate{
-        rails, platform::AnalogPins::fromSource(analog.source)};
+        rails, platform::AnalogPins::fromSource(analog.source), restart};
 };
 
 }  // namespace platform_test

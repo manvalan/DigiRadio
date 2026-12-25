@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C845-C2F1-EAD1-84E6
+// uses-cert: stamp-file GOLD 03D0-4CD9-286A-863D
 // What the page says to the person about a delivery, and the results that
 // carry it.
 "use strict";
@@ -80,6 +80,11 @@
   const silentRadio = "La radio non risponde. Controlla che sia accesa e " +
     "che il telefono sia sulla stessa rete Wi-Fi.";
 
+  // The radio is installing its recovery image: nothing is wrong, it only
+  // has to finish first.
+  const recoveryBusy = "Sto aggiornando il recupero: riprova tra qualche " +
+    "minuto. Lascia la radio accesa.";
+
   // The home network could not be copied for the safe image for a reason
   // that no retry changes.
   const neverCopied = ["ssid_too_long", "key_is_hex64", "value_not_copyable"];
@@ -100,6 +105,7 @@
     notCopied,
     noRecovery: "Recupero assente: aggiornamento non disponibile. La " +
       "radio non ha ancora la sua immagine di recupero; riprova più tardi.",
+    recoveryBusy,
     // uses-cert: stamp GOLD 1B51-7B4A-63C8-E892
     unheard: () => failed(silentRadio, true),
     // uses-cert: stamp GOLD 1322-5BAD-D55A-B6AC
@@ -112,6 +118,8 @@
     // uses-cert: stamp GOLD 0777-E395-2FFF-D593
     error: () => failed("La radio ha risposto con un errore. Riprova.",
       true),
+    // uses-cert: stamp GOLD 1420-1F12-83CE-C46C
+    installingRecovery: () => failed(recoveryBusy, true),
     sent: "Fatto. Ricollega il telefono alla rete di casa.",
     // The phases of the one tap, one sentence each.
     downloading: "Scarico e controllo l'aggiornamento…",

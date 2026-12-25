@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEF0-50DB-AFF4-847E
+// uses-cert: stamp-file GOLD 3813-6452-F135-C5E5
 /// @file
 /// Host tests of the adapters that join the BT1058 to the board layer: its
 /// control pins over GPIO and its view of the analog supply.
@@ -10,6 +10,7 @@
 
 #include <gtest/gtest.h>
 
+#include "../boot_core/fake_restart_pending.hpp"
 #include "bt1058/bt_gpio_pins.hpp"
 #include "bt1058/gate_analog_view.hpp"
 #include "bt_instants.hpp"
@@ -115,13 +116,14 @@ struct PinsRig {
 };
 
 /// A gate over fake lines, and the view of it.
-// uses-cert: stamp GOLD 52F8-09E9-E8CB-4566
+// uses-cert: stamp GOLD BA92-2B02-E71A-D37F
 struct ViewRig {
     FakeGpioPin enable;
     platform_test::FakeAnalogPins analog;
     platform::PowerRails rails{enable};
     platform::AnalogGate gate{
-        rails, platform::AnalogPins::fromSource(analog.source)};
+        rails, platform::AnalogPins::fromSource(analog.source),
+        fakes::kNoRestart};
     bt1058::GateAnalogView view{gate};
 };
 

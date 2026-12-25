@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BD0-FCE1-53BC-3808
+// uses-cert: stamp-file GOLD 9CA8-4458-266A-48BA
 /// @file
 /// Cycle that asks the confirm policy about the running image and acts on it.
 #pragma once
@@ -26,7 +26,7 @@ namespace boot {
 
 /// The analog evidence, the consent and the stable boot the confirmation
 /// waits for.
-// uses-cert: stamp GOLD FEC7-8381-B302-6E39
+// uses-cert: stamp GOLD DAB4-2471-C036-F90A
 struct ConfirmConditions {
     /// Read-only view of the analog domain.
     const IAnalogView& analog;
@@ -40,7 +40,8 @@ struct ConfirmConditions {
     StabilityRecord& stability;
     /// Consent from the release site, asked after each decision.
     SiteConsentHook& site;
-    /// The one restart of a trial image whose rejection failed.
+    /// Silence before a rejection, and the one restart of a trial image
+    /// whose rejection failed.
     RejectRestart& rejectRestart;
 };
 
@@ -62,7 +63,7 @@ struct ConfirmSources {
 /// are only published. Once it has confirmed, or tried to reject, it does
 /// nothing more: a fault after confirmation is left to the watchdog and to
 /// the boot guard.
-// uses-cert: stamp GOLD 62C3-7033-5B04-6019
+// uses-cert: stamp GOLD BEF0-15FD-A553-89D9
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the analog-on window.
@@ -71,7 +72,8 @@ public:
 
     /// Counts the hour (analog on, peripherals passed), re-runs the self-test
     /// checks, runs one decision at the given instant, then lets the release
-    /// site be asked. A failed command is returned; a failed confirmation is
+    /// site be asked. The output is muted and the analog domain off before
+    /// any rejection. A failed command is returned; a failed confirmation is
     /// retried on the next step, a failed rejection never in this boot: it
     /// asks for the one ordered restart of a trial image instead.
     [[nodiscard]] std::expected<void, BootError> step(

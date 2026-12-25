@@ -11,6 +11,7 @@ idf_component_register(SRCS "src/safe_image_scanner.cpp" "src/slot_info.cpp" "sr
         "src/stability_record.cpp"
         "src/safe_return_status.cpp"
         "src/recovery_section.cpp"
+        "src/boot_restart_pending.cpp"
         "src/brownout_tally.cpp"
         "src/application.cpp"
         "src/credential_presence.cpp"
