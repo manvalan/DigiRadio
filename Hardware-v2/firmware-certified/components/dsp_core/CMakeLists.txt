@@ -27,6 +27,7 @@ idf_component_register(SRCS
     "src/cell_pair.cpp"
     "src/gain_glide.cpp"
     "src/input_strip_writer.cpp"
+    "src/output_strip_writer.cpp"
     "src/compressor.cpp"
     "src/compressor_setup.cpp"
     "src/toslink_delay_control.cpp"

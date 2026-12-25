@@ -845,6 +845,7 @@ add_library(dsp_core
   ../components/dsp_core/src/cell_pair.cpp
   ../components/dsp_core/src/gain_glide.cpp
   ../components/dsp_core/src/input_strip_writer.cpp
+  ../components/dsp_core/src/output_strip_writer.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
   ../components/dsp_core/src/toslink_delay_control.cpp
@@ -947,6 +948,7 @@ add_executable(dsp_core_tests
   dsp_core/headroom_rule_tests.cpp
   dsp_core/routing_matrix_tests.cpp
   dsp_core/input_strip_writer_tests.cpp
+  dsp_core/output_strip_writer_tests.cpp
   dsp_core/scene_input_tests.cpp
   dsp_core/scene_output_tests.cpp
   dsp_core/scene_optical_tests.cpp

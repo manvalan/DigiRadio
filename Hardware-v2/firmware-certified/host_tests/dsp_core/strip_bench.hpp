@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 63E1-8B7A-3552-033A
+// uses-cert: stamp-file GOLD 14BF-C978-8473-DD9E
 /// @file
 /// Fake chip and writers shared by the tests of the v6 strips.
 #pragma once
@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "dsp/input_strip_writer.hpp"
+#include "dsp/output_strip_writer.hpp"
 #include "dsp/safeload_writer.hpp"
 #include "dsp/strip_writer_constants.hpp"
 #include "safeload_log.hpp"
@@ -35,6 +36,24 @@ struct StripChip {
     {
         return static_cast<std::size_t>(std::ranges::count(log, entry));
     }
+};
+
+/// Speaker owner that records the volumes it is asked.
+// uses-cert: stamp GOLD A841-F06E-7680-1F2A
+class FakeSpeakerLevel : public mixer::ISpeakerLevel {
+public:
+    /// Records the volume, or fails.
+    // uses-cert: stamp GOLD 5463-E1CE-BBB0-CAED
+    std::expected<void, DspError> set(core::VolumeLevel level) override
+    {
+        asked.push_back(level);
+        return answer;
+    }
+
+    /// Every volume asked.
+    std::vector<core::VolumeLevel> asked;
+    /// What the next request gets.
+    std::expected<void, DspError> answer{};
 };
 
 /// The gain of that level.

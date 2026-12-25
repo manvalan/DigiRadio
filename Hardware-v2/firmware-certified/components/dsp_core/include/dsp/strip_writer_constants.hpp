@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A171-758D-A4EE-D5FA
+// uses-cert: stamp-file GOLD 5115-F3C4-A182-756C
 /// @file
 /// Cells, words and steps of the writers of the v6 strips. Values only: no
 /// function lives here.
@@ -54,5 +54,30 @@ constexpr std::array<StereoCells, kMixerStripCount> kInputMuteCells{{
 constexpr StereoCells kHeadroomCells{
     addressOf(v6::kCellMixHeadroomLeft),
     addressOf(v6::kCellMixHeadroomRight)};
+
+/// Volume cells of the outputs, in the order of MixerOutput. Those of the
+/// Bluetooth speaker are the master volume, written by its own owner.
+constexpr std::array<StereoCells, kMixerStripCount> kOutputVolumeCells{{
+    {v6::kCellMasterVolLeft, v6::kCellMasterVolRight},
+    {addressOf(v6::kCellOutVolToslinkLeft),
+     addressOf(v6::kCellOutVolToslinkRight)},
+    {addressOf(v6::kCellOutVolEsp32Left),
+     addressOf(v6::kCellOutVolEsp32Right)},
+}};
+
+/// Mute cells of the outputs, in the order of MixerOutput.
+constexpr std::array<StereoCells, kMixerStripCount> kOutputMuteCellsV6{{
+    {v6::kCellOutputMuteLeft, v6::kCellOutputMuteRight},
+    {addressOf(v6::kCellOutMuteToslinkLeft),
+     addressOf(v6::kCellOutMuteToslinkRight)},
+    {addressOf(v6::kCellOutMuteEsp32Left),
+     addressOf(v6::kCellOutMuteEsp32Right)},
+}};
+
+/// First cell of the four of each output matrix, in the order of
+/// MixerOutput: left to left, right to left, left to right, right to right.
+constexpr std::array<CellAddress, kMixerStripCount> kOutputMatrixCells{
+    v6::kCellOutMatrixBluetooth, v6::kCellOutMatrixToslink,
+    v6::kCellOutMatrixEsp32};
 
 }  // namespace dsp::mixer
