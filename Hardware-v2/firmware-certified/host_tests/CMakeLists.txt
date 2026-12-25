@@ -4555,7 +4555,17 @@ add_test(NAME install_deadline_tests COMMAND install_deadline_tests)
 add_executable(install_cut_tests recovery_core/install_cut_tests.cpp)
 target_link_libraries(install_cut_tests PRIVATE recovery_core
   GTest::gtest_main)
-add_test(NAME install_cut_tests COMMAND install_cut_tests)
+# One entry per try keeps each under the time limit of slow sanitizer runs.
+# The last entry takes every test the others do not, so none is left out.
+set(cut_tries AtTheFirstTry AtTheSecondTry AtTheThirdTry)
+foreach(try IN LISTS cut_tries)
+  add_test(NAME install_cut_tests_${try}
+    COMMAND install_cut_tests --gtest_filter=*${try})
+endforeach()
+list(TRANSFORM cut_tries PREPEND "*" OUTPUT_VARIABLE cut_filters)
+list(JOIN cut_filters ":" cut_others)
+add_test(NAME install_cut_tests
+  COMMAND install_cut_tests --gtest_filter=-${cut_others})
 
 add_executable(install_safe_race_tests
   recovery_core/install_safe_race_tests.cpp)

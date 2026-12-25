@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B4D-9354-23A3-9158
+// uses-cert: stamp-file GOLD BC3E-F1E5-87B2-DE45
 /// @file
 /// A recovery image built in memory, a fake SHA-256 and its entry.
 #pragma once
@@ -82,11 +82,12 @@ inline core::Sha256Digest trailingBytes(const Bytes& image)
 }
 
 /// Appends again the digest of an image that was changed.
-// uses-cert: stamp GOLD 2FB4-7B17-91A1-DC6D
+// uses-cert: stamp GOLD 09B5-E266-A769-3966
 inline void seal(Bytes& image)
 {
     std::size_t at = image.size() - kDigestLength;
-    for (const std::uint8_t byte : contentDigest(image).bytes()) {
+    const core::Sha256Digest digest = contentDigest(image);
+    for (const std::uint8_t byte : digest.bytes()) {
         image[at++] = static_cast<std::byte>(byte);
     }
 }
