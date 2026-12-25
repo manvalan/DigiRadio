@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35FF-D42A-2FA0-4474
+// uses-cert: stamp-file GOLD 636A-E592-A5A6-9CC6
 /// @file
 /// What the codecs of the v6 sound routes share.
 #pragma once
@@ -9,15 +9,10 @@
 #include <span>
 #include <string_view>
 
-#include "api/json_builder.hpp"
 #include "api/json_value.hpp"
-#include "api/scene_mixer.hpp"
 #include "api/sound_refusals.hpp"
 
 namespace api {
-
-/// {"kind":...} of the scene that plays.
-[[nodiscard]] JsonBuilder sceneBody(const ActiveScene& scene);
 
 /// Where the word is in the list; OutOfRange when it is not there.
 [[nodiscard]] std::expected<std::size_t, ApiError> wordIndex(

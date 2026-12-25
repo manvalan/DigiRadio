@@ -4463,3 +4463,11 @@ target_sources(net_api PRIVATE
   ../components/net_api/src/scene_mixer_serialize_codec.cpp)
 target_sources(net_api PRIVATE
   ../components/net_api/src/scene_mixer_parse_codec.cpp)
+
+add_executable(scene_shelf_codec_tests
+  net_api/scene_shelf_codec_tests.cpp)
+target_link_libraries(scene_shelf_codec_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME scene_shelf_codec_tests COMMAND scene_shelf_codec_tests)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/scene_shelf_codec.cpp)
