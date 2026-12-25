@@ -4451,3 +4451,15 @@ target_link_libraries(sound_refusals_tests PRIVATE net_api
 add_test(NAME sound_refusals_tests COMMAND sound_refusals_tests)
 target_sources(net_api PRIVATE
   ../components/net_api/src/sound_refusals.cpp)
+
+add_executable(scene_mixer_codec_tests
+  net_api/scene_mixer_codec_tests.cpp)
+target_link_libraries(scene_mixer_codec_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME scene_mixer_codec_tests COMMAND scene_mixer_codec_tests)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/sound_json.cpp)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/scene_mixer_serialize_codec.cpp)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/scene_mixer_parse_codec.cpp)
