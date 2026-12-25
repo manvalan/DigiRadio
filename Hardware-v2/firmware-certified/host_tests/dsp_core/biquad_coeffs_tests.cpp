@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD BA19-602C-92AF-F6CE
+// uses-cert: stamp-file GOLD AF8C-DA27-EC30-14AE
 /// @file
 /// Host tests of the words of one safe stage.
 
 #include <gtest/gtest.h>
 
+#include <vector>
 #include <cmath>
+#include <cstdint>
 #include <limits>
 
 #include "correction_test_constants.hpp"
@@ -44,7 +46,39 @@ void expectRefused(const dsp::Biquad& filter, CoeffError why)
     EXPECT_EQ(made.error(), why);
 }
 
+/// Stages with a pole, or a pair of them, that many steps of 8.24 inside the
+/// circle: one term is that close to the limit of the triangle test.
+// uses-cert: stamp GOLD F2E9-D6B3-AF05-FABB
+std::vector<dsp::Biquad> stagesStepsInside(std::int32_t steps)
+{
+    const double edge = 1 - dsp::fromFixed824(steps);
+    return {dsp::Biquad{1, 0, 0, edge, 0}, dsp::Biquad{1, 0, 0, -edge, 0},
+            dsp::Biquad{1, 0, 0, 0, -edge}};
+}
+
 }  // namespace
+
+/// The margin is wider than three steps of 8.24, on either side of a1 and on
+/// a2, although the words alone would still be stable.
+// uses-cert: stamp GOLD B262-ECAF-5C62-5A85
+TEST(BiquadCoeffs, RefusesPolesWithinTheMarginThatTheWordsAllow)
+{
+    for (const auto& stage :
+         stagesStepsInside(dsp::test::kStepsWithinMargin)) {
+        EXPECT_TRUE(dsp::eqWords(stage));
+        expectRefused(stage, CoeffError::Unstable);
+    }
+}
+
+/// The margin is narrower than four steps of 8.24.
+// uses-cert: stamp GOLD 800D-A7DB-CEA8-E894
+TEST(BiquadCoeffs, AcceptsPolesJustBeyondTheMargin)
+{
+    for (const auto& stage :
+         stagesStepsInside(dsp::test::kStepsBeyondMargin)) {
+        EXPECT_TRUE(BiquadCoeffs::make(stage));
+    }
+}
 
 /// Poles just inside the circle are accepted, complex or real, either side.
 // uses-cert: stamp GOLD A4DD-574C-4D23-46A2

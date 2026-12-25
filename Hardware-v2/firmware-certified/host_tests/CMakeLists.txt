@@ -15,6 +15,10 @@ FetchContent_MakeAvailable(googletest)
 # so it keeps its own flags).
 add_compile_options(-Wextra -Werror=missing-field-initializers)
 
+# A read past a span, an array or a view stops the test that makes it: a
+# length check taken away would otherwise still give the right result.
+add_compile_definitions(_GLIBCXX_ASSERTIONS)
+
 add_library(core
   ../components/core/src/identity.cpp
   ../components/core/src/firmware_version.cpp
