@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 196C-978A-B3E2-4FC8
+// uses-cert: stamp-file GOLD 39D9-DD40-2EA6-0F8A
 /// @file
 /// The one ordered restart of a trial image whose rejection failed: with no
 /// image the rollback can name, the bootloader still discards a trial image
@@ -14,17 +14,18 @@
 
 namespace boot {
 
-/// Puts the board quiet before a restart.
-// uses-cert: stamp GOLD 6BCD-B99E-E6FA-E946
+/// Puts the board quiet before a rejection or a restart.
+// uses-cert: stamp GOLD 39A2-BF24-D94D-E823
 class IRestartQuiet {
 public:
     /// Lets the concrete adapter release its resources.
     virtual ~IRestartQuiet() = default;
 
-    /// Mutes the output. A failure does not stop the restart.
+    /// Mutes the output. A failure stops neither rejection nor restart.
     virtual void mute() = 0;
 
-    /// Powers the analog domain off. A failure does not stop the restart.
+    /// Powers the analog domain off. A failure stops neither rejection nor
+    /// restart.
     virtual void analogOff() = 0;
 };
 
@@ -62,14 +63,18 @@ struct RejectRestartParts {
 /// Restarts a trial image once after its rejection failed. An image that is
 /// not on trial, a Valid one above all, is never restarted; nor is one whose
 /// note cannot be read or written, since its restarts could not be counted.
-// uses-cert: stamp GOLD 50FA-6C3A-FA9B-5E05
+// uses-cert: stamp GOLD EF00-DB15-6252-5686
 class RejectRestart {
 public:
     /// The parts must outlive this.
     explicit RejectRestart(RejectRestartParts parts) noexcept;
 
-    /// Mutes, powers the analog domain off, writes the note and only then
-    /// asks the control to restart. Does nothing once the note is written.
+    /// Mutes the output, then powers the analog domain off. Asked before a
+    /// rejection too, which reboots the board from inside the call.
+    void silence();
+
+    /// Silences the board, writes the note and only then asks the control to
+    /// restart. Does nothing once the note is written.
     void restartOnce(IBootControl& control);
 
 private:

@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 4B7C-D7DF-11D8-5F8F
+// uses-cert: stamp-file GOLD 6E74-0BC1-CC81-A5D8
 /// @file
 /// Ordering of the analog power switch and the pins wired to the domain.
 #include "platform/analog_gate.hpp"
 
 namespace platform {
 
-// uses-cert: stamp GOLD 8BA2-D04F-F79C-7EA6
+// uses-cert: stamp GOLD CCAC-0E58-B9D7-0690
 PlatformStatus AnalogGate::bootSafe()
 {
     const std::lock_guard held{writer_};
@@ -16,7 +16,7 @@ PlatformStatus AnalogGate::bootSafe()
     return off.has_value() ? released : off;
 }
 
-// uses-cert: stamp GOLD 3C16-52F5-5740-DB3A
+// uses-cert: stamp GOLD 5065-2EB8-04F1-BC83
 PlatformStatus AnalogGate::shutDown()
 {
     const std::lock_guard held{writer_};
@@ -26,26 +26,29 @@ PlatformStatus AnalogGate::shutDown()
     return released.has_value() ? off : released;
 }
 
-// uses-cert: stamp GOLD 3CA8-8AA4-16AD-14DD
+// uses-cert: stamp GOLD B3A5-2883-91FA-BF0D
 bool AnalogGate::analogEnabled() const noexcept
 {
     return rails_.analogEnabled();
 }
 
-// uses-cert: stamp GOLD 147D-49FB-6AE0-9B5D
+// uses-cert: stamp GOLD CEEB-B191-F509-A0BB
 bool AnalogGate::mayUseAnalogPins(
     core::Instant<core::ms> now) const noexcept
 {
     return !record_.pinsWithdrawn() && rails_.settled(now);
 }
 
-// uses-cert: stamp GOLD 1512-15F6-496B-BFEC
+// uses-cert: stamp GOLD C312-3364-618D-4B46
 PlatformResult<PowerChange> AnalogGate::enableAnalog(
     const ExplicitCommand& command, core::Instant<core::ms> now)
 {
     const std::lock_guard held{writer_};
     if (record_.otaLocked()) {
         return std::unexpected(PlatformError::OtaInProgress);
+    }
+    if (restart_.pending() == core::RestartPending::Yes) {
+        return std::unexpected(PlatformError::RestartPending);
     }
     const PlatformResult<PowerChange> raised = raise(command, now);
     if (raised.has_value()) {
@@ -54,7 +57,7 @@ PlatformResult<PowerChange> AnalogGate::enableAnalog(
     return raised;
 }
 
-// uses-cert: stamp GOLD 01A2-D039-63DB-EFB8
+// uses-cert: stamp GOLD 1160-EA14-46B2-C246
 PlatformResult<PowerChange> AnalogGate::raise(
     const ExplicitCommand& command, core::Instant<core::ms> now)
 {
@@ -71,33 +74,33 @@ PlatformResult<PowerChange> AnalogGate::raise(
         [change] { return change; });
 }
 
-// uses-cert: stamp GOLD 0500-D345-3D25-D0A5
+// uses-cert: stamp GOLD 5E73-4BEF-F4B7-B7DA
 core::PowerEpoch AnalogGate::powerEpoch() const noexcept
 {
     return record_.powerEpoch();
 }
 
-// uses-cert: stamp GOLD 891A-5BB4-FDA2-F946
+// uses-cert: stamp GOLD 5E01-7502-25B9-DB5F
 void AnalogGate::lockForOta() noexcept
 {
     const std::lock_guard held{writer_};
     record_.lockForOta(rails_);
 }
 
-// uses-cert: stamp GOLD 9034-6473-A64D-AB94
+// uses-cert: stamp GOLD 9033-F4E0-7601-5B34
 void AnalogGate::unlockAfterOta() noexcept
 {
     const std::lock_guard held{writer_};
     record_.unlockAfterOta();
 }
 
-// uses-cert: stamp GOLD D936-1B9A-66CA-6076
+// uses-cert: stamp GOLD AB03-7929-8E3B-52C6
 bool AnalogGate::analogOffByOta() const noexcept
 {
     return !rails_.analogEnabled() && record_.heldOffByOta();
 }
 
-// uses-cert: stamp GOLD 4C10-996D-A3CC-7042
+// uses-cert: stamp GOLD 6886-339B-95C6-30F9
 bool AnalogGate::otaLocked() const noexcept
 {
     return record_.otaLocked();

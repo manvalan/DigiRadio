@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D44-9540-C48F-1A5B
+// uses-cert: stamp-file GOLD 644A-E0DB-69C0-F7EE
 /// @file
 /// The starter over the real dispatcher, analog control and gate, with the
 /// playback memory and the restore that reads it.
@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "commands/command_dispatcher.hpp"
+#include "../boot_core/fake_restart_pending.hpp"
 #include "composition/listen_starter.hpp"
 #include "composition/listen_stopper.hpp"
 #include "compose/standby_ledger.hpp"
@@ -37,7 +38,7 @@ inline constexpr core::Instant<core::ms> kSettled =
     kAsked + platform::kAnalogSettle;
 
 /// The real analog control, counting the power-ons asked of it.
-// uses-cert: stamp GOLD 39AD-F7CC-BF86-CCB7
+// uses-cert: stamp GOLD 2316-CC61-0749-316F
 class CountingControl final : public power::IAnalogControl {
 public:
     /// The control must outlive this.
@@ -72,15 +73,18 @@ public:
     }
 
     /// Passes on.
-    // uses-cert: stamp GOLD 7AB6-F7A4-4EB1-8635
+    // uses-cert: stamp GOLD CDE3-0DFC-9B25-98A0
     [[nodiscard]] power::AnalogStatus state(
         core::Instant<core::ms> now) const override
     {
+        ++reads;
         return control_.state(now);
     }
 
     /// Power-ons asked.
     int ons{0};
+    /// Reads of the domain asked.
+    mutable int reads{0};
 
 private:
     power::IAnalogControl& control_;
@@ -233,7 +237,7 @@ private:
 };
 
 /// The analog domain, the preference and the memory of the station.
-// uses-cert: stamp GOLD 5E04-8DD8-2D29-7C90
+// uses-cert: stamp GOLD 427B-C99D-7EF2-E9D8
 struct RadioParts {
     /// The charger start-up outcome decides what may refuse.
     // uses-cert: stamp GOLD 4425-3889-CC48-C163
@@ -252,6 +256,8 @@ struct RadioParts {
     CountingControl control{domain.control};
     /// The playback memory.
     Memory memory;
+    /// The pending restart the gate and the starter ask.
+    fakes::FakeRestartPending& restart{domain.power.restart};
 };
 
 /// The output standby over the domain.
@@ -274,7 +280,7 @@ struct OutputParts : RadioParts {
 };
 
 /// The starter over its real parts.
-// uses-cert: stamp GOLD C414-63C2-4245-DA25
+// uses-cert: stamp GOLD 5E33-B118-A6D1-AE34
 struct ListenRig : OutputParts {
     /// A charger start-up that worked, unless told otherwise.
     // uses-cert: stamp GOLD F07B-F592-09DF-FBE2
@@ -288,7 +294,8 @@ struct ListenRig : OutputParts {
     composition::QuietSequence quiet{{ledger, dispatcher, control}};
     /// The switch-on by listening.
     composition::ListenStarter starter{composition::ListenPorts{
-        dispatcher, control, memory.last, preference, quiet}};
+        dispatcher, control, memory.last, preference, quiet,
+        restart}};
     /// The stop of a person.
     composition::ListenStopper stopper{
         {starter, quiet, dispatcher, control, desk}};

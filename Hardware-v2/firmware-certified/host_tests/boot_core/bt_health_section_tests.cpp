@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AD1-CB41-C11F-437F
+// uses-cert: stamp-file GOLD A722-60CB-67CE-8BF3
 /// @file
 /// Tests of the health section of the Bluetooth module.
 #include <array>
@@ -46,7 +46,8 @@ std::string answerWith(const boot::IHealthSection& section)
 /// The stream members while the module told nothing.
 constexpr std::string_view kNothingTold =
     R"(,"i2s_rate_hz":null,"a2dp_rate_hz":null,"codec":null,)"
-    R"("streaming_before_dsp":false,"discarded_lines":0})";
+    R"("streaming_before_dsp":false,"discarded_lines":0,)"
+    R"("speaker":"unknown","speaker_since_ms":null})";
 
 /// The object, with the members of a stream the module never told.
 // uses-cert: stamp GOLD AFA7-0789-217D-9500
@@ -56,15 +57,32 @@ std::string withNothingTold(std::string_view value)
            std::string(kNothingTold);
 }
 
+/// A speaker reading the test sets.
+// uses-cert: stamp GOLD 83F7-0FF7-9C9A-21B9
+class FakeSpeaker final : public boot::ISpeakerReading {
+public:
+    /// What the test set.
+    // uses-cert: stamp GOLD ADF4-E830-D201-021B
+    boot::SpeakerReading reading() const noexcept override { return told; }
+
+    /// What it reports.
+    boot::SpeakerReading told{
+        boot::SpeakerListening::Unknown,
+        core::Instant<core::ms>{core::Delay<core::ms>{0}}};
+};
+
 }  // namespace
 
 /// The member is called "bt".
-// uses-cert: stamp GOLD F8F6-372F-5ED5-BF39
+// uses-cert: stamp GOLD 5727-117D-0E32-7728
 TEST(BtHealthSectionTest, IsNamedBt)
 {
     const boot::BtStatusCell cell;
+    const FakeSpeaker speaker;
 
-    EXPECT_EQ(boot::BtHealthSection{cell}.name().text(), "bt");
+    const boot::BtHealthSection section{cell, speaker};
+
+    EXPECT_EQ(section.name().text(), "bt");
 }
 
 /// The "bt" member of every status.
@@ -85,11 +103,12 @@ constexpr auto kSections =
         {boot::BtStatus::Stopped, R"({"status":"stopped"})"}});
 
 /// Each state is written as an object with its name.
-// uses-cert: stamp GOLD 9731-5044-5A85-5C74
+// uses-cert: stamp GOLD CABE-35FF-1D8F-B2D8
 TEST(BtHealthSectionTest, WritesEachStatusByName)
 {
     boot::BtStatusCell cell;
-    const boot::BtHealthSection section{cell};
+    const FakeSpeaker speaker;
+    const boot::BtHealthSection section{cell, speaker};
 
     for (const auto& [status, value] : kSections) {
         cell.set(status);
@@ -99,12 +118,13 @@ TEST(BtHealthSectionTest, WritesEachStatusByName)
 }
 
 /// The whole answer is valid JSON and has "bt" exactly once.
-// uses-cert: stamp GOLD F9D5-CEA1-96E1-25E5
+// uses-cert: stamp GOLD FDB6-01CC-E684-1C36
 TEST(BtHealthSectionTest, AnswerHasBtOnce)
 {
     boot::BtStatusCell cell;
     cell.set(boot::BtStatus::Ready);
-    const boot::BtHealthSection section{cell};
+    const FakeSpeaker speaker;
+    const boot::BtHealthSection section{cell, speaker};
 
     const std::string json = answerWith(section);
 
@@ -116,11 +136,12 @@ TEST(BtHealthSectionTest, AnswerHasBtOnce)
 }
 
 /// The version the module told is written beside the status.
-// uses-cert: stamp GOLD F4D8-6FC1-6E94-8847
+// uses-cert: stamp GOLD 6174-42F7-558C-6836
 TEST(BtHealthSectionTest, WritesTheFirmwareOnceTold)
 {
     boot::BtStatusCell cell;
-    const boot::BtHealthSection section{cell};
+    const FakeSpeaker speaker;
+    const boot::BtHealthSection section{cell, speaker};
 
     cell.reportFirmware("FSC-BT1058,V2.1.2,1");
     cell.set(boot::BtStatus::Ready);
@@ -132,11 +153,12 @@ TEST(BtHealthSectionTest, WritesTheFirmwareOnceTold)
 
 
 /// The format the module told is written by name and number.
-// uses-cert: stamp GOLD 399C-6332-7764-2E48
+// uses-cert: stamp GOLD ACDA-6792-CCAF-C31F
 TEST(BtHealthSectionTest, WritesTheStreamTold)
 {
     boot::BtStatusCell cell;
-    const boot::BtHealthSection section{cell};
+    const FakeSpeaker speaker;
+    const boot::BtHealthSection section{cell, speaker};
     const boot::SampleRate rate{boot_test::kI2sRate};
     const boot::SampleRate link{boot_test::kA2dpRate};
 
@@ -146,35 +168,76 @@ TEST(BtHealthSectionTest, WritesTheStreamTold)
     EXPECT_EQ(boot_test::textOf(section.renderValue()),
               R"({"status":"not_started","i2s_rate_hz":48000,)"
               R"("a2dp_rate_hz":44100,"codec":"sbc",)"
-              R"("streaming_before_dsp":true,"discarded_lines":0})");
+              R"("streaming_before_dsp":true,"discarded_lines":0,)"
+              R"("speaker":"unknown","speaker_since_ms":null})");
 }
 
 /// AAC is written by its name; a rate never told stays null.
-// uses-cert: stamp GOLD 88E1-2C04-F6D1-6013
+// uses-cert: stamp GOLD D454-4D8D-E3D9-F041
 TEST(BtHealthSectionTest, WritesAacAndNullForWhatIsNotKnown)
 {
     boot::BtStatusCell cell;
-    const boot::BtHealthSection section{cell};
+    const FakeSpeaker speaker;
+    const boot::BtHealthSection section{cell, speaker};
 
     cell.reportStream({{{}, {}, boot::A2dpCodec::Aac}, {}});
 
     EXPECT_EQ(boot_test::textOf(section.renderValue()),
               R"({"status":"not_started","i2s_rate_hz":null,)"
               R"("a2dp_rate_hz":null,"codec":"aac",)"
-              R"("streaming_before_dsp":false,"discarded_lines":0})");
+              R"("streaming_before_dsp":false,"discarded_lines":0,)"
+              R"("speaker":"unknown","speaker_since_ms":null})");
 }
 
 /// The lines dropped as not valid are counted on the card.
-// uses-cert: stamp GOLD 88D1-45BF-0E6C-26DB
+// uses-cert: stamp GOLD BFB9-AC84-F164-A2EA
 TEST(BtHealthSectionTest, WritesTheCountOfDroppedLines)
 {
     boot::BtStatusCell cell;
-    const boot::BtHealthSection section{cell};
+    const FakeSpeaker speaker;
+    const boot::BtHealthSection section{cell, speaker};
 
     cell.reportStream({{}, {}, boot_test::kDiscardedLines});
 
     EXPECT_EQ(boot_test::textOf(section.renderValue()),
               R"({"status":"not_started","i2s_rate_hz":null,)"
               R"("a2dp_rate_hz":null,"codec":null,)"
-              R"("streaming_before_dsp":false,"discarded_lines":7})");
+              R"("streaming_before_dsp":false,"discarded_lines":7,)"
+              R"("speaker":"unknown","speaker_since_ms":null})");
+}
+
+/// Each known state of the speaker with its name on the card.
+constexpr auto kSpeakerNames =
+    std::to_array<std::pair<boot::SpeakerListening, const char*>>(
+        {{boot::SpeakerListening::NoSpeaker, "none"},
+         {boot::SpeakerListening::Linked, "linked"},
+         {boot::SpeakerListening::Listening, "listening"},
+         {boot::SpeakerListening::Paused, "paused"}});
+
+/// Whether the card ends with this speaker, changed at the test instant.
+// uses-cert: stamp GOLD 42F6-B277-EC1B-4A6D
+void expectSpeaker(const boot::IHealthSection& section, const char* name)
+{
+    const std::string tail = std::string(R"("speaker":")") + name +
+                             R"(","speaker_since_ms":123456})";
+    const std::string value =
+        boot_test::textOf(section.renderValue()).value_or("");
+    EXPECT_NE(value.find(tail), std::string::npos) << value;
+}
+
+/// Each state of the speaker is written by name, with its instant; Unknown
+/// has no instant.
+// uses-cert: stamp GOLD 07E0-173B-FBCB-F10D
+TEST(BtHealthSectionTest, WritesTheSpeakerAndSinceWhen)
+{
+    const boot::BtStatusCell cell;
+    FakeSpeaker speaker;
+    const boot::BtHealthSection section{cell, speaker};
+    const core::Instant<core::ms> since{
+        core::Delay<core::ms>{boot_test::kSpeakerSinceMs}};
+
+    for (const auto& [state, name] : kSpeakerNames) {
+        speaker.told = {state, since};
+        expectSpeaker(section, name);
+    }
 }
