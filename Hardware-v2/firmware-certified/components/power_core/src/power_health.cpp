@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F54-C11D-FB1A-9B7E
+// uses-cert: stamp-file GOLD 532D-F9A6-0764-FA9D
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -42,6 +42,15 @@ constexpr auto kBatteryWords = std::to_array<std::string_view>(
 /// Words of VbusPresence, in its order.
 constexpr auto kSourceWords =
     std::to_array<std::string_view>({"none", "usb"});
+
+/// Words of ListeningState, in its order.
+constexpr auto kListeningWords = std::to_array<std::string_view>(
+    {"off", "starting", "listening", "idle", "stopping"});
+
+/// Words of OffCause, in its order.
+constexpr auto kOffCauseWords = std::to_array<std::string_view>(
+    {"none", "person", "idle", "battery_critical", "ota", "restart",
+     "sleep"});
 
 /// The word of a value, from the table in the order of its type.
 template <typename Value, std::size_t Size>
@@ -158,15 +167,46 @@ void addPreference(boot::JsonObjectBuilder& json,
     json.addText("analog_auto", on ? "on" : "off");
 }
 
+/// Where the listening stands, and why it last went off.
+// uses-cert: stamp GOLD 1EAF-AEEA-D253-8BAB
+void addListening(boot::JsonObjectBuilder& json, const ListeningView& view)
+{
+    json.addText("listening", wordOf(kListeningWords, view.state));
+    if (view.idleOffIn.has_value()) {
+        json.addNumber("idle_off_in_s",
+                       static_cast<std::uint64_t>(
+                           core::truncateTo<core::s>(*view.idleOffIn)
+                               .value()));
+    } else {
+        json.addLiteral("idle_off_in_s", boot::kJsonNull);
+    }
+    json.addText("last_off", wordOf(kOffCauseWords, view.lastOff));
+}
+
+/// The three listening members; null while no view is bound.
+// uses-cert: stamp GOLD 2AFB-DE97-9D79-F1F0
+void addListeningOf(boot::JsonObjectBuilder& json,
+                    const IListeningView* listening,
+                    const core::IMonotonicClock* clock)
+{
+    if (listening == nullptr || clock == nullptr) {
+        json.addLiteral("listening", boot::kJsonNull);
+        json.addLiteral("idle_off_in_s", boot::kJsonNull);
+        json.addLiteral("last_off", boot::kJsonNull);
+        return;
+    }
+    addListening(json, listening->view(clock->now()));
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD FC3E-1A9B-28A7-EE20
+// uses-cert: stamp GOLD 45AD-3BD7-254D-37D0
 boot::SectionName PowerHealth::name() const
 {
     return boot::SectionName::fixed(kPowerSectionName);
 }
 
-// uses-cert: stamp GOLD DE54-08B0-3791-4F37
+// uses-cert: stamp GOLD 8DAF-7808-AF72-42D9
 std::optional<boot::SectionValue> PowerHealth::renderValue() const
 {
     const auto report = cell_.report();
@@ -181,19 +221,28 @@ std::optional<boot::SectionValue> PowerHealth::renderValue() const
     addBattery(json, report->battery);
     addCeiling(json, *report);
     addPreference(json, preference_);
+    addListeningOf(json, listening_, clock_);
     return boot::sectionValueOrNone(json.str());
 }
 
-// uses-cert: stamp GOLD 9426-68F6-F954-E377
+// uses-cert: stamp GOLD 2A8B-67E8-315A-1C19
 PowerStatusCell& PowerHealth::cell() noexcept
 {
     return cell_;
 }
 
-// uses-cert: stamp GOLD B95E-E68A-FD63-1029
+// uses-cert: stamp GOLD 54D3-4075-BD9B-15A7
 void PowerHealth::bindPreference(const IAnalogPreference& preference) noexcept
 {
     preference_ = &preference;
+}
+
+// uses-cert: stamp GOLD 3579-5CCD-140D-797F
+void PowerHealth::bindListening(const IListeningView& view,
+                                const core::IMonotonicClock& clock) noexcept
+{
+    listening_ = &view;
+    clock_ = &clock;
 }
 
 }  // namespace power

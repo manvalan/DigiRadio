@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EFAD-6CD8-684D-567F
+// uses-cert: stamp-file GOLD EFAA-626E-9618-0E9A
 /// @file
 /// The manifest of a release, good and broken member by member.
 #include <gtest/gtest.h>
@@ -205,4 +205,62 @@ TEST(ReleaseManifest, TextThatIsNotOneObjectIsRefused)
         ASSERT_FALSE(manifest.has_value()) << text;
         EXPECT_EQ(manifest.error(), ManifestError::InvalidJson) << text;
     }
+}
+
+// uses-cert: stamp GOLD 1137-173C-8257-9873
+TEST(ReleaseManifest, AManifestWithoutReleasedReleasesNothing)
+{
+    const std::string body = bodyOf(goodMembers());
+
+    const auto manifest = api::parseReleaseManifest(body);
+
+    ASSERT_TRUE(manifest.has_value());
+    EXPECT_TRUE(manifest->released.empty());
+}
+
+// uses-cert: stamp GOLD C966-5959-EC44-B6C3
+TEST(ReleaseManifest, AnApprovedDigestCanBeReleased)
+{
+    Members members = goodMembers();
+    members["released"] = "[" + jsonText(api_test::kOtherDigestHex) + "]";
+    const std::string body = bodyOf(members);
+
+    const auto manifest = api::parseReleaseManifest(body);
+
+    ASSERT_TRUE(manifest.has_value());
+    ASSERT_EQ(manifest->released.size(), 1U);
+    EXPECT_EQ(manifest->released.front(), manifest->approved.front());
+}
+
+// A digest released without being approved would confirm on a new radio
+// and never on an older one, which reads only "approved".
+// uses-cert: stamp GOLD 096B-BF98-DBB7-9256
+TEST(ReleaseManifest, AReleasedDigestMustBeApproved)
+{
+    EXPECT_EQ(errorWith("released",
+                        "[" + jsonText(api_test::kDigestHex) + "]"),
+              ManifestError::BadReleased);
+}
+
+// uses-cert: stamp GOLD 193E-94AE-1FC6-2B10
+TEST(ReleaseManifest, ABrokenReleasedIsRefused)
+{
+    EXPECT_EQ(errorWith("released", "true"), ManifestError::BadReleased);
+    EXPECT_EQ(errorWith("released", "[1]"), ManifestError::BadReleased);
+    EXPECT_EQ(errorWith("released", listOf(api_test::kOneApprovedTooMany)),
+              ManifestError::BadReleased);
+}
+
+// The reference to Michele's yes is for people: the radio does not read it.
+// uses-cert: stamp GOLD D657-427B-9A1E-A349
+TEST(ReleaseManifest, TheReferenceToTheYesIsIgnored)
+{
+    Members members = goodMembers();
+    members["released"] = "[" + jsonText(api_test::kOtherDigestHex) + "]";
+    members["released_by"] = jsonText("Michele, 25/12");
+
+    const auto manifest = api::parseReleaseManifest(bodyOf(members));
+
+    ASSERT_TRUE(manifest.has_value());
+    EXPECT_EQ(manifest->released.size(), 1U);
 }

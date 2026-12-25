@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BDB-36BC-22F5-7DB1
+// uses-cert: stamp-file GOLD D2D7-F790-0161-6EDD
 /// @file
 /// The consent to confirm the running image, and the port that keeps it.
 #pragma once
@@ -15,11 +15,17 @@ enum class ConfirmConsent : std::uint8_t { Withheld, Granted };
 /// Who gave the consent in force; None while it is Withheld.
 enum class ConsentSource : std::uint8_t { None, Owner, Site };
 
+/// What the consent in force allows. Trial: the image confirms after the
+/// full hour, as every image the owner is trying. Release: the owner has
+/// already tried it, and it confirms after the short window. Trial unless
+/// the site gave Release.
+enum class ConsentScope : std::uint8_t { Trial, Release };
+
 /// Why the consent could not be changed.
 enum class ConsentError : std::uint8_t { StoreFailed, RefusedByOwner };
 
 /// Consent for the running image, for one boot: every boot starts Withheld.
-// uses-cert: stamp GOLD 02E9-A062-B396-05AF
+// uses-cert: stamp GOLD F5EF-76BD-5E30-EDB3
 class IConfirmConsent {
 public:
     /// Lets the concrete keeper release its resources.
@@ -31,16 +37,19 @@ public:
     /// Who gave the consent that is in force.
     [[nodiscard]] virtual ConsentSource source() const = 0;
 
+    /// What the consent in force allows; Trial while it is Withheld.
+    [[nodiscard]] virtual ConsentScope scope() const = 0;
+
     /// Gives the consent of the owner for the running image. It confirms
     /// nothing, and it undoes an earlier no of the owner.
     [[nodiscard]] virtual std::expected<void, ConsentError>
     grant() = 0;
 
-    /// Gives the consent on the yes of the release site. A no of the owner
-    /// given in this boot wins: it fails with RefusedByOwner and changes
-    /// nothing.
+    /// Gives the consent on the yes of the release site, with the scope it
+    /// read. A no of the owner given in this boot wins: it fails with
+    /// RefusedByOwner and changes nothing.
     [[nodiscard]] virtual std::expected<void, ConsentError>
-    grantFromSite() = 0;
+    grantFromSite(ConsentScope scope) = 0;
 
     /// Takes the consent back: the no of the owner. It is Withheld
     /// afterwards even when the storage fails.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CEE2-7C9F-DF22-5F4A
+// uses-cert: stamp-file GOLD 3757-CD5B-2230-13C6
 // Before the radio is touched: what stops the update.
 "use strict";
 const test = require("node:test");
@@ -172,4 +172,41 @@ test("a silent download is abandoned", async () => {
   flow.accept();
   await assert.rejects(flow.download(), /sito/);
   DR.times = whole;
+});
+
+// uses-cert: stamp GOLD 7040-D4CA-0692-0803
+test("without its recovery image the radio is not updated", async () => {
+  for (const recovery of [{ stage: "idle", slot: "empty" },
+    { stage: "retrying", slot: "unknown" },
+    { stage: "restoring", slot: "unknown" }]) {
+    const world = new FakeWorld();
+    world.recovery = recovery;
+    const flow = new DR.UpdateFlow(world.deps());
+    const result = await flow.start(atIp);
+    assert.strictEqual(result.status, "stop");
+    assert.match(result.message, /Recupero assente/);
+    flow.accept();
+    await assert.rejects(flow.download(), DR.UpdateError);
+    // uses-cert: stamp GOLD 2F00-8EC1-F8FB-E60E
+    assert.ok(!world.log.some((entry) => entry.url.endsWith(".bin")));
+  }
+});
+
+test("a radio with its recovery image, or without the card, is offered",
+  // uses-cert: stamp GOLD 2D2E-94C8-FAE7-70C9
+  async () => {
+    for (const recovery of [null, { stage: "idle", slot: "installed" }]) {
+      const world = new FakeWorld();
+      world.recovery = recovery;
+      const flow = new DR.UpdateFlow(world.deps());
+      assert.strictEqual((await flow.start(atIp)).status, "available");
+    }
+  });
+
+// uses-cert: stamp GOLD 70D3-D5E1-D9C9-336E
+test("a version not newer is said before a missing recovery", async () => {
+  const world = new FakeWorld({ running: "v1.3.0" });
+  world.recovery = { stage: "idle", slot: "empty" };
+  const flow = new DR.UpdateFlow(world.deps());
+  assert.match((await flow.start(atIp)).message, /già aggiornata/);
 });

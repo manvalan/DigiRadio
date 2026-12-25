@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 38FF-C2C4-CAD3-4929
+// uses-cert: stamp-file GOLD 269E-2C03-4628-AC1F
 // Every address, limit, time and offset of the update page: no code here.
 "use strict";
 {
@@ -17,6 +17,11 @@
     safeApPassword: "digiradio",
     // What the network is called when the radio did not say its name.
     safeApPrefix: "DigiRadio-SAFE",
+    // What /api/health says of a radio without its recovery image: the slot
+    // is empty, or its installation is being tried again, or the old safe
+    // is being written again and no slot is sure.
+    recoveryEmptySlot: "empty",
+    recoveryBusyStages: Object.freeze(["retrying", "restoring"]),
   });
 
   DR.limits = Object.freeze({
@@ -38,6 +43,8 @@
     // mesh network may take minutes to give it its address again.
     returnWaitMs: 300000,
     secondsPerMinute: 60,
+    // The trial a version not yet tried by Michele asks.
+    trialHourS: 3600,
     // How often, and how long, the page asks the radio's own address for the
     // safe image after sending it there.
     probeMs: 3000,
