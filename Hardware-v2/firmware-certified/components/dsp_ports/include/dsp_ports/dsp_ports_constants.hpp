@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 96B5-A855-6948-45A2
+// uses-cert: stamp-file GOLD DA56-E9AF-8C1A-F7A2
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -101,6 +101,11 @@ static_assert(kRouteCommandTimeout + kSwitchCommandTimeout
 /// api::kFineDecimals decimals. What the app is shown is rounded so, and
 /// comes back equal.
 constexpr double kQStepsPerUnit = 1000;
+
+/// The subsonic filter fixed in program v6, Butterworth of fourth order, as
+/// the locked first band of the app.
+constexpr std::uint32_t kSubsonicShownHz = 25;
+constexpr double kSubsonicShownQ = 0.707;
 
 /// Volume the app is shown for a silent chip: the bottom of the range it
 /// sends, so that its slider reads zero.

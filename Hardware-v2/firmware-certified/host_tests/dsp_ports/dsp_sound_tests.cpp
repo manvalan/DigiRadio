@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3235-C5E7-2C52-4FA5
+// uses-cert: stamp-file GOLD BF19-B959-A926-A4B5
 /// @file
 /// Host tests of the writable sound section, against a published status and
 /// against the real DSP task.
@@ -209,11 +209,12 @@ TEST(DspSoundEndToEnd, SendsNothingWithoutSupply)
 
 /// The levels shown are those of the chip: with them a band can be changed,
 /// and another level is refused.
-// uses-cert: stamp GOLD 7C92-B1C4-FA57-2A15
+// uses-cert: stamp GOLD 23A3-21DB-6EFF-A63B
 TEST(DspSoundEndToEnd, ChangesABandUnderTheLevelsOfTheChip)
 {
     LiveBench bench;
     bench.preload(dsp::test::kSpreadCell, dsp::test::kSpreadHalfWord);
+    bench.preload(dsp::test::kBypassSpreadCell, 1);
     bench.task.tick();
     auto wanted = changedProfile(bench);
     EXPECT_EQ(wanted.enhancements.stereoLevel, dsp::test::kLevelHalf);

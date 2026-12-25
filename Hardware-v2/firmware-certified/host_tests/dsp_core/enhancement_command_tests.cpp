@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF55-C605-4C09-6B16
+// uses-cert: stamp-file GOLD 38E1-508C-EBF5-84FB
 /// @file
 /// Host tests of the bass boost and spread commands.
 
@@ -122,10 +122,11 @@ TEST(EnhancementCommand, SpreadScalesLevelAndFilter)
 }
 
 /// The snapshot shows what the chip holds, also after a change.
-// uses-cert: stamp GOLD CCD1-8151-DBAB-F70D
+// uses-cert: stamp GOLD A261-DFBA-36D5-FE0A
 TEST(EnhancementCommand, SnapshotShowsTheLevelsReadBack)
 {
     TaskBench bench;
+    bench.preload(dsp::test::kBypassBassCell, 1);
     bench.task.tick();
     EXPECT_EQ(bench.snapshot.latest().enhancements.value().bass.percent(),
               dsp::test::kLevelFull);
@@ -171,4 +172,15 @@ TEST(EnhancementCommand, SpreadLevelSwitchesItsSection)
               dsp::test::kSectionInWord);
     ASSERT_TRUE(bench.served(dsp::SetSpread{level(0)}));
     EXPECT_EQ(held(bench, dsp::test::kBypassSpreadCell), 0);
+}
+
+/// The shipped program holds full level words but goes around both sections.
+// uses-cert: stamp GOLD F616-AEDC-8EDF-0CC0
+TEST(EnhancementCommand, ABypassedSectionIsReadAsLevelZero)
+{
+    TaskBench bench;
+    bench.task.tick();
+    const auto levels = bench.snapshot.latest().enhancements.value();
+    EXPECT_EQ(levels.bass.percent(), 0);
+    EXPECT_EQ(levels.stereo.percent(), 0);
 }

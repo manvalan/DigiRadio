@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7433-2844-C890-8539
+// uses-cert: stamp-file GOLD B9FF-4266-41D0-B7D1
 /// @file
 /// Equalizer of the audio profile over the DSP task.
 
@@ -34,12 +34,14 @@ api::EqBandView shown(const dsp::EqBandSetting& band)
 
 }  // namespace
 
-// uses-cert: stamp GOLD D3E2-262C-E929-6329
+// uses-cert: stamp GOLD 45CF-6805-CF4A-9B87
 std::expected<SoundView, api::PortFailure> DspSound::current() const
 {
     const dsp::SoundSettings wanted = snapshot_.latest().sound;
     return factory_.current().transform([&wanted](SoundView sound) {
-        for (std::size_t band = 0; band < sound.eq.size(); ++band) {
+        // The first band is the fixed filter, not a stage of the curve.
+        for (std::size_t band = dsp::kEqFirstProfileStage;
+             band < sound.eq.size(); ++band) {
             if (const auto& stage = wanted.eq[band]) {
                 sound.eq[band] = shown(*stage);
             }

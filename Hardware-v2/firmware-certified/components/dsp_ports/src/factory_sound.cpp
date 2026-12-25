@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA7F-27B9-35BB-A456
+// uses-cert: stamp-file GOLD B3DC-A44B-C529-869F
 /// @file
 /// The sound section of a device whose equalizer cannot be written yet.
 
@@ -32,16 +32,8 @@ std::uint32_t wholeHz(const dsp::EqCentre& centre)
     return static_cast<std::uint32_t>(std::lround(centre.hertz()));
 }
 
-/// The high pass as the app sees it: no gain, and locked.
-// uses-cert: stamp GOLD 41D5-D0A2-14DD-3806
-api::EqBandView shown(const dsp::EqDefaultHighPass& stage)
-{
-    return {0, wholeHz(stage.centre),
-            atResolution(stage.quality.factor(), kQStepsPerUnit), true};
-}
-
 /// A peaking stage as the app sees it. Program v6 ships its equalizer flat.
-// uses-cert: stamp GOLD B3DE-B3A3-A71C-7B2A
+// uses-cert: stamp GOLD D9B5-1E2E-CBCF-A45E
 api::EqBandView shown(const dsp::EqDefaultPeak& stage)
 {
     return {0, wholeHz(stage.centre),
@@ -49,17 +41,16 @@ api::EqBandView shown(const dsp::EqDefaultPeak& stage)
 }
 
 /// The sound the program is downloaded with.
-// uses-cert: stamp GOLD 34C7-2708-6CFD-B00F
+// uses-cert: stamp GOLD 6E54-B149-6CD5-5FF7
 SoundView programSound()
 {
     SoundView sound;
-    sound.eq.front() = shown(dsp::kEqDefaultV5HighPass);
+    sound.eq.front() = {0, kSubsonicShownHz, kSubsonicShownQ, true};
     std::ranges::transform(
         dsp::kEqDefaultV5Peaks, sound.eq.begin() + 1,
         [](const dsp::EqDefaultPeak& stage) { return shown(stage); });
-    sound.enhancements = {
-        static_cast<std::uint8_t>(dsp::kDefaultV5StereoLevel.percent()),
-        static_cast<std::uint8_t>(dsp::kDefaultV5BassLevel.percent())};
+    // Both sections ship bypassed.
+    sound.enhancements = {0, 0};
     return sound;
 }
 
