@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F47-D151-AAD1-80CA
+// uses-cert: stamp-file GOLD 8E0D-8E63-C2D0-86CC
 /// @file
 /// Values used by the tests of the stored sound records.
 #pragma once
@@ -6,6 +6,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 
 #include "dsp/mix_strips.hpp"
 #include "dsp/record_constants.hpp"
@@ -58,10 +59,50 @@ inline constexpr std::size_t kToslinkRoutingAt = 16;
 inline constexpr std::size_t kToslinkPowerAt = 17;
 
 /// A high byte that throws a level far out of its range.
-inline constexpr std::uint8_t kFarHighByte = 0x40;
+inline constexpr std::uint8_t kFarHighByte = 0x7F;
 
 /// One past the last stored routing and power.
 inline constexpr std::uint8_t kUnknownRouting = 5;
 inline constexpr std::uint8_t kUnknownPower = 2;
+
+/// A name and the longest one.
+inline constexpr std::string_view kShortName = "Sera";
+inline constexpr std::string_view kLongName = "abcdefghijklmnopqrstuvwx";
+
+/// The stage of the test preset that differs from a factory curve.
+inline constexpr std::uint8_t kChangedStage = 3;
+
+/// The band put there: its frequency, quality in hundredths and gain.
+inline constexpr core::Frequency<core::Hz> kBandHertz{1234};
+inline constexpr core::Ratio<core::percent> kBandQuality{707};
+inline constexpr core::Level<core::ddB> kBandGain{-45};
+
+/// The first bytes of the preset record with the short name.
+inline constexpr std::array<std::uint8_t, 8> kPresetHead{
+    'P', 1, 4, 'S', 'e', 'r', 'a', 0};
+
+/// The changed band as stored: notch, 1234 Hz, 7.07, -4.5 dB.
+inline constexpr std::array<std::uint8_t, 7> kStoredBand{
+    5, 0xD2, 0x04, 0xC3, 0x02, 0xD3, 0xFF};
+
+/// Offsets of fields in a preset record.
+inline constexpr std::size_t kNameLengthAt = 2;
+inline constexpr std::size_t kPaddingAt = 20;
+inline constexpr std::size_t kBandsAt = 27;
+inline constexpr std::size_t kBandBytes = 7;
+inline constexpr std::size_t kBandTypeAt = 0;
+inline constexpr std::size_t kBandFrequencyHighAt = 2;
+inline constexpr std::size_t kBandQualityHighAt = 4;
+inline constexpr std::size_t kBandGainHighAt = 6;
+
+/// Length of a whole preset record.
+inline constexpr std::size_t kPresetRecordBytes = 101;
+
+/// Name lengths no preset has.
+inline constexpr std::uint8_t kNoName = 0;
+inline constexpr std::uint8_t kTooLongNameLength = 25;
+
+/// One past the last stored band type.
+inline constexpr std::uint8_t kUnknownBandType = 6;
 
 }  // namespace record_test

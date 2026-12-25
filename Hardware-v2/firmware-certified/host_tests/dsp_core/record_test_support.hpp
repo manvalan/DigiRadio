@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D2F-13FB-604C-F324
+// uses-cert: stamp-file GOLD 80FA-7DA3-5767-45EC
 /// @file
 /// Damages records, or changes them and closes them again.
 #pragma once
@@ -10,6 +10,7 @@
 #include "core/crc32.hpp"
 #include "core/little_endian.hpp"
 #include "dsp/record_constants.hpp"
+#include "dsp/record_frame.hpp"
 #include "record_test_constants.hpp"
 
 namespace record_test {
@@ -50,6 +51,30 @@ inline Bytes lengthened(Bytes bytes)
     bytes.push_back(0);
     core::appendU32Le(bytes, core::crc32(bytes));
     return bytes;
+}
+
+/// Whether the codec refuses the bytes as damaged.
+template <typename Codec>
+// uses-cert: stamp GOLD 6CF2-E555-B8C9-7102
+bool isCorrupt(const Bytes& bytes)
+{
+    const auto decoded = Codec::decode(bytes);
+    return !decoded && decoded.error() == dsp::RecordError::Corrupt;
+}
+
+/// Whether the codec refuses the record with any one byte damaged, cut by
+/// one or longer by one.
+template <typename Codec>
+// uses-cert: stamp GOLD CD5A-258B-2BDB-0CCE
+bool refusesEveryDamage(const Bytes& record)
+{
+    for (std::size_t at = 0; at < record.size(); ++at) {
+        if (!isCorrupt<Codec>(flipped(record, at))) {
+            return false;
+        }
+    }
+    return isCorrupt<Codec>(truncated(record)) &&
+           isCorrupt<Codec>(lengthened(record));
 }
 
 }  // namespace record_test

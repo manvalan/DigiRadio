@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F1ED-D12A-FCAB-0771
+// uses-cert: stamp-file GOLD F4C6-4E48-1FEB-5697
 /// @file
 /// Host tests of the stored form of a scene.
 
@@ -21,19 +21,18 @@ using dsp::mixer::FactoryScene;
 using dsp::MixerOutput;
 using dsp::mixer::OutputPower;
 
-/// Whether the bytes are refused as damaged.
-// uses-cert: stamp GOLD 7039-AE26-9F91-272B
-bool isCorrupt(const Bytes& bytes)
-{
-    const auto decoded = SceneRecord::decode(bytes);
-    return !decoded && decoded.error() == RecordError::Corrupt;
-}
-
 /// The record of the test scene.
 // uses-cert: stamp GOLD D54D-289E-A9E1-FC0C
 Bytes stored()
 {
     return SceneRecord::encode(testScene());
+}
+
+/// Whether the record with that byte there is refused as damaged.
+// uses-cert: stamp GOLD 609C-B1BB-A990-F760
+bool refusedWith(std::size_t at, std::uint8_t value)
+{
+    return isCorrupt<SceneRecord>(resealed(stored(), at, value));
 }
 
 }  // namespace
@@ -96,43 +95,39 @@ TEST(SceneRecord, AnEmptyRecordHoldsNoScene)
     EXPECT_FALSE(decoded->has_value());
 }
 
-// uses-cert: stamp GOLD 93BA-DA95-5E87-F1C8
+// uses-cert: stamp GOLD D536-C44E-B55A-FF16
 TEST(SceneRecord, DamageIsCorrupt)
 {
-    for (std::size_t at = 0; at < stored().size(); ++at) {
-        EXPECT_TRUE(isCorrupt(flipped(stored(), at))) << at;
-    }
-    EXPECT_TRUE(isCorrupt(truncated(stored())));
-    EXPECT_TRUE(isCorrupt(lengthened(stored())));
+    EXPECT_TRUE(refusesEveryDamage<SceneRecord>(stored()));
 }
 
-// uses-cert: stamp GOLD 4FFE-376A-23E3-79E9
+// uses-cert: stamp GOLD 5A8A-27F7-5C0E-0A19
 TEST(SceneRecord, ALevelOutOfRangeIsCorrupt)
 {
     for (const auto at : {kRadioLevelAt, kEsp32LevelAt}) {
         EXPECT_TRUE(
-            isCorrupt(resealed(stored(), at + 1, kFarHighByte)));
+            refusedWith(at + 1, kFarHighByte));
     }
 }
 
-// uses-cert: stamp GOLD 9E96-0FDD-0884-F3C2
+// uses-cert: stamp GOLD AF08-BC34-38CF-A047
 TEST(SceneRecord, AnUnknownRoutingOrPowerIsCorrupt)
 {
     for (const auto at : {kSpeakerRoutingAt, kToslinkRoutingAt}) {
-        EXPECT_TRUE(isCorrupt(resealed(stored(), at, kUnknownRouting)));
+        EXPECT_TRUE(refusedWith(at, kUnknownRouting));
     }
     for (const auto at : {kSpeakerPowerAt, kToslinkPowerAt}) {
-        EXPECT_TRUE(isCorrupt(resealed(stored(), at, kUnknownPower)));
+        EXPECT_TRUE(refusedWith(at, kUnknownPower));
     }
 }
 
-// uses-cert: stamp GOLD 71C7-F3AF-9A80-C8FD
+// uses-cert: stamp GOLD 276C-A15B-5362-F5A1
 TEST(SceneRecord, AnOutputThatMayNotBeOffIsCorrupt)
 {
     const auto off = static_cast<std::uint8_t>(OutputPower::Off);
 
-    EXPECT_TRUE(isCorrupt(resealed(stored(), kSpeakerPowerAt, off)));
-    EXPECT_TRUE(isCorrupt(resealed(stored(), kEsp32PowerAt, off)));
+    EXPECT_TRUE(refusedWith(kSpeakerPowerAt, off));
+    EXPECT_TRUE(refusedWith(kEsp32PowerAt, off));
 }
 
 // uses-cert: stamp GOLD D959-2096-B9B9-14C3
