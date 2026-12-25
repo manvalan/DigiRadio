@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6578-B649-216E-0635
+// uses-cert: stamp-file GOLD 8DC2-B759-8E70-0977
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -43,7 +43,6 @@
 #include "dsp/strip_start_setup.hpp"
 #include "dsp/toslink_enable_register.hpp"
 #include "dsp/toslink_power.hpp"
-#include "api/mixer_endpoint.hpp"
 #include "dsp_ports/sound_hold_adapter.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_diag_check.hpp"
@@ -70,6 +69,7 @@
 #include "bt_wiring.hpp"
 #include "platform_side.hpp"
 #include "services_wiring.hpp"
+#include "sound_v6_wiring.hpp"
 
 namespace firmware {
 
@@ -407,7 +407,7 @@ struct DspSide {
 };
 
 /// The ports of the routes over the DSP and the services.
-// uses-cert: stamp GOLD 2D60-E80F-C5BA-5662
+// uses-cert: stamp GOLD A71F-6F38-F74C-D1E3
 struct RoutePorts {
     /// Builds them; commands nothing. All must outlive them.
     RoutePorts(RadioAccess& tuner, DspExchange& exchange,
@@ -418,6 +418,8 @@ struct RoutePorts {
     dsp_ports::MixerAdapter dspMixer;
     /// The ports that record what the listener asks.
     ListenerPorts listener;
+    /// The v6 sound: its records and its ports.
+    SoundV6Side mixing;
 };
 
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
@@ -448,8 +450,8 @@ struct AudioSide {
     boot::PeriodicPair loop;
 };
 
-/// What the mixer route reaches: the recording mixer and the meters.
-[[nodiscard]] api::MixerPorts mixerPortsOf(AudioSide& audio) noexcept;
+/// What the routes of mixer, equalizer and outputs reach.
+[[nodiscard]] SoundPortsV6 soundPortsOf(AudioSide& audio) noexcept;
 
 /// Registers the diag check of the DSP; call it before any task reads the
 /// registry. A refusal fails the peripheral summary.

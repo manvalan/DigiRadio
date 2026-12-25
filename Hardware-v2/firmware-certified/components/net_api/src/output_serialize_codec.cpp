@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 49C8-1579-80AF-04AF
+// uses-cert: stamp-file GOLD 5EAB-A93F-16D8-EEC2
 /// @file
 /// An output as the app reads it.
 
@@ -16,11 +16,11 @@ namespace api {
 namespace {
 
 /// The five numbers of one stage, as they were given.
-// uses-cert: stamp GOLD CF28-3145-5778-0197
+// uses-cert: stamp GOLD 2512-5302-2765-822F
 JsonBuilder stageBody(const dsp::ImportedBiquad& stage)
 {
     const auto number = [](double value) {
-        return FormattedNumber{value, NumberStyle::General};
+        return FormattedNumber{value, NumberStyle::Exact};
     };
     JsonBuilder body;
     body.addNumber(keys::kFeedforward0, number(stage.b0));

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72B1-B43D-17A2-EEF2
+// uses-cert: stamp-file GOLD 93D1-7462-E204-99AF
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -213,6 +213,48 @@ constexpr std::array<ApiRoute, kDspRouteCount> kDspRoutes{{
 }};
 
 /// The routes of the self boot EEPROM of the DSP.
+/// Scenes of the v6 mixer.
+constexpr std::array<ApiRoute, kSceneRouteCount> kSceneRoutes{{
+    {kMixerScenesPath, boot::HttpMethod::Get, commands::CommandId::AudioRead},
+    {kMixerScenesPath, boot::HttpMethod::Post,
+     commands::CommandId::AudioWrite},
+    {kMixerScenesPath, boot::HttpMethod::Put,
+     commands::CommandId::AudioWrite},
+    {kMixerScenesPath, boot::HttpMethod::Delete,
+     commands::CommandId::AudioWrite},
+}};
+
+/// The v6 equalizer.
+constexpr std::array<ApiRoute, kEqualizerRouteCount>
+    kEqualizerRoutes{{
+    {kAudioEqPath, boot::HttpMethod::Get, commands::CommandId::AudioRead},
+    {kAudioEqPath, boot::HttpMethod::Put, commands::CommandId::AudioWrite,
+     kEqualizerBodyBytes},
+    {kAudioEqPath, boot::HttpMethod::Post, commands::CommandId::AudioWrite},
+    {kAudioEqPath, boot::HttpMethod::Delete,
+     commands::CommandId::AudioWrite},
+}};
+
+/// The outputs, in the order of dsp::MixerOutput.
+constexpr std::array<ApiRoute, kOutputRouteCount> kOutputRoutes{{
+    {kOutputSpeakerPath, boot::HttpMethod::Get,
+     commands::CommandId::AudioRead},
+    {kOutputSpeakerPath, boot::HttpMethod::Put,
+     commands::CommandId::AudioWrite, kOutputBodyBytes},
+    {kOutputToslinkPath, boot::HttpMethod::Get,
+     commands::CommandId::AudioRead},
+    {kOutputToslinkPath, boot::HttpMethod::Put,
+     commands::CommandId::AudioWrite, kOutputBodyBytes},
+    {kOutputEsp32Path, boot::HttpMethod::Get,
+     commands::CommandId::AudioRead},
+    {kOutputEsp32Path, boot::HttpMethod::Put,
+     commands::CommandId::AudioWrite, kOutputBodyBytes},
+}};
+
+/// Every row of the v6 sound besides the mixer.
+constexpr std::array<ApiRoute, kSoundV6RouteCount> kSoundV6Routes =
+    joinRows(kSceneRoutes, kEqualizerRoutes, kOutputRoutes);
+
 constexpr std::array<ApiRoute, kDspEepromRouteCount> kDspEepromRoutes{{
     {kDspEepromPath, boot::HttpMethod::Get, commands::CommandId::AudioRead},
     {kDspEepromReadPath, boot::HttpMethod::Post,
@@ -315,7 +357,8 @@ constexpr std::array<ApiRoute, kLongRouteCount> kLongRoutes =
 constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable = joinRows(
     kTunerRoutes, kAudioRoutes, kStationRoutes, kDiagRoutes, kAnalogRoutes,
     kSystemRoutes, kTimerRoutes, kRadioRoutes, kDspRoutes,
-    kDspEepromRoutes, kBluetoothRoutes, kSlideRoutes, kPageRoutes, kLongRoutes);
+    kDspEepromRoutes, kBluetoothRoutes, kSoundV6Routes, kSlideRoutes,
+    kPageRoutes, kLongRoutes);
 
 /// True when every GET row has a command that changes nothing. A command
 /// missing from the registry counts as changing something.

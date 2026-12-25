@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CBB-41F2-615D-BE61
+// uses-cert: stamp-file GOLD 57B8-A8D5-64AA-F77E
 /// @file
 /// Every real endpoint of net_api over its fake port, as ApiServer tests use.
 #pragma once
@@ -383,7 +383,7 @@ struct PresetSide {
 };
 
 /// The sides of the sound and of the DSP.
-// uses-cert: stamp GOLD 62B5-D984-BABB-51D2
+// uses-cert: stamp GOLD 11ED-755E-F56C-8678
 struct SoundSides {
     // uses-cert: stamp GOLD 9EA2-14D5-0A27-2E33
     explicit SoundSides(Ports& ports)
@@ -402,12 +402,12 @@ struct SoundSides {
     MixerSide mixer;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD A92A-C0A7-500F-2535
+    // uses-cert: stamp GOLD 5B4E-3101-686A-EFF2
     net_shell::AudioApiEndpoints all()
     {
         return {sound.profile, sound.effects(), dsp.all(bridge),
                 presets.all(), espI2s.all(), bluetooth.all(),
-                mixer.endpoint};
+                mixer.all()};
     }
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9A0-DBE6-376C-0FB0
+// uses-cert: stamp-file GOLD 4663-C113-559D-5BC1
 /// @file
 /// The checks of the route table, on tables that break them.
 #include <gtest/gtest.h>
@@ -203,6 +203,20 @@ constexpr std::array<Registration, api::kApiRouteCount> kRegistrationOrder{{
     {api::kBtSpeakerPath, HttpMethod::Delete},
     {api::kBtAutoReconnectPath, HttpMethod::Post},
     {api::kBtCodecPath, HttpMethod::Post},
+    {api::kMixerScenesPath, HttpMethod::Get},
+    {api::kMixerScenesPath, HttpMethod::Post},
+    {api::kMixerScenesPath, HttpMethod::Put},
+    {api::kMixerScenesPath, HttpMethod::Delete},
+    {api::kAudioEqPath, HttpMethod::Get},
+    {api::kAudioEqPath, HttpMethod::Put},
+    {api::kAudioEqPath, HttpMethod::Post},
+    {api::kAudioEqPath, HttpMethod::Delete},
+    {api::kOutputSpeakerPath, HttpMethod::Get},
+    {api::kOutputSpeakerPath, HttpMethod::Put},
+    {api::kOutputToslinkPath, HttpMethod::Get},
+    {api::kOutputToslinkPath, HttpMethod::Put},
+    {api::kOutputEsp32Path, HttpMethod::Get},
+    {api::kOutputEsp32Path, HttpMethod::Put},
     {api::kTunerSlidePath, HttpMethod::Get},
     {api::kPagePath, HttpMethod::Get},
     {api::kUpdatePath, HttpMethod::Get},
@@ -231,7 +245,7 @@ TEST(RouteTable, TheRowsKeepTheOrderTheyAreRegisteredIn)
     }
 }
 
-// uses-cert: stamp GOLD A60E-4A26-AF25-6AE6
+// uses-cert: stamp GOLD 58D6-68C2-E1CE-9921
 TEST(RouteTable, TheGroupTablesAddUpToTheWholeTable)
 {
     const std::size_t sum = api::kTunerRoutes.size() +
@@ -245,6 +259,7 @@ TEST(RouteTable, TheGroupTablesAddUpToTheWholeTable)
                             api::kDspRoutes.size() +
                             api::kDspEepromRoutes.size() +
                             api::kBluetoothRoutes.size() +
+                            api::kSoundV6Routes.size() +
                             api::kSlideRoutes.size() +
                             api::kPageRoutes.size() +
                             api::kLongRoutes.size();

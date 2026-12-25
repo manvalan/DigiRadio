@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A30-C416-B5CF-319B
+// uses-cert: stamp-file GOLD 86C0-DEE6-24D9-259F
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -255,7 +255,7 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 3523-002C-916E-3368
+// uses-cert: stamp GOLD 9514-D4C9-0CD3-7229
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
@@ -274,7 +274,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
       radio(parts, views.analog),
       api(parts, power,
           PlayPorts{audio.ports.listener.tuner, audio.ports.listener.audio,
-                    radio.scan, mixerPortsOf(audio),
+                    radio.scan, soundPortsOf(audio),
                     stationPortsOf(audio, parts.link.clock),
                     views.bluetooth, loop.listening.controls(loop.sleep.desk)},
           ApiStart{views.system, upkeep.longWork, loop.fs})

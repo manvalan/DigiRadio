@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 103F-4C5C-5DE6-06B0
+// uses-cert: stamp-file GOLD 7486-E5AC-F071-12F1
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -242,8 +242,25 @@ struct BluetoothApiEndpoints {
     BluetoothCommandEndpoints commands;
 };
 
+/// The endpoints of the mixer, the equalizer and the outputs.
+// uses-cert: stamp GOLD EF6B-7C15-A1D1-EC29
+struct MixingApiEndpoints {
+    /// GET and PUT of the mixer.
+    boot::IEndpoint& mixer;
+    /// GET, POST, PUT and DELETE of its scenes.
+    boot::IEndpoint& scenes;
+    /// GET, PUT, POST and DELETE of the equalizer.
+    boot::IEndpoint& equalizer;
+    /// GET and PUT of the speaker's output.
+    boot::IEndpoint& speaker;
+    /// GET and PUT of the optical output.
+    boot::IEndpoint& toslink;
+    /// GET and PUT of the ESP32 output.
+    boot::IEndpoint& esp32;
+};
+
 /// The endpoints of the sound, of the DSP and of the Bluetooth output.
-// uses-cert: stamp GOLD E4D4-43A8-3824-5020
+// uses-cert: stamp GOLD F559-D5BD-28CF-9E10
 struct AudioApiEndpoints {
     /// GET and PUT of the audio profile.
     boot::IEndpoint& profile;
@@ -257,8 +274,8 @@ struct AudioApiEndpoints {
     EspI2sApiEndpoints espI2s;
     /// The Bluetooth module.
     BluetoothApiEndpoints bluetooth;
-    /// GET and PUT of the mixer.
-    boot::IEndpoint& mixer;
+    /// Mixer, equalizer and outputs.
+    MixingApiEndpoints mixing;
 };
 
 /// The endpoints of the application API, grouped by topic.

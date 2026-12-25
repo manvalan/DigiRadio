@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4B6-2CFC-8D24-1FA3
+// uses-cert: stamp-file GOLD B954-8E53-514D-F04F
 /// @file
 /// Builds the JSON bodies of the answers, member by member.
 #pragma once
@@ -23,7 +23,9 @@ enum class NumberStyle {
     /// One decimal, always written.
     OneDecimal,
     /// Two decimals, always written.
-    TwoDecimals
+    TwoDecimals,
+    /// The fewest digits that read back as the same number.
+    Exact
 };
 
 /// A number and how to print it.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CAE-39F1-7588-D314
+// uses-cert: stamp-file GOLD 648B-F0C4-F04B-869A
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -190,6 +190,21 @@ constexpr char kEspI2sOffPath[] = "/api/board/esp-i2s/off";
 /// The mixer, read and changed.
 constexpr char kAudioMixerPath[] = "/api/audio/mixer";
 
+/// The scenes of the v6 mixer, listed, applied, saved and emptied.
+constexpr char kMixerScenesPath[] = "/api/audio/mixer/scenes";
+
+/// The v6 equalizer and its presets.
+constexpr char kAudioEqPath[] = "/api/audio/eq";
+
+/// Power and correction of the speaker's output.
+constexpr char kOutputSpeakerPath[] = "/api/audio/output/bt_speaker";
+
+/// Power, correction and delay of the optical output.
+constexpr char kOutputToslinkPath[] = "/api/audio/output/toslink";
+
+/// Power and correction of the ESP32 output.
+constexpr char kOutputEsp32Path[] = "/api/audio/output/esp32";
+
 /// State of the Bluetooth module.
 constexpr char kBtStatusPath[] = "/api/bluetooth/status";
 
@@ -286,6 +301,19 @@ constexpr std::size_t kRadioRouteCount = 6;
 /// Rows of the audio and DSP routes.
 constexpr std::size_t kDspRouteCount = 22;
 
+/// Rows of the scenes of the v6 mixer: one for each method.
+constexpr std::size_t kSceneRouteCount = 4;
+
+/// Rows of the v6 equalizer: one for each method.
+constexpr std::size_t kEqualizerRouteCount = 4;
+
+/// Rows of the three outputs: a read and a write each.
+constexpr std::size_t kOutputRouteCount = 6;
+
+/// Rows of the routes of the v6 sound besides the mixer.
+constexpr std::size_t kSoundV6RouteCount =
+    kSceneRouteCount + kEqualizerRouteCount + kOutputRouteCount;
+
 /// Rows of the routes of the DSP EEPROM.
 constexpr std::size_t kDspEepromRouteCount = 2;
 
@@ -316,7 +344,7 @@ constexpr std::size_t kEndpointRouteCount =
     kTunerRouteCount + kAudioRouteCount + kStationRouteCount +
     kDiagRouteCount + kAnalogRouteCount + kSystemRouteCount +
     kTimerRouteCount + kRadioRouteCount + kDspRouteCount +
-    kDspEepromRouteCount + kBluetoothRouteCount;
+    kDspEepromRouteCount + kBluetoothRouteCount + kSoundV6RouteCount;
 
 /// Rows of all the route tables. The HTTP server keeps one slot for each.
 constexpr std::size_t kApiRouteCount =

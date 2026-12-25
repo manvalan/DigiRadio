@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA55-AD2C-0685-BF4C
+// uses-cert: stamp-file GOLD 7A10-393C-4487-85CC
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -39,6 +39,7 @@
 #include "fake_tuner_control.hpp"
 #include "fake_wifi_ports.hpp"
 #include "net_shell/api_server.hpp"
+#include "mapping_rig.hpp"
 #include "net_shell_test_constants.hpp"
 #include "real_endpoints.hpp"
 #include "shell_test_constants.hpp"
@@ -55,6 +56,7 @@ using net_shell_test::kAlarmsFake;
 using net_shell_test::kAlarmsRefusalFake;
 using net_shell_test::kAnalogAutoOffFake;
 using net_shell_test::LongSide;
+using net_shell_test::MappingRig;
 using net_shell_test::RealEndpoints;
 using net_shell_test::kAnalogAutoOnFake;
 using net_shell_test::kAnalogOffFake;
@@ -144,73 +146,6 @@ protected:
             return boot::kHttpStatusOk;
         }
         return exchange.state.replyStatus;
-    }
-};
-
-/// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 939D-10CF-AB5D-1F84
-struct MappingRig {
-    FakeEspHttpApi http;
-    std::array<FakeEndpoint, kFakeCount> fakes;
-    net_shell_test::FakeSlideStore slides;
-    api_test::FakeCommandGate slideGate;
-    /// The long endpoints, in the order of the long rows.
-    std::array<net_shell_test::FakeLongEndpoint, api::kLongRouteCount> longs;
-    LongSide longSide;
-    net_shell::ApiServer server{
-        http, {{fakes[0], fakes[1], fakes[2], fakes[kPlayFake],
-                {fakes[kAfFake], fakes[kSignalFake],
-                 fakes[kSpectrumFake],
-                 {slides, slideGate},
-                 fakes[kAntennaFake]}},
-               {fakes[kProfileFake],
-                {fakes[kStereoFake], fakes[kBassFake], fakes[kBeepFake],
-                 fakes[kResetSoundFake]},
-                {fakes[kLevelsFake], fakes[kVuFake], fakes[kParamsFake],
-                                fakes[kFeaturesFake], fakes[kBridgeOnFake],
-                 fakes[kBridgeOffFake], fakes[kEepromFake]},
-                {fakes[kPresetListFake], fakes[kPresetApplyFake],
-                 fakes[kPresetSaveFake], fakes[kPresetEraseFake],
-                 fakes[kPresetDefaultsFake]},
-                {fakes[kEspI2sQueryFake], fakes[kEspI2sOnFake],
-                 fakes[kEspI2sOffFake]},
-                {fakes[kBtStatusFake], fakes[kBtPairedFake],
-                 fakes[kBtCodecFake], fakes[kBtSpeakerFake],
-                 {fakes[kBtPairFake], fakes[kBtPairStopFake],
-                  fakes[kBtDisconnectFake], fakes[kBtAttemptsFake]}},
-                fakes[net_shell_test::kMixerFake]},
-               {fakes[kListFake], fakes[kRemoveFake],
-                fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},
-               fakes[kDiagFake],
-               {fakes[kAnalogOnFake], fakes[kAnalogOffFake],
-                fakes[kAnalogAutoOnFake], fakes[kAnalogAutoOffFake],
-                fakes[net_shell_test::kListenStopFake]},
-               {fakes[kWifiProvisionFake], fakes[kWifiResetFake],
-                fakes[kSafeFake], fakes[kPowerFake],
-                {fakes[kBatteryYesFake], fakes[kBatteryNoFake],
-                 fakes[net_shell_test::kBatteryReadingFake]},
-                fakes[net_shell_test::kVersionFake],
-                net_shell_test::fakePages()},
-               {fakes[kSleepFake], fakes[kAlarmsFake],
-                fakes[kAlarmsRefusalFake], fakes[kClockFake]}},
-        longSide.parts(longs[kWifiScanLong],
-                       {longs[kSeekLong], longs[kStationScanLong],
-                        longs[kBandScanLong],
-                        longs[kXtalMeasureLong], longs[kXtalCalibrateLong]},
-                       {longs[kBtOnLong], longs[kBtOffLong],
-                        longs[kBtScanLong], longs[kBtConnectLong],
-                        longs[kBtReconnectLong]})};
-
-    /// True when a request of the row reaches the endpoint it belongs to.
-    // uses-cert: stamp GOLD 7BD2-E50B-4604-30B1
-    bool reachesItsEndpoint(std::size_t row) const
-    {
-        const api::ApiRoute& route = api::kApiRouteTable[row];
-        const FakeEndpoint& expected = fakes[kFakeOfRow[row]];
-        const int before = expected.log->count;
-        FakeHttpExchange exchange{std::string()};
-        return http.deliver(route.method, route.path, exchange) &&
-               expected.log->count == before + 1;
     }
 };
 

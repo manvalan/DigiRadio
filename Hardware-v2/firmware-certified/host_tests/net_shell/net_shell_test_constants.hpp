@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66BF-611A-052F-1D70
+// uses-cert: stamp-file GOLD DF76-1C4C-E0CA-99D6
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -133,6 +133,12 @@ constexpr std::size_t kListenStopFake = 58;
 
 /// Position of the mixer endpoint among the fakes.
 constexpr std::size_t kMixerFake = 59;
+/// Positions of the scenes, the equalizer and the outputs among the fakes.
+constexpr std::size_t kScenesFake = 60;
+constexpr std::size_t kEqualizerFake = 61;
+constexpr std::size_t kSpeakerOutputFake = 62;
+constexpr std::size_t kToslinkOutputFake = 63;
+constexpr std::size_t kEsp32OutputFake = 64;
 
 /// One request the app sends.
 // uses-cert: stamp GOLD 98F9-DAAB-0B2B-0361
@@ -176,7 +182,7 @@ constexpr auto kBtLongOperations = std::to_array<Sent>({
 constexpr std::size_t kBtStateQueries = 3;
 
 /// Rows that share their endpoint with the row before them.
-constexpr std::size_t kSharedRows = 14;
+constexpr std::size_t kSharedRows = 22;
 
 /// Endpoint references of the server: one per row but the shared ones.
 constexpr std::size_t kFakeCount = api::kEndpointRouteCount - kSharedRows;
@@ -192,7 +198,8 @@ constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
     25, 25, 26, 27, 27, 28, 29, 30, 31, 32,
     33, 34, 35, 35, 36, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,
     59, 59, 55, 55, 47, 48, 49, 50,
-    51, 52, 53, 50, 50, 54, 49};
+    51, 52, 53, 50, 50, 54, 49,
+    60, 60, 60, 60, 61, 61, 61, 61, 62, 62, 63, 63, 64, 64};
 
 /// Positions of the long endpoints, in the order of the long rows.
 constexpr std::size_t kWifiScanLong = 0;

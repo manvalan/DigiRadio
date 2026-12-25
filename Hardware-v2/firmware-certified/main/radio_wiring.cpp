@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBA3-62D3-8682-ED2E
+// uses-cert: stamp-file GOLD 3728-55A5-91B9-D074
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -81,10 +81,16 @@ PlayRoutes::PlayRoutes(const PlayPorts& ports,
 }
 
 /// The mixer route reads the same meters as the two reads.
-// uses-cert: stamp GOLD 97FE-BE0F-C87F-3C3B
-SoundRoutes::SoundRoutes(const api::MixerPorts& ports,
+// uses-cert: stamp GOLD 3759-9AC3-0ED0-97C4
+SoundRoutes::SoundRoutes(const SoundPortsV6& ports,
                          const api::ICommandGate& gate) noexcept
-    : meters(ports.meters, gate), mixer(ports, gate)
+    : meters(ports.meters, gate),
+      mixer({ports.mixer, ports.meters}, gate),
+      scenes(ports.mixer, gate),
+      equalizer(ports.equalizer, gate),
+      speaker(ports.outputs, dsp::MixerOutput::BtSpeaker, gate),
+      toslink(ports.outputs, dsp::MixerOutput::Toslink, gate),
+      esp32(ports.outputs, dsp::MixerOutput::Esp32, gate)
 {
 }
 
