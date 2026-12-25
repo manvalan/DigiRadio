@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B1A3-6B61-298A-44B0
+// uses-cert: stamp-file GOLD ABDD-826F-2CC8-5BF0
 /// @file
 /// Changes the curve of the v6 equalizer through its silent bank.
 
@@ -104,9 +104,17 @@ Done loadBank(const EqBankPorts& ports, EqBank bank, const BankWords& words)
     return {};
 }
 
-/// Both fades at that step of a cross away from `from`: its gain first.
-// uses-cert: stamp GOLD 0A30-2873-882E-9A15
-Done writeStep(SafeloadWriter& writer, EqBank from, std::int32_t step)
+/// One bank's fades and the gain they take.
+// uses-cert: stamp GOLD D926-4148-8499-8655
+struct FadeWrite {
+    StereoCells cells;
+    ParamWord word;
+};
+
+/// Both fades at that step of a cross away from `from`: its own, then that
+/// of the other bank.
+// uses-cert: stamp GOLD 9112-50D5-B293-92B5
+std::array<FadeWrite, 2> fadesAt(EqBank from, std::int32_t step)
 {
     constexpr std::int32_t kSpan = kShippedUnityWord - kShippedClosedWord;
     const std::int32_t rising =
@@ -117,10 +125,19 @@ Done writeStep(SafeloadWriter& writer, EqBank from, std::int32_t step)
     const auto cellsOf = [](EqBank bank) {
         return kEqBankFadeCells[static_cast<std::size_t>(bank)];
     };
-    return writePair(writer, cellsOf(from), ParamWord{falling})
-        .and_then([&writer, &cellsOf, from, rising] {
-            return writePair(
-                writer, cellsOf(otherThan(from)), ParamWord{rising});
+    return {{{cellsOf(from), ParamWord{falling}},
+             {cellsOf(otherThan(from)), ParamWord{rising}}}};
+}
+
+/// Writes the two banks in that order: the one that falls goes first, so
+/// that between the two the sum only dips.
+// uses-cert: stamp GOLD CA99-01A3-08B4-2B40
+Done writeStep(SafeloadWriter& writer, const FadeWrite& falls,
+    const FadeWrite& rises)
+{
+    return writePair(writer, falls.cells, falls.word)
+        .and_then([&writer, &rises] {
+            return writePair(writer, rises.cells, rises.word);
         });
 }
 
@@ -172,11 +189,12 @@ std::expected<void, DspError> EqBankSwitch::carry()
         });
 }
 
-// uses-cert: stamp GOLD 0A13-0043-4D31-242A
+// uses-cert: stamp GOLD FB34-C6B3-4CF3-FF02
 std::expected<void, DspError> EqBankSwitch::rise()
 {
     for (std::int32_t step = 1; step <= kEqFadeSteps; ++step) {
-        const Done done = writeStep(ports_.writer, sounding_, step);
+        const auto [leaving, arriving] = fadesAt(sounding_, step);
+        const Done done = writeStep(ports_.writer, leaving, arriving);
         if (!done) {
             return done;
         }
@@ -188,11 +206,13 @@ std::expected<void, DspError> EqBankSwitch::rise()
     return {};
 }
 
-// uses-cert: stamp GOLD 57D3-A88E-683B-70A8
+// uses-cert: stamp GOLD DA33-7DEE-7778-F5C2
 std::expected<void, DspError> EqBankSwitch::fall()
 {
     for (std::int32_t step = cross_->reached; step >= 0; --step) {
-        const Done done = writeStep(ports_.writer, sounding_, step);
+        // Going back, the old bank rises again: the new one falls first.
+        const auto [returning, leaving] = fadesAt(sounding_, step);
+        const Done done = writeStep(ports_.writer, leaving, returning);
         if (!done) {
             return done;
         }

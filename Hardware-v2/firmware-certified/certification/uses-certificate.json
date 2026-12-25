@@ -25,10 +25,10 @@
       "gold": 3661
     },
     "class": {
-      "gold": 4047
+      "gold": 4049
     },
     "function": {
-      "gold": 15524
+      "gold": 15536
     }
   },
   "failures": {},
@@ -102772,7 +102772,7 @@
             48,
             103
           ],
-          "sha256": "67435b8afef0aa2af8d90eedf35dd27f4b82270c233274f556347d4940a5aea3",
+          "sha256": "b2fde3c32c8e3c9072c6a9861f1dc749aa899266ec8dae46535b7f3c02d2e449",
           "metrics": {
             "field_count": 4,
             "method_count": 9,
@@ -102786,7 +102786,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "196F-58B4-1A46-DB2E",
+          "stamp": "9955-419D-5FC2-0332",
           "children": [
             {
               "kind": "function",
@@ -122647,11 +122647,11 @@
       "language": "cpp",
       "lines": [
         2,
-        228
+        245
       ],
-      "sha256": "b996f67c8a94b2d1b91f6eae3dc11c8dab6d8ec430cd05e48ef29ff7f43e0ebc",
+      "sha256": "84d6e0dc03897010fdb02584ed69e45d05a8c832f3ae0950159cb321a893ed79",
       "metrics": {
-        "length_lines": 214,
+        "length_lines": 232,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -122662,7 +122662,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B1A3-6B61-298A-44B0",
+      "stamp": "ABDD-826F-2CC8-5BF0",
       "children": [
         {
           "kind": "function",
@@ -122840,19 +122840,45 @@
           "children": []
         },
         {
-          "kind": "function",
-          "name": "dsp::mixer::writeStep",
+          "kind": "class",
+          "name": "dsp::mixer::FadeWrite",
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            109,
-            125
+            108,
+            111
           ],
-          "sha256": "c73b0f0eda43836ea5a85f6dad612e28fa76677523059c489f2e4edfa9deaa73",
+          "sha256": "4d22195ffca42a7c3753846c9ec8d66ce1ca9f949f0435da1d1b9f8e97e65518",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D926-4148-8499-8655",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::mixer::fadesAt",
+          "path": "components/dsp_core/src/eq_bank_switch.cpp",
+          "language": "cpp",
+          "lines": [
+            115,
+            128
+          ],
+          "sha256": "cdc84dc290f952bacc344162dd9f9bfd17f62007b53c4ae44fbdc4c789d8871f",
           "metrics": {
             "cyclomatic_complexity": 1,
-            "parameter_count": 3,
-            "length_lines": 17,
+            "parameter_count": 2,
+            "length_lines": 14,
             "max_line_width": 74,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -122860,7 +122886,7 @@
             "max_nesting": 0,
             "return_count": 1,
             "boolean_parameters": 0,
-            "activated_objects": 7,
+            "activated_objects": 6,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": true,
@@ -122871,7 +122897,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0A30-2873-882E-9A15",
+          "stamp": "9112-50D5-B293-92B5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::mixer::writeStep",
+          "path": "components/dsp_core/src/eq_bank_switch.cpp",
+          "language": "cpp",
+          "lines": [
+            132,
+            139
+          ],
+          "sha256": "7dec93e209a3b271a25bf79a296e8d48cf7bbbcea35d6916cedfdf543c6f6936",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "length_lines": 8,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CA99-01A3-08B4-2B40",
           "children": []
         },
         {
@@ -122880,8 +122941,8 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            129,
-            136
+            143,
+            150
           ],
           "sha256": "5ae43538bbc11dc768aa5e7436028a81ada63af9238aa8a5cbccdfae4415a4a2",
           "metrics": {
@@ -122911,7 +122972,7 @@
               "value": 4,
               "threshold": 3,
               "operator": "<=",
-              "line": 129,
+              "line": 143,
               "suppressed": false
             }
           ],
@@ -122927,18 +122988,18 @@
           "path": "components/dsp_core/src/eq_bank_switch.cpp",
           "language": "cpp",
           "lines": [
-            141,
-            226
+            155,
+            243
           ],
-          "sha256": "a39154795c0b4b290da352cb0929c27ae7373a8c391d7f468ebd76dd37d4852b",
+          "sha256": "ce113811046fe9beb56c460a40e5d529cdbaf1e8843e8096043ace13c4706d9c",
           "metrics": {
-            "length_lines": 81
+            "length_lines": 84
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "131A-D701-8E9D-8185",
+          "stamp": "6C05-009A-B7EA-690D",
           "children": [
             {
               "kind": "function",
@@ -122946,8 +123007,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                141,
-                156
+                155,
+                170
               ],
               "sha256": "92f3461b0ffd0adaafac11f26f80a348d0e35a17e4657d40bb407f65c7fd2ccb",
               "metrics": {
@@ -122981,8 +123042,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                159,
-                173
+                173,
+                187
               ],
               "sha256": "d7de634215019a44b2b52ba7e52214ddae7f9a8ffe4b0be3c9e3479e1c886be7",
               "metrics": {
@@ -123016,22 +123077,22 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                176,
-                189
+                190,
+                204
               ],
-              "sha256": "c3419af2ce3d4c1b805a3c46f74456def33e46def195f05cf9c118d70c1f0cc9",
+              "sha256": "5d71b9346440dc61c82bcfe40c98b8c4c7fa7de3a4adb7fa3d2db4b02737c88b",
               "metrics": {
                 "cyclomatic_complexity": 4,
                 "parameter_count": 0,
-                "length_lines": 14,
-                "max_line_width": 68,
+                "length_lines": 15,
+                "max_line_width": 70,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 2,
                 "return_count": 2,
                 "boolean_parameters": 0,
-                "activated_objects": 5,
+                "activated_objects": 7,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -123042,7 +123103,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0A13-0043-4D31-242A",
+              "stamp": "FB34-C6B3-4CF3-FF02",
               "children": []
             },
             {
@@ -123051,22 +123112,22 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                192,
-                204
+                207,
+                221
               ],
-              "sha256": "d191ac47d04e69c4b43041da0aed26ae31210ede931e4fadaa2fe28720c0ab4a",
+              "sha256": "5e5f13b1d9a9f6b78830b6816dd2c02a105739dfdb360071f8709005cc6767ce",
               "metrics": {
                 "cyclomatic_complexity": 4,
                 "parameter_count": 0,
-                "length_lines": 13,
-                "max_line_width": 68,
+                "length_lines": 15,
+                "max_line_width": 73,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 2,
                 "return_count": 2,
                 "boolean_parameters": 0,
-                "activated_objects": 5,
+                "activated_objects": 7,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -123077,7 +123138,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "57D3-A88E-683B-70A8",
+              "stamp": "DA33-7DEE-7778-F5C2",
               "children": []
             },
             {
@@ -123086,8 +123147,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                207,
-                218
+                224,
+                235
               ],
               "sha256": "bb3a62cfb2c4a4013f58422f244d10b75d495f25dc238994bf416ef4e57a24ea",
               "metrics": {
@@ -123121,8 +123182,8 @@
               "path": "components/dsp_core/src/eq_bank_switch.cpp",
               "language": "cpp",
               "lines": [
-                221,
-                226
+                238,
+                243
               ],
               "sha256": "88cf47f785037c35493a62cd774c0ced744efb0bf04a1067a634e059ead21b53",
               "metrics": {
@@ -483977,12 +484038,12 @@
       "language": "cpp",
       "lines": [
         2,
-        303
+        420
       ],
-      "sha256": "2bfeb000a930837967aebc7c39fd814ea67cf64f22d799e7e494d5101ab39e82",
+      "sha256": "de17fd30cee2e5cc6cc69daa8394877f8e9d6948ad99e69ab481ecde0a420716",
       "metrics": {
-        "length_lines": 278,
-        "max_line_width": 76,
+        "length_lines": 387,
+        "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -483992,7 +484053,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D6EA-F45F-9917-94E0",
+      "stamp": "8882-8DE8-71EE-8A4E",
       "children": [
         {
           "kind": "function",
@@ -484390,12 +484451,187 @@
         },
         {
           "kind": "function",
+          "name": "expectSummedToOne",
+          "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            160,
+            170
+          ],
+          "sha256": "4c70c0122c189afac90e8498c6225067250005ca545e3837c1f9b66d908330c1",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 11,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "03AD-2BB1-381F-9902",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "take",
+          "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            178,
+            189
+          ],
+          "sha256": "9f250aaa4c460a4291f0a8426b5c794dc624be81788a9bc76dc50a8cb02c15bf",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 6,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BC60-3965-41C7-CCBE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "fadeSteps",
+          "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            193,
+            204
+          ],
+          "sha256": "af85a1fd2677d5e2cfd0064ca9aad7870a3d8b8d418073f8d7c9533839a0c13a",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "90D7-1F70-A936-BAD1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "sumOf",
+          "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            208,
+            212
+          ],
+          "sha256": "92e2b48bdb05c219e8c9b8d9374a4fd76d41afc7c93f9ba17493ef6dba3609e5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4908-032C-2D20-6102",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "loudestSum",
+          "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            216,
+            225
+          ],
+          "sha256": "74cbad85d6bfa29c31015712ea2382a360200e39390d0e918510f27a639726b7",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9FAD-4257-9104-F72D",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST_F(BankSwitch,TheSilentBankIsWrittenThenTheFadesCross)",
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            154,
-            171
+            228,
+            245
           ],
           "sha256": "086fed685bd3d334b84288238faa045f83ae09eb5d1ca9cc734c96fdda777943",
           "metrics": {
@@ -484425,12 +484661,117 @@
         },
         {
           "kind": "function",
+          "name": "TEST_F(BankSwitch,TheTwoFadesAddToOneAtEveryStep)",
+          "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            249,
+            258
+          ],
+          "sha256": "4be3d2732cd974be8ed976535a7ce0277c0c448c2076e4baf936725dcc91eb58",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B107-1583-44A1-0701",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BankSwitch,TheSumOfTheTwoBanksNeverExceedsOne)",
+          "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            263,
+            269
+          ],
+          "sha256": "06dd56fa50bbd5f42b57917c6e5c5db2871a3c98dbd93037d0a997527334357f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F18C-FEC8-F303-0BD6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BankSwitch,NoFadeStepPassesItsArrival)",
+          "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            273,
+            288
+          ],
+          "sha256": "60ca2dd3cd8ad402b3f0a7ea8065704745ff82a8c1f0f77febf6ea9df92d669d",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1424-6AFD-BEB4-5266",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST_F(BankSwitch,NoCoefficientGoesToTheBankThatSounds)",
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            174,
-            183
+            291,
+            300
           ],
           "sha256": "8c1ec71ed319bc1617dd2c8c454edf4af5118aa995395ad0faf618bee1f69c88",
           "metrics": {
@@ -484464,8 +484805,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            186,
-            200
+            303,
+            317
           ],
           "sha256": "7f656484dd5025580aab5a368bc1bf9394a092e352f75e662fa4d33039c5f154",
           "metrics": {
@@ -484499,8 +484840,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            203,
-            211
+            320,
+            328
           ],
           "sha256": "f9eb0362d55caac99916d61719c346185f4fa1f18fe87b1a1138fb3fe145572d",
           "metrics": {
@@ -484534,8 +484875,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            214,
-            224
+            331,
+            341
           ],
           "sha256": "f619c0f58ecc3d4e931d06b439a975372c472715e3cb6de5a0fe77348bbf52b4",
           "metrics": {
@@ -484569,8 +484910,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            227,
-            237
+            344,
+            354
           ],
           "sha256": "3013c4750f724c6e44530ee8583736e13efa240f06cde767b6ff8640130ec2c4",
           "metrics": {
@@ -484604,8 +484945,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            240,
-            247
+            357,
+            364
           ],
           "sha256": "fe23c9bfaa749fcd987b12752d7e60a64acc93dfc97ae70b74758ab1a8975f01",
           "metrics": {
@@ -484639,8 +484980,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            250,
-            256
+            367,
+            373
           ],
           "sha256": "25ac407e98c1ce1f805f2dca223c299b2282ba3cafdf5054e3c7afe99ff50c30",
           "metrics": {
@@ -484674,8 +485015,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            259,
-            267
+            376,
+            384
           ],
           "sha256": "fc7546b03d01083bd14ca5bd220f261bc667617b577f1d17dbdbe52f69ecdcf3",
           "metrics": {
@@ -484709,8 +485050,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            270,
-            278
+            387,
+            395
           ],
           "sha256": "5149503dc4852d238eecbe5d057373856323565f9caf655fe015d7a01dd64d25",
           "metrics": {
@@ -484744,8 +485085,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            281,
-            288
+            398,
+            405
           ],
           "sha256": "94fd051be493c762216dfa63f93e06dbd873c5289cdb3c10b2478bd1ddcf0a37",
           "metrics": {
@@ -484779,8 +485120,8 @@
           "path": "host_tests/dsp_core/eq_bank_switch_tests.cpp",
           "language": "cpp",
           "lines": [
-            291,
-            301
+            408,
+            418
           ],
           "sha256": "d537cdee3bf61e386b9c5f2eeb6200b542d122a901ac2be98abc20084ed10e52",
           "metrics": {
@@ -510291,12 +510632,12 @@
       "language": "cpp",
       "lines": [
         2,
-        288
+        337
       ],
-      "sha256": "049435c8a98c056c4f09ece6868db11a44b3eb6e9cea556066f7e68da7d1728f",
+      "sha256": "c76ec855f063f95d5aa09dc46875732c224bead54bab532fce0fa22f617cbc60",
       "metrics": {
-        "length_lines": 264,
-        "max_line_width": 76,
+        "length_lines": 309,
+        "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -510306,32 +510647,93 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "13CE-92E3-2561-D826",
+      "stamp": "0709-102C-28A0-0BA9",
       "children": [
+        {
+          "kind": "class",
+          "name": "WordWay",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            28
+          ],
+          "sha256": "0481eef3bb66f390e0ea891bd39f48f930c461b8724c6bd8f8d8342e91c8b827",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7728-B30D-5ECA-76A0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "expectGoes",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            42
+          ],
+          "sha256": "da50f10fac5bc350ff6d38bbbf233e8b024f6fb5d907ab2fdf166e121b8010db",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1BA5-D333-5F72-F444",
+          "children": []
+        },
         {
           "kind": "class",
           "name": "Crossfade",
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            24,
-            75
+            45,
+            104
           ],
-          "sha256": "25b63fd8bca306a26190eaaab7d99473423676ce48d6f75103fce3d1b0ef39ff",
+          "sha256": "b87716d086fc94f10919da40b3b41e04fd26a59499ed7d104173d9c6bb93d6b7",
           "metrics": {
             "field_count": 7,
-            "method_count": 5,
-            "length_lines": 47,
+            "method_count": 6,
+            "length_lines": 54,
             "has_docstring": false,
             "is_public": false,
             "undocumented_public_members": 0,
-            "weighted_complexity": 5
+            "weighted_complexity": 6
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "72CB-327C-F564-4CE1",
+          "stamp": "C439-955D-DBD7-FB35",
           "children": [
             {
               "kind": "function",
@@ -510339,8 +510741,8 @@
               "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
               "language": "cpp",
               "lines": [
-                37,
-                41
+                58,
+                62
               ],
               "sha256": "3d5834c498e82ce43d1e26dd96b1296ffbb598a75e0c019ed0006823d4507ad9",
               "metrics": {
@@ -510374,8 +510776,8 @@
               "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
               "language": "cpp",
               "lines": [
-                45,
-                49
+                66,
+                70
               ],
               "sha256": "60e128b78009a95c0d78bf061af70cb32c2f574076e2596e242d75ed84b0ca92",
               "metrics": {
@@ -510409,8 +510811,8 @@
               "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
               "language": "cpp",
               "lines": [
-                52,
-                55
+                73,
+                76
               ],
               "sha256": "f672db0cd78aeefb150c315cf1f55cb967013a409ac6a3adab6c0518b5285593",
               "metrics": {
@@ -510444,8 +510846,8 @@
               "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
               "language": "cpp",
               "lines": [
-                59,
-                64
+                80,
+                85
               ],
               "sha256": "8a3b52e62598002ecd1b318f84803651c3694846641fe6eda105704424e7b7e4",
               "metrics": {
@@ -510475,12 +510877,47 @@
             },
             {
               "kind": "function",
+              "name": "Crossfade::wordsSince",
+              "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                89,
+                93
+              ],
+              "sha256": "9d7554174b27b3ce0de20fbdbe7fe5366449370538a0a3b362159ed59c60c57a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "393B-509C-78BE-506D",
+              "children": []
+            },
+            {
+              "kind": "function",
               "name": "Crossfade::fadeFailingAt",
               "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
               "language": "cpp",
               "lines": [
-                68,
-                74
+                97,
+                103
               ],
               "sha256": "bbc02425179a8e46cc87ad5f66e3e24d4ce607a3d86a1b631cb9272f57d7f571",
               "metrics": {
@@ -510516,8 +510953,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            78,
-            93
+            107,
+            122
           ],
           "sha256": "0ed9d58d56211aa58c213b3d04aa0f134b61fd4adae9f386c939e009de803e89",
           "metrics": {
@@ -510551,8 +510988,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            96,
-            111
+            125,
+            140
           ],
           "sha256": "f89baa984d3d7c8f681f59acb5392a9f4afd6cefd463b3b8627103ac75272997",
           "metrics": {
@@ -510586,8 +511023,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            114,
-            125
+            143,
+            154
           ],
           "sha256": "f49a036de56a6e71e1a7d1520ad6bb3ee74d6a68e0627318702a43b62acb6af2",
           "metrics": {
@@ -510621,8 +511058,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            128,
-            136
+            157,
+            165
           ],
           "sha256": "e7e1dd1473af08eec0f8cd16bbfa22bef0d020ddb1087f228ce5087b3dd49d8e",
           "metrics": {
@@ -510656,8 +511093,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            139,
-            149
+            168,
+            178
           ],
           "sha256": "ce4518923fb1044030ca5a3cf600f9a7a56322ebe47cffa0d6225f9d4d20846d",
           "metrics": {
@@ -510691,8 +511128,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            152,
-            164
+            181,
+            193
           ],
           "sha256": "aa8af14be5b51ed87ec763b52cf196349e43b4ff04617dc675f6590a982d8e2f",
           "metrics": {
@@ -510722,12 +511159,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST_F(Crossfade,EachInputStaysBetweenItsStartAndItsArrival)",
+          "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            198,
+            213
+          ],
+          "sha256": "5976aa418b69e3d9e72ff235efe1c8da630cbab226c70b2058e274d7bafc5c17",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A68E-9D3D-076E-AC55",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST_F(Crossfade,TheSameInputOnlyMovesItsGain)",
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            167,
-            174
+            216,
+            223
           ],
           "sha256": "4a3fa5f9dce3c9e429c7cfc5c65ec37e89c31566ca763fa9d51a505351f0e64b",
           "metrics": {
@@ -510761,8 +511233,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            177,
-            185
+            226,
+            234
           ],
           "sha256": "142d5a1d0901f5fd2b6b261569ca609b052158d7c6c470bb8809f5e78e6911fd",
           "metrics": {
@@ -510796,8 +511268,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            188,
-            192
+            237,
+            241
           ],
           "sha256": "2334a8725329b93a8ea6ac55d6bb239c7d5c61fc365851a906721767905babe2",
           "metrics": {
@@ -510831,8 +511303,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            195,
-            204
+            244,
+            253
           ],
           "sha256": "c76b32824ba373ee45db60e599ffba002abb7e6ceb36b0cc0c0e1c0ca4cc702e",
           "metrics": {
@@ -510866,8 +511338,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            209,
-            216
+            258,
+            265
           ],
           "sha256": "391999a7dae15c96798ed1693209cb70ae2617bfab80fa86ed34f2d5c479e0db",
           "metrics": {
@@ -510901,8 +511373,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            219,
-            231
+            268,
+            280
           ],
           "sha256": "b844de452c12f5f9bab2501f3e827e8e91205d58e5c240124e728ebb3f8bf099",
           "metrics": {
@@ -510936,8 +511408,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            234,
-            242
+            283,
+            291
           ],
           "sha256": "27a22ca018b657f2dc4fc8dc6e43e042d2757378545be3a5d6832f67f2440e42",
           "metrics": {
@@ -510971,8 +511443,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            245,
-            253
+            294,
+            302
           ],
           "sha256": "8a1cf4bfe0d6ac682699766155e470cf7a73cf006229377548819ed4757b6855",
           "metrics": {
@@ -511006,8 +511478,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            256,
-            264
+            305,
+            313
           ],
           "sha256": "bc39b979e879f08073fad4195b9b2c10edb58d5ee8d03627c144866860e0847d",
           "metrics": {
@@ -511041,8 +511513,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            268,
-            275
+            317,
+            324
           ],
           "sha256": "29396548f9ddd68ae557ad973dd7a983f4c4812c2a8010ce6b298d15d328fc36",
           "metrics": {
@@ -511076,8 +511548,8 @@
           "path": "host_tests/dsp_core/source_crossfade_tests.cpp",
           "language": "cpp",
           "lines": [
-            279,
-            286
+            328,
+            335
           ],
           "sha256": "411b9a591891d3ba3e49f6dfcc3185f7119831ddb5ef72aa9b1ffbbf967a5d46",
           "metrics": {
@@ -524959,7 +525431,7 @@
       "language": "cpp",
       "lines": [
         2,
-        121
+        122
       ],
       "sha256": "f835f41b806f9e9aa6ac0743700abcea24e7b75588acb744d20ea5d9f5a3629e",
       "metrics": {
@@ -525149,8 +525621,8 @@
           "path": "host_tests/dsp_ports/source_change_wait_tests.cpp",
           "language": "cpp",
           "lines": [
-            80,
-            85
+            81,
+            86
           ],
           "sha256": "5096c0d1021f587f0b2b9f22076c6ea28cf9e2593daebc0c1bac94366cd819e7",
           "metrics": {
@@ -525184,8 +525656,8 @@
           "path": "host_tests/dsp_ports/source_change_wait_tests.cpp",
           "language": "cpp",
           "lines": [
-            89,
-            96
+            90,
+            97
           ],
           "sha256": "39b24e0e37e7b8195b19880a97e8de36e6d9fe664111f99f8648a2abe24e5db3",
           "metrics": {
@@ -525219,8 +525691,8 @@
           "path": "host_tests/dsp_ports/source_change_wait_tests.cpp",
           "language": "cpp",
           "lines": [
-            100,
-            106
+            101,
+            107
           ],
           "sha256": "aaf6df72da6a7c9610f54a9d0b212447e997bedec488d6c5e0f967128f3acabf",
           "metrics": {
@@ -525254,8 +525726,8 @@
           "path": "host_tests/dsp_ports/source_change_wait_tests.cpp",
           "language": "cpp",
           "lines": [
-            111,
-            121
+            112,
+            122
           ],
           "sha256": "a3d8eaab465e8424aa88af52c815b8302687b3a3348a31d5bb6c637271fc1eae",
           "metrics": {
@@ -741020,5 +741492,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "9F91-6B33-79FC-A0B2"
+  "certificate_id": "2710-48AA-D8D3-7684"
 }

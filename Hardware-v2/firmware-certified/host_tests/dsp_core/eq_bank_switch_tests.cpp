@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6EA-F45F-9917-94E0
+// uses-cert: stamp-file GOLD 8882-8DE8-71EE-8A4E
 /// @file
 /// Host tests of the change of equalizer curve on program v6.
 
@@ -150,6 +150,80 @@ protected:
     }
 };
 
+/// The gains of one step: bank A left and right, then bank B.
+using FadeStep = std::array<std::int32_t, kFadeStepCells>;
+
+/// The two gains of each channel add to one, within one step of the last
+/// place of the word, over the closed gain of the image (-80 dB, not zero)
+/// that the closed bank holds; neither passes closed or unity.
+// uses-cert: stamp GOLD 03AD-2BB1-381F-9902
+void expectSummedToOne(
+    const std::array<std::int32_t, kFadeStepCells>& step)
+{
+    for (std::size_t channel = 0; channel < 2; ++channel) {
+        EXPECT_NEAR(step[channel] + step[channel + 2],
+                    kWordPassing + kWordClosedGain, 1);
+        EXPECT_GE(std::min(step[channel], step[channel + 2]),
+                  kWordClosedGain);
+        EXPECT_LE(std::max(step[channel], step[channel + 2]), kWordPassing);
+    }
+}
+
+/// The gains the image ships: bank A open, bank B closed.
+constexpr FadeStep kShippedFades{
+    kWordPassing, kWordPassing, kWordClosedGain, kWordClosedGain};
+
+/// Takes a load into the fades and tells whether it was one of theirs.
+// uses-cert: stamp GOLD BC60-3965-41C7-CCBE
+bool take(FadeStep& held, const Loaded& loaded)
+{
+    const auto a = dsp::mixer::kEqBankFadeCells[0];
+    const auto b = dsp::mixer::kEqBankFadeCells[1];
+    const std::array cells{a.left, a.right, b.left, b.right};
+    const auto found = std::ranges::find(cells, loaded.cell);
+    if (found == cells.end()) {
+        return false;
+    }
+    held.at(static_cast<std::size_t>(found - cells.begin())) = loaded.word;
+    return true;
+}
+
+/// The fades after each whole step, of four loads in either order.
+// uses-cert: stamp GOLD 90D7-1F70-A936-BAD1
+std::vector<FadeStep> fadeSteps(const std::vector<Loaded>& loads)
+{
+    FadeStep held = kShippedFades;
+    std::vector<FadeStep> steps;
+    std::size_t taken = 0;
+    for (const Loaded& loaded : loads) {
+        if (take(held, loaded) && ++taken % kFadeStepCells == 0) {
+            steps.push_back(held);
+        }
+    }
+    return steps;
+}
+
+/// The larger of the two sums of a channel's banks.
+// uses-cert: stamp GOLD 4908-032C-2D20-6102
+std::int32_t sumOf(const FadeStep& held)
+{
+    const auto [aLeft, aRight, bLeft, bRight] = held;
+    return std::max(aLeft + bLeft, aRight + bRight);
+}
+
+/// The largest sum the two banks of a channel held after any load.
+// uses-cert: stamp GOLD 9FAD-4257-9104-F72D
+std::int32_t loudestSum(const std::vector<Loaded>& loads)
+{
+    FadeStep held = kShippedFades;
+    std::int32_t loudest = 0;
+    for (const Loaded& loaded : loads) {
+        take(held, loaded);
+        loudest = std::max(loudest, sumOf(held));
+    }
+    return loudest;
+}
+
 // uses-cert: stamp GOLD D49C-B696-4BC5-D66B
 TEST_F(BankSwitch, TheSilentBankIsWrittenThenTheFadesCross)
 {
@@ -168,6 +242,49 @@ TEST_F(BankSwitch, TheSilentBankIsWrittenThenTheFadesCross)
     EXPECT_EQ(chip_.loaded(), want);
     EXPECT_EQ(banks_.sounding(), EqBank::B);
     EXPECT_EQ(chip_.logged(kLoggedStepWait), kWaitsOfOneChange);
+}
+
+/// Both ways of the cross.
+// uses-cert: stamp GOLD B107-1583-44A1-0701
+TEST_F(BankSwitch, TheTwoFadesAddToOneAtEveryStep)
+{
+    ASSERT_TRUE(banks_.apply(values_.mild, values_.one));
+    ASSERT_TRUE(banks_.apply(values_.strong, values_.one));
+    const auto steps = fadeSteps(chip_.loaded());
+    ASSERT_EQ(steps.size(), 2 * kFadeSteps);
+    for (const auto& step : steps) {
+        expectSummedToOne(step);
+    }
+}
+
+/// Between two cells of a step the sum only dips, also on the way back of a
+/// failed cross: the gain that falls is written before the one that rises.
+// uses-cert: stamp GOLD F18C-FEC8-F303-0BD6
+TEST_F(BankSwitch, TheSumOfTheTwoBanksNeverExceedsOne)
+{
+    ASSERT_FALSE(applyFailingAt(values_.mild, kTransferMidBankFade));
+    ASSERT_TRUE(banks_.settle());
+    ASSERT_TRUE(banks_.apply(values_.strong, values_.one));
+    EXPECT_LE(loudestSum(chip_.loaded()), kWordPassing + kWordClosedGain + 1);
+}
+
+/// The rising bank only rises to its arrival, the falling one only falls.
+// uses-cert: stamp GOLD 1424-6AFD-BEB4-5266
+TEST_F(BankSwitch, NoFadeStepPassesItsArrival)
+{
+    ASSERT_TRUE(banks_.apply(values_.mild, values_.one));
+    const auto steps = fadeSteps(chip_.loaded());
+    ASSERT_EQ(steps.size(), kFadeSteps);
+    std::int32_t falling = kWordPassing;
+    std::int32_t rising = kWordClosedGain;
+    for (const auto& step : steps) {
+        EXPECT_LE(step[0], falling);
+        EXPECT_GE(step[2], rising);
+        falling = step[0];
+        rising = step[2];
+    }
+    EXPECT_EQ(falling, kWordClosedGain);
+    EXPECT_EQ(rising, kWordPassing);
 }
 
 // uses-cert: stamp GOLD C82B-F5F7-C7D2-AB55

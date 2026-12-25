@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13CE-92E3-2561-D826
+// uses-cert: stamp-file GOLD 0709-102C-28A0-0BA9
 /// @file
 /// Host tests of the crossfade of the listened input of program v6.
 
@@ -20,7 +20,28 @@ using dsp::mixer::SourceChange;
 using dsp::mixer::SourceCrossfade;
 namespace v6 = dsp::v6;
 
-// uses-cert: stamp GOLD 72CB-327C-F564-4CE1
+/// Where a gain comes from and where it goes, as words.
+// uses-cert: stamp GOLD 7728-B30D-5ECA-76A0
+struct WordWay {
+    std::int32_t start;
+    std::int32_t arrival;
+};
+
+/// The words go one way, from the start to the arrival, never outside.
+// uses-cert: stamp GOLD 1BA5-D333-5F72-F444
+void expectGoes(const std::vector<std::int32_t>& words, const WordWay& way)
+{
+    ASSERT_FALSE(words.empty());
+    EXPECT_TRUE(way.start < way.arrival
+        ? std::ranges::is_sorted(words)
+        : std::ranges::is_sorted(words, std::greater{}));
+    const auto [low, high] = std::minmax(way.start, way.arrival);
+    EXPECT_GE(std::ranges::min(words), low);
+    EXPECT_LE(std::ranges::max(words), high);
+    EXPECT_EQ(words.back(), way.arrival);
+}
+
+// uses-cert: stamp GOLD C439-955D-DBD7-FB35
 class Crossfade : public ::testing::Test {
 protected:
     StripChip chip_;
@@ -61,6 +82,14 @@ protected:
         std::array<std::uint8_t, dsp::kCellBytes> bytes{};
         static_cast<void>(chip_.bus.read(cell, bytes));
         return dsp::cellValue(bytes);
+    }
+
+    /// The words the cell got after the first `from`.
+    // uses-cert: stamp GOLD 393B-509C-78BE-506D
+    std::vector<std::int32_t> wordsSince(std::uint16_t cell, std::size_t from)
+    {
+        const auto all = wordsOf(chip_.bus, cell);
+        return {all.begin() + static_cast<std::ptrdiff_t>(from), all.end()};
     }
 
     /// Radio to phone at unity, with the bus failing on that transfer.
@@ -161,6 +190,26 @@ TEST_F(Crossfade, AMutedNewInputIsClosedThenUnmutedThenRaised)
     EXPECT_EQ(loaded[0], (Loaded{phone_.left, kWordClosedGain}));
     EXPECT_EQ(loaded[2], (Loaded{mute.left, kWordPassing}));
     EXPECT_EQ(loaded.back().word, kWordPassing);
+}
+
+/// During a crossfade no input ever exceeds the level it is going to nor
+/// its start, and neither turns back.
+// uses-cert: stamp GOLD A68E-9D3D-076E-AC55
+TEST_F(Crossfade, EachInputStaysBetweenItsStartAndItsArrival)
+{
+    const std::array levels{kStripQuiet, kStripMinus6, kStripUnity};
+    for (const auto start : levels) {
+        for (const auto arrival : levels) {
+            const std::size_t old = wordsOf(chip_.bus, radio_.left).size();
+            const std::size_t next = wordsOf(chip_.bus, phone_.left).size();
+            ASSERT_TRUE(crossfade_.fade(
+                radioAt(start), toPhone(arrival), flat_));
+            expectGoes(wordsSince(radio_.left, old),
+                       {wordAt(start), kWordClosedGain});
+            expectGoes(wordsSince(phone_.left, next),
+                       {kWordClosedGain, wordAt(arrival)});
+        }
+    }
 }
 
 // uses-cert: stamp GOLD CF63-D62E-B327-57B1

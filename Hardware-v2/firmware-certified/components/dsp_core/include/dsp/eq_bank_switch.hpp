@@ -44,7 +44,7 @@ struct EqBankPorts {
 /// cross, the one that shrinks after it. No coefficient goes to the bank that
 /// sounds. Not for use from two tasks, and not during a download, a change of
 /// source or an ordered stop.
-// uses-cert: stamp GOLD 196F-58B4-1A46-DB2E
+// uses-cert: stamp GOLD 9955-419D-5FC2-0332
 class EqBankSwitch {
 public:
     /// Uses the ports. It assumes the state of a downloaded program.
