@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1CF2-3DDB-2ECA-24C9
+// uses-cert: stamp-file GOLD 3696-D631-A183-6AD0
 // The served radio page: built from its sources, self-contained, small,
 // and free of the routes it must never call.
 "use strict";
@@ -23,11 +23,13 @@ test("radio.html is what build_page.js makes from the sources", () => {
     "run: node components/net_shell/www/build_page.js");
 });
 
-// uses-cert: stamp GOLD 679A-5C2B-D815-09E9
+// uses-cert: stamp GOLD 05B6-AD73-D8A3-17E4
 test("no external script, style, image, font or address", () => {
   const html = read();
   assert.doesNotMatch(html, /<script[^>]*\ssrc=/i);
-  assert.doesNotMatch(html, /<(link|img|iframe|object|embed)\b/i);
+  assert.doesNotMatch(html, /<(img|iframe|object|embed)\b/i);
+  const links = html.match(/<link\b[^>]*>/gi) || [];
+  assert.deepStrictEqual(links, ['<link rel="icon" href="data:,">']);
   assert.doesNotMatch(html, /@import|url\(/i);
   assert.doesNotMatch(html, /https?:\/\//);
 });
