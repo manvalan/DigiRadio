@@ -4604,6 +4604,8 @@ add_test(NAME slot_claim_tests COMMAND slot_claim_tests)
 
 add_executable(flash_busy_state_tests
   recovery_shell/flash_busy_state_tests.cpp)
+target_include_directories(flash_busy_state_tests PRIVATE platform_core
+  power_core)
 target_link_libraries(flash_busy_state_tests PRIVATE recovery_shell
   GTest::gtest_main)
 add_test(NAME flash_busy_state_tests COMMAND flash_busy_state_tests)

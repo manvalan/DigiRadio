@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 528C-1B70-E5FB-25DA
+// uses-cert: stamp-file GOLD 3099-0F18-E8ED-84C2
 /// @file
 /// Roaming between the nodes of the network, with the update state and the
 /// power an update needs.
@@ -21,13 +21,13 @@ struct RadioSeams;
 
 /// What an upload of the firmware passes: the battery, then the slot that the
 /// installer of the recovery image writes too.
-// uses-cert: stamp GOLD 7786-AA55-40D8-1101
+// uses-cert: stamp GOLD C15A-8DD2-E0BC-9865
 struct FlashGuard {
     /// The upload reaches the given sink only while it holds the slot; the
     /// same sink tells whether an update is running.
-    // uses-cert: stamp GOLD 2D45-D4CA-33DE-B705
+    // uses-cert: stamp GOLD 85FF-DC0F-4C94-2000
     explicit FlashGuard(boot::OtaActivitySink& update) noexcept
-        : sink(update, claim), busy(update)
+        : sink(update, claim), busy(update, claim)
     {
     }
 

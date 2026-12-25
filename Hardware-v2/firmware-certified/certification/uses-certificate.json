@@ -25,10 +25,10 @@
       "gold": 3582
     },
     "class": {
-      "gold": 4110
+      "gold": 4111
     },
     "function": {
-      "gold": 15385
+      "gold": 15390
     }
   },
   "failures": {},
@@ -277734,11 +277734,11 @@
       "language": "cpp",
       "lines": [
         2,
-        25
+        29
       ],
-      "sha256": "7a48ca27ee5a8e73e5a889a275581625bc17159bb19f0de6016a4b236d51c7f5",
+      "sha256": "85a4e4e89aa7995247541ebae2f006cbf3cb467856f304cb8ddf8a1124befcad",
       "metrics": {
-        "length_lines": 23,
+        "length_lines": 27,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -277749,7 +277749,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "DEEA-DD2F-ECA9-0CFB",
+      "stamp": "11C9-E1ED-F937-9203",
       "children": [
         {
           "kind": "class",
@@ -277757,24 +277757,24 @@
           "path": "components/recovery_shell/include/recovery_shell/flash_busy_state.hpp",
           "language": "cpp",
           "lines": [
-            13,
-            23
+            14,
+            27
           ],
-          "sha256": "7062b5e3446c71b75c8253874c99bc0bb1fe81cb50a99006c477320083d9bd65",
+          "sha256": "f307a04b641a162ed8ce6e545ec2189f783b4014993b3da55be677f7089f1f88",
           "metrics": {
-            "field_count": 1,
+            "field_count": 2,
             "method_count": 2,
-            "length_lines": 11,
+            "length_lines": 14,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 2
+            "weighted_complexity": 3
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "97FB-6F55-2C91-841D",
+          "stamp": "E086-C5C4-DF60-BC4E",
           "children": []
         }
       ]
@@ -279688,12 +279688,12 @@
       "language": "cpp",
       "lines": [
         2,
-        21
+        22
       ],
-      "sha256": "22a594d8b6d7380e8c350aae6599e3b3bbb74a84dc1696ae848f40db75d428bd",
+      "sha256": "c5e9d9afebd8ec7dfc124cb1090caaae98cda66dcd8e04c8143896e7817d4dfd",
       "metrics": {
-        "length_lines": 18,
-        "max_line_width": 70,
+        "length_lines": 19,
+        "max_line_width": 63,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -279703,7 +279703,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4B3C-1BE0-95A6-D02D",
+      "stamp": "5EE4-FAC3-2735-B92F",
       "children": [
         {
           "kind": "class",
@@ -279712,17 +279712,17 @@
           "language": "cpp",
           "lines": [
             10,
-            19
+            20
           ],
-          "sha256": "2fd97531545ac114295bd334119629747a6a1e21f7761590e870f758c21e7c75",
+          "sha256": "a6c4bdfc2541f0c893bc34ff0cb27b33b8e169a0439572641bf7e4f2ef69e3a7",
           "metrics": {
-            "length_lines": 9
+            "length_lines": 10
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6AB9-1B82-EDCA-4073",
+          "stamp": "00B5-08B0-15BD-68CE",
           "children": [
             {
               "kind": "function",
@@ -279731,21 +279731,21 @@
               "language": "cpp",
               "lines": [
                 10,
-                13
+                14
               ],
-              "sha256": "9f47894859ca6e73c5e7f18c7c91e8c65ab7cf7a031c59231658f9777abff649",
+              "sha256": "c4eb372ff509fedaca13257428eecb6274906c3563c27e37b050402367a94d10",
               "metrics": {
                 "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 4,
-                "max_line_width": 70,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 63,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 0,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 1,
+                "activated_objects": 2,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -279756,7 +279756,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D673-81B3-FA63-1BDF",
+              "stamp": "3CB8-3668-BDFF-F605",
               "children": []
             },
             {
@@ -279765,22 +279765,22 @@
               "path": "components/recovery_shell/src/flash_busy_state.cpp",
               "language": "cpp",
               "lines": [
-                16,
-                19
+                17,
+                20
               ],
-              "sha256": "318ea8a69349d18a3b525aafb0bcbb1ee165a22db612a6d323fcf6230f4f74ea",
+              "sha256": "0a07cc3b41e86ab9f4cdca6b8a1305b4c3b6604691cbe31a8c5bea5fd03e24dd",
               "metrics": {
-                "cyclomatic_complexity": 1,
+                "cyclomatic_complexity": 2,
                 "parameter_count": 0,
                 "length_lines": 4,
-                "max_line_width": 39,
+                "max_line_width": 55,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 0,
                 "return_count": 1,
                 "boolean_parameters": 0,
-                "activated_objects": 1,
+                "activated_objects": 2,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -279791,7 +279791,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "1017-4EC8-1A6E-7306",
+              "stamp": "B12E-73C2-44D4-2684",
               "children": []
             }
           ]
@@ -655336,13 +655336,13 @@
       "path": "host_tests/recovery_shell/flash_busy_state_tests.cpp",
       "language": "cpp",
       "lines": [
-        2,
-        33
+        1,
+        85
       ],
-      "sha256": "c984c65bfcca43271742e90a14ef3a5d8f7e6e49d92f59d3755320a74dbcb218",
+      "sha256": "072eedb63647eaeb9e47b580645065dc2f6471b83c5a47e6d89832bc9dc4eaf3",
       "metrics": {
-        "length_lines": 29,
-        "max_line_width": 63,
+        "length_lines": 85,
+        "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -655352,7 +655352,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7ABA-17BB-1625-49E1",
+      "stamp": "0879-3D6C-7447-8674",
       "children": [
         {
           "kind": "class",
@@ -655360,8 +655360,8 @@
           "path": "host_tests/recovery_shell/flash_busy_state_tests.cpp",
           "language": "cpp",
           "lines": [
-            13,
-            19
+            15,
+            20
           ],
           "sha256": "a10ae81663f5f7a5e8bbf0e893a1e6030b8f92d005ca8665a011e7e1df188567",
           "metrics": {
@@ -655385,8 +655385,8 @@
               "path": "host_tests/recovery_shell/flash_busy_state_tests.cpp",
               "language": "cpp",
               "lines": [
-                18,
-                18
+                19,
+                19
               ],
               "sha256": "5116f8f94ab17ccfe2b71879ce9f004d7e1f87f8153b75b6f914067d083acc12",
               "metrics": {
@@ -655417,27 +655417,53 @@
           ]
         },
         {
-          "kind": "function",
-          "name": "TEST",
+          "kind": "class",
+          "name": "Rig",
           "path": "host_tests/recovery_shell/flash_busy_state_tests.cpp",
           "language": "cpp",
           "lines": [
-            24,
-            33
+            22,
+            28
           ],
-          "sha256": "3f0aa46758edea20df9e88d257a7bcfa378e6e95b3952e1069998263d6ef41a3",
+          "sha256": "435c0c1b4e3d2f6ddfc917edf9a235a27e95935a87a7daf9f3dec6785064ce41",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 7,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9BBC-67D0-1B54-926C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FlashBusyState,IsIdleAtRest)",
+          "path": "host_tests/recovery_shell/flash_busy_state_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            36
+          ],
+          "sha256": "6c002e067ad5b07be585d5f6ecd9ae31b1f8fb3efb979763c3a0647ab2015895",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 10,
-            "max_line_width": 54,
+            "length_lines": 5,
+            "max_line_width": 40,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 0,
             "return_count": 0,
             "boolean_parameters": 0,
-            "activated_objects": 2,
+            "activated_objects": 1,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": false,
@@ -655448,7 +655474,182 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E407-352C-A375-4E76",
+          "stamp": "5359-30A0-DD50-CD7D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FlashBusyState,FollowsTheUpdate)",
+          "path": "host_tests/recovery_shell/flash_busy_state_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            45
+          ],
+          "sha256": "23db5570ffcf80aae971d45232435ce90741269225c3d23700bbcd1273df57da",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 40,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9E3F-23D8-3BF9-FB90",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FlashBusyState,IsBusyFromTheDownloadOfTheInstaller)",
+          "path": "host_tests/recovery_shell/flash_busy_state_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            48,
+            55
+          ],
+          "sha256": "cbf2aad4336412aea48f4f24256ab3cc6d246fd97fb7a3516130935c89f169d8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0847-FE43-481D-67BD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FlashBusyState,IsBusyWhileTheInstallerHoldsTheSlot)",
+          "path": "host_tests/recovery_shell/flash_busy_state_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            57,
+            64
+          ],
+          "sha256": "676b18afc62aa3d2e3386df9ce599fad88972947e6327919ee97b5da6b7396e0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4B85-80EB-3173-36E5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FlashBusyState,StaysBusyWhileEitherOfTheTwoRuns)",
+          "path": "host_tests/recovery_shell/flash_busy_state_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            66,
+            77
+          ],
+          "sha256": "697e9cac4f326f7c827cd33b75939ad2bb926571e899e71ccce221e233b74fb5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0AAE-1E07-A684-8F13",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FlashBusyState,LeavesTheClaimOfAnUploadToTheUpdateState)",
+          "path": "host_tests/recovery_shell/flash_busy_state_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            80,
+            85
+          ],
+          "sha256": "fd6ab3dac873feb991fd296f2e77bef27ca42d7fbffaf87abcbfee3045b670f7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9BBD-B339-979A-049A",
           "children": []
         }
       ]
@@ -725724,7 +725925,7 @@
         2,
         71
       ],
-      "sha256": "9c84eb84bb0e471cb86d02f4d4b23d0676bbeeb3fc5259580f5979c9e32d8241",
+      "sha256": "8031195f0db34e32c48ea6b3f7da257d8a997900ae1451235de5b7feda99340c",
       "metrics": {
         "length_lines": 67,
         "max_line_width": 78,
@@ -725737,7 +725938,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "528C-1B70-E5FB-25DA",
+      "stamp": "3099-0F18-E8ED-84C2",
       "children": [
         {
           "kind": "class",
@@ -725748,7 +725949,7 @@
             25,
             44
           ],
-          "sha256": "c4315813dff773db9b8b303d235c8beb7073d8462da264e4d26f0c5ec7b2e617",
+          "sha256": "37e94b52a672636c639a7b658d02436519b71c6b37299727863e6f570b824acc",
           "metrics": {
             "field_count": 5,
             "method_count": 1,
@@ -725762,7 +725963,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7786-AA55-40D8-1101",
+          "stamp": "C15A-8DD2-E0BC-9865",
           "children": [
             {
               "kind": "function",
@@ -725773,7 +725974,7 @@
                 29,
                 32
               ],
-              "sha256": "b12445cdac77025b7818bab218cd16283a37df5a4afbc838eb74c01ec6b25a35",
+              "sha256": "3d1355fbd5af427e50c546e814b15fcc1fc0c5aba87f8b3d94a2342fca30cc57",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -725796,7 +725997,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "2D45-D4CA-33DE-B705",
+              "stamp": "85FF-DC0F-4C94-2000",
               "children": []
             }
           ]
@@ -735717,5 +735918,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "B032-2407-7175-EE3F"
+  "certificate_id": "9BD6-A294-ECEB-2E93"
 }

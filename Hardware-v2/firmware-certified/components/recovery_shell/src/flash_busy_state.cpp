@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B3C-1BE0-95A6-D02D
+// uses-cert: stamp-file GOLD 5EE4-FAC3-2735-B92F
 /// @file
 /// The busy flash over its sources.
 
@@ -6,16 +6,17 @@
 
 namespace recovery_shell {
 
-// uses-cert: stamp GOLD D673-81B3-FA63-1BDF
-FlashBusyState::FlashBusyState(const boot::IOtaState& update) noexcept
-    : update_(update)
+// uses-cert: stamp GOLD 3CB8-3668-BDFF-F605
+FlashBusyState::FlashBusyState(const boot::IOtaState& update,
+                               const SlotClaim& claim) noexcept
+    : update_(update), claim_(claim)
 {
 }
 
-// uses-cert: stamp GOLD 1017-4EC8-1A6E-7306
+// uses-cert: stamp GOLD B12E-73C2-44D4-2684
 bool FlashBusyState::inProgress() const
 {
-    return update_.inProgress();
+    return update_.inProgress() || claim_.installing();
 }
 
 }  // namespace recovery_shell
