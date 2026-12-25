@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B8D-A59C-E6CD-FA0B
+// uses-cert: stamp-file GOLD 7E30-723F-A036-DA22
 /// @file
 /// ESP-IDF implementation of one HTTP exchange. Compiled for the target only.
 #pragma once
@@ -17,14 +17,19 @@ struct httpd_req;
 namespace boot_shell {
 
 /// Wraps the request that the ESP-IDF server hands to a handler.
-// uses-cert: stamp GOLD EE8A-690C-26AB-4163
+// uses-cert: stamp GOLD 53CB-2940-FFF7-48D5
 class IdfHttpExchange final : public IEspHttpExchange {
 public:
     /// Wraps the request, which the server keeps alive while it is served.
-    explicit IdfHttpExchange(httpd_req* request) noexcept;
+    explicit IdfHttpExchange(httpd_req* handed) noexcept;
 
-    /// The wrapped request, for the calls that hold it open.
-    [[nodiscard]] httpd_req* request() const noexcept;
+    /// The wrapped request, for the calls that hold it open. Fixed for the
+    /// life of the exchange, so it needs no accessor.
+    httpd_req* const request;
+
+
+    /// The query of the URI, as the server kept it.
+    [[nodiscard]] std::string queryText() const override;
 
     /// Declared length of the request body.
     [[nodiscard]] std::size_t contentLength() const override;
@@ -69,7 +74,6 @@ private:
         std::size_t bytes = 0;
     };
 
-    httpd_req* request_;
     ReadTally tally_;
     /// The ETag value with its end, alive until the answer is sent.
     std::array<char, kEntityTagMaxChars + 1> entityTag_{};

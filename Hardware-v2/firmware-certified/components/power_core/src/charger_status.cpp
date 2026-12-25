@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2901-C660-E9EF-ED95
+// uses-cert: stamp-file GOLD 6F91-D0DB-36A4-168B
 /// @file
 /// Decoding of the status and fault registers of the BQ25896.
 #include "power/charger_status.hpp"
@@ -36,7 +36,14 @@ InputSource inputSourceOf(ChargerByte reg0b) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 27F1-0418-6FF8-642E
+// uses-cert: stamp GOLD 4A76-81CF-3D7D-BF4D
+core::Current<core::mA> inputCurrentLimitOf(ChargerByte reg13) noexcept
+{
+    const auto code = reg13.value() & kIdpmLimitMask.value();
+    return kIdpmBase + kIdpmStep * code;
+}
+
+// uses-cert: stamp GOLD 5AC9-1874-45C6-8AF1
 ChargerRegulation regulationOf(ChargerByte reg0e, ChargerByte reg13) noexcept
 {
     const bool hot = (reg0e.value() & kThermalRegulationBit.value()) != 0;
@@ -46,7 +53,8 @@ ChargerRegulation regulationOf(ChargerByte reg0e, ChargerByte reg13) noexcept
     if (current) {
         input = voltage ? InputLimit::Both : InputLimit::Current;
     }
-    return {hot ? DieRegulation::Regulating : DieRegulation::Normal, input};
+    return {hot ? DieRegulation::Regulating : DieRegulation::Normal, input,
+            inputCurrentLimitOf(reg13)};
 }
 
 }  // namespace power

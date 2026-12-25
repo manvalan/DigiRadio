@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DBE7-2CBF-17A0-DE5C
+// uses-cert: stamp-file GOLD C0D8-94CD-8353-25FC
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -226,6 +226,12 @@ constexpr ChargerRegister kRegDpmStatus{0x13};
 constexpr ChargerByte kVoltageDpmBit{0x80};
 /// IDPM_STAT bit of REG13: the input current limit acts (p.49).
 constexpr ChargerByte kCurrentDpmBit{0x40};
+/// Bits of IDPM_LIM[5:0] in REG13: the input current limit in force (p.49).
+constexpr ChargerByte kIdpmLimitMask{0x3F};
+/// Current of IDPM_LIM code 0 (p.49).
+constexpr core::Current<core::mA> kIdpmBase{100};
+/// Current of one IDPM_LIM step (p.49).
+constexpr core::Current<core::mA> kIdpmStep{50};
 // REG14, p.49: part information. Only ever read: bit 7 is REG_RST, which
 // resets every register, the charge current and the charge enable too.
 
