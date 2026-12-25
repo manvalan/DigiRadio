@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E03E-EDCE-BB53-B30F
+// uses-cert: stamp-file GOLD B2EF-D190-6439-2387
 /// @file
 /// Keeps the wanted sound and writes it on the running program.
 
@@ -47,11 +47,12 @@ void merge(SoundSettings& sound, const EqBands& bands)
 
 /// The band of a curve for a wanted setting, to the steps of the curve: whole
 /// hertz, hundredths of q, tenths of dB. A setting is inside every range.
-// uses-cert: stamp GOLD 9841-6590-676F-455C
+// uses-cert: stamp GOLD 428C-75EB-ADA1-1AFF
 CurveBand peakOf(const EqBandSetting& setting)
 {
     const core::Frequency<core::Hz> centre{
-        static_cast<std::uint32_t>(std::lround(setting.centerHz()))};
+        static_cast<core::Frequency<core::Hz>::Rep>(
+            std::lround(setting.centerHz()))};
     const core::Level<core::ddB> gain{static_cast<std::int32_t>(
         std::lround(setting.gainDb() * kEqGainStepsPerDb))};
     return {CurveBandType::Peak, *core::EqFrequency::make(centre),
