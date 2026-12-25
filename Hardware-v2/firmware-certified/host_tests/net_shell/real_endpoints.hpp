@@ -1,69 +1,34 @@
-// uses-cert: stamp-file GOLD C271-A656-BA2E-1C0B
+// uses-cert: stamp-file GOLD 05DB-CE47-D474-BE02
 /// @file
 /// Every real endpoint of net_api over its fake port, as ApiServer tests use.
 #pragma once
 
 #include "api/alarms_endpoints.hpp"
 #include "api/analog_endpoints.hpp"
-#include "api/audio_endpoint.hpp"
 #include "api/battery_endpoint.hpp"
 #include "api/battery_reading_endpoint.hpp"
-#include "api/calibration_endpoints.hpp"
 #include "api/clock_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
-#include "api/dsp_bridge_endpoint.hpp"
-#include "api/dsp_eeprom_endpoint.hpp"
-#include "api/dsp_features_endpoint.hpp"
-#include "api/dsp_param_endpoint.hpp"
-#include "api/enhancement_endpoints.hpp"
-#include "api/meter_endpoints.hpp"
-#include "api/follow_endpoints.hpp"
 #include "api/legacy_recovery_answer.hpp"
 #include "api/power_endpoint.hpp"
-#include "api/preset_endpoints.hpp"
-#include "api/scan_endpoints.hpp"
 #include "api/sleep_endpoint.hpp"
-#include "api/spectrum_endpoint.hpp"
-#include "api/station_endpoints.hpp"
-#include "api/station_reset_endpoint.hpp"
-#include "api/station_tune_endpoint.hpp"
-#include "api/tuner_command_endpoints.hpp"
-#include "api/tuner_query_endpoints.hpp"
 #include "api/version_endpoint.hpp"
 #include "api/wifi_endpoints.hpp"
 #include "endpoint_test_support.hpp"
 #include "real_analog_endpoints.hpp"
-#include "fake_audio_control.hpp"
+#include "real_audio_endpoints.hpp"
+#include "real_endpoint_ports.hpp"
+#include "real_radio_endpoints.hpp"
 #include "fake_clock_view.hpp"
 #include "fake_time_sink.hpp"
-#include "bluetooth_endpoint_sides.hpp"
-#include "sound_endpoint_sides.hpp"
 #include "fake_battery_fitment.hpp"
 #include "real_electrical.hpp"
-#include "fake_diag_source.hpp"
-#include "fake_dsp_features.hpp"
-#include "fake_sigma_bridge.hpp"
-#include "fake_dsp_params.hpp"
-#include "fake_enhancement_control.hpp"
 #include "fake_esp_http_api.hpp"
-#include "fake_follow_ports.hpp"
-#include "fake_level_meters.hpp"
-#include "fake_sound_presets.hpp"
-#include "fake_last_station.hpp"
-#include "fake_listen_start.hpp"
 #include "fake_long_parts.hpp"
-#include "fake_radio_calibration.hpp"
-#include "fake_radio_scan.hpp"
 #include "fake_running_image.hpp"
 #include "fake_sleep_control.hpp"
 #include "fake_slide_store.hpp"
-#include "fake_u14_control.hpp"
-#include "fake_spectrum.hpp"
 #include "fake_standby_control.hpp"
-#include "fake_station_reset.hpp"
-#include "fake_station_store.hpp"
-#include "fake_stored_audio_profile.hpp"
-#include "fake_tuner_control.hpp"
 #include "fake_wifi_ports.hpp"
 #include "fake_pages.hpp"
 #include "net_shell/api_server.hpp"
@@ -72,68 +37,6 @@
 namespace net_shell_test {
 
 using boot_shell_test::FakeEndpoint;
-
-/// The ports only the listening commands use.
-// uses-cert: stamp GOLD ABC1-81D4-2394-AEED
-struct RecallPorts {
-    api_test::FakeStoredAudioProfile profile;
-    api_test::FakeLastStation last;
-    api_test::ListenWorld listen;
-};
-
-/// The fake ports and gate under the real endpoints.
-// uses-cert: stamp GOLD 24BF-92C1-5D76-D489
-struct Ports {
-    api_test::FakeTunerControl tuner;
-    api_test::FakeAudioControl audio;
-    api_test::FakeStationStore stations;
-    api_test::FakeStationReset reset;
-    api_test::FakeDiagSource diag;
-    api_test::FakeCommandGate gate;
-    RecallPorts recall;
-};
-
-/// The real tuner endpoints of net_api.
-// uses-cert: stamp GOLD C9C4-87A0-FC85-0A0E
-struct TunerSide {
-    // uses-cert: stamp GOLD 9333-D721-7768-8B2B
-    explicit TunerSide(Ports& ports)
-        : status(ports.tuner, ports.gate),
-          services(ports.tuner, ports.gate),
-          tune(ports.tuner, ports.gate, ports.recall.listen.ports),
-          play(ports.tuner, ports.gate, ports.recall.listen.ports),
-          seek(ports.tuner, ports.gate)
-    {
-    }
-
-    api::TunerStatusEndpoint status;
-    api::TunerServicesEndpoint services;
-    api::TunerTuneEndpoint tune;
-    api::TunerPlayEndpoint play;
-    api::TunerSeekEndpoint seek;
-};
-
-/// The real station endpoints of net_api.
-// uses-cert: stamp GOLD 1299-B70B-C000-AC49
-struct StationSide {
-    // uses-cert: stamp GOLD 4C91-1E40-D69A-7B0D
-    explicit StationSide(Ports& ports)
-        : list(ports.stations, ports.gate),
-          remove(ports.stations, ports.gate),
-          reorder(ports.stations, ports.gate),
-          reset(ports.reset, ports.gate),
-          recaller(ports.tuner, ports.recall.profile, ports.recall.last),
-          tune(ports.stations, recaller, ports.gate, ports.recall.listen.ports)
-    {
-    }
-
-    api::StationsEndpoint list;
-    api::StationRemoveEndpoint remove;
-    api::StationReorderEndpoint reorder;
-    api::StationsResetEndpoint reset;
-    api::StationRecaller recaller;
-    api::StationTuneEndpoint tune;
-};
 
 /// The real Wi-Fi endpoints of net_api and their fake ports.
 // uses-cert: stamp GOLD 64AB-A92A-89F7-C10E
@@ -248,184 +151,6 @@ struct TimerSide {
     ClockSide clock;
     api::AlarmsPlaceholderEndpoint alarms;
     api::AlarmsRefusalEndpoint alarmRefusal;
-};
-
-/// The real scan endpoints over their fake port.
-// uses-cert: stamp GOLD 9B49-F531-1CF9-911A
-struct RadioSide {
-    // uses-cert: stamp GOLD 3AA1-042C-8F32-72F4
-    explicit RadioSide(Ports& ports)
-        : stationScan(scanner, ports.gate), bandScan(scanner, ports.gate)
-    {
-    }
-
-    api_test::FakeRadioScan scanner;
-    api::StationScanEndpoint stationScan;
-    api::BandScanEndpoint bandScan;
-};
-
-/// The real follow, signal and sweep endpoints over their fake ports.
-// uses-cert: stamp GOLD 4442-2C3B-20E9-5C60
-struct MeterSide {
-    // uses-cert: stamp GOLD 5706-BD88-9320-A3ED
-    explicit MeterSide(Ports& ports)
-        : af(follow, ports.gate), signal(meter, ports.gate),
-          spectrum(sweeper, ports.gate)
-    {
-    }
-
-    api_test::FakeAfFollow follow;
-    api_test::FakeSignalMeter meter;
-    api_test::FakeSpectrum sweeper;
-    net_shell_test::FakeSlideStore slides;
-    api::AfFollowEndpoint af;
-    api::SignalEndpoint signal;
-    api::SpectrumEndpoint spectrum;
-};
-
-/// The real calibration endpoints over their fake port.
-// uses-cert: stamp GOLD 6EFC-E905-65A5-3662
-struct CalibrationSide {
-    // uses-cert: stamp GOLD 194B-28EA-9A1D-6A4B
-    explicit CalibrationSide(Ports& ports)
-        : antenna(port, ports.gate), measure(port, ports.gate),
-          apply(port, ports.gate, update)
-    {
-    }
-
-    api_test::FakeRadioCalibration port;
-    api::AntennaCalibrationEndpoint antenna;
-    api::CrystalMeasureEndpoint measure;
-    roam_test::FakeOta update;
-    api::CrystalCalibrationEndpoint apply;
-};
-
-/// The real enhancement endpoints over their fake port.
-// uses-cert: stamp GOLD 5BB9-AB3A-32A8-CA42
-struct SoundSide {
-    // uses-cert: stamp GOLD DA68-C989-9170-8ACB
-    explicit SoundSide(Ports& ports)
-        : stereo(port, ports.gate, api::EnhanceKind::Stereo),
-          bass(port, ports.gate, api::EnhanceKind::Bass),
-          beep(port, ports.gate), reset(port, ports.gate),
-          profile(ports.audio, ports.gate)
-    {
-    }
-
-    api_test::FakeEnhancementControl port;
-    api::EnhanceEndpoint stereo;
-    api::EnhanceEndpoint bass;
-    api::BeepEndpoint beep;
-    api::AudioResetEndpoint reset;
-    api::AudioProfileEndpoint profile;
-
-    /// The enhancement endpoints.
-    // uses-cert: stamp GOLD 7A6C-C6FE-57FD-5CF2
-    net_shell::EnhancementApiEndpoints effects()
-    {
-        return {stereo, bass, beep, reset};
-    }
-};
-
-/// The bridge and EEPROM endpoints over their fakes.
-// uses-cert: stamp GOLD 556F-EA2D-486F-68CE
-struct BridgeSide {
-    // uses-cert: stamp GOLD CA30-412D-B800-67FC
-    explicit BridgeSide(const api::ICommandGate& gate)
-        : on({dispatcher, service, gate}, api::BridgeSwitch::On),
-          off({dispatcher, service, gate}, api::BridgeSwitch::Off),
-          eeprom(u14, gate, dispatcher)
-    {
-    }
-
-    commands::CommandDispatcher dispatcher;
-    api_test::FakeSigmaBridge service;
-    api::DspBridgeEndpoint on;
-    api::DspBridgeEndpoint off;
-    api_test::FakeU14Control u14;
-    api::DspEepromEndpoint eeprom;
-};
-
-/// The real DSP endpoints over their fake ports.
-// uses-cert: stamp GOLD 320D-FFB0-D053-50DC
-struct DspSide {
-    // uses-cert: stamp GOLD BA3D-FB62-BD99-BD81
-    explicit DspSide(Ports& ports)
-        : levels(meters, ports.gate), vu(meters, ports.gate),
-          params(cells, ports.gate), features(settings, ports.gate)
-    {
-    }
-
-    api_test::FakeLevelMeters meters;
-    api::LevelsEndpoint levels;
-    api::VuEndpoint vu;
-    api_test::FakeDspParams cells;
-    api::DspParamEndpoint params;
-    api_test::FakeDspFeatures settings;
-    api::DspFeaturesEndpoint features;
-
-    /// The references the server takes.
-    // uses-cert: stamp GOLD 9E72-E3F9-BE35-39FB
-    net_shell::DspApiEndpoints all(BridgeSide& bridge)
-    {
-        return {levels, vu, params, features,
-                bridge.on, bridge.off, bridge.eeprom};
-    }
-};
-
-/// The preset endpoints over their fake bank.
-// uses-cert: stamp GOLD E7FB-6D3B-56D1-D20B
-struct PresetSide {
-    // uses-cert: stamp GOLD 53CF-A6BB-40A4-51C0
-    explicit PresetSide(Ports& ports)
-        : list(bank, ports.gate), apply(bank, ports.gate),
-          save(bank, ports.gate), erase(bank, ports.gate),
-          defaults(bank, ports.gate)
-    {
-    }
-
-    api_test::FakeSoundPresets bank;
-    api::PresetListEndpoint list;
-    api::PresetApplyEndpoint apply;
-    api::PresetSaveEndpoint save;
-    api::PresetEraseEndpoint erase;
-    api::PresetDefaultsEndpoint defaults;
-
-    /// The references the server takes.
-    // uses-cert: stamp GOLD E08B-DA66-566C-8C70
-    net_shell::PresetApiEndpoints all()
-    {
-        return {list, apply, save, erase, defaults};
-    }
-};
-
-/// The sides of the sound and of the DSP.
-// uses-cert: stamp GOLD 11ED-755E-F56C-8678
-struct SoundSides {
-    // uses-cert: stamp GOLD 9EA2-14D5-0A27-2E33
-    explicit SoundSides(Ports& ports)
-        : sound(ports), dsp(ports), presets(ports), bridge(ports.gate),
-          espI2s(ports.gate), bluetooth(ports.gate),
-          mixer(dsp.meters, ports.gate)
-    {
-    }
-
-    SoundSide sound;
-    DspSide dsp;
-    PresetSide presets;
-    BridgeSide bridge;
-    EspI2sSide espI2s;
-    BluetoothSide bluetooth;
-    MixerSide mixer;
-
-    /// The references the server takes.
-    // uses-cert: stamp GOLD 5B4E-3101-686A-EFF2
-    net_shell::AudioApiEndpoints all()
-    {
-        return {sound.profile, sound.effects(), dsp.all(bridge),
-                presets.all(), espI2s.all(), bluetooth.all(),
-                mixer.all()};
-    }
 };
 
 /// The sides of the extended routes.
