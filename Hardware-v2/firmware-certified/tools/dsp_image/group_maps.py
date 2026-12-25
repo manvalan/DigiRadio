@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD EACE-FB7B-0031-77C9
+# uses-cert: stamp-file GOLD 92F8-0650-2FDF-783E
 """Writes one C++ header of cells for each group of the DSP program."""
 
 import re
@@ -7,7 +7,10 @@ import cell_map_constants as cells
 import export_reader
 import group_map_constants as groups
 import image_constants as const
+import map_program_constants as maps
+import program_constants as programs
 
+V5 = maps.CELL_PROGRAMS[programs.DEFAULT_PROGRAM]
 # Hexadecimal digits of one 4-byte word.
 WORD_DIGITS = 2 * const.U16_BYTES * 2
 
@@ -65,14 +68,20 @@ def _rows(words):
         for at in range(0, len(items), size))
 
 
-# uses-cert: stamp GOLD E5D3-7FEC-6798-02D3
+# uses-cert: stamp GOLD A4B6-C73B-B491-4A4E
+def _type_of(kind):
+    """Returns the export's type of the cells of an entry of this kind."""
+    if kind in (groups.WHOLE, groups.WHOLE_TABLE):
+        return groups.INTEGER_TYPE
+    return cells.FIXPT_TYPE
+
+
+# uses-cert: stamp GOLD BFA0-F037-41B3-449E
 def _shipped(tokens, entry):
     """Returns the words of all the cells of one entry, in order."""
     kind, _, _, names, count = entry
-    wanted = (groups.INTEGER_TYPE if kind == groups.WHOLE
-              else cells.FIXPT_TYPE)
     return [word for name in names
-            for word in _words(tokens, name, count, wanted)]
+            for word in _words(tokens, name, count, _type_of(kind))]
 
 
 # uses-cert: stamp GOLD 8CC3-FD83-5F73-EA0A
@@ -125,21 +134,31 @@ def _curve(tokens, entry, script):
     return groups.CURVE_TEMPLATE.format(count=len(words), rows=_rows(words))
 
 
-# uses-cert: stamp GOLD 63AE-27F5-7F9F-BCB0
-def build_group(tokens, named_group, script):
-    """Returns the header of one (name, entries) group."""
+# uses-cert: stamp GOLD B3B5-F267-640B-1EED
+def _body(tokens, named_group, script):
+    """Returns the constants of one group."""
     group, entries = named_group
     body = "".join(_entry(tokens, entry) for entry in entries)
     if group == groups.CURVE_GROUP:
         body += _curve(tokens, entries[0], script)
-    return groups.GROUP_HEAD.format(group=group) + body + cells.HEADER_TAIL
+    return body
 
 
-# uses-cert: stamp GOLD 3675-B746-EB18-9E43
-def build_groups(text, script):
-    """Returns (file name, header) for every group, from the text of the
-    PARAM header and of the project builder."""
+# uses-cert: stamp GOLD 794F-3467-B7F2-CCF7
+def build_group(tokens, named_group, script, program):
+    """Returns the header of one (name, entries) group of a program."""
+    head = groups.GROUP_HEAD.format(
+        group=named_group[0], release=program.release,
+        space=program.namespace)
+    tail = cells.HEADER_TAIL.format(space=program.namespace)
+    return head + _body(tokens, named_group, script) + tail
+
+
+# uses-cert: stamp GOLD DEDB-7710-EE31-8631
+def build_groups(text, script, program=V5):
+    """Returns (file name, header) for every group of a program, from the
+    text of its PARAM header and of the project builder."""
     tokens = dict(re.findall(cells.TOKEN_PATTERN, text, flags=re.M))
-    return [(groups.HEADER_FILE.format(group=group),
-             build_group(tokens, (group, entries), script))
-            for group, entries in groups.GROUPS]
+    return [(program.group_file.format(group=group),
+             build_group(tokens, (group, entries), script, program))
+            for group, entries in program.groups]

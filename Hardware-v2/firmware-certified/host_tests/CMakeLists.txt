@@ -998,6 +998,7 @@ add_executable(dsp_core_tests
   dsp_core/startup_order_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_v6_image_tests.cpp
+  dsp_core/program_v6_map_tests.cpp
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
@@ -1138,6 +1139,19 @@ add_test(NAME dsp_group_maps_reproducible
   COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
           --output ${DSP_GROUP_MAPS}/cell_map_v5_constants.hpp
           --groups ${DSP_GROUP_MAPS}
+          --compare-groups
+          ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp)
+
+# And the headers of program v6, main map and groups.
+set(DSP_V6_MAPS ${CMAKE_CURRENT_BINARY_DIR}/v6_maps)
+file(MAKE_DIRECTORY ${DSP_V6_MAPS})
+add_test(NAME dsp_cell_map_v6_reproducible
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
+          --program v6
+          --output ${DSP_V6_MAPS}/cell_map_v6_constants.hpp
+          --compare
+          ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp/cell_map_v6_constants.hpp
+          --groups ${DSP_V6_MAPS}
           --compare-groups
           ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp)
 
