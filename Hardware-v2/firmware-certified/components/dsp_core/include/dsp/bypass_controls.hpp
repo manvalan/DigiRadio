@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E667-981D-AB83-8CCF
+// uses-cert: stamp-file GOLD 9AB7-3F2F-A6F5-35A4
 /// @file
 /// Puts the bass and the spread sections of program v6 in or out.
 #pragma once
@@ -7,6 +7,7 @@
 #include <expected>
 
 #include "dsp/dsp_error.hpp"
+#include "dsp/enhance_level.hpp"
 #include "dsp/safeload_writer.hpp"
 
 namespace dsp::mixer {
@@ -16,6 +17,9 @@ enum class BypassSection : std::uint8_t { Bass, Spread };
 
 /// Whether the signal goes through a section or around it.
 enum class SectionState : std::uint8_t { Bypassed, Active };
+
+/// A section is in the signal while its level is above zero.
+[[nodiscard]] SectionState sectionFor(EnhanceLevel level) noexcept;
 
 /// Writes Bypass_Bass and Bypass_Spread. The program has no ramp there and
 /// the plan asks no mute around the change.

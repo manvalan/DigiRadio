@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B5E1-96CA-E119-4454
+// uses-cert: stamp-file GOLD 6306-4258-1C08-073D
 /// @file
 /// Puts the bass and the spread sections of program v6 in or out.
 
@@ -8,6 +8,13 @@
 #include "dsp/cell_map_v6_program_bus_constants.hpp"
 
 namespace dsp::mixer {
+
+// uses-cert: stamp GOLD 87EB-7908-1286-0D1B
+SectionState sectionFor(EnhanceLevel level) noexcept
+{
+    return level.percent() > 0 ? SectionState::Active
+                               : SectionState::Bypassed;
+}
 
 // uses-cert: stamp GOLD 7EB6-6C49-5435-1AD5
 std::expected<void, DspError> BypassControls::set(

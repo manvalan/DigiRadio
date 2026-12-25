@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 0984-7E07-9E69-8163
+// uses-cert: stamp-file GOLD 6A00-B25F-55A7-6C19
 /// @file
 /// Carries out the sound commands on the running program.
 
 #include "dsp/sound_controls.hpp"
 
 #include "dsp/bass_boost.hpp"
+#include "dsp/bypass_controls.hpp"
 #include "dsp/compressor.hpp"
 #include "dsp/run_change.hpp"
 #include "dsp/stereo_image.hpp"
@@ -37,10 +38,15 @@ std::expected<void, DspError> SoundControls::apply(const SetBassBoost& wanted)
     return BassBoost{writer_, silent_}.set(wanted.level);
 }
 
-// uses-cert: stamp GOLD EC52-473E-46A1-78D5
+// uses-cert: stamp GOLD 1338-0809-CDFC-D2DA
 std::expected<void, DspError> SoundControls::apply(const SetSpread& wanted)
 {
-    return StereoImage{writer_}.setSpread(wanted.level);
+    return StereoImage{writer_}.setSpread(wanted.level).and_then(
+        [this, &wanted] {
+            return mixer::BypassControls{writer_}.set(
+                mixer::BypassSection::Spread,
+                mixer::sectionFor(wanted.level));
+        });
 }
 
 // uses-cert: stamp GOLD 3D7F-DFB1-2315-59EA

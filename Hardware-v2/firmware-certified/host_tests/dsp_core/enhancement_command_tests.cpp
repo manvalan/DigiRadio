@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F8F-5631-6EBA-349B
+// uses-cert: stamp-file GOLD 6A3D-D3FC-693A-99A9
 /// @file
 /// Host tests of the bass boost and spread commands.
 
@@ -144,4 +144,30 @@ TEST(EnhancementCommand, ImplausibleWordIsUnhealthy)
     bench.task.tick();
     EXPECT_EQ(bench.snapshot.latest().enhancements.error(),
               dsp::DspError::Unhealthy);
+}
+
+/// A boost above zero puts its section in the signal; zero takes it out.
+// uses-cert: stamp GOLD 61E6-B3AB-14C1-92BB
+TEST(EnhancementCommand, BassLevelSwitchesItsSection)
+{
+    TaskBench bench;
+    ASSERT_TRUE(
+        bench.served(dsp::SetBassBoost{level(dsp::test::kLevelHalf)}));
+    EXPECT_EQ(held(bench, dsp::test::kBypassBassCell),
+              dsp::test::kSectionInWord);
+    ASSERT_TRUE(bench.served(dsp::SetBassBoost{level(0)}));
+    EXPECT_EQ(held(bench, dsp::test::kBypassBassCell), 0);
+}
+
+/// The same for the spread.
+// uses-cert: stamp GOLD F0FF-723F-19FA-A0AE
+TEST(EnhancementCommand, SpreadLevelSwitchesItsSection)
+{
+    TaskBench bench;
+    ASSERT_TRUE(
+        bench.served(dsp::SetSpread{level(dsp::test::kLevelHalf)}));
+    EXPECT_EQ(held(bench, dsp::test::kBypassSpreadCell),
+              dsp::test::kSectionInWord);
+    ASSERT_TRUE(bench.served(dsp::SetSpread{level(0)}));
+    EXPECT_EQ(held(bench, dsp::test::kBypassSpreadCell), 0);
 }

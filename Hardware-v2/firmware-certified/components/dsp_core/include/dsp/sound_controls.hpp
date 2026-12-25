@@ -15,7 +15,7 @@ namespace dsp {
 
 /// Owner of the enhancements and dynamics. With the core stopped a command
 /// gives CoreNotRunning and writes nothing.
-// uses-cert: stamp GOLD FB5F-DF4F-2581-FBB7
+// uses-cert: stamp GOLD D363-A75D-0A88-C541
 class SoundControls {
 public:
     /// The ports and the audio controls must outlive this object.

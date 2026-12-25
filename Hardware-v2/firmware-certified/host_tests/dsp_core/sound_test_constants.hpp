@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A35C-C1B8-0D6E-89FD
+// uses-cert: stamp-file GOLD 16F1-F770-E3C7-D807
 /// @file
 /// Expected cells and words of the sound and path commands, repeated as
 /// literals on purpose.
@@ -41,6 +41,11 @@ constexpr int kLevelUnder = -1;
 
 /// Transfers after the first tick that fall inside the bass table.
 constexpr std::size_t kWritesBeforeTable = 40;
+
+/// Switch cells of the bass and spread sections, and their words.
+constexpr std::uint16_t kBypassBassCell = 1810;
+constexpr std::uint16_t kBypassSpreadCell = 1811;
+constexpr std::int32_t kSectionInWord = 1;
 
 /// Matrix cells: LL, LR, RL, RR.
 constexpr std::array<std::uint16_t, 4> kMatrixCells{1280, 1281, 1282, 1283};
