@@ -25,10 +25,10 @@
       "gold": 3454
     },
     "class": {
-      "gold": 3923
+      "gold": 3929
     },
     "function": {
-      "gold": 14707
+      "gold": 14708
     }
   },
   "failures": {},
@@ -86620,11 +86620,11 @@
       "language": "cpp",
       "lines": [
         2,
-        189
+        201
       ],
-      "sha256": "2e6f2080e19e657ba1ac51d04e79ee21c60482b1d1e844db5662ebbf8b3dd86b",
+      "sha256": "c8d84ec26be11ca52ae401834c4b675b177f4712d4f0b2e077cb753fe2a2033f",
       "metrics": {
-        "length_lines": 176,
+        "length_lines": 188,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -86635,7 +86635,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A9DA-CE29-832E-BF41",
+      "stamp": "B227-1190-4CE4-AAE3",
       "children": [
         {
           "kind": "class",
@@ -86915,8 +86915,8 @@
           "path": "components/core/include/core/quantity.hpp",
           "language": "cpp",
           "lines": [
-            148,
-            154
+            160,
+            166
           ],
           "sha256": "8ec1e8fadfa050d1bf0c0089f34ceb3bc42738cb58acfeef3734c44fd0ef5eae",
           "metrics": {
@@ -86950,8 +86950,8 @@
           "path": "components/core/include/core/quantity.hpp",
           "language": "cpp",
           "lines": [
-            160,
-            167
+            172,
+            179
           ],
           "sha256": "154b31be66a29b72a8a63350bb73873efef9361b56b56e5527e3f31c3dda050b",
           "metrics": {
@@ -86985,8 +86985,8 @@
           "path": "components/core/include/core/quantity.hpp",
           "language": "cpp",
           "lines": [
-            172,
-            176
+            184,
+            188
           ],
           "sha256": "3f1b73431a13280f14e27b34ae169acf5ace9cac1ff9cac25e1dbd90437e9e14",
           "metrics": {
@@ -87020,8 +87020,8 @@
           "path": "components/core/include/core/quantity.hpp",
           "language": "cpp",
           "lines": [
-            182,
-            187
+            194,
+            199
           ],
           "sha256": "84acc0aed54be349b1e81fdae1af4d8e2f8c4209ad97c9839c50054b58ed2360",
           "metrics": {
@@ -87853,11 +87853,11 @@
       "language": "cpp",
       "lines": [
         2,
-        277
+        319
       ],
-      "sha256": "e60f3e949ca900b2fb609bf18145b56f783468dd191f9e5a26a7a0ec6c80f2a0",
+      "sha256": "249ac7095ac68294fab44fd4b3c50763cb2b7855beac93bcd754db9f8917f703",
       "metrics": {
-        "length_lines": 244,
+        "length_lines": 280,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -87868,7 +87868,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "EEB8-F1C3-9AAE-0471",
+      "stamp": "BA96-A9E3-D1AA-B86F",
       "children": [
         {
           "kind": "class",
@@ -88158,12 +88158,90 @@
         },
         {
           "kind": "class",
-          "name": "core::dim::Storage",
+          "name": "core::dim::Power",
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
             49,
             49
+          ],
+          "sha256": "1024c8ea9e8bf6322c478bb308f03fcce9bec366b88ff61d7f87bd928f0a55ba",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 1,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "92CA-DF04-5296-64A6",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::dim::Charge",
+          "path": "components/core/include/core/units.hpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            52
+          ],
+          "sha256": "f9e02debc0d7958e28de54689445708ab68fdbec77a14757d872adb987f07850",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 1,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "13CF-25D8-6233-3EF4",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::dim::Energy",
+          "path": "components/core/include/core/units.hpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            55
+          ],
+          "sha256": "675bd96a3942ddc93cfc1af3d6fd0199bbd0b3b4b06c197d689310ca496ee084",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 1,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0839-293C-A189-210E",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::dim::Storage",
+          "path": "components/core/include/core/units.hpp",
+          "language": "cpp",
+          "lines": [
+            58,
+            58
           ],
           "sha256": "938ae9969ecff676128fe0decfff9074890637824275e3e791bfc15e0fb55c53",
           "metrics": {
@@ -88188,8 +88266,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            52,
-            52
+            61,
+            61
           ],
           "sha256": "355866daf2e0c75dfb43192270888a2d6f01230029dc1f4687601f9a776d0358",
           "metrics": {
@@ -88214,8 +88292,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            58,
-            65
+            67,
+            74
           ],
           "sha256": "ac836d16d540beb0c6ead92ff810f5f49499072460621aee625ad9ff7dcddac3",
           "metrics": {
@@ -88240,8 +88318,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            69,
-            76
+            78,
+            85
           ],
           "sha256": "bdc3f0d208c9d2437f12f8bb77371f337a6ff5dfa4660e9b5d06e17216c77578",
           "metrics": {
@@ -88266,8 +88344,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            80,
-            87
+            89,
+            96
           ],
           "sha256": "ec5135faf4afbcb7854140c60f64462f97399043bb0308ee44a629739171f6aa",
           "metrics": {
@@ -88292,8 +88370,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            91,
-            98
+            100,
+            107
           ],
           "sha256": "045254791aae4bc729ae66a03304b8c37fd942b2e8b4fd25508ada4462291683",
           "metrics": {
@@ -88318,8 +88396,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            102,
-            109
+            111,
+            118
           ],
           "sha256": "64bb172f0706c60f31bab785af2f16c6ac5190e5023e553c86671e37fec157a5",
           "metrics": {
@@ -88344,8 +88422,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            113,
-            120
+            122,
+            129
           ],
           "sha256": "b227d59cd8168bcc655d09b5a50cec8ba1599f456e5357b980795a4718bb3059",
           "metrics": {
@@ -88370,8 +88448,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            124,
-            131
+            133,
+            140
           ],
           "sha256": "d8393812966a4dfa20686f13cb3bc6d5b69c95ebe68ec71b547ca51ff06ca7b8",
           "metrics": {
@@ -88396,8 +88474,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            135,
-            142
+            144,
+            151
           ],
           "sha256": "67d8658e965590c3c54013b9aff18004118317fec13fbd9517423efde0cab66a",
           "metrics": {
@@ -88422,8 +88500,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            146,
-            153
+            155,
+            162
           ],
           "sha256": "dfedacb3c72b6e1dafb4c48829c9d9af0f9e3eaf20fd794586d0c73ddb3dcb1b",
           "metrics": {
@@ -88448,8 +88526,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            157,
-            164
+            166,
+            173
           ],
           "sha256": "f4a3107fdac8a260d9c1b47c5823f055fce5f660748eed22f5e9f36c4667f596",
           "metrics": {
@@ -88474,8 +88552,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            168,
-            175
+            177,
+            184
           ],
           "sha256": "e05a4e80e9d5ade1a6e69df8209a544e5a972730a1403535887b1b22bcb16f14",
           "metrics": {
@@ -88500,8 +88578,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            179,
-            186
+            188,
+            195
           ],
           "sha256": "7507b29880fbc03f2ad959855ef6a006b594c0caad3481bf831eef5ad02053c6",
           "metrics": {
@@ -88526,8 +88604,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            190,
-            197
+            199,
+            206
           ],
           "sha256": "a4bd23c8bc3684987b85ab086ca7395abd23ba2173ff39e2819f0f09f907178b",
           "metrics": {
@@ -88552,8 +88630,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            201,
-            208
+            210,
+            217
           ],
           "sha256": "facd637aa64c1d1395140578e1f1494085a2c1a2574553b695c6a0f5472bd4ae",
           "metrics": {
@@ -88578,8 +88656,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            212,
-            219
+            221,
+            228
           ],
           "sha256": "e97fbe9bdd3a70318566400aabbed2a5e4e445d885db158dc7b24c9e38e163bd",
           "metrics": {
@@ -88604,8 +88682,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            223,
-            230
+            232,
+            239
           ],
           "sha256": "df957a3813ed5570eaf162bc7d3a6e846d391a7e2a4cbda65ded6ade780e4b6c",
           "metrics": {
@@ -88630,8 +88708,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            234,
-            241
+            243,
+            250
           ],
           "sha256": "f434b636d16d05616096a81f5244a2fe291170b0409db6d14e7b3e132586a1c8",
           "metrics": {
@@ -88656,8 +88734,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            245,
-            252
+            254,
+            261
           ],
           "sha256": "41f7219867b5b7430f709d291aec3b676d864939961add51cd860b2a744ef197",
           "metrics": {
@@ -88682,8 +88760,8 @@
           "path": "components/core/include/core/units.hpp",
           "language": "cpp",
           "lines": [
-            256,
-            263
+            265,
+            272
           ],
           "sha256": "87bbb19c70705e02afdcffad50b92444e5fd37e12cf4b38ef5237deb5fe71e53",
           "metrics": {
@@ -88700,6 +88778,84 @@
           "level": "gold",
           "certified": true,
           "stamp": "732A-F972-B098-4997",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::mW",
+          "path": "components/core/include/core/units.hpp",
+          "language": "cpp",
+          "lines": [
+            276,
+            283
+          ],
+          "sha256": "2e7d064c19eb5ffab40e2323f7bf62284c4b711494d96a1c289b9f259523b2f6",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5103-F2B5-4E08-5FFD",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::mAh",
+          "path": "components/core/include/core/units.hpp",
+          "language": "cpp",
+          "lines": [
+            287,
+            294
+          ],
+          "sha256": "fefc911a0b44b6a3633edc48cd48d79a40f01492c2a0693ce4600d5b9b6dda4b",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "120A-7D46-E6C7-9E12",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::mWh",
+          "path": "components/core/include/core/units.hpp",
+          "language": "cpp",
+          "lines": [
+            298,
+            305
+          ],
+          "sha256": "4a6aade16cfc8b9122a32f610aa53aa4624c937c66157b9679cc0656241ded61",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DB47-427D-003E-491C",
           "children": []
         }
       ]
@@ -444819,11 +444975,11 @@
       "language": "cpp",
       "lines": [
         2,
-        55
+        67
       ],
-      "sha256": "d67d6036864f94146be346b377158731ad559176f726f77f50a011a4845cf41f",
+      "sha256": "994178df67d2cd15cce2553d063584e113c7dd8c948d810338f7a33cebfa8ade",
       "metrics": {
-        "length_lines": 54,
+        "length_lines": 66,
         "max_line_width": 56,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -444834,7 +444990,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9E39-813B-EAA7-3A90",
+      "stamp": "78BF-4F84-DEEF-83F8",
       "children": []
     },
     {
@@ -444844,11 +445000,11 @@
       "language": "cpp",
       "lines": [
         2,
-        162
+        183
       ],
-      "sha256": "196bb24f9a6cbd20ce9eb4335c9cf496c63455a5e16bb5bf77fa27597ffabbcf",
+      "sha256": "164ed646d4760de2e7c50d3b9d96a6b3a48b9bd2c17e149da2a680f38f9c53da",
       "metrics": {
-        "length_lines": 148,
+        "length_lines": 168,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -444859,7 +445015,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5995-C5B2-8C72-ECA4",
+      "stamp": "9C03-ED40-5DD5-B1F9",
       "children": [
         {
           "kind": "function",
@@ -445029,8 +445185,8 @@
           "path": "host_tests/core/units_tests.cpp",
           "language": "cpp",
           "lines": [
-            97,
-            104
+            109,
+            116
           ],
           "sha256": "632d650932c81be40f3893824660342828537ab7a8dea9c6a83da4aa571a8326",
           "metrics": {
@@ -445064,8 +445220,8 @@
           "path": "host_tests/core/units_tests.cpp",
           "language": "cpp",
           "lines": [
-            107,
-            114
+            119,
+            126
           ],
           "sha256": "cc0a6af0ed36586ca6d509b97001cab078f589d062fea80f6edb4d3f377f5f4c",
           "metrics": {
@@ -445099,8 +445255,8 @@
           "path": "host_tests/core/units_tests.cpp",
           "language": "cpp",
           "lines": [
-            117,
-            125
+            129,
+            137
           ],
           "sha256": "95fc88f8b656821a10d49ea5f03b278370f15439074ae7d1d96254b85bc169fe",
           "metrics": {
@@ -445134,8 +445290,8 @@
           "path": "host_tests/core/units_tests.cpp",
           "language": "cpp",
           "lines": [
-            128,
-            132
+            140,
+            144
           ],
           "sha256": "cc50740927e5910dba0a19daf1647e4fd8d007eb3a6f1c7d0155b0f371d5bcb4",
           "metrics": {
@@ -445169,8 +445325,8 @@
           "path": "host_tests/core/units_tests.cpp",
           "language": "cpp",
           "lines": [
-            135,
-            141
+            147,
+            153
           ],
           "sha256": "0f9f4d459416d8915e8dbc70e4ea3b62141d64532178923395e7919af1d95089",
           "metrics": {
@@ -445204,8 +445360,8 @@
           "path": "host_tests/core/units_tests.cpp",
           "language": "cpp",
           "lines": [
-            144,
-            150
+            156,
+            162
           ],
           "sha256": "d5022487978842a9010d47dfd9ea1c8be503dfe5883cdf5ccf3f840da9ab110d",
           "metrics": {
@@ -445239,8 +445395,8 @@
           "path": "host_tests/core/units_tests.cpp",
           "language": "cpp",
           "lines": [
-            153,
-            160
+            165,
+            172
           ],
           "sha256": "8072b74a4037ccd3f3a2f919f56c65ac940b2729d4facb9779e8d1c65254ffb0",
           "metrics": {
@@ -445266,6 +445422,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "E6AA-1B2D-8F59-A405",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Quantity,PowerChargeAndEnergyAddAndConvertInTheirOwnUnit)",
+          "path": "host_tests/core/units_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            175,
+            181
+          ],
+          "sha256": "bb52be0796166718bd83d2f9cef7906f3aca771c90cfee6d5df489c335283f82",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BAAC-A62F-7174-3D09",
           "children": []
         }
       ]
@@ -703690,5 +703881,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "5EE1-077E-51BA-5248"
+  "certificate_id": "3F64-B5B1-1465-CC52"
 }

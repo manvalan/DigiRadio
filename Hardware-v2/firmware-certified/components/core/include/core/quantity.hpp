@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9DA-CE29-832E-BF41
+// uses-cert: stamp-file GOLD B227-1190-4CE4-AAE3
 /// @file
 /// A number that carries its unit in its type, and explicit conversions.
 #pragma once
@@ -114,6 +114,18 @@ using Current = Quantity<U>;
 /// An electric potential.
 template <UnitOf<dim::Voltage> U>
 using Voltage = Quantity<U>;
+
+/// A rate of energy.
+template <UnitOf<dim::Power> U>
+using Power = Quantity<U>;
+
+/// An electric charge.
+template <UnitOf<dim::Charge> U>
+using Charge = Quantity<U>;
+
+/// An amount of energy.
+template <UnitOf<dim::Energy> U>
+using Energy = Quantity<U>;
 
 /// A relative frequency error.
 template <UnitOf<dim::Deviation> U>
