@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A471-894B-C804-584E
+// uses-cert: stamp-file GOLD 0BD5-ABAC-61CB-FC62
 /// @file
 /// Carries out the mixer, equalizer and output commands on the sound that
 /// plays. It is the one owner of that sound.
@@ -38,7 +38,7 @@ struct SceneDeskPorts {
 };
 
 /// Belongs to the task that owns the bus.
-// uses-cert: stamp GOLD 4E77-46C6-A029-FCA3
+// uses-cert: stamp GOLD E96A-427F-C4E7-4638
 class SceneDesk {
 public:
     /// The factory sound: the radio scene, no correction, optical off.
@@ -62,11 +62,36 @@ public:
     void seed(const SoundSeed& sound);
 
     /// Call after each download: writes the sound held on the program, with
-    /// no output opened by it and no input open that the sound has closed.
-    /// The optical output waits closed for the next listen().
+    /// no input open that the sound has closed. A wanted optical output is
+    /// switched on if a source was listened since the outputs were closed;
+    /// otherwise it waits closed for the next listen().
     [[nodiscard]] std::expected<void, DspError> restore();
 
+    /// The analog section is off: no output is open until a source is
+    /// listened again.
+    // uses-cert: stamp GOLD 232C-BC73-A3CA-3A97
+    void outputsClosed() noexcept { optical_.open = false; }
+
+    /// Switches on the waiting optical output, when the last try was refused
+    /// for a condition that may have passed.
+    void retryOptical();
+
 private:
+    /// The optical output as wanted and as waiting.
+    // uses-cert: stamp GOLD 7E3B-B515-C0F0-E164
+    struct Optical {
+        /// What the listener wants, whatever the transmitter answered.
+        OutputPower wanted = OutputPower::Off;
+        /// Its mute, while it waits to be switched on.
+        std::optional<MuteState> waiting;
+        /// A source was listened since the outputs were closed.
+        bool open = false;
+        /// The last try to switch it on was refused.
+        bool refused = false;
+        /// That refusal may have passed by the next tick.
+        bool due = false;
+    };
+
     /// A scene applied by name.
     // uses-cert: stamp GOLD 6CC4-62BA-BBB7-8539
     struct Named {
@@ -76,18 +101,14 @@ private:
 
     std::expected<void, DspError> apply(const EditScene& wanted);
     std::expected<void, DspError> apply(const RecallScene& wanted);
-    std::expected<void, DspError> apply(const ShapeEq& wanted);
-    std::expected<void, DspError> apply(const LoadCorrection& wanted);
     std::expected<void, DspError> write(const MixScene& wanted);
     void relight();
 
     SceneDeskPorts ports_;
     scene::ScenePlayback playback_;
     std::optional<Named> named_;
-    OutputPower optical_ = OutputPower::Off;
+    Optical optical_;
     Corrections corrections_;
-    /// The mute of the optical output, while it waits to be switched on.
-    std::optional<MuteState> waiting_;
     SourceIndex source_ = SourceIndex::Radio;
 };
 

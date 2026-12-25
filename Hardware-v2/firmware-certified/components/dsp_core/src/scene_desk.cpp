@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA54-1439-316F-C157
+// uses-cert: stamp-file GOLD B120-84BC-00E4-8F84
 /// @file
 /// The commands on the sound that plays.
 
@@ -8,6 +8,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstddef>
+#include <type_traits>
 #include <variant>
 
 #include "dsp/factory_scenes.hpp"
@@ -60,6 +61,15 @@ MixScene keepingVolume(const MixScene& current, const MixScene& applied)
     OutputStrip speaker = over.output(MixerOutput::BtSpeaker);
     speaker.level = current.output(MixerOutput::BtSpeaker).level;
     return *over.withOutput(MixerOutput::BtSpeaker, speaker);
+}
+
+/// Whether a refused switch of the transmitter may succeed by itself.
+// uses-cert: stamp GOLD 4421-88AE-AD98-9321
+bool mayPass(DspError cause)
+{
+    return cause == DspError::Busy || cause == DspError::NotPowered
+        || cause == DspError::CoreNotRunning
+        || cause >= DspError::HeldStopping;
 }
 
 /// How the mute of an output is left; one with its power off stays muted.
@@ -157,6 +167,33 @@ Done loadChanged(const SceneDeskPorts& ports, const Corrections& kept)
     return {};
 }
 
+/// Writes a curve, with the headroom of the inputs that are open.
+// uses-cert: stamp GOLD 3B8F-A0DA-85B3-A68A
+Done shape(const SceneDeskPorts& ports, const ShapeEq& wanted)
+{
+    followInputs(ports);
+    return ports.features.shape(wanted.curve, wanted.preset);
+}
+
+/// A correction that fails is replaced again by the one before, so that the
+/// output is not left with stages of two.
+// uses-cert: stamp GOLD 67F2-8581-D5C8-F237
+Done correct(const SceneDeskPorts& ports, const LoadCorrection& wanted,
+             Corrections& corrections)
+{
+    const MixerOutput output = wanted.words.output();
+    const MuteState held = heldFor(ports.desk.scene().output(output));
+    SpeakerCorrection& kept =
+        corrections.at(static_cast<std::size_t>(output));
+    const Done done = ports.corrections.load(wanted.words, held);
+    if (!done) {
+        static_cast<void>(ports.corrections.load(kept, held));
+        return done;
+    }
+    kept = wanted.words;
+    return done;
+}
+
 /// Plays the steps to the target, which the desk then holds.
 // uses-cert: stamp GOLD EE9E-2457-2787-C513
 Done moveTo(const SceneDeskPorts& ports, scene::ScenePlayback& playback,
@@ -173,7 +210,7 @@ Done moveTo(const SceneDeskPorts& ports, scene::ScenePlayback& playback,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2952-916E-802C-1513
+// uses-cert: stamp GOLD 63F5-3054-82C1-DD4E
 SceneDesk::SceneDesk(const SceneDeskPorts& ports)
     : ports_(ports),
       playback_(ports.writers),
@@ -184,22 +221,34 @@ SceneDesk::SceneDesk(const SceneDeskPorts& ports)
 {
 }
 
-// uses-cert: stamp GOLD 601C-26B5-A448-7E7A
+// uses-cert: stamp GOLD 2EB5-8F9A-45DD-077A
 std::expected<void, DspError> SceneDesk::run(const MixCommand& command)
 {
     return readyOf(ports_, playback_).and_then([this, &command] {
         return std::visit(
-            [this](const auto& wanted) { return apply(wanted); }, command);
+            [this](const auto& wanted) {
+                using Wanted = std::decay_t<decltype(wanted)>;
+                if constexpr (std::is_same_v<Wanted, ShapeEq>) {
+                    return shape(ports_, wanted);
+                } else if constexpr (std::is_same_v<Wanted,
+                                                    LoadCorrection>) {
+                    return correct(ports_, wanted, corrections_);
+                } else {
+                    return apply(wanted);
+                }
+            },
+            command);
     });
 }
 
-// uses-cert: stamp GOLD AB8B-192A-1020-0390
+// uses-cert: stamp GOLD 7397-6B2D-CB3F-8B62
 std::expected<void, DspError> SceneDesk::listen(SourceIndex source)
 {
     return playback_.settle().and_then([this, source] {
         const Done done = ports_.desk.listen(source);
         if (done && source != SourceIndex::Beep) {
             source_ = source;
+            optical_.open = true;
             relight();
         }
         followInputs(ports_);
@@ -207,19 +256,19 @@ std::expected<void, DspError> SceneDesk::listen(SourceIndex source)
     });
 }
 
-// uses-cert: stamp GOLD CC8F-AF96-83A0-71A5
+// uses-cert: stamp GOLD 6291-F497-6179-2846
 PlayingSound SceneDesk::playing() const
 {
     const MixScene strips = ports_.desk.scene();
     const bool kept =
-        named_ && named_->strips == withWaiting(strips, waiting_);
+        named_ && named_->strips == withWaiting(strips, optical_.waiting);
     return {strips,
             kept ? std::optional{named_->id} : std::nullopt,
             ports_.desk.listened(), ports_.features.curve(),
-            ports_.features.preset(), optical_};
+            ports_.features.preset(), optical_.wanted, optical_.refused};
 }
 
-// uses-cert: stamp GOLD 7EC2-CF51-5FCA-1A0B
+// uses-cert: stamp GOLD D86D-D1C3-F3C7-8468
 void SceneDesk::seed(const SoundSeed& sound)
 {
     ports_.desk.adopt(sound.scene);
@@ -230,17 +279,17 @@ void SceneDesk::seed(const SoundSeed& sound)
     if (sound.named) {
         named_ = Named{*sound.named, strips};
     }
-    optical_ = sound.optical;
+    optical_.wanted = sound.optical;
     corrections_ = sound.corrections;
     source_ = sound.source;
 }
 
-// uses-cert: stamp GOLD 7B42-ED09-165E-120F
+// uses-cert: stamp GOLD C46A-91CC-11EA-D17B
 std::expected<void, DspError> SceneDesk::restore()
 {
     const MixScene wanted = ports_.desk.scene();
-    if (optical_ == OutputPower::On && !waiting_) {
-        waiting_ = wanted.output(MixerOutput::Toslink).mute;
+    if (optical_.wanted == OutputPower::On && !optical_.waiting) {
+        optical_.waiting = wanted.output(MixerOutput::Toslink).mute;
     }
     ports_.desk.downloaded();
     playback_.reset();
@@ -250,12 +299,16 @@ std::expected<void, DspError> SceneDesk::restore()
         ports_.desk.adopt(wanted);
         return written;
     }
-    return loadChanged(ports_, corrections_);
+    const Done loaded = loadChanged(ports_, corrections_);
+    if (loaded && optical_.open) {
+        relight();
+    }
+    return loaded;
 }
 
 /// The saved source first, so that the radio only ever closes; then the
 /// strips, with the optical output closed.
-// uses-cert: stamp GOLD 44B9-9E73-558B-8814
+// uses-cert: stamp GOLD 3201-1EF1-D2E6-6D95
 std::expected<void, DspError> SceneDesk::write(const MixScene& wanted)
 {
     const Done crossed = source_ == SourceIndex::Radio
@@ -271,23 +324,38 @@ std::expected<void, DspError> SceneDesk::write(const MixScene& wanted)
 
 /// Switches the optical output that waited. One that may not be switched
 /// on stays off and muted.
-// uses-cert: stamp GOLD 4DCA-AA3C-F971-A4B7
+// uses-cert: stamp GOLD 1708-BE7D-7A5A-98FE
 void SceneDesk::relight()
 {
-    const OutputPower on = OutputPower::On;
-    if (!waiting_ || !ports_.writers.power.set(MixerOutput::Toslink, on)) {
+    if (!optical_.waiting) {
         return;
     }
-    const MixScene target = withWaiting(ports_.desk.scene(), waiting_);
+    const auto switched =
+        ports_.writers.power.set(MixerOutput::Toslink, OutputPower::On);
+    optical_.refused = !switched;
+    optical_.due = !switched && mayPass(switched.error());
+    if (!switched) {
+        return;
+    }
+    const MixScene target =
+        withWaiting(ports_.desk.scene(), optical_.waiting);
     const auto steps = scene::transition(
         ports_.desk.scene(), target, ports_.banks.soundingBoost());
     // A failure is undone by the playback; the output waits closed.
     if (moveTo(ports_, playback_, {target, steps})) {
-        waiting_.reset();
+        optical_.waiting.reset();
     }
 }
 
-// uses-cert: stamp GOLD F0AC-820B-7FB5-51D5
+// uses-cert: stamp GOLD DD11-2BE6-9BA8-D192
+void SceneDesk::retryOptical()
+{
+    if (optical_.due && optical_.open && readyOf(ports_, playback_)) {
+        relight();
+    }
+}
+
+// uses-cert: stamp GOLD DE78-3398-6F8B-DB43
 std::expected<void, DspError> SceneDesk::apply(const EditScene& wanted)
 {
     const std::span<const scene::SceneChange> changes = wanted.changes;
@@ -299,13 +367,12 @@ std::expected<void, DspError> SceneDesk::apply(const EditScene& wanted)
     return moveTo(ports_, playback_, {outcome->scene, outcome->steps})
         .transform([this, changes] {
             if (const auto asked = powerAsked(changes)) {
-                optical_ = *asked;
-                waiting_.reset();
+                optical_ = {*asked, std::nullopt, optical_.open};
             }
         });
 }
 
-// uses-cert: stamp GOLD 44EE-EF4F-B72C-F936
+// uses-cert: stamp GOLD 2A9A-CF8A-B21F-84D4
 std::expected<void, DspError> SceneDesk::apply(const RecallScene& wanted)
 {
     const MixScene target =
@@ -316,31 +383,6 @@ std::expected<void, DspError> SceneDesk::apply(const RecallScene& wanted)
     return done.transform([this, &wanted, &target] {
         named_ = Named{wanted.id, target};
     });
-}
-
-// uses-cert: stamp GOLD D961-688D-D3A9-3E69
-std::expected<void, DspError> SceneDesk::apply(const ShapeEq& wanted)
-{
-    followInputs(ports_);
-    return ports_.features.shape(wanted.curve, wanted.preset);
-}
-
-/// A correction that fails is replaced again by the one before, so that the
-/// output is not left with stages of two.
-// uses-cert: stamp GOLD 3EA1-729D-483D-ECD3
-std::expected<void, DspError> SceneDesk::apply(const LoadCorrection& wanted)
-{
-    const MixerOutput output = wanted.words.output();
-    const MuteState held = heldFor(ports_.desk.scene().output(output));
-    SpeakerCorrection& kept =
-        corrections_.at(static_cast<std::size_t>(output));
-    const Done done = ports_.corrections.load(wanted.words, held);
-    if (!done) {
-        static_cast<void>(ports_.corrections.load(kept, held));
-        return done;
-    }
-    kept = wanted.words;
-    return done;
 }
 
 }  // namespace dsp::mixer

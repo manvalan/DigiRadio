@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5CB-DFD7-C15C-68A1
+// uses-cert: stamp-file GOLD B0E4-EA0A-EB5B-64A8
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -78,7 +78,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD F96B-3BC9-6B8C-DFA8
+// uses-cert: stamp GOLD F2DF-8A79-CB8C-3084
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick. The sweeper must outlive the
@@ -108,6 +108,7 @@ private:
     void readChip();
     void refuseForeign();
     void publish();
+    void publishOptical(const PlayingSound& playing);
     void followChip(DspState state);
     void followUpdate();
     [[nodiscard]] std::optional<DspError> heldRefusal(

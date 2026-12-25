@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BE9-F285-95E6-0753
+// uses-cert: stamp-file GOLD D60C-F5B5-E424-41D3
 /// @file
 /// Words of the diag check of the DSP. This file holds values only.
 #pragma once
@@ -24,6 +24,7 @@ inline constexpr char kDspMaintenanceDetail[] = "maintenance";
 inline constexpr char kDspProgramFormat[] = "%.*s prog=%.*s%s";
 /// Added to a pass when the optical transmitter did not confirm.
 inline constexpr char kDspOpticalInDoubt[] = " optical=unknown";
+inline constexpr char kDspOpticalRefused[] = " optical=refused";
 /// Digits of the program digest told.
 inline constexpr int kDspProgramDigits = 8;
 

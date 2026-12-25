@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0930-B24B-3128-B6D6
+// uses-cert: stamp-file GOLD 1A4E-EA49-4311-DA4E
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -8,6 +8,8 @@
 #include <cstdint>
 #include <vector>
 
+#include "dsp/factory_presets.hpp"
+#include "dsp/factory_scenes.hpp"
 #include "dsp/chip_toslink_conditions.hpp"
 #include "dsp/dsp_service_constants.hpp"
 #include "dsp/dsp_task_tick.hpp"
@@ -377,3 +379,58 @@ TEST(DspTaskTick, PublishesWhatTheOpticalOutputIsKnownToBe)
     EXPECT_EQ(bench.snapshot.optical(), dsp::mixer::OpticalState::Unknown);
 }
 
+
+namespace {
+
+/// The desk of the task wants the optical output on and its switch is
+/// busy; the radio is then listened.
+// uses-cert: stamp GOLD C418-A7B8-541E-6D94
+void askOpticalRefused(TaskBench& bench)
+{
+    bench.sound.mixing.scenes.seed({dsp::mixer::factoryScene(
+            dsp::mixer::FactoryScene::Radio), std::nullopt,
+        dsp::factoryCurve(dsp::FactoryPreset::Neutral), std::nullopt,
+        dsp::mixer::OutputPower::On, dsp::SourceIndex::Radio,
+        {dsp::SpeakerCorrection::flat(dsp::MixerOutput::BtSpeaker),
+         dsp::SpeakerCorrection::flat(dsp::MixerOutput::Toslink),
+         dsp::SpeakerCorrection::flat(dsp::MixerOutput::Esp32)}});
+    static_cast<void>(bench.sound.mixing.scenes.restore());
+    bench.sound.mixing.power.refusal = dsp::DspError::Busy;
+    static_cast<void>(
+        bench.served(dsp::SetSourceIndex{dsp::SourceIndex::Radio}));
+}
+
+}  // namespace
+
+/// A refused optical output is published as such and tried again by the
+/// tick, but not while the sound is held.
+// uses-cert: stamp GOLD FD2D-7471-2B05-38DA
+TEST(DspTaskTick, TriesARefusedOpticalOutputAgainWhenNothingHoldsTheSound)
+{
+    TaskBench bench;
+    askOpticalRefused(bench);
+    EXPECT_EQ(bench.snapshot.optical(), dsp::mixer::OpticalState::Refused);
+    bench.sound.mixing.power.refusal.reset();
+    bench.update.receiving = true;
+    bench.task.tick();
+    EXPECT_EQ(bench.snapshot.optical(), dsp::mixer::OpticalState::Refused);
+    bench.update.receiving = false;
+    bench.task.tick();
+    EXPECT_NE(bench.snapshot.optical(), dsp::mixer::OpticalState::Refused);
+}
+
+/// With the analog section off the outputs are closed: the next program
+/// does not switch the optical output on by itself.
+// uses-cert: stamp GOLD EF41-C6B8-1140-8CE6
+TEST(DspTaskTick, AnalogOffClosesTheOutputsForTheOpticalOutput)
+{
+    TaskBench bench;
+    askOpticalRefused(bench);
+    bench.board.power.switchOff();
+    bench.task.tick();
+    ASSERT_EQ(bench.snapshot.latest().state, State::AnalogOff);
+    bench.sound.mixing.power.refusal.reset();
+    bench.sound.mixing.power.asked.clear();
+    static_cast<void>(bench.sound.mixing.scenes.restore());
+    EXPECT_TRUE(bench.sound.mixing.power.asked.empty());
+}

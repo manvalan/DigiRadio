@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C9F-944B-2599-6C64
+// uses-cert: stamp-file GOLD 13A6-AC09-F673-5E6F
 /// @file
 /// The sound the program plays, as the DSP task publishes it.
 #pragma once
@@ -14,7 +14,7 @@
 namespace dsp {
 
 /// Scene, curve and what they come from.
-// uses-cert: stamp GOLD BAE5-4198-2C63-159A
+// uses-cert: stamp GOLD 138D-610F-1CDB-4026
 struct PlayingSound {
     /// Every strip; the level of the speaker is not held here.
     mixer::MixScene scene;
@@ -29,6 +29,8 @@ struct PlayingSound {
     /// Whether the listener wants the optical output on, whatever the
     /// transmitter answered.
     mixer::OutputPower optical;
+    /// The optical output is wanted on and switching it on was refused.
+    bool opticalRefused = false;
 };
 
 }  // namespace dsp

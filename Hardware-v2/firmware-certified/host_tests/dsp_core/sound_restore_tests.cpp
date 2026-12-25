@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3549-CECB-AD28-B383
+// uses-cert: stamp-file GOLD 7E9F-2CAA-EC82-11D8
 /// @file
 /// Host tests of the sound written on a new program: it opens no output,
 /// and the radio is never heard unless it is the source listened.
@@ -198,4 +198,100 @@ TEST(SoundRestore, TheRadioKeepsItsLevelForWhenItIsListenedAgain)
     EXPECT_EQ(bench.radioOnChip(), kWordClosedGain);
     ASSERT_TRUE(bench.mixing.scenes.listen(SourceIndex::Radio));
     EXPECT_EQ(bench.radioOnChip(), kWordDeskTrim);
+}
+
+namespace {
+
+/// The stored sound wants the optical output; a source was listened, so
+/// the outputs are open; then a new program arrives.
+// uses-cert: stamp GOLD A3F5-44CF-D086-ADA7
+void relisten(RestoreBench& bench, OutputPower optical)
+{
+    bench.seed(FactoryScene::Radio, optical, SourceIndex::Radio);
+    static_cast<void>(bench.mixing.scenes.restore());
+    static_cast<void>(bench.mixing.scenes.listen(SourceIndex::Radio));
+    bench.mixing.power.asked.clear();
+    bench.download();
+}
+
+/// The power the optical output plays with.
+// uses-cert: stamp GOLD 3F87-50E9-0C43-C33C
+OutputPower opticalPower(const RestoreBench& bench)
+{
+    return bench.mixing.scenes.playing()
+        .scene.output(MixerOutput::Toslink).power;
+}
+
+}  // namespace
+
+/// Outputs already open: the new program gets the optical output at once.
+// uses-cert: stamp GOLD CD05-46C5-5CAD-ABA1
+TEST(SoundRestore, ANewProgramSwitchesTheWantedOpticalOutputByItself)
+{
+    RestoreBench bench;
+    relisten(bench, OutputPower::On);
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    ASSERT_FALSE(bench.mixing.power.asked.empty());
+    EXPECT_EQ(std::ranges::count(bench.mixing.power.asked, OutputPower::Off),
+              0);
+    EXPECT_EQ(opticalPower(bench), OutputPower::On);
+    EXPECT_FALSE(bench.mixing.scenes.playing().opticalRefused);
+}
+
+// uses-cert: stamp GOLD 30D6-9DB6-5ADB-59AA
+TEST(SoundRestore, AnUnwantedOpticalOutputIsNeverSwitchedOn)
+{
+    RestoreBench bench;
+    relisten(bench, OutputPower::Off);
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    bench.mixing.scenes.retryOptical();
+    ASSERT_TRUE(bench.mixing.scenes.listen(SourceIndex::Radio));
+    EXPECT_TRUE(bench.mixing.power.asked.empty());
+    EXPECT_EQ(opticalPower(bench), OutputPower::Off);
+}
+
+/// With the analog section off the outputs are closed again: the next
+/// program waits for a source to be listened.
+// uses-cert: stamp GOLD 1501-07FE-A47F-B850
+TEST(SoundRestore, ClosedOutputsMakeTheOpticalOutputWaitAgain)
+{
+    RestoreBench bench;
+    relisten(bench, OutputPower::On);
+    bench.mixing.scenes.outputsClosed();
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    bench.mixing.scenes.retryOptical();
+    EXPECT_TRUE(bench.mixing.power.asked.empty());
+    EXPECT_EQ(opticalPower(bench), OutputPower::Off);
+}
+
+/// A refusal that passes is tried again once it has.
+// uses-cert: stamp GOLD D259-A42F-9388-7450
+TEST(SoundRestore, ARefusedOpticalOutputIsReportedAndTriedAgain)
+{
+    RestoreBench bench;
+    relisten(bench, OutputPower::On);
+    bench.mixing.power.refusal = dsp::DspError::Busy;
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    EXPECT_EQ(opticalPower(bench), OutputPower::Off);
+    EXPECT_TRUE(bench.mixing.scenes.playing().opticalRefused);
+    bench.mixing.power.refusal.reset();
+    bench.mixing.scenes.retryOptical();
+    EXPECT_EQ(opticalPower(bench), OutputPower::On);
+    EXPECT_FALSE(bench.mixing.scenes.playing().opticalRefused);
+}
+
+/// A transmitter that does not confirm is not hammered at every tick: the
+/// next source listened asks it again.
+// uses-cert: stamp GOLD 3BC3-03E7-B451-8981
+TEST(SoundRestore, AnOpticalOutputThatFailsWaitsForTheNextSource)
+{
+    RestoreBench bench;
+    relisten(bench, OutputPower::On);
+    bench.mixing.power.refusal = dsp::DspError::ReadbackMismatch;
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    bench.mixing.scenes.retryOptical();
+    EXPECT_EQ(bench.mixing.power.asked.size(), 1);
+    EXPECT_TRUE(bench.mixing.scenes.playing().opticalRefused);
+    ASSERT_TRUE(bench.mixing.scenes.listen(SourceIndex::Radio));
+    EXPECT_EQ(bench.mixing.power.asked.size(), 2);
 }

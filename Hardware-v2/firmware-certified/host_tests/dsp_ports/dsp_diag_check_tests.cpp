@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3470-179C-47CD-2A68
+// uses-cert: stamp-file GOLD AC38-2AEE-103D-C7B0
 /// @file
 /// Host tests of the diag check of the DSP, over the real task tick and the
 /// real registry.
@@ -156,6 +156,16 @@ TEST(DspDiagCheck, TellsAnOpticalOutputInDoubt)
     publishRunningWith(bench.snapshot, dsp::mixer::OpticalState::Unknown);
     expectReading(bench.reading(), Outcome::Passed,
                   runningDetail() + " optical=unknown");
+}
+
+/// An optical output wanted on that was refused is told beside the pass.
+// uses-cert: stamp GOLD 8007-5D83-54C0-BF53
+TEST(DspDiagCheck, TellsARefusedOpticalOutput)
+{
+    CheckBench bench;
+    publishRunningWith(bench.snapshot, dsp::mixer::OpticalState::Refused);
+    expectReading(bench.reading(), Outcome::Passed,
+                  runningDetail() + " optical=refused");
 }
 
 /// A confirmed one is not told.

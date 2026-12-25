@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E38-B915-F10F-0ABD
+// uses-cert: stamp-file GOLD 4636-CAF2-F967-ABE1
 /// @file
 /// What the optical output is known to be.
 #pragma once
@@ -13,6 +13,8 @@ enum class OpticalState : std::uint8_t {
     Unknown,
     Off,
     On,
+    /// Wanted on, and the last try to switch it on was refused.
+    Refused,
 };
 
 }  // namespace dsp::mixer
