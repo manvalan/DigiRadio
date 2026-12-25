@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C996-4D06-9E8C-EA00
+// uses-cert: stamp-file GOLD 50B7-F127-9553-D4C6
 /// @file
 /// Host tests of the crossfade of the listened input of program v6.
 
@@ -249,6 +249,28 @@ TEST_F(Crossfade, ANewFadeSettlesTheFailedOneFirst)
     ASSERT_TRUE(crossfade_.fade(radioScene(), change, flat_));
     EXPECT_EQ(heldIn(phone_.left), kWordClosedGain);
     EXPECT_EQ(heldIn(radio_.left), kWordClosedGain);
+}
+
+/// A failed change is remembered until it is brought back.
+// uses-cert: stamp GOLD AD60-17A6-03D6-38C7
+TEST_F(Crossfade, AFailedChangeIsPendingUntilSettled)
+{
+    EXPECT_FALSE(crossfade_.pending());
+    ASSERT_FALSE(fadeFailingAt(kTransferMidFade));
+    EXPECT_TRUE(crossfade_.pending());
+    ASSERT_TRUE(crossfade_.settle());
+    EXPECT_FALSE(crossfade_.pending());
+}
+
+/// After a download the course of the old program means nothing.
+// uses-cert: stamp GOLD 0CED-32DC-69F5-4137
+TEST_F(Crossfade, ResetForgetsTheFailedChange)
+{
+    ASSERT_FALSE(fadeFailingAt(kTransferMidFade));
+    crossfade_.reset();
+    const auto writes = chip_.bus.writes().size();
+    ASSERT_TRUE(crossfade_.settle());
+    EXPECT_EQ(chip_.bus.writes().size(), writes);
 }
 
 }  // namespace

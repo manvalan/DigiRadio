@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C73-3200-2BBD-98BF
+// uses-cert: stamp-file GOLD D10C-D930-EB52-6568
 /// @file
 /// Writes the input strips of the v6 mixer and the headroom of their sum.
 #pragma once
@@ -17,7 +17,7 @@ namespace dsp::mixer {
 
 /// Writes InVol, InMute and MixHeadroom. It reads nothing back: the caller
 /// says which values the chip holds. The first error ends a command.
-// uses-cert: stamp GOLD F4C9-2B83-0BBD-F3C2
+// uses-cert: stamp GOLD 4324-238F-276F-C90D
 class InputStripWriter {
 public:
     /// Uses both, which must outlive this object.
@@ -47,6 +47,10 @@ public:
 
     /// Steps several inputs together; see GainGlide::run.
     [[nodiscard]] std::expected<void, DspError> glide(
+        std::span<GainLane> lanes);
+
+    /// The same in the larger steps of a repair, kStripRecoveryStep.
+    [[nodiscard]] std::expected<void, DspError> recover(
         std::span<GainLane> lanes);
 
 private:

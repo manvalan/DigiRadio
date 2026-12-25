@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D24-B794-D3F1-B96A
+// uses-cert: stamp-file GOLD FE1D-F0AA-1941-28D6
 /// @file
 /// Gains of v6 strips that move together in small steps.
 
@@ -24,14 +24,15 @@ std::int32_t wayOf(const GainLane& lane)
 }
 
 /// The steps the longest way asks, at least one.
-// uses-cert: stamp GOLD 6B89-FA31-808F-DFCE
-std::int32_t stepsOf(std::span<const GainLane> lanes)
+// uses-cert: stamp GOLD 6729-5D69-939B-02C6
+std::int32_t stepsOf(
+    std::span<const GainLane> lanes, core::Level<core::ddB> largest)
 {
-    constexpr std::int32_t kLargest = kStripGainStep.value();
+    const std::int32_t size = largest.value();
     std::int32_t steps = 1;
     for (const GainLane& lane : lanes) {
         const std::int32_t way = std::abs(wayOf(lane));
-        steps = std::max(steps, (way + kLargest - 1) / kLargest);
+        steps = std::max(steps, (way + size - 1) / size);
     }
     return steps;
 }
@@ -74,10 +75,17 @@ std::expected<ParamWord, DspError> levelWord(core::Level<core::ddB> level)
         .transform([](std::int32_t word) { return ParamWord{word}; });
 }
 
-// uses-cert: stamp GOLD 440A-34FB-A722-E4DF
+// uses-cert: stamp GOLD FEF6-1B7A-20F3-AB47
 std::expected<void, DspError> GainGlide::run(std::span<GainLane> lanes)
 {
-    for (std::int32_t left = stepsOf(lanes); left > 0; --left) {
+    return run(lanes, kStripGainStep);
+}
+
+// uses-cert: stamp GOLD 0E2E-7F8E-6FF7-6D93
+std::expected<void, DspError> GainGlide::run(
+    std::span<GainLane> lanes, core::Level<core::ddB> largest)
+{
+    for (std::int32_t left = stepsOf(lanes, largest); left > 0; --left) {
         const auto done = writeStep(writer_, lanes, left);
         if (!done) {
             return done;
