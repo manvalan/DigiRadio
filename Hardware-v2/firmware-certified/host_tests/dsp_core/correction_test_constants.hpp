@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD BF13-AE1C-3C90-17CF
+// uses-cert: stamp-file GOLD A95F-F2A6-0462-ACED
 /// @file
 /// Poles, terms and points of the speaker correction tests.
 #pragma once
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
 
 #include "core/quantity.hpp"
 
@@ -17,6 +18,11 @@ constexpr double kRadiusOutside = 1.0001;
 
 /// Closer to the circle than the margin allows.
 constexpr double kRadiusWithinMargin = 0.99999999;
+
+/// Steps of 8.24 between a pole and the circle: the closest the margin of an
+/// imported stage still refuses, and the next one, which it accepts.
+constexpr std::int32_t kStepsWithinMargin = 3;
+constexpr std::int32_t kStepsBeyondMargin = 4;
 
 /// Angle of the complex pairs, in radians.
 constexpr double kPoleAngle = 0.7;
