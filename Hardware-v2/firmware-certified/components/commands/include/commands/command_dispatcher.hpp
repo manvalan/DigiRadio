@@ -29,7 +29,7 @@ enum class PresetReason : std::uint8_t {
 /// and BLE front ends ask for a person's commands; the composition and the
 /// alarms ask for the stored preference, which the policy must allow. It
 /// keeps no state of its own.
-// uses-cert: stamp GOLD FE7B-304B-C10A-F3E8
+// uses-cert: stamp GOLD 52A4-AFA5-37EB-4686
 class CommandDispatcher {
 public:
     /// A dispatcher that stores nothing when a person switches off.

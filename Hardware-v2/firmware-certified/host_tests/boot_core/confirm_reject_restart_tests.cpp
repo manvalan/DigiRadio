@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 677B-CEC4-C8F3-B215
+// uses-cert: stamp-file GOLD 80EA-1E55-92ED-9E9F
 /// @file
 /// Host tests of the one restart of a trial image whose rejection failed.
 
@@ -22,10 +22,15 @@ namespace {
 
 using test_time::at;
 
-/// The restart, in the order it must be made after the failed rejection.
+/// A rejection that succeeds: the board is quiet before the image is left.
+const std::vector<std::string> kQuietRejection{
+    "quiet.mute", "quiet.analogOff", "control.reject"};
+
+/// The restart, in the order it must be made after the failed rejection:
+/// the restart quiets the board again on its own.
 const std::vector<std::string> kOrderedRestart{
-    "control.reject", "quiet.mute", "quiet.analogOff", "note.record",
-    "control.restart"};
+    "quiet.mute",     "quiet.analogOff", "control.reject", "quiet.mute",
+    "quiet.analogOff", "note.record",    "control.restart"};
 
 }  // namespace
 
@@ -75,15 +80,16 @@ TEST_F(RejectRestartTest, AFailedRejectionRestartsOnceInOrder)
 }
 
 /// With the restart already noted there is none, and the fault is told.
-// uses-cert: stamp GOLD BF31-860F-9891-B56B
+// uses-cert: stamp GOLD 7D9C-2F57-2C1D-0F7D
 TEST_F(RejectRestartTest, ANotedRestartIsNotMadeAgain)
 {
     control_.failReject();
     boot();
     boot();
-    EXPECT_EQ(log_.countOf("control.reject"), 2U);
-    EXPECT_EQ(log_.countOf("control.restart"), 1U);
-    EXPECT_EQ(log_.countOf("quiet.mute"), 1U);
+    std::vector<std::string> expected{kOrderedRestart};
+    expected.insert(expected.end(), kQuietRejection.begin(),
+                    kQuietRejection.end());
+    EXPECT_EQ(log_.calls(), expected);
     EXPECT_EQ(board_.progress.fault(), boot::ConfirmFault::RejectFailed);
 }
 
@@ -97,12 +103,13 @@ TEST_F(RejectRestartTest, AValidImageIsNeverRejectedNorRestarted)
     EXPECT_TRUE(log_.calls().empty());
 }
 
-/// A rejection that succeeds reboots by itself: no restart is asked.
-// uses-cert: stamp GOLD CB0E-3AE4-A468-CC58
+/// A rejection that succeeds reboots by itself: the output is muted and the
+/// analog domain off before it, and no restart is asked.
+// uses-cert: stamp GOLD 1F74-DC75-7CF0-FD9C
 TEST_F(RejectRestartTest, ASuccessfulRejectionAsksForNoRestart)
 {
     boot();
-    EXPECT_EQ(log_.calls(), std::vector<std::string>{"control.reject"});
+    EXPECT_EQ(log_.calls(), kQuietRejection);
 }
 
 /// The restart itself refuses every image that is not on trial.

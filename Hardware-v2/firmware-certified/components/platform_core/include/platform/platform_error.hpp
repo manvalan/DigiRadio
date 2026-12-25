@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F991-E42A-9244-5CB4
+// uses-cert: stamp-file GOLD 645A-0248-66FD-E58B
 /// @file
 /// Errors that the board drivers report, and the result type they return.
 #pragma once
@@ -34,6 +34,8 @@ enum class PlatformError : std::uint8_t {
     /// The battery is critical and there is no input, so the analog domain
     /// stays off.
     BatteryCritical,
+    /// The board is about to reboot, so nothing new starts.
+    RestartPending,
     /// The command is refused for the channel or source it comes from.
     /// It must stay the last enumerator: tables are sized on it.
     Denied,

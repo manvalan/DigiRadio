@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F424-8DD0-7AB4-683F
+// uses-cert: stamp-file GOLD A8D6-1891-FB7D-42BE
 /// @file
 /// Port to the stored automatic power-on preference of the analog domain.
 #pragma once
@@ -11,7 +11,7 @@ namespace power {
 
 /// The person's automatic power-on preference. It is Off unless a person's
 /// command stored On.
-// uses-cert: stamp GOLD AB08-37E6-76AB-9DDE
+// uses-cert: stamp GOLD 4FA7-18F1-B2D3-8ACE
 class IAnalogPreference {
 public:
     /// Lets the concrete store release its resources.
@@ -22,7 +22,7 @@ public:
     [[nodiscard]] virtual AutoPreference current() const = 0;
 
     /// Stores the preference. Denied unless a person is sending the command:
-    /// On only over HTTP, Off also over BLE.
+    /// On only over HTTP or at the button, Off also over BLE.
     [[nodiscard]] virtual platform::PlatformStatus set(
         const platform::ExplicitCommand& command,
         AutoPreference preference) = 0;

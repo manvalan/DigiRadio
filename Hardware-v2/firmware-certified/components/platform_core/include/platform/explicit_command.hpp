@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB3F-73CB-9FD0-634D
+// uses-cert: stamp-file GOLD 4CB9-E66C-285E-CA86
 /// @file
 /// Proof that a call comes from a person's command.
 #pragma once
@@ -31,14 +31,17 @@ enum class CommandSource : std::uint8_t {
     /// The switch-off on battery with nobody listening. It only ever
     /// switches off.
     IdleGuard,
+    /// A person, on the BOOT button of the board.
+    Button,
 };
 
 /// True when a person is sending the command now. Calls that change stored
 /// data or the preference itself accept no other source.
-// uses-cert: stamp GOLD 913F-F849-5FBB-9132
+// uses-cert: stamp GOLD 78F5-46ED-A784-0E1D
 [[nodiscard]] constexpr bool isPersonCommand(CommandSource source) noexcept
 {
-    return source == CommandSource::Http || source == CommandSource::Ble;
+    return source == CommandSource::Http || source == CommandSource::Ble
+        || source == CommandSource::Button;
 }
 
 class CommandAuthority;

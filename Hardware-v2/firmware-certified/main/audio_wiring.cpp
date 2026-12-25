@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F811-217A-EA08-9FBF
+// uses-cert: stamp-file GOLD 9E44-8173-63A8-2373
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -214,7 +214,7 @@ void startDsp(Board& board)
     static_cast<void>(started.task->task.start());
 }
 
-// uses-cert: stamp GOLD 8ADB-35C1-3E2B-A415
+// uses-cert: stamp GOLD 3BE2-E353-3349-DBE3
 void startAudio(Board& board)
 {
     startRadio(board);
@@ -229,7 +229,7 @@ void startAudio(Board& board)
     static_cast<void>(loadServices(audio.services));
     board.web.members.fs.bind(board.services.loop.fs);
     if (const auto& group = audio.services.sections.group) {
-        board.web.members.services.bind(*group);
+        board.web.members.bound.services.bind(*group);
     }
 }
 

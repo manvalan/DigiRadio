@@ -150,6 +150,7 @@ add_library(boot_core
   ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
+  ../components/boot_core/src/boot_restart_pending.cpp
   ../components/boot_core/src/brownout_tally.cpp
   ../components/boot_core/src/app_identity.cpp
   ../components/boot_core/src/board_ap_secret.cpp
@@ -2043,7 +2044,9 @@ target_link_libraries(endpoint_route_limit_tests PRIVATE boot_shell_fakes
 add_test(NAME endpoint_route_limit_tests COMMAND endpoint_route_limit_tests)
 
 add_executable(analog_endpoint_tests net_api/analog_endpoint_tests.cpp)
-target_link_libraries(analog_endpoint_tests PRIVATE net_api GTest::gtest_main)
+target_include_directories(analog_endpoint_tests PRIVATE platform_core)
+target_link_libraries(analog_endpoint_tests PRIVATE net_api power_core
+  GTest::gtest_main)
 add_test(NAME analog_endpoint_tests COMMAND analog_endpoint_tests)
 add_executable(listen_stop_endpoint_tests net_api/listen_stop_endpoint_tests.cpp)
 target_link_libraries(listen_stop_endpoint_tests PRIVATE net_api GTest::gtest_main)
@@ -4476,6 +4479,39 @@ target_link_libraries(listen_starter_tests PRIVATE composition compose_lib
   svc_sleep GTest::gtest_main)
 add_test(NAME listen_starter_tests COMMAND listen_starter_tests)
 
+# ---- the pending restart port (job 8c) ----
+add_executable(boot_restart_pending_tests
+  boot_core/boot_restart_pending_tests.cpp)
+target_link_libraries(boot_restart_pending_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME boot_restart_pending_tests COMMAND boot_restart_pending_tests)
+
+# Lavoro 1-BT: whether the Bluetooth speaker is listening.
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_speaker_listening.cpp)
+target_sources(bt_api PRIVATE
+  ../components/bt_api/src/speaker_listening_adapter.cpp)
+target_include_directories(bt_api PUBLIC ../components/services/include)
+
+add_executable(bt_listening_tests bt1058/bt_listening_tests.cpp)
+target_include_directories(bt_listening_tests PRIVATE bt1058)
+target_link_libraries(bt_listening_tests PRIVATE bt1058 GTest::gtest_main
+  Threads::Threads)
+add_test(NAME bt_listening_tests COMMAND bt_listening_tests)
+
+add_executable(speaker_port_tests bt_api/speaker_port_tests.cpp)
+target_include_directories(speaker_port_tests PRIVATE bt1058 bt_api)
+target_link_libraries(speaker_port_tests PRIVATE bt_api boot_shell_fakes
+  GTest::gtest_main Threads::Threads)
+add_test(NAME speaker_port_tests COMMAND speaker_port_tests)
+
+add_executable(idle_speaker_tests composition/idle_speaker_tests.cpp)
+target_include_directories(idle_speaker_tests PRIVATE bt1058 bt_api
+  power_core platform_core services composition ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(idle_speaker_tests PRIVATE bt_api boot_shell_fakes
+  composition compose_lib svc_sleep GTest::gtest_main Threads::Threads)
+add_test(NAME idle_speaker_tests COMMAND idle_speaker_tests)
+
 # ---- ordered switch-off and idle switch-off (audio completo) ----
 add_executable(idle_listening_tests composition/idle_listening_tests.cpp)
 target_include_directories(idle_listening_tests PRIVATE power_core
@@ -4495,3 +4531,56 @@ add_test(NAME sleep_off_tests COMMAND sleep_off_tests)
 add_executable(idle_off_tests power_core/idle_off_tests.cpp)
 target_link_libraries(idle_off_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME idle_off_tests COMMAND idle_off_tests)
+
+# ---- the analog gate while a restart is pending (job 8c) ----
+add_executable(analog_gate_restart_tests
+  platform_core/analog_gate_restart_tests.cpp)
+target_include_directories(analog_gate_restart_tests PRIVATE platform_core
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(analog_gate_restart_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME analog_gate_restart_tests COMMAND analog_gate_restart_tests)
+
+# ---- BOOT button after the boot (lavoro8-e-ascolto-bt-boot.md 4.3) -------
+add_library(button_core
+  ../components/button_core/src/button_words.cpp
+  ../components/button_core/src/edge_ring.cpp
+  ../components/button_core/src/gesture_reader.cpp
+  ../components/button_core/src/power_toggle.cpp
+  ../components/button_core/src/button_job.cpp
+  ../components/button_core/src/button_health.cpp)
+target_include_directories(button_core PUBLIC
+  ../components/button_core/include)
+target_link_libraries(button_core PUBLIC core boot_core net_api power_core
+  platform_core)
+
+add_executable(button_words_tests button_core/button_words_tests.cpp)
+target_link_libraries(button_words_tests PRIVATE button_core GTest::gtest_main)
+add_test(NAME button_words_tests COMMAND button_words_tests)
+
+foreach(button_test gesture_reader edge_ring power_toggle button_job
+    button_health)
+  add_executable(${button_test}_tests button_core/${button_test}_tests.cpp)
+  target_link_libraries(${button_test}_tests PRIVATE button_core
+    GTest::gtest_main)
+  add_test(NAME ${button_test}_tests COMMAND ${button_test}_tests)
+endforeach()
+
+# The touch of the button over the real starter and stopper.
+add_executable(button_toggle_tests composition/button_toggle_tests.cpp)
+target_include_directories(button_toggle_tests PRIVATE power_core
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(button_toggle_tests PRIVATE composition compose_lib
+  svc_sleep button_core GTest::gtest_main)
+add_test(NAME button_toggle_tests COMMAND button_toggle_tests)
+
+# The interrupt of the BOOT button over its seam, the test as interrupt.
+target_sources(boot_shell_logic PRIVATE
+  ../components/boot_shell/src/idf_button_edges.cpp)
+target_link_libraries(boot_shell_logic PUBLIC button_core)
+add_executable(idf_button_edges_tests boot_shell/idf_button_edges_tests.cpp)
+target_include_directories(idf_button_edges_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(idf_button_edges_tests PRIVATE boot_shell_logic
+  GTest::gtest_main)
+add_test(NAME idf_button_edges_tests COMMAND idf_button_edges_tests)
