@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FBC-155C-3489-02BA
+// uses-cert: stamp-file GOLD B150-16AE-F874-CF11
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -82,7 +82,7 @@ struct Route {
 ///     Held...      409    409    409           see below
 ///
 /// A held sound answers {"error":"sound_held","reason":...} with stopping,
-/// sleep_fade, dsp_download, ota or restart_pending.
+/// sleep_fade, dsp_download, ota, restart_pending or standby.
 /// The tuner status column follows the legacy GET, which answers 500 with
 /// the reason to every failure of a tuner that is there. Busy is new and
 /// answers 409 in every family.

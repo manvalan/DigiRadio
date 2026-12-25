@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5E9-B285-06F0-3D81
+// uses-cert: stamp-file GOLD 2A31-4AC8-6450-0F1E
 /// @file
 /// Host tests of the one gate of the sound: the reasons, the rule and what
 /// the DSP task refuses.
@@ -83,6 +83,16 @@ std::vector<dsp::AudioCommand> opening()
     return all;
 }
 
+/// Every command that opens or raises the running bench.
+// uses-cert: stamp GOLD D788-D32C-5D7C-55AB
+std::vector<dsp::AudioCommand> openingOnTheBench()
+{
+    std::vector<dsp::AudioCommand> all = opening();
+    all.front() = dsp::SetVolumeDb{kAboveStart};
+    all.erase(std::next(all.begin()));
+    return all;
+}
+
 /// Every command that only closes or lowers.
 // uses-cert: stamp GOLD 4F28-009C-ED3F-BBEE
 std::vector<dsp::AudioCommand> closing()
@@ -133,7 +143,7 @@ TEST(SoundGate, RefusesAVolumeWhenTheCurrentOneIsUnknown)
     EXPECT_TRUE(dsp::opensSound(dsp::SetVolumeDb{kGateLower}, std::nullopt));
 }
 
-// uses-cert: stamp GOLD 9290-9C2F-5932-0FBC
+// uses-cert: stamp GOLD 51A3-E6AA-F732-B12F
 TEST(SoundGate, NamesAnErrorForEachReason)
 {
     EXPECT_EQ(dsp::heldError(HoldReason::Stopping), DspError::HeldStopping);
@@ -142,6 +152,25 @@ TEST(SoundGate, NamesAnErrorForEachReason)
         dsp::heldError(HoldReason::DspDownload), DspError::HeldDspDownload);
     EXPECT_EQ(dsp::heldError(HoldReason::Ota), DspError::HeldOta);
     EXPECT_EQ(dsp::heldError(HoldReason::Restart), DspError::HeldRestart);
+    EXPECT_EQ(dsp::heldError(HoldReason::Standby), DspError::HeldStandby);
+}
+
+/// In standby nothing opens or raises and nothing reaches the chip, while
+/// what closes or lowers passes.
+// uses-cert: stamp GOLD 9754-3A4B-EF1F-4605
+TEST(SoundGate, TheStandbyHoldsWhatOpens)
+{
+    TaskBench bench;
+    bench.task.tick();
+    bench.hold.hold(HoldReason::Standby);
+    const auto before = bench.board.bus.writes().size();
+    for (const auto& command : openingOnTheBench()) {
+        EXPECT_EQ(bench.served(command).error(), DspError::HeldStandby)
+            << command.index();
+    }
+    EXPECT_EQ(bench.board.bus.writes().size(), before);
+    EXPECT_TRUE(bench.served(dsp::Mute{}));
+    EXPECT_TRUE(bench.served(dsp::SetVolumeDb{kBelowStart}));
 }
 
 // uses-cert: stamp GOLD A4D2-1ECE-0ACF-3C20

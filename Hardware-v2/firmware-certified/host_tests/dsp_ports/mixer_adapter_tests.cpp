@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 42FC-9CDF-3C85-7F41
+// uses-cert: stamp-file GOLD 6450-3937-6CFA-D731
 /// @file
 /// Host tests of the mixer over the DSP task.
 
@@ -235,7 +235,7 @@ TEST(MixerAdapter, TellsASupplyLostWhileSending)
 
 /// A command refused by the gate tells the reason of the hold.
 // NOLINTNEXTLINE
-// uses-cert: stamp GOLD 5B27-CA77-D207-C857
+// uses-cert: stamp GOLD 6DB0-F196-BFF4-6983
 TEST(MixerAdapter, TellsWhyTheSoundIsHeld)
 {
     constexpr std::array kTold{
@@ -247,7 +247,9 @@ TEST(MixerAdapter, TellsWhyTheSoundIsHeld)
                   api::PortFailure::HeldDspDownload},
         std::pair{dsp::DspError::HeldOta, api::PortFailure::HeldOta},
         std::pair{dsp::DspError::HeldRestart,
-                  api::PortFailure::HeldRestart}};
+                  api::PortFailure::HeldRestart},
+        std::pair{dsp::DspError::HeldStandby,
+                  api::PortFailure::HeldStandby}};
     for (const auto& [cause, told] : kTold) {
         MixerBench bench;
         bench.run();

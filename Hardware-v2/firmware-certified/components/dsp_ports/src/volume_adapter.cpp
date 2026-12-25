@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E0B-A7B8-295A-6AD9
+// uses-cert: stamp-file GOLD ACF2-4765-65DB-E63A
 /// @file
 /// Volume of the services over the DSP task.
 
@@ -21,7 +21,7 @@ constexpr std::array kNotReadyCauses{dsp::DspError::NotPowered,
     dsp::DspError::CoreNotRunning, dsp::DspError::Busy,
     dsp::DspError::HeldStopping, dsp::DspError::HeldSleepFade,
     dsp::DspError::HeldDspDownload, dsp::DspError::HeldOta,
-    dsp::DspError::HeldRestart};
+    dsp::DspError::HeldRestart, dsp::DspError::HeldStandby};
 
 /// Failures that mean no answer came in time.
 constexpr std::array kTimeoutCauses{

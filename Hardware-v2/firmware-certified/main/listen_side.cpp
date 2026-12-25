@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7203-A661-20DE-9932
+// uses-cert: stamp-file GOLD 94A6-88C2-AE42-2D56
 /// @file
 /// The listening side over its parts.
 #include "listen_side.hpp"
@@ -8,7 +8,7 @@
 
 namespace firmware {
 
-// uses-cert: stamp GOLD B906-2032-5FBB-91B1
+// uses-cert: stamp GOLD 8778-A5D8-97F4-054E
 ListenSideParts listenPartsOf(
     const core::IMonotonicClock& uptime, AudioSide& audio, PowerStores& power,
     const ServicesViews& views) noexcept
@@ -18,17 +18,26 @@ ListenSideParts listenPartsOf(
             {audio.services.listening.standby, power.status,
              power.side.battery(), views.system.update,
              views.power.speaker},
-            {power.restartPending, audio.dsp.exchange.gate.stopping}};
+            {power.restartPending, audio.dsp.exchange.gate.stopping,
+             audio.dsp.exchange.gate.standby}};
+}
+
+// uses-cert: stamp GOLD 2FD9-970B-23FF-67EA
+composition::CutoffPorts cutoffPortsOf(AudioSide& audio,
+    const boot::IOtaState& update, svc::ISleepControl& sleep) noexcept
+{
+    return {audio.services.listening.standby, update, sleep,
+            audio.dsp.exchange.gate.standby};
 }
 
 /// The station asked with a switch-on goes to the memory the resume reads.
-// uses-cert: stamp GOLD 7962-6187-5870-016F
+// uses-cert: stamp GOLD 3CF3-531E-466F-5DFD
 ListenSide::ListenSide(const ListenSideParts& parts,
                        svc::ISleepControl& sleep) noexcept
     : clock(parts.uptime),
       last(parts.choice, clock),
       quiet({parts.idle.standby, parts.dispatcher, parts.control,
-             parts.guards.stopping}),
+             parts.guards.stopping, parts.guards.standby}),
       starter(composition::ListenPorts{parts.dispatcher, parts.control, last,
                                        parts.preference, quiet,
                                        parts.guards.restart}),

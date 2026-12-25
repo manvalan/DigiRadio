@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 078E-6523-D577-EB10
+// uses-cert: stamp-file GOLD 633D-F9C3-A610-448F
 /// @file
 /// Words of the diag check of the DSP. This file holds values only.
 #pragma once
@@ -41,10 +41,10 @@ inline constexpr std::array kDspErrorDetails{
     "option_mismatch",  "busy",              "outcome_unknown",
     "unstable",         "readback_mismatch", "foreign_program",
     "held_stopping",    "held_sleep_fade",   "held_dsp_download",
-    "held_ota",         "held_restart"};
+    "held_ota",         "held_restart",      "held_standby"};
 
 static_assert(kDspErrorDetails.size()
-                  == static_cast<std::size_t>(dsp::DspError::HeldRestart) + 1,
+                  == static_cast<std::size_t>(dsp::DspError::HeldStandby) + 1,
               "a DspError was added or removed: review the words");
 
 }  // namespace dsp_ports

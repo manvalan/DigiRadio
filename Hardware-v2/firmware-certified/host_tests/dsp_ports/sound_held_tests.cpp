@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F88-E93B-3839-BFD6
+// uses-cert: stamp-file GOLD E074-BF97-8B44-43F1
 /// @file
 /// Host tests of a held sound as the ports of the DSP tell it.
 
@@ -23,7 +23,8 @@ constexpr std::array kTold{
     std::pair{DspError::HeldSleepFade, PortFailure::HeldSleepFade},
     std::pair{DspError::HeldDspDownload, PortFailure::HeldDspDownload},
     std::pair{DspError::HeldOta, PortFailure::HeldOta},
-    std::pair{DspError::HeldRestart, PortFailure::HeldRestart}};
+    std::pair{DspError::HeldRestart, PortFailure::HeldRestart},
+    std::pair{DspError::HeldStandby, PortFailure::HeldStandby}};
 
 }  // namespace
 

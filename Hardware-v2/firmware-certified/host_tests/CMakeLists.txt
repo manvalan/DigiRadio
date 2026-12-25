@@ -4377,6 +4377,7 @@ add_executable(app_contract_tests
 target_include_directories(app_contract_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
   ${CMAKE_CURRENT_SOURCE_DIR}/net_api
+  ${CMAKE_CURRENT_SOURCE_DIR}/power_core
   ${CMAKE_CURRENT_SOURCE_DIR}/services ../main
   ../components/radio_api/include ../components/composition/include)
 target_compile_definitions(app_contract_tests PRIVATE

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC20-65AD-02E1-5831
+// uses-cert: stamp-file GOLD AE85-C15E-959B-BE6B
 /// @file
 /// Values of the tests of the composed mixer route.
 #pragma once
@@ -30,5 +30,8 @@ constexpr char kCloseAndLower[] =
     R"("outputs":[{"id":"bt_speaker","level_db":-50,"muted":true}]})";
 constexpr char kOpenRadio[] =
     R"({"inputs":[{"id":"radio","muted":false}]})";
+
+/// A volume of the audio profile above the chip's, in dB as a body gives it.
+constexpr char kLoudProfileDb[] = "-5";
 
 }  // namespace app_test

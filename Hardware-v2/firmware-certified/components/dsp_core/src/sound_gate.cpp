@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A41-D5AD-AF82-ACA5
+// uses-cert: stamp-file GOLD 019B-E100-C6AE-0E20
 /// @file
 /// Closing and lowering pass; everything else opens.
 
@@ -63,10 +63,10 @@ struct Opens {
 /// The errors, in the order of HoldReason.
 constexpr std::array kHeldErrors{DspError::HeldStopping,
     DspError::HeldSleepFade, DspError::HeldDspDownload, DspError::HeldOta,
-    DspError::HeldRestart};
+    DspError::HeldRestart, DspError::HeldStandby};
 
 static_assert(kHeldErrors.size()
-                  == std::to_underlying(HoldReason::Restart) + 1,
+                  == std::to_underlying(HoldReason::Standby) + 1,
               "every reason needs its error");
 
 }  // namespace

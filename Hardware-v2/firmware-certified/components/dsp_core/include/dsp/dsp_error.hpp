@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37DC-7AD1-D686-D1A9
+// uses-cert: stamp-file GOLD 9390-0B32-84DD-A629
 /// @file
 /// Failure causes of the ADAU1452 code.
 #pragma once
@@ -37,6 +37,7 @@ enum class DspError : std::uint8_t {
     HeldDspDownload,
     HeldOta,
     HeldRestart,
+    HeldStandby,
 };
 
 }  // namespace dsp

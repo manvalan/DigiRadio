@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71A9-5F8A-390A-00B0
+// uses-cert: stamp-file GOLD 0EAF-B3B7-1C43-1C23
 /// @file
 /// The listening side: the switch-on by listening, the ordered switch-off
 /// and the idle switch-off.
@@ -7,6 +7,7 @@
 #include "core/restart_pending.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "compose/monotonic_millis_clock.hpp"
+#include "composition/battery_cutoff.hpp"
 #include "composition/idle_off_keeper.hpp"
 #include "composition/listen_starter.hpp"
 #include "composition/listen_stopper.hpp"
@@ -39,12 +40,14 @@ struct IdleSources {
 };
 
 /// What refuses or holds the sound around a switch.
-// uses-cert: stamp GOLD 2F12-E97C-D652-C7ED
+// uses-cert: stamp GOLD 6512-337B-81A9-0024
 struct ListenGuards {
     /// Whether the board is about to reboot.
     const core::IRestartPending& restart;
     /// Holds the sound while the ordered switch-off runs.
     svc::ISoundHold& stopping;
+    /// Holds the sound while the standby is taken.
+    svc::ISoundHold& standby;
 };
 
 /// What the listening side is built over. All of it outlives the side.
@@ -75,8 +78,12 @@ struct ServicesViews;
     const core::IMonotonicClock& uptime, AudioSide& audio, PowerStores& power,
     const ServicesViews& views) noexcept;
 
+/// What the battery cut-off acts on out of the audio side.
+[[nodiscard]] composition::CutoffPorts cutoffPortsOf(AudioSide& audio,
+    const boot::IOtaState& update, svc::ISleepControl& sleep) noexcept;
+
 /// The starter, the stopper and the idle keeper over one quiet sequence.
-// uses-cert: stamp GOLD D470-3EDF-50C0-62CE
+// uses-cert: stamp GOLD 5EC5-6358-B19F-E146
 struct ListenSide {
     /// Builds them; touches nothing. The stop ends that sleep.
     ListenSide(const ListenSideParts& parts,

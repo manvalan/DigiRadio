@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B859-E940-55AA-4978
+// uses-cert: stamp-file GOLD B8C4-7BE7-3265-B70E
 /// @file
 /// The mixer of the app over what main/ composes: the route, the recording
 /// port, the DSP adapter and the DSP task on a fake chip.
@@ -8,12 +8,16 @@
 #include <string>
 
 #include "api/mixer_endpoint.hpp"
+#include "composition/quiet_sequence.hpp"
 #include "dsp/audio_constants.hpp"
 #include "dsp/fixed_point.hpp"
 #include "dsp/path_constants.hpp"
 #include "dsp_ports/level_meters_adapter.hpp"
+#include "dsp_ports/sound_hold_adapter.hpp"
+#include "fake_analog_preference.hpp"
 #include "main_glue/app_contract_rig.hpp"
 #include "main_glue/mixer_glue_constants.hpp"
+#include "power/listening_constants.hpp"
 #include "safeload_log.hpp"
 
 namespace {
@@ -21,7 +25,7 @@ namespace {
 using app_test::AppRadio;
 
 /// The composed radio with its mixer route.
-// uses-cert: stamp GOLD ACC1-0D8C-BBD9-9AFF
+// uses-cert: stamp GOLD FFF4-89AE-76B3-C5D6
 struct MixedRadio {
     // uses-cert: stamp GOLD 1534-2741-0F73-B2AB
     explicit MixedRadio(glue_test::Board& board) : radio(board) {}
@@ -51,13 +55,123 @@ struct MixedRadio {
         return words.empty() ? -1 : words.back();
     }
 
+    /// Ticks the task again, after a look at the bus.
+    // uses-cert: stamp GOLD 6B6A-1FEC-4BF3-8A1A
+    void restart()
+    {
+        radio.chip.thread = std::jthread(dsp_ports::test::runTask,
+                                         std::ref(radio.chip.bench.task));
+    }
+
     AppRadio radio;
     dsp_ports::LevelMetersAdapter meters{radio.chip.bench.snapshot,
         radio.chip.bench.demand, radio.chip.bench.board.clock};
     api::MixerEndpoint route{{radio.ports.mixer, meters}, radio.gate};
 };
 
+/// An analog domain whose switch-off fails: it stays on.
+// uses-cert: stamp GOLD 7BAF-2391-8C2A-4A8E
+class StuckOn final : public power::IAnalogControl {
+public:
+    // uses-cert: stamp GOLD 502D-D267-3D2A-A3CC
+    platform::PlatformStatus turnOn(const platform::ExplicitCommand&,
+                                    core::Instant<core::ms>) override
+    {
+        return {};
+    }
+
+    // uses-cert: stamp GOLD ACD6-490C-5DCC-19F8
+    platform::PlatformStatus turnOff(
+        const platform::ExplicitCommand&) override
+    {
+        return std::unexpected(platform::PlatformError::Driver);
+    }
+
+    // uses-cert: stamp GOLD 9F7D-D8C4-E1AE-361C
+    power::AnalogStatus state(core::Instant<core::ms>) const override
+    {
+        return {power::AnalogState::On, {}, {}, {}};
+    }
+};
+
+/// The composed radio with the ordered switch-off of main/ over the gate.
+// uses-cert: stamp GOLD 2D7C-8725-DCBE-3040
+struct StandbyRadio : MixedRadio {
+    using MixedRadio::MixedRadio;
+
+    /// A person's stop whose cut fails: the radio stays in standby, on.
+    // uses-cert: stamp GOLD 218B-2933-EF36-FD12
+    void stopWithAFailedCut()
+    {
+        const core::Instant<core::ms> now{core::Delay<core::ms>{0}};
+        quiet.begin(
+            {power::OffCause::Person, commands::Channel::Http}, now);
+        quiet.tick(now + power::kQuietSettle);
+    }
+
+    power_test::FakeAnalogPreference preference;
+    commands::CommandDispatcher dispatcher{preference};
+    StuckOn domain;
+    dsp_ports::SoundHoldAdapter stopping{
+        radio.chip.bench.hold, dsp::HoldReason::Stopping};
+    dsp_ports::SoundHoldAdapter standby{
+        radio.chip.bench.hold, dsp::HoldReason::Standby};
+    composition::QuietSequence quiet{{radio.side.listening.standby,
+        dispatcher, domain, stopping, standby}};
+};
+
+/// The body of a write refused in standby.
+constexpr std::string_view kHeldInStandby =
+    R"({"error":"sound_held","reason":"standby"})";
+
 }  // namespace
+
+/// In standby a change that opens is told why and nothing reaches the chip.
+// uses-cert: stamp GOLD 604C-77F6-2A13-85F6
+TEST(AppMixerContract, StandbyTakesNothingThatOpens)
+{
+    glue_test::Board board;
+    StandbyRadio standing(board);
+    standing.stopWithAFailedCut();
+    standing.stop();
+    const auto& bus = standing.radio.chip.bench.board.bus;
+    const auto before = bus.writes().size();
+    standing.restart();
+
+    const auto opened =
+        standing.ask(boot::HttpMethod::Put, app_test::kOpenRadio);
+    const auto raised =
+        standing.ask(boot::HttpMethod::Put, app_test::kRaiseSpeaker);
+    const auto profile = standing.radio.put(app_test::appBody(
+        standing.radio.get().body, app_test::kLoudProfileDb));
+    standing.stop();
+
+    EXPECT_EQ(opened.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(opened.body, kHeldInStandby);
+    EXPECT_EQ(raised.body, kHeldInStandby);
+    EXPECT_EQ(profile.body, kHeldInStandby);
+    EXPECT_EQ(bus.writes().size(), before);
+}
+
+/// The wake-up of a person opens the sound its own hold was keeping shut,
+/// and from then on the same change passes.
+// uses-cert: stamp GOLD 9F87-C6CB-51BF-B611
+TEST(AppMixerContract, TheWakeUpOpensAndThenTheSameChangePasses)
+{
+    glue_test::Board board;
+    StandbyRadio standing(board);
+    standing.stopWithAFailedCut();
+
+    standing.quiet.playAsked();
+
+    EXPECT_FALSE(standing.radio.side.listening.standby.held());
+    const auto woken = standing.ask(boot::HttpMethod::Get).body;
+    EXPECT_NE(woken.find(R"("id":"radio","level_db":0.0,"muted":false)"),
+              std::string::npos) << woken;
+    EXPECT_EQ(
+        standing.ask(boot::HttpMethod::Put, app_test::kRaiseSpeaker).status,
+        boot::HttpStatus::Ok);
+}
 
 /// A request moves the trim, the source mute and the speaker, and no more.
 // uses-cert: stamp GOLD 081C-F060-FEE6-381D

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DF7-D2F6-1477-0E89
+// uses-cert: stamp-file GOLD 7618-C678-0435-1E58
 /// @file
 /// Mute, wait on the tick, switch off.
 #include "composition/quiet_sequence.hpp"
@@ -13,13 +13,13 @@ namespace composition {
 static_assert(power::kQuietSettle >= svc::kSourceMuteSettle,
               "the supplies must outlast the slew of the mute");
 
-// uses-cert: stamp GOLD FA21-E735-FCE3-60FD
+// uses-cert: stamp GOLD 31DD-DACD-335A-7940
 QuietSequence::QuietSequence(const QuietPorts& ports) noexcept
     : ports_{ports}
 {
 }
 
-// uses-cert: stamp GOLD 58E0-FAEC-25E0-AE71
+// uses-cert: stamp GOLD FD2D-653B-A665-E5F6
 void QuietSequence::begin(
     const OffRequest& request, core::Instant<core::ms> now)
 {
@@ -36,23 +36,31 @@ void QuietSequence::begin(
     silence();
 }
 
-// uses-cert: stamp GOLD 5600-7463-2675-0B52
+// uses-cert: stamp GOLD 0D2F-8A9F-B91D-98B0
 void QuietSequence::tick(core::Instant<core::ms> now)
 {
     const std::lock_guard held{mutex_};
-    if (!muting_ || now - muting_->since < power::kQuietSettle) {
+    if (!muting_) {
+        followSupply(now);
+        return;
+    }
+    if (now - muting_->since < power::kQuietSettle) {
         return;
     }
     const OffRequest request = muting_->request;
     muting_.reset();
-    // The next power-on forgets the standby: nothing to reopen.
-    hold_ = Hold::None;
     cut(request, now);
-    // The supplies are off: there is nothing left to open.
+    // The next power-on forgets the standby: nothing to reopen. One still
+    // held kept its supplies, so it is still to be reopened.
+    if (!ports_.output.held()) {
+        hold_ = Hold::None;
+    }
+    // Only the standby keeps the sound held from here on.
     ports_.stopping.release();
+    followSupply(now);
 }
 
-// uses-cert: stamp GOLD 1053-E539-D5C2-B005
+// uses-cert: stamp GOLD 1B05-56B2-744A-CA55
 void QuietSequence::playAsked()
 {
     const std::lock_guard held{mutex_};
@@ -60,42 +68,45 @@ void QuietSequence::playAsked()
     muting_.reset();
     // Who closed reopens: released first, or the reopening is refused.
     ports_.stopping.release();
+    ports_.standbyHold.release();
     if (std::exchange(hold_, Hold::None) == Hold::Ours) {
         // A failed reopening is retried by the source sync.
         static_cast<void>(ports_.output.leave());
     }
 }
 
-// uses-cert: stamp GOLD 241A-3B4E-CC45-CDE7
+// uses-cert: stamp GOLD E52A-DA27-C2D1-C030
 void QuietSequence::note(power::OffCause cause) noexcept
 {
     lastOff_ = cause;
 }
 
-// uses-cert: stamp GOLD C4FB-324A-6E0F-D158
+// uses-cert: stamp GOLD 2422-5CBB-4C75-28E5
 bool QuietSequence::stopping() const
 {
     const std::lock_guard held{mutex_};
     return muting_.has_value();
 }
 
-// uses-cert: stamp GOLD 6D8B-2236-3B1A-3112
+// uses-cert: stamp GOLD 389D-F06F-4358-CE58
 power::OffCause QuietSequence::lastOff() const noexcept
 {
     return lastOff_;
 }
 
-// uses-cert: stamp GOLD 537D-459A-BF23-7813
+// uses-cert: stamp GOLD 9D7F-D372-224B-C110
 PlayCount QuietSequence::plays() const noexcept
 {
     return plays_;
 }
 
-// uses-cert: stamp GOLD 1CB1-E805-982A-96FA
+// uses-cert: stamp GOLD A427-7029-CB0A-73F8
 void QuietSequence::silence()
 {
     // Held first: from here on nothing opens the sound.
     ports_.stopping.hold();
+    ports_.standbyHold.hold();
+    seenOff_ = false;
     // A standby already held is someone else's: it is not ours to reopen.
     if (ports_.output.held()) {
         return;
@@ -103,7 +114,19 @@ void QuietSequence::silence()
     hold_ = ports_.output.enter() ? Hold::Ours : Hold::None;
 }
 
-// uses-cert: stamp GOLD BF33-4BE1-9AFF-46CC
+// uses-cert: stamp GOLD CFB7-FF2D-F1DF-2CD3
+void QuietSequence::followSupply(core::Instant<core::ms> now)
+{
+    const power::AnalogState domain = ports_.control.state(now).state;
+    if (domain == power::AnalogState::Off) {
+        seenOff_ = true;
+    } else if (domain == power::AnalogState::On && seenOff_) {
+        seenOff_ = false;
+        ports_.standbyHold.release();
+    }
+}
+
+// uses-cert: stamp GOLD 7E97-F591-B573-7BE6
 void QuietSequence::cut(
     const OffRequest& request, core::Instant<core::ms> now)
 {

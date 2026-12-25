@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A47-6181-A547-A51A
+// uses-cert: stamp-file GOLD 295C-60EE-BF59-5897
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -421,7 +421,7 @@ void runPlatformSteps(Board& board)
 /// continue. U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up. The restart after
 /// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD D07C-97A3-217C-B0AD
+// uses-cert: stamp GOLD 3B91-6EBA-9786-0630
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -432,8 +432,8 @@ void startServices(Board& board)
         .charge = power::ChargeSafety::fromBoot(
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot,
-        .cutoff = {services.audio.services.listening.standby,
-                   board.base.roaming.update, services.loop.desk},
+        .cutoff = cutoffPortsOf(services.audio, board.base.roaming.update,
+                                services.loop.desk),
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
                       &services.api.board.electrical.observer,
