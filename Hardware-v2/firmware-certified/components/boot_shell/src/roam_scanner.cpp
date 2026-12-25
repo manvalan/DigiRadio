@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E98-7487-F3EE-DEE8
+// uses-cert: stamp-file GOLD 1BDB-F544-0DDC-D3FE
 /// @file
 /// Turn, start and bounded wait of the scan of the roaming.
 
@@ -10,13 +10,13 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 99BF-FF1E-E91A-DB0B
+// uses-cert: stamp GOLD 224B-BFB0-6A5B-D8B2
 RoamScanner::RoamScanner(IEspRoamScanApi& api, ScanTurn& turn) noexcept
     : api_(api), turn_(turn)
 {
 }
 
-// uses-cert: stamp GOLD 9599-324A-DE00-FE09
+// uses-cert: stamp GOLD EDE4-86AC-E8AC-FC00
 EspResult<std::vector<boot::ApCandidate>> RoamScanner::scan(
     core::Delay<core::ms> limit)
 {
@@ -24,16 +24,30 @@ EspResult<std::vector<boot::ApCandidate>> RoamScanner::scan(
     if (!number) {
         return std::unexpected(kEspErrWifiState);
     }
-    auto nodes = scanInTurn(*number, limit);
+    auto nodes = finish(*number, api_.start(), limit);
     turn_.release();
     return nodes;
 }
 
-// uses-cert: stamp GOLD BBEC-31D7-1D7E-AAB9
-EspResult<std::vector<boot::ApCandidate>> RoamScanner::scanInTurn(
-    TurnNumber number, core::Delay<core::ms> limit)
+// uses-cert: stamp GOLD 8652-9867-F0CA-A2AF
+EspResult<std::vector<boot::ApCandidate>> RoamScanner::scanNamed(
+    std::string_view ssid, core::Delay<core::ms> limit)
 {
-    if (const auto started = api_.start(); !started) {
+    const auto number = turn_.tryTake();
+    if (!number) {
+        return std::unexpected(kEspErrWifiState);
+    }
+    auto nodes = finish(*number, api_.startNamed(ssid), limit);
+    turn_.release();
+    return nodes;
+}
+
+// uses-cert: stamp GOLD 41E0-CC3E-6C80-0D63
+EspResult<std::vector<boot::ApCandidate>> RoamScanner::finish(
+    TurnNumber number, const EspResult<void>& started,
+    core::Delay<core::ms> limit)
+{
+    if (!started) {
         return std::unexpected(started.error());
     }
     const ScanProgress end = awaitScan(api_, turn_, number, limit);

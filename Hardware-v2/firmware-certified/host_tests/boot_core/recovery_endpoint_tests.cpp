@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A772-690C-6620-ED82
+// uses-cert: stamp-file GOLD D21E-7209-0A9F-B55D
 /// @file
 /// Host tests of the recovery endpoint that boots the safe image on request.
 
@@ -11,6 +11,7 @@
 #include "boot/http_types.hpp"
 #include "boot/recovery_endpoint.hpp"
 #include "boot/slot_info.hpp"
+#include "fake_safe_switch_note.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 
@@ -52,7 +53,7 @@ boot::HttpRequest requestWith(boot::HttpMethod method)
 }  // namespace
 
 /// Fixture of the recovery endpoint on a board whose slots the test sets up.
-// uses-cert: stamp GOLD C06B-1872-7357-5D92
+// uses-cert: stamp GOLD DD77-6A13-F963-99DC
 class RecoveryEndpointTest : public ::testing::Test {
 protected:
     /// Board in which the production image runs and the safe image is idle.
@@ -69,9 +70,11 @@ protected:
     fakes::CallLog log_;
     fakes::FakeSlotTable slots_{log_};
     fakes::FakeBootControl control_{log_};
+    fakes::FakeSafeSwitchNote note_{log_};
     boot::InstallStatusCell install_;
     boot::SafeSlotArbiter arbiter_;
-    boot::RecoveryEndpoint endpoint_{slots_, control_, install_, arbiter_};
+    boot::RecoveryEndpoint endpoint_{slots_, control_, install_,
+                                     {arbiter_, note_}};
 };
 
 /// With an idle safe image, the board boots it and restarts after the answer.
@@ -190,14 +193,15 @@ TEST_F(RecoveryEndpointTest, ASlotBeingRewrittenIsNotBooted)
 }
 
 /// While the slot is intact, or the installer rests, the request restarts.
-// uses-cert: stamp GOLD 3674-1DDA-71E0-C615
+// uses-cert: stamp GOLD 487C-FBBD-274E-96E8
 TEST_F(RecoveryEndpointTest, AnIntactSlotIsBootedWhateverTheInstallerDoes)
 {
     setUpSafeIdle();
     for (const boot::InstallStage stage : kOtherStages) {
         fakes::FakeBootControl control{log_};
         boot::SafeSlotArbiter arbiter;
-        boot::RecoveryEndpoint endpoint{slots_, control, install_, arbiter};
+        boot::RecoveryEndpoint endpoint{slots_, control, install_,
+                                        {arbiter, note_}};
         install_.set({stage, std::nullopt, boot::CardSlot::Unknown});
 
         const auto response =

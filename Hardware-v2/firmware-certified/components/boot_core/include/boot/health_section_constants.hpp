@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40C8-1D76-383F-B904
+// uses-cert: stamp-file GOLD D90F-99DF-885C-293F
 /// @file
 /// Limits of the health sections and the names they cannot take.
 #pragma once
@@ -71,6 +71,7 @@ constexpr auto kReservedHealthNames = std::to_array<std::string_view>({
     kJsonUptimeField,
     kJsonWifiField,
     kJsonWifiStateField,
+    kJsonWifiOriginField,
     kJsonHttpField,
     kJsonConfirmedField,
     kJsonHistoryWriteField,

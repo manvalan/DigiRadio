@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED6A-7980-7E4D-275A
+// uses-cert: stamp-file GOLD DCB9-B585-86C3-E1AB
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -241,5 +241,17 @@ constexpr std::size_t kPassphraseFieldBytes = 64;
 
 /// Value of a field byte that no copy has written.
 constexpr std::uint8_t kUnwrittenByte = 170;
+
+/// Step of the ticks of the station plan tests, in milliseconds.
+constexpr std::uint32_t kPlanStepMs = 1000;
+
+/// Past the grace and the first backoff: one retry has been made.
+constexpr std::uint32_t kPlanFirstRetryMs = 22000;
+
+/// Long enough for several retries.
+constexpr std::uint32_t kPlanLongMs = 200000;
+
+/// An address of the station.
+constexpr char kPlanAddress[] = "192.168.1.20";
 
 }  // namespace boot_shell_test

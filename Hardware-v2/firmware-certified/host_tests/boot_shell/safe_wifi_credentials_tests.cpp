@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E36-1F63-0740-785B
+// uses-cert: stamp-file GOLD BFBA-C3AE-3049-E50C
 /// @file
 /// Tests of SafeWifiCredentials: read-only access to the safe Wi-Fi keys.
 #include <gtest/gtest.h>
@@ -208,4 +208,17 @@ TEST_F(SafeWifiFixture, SessionIsClosedWhenTheValueIsRefused)
 
     EXPECT_EQ(nvs_.state.counts.closes, 1);
     EXPECT_TRUE(nvs_.state.openSessions.empty());
+}
+
+/// A board whose safe namespace was never written saved no network there: it
+/// is not a store that cannot be read.
+// uses-cert: stamp GOLD 5B0C-0C39-E103-5EBC
+TEST_F(SafeWifiFixture, AMissingNamespaceHasNoNetwork)
+{
+    nvs_.state.faults.open = boot_shell::kEspErrNvsNotFound;
+
+    const auto credentials = source_.read();
+
+    ASSERT_FALSE(credentials.has_value());
+    EXPECT_EQ(credentials.error(), CredError::SsidMissing);
 }

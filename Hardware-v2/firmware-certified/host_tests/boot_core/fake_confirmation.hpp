@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED16-7666-320E-EBD6
+// uses-cert: stamp-file GOLD 2519-71ED-5F59-F840
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -8,6 +8,7 @@
 #include <expected>
 #include <vector>
 
+#include "fake_safe_switch_note.hpp"
 #include "boot/analog_view.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/confirm_consent.hpp"
@@ -360,7 +361,7 @@ struct FakeTrialImage {
 };
 
 /// The analog view, the window and the consent of one board.
-// uses-cert: stamp GOLD 7058-A439-7620-8A7A
+// uses-cert: stamp GOLD 49E7-4771-3E06-DC2F
 struct FakeConfirmation : FakeTrialImage {
     /// Conditions as the confirm cycle takes them.
     // uses-cert: stamp GOLD 0DB9-C533-4BFD-1546
@@ -392,6 +393,8 @@ struct FakeConfirmation : FakeTrialImage {
     boot::StabilityRecord stability;
     /// Site, which approves nothing until told to.
     FakeSite site{consent, progress};
+    /// Note of the switches, where a rejection is told.
+    OwnSwitchNote switchNote;
 };
 
 /// Reset history in memory and the real guard over it.

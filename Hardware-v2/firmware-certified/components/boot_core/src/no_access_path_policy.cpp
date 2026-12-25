@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C70-89E2-3955-B207
+// uses-cert: stamp-file GOLD 7720-FC29-08D9-C3CC
 /// @file
 /// The rule of the board that nobody could reach.
 
@@ -8,17 +8,21 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD F5D4-B027-3A07-DF9D
+// uses-cert: stamp GOLD 3E65-C265-528F-4EC0
 NoAccessPathPolicy::NoAccessPathPolicy(core::Instant<core::ms> start) noexcept
     : since_(start)
 {
 }
 
-// uses-cert: stamp GOLD AAD5-CA35-E477-7726
-void NoAccessPathPolicy::observe(NetworkReach reach,
+// uses-cert: stamp GOLD 475B-40EC-5A9D-175F
+void NoAccessPathPolicy::observe(NetworkReach reach, ImageTrust trust,
                                  const IStoredWaysIn& stored,
                                  core::Instant<core::ms> now)
 {
+    if (trust == ImageTrust::Confirmed) {
+        verdict_ = NoAccessVerdict::Stay;
+        return;
+    }
     if (reach == NetworkReach::Online) {
         since_ = now;
         return;
@@ -34,7 +38,7 @@ void NoAccessPathPolicy::observe(NetworkReach reach,
     since_ = now;
 }
 
-// uses-cert: stamp GOLD 05EA-4B05-AA90-D322
+// uses-cert: stamp GOLD 439E-3C52-EB9A-3FD2
 NoAccessVerdict NoAccessPathPolicy::verdict() const noexcept
 {
     return verdict_;

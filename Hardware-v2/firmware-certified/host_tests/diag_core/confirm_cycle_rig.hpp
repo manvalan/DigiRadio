@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F937-544E-10BF-3A1F
+// uses-cert: stamp-file GOLD E483-CF9D-E3EF-281A
 /// @file
 /// The real confirm cycle over a filled registry, for the tests of the
 /// peripherals in the self-test.
@@ -74,7 +74,7 @@ struct BootSide {
 
 /// The real confirm cycle over the registry, on a board with the analog
 /// domain on since the boot, the consent given and the link up.
-// uses-cert: stamp GOLD 0D43-BFB3-9389-E445
+// uses-cert: stamp GOLD 676C-B6AB-03B3-EEAF
 struct CycleRig {
     // uses-cert: stamp GOLD 8FF0-5AC9-DF3C-5467
     explicit CycleRig(
@@ -159,7 +159,8 @@ struct CycleRig {
     BootSide board;
     boot::ConfirmCycle cycle{
         boot::ConfirmSources{board.health, source, board.control,
-                             board.conditions.conditions()},
+                             board.conditions.conditions(),
+                             board.conditions.switchNote},
         boot::kConfirmAnalogWindow};
 };
 
