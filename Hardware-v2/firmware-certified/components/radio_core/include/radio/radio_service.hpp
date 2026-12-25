@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F78-69B0-700F-6C99
+// uses-cert: stamp-file GOLD 0C19-E2CC-C25E-782B
 /// @file
 /// The radio: one owner of the chip that takes commands and publishes its
 /// health.
@@ -39,12 +39,12 @@ struct CommandStatus {
 /// handle() on one task only; health() and brief() may be called from any
 /// task. About 7 KB with the tuners: keep it static. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD 092D-3049-19B6-070B
+// uses-cert: stamp GOLD 124B-D68F-6DFB-3CEE
 class RadioService final
     : public IRadioHealthSource, public IRadioBriefState {
 public:
-    /// Reads the whole image store once (kStoreScratchBytes of stack) and
-    /// publishes the first health. Uses neither the bus nor the lines.
+    /// Makes the first choice of the images and publishes the first health.
+    /// Uses neither the bus nor the lines.
     explicit RadioService(const RadioParts& parts);
 
     /// Carries out one command, publishes the health and beats. AnalogOff,

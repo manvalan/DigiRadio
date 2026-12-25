@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 09C1-4150-9119-F54F
+// uses-cert: stamp-file GOLD DAF4-3899-4B59-74A3
 /// @file
 /// What the services read of the groups built before them.
 #pragma once
 
 #include "analog_views/analog_gate_view.hpp"
 #include "boot/network_stack_status.hpp"
+#include "boot/update_power.hpp"
 #include "core/restart_pending.hpp"
 #include "bt_speaker_side.hpp"
 #include "composition/site_read_job.hpp"
@@ -16,7 +17,7 @@
 namespace firmware {
 
 /// What the power side takes of the start.
-// uses-cert: stamp GOLD 27DE-36BE-AB62-2D11
+// uses-cert: stamp GOLD F010-68CD-3928-2B5F
 struct PowerViews {
     /// Where the power monitor publishes.
     power::PowerStatusCell& status;
@@ -24,6 +25,9 @@ struct PowerViews {
     const core::IRestartPending& restartPending;
     /// The Bluetooth speaker, for the idle switch-off.
     const svc::ISpeakerListening& speaker;
+    /// Whether the battery lets the board write: the update and the first
+    /// copy of the images to U3 read it.
+    const boot::IUpdatePower& updatePower;
 };
 
 /// What the services read of the start: the network stack, the analog gate

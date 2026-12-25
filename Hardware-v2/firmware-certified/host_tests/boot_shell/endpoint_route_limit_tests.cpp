@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0846-CAFE-DCD2-F959
+// uses-cert: stamp-file GOLD C39F-29CA-370E-048C
 /// @file
 /// The body limit of an EndpointRoute.
 #include <gtest/gtest.h>
@@ -31,7 +31,33 @@ std::uint16_t putStatus(boot::IEndpoint& endpoint, std::size_t size)
     return exchange.state.replyStatus;
 }
 
+/// Answers with the query it got.
+// uses-cert: stamp GOLD FE12-1BAC-946A-C987
+class QueryEcho final : public boot::IEndpoint {
+public:
+    /// The query of the request as the body.
+    // uses-cert: stamp GOLD E7F2-D166-C648-68E8
+    [[nodiscard]] boot::HttpResponse handle(
+        const boot::HttpRequest& request) override
+    {
+        return {boot::HttpStatus::Ok, request.query};
+    }
+};
+
 }  // namespace
+
+// uses-cert: stamp GOLD 71D2-BFA3-7432-A806
+TEST(EndpointRouteQuery, IsHandedToTheEndpoint)
+{
+    QueryEcho endpoint;
+    boot_shell::EndpointRoute route(endpoint, boot::HttpMethod::Get, "/api");
+    boot_shell_test::FakeHttpExchange exchange{std::string()};
+    exchange.query = "history=1&from=3";
+
+    route.onRequest(exchange);
+
+    EXPECT_EQ(exchange.state.replyBody, "history=1&from=3");
+}
 
 // uses-cert: stamp GOLD 3C3F-DC02-F0E7-807E
 TEST(EndpointRouteLimit, AcceptsABodyUpToItsOwnLimit)
