@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D77-6BD7-7410-BDC0
+// uses-cert: stamp-file GOLD BF13-AE1C-3C90-17CF
 /// @file
 /// Poles, terms and points of the speaker correction tests.
 #pragma once
@@ -52,5 +52,13 @@ constexpr core::Level<core::ddB> kRewGain{60};
 
 /// How close the two responses must be: the words are rounded.
 constexpr double kImportToleranceDb = 0.001;
+
+/// Stages of the speaker output and of each of the other two, as the
+/// program has them.
+constexpr std::size_t kSpeakerStages = 8;
+constexpr std::size_t kLineStages = 4;
+
+/// Stages given to a correction that is not full.
+constexpr std::size_t kSomeStages = 2;
 
 }  // namespace dsp::test
