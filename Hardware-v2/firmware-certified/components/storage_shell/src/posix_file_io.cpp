@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB31-D7EC-05CA-EB43
+// uses-cert: stamp-file GOLD 4646-E270-56B7-3BCB
 /// @file
 /// File calls of the adapter; every failure of the C library is reported.
 #include "storage_shell/posix_file_io.hpp"
@@ -14,6 +14,8 @@
 #include <vector>
 
 #include "storage/fs_limits.hpp"
+#include "storage_shell/posix_paths.hpp"
+#include "storage_shell/posix_stream.hpp"
 #include "storage_shell/storage_shell_constants.hpp"
 
 namespace storage_shell {
@@ -21,17 +23,6 @@ namespace {
 
 using storage::FsFileError;
 
-/// Closes a stream that no one closed by hand.
-// uses-cert: stamp GOLD C9BB-951A-4700-5F72
-struct StreamCloser {
-    // uses-cert: stamp GOLD A4A8-F8C7-87EB-0931
-    void operator()(std::FILE* stream) const noexcept
-    {
-        static_cast<void>(std::fclose(stream));
-    }
-};
-
-using Stream = std::unique_ptr<std::FILE, StreamCloser>;
 using Names = std::vector<std::string>;
 
 /// The failure of the last C call: NotFound for a missing file, else Io.
@@ -84,11 +75,11 @@ std::expected<void, FsFileError> writeAll(
 }  // namespace
 
 std::expected<std::optional<core::Size<core::bytes>>, FsFileError>
-// uses-cert: stamp GOLD 0DBE-2D67-E1BE-FE87
+// uses-cert: stamp GOLD 0AA5-CE63-DF96-2060
 PosixFileIo::size(const storage::FileName& name) const
 {
     struct stat facts {};
-    if (::stat(pathOf(name).c_str(), &facts) == 0) {
+    if (::stat(pathIn(root_, name).c_str(), &facts) == 0) {
         return core::Size<core::bytes>{facts.st_size};
     }
     if (errno == ENOENT) {
@@ -97,12 +88,12 @@ PosixFileIo::size(const storage::FileName& name) const
     return std::unexpected{FsFileError::Io};
 }
 
-// uses-cert: stamp GOLD E149-6B6A-BDC5-CC31
+// uses-cert: stamp GOLD 042F-4BBB-29EA-B804
 std::expected<core::Size<core::bytes>, FsFileError> PosixFileIo::readAt(
     const storage::FileName& name, core::Size<core::bytes> offset,
     std::span<std::uint8_t> out) const
 {
-    const Stream stream{std::fopen(pathOf(name).c_str(), "rb")};
+    const Stream stream{std::fopen(pathIn(root_, name).c_str(), "rb")};
     if (!stream) {
         return lastFailure();
     }
@@ -118,41 +109,42 @@ std::expected<core::Size<core::bytes>, FsFileError> PosixFileIo::readAt(
     return core::Size<core::bytes>{static_cast<std::int64_t>(got)};
 }
 
-// uses-cert: stamp GOLD 1855-C2B9-75F3-8AA3
+// uses-cert: stamp GOLD 99E7-C3AA-D7B9-4E30
 std::expected<void, FsFileError> PosixFileIo::writeTemp(
     const storage::FileName& name, std::span<const std::uint8_t> data)
 {
     if (::mkdir(root_.c_str(), kDirectoryMode) != 0 && errno != EEXIST) {
         return std::unexpected{FsFileError::Io};
     }
-    Stream stream{std::fopen(tempPathOf(name).c_str(), "wb")};
+    Stream stream{std::fopen(tempPathIn(root_, name).c_str(), "wb")};
     if (!stream) {
         return std::unexpected{FsFileError::Io};
     }
     return writeAll(std::move(stream), data);
 }
 
-// uses-cert: stamp GOLD 8ABF-D3F3-E0EE-21A7
+// uses-cert: stamp GOLD EDC6-E17F-7247-567C
 std::expected<void, FsFileError> PosixFileIo::commitTemp(
     const storage::FileName& name)
 {
-    if (std::rename(tempPathOf(name).c_str(), pathOf(name).c_str()) != 0) {
+    const std::string from = tempPathIn(root_, name);
+    if (std::rename(from.c_str(), pathIn(root_, name).c_str()) != 0) {
         return std::unexpected{FsFileError::Io};
     }
     return {};
 }
 
-// uses-cert: stamp GOLD 89E1-DB4E-B02A-C0A4
+// uses-cert: stamp GOLD A24B-0BB8-053A-704F
 std::expected<void, FsFileError> PosixFileIo::remove(
     const storage::FileName& name)
 {
-    if (::unlink(pathOf(name).c_str()) != 0) {
+    if (::unlink(pathIn(root_, name).c_str()) != 0) {
         return lastFailure();
     }
     return {};
 }
 
-// uses-cert: stamp GOLD 6F82-556B-8554-6A0B
+// uses-cert: stamp GOLD 76F2-7A00-45AB-AC13
 std::expected<storage::FileCount, FsFileError> PosixFileIo::fileCount() const
 {
     const auto names = namesIn(root_);
@@ -166,7 +158,7 @@ std::expected<storage::FileCount, FsFileError> PosixFileIo::fileCount() const
     return storage::FileCount{count};
 }
 
-// uses-cert: stamp GOLD 4124-0C0C-34B1-BBBD
+// uses-cert: stamp GOLD 5770-F2EC-3C7C-D294
 std::expected<void, FsFileError> PosixFileIo::removeLeftovers()
 {
     const auto names = namesIn(root_);
@@ -181,18 +173,6 @@ std::expected<void, FsFileError> PosixFileIo::removeLeftovers()
         }
     }
     return result;
-}
-
-// uses-cert: stamp GOLD 2875-EAF2-3256-BD03
-std::string PosixFileIo::pathOf(const storage::FileName& name) const
-{
-    return root_ + '/' + name.text();
-}
-
-// uses-cert: stamp GOLD 251C-DCE8-1848-19C3
-std::string PosixFileIo::tempPathOf(const storage::FileName& name) const
-{
-    return pathOf(name) + std::string{storage::kTempSuffix};
 }
 
 }  // namespace storage_shell

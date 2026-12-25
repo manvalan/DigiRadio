@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BC4-4372-92A7-3897
+// uses-cert: stamp-file GOLD 282A-15C7-5AC8-6BF1
 /// @file
 /// Whole files, replaced atomically and only when they change.
 #pragma once
@@ -37,7 +37,7 @@ public:
 };
 
 /// The store over the raw files. Not safe between tasks: FsService is.
-// uses-cert: stamp GOLD 6F91-6568-8BB3-9B39
+// uses-cert: stamp GOLD B6EE-EFAD-80B7-B9CD
 class FileStore final : public IFileStore {
 public:
     /// Uses the files and the volume, which must outlive the store.
@@ -57,9 +57,9 @@ public:
         const FileName& name) override;
 
 private:
-    /// Fails unless a volume is mounted and the store takes the size.
-    [[nodiscard]] std::expected<void, FsFileError> requireAccepted(
-        std::span<const std::uint8_t> data) const;
+    /// Fails unless a volume is mounted. The size of a file is limited by
+    /// the room only: its user declares the largest it expects.
+    [[nodiscard]] std::expected<void, FsFileError> requireMounted() const;
 
     /// Whether the stored file holds exactly data.
     [[nodiscard]] std::expected<bool, FsFileError> holds(
@@ -77,14 +77,6 @@ private:
     /// Size of a file of the mounted volume that must exist.
     [[nodiscard]] std::expected<core::Size<core::bytes>, FsFileError>
     storedSize(const FileName& name) const;
-
-    /// Fails with Full unless twice the size and a slot are free.
-    [[nodiscard]] std::expected<void, FsFileError> requireRoom(
-        const FileName& name, std::span<const std::uint8_t> data) const;
-
-    /// Fails with Full when a new name finds no slot.
-    [[nodiscard]] std::expected<void, FsFileError> requireSlot(
-        const FileName& name) const;
 
     IFileIo& io_;
     const IFsVolume& volume_;
