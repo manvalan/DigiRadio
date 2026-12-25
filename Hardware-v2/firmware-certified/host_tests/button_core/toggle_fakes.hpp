@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E94D-B5DB-37D5-9557
+// uses-cert: stamp-file GOLD 7F6D-31E8-0E1A-F975
 /// @file
 /// The start, the stop, the analog domain and the update as the toggle of
 /// the button sees them, noting every call.
@@ -147,8 +147,24 @@ public:
     bool receiving{false};
 };
 
+/// Where the listening stands, as the test sets it.
+// uses-cert: stamp GOLD 18FD-42BB-23B6-A06E
+class FakeListening final : public power::IListeningView {
+public:
+    /// What the test set.
+    // uses-cert: stamp GOLD 2318-8BEA-A5DD-A208
+    [[nodiscard]] power::ListeningView view(
+        core::Instant<core::ms>) const override
+    {
+        return {stands, std::nullopt, power::OffCause::None};
+    }
+
+    /// Where it stands.
+    power::ListeningState stands{power::ListeningState::Off};
+};
+
 /// The toggle over the fakes.
-// uses-cert: stamp GOLD F113-33C0-C457-7A7A
+// uses-cert: stamp GOLD 98F5-A22B-09F4-E93F
 struct ToggleRig {
     /// The calls, in order.
     std::vector<std::string> log{};
@@ -160,8 +176,10 @@ struct ToggleRig {
     FakeDomain domain{};
     /// The update.
     FakeUpdate update{};
+    /// The listening.
+    FakeListening listening{};
     /// The toggle under test.
-    button::PowerToggle toggle{{start, stop, domain, update}};
+    button::PowerToggle toggle{{start, stop, domain, update, listening}};
 };
 
 }  // namespace button_test

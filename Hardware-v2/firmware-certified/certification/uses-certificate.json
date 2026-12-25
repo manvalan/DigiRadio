@@ -25,10 +25,10 @@
       "gold": 3505
     },
     "class": {
-      "gold": 3980
+      "gold": 3981
     },
     "function": {
-      "gold": 14922
+      "gold": 14928
     }
   },
   "failures": {},
@@ -76366,12 +76366,12 @@
       "language": "cpp",
       "lines": [
         2,
-        51
+        58
       ],
-      "sha256": "17d16e95aa8ac6bc3d250dd0a0b788fdec19dbae2a934c56f041c4c0a0944462",
+      "sha256": "019f3ec34bdde2e4157530aa6e1f251ebcf2d9cf4ba78132bb4a731beead0dee",
       "metrics": {
-        "length_lines": 48,
-        "max_line_width": 74,
+        "length_lines": 55,
+        "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -76381,7 +76381,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C421-A7DE-6716-5BD9",
+      "stamp": "38D2-44E0-EEBB-DFB8",
       "children": [
         {
           "kind": "class",
@@ -76389,14 +76389,14 @@
           "path": "components/button_core/include/button/power_toggle.hpp",
           "language": "cpp",
           "lines": [
-            18,
-            27
+            19,
+            30
           ],
-          "sha256": "c6734cdc1de7044c4251514069cb7e9614007cdb4b91e8b2aec74a3f5fa4e94d",
+          "sha256": "e1574245ceb7e0a91c158f6782ff45838d3d9432c97686af39951bed10d7fe15",
           "metrics": {
-            "field_count": 4,
+            "field_count": 5,
             "method_count": 0,
-            "length_lines": 10,
+            "length_lines": 12,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -76406,7 +76406,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AFAC-F662-80D4-0C15",
+          "stamp": "9EC2-E9B6-4854-ECC9",
           "children": []
         },
         {
@@ -76415,24 +76415,24 @@
           "path": "components/button_core/include/button/power_toggle.hpp",
           "language": "cpp",
           "lines": [
-            32,
-            49
+            35,
+            56
           ],
-          "sha256": "9f0420af6329f8aee16b7cc0041d8d1a83066fac96c305d53b4d216fca8c7835",
+          "sha256": "773b2dc8db3ab2b71a67e52c64a10fb4ac4d7ed9b4c5e13030edf2abbabaaf47",
           "metrics": {
             "field_count": 1,
-            "method_count": 4,
-            "length_lines": 18,
+            "method_count": 5,
+            "length_lines": 22,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 8
+            "weighted_complexity": 10
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8373-5A7C-0321-617D",
+          "stamp": "337A-1B4C-3561-B254",
           "children": []
         }
       ]
@@ -77498,11 +77498,11 @@
       "language": "cpp",
       "lines": [
         2,
-        55
+        62
       ],
-      "sha256": "d7e91ec6a37dc1d7fbc3976165916d840913245ee57b911962f0eecd9f3cc1c5",
+      "sha256": "e6507576e55128a984ccce3c21643cfddb6e9431ff06b3e658200c8f9fe781e4",
       "metrics": {
-        "length_lines": 49,
+        "length_lines": 55,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -77513,7 +77513,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5EE1-C3E5-CB5B-122F",
+      "stamp": "A3FD-CD9D-4419-540A",
       "children": [
         {
           "kind": "function",
@@ -77557,17 +77557,17 @@
           "language": "cpp",
           "lines": [
             25,
-            53
+            60
           ],
-          "sha256": "d8563860edc3345cef722cda714418f3c0eca1c3b849a411b92e4cdee774cb71",
+          "sha256": "963ba8d5301e25a82acf97bfe41f01f65a9f071aef67aeb1ecfdf60b2cccc82e",
           "metrics": {
-            "length_lines": 26
+            "length_lines": 32
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3436-FFA4-4289-BB14",
+          "stamp": "8B07-B018-5DFF-7FC4",
           "children": [
             {
               "kind": "function",
@@ -77578,7 +77578,7 @@
                 25,
                 27
               ],
-              "sha256": "e12326a7e5a894f9179c0820a369002d72a16959c1b6726e34d05ef2b2cded3a",
+              "sha256": "c11ce6df68d2368156fd68258884325cb5c82390abeb1a9b4df2e8bd7e0710a8",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -77601,7 +77601,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "BCD3-492C-FE6C-377B",
+              "stamp": "8E83-C586-F15D-E168",
               "children": []
             },
             {
@@ -77611,14 +77611,14 @@
               "language": "cpp",
               "lines": [
                 30,
-                38
+                36
               ],
-              "sha256": "f6908a4f7666a20bd8ed6653e0e982e9be0e93ccab269cba2b5a1e223ea1774e",
+              "sha256": "aed7d50d5f94c42f3e3b7d9513487717450622863f324cb7c443f79b8ad480df",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
-                "length_lines": 9,
-                "max_line_width": 67,
+                "length_lines": 7,
+                "max_line_width": 61,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -77636,7 +77636,42 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "5DC5-6CAA-1E59-9DB2",
+              "stamp": "3F1C-E399-0DA4-BAB9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::PowerToggle::wantsOff",
+              "path": "components/button_core/src/power_toggle.cpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                45
+              ],
+              "sha256": "f84b8b3a55972f7f7a35a6a67d98b3bf3cf7af5546bc52caef4cf51c8cf2fb26",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "564B-BC96-FF19-8F03",
               "children": []
             },
             {
@@ -77645,10 +77680,10 @@
               "path": "components/button_core/src/power_toggle.cpp",
               "language": "cpp",
               "lines": [
-                41,
-                46
+                48,
+                53
               ],
-              "sha256": "29a00ff7556b188be3b23b61178faa99ee12d79fbe8bbbf1a697cce1ca7e6978",
+              "sha256": "f5d67b037dac3c0e7f89d017aefa4a98432ba34bdc9e627e876e5975a2abf514",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -77671,7 +77706,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "743F-13E8-05A0-4A7B",
+              "stamp": "7470-3012-97A3-EB7B",
               "children": []
             },
             {
@@ -77680,10 +77715,10 @@
               "path": "components/button_core/src/power_toggle.cpp",
               "language": "cpp",
               "lines": [
-                49,
-                53
+                56,
+                60
               ],
-              "sha256": "94d387be96bfcc46ea82f330128f7fff0ff27dc4a089195b9e44410d3b0ceb6d",
+              "sha256": "81a1bbe3475ecf088e19fd70939618a3b243a7d72082822300baa7c89c533e3e",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -77706,7 +77741,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "477E-74C0-C5B2-475F",
+              "stamp": "0201-464D-5F30-C0F5",
               "children": []
             }
           ]
@@ -433547,11 +433582,11 @@
       "language": "cpp",
       "lines": [
         2,
-        121
+        135
       ],
-      "sha256": "ec05c7930d56c99ec994bb231549353fafc2e46ddf72aef72e2ddbf2f6dc4140",
+      "sha256": "910853cfec47a47c203c95908078b494c0743da447121ee78b2c8c2adc7076af",
       "metrics": {
-        "length_lines": 112,
+        "length_lines": 125,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -433562,7 +433597,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2E87-B040-69ED-95EA",
+      "stamp": "AED2-FE5A-DCE4-58A8",
       "children": [
         {
           "kind": "function",
@@ -433671,12 +433706,47 @@
         },
         {
           "kind": "function",
-          "name": "TEST(PowerToggle,DuringAnUpdateTheTouchIsDropped)",
+          "name": "TEST(PowerToggle,WhileStoppingTheTouchAsksTheStartNotTheStopAgain)",
           "path": "host_tests/button_core/power_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
             68,
-            78
+            79
+          ],
+          "sha256": "627fd84c85d1647185054f783c1165a87ebbe3573cd022d5a4185d2e7d7525fd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "96B8-1BA2-161C-62F7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerToggle,DuringAnUpdateTheTouchIsDropped)",
+          "path": "host_tests/button_core/power_toggle_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            82,
+            92
           ],
           "sha256": "17513a7a11e3be2f59e79fd48dce23f932f915f482bc2ad79c0965422c408066",
           "metrics": {
@@ -433710,8 +433780,8 @@
           "path": "host_tests/button_core/power_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
-            81,
-            90
+            95,
+            104
           ],
           "sha256": "271ef4a469a347b683bb6f45dff80e07c409b291674bef7f6f829d9283420f14",
           "metrics": {
@@ -433745,8 +433815,8 @@
           "path": "host_tests/button_core/power_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
-            93,
-            99
+            107,
+            113
           ],
           "sha256": "fc1cf44b6a099176f228332c15b769535e4f5282153d5ca203907817e07d41e1",
           "metrics": {
@@ -433780,8 +433850,8 @@
           "path": "host_tests/button_core/power_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
-            102,
-            111
+            116,
+            125
           ],
           "sha256": "564509706da529242c186eb2fc5ac183f670c36955ea1989e65ba02901afc17e",
           "metrics": {
@@ -433815,8 +433885,8 @@
           "path": "host_tests/button_core/power_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
-            114,
-            121
+            128,
+            135
           ],
           "sha256": "b824bbf00d816722f3a7fc0e948be7086a4a6e85b3d645f32738d4de0fc9c768",
           "metrics": {
@@ -433853,11 +433923,11 @@
       "language": "cpp",
       "lines": [
         2,
-        167
+        185
       ],
-      "sha256": "cc23969ec6b2d826871ac8e37f8b862adc9072317770926050600250c0afd7c6",
+      "sha256": "1b564759e8321fceb68bc270dd02e4de81e3198040a0d9a77f5bdc5f91f651a9",
       "metrics": {
-        "length_lines": 150,
+        "length_lines": 166,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -433868,7 +433938,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E94D-B5DB-37D5-9557",
+      "stamp": "7F6D-31E8-0E1A-F975",
       "children": [
         {
           "kind": "class",
@@ -434365,18 +434435,80 @@
         },
         {
           "kind": "class",
-          "name": "button_test::ToggleRig",
+          "name": "button_test::FakeListening",
           "path": "host_tests/button_core/toggle_fakes.hpp",
           "language": "cpp",
           "lines": [
             152,
-            165
+            164
           ],
-          "sha256": "04c1a6620af485a674a0205d17fc94bf0944989fe6d191a20e046f0c9eb1b6b7",
+          "sha256": "1c7f6f44483a8aef37f8d9bd45b8c97cac4b4db771ca02360c591dd8236e6b18",
           "metrics": {
-            "field_count": 6,
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "18FD-42BB-23B6-A06E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button_test::FakeListening::view",
+              "path": "host_tests/button_core/toggle_fakes.hpp",
+              "language": "cpp",
+              "lines": [
+                156,
+                160
+              ],
+              "sha256": "775b442b83bd40df57d3cd9ce1b923a6b440c54e4f97bcfd5ff1cca334ae7c69",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2318-8BEA-A5DD-A208",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "button_test::ToggleRig",
+          "path": "host_tests/button_core/toggle_fakes.hpp",
+          "language": "cpp",
+          "lines": [
+            168,
+            183
+          ],
+          "sha256": "41f3655e6540027dfdf54c2e2c87743b1515a32c93eadb9d641200ecac2f40ef",
+          "metrics": {
+            "field_count": 7,
             "method_count": 0,
-            "length_lines": 14,
+            "length_lines": 16,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -434386,7 +434518,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F113-33C0-C457-7A7A",
+          "stamp": "98F5-A22B-09F4-E93F",
           "children": []
         }
       ]
@@ -438468,12 +438600,12 @@
       "language": "cpp",
       "lines": [
         2,
-        68
+        119
       ],
-      "sha256": "5f0a0770043f265608929dd7d05db0716c29ba3dc201bc1ccdb24debe2cfcd9c",
+      "sha256": "e52d7ed99291f837cfcbdbb4b1d9a51616b6d3f764f72f9922258df762eb96a3",
       "metrics": {
-        "length_lines": 63,
-        "max_line_width": 73,
+        "length_lines": 111,
+        "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -438483,7 +438615,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E91C-A6B8-16D0-0AE1",
+      "stamp": "0CA0-0BAB-9A6D-1802",
       "children": [
         {
           "kind": "class",
@@ -438491,33 +438623,68 @@
           "path": "host_tests/composition/button_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
-            23,
-            36
+            28,
+            58
           ],
-          "sha256": "0ac2b43dc4846ac57171b8eb165ac3c7040b13d496f01d5b45052e6dbbdec6f3",
+          "sha256": "9e14a2b676fbb46d34467a6fb9802c4ba1b63b4cf73428e0d55a1b37a8721a32",
           "metrics": {
-            "field_count": 2,
-            "method_count": 1,
-            "length_lines": 13,
+            "field_count": 5,
+            "method_count": 2,
+            "length_lines": 29,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
-            "weighted_complexity": 1
+            "weighted_complexity": 2
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2D89-0CA4-755A-1800",
+          "stamp": "750B-3132-86E6-7185",
           "children": [
+            {
+              "kind": "function",
+              "name": "TouchRig::touchItOff",
+              "path": "host_tests/composition/button_toggle_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                49
+              ],
+              "sha256": "604ae64e2f6342561e533a4ba6c34718d4493540d21db28e903fb892e363a7b0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "78DE-1E44-8365-4496",
+              "children": []
+            },
             {
               "kind": "function",
               "name": "TouchRig::runTheStop",
               "path": "host_tests/composition/button_toggle_tests.cpp",
               "language": "cpp",
               "lines": [
-                31,
-                35
+                53,
+                57
               ],
               "sha256": "5eec75a1611d613888821f48756d8be12e52d6ccf4ecee48f0333bfbb5c4a03a",
               "metrics": {
@@ -438553,8 +438720,8 @@
           "path": "host_tests/composition/button_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
-            41,
-            56
+            63,
+            78
           ],
           "sha256": "3eadd26512c5f6f477d61dd595d7044c96cf24e8fe5994c5cc348a8d0235864f",
           "metrics": {
@@ -438588,8 +438755,8 @@
           "path": "host_tests/composition/button_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
-            59,
-            68
+            81,
+            90
           ],
           "sha256": "2db30a1c55cd23649b1960ad27f1b7c6c6dcbe0c00ab73a9bc65f0b7f549d0d2",
           "metrics": {
@@ -438615,6 +438782,76 @@
           "level": "gold",
           "certified": true,
           "stamp": "E0AF-329F-BD07-CDF7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonTouch,ATouchDuringTheMuteCancelsTheStop)",
+          "path": "host_tests/composition/button_toggle_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            93,
+            105
+          ],
+          "sha256": "a8bf8d2ec688ff560af8ef301ede596eeb03ad37792fb2f58a3e805865079d69",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "99D4-E16E-85F0-A354",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonTouch,DuringTheMuteBeforeARestartTheStopStillRuns)",
+          "path": "host_tests/composition/button_toggle_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            108,
+            119
+          ],
+          "sha256": "85892e085e922e3422174a1c272b42a184970baae6592bff87b14d0e68673d21",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "955F-613D-794E-E365",
           "children": []
         }
       ]
@@ -700189,7 +700426,7 @@
         2,
         216
       ],
-      "sha256": "c066f94943ed7fbaf8831128999466b6439621e347d67a0649f77fe57464f048",
+      "sha256": "7d2a6d8217bbc7fa6081e0840d9ae52b55869322155f2c0b64be19f30cf52456",
       "metrics": {
         "length_lines": 198,
         "max_line_width": 77,
@@ -700202,7 +700439,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F852-408E-64D1-B357",
+      "stamp": "4912-CEE1-8162-F042",
       "children": [
         {
           "kind": "function",
@@ -700984,7 +701221,7 @@
             191,
             214
           ],
-          "sha256": "cdeef2739d0046c6847a20a313ccd3f646af0038152eec198cb33cfc1489afda",
+          "sha256": "f443ef6d8a13bde28a0f67b2487c8d1cf1493a430774aa2fc2241a872793e10c",
           "metrics": {
             "length_lines": 23
           },
@@ -700992,7 +701229,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9C70-66C9-50D4-E2C3",
+          "stamp": "9814-F44D-0D99-158A",
           "children": [
             {
               "kind": "function",
@@ -701003,7 +701240,7 @@
                 191,
                 206
               ],
-              "sha256": "b85f0d168629b64b2db5e67161fc52e421defba5ba685c1f5c7b0d7841dfd3d0",
+              "sha256": "b62c5f1b8599c5a422df6d2a5c9f5dff39dbe899c858a71ef231dcf76d9c2377",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 3,
@@ -701026,7 +701263,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0B21-CB95-C40F-76BE",
+              "stamp": "2848-4A28-91EE-BA00",
               "children": []
             },
             {
@@ -701589,7 +701826,7 @@
             276,
             303
           ],
-          "sha256": "f7f752190767de993d9a3716e123b96a58947573766221b790b8807524840604",
+          "sha256": "ccd554535b541cca45544e485a14cd6cf225fea34452102054531f46ade463c6",
           "metrics": {
             "field_count": 7,
             "method_count": 2,
@@ -701603,7 +701840,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F14A-C1BD-7926-1DDD",
+          "stamp": "C901-7289-0832-A8AE",
           "children": []
         }
       ]
@@ -714008,5 +714245,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "9C90-FAC9-4B64-FC28"
+  "certificate_id": "E320-F6F3-38BF-3FCA"
 }

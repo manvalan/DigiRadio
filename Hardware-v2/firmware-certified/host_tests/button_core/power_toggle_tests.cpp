@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E87-B040-69ED-95EA
+// uses-cert: stamp-file GOLD AED2-FE5A-DCE4-58A8
 /// @file
 /// Host tests of the touch: which way it goes, what it asks, when it is
 /// dropped or refused.
@@ -62,6 +62,20 @@ TEST(PowerToggle, WhileTheDomainSettlesItAsksTheStart)
     EXPECT_EQ(rig.toggle.onTap(kTouched), ToggleOutcome::TurnedOn);
 
     EXPECT_EQ(rig.log, Calls{"start"});
+}
+
+// uses-cert: stamp GOLD 96B8-1BA2-161C-62F7
+TEST(PowerToggle, WhileStoppingTheTouchAsksTheStartNotTheStopAgain)
+{
+    ToggleRig rig;
+    rig.domain.now = power::AnalogState::On;
+    rig.listening.stands = power::ListeningState::Stopping;
+
+    EXPECT_EQ(rig.toggle.onTap(kTouched), ToggleOutcome::TurnedOn);
+
+    EXPECT_EQ(rig.log, Calls{"start"});
+    EXPECT_EQ(rig.start.asked, commands::Channel::Button);
+    EXPECT_EQ(rig.start.at, kTouched);
 }
 
 // uses-cert: stamp GOLD 116B-4978-9A81-848A
