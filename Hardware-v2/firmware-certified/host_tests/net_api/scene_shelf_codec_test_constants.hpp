@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E80A-AC2A-C5CA-35D2
+// uses-cert: stamp-file GOLD BC06-8FC5-30B8-1C98
 /// @file
 /// The bodies of /api/audio/mixer/scenes: the contract with the app.
 #pragma once
@@ -25,6 +25,8 @@ constexpr std::string_view kFactoryShelfBody =
 
 constexpr std::uint8_t kFirstSlot = 1;
 constexpr std::uint8_t kLastSlot = 8;
+/// Recall, save and clear.
+constexpr int kShelfCommands = 3;
 
 /// GET with the first and last slot used and a user scene playing.
 constexpr std::string_view kUsedShelfBody =

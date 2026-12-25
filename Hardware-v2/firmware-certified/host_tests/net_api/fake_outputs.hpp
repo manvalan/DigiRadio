@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA57-401F-A8EA-4877
+// uses-cert: stamp-file GOLD 0EBC-CBE8-A742-20A8
 /// @file
 /// A fake of the outputs that records what it is asked.
 #pragma once
@@ -10,8 +10,8 @@
 
 namespace api_test {
 
-/// Shows the optical output of the factory and keeps what it is asked.
-// uses-cert: stamp GOLD 8BBD-3F11-24F6-1DEF
+/// Shows the outputs of the factory and keeps what it is asked.
+// uses-cert: stamp GOLD 295B-9412-A88D-ACC2
 class FakeOutputs final : public api::IOutputs {
 public:
     /// Commands and answer.
@@ -21,14 +21,17 @@ public:
     /// The change of the last apply.
     std::optional<api::OutputChange> change;
 
-    /// Off, with stages that pass through and no delay.
-    // uses-cert: stamp GOLD C9A5-0F8A-1218-6CCA
+    /// As the factory leaves it: only the optical one off, flat, no delay.
+    // uses-cert: stamp GOLD 2B80-46E5-68C8-6FCB
     [[nodiscard]] api::OutputView view(
         dsp::MixerOutput asked) const override
     {
         api::ImportedStages flat;
         flat.fill({1, 0, 0, 0, 0});
-        return {asked, dsp::mixer::OutputPower::Off, flat, {}};
+        const auto power = asked == dsp::MixerOutput::Toslink
+            ? dsp::mixer::OutputPower::Off
+            : dsp::mixer::OutputPower::On;
+        return {asked, power, flat, {}};
     }
 
     /// Keeps the output and the change.

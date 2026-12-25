@@ -4481,3 +4481,13 @@ target_sources(net_api PRIVATE
   ../components/net_api/src/equalizer_serialize_codec.cpp)
 target_sources(net_api PRIVATE
   ../components/net_api/src/equalizer_parse_codec.cpp)
+
+add_executable(output_codec_tests
+  net_api/output_codec_tests.cpp)
+target_link_libraries(output_codec_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME output_codec_tests COMMAND output_codec_tests)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/output_serialize_codec.cpp)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/output_parse_codec.cpp)

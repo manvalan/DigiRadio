@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C383-2D44-3477-5993
+// uses-cert: stamp-file GOLD DD8B-470E-CDEB-3B33
 /// @file
 /// The contract of /api/audio/mixer/scenes.
 
@@ -98,7 +98,7 @@ TEST(SceneShelfCodec, RefusesAMalformedBody)
     }
 }
 
-// uses-cert: stamp GOLD D589-F508-CCC7-6297
+// uses-cert: stamp GOLD CE7E-E2B7-5249-65EA
 TEST(SceneShelfCodec, TheCommandsReachThePortAsTheyAre)
 {
     api_test::FakeSceneMixer fake;
@@ -106,7 +106,7 @@ TEST(SceneShelfCodec, TheCommandsReachThePortAsTheyAre)
     EXPECT_TRUE(fake.save(*api::parseSceneSlot(api_test::kSlotBody)));
     EXPECT_TRUE(fake.clear(*api::parseSceneSlot(api_test::kSlotBody)));
     EXPECT_EQ(fake.saved, fake.cleared);
-    EXPECT_EQ(fake.record.commands, 1 + 2);
+    EXPECT_EQ(fake.record.commands, api_test::kShelfCommands);
 }
 
 }  // namespace
