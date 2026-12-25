@@ -863,6 +863,8 @@ add_library(dsp_core
   ../components/dsp_core/src/test_signal_control.cpp
   ../components/dsp_core/src/source_trims.cpp
   ../components/dsp_core/src/sound_values.cpp
+  ../components/dsp_core/src/beep_route.cpp
+  ../components/dsp_core/src/listening_desk.cpp
   ../components/dsp_core/src/ducking.cpp
   ../components/dsp_core/src/word_mix.cpp
   ../components/dsp_core/src/table_write.cpp
@@ -961,6 +963,8 @@ add_executable(dsp_core_tests
   dsp_core/after_download_tests.cpp
   dsp_core/scene_step_player_tests.cpp
   dsp_core/source_crossfade_tests.cpp
+  dsp_core/beep_route_tests.cpp
+  dsp_core/listening_desk_tests.cpp
   dsp_core/eq_bank_switch_tests.cpp
   dsp_core/toslink_enable_register_tests.cpp
   dsp_core/toslink_power_tests.cpp

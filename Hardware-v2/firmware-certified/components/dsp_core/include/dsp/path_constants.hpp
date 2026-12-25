@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9478-D733-ED84-92A1
+// uses-cert: stamp-file GOLD E499-3BD7-473A-46FB
 /// @file
 /// Ranges and cells of the image and path commands. Values only: no function
 /// lives here.
@@ -26,6 +26,10 @@ constexpr ValueRange kBalanceRange{-1, 1};
 constexpr ValueRange kWidthRange{0, 1.5};
 constexpr ValueRange kTrimRangeDb{-24, 12};
 constexpr ValueRange kDuckRangeDb{-40, 0};
+
+/// How far the programme goes down while the beep sounds: as far as the duck
+/// goes.
+constexpr double kBeepDuckDb = kDuckRangeDb.lowest;
 
 /// Longest TOSLINK delay the program holds: 7200 samples.
 constexpr std::chrono::milliseconds kToslinkDelayMax{150};
