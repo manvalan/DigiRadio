@@ -1154,7 +1154,13 @@ add_library(power_core
   ../components/power_core/src/charge_level.cpp
   ../components/power_core/src/full_mark.cpp
   ../components/power_core/src/gauge_keeper.cpp
-  ../components/power_core/src/battery_runtime.cpp)
+  ../components/power_core/src/battery_runtime.cpp
+  ../components/power_core/src/electrical_history.cpp
+  ../components/power_core/src/history_cell.cpp
+  ../components/power_core/src/history_sampler.cpp
+  ../components/power_core/src/status_fanout.cpp
+  ../components/power_core/src/drain_estimate.cpp
+  ../components/power_core/src/board_loads.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
 target_link_libraries(power_core PUBLIC platform_core boot_core)
@@ -1217,6 +1223,39 @@ add_executable(power_monitor_tests power_core/power_monitor_tests.cpp
 target_include_directories(power_monitor_tests PRIVATE platform_core)
 target_link_libraries(power_monitor_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME power_monitor_tests COMMAND power_monitor_tests)
+
+add_executable(electrical_history_tests
+  power_core/electrical_history_tests.cpp)
+target_include_directories(electrical_history_tests PRIVATE platform_core power_core)
+target_link_libraries(electrical_history_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME electrical_history_tests COMMAND electrical_history_tests)
+
+add_executable(history_sampler_tests
+  power_core/history_sampler_tests.cpp)
+target_include_directories(history_sampler_tests PRIVATE platform_core power_core .)
+target_link_libraries(history_sampler_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME history_sampler_tests COMMAND history_sampler_tests)
+
+add_executable(drain_estimate_tests
+  power_core/drain_estimate_tests.cpp)
+target_include_directories(drain_estimate_tests PRIVATE platform_core power_core .)
+target_link_libraries(drain_estimate_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME drain_estimate_tests COMMAND drain_estimate_tests)
+
+add_executable(board_loads_tests
+  power_core/board_loads_tests.cpp)
+target_include_directories(board_loads_tests PRIVATE platform_core power_core .)
+target_link_libraries(board_loads_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME board_loads_tests COMMAND board_loads_tests)
+
+add_executable(input_limit_tests power_core/input_limit_tests.cpp)
+target_include_directories(input_limit_tests PRIVATE platform_core)
+target_link_libraries(input_limit_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME input_limit_tests COMMAND input_limit_tests)
 
 add_executable(power_status_cell_tests power_core/power_status_cell_tests.cpp)
 target_link_libraries(power_status_cell_tests PRIVATE power_core
@@ -1408,6 +1447,8 @@ add_library(radio_core
   ../components/radio_core/src/gated_reset_pin.cpp
   ../components/radio_core/src/smode_reset_pin.cpp
   ../components/radio_core/src/store_images.cpp
+  ../components/radio_core/src/chosen_images.cpp
+  ../components/radio_core/src/switched_images.cpp
   ../components/radio_core/src/gated_spi_device.cpp
   ../components/radio_core/src/running_application.cpp
   ../components/radio_core/src/post_boot_plan.cpp
@@ -1556,6 +1597,7 @@ add_library(radio_health
   ../components/radio_health/src/store_member.cpp
   ../components/radio_health/src/xtal_member.cpp
   ../components/radio_health/src/radio_health_section.cpp
+  ../components/radio_health/src/mirrored_health.cpp
   ../components/radio_health/src/radio_health_bridge.cpp
   ../components/radio_health/src/rds_health_section.cpp
   ../components/radio_health/src/scan_health_section.cpp)
@@ -1685,6 +1727,12 @@ target_link_libraries(radio_service_analog_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME radio_service_analog_tests COMMAND radio_service_analog_tests)
 
+add_executable(image_fallback_tests radio_core/image_fallback_tests.cpp)
+target_include_directories(image_fallback_tests PRIVATE radio_core)
+target_link_libraries(image_fallback_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME image_fallback_tests COMMAND image_fallback_tests)
+
 add_executable(radio_service_fault_tests
   radio_core/radio_service_fault_tests.cpp)
 target_include_directories(radio_service_fault_tests PRIVATE radio_core)
@@ -1699,6 +1747,8 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/radio_task.cpp
   ../components/radio_shell/src/radio_delay.cpp
   ../components/radio_shell/src/store_flash_reader.cpp
+  ../components/radio_shell/src/u3_image_file.cpp
+  ../components/radio_shell/src/image_mirror.cpp
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
   ../components/radio_shell/src/nvs_af_settings_store.cpp
@@ -1715,6 +1765,12 @@ add_executable(radio_delay_tests radio_shell/radio_delay_tests.cpp)
 target_link_libraries(radio_delay_tests PRIVATE radio_shell_logic
   GTest::gtest_main)
 add_test(NAME radio_delay_tests COMMAND radio_delay_tests)
+
+add_executable(image_mirror_tests radio_shell/image_mirror_tests.cpp)
+target_include_directories(image_mirror_tests PRIVATE radio_core)
+target_link_libraries(image_mirror_tests PRIVATE radio_shell_logic
+  GTest::gtest_main)
+add_test(NAME image_mirror_tests COMMAND image_mirror_tests)
 
 add_executable(store_flash_reader_tests
   radio_shell/store_flash_reader_tests.cpp)
@@ -1766,6 +1822,11 @@ add_library(net_api
   ../components/net_api/src/battery_declaration.cpp
   ../components/net_api/src/battery_reading_codec.cpp
   ../components/net_api/src/battery_management_codec.cpp
+  ../components/net_api/src/electrical_codec.cpp
+  ../components/net_api/src/electrical_drain_codec.cpp
+  ../components/net_api/src/electrical_endpoint.cpp
+  ../components/net_api/src/electrical_history_page.cpp
+  ../components/net_api/src/electrical_query.cpp
   ../components/net_api/src/battery_reading_endpoint.cpp
   ../components/net_api/src/timer_codec.cpp
   ../components/net_api/src/sleep_endpoint.cpp
@@ -3101,6 +3162,11 @@ add_executable(smode_reset_pin_tests radio_core/smode_reset_pin_tests.cpp)
 target_link_libraries(smode_reset_pin_tests PRIVATE radio_core platform_core
   GTest::gtest_main)
 add_test(NAME smode_reset_pin_tests COMMAND smode_reset_pin_tests)
+
+add_executable(chosen_images_tests radio_core/chosen_images_tests.cpp)
+target_include_directories(chosen_images_tests PRIVATE radio_core)
+target_link_libraries(chosen_images_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME chosen_images_tests COMMAND chosen_images_tests)
 
 add_executable(store_images_tests radio_core/store_images_tests.cpp)
 target_include_directories(store_images_tests PRIVATE radio_core)
@@ -4505,6 +4571,18 @@ add_executable(boot_format_window_tests
 target_link_libraries(boot_format_window_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME boot_format_window_tests COMMAND boot_format_window_tests)
+
+add_executable(electrical_tests net_api/electrical_tests.cpp)
+target_include_directories(electrical_tests PRIVATE power_core . net_api)
+target_link_libraries(electrical_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME electrical_tests COMMAND electrical_tests)
+
+add_executable(electrical_round_tests net_api/electrical_round_tests.cpp)
+target_include_directories(electrical_round_tests PRIVATE power_core .
+  net_api platform_core)
+target_link_libraries(electrical_round_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME electrical_round_tests COMMAND electrical_round_tests)
 
 add_executable(battery_management_tests net_api/battery_management_tests.cpp)
 target_include_directories(battery_management_tests PRIVATE power_core)

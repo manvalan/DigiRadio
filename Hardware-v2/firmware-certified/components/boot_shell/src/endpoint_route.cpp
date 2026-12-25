@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29F4-55FB-82FF-1E4C
+// uses-cert: stamp-file GOLD 4E83-7BA8-FED0-C366
 /// @file
 /// Route of an endpoint: reads the body, builds the request, sends the answer.
 
@@ -35,15 +35,15 @@ void EndpointRoute::onRequest(IEspHttpExchange& exchange)
     }
 }
 
-// uses-cert: stamp GOLD 8261-9CC7-5266-6763
+// uses-cert: stamp GOLD D94A-8671-2A17-2678
 boot::HttpResponse EndpointRoute::answerFor(IEspHttpExchange& exchange)
 {
     auto body = readTextBody(exchange, block_, maxBody_);
     if (!body.has_value()) {
         return body.error();
     }
-    return endpoint_.handle(
-        boot::HttpRequest{method_, path_, std::move(*body)});
+    return endpoint_.handle(boot::HttpRequest{
+        method_, path_, std::move(*body), exchange.queryText()});
 }
 
 // uses-cert: stamp GOLD FB03-1A11-E48E-A176

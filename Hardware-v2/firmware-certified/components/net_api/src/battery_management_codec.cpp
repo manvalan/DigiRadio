@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAC8-C46C-2B32-9015
+// uses-cert: stamp-file GOLD DEEA-78C9-264E-531C
 /// @file
 /// Writes the members of the battery management.
 
@@ -10,6 +10,7 @@
 #include <utility>
 
 #include "api/battery_management_keys.hpp"
+#include "api/input_words.hpp"
 #include "power/battery_runtime.hpp"
 #include "power/charge_level.hpp"
 #include "power/max17048_registers.hpp"
@@ -17,16 +18,6 @@
 namespace api {
 
 namespace {
-
-/// Words of InputSource, indexed by its value.
-constexpr auto kSourceWords = std::to_array<std::string_view>(
-    {tokens::kSourceNone, tokens::kSourceUsbHost, tokens::kSourceAdapter,
-     tokens::kSourceOtg, tokens::kSourceOther});
-
-/// Words of InputLimit, indexed by its value.
-constexpr auto kLimitWords = std::to_array<std::string_view>(
-    {tokens::kLimitNone, tokens::kLimitVoltage, tokens::kLimitCurrent,
-     tokens::kLimitBoth});
 
 /// Words of GaugeSetup, indexed by its value.
 constexpr auto kSetupWords = std::to_array<std::string_view>(

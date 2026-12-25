@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E39-813B-EAA7-3A90
+// uses-cert: stamp-file GOLD 78BF-4F84-DEEF-83F8
 /// @file
 /// Values used only by the tests of the quantities.
 #pragma once
@@ -51,5 +51,17 @@ constexpr std::int32_t kChipDegC = 47;
 
 /// The same temperature, in tenths of a degree Celsius.
 constexpr std::int32_t kChipDdegC = 470;
+
+/// A load, in milliwatts.
+constexpr std::int32_t kLoadMw = 1250;
+
+/// The load twice over.
+constexpr std::int32_t kTwoLoadsMw = 2500;
+
+/// A cell charge, in milliampere hours.
+constexpr std::int32_t kCellMah = 3000;
+
+/// A cell energy, in milliwatt hours.
+constexpr std::int32_t kCellMwh = 11100;
 
 }  // namespace core_test
