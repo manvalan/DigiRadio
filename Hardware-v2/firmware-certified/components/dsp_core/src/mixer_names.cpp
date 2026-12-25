@@ -1,27 +1,35 @@
-// uses-cert: stamp-file GOLD D3F6-09BA-560C-7F71
+// uses-cert: stamp-file GOLD BC14-CF86-6491-1DD3
 /// @file
 /// Names of the mixer.
 
 #include "dsp/mixer_names.hpp"
 
+#include <array>
+#include <utility>
+
 namespace dsp {
 
-// uses-cert: stamp GOLD 91D9-26EC-C5EE-4EE3
+namespace {
+
+/// In the order of MixerRefusal; a held sound has one name here, its reason
+/// is told by the answer of the held sound.
+constexpr std::array kRefusalNames{
+    std::string_view{"fixed_level"}, std::string_view{"no_mute"},
+    std::string_view{"out_of_range"}, std::string_view{"analog_off"},
+    std::string_view{"busy"}, std::string_view{"sound_held"},
+    std::string_view{"sound_held"}, std::string_view{"sound_held"},
+    std::string_view{"sound_held"}, std::string_view{"sound_held"}};
+
+static_assert(kRefusalNames.size()
+                  == std::to_underlying(MixerRefusal::HeldRestart) + 1,
+              "every refusal needs its name");
+
+}  // namespace
+
+// uses-cert: stamp GOLD 92D6-A074-71CC-9D45
 std::string_view nameOf(MixerRefusal refusal)
 {
-    switch (refusal) {
-    case MixerRefusal::FixedLevel:
-        return "fixed_level";
-    case MixerRefusal::NoMute:
-        return "no_mute";
-    case MixerRefusal::OutOfRange:
-        return "out_of_range";
-    case MixerRefusal::AnalogOff:
-        return "analog_off";
-    case MixerRefusal::Busy:
-        break;
-    }
-    return "busy";
+    return kRefusalNames.at(std::to_underlying(refusal));
 }
 
 // uses-cert: stamp GOLD 2D69-D757-9B74-01E2

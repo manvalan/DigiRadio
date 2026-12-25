@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5778-97BE-EC8E-441F
+// uses-cert: stamp-file GOLD 12C2-19DE-7FCC-C82D
 /// @file
 /// The strips of the mixer and what a program lets each of them do.
 #pragma once
@@ -27,14 +27,20 @@ enum class MuteKind : std::uint8_t { Ramped, Stored, Unavailable };
 /// Whether the inputs are heard one at a time or summed.
 enum class SumKind : std::uint8_t { OneAtATime, Sum };
 
-/// Why a change of the mixer, or a state of it, is refused. AnalogOff and
-/// Busy come from whoever carries the change out.
+/// Why a change of the mixer, or a state of it, is refused. AnalogOff, Busy
+/// and the held sound come from whoever carries the change out; the Held
+/// values are last, in the order of HoldReason.
 enum class MixerRefusal : std::uint8_t {
     FixedLevel,
     NoMute,
     OutOfRange,
     AnalogOff,
     Busy,
+    HeldStopping,
+    HeldSleepFade,
+    HeldDspDownload,
+    HeldOta,
+    HeldRestart,
 };
 
 /// The levels a strip may be at, both ends included.

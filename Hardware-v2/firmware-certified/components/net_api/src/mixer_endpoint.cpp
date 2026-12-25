@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAC6-CB9A-39E7-4D3A
+// uses-cert: stamp-file GOLD C878-8E3A-1C7E-0027
 /// @file
 /// The mixer: gate, body, one call of the port, answer.
 
@@ -24,6 +24,18 @@ constexpr Route kReadRoute{boot::HttpMethod::Get,
 constexpr Route kWriteRoute{boot::HttpMethod::Put,
     commands::CommandId::AudioWrite};
 
+/// A held sound is answered as every route does; a refusal of the mixer by
+/// its name.
+// uses-cert: stamp GOLD F8C9-A6D4-6EBE-4E89
+boot::HttpResponse refusedResponse(dsp::MixerRefusal refusal)
+{
+    if (const auto held = heldFailureOf(refusal)) {
+        return portFailureResponse(PortDomain::Audio, *held);
+    }
+    return {boot::HttpStatus::Conflict,
+            legacyErrorAnswer(dsp::nameOf(refusal))};
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 53EF-B00A-B885-3518
@@ -45,7 +57,7 @@ boot::HttpResponse MixerEndpoint::read(
         vu ? std::optional{*vu} : std::nullopt));
 }
 
-// uses-cert: stamp GOLD A426-BD60-44F5-5EBB
+// uses-cert: stamp GOLD A732-0FF7-CE08-D92D
 boot::HttpResponse MixerEndpoint::write(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kWriteRoute, gate_)) {
@@ -57,8 +69,7 @@ boot::HttpResponse MixerEndpoint::write(const boot::HttpRequest& request)
     }
     const auto applied = ports_.mixer.apply(*changes);
     if (!applied) {
-        return {boot::HttpStatus::Conflict,
-                legacyErrorAnswer(dsp::nameOf(applied.error()))};
+        return refusedResponse(applied.error());
     }
     return okResponse(statusAnswer(tokens::kOk));
 }

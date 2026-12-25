@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B15-4771-7FE1-533F
+// uses-cert: stamp-file GOLD 156A-1643-947D-E21F
 /// @file
 /// GET and PUT /api/audio/mixer.
 
@@ -131,6 +131,20 @@ TEST(MixerApi, ARefusalIs409WithItsName)
 
     EXPECT_EQ(response.status, HttpStatus::Conflict);
     EXPECT_EQ(response.body, R"({"error":"fixed_level"})");
+}
+
+// uses-cert: stamp GOLD 20B2-E931-A453-3102
+TEST(MixerApi, AHeldSoundIs409SoundHeldWithItsReason)
+{
+    Rig rig;
+    rig.mixer.refusal = dsp::MixerRefusal::HeldSleepFade;
+
+    const auto response =
+        put(rig, R"({"inputs":[{"id":"radio","muted":false}]})");
+
+    EXPECT_EQ(response.status, HttpStatus::Conflict);
+    EXPECT_EQ(response.body,
+              R"({"error":"sound_held","reason":"sleep_fade"})");
 }
 
 // uses-cert: stamp GOLD D5AC-AE00-C2D7-DB92

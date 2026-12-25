@@ -1,13 +1,16 @@
-// uses-cert: stamp-file GOLD 2C33-1C60-BDED-5FE7
+// uses-cert: stamp-file GOLD 533E-62F7-8B2A-0DF3
 /// @file
 /// Port through which the HTTP layer reaches the mixer.
 #pragma once
 
 #include <expected>
+#include <optional>
 #include <span>
+#include <utility>
 
 #include "dsp/mixer_change.hpp"
 #include "dsp/mixer_state.hpp"
+#include "api/port_failure.hpp"
 
 namespace api {
 
@@ -20,9 +23,43 @@ struct MixerView {
     dsp::MixerCapabilities capabilities;
 };
 
+static_assert(std::to_underlying(PortFailure::HeldRestart)
+                      - std::to_underlying(PortFailure::HeldStopping)
+                  == std::to_underlying(dsp::MixerRefusal::HeldRestart)
+                      - std::to_underlying(dsp::MixerRefusal::HeldStopping),
+              "every held failure needs its refusal");
+
+/// The mixer refusal of a held failure; nothing for any other failure.
+// uses-cert: stamp GOLD 924B-617B-D902-5FA2
+[[nodiscard]] constexpr std::optional<dsp::MixerRefusal> mixerRefusalOf(
+    PortFailure failure) noexcept
+{
+    if (failure < PortFailure::HeldStopping) {
+        return std::nullopt;
+    }
+    return static_cast<dsp::MixerRefusal>(
+        std::to_underlying(dsp::MixerRefusal::HeldStopping)
+        + std::to_underlying(failure)
+        - std::to_underlying(PortFailure::HeldStopping));
+}
+
+/// The held failure of a mixer refusal; nothing for any other refusal.
+// uses-cert: stamp GOLD E9C3-64EB-925C-FB51
+[[nodiscard]] constexpr std::optional<PortFailure> heldFailureOf(
+    dsp::MixerRefusal refusal) noexcept
+{
+    if (refusal < dsp::MixerRefusal::HeldStopping) {
+        return std::nullopt;
+    }
+    return static_cast<PortFailure>(
+        std::to_underlying(PortFailure::HeldStopping)
+        + std::to_underlying(refusal)
+        - std::to_underlying(dsp::MixerRefusal::HeldStopping));
+}
+
 /// The mixer. No call switches the analog supply on, and every call answers
 /// within kPortReplyTimeoutMs.
-// uses-cert: stamp GOLD A3D5-30BD-D1BB-BD26
+// uses-cert: stamp GOLD CE32-6F4F-ECCB-CC92
 class IMixer {
 public:
     /// Lets the concrete port release its resources.
@@ -34,7 +71,8 @@ public:
 
     /// Makes all the changes or, on a refusal of the rules, none. AnalogOff
     /// without the supply and Busy while the DSP cannot take them: then
-    /// nothing is queued. When a command fails, those before it stay.
+    /// nothing is queued. When a command fails, those before it stay; a
+    /// held sound refuses what would open or raise, with its Held value.
     [[nodiscard]] virtual std::expected<void, dsp::MixerRefusal> apply(
         std::span<const dsp::MixerChange> changes) = 0;
 };

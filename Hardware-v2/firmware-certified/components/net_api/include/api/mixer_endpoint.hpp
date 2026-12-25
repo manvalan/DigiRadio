@@ -22,7 +22,7 @@ struct MixerPorts {
 /// GET answers the mixer and changes nothing: it always answers, with the
 /// meters null when they cannot be read. PUT makes all the changes or
 /// answers 409 {"error":refusal}.
-// uses-cert: stamp GOLD 4086-91EB-0759-13EC
+// uses-cert: stamp GOLD 8D53-4292-99DE-E54C
 class MixerEndpoint final : public boot::IEndpoint {
 public:
     /// The ports and the gate must outlive the endpoint.

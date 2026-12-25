@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B84F-A523-3348-DF0C
+// uses-cert: stamp-file GOLD DBD4-89DA-EAE8-1A42
 /// @file
 /// Host tests of the mixer over the DSP task.
 
@@ -192,21 +192,9 @@ TEST(MixerAdapter, IsBusyUntilTheChipRuns)
     EXPECT_TRUE(busyWithNothingSent(bench, kTrimChange));
 }
 
-/// A standby shut the output: no request may reopen or move it.
-// uses-cert: stamp GOLD 5D5B-F2F2-EED7-6F05
-TEST(MixerAdapter, IsBusyWhileAStandbyHoldsTheOutput)
-{
-    MixerBench bench;
-    runMuted(bench);
-    bench.standby.shut = true;
-    for (const MixerChange& change : kOneOfEachKind) {
-        EXPECT_TRUE(busyWithNothingSent(bench, {change}));
-    }
-}
-
-/// The same requests go through once no standby holds the output.
-// uses-cert: stamp GOLD 5353-1AF2-9A93-C0EF
-TEST(MixerAdapter, TakesEveryRequestWithoutAStandby)
+/// Every kind of request goes to a running chip.
+// uses-cert: stamp GOLD CC21-D38A-5B67-28B5
+TEST(MixerAdapter, TakesEveryRequestOfARunningChip)
 {
     for (const MixerChange& change : kOneOfEachKind) {
         MixerBench bench;
@@ -217,14 +205,31 @@ TEST(MixerAdapter, TakesEveryRequestWithoutAStandby)
     }
 }
 
-/// The supply off is told before the standby.
-// uses-cert: stamp GOLD A0EE-96A2-7576-FE88
-TEST(MixerAdapter, TellsTheSupplyOffBeforeTheStandby)
+/// The refusal of a request whose command the DSP task answers so.
+// uses-cert: stamp GOLD EEF4-D3D6-3CE3-BF79
+MixerRefusal toldWhenTheDspAnswers(dsp::DspError cause)
 {
     MixerBench bench;
-    bench.standby.shut = true;
-    EXPECT_EQ(refusedWithNothingQueued(bench, kTrimChange),
-              MixerRefusal::AnalogOff);
+    bench.run();
+    const ScriptedDsp chip{bench.mailbox, std::unexpected(cause)};
+    return bench.mixer.apply(kTrimChange).error();
+}
+
+/// A held sound is told with the reason the DSP task gave.
+// uses-cert: stamp GOLD 28FA-F85C-E545-6957
+TEST(MixerAdapter, TellsAHeldSoundWithItsReason)
+{
+    using dsp::DspError;
+    EXPECT_EQ(toldWhenTheDspAnswers(DspError::HeldStopping),
+              MixerRefusal::HeldStopping);
+    EXPECT_EQ(toldWhenTheDspAnswers(DspError::HeldSleepFade),
+              MixerRefusal::HeldSleepFade);
+    EXPECT_EQ(toldWhenTheDspAnswers(DspError::HeldDspDownload),
+              MixerRefusal::HeldDspDownload);
+    EXPECT_EQ(toldWhenTheDspAnswers(DspError::HeldOta),
+              MixerRefusal::HeldOta);
+    EXPECT_EQ(toldWhenTheDspAnswers(DspError::HeldRestart),
+              MixerRefusal::HeldRestart);
 }
 
 /// A full queue is busy.
