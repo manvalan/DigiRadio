@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19C7-1A68-5914-D54B
+// uses-cert: stamp-file GOLD A4CA-830C-E506-677E
 /// @file
 /// Host tests of the start-up order of the power chapter.
 
@@ -8,6 +8,7 @@
 
 #include <gtest/gtest.h>
 
+#include "../boot_core/fake_restart_pending.hpp"
 #include "gate_rig.hpp"
 #include "power/bq25896_registers.hpp"
 #include "power/power_boot.hpp"
@@ -116,14 +117,15 @@ private:
 };
 
 /// The analog domain over a logged enable line.
-// uses-cert: stamp GOLD BA3F-2F44-6539-F32C
+// uses-cert: stamp GOLD DADD-D122-9C62-4C51
 struct LoggedDomain {
     Log log;
     LoggingPin enable{log};
     platform::PowerRails rails{enable};
     platform_test::FakeAnalogPins analog;
     platform::AnalogGate gate{
-        rails, platform::AnalogPins::fromSource(analog.source)};
+        rails, platform::AnalogPins::fromSource(analog.source),
+        fakes::kNoRestart};
 };
 
 /// A boot over the logged domain and a logged charger.

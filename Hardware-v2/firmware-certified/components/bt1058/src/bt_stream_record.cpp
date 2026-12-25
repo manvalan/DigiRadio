@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A680-06CE-C221-EB58
+// uses-cert: stamp-file GOLD 73D3-7CCA-C0A8-52D0
 /// @file
 /// The stream as the BT1058 tells it.
 
@@ -11,6 +11,7 @@
 #include <string_view>
 
 #include "bt1058/bt_constants.hpp"
+#include "bt1058/bt_speaker_listening.hpp"
 
 namespace bt1058 {
 
@@ -41,22 +42,31 @@ std::optional<A2dpCodec> codecOf(std::string_view text) noexcept
     return static_cast<A2dpCodec>(*number);
 }
 
+/// Counts one line dropped as not valid, up to the highest count.
+// uses-cert: stamp GOLD 8225-FCF8-872D-EF9E
+void countDiscarded(std::uint16_t& discarded) noexcept
+{
+    if (discarded < kBtDiscardedLinesMax) {
+        ++discarded;
+    }
+}
+
 /// Keeps the value a line told; a value that is not valid is dropped and
 /// counted, and the last valid one stays.
 template <typename Value>
-// uses-cert: stamp GOLD 7406-5E17-2BA7-DAD5
+// uses-cert: stamp GOLD B851-9F5A-1495-91CF
 void keepValid(const std::optional<Value>& told, std::optional<Value>& kept,
                std::uint16_t& discarded) noexcept
 {
     if (told) {
         kept = told;
-    } else if (discarded < kBtDiscardedLinesMax) {
-        ++discarded;
+    } else {
+        countDiscarded(discarded);
     }
 }
 
 /// Takes one +KEY=text line of the format; other keys change nothing.
-// uses-cert: stamp GOLD D911-B0D5-0A16-0932
+// uses-cert: stamp GOLD 0E2F-5449-4D7E-13C4
 void takeValue(const BtEvent& event, boot::BtStreamReport& report) noexcept
 {
     BtStreamFormat& format = report.format;
@@ -66,6 +76,8 @@ void takeValue(const BtEvent& event, boot::BtStreamReport& report) noexcept
         keepValid(rateOf(event.text), format.a2dp, report.discarded);
     } else if (event.key == kKeyA2dpEncoder) {
         keepValid(codecOf(event.text), format.codec, report.discarded);
+    } else if (event.key == kKeyPlayStatus && !playIntentOf(event)) {
+        countDiscarded(report.discarded);
     }
 }
 

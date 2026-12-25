@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EEA7-031D-5DF6-0EBF
+// uses-cert: stamp-file GOLD C102-9E5E-6ECC-4C44
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -360,7 +360,7 @@ struct Optical {
 }  // namespace
 
 /// What the optical output is known to be goes out with the status.
-// uses-cert: stamp GOLD 745E-F60A-8BB8-BE5A
+// uses-cert: stamp GOLD F3A7-7A4D-FBFD-B457
 TEST(DspTaskTick, PublishesWhatTheOpticalOutputIsKnownToBe)
 {
     TaskBench bench;
@@ -371,7 +371,7 @@ TEST(DspTaskTick, PublishesWhatTheOpticalOutputIsKnownToBe)
                            bench.snapshot, bench.board.clock,
                            {bench.effects, bench.paths, bench.sound.features,
                             bench.sound.desk, &optical.toslink},
-                           {bench.origin, bench.job}},
+                           {bench.origin, bench.job, bench.hold, bench.update}},
                           bench.sweeper};
     tick.tick();
     EXPECT_EQ(bench.snapshot.optical(), dsp::mixer::OpticalState::Unknown);

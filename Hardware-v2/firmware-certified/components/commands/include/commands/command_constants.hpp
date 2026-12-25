@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13CD-22F1-2051-13AC
+// uses-cert: stamp-file GOLD 8ADE-639A-101F-F508
 /// @file
 /// Sizes of the command registry, fixed by the command list.
 #pragma once
@@ -14,5 +14,8 @@ constexpr std::size_t kCommandCount = 44;
 /// SafeRestart, AnalogOff, AnalogAutoOff, BtStatus and BtPair. The static
 /// checks hold the table to this count.
 constexpr std::size_t kBleAllowedCount = 8;
+
+/// Number of commands the BOOT button gives: AnalogOn and AnalogOff.
+constexpr std::size_t kButtonAllowedCount = 2;
 
 }  // namespace commands

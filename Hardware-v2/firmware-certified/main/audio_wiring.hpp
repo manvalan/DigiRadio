@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11A0-5316-A6FE-C6EC
+// uses-cert: stamp-file GOLD 79F7-61B8-BD46-55AD
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -42,6 +42,7 @@
 #include "dsp/toslink_enable_register.hpp"
 #include "dsp/toslink_power.hpp"
 #include "api/mixer_endpoint.hpp"
+#include "dsp_ports/sound_hold_adapter.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_diag_check.hpp"
 #include "dsp_ports/dsp_sound.hpp"
@@ -264,6 +265,17 @@ struct DspSourcePorts {
     dsp_ports::SourceRouteAdapter route;
 };
 
+/// The gate of the DSP task and the reasons the services hold.
+// uses-cert: stamp GOLD F5D1-B2C4-6656-AB87
+struct SoundGate {
+    /// The reasons in force, read by the DSP task.
+    dsp::SoundHold hold;
+    /// Held by the ordered switch-off.
+    dsp_ports::SoundHoldAdapter stopping{hold, dsp::HoldReason::Stopping};
+    /// Held by the fade of the sleep.
+    dsp_ports::SoundHoldAdapter fading{hold, dsp::HoldReason::SleepFade};
+};
+
 /// What the HTTP layer and the DSP task share about the meters.
 // uses-cert: stamp GOLD 7F9D-41FA-4BAD-ADDA
 struct DspMeterSide {
@@ -281,7 +293,7 @@ struct DspMeterSide {
 /// out, and the port of the HTTP layer over them. Built with the board, so
 /// that the routes exist before the task; without the task a command waits
 /// for its reply time and answers Timeout.
-// uses-cert: stamp GOLD 63F4-30F6-93AD-5FE8
+// uses-cert: stamp GOLD CF9C-BA50-0F87-1609
 struct DspExchange {
     /// Builds the ports over the mailbox and the snapshot; the clock must
     /// outlive them.
@@ -289,6 +301,8 @@ struct DspExchange {
 
     /// Commands of the other tasks.
     dsp::AudioMailbox mailbox;
+    /// The one gate of the sound and its holders.
+    SoundGate gate;
     /// Status for the other tasks.
     dsp::AudioSnapshot snapshot;
     /// The sound section, over the same mailbox.
@@ -321,7 +335,7 @@ struct DspTaskParts {
 };
 
 /// The supervised task that owns the work on the chip.
-// uses-cert: stamp GOLD 5327-2450-56F5-C983
+// uses-cert: stamp GOLD BDDF-B564-6C19-C4D1
 struct DspTask {
     /// Builds the tick and the task; starts nothing.
     explicit DspTask(const DspTaskParts& parts);

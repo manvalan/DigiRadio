@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4873-0C0C-31AD-5075
+// uses-cert: stamp-file GOLD 37A1-8069-95E4-6E08
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -9,6 +9,8 @@
 
 #include "dsp/audio_controls.hpp"
 #include "dsp/audio_mailbox.hpp"
+#include "dsp/bridge_ports.hpp"
+#include "dsp/sound_hold.hpp"
 #include "dsp/audio_snapshot.hpp"
 #include "dsp/dsp_clock.hpp"
 #include "dsp/dsp_error.hpp"
@@ -41,13 +43,18 @@ struct SoundPorts {
     const mixer::ToslinkPower* optical = nullptr;
 };
 
-/// Those that put another program on the chip. Both must outlive the tick.
-// uses-cert: stamp GOLD 434D-7131-5ADC-82BD
+/// What else changes or restricts what goes to the chip. All must outlive
+/// the tick.
+// uses-cert: stamp GOLD 85BF-5CC2-9BAC-E473
 struct ChipSharers {
     /// Whether the cells of the firmware's program are on the chip.
     const IProgramOrigin& origin;
     /// Long work that may borrow the chip, stepped after the service.
     IDspJob& job;
+    /// Why the sound may not be opened; the tick holds Ota and DspDownload.
+    SoundHold& hold;
+    /// Whether a firmware image is being received.
+    const IUpdateActivity& update;
 };
 
 /// What the tick uses. All of them must outlive it.
@@ -70,7 +77,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD 6B3E-78B8-1824-ED32
+// uses-cert: stamp GOLD D55C-7649-E54E-2F8B
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick. The sweeper must outlive the
@@ -88,7 +95,9 @@ public:
     /// ForeignProgram: no cell is read or written. The status is published
     /// before any command is answered, so a waiter reads what its command
     /// left. The meters are swept, when due, only in Running and not within
-    /// kMeterQuietAfterCommand of a command or of a start.
+    /// kMeterQuietAfterCommand of a command or of a start. While the sound
+    /// is held a command that opensSound is answered with the Held error of
+    /// the reason, without touching the bus.
     void tick();
 
 private:
@@ -98,6 +107,10 @@ private:
     void readChip();
     void refuseForeign();
     void publish();
+    void followChip(DspState state);
+    void followUpdate();
+    [[nodiscard]] std::optional<DspError> heldRefusal(
+        const AudioCommand& command);
 
     DspTaskPorts ports_;
     MeterSweeper& meters_;

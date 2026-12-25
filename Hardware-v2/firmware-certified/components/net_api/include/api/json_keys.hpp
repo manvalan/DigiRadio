@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 175D-CA00-D26B-C93D
+// uses-cert: stamp-file GOLD AF16-D105-41AA-65AA
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -302,6 +302,13 @@ constexpr std::string_view kStarting = "starting";
 /// A stop waiting for the output to mute before the supplies go off.
 constexpr std::string_view kStopping = "stopping";
 
+/// A held sound: the "error", and the "reason" of each hold.
+constexpr std::string_view kSoundHeld = "sound_held";
+constexpr std::string_view kSleepFade = "sleep_fade";
+constexpr std::string_view kDspDownload = "dsp_download";
+constexpr std::string_view kOtaHold = "ota";
+constexpr std::string_view kRestartPendingHold = "restart_pending";
+
 /// Values of "band".
 constexpr std::string_view kBandFm = "fm";
 constexpr std::string_view kBandDab = "dab";
@@ -341,6 +348,8 @@ constexpr std::string_view kNotFound = "not_found";
 constexpr std::string_view kTimeout = "timeout";
 constexpr std::string_view kAnalogOff = "analog_off";
 constexpr std::string_view kForbidden = "forbidden";
+/// The board is about to reboot, so nothing new starts.
+constexpr std::string_view kRestartPending = "restart_pending";
 constexpr std::string_view kUnavailable = "unavailable";
 constexpr std::string_view kRejected = "rejected";
 /// Reasons of a refused change of the station list; with kNotFound.
@@ -357,6 +366,8 @@ constexpr std::string_view kOtaInProgress = "ota_in_progress";
 constexpr std::string_view kChargeNotSafe = "charge_not_safe";
 constexpr std::string_view kPinError = "pin_error";
 constexpr std::string_view kBatteryCritical = "battery_critical";
+/// Reason of a format refused on a battery too low for it.
+constexpr std::string_view kBatteryLow = "battery_low";
 
 /// Reasons of the Wi-Fi routes.
 constexpr std::string_view kInvalidSsid = "invalid_ssid";

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB26-566B-97AF-6AE5
+// uses-cert: stamp-file GOLD 72B1-B43D-17A2-EEF2
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -132,16 +132,25 @@ constexpr std::array<ApiRoute, kBatteryRouteCount> kBatteryRoutes{{
 constexpr std::array<ApiRoute, kSystemRouteCount> kSystemRoutes =
     joinRows(kWifiRoutes, kSystemControlRoutes, kBatteryRoutes);
 
-/// The routes of the sleep timer and of the alarms.
-constexpr std::array<ApiRoute, kSleepAlarmRouteCount> kSleepAlarmRoutes{{
+/// The routes of the sleep timer: the feature "timer".
+constexpr std::array<ApiRoute, kSleepRouteCount> kSleepRoutes{{
     {kSystemSleepPath, boot::HttpMethod::Get,
      commands::CommandId::TimerRead},
     {kSystemSleepPath, boot::HttpMethod::Post,
      commands::CommandId::TimerWrite},
+}};
+
+/// The routes of the alarms: the feature "alarms".
+constexpr std::array<ApiRoute, kAlarmRouteCount> kAlarmRoutes{{
     {kAlarmsPath, boot::HttpMethod::Get, commands::CommandId::TimerRead},
     {kAlarmsPath, boot::HttpMethod::Put, commands::CommandId::TimerWrite,
      kAlarmBodyBytes},
 }};
+
+/// The routes of the sleep timer and of the alarms, in the order of the
+/// timer endpoints of the server.
+constexpr std::array<ApiRoute, kSleepAlarmRouteCount> kSleepAlarmRoutes =
+    joinRows(kSleepRoutes, kAlarmRoutes);
 
 /// The routes of the clock.
 constexpr std::array<ApiRoute, kClockRouteCount> kClockRoutes{{

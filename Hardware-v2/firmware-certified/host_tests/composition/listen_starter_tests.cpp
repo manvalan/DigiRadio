@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E0B1-162D-9087-77F1
+// uses-cert: stamp-file GOLD CBB8-EE47-994A-77F1
 /// @file
 /// Host tests of the switch-on by a listening command: what it asks, what it
 /// refuses, what it records and when the preference is written.
@@ -33,6 +33,26 @@ void expectRefused(ListenRig& rig, PlatformError error)
 
     ASSERT_FALSE(answer.has_value());
     EXPECT_EQ(answer.error(), error);
+    EXPECT_EQ(rig.memory.station(), kFirst);
+    EXPECT_EQ(rig.preference.writes, 0);
+}
+
+/// A play with a restart pending: refused before anything is asked, with
+/// nothing recorded nor stored.
+// uses-cert: stamp GOLD 4365-8F9F-6E34-1BF4
+void expectRefusedForRestart(ListenRig& rig, core::Instant<core::ms> now)
+{
+    ASSERT_TRUE(rig.memory.last.remember(kFirst));
+    rig.restart.value = core::RestartPending::Yes;
+    const int ons = rig.control.ons;
+    const int reads = rig.control.reads;
+    const auto answer =
+        rig.starter.start(kSecond, commands::Channel::Http, now);
+
+    ASSERT_FALSE(answer.has_value());
+    EXPECT_EQ(answer.error(), PlatformError::RestartPending);
+    EXPECT_EQ(rig.control.ons, ons);
+    EXPECT_EQ(rig.control.reads, reads);
     EXPECT_EQ(rig.memory.station(), kFirst);
     EXPECT_EQ(rig.preference.writes, 0);
 }
@@ -246,4 +266,89 @@ TEST(ListenStarter, TheResumeTunesTheStationAskedLast)
     const auto frequency = std::get<core::Frequency<core::kHz>>(kSecond);
     EXPECT_EQ(board.script().log.back(),
               "tune " + std::to_string(frequency.value()));
+}
+
+// uses-cert: stamp GOLD 0EBD-1995-F5FF-12DB
+TEST(ListenStarter, APendingRestartRefusesWithTheDomainOff)
+{
+    ListenRig rig;
+
+    expectRefusedForRestart(rig, kAsked);
+}
+
+// uses-cert: stamp GOLD 641E-3F33-B951-26A4
+TEST(ListenStarter, APendingRestartRefusesWhileTheDomainSettles)
+{
+    ListenRig rig;
+    ASSERT_TRUE(rig.play(kFirst));
+
+    expectRefusedForRestart(rig, kAsked);
+}
+
+// uses-cert: stamp GOLD 40B9-9D91-E613-1EF7
+TEST(ListenStarter, APendingRestartRefusesWithTheDomainOn)
+{
+    ListenRig rig;
+    ASSERT_TRUE(rig.play(kFirst));
+
+    expectRefusedForRestart(rig, kSettled);
+}
+
+// uses-cert: stamp GOLD 862D-8527-E7B9-4263
+TEST(ListenStarter, ADomainComingUpBeforeARestartStoresNothing)
+{
+    ListenRig rig;
+    ASSERT_TRUE(rig.play(kFirst));
+    rig.restart.value = core::RestartPending::Yes;
+    rig.starter.tick(kSettled);
+
+    EXPECT_EQ(rig.preference.writes, 0);
+}
+
+// uses-cert: stamp GOLD 904B-D251-0587-3D53
+TEST(ListenStarter, ACommandThatRanBeforeARestartStoresNothing)
+{
+    ListenRig rig;
+    rig.restart.value = core::RestartPending::Yes;
+    rig.starter.listened(commands::Channel::Http);
+
+    EXPECT_EQ(rig.preference.writes, 0);
+}
+
+// uses-cert: stamp GOLD 3811-B111-349D-A198
+TEST(ListenStarter, TheButtonSwitchesOnAndItsPreferenceIsKept)
+{
+    ListenRig rig;
+
+    const auto answer = rig.starter.start(std::nullopt,
+                                          commands::Channel::Button, kAsked);
+    rig.starter.tick(kSettled);
+
+    EXPECT_EQ(answer, api::ListenStart::Starting);
+    EXPECT_EQ(rig.control.ons, 1);
+    EXPECT_TRUE(rig.listening());
+    EXPECT_EQ(rig.preference.source, platform::CommandSource::Button);
+}
+
+// uses-cert: stamp GOLD 64E1-686C-3782-A451
+TEST(ListenStarter, ACommandListenedFromTheButtonIsKept)
+{
+    ListenRig rig;
+
+    rig.starter.listened(commands::Channel::Button);
+
+    EXPECT_TRUE(rig.listening());
+    EXPECT_EQ(rig.preference.source, platform::CommandSource::Button);
+}
+
+// uses-cert: stamp GOLD 627F-338B-445C-990A
+TEST(ListenStarter, TheButtonStopsAsAPerson)
+{
+    ListenRig rig;
+    ASSERT_TRUE(rig.play(kFirst));
+
+    const auto stopped =
+        rig.stopper.stop(commands::Channel::Button, kSettled);
+
+    EXPECT_EQ(stopped, api::ListenStopped::Stopping);
 }

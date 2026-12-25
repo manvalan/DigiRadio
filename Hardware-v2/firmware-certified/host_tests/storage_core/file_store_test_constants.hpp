@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0206-2736-8391-C63E
+// uses-cert: stamp-file GOLD 9A05-8616-0617-CF3B
 /// @file
 /// Sizes of the files and volumes of the file store tests. Values only.
 #pragma once
@@ -20,8 +20,9 @@ inline constexpr core::Size<core::bytes> kVolumeNearlyFull{16777017};
 inline constexpr std::size_t kSmallFile = 100;
 /// A file that spans more than one comparison block.
 inline constexpr std::size_t kTwoBlockFile = 6000;
-/// Largest file the store takes.
-inline constexpr std::size_t kLargestFile = 65536;
+/// The boot program of the DSP: larger than the old fixed limit of 64 KiB,
+/// which the store no longer has.
+inline constexpr std::size_t kAdauProgramBytes = 75321;
 /// Files the store keeps.
 inline constexpr std::size_t kMostFiles = 16;
 /// Longest name.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54A7-2539-35B4-4884
+// uses-cert: stamp-file GOLD A708-02C3-8A1D-5CD8
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -12,6 +12,7 @@
 #include "boot/run_condition.hpp"
 #include "boot/analog_view.hpp"
 #include "boot/recovery_section.hpp"
+#include "core/restart_pending.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
 #include "boot_shell/periodic_task.hpp"
 #include "boot_shell/self_test_runner.hpp"
@@ -30,6 +31,7 @@
 #include "composition/late_tuner_control.hpp"
 #include "composition/radio_ports.hpp"
 #include "api/listen_answers.hpp"
+#include "button/button_health.hpp"
 #include "api/sleep_endpoint.hpp"
 #include "listen_controls.hpp"
 #include "api/tuner_command_endpoints.hpp"
@@ -45,12 +47,12 @@
 #include "radio_shell/nvs_xtal_store.hpp"
 #include "radio_shell/radio_stack.hpp"
 #include "setup_ap/setup_ap_section.hpp"
+#include "svc/speaker_listening.hpp"
 #include "composition/board_diag_source.hpp"
 #include "composition/not_composed_endpoint.hpp"
 #include "composition/peripheral_diagnostics.hpp"
 #include "composition/platform_steps.hpp"
 #include "composition/power_side.hpp"
-#include "power_shell/nvs_full_charge.hpp"
 #include "net_shell/api_server.hpp"
 #include "net_shell/idf_work_signal.hpp"
 #include "net_shell/long_worker_task.hpp"
@@ -65,7 +67,10 @@
 #include "audio_wiring.hpp"
 #include "battery_routes.hpp"
 #include "bt_speaker_side.hpp"
-#include "u3_wiring.hpp"
+#include "fs_wiring.hpp"
+#include "health_members.hpp"
+#include "power_stores.hpp"
+#include "services_views.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
 #include "platform_side.hpp"
@@ -75,36 +80,9 @@
 namespace firmware {
 
 struct Foundations;
+struct ApiStart;
 struct Link;
 struct StorageSeams;
-
-/// Members of the health route that the web side owns: the identity the
-/// app reads, the recovery, password record, radio, access point and
-/// services sections.
-// uses-cert: stamp GOLD 5CA4-47E5-65D5-73D4
-struct HealthMembers {
-    /// Reads the running image and binds the recovery and access point
-    /// sections to what the start publishes.
-    explicit HealthMembers(const Foundations& base);
-
-    /// Identity the app reads in the card: image now, EEPROM identifier
-    /// recorded by the start step that reads the EEPROM, chips from the
-    /// checks of the diagnostics.
-    composition::HealthIdentity identity;
-    /// "recovery" section of the health route, which holds it.
-    boot::RecoverySection recovery;
-    /// Health member of the password record, written by the BLE service.
-    ble_maint::RecordHealthSection record;
-    /// The radio health, bound once the start builds the radio.
-    radio_health::RadioHealthBridge radio;
-    /// "radio" section of the health route, over the bridge.
-    radio_health::RadioHealthSection radioSection{radio};
-    /// "setup_ap" section: state and fault of the access point.
-    setup_ap::SetupApSection apSection;
-    /// "services" section of the health route, bound once the start loaded
-    /// the services.
-    ServicesHealthBridge services;
-};
 
 /// What the self-test and the platform steps are built over.
 // uses-cert: stamp GOLD D2FF-0B5E-4DC8-DD8A
@@ -155,29 +133,6 @@ struct Diagnostics {
     diag::AnalogGateCheck analogGate;
     /// The power checks, from the reading of the declared battery on.
     std::optional<PowerChecks> power;
-};
-
-/// The power stores and the power side: the declared battery, the stored
-/// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 057F-8E7F-4957-CB68
-struct PowerStores {
-    /// Builds the stores over the NVS seam and the side over the platform;
-    /// the status cell is the one the health section reads.
-    PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
-                power::PowerStatusCell& cell);
-
-    /// The declared battery, in NVS.
-    power_shell::NvsBatteryFitment fitment;
-    /// The full charge the app shows as 100 %, in NVS.
-    power_shell::NvsFullCharge fullCharge;
-    /// The automatic power-on preference, in NVS.
-    power_shell::NvsAnalogPreference preference;
-    /// Gives the token of the boot preset when the policy allows it.
-    commands::CommandDispatcher dispatcher;
-    /// Charge keeper, power monitor and analog control.
-    composition::PowerSide side;
-    /// The last report of the monitor, for the battery reading and health.
-    power::PowerStatusCell& status;
 };
 
 /// What the services task is built over.
@@ -382,22 +337,26 @@ struct LongSide {
 };
 
 /// GET /api/diag and what it reads.
-// uses-cert: stamp GOLD DF61-49EB-BE39-83FE
+// uses-cert: stamp GOLD 9574-0977-D268-63D4
 struct DiagRoute {
-    /// Builds the source over the diagnostics and the route over the gate.
-    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate);
+    /// Builds the sources over the diagnostics and the filesystem, and the
+    /// route over the gate.
+    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate,
+              const FsSide& fs);
 
     /// What GET /api/diag reads.
     composition::BoardDiagSource source;
+    /// The same, followed by the filesystem.
+    FsDiagEntry report;
     /// GET /api/diag.
     api::DiagEndpoint endpoint;
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD DBDA-7E94-C44D-8664
+// uses-cert: stamp GOLD 1539-C240-F5C3-D7AF
 struct BoardRoutes {
     /// Builds all three over the start, the command gate and the power stores.
-    BoardRoutes(const ServicesParts& parts, const SystemSources& start,
+    BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                 const api::ICommandGate& gate, PowerStores& power);
 
     /// GET /api/diag.
@@ -409,12 +368,14 @@ struct BoardRoutes {
 };
 
 /// What the API takes of the start besides the parts of the services.
-// uses-cert: stamp GOLD 0170-CAAD-952E-E728
+// uses-cert: stamp GOLD 8E38-B3B1-D57D-8350
 struct ApiStart {
     /// What the system routes take.
     const SystemSources& system;
     /// The long worker, built before the API.
     LongSide& longWork;
+    /// The filesystem, one entry of the diagnostics.
+    const FsSide& fs;
 };
 
 /// The application API of this image: diagnostics, analog, tuner, seek,
@@ -442,24 +403,6 @@ struct ApiSide {
     LongSide& longWork;
     /// Adds the routes to the server; started after the boot server.
     net_shell::ApiServer server;
-};
-
-/// What the services read of the start: the network stack, the analog gate
-/// and the Bluetooth speaker.
-// uses-cert: stamp GOLD F5FB-F309-F824-0910
-struct ServicesViews {
-    /// Whether the network stack started.
-    const boot::NetworkStackStatusCell& stack;
-    /// The view of the analog gate.
-    const analog_views::AnalogGateView& analog;
-    /// What the system routes of the API take.
-    SystemSources system;
-    /// The read of the release site, submitted to the long worker.
-    composition::SiteReadJob& siteJob;
-    /// The Bluetooth speaker, built with the board.
-    BtPorts bluetooth;
-    /// Where the power monitor publishes.
-    power::PowerStatusCell& power;
 };
 
 /// The announcement of the board on the local network, tried again at a slow
@@ -498,7 +441,7 @@ struct UpkeepSide {
 };
 
 /// The services task, the power side, the loop it ticks and the API.
-// uses-cert: stamp GOLD D97B-B34B-03A1-E80A
+// uses-cert: stamp GOLD E886-9E7F-F027-58D9
 struct Services {
     /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.
@@ -511,8 +454,7 @@ struct Services {
     /// SPI2, the DSP and the services of the radio; before the loop, whose
     /// work ends in them.
     AudioSide audio;
-    /// U3 and the steps of the loop, whose list points at the members
-    /// above.
+    /// U3 and the steps of the loop, whose list points at the members above.
     ServicesLoop loop;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;

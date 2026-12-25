@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2761-F82F-85A4-09C4
+// uses-cert: stamp-file GOLD 37DC-7AD1-D686-D1A9
 /// @file
 /// Failure causes of the ADAU1452 code.
 #pragma once
@@ -30,6 +30,13 @@ enum class DspError : std::uint8_t {
     ReadbackMismatch,
     /// The program on the chip is not the firmware's: its cells are unknown.
     ForeignProgram,
+    /// The sound is held: the command would open or raise it, so it was not
+    /// carried out. One value for each HoldReason.
+    HeldStopping,
+    HeldSleepFade,
+    HeldDspDownload,
+    HeldOta,
+    HeldRestart,
 };
 
 }  // namespace dsp

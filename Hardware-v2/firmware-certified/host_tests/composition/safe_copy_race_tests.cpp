@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84FF-C429-FC2F-CE4E
+// uses-cert: stamp-file GOLD 37A5-AE17-FC2D-AE3F
 /// @file
 /// The start of board one: a save from the app arrives while the first join
 /// is in flight, and the safe copy must still settle. The station, the rejoin
@@ -24,6 +24,10 @@ namespace {
 using boot::MirrorOutcome;
 using test_time::at;
 using Delay = core::Delay<core::ms>;
+
+/// The words the user saves for the network the board is on: a value that
+/// reads as plain test data, so that no secret scanner takes it for a real one.
+constexpr char kChangedNetworkWord[] = "changed-network-word";
 
 /// A fake network with this name.
 // uses-cert: stamp GOLD 9B78-ED87-D4F5-F39A
@@ -60,7 +64,7 @@ struct Cells {
 };
 
 /// The Wi-Fi task of the board, with the safe network already stored.
-// uses-cert: stamp GOLD D74A-AEC5-827D-F46A
+// uses-cert: stamp GOLD 390C-60F8-55B0-BF52
 class SafeCopyRaceTest : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 6305-100F-7E4D-3A7D
@@ -96,7 +100,7 @@ protected:
     }
 
     /// The address arrives, and the link holds.
-    // uses-cert: stamp GOLD 7D1F-A6A6-3F0C-3627
+    // uses-cert: stamp GOLD 67AE-F476-BBFA-4380
     void arriveAndSettle()
     {
         wifi_.api.state.faults.configure = boot_shell::kEspOk;
@@ -104,7 +108,18 @@ protected:
         tickAt(Delay{2});
         const Delay next = Delay{2} + Delay{1};
         tickAt(next);
-        tickAt(next + boot_test::kExpectedSettle);
+        dropAndReturn(next + Delay{1});
+        tickAt(next + Delay{2} + boot_test::kExpectedSettle);
+    }
+
+    /// The driver leaves its link and makes a new one.
+    // uses-cert: stamp GOLD 3545-8FCA-DB22-6F34
+    void dropAndReturn(Delay start)
+    {
+        wifi_.api.clearAddress();
+        tickAt(start);
+        wifi_.api.setAddress(boot_shell_test::kTestAddress);
+        tickAt(start + Delay{1});
     }
 
     /// The board is online on the safe network, which the job has looked at.
@@ -126,6 +141,16 @@ protected:
     {
         return wifi_.station
             .connect(network(boot_shell_test::kNewerTestSsid))
+            .has_value();
+    }
+
+    /// Asks for the same network with another password while online.
+    // uses-cert: stamp GOLD C737-6A50-1705-9EB2
+    [[nodiscard]] bool joinWithNewPassword()
+    {
+        return wifi_.station
+            .connect(*boot::WifiCredentials::create(
+                boot_shell_test::kTestSsid, kChangedNetworkWord))
             .has_value();
     }
 
@@ -174,7 +199,7 @@ TEST_F(SafeCopyRaceTest, TheBoardOneStartWithAnotherNetworkEndsCopied)
 
 /// The driver takes and accepts the other network but stays on the first,
 /// with its address: the record names a network that was never proven.
-// uses-cert: stamp GOLD C727-531F-8202-F866
+// uses-cert: stamp GOLD 021A-7768-DBC9-C7C2
 TEST_F(SafeCopyRaceTest, AJoinOfBWhileOnAIsNeverCopiedBeforeBCarries)
 {
     settleOnSafeNetwork();
@@ -187,8 +212,8 @@ TEST_F(SafeCopyRaceTest, AJoinOfBWhileOnAIsNeverCopiedBeforeBCarries)
 
     const Delay moved = boot_test::kExpectedSettle * 2 * 2;
     wifi_.record.associate(boot_shell_test::kNewerTestSsid);
-    tickAt(moved);
-    tickAt(moved + boot_test::kExpectedSettle);
+    dropAndReturn(moved);
+    tickAt(moved + Delay{1} + boot_test::kExpectedSettle);
 
     EXPECT_EQ(cells_.status.get(), MirrorOutcome::Copied);
     ASSERT_TRUE(stores_.safe.state.stored.has_value());
@@ -219,6 +244,42 @@ TEST_F(SafeCopyRaceTest, AJoinOfBWhileOnAIsNeverCopiedWhenTheJoinIsRefused)
     ASSERT_FALSE(joinNewer());
 
     twoSettlesPass();
+
+    EXPECT_EQ(cells_.status.get(), MirrorOutcome::NotSettled);
+    EXPECT_EQ(stores_.safe.state.writes, 0);
+}
+
+/// The address the station holds was won with the old password.
+// uses-cert: stamp GOLD 1645-6201-99C2-5577
+TEST_F(SafeCopyRaceTest, ANewPasswordOnTheSameNetworkWaitsForAFreshLink)
+{
+    settleOnSafeNetwork();
+    ASSERT_TRUE(joinWithNewPassword());
+
+    twoSettlesPass();
+
+    EXPECT_EQ(cells_.status.get(), MirrorOutcome::NotSettled);
+    EXPECT_EQ(stores_.safe.state.writes, 0);
+
+    const Delay moved = boot_test::kExpectedSettle * 2 * 2;
+    dropAndReturn(moved);
+    tickAt(moved + Delay{1} + boot_test::kExpectedSettle);
+
+    EXPECT_EQ(cells_.status.get(), MirrorOutcome::Copied);
+    ASSERT_TRUE(stores_.safe.state.stored.has_value());
+    EXPECT_EQ(stores_.safe.state.stored->password().reveal(),
+              kChangedNetworkWord);
+}
+
+/// A driver that stays on the old association proves nothing, ever.
+// uses-cert: stamp GOLD AFD5-63CE-CA5C-9E64
+TEST_F(SafeCopyRaceTest, ALinkThatIsNeverLeftNeverProvesTheNewPassword)
+{
+    settleOnSafeNetwork();
+    ASSERT_TRUE(joinWithNewPassword());
+
+    twoSettlesPass();
+    tickAt(boot_test::kHoursOfUptime);
 
     EXPECT_EQ(cells_.status.get(), MirrorOutcome::NotSettled);
     EXPECT_EQ(stores_.safe.state.writes, 0);

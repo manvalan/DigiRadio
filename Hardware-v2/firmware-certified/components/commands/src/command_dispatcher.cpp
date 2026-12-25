@@ -1,22 +1,32 @@
-// uses-cert: stamp-file GOLD 8633-4CC3-08E2-9947
+// uses-cert: stamp-file GOLD 995C-F31E-49A1-B032
 /// @file
 /// Dispatch of the commands that need a token.
 #include "commands/command_dispatcher.hpp"
 
+#include <array>
+#include <cstddef>
+
 namespace commands {
 
-// uses-cert: stamp GOLD C4E7-1EE0-E376-A6DD
+namespace {
+
+/// Who sends a command over each channel, in the order of Channel.
+constexpr std::array kSourceOfChannel{platform::CommandSource::Http,
+                                      platform::CommandSource::Ble,
+                                      platform::CommandSource::Button};
+
+}  // namespace
+
+// uses-cert: stamp GOLD 3BA5-D261-A03C-ADC3
 std::optional<platform::ExplicitCommand> CommandDispatcher::token(
     CommandId id, Channel channel) const noexcept
 {
     if (allows(id, channel) != Verdict::Allowed) {
         return std::nullopt;
     }
-    const platform::CommandSource source = channel == Channel::Ble
-        ? platform::CommandSource::Ble
-        : platform::CommandSource::Http;
     return platform::CommandAuthority::fromCommand(
-        platform::CommandLayerKey{}, source);
+        platform::CommandLayerKey{},
+        kSourceOfChannel[static_cast<std::size_t>(channel)]);
 }
 
 // uses-cert: stamp GOLD 6526-BBD3-771F-D585
