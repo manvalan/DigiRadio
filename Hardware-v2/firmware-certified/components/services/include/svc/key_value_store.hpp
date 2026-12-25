@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E64-5972-F133-48B1
+// uses-cert: stamp-file GOLD 2A5C-4C67-8247-D397
 /// @file
 /// Port to the byte values the services keep across resets. The namespace
 /// is chosen by the adapter, never by the caller, and the port has no
@@ -52,6 +52,11 @@ enum class StoreKey : std::uint8_t {
     EqPreset7,
     EqPreset8,
     EqPreset9,
+    /// Correction and delay of each output, in the order of
+    /// dsp::MixerOutput.
+    OutputSpeaker,
+    OutputToslink,
+    OutputEsp32,
 };
 
 /// Byte values under short keys, in the namespace of the services.

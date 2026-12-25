@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E98-2A6F-1A1C-C012
+// uses-cert: stamp-file GOLD 46F7-22E1-FFDE-1ED3
 /// @file
 /// Why a request of the v6 sound routes is refused, and how a body that
 /// cannot be taken says so.
@@ -6,10 +6,13 @@
 
 #include <cstdint>
 #include <expected>
+#include <optional>
 #include <string_view>
+#include <utility>
 #include <variant>
 
 #include "api/api_error.hpp"
+#include "api/port_failure.hpp"
 
 namespace api {
 
@@ -38,7 +41,49 @@ enum class SoundRefusal : std::uint8_t {
     WriteFailed,
     /// What was to be saved was not.
     StoreFailed,
+    /// The sound is held and the request would open or raise it: answered
+    /// as every route does, see heldFailureOf.
+    HeldStopping,
+    HeldSleepFade,
+    HeldDspDownload,
+    HeldOta,
+    HeldRestart,
 };
+
+static_assert(std::to_underlying(PortFailure::HeldRestart)
+                      - std::to_underlying(PortFailure::HeldStopping)
+                  == std::to_underlying(SoundRefusal::HeldRestart)
+                      - std::to_underlying(SoundRefusal::HeldStopping),
+              "every held failure needs its refusal");
+
+/// The refusal of a held sound, when the failure is one.
+// uses-cert: stamp GOLD 009F-D9BF-2A39-0F9C
+[[nodiscard]] constexpr std::optional<SoundRefusal> soundRefusalOf(
+    PortFailure failure) noexcept
+{
+    if (failure < PortFailure::HeldStopping) {
+        return std::nullopt;
+    }
+    return static_cast<SoundRefusal>(
+        std::to_underlying(SoundRefusal::HeldStopping)
+        + std::to_underlying(failure)
+        - std::to_underlying(PortFailure::HeldStopping));
+}
+
+/// The failure every route answers a held sound with, when the refusal is
+/// one.
+// uses-cert: stamp GOLD 984C-E3CB-D7F9-7861
+[[nodiscard]] constexpr std::optional<PortFailure> heldFailureOf(
+    SoundRefusal refusal) noexcept
+{
+    if (refusal < SoundRefusal::HeldStopping) {
+        return std::nullopt;
+    }
+    return static_cast<PortFailure>(
+        std::to_underlying(PortFailure::HeldStopping)
+        + std::to_underlying(refusal)
+        - std::to_underlying(SoundRefusal::HeldStopping));
+}
 
 /// The name of the refusal in the body of the answer.
 [[nodiscard]] std::string_view nameOf(SoundRefusal refusal);

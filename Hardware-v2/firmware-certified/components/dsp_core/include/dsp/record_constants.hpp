@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0FF-79B6-5397-18D3
+// uses-cert: stamp-file GOLD 50E0-53CF-C552-FFE0
 /// @file
 /// The frame of the stored sound records: kind, version, payload and the
 /// CRC-32 (little endian) of all the bytes before it. Values only: no
@@ -15,6 +15,7 @@ enum class SoundRecordKind : std::uint8_t {
     Scene = 'S',
     Preset = 'P',
     ActiveSound = 'A',
+    Output = 'O',
 };
 
 /// Second byte of a record: the version of its payload. A higher one than

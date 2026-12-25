@@ -861,6 +861,7 @@ add_library(dsp_core
   ../components/dsp_core/src/source_crossfade.cpp
   ../components/dsp_core/src/eq_bank_switch.cpp
   ../components/dsp_core/src/stage_load.cpp
+  ../components/dsp_core/src/output_record.cpp
   ../components/dsp_core/src/toslink_enable_register.cpp
   ../components/dsp_core/src/toslink_power.cpp
   ../components/dsp_core/src/compressor.cpp
@@ -2973,6 +2974,10 @@ add_library(dsp_ports
   ../components/dsp_ports/src/factory_sound.cpp
   ../components/dsp_ports/src/level_meters_adapter.cpp
   ../components/dsp_ports/src/mixer_adapter.cpp
+  ../components/dsp_ports/src/equalizer_adapter.cpp
+  ../components/dsp_ports/src/outputs_adapter.cpp
+  ../components/dsp_ports/src/scene_mixer_adapter.cpp
+  ../components/dsp_ports/src/sound_desk_call.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/ota_update_activity.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
@@ -3003,6 +3008,7 @@ add_executable(dsp_ports_tests
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/mixer_adapter_tests.cpp
+  dsp_ports/sound_desk_adapter_tests.cpp
   dsp_ports/mix_scene_store_tests.cpp
   dsp_ports/active_sound_store_tests.cpp
   dsp_ports/eq_preset_store_tests.cpp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7DF9-DABC-0EAF-D373
+// uses-cert: stamp-file GOLD 075E-5640-5918-E75F
 /// @file
 /// Member names and words of the bodies of the v6 sound routes. Those the
 /// app already knows are in api/json_keys.hpp and api/mixer_keys.hpp.
@@ -42,12 +42,14 @@ constexpr std::string_view kUserKind = "user";
 constexpr std::string_view kCustomKind = "custom";
 
 /// Names of the refusals, in the order of SoundRefusal.
-constexpr std::array<std::string_view, 15> kRefusals{
+constexpr std::array<std::string_view, 20> kRefusals{
     "fixed_level",     "no_mute",       "out_of_range",
     "analog_off",      "busy",          "always_on",
     "unpaired_levels", "unknown_scene",   "unknown_preset",
     "read_only",       "bad_name",        "unstable_filter",
-    "too_many_stages", "dsp_failed",      "store_failed"};
+    "too_many_stages", "dsp_failed",      "store_failed",
+    "sound_held",     "sound_held",      "sound_held",
+    "sound_held",     "sound_held"};
 
 /// In the order of dsp::mixer::FactoryScene.
 constexpr std::array<std::string_view, 4> kFactoryScenes{

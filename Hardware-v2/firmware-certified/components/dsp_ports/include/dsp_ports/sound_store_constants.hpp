@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EFC6-DB93-8090-3DEC
+// uses-cert: stamp-file GOLD 0F07-CDB3-5BB3-E8B0
 /// @file
 /// Keys and times of the stored sound. Values only: no function lives here.
 #pragma once
@@ -35,6 +35,11 @@ static_assert(kMixSceneKeys.size() ==
 
 /// The active state is written like the profiles: after the same quiet time,
 /// and read again after the same wait.
+/// In the order of dsp::MixerOutput.
+constexpr std::array<svc::StoreKey, 3> kOutputKeys{
+    svc::StoreKey::OutputSpeaker, svc::StoreKey::OutputToslink,
+    svc::StoreKey::OutputEsp32};
+
 constexpr core::Delay<core::ms> kActiveSoundWriteDelay =
     svc::kProfileWriteDelay;
 constexpr core::Delay<core::ms> kActiveSoundReloadDelay =

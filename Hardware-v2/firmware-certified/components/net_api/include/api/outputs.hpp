@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B1A6-EA16-F355-8C93
+// uses-cert: stamp-file GOLD 92B3-36F7-01F9-91C3
 /// @file
 /// Port through which the HTTP layer reaches what one output of the v6
 /// program has of its own: power, correction and delay.
@@ -14,15 +14,14 @@
 #include "dsp/imported_biquad.hpp"
 #include "dsp/mix_strips.hpp"
 #include "dsp/mixer_types.hpp"
+#include "dsp/output_settings.hpp"
 #include "dsp/sound_values.hpp"
 #include "dsp/speaker_correction.hpp"
 
 namespace api {
 
-/// The stages of a correction in the text-book form they were given in; the
-/// stages of an output are the first ones.
-using ImportedStages =
-    std::array<dsp::ImportedBiquad, dsp::kMaxCorrectionStages>;
+/// The stages as given; see dsp::ImportedCorrection.
+using ImportedStages = dsp::ImportedCorrection;
 
 /// One output as it is now.
 // uses-cert: stamp GOLD D3EC-7215-A6EE-A2CA

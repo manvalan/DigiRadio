@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 995A-F469-72F8-6E14
+// uses-cert: stamp-file GOLD 8233-B95A-BD4A-9207
 /// @file
 /// The keys of the sound records, as NVS files them.
 #pragma once
@@ -12,7 +12,7 @@
 namespace services_shell_test {
 
 /// The keys of the sound records and their NVS names.
-inline constexpr std::array<std::pair<svc::StoreKey, std::string_view>, 19>
+inline constexpr std::array<std::pair<svc::StoreKey, std::string_view>, 22>
     kSoundKeyNames{{
         {svc::StoreKey::ActiveSound, "sound_now"},
         {svc::StoreKey::MixScene1, "mix_scene1"},
@@ -32,6 +32,9 @@ inline constexpr std::array<std::pair<svc::StoreKey, std::string_view>, 19>
         {svc::StoreKey::EqPreset6, "eq_preset6"},
         {svc::StoreKey::EqPreset7, "eq_preset7"},
         {svc::StoreKey::EqPreset8, "eq_preset8"},
-        {svc::StoreKey::EqPreset9, "eq_preset9"}}};
+        {svc::StoreKey::EqPreset9, "eq_preset9"},
+        {svc::StoreKey::OutputSpeaker, "out_speaker"},
+        {svc::StoreKey::OutputToslink, "out_toslink"},
+        {svc::StoreKey::OutputEsp32, "out_esp32"}}};
 
 }  // namespace services_shell_test
