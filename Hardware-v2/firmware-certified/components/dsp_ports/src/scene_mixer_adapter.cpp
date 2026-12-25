@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B6A6-398B-ADBE-0F15
+// uses-cert: stamp-file GOLD C1AE-3C7D-02E3-435A
 /// @file
 /// Views, scene edits and scene slots.
 
@@ -30,10 +30,21 @@ constexpr std::chrono::milliseconds kReplyTime{api::kPortReplyTimeoutMs};
 static_assert(kSceneCommandTimeout < kReplyTime,
               "recall must answer within the reply time of the port");
 
-/// The volume and then the strips. The way back of a volume after refused
-/// strips is one more volume command, which does not fit: an open point.
+/// The volume and then the strips: what every request can wait, also when
+/// the held sound refuses one of the two.
 static_assert(kVolumeTimeout + kSceneCommandTimeout < kReplyTime,
               "apply must answer within the reply time of the port");
+
+/// An open point: when the strips fail after the volume moved, its way back
+/// is one more volume command, and the chain is longer than the reply time.
+/// No command can be sent without waiting for its answer, and the request
+/// may not be refused for it. It never exceeds the reply time by more than
+/// that last wait.
+constexpr auto kApplyWithWayBack =
+    kVolumeTimeout + kSceneCommandTimeout + kVolumeTimeout;
+static_assert(kApplyWithWayBack > kReplyTime
+                  && kApplyWithWayBack - kReplyTime < kVolumeTimeout,
+              "the way back of the volume is the only wait past the reply");
 
 /// A request split in the volume and the strips of the program.
 // uses-cert: stamp GOLD 4D74-1374-6B05-531F
