@@ -4525,7 +4525,7 @@ target_include_directories(battery_cutoff_tests PRIVATE power_core
   platform_core services ${CMAKE_CURRENT_SOURCE_DIR}
   ${CMAKE_CURRENT_SOURCE_DIR}/services)
 target_link_libraries(battery_cutoff_tests PRIVATE composition
-  svc_sleep GTest::gtest_main)
+  recovery_shell svc_sleep GTest::gtest_main)
 add_test(NAME battery_cutoff_tests COMMAND battery_cutoff_tests)
 
 add_executable(gauge_setup_tests power_core/gauge_setup_tests.cpp)
@@ -4874,7 +4874,7 @@ add_executable(idle_listening_tests composition/idle_listening_tests.cpp)
 target_include_directories(idle_listening_tests PRIVATE power_core
   platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(idle_listening_tests PRIVATE composition compose_lib
-  svc_sleep GTest::gtest_main)
+  recovery_shell svc_sleep GTest::gtest_main)
 add_test(NAME idle_listening_tests COMMAND idle_listening_tests)
 
 add_executable(sleep_off_tests composition/sleep_off_tests.cpp)
@@ -4941,3 +4941,12 @@ target_include_directories(idf_button_edges_tests PRIVATE
 target_link_libraries(idf_button_edges_tests PRIVATE boot_shell_logic
   GTest::gtest_main)
 add_test(NAME idf_button_edges_tests COMMAND idf_button_edges_tests)
+
+# ---- the copy of the images while the recovery is installed ----
+add_executable(image_mirror_busy_tests
+  radio_shell/image_mirror_busy_tests.cpp)
+target_include_directories(image_mirror_busy_tests PRIVATE radio_core
+  platform_core ../components/storage_health/include)
+target_link_libraries(image_mirror_busy_tests PRIVATE radio_shell_logic
+  recovery_shell GTest::gtest_main)
+add_test(NAME image_mirror_busy_tests COMMAND image_mirror_busy_tests)

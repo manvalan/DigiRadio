@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6ABA-84E7-1E84-7EE2
+// uses-cert: stamp-file GOLD 359C-68E3-6B87-164B
 /// @file
 /// Host tests of the ordered switch-off, of the stop of a person, of the
 /// idle switch-off and of the boot preset after them.
@@ -15,6 +15,8 @@
 #include "power/analog_auto_policy.hpp"
 #include "power/listening_constants.hpp"
 #include "power/power_status_cell.hpp"
+#include "recovery_shell/flash_busy_state.hpp"
+#include "recovery_shell/install_lock.hpp"
 #include "svc/station_constants.hpp"
 
 namespace {
@@ -128,6 +130,29 @@ struct Preset {
 
     ListenRig& rig_;
     power::AnalogAutoPolicy policy;
+};
+
+/// The listening rig with the keeper reading the real busy flash.
+// uses-cert: stamp GOLD 488A-73CB-800F-5337
+struct InstallIdleRig : IdleRig {
+    recovery_shell::SlotClaim claim;
+    recovery_shell::InstallLock lock{domain.power.gate, claim};
+    recovery_shell::FlashBusyState busy{update, claim};
+    /// The keeper the board wires, with the rule on.
+    composition::IdleOffKeeper busyKeeper{
+        {control, speaker, ledger, supply, domain.battery, busy,
+         power::IdleOffRule::Enabled},
+        quiet};
+
+    /// Rounds of the busy keeper and of the sequence, both ends included.
+    // uses-cert: stamp GOLD BC76-E4E0-841B-3A76
+    void rounds(Ms from, Ms to)
+    {
+        for (Ms time = from; time <= to; time = time + kRound) {
+            quiet.tick(core::Instant<core::ms>{time});
+            busyKeeper.tick(core::Instant<core::ms>{time});
+        }
+    }
 };
 
 }  // namespace
@@ -458,4 +483,40 @@ TEST(BootPreset, StayOffNeverResumes)
     Preset preset{rig, power::ResumeRule::StayOff};
 
     EXPECT_FALSE(preset.apply(kLater));
+}
+
+// The keeper does not stop for the busy flash: during the download, when
+// the analog may still be on, the idle switch-off runs as at rest. The
+// round after the cut reads a busy flash and gives the update as cause.
+// uses-cert: stamp GOLD 1A99-D5FD-453F-B73A
+TEST(IdleInstall, TheDownloadDoesNotHoldTheSwitchOffBack)
+{
+    InstallIdleRig rig;
+    playing(rig);
+    rig.lock.announce();
+    rig.rounds(kRound, power::kIdleOffDelay + kFewRounds);
+
+    EXPECT_EQ(rig.log, (Calls{"mute", "off"}));
+    EXPECT_EQ(rig.quiet.lastOff(), OffCause::Ota);
+    EXPECT_TRUE(rig.busy.inProgress());
+}
+
+// While the installer holds the slot the analog cannot come on, so there is
+// nothing to switch off; once it is free the rule acts as before.
+// uses-cert: stamp GOLD 19DC-17FA-B016-2ACB
+TEST(IdleInstall, NothingToSwitchOffUntilTheClaimIsFree)
+{
+    InstallIdleRig rig;
+    rig.control.log = &rig.log;
+    feed(rig, power::InputSource::None);
+    rig.lock.take();
+    EXPECT_FALSE(rig.play(kStation));
+    rig.rounds(kRound, power::kIdleOffDelay + kFewRounds);
+    EXPECT_EQ(count(rig.log, "off"), 0);
+
+    rig.lock.release();
+    playing(rig);
+    const Ms from = power::kIdleOffDelay + kFewRounds + kRound;
+    rig.rounds(from, from + power::kIdleOffDelay + kFewRounds);
+    EXPECT_EQ(count(rig.log, "off"), 1);
 }
