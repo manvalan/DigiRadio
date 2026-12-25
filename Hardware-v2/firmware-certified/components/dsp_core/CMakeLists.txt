@@ -17,6 +17,7 @@ idf_component_register(SRCS
     "src/eq_preset.cpp"
     "src/factory_presets.cpp"
     "src/preset_book.cpp"
+    "src/record_frame.cpp"
     "src/trim_glide.cpp"
     "src/compressor.cpp"
     "src/compressor_setup.cpp"

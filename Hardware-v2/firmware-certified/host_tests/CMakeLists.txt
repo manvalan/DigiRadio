@@ -831,6 +831,7 @@ add_library(dsp_core
   ../components/dsp_core/src/eq_preset.cpp
   ../components/dsp_core/src/factory_presets.cpp
   ../components/dsp_core/src/preset_book.cpp
+  ../components/dsp_core/src/record_frame.cpp
   ../components/dsp_core/src/trim_glide.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
@@ -922,6 +923,7 @@ target_link_libraries(dsp_core PUBLIC core platform_core boot_core)
 add_executable(dsp_core_tests
   dsp_core/adau_spi_device_tests.cpp
   dsp_core/adau_boot_tests.cpp
+  dsp_core/record_frame_tests.cpp
   dsp_core/mixer_state_tests.cpp
   dsp_core/mixer_rules_tests.cpp
   dsp_core/mixer_chip_state_tests.cpp
