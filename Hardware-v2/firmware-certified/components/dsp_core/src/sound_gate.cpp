@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 019B-E100-C6AE-0E20
+// uses-cert: stamp-file GOLD 512A-601D-08B3-6E42
 /// @file
 /// Closing and lowering pass; everything else opens.
 
@@ -14,10 +14,10 @@ namespace {
 
 /// Answers whether one command opens the sound. The template is the answer
 /// to every command without its own: refused by default.
-// uses-cert: stamp GOLD D975-7B75-D8C8-6EAD
+// uses-cert: stamp GOLD FCB9-41F0-49C8-C9BA
 struct Opens {
-    /// Volume on the chip, nothing when unknown.
-    std::optional<double> currentDb;
+    /// What the chip holds; it must outlive the answer.
+    const HeldLevels& levels;
 
     /// Any command not named below.
     template <class Command>
@@ -32,10 +32,20 @@ struct Opens {
     bool operator()(const Mute& /*wanted*/) const { return false; }
 
     /// A volume passes only below the current one.
-    // uses-cert: stamp GOLD 017E-6540-4666-9E4B
+    // uses-cert: stamp GOLD CB36-D5A3-A80A-4D7C
     bool operator()(const SetVolumeDb& wanted) const
     {
-        return !currentDb || !(wanted.db < *currentDb);
+        return !levels.volume || !(wanted.db < levels.volume->decibels());
+    }
+
+    /// An input passes only below the trim it has.
+    // uses-cert: stamp GOLD 3D42-5292-6F59-BBC1
+    bool operator()(const SetSourceTrim& wanted) const
+    {
+        const auto at = std::to_underlying(wanted.input);
+        return !levels.mixer
+            || !(wanted.gain.decibels()
+                 < levels.mixer->trims[at].decibels());
     }
 
     /// A path command answers for itself.
@@ -60,6 +70,9 @@ struct Opens {
     }
 };
 
+static_assert(std::to_underlying(TrimInput::Esp32) + 1 == kMixerStripCount,
+              "a trim of the chip for each trimmed input, by its value");
+
 /// The errors, in the order of HoldReason.
 constexpr std::array kHeldErrors{DspError::HeldStopping,
     DspError::HeldSleepFade, DspError::HeldDspDownload, DspError::HeldOta,
@@ -71,11 +84,10 @@ static_assert(kHeldErrors.size()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 700D-4A08-F434-F743
-bool opensSound(
-    const AudioCommand& command, std::optional<double> currentDb)
+// uses-cert: stamp GOLD E5C3-3FC9-365D-B5C3
+bool opensSound(const AudioCommand& command, const HeldLevels& levels)
 {
-    return std::visit(Opens{currentDb}, command);
+    return std::visit(Opens{levels}, command);
 }
 
 // uses-cert: stamp GOLD 4DC5-57E6-4035-B945

@@ -71,7 +71,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD 5263-0FDB-FE0B-AF1A
+// uses-cert: stamp GOLD 87C7-D233-7782-0C00
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick. The sweeper must outlive the

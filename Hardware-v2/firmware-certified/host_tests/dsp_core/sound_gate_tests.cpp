@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A31-4AC8-6450-0F1E
+// uses-cert: stamp-file GOLD 011E-CC35-FE9B-334D
 /// @file
 /// Host tests of the one gate of the sound: the reasons, the rule and what
 /// the DSP task refuses.
@@ -9,6 +9,8 @@
 #include <optional>
 #include <vector>
 
+#include "dsp/fixed_point.hpp"
+#include "dsp/path_constants.hpp"
 #include "dsp/sound_gate.hpp"
 #include "eq_test_constants.hpp"
 #include "sound_gate_constants.hpp"
@@ -25,6 +27,42 @@ using dsp::test::kBelowStart;
 using dsp::test::kGateHigher;
 using dsp::test::kGateLower;
 using dsp::test::kGateNow;
+
+/// A chip at kGateNow whose mixer was not read.
+// uses-cert: stamp GOLD AD71-029E-8C00-4E2C
+dsp::HeldLevels heldNow()
+{
+    return {dsp::ChipVolume{kGateNow}, std::nullopt};
+}
+
+/// A chip read with the radio trimmed above Bluetooth.
+// uses-cert: stamp GOLD 8C16-8635-9377-10AE
+dsp::HeldLevels heldTrims()
+{
+    const auto high = dsp::TrimGain::make(dsp::test::kRadioTrim).value();
+    const auto low = dsp::TrimGain::make(dsp::test::kBluetoothTrim).value();
+    return {dsp::ChipVolume{kGateNow},
+        dsp::MixerChipState{{high, low, low}, dsp::MuteState::Passing}};
+}
+
+/// A trim of one input.
+// uses-cert: stamp GOLD 19E4-E2DF-DDCF-FACE
+dsp::AudioCommand trimTo(dsp::TrimInput input, double decibels)
+{
+    return dsp::PathCommand{dsp::SetSourceTrim{
+        input, dsp::TrimGain::make(decibels).value()}};
+}
+
+/// Puts one gain on both trim cells of an input of the chip.
+// uses-cert: stamp GOLD 727A-A01A-D0EE-A3B0
+void preloadTrim(TaskBench& bench, dsp::TrimInput input, double decibels)
+{
+    const auto word = dsp::gainDbToFixed824(decibels).value();
+    for (const auto cell :
+         dsp::kTrimCells[static_cast<std::size_t>(input)]) {
+        bench.preload(dsp::addressOf(cell), word);
+    }
+}
 
 /// A change of each kind of the sound.
 // uses-cert: stamp GOLD A788-9C10-204B-9D75
@@ -121,26 +159,26 @@ TEST(SoundHold, TellsTheFirstReasonAndKeepsTheOthers)
     EXPECT_EQ(hold.reason(), std::nullopt);
 }
 
-// uses-cert: stamp GOLD D991-7AB9-3865-1BB2
+// uses-cert: stamp GOLD DA48-3FE9-75ED-C57F
 TEST(SoundGate, RefusesWhatOpensOrRaises)
 {
     for (const auto& command : opening()) {
-        EXPECT_TRUE(dsp::opensSound(command, kGateNow)) << command.index();
+        EXPECT_TRUE(dsp::opensSound(command, heldNow())) << command.index();
     }
 }
 
-// uses-cert: stamp GOLD 3924-4015-258C-9C4D
+// uses-cert: stamp GOLD 290D-AB23-448F-72B9
 TEST(SoundGate, PassesWhatClosesOrLowers)
 {
     for (const auto& command : closing()) {
-        EXPECT_FALSE(dsp::opensSound(command, kGateNow)) << command.index();
+        EXPECT_FALSE(dsp::opensSound(command, heldNow())) << command.index();
     }
 }
 
-// uses-cert: stamp GOLD C288-75E0-9A5C-9302
+// uses-cert: stamp GOLD E862-92C7-1052-296C
 TEST(SoundGate, RefusesAVolumeWhenTheCurrentOneIsUnknown)
 {
-    EXPECT_TRUE(dsp::opensSound(dsp::SetVolumeDb{kGateLower}, std::nullopt));
+    EXPECT_TRUE(dsp::opensSound(dsp::SetVolumeDb{kGateLower}, {}));
 }
 
 // uses-cert: stamp GOLD 51A3-E6AA-F732-B12F
@@ -171,6 +209,54 @@ TEST(SoundGate, TheStandbyHoldsWhatOpens)
     EXPECT_EQ(bench.board.bus.writes().size(), before);
     EXPECT_TRUE(bench.served(dsp::Mute{}));
     EXPECT_TRUE(bench.served(dsp::SetVolumeDb{kBelowStart}));
+}
+
+// uses-cert: stamp GOLD 68A9-BA12-A2C1-B933
+TEST(SoundGate, ATrimPassesOnlyBelowTheOneTheInputHas)
+{
+    using dsp::TrimInput;
+    const auto held = heldTrims();
+    EXPECT_FALSE(dsp::opensSound(
+        trimTo(TrimInput::Radio, dsp::test::kBetweenTrims), held));
+    EXPECT_TRUE(dsp::opensSound(
+        trimTo(TrimInput::Bluetooth, dsp::test::kBetweenTrims), held));
+    EXPECT_TRUE(dsp::opensSound(
+        trimTo(TrimInput::Radio, dsp::test::kRadioTrim), held));
+    EXPECT_TRUE(dsp::opensSound(
+        trimTo(TrimInput::Radio, dsp::test::kAboveRadio), held));
+    EXPECT_FALSE(dsp::opensSound(
+        trimTo(TrimInput::Esp32, dsp::test::kBelowBluetooth), held));
+}
+
+// uses-cert: stamp GOLD 9F56-A0D5-E4BB-295B
+TEST(SoundGate, RefusesATrimWhenTheMixerIsUnknown)
+{
+    EXPECT_TRUE(dsp::opensSound(
+        trimTo(dsp::TrimInput::Radio, dsp::test::kBelowBluetooth),
+        heldNow()));
+}
+
+/// The trims the gate knows are those of the chip, read again after every
+/// download: what a program brings back is not taken for lower than before.
+// uses-cert: stamp GOLD 85F3-DA2D-D032-BB3E
+TEST(SoundGate, ForgetsTheTrimsAcrossADownload)
+{
+    TaskBench bench;
+    preloadTrim(bench, dsp::TrimInput::Radio, dsp::test::kRadioTrim);
+    bench.task.tick();
+    bench.hold.hold(HoldReason::Restart);
+    ASSERT_TRUE(bench.service.beginMaintenance());
+    bench.task.tick();
+    preloadTrim(bench, dsp::TrimInput::Radio, dsp::test::kBluetoothTrim);
+    bench.service.endMaintenance();
+    bench.task.tick();
+    bench.task.tick();
+
+    EXPECT_EQ(bench.served(trimTo(dsp::TrimInput::Radio,
+                  dsp::test::kBetweenTrims)).error(),
+        DspError::HeldRestart);
+    EXPECT_TRUE(bench.served(
+        trimTo(dsp::TrimInput::Radio, dsp::test::kBelowBluetooth)));
 }
 
 // uses-cert: stamp GOLD A4D2-1ECE-0ACF-3C20

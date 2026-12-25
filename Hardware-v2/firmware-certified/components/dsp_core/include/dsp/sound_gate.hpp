@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A06C-DDBC-E1CE-7137
+// uses-cert: stamp-file GOLD C509-BA81-F9F6-A153
 /// @file
 /// Which commands a held sound still takes.
 #pragma once
@@ -7,16 +7,44 @@
 
 #include "dsp/audio_command.hpp"
 #include "dsp/dsp_error.hpp"
+#include "dsp/mixer_chip_state.hpp"
 #include "dsp/sound_hold.hpp"
 
 namespace dsp {
 
+/// The master volume as the chip was read to hold it.
+// uses-cert: stamp GOLD C001-5E54-29F8-BA67
+class ChipVolume {
+public:
+    /// Takes the reading, in dB; silence may lie below any volume asked.
+    // uses-cert: stamp GOLD 2B17-F41E-336E-01F3
+    explicit ChipVolume(double decibels) noexcept : decibels_(decibels) {}
+
+    /// dB.
+    // uses-cert: stamp GOLD BCEF-5317-3BD4-5684
+    [[nodiscard]] double decibels() const noexcept { return decibels_; }
+
+private:
+    double decibels_;
+};
+
+/// The levels the gate judges a change against: each one nothing when the
+/// chip has not been read since it last started.
+// uses-cert: stamp GOLD 8C30-05B9-CC8E-D684
+struct HeldLevels {
+    /// Master volume.
+    std::optional<ChipVolume> volume;
+    /// Trims of the inputs and output mute.
+    std::optional<MixerChipState> mixer;
+};
+
 /// Whether the command could open or raise the sound. Only Mute, muting the
-/// Bluetooth output, ducking and a volume strictly below the current one do
-/// not; every other command does, a new one included. With the current
-/// volume unknown every volume does.
+/// Bluetooth output, ducking, a volume strictly below the current one and an
+/// input trim strictly below the one the input has do not; every other
+/// command does, a new one included. With the current volume unknown every
+/// volume does, and with the mixer unknown every trim.
 [[nodiscard]] bool opensSound(
-    const AudioCommand& command, std::optional<double> currentDb);
+    const AudioCommand& command, const HeldLevels& levels);
 
 /// What a command refused for that reason is answered.
 [[nodiscard]] DspError heldError(HoldReason reason) noexcept;

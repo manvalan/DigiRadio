@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8C4-7BE7-3265-B70E
+// uses-cert: stamp-file GOLD B0F4-8C2E-2E53-4EFB
 /// @file
 /// The mixer of the app over what main/ composes: the route, the recording
 /// port, the DSP adapter and the DSP task on a fake chip.
@@ -260,18 +260,21 @@ TEST(AppMixerContract, AHeldSoundRefusesToRaiseWithItsReason)
         boot::HttpStatus::Ok);
 }
 
-/// The gate takes no trim while it holds, not even a lower one.
-// uses-cert: stamp GOLD AC82-DC71-AB0B-A055
-TEST(AppMixerContract, AHeldSoundRefusesEveryTrim)
+/// While the sound is held a trim passes only when it lowers its input.
+// uses-cert: stamp GOLD E958-2037-5EEC-12D6
+TEST(AppMixerContract, AHeldSoundTakesOnlyALowerTrim)
 {
     glue_test::Board board;
     MixedRadio mixed(board);
     mixed.radio.chip.bench.hold.hold(dsp::HoldReason::Restart);
 
-    const auto held =
+    const auto lowered =
         mixed.ask(boot::HttpMethod::Put, app_test::kLowerTrim);
+    const auto raised =
+        mixed.ask(boot::HttpMethod::Put, app_test::kRaiseTrim);
 
-    EXPECT_EQ(held.body,
+    EXPECT_EQ(lowered.status, boot::HttpStatus::Ok) << lowered.body;
+    EXPECT_EQ(raised.body,
               R"({"error":"sound_held","reason":"restart_pending"})");
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBE2-A81E-45C9-72C9
+// uses-cert: stamp-file GOLD D694-9F56-A960-1908
 /// @file
 /// One period of the DSP task.
 
@@ -242,15 +242,16 @@ void DspTaskTick::followUpdate()
 
 /// The gate: every command reaches the chip through here. The current volume
 /// is what the chip was last read to hold, not what was last asked.
-// uses-cert: stamp GOLD DA9A-CE83-D592-4DD7
+// uses-cert: stamp GOLD 8714-7BF2-FCBC-E940
 std::optional<DspError> DspTaskTick::heldRefusal(const AudioCommand& command)
 {
     // Asked again: an update may have begun since the tick started.
     followUpdate();
     const auto reason = ports_.sharers.hold.reason();
-    const std::optional<double> current =
-        audio_ ? std::optional{audio_->volumeDb} : std::nullopt;
-    if (!reason || !opensSound(command, current)) {
+    const HeldLevels held{
+        audio_ ? std::optional{ChipVolume{audio_->volumeDb}} : std::nullopt,
+        mixer_};
+    if (!reason || !opensSound(command, held)) {
         return std::nullopt;
     }
     return heldError(*reason);

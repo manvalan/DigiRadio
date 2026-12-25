@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F965-4818-403D-5FD5
+// uses-cert: stamp-file GOLD 2C5F-0358-ADBE-C674
 /// @file
 /// Volumes of the tests of the gate of the sound, in dB.
 #pragma once
@@ -12,5 +12,12 @@ inline constexpr double kGateHigher = -19.0;
 /// Below and above the start volume of the bench.
 inline constexpr double kBelowStart = -12.0;
 inline constexpr double kAboveStart = -3.0;
+
+/// Trims of two inputs, one between them and one beyond each, in dB.
+inline constexpr double kRadioTrim = -3.0;
+inline constexpr double kBluetoothTrim = -9.0;
+inline constexpr double kBetweenTrims = -6.0;
+inline constexpr double kAboveRadio = -1.0;
+inline constexpr double kBelowBluetooth = -12.0;
 
 }  // namespace dsp::test

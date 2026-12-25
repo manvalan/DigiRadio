@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE85-C15E-959B-BE6B
+// uses-cert: stamp-file GOLD 115E-EA37-3CA0-BE33
 /// @file
 /// Values of the tests of the composed mixer route.
 #pragma once
@@ -22,6 +22,8 @@ constexpr char kRaiseSpeaker[] =
     R"({"outputs":[{"id":"bt_speaker","level_db":-5}]})";
 constexpr char kLowerTrim[] =
     R"({"inputs":[{"id":"bluetooth","level_db":-6}]})";
+constexpr char kRaiseTrim[] =
+    R"({"inputs":[{"id":"bluetooth","level_db":-3}]})";
 
 /// The radio and the speaker closed with the speaker lowered, and the radio
 /// opened again.
