@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C95-65ED-F9C3-4F0C
+// uses-cert: stamp-file GOLD 772A-87BB-2710-2D07
 /// @file
 /// Levels, words and counts of the tests of the v6 strip writers. Values
 /// only: no function lives here.
@@ -34,6 +34,9 @@ constexpr std::size_t kCellsOfTwoPairs = 4;
 
 /// Word of a section switch that is in.
 constexpr std::int32_t kWordSectionIn = 1;
+
+/// How a fake power switch logs a request.
+constexpr const char* kLoggedPower = "power.set";
 
 /// Waits of the strips, as the fake delay records them.
 constexpr const char* kLoggedStepWait = "delay.wait 1";

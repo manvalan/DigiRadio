@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3632
+      "gold": 3636
     },
     "class": {
-      "gold": 3994
+      "gold": 4002
     },
     "function": {
-      "gold": 15308
+      "gold": 15325
     }
   },
   "failures": {},
@@ -107356,6 +107356,58 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/include/dsp/output_power_port.hpp",
+      "path": "components/dsp_core/include/dsp/output_power_port.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        26
+      ],
+      "sha256": "2173e741dac8fa85df6874898bb0abb0e6523c501c4d43993a379fefc1224b5e",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 64,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A208-46B1-8BC7-F641",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::mixer::IOutputPowerSwitch",
+          "path": "components/dsp_core/include/dsp/output_power_port.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            24
+          ],
+          "sha256": "7872a766abb4a7bc2dc6f89bcf8a4d0b15f76e6e93262a1820bc1bc4d8ce4b55",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "76F2-1768-6527-2812",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/include/dsp/output_strip_writer.hpp",
       "path": "components/dsp_core/include/dsp/output_strip_writer.hpp",
       "language": "cpp",
@@ -109825,6 +109877,146 @@
           "certified": true,
           "stamp": "D881-7998-D6B4-A363",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/scene_step_player.hpp",
+      "path": "components/dsp_core/include/dsp/scene_step_player.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        56
+      ],
+      "sha256": "c4777f9c3ce7bd49a3d42f262fda7f56ec9431942b971f629f6bb2655a1f80a3",
+      "metrics": {
+        "length_lines": 51,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "333E-6171-8BEB-FA03",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::mixer::scene::SceneWriters",
+          "path": "components/dsp_core/include/dsp/scene_step_player.hpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            27
+          ],
+          "sha256": "42693d5c84e9ee04bbd2b1de567aa162f0661dc21b61b5a2fb769b812d705594",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4DB0-B2C7-DAC7-3871",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::mixer::scene::StepFailure",
+          "path": "components/dsp_core/include/dsp/scene_step_player.hpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            36
+          ],
+          "sha256": "14c094cc715381aa620606b41093f7e51cd26ad4e86f81095570a920740bb55f",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DAE4-1ED7-FD2F-50FD",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::mixer::scene::SceneStepPlayer",
+          "path": "components/dsp_core/include/dsp/scene_step_player.hpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            54
+          ],
+          "sha256": "3b1f333a913782ce56cdcf3d52da945f8ad4ab6e85a2606240f2ac23ea716f54",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3630-15DE-C31B-7268",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::mixer::scene::SceneStepPlayer::SceneStepPlayer",
+              "path": "components/dsp_core/include/dsp/scene_step_player.hpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                45
+              ],
+              "sha256": "5f9f086ab0857e48c2efb45e4b98d8ce0c181746c492fd48b1975d819ec8620b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0120-AF66-FA24-5E17",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -131780,6 +131972,360 @@
               "level": "gold",
               "certified": true,
               "stamp": "545D-51CC-BE00-DF98",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/src/scene_step_player.cpp",
+      "path": "components/dsp_core/src/scene_step_player.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        91
+      ],
+      "sha256": "3da7d1368394eb294be465bf13908d3e316e1763096e151dc49898f86228404a",
+      "metrics": {
+        "length_lines": 81,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2E69-25F8-2473-6B30",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::mixer::scene::StepRunner",
+          "path": "components/dsp_core/src/scene_step_player.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            73
+          ],
+          "sha256": "82c0a34ec42eed2ec6189d93d0c952df62caca4159f350f3552fcd8e67ebd0be",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 7,
+            "length_lines": 50,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D301-18ED-BB38-2057",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::mixer::scene::StepRunner::operator ( )(const WriteHeadroom&) const",
+              "path": "components/dsp_core/src/scene_step_player.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                28
+              ],
+              "sha256": "7ecb52e467b1f4a57a338ee44b87b722218cbd7d6dde1acd697c296ffa75cd4a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8F00-8601-525F-F9CE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::mixer::scene::StepRunner::operator ( )(const WriteInputLevel&) const",
+              "path": "components/dsp_core/src/scene_step_player.cpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                36
+              ],
+              "sha256": "0a629a901295d21a3a41a982553e233dc701920997495af8304b4705df021b94",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D953-1E5B-6966-0C2C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::mixer::scene::StepRunner::operator ( )(const WriteInputMute&) const",
+              "path": "components/dsp_core/src/scene_step_player.cpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                43
+              ],
+              "sha256": "85fceccf448e9d81371a43e250b9c49b846120e5a4fcd817c691ebc68eebdf20",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "86AC-FBDC-4A1A-D037",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::mixer::scene::StepRunner::operator ( )(const WriteOutputLevel&) const",
+              "path": "components/dsp_core/src/scene_step_player.cpp",
+              "language": "cpp",
+              "lines": [
+                47,
+                51
+              ],
+              "sha256": "f97e1c7e97895e64767c6a3f64c79f8a0585fb922bf620bcd671a8a9e68ec706",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6AE6-D4FB-DDA3-963B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::mixer::scene::StepRunner::operator ( )(const WriteOutputMute&) const",
+              "path": "components/dsp_core/src/scene_step_player.cpp",
+              "language": "cpp",
+              "lines": [
+                55,
+                58
+              ],
+              "sha256": "d512ba50c42f4c458e66be576e0f22a0c917134f710846b8a3bb865b759426b2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "078D-0002-CB96-D63A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::mixer::scene::StepRunner::operator ( )(const WriteOutputRouting&) const",
+              "path": "components/dsp_core/src/scene_step_player.cpp",
+              "language": "cpp",
+              "lines": [
+                62,
+                65
+              ],
+              "sha256": "1450e14452dc5deb1871d56bb0825e72d2af5e892bed0fabe5fab971b0387ab3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "70A5-6E60-84A8-5FE7",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::mixer::scene::StepRunner::operator ( )(const SwitchOutputPower&) const",
+              "path": "components/dsp_core/src/scene_step_player.cpp",
+              "language": "cpp",
+              "lines": [
+                69,
+                72
+              ],
+              "sha256": "c555afeddb861f0e39eeecf51aa1b3a5c9f4c1a14ba6bfd5472ec839b0111924",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CB95-014B-1DBB-1BF6",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "dsp::mixer::scene::SceneStepPlayer",
+          "path": "components/dsp_core/src/scene_step_player.cpp",
+          "language": "cpp",
+          "lines": [
+            78,
+            89
+          ],
+          "sha256": "6d756c321f1de94462a93be710c6b66636df7b717ab1739d66a109d01937f25c",
+          "metrics": {
+            "length_lines": 12
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "83D5-739C-205D-3853",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::mixer::scene::SceneStepPlayer::play",
+              "path": "components/dsp_core/src/scene_step_player.cpp",
+              "language": "cpp",
+              "lines": [
+                78,
+                89
+              ],
+              "sha256": "ce97944bf2e8280e0fd16f4f171d71f2f3eeb40f4b4fac57ca14ce52fea1b58e",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 12,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F772-25D3-1CFB-DD82",
               "children": []
             }
           ]
@@ -500704,6 +501250,366 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_core/scene_step_player_tests.cpp",
+      "path": "host_tests/dsp_core/scene_step_player_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        141
+      ],
+      "sha256": "4f1e0145ea91746860c94ff814001f37b928c3ffea386a9e6f8e0227aaf5bcf0",
+      "metrics": {
+        "length_lines": 130,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C3EA-E151-F789-76A9",
+      "children": [
+        {
+          "kind": "class",
+          "name": "FakePowerSwitch",
+          "path": "host_tests/dsp_core/scene_step_player_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            46
+          ],
+          "sha256": "d9cd1efdf832162cc7ffe89eed95d2097b72b40dd6770bc0760d8dc19dae2d5c",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 2,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E570-78DD-8F9E-1488",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FakePowerSwitch::FakePowerSwitch",
+              "path": "host_tests/dsp_core/scene_step_player_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                30,
+                30
+              ],
+              "sha256": "294cc6140790cc5988e51d5832f2a0e45f8c105464e07f59ae2e49d370cff11b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B2E1-F858-16D4-B030",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FakePowerSwitch::set",
+              "path": "host_tests/dsp_core/scene_step_player_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                39
+              ],
+              "sha256": "213255f7aedcc8543314fc2dc01aa55e7baa5f4e3ad00ccdaef65917f3661bd0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CF29-4695-4F57-A5D7",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "ScenePlayer",
+          "path": "host_tests/dsp_core/scene_step_player_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            66
+          ],
+          "sha256": "992dde5364a9133d78117ba3e72250e2c00c8f260a0b0ac678d71ff949e91ed0",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 1,
+            "length_lines": 17,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "72FA-EB5E-A789-2341",
+          "children": [
+            {
+              "kind": "function",
+              "name": "ScenePlayer::bothOpen",
+              "path": "host_tests/dsp_core/scene_step_player_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                61,
+                65
+              ],
+              "sha256": "fcbe0c2268651b97ae443f8d1c4c9b4565a6e4aa21ad050126ec56bf488019b6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8750-A120-8453-97E8",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ScenePlayer,AnInputMoreTakesItsRoomBeforeItRises)",
+          "path": "host_tests/dsp_core/scene_step_player_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            69,
+            81
+          ],
+          "sha256": "692ba43a5e9e3e33b1e7e1a78fb19b92f83549474566f1421f416093ab9a8916",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8711-08DF-FBF8-0EED",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ScenePlayer,PowerStepsGoToThePortAndTheRestToTheCells)",
+          "path": "host_tests/dsp_core/scene_step_player_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            84,
+            97
+          ],
+          "sha256": "6549ad971d46e096a42f50ce2906741bee77d74931a7c8fad26c7a996bde4528",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "643F-A389-163A-E708",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ScenePlayer,AnInputMuteAndTheSpeakerLevelReachTheirWriters)",
+          "path": "host_tests/dsp_core/scene_step_player_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            111
+          ],
+          "sha256": "f5507c045402a5b50bed92a0c3657676a77c0b459b59f03a24a3287704dc7b78",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F4DE-A038-4F4A-412F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ScenePlayer,ItStopsAtTheFirstFailureAndNamesTheStep)",
+          "path": "host_tests/dsp_core/scene_step_player_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            114,
+            128
+          ],
+          "sha256": "7c80bee95c9b55175b506fdf8c58bff80c96144e859c0c356925286dddd1bcba",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "069F-D8CD-720C-A14E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ScenePlayer,ABusErrorEndsThePlayAtThatStep)",
+          "path": "host_tests/dsp_core/scene_step_player_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            131,
+            139
+          ],
+          "sha256": "4b727ff1cbb59bc4776c471e31140b4d7e51c802e7ebacbc3ae584aba95d46d7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F9B4-4302-6F90-A62A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/dsp_core/scene_test_constants.hpp",
       "path": "host_tests/dsp_core/scene_test_constants.hpp",
       "language": "cpp",
@@ -506437,11 +507343,11 @@
       "language": "cpp",
       "lines": [
         2,
-        46
+        49
       ],
-      "sha256": "7cf3ea5892b4cff055b52f5dcd5ea70ced3f322bddff5a6428b39579df2c2106",
+      "sha256": "fb61232e5e95670cbab8e0bd25efc13a202030006016dd6a7bd763b0e00c5748",
       "metrics": {
-        "length_lines": 45,
+        "length_lines": 48,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -506452,7 +507358,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2C95-65ED-F9C3-4F0C",
+      "stamp": "772A-87BB-2710-2D07",
       "children": []
     },
     {
@@ -731350,5 +732256,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "22A3-C586-DD34-3697"
+  "certificate_id": "BFA9-3168-4313-5D26"
 }

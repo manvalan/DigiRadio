@@ -30,6 +30,7 @@ idf_component_register(SRCS
     "src/output_strip_writer.cpp"
     "src/bypass_controls.cpp"
     "src/after_download.cpp"
+    "src/scene_step_player.cpp"
     "src/compressor.cpp"
     "src/compressor_setup.cpp"
     "src/toslink_delay_control.cpp"
