@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16E5-0BBF-4BA0-24CB
+// uses-cert: stamp-file GOLD 3549-CECB-AD28-B383
 /// @file
 /// Host tests of the sound written on a new program: it opens no output,
 /// and the radio is never heard unless it is the source listened.
@@ -10,6 +10,7 @@
 #include "chip_scene.hpp"
 #include "desk_bench.hpp"
 #include "desk_test_constants.hpp"
+#include "dsp/cell_read.hpp"
 #include "dsp/factory_presets.hpp"
 #include "dsp/factory_scenes.hpp"
 #include "dsp/speaker_correction.hpp"
@@ -27,7 +28,7 @@ using dsp::mixer::FactoryScene;
 using dsp::mixer::OutputPower;
 
 /// The desk of the scenes over a chip that just downloaded its program.
-// uses-cert: stamp GOLD CDD5-C0AE-CCF8-DA89
+// uses-cert: stamp GOLD F241-7EC2-085F-B10B
 struct RestoreBench : DeskBench {
     // uses-cert: stamp GOLD 16B8-858E-E5FD-D21B
     RestoreBench()
@@ -55,6 +56,20 @@ struct RestoreBench : DeskBench {
         const auto written = words(kDeskRadioCell);
         return std::ranges::is_sorted(written, std::ranges::greater{})
             && (written.empty() || written.back() == kWordClosedGain);
+    }
+
+    /// The word the chip holds now on the left of the radio input.
+    // uses-cert: stamp GOLD D0D9-30D0-EF0B-824C
+    std::int32_t radioOnChip()
+    {
+        return dsp::readCellWord(chip.bus, kDeskRadioCell).value();
+    }
+
+    /// A new program: the chip holds the factory strips again.
+    // uses-cert: stamp GOLD 2DE3-7B73-B798-BEBE
+    void download()
+    {
+        preload(chip.bus, dsp::mixer::factoryScene(FactoryScene::Radio));
     }
 
     dsp::FeatureApplier features{banks};
@@ -155,4 +170,32 @@ TEST(SoundRestore, ASceneStaysNamedWhileTheOpticalOutputWaits)
     ASSERT_TRUE(bench.mixing.scenes.restore());
     EXPECT_EQ(bench.mixing.scenes.playing().named,
         dsp::mixer::SceneId{FactoryScene::Radio});
+}
+
+/// The level given to the radio is on the new program too.
+// uses-cert: stamp GOLD 7B5C-A712-C25D-0989
+TEST(SoundRestore, ANewProgramGetsTheRadioAtTheLevelItWasGiven)
+{
+    RestoreBench bench;
+    ASSERT_TRUE(bench.desk.trim(
+        {dsp::TrimInput::Radio, *dsp::TrimGain::make(kDeskTrimDb)}));
+    bench.download();
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    EXPECT_EQ(bench.radioOnChip(), kWordDeskTrim);
+}
+
+/// The radio not heard at the download stays closed, and comes back at its
+/// level when it is listened again.
+// uses-cert: stamp GOLD A56F-E1B6-28D2-A3BD
+TEST(SoundRestore, TheRadioKeepsItsLevelForWhenItIsListenedAgain)
+{
+    RestoreBench bench;
+    ASSERT_TRUE(bench.desk.trim(
+        {dsp::TrimInput::Radio, *dsp::TrimGain::make(kDeskTrimDb)}));
+    ASSERT_TRUE(bench.mixing.scenes.listen(SourceIndex::Bluetooth));
+    bench.download();
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    EXPECT_EQ(bench.radioOnChip(), kWordClosedGain);
+    ASSERT_TRUE(bench.mixing.scenes.listen(SourceIndex::Radio));
+    EXPECT_EQ(bench.radioOnChip(), kWordDeskTrim);
 }

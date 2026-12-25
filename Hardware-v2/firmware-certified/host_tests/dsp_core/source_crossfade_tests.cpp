@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0709-102C-28A0-0BA9
+// uses-cert: stamp-file GOLD 0C9B-2412-742F-372A
 /// @file
 /// Host tests of the crossfade of the listened input of program v6.
 
@@ -190,6 +190,24 @@ TEST_F(Crossfade, AMutedNewInputIsClosedThenUnmutedThenRaised)
     EXPECT_EQ(loaded[0], (Loaded{phone_.left, kWordClosedGain}));
     EXPECT_EQ(loaded[2], (Loaded{mute.left, kWordPassing}));
     EXPECT_EQ(loaded.back().word, kWordPassing);
+}
+
+/// A muted input holds a level of its own: it is closed before it is
+/// opened, and its rise starts from closed, one step at a time.
+// uses-cert: stamp GOLD 4255-F07C-E406-78D6
+TEST_F(Crossfade, AMutedNewInputRisesFromClosedNotFromTheLevelItHeld)
+{
+    const auto playing = radioScene().withInput(MixerInput::Bluetooth,
+        {stripGain(kStripQuiet), MuteState::Muted});
+    ASSERT_TRUE(
+        crossfade_.fade(playing, toPhone(kStripUnity), flat_));
+    const auto rise = wordsOf(chip_.bus, phone_.left);
+    ASSERT_EQ(rise.size(), kStepsClosedToUnity + 1);
+    EXPECT_EQ(rise.front(), kWordClosedGain);
+    EXPECT_LE(rise[1], wordAt(core::Level<core::ddB>{
+        kStripClosed.value() + kStripLargestStep}));
+    EXPECT_TRUE(std::ranges::is_sorted(rise));
+    EXPECT_EQ(rise.back(), kWordPassing);
 }
 
 /// During a crossfade no input ever exceeds the level it is going to nor
