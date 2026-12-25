@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DDC-B84E-8B60-E37B
+// uses-cert: stamp-file GOLD 7445-0BE2-3F42-CFC2
 /// @file
 /// Volume, mute and source commands of the DSP program.
 
@@ -22,16 +22,16 @@ std::expected<void, DspError> writeSelector(
 /// Routes a source and its beep gate. The beep is opened only after the
 /// selector has moved to it and stopped before it leaves, so no tone is
 /// heard over another source.
-// uses-cert: stamp GOLD 650F-8357-CE27-8105
+// uses-cert: stamp GOLD 1BEE-9C73-B965-D048
 std::expected<void, DspError> writeRoute(
     SafeloadWriter& writer, SourceIndex source)
 {
     if (source == SourceIndex::Beep) {
         return writeSelector(writer, source).and_then([&writer] {
-            return writer.writeWord(kCellBeepPressed, kBeepOn);
+            return writer.writeWord(v6::kCellBeepPressed, kBeepOn);
         });
     }
-    return writer.writeWord(kCellBeepPressed, kBeepOff)
+    return writer.writeWord(v6::kCellBeepPressed, kBeepOff)
         .and_then(
             [&writer, source] { return writeSelector(writer, source); });
 }

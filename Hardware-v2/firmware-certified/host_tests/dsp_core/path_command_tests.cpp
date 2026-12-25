@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF51-7919-31CC-DBFD
+// uses-cert: stamp-file GOLD 001E-99F3-EFB9-30CA
 /// @file
 /// Host tests of the matrix, trim, ducking, test signal and TOSLINK delay
 /// commands.
@@ -13,6 +13,7 @@
 #include "dsp/cell_read.hpp"
 #include "dsp/dsp_task_tick.hpp"
 #include "dsp_test_constants.hpp"
+#include "v6_cell_test_constants.hpp"
 #include "safeload_log.hpp"
 #include "sound_test_constants.hpp"
 #include "task_bench.hpp"
@@ -150,7 +151,7 @@ TEST(PathCommand, TestSignalRunsOneSource)
 }
 
 /// The delay is in samples, the same on both channels, under the mute.
-// uses-cert: stamp GOLD 5CF6-46E1-516D-D483
+// uses-cert: stamp GOLD 473E-6B7A-C357-45D1
 TEST(PathCommand, ToslinkDelayIsWrittenInSamplesUnderTheMute)
 {
     TaskBench bench;
@@ -163,6 +164,6 @@ TEST(PathCommand, ToslinkDelayIsWrittenInSamplesUnderTheMute)
               dsp::test::kDelayLongestSamples);
     const std::vector<std::int32_t> closedOpen{0, dsp::test::kUnityCell};
     EXPECT_EQ(dsp::test::wordsOf(
-                  bench.board.bus, dsp::test::kSourceMuteLeftCell),
+                  bench.board.bus, dsp::test::kSourceMuteLeftCellV6),
               closedOpen);
 }

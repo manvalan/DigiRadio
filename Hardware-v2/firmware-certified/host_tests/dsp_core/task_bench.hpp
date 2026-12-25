@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E9A-F081-9027-EB97
+// uses-cert: stamp-file GOLD 050E-8D79-507E-3157
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -15,6 +15,7 @@
 #include "dsp/sound_controls.hpp"
 #include "dsp/path_controls.hpp"
 #include "dsp_test_constants.hpp"
+#include "v6_cell_test_constants.hpp"
 #include "service_bench.hpp"
 #include "sound_test_constants.hpp"
 
@@ -38,16 +39,16 @@ struct MeterBench : dsp::test::Bench {
 };
 
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD 692C-34C4-82CC-F6CC
+// uses-cert: stamp GOLD 64FE-3210-6165-CF98
 struct TaskBench : MeterBench {
     /// A chip holding the start volume, with the source not muted.
-    // uses-cert: stamp GOLD 4559-C6F2-4602-59FD
+    // uses-cert: stamp GOLD F2B5-6AED-1316-CD45
     TaskBench()
     {
-        preload(dsp::test::kMasterVolLeftCell, dsp::test::kStartWord);
-        preload(dsp::test::kMasterVolRightCell, dsp::test::kStartWord);
-        preload(dsp::test::kSourceMuteLeftCell, dsp::test::kUnityCell);
-        preload(dsp::test::kSourceMuteRightCell, dsp::test::kUnityCell);
+        preload(dsp::test::kMasterVolLeftCellV6, dsp::test::kStartWord);
+        preload(dsp::test::kMasterVolRightCellV6, dsp::test::kStartWord);
+        preload(dsp::test::kSourceMuteLeftCellV6, dsp::test::kUnityCell);
+        preload(dsp::test::kSourceMuteRightCellV6, dsp::test::kUnityCell);
         preload(dsp::test::kSpreadCell, dsp::test::kSpreadShippedWord);
         preload(dsp::test::kBassTableLastCell,
                 dsp::test::kBassTableShippedLast);

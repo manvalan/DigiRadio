@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B021-871F-F3E6-0E55
+// uses-cert: stamp-file GOLD 97AA-6C20-33F5-8955
 /// @file
 /// Host tests of the order of the DSP start-up: download, compressor curve,
 /// wanted equalizer, Running, and only then volume and unmute.
@@ -13,6 +13,7 @@
 
 #include "dsp/cell_read.hpp"
 #include "dsp_test_constants.hpp"
+#include "v6_cell_test_constants.hpp"
 #include "eq_test_constants.hpp"
 #include "safeload_log.hpp"
 #include "sound_test_constants.hpp"
@@ -40,11 +41,11 @@ bool isWantedStage(const Loaded& loaded)
 }
 
 /// True for a master volume cell.
-// uses-cert: stamp GOLD 27F4-20E0-A481-7D93
+// uses-cert: stamp GOLD E9BA-E55D-4F56-43A0
 bool isVolume(const Loaded& loaded)
 {
-    return loaded.cell == dsp::test::kMasterVolLeftCell
-        || loaded.cell == dsp::test::kMasterVolRightCell;
+    return loaded.cell == dsp::test::kMasterVolLeftCellV6
+        || loaded.cell == dsp::test::kMasterVolRightCellV6;
 }
 
 /// A running chip that was given one wanted band.

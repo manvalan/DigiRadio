@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F79-4232-3E2C-303A
+// uses-cert: stamp-file GOLD 3725-99BE-BB7A-71A3
 /// @file
 /// Host tests of the audio controls: volume ramp, mute and source.
 
@@ -18,6 +18,7 @@
 #include "dsp/safeload.hpp"
 #include "dsp/fixed_point.hpp"
 #include "dsp_test_constants.hpp"
+#include "v6_cell_test_constants.hpp"
 #include "fakes.hpp"
 #include "safeload_log.hpp"
 
@@ -28,10 +29,10 @@ using dsp::test::loads;
 using dsp::test::sourceMute;
 
 /// Words the left volume cell received.
-// uses-cert: stamp GOLD C358-549D-6D56-4814
+// uses-cert: stamp GOLD 5A7F-C031-02BF-4DD1
 std::vector<std::int32_t> leftVolume(const Bench& bench)
 {
-    return dsp::test::wordsOf(bench.bus, dsp::test::kMasterVolLeftCell);
+    return dsp::test::wordsOf(bench.bus, dsp::test::kMasterVolLeftCellV6);
 }
 
 /// Checks that no word differs from the one before by more than a step.
@@ -81,29 +82,29 @@ TEST(AudioVolume, RampDownIsMonotonicAndEndsOnTarget)
 
 /// The loudness starts off: each step loads left and right with the same
 /// word and leaves the loudness cell as the program ships it.
-// uses-cert: stamp GOLD 9529-DA4F-AC4F-2A00
+// uses-cert: stamp GOLD F7B7-9608-927A-2E88
 TEST(AudioVolume, StepLoadsBothChannelsAndLeavesTheLoudness)
 {
     Bench bench;
     ASSERT_TRUE(bench.controls.setVolume(dsp::test::kMidDb));
     const auto words = leftVolume(bench);
     EXPECT_EQ(words, dsp::test::wordsOf(
-                         bench.bus, dsp::test::kMasterVolRightCell));
+                         bench.bus, dsp::test::kMasterVolRightCellV6));
     EXPECT_TRUE(
-        dsp::test::wordsOf(bench.bus, dsp::test::kLoudnessCell).empty());
+        dsp::test::wordsOf(bench.bus, dsp::test::kLoudnessCellV6).empty());
     EXPECT_EQ(loads(bench).size(),
               words.size() * dsp::test::kSafeloadsPerStep);
 }
 
 /// With the loudness on, each step loads the loudness with its word too.
-// uses-cert: stamp GOLD 1A0F-CD08-6F3D-D849
+// uses-cert: stamp GOLD 04C2-045E-72EB-1FF2
 TEST(AudioVolume, LoudnessOnFollowsEachStep)
 {
     Bench bench;
     ASSERT_TRUE(bench.controls.setLoudness(dsp::LoudnessMode::On));
     ASSERT_TRUE(bench.controls.setVolume(dsp::test::kMidDb));
     const auto words = leftVolume(bench);
-    auto loudness = dsp::test::wordsOf(bench.bus, dsp::test::kLoudnessCell);
+    auto loudness = dsp::test::wordsOf(bench.bus, dsp::test::kLoudnessCellV6);
     ASSERT_EQ(loudness.size(), words.size() + 1);
     loudness.erase(loudness.begin());
     EXPECT_EQ(words, loudness);
@@ -149,14 +150,14 @@ TEST(AudioVolume, AboveTheTopAndNanAreRefused)
 }
 
 /// Below -80 dB the cells end at linear zero.
-// uses-cert: stamp GOLD 13D6-4F09-42EA-9C83
+// uses-cert: stamp GOLD 0BAD-D181-2AB5-D7A7
 TEST(AudioVolume, BelowTheFloorIsSilence)
 {
     Bench bench;
     ASSERT_TRUE(bench.controls.setLoudness(dsp::LoudnessMode::On));
     ASSERT_TRUE(bench.controls.setVolume(dsp::test::kBelowFloorDb));
     EXPECT_EQ(leftVolume(bench).back(), dsp::test::kSilenceWord);
-    EXPECT_EQ(dsp::test::wordsOf(bench.bus, dsp::test::kLoudnessCell).back(),
+    EXPECT_EQ(dsp::test::wordsOf(bench.bus, dsp::test::kLoudnessCellV6).back(),
               dsp::test::kSilenceWord);
 }
 
@@ -258,7 +259,7 @@ TEST(AudioReadback, UnderTheFloorCountsAsSilence)
 
 /// Uneven channels are first brought to the lower one, even when that is
 /// already the target.
-// uses-cert: stamp GOLD 5604-C04A-B0F8-1FC2
+// uses-cert: stamp GOLD 1B3A-E9E6-140C-00FC
 TEST(AudioReadback, UnevenChannelsMeetAtTheLowerOne)
 {
     const auto low = wordFor(dsp::test::kMidDb);
@@ -270,7 +271,7 @@ TEST(AudioReadback, UnevenChannelsMeetAtTheLowerOne)
         ASSERT_TRUE(bench.controls.setVolume(dsp::test::kMidDb));
         EXPECT_EQ(leftVolume(bench), std::vector<std::int32_t>{low});
         EXPECT_EQ(dsp::test::wordsOf(bench.bus,
-                                     dsp::test::kMasterVolRightCell),
+                                     dsp::test::kMasterVolRightCellV6),
                   std::vector<std::int32_t>{low});
     }
 }
@@ -305,13 +306,13 @@ TEST(AudioReadback, ReadErrorWritesNothing)
 }
 
 /// A floating line or a volume above 0 dB proves a bad read: no write.
-// uses-cert: stamp GOLD 6E67-027A-FC17-B562
+// uses-cert: stamp GOLD 0D46-3048-BDE7-0B4C
 TEST(AudioReadback, ImplausibleReadWritesNothing)
 {
     for (const std::int32_t word :
          {dsp::test::kFloatingWord, dsp::test::kHugeWord}) {
-        for (const std::uint16_t cell : {dsp::test::kMasterVolLeftCell,
-                                         dsp::test::kMasterVolRightCell}) {
+        for (const std::uint16_t cell : {dsp::test::kMasterVolLeftCellV6,
+                                         dsp::test::kMasterVolRightCellV6}) {
             Bench bench;
             bench.preload(cell, word);
             const auto done = bench.controls.setVolume(dsp::test::kMidDb);
@@ -335,14 +336,14 @@ TEST(AudioMute, MuteAndUnmuteLoadTheSourceCells)
 }
 
 /// Switching is mute, index, unmute, with time for the mute to slew.
-// uses-cert: stamp GOLD 8769-8B65-80C8-3560
+// uses-cert: stamp GOLD C615-46CA-F7BF-DEAA
 TEST(AudioSource, SelectMutesThenSwitchesThenUnmutes)
 {
     Bench bench;
     ASSERT_TRUE(bench.controls.selectSource(dsp::SourceIndex::Bluetooth));
     auto expected = sourceMute(dsp::test::kSilenceWord);
     expected.push_back(
-        {dsp::test::kBeepPressedCell, dsp::test::kSilenceWord});
+        {dsp::test::kBeepPressedCellV6, dsp::test::kSilenceWord});
     expected.push_back(
         {dsp::test::kSourceSelectCell, dsp::test::kBluetoothIndex});
     const auto unmute = sourceMute(dsp::test::kUnityCell);
@@ -369,14 +370,14 @@ TEST(AudioSource, IndexesMatchTheSelector)
 }
 
 /// Switching the source never lifts a mute asked by the user.
-// uses-cert: stamp GOLD 8B47-1D1C-0A9B-6687
+// uses-cert: stamp GOLD F775-F01B-FB64-6C71
 TEST(AudioSource, SelectKeepsAUserMute)
 {
     Bench bench;
     ASSERT_TRUE(bench.controls.mute());
     ASSERT_TRUE(bench.controls.selectSource(dsp::SourceIndex::Beep));
     for (const std::int32_t word : dsp::test::wordsOf(
-             bench.bus, dsp::test::kSourceMuteLeftCell)) {
+             bench.bus, dsp::test::kSourceMuteLeftCellV6)) {
         EXPECT_EQ(word, dsp::test::kSilenceWord);
     }
 }
@@ -409,12 +410,12 @@ TEST(AudioControls, NothingIsWrittenWhileTheCoreIsStopped)
 
 /// routeTo writes the index and the beep cell only: the caller mutes around
 /// it.
-// uses-cert: stamp GOLD 6E20-1F55-00C5-219E
+// uses-cert: stamp GOLD 3DD7-E400-79FB-9F30
 TEST(AudioSource, RouteDoesNotMute)
 {
     Bench bench;
     ASSERT_TRUE(bench.controls.routeTo(dsp::SourceIndex::Bluetooth));
-    EXPECT_EQ(dsp::test::wordsOf(bench.bus, dsp::test::kSourceMuteLeftCell),
+    EXPECT_EQ(dsp::test::wordsOf(bench.bus, dsp::test::kSourceMuteLeftCellV6),
               std::vector<std::int32_t>{});
 }
 

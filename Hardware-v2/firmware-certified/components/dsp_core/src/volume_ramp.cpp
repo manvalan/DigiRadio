@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B16-9385-B61C-58E4
+// uses-cert: stamp-file GOLD 770A-41CD-69F3-FD8B
 /// @file
 /// Volume that moves in small steps on the ADAU1452.
 
@@ -26,17 +26,17 @@ std::expected<std::int32_t, DspError> volumeWord(double db)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5B7D-7853-A704-1886
+// uses-cert: stamp GOLD 02DE-D524-4D7C-BA8C
 std::expected<void, DspError> VolumeRamp::setLoudness(
     LoudnessMode mode, const ChannelLevels& held)
 {
     loudness_ = mode;
     if (mode == LoudnessMode::Off) {
-        return writer_.writeWord(kCellLoudnessLevel, kLoudnessFlat);
+        return writer_.writeWord(v6::kCellLoudnessLevel, kLoudnessFlat);
     }
     return volumeWord(std::min(held.leftDb, held.rightDb))
         .and_then([this](std::int32_t word) {
-            return writer_.writeWord(kCellLoudnessLevel, word);
+            return writer_.writeWord(v6::kCellLoudnessLevel, word);
         });
 }
 
@@ -72,7 +72,7 @@ std::expected<void, DspError> VolumeRamp::balance(const ChannelLevels& from)
         .transform([this] { delay_.waitMs(kVolumeStepWaitMs); });
 }
 
-// uses-cert: stamp GOLD 09BC-9DAE-753E-5CC9
+// uses-cert: stamp GOLD E9AB-B7CF-5D5E-84D7
 std::expected<void, DspError> VolumeRamp::writeStep(double db)
 {
     // With the loudness off the level cell keeps the word of the program.
@@ -82,7 +82,7 @@ std::expected<void, DspError> VolumeRamp::writeStep(double db)
                 if (loudness_ == LoudnessMode::Off) {
                     return {};
                 }
-                return writer_.writeWord(kCellLoudnessLevel, word);
+                return writer_.writeWord(v6::kCellLoudnessLevel, word);
             });
     };
     return volumeWord(db).and_then(loadAll).transform(

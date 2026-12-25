@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 488D-DA95-3A60-E399
+// uses-cert: stamp-file GOLD 1EB8-F05C-F385-0989
 /// @file
 /// Host tests of the beep gate that follows the source selector.
 
@@ -19,7 +19,7 @@ using dsp::test::sourceMute;
 }  // namespace
 
 /// The beep sounds only once the selector has moved to it.
-// uses-cert: stamp GOLD 4701-D69E-7BD2-EF13
+// uses-cert: stamp GOLD 4D02-2C20-8693-8201
 TEST(AudioBeep, RouteOpensTheBeepAfterTheSelector)
 {
     Bench bench;
@@ -27,11 +27,11 @@ TEST(AudioBeep, RouteOpensTheBeepAfterTheSelector)
     EXPECT_EQ(loads(bench),
               (std::vector<dsp::test::Loaded>{
                   {dsp::test::kSourceSelectCell, dsp::test::kBeepIndex},
-                  {dsp::test::kBeepPressedCell, dsp::test::kUnityCell}}));
+                  {dsp::test::kBeepPressedCellV6, dsp::test::kUnityCell}}));
 }
 
 /// The beep stops before the selector leaves for any other source.
-// uses-cert: stamp GOLD 8B59-356A-E65E-1C70
+// uses-cert: stamp GOLD 922F-89F9-B0EB-A8F8
 TEST(AudioBeep, RouteShutsTheBeepBeforeTheSelector)
 {
     const std::vector<std::pair<dsp::SourceIndex, std::int32_t>> cases{
@@ -43,13 +43,13 @@ TEST(AudioBeep, RouteShutsTheBeepBeforeTheSelector)
         ASSERT_TRUE(bench.controls.routeTo(source));
         EXPECT_EQ(loads(bench),
                   (std::vector<dsp::test::Loaded>{
-                      {dsp::test::kBeepPressedCell, dsp::test::kSilenceWord},
+                      {dsp::test::kBeepPressedCellV6, dsp::test::kSilenceWord},
                       {dsp::test::kSourceSelectCell, index}}));
     }
 }
 
 /// The muted switch opens the beep under the mute, after the selector.
-// uses-cert: stamp GOLD E054-F83B-9368-646E
+// uses-cert: stamp GOLD 004C-4F29-7FE3-12B2
 TEST(AudioBeep, SelectOpensTheBeepUnderTheMute)
 {
     Bench bench;
@@ -58,14 +58,14 @@ TEST(AudioBeep, SelectOpensTheBeepUnderTheMute)
     expected.push_back(
         {dsp::test::kSourceSelectCell, dsp::test::kBeepIndex});
     expected.push_back(
-        {dsp::test::kBeepPressedCell, dsp::test::kUnityCell});
+        {dsp::test::kBeepPressedCellV6, dsp::test::kUnityCell});
     const auto unmute = sourceMute(dsp::test::kUnityCell);
     expected.insert(expected.end(), unmute.begin(), unmute.end());
     EXPECT_EQ(loads(bench), expected);
 }
 
 /// A beep that cannot be stopped is returned and the selector stays.
-// uses-cert: stamp GOLD D67A-D660-F319-2E94
+// uses-cert: stamp GOLD 003C-E14E-3AA9-CA27
 TEST(AudioBeep, AFailedStopIsReturnedBeforeTheSelector)
 {
     Bench bench;
@@ -75,7 +75,7 @@ TEST(AudioBeep, AFailedStopIsReturnedBeforeTheSelector)
     EXPECT_EQ(done.error(), dsp::DspError::Spi);
     ASSERT_EQ(bench.bus.writes().size(), dsp::test::kSecondCall);
     EXPECT_EQ(dsp::test::busWord(bench.bus.writes().back()),
-              dsp::test::kBeepPressedCell);
+              dsp::test::kBeepPressedCellV6);
     EXPECT_TRUE(dsp::test::wordsOf(bench.bus, dsp::test::kSourceSelectCell)
                     .empty());
 }

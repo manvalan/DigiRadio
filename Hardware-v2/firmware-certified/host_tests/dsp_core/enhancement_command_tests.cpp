@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A3D-D3FC-693A-99A9
+// uses-cert: stamp-file GOLD BF55-C605-4C09-6B16
 /// @file
 /// Host tests of the bass boost and spread commands.
 
@@ -11,6 +11,7 @@
 #include "dsp/cell_read.hpp"
 #include "dsp/dsp_task_tick.hpp"
 #include "dsp_test_constants.hpp"
+#include "v6_cell_test_constants.hpp"
 #include "safeload_log.hpp"
 #include "sound_test_constants.hpp"
 #include "task_bench.hpp"
@@ -67,7 +68,7 @@ TEST(EnhancementCommand, BassBoostGoesBetweenFlatAndCompiled)
 
 /// The bass boost is written with the source muted and lets it through
 /// afterwards.
-// uses-cert: stamp GOLD C4DD-D02E-2C4F-9DB2
+// uses-cert: stamp GOLD C523-D197-DCAD-54A0
 TEST(EnhancementCommand, BassBoostMutesAroundTheTable)
 {
     TaskBench bench;
@@ -76,25 +77,25 @@ TEST(EnhancementCommand, BassBoostMutesAroundTheTable)
     ASSERT_TRUE(bench.served(dsp::SetBassBoost{level(0)}));
     const std::vector<std::int32_t> closedOpen{0, dsp::test::kUnityCell};
     EXPECT_EQ(dsp::test::wordsOf(
-                  bench.board.bus, dsp::test::kSourceMuteLeftCell),
+                  bench.board.bus, dsp::test::kSourceMuteLeftCellV6),
               closedOpen);
     const auto cells = dsp::test::loadedCells(bench.board.bus);
-    EXPECT_EQ(cells.at(started).cell, dsp::test::kSourceMuteLeftCell);
-    EXPECT_EQ(cells.back().cell, dsp::test::kSourceMuteRightCell);
+    EXPECT_EQ(cells.at(started).cell, dsp::test::kSourceMuteLeftCellV6);
+    EXPECT_EQ(cells.back().cell, dsp::test::kSourceMuteRightCellV6);
 }
 
 /// A mute the user asked for stays.
-// uses-cert: stamp GOLD FD82-C053-86B8-2444
+// uses-cert: stamp GOLD 0C8A-3787-A64B-8BC0
 TEST(EnhancementCommand, BassBoostKeepsTheUsersMute)
 {
     TaskBench bench;
     ASSERT_TRUE(bench.served(dsp::Mute{}));
     ASSERT_TRUE(bench.served(dsp::SetBassBoost{level(0)}));
-    EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell), 0);
+    EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCellV6), 0);
 }
 
 /// A failed write leaves the source muted and reports the failure.
-// uses-cert: stamp GOLD FA13-2272-14EF-ABEE
+// uses-cert: stamp GOLD 878D-7EEE-2931-DC31
 TEST(EnhancementCommand, BassBoostFailureLeavesTheSourceMuted)
 {
     TaskBench bench;
@@ -103,7 +104,7 @@ TEST(EnhancementCommand, BassBoostFailureLeavesTheSourceMuted)
         dsp::test::busCalls(bench) + dsp::test::kWritesBeforeTable);
     EXPECT_EQ(bench.served(dsp::SetBassBoost{level(0)}).error(),
               dsp::DspError::Spi);
-    EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell), 0);
+    EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCellV6), 0);
     EXPECT_EQ(bench.controls.muteWish(), dsp::MuteState::Muted);
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDD3-3758-7F98-A0A4
+// uses-cert: stamp-file GOLD B2E3-2A13-F04B-A930
 /// @file
 /// Host tests of the reapplication of the saved profile, against the real
 /// selector and the real DSP task on a fake chip. Also run under
@@ -50,7 +50,7 @@ struct SavedBook {
 };
 
 /// The adapter over the real selector, ports and task.
-// uses-cert: stamp GOLD 103B-8216-872F-6F92
+// uses-cert: stamp GOLD CA07-39E1-460C-B199
 struct Rig : dsp::test::TaskBench {
     /// Reapplies while the task runs.
     // uses-cert: stamp GOLD 3561-95D7-E588-79B2
@@ -63,14 +63,14 @@ struct Rig : dsp::test::TaskBench {
     /// Takes the supply away and gives it back: the program is downloaded
     /// again. The fake keeps single cells across a download, so those the
     /// test reads are put back to what the program holds.
-    // uses-cert: stamp GOLD B413-EC24-ED22-8569
+    // uses-cert: stamp GOLD 1324-6935-0408-9147
     void reload()
     {
         board.power.switchOff();
         task.tick();
         preload(values::kTrimEsp32LeftCell, dsp::test::kUnityCell);
         preload(dsp::kCellSourceSelectIndex, 0);
-        preload(dsp::test::kBeepPressedCell, dsp::test::kSilenceWord);
+        preload(dsp::test::kBeepPressedCellV6, dsp::test::kSilenceWord);
         board.power.switchOn();
         task.tick();
     }
@@ -137,28 +137,28 @@ struct ScriptRig {
 
 /// After a new download the saved sound and source are back, and the volume
 /// cells and the volume port are left alone.
-// uses-cert: stamp GOLD 85A5-59F0-4C32-AD74
+// uses-cert: stamp GOLD E1DF-8173-A0A3-2010
 TEST(StoredProfile, RestoresSoundAndSourceButNotVolume)
 {
     Rig rig;
     rig.task.tick();
     ASSERT_TRUE(rig.reapply());
     rig.reload();
-    rig.preload(dsp::kCellMasterVolLeft, values::kVolumeMarkLeft);
-    rig.preload(dsp::kCellMasterVolRight, values::kVolumeMarkRight);
+    rig.preload(dsp::v6::kCellMasterVolLeft, values::kVolumeMarkLeft);
+    rig.preload(dsp::v6::kCellMasterVolRight, values::kVolumeMarkRight);
     ASSERT_TRUE(rig.reapply());
     EXPECT_EQ(rig.held(dsp::kCellSourceSelectIndex),
               std::to_underlying(dsp::SourceIndex::Esp32));
     EXPECT_LT(rig.held(values::kTrimEsp32LeftCell), dsp::test::kUnityCell);
     EXPECT_TRUE(
         rig.sound.features.desired().eq.at(values::kProfileBandStage));
-    EXPECT_EQ(rig.held(dsp::kCellMasterVolLeft), values::kVolumeMarkLeft);
-    EXPECT_EQ(rig.held(dsp::kCellMasterVolRight), values::kVolumeMarkRight);
+    EXPECT_EQ(rig.held(dsp::v6::kCellMasterVolLeft), values::kVolumeMarkLeft);
+    EXPECT_EQ(rig.held(dsp::v6::kCellMasterVolRight), values::kVolumeMarkRight);
     EXPECT_TRUE(rig.others.log_.empty());
 }
 
 /// A download ships the beep shut: with the beep chosen it is opened again.
-// uses-cert: stamp GOLD E5C4-6525-7DC4-89D7
+// uses-cert: stamp GOLD D8CA-B305-3AC4-3FA7
 TEST(StoredProfile, OpensTheBeepAgainAfterANewDownload)
 {
     Rig rig;
@@ -166,11 +166,11 @@ TEST(StoredProfile, OpensTheBeepAgainAfterANewDownload)
     ASSERT_TRUE(rig.selector.select(svc::AudioSource::Beep));
     ASSERT_TRUE(rig.reapply());
     rig.reload();
-    ASSERT_EQ(rig.held(dsp::test::kBeepPressedCell), dsp::test::kSilenceWord);
+    ASSERT_EQ(rig.held(dsp::test::kBeepPressedCellV6), dsp::test::kSilenceWord);
     ASSERT_TRUE(rig.reapply());
     EXPECT_EQ(rig.held(dsp::kCellSourceSelectIndex),
               std::to_underlying(dsp::SourceIndex::Beep));
-    EXPECT_EQ(rig.held(dsp::test::kBeepPressedCell), dsp::test::kUnityCell);
+    EXPECT_EQ(rig.held(dsp::test::kBeepPressedCellV6), dsp::test::kUnityCell);
 }
 
 /// Without the supply nothing reaches the bus.

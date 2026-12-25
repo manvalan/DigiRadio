@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE1E-0534-AC16-E9B8
+// uses-cert: stamp-file GOLD 540E-9AE9-E322-3A73
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -35,11 +35,11 @@ inline Buffer registerBytes(std::uint16_t value)
             static_cast<std::uint8_t>(value & dsp::kByteMask)};
 }
 
-/// The committed image of program v5.
-// uses-cert: stamp GOLD 04B8-501D-648E-051F
+/// The committed image of program v6.
+// uses-cert: stamp GOLD A2A0-EA2F-53D6-E12D
 inline Buffer committedImage()
 {
-    std::ifstream file{DSP_PROGRAM_V5_PATH, std::ios::binary};
+    std::ifstream file{DSP_PROGRAM_V6_PATH, std::ios::binary};
     return {std::istreambuf_iterator<char>{file}, {}};
 }
 

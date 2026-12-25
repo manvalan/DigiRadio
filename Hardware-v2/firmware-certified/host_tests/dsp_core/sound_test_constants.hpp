@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16F1-F770-E3C7-D807
+// uses-cert: stamp-file GOLD F88D-677D-766C-6189
 /// @file
 /// Expected cells and words of the sound and path commands, repeated as
 /// literals on purpose.
@@ -12,8 +12,8 @@
 namespace dsp::test {
 
 /// Bluetooth output mute cells of program v5.
-constexpr std::uint16_t kOutputMuteLeftCell = 1202;
-constexpr std::uint16_t kOutputMuteRightCell = 1174;
+constexpr std::uint16_t kOutputMuteLeftCell = 1470;
+constexpr std::uint16_t kOutputMuteRightCell = 1464;
 
 /// Spread level and alpha cells, with their compiled words.
 constexpr std::uint16_t kSpreadCell = 1272;

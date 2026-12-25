@@ -16,7 +16,7 @@ namespace dsp {
 
 /// Owner of the master volume and of the loudness level. No channel ever
 /// changes by more than kVolumeStepDb in one write.
-// uses-cert: stamp GOLD AF2E-E89E-569F-F3C5
+// uses-cert: stamp GOLD DBC9-88A6-7E47-F6F1
 class VolumeRamp {
 public:
     /// Uses the writer and delay, which must outlive this object.

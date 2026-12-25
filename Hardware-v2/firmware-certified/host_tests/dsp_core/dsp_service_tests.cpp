@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C56F-A3F7-E3B4-82F4
+// uses-cert: stamp-file GOLD 4BB4-570D-83C0-1386
 /// @file
 /// Host tests of the DSP service: one cooperative step at a time, with the
 /// real boot, loader and committed program on fake ports.
@@ -21,6 +21,7 @@
 #include "dsp/register_span.hpp"
 #include "core_status_test_constants.hpp"
 #include "dsp_test_constants.hpp"
+#include "v6_cell_test_constants.hpp"
 #include "fakes.hpp"
 #include "service_bench.hpp"
 #include "sent_cells.hpp"
@@ -512,7 +513,7 @@ TEST(DspServiceSupplyLoss, StartsAgainWhenTheSupplyReturns)
 
 /// The program starts muted: the one word each master volume cell gets
 /// before the core starts is silence, and the chip reads back as silent.
-// uses-cert: stamp GOLD 64BA-7BF9-2FCC-F2FF
+// uses-cert: stamp GOLD 5B5B-6A07-65CF-10B8
 TEST(DspService, StartsTheCoreWithTheVolumeSilent)
 {
     Bench bench;
@@ -523,7 +524,7 @@ TEST(DspService, StartsTheCoreWithTheVolumeSilent)
     const auto silent = dsp::cellBytes(dsp::test::kSilenceWord);
     const std::vector<Buffer> once{{silent.begin(), silent.end()}};
     for (const std::uint16_t cell :
-         {dsp::test::kMasterVolLeftCell, dsp::test::kMasterVolRightCell}) {
+         {dsp::test::kMasterVolLeftCellV6, dsp::test::kMasterVolRightCellV6}) {
         const auto words = sentToCell(sent, cell);
         ASSERT_EQ(words, once) << cell;
         bench.board.bus.preload(cell, words.front());

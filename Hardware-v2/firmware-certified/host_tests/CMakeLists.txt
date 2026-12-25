@@ -2940,6 +2940,7 @@ target_include_directories(dsp_ports_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/services)
 target_compile_definitions(dsp_ports_tests PRIVATE
   DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
+  DSP_PROGRAM_V6_PATH="${DSP_PROGRAM_V6}"
   SELFBOOT_V5_PATH="${DSP_DATA}/selfboot_v5.bin"
   EEPROM_WRITER_PATH="${DSP_DATA}/eeprom_writer.bin")
 target_link_libraries(dsp_ports_tests PRIVATE dsp_ports GTest::gtest_main)
