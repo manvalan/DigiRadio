@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4904-A1B4-D237-2564
+// uses-cert: stamp-file GOLD C3DB-E1A0-8010-5F3D
 // Every path, time, limit and number of the radio page: no code here.
 "use strict";
 {
@@ -93,6 +93,7 @@
     notComposed: "not_composed",
     unreachable: "unreachable",
     invalidReply: "invalid_reply",
+    tooLarge: "reply_too_large",
     fm: "fm",
     dab: "dab",
     up: "up",
@@ -110,6 +111,7 @@
   ]);
 
   DR.radioLimits = Object.freeze({
+    replyBytes: 64 * 1024,
     sliderMax: 100,
     fmMinKhz: 87500,
     fmMaxKhz: 108000,

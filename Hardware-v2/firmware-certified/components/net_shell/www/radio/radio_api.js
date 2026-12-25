@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B9A-B5EF-A29F-F7BE
+// uses-cert: stamp-file GOLD ACC5-952D-8721-1E26
 // The radio's routes, always through the queue and always with an end: a
 // request that gets no answer in its time is aborted.
 "use strict";
@@ -8,11 +8,24 @@
   const TIMES = DR.radioTimes;
   const HTTP = DR.radioHttp;
   const WORDS = DR.radioWords;
+  const LIMITS = DR.radioLimits;
 
   // An answer the page cannot use, with the radio's word for why.
   // uses-cert: stamp GOLD 9776-4B9D-4E2B-A133
   function failure(status, reason, data) {
     return { ok: false, status, reason, data };
+  }
+
+  // The chunks of a body in one array of bytes.
+  // uses-cert: stamp GOLD C831-6D87-F774-1D33
+  function joined(parts, length) {
+    const bytes = new Uint8Array(length);
+    let at = 0;
+    for (const part of parts) {
+      bytes.set(part, at);
+      at += part.length;
+    }
+    return bytes;
   }
 
   // The JSON of a body, or undefined when it is not JSON.
@@ -25,12 +38,13 @@
     }
   }
 
-  // The word an error body gives: "reason" in the certified firmware,
-  // "error" in the legacy one.
-  // uses-cert: stamp GOLD 0C11-2880-AF76-6E86
+  // The word an error body gives: "error" holds the code when there is
+  // one ("reason" is then its detail); otherwise "reason" is the code, as
+  // in {"status":"error","reason":"at_timeout"}.
+  // uses-cert: stamp GOLD 18E8-4EED-A508-D1CC
   function reasonOf(data) {
     const body = data || {};
-    const word = [body.reason, body.error]
+    const word = [body.error, body.reason]
       // uses-cert: stamp GOLD 90C7-FF49-D26C-76FC
       .find((value) => typeof value === "string");
     return word || WORDS.invalidReply;
@@ -47,10 +61,32 @@
     return options;
   }
 
+  // The body as text, refused past DR.radioLimits.replyBytes.
+  // uses-cert: stamp GOLD 2DF4-F38E-CB8E-6D52
+  async function bodyOf(response) {
+    const reader = response.body.getReader();
+    const parts = [];
+    let length = 0;
+    for (let part = await reader.read(); !part.done;
+      part = await reader.read()) {
+      length += part.value.length;
+      if (length > LIMITS.replyBytes) {
+        await reader.cancel();
+        return undefined;
+      }
+      parts.push(part.value);
+    }
+    return new TextDecoder().decode(joined(parts, length));
+  }
+
   // The answer of one response: ok with its data, or a failure.
-  // uses-cert: stamp GOLD 4107-67CE-A7BE-9D00
+  // uses-cert: stamp GOLD 339B-8A3F-CA27-44A6
   async function answerOf(response) {
-    const data = parsed(await response.text());
+    const text = response.body ? await bodyOf(response) : "";
+    if (text === undefined) {
+      return failure(response.status, WORDS.tooLarge);
+    }
+    const data = parsed(text);
     if (response.ok && data !== undefined) {
       return { ok: true, status: response.status, data };
     }

@@ -368,6 +368,7 @@
     notComposed: "not_composed",
     unreachable: "unreachable",
     invalidReply: "invalid_reply",
+    tooLarge: "reply_too_large",
     fm: "fm",
     dab: "dab",
     up: "up",
@@ -385,6 +386,7 @@
   ]);
 
   DR.radioLimits = Object.freeze({
+    replyBytes: 64 * 1024,
     sliderMax: 100,
     fmMinKhz: 87500,
     fmMaxKhz: 108000,
@@ -427,6 +429,10 @@
     unreachable: "La radio non risponde. Controlla che sia accesa e sulla " +
       "stessa rete.",
     invalid_reply: "Risposta non valida dalla radio.",
+    reply_too_large: "La risposta della radio è troppo grande.",
+    sound_held: "Suono momentaneamente bloccato. Riprova tra poco.",
+    recovery_installing: "La radio sta installando il ripristino. " +
+      "Aspetta che finisca.",
     not_composed: "Non disponibile in questa versione.",
     analog_off: "L'audio è spento.",
     battery_critical: "Batteria quasi scarica: l'audio non si accende.",
@@ -637,10 +643,22 @@
   const TIMES = DR.radioTimes;
   const HTTP = DR.radioHttp;
   const WORDS = DR.radioWords;
+  const LIMITS = DR.radioLimits;
 
   // An answer the page cannot use, with the radio's word for why.
   function failure(status, reason, data) {
     return { ok: false, status, reason, data };
+  }
+
+  // The chunks of a body in one array of bytes.
+  function joined(parts, length) {
+    const bytes = new Uint8Array(length);
+    let at = 0;
+    for (const part of parts) {
+      bytes.set(part, at);
+      at += part.length;
+    }
+    return bytes;
   }
 
   // The JSON of a body, or undefined when it is not JSON.
@@ -652,11 +670,12 @@
     }
   }
 
-  // The word an error body gives: "reason" in the certified firmware,
-  // "error" in the legacy one.
+  // The word an error body gives: "error" holds the code when there is
+  // one ("reason" is then its detail); otherwise "reason" is the code, as
+  // in {"status":"error","reason":"at_timeout"}.
   function reasonOf(data) {
     const body = data || {};
-    const word = [body.reason, body.error]
+    const word = [body.error, body.reason]
       .find((value) => typeof value === "string");
     return word || WORDS.invalidReply;
   }
@@ -671,9 +690,30 @@
     return options;
   }
 
+  // The body as text, refused past DR.radioLimits.replyBytes.
+  async function bodyOf(response) {
+    const reader = response.body.getReader();
+    const parts = [];
+    let length = 0;
+    for (let part = await reader.read(); !part.done;
+      part = await reader.read()) {
+      length += part.value.length;
+      if (length > LIMITS.replyBytes) {
+        await reader.cancel();
+        return undefined;
+      }
+      parts.push(part.value);
+    }
+    return new TextDecoder().decode(joined(parts, length));
+  }
+
   // The answer of one response: ok with its data, or a failure.
   async function answerOf(response) {
-    const data = parsed(await response.text());
+    const text = response.body ? await bodyOf(response) : "";
+    if (text === undefined) {
+      return failure(response.status, WORDS.tooLarge);
+    }
+    const data = parsed(text);
     if (response.ok && data !== undefined) {
       return { ok: true, status: response.status, data };
     }

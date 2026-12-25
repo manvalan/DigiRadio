@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C8A-5C5C-A6C5-398A
+// uses-cert: stamp-file GOLD 033A-6306-F4D1-5A86
 // The words the radio page shows, in Italian: no code here.
 "use strict";
 {
@@ -9,6 +9,10 @@
     unreachable: "La radio non risponde. Controlla che sia accesa e sulla " +
       "stessa rete.",
     invalid_reply: "Risposta non valida dalla radio.",
+    reply_too_large: "La risposta della radio è troppo grande.",
+    sound_held: "Suono momentaneamente bloccato. Riprova tra poco.",
+    recovery_installing: "La radio sta installando il ripristino. " +
+      "Aspetta che finisca.",
     not_composed: "Non disponibile in questa versione.",
     analog_off: "L'audio è spento.",
     battery_critical: "Batteria quasi scarica: l'audio non si accende.",
