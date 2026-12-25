@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C5C-5930-0BDE-AF5A
+// uses-cert: stamp-file GOLD DA5C-E7B4-2EBE-B8E6
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -260,8 +260,15 @@ constexpr std::size_t kBatteryRouteCount = 1;
 constexpr std::size_t kSystemRouteCount =
     kWifiRouteCount + kSystemControlRouteCount + kBatteryRouteCount;
 
+/// Rows of the sleep timer routes.
+constexpr std::size_t kSleepRouteCount = 2;
+
+/// Rows of the alarm routes.
+constexpr std::size_t kAlarmRouteCount = 2;
+
 /// Rows of the sleep timer and alarm routes.
-constexpr std::size_t kSleepAlarmRouteCount = 4;
+constexpr std::size_t kSleepAlarmRouteCount =
+    kSleepRouteCount + kAlarmRouteCount;
 
 /// Rows of the clock routes.
 constexpr std::size_t kClockRouteCount = 2;

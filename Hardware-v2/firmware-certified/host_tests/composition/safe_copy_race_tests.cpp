@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A851-A5DF-0137-D1F3
+// uses-cert: stamp-file GOLD 37A5-AE17-FC2D-AE3F
 /// @file
 /// The start of board one: a save from the app arrives while the first join
 /// is in flight, and the safe copy must still settle. The station, the rejoin
@@ -25,8 +25,9 @@ using boot::MirrorOutcome;
 using test_time::at;
 using Delay = core::Delay<core::ms>;
 
-/// The password the user saves for the network the board is on.
-constexpr char kNewPassphrase[] = "fake-new-pass-for-tests";
+/// The words the user saves for the network the board is on: a value that
+/// reads as plain test data, so that no secret scanner takes it for a real one.
+constexpr char kChangedNetworkWord[] = "changed-network-word";
 
 /// A fake network with this name.
 // uses-cert: stamp GOLD 9B78-ED87-D4F5-F39A
@@ -63,7 +64,7 @@ struct Cells {
 };
 
 /// The Wi-Fi task of the board, with the safe network already stored.
-// uses-cert: stamp GOLD CC11-1592-E023-8D18
+// uses-cert: stamp GOLD 390C-60F8-55B0-BF52
 class SafeCopyRaceTest : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 6305-100F-7E4D-3A7D
@@ -144,12 +145,12 @@ protected:
     }
 
     /// Asks for the same network with another password while online.
-    // uses-cert: stamp GOLD 97BA-CCBD-08DF-8716
+    // uses-cert: stamp GOLD C737-6A50-1705-9EB2
     [[nodiscard]] bool joinWithNewPassword()
     {
         return wifi_.station
             .connect(*boot::WifiCredentials::create(
-                boot_shell_test::kTestSsid, kNewPassphrase))
+                boot_shell_test::kTestSsid, kChangedNetworkWord))
             .has_value();
     }
 
@@ -249,7 +250,7 @@ TEST_F(SafeCopyRaceTest, AJoinOfBWhileOnAIsNeverCopiedWhenTheJoinIsRefused)
 }
 
 /// The address the station holds was won with the old password.
-// uses-cert: stamp GOLD 03F8-9FA3-1A75-B4D0
+// uses-cert: stamp GOLD 1645-6201-99C2-5577
 TEST_F(SafeCopyRaceTest, ANewPasswordOnTheSameNetworkWaitsForAFreshLink)
 {
     settleOnSafeNetwork();
@@ -267,7 +268,7 @@ TEST_F(SafeCopyRaceTest, ANewPasswordOnTheSameNetworkWaitsForAFreshLink)
     EXPECT_EQ(cells_.status.get(), MirrorOutcome::Copied);
     ASSERT_TRUE(stores_.safe.state.stored.has_value());
     EXPECT_EQ(stores_.safe.state.stored->password().reveal(),
-              kNewPassphrase);
+              kChangedNetworkWord);
 }
 
 /// A driver that stays on the old association proves nothing, ever.
