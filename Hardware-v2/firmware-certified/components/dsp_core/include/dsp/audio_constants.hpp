@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ABAB-A8CC-D026-B11F
+// uses-cert: stamp-file GOLD 1B24-DC84-C429-CD5A
 /// @file
 /// Levels, waits and cell pairs of the audio controls. Values only: no
 /// function lives here.
@@ -6,7 +6,6 @@
 
 #include <cstdint>
 
-#include "dsp/cell_map_v5_constants.hpp"
 #include "dsp/cell_map_v6_constants.hpp"
 #include "dsp/cell_map_v6_dynamics_constants.hpp"
 #include "dsp/cell_override.hpp"

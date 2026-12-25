@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B467-0004-CDC0-219A
+// uses-cert: stamp-file GOLD C014-7A4A-311A-B0FB
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -70,22 +70,31 @@ DspProgram::DspProgram(DspChip& chip, const dsp::IAnalogPower& power)
 {
 }
 
+/// The desk and the equalizer write through the same safeload.
+// uses-cert: stamp GOLD CF31-67DA-FA47-43CA
+DspMixParts::DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
+                         const dsp::ICoreProbe& probe) noexcept
+    : inputs(safeload, chip.delay),
+      banks({safeload, chip.bus, probe, chip.delay, inputs}),
+      features(banks),
+      desk({safeload, inputs, banks, probe})
+{
+}
+
 /// Every writer goes through the gated slave port.
-// uses-cert: stamp GOLD D7C2-E222-7385-D7B6
+// uses-cert: stamp GOLD F1C0-D5DF-D7B4-37D1
 DspSoundParts::DspSoundParts(DspChip& chip,
                              const dsp::AdauRegisters& registers) noexcept
     : probe(registers),
       safeload(chip.bus, chip.delay),
-      inputs(safeload, chip.delay),
-      banks({safeload, chip.bus, probe, chip.delay, inputs}),
-      features(banks),
+      mix(chip, safeload, probe),
       compressor(chip.bus, chip.delay),
-      setup(compressor, features)
+      setup(compressor, mix.features, mix.desk)
 {
 }
 
 /// The image of the program part must hold a value.
-// uses-cert: stamp GOLD 3B29-CE15-5F45-6F8D
+// uses-cert: stamp GOLD 677B-56EF-550E-7835
 DspCore::DspCore(const DspCoreParts& parts) noexcept
     : service(dsp::DspServicePorts{parts.power, parts.program.boot,
                                    parts.program.loader,
@@ -100,7 +109,7 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
             controls),
       paths(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
                             parts.sound.probe},
-            controls),
+            controls, parts.sound.mix.desk),
       meters(dsp::MeterSweeperPorts{parts.chip.bus, parts.chip.delay,
                                     parts.clock, parts.demand})
 {
@@ -132,13 +141,14 @@ DspExchange::DspExchange(const dsp::IDspClock& clock) noexcept
 }
 
 /// The task is pinned to the core of the DSP and fed to the heartbeat.
-// uses-cert: stamp GOLD EDF6-A66C-825E-D1D2
+// uses-cert: stamp GOLD 1AB8-DB5F-9538-8E29
 DspTask::DspTask(const DspTaskParts& parts)
     : tick(dsp::DspTaskPorts{
           parts.core.service, parts.core.controls, parts.exchange.mailbox,
           parts.exchange.snapshot,
           parts.clock,
-          {parts.core.sound, parts.core.paths, parts.sound.features},
+          {parts.core.sound, parts.core.paths, parts.sound.mix.features,
+           parts.sound.mix.desk},
           {parts.core.origin, job}},
           parts.core.meters),
       periodic(tick),

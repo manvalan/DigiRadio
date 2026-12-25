@@ -1,12 +1,12 @@
-// uses-cert: stamp-file GOLD D6F5-1BD7-039B-9249
+// uses-cert: stamp-file GOLD 4734-BB6D-3370-9D32
 /// @file
-/// The wanted equalizer as part of the DSP start-up.
+/// The wanted equalizer and input levels as part of the DSP start-up.
 
 #include "dsp/sound_restoring_setup.hpp"
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 5687-A209-172E-4CAD
+// uses-cert: stamp GOLD E356-4017-EF1B-C589
 std::expected<void, DspError> SoundRestoringSetup::apply()
 {
     return first_.apply().and_then(
@@ -14,6 +14,7 @@ std::expected<void, DspError> SoundRestoringSetup::apply()
             // A fresh program holds none of the wanted bands.
             features_.invalidate();
             static_cast<void>(features_.reapply());
+            static_cast<void>(desk_.restore());
             return {};
         });
 }

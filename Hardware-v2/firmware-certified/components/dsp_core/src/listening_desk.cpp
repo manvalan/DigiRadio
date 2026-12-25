@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9925-73A6-9EA3-5A17
+// uses-cert: stamp-file GOLD 2ABA-5CC6-B7C8-DEA8
 /// @file
 /// What the listener hears on program v6: one input or the beep.
 
@@ -53,7 +53,7 @@ InputLevels unityLevels()
 
 }  // namespace
 
-// uses-cert: stamp GOLD DBF7-D664-063C-0860
+// uses-cert: stamp GOLD F2F9-3868-E5D4-ADCC
 ListeningDesk::ListeningDesk(DeskPorts ports) noexcept
     : ports_(ports),
       crossfade_(ports.inputs),
@@ -63,7 +63,7 @@ ListeningDesk::ListeningDesk(DeskPorts ports) noexcept
 {
 }
 
-// uses-cert: stamp GOLD C9C4-9B88-CB50-DD91
+// uses-cert: stamp GOLD 07C7-8BEA-5E10-BF15
 std::expected<void, DspError> ListeningDesk::listen(SourceIndex source)
 {
     return requireRunning(ports_.probe).and_then([this, source] {
@@ -72,7 +72,7 @@ std::expected<void, DspError> ListeningDesk::listen(SourceIndex source)
     });
 }
 
-// uses-cert: stamp GOLD 2224-0B91-00EB-CEAF
+// uses-cert: stamp GOLD ED65-74CF-D408-889E
 std::expected<void, DspError> ListeningDesk::trim(const SetSourceTrim& wanted)
 {
     const auto input = static_cast<MixerInput>(wanted.input);
@@ -89,19 +89,22 @@ std::expected<void, DspError> ListeningDesk::trim(const SetSourceTrim& wanted)
     return done;
 }
 
-// uses-cert: stamp GOLD FEC2-4EEA-ADBA-692B
+// uses-cert: stamp GOLD A25B-7BD6-D242-5742
 std::expected<void, DspError> ListeningDesk::restore()
 {
     crossfade_.reset();
     beep_.reset();
     scene_ = mixer::factoryScene(mixer::FactoryScene::Radio);
     listened_ = MixerInput::Radio;
+    if (levels_.front().decibels() == 0) {
+        return {};
+    }
     return cross(MixerInput::Radio);
 }
 
 /// The programme comes back up even if the cross failed: what it brought
 /// back must be heard.
-// uses-cert: stamp GOLD 5392-E422-85A8-B6DC
+// uses-cert: stamp GOLD 2732-2AA5-FECD-6821
 std::expected<void, DspError> ListeningDesk::listenTo(MixerInput input)
 {
     return beep_.stop().and_then([this, input] {
@@ -114,7 +117,7 @@ std::expected<void, DspError> ListeningDesk::listenTo(MixerInput input)
 /// A failed cross is settled inside the same command, unless an older one was
 /// already pending: then both repairs would not fit in its time, and the next
 /// command settles first.
-// uses-cert: stamp GOLD 38B3-70AE-5AC0-4834
+// uses-cert: stamp GOLD D3A5-FFC3-4277-942E
 std::expected<void, DspError> ListeningDesk::cross(MixerInput input)
 {
     const mixer::SourceChange change = changeTo(input);
@@ -130,14 +133,14 @@ std::expected<void, DspError> ListeningDesk::cross(MixerInput input)
 }
 
 /// From the input heard to that one, at the level it was given.
-// uses-cert: stamp GOLD E6D4-CB37-E125-CC8C
+// uses-cert: stamp GOLD 28E7-3EF6-9B5A-9484
 mixer::SourceChange ListeningDesk::changeTo(MixerInput input) const
 {
     return {listened_, input,
             gainOf(levels_.at(static_cast<std::size_t>(input)))};
 }
 
-// uses-cert: stamp GOLD 1DEF-792E-B199-EFC8
+// uses-cert: stamp GOLD E6CF-E8BD-23C8-4538
 void ListeningDesk::adopt(const mixer::SourceChange& change)
 {
     scene_ = mixer::SourceCrossfade::sceneAfter(scene_, change);

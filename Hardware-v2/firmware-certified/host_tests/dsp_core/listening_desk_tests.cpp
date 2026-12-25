@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E48E-BFA8-2C63-64C2
+// uses-cert: stamp-file GOLD C52F-3E13-C619-A2B5
 /// @file
 /// Host tests of what the listener hears on program v6.
 
@@ -135,6 +135,15 @@ TEST(ListeningDesk, RestoreGivesTheRadioItsLevel)
     EXPECT_EQ(bench.held(MixerInput::Radio), kWordDeskTrim);
     ASSERT_TRUE(bench.desk.listen(SourceIndex::Bluetooth));
     EXPECT_EQ(bench.held(MixerInput::Radio), kWordClosedGain);
+}
+
+/// The image ships the radio open at 0 dB: nothing to write.
+// uses-cert: stamp GOLD 0491-B5CE-9349-B766
+TEST(ListeningDesk, RestoreAtTheShippedLevelWritesNothing)
+{
+    DeskBench bench;
+    ASSERT_TRUE(bench.desk.restore());
+    EXPECT_TRUE(bench.chip.log.empty());
 }
 
 /// With the core stopped nothing is written.

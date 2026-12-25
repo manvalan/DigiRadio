@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D92-7198-2061-436C
+// uses-cert: stamp-file GOLD C5D1-249E-4710-8507
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -23,6 +23,7 @@
 #include "dsp/gated_dsp_pins.hpp"
 #include "dsp/gpio_dsp_pins.hpp"
 #include "dsp/input_strip_writer.hpp"
+#include "dsp/listening_desk.hpp"
 #include "dsp/meter_demand.hpp"
 #include "dsp/meter_sweeper.hpp"
 #include "dsp/path_controls.hpp"
@@ -123,8 +124,25 @@ struct DspProgram {
     std::optional<dsp::ProgramImage> image;
 };
 
+/// What the listener changes while the program runs.
+// uses-cert: stamp GOLD 5758-0CD7-3A51-03FC
+struct DspMixParts {
+    /// Builds the writers over the chip; all must outlive them.
+    DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
+                const dsp::ICoreProbe& probe) noexcept;
+
+    /// Writer of the input strips and of their headroom.
+    dsp::mixer::InputStripWriter inputs;
+    /// The equalizer: its two banks.
+    dsp::mixer::EqBankSwitch banks;
+    /// The wanted features over the equalizer.
+    dsp::FeatureApplier features;
+    /// The input heard, or the beep.
+    dsp::ListeningDesk desk;
+};
+
 /// What writes the sound of the running program.
-// uses-cert: stamp GOLD 49E0-50E8-CD27-8023
+// uses-cert: stamp GOLD 90D0-BD06-1369-1949
 struct DspSoundParts {
     /// Builds the writers over the slave port of the chip.
     DspSoundParts(DspChip& chip, const dsp::AdauRegisters& registers) noexcept;
@@ -133,15 +151,11 @@ struct DspSoundParts {
     dsp::CoreProbe probe;
     /// Safeload of the parameters.
     dsp::SafeloadWriter safeload;
-    /// Writer of the input strips and of their headroom.
-    dsp::mixer::InputStripWriter inputs;
-    /// The equalizer: its two banks.
-    dsp::mixer::EqBankSwitch banks;
-    /// The wanted features over the equalizer.
-    dsp::FeatureApplier features;
+    /// What the listener changes.
+    DspMixParts mix;
     /// The compressor set after each download.
     dsp::CompressorSetup compressor;
-    /// Compressor, then the features, after each download.
+    /// Compressor, then the features and levels, after each download.
     dsp::SoundRestoringSetup setup;
 };
 
@@ -163,7 +177,7 @@ struct DspCoreParts {
 };
 
 /// The service of the chip and the commands on its program.
-// uses-cert: stamp GOLD 1107-6070-7EBB-1903
+// uses-cert: stamp GOLD FEBA-215A-0739-680F
 struct DspCore {
     /// Builds the service; touches nothing until the first tick.
     explicit DspCore(const DspCoreParts& parts) noexcept;
@@ -255,7 +269,7 @@ struct DspTaskParts {
 };
 
 /// The supervised task that owns the work on the chip.
-// uses-cert: stamp GOLD 4286-2962-57A7-CCCF
+// uses-cert: stamp GOLD 56B8-0858-4F91-258B
 struct DspTask {
     /// Builds the tick and the task; starts nothing.
     explicit DspTask(const DspTaskParts& parts);

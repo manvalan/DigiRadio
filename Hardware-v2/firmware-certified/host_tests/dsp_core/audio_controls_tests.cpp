@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3725-99BE-BB7A-71A3
+// uses-cert: stamp-file GOLD CC9F-CD28-7106-BD74
 /// @file
 /// Host tests of the audio controls: volume ramp, mute and source.
 
@@ -335,99 +335,18 @@ TEST(AudioMute, MuteAndUnmuteLoadTheSourceCells)
     EXPECT_EQ(loads(other), sourceMute(dsp::test::kUnityCell));
 }
 
-/// Switching is mute, index, unmute, with time for the mute to slew.
-// uses-cert: stamp GOLD C615-46CA-F7BF-DEAA
-TEST(AudioSource, SelectMutesThenSwitchesThenUnmutes)
-{
-    Bench bench;
-    ASSERT_TRUE(bench.controls.selectSource(dsp::SourceIndex::Bluetooth));
-    auto expected = sourceMute(dsp::test::kSilenceWord);
-    expected.push_back(
-        {dsp::test::kBeepPressedCellV6, dsp::test::kSilenceWord});
-    expected.push_back(
-        {dsp::test::kSourceSelectCell, dsp::test::kBluetoothIndex});
-    const auto unmute = sourceMute(dsp::test::kUnityCell);
-    expected.insert(expected.end(), unmute.begin(), unmute.end());
-    EXPECT_EQ(loads(bench), expected);
-    EXPECT_EQ(waits(bench, dsp::test::kMuteWaitMs), 1);
-}
-
-/// The index of each source is the one of the DSP selector.
-// uses-cert: stamp GOLD 1706-4D0A-27E2-3403
-TEST(AudioSource, IndexesMatchTheSelector)
-{
-    const std::vector<std::pair<dsp::SourceIndex, std::int32_t>> cases{
-        {dsp::SourceIndex::Radio, dsp::test::kRadioIndex},
-        {dsp::SourceIndex::Bluetooth, dsp::test::kBluetoothIndex},
-        {dsp::SourceIndex::Beep, dsp::test::kBeepIndex},
-        {dsp::SourceIndex::Esp32, dsp::test::kEsp32Index}};
-    for (const auto& [source, index] : cases) {
-        Bench bench;
-        ASSERT_TRUE(bench.controls.selectSource(source));
-        EXPECT_EQ(dsp::test::wordsOf(bench.bus, dsp::test::kSourceSelectCell),
-                  std::vector<std::int32_t>{index});
-    }
-}
-
-/// Switching the source never lifts a mute asked by the user.
-// uses-cert: stamp GOLD F775-F01B-FB64-6C71
-TEST(AudioSource, SelectKeepsAUserMute)
-{
-    Bench bench;
-    ASSERT_TRUE(bench.controls.mute());
-    ASSERT_TRUE(bench.controls.selectSource(dsp::SourceIndex::Beep));
-    for (const std::int32_t word : dsp::test::wordsOf(
-             bench.bus, dsp::test::kSourceMuteLeftCellV6)) {
-        EXPECT_EQ(word, dsp::test::kSilenceWord);
-    }
-}
-
-/// A bus error while switching leaves the source muted.
-// uses-cert: stamp GOLD 51E7-ECD5-C5D3-78E9
-TEST(AudioSource, BusErrorLeavesTheSourceMuted)
-{
-    Bench bench;
-    bench.bus.failOnCall(dsp::test::kThirdCall);
-    EXPECT_FALSE(bench.controls.selectSource(dsp::SourceIndex::Esp32));
-    EXPECT_EQ(bench.bus.writes().size(), dsp::test::kThirdCall);
-}
-
 /// With the core stopped no command touches the bus.
-// uses-cert: stamp GOLD B525-D096-AC5D-DE98
+// uses-cert: stamp GOLD 293C-863D-DC6D-B3EA
 TEST(AudioControls, NothingIsWrittenWhileTheCoreIsStopped)
 {
     Bench bench;
     bench.run.stop();
     for (const auto& done :
          {bench.controls.setVolume(dsp::test::kMidDb), bench.controls.mute(),
-          bench.controls.unmute(),
-          bench.controls.selectSource(dsp::SourceIndex::Radio)}) {
+          bench.controls.unmute()}) {
         ASSERT_FALSE(done);
         EXPECT_EQ(done.error(), dsp::DspError::CoreNotRunning);
     }
-    EXPECT_TRUE(bench.log.empty());
-}
-
-/// routeTo writes the index and the beep cell only: the caller mutes around
-/// it.
-// uses-cert: stamp GOLD 3DD7-E400-79FB-9F30
-TEST(AudioSource, RouteDoesNotMute)
-{
-    Bench bench;
-    ASSERT_TRUE(bench.controls.routeTo(dsp::SourceIndex::Bluetooth));
-    EXPECT_EQ(dsp::test::wordsOf(bench.bus, dsp::test::kSourceMuteLeftCellV6),
-              std::vector<std::int32_t>{});
-}
-
-/// With the core stopped routeTo does not touch the bus.
-// uses-cert: stamp GOLD C233-E7CD-1CC9-B62A
-TEST(AudioSource, RouteNeedsARunningCore)
-{
-    Bench bench;
-    bench.run.stop();
-    const auto done = bench.controls.routeTo(dsp::SourceIndex::Radio);
-    ASSERT_FALSE(done);
-    EXPECT_EQ(done.error(), dsp::DspError::CoreNotRunning);
     EXPECT_TRUE(bench.log.empty());
 }
 
@@ -441,4 +360,51 @@ TEST(AudioVolume, TheTopIsTwelveDb)
     const auto held = bench.controls.settings();
     ASSERT_TRUE(held);
     EXPECT_EQ(held->volumeDb, dsp::test::kTopDb);
+}
+
+namespace {
+
+/// The two inputs as given and the gate of the beep shut.
+// uses-cert: stamp GOLD 0DBF-C047-3A90-AB1F
+void holdSources(Bench& bench, std::int32_t radio, std::int32_t phone)
+{
+    bench.preload(dsp::test::kInputRadioLeftCell, radio);
+    bench.preload(dsp::test::kInputBluetoothLeftCell, phone);
+    bench.preload(dsp::test::kBeepPressedCellV6, dsp::test::kSilenceWord);
+}
+
+}  // namespace
+
+/// The source is the input open the widest, as half way through a cross.
+// uses-cert: stamp GOLD FB1A-BE64-B7CD-65EC
+TEST(AudioSettingsSource, IsTheInputOpenTheWidest)
+{
+    Bench bench;
+    holdSources(bench, dsp::test::kHalfOpenWord, dsp::test::kUnityCell);
+    EXPECT_EQ(bench.controls.settings()->source,
+              dsp::SourceIndex::Bluetooth);
+    holdSources(bench, dsp::test::kUnityCell, dsp::test::kHalfOpenWord);
+    EXPECT_EQ(bench.controls.settings()->source, dsp::SourceIndex::Radio);
+}
+
+/// While the gate of the beep is open the source is the beep.
+// uses-cert: stamp GOLD 343B-201D-0461-6631
+TEST(AudioSettingsSource, IsTheBeepWhileItsGateIsOpen)
+{
+    Bench bench;
+    holdSources(bench, dsp::test::kUnityCell, dsp::test::kClosedInputWord);
+    bench.preload(dsp::test::kBeepPressedCellV6, dsp::test::kUnityCell);
+    EXPECT_EQ(bench.controls.settings()->source, dsp::SourceIndex::Beep);
+}
+
+/// With every input closed no source is invented.
+// uses-cert: stamp GOLD 11A5-2509-CF84-73CA
+TEST(AudioSettingsSource, IsUnknownWithEveryInputClosed)
+{
+    Bench bench;
+    holdSources(bench, dsp::test::kClosedInputWord,
+                dsp::test::kClosedInputWord);
+    const auto held = bench.controls.settings();
+    ASSERT_FALSE(held);
+    EXPECT_EQ(held.error(), dsp::DspError::Unhealthy);
 }

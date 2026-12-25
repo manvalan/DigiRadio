@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4F7-F573-6DE1-49D2
+// uses-cert: stamp-file GOLD 34B0-A597-C069-4C35
 /// @file
 /// Host tests of the one command that writes the sound of a source.
 
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "desk_test_constants.hpp"
 #include "sounding_bank.hpp"
 #include "dsp/audio_constants.hpp"
 #include "dsp/cell_read.hpp"
@@ -30,15 +31,16 @@ dsp::EqBandSetting band()
 }
 
 /// The reference band in the first stage of the profile and in the first
-/// free one, a Bluetooth trim of 0 dB and no loudness.
-// uses-cert: stamp GOLD 2CAA-1D12-1488-E7A6
+/// free one, a radio level under 0 dB and no loudness.
+// uses-cert: stamp GOLD EE88-0AAB-45FA-663E
 dsp::ApplySourceSound sourceSound()
 {
     dsp::EqBands eq;
     eq.profile.stages.front() = band();
     eq.free.stages.front() = band();
     return {eq,
-            {dsp::TrimInput::Bluetooth, dsp::TrimGain::make(0).value()},
+            {dsp::TrimInput::Radio,
+             dsp::TrimGain::make(dsp::test::kDeskTrimDb).value()},
             {dsp::LoudnessMode::Off}};
 }
 
@@ -52,7 +54,7 @@ std::int32_t held(TaskBench& bench, std::uint16_t cell)
 }  // namespace
 
 /// One command writes both groups of bands, the trim and the loudness.
-// uses-cert: stamp GOLD FE01-0751-4DDC-2615
+// uses-cert: stamp GOLD 5CA6-0DF1-B679-81A3
 TEST(SourceSound, WritesTheWholeSoundInOneCommand)
 {
     TaskBench bench;
@@ -64,13 +66,13 @@ TEST(SourceSound, WritesTheWholeSoundInOneCommand)
     EXPECT_EQ(held(bench, dsp::test::soundingBase(
                               banks, dsp::test::kFirstFreeBandStage)),
               dsp::test::kRefWords.front());
-    EXPECT_EQ(held(bench, dsp::test::kTrimBtLeftCell),
-              dsp::test::kUnityCell);
+    EXPECT_EQ(held(bench, dsp::test::kInputRadioLeftCell),
+              dsp::test::kWordDeskTrim);
     EXPECT_EQ(held(bench, dsp::test::kLoudnessCellV6), dsp::kLoudnessFlat);
 }
 
 /// A band that does not read back ends the command before the trim.
-// uses-cert: stamp GOLD 7005-CBF9-366F-F994
+// uses-cert: stamp GOLD D1EE-8E70-F0D3-CB92
 TEST(SourceSound, AFailedBandWritesNoTrim)
 {
     TaskBench bench;
@@ -79,7 +81,8 @@ TEST(SourceSound, AFailedBandWritesNoTrim)
     const auto done = bench.served(sourceSound());
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error(), dsp::DspError::ReadbackMismatch);
-    EXPECT_EQ(held(bench, dsp::test::kTrimBtLeftCell), 0);
+    EXPECT_EQ(held(bench, dsp::test::kInputRadioLeftCell),
+              dsp::test::kUnityCell);
     EXPECT_FALSE(bench.sound.features.desired()
                      .eq.at(dsp::test::kFirstProfileStage));
 }

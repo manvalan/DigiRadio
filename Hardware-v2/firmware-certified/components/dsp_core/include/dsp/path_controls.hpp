@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39AC-C2CA-BB14-71DF
+// uses-cert: stamp-file GOLD 6154-D612-54DD-AA75
 /// @file
 /// Carries out the path commands on the running program.
 #pragma once
@@ -6,6 +6,7 @@
 #include <expected>
 
 #include "dsp/audio_controls.hpp"
+#include "dsp/listening_desk.hpp"
 #include "dsp/mixer_chip_state.hpp"
 #include "dsp/path_command.hpp"
 #include "dsp/safeload_writer.hpp"
@@ -15,13 +16,15 @@ namespace dsp {
 
 /// Owner of the signal paths and outputs. With the core stopped a command
 /// gives CoreNotRunning and writes nothing.
-// uses-cert: stamp GOLD E956-D124-682C-4370
+// uses-cert: stamp GOLD 7479-5CDA-EC02-E929
 class PathControls {
 public:
-    /// The ports and the audio controls must outlive this object.
-    // uses-cert: stamp GOLD 7980-BBCD-8349-CE93
-    PathControls(AudioPorts ports, AudioControls& controls) noexcept
-        : probe_(ports.probe),
+    /// The ports, the audio controls and the desk must outlive this object.
+    // uses-cert: stamp GOLD DF12-F8C6-731E-B0B6
+    PathControls(AudioPorts ports, AudioControls& controls,
+                 ListeningDesk& desk) noexcept
+        : desk_(desk),
+          probe_(ports.probe),
           bus_(ports.bus),
           writer_(ports.bus, ports.delay),
           silent_(writer_, ports.delay, controls) {}
@@ -29,8 +32,8 @@ public:
     /// Carries out one change.
     std::expected<void, DspError> run(const PathCommand& command);
 
-    /// The trims and the output mute the chip holds; CoreNotRunning with the
-    /// core stopped. It writes nothing.
+    /// The levels of the inputs and the output mute the chip holds;
+    /// CoreNotRunning with the core stopped. It writes nothing.
     [[nodiscard]] std::expected<MixerChipState, DspError> mixerChipState()
         const;
 
@@ -41,6 +44,7 @@ private:
     std::expected<void, DspError> apply(const SelectTestSignal& wanted);
     std::expected<void, DspError> apply(const SetToslinkDelay& wanted);
 
+    ListeningDesk& desk_;
     const ICoreProbe& probe_;
     IAdauBus& bus_;
     SafeloadWriter writer_;

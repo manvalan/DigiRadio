@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD 03A8-BBB6-4D5E-D455
+// uses-cert: stamp-file GOLD C600-04A4-FBB7-357F
 /// @file
-/// The input trims and the output mute as the chip holds them. It writes
-/// nothing.
+/// The levels of the inputs and the output mute as the chip holds it. It
+/// writes nothing.
 #pragma once
 
 #include <array>
@@ -24,10 +24,10 @@ struct MixerChipState {
     MuteState outputMute;
 };
 
-/// Reads the left cell of each trim and both cells of the output mute, which
-/// is Muted only with both closed. A trim outside its range is shown as the
-/// nearer end. A bus error is passed on.
+/// The levels given to the inputs, which only the firmware knows, with both
+/// cells of the output mute, which is Muted only with both closed. A bus
+/// error is passed on.
 [[nodiscard]] std::expected<MixerChipState, DspError> readMixerChipState(
-    IAdauBus& bus);
+    IAdauBus& bus, const std::array<TrimGain, kMixerStripCount>& levels);
 
 }  // namespace dsp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C25-ACB3-935F-00CB
+// uses-cert: stamp-file GOLD B14D-F996-B87A-DEDF
 /// @file
 /// One period of the DSP task.
 
@@ -14,7 +14,7 @@ namespace dsp {
 namespace {
 
 /// Carries out each kind of command on the controls.
-// uses-cert: stamp GOLD EDB0-FA09-54C3-AC64
+// uses-cert: stamp GOLD 0487-798A-36DD-7863
 struct CommandRunner {
     /// The controls of the running program.
     AudioControls& controls;
@@ -42,12 +42,12 @@ struct CommandRunner {
         return controls.unmute();
     }
 
-    /// Routes the source, with no mute of its own.
-    // uses-cert: stamp GOLD 4808-66F0-F7A6-EB1B
+    /// Crosses to the source, with no mute of its own.
+    // uses-cert: stamp GOLD A695-AA0D-C6E8-290E
     std::expected<void, DspError> operator()(
         const SetSourceIndex& wanted) const
     {
-        return controls.routeTo(wanted.source);
+        return sounds.desk.listen(wanted.source);
     }
 
     /// Changes the sound.

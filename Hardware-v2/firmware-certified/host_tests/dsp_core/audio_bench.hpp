@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 216B-6F82-AF4E-F803
+// uses-cert: stamp-file GOLD 05A1-5A9F-A43B-8127
 /// @file
 /// The audio controls on a fake chip, shared by their host tests.
 #pragma once
@@ -16,7 +16,7 @@
 namespace dsp::test {
 
 /// The controls on fake ports, on a chip with the export volume.
-// uses-cert: stamp GOLD 40D6-F95D-19EA-D67C
+// uses-cert: stamp GOLD 6C69-A0CF-BFB8-2318
 struct AudioBench {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -30,8 +30,13 @@ struct AudioBench {
     dsp::AudioControls controls{{bus, delay, run}};
 
     /// Loads both volume cells with the export default.
-    // uses-cert: stamp GOLD 2C86-C0FA-3C67-5EAD
-    AudioBench() { chipHolds(dsp::test::kStartWord, dsp::test::kStartWord); }
+    // uses-cert: stamp GOLD 8662-BDB8-9E8A-37AA
+    AudioBench()
+    {
+        chipHolds(dsp::test::kStartWord, dsp::test::kStartWord);
+        // As the image ships it: the radio is heard.
+        preload(dsp::test::kInputRadioLeftCell, dsp::test::kUnityCell);
+    }
 
     /// Puts words in the two master volume cells of the chip.
     // uses-cert: stamp GOLD CB7B-FC16-4538-EAF0

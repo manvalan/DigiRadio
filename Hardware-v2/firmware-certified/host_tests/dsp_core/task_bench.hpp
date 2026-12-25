@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 050E-8D79-507E-3157
+// uses-cert: stamp-file GOLD 505A-006E-0FAC-D3E0
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -39,16 +39,17 @@ struct MeterBench : dsp::test::Bench {
 };
 
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD 64FE-3210-6165-CF98
+// uses-cert: stamp GOLD E825-E4B9-C3B2-4323
 struct TaskBench : MeterBench {
     /// A chip holding the start volume, with the source not muted.
-    // uses-cert: stamp GOLD F2B5-6AED-1316-CD45
+    // uses-cert: stamp GOLD AD0C-CF2F-B293-EB3F
     TaskBench()
     {
         preload(dsp::test::kMasterVolLeftCellV6, dsp::test::kStartWord);
         preload(dsp::test::kMasterVolRightCellV6, dsp::test::kStartWord);
         preload(dsp::test::kSourceMuteLeftCellV6, dsp::test::kUnityCell);
         preload(dsp::test::kSourceMuteRightCellV6, dsp::test::kUnityCell);
+        preload(dsp::test::kInputRadioLeftCell, dsp::test::kUnityCell);
         preload(dsp::test::kSpreadCell, dsp::test::kSpreadShippedWord);
         preload(dsp::test::kBassTableLastCell,
                 dsp::test::kBassTableShippedLast);
@@ -81,12 +82,14 @@ struct TaskBench : MeterBench {
     dsp::SoundControls effects{{parts.bus, board.delay, parts.probe},
                                controls};
     /// Path commands.
-    dsp::PathControls paths{{parts.bus, board.delay, parts.probe}, controls};
+    dsp::PathControls paths{
+        {parts.bus, board.delay, parts.probe}, controls, sound.desk};
     /// Long work of the task: none.
     NoJob job;
     /// The tick under test.
     dsp::DspTaskTick task{{service, controls, mailbox, snapshot, board.clock,
-                           {effects, paths, sound.features}, {origin, job}},
+                           {effects, paths, sound.features, sound.desk},
+                           {origin, job}},
                           sweeper};
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1CFD-D571-561C-67DF
+// uses-cert: stamp-file GOLD DF43-2E5F-6723-3FC1
 /// @file
 /// What the listener hears on program v6: one input or the beep.
 #pragma once
@@ -40,7 +40,7 @@ struct DeskPorts {
 /// the only open one, at the level the user gave it. It belongs to the task
 /// that owns the bus. It never touches the source mute: a change asked while
 /// the source is muted is heard at the unmute.
-// uses-cert: stamp GOLD C2F3-F62A-5D78-7CAB
+// uses-cert: stamp GOLD 98CD-7AFF-6F53-F7A7
 class ListeningDesk {
 public:
     /// The state of a downloaded program: the radio is listened, every input
@@ -57,7 +57,8 @@ public:
     std::expected<void, DspError> trim(const SetSourceTrim& wanted);
 
     /// Call after each download: the program listens to the radio again, at
-    /// the level the radio was given.
+    /// the level the radio was given. At 0 dB, the level of the image, it
+    /// writes nothing.
     std::expected<void, DspError> restore();
 
     /// The levels given.

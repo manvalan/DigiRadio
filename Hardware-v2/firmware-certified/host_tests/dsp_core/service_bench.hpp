@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EA1-CC54-4B62-26A4
+// uses-cert: stamp-file GOLD 7687-5EA1-A1CF-B278
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -112,15 +112,16 @@ struct Parts {
 
 /// The equalizer of the running program, the owner of the wanted sound and
 /// the setup of a downloaded program.
-// uses-cert: stamp GOLD CD2F-3FDE-9C7D-02C3
+// uses-cert: stamp GOLD 901D-93FA-502D-4866
 struct SoundBench {
     /// Over the bus and delay of the task.
-    // uses-cert: stamp GOLD 73D2-4D44-08B1-4D2B
+    // uses-cert: stamp GOLD 324B-DDE5-7492-810B
     SoundBench(dsp::IAdauBus& bus, dsp::IDspDelay& delay,
                const dsp::ICoreProbe& probe)
         : safeload(bus, delay),
           inputs(safeload, delay),
           banks({safeload, bus, probe, delay, inputs}),
+          desk({safeload, inputs, banks, probe}),
           compressor(bus, delay) {}
 
     /// Safeload over the bus.
@@ -131,10 +132,12 @@ struct SoundBench {
     dsp::mixer::EqBankSwitch banks;
     /// The wanted sound.
     dsp::FeatureApplier features{banks};
+    /// The input heard, or the beep.
+    dsp::ListeningDesk desk;
     /// The curve of a downloaded program.
     dsp::CompressorSetup compressor;
     /// What completes the downloaded program.
-    dsp::SoundRestoringSetup startup{compressor, features};
+    dsp::SoundRestoringSetup startup{compressor, features, desk};
 };
 
 /// The origin of the program on the chip, which outlives the service.

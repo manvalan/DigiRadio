@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 001E-99F3-EFB9-30CA
+// uses-cert: stamp-file GOLD BF48-FBDD-C6F8-3019
 /// @file
 /// Host tests of the matrix, trim, ducking, test signal and TOSLINK delay
 /// commands.
@@ -14,6 +14,7 @@
 #include "dsp/dsp_task_tick.hpp"
 #include "dsp_test_constants.hpp"
 #include "v6_cell_test_constants.hpp"
+#include "desk_test_constants.hpp"
 #include "safeload_log.hpp"
 #include "sound_test_constants.hpp"
 #include "task_bench.hpp"
@@ -97,19 +98,20 @@ TEST(PathCommand, BalanceSilencesTheOtherSide)
     EXPECT_EQ(matrix(bench), left);
 }
 
-/// A trim writes both cells of its input only.
-// uses-cert: stamp GOLD 08C6-4DAB-AA04-A4D7
-TEST(PathCommand, TrimWritesItsInput)
+/// The level of the input heard is written; that of another input is kept
+/// until it is heard.
+// uses-cert: stamp GOLD 21BD-8655-8EF6-15F6
+TEST(PathCommand, TrimWritesTheInputHeard)
 {
     TaskBench bench;
-    const auto none = dsp::TrimGain::make(0).value();
+    const auto level = dsp::TrimGain::make(dsp::test::kDeskTrimDb).value();
     ASSERT_TRUE(bench.served(
-        dsp::SetSourceTrim{dsp::TrimInput::Bluetooth, none}));
-    EXPECT_EQ(held(bench, dsp::test::kTrimBtLeftCell),
-              dsp::test::kUnityCell);
-    EXPECT_EQ(held(bench, dsp::test::kTrimBtRightCell),
-              dsp::test::kUnityCell);
-    EXPECT_EQ(held(bench, dsp::test::kTrimRadioLeftCell), 0);
+        dsp::SetSourceTrim{dsp::TrimInput::Bluetooth, level}));
+    EXPECT_EQ(held(bench, dsp::test::kInputBluetoothLeftCell), 0);
+    ASSERT_TRUE(bench.served(
+        dsp::SetSourceTrim{dsp::TrimInput::Radio, level}));
+    EXPECT_EQ(held(bench, dsp::test::kInputRadioLeftCell),
+              dsp::test::kWordDeskTrim);
 }
 
 /// Ducking lowers the programme; off puts it back to unity.

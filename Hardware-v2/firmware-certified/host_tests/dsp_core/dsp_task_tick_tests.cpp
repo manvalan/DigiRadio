@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2277-0514-382B-554D
+// uses-cert: stamp-file GOLD C253-9D76-8008-D048
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -90,11 +90,11 @@ TEST(DspTaskTick, AnswersATakenCommandWhenTheSupplyGoes)
 }
 
 /// Running: the snapshot holds what the chip holds, not a default.
-// uses-cert: stamp GOLD D509-16D3-C6E9-444D
+// uses-cert: stamp GOLD 17BE-46A0-4307-0B7D
 TEST(DspTaskTick, PublishesTheAudioOfTheChip)
 {
     TaskBench bench;
-    bench.preload(dsp::test::kSourceSelectCell, dsp::test::kBeepIndex);
+    bench.preload(dsp::test::kBeepPressedCellV6, dsp::test::kUnityCell);
     bench.task.tick();
     const auto seen = bench.snapshot.latest();
     EXPECT_EQ(seen.state, State::Running);
@@ -123,23 +123,23 @@ TEST(DspTaskTick, CarriesOutCommandsAndPublishes)
     EXPECT_FALSE(bench.snapshot.latest().audio->muted);
 }
 
-/// The source command writes the beep and index cells and nothing else.
-// uses-cert: stamp GOLD 6BBB-E9D6-1DCA-086C
+/// The source command crosses the inputs and leaves the source mute alone.
+// uses-cert: stamp GOLD 4A9D-519D-76FB-06C6
 TEST(DspTaskTick, SourceCommandDoesNotMute)
 {
     TaskBench bench;
     bench.task.tick();
-    const auto& writes = bench.board.bus.writes();
-    const auto before = writes.size();
+    const auto& bus = bench.board.bus;
     ASSERT_TRUE(bench.mailbox.submit(
         dsp::SetSourceIndex{dsp::SourceIndex::Bluetooth}));
     bench.task.tick();
-    ASSERT_EQ(writes.size(), before + 2 * dsp::test::kWritesPerSafeload);
-    const auto selector = before + dsp::test::kWritesPerSafeload;
-    EXPECT_EQ(dsp::test::busWord(writes[selector]),
-              dsp::test::kBluetoothIndex);
-    EXPECT_EQ(dsp::test::busWord(writes[selector + 1]),
-              dsp::test::kSourceSelectCell);
+    EXPECT_EQ(dsp::test::wordsOf(bus, dsp::test::kInputRadioLeftCell).back(),
+              dsp::test::kClosedInputWord);
+    EXPECT_EQ(
+        dsp::test::wordsOf(bus, dsp::test::kInputBluetoothLeftCell).back(),
+        dsp::test::kUnityCell);
+    EXPECT_TRUE(
+        dsp::test::wordsOf(bus, dsp::test::kSourceMuteLeftCellV6).empty());
     EXPECT_EQ(bench.snapshot.latest().audio->source,
               dsp::SourceIndex::Bluetooth);
 }
@@ -187,12 +187,13 @@ TEST(DspTaskTick, AnswersWithTheCauseOfAFailedCommand)
     EXPECT_EQ(answerOf(bench, ticket).error(), dsp::DspError::BadArgument);
 }
 
-/// A source cell that names no source makes the audio unknown.
-// uses-cert: stamp GOLD 4E01-F1B7-0B18-C481
+/// With no input open and no beep the audio is unknown.
+// uses-cert: stamp GOLD A97C-2C2F-28B9-C409
 TEST(DspTaskTick, UnreadableAudioIsNotInvented)
 {
     TaskBench bench;
-    bench.preload(dsp::test::kSourceSelectCell, dsp::test::kNoSourceWord);
+    bench.preload(dsp::test::kInputRadioLeftCell,
+                  dsp::test::kClosedInputWord);
     bench.task.tick();
     const auto seen = bench.snapshot.latest();
     ASSERT_FALSE(seen.audio);
