@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C59-E899-EFA6-D296
+// uses-cert: stamp-file GOLD AC73-DAAD-7892-1A03
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -300,7 +300,7 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD DF39-E76A-FB86-8D2A
+// uses-cert: stamp GOLD B17F-197D-A718-8E5A
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views.power),
       upkeep(parts, views),
@@ -322,7 +322,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
                     audio.dsp.exchange.meters.port,
                     stationPortsOf(audio, parts.link.clock),
                     views.bluetooth, loop.listening.controls(loop.sleep.desk)},
-          ApiStart{views.system, upkeep.longWork, loop.fs})
+          ApiStart{views.system, upkeep.longWork, loop.fs, views.analog})
 {
 }
 
@@ -461,7 +461,7 @@ void runPlatformSteps(Board& board)
 /// continue. U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up. The restart after
 /// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD AD3E-D084-E790-4328
+// uses-cert: stamp GOLD 356D-7B1F-4298-5057
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -476,8 +476,8 @@ void startServices(Board& board)
                    board.base.roaming.update, services.loop.desk},
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
-                      &services.power.status, &services.power.status,
-                      &services.power.status}});
+                      &services.api.board.electrical.observer,
+                      &services.power.status, &services.power.status}});
     board.base.roaming.updatePower.attach(services.power.side.battery());
     services.loop.start(board.base.link, board.supervision.run);
     static_cast<void>(services.task.start());

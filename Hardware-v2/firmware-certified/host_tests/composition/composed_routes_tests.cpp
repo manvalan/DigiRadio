@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 307A-3232-6496-A337
+// uses-cert: stamp-file GOLD D780-9EE4-B262-FA8E
 /// @file
 /// The route groups the image composes: what GET /api/system/version lists.
 #include <gtest/gtest.h>
@@ -10,14 +10,15 @@
 #include "composition/composed_routes.hpp"
 
 // NOLINTNEXTLINE
-// uses-cert: stamp GOLD ACE5-F6DB-CEAE-A23B
+// uses-cert: stamp GOLD 581D-31FE-4F3B-8E1E
 TEST(ComposedRoutes, ListOnlyTheGroupsTheImageComposes)
 {
     const api::ComposedFeatures features{composition::kComposedRouteGroups};
 
     const std::vector<std::string_view> expected{
         "tuner",  "stations", "audio",   "diag", "analog",
-        "wifi",   "speaker",  "page",    "update", "battery"};
+        "wifi",   "speaker",  "page",    "update", "battery",
+        "electrical"};
     EXPECT_EQ(features.names(), expected);
 }
 

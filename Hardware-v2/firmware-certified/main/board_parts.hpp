@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E701-27F5-F571-70C9
+// uses-cert: stamp-file GOLD 952A-7254-EA44-B90A
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -64,6 +64,7 @@
 #include "diag_radio/radio_checks.hpp"
 #include "audio_wiring.hpp"
 #include "battery_routes.hpp"
+#include "electrical_route.hpp"
 #include "bt_speaker_side.hpp"
 #include "fs_wiring.hpp"
 #include "health_members.hpp"
@@ -371,12 +372,21 @@ struct DiagRoute {
     api::DiagEndpoint endpoint;
 };
 
+/// What the routes of the board take of the power side.
+// uses-cert: stamp GOLD 8BB4-19E2-F94C-2A25
+struct BoardPower {
+    /// The stores and the side.
+    PowerStores& stores;
+    /// What the loads of the electrical figures are read from.
+    power::LoadViews loads;
+};
+
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD 1539-C240-F5C3-D7AF
+// uses-cert: stamp GOLD 3F87-499F-ABBB-CEBA
 struct BoardRoutes {
-    /// Builds all three over the start, the command gate and the power stores.
+    /// Builds them over the start, the command gate and the power side.
     BoardRoutes(const ServicesParts& parts, const ApiStart& start,
-                const api::ICommandGate& gate, PowerStores& power);
+                const api::ICommandGate& gate, const BoardPower& power);
 
     /// GET /api/diag.
     DiagRoute diag;
@@ -384,10 +394,12 @@ struct BoardRoutes {
     SystemRoutes system;
     /// The declared battery and GET /api/system/battery.
     BatteryRoute battery;
+    /// The history and GET /api/system/electrical.
+    ElectricalRoute electrical;
 };
 
 /// What the API takes of the start besides the parts of the services.
-// uses-cert: stamp GOLD 8E38-B3B1-D57D-8350
+// uses-cert: stamp GOLD 5023-2237-7A54-5DD1
 struct ApiStart {
     /// What the system routes take.
     const SystemSources& system;
@@ -395,6 +407,8 @@ struct ApiStart {
     LongSide& longWork;
     /// The filesystem, one entry of the diagnostics.
     const FsSide& fs;
+    /// The analog domain, one of the loads of the electrical figures.
+    const boot::IAnalogView& analog;
 };
 
 /// The application API of this image: diagnostics, analog, tuner, seek,

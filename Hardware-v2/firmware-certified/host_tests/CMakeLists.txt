@@ -1123,7 +1123,8 @@ add_library(power_core
   ../components/power_core/src/history_cell.cpp
   ../components/power_core/src/history_sampler.cpp
   ../components/power_core/src/status_fanout.cpp
-  ../components/power_core/src/drain_estimate.cpp)
+  ../components/power_core/src/drain_estimate.cpp
+  ../components/power_core/src/board_loads.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
 target_link_libraries(power_core PUBLIC platform_core boot_core)
@@ -1207,6 +1208,13 @@ target_include_directories(drain_estimate_tests PRIVATE platform_core power_core
 target_link_libraries(drain_estimate_tests PRIVATE power_core
   GTest::gtest_main)
 add_test(NAME drain_estimate_tests COMMAND drain_estimate_tests)
+
+add_executable(board_loads_tests
+  power_core/board_loads_tests.cpp)
+target_include_directories(board_loads_tests PRIVATE platform_core power_core .)
+target_link_libraries(board_loads_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME board_loads_tests COMMAND board_loads_tests)
 
 add_executable(input_limit_tests power_core/input_limit_tests.cpp)
 target_include_directories(input_limit_tests PRIVATE platform_core)
@@ -4432,6 +4440,13 @@ add_executable(electrical_tests net_api/electrical_tests.cpp)
 target_include_directories(electrical_tests PRIVATE power_core . net_api)
 target_link_libraries(electrical_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME electrical_tests COMMAND electrical_tests)
+
+add_executable(electrical_round_tests net_api/electrical_round_tests.cpp)
+target_include_directories(electrical_round_tests PRIVATE power_core .
+  net_api platform_core)
+target_link_libraries(electrical_round_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME electrical_round_tests COMMAND electrical_round_tests)
 
 add_executable(battery_management_tests net_api/battery_management_tests.cpp)
 target_include_directories(battery_management_tests PRIVATE power_core)

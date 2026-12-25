@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A015-1664-215C-ECB6
+// uses-cert: stamp-file GOLD 755B-F6D9-7298-24DC
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
@@ -22,7 +22,7 @@ constexpr std::string_view kFeatureList =
     R"("features":["tuner","stations","audio","diag","analog","wifi",)"
     R"("system","timer","clock","radio_tools","dsp","bluetooth","speaker",)"
     R"("page",)"
-    R"("update","battery"]})";
+    R"("update","battery","electrical"]})";
 
 /// The members of the trial while the image is confirmed.
 const std::string kNoTrial =

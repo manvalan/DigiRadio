@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BC5-7BE7-3216-646B
+// uses-cert: stamp-file GOLD F559-CE91-02BA-DF8C
 /// @file
 /// ESP-IDF forwarders of one HTTP exchange. The reply uses the status line
 /// table of the boot shell; the reads and the sends are single ESP-IDF calls.
@@ -21,25 +21,41 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD F2E8-7D46-2011-A054
+// uses-cert: stamp GOLD 4B08-137C-3E34-BED5
 IdfHttpExchange::IdfHttpExchange(httpd_req* request) noexcept
     : request_(request)
 {
 }
 
-// uses-cert: stamp GOLD 57C0-CA07-26A3-2003
+// uses-cert: stamp GOLD FE0A-B7B4-5116-B50C
 httpd_req* IdfHttpExchange::request() const noexcept
 {
     return request_;
 }
 
-// uses-cert: stamp GOLD 3C04-3ACE-28BE-F7A2
+// uses-cert: stamp GOLD 1082-98D8-50E0-6A7B
+std::string IdfHttpExchange::queryText() const
+{
+    const std::size_t length = httpd_req_get_url_query_len(request_);
+    if (length == 0) {
+        return {};
+    }
+    std::string text(length + 1, '\0');
+    if (httpd_req_get_url_query_str(request_, text.data(), text.size()) !=
+        kEspOk) {
+        return {};
+    }
+    text.resize(length);
+    return text;
+}
+
+// uses-cert: stamp GOLD 7CB1-DC5D-25FE-6AB5
 std::size_t IdfHttpExchange::contentLength() const
 {
     return request_->content_len;
 }
 
-// uses-cert: stamp GOLD 151D-83D5-E892-2650
+// uses-cert: stamp GOLD 8775-C34E-56C4-CDBF
 EspResult<void> IdfHttpExchange::readBody(std::span<std::uint8_t> buffer)
 {
     const int received = httpd_req_recv(
@@ -52,13 +68,13 @@ EspResult<void> IdfHttpExchange::readBody(std::span<std::uint8_t> buffer)
     return {};
 }
 
-// uses-cert: stamp GOLD 4BA1-BFD6-B16B-075A
+// uses-cert: stamp GOLD C5FF-E269-39B2-E397
 std::size_t IdfHttpExchange::bytesRead() const
 {
     return tally_.bytes;
 }
 
-// uses-cert: stamp GOLD 5424-C9B7-9367-52B2
+// uses-cert: stamp GOLD D38C-A787-469D-0EFD
 EspResult<void> IdfHttpExchange::reply(boot::HttpStatus status,
                                        std::string_view body)
 {
@@ -72,20 +88,20 @@ EspResult<void> IdfHttpExchange::reply(boot::HttpStatus status,
                                     static_cast<ssize_t>(body.size())));
 }
 
-// uses-cert: stamp GOLD B377-2C62-A9E9-B269
+// uses-cert: stamp GOLD 799B-BFC4-AF29-B1D9
 EspResult<void> IdfHttpExchange::setContentType(ContentType type)
 {
     return statusOf(httpd_resp_set_type(request_, mimeTypeOf(type)));
 }
 
-// uses-cert: stamp GOLD 377E-9B36-2103-4395
+// uses-cert: stamp GOLD 9D33-67CA-BA70-41A6
 EspResult<void> IdfHttpExchange::setHeader(HeaderField field)
 {
     return statusOf(
         httpd_resp_set_hdr(request_, field.name(), field.value()));
 }
 
-// uses-cert: stamp GOLD 24CB-71AA-E655-E16F
+// uses-cert: stamp GOLD 2662-EA26-8AA9-2800
 EspResult<void> IdfHttpExchange::sendChunk(std::span<const std::byte> chunk)
 {
     if (chunk.empty()) {
@@ -96,7 +112,7 @@ EspResult<void> IdfHttpExchange::sendChunk(std::span<const std::byte> chunk)
         static_cast<ssize_t>(chunk.size())));
 }
 
-// uses-cert: stamp GOLD 6D75-D280-0EB7-59C6
+// uses-cert: stamp GOLD 0B9A-BD96-2AFD-78E8
 EspResult<void> IdfHttpExchange::endChunks()
 {
     return statusOf(httpd_resp_send_chunk(request_, nullptr, 0));

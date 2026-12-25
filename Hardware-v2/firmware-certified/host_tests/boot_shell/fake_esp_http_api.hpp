@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F6D-CB5B-6394-1422
+// uses-cert: stamp-file GOLD 23BC-0068-124E-DB2B
 /// @file
 /// Fake HTTP server seam of the boot-shell tests. Routes are kept in a list;
 /// a request delivered by a test reaches the handler of its route, as the
@@ -59,7 +59,7 @@ struct StreamRecord {
 };
 
 /// One request as the fake server holds it.
-// uses-cert: stamp GOLD 12A3-F04F-881B-ACBC
+// uses-cert: stamp GOLD 6451-4668-C7F0-B63A
 class FakeHttpExchange final : public boot_shell::IEspHttpExchange {
 public:
     /// Starts a request whose body is the given text.
@@ -70,6 +70,12 @@ public:
 
     /// The calls that built the answer.
     StreamRecord stream;
+
+    /// Query the request carries.
+    std::string query;
+
+    /// The query of the request.
+    [[nodiscard]] std::string queryText() const override;
 
     /// Declared length of the body, as its header says.
     [[nodiscard]] std::size_t contentLength() const override;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C6C-BA78-84B5-9066
+// uses-cert: stamp-file GOLD DE52-0C56-8057-4774
 /// @file
 /// Values of the tests of the electrical route.
 #pragma once
@@ -23,6 +23,9 @@ constexpr std::uint16_t kFallPerMinute = 21;
 
 /// REG13 with IDPM_LIM code 8: 500 mA.
 constexpr std::uint8_t kLimitByte = 0x08;
+
+/// Rounds of the bus test: one a second, past the first minute.
+constexpr std::uint32_t kRounds = 61;
 
 /// A SOC of the longest number.
 constexpr std::uint16_t kLongestSoc = 65535;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F428-3509-39BF-C364
+// uses-cert: stamp-file GOLD BD19-C27F-B617-9BFE
 /// @file
 /// ESP-IDF implementation of one HTTP exchange. Compiled for the target only.
 #pragma once
@@ -15,7 +15,7 @@ struct httpd_req;
 namespace boot_shell {
 
 /// Wraps the request that the ESP-IDF server hands to a handler.
-// uses-cert: stamp GOLD 6AE5-3E67-45B1-3CB1
+// uses-cert: stamp GOLD 8F46-8FE9-5DBD-F97A
 class IdfHttpExchange final : public IEspHttpExchange {
 public:
     /// Wraps the request, which the server keeps alive while it is served.
@@ -23,6 +23,9 @@ public:
 
     /// The wrapped request, for the calls that hold it open.
     [[nodiscard]] httpd_req* request() const noexcept;
+
+    /// The query of the URI, as the server kept it.
+    [[nodiscard]] std::string queryText() const override;
 
     /// Declared length of the request body.
     [[nodiscard]] std::size_t contentLength() const override;
