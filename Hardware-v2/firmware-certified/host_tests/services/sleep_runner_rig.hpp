@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 2468-49E7-6117-D566
+// uses-cert: stamp-file GOLD AA63-91C4-CE5A-42E5
 /// @file
 /// A sleep runner on the fake output, driven tick by tick.
 #pragma once
 
+#include "../sound_hold_fake.hpp"
 #include "sleep_fakes.hpp"
 #include "svc/sleep_desk.hpp"
 #include "svc/sleep_runner.hpp"
@@ -13,11 +14,12 @@ namespace svc_test {
 constexpr Command kRestore{Order::Volume, kQuietChoice};
 
 /// Runner, desk and output; instants are counted from kStartMs.
-// uses-cert: stamp GOLD 9878-2511-1D23-4D22
+// uses-cert: stamp GOLD 98F7-536C-030D-D626
 struct RunnerRig : OutputRig {
     svc::SleepDesk desk{board};
     FakeSleepEnd ending{board};
-    svc::SleepRunner runner{desk, output, ending};
+    hold_test::FakeSoundHold fading;
+    svc::SleepRunner runner{desk, output, ending, fading};
 
     /// One tick, that long after the start.
     // uses-cert: stamp GOLD 8139-B173-C156-7DC4

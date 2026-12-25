@@ -856,6 +856,8 @@ add_library(dsp_core
   ../components/dsp_core/src/core_watch.cpp
   ../components/dsp_core/src/dsp_service.cpp
   ../components/dsp_core/src/dsp_task_tick.cpp
+  ../components/dsp_core/src/sound_gate.cpp
+  ../components/dsp_core/src/sound_hold.cpp
   ../components/dsp_core/src/eeprom_25aa1024.cpp
   ../components/dsp_core/src/big_endian.cpp
   ../components/dsp_core/src/sigma_server.cpp
@@ -923,6 +925,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_task_tick_meter_tests.cpp
   dsp_core/dsp_task_tick_sound_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
+  dsp_core/sound_gate_tests.cpp
   dsp_core/u14_read_tests.cpp
   dsp_core/u14_service_tests.cpp
   dsp_core/cell_spi_link_tests.cpp
@@ -2832,6 +2835,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/ota_update_activity.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
   ../components/dsp_ports/src/routed_source_adapter.cpp
+  ../components/dsp_ports/src/sound_hold_adapter.cpp
   ../components/dsp_ports/src/sound_profile_sink_adapter.cpp
   ../components/dsp_ports/src/source_route_adapter.cpp
   ../components/dsp_ports/src/source_sound_mapping.cpp
@@ -2844,6 +2848,7 @@ target_link_libraries(dsp_ports PUBLIC core dsp_core svc_source
 
 add_executable(dsp_ports_tests
   dsp_ports/audio_control_adapter_tests.cpp
+  dsp_ports/sound_held_tests.cpp
   dsp_ports/bridge_health_section_tests.cpp
   dsp_ports/command_call_tests.cpp
   dsp_ports/dsp_diag_check_tests.cpp
@@ -4545,7 +4550,8 @@ target_sources(composition PRIVATE
   ../components/composition/src/sleep_off.cpp
   ../components/composition/src/idle_off_keeper.cpp)
 target_link_libraries(composition PUBLIC compose_lib)
-add_executable(listen_starter_tests composition/listen_starter_tests.cpp)
+add_executable(listen_starter_tests composition/listen_starter_tests.cpp
+  composition/stop_hold_tests.cpp)
 target_include_directories(listen_starter_tests PRIVATE power_core
   platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(listen_starter_tests PRIVATE composition compose_lib

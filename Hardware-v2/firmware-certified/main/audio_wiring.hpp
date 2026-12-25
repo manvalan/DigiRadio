@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B971-DB8A-A92D-E90C
+// uses-cert: stamp-file GOLD B9B0-295F-6817-B0C4
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -34,6 +34,8 @@
 #include "dsp/sound_restoring_setup.hpp"
 #include "dsp/spi_adau_bus.hpp"
 #include "dsp/verified_stage_writer.hpp"
+#include "dsp_ports/ota_update_activity.hpp"
+#include "dsp_ports/sound_hold_adapter.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_diag_check.hpp"
 #include "dsp_ports/dsp_sound.hpp"
@@ -196,6 +198,17 @@ struct DspSourcePorts {
     dsp_ports::SourceRouteAdapter route;
 };
 
+/// The gate of the DSP task and the reasons the services hold.
+// uses-cert: stamp GOLD F5D1-B2C4-6656-AB87
+struct SoundGate {
+    /// The reasons in force, read by the DSP task.
+    dsp::SoundHold hold;
+    /// Held by the ordered switch-off.
+    dsp_ports::SoundHoldAdapter stopping{hold, dsp::HoldReason::Stopping};
+    /// Held by the fade of the sleep.
+    dsp_ports::SoundHoldAdapter fading{hold, dsp::HoldReason::SleepFade};
+};
+
 /// What the HTTP layer and the DSP task share about the meters.
 // uses-cert: stamp GOLD 7F9D-41FA-4BAD-ADDA
 struct DspMeterSide {
@@ -213,7 +226,7 @@ struct DspMeterSide {
 /// out, and the port of the HTTP layer over them. Built with the board, so
 /// that the routes exist before the task; without the task a command waits
 /// for its reply time and answers Timeout.
-// uses-cert: stamp GOLD 63F4-30F6-93AD-5FE8
+// uses-cert: stamp GOLD CF9C-BA50-0F87-1609
 struct DspExchange {
     /// Builds the ports over the mailbox and the snapshot; the clock must
     /// outlive them.
@@ -221,6 +234,8 @@ struct DspExchange {
 
     /// Commands of the other tasks.
     dsp::AudioMailbox mailbox;
+    /// The one gate of the sound and its holders.
+    SoundGate gate;
     /// Status for the other tasks.
     dsp::AudioSnapshot snapshot;
     /// The sound section, over the same mailbox.
@@ -253,13 +268,16 @@ struct DspTaskParts {
 };
 
 /// The supervised task that owns the work on the chip.
-// uses-cert: stamp GOLD 4286-2962-57A7-CCCF
+// uses-cert: stamp GOLD 873B-9390-099E-186C
 struct DspTask {
-    /// Builds the tick and the task; starts nothing.
-    explicit DspTask(const DspTaskParts& parts);
+    /// Builds the tick and the task; starts nothing. The state of the
+    /// updates must outlive it.
+    DspTask(const DspTaskParts& parts, const boot::IOtaState& ota);
 
     /// No long work borrows the chip yet.
     dsp_shell::IdleDspJob job;
+    /// Whether an update is being received, as the gate asks it.
+    dsp_ports::OtaUpdateActivity update;
     /// One step of the service and the commands.
     dsp::DspTaskTick tick;
     /// The tick as a periodic work.

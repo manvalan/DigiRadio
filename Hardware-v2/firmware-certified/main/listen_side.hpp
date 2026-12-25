@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3701-EC38-896E-7ADE
+// uses-cert: stamp-file GOLD 71A9-5F8A-390A-00B0
 /// @file
 /// The listening side: the switch-on by listening, the ordered switch-off
 /// and the idle switch-off.
@@ -18,6 +18,7 @@
 #include "power/i_analog_preference.hpp"
 #include "svc/last_station_memory.hpp"
 #include "svc/listener_choice.hpp"
+#include "svc/sound_hold_port.hpp"
 #include "svc/speaker_listening.hpp"
 
 namespace firmware {
@@ -37,8 +38,17 @@ struct IdleSources {
     const svc::ISpeakerListening& speaker;
 };
 
+/// What refuses or holds the sound around a switch.
+// uses-cert: stamp GOLD 2F12-E97C-D652-C7ED
+struct ListenGuards {
+    /// Whether the board is about to reboot.
+    const core::IRestartPending& restart;
+    /// Holds the sound while the ordered switch-off runs.
+    svc::ISoundHold& stopping;
+};
+
 /// What the listening side is built over. All of it outlives the side.
-// uses-cert: stamp GOLD 35F3-95D9-60ED-9CEF
+// uses-cert: stamp GOLD 7FD0-971E-FB20-C6E3
 struct ListenSideParts {
     /// Dates the last station.
     const core::IMonotonicClock& uptime;
@@ -50,10 +60,10 @@ struct ListenSideParts {
     power::IAnalogControl& control;
     /// The stored automatic power-on preference.
     power::IAnalogPreference& preference;
-    /// Whether the board is about to reboot.
-    const core::IRestartPending& restart;
     /// Standby, supply, battery, update and speaker.
     IdleSources idle;
+    /// The restart that refuses and the hold of the switch-off.
+    ListenGuards guards;
 };
 
 struct AudioSide;
@@ -66,7 +76,7 @@ struct ServicesViews;
     const ServicesViews& views) noexcept;
 
 /// The starter, the stopper and the idle keeper over one quiet sequence.
-// uses-cert: stamp GOLD 366F-0C22-FEB8-C7E1
+// uses-cert: stamp GOLD D470-3EDF-50C0-62CE
 struct ListenSide {
     /// Builds them; touches nothing. The stop ends that sleep.
     ListenSide(const ListenSideParts& parts,

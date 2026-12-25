@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 4D72-BA95-AC8C-D72E
+// uses-cert: stamp-file GOLD D39F-2159-EDD4-DB8B
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
 
 #include <gtest/gtest.h>
 
+#include "../sound_hold_fake.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "composition/power_side.hpp"
 #include "cutoff_fakes.hpp"
@@ -256,7 +257,7 @@ TEST(BatteryCutoff, NeverActsWithUsb)
     EXPECT_EQ(rig.state(), BatteryState::Normal);
 }
 
-// uses-cert: stamp GOLD 862C-AF45-4244-B213
+// uses-cert: stamp GOLD F0F6-0D5D-D161-0AF1
 TEST(BatteryCutoff, CancelsTheSleepTimer)
 {
     BatteryRig rig;
@@ -266,7 +267,8 @@ TEST(BatteryCutoff, CancelsTheSleepTimer)
     svc_test::FakeSleepEnd end{board};
     svc::SleepOutput output{board, board, board,
                             rig.stores.memory};
-    svc::SleepRunner sleep{fakes.desk, output, end};
+    hold_test::FakeSoundHold fading;
+    svc::SleepRunner sleep{fakes.desk, output, end, fading};
     ASSERT_TRUE(fakes.desk.request(svc::SleepStart{svc_test::kTwoMinutes}));
     sleep.tick(rig.now);
     ASSERT_EQ(fakes.desk.status().phase, svc::SleepPhase::Running);

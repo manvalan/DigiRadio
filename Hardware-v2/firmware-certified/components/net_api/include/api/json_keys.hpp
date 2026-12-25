@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2AB-B54A-075F-EB07
+// uses-cert: stamp-file GOLD AF16-D105-41AA-65AA
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -301,6 +301,13 @@ constexpr std::string_view kAccepted = "accepted";
 constexpr std::string_view kStarting = "starting";
 /// A stop waiting for the output to mute before the supplies go off.
 constexpr std::string_view kStopping = "stopping";
+
+/// A held sound: the "error", and the "reason" of each hold.
+constexpr std::string_view kSoundHeld = "sound_held";
+constexpr std::string_view kSleepFade = "sleep_fade";
+constexpr std::string_view kDspDownload = "dsp_download";
+constexpr std::string_view kOtaHold = "ota";
+constexpr std::string_view kRestartPendingHold = "restart_pending";
 
 /// Values of "band".
 constexpr std::string_view kBandFm = "fm";
