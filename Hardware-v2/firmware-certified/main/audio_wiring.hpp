@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C91-7334-18DA-B3B6
+// uses-cert: stamp-file GOLD 11A0-5316-A6FE-C6EC
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -54,6 +54,7 @@
 #include "dsp_shell/dsp_clock_adapter.hpp"
 #include "dsp_shell/dsp_periodic.hpp"
 #include "dsp_shell/idf_busy_wait_api.hpp"
+#include "dsp_ports/ota_update_activity.hpp"
 #include "dsp_shell/idf_dsp_delay.hpp"
 #include "dsp_shell/idle_dsp_job.hpp"
 #include "dsp_shell/pinned_task_api.hpp"
@@ -148,7 +149,7 @@ struct DspMixParts {
 };
 
 /// What the writers of the outputs stand on. All must outlive them.
-// uses-cert: stamp GOLD 7A47-0D32-E914-C141
+// uses-cert: stamp GOLD 4392-F972-261F-06CF
 struct DspStripPorts {
     /// The chip.
     DspChip& chip;
@@ -160,10 +161,12 @@ struct DspStripPorts {
     const dsp::ICoreProbe& probe;
     /// The analog supply, only asked.
     const dsp::IAnalogPower& power;
+    /// Whether a firmware update is being received.
+    const boot::IOtaState& update;
 };
 
 /// The output strips and the power of the optical output.
-// uses-cert: stamp GOLD 5A19-9245-E4B5-9167
+// uses-cert: stamp GOLD 1D0E-49BB-904D-31CA
 struct DspStripParts {
     /// Builds the writers over the chip.
     explicit DspStripParts(const DspStripPorts& ports) noexcept;
@@ -174,6 +177,8 @@ struct DspStripParts {
     dsp::RampedSpeakerLevel speaker;
     /// Writer of the output strips.
     dsp::mixer::OutputStripWriter outputs;
+    /// The firmware update as the DSP asks about it.
+    dsp_ports::OtaUpdateActivity updates;
     /// When the optical transmitter may be touched.
     dsp::ChipToslinkConditions conditions;
     /// SPDIF_TX_EN, only for ToslinkPower.
@@ -183,11 +188,12 @@ struct DspStripParts {
 };
 
 /// What writes the sound of the running program.
-// uses-cert: stamp GOLD FB5C-0EFD-3847-6201
+// uses-cert: stamp GOLD F9B3-A206-554C-FADF
 struct DspSoundParts {
     /// Builds the writers over the slave port of the chip.
     DspSoundParts(DspChip& chip, dsp::AdauRegisters& registers,
-                  const dsp::IAnalogPower& power) noexcept;
+                  const dsp::IAnalogPower& power,
+                  const boot::IOtaState& update) noexcept;
 
     /// Whether the core runs.
     dsp::CoreProbe probe;
@@ -343,14 +349,24 @@ struct DspStarted {
     std::optional<dsp::SnapshotRunState> running;
 };
 
+/// What the DSP asks of the rest of the board; all outlive it.
+// uses-cert: stamp GOLD 2371-929F-5910-A097
+struct DspSideSources {
+    /// The analog supply, only asked.
+    const analog_views::AnalogGateView& analog;
+    /// Time since boot.
+    const core::IMonotonicClock& uptime;
+    /// Whether a firmware update is being received.
+    const boot::IOtaState& update;
+};
+
 /// The DSP: chip, program and sound built with the board; service and task
 /// only once the program parsed.
-// uses-cert: stamp GOLD 4F67-59BD-3C93-9593
+// uses-cert: stamp GOLD A932-0450-777E-A7E4
 struct DspSide {
     /// Builds the chip, the program and the sound writers.
     DspSide(platform::ISpiDevice& device, PlatformSide& side,
-            const analog_views::AnalogGateView& analog,
-            const core::IMonotonicClock& uptime);
+            const DspSideSources& sources);
 
     /// Time of the DSP, from the clock of the board.
     dsp_shell::DspClockAdapter clock;
@@ -385,13 +401,13 @@ struct RoutePorts {
 
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
 /// stand between the routes and the tuner and DSP ports.
-// uses-cert: stamp GOLD AF96-6BE7-34CB-D4E5
+// uses-cert: stamp GOLD 2BAC-8323-6469-1BD9
 struct AudioSide {
     /// Builds everything over the board; reads, writes and starts nothing.
     /// The upkeep work runs before the works of the services in the loop.
     AudioSide(const ServicesParts& parts,
               const analog_views::AnalogGateView& analog,
-              core::IPeriodic& upkeep);
+              core::IPeriodic& upkeep, const boot::IOtaState& update);
 
     /// SPI2 and its chips.
     AudioSpi spi;

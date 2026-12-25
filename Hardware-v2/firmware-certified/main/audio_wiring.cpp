@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED4B-6322-1090-39E0
+// uses-cert: stamp-file GOLD 0644-A3AE-80A9-5D16
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -82,28 +82,30 @@ DspMixParts::DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
 }
 
 /// The speaker volume is the master volume of the program.
-// uses-cert: stamp GOLD 74A7-FC86-7337-E978
+// uses-cert: stamp GOLD 3C72-9B92-D25E-998A
 DspStripParts::DspStripParts(const DspStripPorts& ports) noexcept
     : controls(dsp::AudioPorts{ports.chip.bus, ports.chip.delay,
                                ports.probe}),
       speaker(controls),
       outputs({ports.safeload, ports.chip.delay, speaker}),
-      conditions(ports.power, ports.probe),
+      updates(ports.update),
+      conditions(ports.power, ports.probe, updates),
       transmitter(ports.registers),
       toslink({transmitter, conditions, outputs})
 {
 }
 
 /// Every writer goes through the gated slave port.
-// uses-cert: stamp GOLD DAC4-7C08-4C35-A25B
+// uses-cert: stamp GOLD E81F-EA8B-F9FF-1054
 DspSoundParts::DspSoundParts(DspChip& chip, dsp::AdauRegisters& registers,
-                             const dsp::IAnalogPower& power) noexcept
+                             const dsp::IAnalogPower& power,
+                             const boot::IOtaState& update) noexcept
     : probe(registers),
       safeload(chip.bus, chip.delay),
       mix(chip, safeload, probe),
       compressor(chip.bus, chip.delay),
       setup(compressor, mix.features, mix.desk),
-      strips({chip, registers, safeload, probe, power}),
+      strips({chip, registers, safeload, probe, power, update}),
       start(setup, strips.outputs, strips.toslink)
 {
 }
@@ -176,16 +178,15 @@ DspTask::DspTask(const DspTaskParts& parts)
 }
 
 /// The DSP asks the analog supply from the view of the gate.
-// uses-cert: stamp GOLD B0C3-22FA-44AF-164D
+// uses-cert: stamp GOLD 44D4-58D0-FECE-C8A8
 DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
-                 const analog_views::AnalogGateView& analog,
-                 const core::IMonotonicClock& uptime)
-    : clock(uptime),
-      chip(device, side, analog),
-      program(chip, analog),
-      sound(chip, program.registers, analog),
+                 const DspSideSources& sources)
+    : clock(sources.uptime),
+      chip(device, side, sources.analog),
+      program(chip, sources.analog),
+      sound(chip, program.registers, sources.analog, sources.update),
       exchange(clock),
-      health(exchange.snapshot, analog)
+      health(exchange.snapshot, sources.analog)
 {
 }
 
@@ -204,12 +205,12 @@ RoutePorts::RoutePorts(RadioAccess& tuner, DspExchange& exchange,
 /// The DSP device is the one of the shared host; the Bluetooth has its own
 /// UART. The services sit on the ports of the DSP and on the tuner port that
 /// startAudio attaches to the radio.
-// uses-cert: stamp GOLD B529-DA70-9E38-7300
+// uses-cert: stamp GOLD 057A-A790-8141-DF60
 AudioSide::AudioSide(const ServicesParts& parts,
                      const analog_views::AnalogGateView& analog,
-                     core::IPeriodic& upkeep)
+                     core::IPeriodic& upkeep, const boot::IOtaState& update)
     : spi(analog),
-      dsp(spi.dsp, parts.platform, analog, parts.link.clock),
+      dsp(spi.dsp, parts.platform, {analog, parts.link.clock, update}),
       bt(parts.platform, parts.link.clock),
       services({parts.storage.nvs, analog, dsp.exchange.sources.route,
                 dsp.exchange.sources.mute, dsp.exchange.sources.volume,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03BB-E696-3FDB-5A39
+// uses-cert: stamp-file GOLD C153-C16E-A870-A355
 /// @file
 /// Host tests of the strips at the start-up, and of the speaker volume and
 /// the conditions of the optical output the composition gives them.
@@ -10,10 +10,21 @@
 #include "audio_bench.hpp"
 #include "dsp/chip_toslink_conditions.hpp"
 #include "dsp/ramped_speaker_level.hpp"
+#include "dsp/bridge_ports.hpp"
 #include "dsp/strip_start_setup.hpp"
 #include "strip_bench.hpp"
 
 namespace {
+
+/// An update that the test starts.
+// uses-cert: stamp GOLD B542-5AC6-8157-1EF4
+class Update final : public dsp::IUpdateActivity {
+public:
+    // uses-cert: stamp GOLD 0883-3B6F-CE06-F0F9
+    bool inProgress() const override { return receiving; }
+
+    bool receiving = false;
+};
 
 using namespace dsp::test;
 using dsp::DspError;
@@ -74,11 +85,12 @@ struct Outputs {
 };
 
 /// The optical output over them.
-// uses-cert: stamp GOLD 4A35-4948-4210-3FB7
+// uses-cert: stamp GOLD 3DF9-3CA3-0EA7-1370
 struct Optical : Outputs {
     Supply supply;
     dsp::fakes::FakeCoreProbe probe;
-    dsp::ChipToslinkConditions conditions{supply, probe};
+    Update update;
+    dsp::ChipToslinkConditions conditions{supply, probe, update};
     Transmitter transmitter;
     dsp::mixer::ToslinkPower toslink{{transmitter, conditions, outputs}};
 };
@@ -124,6 +136,17 @@ TEST(StripStartSetup, AFailedStripFailsTheStart)
     bench.chip.bus.failOnCall(1);
     EXPECT_FALSE(bench.setup.apply());
     EXPECT_EQ(bench.next.runs, 0);
+}
+
+/// An update being received leaves the transmitter alone.
+// uses-cert: stamp GOLD B544-5148-E6F2-AB3A
+TEST(ChipToslinkConditions, RefusesDuringAnUpdate)
+{
+    StartBench bench;
+    bench.update.receiving = true;
+    EXPECT_EQ(bench.conditions.refusal(), ToslinkRefusal::OtaUpdate);
+    bench.supply.on = false;
+    EXPECT_EQ(bench.conditions.refusal(), ToslinkRefusal::AnalogOff);
 }
 
 /// Without supply or core the transmitter is left alone.
