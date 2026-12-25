@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A07E-D05C-3612-AAB0
+// uses-cert: stamp-file GOLD 3CFA-80FC-D8A6-28D9
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -242,7 +242,7 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD F48F-8C4D-434C-30F3
+// uses-cert: stamp GOLD 9C0F-F438-55DC-C279
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
@@ -258,13 +258,13 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
                                     kServicesTaskStackWords,
                                     kServicesTaskPriority,
                                     svc_shell::kServicesPeriod}),
-      radio(parts, views.analog),
+      radio(parts, views, loop.fs),
       api(parts, power,
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
                     audio.dsp.exchange.meters.port,
                     stationPortsOf(audio, parts.link.clock),
                     views.bluetooth, loop.listening.controls(loop.sleep.desk)},
-          ApiStart{views.system, upkeep.longWork, loop.fs})
+          ApiStart{views.system, upkeep.longWork, loop.fs, views.analog})
 {
 }
 
@@ -309,7 +309,7 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD 30E2-2CC1-B7D9-5802
+// uses-cert: stamp GOLD FCF7-24B7-EE78-BCF1
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -324,7 +324,8 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
                          base.confirmation.gate.site.job,
                          base.bluetooth.speaker.ports(),
                          {web.power.cell(),
-                          base.persistence.boot.restartPending},
+                          base.persistence.boot.restartPending,
+                          base.roaming.updatePower},
                          base.bluetooth.cells.speakerListening};
 }
 
@@ -407,7 +408,7 @@ void runPlatformSteps(Board& board)
 /// continue. U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up. The restart after
 /// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD AD3E-D084-E790-4328
+// uses-cert: stamp GOLD 356D-7B1F-4298-5057
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -422,8 +423,8 @@ void startServices(Board& board)
                    board.base.roaming.update, services.loop.desk},
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
-                      &services.power.status, &services.power.status,
-                      &services.power.status}});
+                      &services.api.board.electrical.observer,
+                      &services.power.status, &services.power.status}});
     board.base.roaming.updatePower.attach(services.power.side.battery());
     services.loop.start(board.base.link, board.supervision.run);
     static_cast<void>(services.task.start());
