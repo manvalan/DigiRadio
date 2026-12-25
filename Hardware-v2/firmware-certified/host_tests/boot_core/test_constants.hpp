@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90E1-6914-26A2-E18A
+// uses-cert: stamp-file GOLD 1E29-11AB-5143-8038
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -208,5 +208,11 @@ constexpr int kDrops = 10;
 
 /// Ticks of a link that stays up.
 constexpr int kManyTicks = 1000;
+
+/// A weak signal of a saved network.
+constexpr core::Level<core::dBm> kHeardWeak{-80};
+
+/// A strong signal of a saved network.
+constexpr core::Level<core::dBm> kHeardStrong{-50};
 
 }  // namespace boot_test

@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3585
+      "gold": 3588
     },
     "class": {
-      "gold": 4042
+      "gold": 4046
     },
     "function": {
-      "gold": 15523
+      "gold": 15532
     }
   },
   "failures": {},
@@ -15914,6 +15914,58 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_core/include/boot/network_chooser.hpp",
+      "path": "components/boot_core/include/boot/network_chooser.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        31
+      ],
+      "sha256": "2beac50c48772ff33cd7472939e6c769da05d5aecc07c6d131dd476c8d34f84e",
+      "metrics": {
+        "length_lines": 29,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CB9E-0D4B-571D-9CD1",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::NetworkChooser",
+          "path": "components/boot_core/include/boot/network_chooser.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            29
+          ],
+          "sha256": "44545b34bd42734286d47632242bc7bc8c62b1b5d0ae875e44a4900c4043bbdf",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E3EF-4085-FA0D-C559",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_core/include/boot/network_stack.hpp",
       "path": "components/boot_core/include/boot/network_stack.hpp",
       "language": "cpp",
@@ -17938,11 +17990,11 @@
       "language": "cpp",
       "lines": [
         2,
-        29
+        39
       ],
-      "sha256": "819e80ac04701c71ac66224448c7795b5c3036104d45101d5f4e8af27585f762",
+      "sha256": "c4cd99705d002afd85912db8d7b47cf88f15f80ec14710fd7a8c2c6420f7b359",
       "metrics": {
-        "length_lines": 27,
+        "length_lines": 36,
         "max_line_width": 60,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -17953,7 +18005,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "49AD-3569-9726-28E4",
+      "stamp": "D0D0-4E34-D2E4-D8CF",
       "children": [
         {
           "kind": "class",
@@ -17961,8 +18013,8 @@
           "path": "components/boot_core/include/boot/saved_network.hpp",
           "language": "cpp",
           "lines": [
-            22,
-            27
+            23,
+            28
           ],
           "sha256": "c2f4eecbd6f20abbd5aed285fb5eb0e33dd469dd21f4814fb1ed118fc24c1fa6",
           "metrics": {
@@ -17979,6 +18031,32 @@
           "level": "gold",
           "certified": true,
           "stamp": "E2C5-77FF-762D-5DD7",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot::HeardNetwork",
+          "path": "components/boot_core/include/boot/saved_network.hpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            37
+          ],
+          "sha256": "359662d2a1d08d5d7649f710d97dd6f3b05ddfd1805cc73a409e01e78319ef81",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6D6C-5AEA-CBDF-0023",
           "children": []
         }
       ]
@@ -27506,6 +27584,158 @@
               "level": "gold",
               "certified": true,
               "stamp": "87AE-4118-3CE1-3E5B",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/src/network_chooser.cpp",
+      "path": "components/boot_core/src/network_chooser.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        45
+      ],
+      "sha256": "fca5e3ea9f127229e58518dd9c50365bd5c823541b43a541f694a09f7b039bb0",
+      "metrics": {
+        "length_lines": 41,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6929-C752-3893-A14A",
+      "children": [
+        {
+          "kind": "function",
+          "name": "boot::isWeaker",
+          "path": "components/boot_core/src/network_chooser.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            21
+          ],
+          "sha256": "b5ac65d92f27a01cc4f6e866265414d6b4d6f727405c0036e16608dfd06c8d77",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "088D-2CC6-E0E5-5F13",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot::NetworkChooser",
+          "path": "components/boot_core/src/network_chooser.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            43
+          ],
+          "sha256": "7ca3c982ad68b4aa3d76e99d2f65bcde89cd5057164d95b4a442ce234aea3240",
+          "metrics": {
+            "length_lines": 17
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "601C-4461-8CC0-3BAA",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot::NetworkChooser::choose",
+              "path": "components/boot_core/src/network_chooser.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                37
+              ],
+              "sha256": "aee34047c853a2796c984dd603463b960c2c27ce81edea01d37b2a6349c31abb",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 12,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4BDD-1D6C-692F-64DA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::NetworkChooser::passTurn",
+              "path": "components/boot_core/src/network_chooser.cpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                43
+              ],
+              "sha256": "0ba4af29a566ec3968fb72398917e1ba1a66b8cbe024ea510cc04e3541b57ed8",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 40,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B663-1FA7-07DB-AC91",
               "children": []
             }
           ]
@@ -378476,6 +378706,268 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_core/network_chooser_tests.cpp",
+      "path": "host_tests/boot_core/network_chooser_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        86
+      ],
+      "sha256": "5a0fd3d7abeb7dcefa5cae7030cfc65cc715703483f0cea1fbb80bf1343c05f8",
+      "metrics": {
+        "length_lines": 78,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "943C-A0C8-C6B4-1D1D",
+      "children": [
+        {
+          "kind": "function",
+          "name": "saved",
+          "path": "host_tests/boot_core/network_chooser_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            27
+          ],
+          "sha256": "6d98f7e8e70957344b3b09787901602b2e51d70d52ea127deef31ba87b8e602c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "84E0-EABC-CC39-D5A6",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "NetworkChooserTest",
+          "path": "host_tests/boot_core/network_chooser_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            37
+          ],
+          "sha256": "1b9142c5ae2150e33af0be52a2078160e3304678839b0a8f76ede44762264d90",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "47DC-F491-A216-11FD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NetworkChooserTest,TheStrongestHeardWins)",
+          "path": "host_tests/boot_core/network_chooser_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            49
+          ],
+          "sha256": "4dd251012fcab0a9162399afe71cf90dc7cd40ae13b57679c4cebce7d35d9bdc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "227C-0A67-873B-8B1B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NetworkChooserTest,TheOnlyHeardWins)",
+          "path": "host_tests/boot_core/network_chooser_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            53,
+            58
+          ],
+          "sha256": "9057af1ac5d97910a8e22418da5ae522a9742eba7c582e6b8121b65c04d14d99",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3634-F4D8-04FF-9F25",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NetworkChooserTest,ProductionWinsATie)",
+          "path": "host_tests/boot_core/network_chooser_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            62,
+            68
+          ],
+          "sha256": "059511855d3bd40af4eb00179bb6d212456e141db51d7d709bf5d251a93df4cd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D20C-4A9B-B58C-4E19",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NetworkChooserTest,NoneHeardTakesTurns)",
+          "path": "host_tests/boot_core/network_chooser_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            72,
+            79
+          ],
+          "sha256": "9df5a78d0f878bc03dd632f7c0b49573db34060d903e8c26c6503a63055017f2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9522-1A99-36F6-3AED",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NetworkChooserTest,NothingSavedChoosesNothing)",
+          "path": "host_tests/boot_core/network_chooser_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            83,
+            86
+          ],
+          "sha256": "6a02a0c59f85793bc1122ce876da40df01a1060279c42333774d7d27d89db0b6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5183-4E42-4A76-95F7",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_core/no_access_path_policy_tests.cpp",
       "path": "host_tests/boot_core/no_access_path_policy_tests.cpp",
       "language": "cpp",
@@ -394176,11 +394668,11 @@
       "language": "cpp",
       "lines": [
         2,
-        212
+        218
       ],
-      "sha256": "14f2df107de634fecd9ebaaebaa869dab066339af3a2e3623d4016de6c0b785d",
+      "sha256": "bd64078b66981d7b92ffa11c0fa1484e57a674e4da18c20efe3b855a93a39a2e",
       "metrics": {
-        "length_lines": 211,
+        "length_lines": 217,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -394191,7 +394683,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "90E1-6914-26A2-E18A",
+      "stamp": "1E29-11AB-5143-8038",
       "children": []
     },
     {
@@ -735039,5 +735531,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "B082-89A7-C09E-1706"
+  "certificate_id": "9C07-FFFE-6F2F-2F77"
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 49AD-3569-9726-28E4
+// uses-cert: stamp-file GOLD D0D0-4E34-D2E4-D8CF
 /// @file
 /// A network the board has stored, and where it was stored.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "boot/wifi_credentials.hpp"
+#include "core/quantity.hpp"
 
 namespace boot {
 
@@ -24,6 +25,15 @@ struct SavedNetwork {
     WifiCredentials credentials;
     /// Where it is stored.
     CredentialOrigin origin;
+};
+
+/// A saved network that a scan heard.
+// uses-cert: stamp GOLD 6D6C-5AEA-CBDF-0023
+struct HeardNetwork {
+    /// Which saved network it is.
+    CredentialOrigin origin;
+    /// Signal of its strongest node.
+    core::Level<core::dBm> rssi{0};
 };
 
 }  // namespace boot
