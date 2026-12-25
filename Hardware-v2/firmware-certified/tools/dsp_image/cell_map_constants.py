@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 8B00-5DDA-0177-8222
+# uses-cert: stamp-file GOLD 3654-B7B8-77F1-C552
 """Values of the DSP cell map generator. Values only, no function."""
 
 PARAM_SUFFIX = "_PARAM.h"
@@ -37,7 +37,8 @@ CELLS = (
 # adds the feedback terms: y = b0 x + b1 x1 + b2 x2 + a1 y1 + a2 y2.
 EQ_STAGE_COUNT = 10
 EQ_COEFFICIENTS = ("B0", "B1", "B2", "A1", "A2")
-EQ_CELL = "EQ_STAGE{stage}_{coefficient}"
+EQ_BLOCK = "EQ"
+EQ_CELL = "{block}_STAGE{stage}_{coefficient}"
 
 # Every #define of the export, whatever its value looks like.
 TOKEN_PATTERN = r"^#define\s+(\w+)\s+(\S+)\s*$"

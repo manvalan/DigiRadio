@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 903A-099E-2D0A-8CC7
+# uses-cert: stamp-file GOLD D030-EC78-6282-C14C
 """Writes the C++ header of the DSP parameter cells from the PARAM header of
 the SigmaStudio+ export.
 
@@ -22,99 +22,36 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import cell_map_constants as cells  # noqa: E402
+import eq_stage_map  # noqa: E402
 import export_reader  # noqa: E402
 import generated_file  # noqa: E402
 import group_maps  # noqa: E402
 import image_constants as const  # noqa: E402
 
 
-# uses-cert: stamp GOLD E1DB-174C-EF95-552A
-def _address(defines, name):
-    """Returns the address of one cell, which must fit in 16 bits."""
-    define = cells.ADDRESS_PATTERN.format(name=name)
-    if define not in defines:
-        raise export_reader.ExportError(f"the export does not define {define}")
-    address = int(defines[define])
-    if address > const.U16_MAX:
-        raise export_reader.ExportError(f"{define} is not a 16-bit address")
-    return address
-
-
-# uses-cert: stamp GOLD 8A92-6B97-C2FB-EA80
-def _fixed_word(tokens, name):
-    """Returns the shipped 8.24 word of a cell as a signed 32-bit number."""
-    if tokens.get(cells.TYPE_DEFINE.format(name=name)) != cells.FIXPT_TYPE:
-        raise export_reader.ExportError(f"{name} is not an 8.24 cell")
-    token = tokens.get(cells.FIXPT_DEFINE.format(name=name), "")
-    if not re.fullmatch(cells.FIXPT_PATTERN, token):
-        raise export_reader.ExportError(f"{name} has no 32-bit FIXPT word")
-    raw = bytes.fromhex(token[2:])
-    return int.from_bytes(raw, const.BYTE_ORDER, signed=True)
-
-
-# uses-cert: stamp GOLD 3597-9FC9-D6C8-0D9E
-def _stage_layout(defines, stage):
-    """Returns the first address of a stage and its coefficients in memory
-    order; its cells must be consecutive."""
-    found = {}
-    for coefficient in cells.EQ_COEFFICIENTS:
-        name = cells.EQ_CELL.format(stage=stage, coefficient=coefficient)
-        found[_address(defines, name)] = coefficient
-    addresses = sorted(found)
-    first = addresses[0]
-    if addresses != list(range(first, first + len(cells.EQ_COEFFICIENTS))):
-        raise export_reader.ExportError(
-            f"EQ stage {stage} is not {len(cells.EQ_COEFFICIENTS)} "
-            "consecutive cells")
-    return first, tuple(found[address] for address in addresses)
-
-
-# uses-cert: stamp GOLD 52AB-86D8-C60F-5C38
-def _eq_layout(defines):
-    """Returns the base of every stage and the one order they all share."""
-    layouts = [
-        _stage_layout(defines, stage)
-        for stage in range(cells.EQ_STAGE_COUNT)]
-    orders = {order for _, order in layouts}
-    if len(orders) != 1:
-        raise export_reader.ExportError(
-            "the EQ stages do not share one coefficient order")
-    return [base for base, _ in layouts], orders.pop()
-
-
-# uses-cert: stamp GOLD D2A2-2B9D-E5DC-D5AA
-def _eq_row(tokens, stage, order):
-    """Returns the line of the shipped words of one stage."""
-    names = [
-        cells.EQ_CELL.format(stage=stage, coefficient=coefficient)
-        for coefficient in order]
-    words = ", ".join(str(_fixed_word(tokens, name)) for name in names)
-    return cells.EQ_ROW_TEMPLATE.format(words=words)
-
-
-# uses-cert: stamp GOLD 8DE1-5D6E-BEAB-0C0A
+# uses-cert: stamp GOLD 111D-04AA-3237-B2C1
 def _eq_section(defines, tokens):
     """Returns the C++ constants of the parametric EQ."""
-    bases, order = _eq_layout(defines)
+    bases, order = eq_stage_map.block_layout(
+        defines, cells.EQ_BLOCK, cells.EQ_STAGE_COUNT)
     head = cells.EQ_COUNTS_TEMPLATE.format(
         stages=len(bases), coefficients=len(order))
-    head += "".join(
-        cells.EQ_SLOT_TEMPLATE.format(name=name, slot=slot)
-        for slot, name in enumerate(order))
-    rows = "".join(
-        _eq_row(tokens, stage, order) for stage in range(len(bases)))
+    head += eq_stage_map.slot_lines(order)
     tables = cells.EQ_TABLES_TEMPLATE.format(
-        bases=", ".join(str(base) for base in bases), rows=rows)
+        bases=", ".join(str(base) for base in bases),
+        rows=eq_stage_map.shipped_rows(
+            tokens, cells.EQ_BLOCK, order, len(bases)))
     return head + tables
 
 
-# uses-cert: stamp GOLD E489-03B4-78AF-23F6
+# uses-cert: stamp GOLD 01E0-E63C-2940-EED2
 def build_header(text):
     """Returns the C++ header made from the text of the PARAM header."""
     defines = dict(re.findall(const.DEFINE_PATTERN, text, flags=re.M))
     body = "".join(
         cells.CELL_TEMPLATE.format(
-            doc=doc, cpp_name=cpp_name, address=_address(defines, name))
+            doc=doc, cpp_name=cpp_name,
+            address=eq_stage_map.address(defines, name))
         for name, cpp_name, doc in cells.CELLS)
     tokens = dict(re.findall(cells.TOKEN_PATTERN, text, flags=re.M))
     body += _eq_section(defines, tokens)
