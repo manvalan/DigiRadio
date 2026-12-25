@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 336B-97E0-D9D6-3DA1
+// uses-cert: stamp-file GOLD BBB7-D461-8AE9-1B9D
 /// @file
 /// The active sound state in RAM, written to storage only after a quiet
 /// time, like the profiles.
@@ -36,7 +36,7 @@ enum class ActiveSoundError : std::uint8_t {
 
 /// Keeps the active state without wearing the flash. Any task may call it;
 /// one task alone ticks it. The store is used outside the lock.
-// uses-cert: stamp GOLD 80C3-295B-FE5C-042E
+// uses-cert: stamp GOLD 2D63-CD98-E446-6ABF
 class ActiveSoundStore {
 public:
     /// The factory state, not writable until a load. The store must outlive
@@ -63,6 +63,10 @@ public:
     [[nodiscard]] ActiveSoundStatus status() const;
 
 private:
+    /// Whether taking the state starts the quiet time of a write. The lock
+    /// must be held.
+    [[nodiscard]] bool startsAWrite(const dsp::ActiveSoundState& state) const;
+
     /// Loads again when the last read failed and the delay has passed.
     void reloadIfFailed(core::Instant<core::ms> now);
 

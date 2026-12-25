@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7434-71CC-306B-E717
+// uses-cert: stamp-file GOLD 159F-3120-85FB-212B
 /// @file
 /// Values used by the tests of the sound stores.
 #pragma once
@@ -33,6 +33,7 @@ inline constexpr core::Delay<core::ms> kWriteDue{14000};
 inline constexpr core::Delay<core::ms> kJustBeforeRetry{23999};
 inline constexpr core::Delay<core::ms> kRetryDue{24000};
 inline constexpr core::Delay<core::ms> kLater{60000};
+inline constexpr core::Delay<core::ms> kMuchLater{120000};
 
 /// The first reload after a failed read, and one still too soon.
 inline constexpr core::Delay<core::ms> kTooSoonToReload{999};

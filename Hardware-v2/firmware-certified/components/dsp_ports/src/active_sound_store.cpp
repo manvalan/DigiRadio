@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08BA-E52B-028B-9F69
+// uses-cert: stamp-file GOLD F78A-20B4-4FA4-DF73
 /// @file
 /// Loading and delayed writing of the active state.
 
@@ -9,7 +9,7 @@
 
 namespace dsp_ports {
 
-// uses-cert: stamp GOLD B461-3573-277F-ED88
+// uses-cert: stamp GOLD 11F3-66FB-A6F6-1CB2
 void ActiveSoundStore::load()
 {
     const auto found = readRecord<dsp::ActiveSoundState>(
@@ -24,14 +24,14 @@ void ActiveSoundStore::load()
     status_.load = found.condition;
 }
 
-// uses-cert: stamp GOLD EAA8-578D-D37C-5B32
+// uses-cert: stamp GOLD 58EC-77F2-B0A2-4BE9
 dsp::ActiveSoundState ActiveSoundStore::state() const
 {
     const std::lock_guard lock(mutex_);
     return state_;
 }
 
-// uses-cert: stamp GOLD 8F5B-7A33-74C4-3302
+// uses-cert: stamp GOLD 363C-92E4-3006-3A2B
 std::expected<void, ActiveSoundError> ActiveSoundStore::take(
     const dsp::ActiveSoundState& state, core::Instant<core::ms> now)
 {
@@ -39,14 +39,22 @@ std::expected<void, ActiveSoundError> ActiveSoundStore::take(
     if (!mayBeWrittenOver(status_.load)) {
         return std::unexpected(ActiveSoundError::ReadOnly);
     }
-    if (state_ != state) {
+    if (startsAWrite(state)) {
         state_ = state;
         dirtySince_ = now;
     }
     return {};
 }
 
-// uses-cert: stamp GOLD 1DAC-2BA0-7168-6E66
+// uses-cert: stamp GOLD B61B-CF5B-B93A-89F8
+bool ActiveSoundStore::startsAWrite(const dsp::ActiveSoundState& state) const
+{
+    // Over a corrupt record even the state already held has to be written,
+    // and choosing it again must not put that write off.
+    return state_ != state || (!stored_ && !dirtySince_);
+}
+
+// uses-cert: stamp GOLD C90A-7050-6D48-4B6E
 void ActiveSoundStore::tick(core::Instant<core::ms> now)
 {
     reloadIfFailed(now);
@@ -62,14 +70,14 @@ void ActiveSoundStore::tick(core::Instant<core::ms> now)
     settle(*snapshot);
 }
 
-// uses-cert: stamp GOLD D970-A1A0-E2D5-B12A
+// uses-cert: stamp GOLD 1051-14FD-EEA4-699E
 ActiveSoundStatus ActiveSoundStore::status() const
 {
     const std::lock_guard lock(mutex_);
     return status_;
 }
 
-// uses-cert: stamp GOLD 1787-5E83-5CD4-F41C
+// uses-cert: stamp GOLD 69F8-D4D2-5129-126B
 void ActiveSoundStore::reloadIfFailed(core::Instant<core::ms> now)
 {
     if (status().load != StoredCondition::ReadFailed ||
@@ -80,7 +88,7 @@ void ActiveSoundStore::reloadIfFailed(core::Instant<core::ms> now)
     load();
 }
 
-// uses-cert: stamp GOLD EAA4-F0E8-CA6B-F09F
+// uses-cert: stamp GOLD 32A5-F62F-3431-E466
 std::optional<dsp::ActiveSoundState> ActiveSoundStore::dueSnapshot(
     core::Instant<core::ms> now)
 {
@@ -95,7 +103,7 @@ std::optional<dsp::ActiveSoundState> ActiveSoundStore::dueSnapshot(
     return state_;
 }
 
-// uses-cert: stamp GOLD 6533-0372-B174-5AA7
+// uses-cert: stamp GOLD 5F14-8CF2-4B38-9565
 void ActiveSoundStore::retryLater(core::Instant<core::ms> now)
 {
     const std::lock_guard lock(mutex_);
@@ -103,7 +111,7 @@ void ActiveSoundStore::retryLater(core::Instant<core::ms> now)
     dirtySince_ = now;
 }
 
-// uses-cert: stamp GOLD 9494-9A4D-659D-53A0
+// uses-cert: stamp GOLD 5521-359E-47D6-DBD3
 void ActiveSoundStore::settle(const dsp::ActiveSoundState& written)
 {
     const std::lock_guard lock(mutex_);

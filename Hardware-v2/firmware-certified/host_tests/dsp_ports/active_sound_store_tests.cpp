@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EF9-E76C-BA57-0120
+// uses-cert: stamp-file GOLD 6FBC-E890-6D15-D8F7
 /// @file
 /// Host tests of the active sound state and of its delayed writing.
 
@@ -127,6 +127,52 @@ TEST_F(ActiveSoundStoreTest, ACorruptRecordGivesTheFactoryState)
     choose(kJazz, kStart);
     store_.tick(at(kLater));
     EXPECT_EQ(stored(), kJazz);
+}
+
+/// A corrupt record does not stay in flash because what is chosen is what
+/// its load gave: the factory state replaces it.
+// uses-cert: stamp GOLD CC0E-80EA-1F7F-D1C4
+TEST_F(ActiveSoundStoreTest, ChoosingTheFactoryStateReplacesACorruptRecord)
+{
+    keep(record_test::truncated(ActiveSoundRecord::encode(kRock)));
+    store_.load();
+    choose(dsp::kFactoryActiveSound, kStart);
+
+    store_.tick(at(kLater));
+    choose(dsp::kFactoryActiveSound, kLater);
+    store_.tick(at(kMuchLater));
+
+    EXPECT_EQ(flash().writes, 1U);
+    EXPECT_EQ(stored(), dsp::kFactoryActiveSound);
+}
+
+/// Going back to the factory state before the write still writes it.
+// uses-cert: stamp GOLD BFBC-83AB-FB35-C38C
+TEST_F(ActiveSoundStoreTest, AReturnToFactoryReplacesACorruptRecord)
+{
+    keep(record_test::truncated(ActiveSoundRecord::encode(kRock)));
+    store_.load();
+    choose(kRock, kStart);
+    choose(dsp::kFactoryActiveSound, kSecondChange);
+
+    store_.tick(at(kLater));
+
+    EXPECT_EQ(flash().writes, 1U);
+    EXPECT_EQ(stored(), dsp::kFactoryActiveSound);
+}
+
+/// Choosing it again does not put the write off.
+// uses-cert: stamp GOLD 705F-3B0C-CAE3-BC99
+TEST_F(ActiveSoundStoreTest, RepeatingTheChoiceOverACorruptRecordKeepsItsTime)
+{
+    keep(record_test::truncated(ActiveSoundRecord::encode(kRock)));
+    store_.load();
+    choose(dsp::kFactoryActiveSound, kSecondChange);
+    choose(dsp::kFactoryActiveSound, kJustBeforeWrite);
+
+    store_.tick(at(kWriteDue));
+
+    EXPECT_EQ(flash().writes, 1U);
 }
 
 // uses-cert: stamp GOLD C3E3-18EC-FE2F-46D2
