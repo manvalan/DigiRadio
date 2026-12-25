@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F80C-4396-7271-8E3B
+// uses-cert: stamp-file GOLD 9309-1383-63EE-90D5
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -166,12 +166,13 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 }
 
 /// The mixer reads what the DSP task publishes and the services chose.
-// uses-cert: stamp GOLD 01ED-7BE2-4DC5-7C1A
+// uses-cert: stamp GOLD 2DD7-3ED2-63FE-3E74
 RoutePorts::RoutePorts(RadioAccess& tuner, DspExchange& exchange,
                        ServicesSide& services,
                        const core::IMonotonicClock& clock) noexcept
     : dspMixer({exchange.mailbox, exchange.snapshot,
-                services.listening.selector, services.library.playback}),
+                services.listening.selector, services.library.playback,
+                services.listening.standby}),
       listener({tuner.routes, exchange.control, services, clock, dspMixer})
 {
 }

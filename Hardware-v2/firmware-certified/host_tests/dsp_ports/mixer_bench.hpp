@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 951C-4C8B-478F-00B4
+// uses-cert: stamp-file GOLD 7EEC-99AA-F787-CF95
 /// @file
 /// The mixer adapter over a published status and fake services.
 #pragma once
@@ -43,8 +43,20 @@ public:
     svc::PlaybackStatus status() const override { return {}; }
 };
 
+/// A standby that is held when the test says so.
+// uses-cert: stamp GOLD 2707-5666-7496-AF82
+class SaidStandby final : public svc::IStandbyView {
+public:
+    /// Whether the test shut the output.
+    // uses-cert: stamp GOLD 2C62-6F8A-2D5F-18A3
+    bool held() const override { return shut; }
+
+    /// Set by the test.
+    bool shut = false;
+};
+
 /// The adapter and everything it reads.
-// uses-cert: stamp GOLD 323B-7CCD-5A9C-E795
+// uses-cert: stamp GOLD A011-D4E0-4EE4-8944
 struct MixerBench {
     /// Publishes a running chip.
     // uses-cert: stamp GOLD 066C-128B-1138-DA0E
@@ -73,8 +85,10 @@ struct MixerBench {
     StillSource source;
     /// The chosen volume.
     SavedVolume saved;
+    /// The standby, not held.
+    SaidStandby standby;
     /// The adapter under test.
-    MixerAdapter mixer{{mailbox, snapshot, source, saved}};
+    MixerAdapter mixer{{mailbox, snapshot, source, saved, standby}};
 };
 
 }  // namespace dsp_ports::test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B832-71A7-15CB-5764
+// uses-cert: stamp-file GOLD EA35-D5F8-27E5-15C9
 /// @file
 /// Host tests of the rules of the mixer and of its names.
 
@@ -192,6 +192,19 @@ TEST(MixerRules, RefusesAMuteTheTableDoesNotHave)
     const std::vector<MixerChange> mute{
         mix::SetInputMute{MixerInput::Radio, MuteState::Muted}};
     EXPECT_EQ(rules.apply(dsp::test::usualState(), mute).error(),
+              MixerRefusal::NoMute);
+}
+
+/// Asking such an input to pass is refused too, not taken as done.
+// uses-cert: stamp GOLD 2787-3480-5105-585B
+TEST(MixerRules, RefusesToOpenAMuteTheTableDoesNotHave)
+{
+    auto capabilities = dsp::kProgramV51Mixer;
+    capabilities.inputs.front().mute = dsp::MuteKind::Unavailable;
+    const dsp::MixerRules rules{capabilities};
+    const std::vector<MixerChange> open{
+        mix::SetInputMute{MixerInput::Radio, MuteState::Passing}};
+    EXPECT_EQ(rules.apply(dsp::test::usualState(), open).error(),
               MixerRefusal::NoMute);
 }
 
