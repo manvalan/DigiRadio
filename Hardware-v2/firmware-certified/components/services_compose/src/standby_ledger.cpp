@@ -6,14 +6,14 @@
 
 namespace compose {
 
-// uses-cert: stamp GOLD 257A-A897-ECA0-4E05
+// uses-cert: stamp GOLD DD66-91F2-6FD1-6005
 StandbyLedger::StandbyLedger(svc::IStandby& standby,
                              const svc::IAnalogCycle& analog) noexcept
     : standby_(standby), analog_(analog)
 {
 }
 
-// uses-cert: stamp GOLD 83F7-3454-4EFD-EFD5
+// uses-cert: stamp GOLD 0758-1A29-C3E2-9F23
 std::expected<void, svc::SourceError> StandbyLedger::enter()
 {
     const std::scoped_lock lock(order_);
@@ -25,7 +25,7 @@ std::expected<void, svc::SourceError> StandbyLedger::enter()
     return entered;
 }
 
-// uses-cert: stamp GOLD 1168-BC2A-2CDD-5378
+// uses-cert: stamp GOLD 6E90-9BB5-AEDE-9854
 std::expected<void, svc::SourceError> StandbyLedger::leave()
 {
     const std::scoped_lock lock(order_);
@@ -36,7 +36,7 @@ std::expected<void, svc::SourceError> StandbyLedger::leave()
     return left;
 }
 
-// uses-cert: stamp GOLD 1159-C608-8223-5968
+// uses-cert: stamp GOLD 3AAE-D6F6-24D4-0007
 bool StandbyLedger::held() const
 {
     return held_ && analog_.analogOn() &&

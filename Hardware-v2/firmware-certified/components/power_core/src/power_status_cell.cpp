@@ -1,19 +1,19 @@
-// uses-cert: stamp-file GOLD D9AA-C208-3B46-AF23
+// uses-cert: stamp-file GOLD DCF0-C6C5-0CF3-063F
 /// @file
 /// Copies in and out under the lock.
 #include "power/power_status_cell.hpp"
 
 namespace power {
 
-// uses-cert: stamp GOLD 00C6-0322-D278-E41A
+// uses-cert: stamp GOLD 37C5-3E8A-1118-9D26
 void PowerStatusCell::onRound(
     const PowerStatus& status, const ChargeDecision& charge)
 {
     const std::lock_guard lock{mutex_};
-    last_ = PowerReport{status, charge, battery_};
+    last_ = PowerReport{status, charge, battery_, full_};
 }
 
-// uses-cert: stamp GOLD 0F5D-793F-E24B-F6AB
+// uses-cert: stamp GOLD 51C1-080C-D8FA-DB24
 void PowerStatusCell::onBattery(BatteryState state)
 {
     const std::lock_guard lock{mutex_};
@@ -23,14 +23,24 @@ void PowerStatusCell::onBattery(BatteryState state)
     }
 }
 
-// uses-cert: stamp GOLD 59D0-F8CD-994E-AED6
+// uses-cert: stamp GOLD B6F2-5796-197C-9A3E
+void PowerStatusCell::onFullCharge(const std::optional<FullCharge>& full)
+{
+    const std::lock_guard lock{mutex_};
+    full_ = full;
+    if (last_.has_value()) {
+        last_->full = full;
+    }
+}
+
+// uses-cert: stamp GOLD FF86-9A7F-9FE0-68ED
 PowerStatus PowerStatusCell::latest() const
 {
     const std::lock_guard lock{mutex_};
     return last_.value_or(PowerReport{}).status;
 }
 
-// uses-cert: stamp GOLD 3B74-AC84-D935-606F
+// uses-cert: stamp GOLD 3330-BFEA-28A3-1072
 std::optional<PowerReport> PowerStatusCell::report() const
 {
     const std::lock_guard lock{mutex_};

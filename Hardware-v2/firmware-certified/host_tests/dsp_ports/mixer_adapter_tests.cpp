@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C444-272D-B177-37C4
+// uses-cert: stamp-file GOLD B84F-A523-3348-DF0C
 /// @file
 /// Host tests of the mixer over the DSP task.
 
@@ -29,6 +29,32 @@ MixerRefusal refusedWithNothingQueued(
     const auto applied = bench.mixer.apply(changes);
     EXPECT_FALSE(bench.mailbox.takeNext());
     return applied.error();
+}
+
+/// Whether the request is told busy and the DSP task takes nothing.
+// uses-cert: stamp GOLD AF54-485A-13DB-BEE8
+bool busyWithNothingSent(
+    MixerBench& bench, const std::vector<MixerChange>& changes)
+{
+    ScriptedDsp chip{bench.mailbox};
+    const auto applied = bench.mixer.apply(changes);
+    return chip.commands().empty() && !applied &&
+           applied.error() == MixerRefusal::Busy;
+}
+
+/// One request of each kind, every one of which moves the running chip.
+const std::vector<MixerChange> kOneOfEachKind{
+    mix::SetInputMute{MixerInput::Radio, MuteState::Passing},
+    mix::SetInputLevel{MixerInput::Radio, dsp_ports::test::kWantedTrim},
+    mix::SetOutputLevel{MixerOutput::BtSpeaker,
+                        dsp_ports::test::kWantedVolume},
+    mix::SetOutputMute{MixerOutput::BtSpeaker, MuteState::Muted}};
+
+/// Publishes a running chip whose listened input is muted.
+// uses-cert: stamp GOLD 8E4B-C5B5-44D7-25E2
+void runMuted(MixerBench& bench)
+{
+    bench.run({dsp_ports::test::kChipVolumeDb, true, {}});
 }
 
 /// A change of Bluetooth's trim.
@@ -158,13 +184,47 @@ TEST(MixerAdapter, RefusesWithTheSupplyOff)
 }
 
 /// A chip that does not run yet takes nothing.
-// uses-cert: stamp GOLD 01C8-7F07-FFAB-E1DF
+// uses-cert: stamp GOLD 4767-9EE7-6C21-032B
 TEST(MixerAdapter, IsBusyUntilTheChipRuns)
 {
     MixerBench bench;
     bench.snapshot.publish({.state = dsp::DspState::Booting});
+    EXPECT_TRUE(busyWithNothingSent(bench, kTrimChange));
+}
+
+/// A standby shut the output: no request may reopen or move it.
+// uses-cert: stamp GOLD 5D5B-F2F2-EED7-6F05
+TEST(MixerAdapter, IsBusyWhileAStandbyHoldsTheOutput)
+{
+    MixerBench bench;
+    runMuted(bench);
+    bench.standby.shut = true;
+    for (const MixerChange& change : kOneOfEachKind) {
+        EXPECT_TRUE(busyWithNothingSent(bench, {change}));
+    }
+}
+
+/// The same requests go through once no standby holds the output.
+// uses-cert: stamp GOLD 5353-1AF2-9A93-C0EF
+TEST(MixerAdapter, TakesEveryRequestWithoutAStandby)
+{
+    for (const MixerChange& change : kOneOfEachKind) {
+        MixerBench bench;
+        runMuted(bench);
+        ScriptedDsp chip{bench.mailbox};
+        EXPECT_TRUE(bench.mixer.apply(std::vector<MixerChange>{change}));
+        EXPECT_EQ(chip.commands().size(), 1);
+    }
+}
+
+/// The supply off is told before the standby.
+// uses-cert: stamp GOLD A0EE-96A2-7576-FE88
+TEST(MixerAdapter, TellsTheSupplyOffBeforeTheStandby)
+{
+    MixerBench bench;
+    bench.standby.shut = true;
     EXPECT_EQ(refusedWithNothingQueued(bench, kTrimChange),
-              MixerRefusal::Busy);
+              MixerRefusal::AnalogOff);
 }
 
 /// A full queue is busy.

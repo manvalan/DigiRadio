@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7AC-131B-36F6-DD32
+// uses-cert: stamp-file GOLD 54A7-2539-35B4-4884
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -30,6 +30,8 @@
 #include "composition/late_tuner_control.hpp"
 #include "composition/radio_ports.hpp"
 #include "api/listen_answers.hpp"
+#include "api/sleep_endpoint.hpp"
+#include "listen_controls.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
 #include "radio_health/radio_health_bridge.hpp"
@@ -48,13 +50,13 @@
 #include "composition/peripheral_diagnostics.hpp"
 #include "composition/platform_steps.hpp"
 #include "composition/power_side.hpp"
+#include "power_shell/nvs_full_charge.hpp"
 #include "net_shell/api_server.hpp"
 #include "net_shell/idf_work_signal.hpp"
 #include "net_shell/long_worker_task.hpp"
 #include "boot_shell/idf_deferring_api.hpp"
 #include "net_shell/idf_mdns_api.hpp"
 #include "api/audio_endpoint.hpp"
-#include "api/mixer_endpoint.hpp"
 #include "diag_board/battery_check.hpp"
 #include "diag_board/charger_check.hpp"
 #include "diag_board/charger_observers.hpp"
@@ -157,7 +159,7 @@ struct Diagnostics {
 
 /// The power stores and the power side: the declared battery, the stored
 /// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 4666-A23D-7702-ADBB
+// uses-cert: stamp GOLD 057F-8E7F-4957-CB68
 struct PowerStores {
     /// Builds the stores over the NVS seam and the side over the platform;
     /// the status cell is the one the health section reads.
@@ -166,6 +168,8 @@ struct PowerStores {
 
     /// The declared battery, in NVS.
     power_shell::NvsBatteryFitment fitment;
+    /// The full charge the app shows as 100 %, in NVS.
+    power_shell::NvsFullCharge fullCharge;
     /// The automatic power-on preference, in NVS.
     power_shell::NvsAnalogPreference preference;
     /// Gives the token of the boot preset when the policy allows it.
@@ -271,7 +275,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD A289-68B4-DB93-4BB4
+// uses-cert: stamp GOLD 4652-874A-3A2F-EE88
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -285,8 +289,8 @@ struct PlayPorts {
     StationPorts stations;
     /// The Bluetooth speaker.
     BtPorts bluetooth;
-    /// What a listening route asks before it tunes or plays.
-    api::IListenStart& listen;
+    /// Start, stop and view of the listening, and the sleep timer.
+    ListenControls listen;
 };
 
 /// The station ports over the parts of the audio side: its stations, its
@@ -311,7 +315,7 @@ struct RadioLongRoutes {
 
 /// What plays: the tuner routes, the long radio routes, the audio profile
 /// and the Bluetooth output.
-// uses-cert: stamp GOLD 02AE-2C21-D969-9818
+// uses-cert: stamp GOLD 6DC8-674C-6096-25B6
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -326,23 +330,24 @@ struct PlayRoutes {
     StationRoutes stations;
     /// The Bluetooth routes.
     BtApiRoutes bluetooth;
-    /// The levels and the VU.
-    MeterRoutes meters;
-    /// GET and PUT /api/audio/mixer.
-    api::MixerEndpoint mixer;
+    /// The levels, the VU and the mixer.
+    SoundRoutes sound;
+    /// GET and POST /api/system/sleep.
+    api::SleepTimerEndpoint sleep;
 };
 
-/// The four analog routes: power on and off, automatic power-on on and off.
-// uses-cert: stamp GOLD B602-4ACE-6395-73CF
+/// The analog routes; power off and the listening stop are one ordered stop.
+// uses-cert: stamp GOLD FF2C-DD30-2044-AB14
 struct AnalogRoutes {
     /// Builds the routes over the ports.
     AnalogRoutes(const api::AnalogPowerPorts& power,
-                 const api::AnalogAutoPorts& automatic) noexcept;
+                 const api::AnalogAutoPorts& automatic,
+                 const api::ListenStopPorts& stopping) noexcept;
 
     /// POST /api/analog/on.
     api::AnalogPowerEndpoint on;
-    /// POST /api/analog/off.
-    api::AnalogPowerEndpoint off;
+    /// POST /api/analog/off and /api/listen/stop: mute, then off.
+    api::ListenStopEndpoint off;
     /// POST /api/analog/auto/on.
     api::AnalogAutoEndpoint autoOn;
     /// POST /api/analog/auto/off.
@@ -389,10 +394,9 @@ struct DiagRoute {
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD BCAC-713F-7017-8F92
+// uses-cert: stamp GOLD DBDA-7E94-C44D-8664
 struct BoardRoutes {
-    /// Builds all three over the start, the command gate and the power
-    /// stores.
+    /// Builds all three over the start, the command gate and the power stores.
     BoardRoutes(const ServicesParts& parts, const SystemSources& start,
                 const api::ICommandGate& gate, PowerStores& power);
 
@@ -493,8 +497,7 @@ struct UpkeepSide {
     boot::PeriodicPair work;
 };
 
-/// The services task, the power side and the loop it ticks, and the
-/// application API.
+/// The services task, the power side, the loop it ticks and the API.
 // uses-cert: stamp GOLD D97B-B34B-03A1-E80A
 struct Services {
     /// Builds the power side, the loop, the task, the radio side

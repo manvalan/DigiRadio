@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD1F-5CFE-03C6-8F68
+// uses-cert: stamp-file GOLD 6975-A525-5C66-9155
 /// @file
 /// Test doubles of what the battery cut-off acts on: the standby and the
 /// state of the update.
@@ -9,6 +9,7 @@
 #include "boot/wifi_roaming.hpp"
 #include "composition/battery_cutoff.hpp"
 #include "fake_gpio_pin.hpp"
+#include "svc/sleep_desk.hpp"
 #include "svc/source_control.hpp"
 
 namespace composition_test {
@@ -50,15 +51,32 @@ public:
     bool inProgress() const override { return running; }
 };
 
-/// The two, with the ports the start is given.
-// uses-cert: stamp GOLD 2904-6D8C-45A3-5723
+/// The analog supply as the mailbox of the sleep asks it: on.
+// uses-cert: stamp GOLD 52DE-4055-6B1A-F4D7
+class PoweredSupply final : public svc::IAnalogStatus {
+public:
+    // uses-cert: stamp GOLD DE7B-078D-AB6C-53CE
+    bool analogOn() const override { return true; }
+
+    // uses-cert: stamp GOLD 8747-7F6B-36C1-BA6F
+    core::PowerEpoch powerEpoch() const override
+    {
+        return core::PowerEpoch::first();
+    }
+};
+
+/// All of them, with the ports the start is given.
+// uses-cert: stamp GOLD 3C21-E01D-6872-AD5C
 struct FakeCutoff {
     /// The ports over the two fakes.
-    // uses-cert: stamp GOLD 8996-1A8B-3C23-E9F2
-    composition::CutoffPorts ports() { return {standby, update}; }
+    // uses-cert: stamp GOLD EBB8-A02E-F480-0B2F
+    composition::CutoffPorts ports() { return {standby, update, desk}; }
 
     RecordingStandby standby;
     FakeOtaState update;
+    PoweredSupply supply;
+    /// The mailbox of the sleep timer.
+    svc::SleepDesk desk{supply};
 };
 
 }  // namespace composition_test

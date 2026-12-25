@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAD2-7983-7B62-1F9A
+// uses-cert: stamp-file GOLD 920B-0259-F5E6-5035
 /// @file
 /// One read of the manifest and its verdict on an image.
 
@@ -24,6 +24,13 @@ SiteApprovalOutcome outcomeOfFailure(SiteFetchError error)
                : SiteApprovalOutcome::SiteUnreachable;
 }
 
+/// Whether the list holds the image.
+// uses-cert: stamp GOLD 0FDA-20AB-3315-9390
+bool lists(const std::vector<ImageDigest>& list, const ImageDigest& image)
+{
+    return std::ranges::find(list, image) != list.end();
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 8823-D06C-DC17-EDBF
@@ -33,15 +40,13 @@ SiteApproval::SiteApproval(const ISiteFetch& site, ExpectedRelease expected)
 {
 }
 
-// uses-cert: stamp GOLD 891E-FD47-CFE8-FD5C
+// uses-cert: stamp GOLD CE39-1403-B806-547B
 boot::ApprovalVerdict SiteApproval::approvalOf(
     const core::Sha256Digest& image) const
 {
     const SiteApprovalOutcome found = ask(ImageDigest{image});
     outcome_ = found;
-    return found == SiteApprovalOutcome::Approved
-               ? boot::ApprovalVerdict::Approved
-               : boot::ApprovalVerdict::Withheld;
+    return verdictOf(found);
 }
 
 // uses-cert: stamp GOLD 7649-34F3-BB18-040F
@@ -63,7 +68,7 @@ SiteApprovalOutcome SiteApproval::ask(const ImageDigest& image) const
     return judge(*body, image);
 }
 
-// uses-cert: stamp GOLD B551-5573-E9AA-28FA
+// uses-cert: stamp GOLD 4C81-7B7C-D49F-DE76
 SiteApprovalOutcome SiteApproval::judge(std::span<const std::byte> body,
                                         const ImageDigest& image) const
 {
@@ -74,10 +79,24 @@ SiteApprovalOutcome SiteApproval::judge(std::span<const std::byte> body,
         manifest->image.project != expected_.project) {
         return SiteApprovalOutcome::ManifestInvalid;
     }
-    const auto& approved = manifest->approved;
-    return std::ranges::find(approved, image) != approved.end()
-               ? SiteApprovalOutcome::Approved
-               : SiteApprovalOutcome::NotListed;
+    if (lists(manifest->released, image)) {
+        return SiteApprovalOutcome::Released;
+    }
+    return lists(manifest->approved, image) ? SiteApprovalOutcome::Approved
+                                            : SiteApprovalOutcome::NotListed;
 }
 
+
+// uses-cert: stamp GOLD DD3D-0611-5FA2-049C
+boot::ApprovalVerdict verdictOf(SiteApprovalOutcome outcome) noexcept
+{
+    switch (outcome) {
+    case SiteApprovalOutcome::Approved:
+        return boot::ApprovalVerdict::Approved;
+    case SiteApprovalOutcome::Released:
+        return boot::ApprovalVerdict::Released;
+    default:
+        return boot::ApprovalVerdict::Withheld;
+    }
+}
 }  // namespace api

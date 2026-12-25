@@ -1,13 +1,18 @@
-// uses-cert: stamp-file GOLD 2D00-1BC4-806D-09D2
+// uses-cert: stamp-file GOLD 2D44-9540-C48F-1A5B
 /// @file
 /// The starter over the real dispatcher, analog control and gate, with the
 /// playback memory and the restore that reads it.
 #pragma once
 
+#include <string>
 #include <variant>
+#include <vector>
 
 #include "commands/command_dispatcher.hpp"
 #include "composition/listen_starter.hpp"
+#include "composition/listen_stopper.hpp"
+#include "compose/standby_ledger.hpp"
+#include "cutoff_fakes.hpp"
 #include "fake_analog_preference.hpp"
 #include "fake_key_value_store.hpp"
 #include "fake_millis_clock.hpp"
@@ -18,6 +23,8 @@
 #include "svc/last_station_memory.hpp"
 #include "svc/playback_resume.hpp"
 #include "svc/resume_ramp.hpp"
+#include "svc/sleep_desk.hpp"
+#include "svc/speaker_listening.hpp"
 #include "svc_shell/locked_playback_memory.hpp"
 
 namespace listen_test {
@@ -30,7 +37,7 @@ inline constexpr core::Instant<core::ms> kSettled =
     kAsked + platform::kAnalogSettle;
 
 /// The real analog control, counting the power-ons asked of it.
-// uses-cert: stamp GOLD 2138-716A-2327-918A
+// uses-cert: stamp GOLD 39AD-F7CC-BF86-CCB7
 class CountingControl final : public power::IAnalogControl {
 public:
     /// The control must outlive this.
@@ -50,11 +57,17 @@ public:
         return control_.turnOn(command, now);
     }
 
-    /// Passes on.
-    // uses-cert: stamp GOLD 1D9E-DEFD-69FF-5CDC
+    /// Where each switch-off is noted, when the test watches.
+    std::vector<std::string>* log{nullptr};
+
+    /// Notes and passes on.
+    // uses-cert: stamp GOLD 5B8E-94DD-32C6-E602
     [[nodiscard]] platform::PlatformStatus turnOff(
         const platform::ExplicitCommand& command) override
     {
+        if (log != nullptr) {
+            log->emplace_back("off");
+        }
         return control_.turnOff(command);
     }
 
@@ -107,24 +120,178 @@ struct Memory {
     }
 };
 
-/// The starter over its real parts.
-// uses-cert: stamp GOLD D66F-7B43-1490-208D
-struct ListenRig {
-    /// A charger start-up that worked, unless told otherwise.
-    // uses-cert: stamp GOLD 519E-AA8D-C209-F2C3
-    explicit ListenRig(power::ChargeSafety charge = power::ChargeSafety::
-                           fromBoot(power::StartupReport{})) noexcept
+/// The standby of the output, noting what it is asked.
+// uses-cert: stamp GOLD CC7B-C68D-8FE3-DF83
+class NotedOutput final : public svc::IStandby {
+public:
+    /// The calls, in order.
+    // uses-cert: stamp GOLD B5EC-A383-7F62-8374
+    explicit NotedOutput(std::vector<std::string>& log) noexcept : log_{log}
+    {
+    }
+
+    /// Notes a mute; fails when told to.
+    // uses-cert: stamp GOLD 0937-E0D3-7800-C490
+    [[nodiscard]] std::expected<void, svc::SourceError> enter() override
+    {
+        log_.emplace_back("mute");
+        if (broken) {
+            return std::unexpected(svc::SourceError::MuteFailed);
+        }
+        return {};
+    }
+
+    /// Notes an unmute.
+    // uses-cert: stamp GOLD 82A3-02FA-D559-B7A2
+    [[nodiscard]] std::expected<void, svc::SourceError> leave() override
+    {
+        log_.emplace_back("unmute");
+        return {};
+    }
+
+    /// Whether the mute fails.
+    bool broken{false};
+
+private:
+    std::vector<std::string>& log_;
+};
+
+/// The supply of the analog domain as the standby record asks it.
+// uses-cert: stamp GOLD 59D2-88CA-A068-0F6E
+class DomainCycle final : public svc::IAnalogCycle {
+public:
+    /// The control must outlive this.
+    // uses-cert: stamp GOLD 6382-B1E9-D929-A38A
+    explicit DomainCycle(const power::IAnalogControl& control) noexcept
+        : control_{control}
+    {
+    }
+
+    /// Whether the domain is powered.
+    // uses-cert: stamp GOLD 16E2-0482-9FA7-1897
+    [[nodiscard]] bool analogOn() const override
+    {
+        return control_.state(kSettled).state != power::AnalogState::Off;
+    }
+
+    /// One power-on is enough for these tests.
+    // uses-cert: stamp GOLD 7ADA-89D7-489B-92BA
+    [[nodiscard]] core::PowerEpoch powerEpoch() const override
+    {
+        return core::PowerEpoch::first();
+    }
+
+private:
+    const power::IAnalogControl& control_;
+};
+
+/// A speaker state the test sets.
+// uses-cert: stamp GOLD 0056-4717-11E5-816A
+class SetSpeaker final : public svc::ISpeakerListening {
+public:
+    /// What it says.
+    svc::SpeakerListening said{svc::SpeakerListening::NoSpeaker};
+
+    // uses-cert: stamp GOLD 1E78-CFAF-B8C9-9130
+    [[nodiscard]] svc::SpeakerListening state() const override
+    {
+        return said;
+    }
+
+    // uses-cert: stamp GOLD 6DBC-B536-70BC-5F00
+    [[nodiscard]] std::optional<core::Instant<core::ms>> since()
+        const override
+    {
+        return std::nullopt;
+    }
+};
+
+/// The analog supply as the sleep asks it.
+// uses-cert: stamp GOLD 3135-123F-352A-55D6
+class DomainStatus final : public svc::IAnalogStatus {
+public:
+    // uses-cert: stamp GOLD D743-5EF6-BB33-8A03
+    explicit DomainStatus(const power::IAnalogControl& control) noexcept
+        : control_{control}
+    {
+    }
+
+    // uses-cert: stamp GOLD 8C82-DF93-84D7-865C
+    [[nodiscard]] bool analogOn() const override
+    {
+        return control_.state(kSettled).state != power::AnalogState::Off;
+    }
+
+    // uses-cert: stamp GOLD D469-4B51-000A-4372
+    [[nodiscard]] core::PowerEpoch powerEpoch() const override
+    {
+        return core::PowerEpoch::first();
+    }
+
+private:
+    const power::IAnalogControl& control_;
+};
+
+/// The analog domain, the preference and the memory of the station.
+// uses-cert: stamp GOLD 5E04-8DD8-2D29-7C90
+struct RadioParts {
+    /// The charger start-up outcome decides what may refuse.
+    // uses-cert: stamp GOLD 4425-3889-CC48-C163
+    explicit RadioParts(power::ChargeSafety charge) noexcept
         : domain{preference, charge}
     {
     }
 
+    /// The stored preference.
     power_test::FakeAnalogPreference preference;
+    /// The real dispatcher over it.
     commands::CommandDispatcher dispatcher{preference};
+    /// The analog domain.
     Domain domain;
+    /// The control, counted.
     CountingControl control{domain.control};
+    /// The playback memory.
     Memory memory;
+};
+
+/// The output standby over the domain.
+// uses-cert: stamp GOLD E12F-B816-DED2-12B7
+struct OutputParts : RadioParts {
+    using RadioParts::RadioParts;
+
+    /// The mutes and switch-offs, in order.
+    std::vector<std::string> log{};
+    /// The standby of the selector.
+    NotedOutput output{log};
+    /// The supply as the record asks it.
+    DomainCycle cycle{domain.control};
+    /// The standby every actor uses.
+    compose::StandbyLedger ledger{output, cycle};
+    /// The supply as the sleep asks it.
+    DomainStatus status{domain.control};
+    /// What is asked of the sleep timer.
+    svc::SleepDesk desk{status};
+};
+
+/// The starter over its real parts.
+// uses-cert: stamp GOLD C414-63C2-4245-DA25
+struct ListenRig : OutputParts {
+    /// A charger start-up that worked, unless told otherwise.
+    // uses-cert: stamp GOLD F07B-F592-09DF-FBE2
+    explicit ListenRig(power::ChargeSafety charge = power::ChargeSafety::
+                           fromBoot(power::StartupReport{})) noexcept
+        : OutputParts{charge}
+    {
+    }
+
+    /// The ordered switch-off.
+    composition::QuietSequence quiet{{ledger, dispatcher, control}};
+    /// The switch-on by listening.
     composition::ListenStarter starter{composition::ListenPorts{
-        dispatcher, control, memory.last, preference}};
+        dispatcher, control, memory.last, preference, quiet}};
+    /// The stop of a person.
+    composition::ListenStopper stopper{
+        {starter, quiet, dispatcher, control, desk}};
 
     /// A listening command over HTTP at kAsked.
     // uses-cert: stamp GOLD F4A4-832A-40E0-CE0A

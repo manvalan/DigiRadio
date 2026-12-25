@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D9F2-FB61-1259-335F
+// uses-cert: stamp-file GOLD 15C4-7241-C0EE-EECC
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -54,6 +54,9 @@ constexpr char kAnalogAutoOnPath[] = "/api/analog/auto/on";
 
 /// Stores that only a command powers the analog domain on.
 constexpr char kAnalogAutoOffPath[] = "/api/analog/auto/off";
+
+/// POST: the stop of a person, muted before the supplies go off.
+constexpr char kListenStopPath[] = "/api/listen/stop";
 
 /// Stores new Wi-Fi credentials.
 constexpr char kWifiPath[] = "/api/wifi";
@@ -245,7 +248,7 @@ constexpr std::size_t kStationRouteCount = 6;
 constexpr std::size_t kDiagRouteCount = 1;
 
 /// Rows of the analog routes.
-constexpr std::size_t kAnalogRouteCount = 4;
+constexpr std::size_t kAnalogRouteCount = 5;
 
 /// Rows of the Wi-Fi routes answered on the server task.
 constexpr std::size_t kWifiRouteCount = 2;
