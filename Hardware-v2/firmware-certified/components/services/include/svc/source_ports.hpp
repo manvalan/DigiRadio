@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2DE-23D7-002F-FB13
+// uses-cert: stamp-file GOLD CBFC-B287-B3C5-687B
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -81,13 +81,14 @@ public:
 };
 
 /// Gives the output the sound profile of a source.
-// uses-cert: stamp GOLD 3F84-8101-CC4C-C844
+// uses-cert: stamp GOLD DA81-2A21-ED3A-4143
 class ISourceProfile {
 public:
     /// Lets the concrete profile release its resources.
     virtual ~ISourceProfile() = default;
 
-    /// Applies the profile of the source; called while the output is muted.
+    /// Applies the profile of the source once it is routed; whether the
+    /// output is muted meanwhile is up to the switch policy.
     [[nodiscard]] virtual std::expected<void, SourceError> apply(
         AudioSource source) = 0;
 };

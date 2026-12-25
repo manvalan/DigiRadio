@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A5B-FE9F-D507-A51B
+// uses-cert: stamp-file GOLD EAE5-51CB-7193-EDA2
 /// @file
 /// How the output is treated around a change of source.
 #pragma once
@@ -46,6 +46,20 @@ public:
 
 private:
     IWait& wait_;
+};
+
+/// Program v6: the DSP crosses the input volumes inside the route, so a
+/// change leaves the program mute alone.
+// uses-cert: stamp GOLD 4253-D013-18FD-FB19
+class Crossfade final : public ISwitchPolicy {
+public:
+    /// Does nothing: nothing is muted nor waited for.
+    [[nodiscard]] std::expected<void, SourceError> before(
+        OutputGate& gate) override;
+
+    /// Unmutes only an output that standby or a failure left muted.
+    [[nodiscard]] std::expected<void, SourceError> after(
+        OutputGate& gate) override;
 };
 
 }  // namespace svc

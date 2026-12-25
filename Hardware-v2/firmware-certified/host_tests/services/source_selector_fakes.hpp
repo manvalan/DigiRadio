@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 6BCE-6367-C9A5-A275
+// uses-cert: stamp-file GOLD DB12-44BA-0396-1F48
 /// @file
 /// Fake ports of the source selection; all write into one log, so that a
 /// test can check the order of the calls.
 #pragma once
+
+#include <gtest/gtest.h>
 
 #include <algorithm>
 #include <cstdint>
@@ -10,6 +12,7 @@
 #include <vector>
 
 #include "svc/source_ports.hpp"
+#include "svc/source_selector.hpp"
 #include "svc/switch_policy.hpp"
 
 namespace svc_test {
@@ -215,5 +218,15 @@ public:
     FakeVolume volume_{log_};
     FakeChosenVolume chosen_;
 };
+
+/// Routes the initial source, then forgets the calls made on the board.
+// uses-cert: stamp GOLD C8D8-6788-8CE9-BC97
+inline void routeAndForget(FakeBoard& board, svc::SourceSelector& selector)
+{
+    ASSERT_TRUE(selector.sync().has_value());
+    board.log_.clear();
+    board.route_.routed.clear();
+    board.wait_.waited.clear();
+}
 
 }  // namespace svc_test

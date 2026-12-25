@@ -2101,6 +2101,13 @@ target_link_libraries(source_sequence_tests PRIVATE svc_source
   GTest::gtest_main)
 add_test(NAME source_sequence_tests COMMAND source_sequence_tests)
 
+add_executable(source_switch_policy_tests
+  services/source_switch_policy_tests.cpp)
+target_link_libraries(source_switch_policy_tests PRIVATE svc_source
+  GTest::gtest_main)
+add_test(NAME source_switch_policy_tests
+  COMMAND source_switch_policy_tests)
+
 add_executable(source_concurrency_tests
   services/source_concurrency_tests.cpp)
 target_link_libraries(source_concurrency_tests PRIVATE svc_source
