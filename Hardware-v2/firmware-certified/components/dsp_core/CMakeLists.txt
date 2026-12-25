@@ -124,4 +124,4 @@ idf_component_register(SRCS
     INCLUDE_DIRS "include"
     REQUIRES core platform_core boot_core
     EMBED_FILES "data/selfboot_v5.bin" "data/eeprom_writer.bin"
-                "data/dsp_program_v5.bin")
+                "data/dsp_program_v6.bin")

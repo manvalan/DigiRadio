@@ -968,6 +968,7 @@ add_executable(dsp_core_tests
   dsp_core/source_crossfade_tests.cpp
   dsp_core/beep_route_tests.cpp
   dsp_core/strip_start_tests.cpp
+  dsp_core/v6_start_tests.cpp
   dsp_core/listening_desk_tests.cpp
   dsp_core/eq_bank_switch_tests.cpp
   dsp_core/toslink_enable_register_tests.cpp

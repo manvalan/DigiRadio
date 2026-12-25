@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0137-9837-4867-428F
+// uses-cert: stamp-file GOLD CBDB-0C59-D2C4-AC8F
 /// @file
 /// Host tests of the diag check of the DSP, over the real task tick and the
 /// real registry.
@@ -78,11 +78,11 @@ struct CheckBench : PendingBench {
 };
 
 /// The words of a passed check: "ok" and which program the firmware holds.
-// uses-cert: stamp GOLD F493-6EFD-911C-9D38
+// uses-cert: stamp GOLD AE1E-714D-165A-153F
 std::string runningDetail()
 {
     return std::string{diag::kOkDetail} + " prog="
-        + std::string{dsp::kImageV5Sha256.substr(0, test::kShownHashDigits)};
+        + std::string{dsp::kImageV6Sha256.substr(0, test::kShownHashDigits)};
 }
 
 /// Outcome and words of a reading.

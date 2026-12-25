@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E274-76E1-2A85-CBC7
+// uses-cert: stamp-file GOLD 4067-D6AA-73BF-02E6
 /// @file
 /// The detail of a reading of the DSP, with the words of the chip.
 
@@ -44,7 +44,7 @@ bool toldByWords(const DspVerdict& verdict)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 29C2-9EBA-0132-ECE3
+// uses-cert: stamp GOLD C98D-2588-7D87-53C9
 DspDetail detailOf(const DspVerdict& verdict, const dsp::ChipWords& words)
 {
     DspDetail text{};
@@ -52,7 +52,7 @@ DspDetail detailOf(const DspVerdict& verdict, const dsp::ChipWords& words)
     if (verdict.outcome == diag::Outcome::Passed) {
         std::snprintf(text.data(), text.size(), kDspProgramFormat, length,
             verdict.detail.data(), kDspProgramDigits,
-            dsp::kImageV5Sha256.data());
+            dsp::kImageV6Sha256.data());
         return text;
     }
     if (!toldByWords(verdict) || (!words.status && !words.pll)) {
