@@ -1,6 +1,7 @@
-// uses-cert: stamp-file GOLD 968C-FC47-CFB6-2706
+// uses-cert: stamp-file GOLD D76A-C18B-BB0B-BDCF
 // Writes the pages of the radio that are built from several files:
-// update.html from src/ and setup.html from setup/. Each one is the
+// update.html from src/, setup.html from setup/ and radio.html, the page of
+// the radio at its own address, from radio/. Each one is the
 // page.html of its folder with its scripts inlined, in one self-contained
 // file that the firmware build packs with gzip (../gzip_page.cmake).
 //
@@ -33,6 +34,15 @@ const pages = {
     folder: "setup",
     output: "setup.html",
     scripts: ["setup_constants.js", "setup.js"],
+  },
+  radio: {
+    folder: "radio",
+    output: "radio.html",
+    scripts: ["radio_constants.js", "radio_text.js", "request_queue.js",
+      "radio_api.js", "features.js", "poller.js", "listen_model.js",
+      "stations_model.js", "radio_model.js", "sound_model.js",
+      "outputs_model.js", "timer_model.js", "speaker_model.js",
+      "wifi_model.js", "password_model.js"],
   },
 };
 const mark = "/* SCRIPTS */\n";

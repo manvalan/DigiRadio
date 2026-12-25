@@ -4019,6 +4019,11 @@ foreach(page_test sha256 version manifest image_check flow delivery page)
 endforeach()
 add_test(NAME setup_page_tests COMMAND ${NODE_EXECUTABLE}
   --test ${CMAKE_CURRENT_SOURCE_DIR}/js/setup_page.test.js)
+# The page of the radio at its own address (net_shell/www/radio).
+foreach(page_test api models password)
+  add_test(NAME radio_page_${page_test}_tests COMMAND ${NODE_EXECUTABLE}
+    --test ${CMAKE_CURRENT_SOURCE_DIR}/js/radio_${page_test}.test.js)
+endforeach()
 add_test(NAME release_tool_tests COMMAND ${NODE_EXECUTABLE}
   --test ${CMAKE_CURRENT_SOURCE_DIR}/js/make_manifest.test.js)
 add_executable(site_consent_hook_tests boot_core/site_consent_hook_tests.cpp)

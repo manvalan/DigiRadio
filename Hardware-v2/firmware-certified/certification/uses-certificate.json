@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3505
+      "gold": 3525
     },
     "class": {
-      "gold": 3981
+      "gold": 3993
     },
     "function": {
-      "gold": 14963
+      "gold": 15155
     }
   },
   "failures": {},
@@ -180162,19 +180162,19 @@
       "language": "javascript",
       "lines": [
         2,
-        66
+        76
       ],
-      "sha256": "dd3a7093db20a53e69657878cce9acde0ed5c65d73bb9acbf7f89ac0593cc36e",
+      "sha256": "01e6fb4d931f32e2e89a9029dc671473f7cb5642f6bdcfe4b19215c342c0b595",
       "metrics": {
-        "length_lines": 60,
-        "max_line_width": 74,
+        "length_lines": 70,
+        "max_line_width": 76,
         "todo_count": 0
       },
       "violations": [],
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "968C-FC47-CFB6-2706",
+      "stamp": "D76A-C18B-BB0B-BDCF",
       "children": [
         {
           "kind": "function",
@@ -180182,8 +180182,8 @@
           "path": "components/net_shell/www/build_page.js",
           "language": "javascript",
           "lines": [
-            41,
-            42
+            51,
+            52
           ],
           "sha256": "2ccac2c2ca1244315d1028331e61fe560bb1886ffd6dcb34006322c8212c7905",
           "metrics": {
@@ -180208,8 +180208,8 @@
           "path": "components/net_shell/www/build_page.js",
           "language": "javascript",
           "lines": [
-            50,
-            50
+            60,
+            60
           ],
           "sha256": "a027377df489e2b7160c3898aa9c377e0cacfbd8eb1152376e0017b7af459b65",
           "metrics": {
@@ -180234,8 +180234,8 @@
           "path": "components/net_shell/www/build_page.js",
           "language": "javascript",
           "lines": [
-            54,
-            54
+            64,
+            64
           ],
           "sha256": "322e5f4e8d1a550cda5b8f63c486084325293319d9424376bad25c6325507501",
           "metrics": {
@@ -180260,8 +180260,8 @@
           "path": "components/net_shell/www/build_page.js",
           "language": "javascript",
           "lines": [
-            45,
-            55
+            55,
+            65
           ],
           "sha256": "94fd1943da2004a92e29bbdd3b8f9b2aec0ce6baf92d0c0402524025b5f34642",
           "metrics": {
@@ -180286,8 +180286,8 @@
           "path": "components/net_shell/www/build_page.js",
           "language": "javascript",
           "lines": [
-            58,
-            60
+            68,
+            70
           ],
           "sha256": "0ce3d021494f95094e0b5b821bc935e6bcd95582d3ba7d0884f45f11d40c1375",
           "metrics": {
@@ -180305,6 +180305,3642 @@
           "certified": true,
           "stamp": "7E80-785A-B457-5C17",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/features.js",
+      "path": "components/net_shell/www/radio/features.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        19
+      ],
+      "sha256": "ddc357f8b791cfe72d0c87f4ac946dc11ba97c4e0433d3f9ba1a1108b83256bf",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 71,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "32E5-8E12-C63A-FD5D",
+      "children": [
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "components/net_shell/www/radio/features.js",
+          "language": "javascript",
+          "lines": [
+            12,
+            12
+          ],
+          "sha256": "12c10f72d1b2e5e8d3109c885f5a9217a1a68ace1422d3ab931e5f485e8ebf7e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0C08-B4AE-E113-7E8D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "components/net_shell/www/radio/features.js",
+          "language": "javascript",
+          "lines": [
+            18,
+            18
+          ],
+          "sha256": "23c178cdaf095250491b4936370e5a4ec1e5ce6024c1bf0497f906c71625b8ff",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EC5B-1201-9BF3-5C46",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "DR",
+          "path": "components/net_shell/www/radio/features.js",
+          "language": "javascript",
+          "lines": [
+            9,
+            18
+          ],
+          "sha256": "4a191a19751cc27a0edc75b86e3da69826fd93f696ed98b8aa87157c2f3aa9bf",
+          "metrics": {
+            "method_count": 2,
+            "weighted_complexity": 4,
+            "length_lines": 10
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B227-6DCB-1AD7-2F28",
+          "children": [
+            {
+              "kind": "function",
+              "name": "DR.featureSet",
+              "path": "components/net_shell/www/radio/features.js",
+              "language": "javascript",
+              "lines": [
+                9,
+                13
+              ],
+              "sha256": "e7521076f503d8ea04cbd4adb5d0ce33e84065fdb2864da8a905aaf6ba220133",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F3E9-8CAC-E3FA-6700",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.partsOf",
+              "path": "components/net_shell/www/radio/features.js",
+              "language": "javascript",
+              "lines": [
+                16,
+                18
+              ],
+              "sha256": "7aa2c520bd7d57650e8136c860a799fd1bea369b4d81e4987b31a5554813da41",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 3,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2945-5439-D053-3DAD",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/listen_model.js",
+      "path": "components/net_shell/www/radio/listen_model.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        139
+      ],
+      "sha256": "8b6eab22a65239d5b4132a4107b62ab6925c2d7eec8771a3f02a92526b1d5f8d",
+      "metrics": {
+        "length_lines": 139,
+        "max_line_width": 75,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E354-E476-7E7E-972F",
+      "children": [
+        {
+          "kind": "function",
+          "name": "between",
+          "path": "components/net_shell/www/radio/listen_model.js",
+          "language": "javascript",
+          "lines": [
+            14,
+            18
+          ],
+          "sha256": "88ec329af26f408d8c865876f0b2c39b63b512583cb5f38ee5f04189b3151705",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 4,
+            "length_lines": 5,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-001",
+              "severity": "info",
+              "title": "Preferably at most 3 arguments",
+              "metric": "parameter_count",
+              "value": 4,
+              "threshold": 3,
+              "operator": "<=",
+              "line": 14,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B769-DBFF-FE63-482E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "components/net_shell/www/radio/listen_model.js",
+          "language": "javascript",
+          "lines": [
+            25,
+            25
+          ],
+          "sha256": "85e835e7958a170ce9513a9892ec9b3c060f088083287ade626628f0ba068384",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D46B-8525-61F1-EC1F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "along",
+          "path": "components/net_shell/www/radio/listen_model.js",
+          "language": "javascript",
+          "lines": [
+            21,
+            28
+          ],
+          "sha256": "13c8544cbe1460ee5f0601f93430e478f74eb0215ceca75b37533bf25687d67d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "94F5-8A90-95EF-E0EB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "fmPlaying",
+          "path": "components/net_shell/www/radio/listen_model.js",
+          "language": "javascript",
+          "lines": [
+            58,
+            65
+          ],
+          "sha256": "75f6e48cb4ad507bff21cd7c16d8ce98639815a30414463079c37f243830c9cd",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9230-D370-8E30-74E8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "components/net_shell/www/radio/listen_model.js",
+          "language": "javascript",
+          "lines": [
+            69,
+            70
+          ],
+          "sha256": "7575c661f7fe096c31656f4f832f083118d36bd33d700ecc14505ba55ce60e0d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 2,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E581-5E2A-8A6A-9509",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "serviceLabel",
+          "path": "components/net_shell/www/radio/listen_model.js",
+          "language": "javascript",
+          "lines": [
+            68,
+            72
+          ],
+          "sha256": "0c3312c852979c25e1a8f13974aef86d5aae3541c9eaeb7b7a399e53e07ac2db",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "30E2-5A0F-04FE-8D24",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dabPlaying",
+          "path": "components/net_shell/www/radio/listen_model.js",
+          "language": "javascript",
+          "lines": [
+            75,
+            82
+          ],
+          "sha256": "a7d9a63bb63bbf2f843fbfd40c5601411b06a7310a242da335e52d2132ecad3e",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2491-D058-7C06-39EA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dabPlay",
+          "path": "components/net_shell/www/radio/listen_model.js",
+          "language": "javascript",
+          "lines": [
+            112,
+            118
+          ],
+          "sha256": "83ccbbac50f931bd3574d883f689e67276a5673eae85520898382a63a7c2ea64",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BB70-7914-C081-A063",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "fmTune",
+          "path": "components/net_shell/www/radio/listen_model.js",
+          "language": "javascript",
+          "lines": [
+            121,
+            126
+          ],
+          "sha256": "b06f989223152fdbdf8f0517f53b9d1165c67279a9534077938eed45112f65dd",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C10E-F133-F067-BCFA",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "DR",
+          "path": "components/net_shell/www/radio/listen_model.js",
+          "language": "javascript",
+          "lines": [
+            31,
+            138
+          ],
+          "sha256": "918abb0ec7035e44c335ce1a9698a2294091271035eca73e52b869c766dec654",
+          "metrics": {
+            "method_count": 10,
+            "weighted_complexity": 24,
+            "length_lines": 108
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "66DD-2494-F918-0CE4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "DR.dbOfVolume",
+              "path": "components/net_shell/www/radio/listen_model.js",
+              "language": "javascript",
+              "lines": [
+                31,
+                31
+              ],
+              "sha256": "96ed6a26b5aab70c75a2a1ce880dca4fea1092074ec81002d413db873d18dc78",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AE97-3BCA-C8CA-415D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.volumeOfDb",
+              "path": "components/net_shell/www/radio/listen_model.js",
+              "language": "javascript",
+              "lines": [
+                34,
+                35
+              ],
+              "sha256": "276d887f8376f561600c17d59ee0b520154e2d842ebabcb0462707a41665865a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8130-54F2-4CFF-F99D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.volumeOfProfile",
+              "path": "components/net_shell/www/radio/listen_model.js",
+              "language": "javascript",
+              "lines": [
+                38,
+                42
+              ],
+              "sha256": "86a80149d4129429787eb09f0252198c89a7a04f650a895c92e254c6b195a686",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FD5D-7666-C905-CFAB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.withVolume",
+              "path": "components/net_shell/www/radio/listen_model.js",
+              "language": "javascript",
+              "lines": [
+                45,
+                48
+              ],
+              "sha256": "5dcb35223f882519cc432e9957d85452fea8f6cc184772fa4cf5df7d0de1447e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AE32-3588-65B7-CFBF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.mhzText",
+              "path": "components/net_shell/www/radio/listen_model.js",
+              "language": "javascript",
+              "lines": [
+                51,
+                52
+              ],
+              "sha256": "70f0e2636dd15e4e1fe50ef70ccabd38f30476678bdc676c4a2aea7218525541",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "02D0-7CC1-6445-C6DC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.channelName",
+              "path": "components/net_shell/www/radio/listen_model.js",
+              "language": "javascript",
+              "lines": [
+                55,
+                55
+              ],
+              "sha256": "2b07af5ba86413bb2cb291a76d3cbf4fe4361fd98f5c05644d47b7c68df7da38",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A485-29F5-AC15-4B08",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.nowPlaying",
+              "path": "components/net_shell/www/radio/listen_model.js",
+              "language": "javascript",
+              "lines": [
+                85,
+                94
+              ],
+              "sha256": "04fd5ea5a943a230d9501493bd7730d221fc22bca4422eb70f800ea16ed7f8e3",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 2,
+                "length_lines": 10,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7DD9-4426-AB98-831E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.listenAction",
+              "path": "components/net_shell/www/radio/listen_model.js",
+              "language": "javascript",
+              "lines": [
+                106,
+                109
+              ],
+              "sha256": "b89f3141b4c498ed59a25bb857f74b641ffcc94853b40fe3b5e5bd17a762d031",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7440-DB7D-0BAB-5434",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.listenRequest",
+              "path": "components/net_shell/www/radio/listen_model.js",
+              "language": "javascript",
+              "lines": [
+                131,
+                135
+              ],
+              "sha256": "ddae7aaa2118e5bd873849bff53d92266819fecb34d6fec5aa1a436b5163f4af",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "85E4-8436-5D9C-DFF8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.stopRequest",
+              "path": "components/net_shell/www/radio/listen_model.js",
+              "language": "javascript",
+              "lines": [
+                138,
+                138
+              ],
+              "sha256": "b78b87a4dc697dbaf858bc90925e972e22a714deee7eddbbe9a05c70807a2e76",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7DE5-0507-C58C-EA6D",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/outputs_model.js",
+      "path": "components/net_shell/www/radio/outputs_model.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        37
+      ],
+      "sha256": "9216e9a44f827bf03b84478131131298fd79ad94e175947c32bd4cf4a3c7c04f",
+      "metrics": {
+        "length_lines": 37,
+        "max_line_width": 76,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "74BA-C733-1280-ACAA",
+      "children": [
+        {
+          "kind": "function",
+          "name": "stripOf",
+          "path": "components/net_shell/www/radio/outputs_model.js",
+          "language": "javascript",
+          "lines": [
+            10,
+            22
+          ],
+          "sha256": "ce0bcc00e11c3ea8414877f0434accfe8c1e95b1d83af8d71529de8d0cec24e8",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DAD5-790B-378F-FCEB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "components/net_shell/www/radio/outputs_model.js",
+          "language": "javascript",
+          "lines": [
+            27,
+            28
+          ],
+          "sha256": "89e96b39b4e39d20358667e957fb4dbaafb1388ea1f0b6f92730ae405e0c6d3e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 2,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A516-04AB-264A-49B3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "of",
+          "path": "components/net_shell/www/radio/outputs_model.js",
+          "language": "javascript",
+          "lines": [
+            27,
+            28
+          ],
+          "sha256": "89e96b39b4e39d20358667e957fb4dbaafb1388ea1f0b6f92730ae405e0c6d3e",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 2,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6E63-7059-B055-290B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "DR",
+          "path": "components/net_shell/www/radio/outputs_model.js",
+          "language": "javascript",
+          "lines": [
+            25,
+            36
+          ],
+          "sha256": "d53838f7881dac170755bf7e763c61269e4554d3fb1029dd5ef7402685299bf6",
+          "metrics": {
+            "method_count": 2,
+            "weighted_complexity": 3,
+            "length_lines": 12
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "63E4-1134-18C0-E9B7",
+          "children": [
+            {
+              "kind": "function",
+              "name": "DR.mixerStrips",
+              "path": "components/net_shell/www/radio/outputs_model.js",
+              "language": "javascript",
+              "lines": [
+                25,
+                30
+              ],
+              "sha256": "350f6fda72b897371b22eca4037a924842578ef7f1d494b90b27d400adb16e7f",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7674-4E88-8E84-1DB8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.mixerChange",
+              "path": "components/net_shell/www/radio/outputs_model.js",
+              "language": "javascript",
+              "lines": [
+                34,
+                36
+              ],
+              "sha256": "f75e787596e3aa00a9030c795e8c0f37b9617a002e54c80b10e1fbe5a0f25f39",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 3,
+                "max_line_width": 48,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D92A-1383-7B81-B278",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/password_model.js",
+      "path": "components/net_shell/www/radio/password_model.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        40
+      ],
+      "sha256": "be3f7f4ab6e688cf0378a21f8d42dcdb9d1e883a44aa7cb2378b53e0fe65e14e",
+      "metrics": {
+        "length_lines": 40,
+        "max_line_width": 75,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8309-7C76-3576-2087",
+      "children": [
+        {
+          "kind": "function",
+          "name": "waitText",
+          "path": "components/net_shell/www/radio/password_model.js",
+          "language": "javascript",
+          "lines": [
+            23,
+            28
+          ],
+          "sha256": "820542ae7e38d64aac9680cc8d494107303d5113082c18c86537456f54d035e3",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0EF3-DCA3-9273-DD8C",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "DR",
+          "path": "components/net_shell/www/radio/password_model.js",
+          "language": "javascript",
+          "lines": [
+            13,
+            39
+          ],
+          "sha256": "9af195e67a82a35305cdb1245c55c6acc34a09cb36b249af19654af89844acd7",
+          "metrics": {
+            "method_count": 3,
+            "weighted_complexity": 9,
+            "length_lines": 27
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3C0D-70CE-68C8-9F1B",
+          "children": [
+            {
+              "kind": "function",
+              "name": "DR.passwordFits",
+              "path": "components/net_shell/www/radio/password_model.js",
+              "language": "javascript",
+              "lines": [
+                13,
+                16
+              ],
+              "sha256": "e66734b29822d1302c23702b6959bf12a40cf986fb4547e52b5684e577ab28c4",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 44,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1AD4-0CF7-165D-92D9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.passwordBody",
+              "path": "components/net_shell/www/radio/password_model.js",
+              "language": "javascript",
+              "lines": [
+                19,
+                20
+              ],
+              "sha256": "d3b6916a8b576c623944872406a4be615327973a1269866f241bfcc5e9fcf553",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 2,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CC5B-1E39-DCBA-3702",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.passwordOutcome",
+              "path": "components/net_shell/www/radio/password_model.js",
+              "language": "javascript",
+              "lines": [
+                31,
+                39
+              ],
+              "sha256": "aa942b39ae55f070b4e779fb06b94fad228ad264fe6afd17aa327fa90c0d638e",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9B77-2D2C-E8F6-E81B",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/poller.js",
+      "path": "components/net_shell/www/radio/poller.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        70
+      ],
+      "sha256": "f78b7846398bd8c22e6de5d176f0f5982fbed366a5fdb119404d260e01c0b3ac",
+      "metrics": {
+        "length_lines": 70,
+        "max_line_width": 77,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FDDB-B061-7DAC-B0C6",
+      "children": [
+        {
+          "kind": "function",
+          "name": "constructor",
+          "path": "components/net_shell/www/radio/poller.js",
+          "language": "javascript",
+          "lines": [
+            11,
+            17
+          ],
+          "sha256": "120813e1d8304cba4fa8219e5ea7ac9ba9022e1d6ba92be5673030fb2b90ece6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 27,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DE44-53FA-3E01-64C2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "every",
+          "path": "components/net_shell/www/radio/poller.js",
+          "language": "javascript",
+          "lines": [
+            20,
+            22
+          ],
+          "sha256": "4495eccebadd57f5c9c346858bfa565750f7d49332a351396e69d4bac065128f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 3,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "733C-9A20-6875-9A57",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "components/net_shell/www/radio/poller.js",
+          "language": "javascript",
+          "lines": [
+            31,
+            31
+          ],
+          "sha256": "9796b2be8b0b30bec004e49f75bdce6bf9e23b523171ae97b9cda9c27f4eeeac",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0831-01CA-7EBA-4CF6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "start",
+          "path": "components/net_shell/www/radio/poller.js",
+          "language": "javascript",
+          "lines": [
+            25,
+            32
+          ],
+          "sha256": "e58ac8effecf474a87fcdd3bce4bdea337118076ba1e7209ad35748f2f85cafd",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 0,
+            "length_lines": 8,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0322-1303-21D2-26AD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "components/net_shell/www/radio/poller.js",
+          "language": "javascript",
+          "lines": [
+            37,
+            37
+          ],
+          "sha256": "2fcfc0147163125bc3b27b5add667d81dbf7a87f3946f0458da3d682491e8be0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F72A-EA07-4BED-52F9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "stop",
+          "path": "components/net_shell/www/radio/poller.js",
+          "language": "javascript",
+          "lines": [
+            35,
+            38
+          ],
+          "sha256": "37f1f0bc0f89cad1b471e7d738fe098c25ef38d568324042b06a991e4c2fe3d8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8AD0-E101-B75E-A450",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "during",
+          "path": "components/net_shell/www/radio/poller.js",
+          "language": "javascript",
+          "lines": [
+            42,
+            49
+          ],
+          "sha256": "30d1ea30c723a1a183b810862ada6cf36ce58d15385205cd1776a8be9d918e43",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 28,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E693-CDA1-567A-4A18",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#3",
+          "path": "components/net_shell/www/radio/poller.js",
+          "language": "javascript",
+          "lines": [
+            54,
+            54
+          ],
+          "sha256": "8ffd7233025eecf86c14f8bcb013b8d0b701b9b70bd9d658120c9df6da7c799c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5E7D-533E-C13C-613F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "schedule",
+          "path": "components/net_shell/www/radio/poller.js",
+          "language": "javascript",
+          "lines": [
+            52,
+            56
+          ],
+          "sha256": "b51390d2302641f11d25386b664813d04decb2ec4d38e4e97c2c455079c919a7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8415-4B13-DBAA-6742",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "tick",
+          "path": "components/net_shell/www/radio/poller.js",
+          "language": "javascript",
+          "lines": [
+            61,
+            68
+          ],
+          "sha256": "a4f0465f3bc077d8c5e3be58a70c6f5efea780680e266ff7dd368e348b3528f1",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 49,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A510-5685-BC50-C11E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/radio_api.js",
+      "path": "components/net_shell/www/radio/radio_api.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        113
+      ],
+      "sha256": "56106e3acc8bee47b6bc34f97ac018fbae812a62c51d0e68d6ac0a4e77adeb80",
+      "metrics": {
+        "length_lines": 113,
+        "max_line_width": 74,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7B9A-B5EF-A29F-F7BE",
+      "children": [
+        {
+          "kind": "function",
+          "name": "failure",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            12,
+            14
+          ],
+          "sha256": "eb484a78f5586956bee03291e4935f5db543f5e8aea515aac39af4b6674b568d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "length_lines": 3,
+            "max_line_width": 47,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9776-4B9D-4E2B-A133",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "parsed",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            17,
+            23
+          ],
+          "sha256": "3485872620ad8055d74ecb5aa4eb13c1729977f5b026e75c3a28328a125ff9a5",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 30,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A9FA-93F6-7DBC-7099",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            30,
+            30
+          ],
+          "sha256": "dae0c7f0a2bd3b37c215106f85516dd14580f82f6d65478ba9bcbd0c90e19a84",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "90C7-FF49-D26C-76FC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "reasonOf",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            27,
+            32
+          ],
+          "sha256": "99762e2b3b08031c5d001bcada1c921dd35693cce1537addd3448fe527b7ef5e",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0C11-2880-AF76-6E86",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "optionsOf",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            35,
+            42
+          ],
+          "sha256": "afdb561b359f40775d08a13930d8c56f05044f5caf0f6f58af7e07569d189080",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9D89-542A-720A-2240",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "answerOf",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            45,
+            52
+          ],
+          "sha256": "72312622fc02024796a4190ecff3b06561b341850b59ce448922a07039cedaa5",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4107-67CE-A7BE-9D00",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            57,
+            57
+          ],
+          "sha256": "aa375de309cd0ce080167b4b1c040f7ce4acfe32d9b5efb31f79ddd0a68d5a83",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "74E9-CC3E-ED7D-6C2F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "exchange",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            55,
+            67
+          ],
+          "sha256": "a2045ab1d68b2944644a4c7b6ee2ad8978fd2225fee1bb6155518117d4329276",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6C62-2B17-E53D-E04E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "constructor",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            81,
+            84
+          ],
+          "sha256": "084081730a61601ecfb899d692f3c62e15c117a5e6de40aa83997cfeb636b1e7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 35,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BEC4-7E7A-A463-19DD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "get",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            87,
+            89
+          ],
+          "sha256": "d5a8c341f5ffc16a1b95a6bd06ba86957a2dfcfab97fd37134b80a322004eff8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 3,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5500-644B-FC2B-F37D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "post",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            92,
+            94
+          ],
+          "sha256": "2293a946291d2660a94d4fe4a0d26305d2292de3a2b594a24ff9d849edf65092",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "length_lines": 3,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DDBD-6A8F-C6DA-2DB5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "put",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            97,
+            100
+          ],
+          "sha256": "785f7f5e5a1bfb3c9fd8ffeadbc19285163628d9438ecf09c0b92944b23d3e62",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "713A-E556-BA44-DE9A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "remove",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            103,
+            106
+          ],
+          "sha256": "9fde5ded6700492bea404483c2f6b68f289d3f2d0779c6ff7f655397aa94b47e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 48,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E208-F468-5E65-3719",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#3",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            110,
+            110
+          ],
+          "sha256": "ee84309fd48ddc89c018ec3fd61888612d6226e38cd750c1150a5cb87f2ca963",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1EC3-6F76-A777-5373",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "call",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            109,
+            111
+          ],
+          "sha256": "bc4cf6830fa050ff1323cfda3435b2bb2d2b57e513f119ba61cdbeff54fc38b2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 3,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FCD9-306E-AB39-52C6",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "DR",
+          "path": "components/net_shell/www/radio/radio_api.js",
+          "language": "javascript",
+          "lines": [
+            70,
+            76
+          ],
+          "sha256": "51e814b435846cfe3b2620c213f58ae081100f37fd8bd14e114e37d1298beb40",
+          "metrics": {
+            "method_count": 2,
+            "weighted_complexity": 5,
+            "length_lines": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B3B3-6DE9-B1B6-BAE3",
+          "children": [
+            {
+              "kind": "function",
+              "name": "DR.reasonOf",
+              "path": "components/net_shell/www/radio/radio_api.js",
+              "language": "javascript",
+              "lines": [
+                70,
+                71
+              ],
+              "sha256": "f21f0fdef2057334a65feca8484f4f117f195068a0dac5cfd7d63ac731e8e736",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "26BA-1462-5577-053C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.isUnavailable",
+              "path": "components/net_shell/www/radio/radio_api.js",
+              "language": "javascript",
+              "lines": [
+                74,
+                76
+              ],
+              "sha256": "3d5623e7aa0542cc6ae30a6b76ad14de161d8d504799ff5784ba491670a3f124",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 3,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DC52-46B8-3AA8-E832",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/radio_constants.js",
+      "path": "components/net_shell/www/radio/radio_constants.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        128
+      ],
+      "sha256": "09e90045936f2bb7f85ea367fa0ac111bbc1710e86163e643c6a5acd5c86013e",
+      "metrics": {
+        "length_lines": 128,
+        "max_line_width": 76,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6A35-5F48-4299-6541",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/radio_model.js",
+      "path": "components/net_shell/www/radio/radio_model.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        87
+      ],
+      "sha256": "56f5209efac2af7538889667a0cc0d93fa818fde8f7b7d956a3982386d46a61d",
+      "metrics": {
+        "length_lines": 87,
+        "max_line_width": 74,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DD0C-A734-654C-1C86",
+      "children": [
+        {
+          "kind": "function",
+          "name": "pageLine",
+          "path": "components/net_shell/www/radio/radio_model.js",
+          "language": "javascript",
+          "lines": [
+            12,
+            19
+          ],
+          "sha256": "0f7cdeb73069ecb97e8cc11b973b9e1d423d5d6d4590580446dc7ec3affaeb09",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3A19-691C-AD35-1252",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "components/net_shell/www/radio/radio_model.js",
+          "language": "javascript",
+          "lines": [
+            32,
+            32
+          ],
+          "sha256": "84fadc1c68538a3cee217234f3b88453ca14fcf085dcb9d64f6aee5771e65386",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4EB9-8474-E94C-DC11",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "percentOf",
+          "path": "components/net_shell/www/radio/radio_model.js",
+          "language": "javascript",
+          "lines": [
+            38,
+            42
+          ],
+          "sha256": "cb2d887c187b9bf76eef53bc6aec84ecc07e0c216b6e275c88f27cda119d6dfe",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D3D7-9238-29CE-822E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "chargeWords",
+          "path": "components/net_shell/www/radio/radio_model.js",
+          "language": "javascript",
+          "lines": [
+            45,
+            51
+          ],
+          "sha256": "734022982c2d3c79fc7fd6af1a3277645fbf737667c29b354e22d99010556695",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A972-AC1C-546F-7932",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "rowOf",
+          "path": "components/net_shell/www/radio/radio_model.js",
+          "language": "javascript",
+          "lines": [
+            67,
+            74
+          ],
+          "sha256": "f765ea733212038bcb14bd1d83d55394cc154fc1426a60c7e4fd1b55f958975a",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1378-620E-B326-B03D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "components/net_shell/www/radio/radio_model.js",
+          "language": "javascript",
+          "lines": [
+            83,
+            83
+          ],
+          "sha256": "4744d6580ac6b309b310df7cf72effac9b8daca38bfaf68ab6e01c6d36573a70",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9C53-CEC1-3B58-234D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#3",
+          "path": "components/net_shell/www/radio/radio_model.js",
+          "language": "javascript",
+          "lines": [
+            84,
+            84
+          ],
+          "sha256": "f17440373a3f25212354581e299890ab15fc5bffabf12e2af01791df79abd622",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 1,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5FE1-DD66-D3B6-55A2",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "DR",
+          "path": "components/net_shell/www/radio/radio_model.js",
+          "language": "javascript",
+          "lines": [
+            22,
+            86
+          ],
+          "sha256": "335f51ea408312d9040510e8e344bc7cad258b2a6c2597f10aa7838be414b71d",
+          "metrics": {
+            "method_count": 4,
+            "weighted_complexity": 15,
+            "length_lines": 65
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "424C-7195-D014-E2C5",
+          "children": [
+            {
+              "kind": "function",
+              "name": "DR.radioSummary",
+              "path": "components/net_shell/www/radio/radio_model.js",
+              "language": "javascript",
+              "lines": [
+                22,
+                34
+              ],
+              "sha256": "5b1a59fffd17f9b35a415115d32400d5a1f8739c738bccc061a1bd19d6ab6b99",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 2,
+                "length_lines": 13,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "25C8-A830-3F09-E476",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.batteryText",
+              "path": "components/net_shell/www/radio/radio_model.js",
+              "language": "javascript",
+              "lines": [
+                54,
+                64
+              ],
+              "sha256": "39a1a8a67dc899543e6d132bd7eb84283595988e55432dc19d7bb980573bbf78",
+              "metrics": {
+                "cyclomatic_complexity": 6,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "73C3-F291-2E0F-7CFE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.diagRows",
+              "path": "components/net_shell/www/radio/radio_model.js",
+              "language": "javascript",
+              "lines": [
+                77,
+                77
+              ],
+              "sha256": "89f3c925d03c16b389528b2e335104d45222e2453da8c770326918b098870173",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "418E-68FB-7C6F-F6DD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.diagSummary",
+              "path": "components/net_shell/www/radio/radio_model.js",
+              "language": "javascript",
+              "lines": [
+                80,
+                86
+              ],
+              "sha256": "d4ff947259d9b8ad15e63c8877c7aa3668355b9b2b4137397d1977f47bf9a0be",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B666-04D3-DADD-63B8",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/radio_text.js",
+      "path": "components/net_shell/www/radio/radio_text.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        179
+      ],
+      "sha256": "3e5993281fddf071de3c67282d9fdc3517317728726a6cbff90d72afec430be2",
+      "metrics": {
+        "length_lines": 179,
+        "max_line_width": 78,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8C8A-5C5C-A6C5-398A",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/request_queue.js",
+      "path": "components/net_shell/www/radio/request_queue.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        32
+      ],
+      "sha256": "30fc56cecf46d35c3b126dc489c2cfc6fcc4c154c079e349b959fe93eeb18b12",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 75,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "BA53-C8D2-C6D9-15EB",
+      "children": [
+        {
+          "kind": "function",
+          "name": "constructor",
+          "path": "components/net_shell/www/radio/request_queue.js",
+          "language": "javascript",
+          "lines": [
+            11,
+            14
+          ],
+          "sha256": "af0c12493f997c74190f2ac4e216f45d3c51ec9e4cc3f7c6e6ee3292cebedd59",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 36,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CC5D-6FC3-92D0-5B69",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "components/net_shell/www/radio/request_queue.js",
+          "language": "javascript",
+          "lines": [
+            19,
+            19
+          ],
+          "sha256": "81ce5de42087ea1a918c3f091cad7d56f1d9fb50d796aaf69fdc37ce21ffb89a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9297-C8FB-4B2C-566A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "done",
+          "path": "components/net_shell/www/radio/request_queue.js",
+          "language": "javascript",
+          "lines": [
+            20,
+            22
+          ],
+          "sha256": "d5af26afee2152788a019fe7590e15ef754ed0c0752fe805ad030f17054d7e90",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 3,
+            "max_line_width": 26,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7C94-996A-2A6A-36B0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "run",
+          "path": "components/net_shell/www/radio/request_queue.js",
+          "language": "javascript",
+          "lines": [
+            17,
+            25
+          ],
+          "sha256": "908ac6ae27b98aa17f43d8f7c7aa87c84471d3ae66e990fe115e3d687cb7ec10",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 50,
+            "generic_name": true,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [
+            {
+              "rule_id": "AD-004",
+              "severity": "info",
+              "title": "No generic operation names (process, execute, handle...)",
+              "metric": "generic_name",
+              "value": true,
+              "threshold": false,
+              "operator": "==",
+              "line": 17,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3608-F5CC-A63A-FE72",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "pending",
+          "path": "components/net_shell/www/radio/request_queue.js",
+          "language": "javascript",
+          "lines": [
+            28,
+            30
+          ],
+          "sha256": "44291f1dff7f228b7279ecbac8991dcb321f07de20d2e09a4d803a0334d9c322",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 3,
+            "max_line_width": 26,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E80C-695C-B039-1139",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/sound_model.js",
+      "path": "components/net_shell/www/radio/sound_model.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        35
+      ],
+      "sha256": "712482d229742342a1f7dd0ad782ee78edd5c7b83b647dea61bc2fb49c3f3681",
+      "metrics": {
+        "length_lines": 35,
+        "max_line_width": 70,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EAEF-FE4F-1F1C-D6EC",
+      "children": [
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "components/net_shell/www/radio/sound_model.js",
+          "language": "javascript",
+          "lines": [
+            17,
+            18
+          ],
+          "sha256": "56e3a5a4f492e927a3bcf4badbb238af863479d7360161cf8e19754813077a58",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 2,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3A4C-7442-D687-6827",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "clampGain",
+          "path": "components/net_shell/www/radio/sound_model.js",
+          "language": "javascript",
+          "lines": [
+            21,
+            22
+          ],
+          "sha256": "9a0414efd9b160e0370f8f1602070c8879baead390306b2d22597e7aed6495ae",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 2,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7D28-EAA7-5F2B-86A9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "components/net_shell/www/radio/sound_model.js",
+          "language": "javascript",
+          "lines": [
+            26,
+            27
+          ],
+          "sha256": "14876533fdade44976b4152a97187ae10fb1b84e62b3a24bddd54bd5573057ed",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 2,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E19F-3FCD-21B0-C0AD",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "DR",
+          "path": "components/net_shell/www/radio/sound_model.js",
+          "language": "javascript",
+          "lines": [
+            11,
+            34
+          ],
+          "sha256": "a2a21cea7c3136a3e58e7bd72d6b679470bc4e1c4893a556f4b1c25e99e4eacf",
+          "metrics": {
+            "method_count": 5,
+            "weighted_complexity": 8,
+            "length_lines": 24
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5F99-D99B-C5BF-9EE1",
+          "children": [
+            {
+              "kind": "function",
+              "name": "DR.bandName",
+              "path": "components/net_shell/www/radio/sound_model.js",
+              "language": "javascript",
+              "lines": [
+                11,
+                12
+              ],
+              "sha256": "57b21ded8e52b5798fe87f1fcc0d1ba39d813b8d3f4c4ace7d9748ecf9146ba4",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "251A-C7A8-185A-8373",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.eqBands",
+              "path": "components/net_shell/www/radio/sound_model.js",
+              "language": "javascript",
+              "lines": [
+                16,
+                18
+              ],
+              "sha256": "a27d268635be9ad5607f95b4b85266bed72d68d833151be15f059d88761cc885",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 3,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CFFF-3DB5-0D16-BF9B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.withBandGain",
+              "path": "components/net_shell/www/radio/sound_model.js",
+              "language": "javascript",
+              "lines": [
+                25,
+                27
+              ],
+              "sha256": "663309e7114fdd9801fab63613c76b414d4f220a83fc13c31409f48b3aeb2d65",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 3,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D334-7692-4CC6-EDCC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.withSource",
+              "path": "components/net_shell/www/radio/sound_model.js",
+              "language": "javascript",
+              "lines": [
+                30,
+                31
+              ],
+              "sha256": "1e9f04234e1d36b0d43e9b51e6b794d930699c2cb9796fa6f2bae1ac6138dcdb",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 2,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BBCD-0B7E-1886-ABA6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.soundSources",
+              "path": "components/net_shell/www/radio/sound_model.js",
+              "language": "javascript",
+              "lines": [
+                34,
+                34
+              ],
+              "sha256": "7de8dbb979f3331593aa10703c685703166481743d1d21e7ecd6b75394b4fcd5",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5A5D-16E3-B2F7-CFFE",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/speaker_model.js",
+      "path": "components/net_shell/www/radio/speaker_model.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        46
+      ],
+      "sha256": "74ac835530924eb9347cfaf6536a669d7df7ca05ac3a6fd92e69a0ea13feceeb",
+      "metrics": {
+        "length_lines": 46,
+        "max_line_width": 77,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A235-1CD3-227F-BE43",
+      "children": [
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "components/net_shell/www/radio/speaker_model.js",
+          "language": "javascript",
+          "lines": [
+            35,
+            36
+          ],
+          "sha256": "e5e0276810da6abdd9003fa593eb9c6c482c4d9dff1ea71b57c135b958083a47",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 2,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "015B-0B90-B4F1-C6A9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "components/net_shell/www/radio/speaker_model.js",
+          "language": "javascript",
+          "lines": [
+            37,
+            37
+          ],
+          "sha256": "15281c65d3a7f6d5a2671f94a9b4c1626c70ec55319c84750f56146aabce7bbf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 44,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AA21-48C0-E123-0A60",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#3",
+          "path": "components/net_shell/www/radio/speaker_model.js",
+          "language": "javascript",
+          "lines": [
+            38,
+            38
+          ],
+          "sha256": "8d2eb12c00819edc495f14518ea5541346281f256e45c3c5cce1da3a28dea9a6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 1,
+            "max_line_width": 37,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0482-F90F-2D0C-5A6E",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "DR",
+          "path": "components/net_shell/www/radio/speaker_model.js",
+          "language": "javascript",
+          "lines": [
+            12,
+            45
+          ],
+          "sha256": "99f3680ef395a7583f88dad413b1698660f007f9227c73654077c5293cd85189",
+          "metrics": {
+            "method_count": 6,
+            "weighted_complexity": 17,
+            "length_lines": 34
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2008-6517-AA09-7D4F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "DR.speakerState",
+              "path": "components/net_shell/www/radio/speaker_model.js",
+              "language": "javascript",
+              "lines": [
+                12,
+                18
+              ],
+              "sha256": "d383ba39365e816360f244699939d8efc58b206d16792f966a60714e003c1773",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1377-2325-69B1-90D6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.savedSpeaker",
+              "path": "components/net_shell/www/radio/speaker_model.js",
+              "language": "javascript",
+              "lines": [
+                21,
+                23
+              ],
+              "sha256": "a565a8535dae086a7b3bb607b66e68453b9058d7dbb917bf1ec7aa4ae2158d33",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 3,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "089D-61EF-04AA-35CC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.macOf",
+              "path": "components/net_shell/www/radio/speaker_model.js",
+              "language": "javascript",
+              "lines": [
+                27,
+                31
+              ],
+              "sha256": "42b7bafa711d9cfdf8d85998d2458cdbeee9a6449b0b0586f166c44f7c635d86",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "40C9-E4A1-5AFF-EB9A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.scannedSpeakers",
+              "path": "components/net_shell/www/radio/speaker_model.js",
+              "language": "javascript",
+              "lines": [
+                34,
+                38
+              ],
+              "sha256": "07e8dbbb9e8d4b2be163c862161db93430a945e9e7b1d065232d09dbeaef606a",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1042-3291-C61C-754F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.speakerScanBody",
+              "path": "components/net_shell/www/radio/speaker_model.js",
+              "language": "javascript",
+              "lines": [
+                41,
+                41
+              ],
+              "sha256": "906942da25f5c8fa22134c4a7d4e5313d08baa718e53a127c84f8269a099585e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F2BD-529E-4D7F-B737",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.speakerConnectBody",
+              "path": "components/net_shell/www/radio/speaker_model.js",
+              "language": "javascript",
+              "lines": [
+                44,
+                45
+              ],
+              "sha256": "64011aa498911002147b7eaeba09150da03863761f30c25f58e3dba54411a94f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9145-E982-80AF-8119",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/stations_model.js",
+      "path": "components/net_shell/www/radio/stations_model.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        93
+      ],
+      "sha256": "30671eb12dec0c99e09e95f9cb46c5c8721e94477358d74106c0e6f7cef5adc3",
+      "metrics": {
+        "length_lines": 93,
+        "max_line_width": 74,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6AD7-9974-FD92-10AA",
+      "children": [
+        {
+          "kind": "function",
+          "name": "inFilter",
+          "path": "components/net_shell/www/radio/stations_model.js",
+          "language": "javascript",
+          "lines": [
+            12,
+            13
+          ],
+          "sha256": "c5a5c87c065b32635a987d3d16cfe4fc49d6e55c1bb904a3f94f35737487cfbd",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 2,
+            "max_line_width": 48,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3772-1E40-AB6C-128E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "matches",
+          "path": "components/net_shell/www/radio/stations_model.js",
+          "language": "javascript",
+          "lines": [
+            16,
+            18
+          ],
+          "sha256": "40afdea4d1d18363ad245eaf31db9f0b2f1571296705da66452c8781941ab2a0",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 3,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D622-904F-56C3-30A6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "components/net_shell/www/radio/stations_model.js",
+          "language": "javascript",
+          "lines": [
+            23,
+            23
+          ],
+          "sha256": "035d046d1a97e671e9be3a9ddf4b921516f3e8bcd8634420e7984d46e6455772",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 1,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "38D8-9A78-D6FD-ED93",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "components/net_shell/www/radio/stations_model.js",
+          "language": "javascript",
+          "lines": [
+            24,
+            25
+          ],
+          "sha256": "b4cee7253abf889b06050aefac3f76832868346a5ecf22f0448a8242204ad9d4",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 2,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AA5B-F7CC-7E2B-81E2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#3",
+          "path": "components/net_shell/www/radio/stations_model.js",
+          "language": "javascript",
+          "lines": [
+            46,
+            47
+          ],
+          "sha256": "7575c661f7fe096c31656f4f832f083118d36bd33d700ecc14505ba55ce60e0d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 2,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6C0D-51FE-F01B-B7E6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dabStation",
+          "path": "components/net_shell/www/radio/stations_model.js",
+          "language": "javascript",
+          "lines": [
+            45,
+            51
+          ],
+          "sha256": "556a83097583a0c73616ef0db90807d1e75ecc91972bbd99ab36cb1fc21b9fb7",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7CFF-D3EF-D386-A4DB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "fmStation",
+          "path": "components/net_shell/www/radio/stations_model.js",
+          "language": "javascript",
+          "lines": [
+            54,
+            58
+          ],
+          "sha256": "1d7982991face554304b6cfb069a9c704da128423ef0dc63f9801c8e0df1021e",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2199-290D-E95D-1C66",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "DR",
+          "path": "components/net_shell/www/radio/stations_model.js",
+          "language": "javascript",
+          "lines": [
+            22,
+            92
+          ],
+          "sha256": "e0bca7146f3728bac0af6a5f00505179ec7a61d9dc927ecbd049d626812eb182",
+          "metrics": {
+            "method_count": 8,
+            "weighted_complexity": 23,
+            "length_lines": 71
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B872-318B-EEE7-6DCF",
+          "children": [
+            {
+              "kind": "function",
+              "name": "DR.visibleStations",
+              "path": "components/net_shell/www/radio/stations_model.js",
+              "language": "javascript",
+              "lines": [
+                22,
+                25
+              ],
+              "sha256": "a58703e0fa2987a8112e2680de355e5bce3fbb2f145e32cf141b9356ed1acd09",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 3,
+                "length_lines": 4,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "90E2-D222-F5D8-BE33",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.stationDetail",
+              "path": "components/net_shell/www/radio/stations_model.js",
+              "language": "javascript",
+              "lines": [
+                28,
+                31
+              ],
+              "sha256": "3f4dedfaf9ba1487afb64c4326fb8458bf73cf4f05745fed0939a5fac0158567",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5316-8AA7-1715-F7D2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.isPlaying",
+              "path": "components/net_shell/www/radio/stations_model.js",
+              "language": "javascript",
+              "lines": [
+                34,
+                42
+              ],
+              "sha256": "5c4877c86cbb615c6e3d4481c4ac86e352e405aaec8d7aeb01e000e4cb40d241",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 2,
+                "length_lines": 9,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EACA-255D-2CBC-64A9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.stationOfNow",
+              "path": "components/net_shell/www/radio/stations_model.js",
+              "language": "javascript",
+              "lines": [
+                62,
+                70
+              ],
+              "sha256": "5cd9a8ba3c323d1a19153d1c5ed9dc48b5083610cb72a6d54f353d3fa9c5d6aa",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 2,
+                "length_lines": 9,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D42A-501E-6919-EE6F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.moveRequest",
+              "path": "components/net_shell/www/radio/stations_model.js",
+              "language": "javascript",
+              "lines": [
+                73,
+                76
+              ],
+              "sha256": "e8aa6496463f4f4728e40636130d5c37627b6cbfa21f4cecdbe3d2a7658fe8e4",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 3,
+                "length_lines": 4,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F579-BE98-E1F0-339C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.fmKhzOf",
+              "path": "components/net_shell/www/radio/stations_model.js",
+              "language": "javascript",
+              "lines": [
+                80,
+                86
+              ],
+              "sha256": "0b91ba442fdbe5c44f061308078cc7c4f23e92e602174603e8ec144cf4523b7c",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "ADC9-6D32-BFC5-60F5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.fmTuneBody",
+              "path": "components/net_shell/www/radio/stations_model.js",
+              "language": "javascript",
+              "lines": [
+                89,
+                89
+              ],
+              "sha256": "3d8b3e065df9406184db14c2ced43a1558e31028c664d3557db526dcfb09fd32",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3136-8C40-7EC8-484F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.seekBody",
+              "path": "components/net_shell/www/radio/stations_model.js",
+              "language": "javascript",
+              "lines": [
+                92,
+                92
+              ],
+              "sha256": "4240c6450769ca535e67d96c9d40221f5d67d2c004ec2a903825052bdf087fee",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 47,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0684-056A-4FC3-FFB6",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/timer_model.js",
+      "path": "components/net_shell/www/radio/timer_model.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        28
+      ],
+      "sha256": "b34938fe64dd390d6bb8609701491c337563a77ef308f6126da202da545eaac6",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 66,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C674-EF91-B8E8-02EB",
+      "children": [
+        {
+          "kind": "class",
+          "name": "DR",
+          "path": "components/net_shell/www/radio/timer_model.js",
+          "language": "javascript",
+          "lines": [
+            11,
+            27
+          ],
+          "sha256": "b2c28294d930ae303684348143f755ff9fa5850c28d944039e36d5b8aaa0a7f6",
+          "metrics": {
+            "method_count": 4,
+            "weighted_complexity": 6,
+            "length_lines": 17
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "927A-F8D3-044A-884E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "DR.sleepText",
+              "path": "components/net_shell/www/radio/timer_model.js",
+              "language": "javascript",
+              "lines": [
+                11,
+                18
+              ],
+              "sha256": "c0120dc7c6231f7f6bcf4eef97da5c3ea90558bd5b5640ca594c680ba0dc76cf",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4A3B-5915-F5D8-4319",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.sleepChoices",
+              "path": "components/net_shell/www/radio/timer_model.js",
+              "language": "javascript",
+              "lines": [
+                21,
+                21
+              ],
+              "sha256": "9622d80e191218ebb89cef638eb6dfbeaba5090a181beea2473b9c241eef347f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "532F-84FF-AB55-DF59",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.sleepBody",
+              "path": "components/net_shell/www/radio/timer_model.js",
+              "language": "javascript",
+              "lines": [
+                24,
+                24
+              ],
+              "sha256": "bb19359fa34157d59926f79cfbed378e3686d0d8b6d231310f0417ce1dc8e0fc",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 44,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "49D6-89A1-983A-ADF5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.sleepCancelBody",
+              "path": "components/net_shell/www/radio/timer_model.js",
+              "language": "javascript",
+              "lines": [
+                27,
+                27
+              ],
+              "sha256": "6fb950330ad8d1a0047335e90179bffa338a07eae5ee3000ad8a2671fd304b40",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "04F1-ACE7-ECE8-5297",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/radio/wifi_model.js",
+      "path": "components/net_shell/www/radio/wifi_model.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        29
+      ],
+      "sha256": "74883bdf3697abc9c29be15bac40a7a0173f93ad78de80feb5664220f9014faf",
+      "metrics": {
+        "length_lines": 29,
+        "max_line_width": 70,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F891-2C69-4B8A-5331",
+      "children": [
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "components/net_shell/www/radio/wifi_model.js",
+          "language": "javascript",
+          "lines": [
+            12,
+            18
+          ],
+          "sha256": "de4f56f51a87d6e8ba931d95fb42f2f31272f2b19659b1ab665047e16ab062eb",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BA9F-34B2-1322-CD82",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "components/net_shell/www/radio/wifi_model.js",
+          "language": "javascript",
+          "lines": [
+            19,
+            19
+          ],
+          "sha256": "d4fb66e733037964d7bfe4f3dfa652362a0d3b482ec64935941d7252d7f4a193",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 1,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8E22-2A40-843E-0236",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "DR",
+          "path": "components/net_shell/www/radio/wifi_model.js",
+          "language": "javascript",
+          "lines": [
+            10,
+            28
+          ],
+          "sha256": "9b51019c089185a705e0e10b3a60b0f2dc3aaac0b4338839069c889474aaf6db",
+          "metrics": {
+            "method_count": 3,
+            "weighted_complexity": 7,
+            "length_lines": 19
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2211-3571-9824-7B18",
+          "children": [
+            {
+              "kind": "function",
+              "name": "DR.scannedNetworks",
+              "path": "components/net_shell/www/radio/wifi_model.js",
+              "language": "javascript",
+              "lines": [
+                10,
+                20
+              ],
+              "sha256": "7edeed8efed7b5f482f93f10269b212066d8a56b92efe14d19efaae89e5d14c0",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B854-73AC-0533-5CAD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.wifiPasswordFits",
+              "path": "components/net_shell/www/radio/wifi_model.js",
+              "language": "javascript",
+              "lines": [
+                23,
+                25
+              ],
+              "sha256": "6360da442b400c805a805ad7ede28331fe8084e1fc6356c8ea7e253d00fff0bb",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 3,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "58AE-97F8-C29D-D87A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "DR.wifiBody",
+              "path": "components/net_shell/www/radio/wifi_model.js",
+              "language": "javascript",
+              "lines": [
+                28,
+                28
+              ],
+              "sha256": "4c68b52137ddfda15efd59c8907c79f9fe85f4352a0c505c09275e689d650506",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 1,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6F9C-9C95-85EA-2B2C",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -507790,6 +511426,2120 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/js/radio_api.test.js",
+      "path": "host_tests/js/radio_api.test.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        161
+      ],
+      "sha256": "3e23b1827224195173a899123bcbc7f2f701754ae8e4392e943aa69962a48aa5",
+      "metrics": {
+        "length_lines": 161,
+        "max_line_width": 77,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2EC9-4B63-36DF-2560",
+      "children": [
+        {
+          "kind": "function",
+          "name": "apiOf",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            9,
+            9
+          ],
+          "sha256": "a8c203691b770c87c093bdf7ce2c160a8b596ad251c06f90f1701ce249515259",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "70A9-01EB-B1C0-7468",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            13,
+            13
+          ],
+          "sha256": "34889eaabbf6fb1dc8c760952202792905c240e534294adb3f0803fd111a7dd2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F00C-E565-C9D8-554E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            14,
+            14
+          ],
+          "sha256": "284c72e84ecc212749feb99ad936675b36f91b60a665c4a4fec7367e809397cb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "604F-447E-7F00-695D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#3",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            21,
+            21
+          ],
+          "sha256": "0e2592acda5f2591313af24a88001d232cb82f31f6b6f490b8e51fa22f49ade0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7867-935E-8057-9D83",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#4",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            11,
+            24
+          ],
+          "sha256": "27b019e9e0a189fcd33f6bbc6a0338298d5a452bc22be1d62e7ffe792e2fe74b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 14,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4B7E-BC33-ACDE-7905",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#5",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            28,
+            28
+          ],
+          "sha256": "dacdc935c6bdd9ba24e2a9f99473e0352d3b2fdad16c415a8f9882a61ad1e5dd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F4E6-20D9-A7BB-D2CF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#6",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            29,
+            29
+          ],
+          "sha256": "0c359e688b375cd86ff38218d07f72a1680beaac475ba5994371982fd5dd253c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E08D-0BC6-D198-6DAB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#7",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            26,
+            33
+          ],
+          "sha256": "bd44e4c7890c1a9c511a6c9d86534ad0d1732b4f921b6fce10bc31495e59ea84",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 8,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A1A0-FE90-BCEB-2C2C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#8",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            37,
+            38
+          ],
+          "sha256": "4e56607a9343934777e22d70ea180f9d01b8105755e8fabcb6acbfee01af5a49",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 2,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "65C4-1A64-362A-FEFC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#9",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            39,
+            40
+          ],
+          "sha256": "7fbf1ece701089262afa3bb644dd97c2a54c38a7a28fb1445b06e40c57307612",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 2,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9802-D013-09D9-5583",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#10",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            41,
+            41
+          ],
+          "sha256": "00f39e14a9bfcf45a2037f6a53ff38a975318f1158758b94ed03d30a3e8789a2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5015-460F-7B99-AF35",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#11",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            35,
+            51
+          ],
+          "sha256": "6d3c506b4875d4b34a671f7213f4406566948f91363b67b7626310a28618cf7c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 17,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BB23-2C9C-5E2B-B7E7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#12",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            55,
+            55
+          ],
+          "sha256": "a26c25ff592298d93eb6de1b20760de06237713559c5d32d03b82563a56d0d4e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "40A8-DF3A-176C-76FB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#13",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            53,
+            60
+          ],
+          "sha256": "7388375ba8938ebad46abefb7c89eb2cf3b51daa84dcd07a1b6beaea80b41d5f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BD9B-30BA-2B30-96A8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#14",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            63,
+            63
+          ],
+          "sha256": "4ebdc17f3a99b5feabfe7335a7ad8c0ba50bb80b78b7a50ead151fb586cc7c34",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B7F4-9B3C-27B4-E8B4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#15",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            62,
+            68
+          ],
+          "sha256": "fd5da8c59c711149648a6563256fbf3039d4227828c69e84ecc1bfe2462cfb26",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 7,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A75C-95BD-208C-8AEC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#16",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            72,
+            72
+          ],
+          "sha256": "aaa9051943096eb93b3239a73226bc446ad62d7ac9b3f52cbd6e852aaf832feb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D1D7-EBFF-1A06-8AD6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#17",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            71,
+            73
+          ],
+          "sha256": "93ccd5cc820ac04136a93a6cc9f0836df11a8999be352adb7227e45194fa6400",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 3,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9C70-E756-719B-E203",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "hang",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            71,
+            73
+          ],
+          "sha256": "93ccd5cc820ac04136a93a6cc9f0836df11a8999be352adb7227e45194fa6400",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 3,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "61FB-6908-947B-09B0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#18",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            70,
+            78
+          ],
+          "sha256": "da345d7a7bc9a631247029c2bdf0b95b0443c45643af7741f9d04055914ed1dd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 9,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9DA5-D648-FAA2-2EF1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "spy",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            82,
+            85
+          ],
+          "sha256": "3cdf2c37b7f4736aa2eac25f1fad90290a7432da1984b961aea222a5c734929c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 37,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DA31-A0B4-3CD1-7B66",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#19",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            91,
+            91
+          ],
+          "sha256": "61efc5aa4976ec231ca017fbb67618c181d549be73ca213f6b89913d1d616e00",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7EA8-0065-5E34-9C0B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#20",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            80,
+            97
+          ],
+          "sha256": "3b45f13f18bae68ed0501b4393a7ef691a4ac3c0a8f763c1f7b07e6c577447ed",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 18,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4262-6535-F411-DD78",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#21",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            99,
+            107
+          ],
+          "sha256": "cfb9ec4f1f4c0d787a4e81094e4e1e4a430405b9d7bf3e9e231f9c8b76154dc1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 9,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ABEB-924A-2A9F-6B6D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#22",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            114,
+            116
+          ],
+          "sha256": "aa0b84f6a89625af7ada944ef673bcb314d2aab62b14db7df5740bc7df6143ef",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 3,
+            "max_line_width": 34,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1487-9964-F53D-42AD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "counted",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            110,
+            118
+          ],
+          "sha256": "e3211d687b331b94d36913da0b9dc74a308a341017ac89f9f866140a51b99cf5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 9,
+            "max_line_width": 38,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9154-3464-46E1-12B1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#23",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            120,
+            129
+          ],
+          "sha256": "e361446e72f88c505c937fccb524496a9642fd9a490f25909f40fa001a1e5481",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 10,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1BBF-1465-733C-EF9B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#24",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            136,
+            138
+          ],
+          "sha256": "2bea72605825ee0145bc79e1e521cc2e7771e79d19ffffccb8cdfa13d29f33f5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 3,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ECAB-8EE3-82C2-07EC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#25",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            136,
+            138
+          ],
+          "sha256": "2bea72605825ee0145bc79e1e521cc2e7771e79d19ffffccb8cdfa13d29f33f5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 3,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9DB8-8A6D-0E1F-7928",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#26",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            131,
+            145
+          ],
+          "sha256": "0df52311fc625cd76c7774ad2e6077e0a8bcccc2993a7eca1ace362a017cc890",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 15,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5299-BE89-FDC3-0768",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#27",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            151,
+            153
+          ],
+          "sha256": "f0c6afcad135c5919529c076d8264d3915f3c91afc902ac45e5d31637d03464f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 3,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0246-79E2-C00C-BD4E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#28",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            151,
+            153
+          ],
+          "sha256": "f0c6afcad135c5919529c076d8264d3915f3c91afc902ac45e5d31637d03464f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 3,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2648-588E-8D58-5594",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#29",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            147,
+            161
+          ],
+          "sha256": "c66709be41eafdeb525ddf135c650aeadd3b29ca6545aee60f131f810b28c6a2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 15,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3E70-9744-C9A2-0902",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/js/radio_fakes.js",
+      "path": "host_tests/js/radio_fakes.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        63
+      ],
+      "sha256": "cd97a9bec02e044dc4ff9df40e8d5abea8388433dccc594446e083020ae970e7",
+      "metrics": {
+        "length_lines": 63,
+        "max_line_width": 76,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FEC9-BDCE-43AA-DC49",
+      "children": [
+        {
+          "kind": "function",
+          "name": "json",
+          "path": "host_tests/js/radio_fakes.js",
+          "language": "javascript",
+          "lines": [
+            5,
+            6
+          ],
+          "sha256": "f4ac282b98766710c0dadd401561f5c266756072279fdbce068b24dcedbe6ff0",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 2,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "10AA-DB4B-0D0F-855F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "constructor",
+          "path": "host_tests/js/radio_fakes.js",
+          "language": "javascript",
+          "lines": [
+            11,
+            17
+          ],
+          "sha256": "6250837c03787385faa6872e16bbfb0a9faf975dddb6e4fd314f15c5ccf65c2a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6A0B-E8D7-7CF5-CEA3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "host_tests/js/radio_fakes.js",
+          "language": "javascript",
+          "lines": [
+            27,
+            27
+          ],
+          "sha256": "9ce8cd118ba6452f417706f2c33d409140e882ce891d9de53e7137f504a591a1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A401-D84C-A971-ABE4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "answer",
+          "path": "host_tests/js/radio_fakes.js",
+          "language": "javascript",
+          "lines": [
+            19,
+            34
+          ],
+          "sha256": "3a6691e83a6cb47c62d393164793b96e924cc61b0a9b98fce0706e32ee00278b",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A7CE-FC37-840D-2020",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "constructor#2",
+          "path": "host_tests/js/radio_fakes.js",
+          "language": "javascript",
+          "lines": [
+            39,
+            42
+          ],
+          "sha256": "ef745f18f025ca2c35a641b42d65ec60aa6ec07c63e420359be027c67043d854",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 28,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "242B-94E4-E1CC-2AA2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "setTimeout",
+          "path": "host_tests/js/radio_fakes.js",
+          "language": "javascript",
+          "lines": [
+            44,
+            49
+          ],
+          "sha256": "f78f40dc7c76047ebabe145390543d79e9d1c614c6fdb957a58aeed8b29a2a17",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 47,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "508F-8079-AE5A-8AC9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "clearTimeout",
+          "path": "host_tests/js/radio_fakes.js",
+          "language": "javascript",
+          "lines": [
+            51,
+            53
+          ],
+          "sha256": "a38274fce61efc9cc10b7f7e7abe62a3c215a2c434bddb3adcf9b15e38349e2a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 3,
+            "max_line_width": 27,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B49D-02A5-2737-F412",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "host_tests/js/radio_fakes.js",
+          "language": "javascript",
+          "lines": [
+            59,
+            59
+          ],
+          "sha256": "de735b81a8effd27d3009d686e43fc471776994442684a8d564d989743df7bbc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "28E2-BA5B-7C07-6F8D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "fireAll",
+          "path": "host_tests/js/radio_fakes.js",
+          "language": "javascript",
+          "lines": [
+            56,
+            60
+          ],
+          "sha256": "1337a7b9864893bbb4e7f23ca05d38a48014427361cfbb1e2f78ecc6636bac16",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 5,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "03E5-B8B4-F636-FBF3",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "this",
+          "path": "host_tests/js/radio_fakes.js",
+          "language": "javascript",
+          "lines": [
+            16,
+            16
+          ],
+          "sha256": "96e784492e14f39d225984dfcb3399f0708e74c9d4bbab0aaacca50813ce9223",
+          "metrics": {
+            "method_count": 1,
+            "weighted_complexity": 1,
+            "length_lines": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5C94-6B30-90E4-6715",
+          "children": [
+            {
+              "kind": "function",
+              "name": "this.fetch",
+              "path": "host_tests/js/radio_fakes.js",
+              "language": "javascript",
+              "lines": [
+                16,
+                16
+              ],
+              "sha256": "8dbdf878efd2a18987a974c73bb93fd15f4314850c8e41a060407a34ce06ea6c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 1,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "34B6-F069-6C8F-8537",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/js/radio_load.js",
+      "path": "host_tests/js/radio_load.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        16
+      ],
+      "sha256": "323774d094c1bddb1aa6bbd5d8ccf779c5ba05ec15f38664b3e7282215f49579",
+      "metrics": {
+        "length_lines": 16,
+        "max_line_width": 75,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9899-D5B4-6754-D0C6",
+      "children": [
+        {
+          "kind": "function",
+          "name": "pure",
+          "path": "host_tests/js/radio_load.js",
+          "language": "javascript",
+          "lines": [
+            8,
+            9
+          ],
+          "sha256": "af9e556e636d45a97f67af19d7b38231b384906afddd854ae9f73db9578101cb",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 2,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9D12-9899-4AFD-00DD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "host_tests/js/radio_load.js",
+          "language": "javascript",
+          "lines": [
+            14,
+            14
+          ],
+          "sha256": "2e94c4e297b6783f149a7ba6ae65fea60ea97bba1dc45184ce18ac2c60e4349e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "682C-CEC1-8E4B-585C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "load",
+          "path": "host_tests/js/radio_load.js",
+          "language": "javascript",
+          "lines": [
+            11,
+            16
+          ],
+          "sha256": "17e5a9393ee6e29d5af4e4edd0c39e3f40c3e1a954465cf01277ed03c475a6b5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 6,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CB8A-1F14-853F-D2B2",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/js/radio_models.test.js",
+      "path": "host_tests/js/radio_models.test.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        215
+      ],
+      "sha256": "9bf353fd5cef2cfb208c6dd4645fd5e08c09fb5e54ef7e3fc1c5f042bf620bcf",
+      "metrics": {
+        "length_lines": 215,
+        "max_line_width": 76,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A1BC-7987-5C39-35C6",
+      "children": [
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            16,
+            28
+          ],
+          "sha256": "0acda304996ed1e9a84fe1d0e36f1abe4d717c3d711a0542f59834e3c7dc02fb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 13,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "599D-8F8E-E13D-6A3F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            30,
+            39
+          ],
+          "sha256": "d409e53eb97e7c374f3562166cd0b11df827a3660486107cc06ccd982b17d23a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 10,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1DF4-79F3-C4BF-F898",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "of",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            42,
+            42
+          ],
+          "sha256": "66ec7b59f31a5c37cef57fe9c51106a0ac7ee01edab6b62216d3d1afb6a634cf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DA35-E5CE-1F65-F216",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#3",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            44,
+            44
+          ],
+          "sha256": "c4260c3927e6ef1442fc7e7892da7e150e2b76cdd72e5d19181aa246d992ab79",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7E53-8D02-75E0-B14B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#4",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            41,
+            47
+          ],
+          "sha256": "37cddc6e484aa3569ea01b10b997904a53f67e94be61c835d9058a21a7c5c625",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 7,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "93C1-CEA1-59AE-1FF9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#5",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            49,
+            59
+          ],
+          "sha256": "d37b7e0e5adc771f5fc09fe393368954de3ef0d25ecb8cfdff92b15c6b943ccc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 11,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ABD9-77AC-2947-276D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#6",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            71,
+            71
+          ],
+          "sha256": "ccfee95aed3656d24e58e95027db6ce9c7d707e047006170c6e7474979138238",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 37,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "994D-D7BC-61AD-4B43",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "places",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            70,
+            71
+          ],
+          "sha256": "7d9db18f1d7c2112137b7396dd1a1306ec4e5a983470863ec925e6c803377348",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 2,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "747F-44BF-F987-364B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#7",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            69,
+            77
+          ],
+          "sha256": "2de22b46aec94e695954100006473cc57a637cfbe701ed0e03dd73157c0f3881",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 9,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6986-D0AA-22FD-25C4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#8",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            79,
+            87
+          ],
+          "sha256": "68606ba56ff5d36e939c55fd990313f2c0b4c973a6f729cd8a9a70e7c3f36ee1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 9,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "259C-D710-F97E-2631",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#9",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            89,
+            97
+          ],
+          "sha256": "7226fe923bc203ccee1599f508343c4124a78f2305e04f23e2865d065e93dac8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8703-32E8-9C4C-B9EB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#10",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            99,
+            108
+          ],
+          "sha256": "915e1a9277cd31ed5638d472f4efd83e6d53bf037aec734a52bd5279cf19e658",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 10,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9FB7-2E6A-4D42-9195",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#11",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            110,
+            122
+          ],
+          "sha256": "7f1fe0bf33030e94cafa3ab66250f9c6b03b490a84e17a51330fa129557545f4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 13,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0A70-35ED-2228-8664",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#12",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            124,
+            136
+          ],
+          "sha256": "20548d34f43910bb9f03cfcb782e6dee035d241a59db93ff0d2263bb86818aac",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 13,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6963-5590-80B3-74A2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#13",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            138,
+            146
+          ],
+          "sha256": "dbbe5fd7ecb32d89b43bb9e72c99d6058152196fdfcbb4eff89a23e11bc8764d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 9,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B0C8-784E-DE3F-8B1D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#14",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            152,
+            152
+          ],
+          "sha256": "428b34bdfe46d178306dcf43c71099fe9ab0e3f3de93c3a3433b5d64cf1af1ae",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3808-CF4B-5EB8-D804",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#15",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            148,
+            160
+          ],
+          "sha256": "44380e40ddf7005c4a12ddc686fe629a3837082c1c10849332a1375821b88003",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 13,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7C0A-41C1-7287-D74C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#16",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            168,
+            169
+          ],
+          "sha256": "08c278d9827f79087f285403405d1487362f2b594e2e0b97c116e1905ebb5518",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 2,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1C1F-5E9B-9D08-C7DF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#17",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            162,
+            174
+          ],
+          "sha256": "6c649e2e5ce36f3f219262b73d170551edb7d293a2c9e8eabf466275542685cf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 13,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E74D-BF6D-1973-E486",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#18",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            176,
+            183
+          ],
+          "sha256": "a42e9be14ffe2728a9cfc618d49968b73d6a7800e384b32d91295d88bfb769dd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 8,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7E53-6854-6DBB-A7E7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#19",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            197,
+            198
+          ],
+          "sha256": "b85d62c7fdf59577f2f2a1466d0d01a60f8c1c80305cf1fbf53339ce975ab2ca",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 2,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AD61-444B-2609-1A83",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#20",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            185,
+            203
+          ],
+          "sha256": "2185b8c15fb9b212c6863b2c9edb7b9fc52eae11cfd5779055164d56b7c8e5d9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 19,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D7EE-6B8E-4F45-A716",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#21",
+          "path": "host_tests/js/radio_models.test.js",
+          "language": "javascript",
+          "lines": [
+            206,
+            215
+          ],
+          "sha256": "87bd9b52d4f06d7fc4cf0e672f4154563fc7d4516b176e567e431390468dc12f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 10,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BEF4-30A0-407D-F502",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/js/radio_password.test.js",
+      "path": "host_tests/js/radio_password.test.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        42
+      ],
+      "sha256": "a738e3e899c4d593996dee9f04de75ab57fe48337a4da55c1b4ef5f236496a07",
+      "metrics": {
+        "length_lines": 42,
+        "max_line_width": 73,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2B0B-76A8-240D-1BE3",
+      "children": [
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "host_tests/js/radio_password.test.js",
+          "language": "javascript",
+          "lines": [
+            8,
+            12
+          ],
+          "sha256": "13a3aaf88390d1f2d3ac4d3b3b4099653a8ac8ddc91f47933cff104f3c7afb9e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 5,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "527D-D55F-3A9D-3FBF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "host_tests/js/radio_password.test.js",
+          "language": "javascript",
+          "lines": [
+            14,
+            19
+          ],
+          "sha256": "2f540579e859db1774ebc668f398b5a547a76b27a74bd0dc5d95c58ba6a31f47",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 6,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "55DB-2EC4-4286-55E5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "failed",
+          "path": "host_tests/js/radio_password.test.js",
+          "language": "javascript",
+          "lines": [
+            22,
+            23
+          ],
+          "sha256": "882423df68a653758e907018bb45e2ecd1833111615297e8b5ce701bafff3fff",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 2,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CDE0-8E58-A143-A3E4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#3",
+          "path": "host_tests/js/radio_password.test.js",
+          "language": "javascript",
+          "lines": [
+            21,
+            34
+          ],
+          "sha256": "74b055ad8edb1679b291e23b8e096c0afafbfda091e02664cd920893868491ed",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 14,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6F38-E2BE-D237-8F3E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#4",
+          "path": "host_tests/js/radio_password.test.js",
+          "language": "javascript",
+          "lines": [
+            39,
+            40
+          ],
+          "sha256": "e6e298a0637d0e12cfab0b96847c8deaeb539e7de96ddd5f676eb9e5823708f5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 2,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4843-CB08-2920-DCB4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#5",
+          "path": "host_tests/js/radio_password.test.js",
+          "language": "javascript",
+          "lines": [
+            41,
+            41
+          ],
+          "sha256": "d6aa342a6f1bcdd8c6f79d0a429b34d013995da13d6bbc488017e4b84028eda9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EE8B-A9F3-C7C2-B3D9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#6",
+          "path": "host_tests/js/radio_password.test.js",
+          "language": "javascript",
+          "lines": [
+            36,
+            42
+          ],
+          "sha256": "985854718b8d444cf2cff161aa381db267f515a3829601944c14b4cc8d2fa848",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 7,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "838B-E2CF-491B-91FE",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/js/setup_page.test.js",
       "path": "host_tests/js/setup_page.test.js",
       "language": "javascript",
@@ -715272,5 +721022,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "E921-6890-6E7A-64EC"
+  "certificate_id": "6D7F-C9CB-1643-57A4"
 }
