@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 95EC-00A1-EB20-384E
+// uses-cert: stamp-file GOLD C796-06D4-4C9B-EA5A
 /// @file
 /// Composition of the choice among the saved networks while offline.
 #pragma once
 
+#include "boot/safe_copy_adoption.hpp"
 #include "boot_shell/idf_roam_scan_api.hpp"
 #include "boot_shell/roam_scanner.hpp"
 #include "boot_shell/saved_network_scan.hpp"
@@ -13,12 +14,14 @@ namespace firmware {
 struct WifiWorkParts;
 
 /// The scan by name for each saved network, which the station asks before a
-/// retry, and the gate that keeps it off while the board is busy.
-// uses-cert: stamp GOLD E340-6DB7-0687-BA0A
+/// retry, the gate that keeps it off while the board is busy, and the
+/// adoption of a safe network once it gave an address.
+// uses-cert: stamp GOLD B6CC-42A2-22EF-C035
 struct SavedNetworkSide {
-    /// Builds it over the shared scan, the saved networks and the update
-    /// state, and gives the station its plan.
-    explicit SavedNetworkSide(const WifiWorkParts& parts);
+    /// Builds it over the shared scan, the saved networks, the update state
+    /// and the association of the station, and gives the station its plan.
+    SavedNetworkSide(const WifiWorkParts& parts,
+                     const boot::ILinkedNetwork& link);
 
     /// Scan calls of ESP-IDF, by name.
     boot_shell::IdfRoamScanApi radio;
@@ -28,6 +31,8 @@ struct SavedNetworkSide {
     dsp_ports::RadioQuietGate quiet;
     /// What the station asks.
     boot_shell::SavedNetworkScan scan;
+    /// Writes an adopted network into the production credentials.
+    boot::SafeCopyAdoption adoption;
 };
 
 }  // namespace firmware

@@ -111,6 +111,7 @@ add_library(boot_core
   ../components/boot_core/src/wifi_credential_record.cpp
   ../components/boot_core/src/saved_networks.cpp
   ../components/boot_core/src/network_chooser.cpp
+  ../components/boot_core/src/safe_copy_adoption.cpp
   ../components/boot_core/src/announcing_credential_sink.cpp
   ../components/boot_core/src/credential_revision_cell.cpp
   ../components/boot_core/src/saved_credentials_join.cpp
@@ -4688,3 +4689,17 @@ add_executable(radio_quiet_gate_tests dsp_ports/radio_quiet_gate_tests.cpp)
 target_link_libraries(radio_quiet_gate_tests PRIVATE dsp_ports
   GTest::gtest_main)
 add_test(NAME radio_quiet_gate_tests COMMAND radio_quiet_gate_tests)
+
+add_executable(safe_copy_adoption_tests
+  boot_core/safe_copy_adoption_tests.cpp)
+target_link_libraries(safe_copy_adoption_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME safe_copy_adoption_tests COMMAND safe_copy_adoption_tests)
+
+add_executable(saved_network_adoption_tests
+  composition/saved_network_adoption_tests.cpp)
+target_include_directories(saved_network_adoption_tests PRIVATE boot_core)
+target_link_libraries(saved_network_adoption_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME saved_network_adoption_tests
+  COMMAND saved_network_adoption_tests)

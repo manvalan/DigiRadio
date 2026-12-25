@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8CF6-3153-47F9-DF07
+// uses-cert: stamp-file GOLD 73CC-F740-8A59-C807
 /// @file
 /// Composition of the setup access point and of the work of the Wi-Fi task
 /// that it joins.
@@ -80,8 +80,9 @@ struct SafeCopySide {
 };
 
 /// What the Wi-Fi task runs: the join with saved credentials, then the
-/// station and the roaming, then the copy, then the access point.
-// uses-cert: stamp GOLD 25D7-93DA-977B-1AE0
+/// station and the roaming, then the adoption and the copy, then the access
+/// point.
+// uses-cert: stamp GOLD 830F-C894-3F44-D4B6
 struct WifiWork {
     /// Builds the access point and orders the works.
     explicit WifiWork(const WifiWorkParts& parts);
@@ -92,8 +93,10 @@ struct WifiWork {
     SafeCopySide safeCopy;
     /// The choice among the saved networks while offline.
     SavedNetworkSide saved;
-    /// The join, the station and the roaming, then the copy.
-    boot::PeriodicPair station{joining, safeCopy.job};
+    /// The adoption into production, then the copy into the safe namespace.
+    boot::PeriodicPair copies{saved.adoption, safeCopy.job};
+    /// The join, the station and the roaming, then the two copies.
+    boot::PeriodicPair station{joining, copies};
     /// The setup access point.
     SetupApSide setup;
     /// Both, in this order.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6E4-9D92-C82B-9168
+// uses-cert: stamp-file GOLD 3EE9-7ABF-F062-860D
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -74,6 +74,12 @@ constexpr auto kWifiStateNames = std::to_array<std::string_view>({
 static_assert(kWifiStateNames.size() ==
               std::to_underlying(WifiState::StackError) + 1);
 
+/// Names of the origins of the network, in the order of CredentialOrigin.
+constexpr auto kOriginNames = std::to_array<std::string_view>({
+    kJsonOriginProduction,
+    kJsonOriginSafeCopy,
+});
+
 /// Looks up a name in a table indexed by the value of an enum class.
 template <typename Enum, std::size_t Count>
 // uses-cert: stamp GOLD 29DC-23BF-C523-A128
@@ -109,14 +115,27 @@ WifiState wifiStateOf(const HealthReport& report) noexcept
                                          : WifiState::Connecting;
 }
 
+/// Writes where the joined network is stored, or null when it is not known.
+// uses-cert: stamp GOLD 32F2-7696-AF40-7F63
+void addOrigin(JsonObjectBuilder& json, const HealthReport& report)
+{
+    if (!report.radio.origin.has_value()) {
+        json.addLiteral(kJsonWifiOriginField, kJsonNull);
+        return;
+    }
+    json.addText(kJsonWifiOriginField,
+                 nameOf(kOriginNames, *report.radio.origin));
+}
+
 /// Writes whether the station is connected, then the name of the state.
-// uses-cert: stamp GOLD CEF4-E37D-4E4C-AD62
+// uses-cert: stamp GOLD 7BD7-479C-0565-14F0
 void addWifi(JsonObjectBuilder& json, const HealthReport& report)
 {
     json.addLiteral(kJsonWifiField,
                     report.snapshot.wifiConnected ? kJsonTrue : kJsonFalse);
     json.addText(kJsonWifiStateField,
                  nameOf(kWifiStateNames, wifiStateOf(report)));
+    addOrigin(json, report);
 }
 
 /// Writes the uptime and the state of the Wi-Fi and of the HTTP server.

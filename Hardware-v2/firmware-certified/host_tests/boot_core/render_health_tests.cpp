@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FCA6-C339-1730-89C5
+// uses-cert: stamp-file GOLD 2E23-3167-D9C2-711A
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -165,10 +165,25 @@ std::string wifiMembers(const char* wifi, const char* state)
            member(boot::kJsonWifiStateField, quoted(state));
 }
 
+/// The members of the card about the recovery of a healthy board.
+// uses-cert: stamp GOLD 1E60-0DE2-28C1-9555
+void appendIdleRecovery(std::vector<std::string>& members)
+{
+    members.insert(
+        members.end(),
+        {member(boot::kJsonConfirmedField, boot::kJsonFalse),
+         member(boot::kJsonHistoryWriteField, quoted(boot::kJsonHistoryOk)),
+         member(boot::kJsonHistoryErrorField, boot::kJsonNull),
+         member(boot::kJsonSafeSlotField, boot::kJsonTrue),
+         member(boot::kJsonResetReasonField,
+                quoted(boot::kJsonResetPowerOn)),
+         member(boot::kJsonAbnormalCountField, "0")});
+}
+
 }  // namespace
 
 /// Every field of the health card is present, in the card order.
-// uses-cert: stamp GOLD A53E-E8EB-9FFF-58D2
+// uses-cert: stamp GOLD 5359-DF40-FD94-F1A8
 TEST(HealthRender, RendersEveryFieldOfTheCard)
 {
     std::vector<std::string> members{
@@ -180,15 +195,10 @@ TEST(HealthRender, RendersEveryFieldOfTheCard)
         member(boot::kJsonWifiField, boot::kJsonTrue),
         member(boot::kJsonWifiStateField,
                quoted(boot::kJsonWifiStateConnected)),
+        member(boot::kJsonWifiOriginField, boot::kJsonNull),
         member(boot::kJsonHttpField, boot::kJsonTrue),
-        member(boot::kJsonConfirmedField, boot::kJsonFalse),
-        member(boot::kJsonHistoryWriteField, quoted(boot::kJsonHistoryOk)),
-        member(boot::kJsonHistoryErrorField, boot::kJsonNull),
-        member(boot::kJsonSafeSlotField, boot::kJsonTrue),
-        member(boot::kJsonResetReasonField,
-               quoted(boot::kJsonResetPowerOn)),
-        member(boot::kJsonAbnormalCountField, "0"),
     };
+    appendIdleRecovery(members);
     appendIdleRadio(members);
     const std::string expected = object(members);
     EXPECT_EQ(boot::renderHealth(healthyReport(), sampleBuild()), expected);
@@ -264,6 +274,23 @@ TEST(HealthRender, ReportsLostWifiAndSilentHttp)
     EXPECT_NE(json.find(member(boot::kJsonWifiField, boot::kJsonFalse)),
               std::string::npos);
     EXPECT_NE(json.find(member(boot::kJsonHttpField, boot::kJsonFalse)),
+              std::string::npos);
+}
+
+/// The namespace the joined network comes from is named.
+// uses-cert: stamp GOLD A9E2-572B-32EB-4EA3
+TEST(HealthRender, NamesTheOriginOfTheNetwork)
+{
+    boot::HealthReport report = healthyReport();
+    report.radio.origin = boot::CredentialOrigin::SafeCopy;
+    EXPECT_NE(boot::renderHealth(report, sampleBuild())
+                  .find(member(boot::kJsonWifiOriginField,
+                               quoted(boot::kJsonOriginSafeCopy))),
+              std::string::npos);
+    report.radio.origin = boot::CredentialOrigin::Production;
+    EXPECT_NE(boot::renderHealth(report, sampleBuild())
+                  .find(member(boot::kJsonWifiOriginField,
+                               quoted(boot::kJsonOriginProduction))),
               std::string::npos);
 }
 
