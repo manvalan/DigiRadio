@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD 9E80-C231-68CE-CBBF
+// uses-cert: stamp-file GOLD E952-D5DB-3010-D6E1
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
-/// selector with its wait after the mute, the resume of the saved playback
+/// selector with its crossfade policy, the resume of the saved playback
 /// state and the works of the services loop. Plain C++: it asks the board
 /// only for ports, and building it touches no hardware and writes nothing.
 #pragma once
@@ -13,7 +13,6 @@
 #include "api/audio_control.hpp"
 #include "api/mixer.hpp"
 #include "api/tuner_control.hpp"
-#include "boot/delay.hpp"
 #include "boot/group_health_section.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot_shell/esp_nvs_api.hpp"
@@ -35,6 +34,7 @@
 #include "svc/resume_ramp.hpp"
 #include "svc/source_selector.hpp"
 #include "svc/station_migration.hpp"
+#include "svc/switch_policy.hpp"
 #include "svc/tune_target_port.hpp"
 #include "svc_shell/locked_playback_memory.hpp"
 #include "svc_shell/locked_station_store.hpp"
@@ -54,7 +54,7 @@ struct RadioAccess {
 };
 
 /// What the services are built over.
-// uses-cert: stamp GOLD D652-3720-334D-F401
+// uses-cert: stamp GOLD 830C-D960-FD1C-2AE4
 struct ServicesSideParts {
     /// NVS seam; the services write only in their own namespace.
     boot_shell::IEspNvsApi& nvs;
@@ -68,23 +68,6 @@ struct ServicesSideParts {
     svc::IVolume& volume;
     /// The tuner; it may answer Unavailable until the radio exists.
     api::ITunerControl& tuner;
-    /// Delay of the calling task.
-    boot::IDelay& delay;
-};
-
-/// The wait of the selector after the mute, on the delay of the board.
-// uses-cert: stamp GOLD AE0A-2859-66D9-AFC3
-class SourceWait final : public svc::IWait {
-public:
-    /// The delay must outlive the wait.
-    // uses-cert: stamp GOLD 341E-4341-65AF-C21D
-    explicit SourceWait(boot::IDelay& delay) noexcept : delay_(delay) {}
-
-    /// Blocks the calling task for the given time.
-    void wait(core::Delay<core::ms> time) override;
-
-private:
-    boot::IDelay& delay_;
 };
 
 /// The saved station tuned through the tuner port of the radio, over as
@@ -186,14 +169,15 @@ struct LibrarySide {
 
 /// The ports of the selector and of the resume that the board does not give
 /// as they are.
-// uses-cert: stamp GOLD A9E3-25B6-DBF8-5698
+// uses-cert: stamp GOLD 7AFB-9F59-3928-6632
 struct ListeningAdapters {
     /// Builds them over the ports of the board and the saved state.
     ListeningAdapters(const ServicesSideParts& parts,
                       const svc::IPlaybackView& view) noexcept;
 
-    /// The wait after the mute.
-    SourceWait wait;
+    /// The change of source of the program in the image (v6): the DSP
+    /// crosses the input volumes, so nothing is muted around it.
+    svc::Crossfade switching;
     /// The saved station on the radio.
     TunerTarget tuner;
     /// No sound profiles yet.
@@ -205,7 +189,7 @@ struct ListeningAdapters {
 };
 
 /// The source selector and the resume of the saved state.
-// uses-cert: stamp GOLD 036B-35EB-8CCF-EC89
+// uses-cert: stamp GOLD 7195-DAF0-F8B9-EF17
 struct ListeningSide {
     /// Builds them; no command reaches the DSP nor the radio.
     ListeningSide(const ServicesSideParts& parts,
@@ -213,7 +197,7 @@ struct ListeningSide {
 
     /// Their adapters.
     ListeningAdapters adapters;
-    /// Changes of source: mute, wait, volume when due, route, unmute.
+    /// Changes of source: volume when due, route; the DSP crossfades.
     svc::SourceSelector selector;
     /// The selector as the resume sees it.
     compose::SelectorResume resumed;

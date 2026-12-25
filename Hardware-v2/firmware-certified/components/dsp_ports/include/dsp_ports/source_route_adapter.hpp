@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A069-8A4C-EA56-84DD
+// uses-cert: stamp-file GOLD 5C08-319E-CF17-1F81
 /// @file
 /// Routes a source of the services to the DSP selector.
 #pragma once
@@ -10,8 +10,9 @@
 
 namespace dsp_ports {
 
-/// Source route over the DSP task. It does not mute: svc::SourceSelector
-/// mutes around it.
+/// Source route over the DSP task. It does not mute: the DSP task crosses
+/// from the old input to the new one (svc::Crossfade is the selector's
+/// policy).
 // uses-cert: stamp GOLD 5330-CE2E-E14D-6E70
 class SourceRouteAdapter final : public svc::ISourceRoute {
 public:

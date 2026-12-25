@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD B5ED-F879-3ACE-9C3C
+// uses-cert: stamp-file GOLD 157C-95CB-D0CE-70EC
 /// @file
 /// The services as main/ composes them, over a fake board: DSP ports, tuner,
-/// NVS, delay and clock. Every command is written down in one log.
+/// NVS and clock. Every command is written down in one log.
 #pragma once
 
 #include "net_api/fake_mixer.hpp"
@@ -15,7 +15,6 @@
 
 #include "api/audio_control.hpp"
 #include "api/tuner_control.hpp"
-#include "boot/delay.hpp"
 #include "boot_shell/fake_esp_nvs_api.hpp"
 #include "core/monotonic_clock.hpp"
 #include "main_glue/main_glue_constants.hpp"
@@ -274,17 +273,8 @@ public:
     core::Instant<core::ms> time{core::Delay<core::ms>{0}};
 };
 
-/// A delay that does not wait.
-// uses-cert: stamp GOLD 96D0-6446-160C-A9A0
-class NoDelay final : public boot::IDelay {
-public:
-    /// Returns at once.
-    // uses-cert: stamp GOLD BAE5-17B7-59EA-667A
-    void wait(core::Delay<core::ms>) override {}
-};
-
 /// The fake board, which outlives a restart of the services.
-// uses-cert: stamp GOLD 10A5-4163-0318-2518
+// uses-cert: stamp GOLD 8C92-CB10-FD28-371E
 struct Board {
     Log log;
     boot_shell_test::FakeEspNvsApi nvs;
@@ -292,19 +282,18 @@ struct Board {
     FakeTuner tuner{log};
     FakeAudio audio;
     FakeUptime clock;
-    NoDelay delay;
 };
 
 /// The services and the ports of the routes over the board, loaded as at a
 /// start.
-// uses-cert: stamp GOLD 8C2B-0680-FDFB-DF4C
+// uses-cert: stamp GOLD 1176-03FC-9E1C-71CB
 struct Radio {
     /// Composes and loads.
-    // uses-cert: stamp GOLD C6BB-D925-C7D0-C2B4
+    // uses-cert: stamp GOLD BFE5-88E7-50BC-5DA0
     explicit Radio(Board& fake)
         : board(fake),
-          side({fake.nvs, fake.dsp, fake.dsp, fake.dsp, fake.dsp, fake.tuner,
-                fake.delay}),
+          side({fake.nvs, fake.dsp, fake.dsp, fake.dsp, fake.dsp,
+                fake.tuner}),
           ports({fake.tuner, fake.audio, side, fake.clock, mixer})
     {
         static_cast<void>(firmware::loadServices(side));

@@ -385,7 +385,7 @@ struct RoutePorts {
 
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
 /// stand between the routes and the tuner and DSP ports.
-// uses-cert: stamp GOLD 3643-8299-95C4-2716
+// uses-cert: stamp GOLD AF96-6BE7-34CB-D4E5
 struct AudioSide {
     /// Builds everything over the board; reads, writes and starts nothing.
     /// The upkeep work runs before the works of the services in the loop.

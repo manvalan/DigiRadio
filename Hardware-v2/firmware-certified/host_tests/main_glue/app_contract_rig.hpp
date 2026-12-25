@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C073-FD5E-5311-97B9
+// uses-cert: stamp-file GOLD 7141-6411-FC80-83E5
 /// @file
 /// The volume flow of the app over what main/ composes: the audio profile
 /// route, the recording port, the DSP ports and the DSP task on a fake chip.
@@ -120,12 +120,12 @@ struct Chip {
 };
 
 /// What main/ gives the services: the board and the DSP ports.
-// uses-cert: stamp GOLD D0CF-BAA4-9127-2E7E
+// uses-cert: stamp GOLD 9F2F-ECEC-C853-6BF2
 inline firmware::ServicesSideParts partsOf(glue_test::Board& board,
                                            Chip& chip, svc::IMute& mute)
 {
     return {board.nvs, chip.supply, chip.ports.route, mute,
-            chip.ports.volume, board.tuner, board.delay};
+            chip.ports.volume, board.tuner};
 }
 
 /// The radio as the app reaches it; the NVS of the board outlives it.

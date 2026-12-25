@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC7E-3B02-E871-34AC
+// uses-cert: stamp-file GOLD ED4B-6322-1090-39E0
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -204,7 +204,7 @@ RoutePorts::RoutePorts(RadioAccess& tuner, DspExchange& exchange,
 /// The DSP device is the one of the shared host; the Bluetooth has its own
 /// UART. The services sit on the ports of the DSP and on the tuner port that
 /// startAudio attaches to the radio.
-// uses-cert: stamp GOLD 2FDF-73F7-FCC6-CF5D
+// uses-cert: stamp GOLD B529-DA70-9E38-7300
 AudioSide::AudioSide(const ServicesParts& parts,
                      const analog_views::AnalogGateView& analog,
                      core::IPeriodic& upkeep)
@@ -213,7 +213,7 @@ AudioSide::AudioSide(const ServicesParts& parts,
       bt(parts.platform, parts.link.clock),
       services({parts.storage.nvs, analog, dsp.exchange.sources.route,
                 dsp.exchange.sources.mute, dsp.exchange.sources.volume,
-                tuner.restore, parts.link.delay}),
+                tuner.restore}),
       ports(tuner, dsp.exchange, services, parts.link.clock),
       loop(upkeep, services.jobs.list)
 {

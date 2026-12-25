@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF46-4096-7FDB-A46B
+// uses-cert: stamp-file GOLD FE86-57F3-5E3D-1352
 /// @file
 /// A selector over the fake ports, shared by its test files.
 #pragma once
@@ -24,20 +24,17 @@ const CallLog kSwitchWithRewrite{Call::Mute, Call::Wait, Call::Route,
                                  Call::Route, Call::Unmute};
 
 /// Fixture: a selector on FM over fake ports.
-// uses-cert: stamp GOLD 4BF1-56B3-1744-61D7
+// uses-cert: stamp GOLD ACE5-E16F-879A-42BD
 class SourceSelectorFixture : public ::testing::Test,
                               protected svc_test::FakeBoard {
 protected:
     svc::SourceSelector selector_{ports(), AudioSource::Fm};
 
     /// Routes the initial source, then forgets the calls made.
-    // uses-cert: stamp GOLD D789-F1BD-A96D-8F95
+    // uses-cert: stamp GOLD 1373-4D43-0023-0122
     void routeInitialSource()
     {
-        ASSERT_TRUE(selector_.sync().has_value());
-        log_.clear();
-        route_.routed.clear();
-        wait_.waited.clear();
+        svc_test::routeAndForget(*this, selector_);
     }
 };
 

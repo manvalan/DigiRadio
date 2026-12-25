@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 36EE-82EC-3B22-DE60
+// uses-cert: stamp-file GOLD 4796-FB6D-19A6-E447
 /// @file
 /// After an analog power-on the volume climbs from the start-up ceiling to
 /// the saved one, no higher than the resume ceiling.
@@ -183,7 +183,7 @@ TEST(ResumeRampGlue, TheSupplyOffEndsTheClimbAndTheNextOneStartsOver)
     EXPECT_EQ(volumes(board.log).front(), glue_test::kStartTenths);
 }
 
-// uses-cert: stamp GOLD 9F3F-06DC-66DA-4B42
+// uses-cert: stamp GOLD 7AE4-9A6C-FC0D-4EEF
 TEST(ResumeRampGlue, AChangeOfSourceDoesNotClimbAgain)
 {
     Board board;
@@ -195,7 +195,10 @@ TEST(ResumeRampGlue, AChangeOfSourceDoesNotClimbAgain)
     profile.source = api::AudioSource::Beep;
     ASSERT_TRUE(radio.ports.audio.apply(profile));
     radio.run(glue_test::kRampRounds);
-    EXPECT_EQ(radio.count("mute"), 1);
+    // The change was made, without the program mute (v6).
+    EXPECT_EQ(radio.count("route " + std::to_string(static_cast<int>(
+                  svc::AudioSource::Beep))), 1);
+    EXPECT_EQ(radio.count("mute"), 0);
     EXPECT_EQ(volumes(board.log), std::vector<int>{});
 }
 

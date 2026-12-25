@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69D8-8DE2-58CF-0E21
+// uses-cert: stamp-file GOLD 08D9-1209-2A3A-EBAE
 /// @file
 /// Composition of the services: the glue adapters and the groups, built in
 /// the order of the approved recipe (composizione-servizi.md, section 10).
@@ -104,12 +104,6 @@ std::optional<api::PlayRequest> programmeOf(
 }
 
 }  // namespace
-
-// uses-cert: stamp GOLD EEA9-0D1C-7BA6-EE77
-void SourceWait::wait(core::Delay<core::ms> time)
-{
-    delay_.wait(time);
-}
 
 // uses-cert: stamp GOLD 280C-4198-822A-7725
 std::expected<void, svc::TuneError> TunerTarget::tune(
@@ -238,24 +232,23 @@ LibrarySide::LibrarySide(boot_shell::IEspNvsApi& nvs)
 {
 }
 
-// uses-cert: stamp GOLD AB5B-DE13-7B07-C0BB
+// uses-cert: stamp GOLD 84E0-FD12-A3D5-C33F
 ListeningAdapters::ListeningAdapters(const ServicesSideParts& parts,
                                      const svc::IPlaybackView& view) noexcept
-    : wait(parts.delay),
-      tuner(parts.tuner),
+    : tuner(parts.tuner),
       chosen(view),
       cycle(parts.analog)
 {
 }
 
 /// The selector starts on FM; the resume then asks for the saved source.
-// uses-cert: stamp GOLD E687-40EE-76AC-5FC3
+// uses-cert: stamp GOLD A482-EC40-E48B-3C23
 ListeningSide::ListeningSide(const ServicesSideParts& parts,
                              svc_shell::LockedPlaybackMemory& playback)
     : adapters(parts, playback),
       selector(svc::SourcePorts{parts.route, parts.mute, parts.analog,
-                                adapters.wait, parts.volume, adapters.chosen,
-                                adapters.profile},
+                                adapters.switching, parts.volume,
+                                adapters.chosen, adapters.profile},
                svc::AudioSource::Fm),
       resumed(selector, playback),
       ramp(parts.volume),
