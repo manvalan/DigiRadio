@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B5E-2E73-6CFD-8AC0
+// uses-cert: stamp-file GOLD DF57-F55A-147C-C3C2
 /// @file
 /// Safe namespace and update state of the mirror job tests.
 #pragma once
@@ -9,6 +9,7 @@
 
 #include "boot/linked_network.hpp"
 
+#include "boot/production_newer_mark.hpp"
 #include "boot/safe_network_mirror.hpp"
 #include "boot/wifi_credential_source.hpp"
 #include "boot/wifi_roaming.hpp"
@@ -16,7 +17,7 @@
 namespace boot_test {
 
 /// What the safe namespace of the fake holds and was asked.
-// uses-cert: stamp GOLD C7B3-03DA-D421-D898
+// uses-cert: stamp GOLD 5E90-056B-3005-4F52
 struct SafeState {
     /// The network it holds, none at first.
     std::optional<boot::WifiCredentials> stored;
@@ -27,6 +28,9 @@ struct SafeState {
     /// Whether a store that succeeds changes what is held.
     bool sticks = true;
 
+    /// When set, every read fails with it.
+    std::optional<boot::CredError> unreadable;
+
     /// Reads asked.
     int reads = 0;
 
@@ -35,7 +39,7 @@ struct SafeState {
 };
 
 /// The safe namespace: its reader and its writer.
-// uses-cert: stamp GOLD ECE8-B6D4-687A-4FF2
+// uses-cert: stamp GOLD B577-8D3B-3144-F1C1
 class SafeFake final : public boot::IWifiCredentialSource,
                        public boot::ISafeNetworkMirror {
 public:
@@ -43,13 +47,14 @@ public:
     mutable SafeState state;
 
     /// The held network, or that there is none.
-    // uses-cert: stamp GOLD D69C-E43C-B1C1-4B88
+    // uses-cert: stamp GOLD 172C-7035-CDFB-757B
     [[nodiscard]] std::expected<boot::WifiCredentials, boot::CredError> read()
         const override
     {
         ++state.reads;
-        if (!state.stored) {
-            return std::unexpected(boot::CredError::SsidMissing);
+        if (state.unreadable || !state.stored) {
+            return std::unexpected(
+                state.unreadable.value_or(boot::CredError::SsidMissing));
         }
         return *state.stored;
     }
@@ -76,6 +81,62 @@ private:
             state.stored = network;
         }
     }
+};
+
+/// The mark in memory; a test can make its writes fail.
+// uses-cert: stamp GOLD 47B9-AB1D-AC81-3106
+class MarkFake final : public boot::IProductionNewerMark {
+public:
+    /// What is held.
+    boot::ProductionNewer held = boot::ProductionNewer::No;
+
+    /// Whether the writes fail.
+    bool broken = false;
+
+    /// The held mark.
+    // uses-cert: stamp GOLD 397F-11A0-AD27-2818
+    [[nodiscard]] boot::ProductionNewer read() const noexcept override
+    {
+        return held;
+    }
+
+    /// Holds Yes.
+    [[nodiscard]] std::expected<void, boot::MarkError>
+    // uses-cert: stamp GOLD 533E-1044-180F-C65B
+    set() noexcept override
+    {
+        return keep(boot::ProductionNewer::Yes);
+    }
+
+    /// Holds No.
+    [[nodiscard]] std::expected<void, boot::MarkError>
+    // uses-cert: stamp GOLD 783D-CE32-D69A-0923
+    clear() noexcept override
+    {
+        return keep(boot::ProductionNewer::No);
+    }
+
+private:
+    /// Takes the value unless told to fail.
+    // uses-cert: stamp GOLD BA81-E443-889C-DB22
+    [[nodiscard]] std::expected<void, boot::MarkError> keep(
+        boot::ProductionNewer newer) noexcept
+    {
+        if (broken) {
+            return std::unexpected(boot::MarkError::WriteFailed);
+        }
+        held = newer;
+        return {};
+    }
+};
+
+/// The safe namespace and the mark, as the job sees them.
+// uses-cert: stamp GOLD A230-D037-A072-3AC4
+struct SafeStore {
+    /// The reader and the writer of the safe namespace.
+    SafeFake safe;
+    /// The mark of a user save.
+    MarkFake newer;
 };
 
 /// The association of the station, which the test moves.

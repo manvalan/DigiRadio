@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBF5-6E5D-702F-9F3E
+// uses-cert: stamp-file GOLD 9739-88BB-92A0-C3D0
 /// @file
 /// The state of the copy, from the values of the job to those of the port.
 
@@ -23,9 +23,10 @@ constexpr auto kStates = std::to_array<State>({
     State::ValueNotCopyable,  // Unfit
     State::NotTried,     // OtaInProgress
     State::StoreFailed,  // StoreFailed
+    State::NotTried,     // SafeKept
 });
 static_assert(kStates.size() ==
-              std::to_underlying(boot::MirrorOutcome::StoreFailed) + 1U);
+              std::to_underlying(boot::MirrorOutcome::SafeKept) + 1U);
 
 }  // namespace
 

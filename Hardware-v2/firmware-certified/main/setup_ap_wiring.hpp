@@ -62,7 +62,7 @@ struct SetupApSide {
 };
 
 /// The copy of the proven network into the safe namespace.
-// uses-cert: stamp GOLD 7B9E-B0F6-49D0-634D
+// uses-cert: stamp GOLD E545-1D41-C692-49FC
 struct SafeCopySide {
     /// Builds it over the station, the safe reader and the status cell.
     explicit SafeCopySide(const WifiWorkParts& parts);

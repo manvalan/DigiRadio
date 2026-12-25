@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7A8-4717-2242-F36A
+// uses-cert: stamp-file GOLD E32B-F390-619F-0E55
 /// @file
 /// The settle time, the compare, the single write and the read back.
 
@@ -8,14 +8,14 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 79F8-CB50-548D-E5F8
+// uses-cert: stamp GOLD 5C44-ACDC-1D7F-8541
 SafeNetworkMirrorJob::SafeNetworkMirrorJob(
     const MirrorJobParts& parts) noexcept
     : parts_(parts)
 {
 }
 
-// uses-cert: stamp GOLD 01B8-8842-EF7B-2FF4
+// uses-cert: stamp GOLD B2B8-1622-8F32-147A
 void SafeNetworkMirrorJob::tick(core::Instant<core::ms> now)
 {
     const auto& network = parts_.joined.credentials();
@@ -31,7 +31,7 @@ void SafeNetworkMirrorJob::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 821D-8B4A-3B23-B697
+// uses-cert: stamp GOLD D8AC-3133-FFEE-8B25
 void SafeNetworkMirrorJob::restart() noexcept
 {
     upSince_.reset();
@@ -40,7 +40,7 @@ void SafeNetworkMirrorJob::restart() noexcept
 }
 
 /// Another join proves nothing about its network yet.
-// uses-cert: stamp GOLD E8A0-2D2F-788E-EC54
+// uses-cert: stamp GOLD E266-D9EC-5CEA-B18E
 void SafeNetworkMirrorJob::follow(JoinGeneration generation) noexcept
 {
     if (generation != seen_) {
@@ -49,7 +49,7 @@ void SafeNetworkMirrorJob::follow(JoinGeneration generation) noexcept
     }
 }
 
-// uses-cert: stamp GOLD BD6C-B4F6-10B9-8856
+// uses-cert: stamp GOLD 7F34-E04A-FA5D-4381
 void SafeNetworkMirrorJob::mark(core::Instant<core::ms> now) noexcept
 {
     if (!upSince_) {
@@ -57,7 +57,7 @@ void SafeNetworkMirrorJob::mark(core::Instant<core::ms> now) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 9920-C539-4594-4B6F
+// uses-cert: stamp GOLD 2D92-8BEE-0F2F-DF46
 bool SafeNetworkMirrorJob::settled(core::Instant<core::ms> now) const noexcept
 {
     return now - *upSince_ >= kMirrorSettle;
@@ -65,7 +65,7 @@ bool SafeNetworkMirrorJob::settled(core::Instant<core::ms> now) const noexcept
 
 /// An update leaves the copy for a later tick; every other end is final
 /// until the link drops or another join is made.
-// uses-cert: stamp GOLD B1F1-4902-F77A-9165
+// uses-cert: stamp GOLD C5D5-8DBD-FE19-D5F8
 void SafeNetworkMirrorJob::copy(const WifiCredentials& network)
 {
     if (parts_.ota.inProgress()) {
@@ -77,29 +77,56 @@ void SafeNetworkMirrorJob::copy(const WifiCredentials& network)
                                                  network.password().reveal());
     if (!image) {
         parts_.status.set(image.error());
-    } else if (holds(network)) {
+        return;
+    }
+    replace(*image);
+}
+
+/// The link is proven here: tick() calls no sooner.
+// uses-cert: stamp GOLD 20D2-70F7-98E5-350A
+void SafeNetworkMirrorJob::replace(const SafeCopyCredentials& image)
+{
+    const SafeCopyState held = stateOf(image.network());
+    if (held == SafeCopyState::Same) {
         parts_.status.set(MirrorOutcome::SameAlready);
+    } else if (!MirrorDecision::shouldCopy(held, parts_.store.newer.read(),
+                                           LinkProven::Yes)) {
+        parts_.status.set(MirrorOutcome::SafeKept);
     } else if (storeFailed_) {
         parts_.status.set(MirrorOutcome::StoreFailed);
     } else {
-        write(*image);
+        write(image);
     }
 }
 
-// uses-cert: stamp GOLD 6A5B-D931-0150-15F0
+/// A mark that cannot be cleared lets one more copy replace the network.
+// uses-cert: stamp GOLD F4BD-43A5-DB3B-822F
 void SafeNetworkMirrorJob::write(const SafeCopyCredentials& image)
 {
-    storeFailed_ = !parts_.mirror.store(image) || !holds(image.network());
-    parts_.status.set(storeFailed_ ? MirrorOutcome::StoreFailed
-                                   : MirrorOutcome::Copied);
+    storeFailed_ = !parts_.store.mirror.store(image) ||
+                   stateOf(image.network()) != SafeCopyState::Same;
+    if (storeFailed_) {
+        parts_.status.set(MirrorOutcome::StoreFailed);
+        return;
+    }
+    static_cast<void>(parts_.store.newer.clear());
+    parts_.status.set(MirrorOutcome::Copied);
 }
 
-/// A namespace that cannot be read holds no network.
-// uses-cert: stamp GOLD 80F9-A6C7-2FB8-7CBB
-bool SafeNetworkMirrorJob::holds(const WifiCredentials& network) const
+/// A storage that cannot be read may hold a network, so it counts as another
+/// one; anything else that reads as no network is nothing to keep.
+// uses-cert: stamp GOLD 9D2F-5608-A9EC-9D9A
+SafeCopyState SafeNetworkMirrorJob::stateOf(
+    const WifiCredentials& network) const
 {
-    const auto held = parts_.safe.read();
-    return held && sameNetwork(*held, network);
+    const auto held = parts_.store.safe.read();
+    if (held) {
+        return sameNetwork(*held, network) ? SafeCopyState::Same
+                                           : SafeCopyState::Different;
+    }
+    return held.error() == CredError::StoreUnavailable
+               ? SafeCopyState::Different
+               : SafeCopyState::Missing;
 }
 
 }  // namespace boot

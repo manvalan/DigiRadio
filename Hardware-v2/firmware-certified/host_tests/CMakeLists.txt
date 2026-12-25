@@ -163,7 +163,8 @@ add_library(boot_core
   ../components/boot_core/src/joined_network_record.cpp
   ../components/boot_core/src/mirror_status_cell.cpp
   ../components/boot_core/src/safe_network_mirror_job.cpp
-  ../components/boot_core/src/safe_copy_section.cpp)
+  ../components/boot_core/src/safe_copy_section.cpp
+  ../components/boot_core/src/marking_credential_sink.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
 
@@ -354,6 +355,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/passphrase_failure.cpp
   ../components/boot_shell/src/nvs_blob_store.cpp
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
+  ../components/boot_shell/src/nvs_production_newer_mark.cpp
   ../components/boot_shell/src/wifi_station.cpp
   ../components/boot_shell/src/wifi_config_field.cpp
   ../components/boot_shell/src/esp_wifi_roaming.cpp
@@ -4729,3 +4731,28 @@ target_link_libraries(saved_network_join_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME saved_network_join_tests
   COMMAND saved_network_join_tests)
+
+add_executable(mirror_decision_tests boot_core/mirror_decision_tests.cpp)
+target_link_libraries(mirror_decision_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME mirror_decision_tests COMMAND mirror_decision_tests)
+
+add_executable(marking_credential_sink_tests
+  boot_core/marking_credential_sink_tests.cpp)
+target_link_libraries(marking_credential_sink_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME marking_credential_sink_tests
+  COMMAND marking_credential_sink_tests)
+
+add_executable(nvs_production_newer_mark_tests
+  boot_shell/nvs_production_newer_mark_tests.cpp)
+target_link_libraries(nvs_production_newer_mark_tests
+  PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_production_newer_mark_tests
+  COMMAND nvs_production_newer_mark_tests)
+
+add_executable(newer_safe_network_tests
+  composition/newer_safe_network_tests.cpp)
+target_link_libraries(newer_safe_network_tests
+  PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME newer_safe_network_tests COMMAND newer_safe_network_tests)

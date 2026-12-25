@@ -22,6 +22,7 @@ idf_component_register(SRCS "src/safe_image_scanner.cpp" "src/slot_info.cpp" "sr
         "src/section_value.cpp"
         "src/unserved_endpoint.cpp"
         "src/announcing_credential_sink.cpp"
+        "src/marking_credential_sink.cpp"
         "src/credential_revision_cell.cpp"
         "src/saved_credentials_join.cpp"
         "src/board_ap_secret.cpp"

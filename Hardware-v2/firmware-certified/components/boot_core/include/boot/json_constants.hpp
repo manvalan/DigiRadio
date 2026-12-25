@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4AC6-B03F-510D-FB9F
+// uses-cert: stamp-file GOLD 8BC4-B816-9F24-1154
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -474,5 +474,6 @@ constexpr char kJsonCopySameAlready[] = "same_already";
 constexpr char kJsonCopyTooLong[] = "too_long";
 constexpr char kJsonCopyOtaInProgress[] = "ota_in_progress";
 constexpr char kJsonCopyStoreFailed[] = "store_failed";
+constexpr char kJsonCopySafeKept[] = "safe_kept";
 
 }  // namespace boot

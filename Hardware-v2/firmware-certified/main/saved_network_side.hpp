@@ -16,7 +16,7 @@ struct WifiWorkParts;
 /// The scan by name for each saved network, which the station asks before a
 /// retry, the gate that keeps it off while the board is busy, and the report
 /// of where the joined network is stored.
-// uses-cert: stamp GOLD E51F-08FD-9588-E49C
+// uses-cert: stamp GOLD B612-503F-6902-9409
 struct SavedNetworkSide {
     /// Builds it over the shared scan, the saved networks, the update state
     /// and the association of the station, and gives the station its plan.

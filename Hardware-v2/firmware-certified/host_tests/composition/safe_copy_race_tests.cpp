@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37A5-AE17-FC2D-AE3F
+// uses-cert: stamp-file GOLD 3D6B-4D1B-C9AC-6155
 /// @file
 /// The start of board one: a save from the app arrives while the first join
 /// is in flight, and the safe copy must still settle. The station, the rejoin
@@ -48,10 +48,11 @@ struct StationRig {
 };
 
 /// The two Wi-Fi namespaces and the update state.
-// uses-cert: stamp GOLD 54CE-BE9C-3BFC-A233
+// uses-cert: stamp GOLD F4D7-4B7E-2919-F6E7
 struct Namespaces {
     boot_test::SafeFake prod;
     boot_test::SafeFake safe;
+    boot_test::MarkFake newer;
     boot_test::UpdateFake update;
 };
 
@@ -64,7 +65,7 @@ struct Cells {
 };
 
 /// The Wi-Fi task of the board, with the safe network already stored.
-// uses-cert: stamp GOLD 390C-60F8-55B0-BF52
+// uses-cert: stamp GOLD 28D2-0C1F-C1DE-2610
 class SafeCopyRaceTest : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 6305-100F-7E4D-3A7D
@@ -85,10 +86,11 @@ protected:
     /// The boot joins the safe network; the production one is saved while
     /// that join is in flight, and the driver refuses new settings until the
     /// address arrives. Then the link holds for the settle time.
-    // uses-cert: stamp GOLD CAB9-6FC8-07D9-E534
+    // uses-cert: stamp GOLD 7A2B-F534-01CE-FAAF
     void startAndSave(const char* prodSsid)
     {
         stores_.prod.state.stored = network(prodSsid);
+        stores_.newer.held = boot::ProductionNewer::Yes;
         ASSERT_TRUE(
             wifi_.station.connect(*stores_.safe.state.stored).has_value());
         tickAt(Delay{0});
@@ -136,18 +138,20 @@ protected:
     }
 
     /// Asks for the other network while the driver keeps its address.
-    // uses-cert: stamp GOLD 769F-E10C-A601-B61E
+    // uses-cert: stamp GOLD 3CDB-EF8E-0E0D-654B
     [[nodiscard]] bool joinNewer()
     {
+        stores_.newer.held = boot::ProductionNewer::Yes;
         return wifi_.station
             .connect(network(boot_shell_test::kNewerTestSsid))
             .has_value();
     }
 
     /// Asks for the same network with another password while online.
-    // uses-cert: stamp GOLD C737-6A50-1705-9EB2
+    // uses-cert: stamp GOLD 3B0F-2701-784A-49A6
     [[nodiscard]] bool joinWithNewPassword()
     {
+        stores_.newer.held = boot::ProductionNewer::Yes;
         return wifi_.station
             .connect(*boot::WifiCredentials::create(
                 boot_shell_test::kTestSsid, kChangedNetworkWord))
@@ -169,7 +173,9 @@ protected:
     boot::SavedCredentialsJoin rejoin_{cells_.revisions, stores_.prod,
                                        wifi_.station, cells_.presence};
     boot::SafeNetworkMirrorJob job_{{wifi_.station, wifi_.station.joined(),
-                                     wifi_.linked, stores_.safe, stores_.safe,
+                                     wifi_.linked,
+                                     {stores_.safe, stores_.safe,
+                                      stores_.newer},
                                      stores_.update, cells_.status}};
 };
 

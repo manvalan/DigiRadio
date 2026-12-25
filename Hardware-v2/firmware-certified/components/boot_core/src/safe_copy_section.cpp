@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 346F-3695-757A-9700
+// uses-cert: stamp-file GOLD 89FF-73BC-B334-BC1E
 /// @file
 /// Health section of the copy of the network into the safe namespace.
 
@@ -25,9 +25,10 @@ constexpr auto kCopyNames = std::to_array<std::string_view>({
     kJsonCopyTooLong,
     kJsonCopyOtaInProgress,
     kJsonCopyStoreFailed,
+    kJsonCopySafeKept,
 });
 static_assert(kCopyNames.size() ==
-              std::to_underlying(MirrorOutcome::StoreFailed) + 1U);
+              std::to_underlying(MirrorOutcome::SafeKept) + 1U);
 
 /// Whether the safe image holds the network in use.
 // uses-cert: stamp GOLD 1F82-E80F-4367-1739
