@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DA6-9E91-40CA-3BD2
+// uses-cert: stamp-file GOLD 67C9-B8A1-1246-F566
 /// @file
 /// Byte layout of the stored active state.
 
@@ -199,11 +199,11 @@ std::expected<ActiveSoundState, RecordError> stateIn(Bytes payload,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6C2F-9D0D-130C-56C9
+// uses-cert: stamp GOLD D55A-B22C-9717-2B18
 std::vector<std::uint8_t> ActiveSoundRecord::encode(
     const ActiveSoundState& state)
 {
-    Record record = openRecord(RecordKind::ActiveSound);
+    Record record = openRecord(SoundRecordKind::ActiveSound);
     appendSceneName(record, state.scene);
     appendCurveName(record, state.curve);
     record.push_back(byteOf(kStoredPowers, state.optical));
@@ -211,11 +211,11 @@ std::vector<std::uint8_t> ActiveSoundRecord::encode(
     return sealedRecord(record);
 }
 
-// uses-cert: stamp GOLD 8248-5D00-BCD5-EC01
+// uses-cert: stamp GOLD 2665-BF39-63BB-7D6A
 std::expected<ActiveSoundState, RecordError> ActiveSoundRecord::decode(
     std::span<const std::uint8_t> bytes)
 {
-    return payloadOf(bytes, RecordKind::ActiveSound)
+    return payloadOf(bytes, SoundRecordKind::ActiveSound)
         .and_then([bytes](Bytes payload) {
             return stateIn(payload, bytes[kRecordVersionOffset]);
         });

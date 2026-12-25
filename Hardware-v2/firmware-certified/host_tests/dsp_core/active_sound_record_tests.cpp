@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5B1-F491-D464-CB09
+// uses-cert: stamp-file GOLD 861C-E378-9876-9438
 /// @file
 /// Host tests of the stored form of the active sound state.
 
@@ -72,10 +72,10 @@ ActiveSoundState customState()
 }
 
 /// The payload of another record: what lies between its header and CRC.
-// uses-cert: stamp GOLD CFB6-2A47-C19B-B8EB
+// uses-cert: stamp GOLD 2631-39B2-7D9E-009F
 Bytes payloadIn(const Bytes& record)
 {
-    return {record.begin() + dsp::kRecordHeaderBytes,
+    return {record.begin() + dsp::kSoundRecordHeaderBytes,
             record.end() - dsp::kRecordCrcBytes};
 }
 

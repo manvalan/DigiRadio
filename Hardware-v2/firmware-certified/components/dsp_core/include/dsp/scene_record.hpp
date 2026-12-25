@@ -16,7 +16,7 @@
 namespace dsp {
 
 /// Turns a scene, or a cleared slot, into the bytes that are stored.
-// uses-cert: stamp GOLD 080D-CD48-93EE-C637
+// uses-cert: stamp GOLD 09A3-B42E-F137-6402
 struct SceneRecord {
     /// The record of the scene. Mutes and the speaker level are left out.
     [[nodiscard]] static std::vector<std::uint8_t> encode(

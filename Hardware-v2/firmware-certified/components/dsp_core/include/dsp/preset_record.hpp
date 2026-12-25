@@ -16,7 +16,7 @@
 namespace dsp {
 
 /// Turns a preset, or a cleared slot, into the bytes that are stored.
-// uses-cert: stamp GOLD 6432-CCC5-9FE5-E737
+// uses-cert: stamp GOLD 449F-FE86-F2E3-CA73
 struct PresetRecord {
     /// The record of the preset.
     [[nodiscard]] static std::vector<std::uint8_t> encode(

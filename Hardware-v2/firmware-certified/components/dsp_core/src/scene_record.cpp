@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B42-E8CB-76FF-9568
+// uses-cert: stamp-file GOLD ACC5-EF93-971B-2E85
 /// @file
 /// Byte layout of a stored scene.
 
@@ -129,10 +129,10 @@ std::expected<std::optional<MixScene>, RecordError> sceneOf(Bytes payload)
 
 }  // namespace
 
-// uses-cert: stamp GOLD AE46-CFD2-A872-F134
+// uses-cert: stamp GOLD 2B38-C251-6BE6-F821
 std::vector<std::uint8_t> SceneRecord::encode(const mixer::MixScene& scene)
 {
-    Record record = openRecord(RecordKind::Scene);
+    Record record = openRecord(SoundRecordKind::Scene);
     appendPayload(record, scene);
     return sealedRecord(record);
 }
@@ -165,17 +165,17 @@ std::optional<mixer::MixScene> SceneRecord::fromPayload(
         });
 }
 
-// uses-cert: stamp GOLD 068E-B70C-3494-5CDF
+// uses-cert: stamp GOLD 2650-7734-C5F1-F68F
 std::vector<std::uint8_t> SceneRecord::empty()
 {
-    return sealedRecord(openRecord(RecordKind::Scene));
+    return sealedRecord(openRecord(SoundRecordKind::Scene));
 }
 
 std::expected<std::optional<mixer::MixScene>, RecordError>
-// uses-cert: stamp GOLD 5FB2-CDB9-497C-DC2F
+// uses-cert: stamp GOLD 4AF7-9E5D-C70B-6A7B
 SceneRecord::decode(std::span<const std::uint8_t> bytes)
 {
-    return payloadOf(bytes, RecordKind::Scene).and_then(sceneOf);
+    return payloadOf(bytes, SoundRecordKind::Scene).and_then(sceneOf);
 }
 
 }  // namespace dsp

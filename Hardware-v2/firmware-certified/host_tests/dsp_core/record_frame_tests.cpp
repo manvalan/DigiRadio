@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 234D-3383-E69C-596E
+// uses-cert: stamp-file GOLD BA00-9913-20D2-8E4A
 /// @file
 /// Host tests of the frame of the stored sound records.
 
@@ -14,22 +14,22 @@ namespace {
 
 using namespace record_test;
 using dsp::RecordError;
-using dsp::RecordKind;
+using dsp::SoundRecordKind;
 
 /// A sealed scene record holding the test payload.
-// uses-cert: stamp GOLD B606-9C14-3C2F-65F7
+// uses-cert: stamp GOLD F7E2-C3B0-24E6-AF50
 Bytes sealedPayload()
 {
-    Bytes bytes = dsp::openRecord(RecordKind::Scene);
+    Bytes bytes = dsp::openRecord(SoundRecordKind::Scene);
     bytes.insert(bytes.end(), kPayload.begin(), kPayload.end());
     return dsp::sealedRecord(bytes);
 }
 
 /// The error of reading the bytes as a scene record.
-// uses-cert: stamp GOLD 1DB6-1166-1270-77D1
+// uses-cert: stamp GOLD 5087-89AD-D459-7265
 RecordError refusalOf(const Bytes& bytes)
 {
-    return dsp::payloadOf(bytes, RecordKind::Scene).error();
+    return dsp::payloadOf(bytes, SoundRecordKind::Scene).error();
 }
 
 }  // namespace
@@ -44,12 +44,12 @@ TEST(RecordFrame, TheRecordIsKindVersionPayloadAndCrc)
     EXPECT_EQ(bytes[dsp::kRecordVersionOffset], dsp::kRecordVersion);
 }
 
-// uses-cert: stamp GOLD 4409-F377-C075-AB45
+// uses-cert: stamp GOLD AD03-5E29-1B07-054C
 TEST(RecordFrame, ThePayloadComesBack)
 {
     const Bytes bytes = sealedPayload();
 
-    const auto payload = dsp::payloadOf(bytes, RecordKind::Scene);
+    const auto payload = dsp::payloadOf(bytes, SoundRecordKind::Scene);
 
     ASSERT_TRUE(payload.has_value());
     EXPECT_TRUE(std::ranges::equal(*payload, kPayload));
@@ -65,12 +65,12 @@ TEST(RecordFrame, AnyDamagedByteIsCorrupt)
     }
 }
 
-// uses-cert: stamp GOLD CCB1-8FB6-1AD6-D9CA
+// uses-cert: stamp GOLD 8E3D-E9CB-55C2-FBC1
 TEST(RecordFrame, AShortRecordIsCorrupt)
 {
     EXPECT_EQ(refusalOf(truncated(sealedPayload())), RecordError::Corrupt);
     EXPECT_EQ(refusalOf(Bytes{}), RecordError::Corrupt);
-    EXPECT_EQ(refusalOf(dsp::openRecord(RecordKind::Scene)),
+    EXPECT_EQ(refusalOf(dsp::openRecord(SoundRecordKind::Scene)),
               RecordError::Corrupt);
 }
 

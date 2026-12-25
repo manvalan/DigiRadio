@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8CD-A02C-EF49-C3DA
+// uses-cert: stamp-file GOLD 42D0-246F-70B6-1EBF
 /// @file
 /// The frame every stored sound record has, and the tables that give each
 /// stored choice a byte of its own. Pure functions.
@@ -26,7 +26,7 @@ enum class RecordError : std::uint8_t {
 };
 
 /// A record of that kind with no payload yet, to append it to.
-[[nodiscard]] std::vector<std::uint8_t> openRecord(RecordKind kind);
+[[nodiscard]] std::vector<std::uint8_t> openRecord(SoundRecordKind kind);
 
 /// The record closed by its CRC-32.
 [[nodiscard]] std::vector<std::uint8_t> sealedRecord(
@@ -35,7 +35,7 @@ enum class RecordError : std::uint8_t {
 /// The payload of a whole record of that kind. The CRC-32 is checked first:
 /// only undamaged bytes can say that they are newer.
 [[nodiscard]] std::expected<std::span<const std::uint8_t>, RecordError>
-payloadOf(std::span<const std::uint8_t> record, RecordKind kind);
+payloadOf(std::span<const std::uint8_t> record, SoundRecordKind kind);
 
 /// The byte that stands for a choice: its place in the table. The table
 /// holds every choice, and its order is part of the stored format.

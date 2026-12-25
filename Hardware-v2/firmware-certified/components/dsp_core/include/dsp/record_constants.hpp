@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 588C-02E2-5087-60C1
+// uses-cert: stamp-file GOLD B0FF-79B6-5397-18D3
 /// @file
 /// The frame of the stored sound records: kind, version, payload and the
 /// CRC-32 (little endian) of all the bytes before it. Values only: no
@@ -11,7 +11,7 @@
 namespace dsp {
 
 /// First byte of a record: what it holds.
-enum class RecordKind : std::uint8_t {
+enum class SoundRecordKind : std::uint8_t {
     Scene = 'S',
     Preset = 'P',
     ActiveSound = 'A',
@@ -33,13 +33,13 @@ constexpr std::size_t kRecordKindOffset = 0;
 constexpr std::size_t kRecordVersionOffset = 1;
 
 /// Bytes before the payload.
-constexpr std::size_t kRecordHeaderBytes = 2;
+constexpr std::size_t kSoundRecordHeaderBytes = 2;
 
 /// Bytes of the CRC-32 that closes a record.
 constexpr std::size_t kRecordCrcBytes = 4;
 
 /// Bytes of a record beside its payload.
 constexpr std::size_t kRecordFrameBytes =
-    kRecordHeaderBytes + kRecordCrcBytes;
+    kSoundRecordHeaderBytes + kRecordCrcBytes;
 
 }  // namespace dsp

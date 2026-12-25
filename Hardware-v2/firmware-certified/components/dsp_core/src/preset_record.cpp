@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A799-9717-660F-8E26
+// uses-cert: stamp-file GOLD C75B-74C7-346A-A94A
 /// @file
 /// Byte layout of a stored preset.
 
@@ -102,10 +102,10 @@ std::expected<std::optional<EqPreset>, RecordError> presetOf(Bytes payload)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C050-78A9-8012-3B4D
+// uses-cert: stamp GOLD 24C5-C939-B6A2-0B6D
 std::vector<std::uint8_t> PresetRecord::encode(const EqPreset& preset)
 {
-    Record record = openRecord(RecordKind::Preset);
+    Record record = openRecord(SoundRecordKind::Preset);
     appendName(record, preset.name);
     appendBands(record, preset.curve);
     return sealedRecord(record);
@@ -141,17 +141,17 @@ std::optional<EqCurve> PresetRecord::fromBands(
     return EqCurve(curve);
 }
 
-// uses-cert: stamp GOLD 8679-D379-53A6-FB26
+// uses-cert: stamp GOLD E850-B0FD-2B35-F4C0
 std::vector<std::uint8_t> PresetRecord::empty()
 {
-    return sealedRecord(openRecord(RecordKind::Preset));
+    return sealedRecord(openRecord(SoundRecordKind::Preset));
 }
 
-// uses-cert: stamp GOLD D0E0-B77E-2F1B-73BF
+// uses-cert: stamp GOLD 9AF5-406B-90D2-4915
 std::expected<std::optional<EqPreset>, RecordError> PresetRecord::decode(
     std::span<const std::uint8_t> bytes)
 {
-    return payloadOf(bytes, RecordKind::Preset).and_then(presetOf);
+    return payloadOf(bytes, SoundRecordKind::Preset).and_then(presetOf);
 }
 
 }  // namespace dsp
