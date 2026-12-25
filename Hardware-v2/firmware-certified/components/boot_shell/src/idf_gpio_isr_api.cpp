@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F946-F72F-E3E7-8E31
+// uses-cert: stamp-file GOLD EFAC-1AAF-00DA-5411
 /// @file
 /// ESP-IDF forwarder of the edge interrupt. The handler only reads the level
 /// and the time and writes them into the ring; gpio_get_level is in IRAM by
@@ -49,17 +49,18 @@ esp_err_t installService() noexcept
 }
 
 /// The handler of the pin on both edges.
-// uses-cert: stamp GOLD D64A-3536-11C5-830A
+// uses-cert: stamp GOLD 6FEB-5135-9888-6BDD
 esp_err_t attach(Watch& watch) noexcept
 {
     esp_err_t code = installService();
     if (code == ESP_OK) {
         code = gpio_set_intr_type(watch.pin, GPIO_INTR_ANYEDGE);
     }
-    if (code == ESP_OK) {
-        code = gpio_isr_handler_add(watch.pin, &onEdge, &watch);
-    }
-    return code == ESP_OK ? gpio_intr_enable(watch.pin) : code;
+    // Adding the handler enables the interrupt; it is the last call, so a
+    // failure never leaves a handler over memory given back.
+    return code == ESP_OK
+               ? gpio_isr_handler_add(watch.pin, &onEdge, &watch)
+               : code;
 }
 
 }  // namespace
