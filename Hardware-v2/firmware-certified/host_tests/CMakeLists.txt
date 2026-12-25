@@ -1779,6 +1779,7 @@ add_library(net_api
   ../components/net_api/src/route_features.cpp
   ../components/net_api/src/safe_ap_name.cpp
   ../components/net_api/src/version_codec.cpp
+  ../components/net_api/src/page_source_status.cpp
   ../components/net_api/src/version_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock

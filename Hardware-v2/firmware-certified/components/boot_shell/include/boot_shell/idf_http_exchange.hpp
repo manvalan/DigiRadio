@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8156-F0BB-2AC0-7D89
+// uses-cert: stamp-file GOLD 0B8D-A59C-E6CD-FA0B
 /// @file
 /// ESP-IDF implementation of one HTTP exchange. Compiled for the target only.
 #pragma once
@@ -17,7 +17,7 @@ struct httpd_req;
 namespace boot_shell {
 
 /// Wraps the request that the ESP-IDF server hands to a handler.
-// uses-cert: stamp GOLD 3EE1-2B12-63A8-BBFC
+// uses-cert: stamp GOLD EE8A-690C-26AB-4163
 class IdfHttpExchange final : public IEspHttpExchange {
 public:
     /// Wraps the request, which the server keeps alive while it is served.
@@ -44,7 +44,7 @@ public:
     [[nodiscard]] EspResult<void> setContentType(ContentType type) override;
 
     /// True when the request has the header with this value.
-    [[nodiscard]] bool headerIs(std::string_view name,
+    [[nodiscard]] bool headerIs(const char* name,
                                 std::string_view value) const override;
 
     /// Copies the value and adds it as the ETag header.

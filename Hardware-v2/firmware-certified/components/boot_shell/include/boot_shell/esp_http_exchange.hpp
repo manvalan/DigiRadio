@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C35-C426-9515-4486
+// uses-cert: stamp-file GOLD 2E5C-AF3E-38B2-234D
 /// @file
 /// One HTTP request and its answer, as the ESP-IDF server hands it over.
 #pragma once
@@ -15,7 +15,7 @@
 namespace boot_shell {
 
 /// The request being served. Reading the body consumes it block by block.
-// uses-cert: stamp GOLD 79FC-5D53-3588-9BFC
+// uses-cert: stamp GOLD 2860-5790-2B10-EE51
 class IEspHttpExchange {
 public:
     /// Lets the concrete exchange release its resources.
@@ -41,8 +41,9 @@ public:
     [[nodiscard]] virtual EspResult<void> setContentType(
         ContentType type) = 0;
 
-    /// True when the request carries the header with exactly this value.
-    [[nodiscard]] virtual bool headerIs(std::string_view name,
+    /// True when the request carries the header with exactly this value,
+    /// at most kEntityTagMaxChars long. The name has static storage.
+    [[nodiscard]] virtual bool headerIs(const char* name,
                                         std::string_view value) const = 0;
 
     /// Adds the ETag header, before the answer starts. The exchange keeps a

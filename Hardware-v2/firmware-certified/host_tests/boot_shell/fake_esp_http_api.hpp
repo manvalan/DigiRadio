@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FE9-1B55-C619-8A3D
+// uses-cert: stamp-file GOLD 94DF-E24A-6AEA-1078
 /// @file
 /// Fake HTTP server seam of the boot-shell tests. Routes are kept in a list;
 /// a request delivered by a test reaches the handler of its route, as the
@@ -61,7 +61,7 @@ struct StreamRecord {
 };
 
 /// One request as the fake server holds it.
-// uses-cert: stamp GOLD E190-42DC-0B19-26C3
+// uses-cert: stamp GOLD 623C-8B8E-ACCC-E493
 class FakeHttpExchange final : public boot_shell::IEspHttpExchange {
 public:
     /// Starts a request whose body is the given text.
@@ -77,7 +77,7 @@ public:
     std::map<std::string, std::string, std::less<>> headers;
 
     /// True when headers holds the name with this value.
-    [[nodiscard]] bool headerIs(std::string_view name,
+    [[nodiscard]] bool headerIs(const char* name,
                                 std::string_view value) const override;
 
     /// Records the ETag.

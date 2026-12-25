@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2687-B50B-2994-2848
+// uses-cert: stamp-file GOLD D51D-25F9-6779-522D
 /// @file
 /// The file of the radio page on U3: its name, its limit and the layout of
 /// the envelope that goes before the gzip page.
@@ -8,6 +8,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
+
+#include "api/page_source_constants.hpp"
 
 namespace net_shell {
 
@@ -36,7 +38,7 @@ constexpr std::size_t kPageLengthOffset = 8;
 constexpr std::size_t kPageCrcOffset = 12;
 
 /// Hex digits of a page tag.
-constexpr std::size_t kPageTagDigits = 8;
+constexpr std::size_t kPageTagDigits = api::kPageTagChars;
 
 /// Characters of a page tag in quotes, as an ETag.
 constexpr std::size_t kQuotedTagChars = kPageTagDigits + 2;
