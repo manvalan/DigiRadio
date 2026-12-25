@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C08-319E-CF17-1F81
+// uses-cert: stamp-file GOLD 5458-2AB8-7A80-4196
 /// @file
 /// Routes a source of the services to the DSP selector.
 #pragma once
@@ -10,10 +10,13 @@
 
 namespace dsp_ports {
 
+/// Selector input that carries the source; the tuner is the radio input.
+[[nodiscard]] dsp::SourceIndex dspSourceOf(svc::AudioSource source);
+
 /// Source route over the DSP task. It does not mute: the DSP task crosses
 /// from the old input to the new one (svc::Crossfade is the selector's
 /// policy).
-// uses-cert: stamp GOLD 7516-FC6A-F2B4-28F9
+// uses-cert: stamp GOLD ABDE-AA7D-ABFC-F00A
 class SourceRouteAdapter final : public svc::ISourceRoute {
 public:
     /// The mailbox of the DSP task must outlive the adapter.

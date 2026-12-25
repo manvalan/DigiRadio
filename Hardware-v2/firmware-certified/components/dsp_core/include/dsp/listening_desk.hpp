@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75FB-3615-B413-9C53
+// uses-cert: stamp-file GOLD B97E-EC70-9620-B324
 /// @file
 /// What the listener hears on program v6: one input or the beep.
 #pragma once
@@ -36,11 +36,14 @@ struct DeskPorts {
     const ICoreProbe& probe;
 };
 
+/// The input of a source that is not the beep.
+[[nodiscard]] MixerInput inputOf(SourceIndex source);
+
 /// Owner of the input volumes of the running program: the listened input is
 /// the only open one, at the level the user gave it. It belongs to the task
 /// that owns the bus. It never touches the source mute: a change asked while
 /// the source is muted is heard at the unmute.
-// uses-cert: stamp GOLD A456-24F6-7B57-B90F
+// uses-cert: stamp GOLD 2E80-91D0-388A-B9AA
 class ListeningDesk {
 public:
     /// The state of a downloaded program: the radio is listened, every input
@@ -56,10 +59,9 @@ public:
     /// failure the level it had stays.
     std::expected<void, DspError> trim(const SetSourceTrim& wanted);
 
-    /// Call after each download: the program listens to the radio again, at
-    /// the level the radio was given. At 0 dB, the level of the image, it
-    /// writes nothing.
-    std::expected<void, DspError> restore();
+    /// Call after each download: the chip holds the scene of the image and
+    /// nothing is part way. Nothing is written; the levels given are kept.
+    void downloaded() noexcept;
 
     /// The levels given, held in the range of a trim.
     [[nodiscard]] InputLevels levels() const;

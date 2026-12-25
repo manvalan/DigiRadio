@@ -1,0 +1,158 @@
+// uses-cert: stamp-file GOLD 16E5-0BBF-4BA0-24CB
+/// @file
+/// Host tests of the sound written on a new program: it opens no output,
+/// and the radio is never heard unless it is the source listened.
+
+#include <algorithm>
+
+#include <gtest/gtest.h>
+
+#include "chip_scene.hpp"
+#include "desk_bench.hpp"
+#include "desk_test_constants.hpp"
+#include "dsp/factory_presets.hpp"
+#include "dsp/factory_scenes.hpp"
+#include "dsp/speaker_correction.hpp"
+#include "mixing_bench.hpp"
+#include "sound_test_constants.hpp"
+#include "strip_test_constants.hpp"
+
+namespace {
+
+using namespace dsp::test;
+using dsp::MixerInput;
+using dsp::MixerOutput;
+using dsp::SourceIndex;
+using dsp::mixer::FactoryScene;
+using dsp::mixer::OutputPower;
+
+/// The desk of the scenes over a chip that just downloaded its program.
+// uses-cert: stamp GOLD CDD5-C0AE-CCF8-DA89
+struct RestoreBench : DeskBench {
+    // uses-cert: stamp GOLD 16B8-858E-E5FD-D21B
+    RestoreBench()
+    {
+        preload(chip.bus, dsp::mixer::factoryScene(FactoryScene::Radio));
+    }
+
+    /// The stored sound of a factory scene and the saved source.
+    // uses-cert: stamp GOLD 529D-2FE3-F425-1E0A
+    void seed(FactoryScene which, OutputPower optical, SourceIndex source)
+    {
+        mixing.scenes.seed({dsp::mixer::factoryScene(which), std::nullopt,
+            dsp::factoryCurve(dsp::FactoryPreset::Neutral), std::nullopt,
+            optical, source,
+            {dsp::SpeakerCorrection::flat(MixerOutput::BtSpeaker),
+             dsp::SpeakerCorrection::flat(MixerOutput::Toslink),
+             dsp::SpeakerCorrection::flat(MixerOutput::Esp32)}});
+    }
+
+    /// Whether the words of the radio input only ever fell, to closed:
+    /// the program ships it open, and it is ramped down.
+    // uses-cert: stamp GOLD 7097-B337-8E9B-7B56
+    bool radioOnlyClosed()
+    {
+        const auto written = words(kDeskRadioCell);
+        return std::ranges::is_sorted(written, std::ranges::greater{})
+            && (written.empty() || written.back() == kWordClosedGain);
+    }
+
+    dsp::FeatureApplier features{banks};
+    MixingBench mixing{{chip.safeload, chip.bus, chip.delay, desk, features,
+                        banks, inputs}};
+};
+
+}  // namespace
+
+// uses-cert: stamp GOLD 01C1-4B4F-C876-02B9
+TEST(SoundRestore, TheFactorySoundIsAlreadyOnANewProgram)
+{
+    RestoreBench bench;
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    EXPECT_TRUE(bench.chip.log.empty());
+}
+
+// uses-cert: stamp GOLD CE4A-6281-4040-5446
+TEST(SoundRestore, AStoredSourceOtherThanTheRadioNeverOpensTheRadio)
+{
+    RestoreBench bench;
+    bench.seed(FactoryScene::Bluetooth, OutputPower::Off,
+        SourceIndex::Bluetooth);
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    EXPECT_EQ(bench.held(MixerInput::Bluetooth), kWordPassing);
+    ASSERT_TRUE(bench.mixing.scenes.listen(SourceIndex::Bluetooth));
+    EXPECT_TRUE(bench.radioOnlyClosed());
+    EXPECT_EQ(bench.held(MixerInput::Radio), kWordClosedGain);
+}
+
+/// The record is written late: the saved source can be newer than it.
+// uses-cert: stamp GOLD BA5B-BE8C-E493-0C88
+TEST(SoundRestore, ASceneWithoutTheSavedSourceGivesThatSourceAlone)
+{
+    RestoreBench bench;
+    bench.seed(FactoryScene::Radio, OutputPower::Off,
+        SourceIndex::Bluetooth);
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    EXPECT_EQ(bench.held(MixerInput::Radio), kWordClosedGain);
+    EXPECT_EQ(bench.held(MixerInput::Bluetooth), kWordPassing);
+    EXPECT_TRUE(bench.radioOnlyClosed());
+}
+
+// uses-cert: stamp GOLD AA19-EFD4-1FF0-6A28
+TEST(SoundRestore, TheOpticalOutputIsSwitchedOnlyByTheListen)
+{
+    RestoreBench bench;
+    bench.seed(FactoryScene::Radio, OutputPower::On, SourceIndex::Radio);
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    EXPECT_TRUE(bench.mixing.power.asked.empty());
+    EXPECT_EQ(bench.mixing.scenes.playing().optical, OutputPower::On);
+    ASSERT_TRUE(bench.mixing.scenes.listen(SourceIndex::Radio));
+    ASSERT_FALSE(bench.mixing.power.asked.empty());
+    EXPECT_EQ(bench.mixing.power.asked.front(), OutputPower::On);
+    EXPECT_EQ(bench.mixing.scenes.playing()
+                  .scene.output(MixerOutput::Toslink).power,
+        OutputPower::On);
+}
+
+// uses-cert: stamp GOLD E59D-B290-565A-106F
+TEST(SoundRestore, ARefusedOpticalOutputStaysOffAndIsToldSo)
+{
+    RestoreBench bench;
+    bench.seed(FactoryScene::Radio, OutputPower::On, SourceIndex::Radio);
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    bench.mixing.power.refusal = dsp::DspError::HeldOta;
+    ASSERT_TRUE(bench.mixing.scenes.listen(SourceIndex::Radio));
+    EXPECT_EQ(bench.mixing.scenes.playing()
+                  .scene.output(MixerOutput::Toslink).power,
+        OutputPower::Off);
+}
+
+// uses-cert: stamp GOLD 5BEE-F301-A20A-46E7
+TEST(SoundRestore, ANewProgramGetsTheSameInputsAgain)
+{
+    RestoreBench bench;
+    ASSERT_TRUE(bench.mixing.scenes.listen(SourceIndex::Bluetooth));
+    preload(bench.chip.bus,
+        dsp::mixer::factoryScene(FactoryScene::Radio));
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    EXPECT_EQ(bench.held(MixerInput::Radio), kWordClosedGain);
+    EXPECT_EQ(bench.held(MixerInput::Bluetooth), kWordPassing);
+}
+
+/// While the optical output waits, the strips show it off and the scene
+/// keeps its name.
+// uses-cert: stamp GOLD F34C-1F47-0B66-0479
+TEST(SoundRestore, ASceneStaysNamedWhileTheOpticalOutputWaits)
+{
+    RestoreBench bench;
+    bench.mixing.scenes.seed({dsp::mixer::factoryScene(FactoryScene::Radio),
+        dsp::mixer::SceneId{FactoryScene::Radio},
+        dsp::factoryCurve(dsp::FactoryPreset::Neutral), std::nullopt,
+        OutputPower::On, SourceIndex::Radio,
+        {dsp::SpeakerCorrection::flat(MixerOutput::BtSpeaker),
+         dsp::SpeakerCorrection::flat(MixerOutput::Toslink),
+         dsp::SpeakerCorrection::flat(MixerOutput::Esp32)}});
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    EXPECT_EQ(bench.mixing.scenes.playing().named,
+        dsp::mixer::SceneId{FactoryScene::Radio});
+}

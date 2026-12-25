@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08D9-1209-2A3A-EBAE
+// uses-cert: stamp-file GOLD 45D9-EBF6-7691-A5E1
 /// @file
 /// Composition of the services: the glue adapters and the groups, built in
 /// the order of the approved recipe (composizione-servizi.md, section 10).
@@ -261,12 +261,13 @@ ListeningSide::ListeningSide(const ServicesSideParts& parts,
 namespace {
 
 /// The works in the order of the loop. A list of this size is never refused.
-// uses-cert: stamp GOLD 9C3E-976C-B978-1D40
+// uses-cert: stamp GOLD E204-79D0-7932-6A82
 boot::PeriodicList listOf(core::IPeriodic& reloader, core::IPeriodic& ramp,
-                          ServiceJobs& jobs)
+                          ServiceJobs& jobs, core::IPeriodic& sound)
 {
     const auto works = std::to_array<core::IPeriodic*>(
-        {&reloader, &jobs.write, &jobs.resumeJob, &ramp, &jobs.sync});
+        {&reloader, &jobs.write, &jobs.resumeJob, &ramp, &jobs.sync,
+         &sound});
     static_assert(std::tuple_size_v<decltype(works)> <=
                   boot::kMaxPeriodicJobs);
     return *boot::PeriodicList::make(works);
@@ -274,35 +275,38 @@ boot::PeriodicList listOf(core::IPeriodic& reloader, core::IPeriodic& ramp,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3087-F67B-C9D5-FF27
-ServiceJobs::ServiceJobs(LibrarySide& library, ListeningSide& listening)
+// uses-cert: stamp GOLD 564A-6696-7B51-73FA
+ServiceJobs::ServiceJobs(LibrarySide& library, ListeningSide& listening,
+                         core::IPeriodic& sound)
     : write(library.playback),
       resumeJob(listening.resume),
       sync(listening.selector, resumeJob),
-      list(listOf(library.reloader, listening.ramp, *this))
+      list(listOf(library.reloader, listening.ramp, *this, sound))
 {
 }
 
-// uses-cert: stamp GOLD ABBE-8067-CC42-E583
+// uses-cert: stamp GOLD DE9D-3544-A6E0-C9CB
 ServicesSections::ServicesSections(const LibrarySide& library,
                                    const ListeningSide& listening,
-                                   const ServiceJobs& jobs)
+                                   const ServiceJobs& jobs,
+                                   const boot::IHealthSection& sound)
     : stations(library.stations, library.migration, library.watch),
       playback(library.playback, jobs.resumeJob),
       source(listening.selector, listening.standby, jobs.sync),
       group(boot::GroupHealthSection::make(
           boot::SectionName::fixed("services"),
           std::to_array<const boot::IHealthSection*>(
-              {&stations, &playback, &source})))
+              {&stations, &playback, &source, &sound})))
 {
 }
 
-// uses-cert: stamp GOLD E47C-5230-9E88-A76F
+// uses-cert: stamp GOLD 3CFC-79F3-D151-330A
 ServicesSide::ServicesSide(const ServicesSideParts& parts)
     : library(parts.nvs),
       listening(parts, library.playback),
-      jobs(library, listening),
-      sections(library, listening, jobs)
+      sound(library.values, parts.sound),
+      jobs(library, listening, sound.keeper),
+      sections(library, listening, jobs, sound.keeper)
 {
 }
 

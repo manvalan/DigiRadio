@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E952-D5DB-3010-D6E1
+// uses-cert: stamp-file GOLD 4A55-A180-4575-CDD5
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its crossfade policy, the resume of the saved playback
@@ -36,6 +36,7 @@
 #include "svc/station_migration.hpp"
 #include "svc/switch_policy.hpp"
 #include "svc/tune_target_port.hpp"
+#include "dsp_ports/active_sound_keeper.hpp"
 #include "svc_shell/locked_playback_memory.hpp"
 #include "svc_shell/locked_station_store.hpp"
 #include "svc_shell/nvs_legacy_stations.hpp"
@@ -54,7 +55,7 @@ struct RadioAccess {
 };
 
 /// What the services are built over.
-// uses-cert: stamp GOLD 830C-D960-FD1C-2AE4
+// uses-cert: stamp GOLD CDFA-D02A-0CD6-F1D2
 struct ServicesSideParts {
     /// NVS seam; the services write only in their own namespace.
     boot_shell::IEspNvsApi& nvs;
@@ -68,6 +69,8 @@ struct ServicesSideParts {
     svc::IVolume& volume;
     /// The tuner; it may answer Unavailable until the radio exists.
     api::ITunerControl& tuner;
+    /// What the DSP task publishes; only read.
+    const dsp::AudioSnapshot& sound;
 };
 
 /// The saved station tuned through the tuner port of the radio, over as
@@ -209,13 +212,29 @@ struct ListeningSide {
     compose::StandbyLedger standby;
 };
 
+/// The record of the active sound and who keeps it.
+// uses-cert: stamp GOLD 7824-AE4E-C973-1C52
+struct SoundKeeping {
+    /// Both must outlive it; reads and writes nothing.
+    // uses-cert: stamp GOLD BA96-8F52-F1AD-ABA5
+    SoundKeeping(svc::IKeyValueStore& values,
+                 const dsp::AudioSnapshot& snapshot)
+        : store(values), keeper(snapshot, store) {}
+
+    /// The record.
+    dsp_ports::ActiveSoundStore store;
+    /// Its periodic work and health part.
+    dsp_ports::ActiveSoundKeeper keeper;
+};
+
 /// The works of the services loop, in their order: reloader, write, resume,
-/// ramp, sync. The ramp comes after the resume, which ends it when the
-/// supply goes off.
-// uses-cert: stamp GOLD 4CC6-4178-A36E-70E7
+/// ramp, sync, active sound. The ramp comes after the resume, which ends it
+/// when the supply goes off.
+// uses-cert: stamp GOLD 8107-71A9-0EE8-98F1
 struct ServiceJobs {
     /// Builds the works and their list.
-    ServiceJobs(LibrarySide& library, ListeningSide& listening);
+    ServiceJobs(LibrarySide& library, ListeningSide& listening,
+                core::IPeriodic& sound);
 
     /// Writes the state once it is due.
     compose::PlaybackWriteJob write;
@@ -228,11 +247,12 @@ struct ServiceJobs {
 };
 
 /// The "services" section of the health card and its parts.
-// uses-cert: stamp GOLD B397-2905-39B8-06CB
+// uses-cert: stamp GOLD F1AA-32A0-E080-6551
 struct ServicesSections {
     /// Builds the parts and the group.
     ServicesSections(const LibrarySide& library,
-                     const ListeningSide& listening, const ServiceJobs& jobs);
+                     const ListeningSide& listening, const ServiceJobs& jobs,
+                     const boot::IHealthSection& sound);
 
     /// List and migration of the stations.
     compose::StationsHealth stations;
@@ -245,7 +265,7 @@ struct ServicesSections {
 };
 
 /// The services of the radio.
-// uses-cert: stamp GOLD 82F2-9CA7-76A8-EAB0
+// uses-cert: stamp GOLD DC64-E999-36DC-590E
 struct ServicesSide {
     /// Builds everything in order; reads, writes and commands nothing.
     explicit ServicesSide(const ServicesSideParts& parts);
@@ -254,6 +274,8 @@ struct ServicesSide {
     LibrarySide library;
     /// Selector and resume.
     ListeningSide listening;
+    /// The active sound.
+    SoundKeeping sound;
     /// The periodic works.
     ServiceJobs jobs;
     /// The health parts.

@@ -976,6 +976,7 @@ add_executable(dsp_core_tests
   dsp_core/scene_playback_tests.cpp
   dsp_core/speaker_correction_writer_tests.cpp
   dsp_core/scene_desk_tests.cpp
+  dsp_core/sound_restore_tests.cpp
   dsp_core/source_crossfade_tests.cpp
   dsp_core/beep_route_tests.cpp
   dsp_core/strip_start_tests.cpp
@@ -2983,6 +2984,8 @@ add_library(dsp_ports
   ../components/dsp_ports/src/outputs_adapter.cpp
   ../components/dsp_ports/src/scene_mixer_adapter.cpp
   ../components/dsp_ports/src/sound_desk_call.cpp
+  ../components/dsp_ports/src/active_sound_keeper.cpp
+  ../components/dsp_ports/src/stored_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/ota_update_activity.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
@@ -3016,6 +3019,7 @@ add_executable(dsp_ports_tests
   dsp_ports/sound_desk_adapter_tests.cpp
   dsp_ports/mix_scene_store_tests.cpp
   dsp_ports/active_sound_store_tests.cpp
+  dsp_ports/stored_sound_tests.cpp
   dsp_ports/eq_preset_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
@@ -4426,7 +4430,7 @@ foreach(glue_test resume_after_power resume_steps listener_ports
   target_sources(${glue_test}_tests PRIVATE
     ../components/composition/src/late_tuner_control.cpp)
   target_link_libraries(${glue_test}_tests PRIVATE compose_lib svc_shell_lib
-    boot_shell_fakes net_api GTest::gtest_main)
+    boot_shell_fakes net_api dsp_ports GTest::gtest_main)
   add_test(NAME ${glue_test}_tests COMMAND ${glue_test}_tests)
 endforeach()
 

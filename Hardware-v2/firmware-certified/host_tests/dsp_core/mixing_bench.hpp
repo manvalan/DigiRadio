@@ -1,8 +1,11 @@
-// uses-cert: stamp-file GOLD 2636-555C-6861-5525
+// uses-cert: stamp-file GOLD 6F54-9124-9C9A-439A
 /// @file
 /// The desk of the scenes of the benches, with a speaker and a power that
 /// take anything.
 #pragma once
+
+#include <optional>
+#include <vector>
 
 #include "dsp/scene_desk.hpp"
 
@@ -22,16 +25,25 @@ public:
 };
 
 /// The power of the outputs, taken without a chip.
-// uses-cert: stamp GOLD B354-FF99-3CD9-FD32
+// uses-cert: stamp GOLD D851-4F60-18BE-E5CC
 class SilentPower : public dsp::mixer::IOutputPowerSwitch {
 public:
     /// Takes any power.
-    // uses-cert: stamp GOLD EDB0-6D1C-5C29-0AFB
+    // uses-cert: stamp GOLD 451D-4D45-B757-D7AC
     std::expected<void, dsp::DspError> set(dsp::MixerOutput /*output*/,
-        dsp::mixer::OutputPower /*power*/) override
+        dsp::mixer::OutputPower power) override
     {
+        asked.push_back(power);
+        if (refusal) {
+            return std::unexpected(*refusal);
+        }
         return {};
     }
+
+    /// Every power asked, in order.
+    std::vector<dsp::mixer::OutputPower> asked;
+    /// When set, the switch refuses with it.
+    std::optional<dsp::DspError> refusal;
 };
 
 /// What the desk of the scenes of a bench stands on.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A942-A11B-323E-22C8
+// uses-cert: stamp-file GOLD E9FD-E23A-FD22-E50A
 /// @file
 /// One period of the DSP task.
 
@@ -129,7 +129,7 @@ void DspTaskTick::tick()
 }
 
 /// The work of a tick on a running program of the firmware.
-// uses-cert: stamp GOLD CF50-B0D9-FD03-5D73
+// uses-cert: stamp GOLD 5A9B-372E-A9FC-B09B
 void DspTaskTick::serveRunning()
 {
     if (!audio_ || !enhancements_) {
@@ -141,6 +141,7 @@ void DspTaskTick::serveRunning()
     // the sound is held the wanted bands wait, as any other opening does.
     if (!ports_.sharers.hold.reason()) {
         static_cast<void>(ports_.sounds.features.reapply());
+        static_cast<void>(ports_.sounds.paths.reapply());
     }
     for (std::size_t done = 0; done < kCommandsPerTick; ++done) {
         serveOne();
@@ -180,11 +181,12 @@ void DspTaskTick::readChip()
 
 /// Forgets the audio and answers what waits or was taken. It does so in one
 /// pass, so that a busy producer cannot hold the tick.
-// uses-cert: stamp GOLD FEFB-5051-66FF-7C17
+// uses-cert: stamp GOLD B1FD-B131-7529-57C5
 void DspTaskTick::refuseAll(DspState state)
 {
     const DspError refusal = refusalIn(state);
     ports_.sounds.features.invalidate();
+    ports_.sounds.paths.forget();
     meters_.forget();
     // The status of a core that stopped keeps saying so.
     audio_ = std::unexpected(refusal == DspError::Unhealthy

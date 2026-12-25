@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF48-FBDD-C6F8-3019
+// uses-cert: stamp-file GOLD 9712-E2A4-1FB2-D1C3
 /// @file
 /// Host tests of the matrix, trim, ducking, test signal and TOSLINK delay
 /// commands.
@@ -168,4 +168,23 @@ TEST(PathCommand, ToslinkDelayIsWrittenInSamplesUnderTheMute)
     EXPECT_EQ(dsp::test::wordsOf(
                   bench.board.bus, dsp::test::kSourceMuteLeftCellV6),
               closedOpen);
+}
+
+/// A delay kept from the record, or asked before a new program, is written
+/// on it.
+// uses-cert: stamp GOLD B253-DED3-67FB-81C2
+TEST(PathCommand, TheKeptToslinkDelayIsWrittenAgain)
+{
+    TaskBench bench;
+    bench.paths.seed(
+        dsp::ToslinkDelay::make(dsp::test::kDelayLongest).value());
+    ASSERT_TRUE(bench.paths.reapply());
+    EXPECT_EQ(held(bench, dsp::test::kDelayLeftCell),
+              dsp::test::kDelayLongestSamples);
+    const auto written = bench.board.bus.writes().size();
+    ASSERT_TRUE(bench.paths.reapply());
+    EXPECT_EQ(bench.board.bus.writes().size(), written);
+    bench.paths.forget();
+    ASSERT_TRUE(bench.paths.reapply());
+    EXPECT_GT(bench.board.bus.writes().size(), written);
 }

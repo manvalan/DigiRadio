@@ -1,39 +1,15 @@
-// uses-cert: stamp-file GOLD C6D1-FDD1-6607-82DA
+// uses-cert: stamp-file GOLD 0724-2839-1DBC-6495
 /// @file
 /// Power, correction and delay of an output.
 
 #include "dsp_ports/outputs_adapter.hpp"
 
 #include <cstddef>
-#include <span>
-#include <vector>
 
-#include "dsp/imported_biquad.hpp"
 #include "dsp_ports/dsp_ports_constants.hpp"
+#include "dsp_ports/stored_sound.hpp"
 
 namespace dsp_ports {
-
-namespace {
-
-/// The words of the numbers kept; they were accepted when they were taken.
-// uses-cert: stamp GOLD AF6F-DC5D-DB73-9711
-std::optional<dsp::SpeakerCorrection> wordsOf(
-    dsp::MixerOutput output, const dsp::ImportedCorrection& imported)
-{
-    std::vector<dsp::BiquadCoeffs> stages;
-    const std::size_t count = dsp::correctionStages(output).value();
-    for (std::size_t at = 0; at < count; ++at) {
-        const auto words = dsp::importCoeffs(imported[at]);
-        if (!words) {
-            return std::nullopt;
-        }
-        stages.push_back(*words);
-    }
-    const auto made = dsp::SpeakerCorrection::make(output, stages);
-    return made ? std::optional{*made} : std::nullopt;
-}
-
-}  // namespace
 
 // uses-cert: stamp GOLD C32B-5B9F-0BD2-BCFB
 api::OutputView OutputsAdapter::view(dsp::MixerOutput output) const
@@ -140,11 +116,11 @@ Answer OutputsAdapter::keep(
 }
 
 /// The chip and the record as they were, as far as they take it.
-// uses-cert: stamp GOLD BD27-451E-7DE9-5F5A
+// uses-cert: stamp GOLD BB73-4EE7-9FE1-F928
 void OutputsAdapter::putBack(
     dsp::MixerOutput output, const dsp::OutputSettings& was)
 {
-    if (const auto words = wordsOf(output, was.correction)) {
+    if (const auto words = correctionOf(output, was.correction)) {
         static_cast<void>(correct(*words));
     }
     if (output == dsp::MixerOutput::Toslink) {

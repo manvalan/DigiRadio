@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62A8-3474-BB8D-6A84
+// uses-cert: stamp-file GOLD 33B1-13E0-A28D-92AF
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -7,6 +7,8 @@
 #include <utility>
 
 #include "dsp/adau_spi_device.hpp"
+#include "dsp_ports/source_route_adapter.hpp"
+#include "dsp_ports/stored_sound.hpp"
 #include "dsp_shell/dsp_task_plan.hpp"
 #include "dsp_shell/dsp_task_constants.hpp"
 #include "dsp_shell/embedded_program.hpp"
@@ -99,7 +101,7 @@ DspStripParts::DspStripParts(const DspStripPorts& ports) noexcept
 }
 
 /// Every writer goes through the gated slave port.
-// uses-cert: stamp GOLD 14F2-50D7-5800-639B
+// uses-cert: stamp GOLD 6F30-ED4A-20BB-0F09
 DspSoundParts::DspSoundParts(DspChip& chip, dsp::AdauRegisters& registers,
                              const dsp::IAnalogPower& power,
                              const boot::IOtaState& update)
@@ -108,7 +110,7 @@ DspSoundParts::DspSoundParts(DspChip& chip, dsp::AdauRegisters& registers,
       strips({chip, registers, safeload, probe, power, update}),
       mix(chip, safeload, probe, strips),
       compressor(chip.bus, chip.delay),
-      setup(compressor, mix.features, mix.desk),
+      setup(compressor, mix.features, mix.scenes),
       start(setup, strips.outputs, strips.toslink)
 {
 }
@@ -210,7 +212,7 @@ RoutePorts::RoutePorts(RadioAccess& tuner, DspExchange& exchange,
 /// The DSP device is the one of the shared host; the Bluetooth has its own
 /// UART. The services sit on the ports of the DSP and on the tuner port that
 /// startAudio attaches to the radio.
-// uses-cert: stamp GOLD 057A-A790-8141-DF60
+// uses-cert: stamp GOLD E2B4-69C9-7E39-5339
 AudioSide::AudioSide(const ServicesParts& parts,
                      const analog_views::AnalogGateView& analog,
                      core::IPeriodic& upkeep, const boot::IOtaState& update)
@@ -219,7 +221,7 @@ AudioSide::AudioSide(const ServicesParts& parts,
       bt(parts.platform, parts.link.clock),
       services({parts.storage.nvs, analog, dsp.exchange.sources.route,
                 dsp.exchange.sources.mute, dsp.exchange.sources.volume,
-                tuner.restore}),
+                tuner.restore, dsp.exchange.snapshot}),
       ports(tuner, dsp.exchange, services, parts.link.clock),
       loop(upkeep, services.jobs.list)
 {
@@ -240,7 +242,29 @@ void registerDspCheck(Board& board)
         diag::PeripheralCheck::Dsp, board.services.audio.dsp.health));
 }
 
-// uses-cert: stamp GOLD C655-1AB3-CD36-4745
+namespace {
+
+/// Hands the stored sound to the DSP task, before it starts.
+// uses-cert: stamp GOLD 5DCC-48CC-4080-8899
+void seedSound(AudioSide& audio, DspCore& core)
+{
+    ServicesSide& services = audio.services;
+    services.sound.store.load();
+    SoundRecords& records = audio.ports.mixing.records;
+    const auto start = dsp_ports::startSound(
+        {services.sound.store, records.scenes, records.presets,
+         records.outputs,
+         dsp_ports::dspSourceOf(
+             services.library.playback.current().source())});
+    audio.dsp.sound.mix.scenes.seed(start.sound);
+    if (start.delay) {
+        core.paths.seed(*start.delay);
+    }
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 9BBA-01A6-417C-2BDD
 void startDsp(Board& board)
 {
     Services& services = board.services;
@@ -261,10 +285,11 @@ void startDsp(Board& board)
     dsp.health.watch();
     started.running.emplace(dsp.exchange.snapshot, analog, dsp.clock,
                             started.core->origin);
+    seedSound(board.services.audio, *started.core);
     static_cast<void>(started.task->task.start());
 }
 
-// uses-cert: stamp GOLD 3BE2-E353-3349-DBE3
+// uses-cert: stamp GOLD 7077-6C1F-9E74-B6C5
 void startAudio(Board& board)
 {
     startRadio(board);
@@ -273,10 +298,11 @@ void startAudio(Board& board)
     audio.tuner.routes.attach(radio.tuner);
     audio.tuner.restore.attach(
         radio.stack->tuner(radio_shell::TunerCaller::Background));
+    // Before the DSP, whose first sound follows the saved source. A failed
+    // load leaves the defaults; the health part says which one.
+    static_cast<void>(loadServices(audio.services));
     startDsp(board);
     startBluetooth(board);
-    // A failed load leaves the defaults; the health part says which one.
-    static_cast<void>(loadServices(audio.services));
     board.web.members.fs.bind(board.services.loop.fs);
     if (const auto& group = audio.services.sections.group) {
         board.web.members.bound.services.bind(*group);

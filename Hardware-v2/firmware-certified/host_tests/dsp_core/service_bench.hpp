@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ACF6-DC53-7E8E-A7D0
+// uses-cert: stamp-file GOLD C3EC-CC4A-A248-4BDA
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -113,7 +113,7 @@ struct Parts {
 
 /// The equalizer of the running program, the owner of the wanted sound and
 /// the setup of a downloaded program.
-// uses-cert: stamp GOLD 928E-E936-BC4D-BB50
+// uses-cert: stamp GOLD 04CE-E00A-5705-BA3A
 struct SoundBench {
     /// Over the bus and delay of the task.
     // uses-cert: stamp GOLD 937B-7238-4259-D96C
@@ -151,7 +151,7 @@ struct SoundBench {
     /// Mixer, equalizer and outputs.
     MixingBench mixing;
     /// What completes the downloaded program.
-    dsp::SoundRestoringSetup startup{compressor, features, desk};
+    dsp::SoundRestoringSetup startup{compressor, features, mixing.scenes};
 };
 
 /// The origin of the program on the chip, which outlives the service.

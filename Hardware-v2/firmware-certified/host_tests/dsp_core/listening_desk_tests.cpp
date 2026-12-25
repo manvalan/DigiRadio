@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E59B-75C7-6046-F8A4
+// uses-cert: stamp-file GOLD 5A0C-2EB3-8792-B774
 /// @file
 /// Host tests of what the listener hears on program v6.
 
@@ -145,26 +145,17 @@ TEST(ListeningDesk, ATrimOfTheListenedInputIsWrittenAtOnce)
     EXPECT_EQ(bench.desk.levels().at(0).decibels(), kDeskTrimDb);
 }
 
-/// After a download the radio is heard again, at its level.
-// uses-cert: stamp GOLD 1888-00BD-E4D1-3CA6
-TEST(ListeningDesk, RestoreGivesTheRadioItsLevel)
+/// A new program counts as playing the radio: the next change of source
+/// crosses from it, and nothing is written by itself.
+// uses-cert: stamp GOLD EEE8-16B6-D181-895C
+TEST(ListeningDesk, ADownloadedProgramPlaysTheRadioAndIsNotWritten)
 {
     DeskBench bench;
-    ASSERT_TRUE(bench.desk.trim(levelOf(TrimInput::Radio, kDeskTrimDb)));
     ASSERT_TRUE(bench.desk.listen(SourceIndex::Bluetooth));
-    ASSERT_TRUE(bench.desk.restore());
-    EXPECT_EQ(bench.held(MixerInput::Radio), kWordDeskTrim);
-    ASSERT_TRUE(bench.desk.listen(SourceIndex::Bluetooth));
-    EXPECT_EQ(bench.held(MixerInput::Radio), kWordClosedGain);
-}
-
-/// The image ships the radio open at 0 dB: nothing to write.
-// uses-cert: stamp GOLD 0491-B5CE-9349-B766
-TEST(ListeningDesk, RestoreAtTheShippedLevelWritesNothing)
-{
-    DeskBench bench;
-    ASSERT_TRUE(bench.desk.restore());
-    EXPECT_TRUE(bench.chip.log.empty());
+    const auto written = bench.chip.log.size();
+    bench.desk.downloaded();
+    EXPECT_EQ(bench.chip.log.size(), written);
+    EXPECT_EQ(bench.desk.listened(), MixerInput::Radio);
 }
 
 /// With the core stopped nothing is written.

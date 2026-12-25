@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DC2-B759-8E70-0977
+// uses-cert: stamp-file GOLD 84CA-D740-B623-70DD
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -72,6 +72,8 @@
 #include "sound_v6_wiring.hpp"
 
 namespace firmware {
+
+struct SoundPortsV6;
 
 struct Board;
 struct Link;
@@ -196,7 +198,7 @@ struct DspMixParts {
 };
 
 /// What writes the sound of the running program.
-// uses-cert: stamp GOLD 1641-BE06-B755-2F35
+// uses-cert: stamp GOLD C8FF-8832-EA04-CB75
 struct DspSoundParts {
     /// Builds the writers over the slave port of the chip.
     DspSoundParts(DspChip& chip, dsp::AdauRegisters& registers,
@@ -424,7 +426,7 @@ struct RoutePorts {
 
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
 /// stand between the routes and the tuner and DSP ports.
-// uses-cert: stamp GOLD 2BAC-8323-6469-1BD9
+// uses-cert: stamp GOLD EE8F-3EFB-77FB-B3C0
 struct AudioSide {
     /// Builds everything over the board; reads, writes and starts nothing.
     /// The upkeep work runs before the works of the services in the loop.

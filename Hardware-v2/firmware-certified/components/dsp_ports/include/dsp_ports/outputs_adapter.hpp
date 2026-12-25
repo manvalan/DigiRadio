@@ -9,7 +9,7 @@
 
 namespace dsp_ports {
 
-// uses-cert: stamp GOLD 9F77-425C-75DF-3584
+// uses-cert: stamp GOLD 4072-2D37-410B-11AF
 class OutputsAdapter final : public api::IOutputs {
 public:
     /// Both must outlive the adapter.
