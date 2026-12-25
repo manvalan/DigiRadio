@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EF2-D711-4EC9-239B
+// uses-cert: stamp-file GOLD B46D-9FAB-4D51-9023
 /// @file
 /// The stages of the restore and their retries.
 
@@ -90,14 +90,15 @@ void PlaybackResume::tuneAhead()
     tunedAhead_ = ports_.tuner.tune(stationToTune()).has_value();
 }
 
-// uses-cert: stamp GOLD 0247-986C-85BA-D196
+// uses-cert: stamp GOLD 9B26-F78F-9A90-AEB1
 std::expected<void, ResumeError> PlaybackResume::restoreSource()
 {
     const PlaybackState chosen = ports_.view.current();
     if (!ports_.volume.setVolume(chosen.atStartupVolume().volume())) {
         return std::unexpected(ResumeError::Volume);
     }
-    if (!ports_.source.sync() || !selectSource(chosen.source())) {
+    // The saved source before the sync, which would open the radio first.
+    if (!selectSource(chosen.source()) || !ports_.source.sync()) {
         return std::unexpected(ResumeError::Source);
     }
     return {};
