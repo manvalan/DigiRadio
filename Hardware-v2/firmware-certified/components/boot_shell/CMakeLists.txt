@@ -7,6 +7,8 @@ idf_component_register(
         "src/idf_boot_control.cpp"
         "src/nvs_reset_history.cpp"
         "src/nvs_reject_restart_note.cpp" "src/nvs_safe_switch_note.cpp"
+        "src/nvs_rollback_seen.cpp"
+        "src/idf_rolled_back_image.cpp"
         "src/idf_boot_button.cpp"
         "src/idf_button_edges.cpp"
         "src/idf_gpio_isr_api.cpp"

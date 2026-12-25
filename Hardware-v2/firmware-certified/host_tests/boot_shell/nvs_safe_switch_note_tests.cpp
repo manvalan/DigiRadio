@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C453-D8B1-CD46-1282
+// uses-cert: stamp-file GOLD DE16-0BC7-EE4E-8F1A
 /// @file
 /// Tests of the note of the last switch to the safe image: one byte in the
 /// boot guard's NVS namespace, never erased.
@@ -72,11 +72,11 @@ TEST_F(SwitchNoteTest, AFailedReadOrABadNoteIsReadFailed)
 }
 
 /// A byte written by a newer firmware names no reason of this one.
-// uses-cert: stamp GOLD D4A8-D271-5D59-8FAA
+// uses-cert: stamp GOLD A65F-6364-477F-EC06
 TEST_F(SwitchNoteTest, AnUnknownByteIsReadFailed)
 {
     const auto next = static_cast<SafeSwitchReason>(
-        static_cast<std::uint8_t>(SafeSwitchReason::GuardUnreadable) + 1);
+        static_cast<std::uint8_t>(SafeSwitchReason::Rollback) + 1);
     ASSERT_TRUE(note_.record(next).has_value());
 
     EXPECT_EQ(note_.read(), std::unexpected(HistoryError::ReadFailed));
@@ -97,3 +97,13 @@ TEST_F(SwitchNoteTest, AFailedStoreOrCommitIsWriteFailed)
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD 6A46-3164-1FA7-7A14
+TEST_F(SwitchNoteTest, TheRejectionAndTheRollbackAreReadBack)
+{
+    for (const auto reason :
+         {SafeSwitchReason::Rejected, SafeSwitchReason::Rollback}) {
+        ASSERT_TRUE(note_.record(reason).has_value());
+        EXPECT_EQ(note_.read().value(), reason);
+    }
+}

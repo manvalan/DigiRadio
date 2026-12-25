@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F1CD-2BCE-D846-DC3F
+// uses-cert: stamp-file GOLD ACE8-2954-559B-E900
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -12,11 +12,12 @@ namespace boot {
 namespace {
 
 /// Collaborators the confirm cycle needs, taken from the application's.
-// uses-cert: stamp GOLD 717D-1B80-82F8-1304
+// uses-cert: stamp GOLD B0FD-9605-324A-B752
 ConfirmSources confirmSourcesOf(const Services& services) noexcept
 {
     return ConfirmSources{services.health, services.selfTest,
-                          services.recovery.control, services.conditions};
+                          services.recovery.control, services.conditions,
+                          services.recovery.switchNote};
 }
 
 /// Only a confirmed image is trusted to stay without a way in; an image on

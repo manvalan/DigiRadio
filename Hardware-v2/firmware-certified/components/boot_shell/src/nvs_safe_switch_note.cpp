@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FFC0-8F59-866C-AD7C
+// uses-cert: stamp-file GOLD 6BA9-CEA6-5BA5-6D9A
 /// @file
 /// Read and write of the note of the last switch to the safe image.
 
@@ -34,10 +34,10 @@ Noted absentOrFailed(EspCode code) noexcept
 }
 
 /// The reason a stored byte names; a byte that names none is a failure.
-// uses-cert: stamp GOLD A8E2-7883-6B67-0EB9
+// uses-cert: stamp GOLD 4282-40E7-36D3-4167
 Noted reasonOf(std::uint8_t stored) noexcept
 {
-    if (stored > std::to_underlying(boot::SafeSwitchReason::GuardUnreadable)) {
+    if (stored > std::to_underlying(boot::SafeSwitchReason::Rollback)) {
         return std::unexpected(boot::HistoryError::ReadFailed);
     }
     return static_cast<boot::SafeSwitchReason>(stored);

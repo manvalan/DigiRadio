@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BB2-71C4-10AA-3A76
+// uses-cert: stamp-file GOLD A07E-D05C-3612-AAB0
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -459,13 +459,14 @@ void startWifi(Supervision& supervision, boot::StartOutcome outcome)
 /// starts the Wi-Fi, BLE, services and confirm tasks. They start only when
 /// the boot stays in this image; in minimal mode there are no checks, no
 /// services, so the charge stays off, and no confirm task.
-// uses-cert: stamp GOLD 406B-756A-5DEA-2CD2
+// uses-cert: stamp GOLD 68E5-495A-5431-2DD1
 void runBoot(Board& board)
 {
     board.diagnostics.analogGate.onBootSafe(
         board.base.platform.gate.bootSafe(),
         board.base.platform.memory.clock.nowMs());
     initStorage(board.seams.storage);
+    board.base.persistence.boot.noteRollback();
     runPlatformSteps(board);
     const auto outcome = board.supervision.app.startOrder();
     if (!outcome || *outcome == boot::StartOutcome::SafeRequested) {

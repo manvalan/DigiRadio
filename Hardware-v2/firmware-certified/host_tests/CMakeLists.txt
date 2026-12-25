@@ -164,6 +164,7 @@ add_library(boot_core
   ../components/boot_core/src/mirror_status_cell.cpp
   ../components/boot_core/src/safe_network_mirror_job.cpp
   ../components/boot_core/src/safe_copy_section.cpp
+  ../components/boot_core/src/rollback_note.cpp
   ../components/boot_core/src/marking_credential_sink.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
@@ -348,6 +349,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/nvs_reset_history.cpp
   ../components/boot_shell/src/nvs_reject_restart_note.cpp
   ../components/boot_shell/src/nvs_safe_switch_note.cpp
+  ../components/boot_shell/src/nvs_rollback_seen.cpp
   ../components/boot_shell/src/idf_boot_button.cpp
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
@@ -4756,3 +4758,14 @@ add_executable(newer_safe_network_tests
 target_link_libraries(newer_safe_network_tests
   PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME newer_safe_network_tests COMMAND newer_safe_network_tests)
+
+add_executable(rollback_note_tests boot_core/rollback_note_tests.cpp)
+target_link_libraries(rollback_note_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME rollback_note_tests COMMAND rollback_note_tests)
+
+add_executable(nvs_rollback_seen_tests
+  boot_shell/nvs_rollback_seen_tests.cpp)
+target_link_libraries(nvs_rollback_seen_tests
+  PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_rollback_seen_tests COMMAND nvs_rollback_seen_tests)

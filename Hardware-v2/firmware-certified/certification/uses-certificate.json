@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3629
+      "gold": 3638
     },
     "class": {
-      "gold": 4114
+      "gold": 4128
     },
     "function": {
-      "gold": 15733
+      "gold": 15761
     }
   },
   "failures": {},
@@ -14610,11 +14610,11 @@
       "language": "cpp",
       "lines": [
         2,
-        102
+        105
       ],
-      "sha256": "89351a99bc54b3d8a6f7b5385919a9480c34f766eb5f9dba739694a06d2fdcf2",
+      "sha256": "07ea562f16c711c77b661e0f48552fa7ff1c34c243d2a8cfa740b8886369102d",
       "metrics": {
-        "length_lines": 98,
+        "length_lines": 101,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -14625,7 +14625,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9CA8-4458-266A-48BA",
+      "stamp": "30C0-92D5-D29F-F6BC",
       "children": [
         {
           "kind": "class",
@@ -14633,8 +14633,8 @@
           "path": "components/boot_core/include/boot/confirm_cycle.hpp",
           "language": "cpp",
           "lines": [
-            30,
-            46
+            31,
+            47
           ],
           "sha256": "1d722db069139dc9a3b11b3f7be8b00ed38cc5026f2b87fc9144ee8a49350189",
           "metrics": {
@@ -14659,14 +14659,14 @@
           "path": "components/boot_core/include/boot/confirm_cycle.hpp",
           "language": "cpp",
           "lines": [
-            50,
-            59
+            51,
+            62
           ],
-          "sha256": "3de617f45ec0d65950002a6ccabac04a009401dc72a3530c90192dbc89ff2d5f",
+          "sha256": "0b82676704031fafe5116903cbd8a629afe80971d9af486f47e73532020c68ab",
           "metrics": {
-            "field_count": 4,
+            "field_count": 5,
             "method_count": 0,
-            "length_lines": 10,
+            "length_lines": 12,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -14676,7 +14676,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C715-9730-1109-AB18",
+          "stamp": "CA3C-56ED-4F6B-7173",
           "children": []
         },
         {
@@ -14685,10 +14685,10 @@
           "path": "components/boot_core/include/boot/confirm_cycle.hpp",
           "language": "cpp",
           "lines": [
-            67,
-            100
+            70,
+            103
           ],
-          "sha256": "72fef4228fc9a48e2771d8fab6c4a5786406fbe398b772c4b5c0c818d8dd2e85",
+          "sha256": "a4302c45b7b0c5f27ffcc5047a064e955a4878ae53c717d34cf565f6ca98f242",
           "metrics": {
             "field_count": 4,
             "method_count": 12,
@@ -14702,7 +14702,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BEF0-15FD-A553-89D9",
+          "stamp": "8EBC-EBF6-098A-2BC4",
           "children": []
         }
       ]
@@ -18202,6 +18202,110 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_core/include/boot/rollback_note.hpp",
+      "path": "components/boot_core/include/boot/rollback_note.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        64
+      ],
+      "sha256": "f9127ec87b5d8d79840867862e5e7e0b51a54255be8adeb58bcfe03089b561c8",
+      "metrics": {
+        "length_lines": 60,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "32EC-E38C-981B-16E5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::IRolledBackImage",
+          "path": "components/boot_core/include/boot/rollback_note.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            27
+          ],
+          "sha256": "97faacdd27236f76ef095a12240920371e3ac27392522882c8a54ea2f04e6c24",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "21D5-4EFA-C60A-EA1C",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot::IRollbackSeen",
+          "path": "components/boot_core/include/boot/rollback_note.hpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            46
+          ],
+          "sha256": "ed0e6c7fd0295eef629f7a6b965d3ba88264293724180448b0225445e0747704",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 3,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "61F5-D9C7-A8B2-85C3",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot::RollbackParts",
+          "path": "components/boot_core/include/boot/rollback_note.hpp",
+          "language": "cpp",
+          "lines": [
+            50,
+            57
+          ],
+          "sha256": "f3fd147e3a3799a13a02d873efc01ff27f2714b296a81732fca65867d54517d6",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4C21-4CD3-96AD-6D1F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_core/include/boot/run_condition.hpp",
       "path": "components/boot_core/include/boot/run_condition.hpp",
       "language": "cpp",
@@ -18750,11 +18854,11 @@
       "language": "cpp",
       "lines": [
         2,
-        73
+        77
       ],
-      "sha256": "82f2563bb107c3aae09cf273098bf0d6a166498b46cd2d4ced6fad0b647abf67",
+      "sha256": "15230bb6601c6b6142208f22b8aea0caa015ee2b62e6ee803311a1429f329cf6",
       "metrics": {
-        "length_lines": 70,
+        "length_lines": 74,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -18765,7 +18869,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1538-CFD9-FB81-765C",
+      "stamp": "3697-2FD5-44CB-02DB",
       "children": [
         {
           "kind": "class",
@@ -18773,8 +18877,8 @@
           "path": "components/boot_core/include/boot/safe_switch.hpp",
           "language": "cpp",
           "lines": [
-            38,
-            52
+            42,
+            56
           ],
           "sha256": "abcb403aaf1ac8bede710947db2c7de6c429fa709d4d8fec527c4937cf5e67bf",
           "metrics": {
@@ -18799,8 +18903,8 @@
           "path": "components/boot_core/include/boot/safe_switch.hpp",
           "language": "cpp",
           "lines": [
-            56,
-            61
+            60,
+            65
           ],
           "sha256": "ee67b936b691432fe07120a2e33b83064fcc758e119849eabf7f85c048266422",
           "metrics": {
@@ -21138,11 +21242,11 @@
       "language": "cpp",
       "lines": [
         2,
-        240
+        241
       ],
-      "sha256": "27d2e40548890dccebf11c7ac56ff2c7aee84823064aeadcae68c6c92b47da15",
+      "sha256": "f997c0b31a1231dec080a3ab09cb87395894df6db928ac2291e447350e21e44e",
       "metrics": {
-        "length_lines": 223,
+        "length_lines": 224,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -21153,7 +21257,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F1CD-2BCE-D846-DC3F",
+      "stamp": "ACE8-2954-559B-E900",
       "children": [
         {
           "kind": "function",
@@ -21162,14 +21266,14 @@
           "language": "cpp",
           "lines": [
             16,
-            20
+            21
           ],
-          "sha256": "4011b14de61fa60c1025dafc0bf2550ade12c5b8e46c5e24b52261e923ecb324",
+          "sha256": "2b61f81cac3f7e9335a45e59da0f58da9bc2dc6be8f46e80aeb158c3176b18a4",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 1,
-            "length_lines": 5,
-            "max_line_width": 74,
+            "length_lines": 6,
+            "max_line_width": 73,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -21187,7 +21291,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "717D-1B80-82F8-1304",
+          "stamp": "B0FD-9605-324A-B752",
           "children": []
         },
         {
@@ -21196,8 +21300,8 @@
           "path": "components/boot_core/src/application.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            29
+            26,
+            30
           ],
           "sha256": "65468446eb28b408560004a48135041ac4cc47f0f30e5d5820bcc11871cb2c98",
           "metrics": {
@@ -21231,8 +21335,8 @@
           "path": "components/boot_core/src/application.cpp",
           "language": "cpp",
           "lines": [
-            33,
-            40
+            34,
+            41
           ],
           "sha256": "2809f33db51dcea707011b64069934ce7db0d883b29aa5c5aafe9079ab0f6cef",
           "metrics": {
@@ -21266,8 +21370,8 @@
           "path": "components/boot_core/src/application.cpp",
           "language": "cpp",
           "lines": [
-            44,
-            60
+            45,
+            61
           ],
           "sha256": "57e718f37c88ef8953b7603934e8a864778f379a8db7bac98bcafb1abdd2a677",
           "metrics": {
@@ -21301,8 +21405,8 @@
           "path": "components/boot_core/src/application.cpp",
           "language": "cpp",
           "lines": [
-            65,
-            238
+            66,
+            239
           ],
           "sha256": "e08cb87ad7ee7f10ae3d0a1952b7d8e78587ca746d0d374caee68cba2c00f99d",
           "metrics": {
@@ -21320,8 +21424,8 @@
               "path": "components/boot_core/src/application.cpp",
               "language": "cpp",
               "lines": [
-                65,
-                70
+                66,
+                71
               ],
               "sha256": "d8cd5e60725f728cdfee873424b5cfa533075d1c98b9476f85c1ca30efceacfc",
               "metrics": {
@@ -21355,8 +21459,8 @@
               "path": "components/boot_core/src/application.cpp",
               "language": "cpp",
               "lines": [
-                73,
-                95
+                74,
+                96
               ],
               "sha256": "660438d5428710398b517571b171883ccc289a4bf08505754ff092bab164bfee",
               "metrics": {
@@ -21390,8 +21494,8 @@
               "path": "components/boot_core/src/application.cpp",
               "language": "cpp",
               "lines": [
-                98,
-                108
+                99,
+                109
               ],
               "sha256": "2d532b42d41222c1819c32a4d0b4c8c88cdf397b9caad70fb2afc480d7246986",
               "metrics": {
@@ -21425,8 +21529,8 @@
               "path": "components/boot_core/src/application.cpp",
               "language": "cpp",
               "lines": [
-                114,
-                124
+                115,
+                125
               ],
               "sha256": "9a5371f7b602ce3577cd42187d4a4eb1865d3334b3d2cd897b37c9c090ddeecd",
               "metrics": {
@@ -21460,8 +21564,8 @@
               "path": "components/boot_core/src/application.cpp",
               "language": "cpp",
               "lines": [
-                127,
-                138
+                128,
+                139
               ],
               "sha256": "234f4fe79f745aa5857d3412868e8c475fe98a92f993cc75c24586a84db99a04",
               "metrics": {
@@ -21495,8 +21599,8 @@
               "path": "components/boot_core/src/application.cpp",
               "language": "cpp",
               "lines": [
-                141,
-                149
+                142,
+                150
               ],
               "sha256": "6c73b6055621af18cdc7b05d6fe13f4309e3734081dfc2d5b8bc8b8d5a2a85ba",
               "metrics": {
@@ -21530,8 +21634,8 @@
               "path": "components/boot_core/src/application.cpp",
               "language": "cpp",
               "lines": [
-                155,
-                166
+                156,
+                167
               ],
               "sha256": "43462bafa4916de5554695e310a5df675acf7720e087595506106956e89ac288",
               "metrics": {
@@ -21565,8 +21669,8 @@
               "path": "components/boot_core/src/application.cpp",
               "language": "cpp",
               "lines": [
-                169,
-                182
+                170,
+                183
               ],
               "sha256": "a4b489835711eaccade4d5da7be60dec0578397902f900faf08e32fd932c7c83",
               "metrics": {
@@ -21600,8 +21704,8 @@
               "path": "components/boot_core/src/application.cpp",
               "language": "cpp",
               "lines": [
-                185,
-                193
+                186,
+                194
               ],
               "sha256": "52a76521b9301dfd53415fc69f08d9dcb5aef864f536a72b2e412d27d87c194d",
               "metrics": {
@@ -21635,8 +21739,8 @@
               "path": "components/boot_core/src/application.cpp",
               "language": "cpp",
               "lines": [
-                198,
-                214
+                199,
+                215
               ],
               "sha256": "b844aff087de7c85a22b2a0b083c5d46a0dbb31687b5cb0739f1a4a8bdaf3b9b",
               "metrics": {
@@ -21670,8 +21774,8 @@
               "path": "components/boot_core/src/application.cpp",
               "language": "cpp",
               "lines": [
-                219,
-                229
+                220,
+                230
               ],
               "sha256": "9c1b84918d4a70f38aff2190d43a04ce05f0eed8f19d1ca7d64cb9d6a241a8f4",
               "metrics": {
@@ -21705,8 +21809,8 @@
               "path": "components/boot_core/src/application.cpp",
               "language": "cpp",
               "lines": [
-                234,
-                238
+                235,
+                239
               ],
               "sha256": "7968d559ec47c7565fe0618cad89893a9fc94cf75d812f200381f455e37e4d7a",
               "metrics": {
@@ -24110,11 +24214,11 @@
       "language": "cpp",
       "lines": [
         2,
-        183
+        186
       ],
-      "sha256": "b602765281d87255bccf71b530a00e8851b1ecddfc70ca714ad1533be43a339a",
+      "sha256": "6378fb0d1ea4540ced3d01953ee6147da2b74e4ab3c870926a347d10caac221d",
       "metrics": {
-        "length_lines": 169,
+        "length_lines": 172,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -24125,7 +24229,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9D52-5FFF-D65A-A5F5",
+      "stamp": "14BE-E048-0197-0982",
       "children": [
         {
           "kind": "function",
@@ -24181,17 +24285,17 @@
           "language": "cpp",
           "lines": [
             33,
-            181
+            184
           ],
-          "sha256": "c56dcbc98f3271cdc3c64b26bc0a0613583627970039a37913f68f03b873267b",
+          "sha256": "1bbec6d81b0dc2917bf4ad646fcdadc91579de6aeec1ce64e5a8baff51c48b44",
           "metrics": {
-            "length_lines": 138
+            "length_lines": 141
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "976A-E2C6-E387-FF26",
+          "stamp": "877D-5502-07D3-CC26",
           "children": [
             {
               "kind": "function",
@@ -24584,15 +24688,15 @@
               "path": "components/boot_core/src/confirm_cycle.cpp",
               "language": "cpp",
               "lines": [
-                170,
-                181
+                172,
+                184
               ],
-              "sha256": "109845ceb8cd6c12a41be9e822409ddab3cd3f31c067f9ab0c77b68bc624a2dc",
+              "sha256": "6c4c49f13dce5b878b557870753def47d8e6e8a034b7f283a4ebfd4a1b88a875",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
-                "length_lines": 12,
-                "max_line_width": 72,
+                "length_lines": 13,
+                "max_line_width": 78,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -24610,7 +24714,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "13F6-ED90-4A3A-269A",
+              "stamp": "3263-2317-4404-62D3",
               "children": []
             }
           ]
@@ -33528,6 +33632,102 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_core/src/rollback_note.cpp",
+      "path": "components/boot_core/src/rollback_note.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        40
+      ],
+      "sha256": "9ac15ec658a8ea22b355f732932808c2d9a6a3a1552b35a1986d2445e6e30a61",
+      "metrics": {
+        "length_lines": 37,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DC63-388A-195B-8EA7",
+      "children": [
+        {
+          "kind": "function",
+          "name": "boot::toldAlready",
+          "path": "components/boot_core/src/rollback_note.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            18
+          ],
+          "sha256": "225157207edba89dac629bf73e161d8146b38e19085dd0ee3513ae33b5ec697e",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "70F3-430E-3C0F-5D3D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "boot::noteRollback",
+          "path": "components/boot_core/src/rollback_note.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            38
+          ],
+          "sha256": "949e28a689d2e3d1ade7b569737e67b7860aed183411c98850e4206b801eafb8",
+          "metrics": {
+            "cyclomatic_complexity": 6,
+            "parameter_count": 1,
+            "length_lines": 16,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EF64-98A5-4F7C-F4BC",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_core/src/safe_copy_credentials.cpp",
       "path": "components/boot_core/src/safe_copy_credentials.cpp",
       "language": "cpp",
@@ -35159,11 +35359,11 @@
       "language": "cpp",
       "lines": [
         2,
-        50
+        52
       ],
-      "sha256": "8bfddb72059eeed8936cc05ea6c5694a219d15515a17a7e5a4f4780c9cab4f9f",
+      "sha256": "73013331dbea3f9c4a6dab1ac98ce5f39c711d6e5b01ca38af2f9aa4519a6d6c",
       "metrics": {
-        "length_lines": 47,
+        "length_lines": 49,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -35174,7 +35374,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E592-E293-4880-831B",
+      "stamp": "1B04-1678-9C59-7AD6",
       "children": [
         {
           "kind": "function",
@@ -35182,8 +35382,8 @@
           "path": "components/boot_core/src/safe_switch.cpp",
           "language": "cpp",
           "lines": [
-            31,
-            42
+            33,
+            44
           ],
           "sha256": "f8e6046119ce6e8207f5d9aa576ac8d66bb526ddf9e8bb2982fbfaa81855b098",
           "metrics": {
@@ -35217,8 +35417,8 @@
           "path": "components/boot_core/src/safe_switch.cpp",
           "language": "cpp",
           "lines": [
-            45,
-            48
+            47,
+            50
           ],
           "sha256": "2e31f55b7da248eea5354165727eed184bbcee70c17b260572900c6b77d4ecfa",
           "metrics": {
@@ -42080,6 +42280,58 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/include/boot_shell/idf_rolled_back_image.hpp",
+      "path": "components/boot_shell/include/boot_shell/idf_rolled_back_image.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        21
+      ],
+      "sha256": "f42519d68546d8d3b428989e086b12801bab501363ed85fdfe89a43bd93a676a",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A4F4-39C6-3EC1-8FF8",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::IdfRolledBackImage",
+          "path": "components/boot_shell/include/boot_shell/idf_rolled_back_image.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            19
+          ],
+          "sha256": "a1b3111f633f240082473afe5d72d42e1ee6bc775f0921137415b35b554ba982",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "606E-865A-2592-D6E5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/include/boot_shell/idf_running_image.hpp",
       "path": "components/boot_shell/include/boot_shell/idf_running_image.hpp",
       "language": "cpp",
@@ -43203,6 +43455,58 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/include/boot_shell/nvs_rollback_seen.hpp",
+      "path": "components/boot_shell/include/boot_shell/nvs_rollback_seen.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        32
+      ],
+      "sha256": "ed0f08613331ed733233918ebc3784316b7e1fd0421ef78310d0905b7d0f4d38",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3005-F80D-992A-C5EE",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::NvsRollbackSeen",
+          "path": "components/boot_shell/include/boot_shell/nvs_rollback_seen.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            30
+          ],
+          "sha256": "22ab8e889ae57467a1b31b405552867cd0c8a71d1bf8749ef01785625fad5b46",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 10
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7A46-38CC-B3B8-EFE4",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/include/boot_shell/nvs_safe_network_mirror.hpp",
       "path": "components/boot_shell/include/boot_shell/nvs_safe_network_mirror.hpp",
       "language": "cpp",
@@ -44063,11 +44367,11 @@
       "language": "cpp",
       "lines": [
         2,
-        112
+        116
       ],
-      "sha256": "9357dd10bef349d6fdf871720236e35bd38b3a075283e882bca5ad52f2a67dfa",
+      "sha256": "38d0c6504d4385e90d09c58b75161cdd020cb562ca324fcea99d5282b3f5fef7",
       "metrics": {
-        "length_lines": 111,
+        "length_lines": 115,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -44078,7 +44382,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2B5B-8454-D9F9-6FCC",
+      "stamp": "D2CB-3AB8-8E8D-170D",
       "children": []
     },
     {
@@ -52202,6 +52506,88 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/src/idf_rolled_back_image.cpp",
+      "path": "components/boot_shell/src/idf_rolled_back_image.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        32
+      ],
+      "sha256": "1277c63477bf97ab8dd8cb7b1bb8fe8bc287a29f6cd1a9d4bb50b543f2360681",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7A37-A0EC-D93E-8271",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::IdfRolledBackImage",
+          "path": "components/boot_shell/src/idf_rolled_back_image.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            30
+          ],
+          "sha256": "889133d70ecd9112ebc832cc84c23b0095f5bd60f11c5e255a1df941876717a5",
+          "metrics": {
+            "length_lines": 14
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4CBA-5AA4-50BA-0E10",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot_shell::IdfRolledBackImage::rolledBack",
+              "path": "components/boot_shell/src/idf_rolled_back_image.cpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                30
+              ],
+              "sha256": "603bd4591b7d03882a18122ce0d334ce18e6cae8cb3d97ac1735fc297122c119",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 14,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B679-665D-4D62-0A05",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/src/idf_running_image.cpp",
       "path": "components/boot_shell/src/idf_running_image.cpp",
       "language": "cpp",
@@ -56028,6 +56414,193 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/src/nvs_rollback_seen.cpp",
+      "path": "components/boot_shell/src/nvs_rollback_seen.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        72
+      ],
+      "sha256": "672a01d6c7f8ab9431ab40b170aba70dd8c06aa8cbabee19bcef12c1e832222b",
+      "metrics": {
+        "length_lines": 67,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "608C-F98E-148F-E7A7",
+      "children": [
+        {
+          "kind": "function",
+          "name": "boot_shell::absentOrFailed",
+          "path": "components/boot_shell/src/nvs_rollback_seen.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            26
+          ],
+          "sha256": "f3901814cf0fbcbd3484854e39094dd3f14850221c8f5b4796be1a476cfb58a1",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7A36-B18B-97A0-3094",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot_shell::NvsRollbackSeen",
+          "path": "components/boot_shell/src/nvs_rollback_seen.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            70
+          ],
+          "sha256": "f58f8c1dc9922995d88b7c267e99239ab27c0a250a5a2e14b5d454fc4d1e6388",
+          "metrics": {
+            "length_lines": 38
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B60A-750B-3533-D9AD",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot_shell::NvsRollbackSeen::NvsRollbackSeen",
+              "path": "components/boot_shell/src/nvs_rollback_seen.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                31
+              ],
+              "sha256": "b90256db4cdb7fd8dca4ed834f9ff2dcd43f6dfc15c7706e99ec4bdba3c9f3c7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D152-E95E-31B3-AEBB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::NvsRollbackSeen::read",
+              "path": "components/boot_shell/src/nvs_rollback_seen.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                51
+              ],
+              "sha256": "fccabdbca921462840f4c561efc2c1f86bfe7128d8dc4ddcc80eb9d9685edc59",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 17,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "18C9-786E-B712-1511",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::NvsRollbackSeen::record",
+              "path": "components/boot_shell/src/nvs_rollback_seen.cpp",
+              "language": "cpp",
+              "lines": [
+                54,
+                70
+              ],
+              "sha256": "7df54c48b511f7226aa55d484194d0ee2b174644900a11441fc9c7ca0aba3027",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 17,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "824C-FB11-A0F2-91F3",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/src/nvs_safe_network_mirror.cpp",
       "path": "components/boot_shell/src/nvs_safe_network_mirror.cpp",
       "language": "cpp",
@@ -56222,10 +56795,10 @@
         2,
         98
       ],
-      "sha256": "b8262b0a0a573a8b4af2ce4798bec289384ee5e5e5abbf577e70343169f9312c",
+      "sha256": "da71c8639e24ea1e315fcc40ecd996e8abc43f4879cd1c73cb0678c0236a7eb9",
       "metrics": {
         "length_lines": 91,
-        "max_line_width": 79,
+        "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -56235,7 +56808,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "FFC0-8F59-866C-AD7C",
+      "stamp": "6BA9-CEA6-5BA5-6D9A",
       "children": [
         {
           "kind": "function",
@@ -56281,12 +56854,12 @@
             38,
             44
           ],
-          "sha256": "0dfe77350cd7a8f47453996fc12c1d543b80f7ee243b929269fca197d48f22a2",
+          "sha256": "2536edd2cd9cd67d7b54c8a499846bf928bc43066b6a1360309772a898c070ba",
           "metrics": {
             "cyclomatic_complexity": 2,
             "parameter_count": 1,
             "length_lines": 7,
-            "max_line_width": 79,
+            "max_line_width": 72,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -56304,7 +56877,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A8E2-7883-6B67-0EB9",
+          "stamp": "4282-40E7-36D3-4167",
           "children": []
         },
         {
@@ -368295,10 +368868,10 @@
         2,
         525
       ],
-      "sha256": "301488a287b8bc6e31183dd819d05b18a52d138aaba3441082e942fa8b37c11e",
+      "sha256": "fdaccf32108dcf80cd6c18cb24e2a79bb556743ce3c13138eb670584fad12aab",
       "metrics": {
         "length_lines": 483,
-        "max_line_width": 78,
+        "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -368308,7 +368881,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "034B-39D9-0550-BE8C",
+      "stamp": "CD0D-5904-2D84-23F4",
       "children": [
         {
           "kind": "function",
@@ -368354,7 +368927,7 @@
             47,
             106
           ],
-          "sha256": "8898f3d27abe3b7d6763621a2a95ae94f6efb953f3cff50f869712a79f4876bd",
+          "sha256": "38b830a6aa6edbc10bb7fe6d4526f0a4350340326f8ed4a90ec02ef902492c82",
           "metrics": {
             "field_count": 6,
             "method_count": 6,
@@ -368368,7 +368941,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E971-631B-4A5B-4085",
+          "stamp": "6E73-D88E-4272-9029",
           "children": [
             {
               "kind": "function",
@@ -368661,12 +369234,12 @@
             131,
             141
           ],
-          "sha256": "f007f041a783831a68d26b44e72f39f42759f4bcc9fb9abd764d202b317ebd98",
+          "sha256": "9528fada4174088de9fed7abc634e86fa6fe4811dfa73064d0d60f35c75ddbc3",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
             "length_lines": 11,
-            "max_line_width": 64,
+            "max_line_width": 79,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -368684,7 +369257,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "698C-821E-426E-86AD",
+          "stamp": "7FC2-3423-94B0-0802",
           "children": []
         },
         {
@@ -369081,7 +369654,7 @@
             292,
             340
           ],
-          "sha256": "fccfd43192b3d03c1f21561cd0e1a88a5197cb534874253d1f932f6b2f28141e",
+          "sha256": "72c6281fda08494721caf46d31a803cde4c0dca803e0da369a58c30827d576dc",
           "metrics": {
             "field_count": 6,
             "method_count": 4,
@@ -369095,7 +369668,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3D07-9789-C0E9-9BE2",
+          "stamp": "0DCD-F3CA-B13E-DDA5",
           "children": [
             {
               "kind": "function",
@@ -369740,10 +370313,10 @@
         2,
         161
       ],
-      "sha256": "81417e04199b96c8694938ec271d268715a33582204a2769abc09892dc4a0236",
+      "sha256": "05ef97f4da2e1bfbdd6ff795f381562efeaf63a1544aa507b9275d0bc4d296bd",
       "metrics": {
         "length_lines": 148,
-        "max_line_width": 78,
+        "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -369753,7 +370326,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1E2D-F38A-07CF-8378",
+      "stamp": "C94C-9285-415A-88CB",
       "children": [
         {
           "kind": "class",
@@ -369931,7 +370504,7 @@
             74,
             147
           ],
-          "sha256": "3769a7d725ec5256083045eeb35558838c582fb15617503b060c1fa75a935d3e",
+          "sha256": "6a1b3aab56d2f4e6b024426a5b3d28d64396de9400f0d2c31dfafa16b4a5798d",
           "metrics": {
             "field_count": 7,
             "method_count": 5,
@@ -369945,7 +370518,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "83B7-6675-4872-F7A0",
+          "stamp": "3CF9-CA3D-E42C-62BD",
           "children": [
             {
               "kind": "function",
@@ -370168,11 +370741,11 @@
       "language": "cpp",
       "lines": [
         2,
-        144
+        162
       ],
-      "sha256": "74d45f41243f8200355b2ec541751023875e53faed9584ccc11f3db0e7d38da6",
+      "sha256": "f5469e1205c087ede609bbe6250c6aa27c370bdd49a6ce7bd73485074a28eecf",
       "metrics": {
-        "length_lines": 133,
+        "length_lines": 149,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -370183,7 +370756,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "80EA-1E55-92ED-9E9F",
+      "stamp": "ACDE-40A4-FA7B-58EF",
       "children": [
         {
           "kind": "class",
@@ -370191,14 +370764,14 @@
           "path": "host_tests/boot_core/confirm_reject_restart_tests.cpp",
           "language": "cpp",
           "lines": [
-            40,
-            71
+            41,
+            73
           ],
-          "sha256": "51a612c7cb71d20c262b97148384dfc8d8944e7d0ed1497233dd963a19d5448a",
+          "sha256": "a3b88337686d3c533f2c5cf651a53a08de1e4b7dbbe0da64f8085be7accddd72",
           "metrics": {
-            "field_count": 5,
+            "field_count": 6,
             "method_count": 2,
-            "length_lines": 30,
+            "length_lines": 31,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -370208,7 +370781,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3566-1013-3801-7D74",
+          "stamp": "6444-70DF-EDF5-4B86",
           "children": [
             {
               "kind": "function",
@@ -370216,8 +370789,8 @@
               "path": "host_tests/boot_core/confirm_reject_restart_tests.cpp",
               "language": "cpp",
               "lines": [
-                44,
-                52
+                45,
+                53
               ],
               "sha256": "91346d76d62caf49cd25a5fb723832566feb50433b8391dd388929bbefae1833",
               "metrics": {
@@ -370251,10 +370824,10 @@
               "path": "host_tests/boot_core/confirm_reject_restart_tests.cpp",
               "language": "cpp",
               "lines": [
-                56,
-                64
+                57,
+                65
               ],
-              "sha256": "0346a81edeb8828221b003cdcde65a8b020ee46acaee5a0eacdd0764d7d167c4",
+              "sha256": "66abea59b5c55e154b6c593f0a62db7caf26d6d6744662cc737113f742b9015f",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -370266,7 +370839,7 @@
                 "max_nesting": 0,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 5,
+                "activated_objects": 6,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
@@ -370277,7 +370850,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "1C6C-8951-7C85-20CC",
+              "stamp": "B7AF-591F-0FDB-DB77",
               "children": []
             }
           ]
@@ -370288,8 +370861,8 @@
           "path": "host_tests/boot_core/confirm_reject_restart_tests.cpp",
           "language": "cpp",
           "lines": [
-            75,
-            80
+            77,
+            82
           ],
           "sha256": "ecf84fcddf2e0134960bddaacacf17c0886444cc6bfa4a85d4c8c23659c4bc54",
           "metrics": {
@@ -370323,8 +370896,8 @@
           "path": "host_tests/boot_core/confirm_reject_restart_tests.cpp",
           "language": "cpp",
           "lines": [
-            84,
-            94
+            86,
+            96
           ],
           "sha256": "2fa641e9170a228b2401a93dbfcd44085c06e738d4fe297d32b4f9e0b65d8ceb",
           "metrics": {
@@ -370358,8 +370931,8 @@
           "path": "host_tests/boot_core/confirm_reject_restart_tests.cpp",
           "language": "cpp",
           "lines": [
-            98,
-            104
+            100,
+            106
           ],
           "sha256": "f05d71201c3cd18da4a4ccae30cad399959fd78b6e19bf267bbf12b502b3636f",
           "metrics": {
@@ -370393,8 +370966,8 @@
           "path": "host_tests/boot_core/confirm_reject_restart_tests.cpp",
           "language": "cpp",
           "lines": [
-            109,
-            113
+            111,
+            115
           ],
           "sha256": "ab0f3a29a706d13223351bb3d77318d63dd5c506061fa13c2cec20bbaba9244a",
           "metrics": {
@@ -370428,8 +371001,8 @@
           "path": "host_tests/boot_core/confirm_reject_restart_tests.cpp",
           "language": "cpp",
           "lines": [
-            117,
-            125
+            119,
+            127
           ],
           "sha256": "24a4ecafe8debb2d0d7b34292b2af4f5aafd16e9e14fd31976984cdce8b7593d",
           "metrics": {
@@ -370463,8 +371036,8 @@
           "path": "host_tests/boot_core/confirm_reject_restart_tests.cpp",
           "language": "cpp",
           "lines": [
-            129,
-            134
+            131,
+            136
           ],
           "sha256": "f54955e63344eff3b7ed86c5082dd950a459c1954af84076bd3d4fc0ccb6826d",
           "metrics": {
@@ -370498,8 +371071,8 @@
           "path": "host_tests/boot_core/confirm_reject_restart_tests.cpp",
           "language": "cpp",
           "lines": [
-            138,
-            144
+            140,
+            146
           ],
           "sha256": "a492d4b553e880a42953a28ce6d7ded30b9dbcce4512d3ba804d5cb922fd016b",
           "metrics": {
@@ -370525,6 +371098,76 @@
           "level": "gold",
           "certified": true,
           "stamp": "1EB8-7C60-B25A-C964",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RejectRestartTest,ARejectionIsNoted)",
+          "path": "host_tests/boot_core/confirm_reject_restart_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            150,
+            154
+          ],
+          "sha256": "8b148f4b537d73a48d2ed07e43acf11a8767837015a932570a2eab2b830a0771",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5AEB-B513-AA46-DE94",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RejectRestartTest,ANoteThatCannotBeWrittenStopsNoRejection)",
+          "path": "host_tests/boot_core/confirm_reject_restart_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            157,
+            162
+          ],
+          "sha256": "32b7a4c3de85813fe9a5072544713e4f18caf7b05c75d632db412a4ce5efebc6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3DC7-6195-A883-28FA",
           "children": []
         }
       ]
@@ -371143,7 +371786,7 @@
         2,
         125
       ],
-      "sha256": "58557c9dc468ee16b6a6458fae9a5e851fb6a22471ec524bea8cebea2c4428ee",
+      "sha256": "2e98146a408feefad63732be358e085b4488bff47c339b59f2f75cfb95bb0efd",
       "metrics": {
         "length_lines": 115,
         "max_line_width": 78,
@@ -371156,7 +371799,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "773B-4CC1-EB55-DB7D",
+      "stamp": "1070-1938-A924-AC2B",
       "children": [
         {
           "kind": "class",
@@ -371167,7 +371810,7 @@
             30,
             78
           ],
-          "sha256": "a118469de99695851ed92aa5ff935543ac20b2dfcd7b60bbaf1f4e4b472be3a2",
+          "sha256": "d65a343c03540f1e6ea8e25ac9b7c83de5c4e35ac52dbe9613154981357869e9",
           "metrics": {
             "field_count": 6,
             "method_count": 4,
@@ -371181,7 +371824,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CDCE-D9AD-A6A4-DC2B",
+          "stamp": "4403-560B-206F-6142",
           "children": [
             {
               "kind": "function",
@@ -372035,11 +372678,11 @@
       "language": "cpp",
       "lines": [
         2,
-        410
+        413
       ],
-      "sha256": "f44fdd3cd445a54646f1a88c8932edc246d4395431a46215f56600d8e2e83e0b",
+      "sha256": "892d8494b7d8631496c3449fe370e1fae0cbd7e7c5117124d97dcd06b51cd78a",
       "metrics": {
-        "length_lines": 360,
+        "length_lines": 363,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -372050,7 +372693,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "ED16-7666-320E-EBD6",
+      "stamp": "2519-71ED-5F59-F840",
       "children": [
         {
           "kind": "class",
@@ -372058,8 +372701,8 @@
           "path": "host_tests/boot_core/fake_confirmation.hpp",
           "language": "cpp",
           "lines": [
-            28,
-            56
+            29,
+            57
           ],
           "sha256": "5da22fadca44f4f065ba99efbb72b99e6d1d89e46291071958fc42566e87afcb",
           "metrics": {
@@ -372083,8 +372726,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                32,
-                36
+                33,
+                37
               ],
               "sha256": "e7018cd1d62e61160cb898f44fd28d48b0f2ede276578745089e6a08573a4a95",
               "metrics": {
@@ -372118,8 +372761,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                40,
-                40
+                41,
+                41
               ],
               "sha256": "4f20939aea6f025401aba2aa1123c19ef2a02237bad28571298b9d24a2b32394",
               "metrics": {
@@ -372153,8 +372796,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                44,
-                44
+                45,
+                45
               ],
               "sha256": "af2e023d20bd2b6d4b93b13122a937b0125c839a47f0ce2a58ebec48c8023be5",
               "metrics": {
@@ -372188,8 +372831,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                48,
-                51
+                49,
+                52
               ],
               "sha256": "06b3f530844c0c14a101632e686e6ca286e79bcbc627412ee538381df4bf59e4",
               "metrics": {
@@ -372225,8 +372868,8 @@
           "path": "host_tests/boot_core/fake_confirmation.hpp",
           "language": "cpp",
           "lines": [
-            60,
-            140
+            61,
+            141
           ],
           "sha256": "fec72e2cf89a0f89cb2a79b2022e38c7015bdf2c12c1ba66e037b313a0c2775a",
           "metrics": {
@@ -372250,8 +372893,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                64,
-                64
+                65,
+                65
               ],
               "sha256": "b4a3b80495326d8b2c0a5e4844aa1e5c4ea56fd46dc190d387fa8c06987a7d54",
               "metrics": {
@@ -372285,8 +372928,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                68,
-                71
+                69,
+                72
               ],
               "sha256": "2e95743abc6453d06a8ebbceef1ab30b09ce1f44bc162120aa8166a1603a8a24",
               "metrics": {
@@ -372320,8 +372963,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                75,
-                78
+                76,
+                79
               ],
               "sha256": "73500ac68e3db31fd5bd9a879f10513472412b68ca4b371784b9e10c373621ac",
               "metrics": {
@@ -372355,8 +372998,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                82,
-                85
+                83,
+                86
               ],
               "sha256": "82add0dafc6e5f2730640e54b62dfd39b3903d6ebd7ac1e25511cb099ccf6f92",
               "metrics": {
@@ -372390,8 +373033,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                89,
-                89
+                90,
+                90
               ],
               "sha256": "21fca9227c7a63f8902209bba1b90cfd230a304e4cade601b104840677efa3cb",
               "metrics": {
@@ -372425,8 +373068,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                93,
-                103
+                94,
+                104
               ],
               "sha256": "31c6c29f381e43eb13102d9cd69e52becb54e3889f4caab79bb321af24986b10",
               "metrics": {
@@ -372460,8 +373103,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                107,
-                110
+                108,
+                111
               ],
               "sha256": "07476a5ba47f1fd503c8d984fbc9e4745be5e13628d866a38128011228183cb5",
               "metrics": {
@@ -372495,8 +373138,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                114,
-                118
+                115,
+                119
               ],
               "sha256": "e719e74f4abae4e40c533464e153b509e75ae04ff6bd83bd1a5f5c9c4883d4dd",
               "metrics": {
@@ -372530,8 +373173,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                122,
-                133
+                123,
+                134
               ],
               "sha256": "2f7aef54c9ebfa223f0898479fbd8248c6850a410dd76d71ccceed4de2245b56",
               "metrics": {
@@ -372567,8 +373210,8 @@
           "path": "host_tests/boot_core/fake_confirmation.hpp",
           "language": "cpp",
           "lines": [
-            144,
-            149
+            145,
+            150
           ],
           "sha256": "d1b30c306213aac0d940a19222278626b916780c42be00635dd53ef1e3ce20b3",
           "metrics": {
@@ -372602,8 +373245,8 @@
           "path": "host_tests/boot_core/fake_confirmation.hpp",
           "language": "cpp",
           "lines": [
-            153,
-            186
+            154,
+            187
           ],
           "sha256": "5c9dba3c4f6decf6af1ff625fe3cfd7202c9c29217abb49c1e4dc9671d505870",
           "metrics": {
@@ -372627,8 +373270,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                157,
-                157
+                158,
+                158
               ],
               "sha256": "eacf777319e07ff81fdf3b8940752b7039a8897bb592f434da154e4e70c10f98",
               "metrics": {
@@ -372662,8 +373305,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                161,
-                161
+                162,
+                162
               ],
               "sha256": "f6f338df568541da9ed99f22b26c4463b1583f9ff9e54234df560e39ed6304f5",
               "metrics": {
@@ -372697,8 +373340,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                165,
-                168
+                166,
+                169
               ],
               "sha256": "402069f1ba8854487e30f5a110ff4da7be177ebc847340b448479639bdd57732",
               "metrics": {
@@ -372732,8 +373375,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                173,
-                180
+                174,
+                181
               ],
               "sha256": "d8448874fc9b5f1ce16065db6065a365f47d1e5a8f49f812a305c34768d65061",
               "metrics": {
@@ -372769,8 +373412,8 @@
           "path": "host_tests/boot_core/fake_confirmation.hpp",
           "language": "cpp",
           "lines": [
-            190,
-            226
+            191,
+            227
           ],
           "sha256": "18d64af82f29b42ddf6b37566bf6b0e0b97a9e2bafb743dc8f1711f82cd06854",
           "metrics": {
@@ -372794,8 +373437,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                194,
-                194
+                195,
+                195
               ],
               "sha256": "7bb6c6bf412fa56c46f10bca6c3446542bc7a459f43bfe3ed2af6f5e5100b9bf",
               "metrics": {
@@ -372829,8 +373472,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                198,
-                198
+                199,
+                199
               ],
               "sha256": "7565ce463deebc5b120b7f476285a858e179f36266db3c279152e5265faaf9c9",
               "metrics": {
@@ -372864,8 +373507,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                202,
-                205
+                203,
+                206
               ],
               "sha256": "6b4d376fbbba58d7eb0b97c36ac70522fabb1a342dac59084dda03c7748b7f38",
               "metrics": {
@@ -372899,8 +373542,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                209,
-                212
+                210,
+                213
               ],
               "sha256": "13db2ef0f79b7b0169d81ec6aca42181a87804cfa5b2c9ec171c03ce721eb865",
               "metrics": {
@@ -372934,8 +373577,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                216,
-                221
+                217,
+                222
               ],
               "sha256": "2a0eeaa6485a439f3aaa6e6b3b93bca4a1257c47f9ba5f624d61511ba2070190",
               "metrics": {
@@ -372971,8 +373614,8 @@
           "path": "host_tests/boot_core/fake_confirmation.hpp",
           "language": "cpp",
           "lines": [
-            230,
-            246
+            231,
+            247
           ],
           "sha256": "d49aeb8dd5a35d3323bb78656c88cd5f02a68057a5e735b56c0dcafb499f7247",
           "metrics": {
@@ -372996,8 +373639,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                233,
-                238
+                234,
+                239
               ],
               "sha256": "58fd18c01aea3738754eff8448ad9cddd532372a9f837c897b6233d7a85448aa",
               "metrics": {
@@ -373033,8 +373676,8 @@
           "path": "host_tests/boot_core/fake_confirmation.hpp",
           "language": "cpp",
           "lines": [
-            250,
-            274
+            251,
+            275
           ],
           "sha256": "1e5ba2408c3c54092b4642979bcd8c11f0b98b217475de43fc736d2f3c61ea84",
           "metrics": {
@@ -373058,8 +373701,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                254,
-                254
+                255,
+                255
               ],
               "sha256": "d0710d720670200adfd9b08b67d869dec626f2697dd4573ea83ce23a11e36d15",
               "metrics": {
@@ -373093,8 +373736,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                258,
-                258
+                259,
+                259
               ],
               "sha256": "15ac91d0b43d5259120453b9a4c36ba844116a84c270003b1e2abfd4ccff2512",
               "metrics": {
@@ -373128,8 +373771,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                262,
-                262
+                263,
+                263
               ],
               "sha256": "565cbfa13958a014076395a0f73181aeac23142f745fde617f7faa652bc6934a",
               "metrics": {
@@ -373163,8 +373806,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                266,
-                271
+                267,
+                272
               ],
               "sha256": "cbec39f1810849a380b0db5a5f01db294e30a8ae518f8d8c4c9b0017749f9ea1",
               "metrics": {
@@ -373200,8 +373843,8 @@
           "path": "host_tests/boot_core/fake_confirmation.hpp",
           "language": "cpp",
           "lines": [
-            279,
-            324
+            280,
+            325
           ],
           "sha256": "b43e446edf94ab2b143184d667f739c9918a277b2a35372a34bfb09bab6e1146",
           "metrics": {
@@ -373225,8 +373868,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                283,
-                283
+                284,
+                284
               ],
               "sha256": "d0710d720670200adfd9b08b67d869dec626f2697dd4573ea83ce23a11e36d15",
               "metrics": {
@@ -373260,8 +373903,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                287,
-                287
+                288,
+                288
               ],
               "sha256": "b0e7c15506ac91467b85fcef430ae844708981b7076ea023022dc5d102c9e874",
               "metrics": {
@@ -373295,8 +373938,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                291,
-                291
+                292,
+                292
               ],
               "sha256": "44d999b5772db970e0ee812fa46e53c4e95db3a07df7b433eccd9853c4b697ba",
               "metrics": {
@@ -373330,8 +373973,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                296,
-                302
+                297,
+                303
               ],
               "sha256": "8916aca4386b9051a6714aa01bb5ead5a05c26d60562b79f347179c3247374b8",
               "metrics": {
@@ -373365,8 +374008,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                306,
-                317
+                307,
+                318
               ],
               "sha256": "21c2ec49513de316b44cbec6ce28a0ed16f8210b6d266ec325d825d84ed3ff25",
               "metrics": {
@@ -373402,8 +374045,8 @@
           "path": "host_tests/boot_core/fake_confirmation.hpp",
           "language": "cpp",
           "lines": [
-            329,
-            351
+            330,
+            352
           ],
           "sha256": "5010bb4f59a7f14f92c967dfa857e41bbe2491a25ed7e5ed0776d74034edb921",
           "metrics": {
@@ -373427,8 +374070,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                332,
-                335
+                333,
+                336
               ],
               "sha256": "c52c7ceaf781776dd13e6ef9970f55ac0b1a983721bd851fbac4c54d28ac46a5",
               "metrics": {
@@ -373462,8 +374105,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                339,
-                343
+                340,
+                344
               ],
               "sha256": "0721362f41d92fdf6a414ccd2bc401777d127cc1c3d300caf0efc7ddc026bc1b",
               "metrics": {
@@ -373499,8 +374142,8 @@
           "path": "host_tests/boot_core/fake_confirmation.hpp",
           "language": "cpp",
           "lines": [
-            355,
-            360
+            356,
+            361
           ],
           "sha256": "5653c67e51402a266dc6237b437f735e7199244a28b3fcb6a7c2e7d518f3256c",
           "metrics": {
@@ -373525,14 +374168,14 @@
           "path": "host_tests/boot_core/fake_confirmation.hpp",
           "language": "cpp",
           "lines": [
-            364,
-            395
+            365,
+            398
           ],
-          "sha256": "42788f493f0f71bc22630742444b3e9d0ee94e663806924d5b58c85ffce7d080",
+          "sha256": "1d69ac1b80ce4229226cc8ae1676067defdff1cc0f835b11d0a0acd76169580c",
           "metrics": {
-            "field_count": 6,
+            "field_count": 7,
             "method_count": 2,
-            "length_lines": 30,
+            "length_lines": 32,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -373542,7 +374185,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7058-A439-7620-8A7A",
+          "stamp": "49E7-4771-3E06-DC2F",
           "children": [
             {
               "kind": "function",
@@ -373550,8 +374193,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                367,
-                372
+                368,
+                373
               ],
               "sha256": "87701cd864c012562e631833afaa8559c9665493c35a0489d4f02a88027f1f6d",
               "metrics": {
@@ -373585,8 +374228,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                376,
-                381
+                377,
+                382
               ],
               "sha256": "9b11799e968ebc2b3cc52214aa9f38ba8b1ff6b8b9beacb703e87f653253db6e",
               "metrics": {
@@ -373622,8 +374265,8 @@
           "path": "host_tests/boot_core/fake_confirmation.hpp",
           "language": "cpp",
           "lines": [
-            399,
-            408
+            402,
+            411
           ],
           "sha256": "54f042368a4a9e58fd54107ee29d334892ce34586f4b444907455465c1b2b0f3",
           "metrics": {
@@ -373647,8 +374290,8 @@
               "path": "host_tests/boot_core/fake_confirmation.hpp",
               "language": "cpp",
               "lines": [
-                402,
-                402
+                405,
+                405
               ],
               "sha256": "28c66571ec836bd71814edb847c20fc0157c4016945d5252f03914289c1608b2",
               "metrics": {
@@ -374003,11 +374646,11 @@
       "language": "cpp",
       "lines": [
         2,
-        59
+        74
       ],
-      "sha256": "2bb40ac6001effc0fc4b7d59aa5666c2c8c8f88219f201b1c198dd85bb6c7cad",
+      "sha256": "770b45ac6355b64e159d88ccbffa9ade21b75826da26a949db109849ac54f5c2",
       "metrics": {
-        "length_lines": 54,
+        "length_lines": 66,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -374018,7 +374661,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B495-EFF5-B1E5-57EB",
+      "stamp": "953C-668F-662A-43B8",
       "children": [
         {
           "kind": "class",
@@ -374148,6 +374791,118 @@
               "level": "gold",
               "certified": true,
               "stamp": "F0FC-8E23-B86C-9F3D",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "fakes::OwnLog",
+          "path": "host_tests/boot_core/fake_safe_switch_note.hpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            64
+          ],
+          "sha256": "92a45846be7ac89562d04595eb729756ed72ef448485f7127645db4f8e69646b",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3DC7-1270-2A98-CFF5",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "fakes::OwnSwitchNote",
+          "path": "host_tests/boot_core/fake_safe_switch_note.hpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            72
+          ],
+          "sha256": "4fb118f1136c0248958fa592df133ca8161146f7c11524fda955da1b8904fd0b",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 1,
+            "weighted_complexity": 1
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 1,
+              "threshold": 0,
+              "operator": "==",
+              "line": 68,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A171-BBB1-D6C4-F9F6",
+          "children": [
+            {
+              "kind": "function",
+              "name": "fakes::OwnSwitchNote::OwnSwitchNote",
+              "path": "host_tests/boot_core/fake_safe_switch_note.hpp",
+              "language": "cpp",
+              "lines": [
+                71,
+                71
+              ],
+              "sha256": "99f1ba26a181484404930c6747ea342e33e6df36e80a94d286b89a99bf3ee4b1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 71,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2202-26EE-C947-C49A",
               "children": []
             }
           ]
@@ -388673,11 +389428,11 @@
       "language": "cpp",
       "lines": [
         2,
-        286
+        287
       ],
-      "sha256": "a46c2a62b7f6ad1178a2e98c4e020e866e857a6382db91e610dc75a7acfdd976",
+      "sha256": "1d2945b47bdf9fcc2f8481f7bc47149d9b1fb329110f86c8e0741747f05436ca",
       "metrics": {
-        "length_lines": 258,
+        "length_lines": 259,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -388688,7 +389443,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A342-0179-ADAF-2669",
+      "stamp": "0F5A-20B3-E150-B699",
       "children": [
         {
           "kind": "function",
@@ -388732,13 +389487,13 @@
           "language": "cpp",
           "lines": [
             39,
-            108
+            109
           ],
-          "sha256": "bb9194cf6cfa6d5dd5437665d1b1778ac71c3a543d17df4e3a4fa8fcef932826",
+          "sha256": "b87409a982edaad83ec621d74d0ea4fb4a88bf3989dcb6e24e7c75bba378b33c",
           "metrics": {
             "field_count": 7,
             "method_count": 6,
-            "length_lines": 64,
+            "length_lines": 65,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
@@ -388748,7 +389503,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "378E-0F06-F782-17EB",
+          "stamp": "61E5-B09A-2A13-18FC",
           "children": [
             {
               "kind": "function",
@@ -388968,8 +389723,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            113,
-            162
+            114,
+            163
           ],
           "sha256": "5b1cf9531a93c76df81f9ec681142d48e17826437b30338bc6afc18310112c7f",
           "metrics": {
@@ -388993,8 +389748,8 @@
               "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
               "language": "cpp",
               "lines": [
-                117,
-                120
+                118,
+                121
               ],
               "sha256": "710039d695fdb6870438094ed05073985f52d89b5a5854dc21cbb8229e7ce8bc",
               "metrics": {
@@ -389028,8 +389783,8 @@
               "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
               "language": "cpp",
               "lines": [
-                124,
-                127
+                125,
+                128
               ],
               "sha256": "74d1220f07efab10db6b5b1839f964917642e44861640c73a78af1830df963b2",
               "metrics": {
@@ -389063,8 +389818,8 @@
               "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
               "language": "cpp",
               "lines": [
-                131,
-                135
+                132,
+                136
               ],
               "sha256": "887f2f56b2edfd480b3c2c8c8af142ff37694fef28d913341a0dcac138b091d1",
               "metrics": {
@@ -389098,8 +389853,8 @@
               "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
               "language": "cpp",
               "lines": [
-                139,
-                142
+                140,
+                143
               ],
               "sha256": "77de269f08ef8c49c607781382dba6106a29509580612a1973d6f8181dfaceb7",
               "metrics": {
@@ -389133,8 +389888,8 @@
               "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
               "language": "cpp",
               "lines": [
-                146,
-                149
+                147,
+                150
               ],
               "sha256": "59f4968b72fe9cad67f9014a960daeda7a0e134165dece40a0af480bca65ce49",
               "metrics": {
@@ -389168,8 +389923,8 @@
               "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
               "language": "cpp",
               "lines": [
-                153,
-                156
+                154,
+                157
               ],
               "sha256": "c5e0e8ca0e68727f8a2aef0715ed8015ef009b65b54da1865c6a5ddbfbdbc9aa",
               "metrics": {
@@ -389205,8 +389960,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            167,
-            171
+            168,
+            172
           ],
           "sha256": "e1d51bb49d9ce162212d15ac7d25caa9f4d3c1818f127d64ea6a5d8016d0fcb9",
           "metrics": {
@@ -389240,8 +389995,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            174,
-            179
+            175,
+            180
           ],
           "sha256": "bce7fc4ae316ddd6438b280f28f6509e3235cee08f491b1ba2ee1fb1af59eec7",
           "metrics": {
@@ -389275,8 +390030,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            182,
-            189
+            183,
+            190
           ],
           "sha256": "ee4fb6e97a7cff25258afe29ebedd2206a5e1d43fecf279431362b601fd90a74",
           "metrics": {
@@ -389310,8 +390065,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            192,
-            203
+            193,
+            204
           ],
           "sha256": "4647d8822ecb667b9df7746e43b41d038338c64f06bf8a538519508b9ea867f4",
           "metrics": {
@@ -389345,8 +390100,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            206,
-            213
+            207,
+            214
           ],
           "sha256": "916b3ee90e4e311178e22bddca616628e083bd85c9a9abeb99a7b527cf7b9471",
           "metrics": {
@@ -389380,8 +390135,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            216,
-            225
+            217,
+            226
           ],
           "sha256": "782b4e703b29b61b846bf9e580ee7d40e4d85f6a40ea0ae5e598c2dfa3ef4c73",
           "metrics": {
@@ -389415,8 +390170,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            228,
-            235
+            229,
+            236
           ],
           "sha256": "9133942671b029903ec2fb42b6d69e504cf22363a36337691b0d30a02c4bc954",
           "metrics": {
@@ -389450,8 +390205,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            238,
-            245
+            239,
+            246
           ],
           "sha256": "7a5c006a50275a5a7873e46dcb864491b30b027d987b0d58305ceff271dbfaa4",
           "metrics": {
@@ -389485,8 +390240,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            248,
-            254
+            249,
+            255
           ],
           "sha256": "7308591639a6d15251196bbab9458ead5c18eed6329eeb77b772cfdd53204d78",
           "metrics": {
@@ -389520,8 +390275,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            257,
-            264
+            258,
+            265
           ],
           "sha256": "5a92b6c95598ff7398408729ce9a499d35fc3e05ce5bfa17b29792a22066bc96",
           "metrics": {
@@ -389555,8 +390310,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            267,
-            277
+            268,
+            278
           ],
           "sha256": "eb5effe040ba79a4c7d005a6efa0afa91065fb572b1395a7971021bd5f88a8ab",
           "metrics": {
@@ -389590,8 +390345,8 @@
           "path": "host_tests/boot_core/ram_confirm_consent_tests.cpp",
           "language": "cpp",
           "lines": [
-            280,
-            286
+            281,
+            287
           ],
           "sha256": "a35d93804a89b09e4b96abf1bd6bb3afb47905142ed7825e42826bb13539554b",
           "metrics": {
@@ -394881,6 +395636,498 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_core/rollback_note_tests.cpp",
+      "path": "host_tests/boot_core/rollback_note_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        141
+      ],
+      "sha256": "5470a1da9f4d583cc913faf2bf022fc0612da42b5996991b7b4dc48a2e410f2b",
+      "metrics": {
+        "length_lines": 126,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "36EF-4553-E102-DC48",
+      "children": [
+        {
+          "kind": "class",
+          "name": "OtherFake",
+          "path": "host_tests/boot_core/rollback_note_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            30
+          ],
+          "sha256": "d7e080dac777f0dafbdb81b5a14c676e1988c05c90188a2d48a1f032ce1207b3",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 10,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7AA4-6FB0-C8B1-C74F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "OtherFake::rolledBack",
+              "path": "host_tests/boot_core/rollback_note_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                29
+              ],
+              "sha256": "0bd86e175276b8b71c3a0a1db7e7a6d9133b7276150b22e20aa61df76022af55",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "83CD-0C13-C09C-36AF",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "SeenFake",
+          "path": "host_tests/boot_core/rollback_note_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            56
+          ],
+          "sha256": "478677460aca3ca31bfac09a7a7796ebe1b4a41f6dab5ced6ed2d08cba11f874",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 22,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3E7E-B8D6-72CC-06B4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "SeenFake::read",
+              "path": "host_tests/boot_core/rollback_note_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                47
+              ],
+              "sha256": "6d2a5ea094fe0cb5d3fb7990b5ed3f2d6a4610bfb7c962f2e95150ee6d38ca2a",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A395-5BD9-7741-2E3A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "SeenFake::record",
+              "path": "host_tests/boot_core/rollback_note_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                55
+              ],
+              "sha256": "120d1cf7db9d11e55a566d9848cab39ef8ca0a990d1471dd350c6ea7078868d4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4FDA-283C-0E1F-E6D4",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "RollbackNoteTest",
+          "path": "host_tests/boot_core/rollback_note_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            59,
+            70
+          ],
+          "sha256": "c7a15f1a3bde3fa712b9e67ed899d2ec6715d4e056816b841ddceb128c3af95a",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 2,
+            "length_lines": 10,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "60A1-9C90-3E8C-4143",
+          "children": [
+            {
+              "kind": "function",
+              "name": "RollbackNoteTest::RollbackNoteTest",
+              "path": "host_tests/boot_core/rollback_note_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                62,
+                62
+              ],
+              "sha256": "58a3a47248d148fc89e8556b1787e61d799749d5228e72c481b2658f8bcc74be",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4CFE-C059-62B2-C276",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "RollbackNoteTest::start",
+              "path": "host_tests/boot_core/rollback_note_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                65
+              ],
+              "sha256": "4299e5c840deebf168f613fd91f34cbdfd5a8aaf4acf30e36827e1a1c14ff73b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "455B-D84E-784E-ECCE",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RollbackNoteTest,ARolledBackImageIsNotedOnce)",
+          "path": "host_tests/boot_core/rollback_note_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            84
+          ],
+          "sha256": "d70ad398640d744e5fe3b0462b1fd3a9e7fdccf7249cb1b7312ef3c949583070",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9563-8325-74D4-E08F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RollbackNoteTest,AnotherRolledBackImageIsNotedAgain)",
+          "path": "host_tests/boot_core/rollback_note_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            87,
+            96
+          ],
+          "sha256": "88a952d4e2092e222ad13bc8993fa846c68a60be81d218a29ca16c2377e672c4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A894-002B-50F5-1B10",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RollbackNoteTest,WithNoRolledBackImageNothingIsWritten)",
+          "path": "host_tests/boot_core/rollback_note_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            99,
+            107
+          ],
+          "sha256": "6020fe20ae240e6197dcad6d6cdbe07f72a1b2298c798b9a20288fe6a360844c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8FF8-A200-B5A3-B30A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RollbackNoteTest,ARejectionAlreadyNotedStays)",
+          "path": "host_tests/boot_core/rollback_note_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            110,
+            118
+          ],
+          "sha256": "47528804b8f9ca22e67803ccde3f561bf977b9a8473a578af0d4ac22d5047d8d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7251-13C9-2CB4-3F6F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RollbackNoteTest,AnUnwrittenNoteIsTriedAtTheNextStart)",
+          "path": "host_tests/boot_core/rollback_note_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            121,
+            131
+          ],
+          "sha256": "cbdf9be492453d19e013fa7ca1ae0141541e8b55138392c69125d1f9d39efd79",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0217-5261-3CC5-5B82",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RollbackNoteTest,AnUnreadableMemoryWritesNothing)",
+          "path": "host_tests/boot_core/rollback_note_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            134,
+            141
+          ],
+          "sha256": "a75ffdd69ec71f6a6f13b51f6bc0804280b834680abf19599153db8c18a77544",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9833-465F-F128-15B1",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_core/safe_copy_credentials_tests.cpp",
       "path": "host_tests/boot_core/safe_copy_credentials_tests.cpp",
       "language": "cpp",
@@ -397336,11 +398583,11 @@
       "language": "cpp",
       "lines": [
         2,
-        172
+        176
       ],
-      "sha256": "45815ab6cbbbb3d67c82895542aa4ba53373762c3af7400c7d09afc7a01d56e5",
+      "sha256": "4de6fa098a82919d64c9ac2056d7c41795c4dedfcf9f254fb4d67e599950effd",
       "metrics": {
-        "length_lines": 156,
+        "length_lines": 160,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -397351,7 +398598,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7E2B-6FA0-53D6-7A39",
+      "stamp": "0554-9139-0F89-025E",
       "children": [
         {
           "kind": "class",
@@ -397834,13 +399081,13 @@
           "language": "cpp",
           "lines": [
             156,
-            172
+            176
           ],
-          "sha256": "e67b5e6d04a9127edf14c5068209437daf30588828ccd0d812e9fac5303f0437",
+          "sha256": "38b852a928c3b1e511ae0b1a1f3913c11d4efa5828ddeae2cf8cbcc40ec7ccf4",
           "metrics": {
             "cyclomatic_complexity": 2,
             "parameter_count": 2,
-            "length_lines": 17,
+            "length_lines": 21,
             "max_line_width": 76,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -397859,7 +399106,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5705-E411-BFF5-4538",
+          "stamp": "3F2B-FB53-CDE4-470D",
           "children": []
         }
       ]
@@ -399509,11 +400756,11 @@
       "language": "cpp",
       "lines": [
         2,
-        459
+        460
       ],
-      "sha256": "75d9b7f04bcfd03e9108459f1af8ed249247e39e302f119a0ab1ba47f54cb00d",
+      "sha256": "7b202f9d43a80e59a31b3c35f7e041de3be3a81063107a9adc396274bbaa97bd",
       "metrics": {
-        "length_lines": 417,
+        "length_lines": 418,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -399524,7 +400771,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "03F1-7365-5193-094E",
+      "stamp": "6C37-67D0-6A9A-DBD6",
       "children": [
         {
           "kind": "function",
@@ -399896,7 +401143,7 @@
             130,
             175
           ],
-          "sha256": "fbeb90fc4e586d4295409c3107aaf70f86772f2117d4612056485c3ad9279c1d",
+          "sha256": "fc01592fa97561fc04ff3aaf974f148df7eda929f60b52502f9b9509cbe67da5",
           "metrics": {
             "field_count": 6,
             "method_count": 4,
@@ -399910,7 +401157,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EAEB-AF1A-6E7E-1F6D",
+          "stamp": "63EB-EF6B-CAF4-1E70",
           "children": [
             {
               "kind": "function",
@@ -400691,13 +401938,13 @@
           "language": "cpp",
           "lines": [
             381,
-            397
+            398
           ],
-          "sha256": "c3310559c5f115c5fe538fc548946fdabbe477cbc31b099f2df4fb9077b84a84",
+          "sha256": "1315c6a3e73edf4540d43b620fb0aebca1e4c6df6fd609c03acdb06f95df6477",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 17,
+            "length_lines": 18,
             "max_line_width": 69,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -400716,7 +401963,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2833-4C43-D049-BAAC",
+          "stamp": "46BE-F8D8-AD7B-4546",
           "children": []
         },
         {
@@ -400725,8 +401972,8 @@
           "path": "host_tests/boot_core/site_consent_hook_tests.cpp",
           "language": "cpp",
           "lines": [
-            400,
-            405
+            401,
+            406
           ],
           "sha256": "e266557a5ac99134a91f082dbf2c6dbc4c19e15bf13b4b56f2d12a7188030637",
           "metrics": {
@@ -400760,8 +402007,8 @@
           "path": "host_tests/boot_core/site_consent_hook_tests.cpp",
           "language": "cpp",
           "lines": [
-            408,
-            416
+            409,
+            417
           ],
           "sha256": "caf2d42d66dece4c6986c214ddeae3674b38e1c8896adb172957f97839d34088",
           "metrics": {
@@ -400795,8 +402042,8 @@
           "path": "host_tests/boot_core/site_consent_hook_tests.cpp",
           "language": "cpp",
           "lines": [
-            419,
-            425
+            420,
+            426
           ],
           "sha256": "9d7aacc354b5d4c0fd8b93f46bb4525667b813ab517f2d53b61661ad837e7238",
           "metrics": {
@@ -400830,8 +402077,8 @@
           "path": "host_tests/boot_core/site_consent_hook_tests.cpp",
           "language": "cpp",
           "lines": [
-            428,
-            440
+            429,
+            441
           ],
           "sha256": "9f30bdb98dbe2c22610ce196f0bba18ff61ff699e70433f1540a2007b898c43f",
           "metrics": {
@@ -400865,8 +402112,8 @@
           "path": "host_tests/boot_core/site_consent_hook_tests.cpp",
           "language": "cpp",
           "lines": [
-            443,
-            449
+            444,
+            450
           ],
           "sha256": "74d1402418838999876b08d0cf814d5beda0d169ba256fdaffe2b4973414e533",
           "metrics": {
@@ -400900,8 +402147,8 @@
           "path": "host_tests/boot_core/site_consent_hook_tests.cpp",
           "language": "cpp",
           "lines": [
-            452,
-            459
+            453,
+            460
           ],
           "sha256": "46b53d010f0997ed7c446fcc1358f4170ddf43f595c1ee7690bd95c265064554",
           "metrics": {
@@ -401262,7 +402509,7 @@
         2,
         177
       ],
-      "sha256": "db434bf60b2c4dadc0edb722dce129a068708dec270c3f911c9360604eba55d2",
+      "sha256": "784f75611a28dbeeb06cdc36b0904f5464689c80bd221a16bda815c75f261dd7",
       "metrics": {
         "length_lines": 163,
         "max_line_width": 78,
@@ -401275,7 +402522,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6E8E-64B7-096A-F09B",
+      "stamp": "3425-FF41-64B1-987B",
       "children": [
         {
           "kind": "function",
@@ -401321,7 +402568,7 @@
             40,
             67
           ],
-          "sha256": "ab0e87773cbd3c5d612cd7ec4a52de3cd53adec7f9dcbec8c3fc8c61b40f361c",
+          "sha256": "c82eebb5d8df4493fe66cad53581e9e200908158f013ddc35f314cb18d85b60d",
           "metrics": {
             "field_count": 6,
             "method_count": 2,
@@ -401335,7 +402582,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4A87-B2E3-1342-1040",
+          "stamp": "E3C7-2672-A2E7-1DD8",
           "children": [
             {
               "kind": "function",
@@ -423137,6 +424384,198 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_shell/nvs_rollback_seen_tests.cpp",
+      "path": "host_tests/boot_shell/nvs_rollback_seen_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        61
+      ],
+      "sha256": "28a7a11c389b11707ba36ad7b9dd58b6055c5f87e3070e8e500daa12ccb2405d",
+      "metrics": {
+        "length_lines": 55,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A4BE-2453-E102-463E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "RollbackSeenTest",
+          "path": "host_tests/boot_shell/nvs_rollback_seen_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            26
+          ],
+          "sha256": "0177d738c11e460a049b1d8e606464be814d5ba53f6bddb2948d8942b84e0a15",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 5,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3AC0-1A83-AE4A-5D3B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RollbackSeenTest,NothingStoredIsNo)",
+          "path": "host_tests/boot_shell/nvs_rollback_seen_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            34
+          ],
+          "sha256": "cfd4ada2540406313492dfebebfc8a5042ec450c22b5c2ede30876a6ed4edeb1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D48E-FFC7-EE1B-FB59",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RollbackSeenTest,TheRecordedImageAloneIsYes)",
+          "path": "host_tests/boot_shell/nvs_rollback_seen_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            44
+          ],
+          "sha256": "b87731d2b57f9e1ff58f1e816216e3947ee619e3b012cf6a52ce5361939a7627",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A6CD-7E8B-6B7B-927A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RollbackSeenTest,AStorageThatCannotBeReadIsToldSo)",
+          "path": "host_tests/boot_shell/nvs_rollback_seen_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            52
+          ],
+          "sha256": "f7c973a439c0e94a4b6c0cb1dbdfcfc48a0d0f05829be1a8316d5c4aac4a961d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BA3D-B9C0-7BD1-166C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RollbackSeenTest,AFailedWriteIsReported)",
+          "path": "host_tests/boot_shell/nvs_rollback_seen_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            61
+          ],
+          "sha256": "c9db17427bab53206715ee02fdc49ac8788a5518249790dd10bddf46045ddeb4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AA51-9D1F-3C61-FAE1",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_shell/nvs_safe_network_mirror_tests.cpp",
       "path": "host_tests/boot_shell/nvs_safe_network_mirror_tests.cpp",
       "language": "cpp",
@@ -423510,11 +424949,11 @@
       "language": "cpp",
       "lines": [
         2,
-        99
+        109
       ],
-      "sha256": "da659b44fbfc1a5eff686b63143a74605aef2f84facc4d7cc7d8dd36bd762164",
+      "sha256": "801b79326571e49fe0dc123745792cc8191ce7b9cf1fe31fdcddccd8c3f38b6b",
       "metrics": {
-        "length_lines": 91,
+        "length_lines": 100,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -423525,7 +424964,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C453-D8B1-CD46-1282",
+      "stamp": "DE16-0BC7-EE4E-8F1A",
       "children": [
         {
           "kind": "class",
@@ -423702,12 +425141,12 @@
             76,
             83
           ],
-          "sha256": "4d420fbd3b198032c69189508cd2fd0afc0d170750a8436a08f1728a741060e9",
+          "sha256": "00407a65101a343b9b6fc4457dadb74e18e5040846f8f7c2457979e2799abc11",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
             "length_lines": 8,
-            "max_line_width": 74,
+            "max_line_width": 71,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -423725,7 +425164,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D4A8-D271-5D59-8FAA",
+          "stamp": "A65F-6364-477F-EC06",
           "children": []
         },
         {
@@ -423761,6 +425200,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "D223-3575-ACC0-FB34",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(SwitchNoteTest,TheRejectionAndTheRollbackAreReadBack)",
+          "path": "host_tests/boot_shell/nvs_safe_switch_note_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            102,
+            109
+          ],
+          "sha256": "dfeb4c9e55687010a9ee859f994145dcbf2d1fc3ab540917a94b1360b8bebf74",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6A46-3164-1FA7-7A14",
           "children": []
         }
       ]
@@ -484759,11 +486233,11 @@
       "language": "cpp",
       "lines": [
         2,
-        166
+        167
       ],
-      "sha256": "ee6451739429c4ddf1bb9cfef611ba59098be52bc5c00231bfb9872f1dfe0a2e",
+      "sha256": "69b15dea92624ab3a84cbe6cef213018831d84d65502645b0196ddb9f41204a5",
       "metrics": {
-        "length_lines": 151,
+        "length_lines": 152,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -484774,7 +486248,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F937-544E-10BF-3A1F",
+      "stamp": "E483-CF9D-E3EF-281A",
       "children": [
         {
           "kind": "class",
@@ -484989,13 +486463,13 @@
           "language": "cpp",
           "lines": [
             78,
-            164
+            165
           ],
-          "sha256": "e4232779ae0181be18343109ef0d2841224612c68660c02620256a7fa9758aad",
+          "sha256": "27772c0fd5d67f72c1f27d947d4778e4a46e641a5f71f74022a2b16968c0b2e8",
           "metrics": {
             "field_count": 5,
             "method_count": 8,
-            "length_lines": 79,
+            "length_lines": 80,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 9,
@@ -485017,7 +486491,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "0D43-BFB3-9389-E445",
+          "stamp": "676C-B6AB-03B3-EEAF",
           "children": [
             {
               "kind": "function",
@@ -670275,6 +671749,67 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/sample_digest.hpp",
+      "path": "host_tests/sample_digest.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        22
+      ],
+      "sha256": "c8ad08adda230a802533de64a137c9c2a85c58dce8a65db314efd928a3c43ad7",
+      "metrics": {
+        "length_lines": 20,
+        "max_line_width": 61,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "448B-BB48-BCD9-E073",
+      "children": [
+        {
+          "kind": "function",
+          "name": "test_digest::image",
+          "path": "host_tests/sample_digest.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            20
+          ],
+          "sha256": "a5d10ff3ebb8c37bdd13851916e53d110fda780e8588e239792c6de8efbf11b3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EA40-0D79-ADC3-4EEE",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/section_text.hpp",
       "path": "host_tests/section_text.hpp",
       "language": "cpp",
@@ -729482,11 +731017,11 @@
       "language": "cpp",
       "lines": [
         2,
-        35
+        58
       ],
-      "sha256": "b11696863eece93b51b89450f68517968f2b1f4f87dda7a05613f93d1813a3f9",
+      "sha256": "df561ce78569b231ce00a576ee144797190528681c26d3ac7d552138623c4df6",
       "metrics": {
-        "length_lines": 32,
+        "length_lines": 53,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -729497,32 +731032,58 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3895-F7DB-D8C5-64E7",
+      "stamp": "76A7-CF8E-6472-6C89",
       "children": [
+        {
+          "kind": "class",
+          "name": "firmware::RollbackWatch",
+          "path": "main/boot_switch.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            24
+          ],
+          "sha256": "63979a6beca609f05312462bc7841cc5b61f42977297507900eaeab7780b9a10",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8674-FBBD-8253-4250",
+          "children": []
+        },
         {
           "kind": "class",
           "name": "firmware::BootSwitch",
           "path": "main/boot_switch.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            33
+            29,
+            56
           ],
-          "sha256": "07f027eecca29acf58dc3fbc60af065029cdedc99e44c4f40b880d29cba282ed",
+          "sha256": "0daeaab2aeb18cb0a49aa0ae4028b7f41534dfcd293e447f4809e392cb466214",
           "metrics": {
-            "field_count": 3,
-            "method_count": 1,
-            "length_lines": 16,
+            "field_count": 4,
+            "method_count": 2,
+            "length_lines": 26,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 1
+            "weighted_complexity": 2
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "75E7-365B-E067-22B4",
+          "stamp": "D707-9CFF-431C-9299",
           "children": [
             {
               "kind": "function",
@@ -729530,15 +731091,15 @@
               "path": "main/boot_switch.hpp",
               "language": "cpp",
               "lines": [
-                20,
-                25
+                32,
+                39
               ],
-              "sha256": "6f584111b807c80394f8f788b28a5d84fed44944d14b797c17022f669fa4617c",
+              "sha256": "5c31110066dd0a00435c76b087b3f50fa7fafb2e4011269dfeb9764e181b7d70",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 3,
-                "length_lines": 6,
-                "max_line_width": 56,
+                "length_lines": 8,
+                "max_line_width": 60,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -729556,7 +731117,42 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "5191-FD90-51C2-5C32",
+              "stamp": "2DB5-10DB-736F-301A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "firmware::BootSwitch::noteRollback",
+              "path": "main/boot_switch.hpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                46
+              ],
+              "sha256": "ac675b1c7665911d561a7750c61ff041b98404dba5074c3390f9e1e7df50f7cf",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D855-A5FC-D8A6-F20C",
               "children": []
             }
           ]
@@ -739036,11 +740632,11 @@
       "language": "cpp",
       "lines": [
         2,
-        486
+        487
       ],
-      "sha256": "a635da9c3bc32f90f56e9991dd44c711ce28aa3fa758aebedf7d1bd686a0764b",
+      "sha256": "a2ec6142f5b2482e8561393f3b6c61eaf572c61d4dd866d859174fd50702accf",
       "metrics": {
-        "length_lines": 458,
+        "length_lines": 459,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -739051,7 +740647,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1BB2-71C4-10AA-3A76",
+      "stamp": "A07E-D05C-3612-AAB0",
       "children": [
         {
           "kind": "function",
@@ -740117,13 +741713,13 @@
           "language": "cpp",
           "lines": [
             463,
-            484
+            485
           ],
-          "sha256": "44cfe723af05bc0f1b2042a66f5da58804edd89f9971bfbfefdbbae8c7a2e3a0",
+          "sha256": "4d1f81e4a3d8590cfb59d803cdd9420a5f370b45cd8be68e384b012f70a59a4e",
           "metrics": {
             "cyclomatic_complexity": 4,
             "parameter_count": 1,
-            "length_lines": 22,
+            "length_lines": 23,
             "max_line_width": 68,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -740142,7 +741738,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "406B-756A-5DEA-2CD2",
+          "stamp": "68E5-495A-5431-2DD1",
           "children": []
         }
       ]
@@ -745418,5 +747014,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "8CB8-CD49-95D7-6044"
+  "certificate_id": "A576-3777-7D35-E548"
 }

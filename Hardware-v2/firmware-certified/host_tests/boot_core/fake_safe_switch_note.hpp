@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B495-EFF5-B1E5-57EB
+// uses-cert: stamp-file GOLD 953C-668F-662A-43B8
 /// @file
 /// Fake note of the last switch to the safe image, which logs each write.
 #pragma once
@@ -54,6 +54,21 @@ public:
 
 private:
     CallLog& log_;
+};
+
+/// The log of a note that keeps its own.
+// uses-cert: stamp GOLD 3DC7-1270-2A98-CFF5
+struct OwnLog {
+    /// Writes of the note.
+    CallLog log;
+};
+
+/// A note for the tests that do not look at the order of its writes.
+// uses-cert: stamp GOLD A171-BBB1-D6C4-F9F6
+class OwnSwitchNote final : private OwnLog, public FakeSafeSwitchNote {
+public:
+    // uses-cert: stamp GOLD 2202-26EE-C947-C49A
+    OwnSwitchNote() noexcept : FakeSafeSwitchNote(log) {}
 };
 
 }  // namespace fakes

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1538-CFD9-FB81-765C
+// uses-cert: stamp-file GOLD 3697-2FD5-44CB-02DB
 /// @file
 /// Why production last switched to the safe image: the durable note of it,
 /// written before the board restarts there.
@@ -31,6 +31,10 @@ enum class SafeSwitchReason : std::uint8_t {
     NetworkStack,
     /// The counter of the boot guard could not be read.
     GuardUnreadable,
+    /// This image was rejected on trial, noted before the rollback.
+    Rejected,
+    /// The other slot holds an image the bootloader rolled back from.
+    Rollback,
 };
 
 /// The note of the last switch. It is never erased.

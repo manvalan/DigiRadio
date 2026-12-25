@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E592-E293-4880-831B
+// uses-cert: stamp-file GOLD 1B04-1678-9C59-7AD6
 /// @file
 /// The switch to the safe image and the names of its reasons.
 
@@ -19,9 +19,11 @@ constexpr auto kReasonNames = std::to_array<std::string_view>({
     "requested",
     "network_stack",
     "guard_unreadable",
+    "rejected",
+    "rollback",
 });
 static_assert(kReasonNames.size() ==
-              std::to_underlying(SafeSwitchReason::GuardUnreadable) + 1U);
+              std::to_underlying(SafeSwitchReason::Rollback) + 1U);
 
 }  // namespace
 

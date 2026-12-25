@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E2B-6FA0-53D6-7A39
+// uses-cert: stamp-file GOLD 0554-9139-0F89-025E
 /// @file
 /// Tests of the switch to the safe image: every path that makes one notes
 /// its reason before the restart.
@@ -152,12 +152,16 @@ TEST_F(SafeSwitchTest, NothingIsNotedWithoutASafeImage)
     EXPECT_EQ(recovery_.switchNote.held, std::nullopt);
 }
 
-// uses-cert: stamp GOLD 5705-E411-BFF5-4538
+// uses-cert: stamp GOLD 3F2B-FB53-CDE4-470D
 TEST(SafeSwitchReasonTest, EveryReasonHasItsName)
 {
     const std::array<std::pair<SafeSwitchReason, std::string_view>, 2> ends{
         {{SafeSwitchReason::NoAccessPath, "no_access_path"},
          {SafeSwitchReason::GuardUnreadable, "guard_unreadable"}}};
+    EXPECT_EQ(boot::safeSwitchReasonName(SafeSwitchReason::Rejected),
+              "rejected");
+    EXPECT_EQ(boot::safeSwitchReasonName(SafeSwitchReason::Rollback),
+              "rollback");
     for (const auto& [reason, name] : ends) {
         EXPECT_EQ(boot::safeSwitchReasonName(reason), name);
     }
