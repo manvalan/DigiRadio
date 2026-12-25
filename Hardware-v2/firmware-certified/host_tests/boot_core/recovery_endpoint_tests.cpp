@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF22-2B5E-84B0-3AEF
+// uses-cert: stamp-file GOLD A772-690C-6620-ED82
 /// @file
 /// Host tests of the recovery endpoint that boots the safe image on request.
 
@@ -206,4 +206,40 @@ TEST_F(RecoveryEndpointTest, AnIntactSlotIsBootedWhateverTheInstallerDoes)
         EXPECT_EQ(response.body, kRestartingBody) << nameOf(stage);
     }
     EXPECT_EQ(log_.countOf("control.restart"), std::size(kOtherStages));
+}
+
+/// The installer takes the slot before its status says so.
+// uses-cert: stamp GOLD 7A1E-D2AB-6718-41B5
+TEST_F(RecoveryEndpointTest, ASlotTakenForRewriteIsNotChosen)
+{
+    setUpSafeIdle();
+    ASSERT_TRUE(arbiter_.claim(boot::SafeSlotUse::Rewrite));
+
+    const boot::HttpResponse response = post();
+
+    EXPECT_EQ(response.body, kInstallingBody);
+    EXPECT_TRUE(log_.calls().empty());
+}
+
+/// Nothing was chosen, so the installer may still write.
+// uses-cert: stamp GOLD 4FBA-4740-987E-066F
+TEST_F(RecoveryEndpointTest, AFailedChoiceGivesTheSlotBack)
+{
+    setUpSafeIdle();
+    control_.failSelect();
+
+    EXPECT_EQ(post().status, boot::HttpStatus::InternalError);
+
+    EXPECT_TRUE(arbiter_.claim(boot::SafeSlotUse::Rewrite));
+}
+
+/// A chosen slot stays taken until the board restarts.
+// uses-cert: stamp GOLD 69F1-DA9F-9CCF-121F
+TEST_F(RecoveryEndpointTest, AChosenSlotStaysTaken)
+{
+    setUpSafeIdle();
+
+    EXPECT_EQ(post().status, boot::HttpStatus::Ok);
+
+    EXPECT_FALSE(arbiter_.claim(boot::SafeSlotUse::Rewrite));
 }

@@ -4491,6 +4491,12 @@ target_link_libraries(install_cut_tests PRIVATE recovery_core
   GTest::gtest_main)
 add_test(NAME install_cut_tests COMMAND install_cut_tests)
 
+add_executable(install_safe_race_tests
+  recovery_core/install_safe_race_tests.cpp)
+target_link_libraries(install_safe_race_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME install_safe_race_tests COMMAND install_safe_race_tests)
+
 # ---- board side of the recovery installer ----
 add_library(recovery_shell
   ../components/recovery_shell/src/esp_sha256.cpp

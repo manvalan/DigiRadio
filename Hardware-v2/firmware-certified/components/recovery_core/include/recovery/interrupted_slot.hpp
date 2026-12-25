@@ -11,7 +11,7 @@
 namespace recovery {
 
 /// Judges a touched slot before it is called installed.
-// uses-cert: stamp GOLD 52F7-9BB9-DE0F-6949
+// uses-cert: stamp GOLD 053E-0F12-C1B7-BE61
 class InterruptedSlot {
 public:
     /// The refusal that holds. A touched slot that is to be called

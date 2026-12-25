@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15F3-F2E4-B32A-31C0
+// uses-cert: stamp-file GOLD 5BDB-C007-8F00-087F
 /// @file
 /// Reading the conditions of an installation.
 
@@ -10,7 +10,7 @@
 
 namespace recovery {
 
-// uses-cert: stamp GOLD 416D-09E8-51EE-A298
+// uses-cert: stamp GOLD 8289-AE3E-5601-1E87
 std::expected<void, InstallRefusal> InstallGate::pass(
     const InstallerPorts& ports, const RecoveryEntry& entry)
 {
@@ -25,7 +25,20 @@ std::expected<void, InstallRefusal> InstallGate::pass(
         });
 }
 
-// uses-cert: stamp GOLD 21EF-A4F0-3943-377C
+/// A restart asked by anyone is read from the facts; a choice of the safe
+/// slot that has not asked for it yet holds the arbiter.
+// uses-cert: stamp GOLD C5BD-ABE5-4657-78F5
+std::expected<void, InstallRefusal> InstallGate::reserve(
+    const InstallerPorts& ports)
+{
+    if (ports.facts.board().safeSwitch != SafeSwitch::None ||
+        !ports.target.arbiter.claim(boot::SafeSlotUse::Rewrite)) {
+        return std::unexpected(InstallRefusal::SafeSwitchInProgress);
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD E885-132D-084C-E021
 std::optional<boot::SlotContent> InstallGate::targetContent(
     boot::ISlotTable& slots)
 {
@@ -39,7 +52,7 @@ std::optional<boot::SlotContent> InstallGate::targetContent(
 }
 
 /// A slot marked as touched is intact again when the old file reads back.
-// uses-cert: stamp GOLD DADD-55DA-1849-E95C
+// uses-cert: stamp GOLD 8906-2791-B6F4-3192
 SlotState InstallGate::stateOf(const InstallerPorts& ports)
 {
     if (targetContent(ports.slots) == boot::SlotContent::Empty) {
@@ -56,7 +69,7 @@ SlotState InstallGate::stateOf(const InstallerPorts& ports)
 }
 
 /// The flash learns the slot here, so no change can come before the rule.
-// uses-cert: stamp GOLD 7249-8B37-4FC0-15D4
+// uses-cert: stamp GOLD 1A53-5121-AA2B-9DF1
 std::expected<void, InstallRefusal> InstallGate::checkTarget(
     const InstallerPorts& ports)
 {
@@ -69,7 +82,7 @@ std::expected<void, InstallRefusal> InstallGate::checkTarget(
     return {};
 }
 
-// uses-cert: stamp GOLD 802B-5C36-20AB-333E
+// uses-cert: stamp GOLD D8E8-255F-6234-3519
 std::expected<RecoverySlot, InstallRefusal> InstallGate::named(
     boot::ISlotTable& slots)
 {
@@ -81,7 +94,7 @@ std::expected<RecoverySlot, InstallRefusal> InstallGate::named(
     return RecoveryTarget::select(*first, *second);
 }
 
-// uses-cert: stamp GOLD 2899-7DD0-2A68-43A4
+// uses-cert: stamp GOLD 1EA7-8A0C-9172-C665
 std::optional<core::Sha256Digest> InstallGate::slotDigest(
     const ISlotFlash& flash, ImageSize length)
 {

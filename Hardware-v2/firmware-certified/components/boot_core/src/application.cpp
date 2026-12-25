@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9823-4DD0-57BE-7979
+// uses-cert: stamp-file GOLD 5B1D-9DB3-F500-C988
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -20,8 +20,8 @@ ConfirmSources confirmSourcesOf(const Services& services) noexcept
 }
 
 /// Finds the safe image and asks to boot it; Continued where there is none.
-// uses-cert: stamp GOLD 807E-8E9B-73E7-933A
-std::expected<StartOutcome, BootError> requestSafeImage(
+// uses-cert: stamp GOLD 6936-D233-20CB-7FA0
+std::expected<StartOutcome, BootError> chooseSafeImage(
     const RecoveryServices& recovery)
 {
     const auto safe = findRestorableSafeSlot(recovery.slots);
@@ -37,6 +37,22 @@ std::expected<StartOutcome, BootError> requestSafeImage(
         return std::unexpected(booted.error());
     }
     return StartOutcome::SafeRequested;
+}
+
+/// The same, with the slot taken first: the installer cannot erase what is
+/// being chosen. It stays taken only once the restart is asked.
+// uses-cert: stamp GOLD 31DB-C455-EF50-D69D
+std::expected<StartOutcome, BootError> requestSafeImage(
+    const RecoveryServices& recovery)
+{
+    if (!recovery.safeSlot.claim(SafeSlotUse::Boot)) {
+        return std::unexpected(BootError::SafeSlotBusy);
+    }
+    const auto chosen = chooseSafeImage(recovery);
+    if (chosen != StartOutcome::SafeRequested) {
+        recovery.safeSlot.release(SafeSlotUse::Boot);
+    }
+    return chosen;
 }
 
 }  // namespace

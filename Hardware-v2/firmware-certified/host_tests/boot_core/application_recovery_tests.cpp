@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E59F-41EC-8C29-47D1
+// uses-cert: stamp-file GOLD 5258-80B4-8B0B-504F
 /// @file
 /// Host tests of the start order around the recovery: how long the button is
 /// followed after the window.
@@ -368,6 +368,24 @@ TEST_F(FailedSafeReturnTest, ButtonWithRefusedActivationContinues)
 {
     failSelect();
     expectBootContinued(startWith(heldFrom(core::Delay<core::ms>{0})));
+}
+
+/// The button asks for safe while the installer rewrites the slot.
+// uses-cert: stamp GOLD 3289-7377-37FD-3C45
+TEST_F(FailedSafeReturnTest, ASlotBeingRewrittenIsNotChosen)
+{
+    ASSERT_TRUE(recovery_.safeSlot.claim(boot::SafeSlotUse::Rewrite));
+    expectBootContinued(startWith(heldFrom(core::Delay<core::ms>{0})));
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
+}
+
+/// Where no safe image is chosen the slot is given back.
+// uses-cert: stamp GOLD 75BB-AFFA-1131-041A
+TEST_F(FailedSafeReturnTest, AnUnchosenSlotIsGivenBack)
+{
+    failSelect();
+    expectBootContinued(startWith(heldFrom(core::Delay<core::ms>{0})));
+    EXPECT_TRUE(recovery_.safeSlot.claim(boot::SafeSlotUse::Rewrite));
 }
 
 /// The guard asks for safe and the slot cannot be read.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3205-3527-D00C-CE90
+// uses-cert: stamp-file GOLD B33D-0116-3487-92E0
 /// @file
 /// The conditions of an installation, read from the radio.
 #pragma once
@@ -15,13 +15,18 @@
 namespace recovery {
 
 /// Reads what the conditions and the rule of the slot need, and judges them.
-// uses-cert: stamp GOLD 38AE-1C49-946A-F8FF
+// uses-cert: stamp GOLD 30D8-C8D8-B761-9993
 class InstallGate {
 public:
     /// Nothing, or the first condition that does not hold. The board is
     /// asked first, so the flash is read only when it may be written.
     [[nodiscard]] static std::expected<void, InstallRefusal> pass(
         const InstallerPorts& ports, const RecoveryEntry& entry);
+
+    /// Takes the slot just before it is erased: never with a restart asked,
+    /// nor once a way into the safe slot has chosen it.
+    [[nodiscard]] static std::expected<void, InstallRefusal> reserve(
+        const InstallerPorts& ports);
 
     /// What the slot that does not run holds, if it can be read.
     [[nodiscard]] static std::optional<boot::SlotContent> targetContent(

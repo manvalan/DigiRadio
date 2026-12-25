@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 634F-68A8-1ED3-6887
+// uses-cert: stamp-file GOLD CD1B-D312-4D29-5069
 /// @file
 /// The installer of the recovery image, one move at a time.
 #pragma once
@@ -30,11 +30,15 @@ namespace recovery {
 /// move would, before its next move; one whose slot read back right is
 /// recorded all the same.
 ///
+/// Before it spends a try and erases, it takes the arbiter of the safe slot:
+/// with a restart asked, or the safe slot chosen for the next boot, it gives
+/// up and the slot stays as it was. It gives the slot back when it rests.
+///
 /// What it must remember across a restart is in the record: a new installer
 /// starts from the conditions and finds where things are. A failed download,
 /// or a wrong image, costs no try but a wait of kFetchRetry, which a restart
 /// forgets.
-// uses-cert: stamp GOLD EF50-75CE-AA86-4970
+// uses-cert: stamp GOLD 5D87-3425-C554-4F2C
 class RecoveryInstaller {
 public:
     /// The ports and the entry, which outlive the installer.

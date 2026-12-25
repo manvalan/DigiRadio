@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B950-2F4D-B212-2B13
+// uses-cert: stamp-file GOLD 2A47-A7CF-0056-C328
 /// @file
 /// Host tests of the installer of the recovery image, one move at a time.
 
@@ -8,6 +8,7 @@
 #include <gtest/gtest.h>
 
 #include "installer_fakes.hpp"
+#include "installer_run.hpp"
 #include "recovery/recovery_installer.hpp"
 
 namespace {
@@ -24,23 +25,6 @@ void tick(RecoveryInstaller& installer, std::size_t count)
     for (std::size_t made = 0; made < count; ++made) {
         ASSERT_TRUE(installer.tick().has_value()) << made;
     }
-}
-
-/// Moves until the installation is done or refused, and says which refusal.
-// uses-cert: stamp GOLD AF59-83B3-8ADB-E9B1
-std::optional<InstallRefusal> run(RecoveryInstaller& installer)
-{
-    for (std::size_t made = 0; made < kTickLimit; ++made) {
-        const auto moved = installer.tick();
-        if (!moved) {
-            return moved.error();
-        }
-        if (*moved == InstallStage::Done) {
-            return std::nullopt;
-        }
-    }
-    ADD_FAILURE() << "no end";
-    return std::nullopt;
 }
 
 /// A radio and the entry that offers the published image.

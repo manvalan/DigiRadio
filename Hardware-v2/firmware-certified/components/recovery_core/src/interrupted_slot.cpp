@@ -1,14 +1,15 @@
-// uses-cert: stamp-file GOLD 7371-91F6-9A6B-C2DC
+// uses-cert: stamp-file GOLD CD46-124E-377E-F8FE
 /// @file
 /// Reading back, or emptying, a slot left by a try that did not end.
 
 #include "recovery/interrupted_slot.hpp"
 
+#include "recovery/install_gate.hpp"
 #include "recovery/slot_image_writer.hpp"
 
 namespace recovery {
 
-// uses-cert: stamp GOLD 6D05-C7C4-6DE6-BF23
+// uses-cert: stamp GOLD 6278-D236-BBBC-2460
 InstallRefusal InterruptedSlot::judge(const InstallerPorts& ports,
                                       const RecoveryEntry& entry,
                                       const InstallJournal& journal,
@@ -19,6 +20,10 @@ InstallRefusal InterruptedSlot::judge(const InstallerPorts& ports,
     }
     if (readsBack(ports.target.flash, entry)) {
         return refusal;
+    }
+    const auto reserved = InstallGate::reserve(ports);
+    if (!reserved) {
+        return reserved.error();
     }
     // Whether it works or not, the slot stays touched and nothing is closed.
     static_cast<void>(eraseFirstSector(ports.target.flash));

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD3A-DCB1-E494-C3BC
+// uses-cert: stamp-file GOLD 55F9-F0B9-6D37-CAED
 /// @file
 /// The moves of the installer.
 
@@ -117,13 +117,15 @@ Rest restAfter(InstallRefusal refusal, InstallJournal& journal)
     return {rest, refusal};
 }
 
-/// Drops the write and the download; an end drops the old image too.
-// uses-cert: stamp GOLD 5E00-6423-8960-960C
+/// Drops the write and the download and gives the slot back; an end drops
+/// the old image too.
+// uses-cert: stamp GOLD D343-5C1A-907A-8A71
 void drop(std::optional<SlotImageWriter>& writer, const InstallerPorts& ports,
           InstallStage stage)
 {
     writer.reset();
     ports.source.discard();
+    ports.target.arbiter.release(boot::SafeSlotUse::Rewrite);
     if (isEnd(stage)) {
         ports.target.backup.discard();
     }
@@ -197,7 +199,7 @@ void RecoveryInstaller::open()
     stage_ = InstallStage::Fetching;
 }
 
-// uses-cert: stamp GOLD 32A0-4D8B-3994-A476
+// uses-cert: stamp GOLD 973E-B662-2CFB-41C5
 void RecoveryInstaller::commit()
 {
     const auto counted =
@@ -206,7 +208,8 @@ void RecoveryInstaller::commit()
                 return SlotPreservation::preserve(ports_, journal_);
             })
             .and_then([this](const std::optional<OldImage>& old) {
-                return journal_.spendOne(old);
+                return InstallGate::reserve(ports_).and_then(
+                    [this, &old] { return journal_.spendOne(old); });
             });
     if (!counted) {
         if (counted.error() == InstallRefusal::Backup) {

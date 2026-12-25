@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AF4-FB85-6F62-02AE
+// uses-cert: stamp-file GOLD FAC2-1D23-AE74-CE5F
 /// @file
 /// Recovery endpoint: boot the idle safe image or refuse with a reason.
 
@@ -9,7 +9,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD B670-EC02-2D6B-0194
+// uses-cert: stamp GOLD 2A4E-A9D3-8105-7A3C
 RecoveryEndpoint::RecoveryEndpoint(
     ISlotTable& slots, IBootControl& control,
     const InstallStatusCell& install, SafeSlotArbiter& arbiter) noexcept
@@ -17,7 +17,7 @@ RecoveryEndpoint::RecoveryEndpoint(
 {
 }
 
-// uses-cert: stamp GOLD 5648-904C-E05D-C813
+// uses-cert: stamp GOLD 4D4E-B08E-D917-1E03
 HttpResponse RecoveryEndpoint::handle(const HttpRequest& request)
 {
     if (request.method != HttpMethod::Post) {
@@ -32,21 +32,36 @@ HttpResponse RecoveryEndpoint::handle(const HttpRequest& request)
     return bootSafeImage();
 }
 
-// uses-cert: stamp GOLD CCF6-138B-2E5E-DFBF
+/// The slot is taken before it is looked at, so the installer cannot erase
+/// what is being chosen; it stays taken once the restart is asked.
+// uses-cert: stamp GOLD 90AE-AD6F-0605-CB63
 HttpResponse RecoveryEndpoint::bootSafeImage()
+{
+    if (!arbiter_.claim(SafeSlotUse::Boot)) {
+        return failureResponse(EndpointFailure::RecoveryInstalling);
+    }
+    const auto chosen = chooseSafeImage();
+    if (!chosen) {
+        arbiter_.release(SafeSlotUse::Boot);
+        return failureResponse(chosen.error());
+    }
+    return restartingResponse();
+}
+
+// uses-cert: stamp GOLD 1DE1-1037-63CF-3B9C
+std::expected<void, EndpointFailure> RecoveryEndpoint::chooseSafeImage()
 {
     const auto safe = findRestorableSafeSlot(slots_);
     if (!safe) {
-        return failureResponse(EndpointFailure::SlotTableFailed);
+        return std::unexpected(EndpointFailure::SlotTableFailed);
     }
     if (!safe->has_value()) {
-        return failureResponse(EndpointFailure::NoSafeImage);
+        return std::unexpected(EndpointFailure::NoSafeImage);
     }
-    const auto booted = bootIntoSlot(control_, safe->value());
-    if (!booted) {
-        return failureResponse(EndpointFailure::ActivationFailed);
+    if (!bootIntoSlot(control_, safe->value())) {
+        return std::unexpected(EndpointFailure::ActivationFailed);
     }
-    return restartingResponse();
+    return {};
 }
 
 }  // namespace boot
