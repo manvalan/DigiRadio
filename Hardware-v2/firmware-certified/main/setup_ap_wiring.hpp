@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E20-D68F-3794-B879
+// uses-cert: stamp-file GOLD 8CF6-3153-47F9-DF07
 /// @file
 /// Composition of the setup access point and of the work of the Wi-Fi task
 /// that it joins.
@@ -9,7 +9,9 @@
 #include "boot_shell/idf_ap_record_api.hpp"
 #include "boot_shell/idf_linked_network.hpp"
 #include "boot_shell/idf_nvs_text_writer.hpp"
+#include "boot_shell/scan_done_listener.hpp"
 #include "boot_shell/nvs_safe_network_mirror.hpp"
+#include "saved_network_side.hpp"
 #include "setup_ap/access_point_controller.hpp"
 #include "setup_ap/board_ap_config.hpp"
 #include "setup_ap/dormant_periodic.hpp"
@@ -24,7 +26,7 @@ struct Persistence;
 struct Roaming;
 
 /// What the Wi-Fi task is composed over. All of them must outlive it.
-// uses-cert: stamp GOLD F366-EDD1-B203-AF9E
+// uses-cert: stamp GOLD D5AF-C39A-0F40-9878
 struct WifiWorkParts {
     /// The station, whose radio the access point shares.
     Link& link;
@@ -36,6 +38,8 @@ struct WifiWorkParts {
     Persistence& persistence;
     /// The NVS the copy of the network is written to.
     boot_shell::IEspNvsApi& nvs;
+    /// The turn of the radio scan and the end of each scan.
+    boot_shell::SharedScan& shared;
 };
 
 /// The setup access point: the driver, the configuration of this board and
@@ -77,7 +81,7 @@ struct SafeCopySide {
 
 /// What the Wi-Fi task runs: the join with saved credentials, then the
 /// station and the roaming, then the copy, then the access point.
-// uses-cert: stamp GOLD 1A37-6B45-F8B3-3B48
+// uses-cert: stamp GOLD 25D7-93DA-977B-1AE0
 struct WifiWork {
     /// Builds the access point and orders the works.
     explicit WifiWork(const WifiWorkParts& parts);
@@ -86,6 +90,8 @@ struct WifiWork {
     boot::PeriodicPair joining;
     /// The copy of the proven network.
     SafeCopySide safeCopy;
+    /// The choice among the saved networks while offline.
+    SavedNetworkSide saved;
     /// The join, the station and the roaming, then the copy.
     boot::PeriodicPair station{joining, safeCopy.job};
     /// The setup access point.

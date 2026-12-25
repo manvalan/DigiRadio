@@ -41,6 +41,7 @@ idf_component_register(
         "src/idf_roaming_api.cpp"
         "src/idf_roam_scan_api.cpp"
         "src/roam_scanner.cpp"
+        "src/saved_network_scan.cpp"
         "src/scan_watch.cpp"
         "src/scan_turn.cpp"
         "src/scan_done_listener.cpp"

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F59-A716-111E-41CD
+// uses-cert: stamp-file GOLD 1D2B-47F8-1BA9-F95D
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -234,8 +234,9 @@ Diagnostics::Diagnostics(const DiagnosticsParts& parts)
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD 440F-8DB5-D658-E859
-Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
+// uses-cert: stamp GOLD C60C-3166-58ED-F85B
+Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation,
+                         boot_shell::SharedScan& shared)
     : image(parts.storage.ota),
       health(liveSources(parts),
              recordSources(parts, image)),
@@ -246,7 +247,7 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
                   app, parts.link.monitor, parts.link.clock,
                   parts.link.delay, run}),
       wifiWork(WifiWorkParts{parts.link, parts.maintenance, parts.roaming,
-                             parts.persistence, parts.storage.nvs}),
+                             parts.persistence, parts.storage.nvs, shared}),
       wifiTask(parts.link.tasks, wifiParts(parts.link, wifiWork.all, run),
                wifiPlan())
 {
@@ -344,7 +345,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 }  // namespace
 
 /// Builds the groups in dependency order; then binds what the health reads.
-// uses-cert: stamp GOLD A798-F4A6-EFFC-1F20
+// uses-cert: stamp GOLD F245-880A-C823-2AEB
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -353,7 +354,7 @@ Board::Board()
       supervision(SupervisionParts{seams.storage, base.persistence, base.link,
                                    web, diagnostics, base.roaming,
                                    base.maintenance},
-                  base.confirmation),
+                  base.confirmation, seams.radio.scan),
       services(ServicesParts{base.platform, seams.storage, base.link,
                              supervision.run, seams.radio.http, diagnostics,
                              web.members.identity.cache},

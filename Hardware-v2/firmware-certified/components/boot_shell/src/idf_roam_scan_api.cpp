@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 5CF4-77EF-60C0-622D
+// uses-cert: stamp-file GOLD 1D6D-6443-1A42-A805
 /// @file
 /// ESP-IDF calls of the scan of the roaming.
 
 #include "boot_shell/idf_roam_scan_api.hpp"
 
+#include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <expected>
 #include <vector>
@@ -34,19 +36,41 @@ boot::ApCandidate candidateOf(const wifi_ap_record_t& record)
 
 }  // namespace
 
-// uses-cert: stamp GOLD CF82-4AA9-8A6F-4D27
+// uses-cert: stamp GOLD BEDB-3F04-CD48-7176
 IdfRoamScanApi::IdfRoamScanApi(ScanDoneListener& listener) noexcept
     : listener_(listener)
 {
 }
 
-// uses-cert: stamp GOLD 7340-69F6-9BA0-FB4A
+// uses-cert: stamp GOLD E214-09F6-8F51-2221
 EspResult<void> IdfRoamScanApi::start()
 {
     if (const EspCode code = esp_wifi_sta_get_ap_info(&joined_);
         code != kEspOk) {
         return std::unexpected(code);
     }
+    return scanForName();
+}
+
+// uses-cert: stamp GOLD 1DE3-0AF8-C92A-F3C4
+EspResult<void> IdfRoamScanApi::startNamed(std::string_view ssid)
+{
+    keepName(ssid);
+    return scanForName();
+}
+
+// uses-cert: stamp GOLD B5B0-947F-9EB6-A087
+void IdfRoamScanApi::keepName(std::string_view ssid) noexcept
+{
+    joined_ = {};
+    const std::size_t length =
+        std::min(ssid.size(), sizeof(joined_.ssid) - 1);
+    std::copy_n(ssid.begin(), length, joined_.ssid);
+}
+
+// uses-cert: stamp GOLD F6D2-BA18-20EE-8559
+EspResult<void> IdfRoamScanApi::scanForName()
+{
     if (const EspCode code = listener_.listen(); code != kEspOk) {
         return std::unexpected(code);
     }
@@ -55,25 +79,25 @@ EspResult<void> IdfRoamScanApi::start()
     return statusOf(esp_wifi_scan_start(&scan, false));
 }
 
-// uses-cert: stamp GOLD D54A-1CFE-47C4-7ED7
+// uses-cert: stamp GOLD E899-60F9-232B-A55B
 void IdfRoamScanApi::pause(core::Delay<core::ms> step)
 {
     vTaskDelay(pdMS_TO_TICKS(step.value()));
 }
 
-// uses-cert: stamp GOLD 6FB3-B578-375C-1595
+// uses-cert: stamp GOLD 63BC-32F3-D048-6CD8
 void IdfRoamScanApi::stop()
 {
     static_cast<void>(esp_wifi_scan_stop());
 }
 
-// uses-cert: stamp GOLD BCE5-A67C-4A81-6257
+// uses-cert: stamp GOLD 087C-309E-68EA-7433
 void IdfRoamScanApi::forget()
 {
     static_cast<void>(esp_wifi_clear_ap_list());
 }
 
-// uses-cert: stamp GOLD DBC7-E43F-A78C-7E71
+// uses-cert: stamp GOLD 6428-5258-B93E-812A
 EspResult<std::vector<boot::ApCandidate>> IdfRoamScanApi::records()
 {
     std::uint16_t count = boot::kRoamMaxScanNodes;

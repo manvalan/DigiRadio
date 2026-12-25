@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2543-CEAC-ED28-FD24
+// uses-cert: stamp-file GOLD 1003-67AC-CF39-17D5
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -346,11 +346,12 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 7890-545F-6BB1-CA0F
+// uses-cert: stamp GOLD 5A20-57BA-F193-9840
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
-    Supervision(SupervisionParts parts, Confirmation& confirmation);
+    Supervision(SupervisionParts parts, Confirmation& confirmation,
+                boot_shell::SharedScan& shared);
 
     /// Read-only state of the running image, which gives the confirmed flag.
     boot_shell::IdfBootStateQuery image;
@@ -440,7 +441,7 @@ struct BleSide {
 };
 
 /// The whole board; it lives in the frame of the parking entry point.
-// uses-cert: stamp GOLD 5164-796E-257F-C0BA
+// uses-cert: stamp GOLD E037-4892-C97F-10D2
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

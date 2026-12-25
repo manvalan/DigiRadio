@@ -350,6 +350,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/wifi_config_field.cpp
   ../components/boot_shell/src/esp_wifi_roaming.cpp
   ../components/boot_shell/src/roam_scanner.cpp
+  ../components/boot_shell/src/saved_network_scan.cpp
   ../components/boot_shell/src/scan_watch.cpp
   ../components/boot_shell/src/scan_turn.cpp
   ../components/boot_shell/src/endpoint_route.cpp
@@ -2838,6 +2839,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/ota_update_activity.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
+  ../components/dsp_ports/src/radio_quiet_gate.cpp
   ../components/dsp_ports/src/routed_source_adapter.cpp
   ../components/dsp_ports/src/sound_hold_adapter.cpp
   ../components/dsp_ports/src/sound_profile_sink_adapter.cpp
@@ -4667,3 +4669,22 @@ target_include_directories(idf_button_edges_tests PRIVATE
 target_link_libraries(idf_button_edges_tests PRIVATE boot_shell_logic
   GTest::gtest_main)
 add_test(NAME idf_button_edges_tests COMMAND idf_button_edges_tests)
+
+# ---- the saved networks while offline ----
+add_executable(saved_network_scan_tests
+  boot_shell/saved_network_scan_tests.cpp)
+target_include_directories(saved_network_scan_tests PRIVATE boot_core)
+target_link_libraries(saved_network_scan_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME saved_network_scan_tests COMMAND saved_network_scan_tests)
+
+add_executable(wifi_station_plan_tests
+  boot_shell/wifi_station_plan_tests.cpp)
+target_link_libraries(wifi_station_plan_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME wifi_station_plan_tests COMMAND wifi_station_plan_tests)
+
+add_executable(radio_quiet_gate_tests dsp_ports/radio_quiet_gate_tests.cpp)
+target_link_libraries(radio_quiet_gate_tests PRIVATE dsp_ports
+  GTest::gtest_main)
+add_test(NAME radio_quiet_gate_tests COMMAND radio_quiet_gate_tests)

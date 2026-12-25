@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF95-9EF0-5639-AFF7
+// uses-cert: stamp-file GOLD 4A2C-DBD0-6E80-545E
 /// @file
 /// Construction of the setup access point on the Wi-Fi task.
 #include "wiring.hpp"
@@ -48,10 +48,11 @@ SafeCopySide::SafeCopySide(const WifiWorkParts& parts)
 }
 
 /// The access point comes after the station has had its turn.
-// uses-cert: stamp GOLD EF9E-0ACB-361E-50A6
+// uses-cert: stamp GOLD 7A84-1CC7-891D-47EC
 WifiWork::WifiWork(const WifiWorkParts& parts)
     : joining(parts.maintenance.rejoin, parts.roaming.loop),
       safeCopy(parts),
+      saved(parts),
       setup(parts)
 {
 }

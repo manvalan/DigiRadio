@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 409A-C28E-38F2-6505
+// uses-cert: stamp-file GOLD 613C-B47C-D9A6-D56F
 /// @file
 /// The Wi-Fi station of the board: joins the home network and retries with
 /// the backoff of ReconnectPolicy, driven by the link events.
@@ -9,6 +9,7 @@
 #include <string>
 
 #include "boot/boot_error.hpp"
+#include "boot/join_plan.hpp"
 #include "boot/joined_network_record.hpp"
 #include "boot/reconnect_policy.hpp"
 #include "boot/station_radio.hpp"
@@ -24,7 +25,7 @@ namespace boot_shell {
 /// a lost link is joined again after the backoff delay of ReconnectPolicy.
 /// No event handler of the driver is involved. Every join is asked in a turn
 /// of the radio, so that it does not cut a scan short.
-// uses-cert: stamp GOLD 70DA-6B33-CFC6-25FF
+// uses-cert: stamp GOLD CADB-4921-E9DE-0E3E
 class WifiStation final : public boot::IWifi,
                           public boot::IStationRadio,
                           public core::IPeriodic {
@@ -32,6 +33,10 @@ public:
     /// Drives the station through the seam and shares the turn of the radio
     /// with the scans; both must outlive the station.
     WifiStation(IEspWifiApi& api, ScanTurn& turn) noexcept;
+
+    /// Asks the plan before each retry which network to join. It must
+    /// outlive the station; set it before the Wi-Fi task starts.
+    void follow(boot::IJoinPlan& plan) noexcept;
 
     /// Starts the station once, then joins the network with the credentials.
     /// While a scan holds the radio this is no failure: the credentials are
@@ -81,25 +86,36 @@ private:
         const boot::WifiCredentials& credentials);
     void joinPendingIfFree(core::Instant<core::ms> now);
     void advance(core::Instant<core::ms> now);
-    void armRetry(core::Instant<core::ms> now);
     void retryIfDue(core::Instant<core::ms> now);
+
+    /// The waits between the attempts on a lost link.
+    // uses-cert: stamp GOLD 3879-E8ED-B163-3296
+    struct Backoff {
+        boot::ReconnectPolicy policy;
+        /// Instant of the next attempt.
+        core::Instant<core::ms> next{core::Delay<core::ms>{0}};
+
+        /// Counts a failure and sets the next attempt after it.
+        void wait(core::Instant<core::ms> now);
+    };
 
     IEspWifiApi& api_;
     ScanTurn& turn_;
-    boot::ReconnectPolicy policy_;
+    Backoff backoff_;
     bool started_ = false;
     Phase phase_ = Phase::NotJoined;
-    core::Instant<core::ms> nextJoin_{core::Delay<core::ms>{0}};
     /// What connect was last given. No lock: only the boot (before the
     /// Wi-Fi task starts) and the Wi-Fi task touch it. A caller from another
     /// task must add one first.
-    // uses-cert: stamp GOLD 920D-5C0A-C27B-8F54
+    // uses-cert: stamp GOLD 56D3-4AA7-BDC7-59A4
     struct Joins {
         /// Credentials whose join waits for the turn of the radio or for
         /// the end of the join in flight.
         std::optional<boot::WifiCredentials> pending;
         /// Credentials of the last accepted join.
         boot::JoinedNetworkRecord accepted;
+        /// Who names the network of a retry, none at first.
+        boot::IJoinPlan* plan = nullptr;
     };
     Joins joins_;
 };
