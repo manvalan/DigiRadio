@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3757-CD5B-2230-13C6
+// uses-cert: stamp-file GOLD 7AC1-AC83-C2E6-2EF2
 // Before the radio is touched: what stops the update.
 "use strict";
 const test = require("node:test");
@@ -174,11 +174,9 @@ test("a silent download is abandoned", async () => {
   DR.times = whole;
 });
 
-// uses-cert: stamp GOLD 7040-D4CA-0692-0803
+// uses-cert: stamp GOLD FDD2-CD87-5682-264B
 test("without its recovery image the radio is not updated", async () => {
-  for (const recovery of [{ stage: "idle", slot: "empty" },
-    { stage: "retrying", slot: "unknown" },
-    { stage: "restoring", slot: "unknown" }]) {
+  for (const recovery of [{ stage: "idle", slot: "empty" }]) {
     const world = new FakeWorld();
     world.recovery = recovery;
     const flow = new DR.UpdateFlow(world.deps());
@@ -192,8 +190,23 @@ test("without its recovery image the radio is not updated", async () => {
   }
 });
 
+test("while its recovery image is written the radio is not updated",
+  // uses-cert: stamp GOLD E311-27C5-B3CE-B4C0
+  async () => {
+    for (const stage of DR.config.recoveryBusyStages) {
+      const world = new FakeWorld();
+      world.recovery = { stage, slot: "unknown" };
+      const flow = new DR.UpdateFlow(world.deps());
+      const result = await flow.start(atIp);
+      assert.strictEqual(result.status, "stop");
+      assert.match(result.message, /Sto aggiornando il recupero/);
+      flow.accept();
+      await assert.rejects(flow.download(), DR.UpdateError);
+    }
+  });
+
 test("a radio with its recovery image, or without the card, is offered",
-  // uses-cert: stamp GOLD 2D2E-94C8-FAE7-70C9
+  // uses-cert: stamp GOLD A96F-2A61-ED41-E60F
   async () => {
     for (const recovery of [null, { stage: "idle", slot: "installed" }]) {
       const world = new FakeWorld();
@@ -203,7 +216,7 @@ test("a radio with its recovery image, or without the card, is offered",
     }
   });
 
-// uses-cert: stamp GOLD 70D3-D5E1-D9C9-336E
+// uses-cert: stamp GOLD 5CF7-5DB7-8523-C669
 test("a version not newer is said before a missing recovery", async () => {
   const world = new FakeWorld({ running: "v1.3.0" });
   world.recovery = { stage: "idle", slot: "empty" };

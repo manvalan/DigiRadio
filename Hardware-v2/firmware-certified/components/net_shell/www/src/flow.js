@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B781-86ED-2046-5018
+// uses-cert: stamp-file GOLD 1A3B-D1EE-6CD7-A449
 // The steps of an update, without the screen. Every dependency is given to
 // the constructor: fetch, sleep(ms) and now().
 "use strict";
@@ -9,6 +9,12 @@
 
   // uses-cert: stamp GOLD CA9D-A8A6-FF8E-E491
   const isAddress = (host) => ipv4.test(host) || host.startsWith("[");
+
+  // Why a radio in this state of its recovery image is not updated.
+  const recoveryReasons = Object.freeze({
+    absent: DR.messages.noRecovery,
+    installing: DR.messages.recoveryBusy,
+  });
 
   // Why the announced version is not installed, or null when it is newer.
   // uses-cert: stamp GOLD 30A4-58E7-21B7-09BD
@@ -57,7 +63,7 @@
     // { status: "updated", message } after an update this phone started,
     // { status: "resumable" } while it is still in the safe image, or
     // { status: "available", running, manifest, note }.
-    // uses-cert: stamp GOLD 5F30-F530-0531-14C0
+    // uses-cert: stamp GOLD E09B-8663-B8A2-6C60
     async start({ hostname, port }) {
       const answer = await this.delivery.radio.probe();
       if (answer.kind !== "production") {
@@ -71,7 +77,7 @@
       }
       return this.settle(running) ||
         this.consider(running, await this.site.manifest(),
-          await this.delivery.radio.hasRecovery());
+          await this.delivery.radio.recoveryState());
     }
 
     // A radio that is not in production now: an update this phone started
@@ -106,11 +112,11 @@
     }
 
     // Offers the release, unless it is not newer or the radio could not be
-    // brought back without its recovery image.
-    // uses-cert: stamp GOLD 1DE2-CF73-ACD2-4CDB
-    consider(running, manifest, recoverable = true) {
+    // brought back without its recovery image, missing or being written.
+    // uses-cert: stamp GOLD 653D-9ADF-9BF7-6C36
+    consider(running, manifest, recovery = "ready") {
       const reason = reasonToStop(manifest, running) ||
-        (recoverable ? null : DR.messages.noRecovery);
+        recoveryReasons[recovery] || null;
       this.offer = reason ? null : { running, manifest };
       return reason ? { status: "stop", running, manifest,
         message: stopMessage(reason, manifest, running) } :
