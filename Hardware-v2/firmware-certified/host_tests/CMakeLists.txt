@@ -2167,10 +2167,17 @@ add_library(net_shell_logic
   ../components/net_shell/src/slide_route.cpp
   ../components/net_shell/src/static_page_route.cpp
   ../components/net_shell/src/long_worker_task.cpp
-  ../components/net_shell/src/mdns_announcer.cpp)
+  ../components/net_shell/src/mdns_announcer.cpp
+  ../components/net_shell/src/page_tag.cpp
+  ../components/net_shell/src/page_envelope.cpp)
 target_include_directories(net_shell_logic PUBLIC
   ../components/net_shell/include)
-target_link_libraries(net_shell_logic PUBLIC net_api boot_shell_logic)
+target_link_libraries(net_shell_logic PUBLIC core net_api boot_shell_logic)
+
+add_executable(page_envelope_tests net_shell/page_envelope_tests.cpp)
+target_link_libraries(page_envelope_tests PRIVATE net_shell_logic
+  GTest::gtest_main)
+add_test(NAME page_envelope_tests COMMAND page_envelope_tests)
 
 add_executable(api_server_tests net_shell/api_server_tests.cpp)
 target_include_directories(api_server_tests PRIVATE net_api boot_shell
