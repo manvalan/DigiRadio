@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B9B0-295F-6817-B0C4
+// uses-cert: stamp-file GOLD FB57-4FB1-3AF6-90F4
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -199,7 +199,7 @@ struct DspSourcePorts {
 };
 
 /// The gate of the DSP task and the reasons the services hold.
-// uses-cert: stamp GOLD F5D1-B2C4-6656-AB87
+// uses-cert: stamp GOLD EEBC-C497-A1D5-6364
 struct SoundGate {
     /// The reasons in force, read by the DSP task.
     dsp::SoundHold hold;
@@ -207,6 +207,8 @@ struct SoundGate {
     dsp_ports::SoundHoldAdapter stopping{hold, dsp::HoldReason::Stopping};
     /// Held by the fade of the sleep.
     dsp_ports::SoundHoldAdapter fading{hold, dsp::HoldReason::SleepFade};
+    /// Held before a restart or a rejection, and never lifted.
+    dsp_ports::SoundHoldAdapter restarting{hold, dsp::HoldReason::Restart};
 };
 
 /// What the HTTP layer and the DSP task share about the meters.

@@ -4663,3 +4663,15 @@ target_include_directories(idf_button_edges_tests PRIVATE
 target_link_libraries(idf_button_edges_tests PRIVATE boot_shell_logic
   GTest::gtest_main)
 add_test(NAME idf_button_edges_tests COMMAND idf_button_edges_tests)
+
+# The sound held before every restart and rejection.
+target_sources(composition PRIVATE
+  ../components/composition/src/late_sound_hold.cpp
+  ../components/composition/src/sound_holding_boot_control.cpp)
+
+add_executable(sound_holding_boot_control_tests
+  composition/sound_holding_boot_control_tests.cpp)
+target_link_libraries(sound_holding_boot_control_tests PRIVATE composition
+  dsp_ports GTest::gtest_main)
+add_test(NAME sound_holding_boot_control_tests
+  COMMAND sound_holding_boot_control_tests)

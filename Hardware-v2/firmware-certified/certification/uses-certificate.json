@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3583
+      "gold": 3588
     },
     "class": {
-      "gold": 4041
+      "gold": 4047
     },
     "function": {
-      "gold": 15515
+      "gold": 15537
     }
   },
   "failures": {},
@@ -79738,6 +79738,58 @@
     },
     {
       "kind": "module",
+      "name": "components/composition/include/composition/late_sound_hold.hpp",
+      "path": "components/composition/include/composition/late_sound_hold.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        32
+      ],
+      "sha256": "31421a701cf1ae607bb9678be46b55a875ca922bdf3edbd143dd667f0db9b67d",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5BC2-45FE-575C-A852",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::LateSoundHold",
+          "path": "components/composition/include/composition/late_sound_hold.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            30
+          ],
+          "sha256": "76f42390b4a0feb1387f58680c4cca0e6e3816b38b119e1170a5604bd8f5be97",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BF5A-297A-29F7-4CC7",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/composition/include/composition/late_tuner_control.hpp",
       "path": "components/composition/include/composition/late_tuner_control.hpp",
       "language": "cpp",
@@ -81457,6 +81509,58 @@
           "level": "gold",
           "certified": true,
           "stamp": "904D-AD95-B072-24BF",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/composition/include/composition/sound_holding_boot_control.hpp",
+      "path": "components/composition/include/composition/sound_holding_boot_control.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        47
+      ],
+      "sha256": "d3eed79657bb6211771966775a39326f9c09eccd8c4e60790fcaf0918a2837c9",
+      "metrics": {
+        "length_lines": 45,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "29AD-9C9B-51D2-EBC7",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::SoundHoldingBootControl",
+          "path": "components/composition/include/composition/sound_holding_boot_control.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            45
+          ],
+          "sha256": "cd5b4224640624f86702ace3f6956b493902cc623a8be657133ddd33b0d32fb2",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 6,
+            "length_lines": 28,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6764-1001-6F11-01A2",
           "children": []
         }
       ]
@@ -83809,6 +83913,158 @@
               "level": "gold",
               "certified": true,
               "stamp": "4C72-0448-625C-DB1D",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/composition/src/late_sound_hold.cpp",
+      "path": "components/composition/src/late_sound_hold.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        38
+      ],
+      "sha256": "bf238972a5c8116c0258ce0a6842783c4b323fae1fa75b2e5908310f05b0b59c",
+      "metrics": {
+        "length_lines": 34,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "51CC-3F46-0BE2-2F4F",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::LateSoundHold",
+          "path": "components/composition/src/late_sound_hold.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            36
+          ],
+          "sha256": "c87394588bf929f043430e204d37be5e78ac7b9ad101e975714c0e97de7926c0",
+          "metrics": {
+            "length_lines": 23
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9465-3128-3157-2553",
+          "children": [
+            {
+              "kind": "function",
+              "name": "composition::LateSoundHold::attach",
+              "path": "components/composition/src/late_sound_hold.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                18
+              ],
+              "sha256": "bb0baf145d6cc5999ed86e2e586298dfb5d1def918473dc56dcac50f5b0e624e",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8938-3B23-4356-0363",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::LateSoundHold::hold",
+              "path": "components/composition/src/late_sound_hold.cpp",
+              "language": "cpp",
+              "lines": [
+                21,
+                27
+              ],
+              "sha256": "3089f9dae4e6e8dcc1a022783a49ed041327372b5287bccb85c9fa49251c078f",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4A0C-141F-FF84-BD33",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::LateSoundHold::release",
+              "path": "components/composition/src/late_sound_hold.cpp",
+              "language": "cpp",
+              "lines": [
+                30,
+                36
+              ],
+              "sha256": "c9a43288b695208a249b82081aa46223931644b92ec30a16a00ad2577e9cf06e",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A8EE-519C-5B47-B4B3",
               "children": []
             }
           ]
@@ -87864,6 +88120,263 @@
               "level": "gold",
               "certified": true,
               "stamp": "76B9-0648-E113-4B24",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/composition/src/sound_holding_boot_control.cpp",
+      "path": "components/composition/src/sound_holding_boot_control.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        51
+      ],
+      "sha256": "66b8daafab2e4796a83e190add3ac846ac33d7325c7a507d9e8c6b4f8461116f",
+      "metrics": {
+        "length_lines": 44,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0C7F-48AA-5313-187B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::SoundHoldingBootControl",
+          "path": "components/composition/src/sound_holding_boot_control.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            49
+          ],
+          "sha256": "901878afc61d3822d445eb71a109c30db04f88dc5ab9dba9f61c026acc72899d",
+          "metrics": {
+            "length_lines": 35
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "51BF-C534-B472-296E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "composition::SoundHoldingBootControl::SoundHoldingBootControl",
+              "path": "components/composition/src/sound_holding_boot_control.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                14
+              ],
+              "sha256": "4bd8d70c8d8f9180339ca1fab3e58421e699607896cbba424c1deba387ce3f8f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "37D5-8D6A-A63C-C63E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::SoundHoldingBootControl::selectSlot",
+              "path": "components/composition/src/sound_holding_boot_control.cpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                21
+              ],
+              "sha256": "b3782fe0a1e232c994c17b1e311e40f28c9809dad0e186a54ebb33c4f9925af2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DF42-549B-5A16-4B33",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::SoundHoldingBootControl::confirmRunning",
+              "path": "components/composition/src/sound_holding_boot_control.cpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                27
+              ],
+              "sha256": "52dfd88adbde3e391c979aa36a5a79916179dbe1044dd5350b1f66932b5e7f7d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8B5B-18B1-A31F-3A09",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::SoundHoldingBootControl::rejectRunning",
+              "path": "components/composition/src/sound_holding_boot_control.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                35
+              ],
+              "sha256": "f92332570356e8a6fa065f07047f2882dd9c027e2e7b559d1a24134df1f24a22",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "77BB-04F6-4343-FA2C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::SoundHoldingBootControl::restart",
+              "path": "components/composition/src/sound_holding_boot_control.cpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                43
+              ],
+              "sha256": "4c255e7744cf833b83389fc0befb7d456ceb7060e8b5c6a3a01d23356efe9a0a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 39,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "261C-E670-89B3-1975",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::SoundHoldingBootControl::restartState",
+              "path": "components/composition/src/sound_holding_boot_control.cpp",
+              "language": "cpp",
+              "lines": [
+                46,
+                49
+              ],
+              "sha256": "ddabfc8f6f6c05d1ccb6e4ef107189ce51bca1d9f5ddcf710d7ca44d01648dc5",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "91CC-384E-2F23-B685",
               "children": []
             }
           ]
@@ -463307,6 +463820,540 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+      "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        155
+      ],
+      "sha256": "ac658a98c052b339f2ceb5902977c749e112cf1ecad62b9f5e37ea8cd0258a32",
+      "metrics": {
+        "length_lines": 139,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "09F1-EA93-796A-DC8C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "LoggedHold",
+          "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            36
+          ],
+          "sha256": "c4fd47a55c5cb59a0ed7861b53172a3e0b4164c9b1e04160b300701e52da7aad",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0F1C-8846-9D2B-CDA8",
+          "children": [
+            {
+              "kind": "function",
+              "name": "LoggedHold::LoggedHold",
+              "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                26
+              ],
+              "sha256": "7123c874b4c05ad7377a8f46b0d59bb218e326b971c2fbc7ec144d6f3e295c8c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5FB6-B26F-83A8-80B6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LoggedHold::hold",
+              "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                29
+              ],
+              "sha256": "b3b4a714517806dec83f5cf877e65ce1cb633af5c304f05ab2d305af2df4819d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "96DF-AF04-641D-C2E9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LoggedHold::release",
+              "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                32
+              ],
+              "sha256": "2d5b8b42639d46cc71c697e873eb29e5e599b51a1a20e0e5e8af44a259b8b9d3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A668-FB1A-3F2A-8955",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "Rig",
+          "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            45
+          ],
+          "sha256": "67e756c1a6af61881c3f6e9a0807ae117e696b08e3143d2a29c87d797cf1f1d3",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "863F-4EE5-7E9F-0A80",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoundHoldingBootControl,HoldsTheSoundBeforeTheRestart)",
+          "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            57
+          ],
+          "sha256": "5a210444957c274b67a639b95696b298af91c77fa8c5b331f5159fafc4c27516",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F90B-8196-348F-553F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoundHoldingBootControl,HoldsTheSoundBeforeTheRejection)",
+          "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            60,
+            65
+          ],
+          "sha256": "3a2fc6916deb6fe008804dd0ab83850f10444f1e97b28703271b7189e8a431d0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1396-5902-6278-1634",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoundHoldingBootControl,KeepsTheHoldWhenTheRejectionFails)",
+          "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            75
+          ],
+          "sha256": "0c16a0c26f7339d161a7f044ed228b48824ac636835196f5b2c0f29b1ede2c8a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6D07-ACB0-86D3-8846",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoundHoldingBootControl,ForwardsTheSelectionWithoutHolding)",
+          "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            78,
+            87
+          ],
+          "sha256": "b91cdeb993d001a466a18ae39752540e8516e45927cd021818d0a1fb92a4f0bf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8FB4-376B-D4BB-D664",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoundHoldingBootControl,ForwardsTheConfirmationWithoutHolding)",
+          "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            90,
+            97
+          ],
+          "sha256": "4351ed329896e9b7acae8ac92f424fcaade1a74a9aaa1dec738cfe985d868e57",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F7AA-8436-634A-2388",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoundHoldingBootControl,TellsTheRestartStateOfTheControl)",
+          "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            106
+          ],
+          "sha256": "46694f7fa8abe790e99508c8d3fbd3dbf34a506f1a536ac6c67e9a5f53729eec",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8772-4499-8A58-AF39",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoundHoldingBootControl,PutsTheRestartReasonOnTheGate)",
+          "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            109,
+            121
+          ],
+          "sha256": "c84c8142dfbed692ee60d33171af9964d1ccf7e529cc088584d6f706d3d7a884",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 6,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "34CA-DD2E-071C-E622",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateSoundHold,TakesAtTheAttachAHoldAskedBefore)",
+          "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            124,
+            131
+          ],
+          "sha256": "d13d217002e07d92f7846caf2c07e4794020e6759cef50d5f4650efb65ec829c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "27C7-6742-31A3-EAB0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateSoundHold,AttachesFreeWhenNothingAsked)",
+          "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            134,
+            144
+          ],
+          "sha256": "37f8196d80c903b2fc5c24543c6a6b5d013951a21b6192fcd2e8e6e7db5b2d8b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 49,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DB91-505A-91BD-D9ED",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateSoundHold,ForgetsAHoldLiftedBeforeTheAttach)",
+          "path": "host_tests/composition/sound_holding_boot_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            147,
+            155
+          ],
+          "sha256": "14864ba98bc380ebf53ec9142a523aae5290a09d0293f502834e20d62439b463",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BA9E-8253-BCB7-737B",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/composition/step_check_tests.cpp",
       "path": "host_tests/composition/step_check_tests.cpp",
       "language": "cpp",
@@ -716895,11 +717942,11 @@
       "language": "cpp",
       "lines": [
         2,
-        238
+        241
       ],
-      "sha256": "9fb0e22900a5a808639209657399640562ef91f778451218a56697124c00e89c",
+      "sha256": "c7865e27c6ca6ac91e1d5ef79ff18a5424fb96070ef60c14dfed547265e9358a",
       "metrics": {
-        "length_lines": 222,
+        "length_lines": 225,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -716910,7 +717957,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "DB48-83AD-33A2-F325",
+      "stamp": "548B-7D31-D389-28DF",
       "children": [
         {
           "kind": "class",
@@ -717652,14 +718699,14 @@
           "language": "cpp",
           "lines": [
             220,
-            236
+            239
           ],
-          "sha256": "379e8ec2b0bfbd56fab548d4fc4e16eff93559f86980b3d3a67577a2e32ad190",
+          "sha256": "287ba0889e02aa1cbad4c0a987208a3b27dabd4ec426a8d91435da323684fcff",
           "metrics": {
             "cyclomatic_complexity": 2,
             "parameter_count": 1,
-            "length_lines": 17,
-            "max_line_width": 73,
+            "length_lines": 20,
+            "max_line_width": 76,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -717677,7 +718724,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3BE2-E353-3349-DBE3",
+          "stamp": "995D-C32B-1E75-302C",
           "children": []
         }
       ]
@@ -717689,11 +718736,11 @@
       "language": "cpp",
       "lines": [
         2,
-        369
+        371
       ],
-      "sha256": "ef3f2dc21a40ce731352412f6863d625cb005e47b388c4b3f5d63492289c79a4",
+      "sha256": "a01eba7944ee30d5a3e14cb5eea071d1fcb9c5da22bc32385e12b8b76d637e3b",
       "metrics": {
-        "length_lines": 353,
+        "length_lines": 355,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -717704,7 +718751,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B9B0-295F-6817-B0C4",
+      "stamp": "FB57-4FB1-3AF6-90F4",
       "children": [
         {
           "kind": "class",
@@ -717895,13 +718942,13 @@
           "language": "cpp",
           "lines": [
             203,
-            210
+            212
           ],
-          "sha256": "6c45094e51e99ff21d03296162eaf392090988266c570eded5e5598e83907cae",
+          "sha256": "fd5d9da6681d402adfdac718bbbd5373120f3e179ff186143f78692cfae28c13",
           "metrics": {
-            "field_count": 3,
+            "field_count": 4,
             "method_count": 0,
-            "length_lines": 8,
+            "length_lines": 10,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -717911,7 +718958,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F5D1-B2C4-6656-AB87",
+          "stamp": "EEBC-C497-A1D5-6364",
           "children": []
         },
         {
@@ -717920,8 +718967,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            214,
-            223
+            216,
+            225
           ],
           "sha256": "b86a158f4ae2384611f3492315bfb56f874a4684297689a5bc84fd3ffe2adb10",
           "metrics": {
@@ -717946,8 +718993,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            230,
-            249
+            232,
+            251
           ],
           "sha256": "24b147ad9160dd9e4e385ec273e48550844da9d5b6a89056a5887648951b122e",
           "metrics": {
@@ -717972,8 +719019,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            253,
-            268
+            255,
+            270
           ],
           "sha256": "8dca207a143e184e45c700a5af61eea148dc492e5a6988ded7f19558bea0bfd6",
           "metrics": {
@@ -717998,8 +719045,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            272,
-            289
+            274,
+            291
           ],
           "sha256": "9a06017593858c63f80207f8c4a0354a3cbfa6d934ac2758d376be41e660ff0d",
           "metrics": {
@@ -718024,8 +719071,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            293,
-            300
+            295,
+            302
           ],
           "sha256": "842823dfc582c8a842659929c0625843f67850126760901e191ad314f119bcab",
           "metrics": {
@@ -718050,8 +719097,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            305,
-            326
+            307,
+            328
           ],
           "sha256": "1edf0635401b14ccd77fbe67b11298e24de1f982142b810651d216dcb8f4956c",
           "metrics": {
@@ -718076,8 +719123,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            331,
-            354
+            333,
+            356
           ],
           "sha256": "ba0ec58f2316491a24312a2e58595fa1b8adde34e3a7658a1769eaa84c2eb457",
           "metrics": {
@@ -718945,11 +719992,11 @@
       "language": "cpp",
       "lines": [
         2,
-        30
+        37
       ],
-      "sha256": "61aff6c93d4144050e4e872d0a72c85ae2cf16bb9c2e9ec30d0a514f31d8c3ad",
+      "sha256": "c15c98df59dca589fb9715ec7d1109fe2e3cd7d7d1ecfffec13d4ca648330f2e",
       "metrics": {
-        "length_lines": 27,
+        "length_lines": 34,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -718960,7 +720007,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F9CD-CD43-0947-7B34",
+      "stamp": "960B-535D-4A91-890D",
       "children": [
         {
           "kind": "class",
@@ -718968,14 +720015,14 @@
           "path": "main/boot_switch.hpp",
           "language": "cpp",
           "lines": [
-            15,
-            28
+            17,
+            35
           ],
-          "sha256": "dfa6348a0f4f30b85a9ebb8158e14ab1e9765fdfce784b1fc6a3c099096ac1fb",
+          "sha256": "3160de5d320dbc8cd02ba4227e3bac19edce15bc1a49be9a282f3508a3195253",
           "metrics": {
-            "field_count": 2,
+            "field_count": 4,
             "method_count": 1,
-            "length_lines": 13,
+            "length_lines": 18,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -718985,7 +720032,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7657-FE68-113C-FA79",
+          "stamp": "0DB8-1F65-F8E9-B70C",
           "children": [
             {
               "kind": "function",
@@ -718993,10 +720040,10 @@
               "path": "main/boot_switch.hpp",
               "language": "cpp",
               "lines": [
-                18,
-                22
+                20,
+                24
               ],
-              "sha256": "92edb981f9f576eeb1ab89e1675897fb03c59bfe6c5a3e645fae436ec5fa9f73",
+              "sha256": "f8fc93a1bc7058e31518f2df662a27d2c5e6a15774571b3c72557743c9e2134c",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 2,
@@ -719019,7 +720066,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "81CB-8C9B-FB72-4F90",
+              "stamp": "E83C-77A5-DB37-D109",
               "children": []
             }
           ]
@@ -734670,5 +735717,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "13B6-BF57-ECF6-586C"
+  "certificate_id": "B9EF-14D4-194A-65FA"
 }
