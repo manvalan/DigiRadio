@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06C7-0507-4533-680C
+// uses-cert: stamp-file GOLD B1C5-A048-61BA-3FC9
 /// @file
 /// Tests of the job that copies the proven network: when it writes, and the
 /// many cases in which it writes nothing.
@@ -44,7 +44,7 @@ struct Joining {
 };
 
 /// The job over fakes, with a station that joined "home" and is online.
-// uses-cert: stamp GOLD 76E1-2385-2240-6F98
+// uses-cert: stamp GOLD B55E-C7AB-2C03-DD14
 class SafeNetworkMirrorJobFixture : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 1722-CAE7-4E48-D5E9
@@ -74,7 +74,8 @@ protected:
     boot::MirrorStatusCell status_;
     boot::SafeNetworkMirrorJob job_{
         {link_, station_.joined, station_.linked,
-         {store_.safe, store_.safe, store_.newer}, update_, status_}};
+         {store_.safe, store_.safe, store_.newer, store_.production},
+         update_, status_}};
 };
 
 }  // namespace
@@ -320,4 +321,70 @@ TEST_F(SafeNetworkMirrorJobFixture, AHalfStoredNetworkCountsAsMissing)
     settleFrom(kStart);
 
     EXPECT_EQ(store_.safe.state.writes, 1);
+}
+
+/// The user saved the network the safe namespace holds already: the mark has
+/// nothing left to replace.
+// uses-cert: stamp GOLD 23A7-5AFB-C3E6-CCAF
+TEST_F(SafeNetworkMirrorJobFixture, TheSavedNetworkAlreadyHeldClearsTheMark)
+{
+    store_.safe.state.stored = network("home");
+    store_.production.state.stored = network("home");
+    store_.newer.held = boot::ProductionNewer::Yes;
+
+    settleFrom(kStart);
+
+    EXPECT_EQ(store_.newer.held, boot::ProductionNewer::No);
+    EXPECT_EQ(store_.safe.state.writes, 0);
+    EXPECT_EQ(status_.get(), MirrorOutcome::SameAlready);
+}
+
+/// Joining the safe network says nothing about the one the user saved.
+// uses-cert: stamp GOLD DE53-8115-C396-A5CF
+TEST_F(SafeNetworkMirrorJobFixture, TheSafeNetworkThatIsNotSavedKeepsTheMark)
+{
+    store_.safe.state.stored = network("home");
+    store_.production.state.stored = network("saved-net");
+    store_.newer.held = boot::ProductionNewer::Yes;
+
+    settleFrom(kStart);
+
+    EXPECT_EQ(store_.newer.held, boot::ProductionNewer::Yes);
+}
+
+// uses-cert: stamp GOLD A6CB-992C-C803-FBCC
+TEST_F(SafeNetworkMirrorJobFixture, AnUnreadableProductionStoreKeepsTheMark)
+{
+    store_.safe.state.stored = network("home");
+    store_.production.state.unreadable = boot::CredError::StoreUnavailable;
+    store_.newer.held = boot::ProductionNewer::Yes;
+
+    settleFrom(kStart);
+
+    EXPECT_EQ(store_.newer.held, boot::ProductionNewer::Yes);
+}
+
+/// Every boot joins the same network: no write of the mark for nothing.
+// uses-cert: stamp GOLD D33F-1008-7CC3-1136
+TEST_F(SafeNetworkMirrorJobFixture, AMarkThatIsNoIsNotWrittenAgain)
+{
+    store_.safe.state.stored = network("home");
+    store_.production.state.stored = network("home");
+
+    settleFrom(kStart);
+
+    EXPECT_EQ(store_.newer.writes, 0);
+}
+
+// uses-cert: stamp GOLD 7059-F975-47AF-2DEF
+TEST_F(SafeNetworkMirrorJobFixture, TheMarkIsNotWrittenDuringAnUpdate)
+{
+    store_.safe.state.stored = network("home");
+    store_.production.state.stored = network("home");
+    store_.newer.held = boot::ProductionNewer::Yes;
+    update_.busy = true;
+
+    settleFrom(kStart);
+
+    EXPECT_EQ(store_.newer.writes, 0);
 }

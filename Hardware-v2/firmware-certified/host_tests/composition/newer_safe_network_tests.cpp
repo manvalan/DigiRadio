@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C237-A452-B7BC-3E3C
+// uses-cert: stamp-file GOLD 7D54-C901-4918-2296
 /// @file
 /// Board three: the recovery gave the safe namespace a newer network, and
 /// the board joins the old production one. The stores, the writers, the
@@ -35,6 +35,7 @@ using Delay = core::Delay<core::ms>;
 constexpr char kOld[] = "home-old-net";
 constexpr char kRecovery[] = "home-recovery-net";
 constexpr char kSaved[] = "home-saved-net";
+constexpr char kLater[] = "home-later-net";
 
 // uses-cert: stamp GOLD 8733-2F5C-7EED-4080
 boot::WifiCredentials network(const char* ssid)
@@ -81,7 +82,7 @@ struct Cells {
     boot_test::UpdateFake update;
 };
 
-// uses-cert: stamp GOLD AC99-3817-7D94-E12C
+// uses-cert: stamp GOLD E605-07E6-F00E-7316
 class BoardThreeTest : public ::testing::Test {
 protected:
     /// The production namespace holds the old network, the safe one the
@@ -135,7 +136,8 @@ protected:
                                        radio_.station, cells_.presence};
     boot::SafeNetworkMirrorJob job_{
         {radio_.station, radio_.station.joined(), radio_.link,
-         {stores_.safe, stores_.mirror, stores_.newer}, cells_.update,
+         {stores_.safe, stores_.mirror, stores_.newer, stores_.prod},
+         cells_.update,
          cells_.status}};
     Delay now_{0};
 };
@@ -164,4 +166,24 @@ TEST_F(BoardThreeTest, ANetworkTheUserSavesAfterwardsIsCopied)
 
     EXPECT_EQ(safeName(), kSaved);
     EXPECT_EQ(stores_.newer.read(), boot::ProductionNewer::No);
+}
+
+/// The user saves what the safe namespace holds, so nothing is copied; then
+/// the recovery gives a newer network, and the board joins the saved one.
+// uses-cert: stamp GOLD 953A-4F28-CB32-3C32
+TEST_F(BoardThreeTest, ASaveOfTheHeldNetworkDoesNotReplaceALaterRecovery)
+{
+    ASSERT_TRUE(saving_.sink.save(network(kRecovery)).has_value());
+    tick();
+    settle();
+    EXPECT_EQ(stores_.newer.read(), boot::ProductionNewer::No);
+
+    ASSERT_TRUE(stores_.mirror.store(*boot::SafeCopyCredentials::make(
+        kLater, boot_shell_test::kTestPassphrase)));
+    radio_.api.clearAddress();
+    tick();
+    settle();
+
+    EXPECT_EQ(safeName(), kLater);
+    EXPECT_EQ(cells_.status.get(), boot::MirrorOutcome::SafeKept);
 }

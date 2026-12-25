@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF57-F55A-147C-C3C2
+// uses-cert: stamp-file GOLD 0D66-445B-FEB2-C3F9
 /// @file
 /// Safe namespace and update state of the mirror job tests.
 #pragma once
@@ -84,7 +84,7 @@ private:
 };
 
 /// The mark in memory; a test can make its writes fail.
-// uses-cert: stamp GOLD 47B9-AB1D-AC81-3106
+// uses-cert: stamp GOLD 498C-42F3-1FD4-1691
 class MarkFake final : public boot::IProductionNewerMark {
 public:
     /// What is held.
@@ -92,6 +92,9 @@ public:
 
     /// Whether the writes fail.
     bool broken = false;
+
+    /// Writes asked.
+    int writes = 0;
 
     /// The held mark.
     // uses-cert: stamp GOLD 397F-11A0-AD27-2818
@@ -118,10 +121,11 @@ public:
 
 private:
     /// Takes the value unless told to fail.
-    // uses-cert: stamp GOLD BA81-E443-889C-DB22
+    // uses-cert: stamp GOLD 9AF7-4E32-E05D-881A
     [[nodiscard]] std::expected<void, boot::MarkError> keep(
         boot::ProductionNewer newer) noexcept
     {
+        ++writes;
         if (broken) {
             return std::unexpected(boot::MarkError::WriteFailed);
         }
@@ -131,12 +135,14 @@ private:
 };
 
 /// The safe namespace and the mark, as the job sees them.
-// uses-cert: stamp GOLD A230-D037-A072-3AC4
+// uses-cert: stamp GOLD D4D7-46D6-38BD-5C55
 struct SafeStore {
     /// The reader and the writer of the safe namespace.
     SafeFake safe;
     /// The mark of a user save.
     MarkFake newer;
+    /// The reader of the production namespace.
+    SafeFake production;
 };
 
 /// The association of the station, which the test moves.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55E5-3281-C410-8F9C
+// uses-cert: stamp-file GOLD AC5E-D31C-EB01-571F
 /// @file
 /// Construction of the setup access point on the Wi-Fi task.
 #include "wiring.hpp"
@@ -37,13 +37,14 @@ SetupApSide::SetupApSide(const WifiWorkParts& parts)
 {
 }
 
-// uses-cert: stamp GOLD 2C59-BC10-E5E5-C7AE
+// uses-cert: stamp GOLD D1BD-2DDE-03C1-DF6C
 SafeCopySide::SafeCopySide(const WifiWorkParts& parts)
     : mirror(parts.nvs, writer),
       job(boot::MirrorJobParts{
           parts.link.station, parts.link.station.joined(), link,
           {parts.persistence.credentials, mirror,
-           parts.maintenance.stores.production.newer},
+           parts.maintenance.stores.production.newer,
+           parts.maintenance.stores.production.store},
           parts.roaming.update,
           parts.maintenance.start.safeCopy.cell})
 {

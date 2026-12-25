@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 78DA-0C83-42A1-5CA3
+// uses-cert: stamp-file GOLD 5BBD-A9FA-64FC-AB99
 /// @file
 /// Copies the proven home network into the safe Wi-Fi namespace.
 #pragma once
@@ -20,14 +20,17 @@ namespace boot {
 
 /// The network of the safe image: what it holds, its one writer and the
 /// mark that lets another network replace it. All must outlive the job.
-// uses-cert: stamp GOLD 56C3-3B27-C557-1D3A
+// uses-cert: stamp GOLD FD0B-9B9D-EC44-A341
 struct SafeNetworkStore {
     /// The network the safe image holds.
     const IWifiCredentialSource& safe;
     /// The only writer of that network.
     ISafeNetworkMirror& mirror;
-    /// Set by a user save, cleared by a copy.
+    /// Set by a user save; cleared by a copy, or when the saved network is
+    /// joined and already held.
     IProductionNewerMark& newer;
+    /// The network the production namespace holds.
+    const IWifiCredentialSource& production;
 };
 
 /// What the job works over. All of them must outlive it.
@@ -52,9 +55,11 @@ struct MirrorJobParts {
 /// all along with the network that join named, it copies that network into
 /// the safe namespace when that holds none, or holds another one and the user
 /// has saved since the last copy, then reads it back and clears the mark.
+/// The mark is cleared too, with nothing copied, when the joined network is
+/// the production one and the safe namespace holds it already.
 /// Never during an update. After a failed write it writes no more until the
 /// next boot.
-// uses-cert: stamp GOLD 2148-3D38-2851-2123
+// uses-cert: stamp GOLD 05A9-3127-8A1A-E644
 class SafeNetworkMirrorJob final : public core::IPeriodic {
 public:
     /// Works over the parts.
@@ -71,6 +76,9 @@ private:
     void copy(const WifiCredentials& network);
     void replace(const SafeCopyCredentials& image);
     void write(const SafeCopyCredentials& image);
+    void keepSame(const WifiCredentials& network);
+    [[nodiscard]] JoinedProduction savedAs(
+        const WifiCredentials& network) const;
     [[nodiscard]] SafeCopyState stateOf(const WifiCredentials& network) const;
 
     MirrorJobParts parts_;

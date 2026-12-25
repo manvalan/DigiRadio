@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D6B-4D1B-C9AC-6155
+// uses-cert: stamp-file GOLD BF27-17E6-CC20-C437
 /// @file
 /// The start of board one: a save from the app arrives while the first join
 /// is in flight, and the safe copy must still settle. The station, the rejoin
@@ -65,7 +65,7 @@ struct Cells {
 };
 
 /// The Wi-Fi task of the board, with the safe network already stored.
-// uses-cert: stamp GOLD 28D2-0C1F-C1DE-2610
+// uses-cert: stamp GOLD 1D3B-A9F8-6D23-61A3
 class SafeCopyRaceTest : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 6305-100F-7E4D-3A7D
@@ -175,7 +175,7 @@ protected:
     boot::SafeNetworkMirrorJob job_{{wifi_.station, wifi_.station.joined(),
                                      wifi_.linked,
                                      {stores_.safe, stores_.safe,
-                                      stores_.newer},
+                                      stores_.newer, stores_.prod},
                                      stores_.update, cells_.status}};
 };
 
