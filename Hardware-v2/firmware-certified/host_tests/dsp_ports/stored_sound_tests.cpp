@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 166B-77F9-4246-AF51
+// uses-cert: stamp-file GOLD 86E6-FB61-4A76-90B9
 /// @file
 /// Host tests of the sound read at start-up and of the record kept of it.
 
 #include <gtest/gtest.h>
 
+#include "dsp/active_sound_record.hpp"
 #include "dsp/factory_presets.hpp"
 #include "dsp/factory_scenes.hpp"
 #include "dsp_ports/active_sound_keeper.hpp"
@@ -191,4 +192,95 @@ TEST(SoundRecords, AnUnreadableRecordIsDeclared)
     records.store.state().readFailure = svc::StoreError::ReadFailed;
     static_cast<void>(records.read());
     EXPECT_TRUE(recordsSay(records, "read_failed"));
+}
+
+namespace {
+
+/// A keeper over a record of the Rock preset that cannot be read at
+/// start-up.
+// uses-cert: stamp GOLD CD4E-9B15-D913-8435
+struct UnreadRecord {
+    // uses-cert: stamp GOLD E911-9431-F624-72E5
+    UnreadRecord()
+    {
+        records.store.state().values[svc::StoreKey::ActiveSound] = saved;
+        records.store.state().readFailure = svc::StoreError::ReadFailed;
+        records.active.load();
+    }
+
+    /// The store reads again, and the keeper has loaded from it.
+    // uses-cert: stamp GOLD 9070-739B-26AD-CC28
+    void recover()
+    {
+        records.store.state().readFailure.reset();
+        keeper.tick(at(kReloadDue));
+    }
+
+    /// The keeper has been quiet long enough after that instant.
+    // uses-cert: stamp GOLD A614-8555-2E39-93FB
+    void settle()
+    {
+        keeper.tick(at(kLater));
+        keeper.tick(at(kMuchLater));
+    }
+
+    Records records;
+    dsp::AudioSnapshot snapshot;
+    dsp_ports::ActiveSoundKeeper keeper{
+        snapshot, records.active, records.records};
+    std::vector<std::uint8_t> saved = dsp::ActiveSoundRecord::encode(
+        {dsp::mixer::FactoryScene::WebRadio, dsp::FactoryPreset::Jazz,
+         OutputPower::Off});
+};
+
+}  // namespace
+
+// uses-cert: stamp GOLD 87EC-6DE6-7E92-21D5
+TEST(ActiveSoundKeeper, TheSoundHeardWhileUnreadNeverReplacesTheRecord)
+{
+    UnreadRecord bench;
+    bench.snapshot.publishSound(factoryPlaying());
+    bench.keeper.tick(at(kStart));
+    bench.recover();
+    bench.settle();
+    EXPECT_EQ(bench.records.store.state().writes, 0);
+    EXPECT_EQ(bench.records.store.state().values[svc::StoreKey::ActiveSound],
+              bench.saved);
+}
+
+// uses-cert: stamp GOLD 85A2-2000-3BBE-D161
+TEST(ActiveSoundKeeper, ASoundPublishedAfterTheRecoveryDoesNotReplaceIt)
+{
+    UnreadRecord bench;
+    bench.keeper.tick(at(kStart));
+    bench.recover();
+    bench.snapshot.publishSound(factoryPlaying());
+    bench.settle();
+    EXPECT_EQ(bench.records.store.state().writes, 0);
+}
+
+// uses-cert: stamp GOLD 2180-FC27-5E46-5C93
+TEST(ActiveSoundKeeper, AChangeAfterTheRecoveryIsSaved)
+{
+    UnreadRecord bench;
+    bench.snapshot.publishSound(factoryPlaying());
+    bench.keeper.tick(at(kStart));
+    bench.recover();
+    auto changed = factoryPlaying();
+    changed.optical = OutputPower::Off;
+    bench.snapshot.publishSound(changed);
+    bench.settle();
+    EXPECT_EQ(bench.records.store.state().writes, 1);
+}
+
+// uses-cert: stamp GOLD 8B89-BD24-6DF4-5C97
+TEST(ActiveSoundKeeper, ARecordFoundEmptyAfterTheRecoveryIsWritten)
+{
+    UnreadRecord bench;
+    bench.snapshot.publishSound(factoryPlaying());
+    bench.keeper.tick(at(kStart));
+    bench.records.store.state().values.clear();
+    bench.recover();
+    bench.settle();
+    EXPECT_EQ(bench.records.store.state().writes, 1);
 }
