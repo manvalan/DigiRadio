@@ -1,11 +1,13 @@
-// uses-cert: stamp-file GOLD 2C33-1C60-BDED-5FE7
+// uses-cert: stamp-file GOLD F7E4-1C4A-077C-AC64
 /// @file
 /// Port through which the HTTP layer reaches the mixer.
 #pragma once
 
 #include <expected>
 #include <span>
+#include <variant>
 
+#include "api/port_failure.hpp"
 #include "dsp/mixer_change.hpp"
 #include "dsp/mixer_state.hpp"
 
@@ -20,9 +22,13 @@ struct MixerView {
     dsp::MixerCapabilities capabilities;
 };
 
+/// Why a change was not made: the mixer refused it, or its port failed
+/// because the sound is held.
+using MixerFailure = std::variant<dsp::MixerRefusal, PortFailure>;
+
 /// The mixer. No call switches the analog supply on, and every call answers
 /// within kPortReplyTimeoutMs.
-// uses-cert: stamp GOLD A3D5-30BD-D1BB-BD26
+// uses-cert: stamp GOLD 9258-69FF-0C95-8BD6
 class IMixer {
 public:
     /// Lets the concrete port release its resources.
@@ -34,8 +40,10 @@ public:
 
     /// Makes all the changes or, on a refusal of the rules, none. AnalogOff
     /// without the supply and Busy while the DSP cannot take them: then
-    /// nothing is queued. When a command fails, those before it stay.
-    [[nodiscard]] virtual std::expected<void, dsp::MixerRefusal> apply(
+    /// nothing is queued. While the sound is held, what would open or raise
+    /// it fails with the Held failure of the reason; what closes or lowers
+    /// it passes. When a command fails, those before it stay.
+    [[nodiscard]] virtual std::expected<void, MixerFailure> apply(
         std::span<const dsp::MixerChange> changes) = 0;
 };
 

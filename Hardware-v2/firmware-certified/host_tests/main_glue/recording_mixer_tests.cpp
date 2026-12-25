@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E904-66FA-9379-3731
+// uses-cert: stamp-file GOLD A562-FB05-41F4-D8B9
 /// @file
 /// The recording port of the mixer: what counts as a volume command.
 
@@ -56,7 +56,7 @@ TEST(RecordingMixer, RecordsNothingForTheSameLevel)
 }
 
 /// A refused request records nothing.
-// uses-cert: stamp GOLD F673-98F7-AB55-5B94
+// uses-cert: stamp GOLD B1FA-8EBC-DE1A-6524
 TEST(RecordingMixer, RecordsNothingWhenRefused)
 {
     glue_test::Board board;
@@ -67,6 +67,7 @@ TEST(RecordingMixer, RecordsNothingWhenRefused)
     const auto applied =
         radio.ports.mixer.apply(speakerAt(app_test::kOtherSpeaker));
 
-    EXPECT_EQ(applied.error(), dsp::MixerRefusal::AnalogOff);
+    EXPECT_EQ(std::get<dsp::MixerRefusal>(applied.error()),
+              dsp::MixerRefusal::AnalogOff);
     EXPECT_EQ(savedBy(radio), before);
 }

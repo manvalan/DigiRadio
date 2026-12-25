@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1023-373D-E414-F0E5
+// uses-cert: stamp-file GOLD 3C37-0DE1-EE22-285F
 /// @file
 /// Composition of the ports of the routes: what the listener asks is brought
 /// to the radio and the DSP and recorded.
@@ -280,8 +280,8 @@ api::MixerView RecordingMixer::view() const
     return mixer_.view();
 }
 
-// uses-cert: stamp GOLD EFD8-20DB-5E74-B05A
-std::expected<void, dsp::MixerRefusal> RecordingMixer::apply(
+// uses-cert: stamp GOLD D624-CCA3-2C8C-C7EB
+std::expected<void, api::MixerFailure> RecordingMixer::apply(
     std::span<const dsp::MixerChange> changes)
 {
     const auto wanted = speakerLevelOf(changes);

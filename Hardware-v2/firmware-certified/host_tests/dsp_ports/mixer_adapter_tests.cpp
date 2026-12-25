@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD B84F-A523-3348-DF0C
+// uses-cert: stamp-file GOLD 02CC-A3AB-7551-B05E
 /// @file
 /// Host tests of the mixer over the DSP task.
 
 #include <gtest/gtest.h>
 
+#include <array>
+#include <utility>
 #include <variant>
 #include <vector>
 
@@ -22,24 +24,24 @@ using dsp_ports::test::ScriptedDsp;
 namespace mix = dsp::mixer;
 
 /// What a refused request left queued.
-// uses-cert: stamp GOLD 5E0C-C026-0F83-B398
+// uses-cert: stamp GOLD DC09-29B8-BC2F-05E7
 MixerRefusal refusedWithNothingQueued(
     MixerBench& bench, const std::vector<MixerChange>& changes)
 {
     const auto applied = bench.mixer.apply(changes);
     EXPECT_FALSE(bench.mailbox.takeNext());
-    return applied.error();
+    return std::get<MixerRefusal>(applied.error());
 }
 
 /// Whether the request is told busy and the DSP task takes nothing.
-// uses-cert: stamp GOLD AF54-485A-13DB-BEE8
+// uses-cert: stamp GOLD EEA7-E753-DBCE-50FD
 bool busyWithNothingSent(
     MixerBench& bench, const std::vector<MixerChange>& changes)
 {
     ScriptedDsp chip{bench.mailbox};
     const auto applied = bench.mixer.apply(changes);
     return chip.commands().empty() && !applied &&
-           applied.error() == MixerRefusal::Busy;
+           applied.error() == api::MixerFailure{MixerRefusal::Busy};
 }
 
 /// One request of each kind, every one of which moves the running chip.
@@ -228,24 +230,51 @@ TEST(MixerAdapter, TellsTheSupplyOffBeforeTheStandby)
 }
 
 /// A full queue is busy.
-// uses-cert: stamp GOLD 9441-573A-4EB4-1636
+// uses-cert: stamp GOLD 46F0-B124-7D63-4B77
 TEST(MixerAdapter, TellsAFullQueue)
 {
     MixerBench bench;
     bench.run();
     while (bench.mailbox.submit(dsp::Mute{})) {
     }
-    EXPECT_EQ(bench.mixer.apply(kTrimChange).error(), MixerRefusal::Busy);
+    EXPECT_EQ(std::get<MixerRefusal>(
+                  bench.mixer.apply(kTrimChange).error()),
+              MixerRefusal::Busy);
 }
 
 /// A supply gone meanwhile is told as such.
-// uses-cert: stamp GOLD 97A7-84D6-E734-E752
+// uses-cert: stamp GOLD C652-96D2-0D34-A39E
 TEST(MixerAdapter, TellsASupplyLostWhileSending)
 {
     MixerBench bench;
     bench.run();
     const ScriptedDsp chip{
         bench.mailbox, std::unexpected(dsp::DspError::NotPowered)};
-    EXPECT_EQ(bench.mixer.apply(kTrimChange).error(),
+    EXPECT_EQ(std::get<MixerRefusal>(
+                  bench.mixer.apply(kTrimChange).error()),
               MixerRefusal::AnalogOff);
+}
+
+/// A command refused by the gate tells the reason of the hold.
+// NOLINTNEXTLINE
+// uses-cert: stamp GOLD 5B27-CA77-D207-C857
+TEST(MixerAdapter, TellsWhyTheSoundIsHeld)
+{
+    constexpr std::array kTold{
+        std::pair{dsp::DspError::HeldStopping,
+                  api::PortFailure::HeldStopping},
+        std::pair{dsp::DspError::HeldSleepFade,
+                  api::PortFailure::HeldSleepFade},
+        std::pair{dsp::DspError::HeldDspDownload,
+                  api::PortFailure::HeldDspDownload},
+        std::pair{dsp::DspError::HeldOta, api::PortFailure::HeldOta},
+        std::pair{dsp::DspError::HeldRestart,
+                  api::PortFailure::HeldRestart}};
+    for (const auto& [cause, told] : kTold) {
+        MixerBench bench;
+        bench.run();
+        const ScriptedDsp chip{bench.mailbox, std::unexpected(cause)};
+        EXPECT_EQ(bench.mixer.apply(kTrimChange).error(),
+                  api::MixerFailure{told});
+    }
 }

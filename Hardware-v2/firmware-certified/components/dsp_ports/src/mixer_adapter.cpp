@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B29A-D21F-03A5-1EEE
+// uses-cert: stamp-file GOLD 4404-CAD2-FF79-C7E6
 /// @file
 /// The mixer of the HTTP layer over the DSP task.
 
@@ -17,6 +17,7 @@
 #include "dsp/mixer_inputs.hpp"
 #include "dsp_ports/command_call.hpp"
 #include "dsp_ports/dsp_ports_constants.hpp"
+#include "dsp_ports/profile_mapping.hpp"
 
 namespace dsp_ports {
 
@@ -137,24 +138,29 @@ dsp::AudioCommand commandOf(const dsp::MixerAction& action)
         action);
 }
 
-/// What the app is told about a command that failed.
-// uses-cert: stamp GOLD 726C-92F2-250B-01B2
-dsp::MixerRefusal refusalOf(dsp::DspError cause)
+/// What the app is told about a command that failed: the reason of a held
+/// sound, or else the refusal of the mixer.
+// uses-cert: stamp GOLD 1F3E-22C0-F9A3-4BE7
+api::MixerFailure failureOf(dsp::DspError cause)
 {
+    if (const auto told = portFailureOf(cause);
+        told >= api::PortFailure::HeldStopping) {
+        return told;
+    }
     return cause == dsp::DspError::NotPowered ? dsp::MixerRefusal::AnalogOff
                                               : dsp::MixerRefusal::Busy;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3E56-E896-9D5A-8CB3
+// uses-cert: stamp GOLD 7FC0-FD98-B737-61D9
 api::MixerView MixerAdapter::view() const
 {
     return seen(ports_.source.hold());
 }
 
-// uses-cert: stamp GOLD 1B65-842B-763D-7D40
-std::expected<void, dsp::MixerRefusal> MixerAdapter::apply(
+// uses-cert: stamp GOLD AA47-B0F9-84DB-AAF8
+std::expected<void, api::MixerFailure> MixerAdapter::apply(
     std::span<const dsp::MixerChange> changes)
 {
     const svc::SourceHold held = ports_.source.hold();
@@ -163,8 +169,10 @@ std::expected<void, dsp::MixerRefusal> MixerAdapter::apply(
             const api::MixerView now = seen(held);
             return dsp::MixerRules{now.capabilities}.apply(now.state, changes);
         })
+        .transform_error(
+            [](dsp::MixerRefusal why) { return api::MixerFailure{why}; })
         .and_then([this](const dsp::MixerOutcome& outcome)
-                      -> std::expected<void, dsp::MixerRefusal> {
+                      -> std::expected<void, api::MixerFailure> {
             for (const dsp::MixerAction& action : outcome.actions) {
                 if (const auto sent = send(action); !sent) {
                     return sent;
@@ -175,7 +183,7 @@ std::expected<void, dsp::MixerRefusal> MixerAdapter::apply(
 }
 
 /// The mixer with the source held as given.
-// uses-cert: stamp GOLD 663D-0523-B840-5FB8
+// uses-cert: stamp GOLD C9FC-44C2-E2D4-A99F
 api::MixerView MixerAdapter::seen(const svc::SourceHold& held) const
 {
     const auto listened = stripOf(held.current);
@@ -196,7 +204,7 @@ api::MixerView MixerAdapter::seen(const svc::SourceHold& held) const
 }
 
 /// Whether a change may be asked of the chip now.
-// uses-cert: stamp GOLD BC09-7010-734B-3D6E
+// uses-cert: stamp GOLD 1F09-D897-BAB6-42DD
 std::expected<void, dsp::MixerRefusal> MixerAdapter::ready() const
 {
     if (ports_.snapshot.latest().state == dsp::DspState::AnalogOff) {
@@ -213,14 +221,14 @@ std::expected<void, dsp::MixerRefusal> MixerAdapter::ready() const
 }
 
 /// Carries out one action.
-// uses-cert: stamp GOLD 51D4-4C61-A7D8-86B0
-std::expected<void, dsp::MixerRefusal> MixerAdapter::send(
+// uses-cert: stamp GOLD 43EA-C810-59CE-7A0F
+std::expected<void, api::MixerFailure> MixerAdapter::send(
     const dsp::MixerAction& action)
 {
     const bool ramps = std::holds_alternative<dsp::SetVolumeDb>(action);
     return carryOut(ports_.mailbox, commandOf(action),
                     ramps ? kVolumeTimeout : kSoundCommandTimeout)
-        .transform_error(refusalOf);
+        .transform_error(failureOf);
 }
 
 }  // namespace dsp_ports

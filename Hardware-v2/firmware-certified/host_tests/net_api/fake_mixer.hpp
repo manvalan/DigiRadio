@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E24-FD0F-5B25-22DA
+// uses-cert: stamp-file GOLD 5571-9D37-D0CE-1E8C
 /// @file
 /// A fake of the mixer.
 #pragma once
@@ -33,11 +33,11 @@ inline dsp::MixerState sampleMixerState()
 }
 
 /// Shows the sample state, keeps what it is asked and answers as told.
-// uses-cert: stamp GOLD D254-7042-E1EB-43D6
+// uses-cert: stamp GOLD FD6E-F766-7F0B-FE12
 class FakeMixer final : public api::IMixer {
 public:
     /// Refusal every change answers, when set.
-    std::optional<dsp::MixerRefusal> refusal;
+    std::optional<api::MixerFailure> refusal;
     /// The changes of the last request.
     std::vector<dsp::MixerChange> asked;
     /// Requests of change.
@@ -51,8 +51,8 @@ public:
     }
 
     /// Keeps the changes.
-    // uses-cert: stamp GOLD FDFE-BD83-DA51-1A9D
-    [[nodiscard]] std::expected<void, dsp::MixerRefusal> apply(
+    // uses-cert: stamp GOLD 2787-D659-AD3F-F221
+    [[nodiscard]] std::expected<void, api::MixerFailure> apply(
         std::span<const dsp::MixerChange> changes) override
     {
         ++applied;

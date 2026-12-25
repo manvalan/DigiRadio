@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0093-81E9-544F-0CC2
+// uses-cert: stamp-file GOLD E546-0358-8CC2-EC10
 /// @file
 /// The mixer of the HTTP layer over the DSP task.
 #pragma once
@@ -36,7 +36,7 @@ struct MixerAdapterPorts {
 /// of the listened input exists, as the mute of the source; the other inputs
 /// have none, and no input has one while the beep plays. It records nothing:
 /// that belongs to the services.
-// uses-cert: stamp GOLD C8B4-7A57-8D8C-3C3B
+// uses-cert: stamp GOLD 0CBC-D3ED-A083-168C
 class MixerAdapter final : public api::IMixer {
 public:
     /// Every port must outlive the adapter.
@@ -49,13 +49,13 @@ public:
 
     /// Holds the source while the commands are carried out. Busy, with
     /// nothing sent, while a standby holds the output shut.
-    [[nodiscard]] std::expected<void, dsp::MixerRefusal> apply(
+    [[nodiscard]] std::expected<void, api::MixerFailure> apply(
         std::span<const dsp::MixerChange> changes) override;
 
 private:
     [[nodiscard]] api::MixerView seen(const svc::SourceHold& held) const;
     [[nodiscard]] std::expected<void, dsp::MixerRefusal> ready() const;
-    std::expected<void, dsp::MixerRefusal> send(
+    std::expected<void, api::MixerFailure> send(
         const dsp::MixerAction& action);
 
     MixerAdapterPorts ports_;

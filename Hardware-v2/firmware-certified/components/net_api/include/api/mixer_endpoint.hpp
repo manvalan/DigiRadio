@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 12ED-A0DF-D93E-AA22
+// uses-cert: stamp-file GOLD 6AEC-FF26-82A1-435F
 /// @file
 /// GET and PUT /api/audio/mixer.
 #pragma once
@@ -21,8 +21,9 @@ struct MixerPorts {
 
 /// GET answers the mixer and changes nothing: it always answers, with the
 /// meters null when they cannot be read. PUT makes all the changes or
-/// answers 409 {"error":refusal}.
-// uses-cert: stamp GOLD 4086-91EB-0759-13EC
+/// answers 409: {"error":refusal}, or {"error":"sound_held","reason":...}
+/// for a change that would open or raise a held sound.
+// uses-cert: stamp GOLD 5683-9DE2-9875-7848
 class MixerEndpoint final : public boot::IEndpoint {
 public:
     /// The ports and the gate must outlive the endpoint.
