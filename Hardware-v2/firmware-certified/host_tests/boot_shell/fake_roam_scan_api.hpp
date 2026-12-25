@@ -1,9 +1,13 @@
-// uses-cert: stamp-file GOLD AD90-F102-E87A-6F5A
+// uses-cert: stamp-file GOLD 9A5A-80E2-B4CA-25D8
 /// @file
 /// A radio for the scan of the roaming, as the test decides.
 #pragma once
 
 #include <functional>
+#include <map>
+#include <optional>
+#include <string>
+#include <string_view>
 #include <vector>
 
 #include "boot_shell/esp_constants.hpp"
@@ -32,8 +36,17 @@ struct RoamRadioState {
     int closesAfter = 0;
 };
 
+/// What the scans by name hear and were asked.
+// uses-cert: stamp GOLD 7AE9-8030-AC73-A01B
+struct NamedAir {
+    /// Networks on the air and their signal.
+    std::map<std::string, core::Level<core::dBm>> onAir;
+    /// Names asked, in order.
+    std::vector<std::string> named;
+};
+
 /// Radio seam backed by a RoamRadioState.
-// uses-cert: stamp GOLD F30B-BF6F-5EBD-70C4
+// uses-cert: stamp GOLD A21A-1583-AB7A-0943
 class FakeRoamScanApi final : public boot_shell::IEspRoamScanApi {
 public:
     /// Announces its ends to the turn, as the driver's event would.
@@ -46,13 +59,26 @@ public:
     /// The state the test sets and reads.
     RoamRadioState state;
 
+    /// The networks the scans by name find.
+    NamedAir air;
+
     /// Counts the scan and answers the state's code.
-    // uses-cert: stamp GOLD BF95-AE15-1677-B565
+    // uses-cert: stamp GOLD 5BC8-5F7F-1AEC-BFDF
     boot_shell::EspResult<void> start() override
     {
+        wanted_.reset();
         ++state.starts;
         state.pauses = 0;
         return boot_shell::statusOf(state.startCode);
+    }
+
+    /// Notes the name, then starts like any scan.
+    // uses-cert: stamp GOLD 4669-2BB6-F6DE-BB8D
+    boot_shell::EspResult<void> startNamed(std::string_view ssid) override
+    {
+        const auto started = start();
+        note(ssid);
+        return started;
     }
 
     /// Counts one wait, announces the ends that are due and runs what
@@ -81,14 +107,38 @@ public:
     [[nodiscard]] int forgets() const { return forgets_; }
 
     /// One node.
-    // uses-cert: stamp GOLD 6226-8F01-B1B4-41EE
+    // uses-cert: stamp GOLD 2916-7EEC-97FE-AF82
     boot_shell::EspResult<std::vector<boot::ApCandidate>> records() override
     {
+        if (wanted_) {
+            return nodesNamed(*wanted_);
+        }
         return std::vector<boot::ApCandidate>{boot::ApCandidate{
             roam_test::kFirst, roam_test::kBest, roam_test::kChannel}};
     }
 
 private:
+    /// Keeps the name asked, for the records and the test.
+    // uses-cert: stamp GOLD 64C2-50DF-9688-9CE4
+    void note(std::string_view ssid)
+    {
+        wanted_ = ssid;
+        air.named.emplace_back(ssid);
+    }
+
+    /// The node of the named network when it is on the air, else none.
+    // uses-cert: stamp GOLD 151D-EB5B-1DED-4EA1
+    [[nodiscard]] std::vector<boot::ApCandidate> nodesNamed(
+        const std::string& ssid) const
+    {
+        const auto found = air.onAir.find(ssid);
+        if (found == air.onAir.end()) {
+            return {};
+        }
+        return {boot::ApCandidate{roam_test::kFirst, found->second,
+                                  roam_test::kChannel}};
+    }
+
     // uses-cert: stamp GOLD B723-95D6-BB16-B9CD
     void announceDue(int waits)
     {
@@ -105,6 +155,8 @@ private:
     /// Waits left before the end of the stopped scan.
     int closing_{0};
     int forgets_{0};
+    /// The name of the last scan, none for the joined network.
+    std::optional<std::string> wanted_;
 };
 
 }  // namespace boot_shell_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 295C-60EE-BF59-5897
+// uses-cert: stamp-file GOLD DF81-2641-5699-EEDE
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -15,6 +15,7 @@
 #include "boot_shell/nvs_namespaces.hpp"
 #include "firmware_constants.hpp"
 #include "diag_wiring.hpp"
+#include "health_wiring.hpp"
 #include "radio_wiring.hpp"
 #include "services_constants.hpp"
 #include "svc_shell/services_shell_constants.hpp"
@@ -103,26 +104,8 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
                                    confirmation.gate.fallback.restart};
 }
 
-/// Members the components add to the health card. The list cannot be
-/// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 0748-4AE7-005D-DAD9
-boot::HealthSections healthSections(const Foundations& base,
-                                    const HealthMembers& members,
-                                    const boot::IHealthSection& power)
-{
-    const auto list = std::to_array<const boot::IHealthSection*>(
-        {&base.bluetooth.section, &base.confirmation.section,
-         &members.recovery, &members.record, &members.radio.section,
-         &members.fs, &members.apSection, &members.bound.services, &power,
-         &base.maintenance.start.safeCopy.section, &members.bound.button});
-    static_assert(std::tuple_size_v<decltype(list)> <=
-                  boot::kMaxHealthSections);
-    return boot::HealthSections::create(list).value_or(
-        boot::HealthSections{});
-}
-
 /// Every collaborator of the boot path.
-// uses-cert: stamp GOLD 279B-3DE2-8E8C-85FE
+// uses-cert: stamp GOLD 5B26-BFBE-694D-F4B5
 boot::Services bootServices(const SupervisionParts& parts,
                             boot::IHealthSource& health,
                             Confirmation& confirmation)
@@ -136,7 +119,8 @@ boot::Services bootServices(const SupervisionParts& parts,
                                {parts.persistence.history,
                                 parts.persistence.history,
                                 parts.maintenance.start.brownouts},
-                               parts.roaming.guard.safeSlot},
+                               {parts.roaming.guard.safeSlot,
+                                parts.persistence.boot.switchNote}},
         networkServices(parts),
         health,
         parts.diagnostics.peripherals,
@@ -147,10 +131,10 @@ boot::Services bootServices(const SupervisionParts& parts,
 }  // namespace
 
 /// The state is built from the seams it reads and writes through.
-// uses-cert: stamp GOLD A3B5-BF49-5B36-A178
+// uses-cert: stamp GOLD DC00-E998-DDF5-516F
 Persistence::Persistence(StorageSeams& storage, RadioSeams& radio)
     : table(storage.ota),
-      boot(storage.ota, storage.restart),
+      boot(storage.ota, storage.restart, storage.nvs),
       sink(storage.ota, table),
       history(storage.reset, storage.nvs, storage.app),
       guard(history, boot::kMaxAbnormalResets),
@@ -174,29 +158,30 @@ Link::Link(RadioSeams& radio, TimeSeams& time)
 
 /// The identity is read from the app descriptor in flash, so the route
 /// never reads it on a request.
-// uses-cert: stamp GOLD 9E75-7FDD-8395-1AC5
+// uses-cert: stamp GOLD 4F7E-49C7-F64C-01AC
 HealthMembers::HealthMembers(const Foundations& base)
     : identity(composition::readRunningImage()),
       recovery(base.maintenance.start.safeReturn,
                base.maintenance.start.brownouts,
                base.persistence.boot.restartPending,
-               base.maintenance.start.install),
+               {base.persistence.boot.switchNote,
+                base.maintenance.start.install}),
       apSection(base.maintenance.start.apState)
 {
 }
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 28AC-5D5E-6858-DED2
+// uses-cert: stamp GOLD 340F-3158-1EB8-F07F
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
                      members.identity.source,
                      healthSections(base, members, power)),
-      recoveryEndpoint(base.persistence.table,
-                       base.persistence.boot.control,
+      recoveryEndpoint(base.persistence.table, base.persistence.boot.control,
                        base.maintenance.start.install,
-                       base.roaming.guard.safeSlot),
+                       {base.roaming.guard.safeSlot,
+                        base.persistence.boot.switchNote}),
       upload(base.persistence.table, base.roaming.guard.sink,
              base.persistence.boot.control, base.roaming.guard.power),
       server(radio.http,
@@ -229,8 +214,9 @@ Diagnostics::Diagnostics(const DiagnosticsParts& parts)
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD 440F-8DB5-D658-E859
-Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
+// uses-cert: stamp GOLD C60C-3166-58ED-F85B
+Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation,
+                         boot_shell::SharedScan& shared)
     : image(parts.storage.ota),
       health(liveSources(parts),
              recordSources(parts, image)),
@@ -241,7 +227,7 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
                   app, parts.link.monitor, parts.link.clock,
                   parts.link.delay, run}),
       wifiWork(WifiWorkParts{parts.link, parts.maintenance, parts.roaming,
-                             parts.persistence, parts.storage.nvs}),
+                             parts.persistence, parts.storage.nvs, shared}),
       wifiTask(parts.link.tasks, wifiParts(parts.link, wifiWork.all, run),
                wifiPlan())
 {
@@ -345,7 +331,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 }  // namespace
 
 /// Builds the groups in dependency order; then binds what the health reads.
-// uses-cert: stamp GOLD A798-F4A6-EFFC-1F20
+// uses-cert: stamp GOLD F245-880A-C823-2AEB
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -354,7 +340,7 @@ Board::Board()
       supervision(SupervisionParts{seams.storage, base.persistence, base.link,
                                    web, diagnostics, base.roaming,
                                    base.maintenance},
-                  base.confirmation),
+                  base.confirmation, seams.radio.scan),
       services(ServicesParts{base.platform, seams.storage, base.link,
                              supervision.run, seams.radio.http, diagnostics,
                              web.members.identity.cache},
@@ -473,13 +459,14 @@ void startWifi(Supervision& supervision, boot::StartOutcome outcome)
 /// starts the Wi-Fi, BLE, services and confirm tasks. They start only when
 /// the boot stays in this image; in minimal mode there are no checks, no
 /// services, so the charge stays off, and no confirm task.
-// uses-cert: stamp GOLD 406B-756A-5DEA-2CD2
+// uses-cert: stamp GOLD 68E5-495A-5431-2DD1
 void runBoot(Board& board)
 {
     board.diagnostics.analogGate.onBootSafe(
         board.base.platform.gate.bootSafe(),
         board.base.platform.memory.clock.nowMs());
     initStorage(board.seams.storage);
+    board.base.persistence.boot.noteRollback();
     runPlatformSteps(board);
     const auto outcome = board.supervision.app.startOrder();
     if (!outcome || *outcome == boot::StartOutcome::SafeRequested) {

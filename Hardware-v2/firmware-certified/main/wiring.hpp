@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC2E-F366-EF63-DFA7
+// uses-cert: stamp-file GOLD 1003-67AC-CF39-17D5
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -32,7 +32,6 @@
 #include "boot/credential_revision_cell.hpp"
 #include "boot/saved_credentials_join.hpp"
 #include "boot/safe_copy_section.hpp"
-#include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/bt_health_section.hpp"
 #include "boot/bt_status.hpp"
@@ -148,7 +147,7 @@ struct TimeSeams {
 
 /// Flash-backed state of the boot: slots, boot control, OTA sink, reset
 /// history with its guard, safe credentials and the BOOT button.
-// uses-cert: stamp GOLD 32C6-3BAC-0E6F-4187
+// uses-cert: stamp GOLD 5711-D594-84F6-D821
 struct Persistence {
     /// Builds the state over the storage and radio seams.
     Persistence(StorageSeams& storage, RadioSeams& radio);
@@ -303,7 +302,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD 4542-5969-A758-969E
+// uses-cert: stamp GOLD CB25-0FFE-D6A4-7421
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -347,11 +346,12 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 7890-545F-6BB1-CA0F
+// uses-cert: stamp GOLD 5A20-57BA-F193-9840
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
-    Supervision(SupervisionParts parts, Confirmation& confirmation);
+    Supervision(SupervisionParts parts, Confirmation& confirmation,
+                boot_shell::SharedScan& shared);
 
     /// Read-only state of the running image, which gives the confirmed flag.
     boot_shell::IdfBootStateQuery image;
@@ -441,7 +441,7 @@ struct BleSide {
 };
 
 /// The whole board; it lives in the frame of the parking entry point.
-// uses-cert: stamp GOLD 5164-796E-257F-C0BA
+// uses-cert: stamp GOLD E037-4892-C97F-10D2
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

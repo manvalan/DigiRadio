@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69D7-8F2D-7BB3-6A2F
+// uses-cert: stamp-file GOLD D8C3-94D6-B1F8-20C8
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -55,6 +55,15 @@ constexpr char kJsonWifiStateNoCredentials[] = "no_credentials";
 
 /// Wi-Fi state value when the network stack did not start.
 constexpr char kJsonWifiStateStackError[] = "stack_error";
+
+/// Field with the namespace the joined network comes from.
+constexpr char kJsonWifiOriginField[] = "wifi_origin";
+
+/// Value of "wifi_origin": the production credentials.
+constexpr char kJsonOriginProduction[] = "production";
+
+/// Value of "wifi_origin": the copy the safe image uses.
+constexpr char kJsonOriginSafeCopy[] = "safe_copy";
 
 /// Member with the HTTP state.
 constexpr char kJsonHttpField[] = "http";
@@ -472,5 +481,6 @@ constexpr char kJsonCopySameAlready[] = "same_already";
 constexpr char kJsonCopyTooLong[] = "too_long";
 constexpr char kJsonCopyOtaInProgress[] = "ota_in_progress";
 constexpr char kJsonCopyStoreFailed[] = "store_failed";
+constexpr char kJsonCopySafeKept[] = "safe_kept";
 
 }  // namespace boot

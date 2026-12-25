@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DBD2-6324-C923-E3A0
+// uses-cert: stamp-file GOLD D3CA-4E86-AC7B-6250
 /// @file
 /// Fake Wi-Fi station seam of the boot-shell tests. Every call is recorded
 /// in order, and the link events are raised by the test itself.
@@ -31,7 +31,7 @@ struct WifiFaults {
 };
 
 /// Everything the tests set and read on the fake Wi-Fi seam.
-// uses-cert: stamp GOLD 87B2-02D4-4304-11E4
+// uses-cert: stamp GOLD 3677-A835-BE99-F3A8
 struct WifiState {
     /// Failures of the calls.
     WifiFaults faults;
@@ -48,12 +48,15 @@ struct WifiState {
     /// Passphrase given to the last configure.
     std::string configuredPassword;
 
+    /// Why the link ended since the last join; a join forgets it.
+    boot::JoinFailureCause failure = boot::JoinFailureCause::None;
+
     /// Transmit power given to the last setTxPowerQuarterDbm.
     std::int8_t txQuarterDbm = 0;
 };
 
 /// Wi-Fi station seam backed by a WifiState.
-// uses-cert: stamp GOLD 617A-E804-E7FF-5102
+// uses-cert: stamp GOLD 9BA0-F868-8384-7190
 class FakeEspWifiApi final : public boot_shell::IEspWifiApi {
 public:
     /// Everything the tests set and read on this fake.
@@ -69,6 +72,9 @@ public:
     /// Stores the network settings and records them.
     [[nodiscard]] boot_shell::EspResult<void> configure(
         std::string_view ssid, std::string_view password) override;
+
+    /// Why the link ended since the last join.
+    [[nodiscard]] boot::JoinFailureCause joinFailure() const override;
 
     /// Records a join that starts now.
     [[nodiscard]] boot_shell::EspResult<void> join() override;

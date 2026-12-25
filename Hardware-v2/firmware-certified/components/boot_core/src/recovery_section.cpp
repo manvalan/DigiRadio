@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E347-9E9C-F1D2-9878
+// uses-cert: stamp-file GOLD A023-66BA-995F-EEBF
 /// @file
 /// JSON value of the "recovery" health section.
 
@@ -64,39 +64,63 @@ void addRestartPending(JsonObjectBuilder& json,
                     pending ? kJsonTrue : kJsonFalse);
 }
 
-}  // namespace
-
-// uses-cert: stamp GOLD 4274-60A0-FC1F-A271
-RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
-                                 const BrownoutTally& brownouts,
-                                 const core::IRestartPending& restart)
-    : safeReturn_(safeReturn), brownouts_(brownouts), restart_(restart)
+/// Writes why production last switched to the safe image.
+// uses-cert: stamp GOLD B204-95FF-C066-E54E
+void addLastSwitch(JsonObjectBuilder& json, const ISafeSwitchNote& note)
 {
+    const auto noted = note.read();
+    if (!noted) {
+        json.addText(kRecoveryLastSwitchField, kRecoveryUnknownSwitch);
+        return;
+    }
+    if (!noted->has_value()) {
+        json.addText(kRecoveryLastSwitchField, kRecoveryNoSwitch);
+        return;
+    }
+    json.addText(kRecoveryLastSwitchField, safeSwitchReasonName(**noted));
 }
 
-// uses-cert: stamp GOLD 0444-5886-AE98-D23D
+}  // namespace
+
+// uses-cert: stamp GOLD A769-6DFF-A233-8A06
 RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
                                  const BrownoutTally& brownouts,
                                  const core::IRestartPending& restart,
-                                 const InstallStatusCell& install)
-    : safeReturn_(safeReturn), brownouts_(brownouts), restart_(restart),
-      install_(&install)
+                                 const ISafeSwitchNote& lastSwitch)
+    : safeReturn_(safeReturn),
+      brownouts_(brownouts),
+      restart_(restart),
+      lastSwitch_(lastSwitch)
 {
 }
 
-// uses-cert: stamp GOLD B503-23FA-7FA0-251D
+// uses-cert: stamp GOLD 25A7-9D32-6910-5CAF
+RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
+                                 const BrownoutTally& brownouts,
+                                 const core::IRestartPending& restart,
+                                 SwitchAndInstall records)
+    : safeReturn_(safeReturn),
+      brownouts_(brownouts),
+      restart_(restart),
+      lastSwitch_(records.lastSwitch),
+      install_(&records.install)
+{
+}
+
+// uses-cert: stamp GOLD 7966-8663-473F-7B0C
 SectionName RecoverySection::name() const
 {
     return SectionName::fixed(kRecoverySectionName);
 }
 
-// uses-cert: stamp GOLD FD23-36BE-B8B2-611A
+// uses-cert: stamp GOLD ABC4-7F86-2075-E225
 std::optional<SectionValue> RecoverySection::renderValue() const
 {
     JsonObjectBuilder json;
     json.addText(kRecoverySafeReturnField, safeReturnText(safeReturn_.get()));
     addBrownoutCount(json, brownouts_);
     addRestartPending(json, restart_);
+    addLastSwitch(json, lastSwitch_);
     if (install_ != nullptr) {
         addInstall(json, install_->get());
     }

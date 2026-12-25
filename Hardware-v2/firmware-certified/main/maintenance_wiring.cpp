@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3536-539B-84EE-0A20
+// uses-cert: stamp-file GOLD 6F85-2355-6581-B3E1
 /// @file
 /// Construction of the maintenance pieces: the password of the board, the
 /// production Wi-Fi credentials and the route that sets the password.
@@ -10,13 +10,14 @@ namespace firmware {
 
 /// The stores read and write through the NVS seam, in the namespaces of the
 /// production firmware; the safe credentials come after the production ones.
-// uses-cert: stamp GOLD C0B8-5B06-1DB5-21C4
+// uses-cert: stamp GOLD D298-A07A-02D2-0597
 MaintenanceStores::MaintenanceStores(StorageSeams& storage,
                                      const boot::IWifiCredentialSource& safe)
     : password(storage.nvs),
-      wifiBlobs(storage.nvs, boot_shell::kWifiProdNamespace),
-      wifi(wifiBlobs),
-      credentials(wifi, safe)
+      production{.blobs = boot_shell::NvsBlobStore{
+                     storage.nvs, boot_shell::kWifiProdNamespace}},
+      credentials(production.store, safe),
+      access({password.records, password.apSecret, production.store, safe})
 {
 }
 
@@ -36,7 +37,7 @@ MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets,
 }
 
 /// The password route works over the stores, the crypto and the guard.
-// uses-cert: stamp GOLD E46C-E4FA-BA65-363C
+// uses-cert: stamp GOLD 0AC0-C197-7652-1BD6
 Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
                          Link& link)
     : stores(storage, persistence.credentials),
@@ -44,7 +45,8 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
       passwordEndpoint(ble_maint::PasswordEndpointParts{
           stores.password.records, stores.password.writer, crypto.factory,
           crypto.check, guarding.guard, guarding.presence, guarding.clock}),
-      rejoin(stores.revisions, stores.wifi, link.station, start.wifiPresence)
+      rejoin(stores.revisions, stores.production.store, link.station,
+             start.wifiPresence)
 {
 }
 

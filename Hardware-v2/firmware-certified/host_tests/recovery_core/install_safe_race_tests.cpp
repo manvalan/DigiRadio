@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3132-0D9A-C705-C9FE
+// uses-cert: stamp-file GOLD 9182-BECF-DF1F-A906
 /// @file
 /// The safe slot chosen for the next boot is never erased, and a slot being
 /// erased is never chosen.
@@ -8,6 +8,7 @@
 #include <gtest/gtest.h>
 
 #include "../boot_core/fakes_io.hpp"
+#include "../boot_core/fake_safe_switch_note.hpp"
 #include "boot/http_constants.hpp"
 #include "boot/recovery_endpoint.hpp"
 #include "installer_fakes.hpp"
@@ -100,14 +101,15 @@ private:
 };
 
 /// The radio with the route that asks for the safe image.
-// uses-cert: stamp GOLD 3A08-7FDE-F2B0-BCA6
+// uses-cert: stamp GOLD CD36-3A2A-F61D-554C
 struct Web {
     Radio radio;
     fakes::CallLog log;
     fakes::FakeBootControl control{log};
     boot::InstallStatusCell status;
+    fakes::FakeSafeSwitchNote note{log};
     boot::RecoveryEndpoint endpoint{radio.slots, control, status,
-                                    radio.arbiter};
+                                    {radio.arbiter, note}};
 
     /// A person asks for the safe image.
     // uses-cert: stamp GOLD 274F-79E1-0502-22D8

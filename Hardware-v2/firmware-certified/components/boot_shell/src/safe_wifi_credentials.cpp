@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F42-AA32-BCE6-82C7
+// uses-cert: stamp-file GOLD 7CA2-7DEA-84E1-1026
 /// @file
 /// Reads the safe Wi-Fi keys and turns them into checked credentials.
 
@@ -70,13 +70,13 @@ SafeWifiCredentials::SafeWifiCredentials(IEspNvsApi& nvs) noexcept
 }
 
 std::expected<boot::WifiCredentials, boot::CredError>
-// uses-cert: stamp GOLD 59AC-0EC9-4875-BEBB
+// uses-cert: stamp GOLD 0557-3DFD-BC56-C7CB
 SafeWifiCredentials::read() const
 {
     const auto session = nvs_.open(boot::kSafeWifiNamespace,
                                    NvsAccess::ReadOnly);
     if (!session) {
-        return std::unexpected(boot::CredError::StoreUnavailable);
+        return std::unexpected(ssidFailure(session.error()));
     }
     const NvsReadOnlySession guard(nvs_, *session);
     CredentialBuffers buffers;

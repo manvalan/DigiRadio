@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CA8-4458-266A-48BA
+// uses-cert: stamp-file GOLD 30C0-92D5-D29F-F6BC
 /// @file
 /// Cycle that asks the confirm policy about the running image and acts on it.
 #pragma once
@@ -17,6 +17,7 @@
 #include "boot/health_snapshot.hpp"
 #include "boot/health_source.hpp"
 #include "boot/reject_restart.hpp"
+#include "boot/safe_switch.hpp"
 #include "boot/self_test_source.hpp"
 #include "boot/site_consent_hook.hpp"
 #include "boot/stability_record.hpp"
@@ -46,7 +47,7 @@ struct ConfirmConditions {
 };
 
 /// Collaborators of the confirm cycle, passed as one object.
-// uses-cert: stamp GOLD C715-9730-1109-AB18
+// uses-cert: stamp GOLD CA3C-56ED-4F6B-7173
 struct ConfirmSources {
     /// Source of the health of the board.
     IHealthSource& health;
@@ -56,6 +57,8 @@ struct ConfirmSources {
     IBootControl& control;
     /// Analog window and consent, without which nothing is confirmed.
     ConfirmConditions conditions;
+    /// Where a rejection is noted, before it is made.
+    ISafeSwitchNote& switchNote;
 };
 
 /// Decides once per period whether the running image is confirmed or
@@ -63,7 +66,7 @@ struct ConfirmSources {
 /// are only published. Once it has confirmed, or tried to reject, it does
 /// nothing more: a fault after confirmation is left to the watchdog and to
 /// the boot guard.
-// uses-cert: stamp GOLD BEF0-15FD-A553-89D9
+// uses-cert: stamp GOLD 8EBC-EBF6-098A-2BC4
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the analog-on window.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03F1-7365-5193-094E
+// uses-cert: stamp-file GOLD 6C37-67D0-6A9A-DBD6
 /// @file
 /// Host tests of the consent from the release site: asked at every step until
 /// the yes, only on trial, after the hour, the checks and the network.
@@ -126,7 +126,7 @@ private:
 
 /// Fixture: the real cycle over a healthy board on trial, with the analog
 /// domain on since the boot and no consent.
-// uses-cert: stamp GOLD EAEB-AF1A-6E7E-1F6D
+// uses-cert: stamp GOLD 63EB-EF6B-CAF4-1E70
 class SiteConsentTest : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 82D4-92AC-C1DD-2BA0
@@ -170,7 +170,7 @@ protected:
     fakes::FakeConfirmation board_;
     boot::ConfirmCycle cycle_{
         boot::ConfirmSources{health_, selfTest_, control_,
-                             board_.conditions()},
+                             board_.conditions(), board_.switchNote},
         boot::kConfirmAnalogWindow};
 };
 
@@ -377,7 +377,7 @@ TEST_F(SiteConsentTest, TheConsentWaitsForTheHeldProgress)
 
 /// A slow site must not hold the consent route: the read of the site is made
 /// with the progress released.
-// uses-cert: stamp GOLD 2833-4C43-D049-BAAC
+// uses-cert: stamp GOLD 46BE-F8D8-AD7B-4546
 TEST_F(SiteConsentTest, TheSiteIsAskedWithTheProgressReleased)
 {
     const ProgressProbingApproval approval{board_.progress};
@@ -390,7 +390,8 @@ TEST_F(SiteConsentTest, TheSiteIsAskedWithTheProgressReleased)
             boot::ConfirmConditions{board_.analog, board_.window,
                                     board_.consent, board_.progress,
                                     board_.stability, hook,
-                                    board_.rejection.restart}},
+                                    board_.rejection.restart},
+            board_.switchNote},
         boot::kConfirmAnalogWindow};
     static_cast<void>(cycle.step(at(boot_test::kOneHourMs)));
     EXPECT_EQ(approval.seen(), SeenProgress::Free);
