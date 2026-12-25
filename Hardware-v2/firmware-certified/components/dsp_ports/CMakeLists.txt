@@ -7,6 +7,7 @@ idf_component_register(SRCS
     "src/dsp_diag_check.cpp"
     "src/dsp_sound.cpp"
     "src/dsp_words_reading.cpp"
+    "src/eq_preset_store.cpp"
     "src/factory_sound.cpp"
     "src/level_meters_adapter.cpp"
     "src/mixer_adapter.cpp"

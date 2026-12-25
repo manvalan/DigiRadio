@@ -2805,6 +2805,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/dsp_diag_check.cpp
   ../components/dsp_ports/src/dsp_sound.cpp
   ../components/dsp_ports/src/dsp_words_reading.cpp
+  ../components/dsp_ports/src/eq_preset_store.cpp
   ../components/dsp_ports/src/factory_sound.cpp
   ../components/dsp_ports/src/level_meters_adapter.cpp
   ../components/dsp_ports/src/mixer_adapter.cpp
@@ -2835,6 +2836,7 @@ add_executable(dsp_ports_tests
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/mixer_adapter_tests.cpp
   dsp_ports/mix_scene_store_tests.cpp
+  dsp_ports/eq_preset_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
   dsp_ports/source_change_wait_tests.cpp
