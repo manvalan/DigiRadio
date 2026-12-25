@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7613-FB52-23E0-BD4F
+// uses-cert: stamp-file GOLD E2BE-E31E-6B49-CC9E
 /// @file
 /// Payload of a stored user preset (record kind Preset, little endian):
 ///
@@ -45,8 +45,12 @@ constexpr std::size_t kStoredBandGainOffset = 5;
 /// Bytes of a band.
 constexpr std::size_t kStoredBandBytes = 7;
 
+/// Bytes of the ten bands of a curve.
+constexpr std::size_t kStoredCurveBytes =
+    core::kEqStageCount * kStoredBandBytes;
+
 /// Bytes of the whole payload.
 constexpr std::size_t kPresetPayloadBytes =
-    kPresetBandsOffset + core::kEqStageCount * kStoredBandBytes;
+    kPresetBandsOffset + kStoredCurveBytes;
 
 }  // namespace dsp

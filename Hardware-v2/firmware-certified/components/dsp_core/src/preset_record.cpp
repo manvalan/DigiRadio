@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59D8-3036-486F-5A07
+// uses-cert: stamp-file GOLD A799-9717-660F-8E26
 /// @file
 /// Byte layout of a stored preset.
 
@@ -81,26 +81,8 @@ std::optional<CurveBand> bandAt(Bytes band)
     return CurveBand{*type, *frequency, *quality, *gain};
 }
 
-/// The stored curve, or nothing when one band is refused.
-// uses-cert: stamp GOLD 6D69-A78C-9B49-0B21
-std::optional<EqCurve> curveOf(Bytes payload)
-{
-    // Every band is replaced; the neutral ones only give the array a value.
-    CurveBands bands = factoryCurve(FactoryPreset::Neutral).bands();
-    std::size_t at = kPresetBandsOffset;
-    for (CurveBand& band : bands) {
-        const auto stored = bandAt(payload.subspan(at, kStoredBandBytes));
-        if (!stored) {
-            return std::nullopt;
-        }
-        band = *stored;
-        at += kStoredBandBytes;
-    }
-    return EqCurve(bands);
-}
-
 /// The preset of a whole payload, or Corrupt.
-// uses-cert: stamp GOLD AC22-9E9F-D4D3-0ECD
+// uses-cert: stamp GOLD 709D-4C8B-9228-361E
 std::expected<std::optional<EqPreset>, RecordError> presetOf(Bytes payload)
 {
     if (payload.empty()) {
@@ -110,7 +92,8 @@ std::expected<std::optional<EqPreset>, RecordError> presetOf(Bytes payload)
         return std::unexpected(RecordError::Corrupt);
     }
     const auto name = nameOf(payload);
-    const auto curve = curveOf(payload);
+    const auto curve =
+        PresetRecord::fromBands(payload.subspan(kPresetBandsOffset));
     if (!name || !curve) {
         return std::unexpected(RecordError::Corrupt);
     }
@@ -119,24 +102,52 @@ std::expected<std::optional<EqPreset>, RecordError> presetOf(Bytes payload)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7713-C448-D96B-6334
+// uses-cert: stamp GOLD C050-78A9-8012-3B4D
 std::vector<std::uint8_t> PresetRecord::encode(const EqPreset& preset)
 {
     Record record = openRecord(RecordKind::Preset);
     appendName(record, preset.name);
-    for (const CurveBand& band : preset.curve.bands()) {
-        appendBand(record, band);
-    }
+    appendBands(record, preset.curve);
     return sealedRecord(record);
 }
 
-// uses-cert: stamp GOLD AC12-8FEB-9034-6FA0
+// uses-cert: stamp GOLD 2D5F-7C9D-F643-07EF
+void PresetRecord::appendBands(std::vector<std::uint8_t>& out,
+                               const EqCurve& curve)
+{
+    for (const CurveBand& band : curve.bands()) {
+        appendBand(out, band);
+    }
+}
+
+// uses-cert: stamp GOLD 965D-6B48-0D55-48A8
+std::optional<EqCurve> PresetRecord::fromBands(
+    std::span<const std::uint8_t> bands)
+{
+    if (bands.size() != kStoredCurveBytes) {
+        return std::nullopt;
+    }
+    // Every band is replaced; the neutral ones only give the array a value.
+    CurveBands curve = factoryCurve(FactoryPreset::Neutral).bands();
+    std::size_t at = 0;
+    for (CurveBand& band : curve) {
+        const auto stored = bandAt(bands.subspan(at, kStoredBandBytes));
+        if (!stored) {
+            return std::nullopt;
+        }
+        band = *stored;
+        at += kStoredBandBytes;
+    }
+    return EqCurve(curve);
+}
+
+// uses-cert: stamp GOLD 8679-D379-53A6-FB26
 std::vector<std::uint8_t> PresetRecord::empty()
 {
     return sealedRecord(openRecord(RecordKind::Preset));
 }
 
-// uses-cert: stamp GOLD 96F0-5BF3-1394-6E5C
+// uses-cert: stamp GOLD D0E0-B77E-2F1B-73BF
 std::expected<std::optional<EqPreset>, RecordError> PresetRecord::decode(
     std::span<const std::uint8_t> bytes)
 {
