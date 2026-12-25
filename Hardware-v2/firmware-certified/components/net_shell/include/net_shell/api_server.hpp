@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08F3-31B8-6C54-691B
+// uses-cert: stamp-file GOLD A405-961C-FB0D-83F7
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -25,6 +25,7 @@
 #include "net_shell/long_route.hpp"
 #include "net_shell/slide_route.hpp"
 #include "net_shell/static_page_route.hpp"
+#include "net_shell/tagged_page.hpp"
 #include "net_shell/long_worker.hpp"
 
 namespace net_shell {
@@ -113,14 +114,14 @@ struct BatteryApiEndpoints {
 };
 
 /// The sources of the gzip pages; they outlive the server.
-// uses-cert: stamp GOLD 8B31-EFE4-E124-A86D
+// uses-cert: stamp GOLD 1CD5-058D-1E4F-A3CC
 struct PageContents {
     /// Served by GET /; the composition gives a SwitchedPage here.
-    const IPageSource& board;
+    const ITaggedPageSource& board;
     /// Served by GET /update.
-    const IPageSource& update;
+    const ITaggedPageSource& update;
     /// Served by GET /setup.
-    const IPageSource& setup;
+    const ITaggedPageSource& setup;
 };
 
 /// The endpoints of Wi-Fi and system, all on the server task.

@@ -1779,6 +1779,7 @@ add_library(net_api
   ../components/net_api/src/route_features.cpp
   ../components/net_api/src/safe_ap_name.cpp
   ../components/net_api/src/version_codec.cpp
+  ../components/net_api/src/page_source_status.cpp
   ../components/net_api/src/version_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
@@ -1835,7 +1836,7 @@ target_link_libraries(wifi_station_address_tests PRIVATE boot_shell_release
   GTest::gtest_main)
 add_test(NAME wifi_station_address_tests COMMAND wifi_station_address_tests)
 
-foreach(page update setup)
+foreach(page update setup radio)
   add_test(NAME ${page}_page_gzip_is_reproducible
     COMMAND ${CMAKE_COMMAND}
       -DPACK=${CMAKE_CURRENT_SOURCE_DIR}/../components/net_shell/gzip_page.cmake
@@ -2167,10 +2168,30 @@ add_library(net_shell_logic
   ../components/net_shell/src/slide_route.cpp
   ../components/net_shell/src/static_page_route.cpp
   ../components/net_shell/src/long_worker_task.cpp
-  ../components/net_shell/src/mdns_announcer.cpp)
+  ../components/net_shell/src/mdns_announcer.cpp
+  ../components/net_shell/src/page_tag.cpp
+  ../components/net_shell/src/page_envelope.cpp
+  ../components/net_shell/src/double_buffered_page.cpp
+  ../components/net_shell/src/page_source_cell.cpp)
 target_include_directories(net_shell_logic PUBLIC
   ../components/net_shell/include)
-target_link_libraries(net_shell_logic PUBLIC net_api boot_shell_logic)
+target_link_libraries(net_shell_logic PUBLIC core net_api boot_shell_logic)
+
+add_executable(page_envelope_tests net_shell/page_envelope_tests.cpp)
+target_link_libraries(page_envelope_tests PRIVATE net_shell_logic
+  GTest::gtest_main)
+add_test(NAME page_envelope_tests COMMAND page_envelope_tests)
+
+add_executable(double_buffered_page_tests
+  net_shell/double_buffered_page_tests.cpp)
+target_link_libraries(double_buffered_page_tests PRIVATE net_shell_logic
+  GTest::gtest_main Threads::Threads)
+add_test(NAME double_buffered_page_tests COMMAND double_buffered_page_tests)
+
+add_executable(page_source_cell_tests net_shell/page_source_cell_tests.cpp)
+target_link_libraries(page_source_cell_tests PRIVATE net_shell_logic
+  GTest::gtest_main Threads::Threads)
+add_test(NAME page_source_cell_tests COMMAND page_source_cell_tests)
 
 add_executable(api_server_tests net_shell/api_server_tests.cpp)
 target_include_directories(api_server_tests PRIVATE net_api boot_shell
@@ -4019,8 +4040,41 @@ foreach(page_test sha256 version manifest image_check flow delivery page)
 endforeach()
 add_test(NAME setup_page_tests COMMAND ${NODE_EXECUTABLE}
   --test ${CMAKE_CURRENT_SOURCE_DIR}/js/setup_page.test.js)
+# The page of the radio at its own address (net_shell/www/radio).
+foreach(page_test api models password page)
+  add_test(NAME radio_page_${page_test}_tests COMMAND ${NODE_EXECUTABLE}
+    --test ${CMAKE_CURRENT_SOURCE_DIR}/js/radio_${page_test}.test.js)
+endforeach()
 add_test(NAME release_tool_tests COMMAND ${NODE_EXECUTABLE}
   --test ${CMAKE_CURRENT_SOURCE_DIR}/js/make_manifest.test.js)
+add_test(NAME page_file_tool_js_tests COMMAND ${NODE_EXECUTABLE}
+  --test ${CMAKE_CURRENT_SOURCE_DIR}/js/make_page_file.test.js)
+
+# Round trip of the page file: the release tool writes it from the radio
+# page packed as the firmware packs it, and the firmware's parser reads it.
+set(page_dir ${CMAKE_CURRENT_SOURCE_DIR}/../components/net_shell)
+set(tool_gzip ${CMAKE_CURRENT_BINARY_DIR}/page_tool/radio.html.gz)
+set(tool_file ${CMAKE_CURRENT_BINARY_DIR}/page_tool/radio-page.pg)
+add_custom_command(OUTPUT ${tool_gzip} ${tool_file}
+  COMMAND ${CMAKE_COMMAND} -E make_directory
+    ${CMAKE_CURRENT_BINARY_DIR}/page_tool
+  COMMAND ${CMAKE_COMMAND} -DPAGE=${page_dir}/www/radio.html
+    -DPACKED=${tool_gzip} -P ${page_dir}/gzip_page.cmake
+  COMMAND ${NODE_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/../tools/release/make_page_file.js
+    ${tool_gzip} ${tool_file}
+  DEPENDS ${page_dir}/www/radio.html ${page_dir}/gzip_page.cmake
+    ${CMAKE_CURRENT_SOURCE_DIR}/../tools/release/make_page_file.js
+    ${CMAKE_CURRENT_SOURCE_DIR}/../tools/release/page_file_constants.js
+  VERBATIM)
+add_custom_target(page_tool_file DEPENDS ${tool_file})
+add_executable(page_file_tool_tests net_shell/page_file_tool_tests.cpp)
+add_dependencies(page_file_tool_tests page_tool_file)
+target_compile_definitions(page_file_tool_tests PRIVATE
+  PAGE_GZIP_PATH="${tool_gzip}" PAGE_FILE_PATH="${tool_file}")
+target_link_libraries(page_file_tool_tests PRIVATE net_shell_logic
+  GTest::gtest_main)
+add_test(NAME page_file_tool_tests COMMAND page_file_tool_tests)
 add_executable(site_consent_hook_tests boot_core/site_consent_hook_tests.cpp)
 target_link_libraries(site_consent_hook_tests
   PRIVATE boot_core GTest::gtest_main Threads::Threads)
@@ -4340,6 +4394,25 @@ target_sources(composition PRIVATE
   ../components/composition/src/site_read_schedule.cpp
   ../components/composition/src/site_read_periodic.cpp)
 target_link_libraries(composition PUBLIC net_api net_shell_logic)
+
+# ---- the radio page from U3, on the fs task ----
+target_sources(composition PRIVATE
+  ../components/composition/src/page_loader.cpp
+  ../components/composition/src/page_first_fill.cpp
+  ../components/composition/src/page_files_hook.cpp)
+target_link_libraries(composition PUBLIC storage_core)
+
+add_executable(page_first_fill_tests composition/page_first_fill_tests.cpp)
+target_include_directories(page_first_fill_tests PRIVATE net_shell)
+target_link_libraries(page_first_fill_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME page_first_fill_tests COMMAND page_first_fill_tests)
+
+add_executable(page_loader_tests composition/page_loader_tests.cpp)
+target_include_directories(page_loader_tests PRIVATE net_shell)
+target_link_libraries(page_loader_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME page_loader_tests COMMAND page_loader_tests)
 
 add_executable(site_read_tests composition/site_read_tests.cpp)
 target_include_directories(site_read_tests PRIVATE net_api)
