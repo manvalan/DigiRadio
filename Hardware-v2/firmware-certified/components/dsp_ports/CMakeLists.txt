@@ -1,6 +1,7 @@
 # Adapters that let the services and the HTTP layer command the DSP task.
 # They speak to it only through dsp_core's mailbox and snapshot.
 idf_component_register(SRCS
+    "src/active_sound_store.cpp"
     "src/audio_control_adapter.cpp"
     "src/bridge_health_section.cpp"
     "src/command_call.cpp"

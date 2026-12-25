@@ -2799,6 +2799,7 @@ add_test(NAME compact_status_tests COMMAND compact_status_tests)
 
 # ---- dsp_ports: adapters of the DSP task ----
 add_library(dsp_ports
+  ../components/dsp_ports/src/active_sound_store.cpp
   ../components/dsp_ports/src/audio_control_adapter.cpp
   ../components/dsp_ports/src/bridge_health_section.cpp
   ../components/dsp_ports/src/command_call.cpp
@@ -2836,6 +2837,7 @@ add_executable(dsp_ports_tests
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/mixer_adapter_tests.cpp
   dsp_ports/mix_scene_store_tests.cpp
+  dsp_ports/active_sound_store_tests.cpp
   dsp_ports/eq_preset_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
