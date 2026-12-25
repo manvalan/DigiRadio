@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD 2CAC-2AD3-7837-2B4F
+// uses-cert: stamp-file GOLD 24D6-951A-D2CA-E8CC
 /// @file
 /// The curve that plays and the presets of the user.
 
+#include "api/api_constants.hpp"
 #include "dsp_ports/equalizer_adapter.hpp"
 
 #include <cstddef>
@@ -14,6 +15,10 @@
 namespace dsp_ports {
 
 namespace {
+
+static_assert(kCurveCommandTimeout
+                  < std::chrono::milliseconds{api::kPortReplyTimeoutMs},
+              "a curve must answer within the reply time of the port");
 
 // uses-cert: stamp GOLD D41A-0005-332A-4CED
 dsp::UserPresetSlot slotAt(std::size_t place)

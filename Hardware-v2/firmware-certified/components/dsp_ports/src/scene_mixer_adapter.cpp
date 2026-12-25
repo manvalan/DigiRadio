@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD 2C40-D8DE-5A62-9242
+// uses-cert: stamp-file GOLD B3DA-7675-1C97-03FC
 /// @file
 /// Views, scene edits and scene slots.
 
+#include "api/api_constants.hpp"
 #include "dsp_ports/scene_mixer_adapter.hpp"
 
 #include <array>
@@ -23,6 +24,16 @@ namespace {
 
 namespace mixer = dsp::mixer;
 using Level = core::Level<core::ddB>;
+
+constexpr std::chrono::milliseconds kReplyTime{api::kPortReplyTimeoutMs};
+
+static_assert(kSceneCommandTimeout < kReplyTime,
+              "recall must answer within the reply time of the port");
+
+/// The volume and then the strips. The way back of a volume after refused
+/// strips is one more volume command, which does not fit: an open point.
+static_assert(kVolumeTimeout + kSceneCommandTimeout < kReplyTime,
+              "apply must answer within the reply time of the port");
 
 /// A request split in the volume and the strips of the program.
 // uses-cert: stamp GOLD 4D74-1374-6B05-531F

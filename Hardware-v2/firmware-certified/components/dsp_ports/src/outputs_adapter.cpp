@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD 0724-2839-1DBC-6495
+// uses-cert: stamp-file GOLD BC82-F458-A86D-05D1
 /// @file
 /// Power, correction and delay of an output.
 
+#include "api/api_constants.hpp"
 #include "dsp_ports/outputs_adapter.hpp"
 
 #include <cstddef>
@@ -10,6 +11,13 @@
 #include "dsp_ports/stored_sound.hpp"
 
 namespace dsp_ports {
+
+/// Correction, delay and power, and the way back of the first two when the
+/// power is refused.
+static_assert((kCorrectionCommandTimeout + kSoundCommandTimeout) * 2
+                      + kSceneCommandTimeout
+                  < std::chrono::milliseconds{api::kPortReplyTimeoutMs},
+              "apply must answer within the reply time of the port");
 
 // uses-cert: stamp GOLD C32B-5B9F-0BD2-BCFB
 api::OutputView OutputsAdapter::view(dsp::MixerOutput output) const
