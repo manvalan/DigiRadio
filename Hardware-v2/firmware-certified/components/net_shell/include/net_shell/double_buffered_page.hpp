@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C879-112F-4A2E-2482
+// uses-cert: stamp-file GOLD 0C80-5A79-11D6-8501
 /// @file
 /// The radio page: the copy built into the firmware until a page read from
 /// U3 is ready, then that page; a loader never writes the bytes being sent.
@@ -38,7 +38,7 @@ enum class PageSlot : std::uint8_t {
 /// server task serves them. Only the server switches to a staged page, at
 /// the start of a request, so the bytes it is sending are never written:
 /// the loader writes only the buffer that is not published.
-// uses-cert: stamp GOLD 7679-3F3E-EAB7-65A3
+// uses-cert: stamp GOLD 2292-F82F-C9DB-F0CE
 class DoubleBufferedPage final : public IPageSource,
                                  public ITaggedPageSource {
 public:
@@ -51,8 +51,10 @@ public:
     /// loader task only.
     [[nodiscard]] StageResult stage(const PageImage& image) noexcept;
 
-    /// The page to serve, after switching to a staged one. On the server
-    /// task only; the bytes stay unchanged until its next call.
+    /// The page to serve. It publishes a staged page first: a query that
+    /// also commands, on purpose, because the switch must happen on the
+    /// server task, between two requests. On the server task only; the
+    /// bytes stay unchanged until its next call.
     [[nodiscard]] TaggedPage current() const noexcept override;
 
     /// The bytes of current().

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEAF-7A7E-D6F1-6A00
+// uses-cert: stamp-file GOLD 2687-B50B-2994-2848
 /// @file
 /// The file of the radio page on U3: its name, its limit and the layout of
 /// the envelope that goes before the gzip page.
@@ -37,6 +37,9 @@ constexpr std::size_t kPageCrcOffset = 12;
 
 /// Hex digits of a page tag.
 constexpr std::size_t kPageTagDigits = 8;
+
+/// Characters of a page tag in quotes, as an ETag.
+constexpr std::size_t kQuotedTagChars = kPageTagDigits + 2;
 
 /// Bits of one hex digit.
 constexpr unsigned kHexDigitBits = 4;

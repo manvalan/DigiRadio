@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28F3-E013-357D-1762
+// uses-cert: stamp-file GOLD B66F-6799-8F11-90EF
 /// @file
 /// The tag of one page: the CRC-32 of its gzip bytes.
 #pragma once
@@ -12,7 +12,7 @@ namespace net_shell {
 
 /// Names one version of a page, for the ETag of its answers. Two pages
 /// with the same tag are taken to be the same page.
-// uses-cert: stamp GOLD 3F8A-5F08-8B3E-0AB8
+// uses-cert: stamp GOLD C552-DCA9-599C-45B7
 class PageTag {
 public:
     /// The tag of the page whose gzip bytes have this CRC-32.
@@ -28,6 +28,9 @@ public:
 
     /// The CRC in lowercase hex, eight digits, highest first.
     [[nodiscard]] std::array<char, kPageTagDigits> text() const noexcept;
+
+    /// The text in double quotes: the value of an ETag header.
+    [[nodiscard]] std::array<char, kQuotedTagChars> quoted() const noexcept;
 
     /// Tags are equal when their CRCs are.
     [[nodiscard]] constexpr bool operator==(const PageTag&) const noexcept =

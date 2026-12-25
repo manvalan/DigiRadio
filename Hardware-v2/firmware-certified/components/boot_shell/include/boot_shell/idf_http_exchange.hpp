@@ -1,13 +1,15 @@
-// uses-cert: stamp-file GOLD F428-3509-39BF-C364
+// uses-cert: stamp-file GOLD 8156-F0BB-2AC0-7D89
 /// @file
 /// ESP-IDF implementation of one HTTP exchange. Compiled for the target only.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <span>
 #include <string_view>
 
+#include "boot_shell/content_constants.hpp"
 #include "boot_shell/esp_http_exchange.hpp"
 
 struct httpd_req;
@@ -15,7 +17,7 @@ struct httpd_req;
 namespace boot_shell {
 
 /// Wraps the request that the ESP-IDF server hands to a handler.
-// uses-cert: stamp GOLD 6AE5-3E67-45B1-3CB1
+// uses-cert: stamp GOLD 3EE1-2B12-63A8-BBFC
 class IdfHttpExchange final : public IEspHttpExchange {
 public:
     /// Wraps the request, which the server keeps alive while it is served.
@@ -41,6 +43,14 @@ public:
     /// Sets the MIME type of the answer.
     [[nodiscard]] EspResult<void> setContentType(ContentType type) override;
 
+    /// True when the request has the header with this value.
+    [[nodiscard]] bool headerIs(std::string_view name,
+                                std::string_view value) const override;
+
+    /// Copies the value and adds it as the ETag header.
+    [[nodiscard]] EspResult<void> setEntityTag(
+        std::string_view value) override;
+
     /// Adds the header to the answer.
     [[nodiscard]] EspResult<void> setHeader(HeaderField field) override;
 
@@ -61,6 +71,8 @@ private:
 
     httpd_req* request_;
     ReadTally tally_;
+    /// The ETag value with its end, alive until the answer is sent.
+    std::array<char, kEntityTagMaxChars + 1> entityTag_{};
 };
 
 }  // namespace boot_shell

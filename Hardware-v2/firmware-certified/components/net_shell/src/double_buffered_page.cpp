@@ -19,7 +19,7 @@ std::size_t indexOf(PageSlot slot) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD E0F3-A5DC-E792-4ACE
+// uses-cert: stamp GOLD 284E-3DDE-87F3-0872
 DoubleBufferedPage::DoubleBufferedPage(PageImage builtIn,
                                        std::span<std::byte> first,
                                        std::span<std::byte> second) noexcept
@@ -28,7 +28,7 @@ DoubleBufferedPage::DoubleBufferedPage(PageImage builtIn,
 {
 }
 
-// uses-cert: stamp GOLD EC55-D035-1F84-FBC5
+// uses-cert: stamp GOLD D625-52B6-B504-DA62
 StageResult DoubleBufferedPage::stage(const PageImage& image) noexcept
 {
     if (staged_.load(std::memory_order_acquire) != PageSlot::None) {
@@ -46,7 +46,7 @@ StageResult DoubleBufferedPage::stage(const PageImage& image) noexcept
     return StageResult::Staged;
 }
 
-// uses-cert: stamp GOLD 85A9-2AF1-1C67-825F
+// uses-cert: stamp GOLD DFEC-102C-3411-C49B
 TaggedPage DoubleBufferedPage::current() const noexcept
 {
     const PageSlot staged = staged_.load(std::memory_order_acquire);
@@ -57,13 +57,13 @@ TaggedPage DoubleBufferedPage::current() const noexcept
     return pageIn(published_.load(std::memory_order_relaxed));
 }
 
-// uses-cert: stamp GOLD 350D-AE1D-EE5F-1CF7
+// uses-cert: stamp GOLD C003-D0ED-0CEF-3568
 std::span<const std::byte> DoubleBufferedPage::page() const noexcept
 {
     return current().bytes;
 }
 
-// uses-cert: stamp GOLD 4A00-E664-7A16-EEA1
+// uses-cert: stamp GOLD 7224-CABB-FEF1-3CB0
 TaggedPage DoubleBufferedPage::pageIn(PageSlot slot) const noexcept
 {
     if (slot == PageSlot::BuiltIn) {
@@ -73,7 +73,7 @@ TaggedPage DoubleBufferedPage::pageIn(PageSlot slot) const noexcept
     return {buffer.room.first(buffer.used), buffer.tag};
 }
 
-// uses-cert: stamp GOLD BB2A-38F6-D475-9440
+// uses-cert: stamp GOLD 14AE-0B88-D0DA-9CEA
 PageSlot DoubleBufferedPage::freeSlot() const noexcept
 {
     // Seen after the acquire of staged_ == None, so the server's last
