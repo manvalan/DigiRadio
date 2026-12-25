@@ -132,6 +132,7 @@ add_library(boot_core
   ../components/boot_core/src/health_endpoint.cpp
   ../components/boot_core/src/endpoint_response.cpp
   ../components/boot_core/src/safe_slot.cpp
+  ../components/boot_core/src/safe_switch.cpp
   ../components/boot_core/src/confirm_cycle.cpp
   ../components/boot_core/src/reject_restart.cpp
   ../components/boot_core/src/analog_on_window.cpp
@@ -335,6 +336,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/idf_boot_control.cpp
   ../components/boot_shell/src/nvs_reset_history.cpp
   ../components/boot_shell/src/nvs_reject_restart_note.cpp
+  ../components/boot_shell/src/nvs_safe_switch_note.cpp
   ../components/boot_shell/src/idf_boot_button.cpp
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
@@ -435,6 +437,17 @@ target_link_libraries(nvs_reject_restart_note_tests
   PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_reject_restart_note_tests
   COMMAND nvs_reject_restart_note_tests)
+
+add_executable(nvs_safe_switch_note_tests
+  boot_shell/nvs_safe_switch_note_tests.cpp)
+target_link_libraries(nvs_safe_switch_note_tests
+  PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_safe_switch_note_tests
+  COMMAND nvs_safe_switch_note_tests)
+
+add_executable(safe_switch_tests boot_core/safe_switch_tests.cpp)
+target_link_libraries(safe_switch_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME safe_switch_tests COMMAND safe_switch_tests)
 
 add_executable(idf_boot_button_tests boot_shell/idf_boot_button_tests.cpp)
 target_link_libraries(idf_boot_button_tests PRIVATE boot_shell_fakes GTest::gtest_main)

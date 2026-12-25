@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F59-A716-111E-41CD
+// uses-cert: stamp-file GOLD FD43-B28D-6094-8D2D
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -15,6 +15,7 @@
 #include "boot_shell/nvs_namespaces.hpp"
 #include "firmware_constants.hpp"
 #include "diag_wiring.hpp"
+#include "health_wiring.hpp"
 #include "radio_wiring.hpp"
 #include "services_constants.hpp"
 #include "svc_shell/services_shell_constants.hpp"
@@ -102,26 +103,8 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
                                    confirmation.gate.fallback.restart};
 }
 
-/// Members the components add to the health card. The list cannot be
-/// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 0748-4AE7-005D-DAD9
-boot::HealthSections healthSections(const Foundations& base,
-                                    const HealthMembers& members,
-                                    const boot::IHealthSection& power)
-{
-    const auto list = std::to_array<const boot::IHealthSection*>(
-        {&base.bluetooth.section, &base.confirmation.section,
-         &members.recovery, &members.record, &members.radio.section,
-         &members.fs, &members.apSection, &members.bound.services, &power,
-         &base.maintenance.start.safeCopy.section, &members.bound.button});
-    static_assert(std::tuple_size_v<decltype(list)> <=
-                  boot::kMaxHealthSections);
-    return boot::HealthSections::create(list).value_or(
-        boot::HealthSections{});
-}
-
 /// Every collaborator of the boot path.
-// uses-cert: stamp GOLD 306A-C30B-4AB8-6376
+// uses-cert: stamp GOLD 3409-FDB7-39AB-D507
 boot::Services bootServices(const SupervisionParts& parts,
                             boot::IHealthSource& health,
                             Confirmation& confirmation)
@@ -134,7 +117,8 @@ boot::Services bootServices(const SupervisionParts& parts,
                                parts.maintenance.start.safeReturn,
                                {parts.persistence.history,
                                 parts.persistence.history,
-                                parts.maintenance.start.brownouts}},
+                                parts.maintenance.start.brownouts},
+                               parts.persistence.boot.switchNote},
         networkServices(parts),
         health,
         parts.diagnostics.peripherals,
@@ -145,10 +129,10 @@ boot::Services bootServices(const SupervisionParts& parts,
 }  // namespace
 
 /// The state is built from the seams it reads and writes through.
-// uses-cert: stamp GOLD A3B5-BF49-5B36-A178
+// uses-cert: stamp GOLD DC00-E998-DDF5-516F
 Persistence::Persistence(StorageSeams& storage, RadioSeams& radio)
     : table(storage.ota),
-      boot(storage.ota, storage.restart),
+      boot(storage.ota, storage.restart, storage.nvs),
       sink(storage.ota, table),
       history(storage.reset, storage.nvs, storage.app),
       guard(history, boot::kMaxAbnormalResets),
@@ -185,25 +169,27 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The identity is read from the app descriptor in flash, so the route
 /// never reads it on a request.
-// uses-cert: stamp GOLD 1501-AF9D-F0A5-BDA6
+// uses-cert: stamp GOLD 3F34-A866-531A-FDAF
 HealthMembers::HealthMembers(const Foundations& base)
     : identity(composition::readRunningImage()),
       recovery(base.maintenance.start.safeReturn,
                base.maintenance.start.brownouts,
-               base.persistence.boot.restartPending),
+               base.persistence.boot.restartPending,
+               base.persistence.boot.switchNote),
       apSection(base.maintenance.start.apState)
 {
 }
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 6064-1A79-D411-4E09
+// uses-cert: stamp GOLD AB91-DF25-BD24-4E79
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
                      members.identity.source,
                      healthSections(base, members, power)),
-      recoveryEndpoint(base.persistence.table, base.persistence.boot.control),
+      recoveryEndpoint(base.persistence.table, base.persistence.boot.control,
+                       base.persistence.boot.switchNote),
       upload(base.persistence.table, base.roaming.update,
              base.persistence.boot.control, base.roaming.updatePower),
       server(radio.http,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 42F5-3935-C47A-36CC
+// uses-cert: stamp-file GOLD 4D27-A48F-01FB-39E8
 /// @file
 /// Host tests of the start order around the recovery: how long the button is
 /// followed after the window.
@@ -101,7 +101,7 @@ private:
 };
 
 /// A board whose BOOT button plays its presses over the recovery window.
-// uses-cert: stamp GOLD D027-7C42-F181-894C
+// uses-cert: stamp GOLD 01A4-7599-9218-E4B5
 class TimedPressTest : public ApplicationTest {
 protected:
     /// Runs the start order with the button following the presses.
@@ -118,13 +118,14 @@ protected:
     }
 
 private:
-    // uses-cert: stamp GOLD DF8F-672A-3182-09A6
+    // uses-cert: stamp GOLD FBCF-97AF-F71B-F058
     [[nodiscard]] boot::RecoveryServices recoveryWith(boot::IButton& button)
     {
         boot::RecoveryServices recovery = recovery_.services();
         return boot::RecoveryServices{button, recovery.delay, recovery.slots,
                                       recovery.control, recovery.safeReturn,
-                                      recovery.brownouts};
+                                      recovery.brownouts,
+                                      recovery.switchNote};
     }
 };
 
