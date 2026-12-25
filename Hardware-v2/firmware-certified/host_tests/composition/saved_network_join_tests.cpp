@@ -1,8 +1,8 @@
-// uses-cert: stamp-file GOLD BF22-125D-DB98-564F
+// uses-cert: stamp-file GOLD 8047-1B51-66B0-D226
 /// @file
 /// The radio moved to a new house: the production network is gone, the safe
 /// copy holds the new one. The stores, the station, the scan and the
-/// adoption are the real ones, over a fake driver and a fake NVS.
+/// origin report are the real ones, over a fake driver and a fake NVS.
 
 #include <string>
 
@@ -12,7 +12,7 @@
 #include "../boot_core/test_constants.hpp"
 #include "../instant_at.hpp"
 #include "boot/partition_constants.hpp"
-#include "boot/safe_copy_adoption.hpp"
+#include "boot/joined_origin_report.hpp"
 #include "boot/saved_networks.hpp"
 #include "boot_shell/nvs_blob_store.hpp"
 #include "boot_shell/nvs_namespaces.hpp"
@@ -33,14 +33,14 @@ constexpr char kOld[] = "home-old-net";
 constexpr char kNew[] = "home-new-net";
 
 /// The key of a safe value in the fake.
-// uses-cert: stamp GOLD 7604-90E1-6B57-A6F3
+// uses-cert: stamp GOLD B054-AAFA-7723-B64C
 std::string safeKey(const char* key)
 {
     return std::string(boot::kSafeWifiNamespace) + "/" + key;
 }
 
 /// The real stores over one fake NVS.
-// uses-cert: stamp GOLD DF43-BE0A-AA75-25CB
+// uses-cert: stamp GOLD 50C9-3507-19A0-78DE
 struct Stores {
     boot_shell_test::FakeEspNvsApi nvs;
     boot_shell::NvsBlobStore blobs{nvs, boot_shell::kWifiProdNamespace};
@@ -50,7 +50,7 @@ struct Stores {
 };
 
 /// The station and the radio that scans, with the new network on the air.
-// uses-cert: stamp GOLD 02C6-5001-E6FF-3046
+// uses-cert: stamp GOLD 446B-41BC-C6F0-0C72
 struct Radio {
     boot_shell_test::FakeEspWifiApi api;
     boot_shell::ScanTurn turn;
@@ -61,18 +61,17 @@ struct Radio {
 };
 
 /// What the tasks publish, and the association of the station.
-// uses-cert: stamp GOLD DF81-4971-B997-5C65
+// uses-cert: stamp GOLD 2BFA-E4C4-762F-CF3B
 struct Cells {
-    boot::CredentialRevisionCell revisions;
     boot::WifiStatusCell status;
     boot_test::LinkedFake link;
 };
 
 /// The Wi-Fi task of a board that was moved.
-// uses-cert: stamp GOLD A1EF-AA0B-6FDC-2069
+// uses-cert: stamp GOLD F702-6477-1DFB-F1C3
 class MovedRadioTest : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD 70F6-ACDA-D187-F978
+    // uses-cert: stamp GOLD A2AF-F0F3-804F-308E
     MovedRadioTest()
     {
         auto& nvs = stores_.nvs.state;
@@ -87,17 +86,17 @@ protected:
     }
 
     /// Ticks the task once a second, as far as the given instant.
-    // uses-cert: stamp GOLD 3B6C-27AF-D367-4AD1
+    // uses-cert: stamp GOLD 3E66-F0D6-0F7F-37A8
     void runTo(std::uint32_t lastMs)
     {
         for (; nowMs_ <= lastMs; nowMs_ += boot_shell_test::kPlanStepMs) {
             radio_.station.tick(test_time::at(Delay{nowMs_}));
-            adoption_.tick(test_time::at(Delay{nowMs_}));
+            report_.tick(test_time::at(Delay{nowMs_}));
         }
     }
 
     /// The router of the joined network gives the station an address.
-    // uses-cert: stamp GOLD 55D8-6DA6-8360-86B6
+    // uses-cert: stamp GOLD 5201-9477-2455-14BD
     void giveAddress()
     {
         cells_.link.ssid = radio_.api.state.configuredSsid;
@@ -110,35 +109,32 @@ protected:
     Cells cells_;
     boot_shell::SavedNetworkScan scan_{
         {stores_.saved, radio_.scanner, radio_.permit}};
-    boot::SafeCopyAdoption adoption_{{radio_.station,
+    boot::JoinedOriginReport report_{{radio_.station,
                                       radio_.station.joined(),
-                                      cells_.link,
-                                      {stores_.prod, stores_.prod},
-                                      stores_.safe,
-                                      cells_.revisions,
-                                      cells_.status}};
+                                      cells_.link, stores_.prod,
+                                      stores_.safe, cells_.status}};
     std::uint32_t nowMs_ = 0;
 };
 
 }  // namespace
 
-/// The new network is joined, then written over the old production one; the
-/// safe namespace is left exactly as it was and nothing is erased.
-// uses-cert: stamp GOLD CD80-341C-3C2B-C890
-TEST_F(MovedRadioTest, JoinsTheNewNetworkAndAdoptsIt)
+/// The new network is joined; both namespaces are left exactly as they were:
+/// a network prepared in advance in the production one is not overwritten.
+// uses-cert: stamp GOLD 1DD6-D85A-D432-8231
+TEST_F(MovedRadioTest, JoinsTheNewNetworkAndLeavesTheStoredOnes)
 {
     const auto safeBefore = stores_.nvs.state.texts;
     runTo(boot_shell_test::kPlanFirstRetryMs);
     EXPECT_EQ(radio_.api.state.configuredSsid, kNew);
     EXPECT_EQ(stores_.prod.read()->ssid(), kOld);
     giveAddress();
-    EXPECT_EQ(stores_.prod.read()->ssid(), kNew);
+    EXPECT_EQ(stores_.prod.read()->ssid(), kOld);
     EXPECT_EQ(stores_.nvs.state.texts, safeBefore);
     EXPECT_EQ(cells_.status.read().origin, boot::CredentialOrigin::SafeCopy);
 }
 
 /// Without an address the old production network stays.
-// uses-cert: stamp GOLD 9DD8-C35A-F6C0-11A9
+// uses-cert: stamp GOLD 39F2-F02B-9585-0B2C
 TEST_F(MovedRadioTest, WithoutAnAddressNothingIsWritten)
 {
     const int writes = stores_.nvs.state.counts.writes;

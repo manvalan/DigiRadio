@@ -1,9 +1,9 @@
-// uses-cert: stamp-file GOLD C796-06D4-4C9B-EA5A
+// uses-cert: stamp-file GOLD 99EA-0CDB-42BE-056B
 /// @file
 /// Composition of the choice among the saved networks while offline.
 #pragma once
 
-#include "boot/safe_copy_adoption.hpp"
+#include "boot/joined_origin_report.hpp"
 #include "boot_shell/idf_roam_scan_api.hpp"
 #include "boot_shell/roam_scanner.hpp"
 #include "boot_shell/saved_network_scan.hpp"
@@ -14,9 +14,9 @@ namespace firmware {
 struct WifiWorkParts;
 
 /// The scan by name for each saved network, which the station asks before a
-/// retry, the gate that keeps it off while the board is busy, and the
-/// adoption of a safe network once it gave an address.
-// uses-cert: stamp GOLD B6CC-42A2-22EF-C035
+/// retry, the gate that keeps it off while the board is busy, and the report
+/// of where the joined network is stored.
+// uses-cert: stamp GOLD E51F-08FD-9588-E49C
 struct SavedNetworkSide {
     /// Builds it over the shared scan, the saved networks, the update state
     /// and the association of the station, and gives the station its plan.
@@ -31,8 +31,8 @@ struct SavedNetworkSide {
     dsp_ports::RadioQuietGate quiet;
     /// What the station asks.
     boot_shell::SavedNetworkScan scan;
-    /// Writes an adopted network into the production credentials.
-    boot::SafeCopyAdoption adoption;
+    /// Publishes where the joined network is stored.
+    boot::JoinedOriginReport report;
 };
 
 }  // namespace firmware

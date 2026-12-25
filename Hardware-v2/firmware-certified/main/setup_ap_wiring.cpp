@@ -48,7 +48,7 @@ SafeCopySide::SafeCopySide(const WifiWorkParts& parts)
 }
 
 /// The access point comes after the station has had its turn.
-// uses-cert: stamp GOLD 2903-0BF4-1C1E-72C6
+// uses-cert: stamp GOLD 02D4-4C4C-0DC9-8745
 WifiWork::WifiWork(const WifiWorkParts& parts)
     : joining(parts.maintenance.rejoin, parts.roaming.loop),
       safeCopy(parts),
