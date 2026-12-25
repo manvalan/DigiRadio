@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC09-22A9-E3E5-A0C7
+// uses-cert: stamp-file GOLD AA48-56FA-4028-F864
 /// @file
 /// The download of program v6 as the firmware makes it: the master volume,
 /// shipped above silence, reaches the chip silent.
@@ -6,11 +6,16 @@
 #include <gtest/gtest.h>
 
 #include <cstddef>
+#include <algorithm>
 #include <cstdint>
 #include <optional>
 #include <vector>
 
+#include "dsp/audio_controls.hpp"
+#include "dsp/cell_read.hpp"
+#include "dsp/core_probe.hpp"
 #include "dsp/dsp_constants.hpp"
+#include "dsp/fixed_point.hpp"
 #include "service_bench.hpp"
 #include "v6_cell_test_constants.hpp"
 
@@ -34,10 +39,75 @@ std::optional<std::vector<std::uint8_t>> downloaded(
     return found;
 }
 
+/// The word the chip holds in the cell.
+// uses-cert: stamp GOLD FFCF-6DB0-52F1-BC67
+std::int32_t heldIn(dsp::test::Bench& bench, std::uint16_t cell)
+{
+    return dsp::readCellWord(bench.parts.bus, cell).value();
+}
+
+/// Transfers on the bus so far.
+// uses-cert: stamp GOLD 1E60-5378-51E4-F38A
+std::size_t transfers(const dsp::test::Bench& bench)
+{
+    const auto& log = bench.board.log;
+    return static_cast<std::size_t>(std::ranges::count(log, "bus.write")
+        + std::ranges::count(log, "bus.read"));
+}
+
+/// A volume command on the started program, to the lowest audible level.
+// uses-cert: stamp GOLD 2563-8006-D2D1-B84A
+bool askQuietestVolume(dsp::test::Bench& bench)
+{
+    dsp::AudioControls controls{
+        {bench.parts.bus, bench.board.delay, bench.parts.probe}};
+    return controls.setVolume(dsp::kMinVolumeDb).has_value();
+}
+
+/// The loudest the two channels of the master volume hold.
+// uses-cert: stamp GOLD A87C-0995-D508-7DF0
+std::int32_t loudestMaster(dsp::test::Bench& bench)
+{
+    return std::max(heldIn(bench, dsp::test::kMasterVolLeftCellV6),
+                    heldIn(bench, dsp::test::kMasterVolRightCellV6));
+}
+
 }  // namespace
 
+/// After the whole start-up the radio input is open, as shipped: the silence
+/// until the first command is the master volume's.
+// uses-cert: stamp GOLD 6648-B2A4-ABCC-8DED
+TEST(V6Start, AfterTheStartUpOnlyTheMasterVolumeKeepsTheOutputSilent)
+{
+    dsp::test::Bench bench;
+    bench.step();
+    ASSERT_EQ(bench.service.state(), dsp::DspState::Running);
+    EXPECT_EQ(loudestMaster(bench), 0);
+}
+
+/// Whatever transfer of the first volume command fails, nothing above the
+/// lowest audible level reaches the output.
+// uses-cert: stamp GOLD 3836-59F6-0E24-1692
+TEST(V6Start, AFailedFirstVolumeLeavesTheOutputSilent)
+{
+    dsp::test::Bench whole;
+    whole.step();
+    const std::size_t before = transfers(whole);
+    ASSERT_TRUE(askQuietestVolume(whole));
+    const std::size_t needed = transfers(whole) - before;
+    const std::int32_t quietest =
+        dsp::gainDbToFixed824(dsp::kMinVolumeDb).value();
+    for (std::size_t failing = 1; failing <= needed; ++failing) {
+        dsp::test::Bench bench;
+        bench.step();
+        bench.board.bus.failOnCall(transfers(bench) + failing);
+        EXPECT_FALSE(askQuietestVolume(bench)) << failing;
+        EXPECT_LE(loudestMaster(bench), quietest) << failing;
+    }
+}
+
 /// Both channels of the master volume are silent after the download.
-// uses-cert: stamp GOLD 431D-4A44-B1FA-6567
+// uses-cert: stamp GOLD 8A5A-9416-A670-642F
 TEST(V6Start, TheDownloadLeavesTheMasterVolumeSilent)
 {
     dsp::test::Bench bench;
