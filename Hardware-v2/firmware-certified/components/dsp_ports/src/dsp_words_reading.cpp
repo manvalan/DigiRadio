@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4067-D6AA-73BF-02E6
+// uses-cert: stamp-file GOLD 71D4-13E8-BD68-6ED9
 /// @file
 /// The detail of a reading of the DSP, with the words of the chip.
 
@@ -42,17 +42,27 @@ bool toldByWords(const DspVerdict& verdict)
         || verdict.cause == dsp::DspError::PllNoLock;
 }
 
+/// The pass: the program the firmware holds, and an optical output in doubt.
+// uses-cert: stamp GOLD 115E-7C1D-7553-95EE
+void tellPass(
+    DspDetail& text, std::string_view detail, const DspDetailFacts& facts)
+{
+    const bool doubt = facts.optical == dsp::mixer::OpticalState::Unknown;
+    std::snprintf(text.data(), text.size(), kDspProgramFormat,
+        static_cast<int>(detail.size()), detail.data(), kDspProgramDigits,
+        dsp::kImageV6Sha256.data(), doubt ? kDspOpticalInDoubt : "");
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD C98D-2588-7D87-53C9
-DspDetail detailOf(const DspVerdict& verdict, const dsp::ChipWords& words)
+// uses-cert: stamp GOLD F036-26BF-B3AD-41D1
+DspDetail detailOf(const DspVerdict& verdict, const DspDetailFacts& facts)
 {
+    const dsp::ChipWords& words = facts.words;
     DspDetail text{};
     const int length = static_cast<int>(verdict.detail.size());
     if (verdict.outcome == diag::Outcome::Passed) {
-        std::snprintf(text.data(), text.size(), kDspProgramFormat, length,
-            verdict.detail.data(), kDspProgramDigits,
-            dsp::kImageV6Sha256.data());
+        tellPass(text, verdict.detail, facts);
         return text;
     }
     if (!toldByWords(verdict) || (!words.status && !words.pll)) {

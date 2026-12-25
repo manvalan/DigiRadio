@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A612-844E-61CA-7190
+// uses-cert: stamp-file GOLD 4873-0C0C-31AD-5075
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -19,6 +19,7 @@
 #include "dsp/mixer_chip_state.hpp"
 #include "dsp/path_controls.hpp"
 #include "dsp/sound_controls.hpp"
+#include "dsp/toslink_power.hpp"
 #include "dsp/program_origin.hpp"
 #include "dsp/u14_ports.hpp"
 
@@ -26,7 +27,7 @@ namespace dsp {
 
 /// What acts on the sound of the running program. All of them must outlive
 /// the tick.
-// uses-cert: stamp GOLD 4860-0033-F0E2-E2FA
+// uses-cert: stamp GOLD AFD7-56DC-A2A0-6619
 struct SoundPorts {
     /// Enhancement and dynamics commands.
     SoundControls& sound;
@@ -36,6 +37,8 @@ struct SoundPorts {
     FeatureApplier& features;
     /// What is heard: the input or the beep.
     ListeningDesk& desk;
+    /// The optical output, to tell what it is known to be; may be absent.
+    const mixer::ToslinkPower* optical = nullptr;
 };
 
 /// Those that put another program on the chip. Both must outlive the tick.
@@ -67,7 +70,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD 1467-2361-ECED-051D
+// uses-cert: stamp GOLD 6B3E-78B8-1824-ED32
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick. The sweeper must outlive the

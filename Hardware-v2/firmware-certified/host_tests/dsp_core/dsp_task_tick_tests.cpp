@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F93-F89B-678A-42C7
+// uses-cert: stamp-file GOLD EEA7-031D-5DF6-0EBF
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -8,9 +8,13 @@
 #include <cstdint>
 #include <vector>
 
+#include "dsp/chip_toslink_conditions.hpp"
 #include "dsp/dsp_service_constants.hpp"
 #include "dsp/dsp_task_tick.hpp"
+#include "dsp/output_strip_writer.hpp"
+#include "dsp/ramped_speaker_level.hpp"
 #include "dsp/snapshot_run_state.hpp"
+#include "dsp/toslink_enable_register.hpp"
 #include "dsp_test_constants.hpp"
 #include "mailbox_test_constants.hpp"
 #include "safeload_log.hpp"
@@ -323,5 +327,53 @@ TEST(DspTaskTick, ServesAgainAfterTheFirmwareReload)
     bench.task.tick();
     EXPECT_EQ(bench.origin.origin(), dsp::ProgramOrigin::Firmware);
     EXPECT_TRUE(bench.snapshot.latest().audio.has_value());
+}
+
+namespace {
+
+/// No update is ever being received.
+// uses-cert: stamp GOLD 32F9-B926-6B75-2570
+class Idle final : public dsp::IUpdateActivity {
+public:
+    // uses-cert: stamp GOLD A1DC-E7DC-A611-01D0
+    bool inProgress() const override { return false; }
+};
+
+/// The optical output over the chip of the bench, never commanded.
+// uses-cert: stamp GOLD 1731-BDAF-9334-27E8
+struct Optical {
+    // uses-cert: stamp GOLD 3F7D-64C6-7CBA-9B9D
+    explicit Optical(TaskBench& bench) : speaker(bench.controls),
+        outputs({bench.sound.safeload, bench.board.delay, speaker}),
+        conditions(bench.board.power, bench.parts.probe, update),
+        transmitter(bench.parts.registers),
+        toslink({transmitter, conditions, outputs}) {}
+
+    Idle update;
+    dsp::RampedSpeakerLevel speaker;
+    dsp::mixer::OutputStripWriter outputs;
+    dsp::ChipToslinkConditions conditions;
+    dsp::mixer::ToslinkEnableRegister transmitter;
+    dsp::mixer::ToslinkPower toslink;
+};
+
+}  // namespace
+
+/// What the optical output is known to be goes out with the status.
+// uses-cert: stamp GOLD 745E-F60A-8BB8-BE5A
+TEST(DspTaskTick, PublishesWhatTheOpticalOutputIsKnownToBe)
+{
+    TaskBench bench;
+    bench.task.tick();
+    EXPECT_FALSE(bench.snapshot.optical().has_value());
+    Optical optical{bench};
+    dsp::DspTaskTick tick{{bench.service, bench.controls, bench.mailbox,
+                           bench.snapshot, bench.board.clock,
+                           {bench.effects, bench.paths, bench.sound.features,
+                            bench.sound.desk, &optical.toslink},
+                           {bench.origin, bench.job}},
+                          bench.sweeper};
+    tick.tick();
+    EXPECT_EQ(bench.snapshot.optical(), dsp::mixer::OpticalState::Unknown);
 }
 

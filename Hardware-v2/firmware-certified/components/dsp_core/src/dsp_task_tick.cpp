@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B14D-F996-B87A-DEDF
+// uses-cert: stamp-file GOLD 789E-3C64-EC75-6D9B
 /// @file
 /// One period of the DSP task.
 
@@ -191,7 +191,7 @@ void DspTaskTick::refuseForeign()
     ports_.mailbox.abandonInFlight(DspError::ForeignProgram);
 }
 
-// uses-cert: stamp GOLD 43C7-A812-F058-383D
+// uses-cert: stamp GOLD 61CE-DB80-9377-74DE
 void DspTaskTick::publish()
 {
     // Timed here: a start or a command may have taken long.
@@ -201,6 +201,9 @@ void DspTaskTick::publish()
         ports_.sounds.features.desired()});
     ports_.snapshot.publishMeters(meters_.latest());
     ports_.snapshot.publishMixer(mixer_);
+    const mixer::ToslinkPower* optical = ports_.sounds.optical;
+    ports_.snapshot.publishOptical(
+        optical != nullptr ? std::optional{optical->state()} : std::nullopt);
 }
 
 }  // namespace dsp

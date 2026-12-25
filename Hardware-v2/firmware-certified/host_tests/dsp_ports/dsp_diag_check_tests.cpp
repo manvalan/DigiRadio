@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBDB-0C59-D2C4-AC8F
+// uses-cert: stamp-file GOLD 3470-179C-47CD-2A68
 /// @file
 /// Host tests of the diag check of the DSP, over the real task tick and the
 /// real registry.
@@ -133,6 +133,38 @@ TEST(DspDiagCheck, DoesNotRunWhileRunningWithTheCoreNotYetSeen)
     ASSERT_EQ(status.core.seen, dsp::CoreSeen::Unknown);
     bench.snapshot.publish(status);
     expectReading(bench.reading(), Outcome::NotRun, kDspStartingDetail);
+}
+
+/// Publishes a running program whose optical output is as given.
+// uses-cert: stamp GOLD 27BA-8E6E-6AB5-EF22
+void publishRunningWith(
+    dsp::AudioSnapshot& snapshot, dsp::mixer::OpticalState optical)
+{
+    dsp::DspSnapshot status;
+    status.state = dsp::DspState::Running;
+    status.core.seen = dsp::CoreSeen::Running;
+    status.audio = dsp::AudioSettings{};
+    snapshot.publish(status);
+    snapshot.publishOptical(optical);
+}
+
+/// An optical transmitter that did not confirm is told beside the pass.
+// uses-cert: stamp GOLD 595D-F7B2-168F-1D1D
+TEST(DspDiagCheck, TellsAnOpticalOutputInDoubt)
+{
+    CheckBench bench;
+    publishRunningWith(bench.snapshot, dsp::mixer::OpticalState::Unknown);
+    expectReading(bench.reading(), Outcome::Passed,
+                  runningDetail() + " optical=unknown");
+}
+
+/// A confirmed one is not told.
+// uses-cert: stamp GOLD A6BC-4623-1FC4-C621
+TEST(DspDiagCheck, SaysNothingOfAConfirmedOpticalOutput)
+{
+    CheckBench bench;
+    publishRunningWith(bench.snapshot, dsp::mixer::OpticalState::Off);
+    expectReading(bench.reading(), Outcome::Passed, runningDetail());
 }
 
 // uses-cert: stamp GOLD 26EA-39A2-DC9F-878B

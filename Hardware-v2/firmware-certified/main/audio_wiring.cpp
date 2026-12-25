@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0644-A3AE-80A9-5D16
+// uses-cert: stamp-file GOLD 061C-BACD-F8BE-AD7C
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -157,14 +157,14 @@ DspExchange::DspExchange(const dsp::IDspClock& clock) noexcept
 }
 
 /// The task is pinned to the core of the DSP and fed to the heartbeat.
-// uses-cert: stamp GOLD 1AB8-DB5F-9538-8E29
+// uses-cert: stamp GOLD 315F-84BE-65F5-F315
 DspTask::DspTask(const DspTaskParts& parts)
     : tick(dsp::DspTaskPorts{
           parts.core.service, parts.core.controls, parts.exchange.mailbox,
           parts.exchange.snapshot,
           parts.clock,
           {parts.core.sound, parts.core.paths, parts.sound.mix.features,
-           parts.sound.mix.desk},
+           parts.sound.mix.desk, &parts.sound.strips.toslink},
           {parts.core.origin, job}},
           parts.core.meters),
       periodic(tick),

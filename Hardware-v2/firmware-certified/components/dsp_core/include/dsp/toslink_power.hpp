@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9B7-BCD2-DE12-070B
+// uses-cert: stamp-file GOLD 7F42-301D-B5AE-59BE
 /// @file
 /// Switches the optical output on and off, mute and transmitter in order.
 #pragma once
@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "dsp/dsp_error.hpp"
+#include "dsp/optical_state.hpp"
 #include "dsp/output_power_port.hpp"
 #include "dsp/output_strip_writer.hpp"
 #include "dsp/toslink_register_port.hpp"
@@ -32,14 +33,6 @@ public:
 
     /// Why the transmitter may not be touched now; empty when it may.
     [[nodiscard]] virtual std::optional<ToslinkRefusal> refusal() const = 0;
-};
-
-/// What the optical output is known to be, for health.
-enum class OpticalState : std::uint8_t {
-    /// Not commanded yet, or the chip did not confirm.
-    Unknown,
-    Off,
-    On,
 };
 
 /// What ToslinkPower uses. All must outlive it.

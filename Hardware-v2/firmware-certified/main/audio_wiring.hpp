@@ -321,7 +321,7 @@ struct DspTaskParts {
 };
 
 /// The supervised task that owns the work on the chip.
-// uses-cert: stamp GOLD 56B8-0858-4F91-258B
+// uses-cert: stamp GOLD 5327-2450-56F5-C983
 struct DspTask {
     /// Builds the tick and the task; starts nothing.
     explicit DspTask(const DspTaskParts& parts);
