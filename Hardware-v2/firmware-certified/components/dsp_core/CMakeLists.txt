@@ -10,6 +10,7 @@ idf_component_register(SRCS
     "src/headroom_rule.cpp"
     "src/routing_matrix.cpp"
     "src/scene_transition.cpp"
+    "src/scene_apply.cpp"
     "src/scene_rules.cpp"
     "src/eq_curve.cpp"
     "src/curve_boost.cpp"
