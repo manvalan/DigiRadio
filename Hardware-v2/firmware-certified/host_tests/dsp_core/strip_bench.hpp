@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14BF-C978-8473-DD9E
+// uses-cert: stamp-file GOLD BD57-6111-E256-245F
 /// @file
 /// Fake chip and writers shared by the tests of the v6 strips.
 #pragma once
@@ -16,11 +16,15 @@
 namespace dsp::test {
 
 /// Bus, delay and safeload writer over one call log.
-// uses-cert: stamp GOLD 658D-3173-C18C-002A
+// uses-cert: stamp GOLD D90F-A868-0816-A2B2
 struct StripChip {
+    /// Calls of the bus, the delay and the other fakes, in order.
     fakes::CallLog log;
+    /// The chip.
     fakes::FakeAdauBus bus{log};
+    /// Waits, recorded and not slept.
     fakes::FakeDelay delay{log};
+    /// The writer of the cells.
     SafeloadWriter safeload{bus, delay};
 
     /// Every cell loaded so far, in order.

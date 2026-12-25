@@ -508331,11 +508331,11 @@
       "language": "cpp",
       "lines": [
         2,
-        73
+        77
       ],
-      "sha256": "ef782b3bd32934a111b56431b75b4683e96f2ac7b03ff5066dfb91631d2b658b",
+      "sha256": "8384b8b6e6b39d99fa38e448e9afe0905268eda4e69b14e6e482dbacd6737214",
       "metrics": {
-        "length_lines": 65,
+        "length_lines": 69,
         "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -508346,7 +508346,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "14BF-C978-8473-DD9E",
+      "stamp": "BD57-6111-E256-245F",
       "children": [
         {
           "kind": "class",
@@ -508355,35 +508355,23 @@
           "language": "cpp",
           "lines": [
             20,
-            39
+            43
           ],
-          "sha256": "77cca21ab9451d01b39fdec46bb0a0263fba6dee7683c5471f84188be062fe00",
+          "sha256": "784df2255afb35bb9a614be7371635392d2c32bae15625188ade229b4bc940ba",
           "metrics": {
             "field_count": 4,
             "method_count": 2,
-            "length_lines": 18,
+            "length_lines": 22,
             "has_docstring": true,
             "is_public": true,
-            "undocumented_public_members": 4,
+            "undocumented_public_members": 0,
             "weighted_complexity": 2
           },
-          "violations": [
-            {
-              "rule_id": "CC-015",
-              "severity": "info",
-              "title": "Public members of a class are documented",
-              "metric": "undocumented_public_members",
-              "value": 4,
-              "threshold": 0,
-              "operator": "==",
-              "line": 20,
-              "suppressed": false
-            }
-          ],
-          "score": 98,
+          "violations": [],
+          "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "658D-3173-C18C-002A",
+          "stamp": "D90F-A868-0816-A2B2",
           "children": [
             {
               "kind": "function",
@@ -508391,8 +508379,8 @@
               "path": "host_tests/dsp_core/strip_bench.hpp",
               "language": "cpp",
               "lines": [
-                28,
-                31
+                32,
+                35
               ],
               "sha256": "52f9900a12c49d1835b219034b52955db26fd0648d6ea6c400c8ec0de733ef28",
               "metrics": {
@@ -508426,8 +508414,8 @@
               "path": "host_tests/dsp_core/strip_bench.hpp",
               "language": "cpp",
               "lines": [
-                35,
-                38
+                39,
+                42
               ],
               "sha256": "2b2108c53dcc1844dcf0ab308d6f1ea96c55c3513b2a45fae97d8ff070117fe1",
               "metrics": {
@@ -508463,8 +508451,8 @@
           "path": "host_tests/dsp_core/strip_bench.hpp",
           "language": "cpp",
           "lines": [
-            43,
-            57
+            47,
+            61
           ],
           "sha256": "e9925e7ade5b3c25f0ae3ff6af40fb772a533e563fa55122661ceb351d2f7b4d",
           "metrics": {
@@ -508488,8 +508476,8 @@
               "path": "host_tests/dsp_core/strip_bench.hpp",
               "language": "cpp",
               "lines": [
-                47,
-                51
+                51,
+                55
               ],
               "sha256": "a47ff5ad4eecbd650cabf767f4bd329d6003c243f56bda47458680afe4522340",
               "metrics": {
@@ -508525,8 +508513,8 @@
           "path": "host_tests/dsp_core/strip_bench.hpp",
           "language": "cpp",
           "lines": [
-            61,
-            64
+            65,
+            68
           ],
           "sha256": "92f7e1a284862860078165a208d0946ad5113d7efafd4094284dd942cf1b1e15",
           "metrics": {
@@ -508560,8 +508548,8 @@
           "path": "host_tests/dsp_core/strip_bench.hpp",
           "language": "cpp",
           "lines": [
-            68,
-            71
+            72,
+            75
           ],
           "sha256": "06f6be2f881e2c59b7ae54ae255a9531a105286cc589a0a42f418c16319540d3",
           "metrics": {
@@ -733511,5 +733499,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "87BD-8D8E-A3FC-DF5E"
+  "certificate_id": "8532-4F87-A54D-C31A"
 }
