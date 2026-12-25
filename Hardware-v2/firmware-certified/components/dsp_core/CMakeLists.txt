@@ -19,6 +19,7 @@ idf_component_register(SRCS
     "src/preset_book.cpp"
     "src/record_frame.cpp"
     "src/active_sound_record.cpp"
+    "src/custom_scene.cpp"
     "src/preset_record.cpp"
     "src/scene_record.cpp"
     "src/trim_glide.cpp"

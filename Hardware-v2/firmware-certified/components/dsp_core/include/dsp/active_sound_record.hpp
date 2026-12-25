@@ -15,7 +15,7 @@
 namespace dsp {
 
 /// Turns the active state into the bytes that are stored.
-// uses-cert: stamp GOLD B57C-FA4C-28FB-EE16
+// uses-cert: stamp GOLD 4167-127F-23BA-7476
 struct ActiveSoundRecord {
     /// The record of the state.
     [[nodiscard]] static std::vector<std::uint8_t> encode(

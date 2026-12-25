@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 85A3-4230-C62A-A9BF
+// uses-cert: stamp-file GOLD D71B-03B1-659D-B1AC
 /// @file
 /// Values used by the tests of the stored sound records.
 #pragma once
@@ -107,8 +107,18 @@ inline constexpr std::uint8_t kUnknownBandType = 6;
 
 /// The active record of user scene 8, factory preset Jazz, optical on,
 /// without its CRC-32.
-inline constexpr std::array<std::uint8_t, 7> kActiveBody{'A', 1,  1, 8,
+inline constexpr std::array<std::uint8_t, 7> kActiveBody{'A', 2,  1, 8,
                                                          0,   11, 1};
+
+/// The version of the active records that had no custom form, and the one
+/// after the version written now.
+inline constexpr std::uint8_t kOldActiveVersion = 1;
+inline constexpr std::uint8_t kNewerActiveVersion =
+    dsp::kActiveRecordVersion + 1;
+
+/// Where the custom scene, or the custom curve when the scene is named,
+/// starts in an active record.
+inline constexpr std::size_t kCustomAt = 7;
 
 /// The last slots of the user.
 inline constexpr std::uint8_t kLastSceneSlot = 8;
@@ -124,7 +134,8 @@ inline constexpr std::size_t kOpticalAt = 6;
 /// Stored kinds of a name, and one past them.
 inline constexpr std::uint8_t kFactoryName = 0;
 inline constexpr std::uint8_t kUserName = 1;
-inline constexpr std::uint8_t kUnknownName = 2;
+inline constexpr std::uint8_t kCustomName = 2;
+inline constexpr std::uint8_t kUnknownName = 3;
 
 /// One past the factory scenes and presets, and past the user slots.
 inline constexpr std::uint8_t kUnknownFactoryScene = 4;
