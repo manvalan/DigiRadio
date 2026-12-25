@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6FF-CC69-6591-F75F
+// uses-cert: stamp-file GOLD 14B8-1DBF-3C82-89F2
 /// @file
 /// Charge phase, input and faults as the BQ25896 reports them.
 #pragma once
@@ -66,12 +66,15 @@ enum class InputLimit : std::uint8_t {
 };
 
 /// What the charger says about its own limits.
-// uses-cert: stamp GOLD EA60-1326-415A-8507
+// uses-cert: stamp GOLD 1F08-3EAB-67C3-3C5D
 struct ChargerRegulation {
     /// Thermal regulation of the die.
     DieRegulation die;
     /// Limits of the input.
     InputLimit input;
+    /// IDPM_LIM: the input current limit in force, a ceiling and not a
+    /// measurement.
+    core::Current<core::mA> limit;
 };
 
 /// The two answers of REG0C to two reads in a row (p.45).
@@ -99,7 +102,11 @@ struct ChargerStatus {
 /// VBUS_STAT of the byte of REG0B.
 [[nodiscard]] InputSource inputSourceOf(ChargerByte reg0b) noexcept;
 
-/// THERM_STAT of REG0E and the DPM bits of REG13.
+/// IDPM_LIM[5:0] of the byte of REG13.
+[[nodiscard]] core::Current<core::mA> inputCurrentLimitOf(
+    ChargerByte reg13) noexcept;
+
+/// THERM_STAT of REG0E, and the DPM bits and IDPM_LIM of REG13.
 [[nodiscard]] ChargerRegulation regulationOf(
     ChargerByte reg0e, ChargerByte reg13) noexcept;
 

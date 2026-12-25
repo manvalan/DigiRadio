@@ -1182,6 +1182,11 @@ target_include_directories(power_monitor_tests PRIVATE platform_core)
 target_link_libraries(power_monitor_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME power_monitor_tests COMMAND power_monitor_tests)
 
+add_executable(input_limit_tests power_core/input_limit_tests.cpp)
+target_include_directories(input_limit_tests PRIVATE platform_core)
+target_link_libraries(input_limit_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME input_limit_tests COMMAND input_limit_tests)
+
 add_executable(power_status_cell_tests power_core/power_status_cell_tests.cpp)
 target_link_libraries(power_status_cell_tests PRIVATE power_core
   GTest::gtest_main)
