@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 007F-6662-9F71-9A4D
+// uses-cert: stamp-file GOLD FC74-CA24-902A-2A6C
 /// @file
 /// Tests of the rule of the board that nobody could reach.
 #include <cstddef>
@@ -12,6 +12,7 @@
 
 namespace {
 
+using boot::ImageTrust;
 using boot::NetworkReach;
 using boot::NoAccessVerdict;
 using boot::WaysIn;
@@ -48,13 +49,20 @@ private:
 };
 
 /// A policy started at instant zero over a board with no way in.
-// uses-cert: stamp GOLD C498-74CC-C47B-6D17
+// uses-cert: stamp GOLD A436-6D0D-B183-D8D9
 class NoAccessPathPolicyTest : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD F69C-41CC-DE9F-C597
+    // uses-cert: stamp GOLD 72A8-6AD0-6F02-3F21
     void observe(NetworkReach reach, core::Delay<core::ms> when)
     {
-        policy_.observe(reach, stored_, at(when));
+        policy_.observe(reach, ImageTrust::OnTrial, stored_, at(when));
+    }
+
+    // uses-cert: stamp GOLD 17AB-8BA9-7B84-F0F3
+    void observeConfirmed(core::Delay<core::ms> when)
+    {
+        policy_.observe(NetworkReach::Offline, ImageTrust::Confirmed, stored_,
+                        at(when));
     }
 
     Looks looks_;
@@ -116,4 +124,29 @@ TEST_F(NoAccessPathPolicyTest, GoToSafeStays)
     observe(NetworkReach::Online, kDelay + kDelay);
 
     EXPECT_EQ(policy_.verdict(), NoAccessVerdict::GoToSafe);
+}
+
+/// A confirmed image off the network for an hour, with no way in, stays and
+/// never reads the stored ways.
+// uses-cert: stamp GOLD B94D-92EB-1F2B-D0D8
+TEST_F(NoAccessPathPolicyTest, AConfirmedImageNeverLeaves)
+{
+    observeConfirmed(kDelay);
+    observeConfirmed(boot_test::kOneHourMs);
+
+    EXPECT_EQ(policy_.verdict(), NoAccessVerdict::Stay);
+    EXPECT_EQ(looks_.asked, 0U);
+}
+
+/// Once confirmed, nothing changes however long the board stays offline, even
+/// after it had begun to count on trial.
+// uses-cert: stamp GOLD 63EC-3A24-2707-0B31
+TEST_F(NoAccessPathPolicyTest, AConfirmationEndsTheCountOfTheTrial)
+{
+    observe(NetworkReach::Offline, kAlmost);
+    observeConfirmed(kDelay);
+    observeConfirmed(boot_test::kOneHourMs + boot_test::kOneHourMs);
+
+    EXPECT_EQ(policy_.verdict(), NoAccessVerdict::Stay);
+    EXPECT_EQ(looks_.asked, 0U);
 }

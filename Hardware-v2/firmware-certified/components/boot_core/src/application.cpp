@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9823-4DD0-57BE-7979
+// uses-cert: stamp-file GOLD AD69-0C9A-2FA0-5C62
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -170,7 +170,7 @@ void Application::connectWifi()
 
 /// The verdict is acted on until the safe slot has been asked for, or found
 /// missing, once. A failure is tried again at the next period.
-// uses-cert: stamp GOLD E990-BCA8-C9DC-8D61
+// uses-cert: stamp GOLD D70E-183E-EDD9-0730
 std::expected<void, BootError> Application::superviseAccess(
     core::Instant<core::ms> now)
 {
@@ -180,7 +180,7 @@ std::expected<void, BootError> Application::superviseAccess(
     const NetworkReach reach = services_.network.wifi.isConnected()
                                    ? NetworkReach::Online
                                    : NetworkReach::Offline;
-    noAccess_.observe(reach, services_.waysIn, now);
+    noAccess_.observe(reach, ImageTrust::OnTrial, services_.waysIn, now);
     if (noAccess_.verdict() == NoAccessVerdict::Stay) {
         return {};
     }

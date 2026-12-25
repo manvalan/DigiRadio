@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69E9-96FE-0FB4-024D
+// uses-cert: stamp-file GOLD F99D-A060-0349-51E9
 /// @file
 /// When production leaves for the safe image for lack of any way in. It does
 /// so only for a board that is off the network and holds neither the BLE
@@ -39,6 +39,14 @@ enum class NetworkReach : std::uint8_t {
     Offline,
 };
 
+/// Whether the running image is still on trial.
+enum class ImageTrust : std::uint8_t {
+    /// Not confirmed yet: leaving for the safe image protects the board.
+    OnTrial,
+    /// Confirmed: it never leaves by itself for lack of a way in.
+    Confirmed,
+};
+
 /// What the policy asks for.
 enum class NoAccessVerdict : std::uint8_t {
     /// Stay in this image.
@@ -47,18 +55,20 @@ enum class NoAccessVerdict : std::uint8_t {
     GoToSafe,
 };
 
-/// Asks for the safe image when the board has been off the network for
-/// kNoAccessPathSafeDelay in a row and then holds no way in. The stored ways
-/// are looked at only then, and once per delay. Once GoToSafe, it stays so.
-// uses-cert: stamp GOLD F1E8-F3FC-1D32-6AF1
+/// Asks for the safe image when a board whose image is on trial has been off
+/// the network for kNoAccessPathSafeDelay in a row and then holds no way in.
+/// The stored ways are looked at only then, and once per delay. Once GoToSafe,
+/// it stays so while the image is on trial. With a confirmed image the verdict
+/// is Stay and the stored ways are not read.
+// uses-cert: stamp GOLD 726E-0960-E121-36F5
 class NoAccessPathPolicy {
 public:
     /// Counts the first delay from the given instant.
     explicit NoAccessPathPolicy(core::Instant<core::ms> start) noexcept;
 
     /// Takes in what the board shows at the given instant.
-    void observe(NetworkReach reach, const IStoredWaysIn& stored,
-                 core::Instant<core::ms> now);
+    void observe(NetworkReach reach, ImageTrust trust,
+                 const IStoredWaysIn& stored, core::Instant<core::ms> now);
 
     /// The decision reached so far.
     [[nodiscard]] NoAccessVerdict verdict() const noexcept;
