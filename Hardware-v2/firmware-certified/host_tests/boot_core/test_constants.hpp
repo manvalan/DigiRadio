@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E29-11AB-5143-8038
+// uses-cert: stamp-file GOLD 472C-A81A-582D-EC16
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -214,5 +214,8 @@ constexpr core::Level<core::dBm> kHeardWeak{-80};
 
 /// A strong signal of a saved network.
 constexpr core::Level<core::dBm> kHeardStrong{-50};
+
+/// Step of a simulation that ticks the application once a second.
+constexpr core::Delay<core::ms> kOneSecondStep{1000};
 
 }  // namespace boot_test

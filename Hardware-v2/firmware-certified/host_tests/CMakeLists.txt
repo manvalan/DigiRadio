@@ -134,6 +134,7 @@ add_library(boot_core
   ../components/boot_core/src/health_endpoint.cpp
   ../components/boot_core/src/endpoint_response.cpp
   ../components/boot_core/src/safe_slot.cpp
+  ../components/boot_core/src/safe_switch.cpp
   ../components/boot_core/src/confirm_cycle.cpp
   ../components/boot_core/src/reject_restart.cpp
   ../components/boot_core/src/analog_on_window.cpp
@@ -340,6 +341,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/idf_boot_control.cpp
   ../components/boot_shell/src/nvs_reset_history.cpp
   ../components/boot_shell/src/nvs_reject_restart_note.cpp
+  ../components/boot_shell/src/nvs_safe_switch_note.cpp
   ../components/boot_shell/src/idf_boot_button.cpp
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
@@ -441,6 +443,17 @@ target_link_libraries(nvs_reject_restart_note_tests
   PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_reject_restart_note_tests
   COMMAND nvs_reject_restart_note_tests)
+
+add_executable(nvs_safe_switch_note_tests
+  boot_shell/nvs_safe_switch_note_tests.cpp)
+target_link_libraries(nvs_safe_switch_note_tests
+  PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_safe_switch_note_tests
+  COMMAND nvs_safe_switch_note_tests)
+
+add_executable(safe_switch_tests boot_core/safe_switch_tests.cpp)
+target_link_libraries(safe_switch_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME safe_switch_tests COMMAND safe_switch_tests)
 
 add_executable(idf_boot_button_tests boot_shell/idf_boot_button_tests.cpp)
 target_link_libraries(idf_boot_button_tests PRIVATE boot_shell_fakes GTest::gtest_main)
@@ -582,9 +595,17 @@ add_library(ble_maint
   ../components/ble_maint/src/record_health_section.cpp
   ../components/ble_maint/src/device_name.cpp
   ../components/ble_maint/src/board_password_writer.cpp
-  ../components/ble_maint/src/stored_ways_in.cpp)
+  ../components/ble_maint/src/stored_ways_in.cpp
+  ../components/ble_maint/src/access_health_section.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
+
+add_executable(access_health_section_tests
+  ble_maint/access_health_section_tests.cpp)
+target_link_libraries(access_health_section_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME access_health_section_tests
+  COMMAND access_health_section_tests)
 
 add_executable(maintenance_password_tests
   ble_maint/maintenance_password_tests.cpp)

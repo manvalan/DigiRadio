@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B6E-79FE-E158-132D
+// uses-cert: stamp-file GOLD 69C3-7D3A-BBEB-7978
 /// @file
 /// Host tests of the recovery endpoint that boots the safe image on request.
 
@@ -11,6 +11,7 @@
 #include "boot/http_types.hpp"
 #include "boot/recovery_endpoint.hpp"
 #include "boot/slot_info.hpp"
+#include "fake_safe_switch_note.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 
@@ -35,7 +36,7 @@ boot::HttpRequest requestWith(boot::HttpMethod method)
 }  // namespace
 
 /// Fixture of the recovery endpoint on a board whose slots the test sets up.
-// uses-cert: stamp GOLD 4BA8-3418-0BF8-7928
+// uses-cert: stamp GOLD 23FA-2183-4C4A-ECE4
 class RecoveryEndpointTest : public ::testing::Test {
 protected:
     /// Board in which the production image runs and the safe image is idle.
@@ -52,7 +53,8 @@ protected:
     fakes::CallLog log_;
     fakes::FakeSlotTable slots_{log_};
     fakes::FakeBootControl control_{log_};
-    boot::RecoveryEndpoint endpoint_{slots_, control_};
+    fakes::FakeSafeSwitchNote note_{log_};
+    boot::RecoveryEndpoint endpoint_{slots_, control_, note_};
 };
 
 /// With an idle safe image, the board boots it and restarts after the answer.

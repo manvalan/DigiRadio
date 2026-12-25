@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CA9-CE0D-E12D-D7E7
+// uses-cert: stamp-file GOLD 5E42-05E1-B3F2-5358
 /// @file
 /// The "recovery" section of the health card: what the recovery gave.
 #pragma once
@@ -9,31 +9,36 @@
 #include "boot/health_section.hpp"
 #include "core/restart_pending.hpp"
 #include "boot/safe_return_status.hpp"
+#include "boot/safe_switch.hpp"
 
 namespace boot {
 
 /// Tells whether a return to the safe image failed, how many boots followed
-/// a brownout and whether a restart is pending; all must outlive the
-/// section.
-// uses-cert: stamp GOLD 6BDD-8339-38CF-E1A7
+/// a brownout, whether a restart is pending and why production last switched
+/// to the safe image; all must outlive the section.
+// uses-cert: stamp GOLD 2329-7143-4F91-448D
 class RecoverySection final : public IHealthSection {
 public:
-    /// Reads the cell, the count and the restart view it is given.
+    /// Reads the cell, the count, the restart view and the note it is given.
     RecoverySection(const SafeReturnStatusCell& safeReturn,
                     const BrownoutTally& brownouts,
-                    const core::IRestartPending& restart);
+                    const core::IRestartPending& restart,
+                    const ISafeSwitchNote& lastSwitch);
 
     /// The member name, "recovery".
     [[nodiscard]] SectionName name() const override;
 
     /// An object with the state of the return to the safe image, the count
-    /// of brownouts, null when it is not known, and restart_pending.
+    /// of brownouts, null when it is not known, restart_pending and
+    /// last_switch: the name of the reason, "none" when nothing was noted and
+    /// "unknown" when the note cannot be read.
     [[nodiscard]] std::optional<SectionValue> renderValue() const override;
 
 private:
     const SafeReturnStatusCell& safeReturn_;
     const BrownoutTally& brownouts_;
     const core::IRestartPending& restart_;
+    const ISafeSwitchNote& lastSwitch_;
 };
 
 }  // namespace boot

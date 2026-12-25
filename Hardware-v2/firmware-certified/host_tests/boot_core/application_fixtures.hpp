@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD72-71B7-1962-4C78
+// uses-cert: stamp-file GOLD 9095-870E-11B8-2BEE
 /// @file
 /// Fakes of one whole board and the fixture that wires the application over
 /// them, shared by the host tests of the start order.
@@ -16,6 +16,7 @@
 #include "boot/health_report.hpp"
 #include "../instant_at.hpp"
 #include "brownout_fakes.hpp"
+#include "fake_safe_switch_note.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "self_test_fixtures.hpp"
@@ -67,22 +68,27 @@ public:
 
 /// Fakes of the recovery window: the button, the wait, the slots and the
 /// boot control.
-// uses-cert: stamp GOLD C4F1-F297-5250-0630
+// uses-cert: stamp GOLD 2AA5-4E9F-9CD7-6F2D
 class RecoveryFakes {
 public:
     /// Binds the fakes to the log, with a button that reads the given level.
-    // uses-cert: stamp GOLD C2B8-4338-38AD-CAEB
+    // uses-cert: stamp GOLD C965-0BB2-BD47-E090
     RecoveryFakes(fakes::CallLog& log, boot::ButtonLevel level)
-        : button(log, level), delay(log), slots(log), control(log)
+        : button(log, level),
+          delay(log),
+          slots(log),
+          control(log),
+          switchNote(log)
     {
     }
 
     /// Collaborators of the recovery window, as the application takes them.
-    // uses-cert: stamp GOLD CF5F-6478-83EF-23EA
+    // uses-cert: stamp GOLD D10D-599D-EF75-BDE1
     [[nodiscard]] boot::RecoveryServices services()
     {
         return boot::RecoveryServices{button, delay, slots, control,
-                                      safeReturn, brownouts.sources()};
+                                      safeReturn, brownouts.sources(),
+                                      switchNote};
     }
 
     fakes::FakeButton button;
@@ -92,6 +98,8 @@ public:
     boot::SafeReturnStatusCell safeReturn;
     /// Brownout count of the board.
     BrownoutFakes brownouts;
+    /// Note of the last switch to the safe image.
+    fakes::FakeSafeSwitchNote switchNote;
 };
 
 /// Fakes of the network start: the credentials, the station and the server.
