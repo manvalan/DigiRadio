@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24B5-2BFA-1D3C-1A49
+// uses-cert: stamp-file GOLD 0E1E-58D0-767D-F6B1
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -208,12 +208,12 @@ BtModuleViews::BtModuleViews(const boot::BtStatusCell& status,
 }
 
 /// The speaker side stands on the same cells, and on the NVS seam.
-// uses-cert: stamp GOLD 6BD9-A86D-1C3D-5DD3
+// uses-cert: stamp GOLD 7DBC-CEB9-3023-4CB2
 Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
                      const core::IMonotonicClock& clock,
                      boot::IDelay& delay) noexcept
-    : views(status, link, pairRequest, clock),
-      speaker(BtSpeakerParts{nvs, clock, delay, status, link,
+    : views(status, cells.state, pairRequest, clock),
+      speaker(BtSpeakerParts{nvs, clock, delay, status, cells.state,
                              {pairRequest, jobs}})
 {
 }
@@ -278,13 +278,13 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD E1B2-C28C-FFCB-FCCD
+// uses-cert: stamp GOLD 389B-1EEF-5D3E-7476
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work),
       loop(power.side, audio.loop,
-           listenPartsOf(parts.link.clock, audio, power, views.system.update),
+           listenPartsOf(parts.link.clock, audio, power, views),
            sleepSourcesOf(audio, views.analog)),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
@@ -345,7 +345,7 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD 019D-E102-96F6-8021
+// uses-cert: stamp GOLD 30E2-2CC1-B7D9-5802
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -359,8 +359,9 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
                                        base.maintenance.start.safeCopy.cell},
                          base.confirmation.gate.site.job,
                          base.bluetooth.speaker.ports(),
-                         web.power.cell(),
-                         base.persistence.boot.restartPending};
+                         {web.power.cell(),
+                          base.persistence.boot.restartPending},
+                         base.bluetooth.cells.speakerListening};
 }
 
 }  // namespace

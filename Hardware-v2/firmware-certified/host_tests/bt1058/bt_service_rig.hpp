@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0AD4-5CD2-8A9C-AA51
+// uses-cert: stamp-file GOLD F233-1EF4-87C2-2F98
 /// @file
 /// Fakes of the seams of the BT1058 service, and the rig that ties them.
 #pragma once
@@ -233,7 +233,7 @@ public:
 };
 
 /// Fixture: the service over the fakes.
-// uses-cert: stamp GOLD C6D9-12A6-0BF7-EB5C
+// uses-cert: stamp GOLD 4C71-1542-5CA7-44B6
 class ServiceFixture : public ::testing::Test {
 protected:
     /// The fakes the service works with.
@@ -257,12 +257,15 @@ protected:
 
     Board board_;
     bt1058::BtJobBoard jobs_;
+    /// Where the state of the speaker is published.
+    bt1058::BtListeningCell listening_;
     FakeMemo memo_;
     FakeDspClock dsp_;
     bt1058::Bt1058Service service_{
         {board_.port.uart, board_.port.lines, board_.pins,
          {board_.analog, dsp_}, board_.cell, {board_.pairRequest, jobs_},
-         {board_.link, &memo_}}};
+         {board_.link, bt1058::SpeakerWatch{listening_},
+          &memo_}}};
     std::uint32_t nowMs_ = kStartMs;
 
     // uses-cert: stamp GOLD 5CD1-3085-0D34-8010

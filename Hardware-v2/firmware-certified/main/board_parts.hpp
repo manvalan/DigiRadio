@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F05A-61A1-88A1-1ED6
+// uses-cert: stamp-file GOLD 15E2-DC80-4C3F-4A36
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -47,6 +47,7 @@
 #include "radio_shell/nvs_xtal_store.hpp"
 #include "radio_shell/radio_stack.hpp"
 #include "setup_ap/setup_ap_section.hpp"
+#include "svc/speaker_listening.hpp"
 #include "composition/board_diag_source.hpp"
 #include "composition/not_composed_endpoint.hpp"
 #include "composition/peripheral_diagnostics.hpp"
@@ -432,9 +433,18 @@ struct ApiSide {
     net_shell::ApiServer server;
 };
 
+/// What the power side takes of the start.
+// uses-cert: stamp GOLD 7AD0-5726-2E7C-EAFC
+struct PowerViews {
+    /// Where the power monitor publishes.
+    power::PowerStatusCell& status;
+    /// Whether the board is about to reboot.
+    const boot::IRestartPending& restartPending;
+};
+
 /// What the services read of the start: the network stack, the analog gate
 /// and the Bluetooth speaker.
-// uses-cert: stamp GOLD F809-5765-C45A-AD83
+// uses-cert: stamp GOLD 8C76-9DE7-AD76-EFAC
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -446,10 +456,10 @@ struct ServicesViews {
     composition::SiteReadJob& siteJob;
     /// The Bluetooth speaker, built with the board.
     BtPorts bluetooth;
-    /// Where the power monitor publishes.
-    power::PowerStatusCell& power;
-    /// Whether the board is about to reboot.
-    const boot::IRestartPending& restartPending;
+    /// The health cell and the pending restart, for the power side.
+    PowerViews power;
+    /// The Bluetooth speaker, for the idle switch-off.
+    const svc::ISpeakerListening& speaker;
 };
 
 /// The announcement of the board on the local network, tried again at a slow
@@ -489,7 +499,7 @@ struct UpkeepSide {
 
 /// The services task, the power side and the loop it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD D97B-B34B-03A1-E80A
+// uses-cert: stamp GOLD E886-9E7F-F027-58D9
 struct Services {
     /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.
@@ -502,8 +512,7 @@ struct Services {
     /// SPI2, the DSP and the services of the radio; before the loop, whose
     /// work ends in them.
     AudioSide audio;
-    /// U3 and the steps of the loop, whose list points at the members
-    /// above.
+    /// U3 and the steps of the loop, whose list points at the members above.
     ServicesLoop loop;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;

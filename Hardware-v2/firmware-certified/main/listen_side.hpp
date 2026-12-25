@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E15-09CF-DB6E-A10E
+// uses-cert: stamp-file GOLD A436-B8B0-B5FA-1133
 /// @file
 /// The listening side: the switch-on by listening, the ordered switch-off
 /// and the idle switch-off.
@@ -11,7 +11,6 @@
 #include "composition/listen_starter.hpp"
 #include "composition/listen_stopper.hpp"
 #include "composition/quiet_sequence.hpp"
-#include "composition/unknown_speaker.hpp"
 #include "compose/standby_ledger.hpp"
 #include "core/monotonic_clock.hpp"
 #include "listen_controls.hpp"
@@ -19,11 +18,12 @@
 #include "power/i_analog_preference.hpp"
 #include "svc/last_station_memory.hpp"
 #include "svc/listener_choice.hpp"
+#include "svc/speaker_listening.hpp"
 
 namespace firmware {
 
 /// What the idle switch-off reads besides the analog domain.
-// uses-cert: stamp GOLD BA0A-44F7-C57F-F29C
+// uses-cert: stamp GOLD 2FC2-7477-B198-36E7
 struct IdleSources {
     /// The standby every actor uses.
     compose::StandbyLedger& standby;
@@ -33,10 +33,12 @@ struct IdleSources {
     const power::BatteryLatch& battery;
     /// Whether an update is being received.
     const boot::IOtaState& update;
+    /// What the Bluetooth speaker says.
+    const svc::ISpeakerListening& speaker;
 };
 
 /// What the listening side is built over. All of it outlives the side.
-// uses-cert: stamp GOLD 4B94-26E2-9779-7BDA
+// uses-cert: stamp GOLD A34C-3381-F638-9FCF
 struct ListenSideParts {
     /// Dates the last station.
     const core::IMonotonicClock& uptime;
@@ -50,20 +52,21 @@ struct ListenSideParts {
     power::IAnalogPreference& preference;
     /// Whether the board is about to reboot.
     const boot::IRestartPending& restart;
-    /// Standby, supply, battery and update.
+    /// Standby, supply, battery, update and speaker.
     IdleSources idle;
 };
 
 struct AudioSide;
 struct PowerStores;
+struct ServicesViews;
 
 /// The parts of the listening side out of the audio and the power sides.
 [[nodiscard]] ListenSideParts listenPartsOf(
     const core::IMonotonicClock& uptime, AudioSide& audio, PowerStores& power,
-    const boot::IOtaState& update) noexcept;
+    const ServicesViews& views) noexcept;
 
 /// The starter, the stopper and the idle keeper over one quiet sequence.
-// uses-cert: stamp GOLD 1FD9-6286-B1C3-D8F3
+// uses-cert: stamp GOLD 366F-0C22-FEB8-C7E1
 struct ListenSide {
     /// Builds them; touches nothing. The stop ends that sleep.
     ListenSide(const ListenSideParts& parts,
@@ -86,8 +89,6 @@ struct ListenSide {
     composition::ListenStarter starter;
     /// The stop of a person.
     composition::ListenStopper stopper;
-    /// The speaker state until the Bluetooth side provides it.
-    composition::UnknownSpeaker speaker;
     /// The idle switch-off and the listening view; a step of the loop.
     composition::IdleOffKeeper keeper;
 };

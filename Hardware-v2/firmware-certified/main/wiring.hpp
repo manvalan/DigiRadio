@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC4E-74D7-7243-E521
+// uses-cert: stamp-file GOLD CC2E-F366-EF63-DFA7
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -11,6 +11,7 @@
 #include "ble_maint/ble_service.hpp"
 #include "bt1058/bt_endpoints.hpp"
 #include "bt1058/bt_remote_cells.hpp"
+#include "bt_api/speaker_listening_adapter.hpp"
 #include "ble_maint/brute_force_guard.hpp"
 #include "ble_maint/compact_status_endpoint.hpp"
 #include "ble_maint/hash_password_check.hpp"
@@ -262,10 +263,21 @@ struct BtModuleViews {
     composition::BtCheck check;
 };
 
+/// What the task of the module publishes of the link, and the port over it.
+// uses-cert: stamp GOLD 6492-D8B4-5CC3-0683
+struct BtLinkCells {
+    /// The A2DP state and the pairing window.
+    bt1058::BtLinkStateCell state;
+    /// Whether the speaker is listening, and since when.
+    bt1058::BtListeningCell listening;
+    /// The same, as the services read it: the port for the power policy.
+    bt_api::SpeakerListeningAdapter speakerListening{listening};
+};
+
 /// The Bluetooth module as the rest of the board sees it: where it is, the
 /// member of the health card that shows it, the orders to its task and the
 /// speaker side.
-// uses-cert: stamp GOLD 3BA9-7F0F-D775-7186
+// uses-cert: stamp GOLD 7F15-8E4D-CF37-FC08
 struct Bluetooth {
     /// Builds the views and the speaker side over the cells; reads and
     /// writes nothing.
@@ -275,12 +287,12 @@ struct Bluetooth {
 
     /// Where the module is, written by its service.
     boot::BtStatusCell status;
+    /// The link and the speaker, written by the service.
+    BtLinkCells cells;
     /// The "bt" member of the health card.
-    boot::BtHealthSection section{status};
+    boot::BtHealthSection section{status, cells.listening};
     /// Where bt-pair leaves the request for the task of the module.
     bt1058::BtPairRequestCell pairRequest;
-    /// The A2DP state and the pairing window, written by the service.
-    bt1058::BtLinkStateCell link;
     /// The orders to the task of the module.
     bt1058::BtJobBoard jobs;
     /// The routes of the boot server and the diag check.

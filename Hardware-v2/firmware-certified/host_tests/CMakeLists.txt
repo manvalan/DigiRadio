@@ -4411,6 +4411,32 @@ target_link_libraries(boot_restart_pending_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME boot_restart_pending_tests COMMAND boot_restart_pending_tests)
 
+# Lavoro 1-BT: whether the Bluetooth speaker is listening.
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_speaker_listening.cpp)
+target_sources(bt_api PRIVATE
+  ../components/bt_api/src/speaker_listening_adapter.cpp)
+target_include_directories(bt_api PUBLIC ../components/services/include)
+
+add_executable(bt_listening_tests bt1058/bt_listening_tests.cpp)
+target_include_directories(bt_listening_tests PRIVATE bt1058)
+target_link_libraries(bt_listening_tests PRIVATE bt1058 GTest::gtest_main
+  Threads::Threads)
+add_test(NAME bt_listening_tests COMMAND bt_listening_tests)
+
+add_executable(speaker_port_tests bt_api/speaker_port_tests.cpp)
+target_include_directories(speaker_port_tests PRIVATE bt1058 bt_api)
+target_link_libraries(speaker_port_tests PRIVATE bt_api boot_shell_fakes
+  GTest::gtest_main Threads::Threads)
+add_test(NAME speaker_port_tests COMMAND speaker_port_tests)
+
+add_executable(idle_speaker_tests composition/idle_speaker_tests.cpp)
+target_include_directories(idle_speaker_tests PRIVATE bt1058 bt_api
+  power_core platform_core services composition ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(idle_speaker_tests PRIVATE bt_api boot_shell_fakes
+  composition compose_lib svc_sleep GTest::gtest_main Threads::Threads)
+add_test(NAME idle_speaker_tests COMMAND idle_speaker_tests)
+
 # ---- ordered switch-off and idle switch-off (audio completo) ----
 add_executable(idle_listening_tests composition/idle_listening_tests.cpp)
 target_include_directories(idle_listening_tests PRIVATE power_core
