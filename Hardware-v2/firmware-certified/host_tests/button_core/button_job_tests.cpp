@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB77-DE60-4AA2-77EF
+// uses-cert: stamp-file GOLD D08C-15B0-53B6-A8CA
 /// @file
 /// Host tests of the job: when it arms, what it does with a touch and with
 /// lost edges, and the report read from another thread (also under TSan).
@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "boot/boot_constants.hpp"
+#include "boot/recovery_button_timeline.hpp"
 #include "button_job_rig.hpp"
 
 using boot::ButtonLevel;
@@ -34,6 +35,40 @@ void bounce(JobRig& rig, std::int64_t fromMs)
         rig.edges.edge(fromMs, at % 2 == 0 ? ButtonLevel::Pressed
                                            : ButtonLevel::Released);
     }
+}
+
+/// What the recovery decides for a press held from power on for that long.
+// uses-cert: stamp GOLD 38EE-144B-4E05-C368
+boot::ButtonAction recoveryOf(std::int64_t heldMs)
+{
+    boot::RecoveryButtonTimeline timeline{boot::kRecoveryWindow,
+                                          boot::kRecoveryHold};
+    for (core::Delay<core::ms> at{0};
+         at < boot::kRecoverySamplingLimit; at = at + boot::kButtonPoll) {
+        timeline.sample(at, at.value() < heldMs ? ButtonLevel::Pressed
+                                                : ButtonLevel::Released);
+        if (timeline.action() != boot::ButtonAction::Waiting) {
+            break;
+        }
+    }
+    return timeline.action();
+}
+
+/// Ticks the job from power on with the key held that long, then released,
+/// with the interrupt seeing the release.
+// uses-cert: stamp GOLD A115-679B-E188-570F
+void holdFromPowerOn(JobRig& rig, std::int64_t heldMs)
+{
+    rig.job.start(rig.key);
+    rig.key.level = ButtonLevel::Pressed;
+    for (std::int64_t at = 0; at < heldMs; at += kTickMs) {
+        rig.tickAt(at);
+    }
+    EXPECT_EQ(rig.edges.arms, 0);
+    rig.key.level = ButtonLevel::Released;
+    rig.edges.edge(heldMs, ButtonLevel::Released);
+    rig.tickAt(heldMs + kTickMs);
+    rig.tickAt(heldMs + kRoundMs + kSecondPressAtMs);
 }
 
 }  // namespace
@@ -172,4 +207,27 @@ TEST(ButtonJob, TheReportIsReadWhileTheLoopTicks)
     health.join();
 
     EXPECT_EQ(rig.job.lastOutcome(), ToggleOutcome::TurnedOn);
+}
+
+// uses-cert: stamp GOLD E20C-2BD1-8944-42EA
+TEST(ButtonJob, HeldTwelveSecondsFromPowerOnIsTheRecoveryAndNoTouch)
+{
+    JobRig rig;
+
+    EXPECT_EQ(recoveryOf(kHeldFromPowerMs), boot::ButtonAction::GoToSafe);
+    holdFromPowerOn(rig, kHeldFromPowerMs);
+
+    EXPECT_TRUE(rig.log.empty());
+    EXPECT_EQ(rig.job.lastOutcome(), ToggleOutcome::None);
+}
+
+// uses-cert: stamp GOLD 1372-05F8-B752-DA46
+TEST(ButtonJob, ReleasedJustBeforeTheRecoveryHoldIsNoTouchEither)
+{
+    JobRig rig;
+
+    EXPECT_NE(recoveryOf(kAlmostRecoveryMs), boot::ButtonAction::GoToSafe);
+    holdFromPowerOn(rig, kAlmostRecoveryMs);
+
+    EXPECT_TRUE(rig.log.empty());
 }

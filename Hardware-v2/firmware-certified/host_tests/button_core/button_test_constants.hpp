@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 57A4-34E2-C823-D580
+// uses-cert: stamp-file GOLD 851A-98A9-BD50-7C2C
 /// @file
 /// Numbers of the host tests of the button. Values only.
 #pragma once
@@ -67,5 +67,10 @@ inline constexpr std::int64_t kTickMs = 100;
 inline constexpr std::int64_t kRunningMs = 20000;
 /// Rounds of the thread test.
 inline constexpr std::int64_t kRaceRounds = 500;
+
+/// A press held from power on, longer than the recovery asks, in ms.
+inline constexpr std::int64_t kHeldFromPowerMs = 12000;
+/// One just too short for the recovery, in ms.
+inline constexpr std::int64_t kAlmostRecoveryMs = 9900;
 
 }  // namespace button_test
