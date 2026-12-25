@@ -4397,8 +4397,16 @@ target_link_libraries(composition PUBLIC net_api net_shell_logic)
 
 # ---- the radio page from U3, on the fs task ----
 target_sources(composition PRIVATE
-  ../components/composition/src/page_loader.cpp)
+  ../components/composition/src/page_loader.cpp
+  ../components/composition/src/page_first_fill.cpp
+  ../components/composition/src/page_files_hook.cpp)
 target_link_libraries(composition PUBLIC storage_core)
+
+add_executable(page_first_fill_tests composition/page_first_fill_tests.cpp)
+target_include_directories(page_first_fill_tests PRIVATE net_shell)
+target_link_libraries(page_first_fill_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME page_first_fill_tests COMMAND page_first_fill_tests)
 
 add_executable(page_loader_tests composition/page_loader_tests.cpp)
 target_include_directories(page_loader_tests PRIVATE net_shell)

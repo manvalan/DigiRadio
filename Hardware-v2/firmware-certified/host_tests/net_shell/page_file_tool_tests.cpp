@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE95-BEB6-4EF4-A816
+// uses-cert: stamp-file GOLD C29E-0EFE-2324-7D77
 /// @file
 /// Round trip: the file that tools/release/make_page_file.js writes from
 /// the radio page is the file the firmware accepts, with the same page.
@@ -28,7 +28,7 @@ std::vector<std::uint8_t> bytesOf(const char* path)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5217-3622-A49F-57DC
+// uses-cert: stamp GOLD 60E5-F484-CA2F-8445
 TEST(PageFileTool, ItsFileOfTheRadioPageParsesToThatPage)
 {
     const auto gzip = bytesOf(PAGE_GZIP_PATH);
@@ -41,4 +41,17 @@ TEST(PageFileTool, ItsFileOfTheRadioPageParsesToThatPage)
     EXPECT_TRUE(std::ranges::equal(image->body(),
                                    std::as_bytes(std::span{gzip})));
     EXPECT_EQ(image->tag().crc(), core::crc32(gzip));
+}
+
+// uses-cert: stamp GOLD EA0A-6A22-12D5-E3F1
+TEST(PageFileTool, TheFirmwareWritesTheSameFileAsTheTool)
+{
+    const auto gzip = bytesOf(PAGE_GZIP_PATH);
+    const auto image =
+        net_shell::PageEnvelope::builtIn(std::as_bytes(std::span{gzip}));
+
+    auto written = net_shell::PageEnvelope::headerOf(image);
+    written.insert(written.end(), gzip.begin(), gzip.end());
+
+    EXPECT_EQ(written, bytesOf(PAGE_FILE_PATH));
 }
