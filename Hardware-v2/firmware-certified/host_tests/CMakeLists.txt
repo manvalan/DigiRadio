@@ -380,6 +380,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/text_body.cpp
   ../components/boot_shell/src/deferred_exchange.cpp
   ../components/boot_shell/src/http_server.cpp
+  ../components/boot_shell/src/resuming_http_api.cpp
   ../components/boot_shell/src/health_probe.cpp
   ../components/boot_shell/src/http_answer.cpp
   ../components/boot_shell/src/http_status_line.cpp

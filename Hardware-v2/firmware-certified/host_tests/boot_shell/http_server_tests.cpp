@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E05-773C-048D-C5F0
+// uses-cert: stamp-file GOLD 2DDB-4E1C-CBDD-57C9
 /// @file
 /// Tests of HttpServer on the fake HTTP seam: the routes, the listening
 /// state, and the served-request rule behind isResponding().
@@ -166,6 +166,49 @@ TEST_F(HttpServerFixture, FailedRouteRegistrationIsListenFailed)
 
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), BootError::ListenFailed);
+}
+
+/// The server keeps the routes it took: a retry goes on from the refused
+/// one, here the second route of the Bluetooth.
+// uses-cert: stamp GOLD A15B-332B-865A-0B26
+TEST_F(HttpServerFixture, AFailedRegistrationResumesAtTheRefusedRow)
+{
+    http_.state.faults.routeSlots = boot_shell_test::kBtPairRouteIndex;
+    ASSERT_FALSE(server_.start().has_value());
+    http_.state.faults.routeSlots.reset();
+
+    ASSERT_TRUE(server_.start().has_value());
+
+    ASSERT_EQ(http_.state.routes.size(), boot_shell_test::kBootRouteCount);
+    EXPECT_EQ(http_.state.routes.back().path, boot::kBtPairPath);
+}
+
+/// A server that listens is not started again, however often the routes fail.
+// uses-cert: stamp GOLD 4B9B-9A6B-F181-58FC
+TEST_F(HttpServerFixture, ARetryNeverStartsTheServerTwice)
+{
+    http_.state.faults.route = boot_shell_test::kEspErrInvalidArg;
+    ASSERT_FALSE(server_.start().has_value());
+    ASSERT_FALSE(server_.start().has_value());
+    http_.state.faults.route = boot_shell::kEspOk;
+
+    ASSERT_TRUE(server_.start().has_value());
+
+    EXPECT_EQ(http_.state.starts, 1U);
+}
+
+/// A server that never listened is started again.
+// uses-cert: stamp GOLD CC86-9F22-72C2-1842
+TEST_F(HttpServerFixture, AFailedListenIsTriedAgain)
+{
+    http_.state.faults.start = boot_shell_test::kEspErrInvalidState;
+    ASSERT_FALSE(server_.start().has_value());
+    http_.state.faults.start = boot_shell::kEspOk;
+
+    ASSERT_TRUE(server_.start().has_value());
+
+    EXPECT_EQ(http_.state.starts, 2U);
+    EXPECT_EQ(http_.state.routes.size(), boot_shell_test::kBootRouteCount);
 }
 
 // uses-cert: stamp GOLD D038-0A9F-A0E8-4A2B

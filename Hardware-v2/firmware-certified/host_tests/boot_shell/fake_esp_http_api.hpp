@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C1A-E369-B92E-85E3
+// uses-cert: stamp-file GOLD E0D8-66F2-4D35-951C
 /// @file
 /// Fake HTTP server seam of the boot-shell tests. Routes are kept in a list;
 /// a request delivered by a test reaches the handler of its route, as the
@@ -133,13 +133,16 @@ struct HttpFaults {
 };
 
 /// Everything the tests set and read on the fake HTTP seam.
-// uses-cert: stamp GOLD F0EF-4029-536C-EFC5
+// uses-cert: stamp GOLD D68A-A25C-C4C8-3F60
 struct HttpState {
     /// Failures of the calls.
     HttpFaults faults;
 
     /// True once start has succeeded.
     bool listening = false;
+
+    /// Calls of start so far.
+    std::size_t starts = 0;
 
     /// Port the server listens on, after start.
     std::uint16_t port = 0;
@@ -162,17 +165,19 @@ struct HttpState {
 };
 
 /// HTTP server seam backed by an HttpState.
-// uses-cert: stamp GOLD D43B-98FF-58F3-2B80
+// uses-cert: stamp GOLD F01D-BD14-52D1-2C68
 class FakeEspHttpApi final : public boot_shell::IEspHttpApi {
 public:
     /// Everything the tests set and read on this fake.
     HttpState state;
 
-    /// Starts listening; the fault, when set, is returned.
+    /// Starts listening; the fault, when set, is returned. A second start of
+    /// a listening server fails, as the port is taken.
     [[nodiscard]] boot_shell::EspResult<void> start(
         std::uint16_t port) override;
 
-    /// Adds the route; the fault, when set, is returned.
+    /// Adds the route; the fault, when set, is returned. A route the server
+    /// already has is refused.
     [[nodiscard]] boot_shell::EspResult<void> registerRoute(
         std::string_view path, boot::HttpMethod method,
         boot_shell::IEspHttpHandler& handler) override;
