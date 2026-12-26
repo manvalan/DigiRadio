@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24FC-DB0B-270B-5666
+// uses-cert: stamp-file GOLD 07C0-8C50-0C9A-2BBD
 /// @file
 /// One period of the DSP task.
 
@@ -109,7 +109,7 @@ DspError refusalIn(DspState state)
 
 }  // namespace
 
-// uses-cert: stamp GOLD FCD8-D378-A88C-80C1
+// uses-cert: stamp GOLD EBE9-E9C6-C6F9-E782
 void DspTaskTick::tick()
 {
     ports_.service.step(ports_.clock.now());
@@ -129,7 +129,7 @@ void DspTaskTick::tick()
 }
 
 /// The work of a tick on a running program of the firmware.
-// uses-cert: stamp GOLD 5D23-6055-22E5-28AC
+// uses-cert: stamp GOLD 69F6-BE8D-8365-7FB1
 void DspTaskTick::serveRunning()
 {
     if (!audio_ || !enhancements_) {
@@ -151,8 +151,10 @@ void DspTaskTick::serveRunning()
     publish();
 }
 
-/// Carries out the oldest command, reads the chip again and answers.
-// uses-cert: stamp GOLD 5E5E-A6A5-65BE-CC6D
+/// Carries out the oldest command, reads the chip again and answers. The
+/// time of what was carried out includes that reading. A refusal is told
+/// also when what closes was carried out.
+// uses-cert: stamp GOLD 4CAD-FC75-09FC-01C6
 void DspTaskTick::serveOne()
 {
     auto next = ports_.mailbox.takeNext();
@@ -165,19 +167,20 @@ void DspTaskTick::serveOne()
             next->ticket, std::unexpected(*gate.refusal));
         return;
     }
+    const BootInstant started = timing_.start();
     auto outcome = std::visit(
         CommandRunner{ports_.controls, ports_.sounds}, *gate.run);
     meters_.hold();
     readChip();
+    timing_.finish(kindOf(*gate.run), started);
     publish();
-    // A refusal is told also when what closes was carried out.
     if (outcome && gate.refusal) {
         outcome = std::unexpected(*gate.refusal);
     }
     ports_.mailbox.complete(next->ticket, outcome);
 }
 
-// uses-cert: stamp GOLD 8CC2-74A2-ABBF-3927
+// uses-cert: stamp GOLD A7A3-B49E-3194-2AFA
 void DspTaskTick::readChip()
 {
     audio_ = ports_.controls.settings();
@@ -188,7 +191,7 @@ void DspTaskTick::readChip()
 
 /// Forgets the audio and answers what waits or was taken. It does so in one
 /// pass, so that a busy producer cannot hold the tick.
-// uses-cert: stamp GOLD A958-895B-D374-A888
+// uses-cert: stamp GOLD C6A1-6024-973B-93EE
 void DspTaskTick::refuseAll(DspState state)
 {
     const DspError refusal = refusalIn(state);
@@ -209,7 +212,7 @@ void DspTaskTick::refuseAll(DspState state)
 }
 
 /// The cells of a foreign program are unknown: nothing is read or written.
-// uses-cert: stamp GOLD 16EA-6702-02B2-53A4
+// uses-cert: stamp GOLD 447A-AFA1-05A6-5B0A
 void DspTaskTick::refuseForeign()
 {
     audio_ = std::unexpected(DspError::ForeignProgram);
@@ -220,7 +223,7 @@ void DspTaskTick::refuseForeign()
     ports_.mailbox.abandonInFlight(DspError::ForeignProgram);
 }
 
-// uses-cert: stamp GOLD AE73-2D9F-F892-E448
+// uses-cert: stamp GOLD 3264-0F58-D4E6-EBD8
 void DspTaskTick::publish()
 {
     // Timed here: a start or a command may have taken long.
@@ -230,13 +233,14 @@ void DspTaskTick::publish()
         ports_.sounds.features.desired()});
     ports_.snapshot.publishMeters(meters_.latest());
     ports_.snapshot.publishMixer(mixer_);
+    ports_.snapshot.publishLongest(timing_.longest());
     const PlayingSound playing = ports_.sounds.scenes.playing();
     ports_.snapshot.publishSound(playing);
     publishOptical(playing);
 }
 
 /// What the optical output is known to be, a refusal to switch it on first.
-// uses-cert: stamp GOLD 5474-C63F-A62D-BD62
+// uses-cert: stamp GOLD E0DE-758F-FFE9-ECBF
 void DspTaskTick::publishOptical(const PlayingSound& playing)
 {
     const mixer::ToslinkPower* optical = ports_.sounds.optical;
@@ -249,7 +253,7 @@ void DspTaskTick::publishOptical(const PlayingSound& playing)
 }
 
 /// Holds the sound while the chip is being loaded or is lent.
-// uses-cert: stamp GOLD 7941-4972-791C-9274
+// uses-cert: stamp GOLD 2111-67E4-F254-4806
 void DspTaskTick::followChip(DspState state)
 {
     const bool away = state == DspState::Booting
@@ -263,7 +267,7 @@ void DspTaskTick::followChip(DspState state)
 }
 
 /// Holds the sound while an image is being received.
-// uses-cert: stamp GOLD 999F-3C12-AAC6-0F0B
+// uses-cert: stamp GOLD 21DF-2072-9469-4BF0
 void DspTaskTick::followUpdate()
 {
     if (ports_.sharers.update.inProgress()) {
@@ -278,7 +282,7 @@ void DspTaskTick::followUpdate()
 /// from the chip, not as last asked, with the trims and the strips. They are
 /// forgotten whenever the program is not running (refuseAll, refuseForeign),
 /// so after a download or a power cycle they are unknown until read again.
-// uses-cert: stamp GOLD D48D-D08E-5C93-15C4
+// uses-cert: stamp GOLD 6EB2-F984-3911-6368
 DspTaskTick::Gated DspTaskTick::gated(AudioCommand command)
 {
     // Asked again: an update may have begun since the tick started.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B68D-2A7B-B226-06B2
+// uses-cert: stamp-file GOLD 7C87-3008-2D27-FE2D
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -10,6 +10,7 @@
 #include "dsp/audio_controls.hpp"
 #include "dsp/audio_mailbox.hpp"
 #include "dsp/bridge_ports.hpp"
+#include "dsp/command_clock.hpp"
 #include "dsp/sound_hold.hpp"
 #include "dsp/audio_snapshot.hpp"
 #include "dsp/dsp_clock.hpp"
@@ -78,7 +79,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD 57B3-5F60-6282-8D3C
+// uses-cert: stamp GOLD 6E0D-B05F-8D2C-94FB
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick. The sweeper must outlive the
@@ -90,7 +91,8 @@ public:
     /// Steps the service and then the job. While the chip is lent, and until
     /// the program is back, it refuses every command with Busy. In Running
     /// with the core seen running it writes again the sound the chip may have
-    /// lost and carries out at most kCommandsPerTick commands; otherwise it
+    /// lost and carries out at most kCommandsPerTick commands, keeping the
+    /// longest time each kind took; otherwise it
     /// refuses every unanswered one without touching the bus: NotPowered in
     /// AnalogOff, Unhealthy else. A foreign program refuses them too, with
     /// ForeignProgram: no cell is read or written. The status is published
@@ -130,6 +132,7 @@ private:
     std::expected<EnhancementLevels, DspError> enhancements_ =
         std::unexpected(DspError::NotPowered);
     std::optional<MixerChipState> mixer_{};
+    CommandClock timing_{ports_.clock};
 };
 
 }  // namespace dsp

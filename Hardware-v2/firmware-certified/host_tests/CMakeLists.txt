@@ -1058,6 +1058,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_maintenance_tests.cpp
   dsp_core/dsp_task_tick_meter_tests.cpp
   dsp_core/dsp_task_tick_sound_tests.cpp
+  dsp_core/dsp_task_tick_timing_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
   dsp_core/optical_return_tests.cpp
   dsp_core/sound_gate_strip_tests.cpp
