@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A499-54CE-561E-715F
+// uses-cert: stamp-file GOLD 687C-F153-F843-D8E1
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -8,6 +8,7 @@
 
 #include <gtest/gtest.h>
 
+#include "../power_core/person_command.hpp"
 #include "command_key_for_tests.hpp"
 #include "fake_file_io.hpp"
 #include "service_layers.hpp"
@@ -22,6 +23,7 @@
 #include "storage_health/fs_control.hpp"
 #include "storage_health/fs_diag_check.hpp"
 #include "storage_health/fs_health_section.hpp"
+#include "storage_health/late_fs_control.hpp"
 #include "storage_test_constants.hpp"
 
 namespace {
@@ -314,6 +316,36 @@ TEST(FsControlTest, TakesTheFormatOfAMissingVolume)
     rig.boot(storage_test::kGd25q128Answer);
     storage_health::FsControl control{rig.service};
     EXPECT_TRUE(control.requestFormat(command));
+}
+
+/// Before the filesystem exists there is nothing to format.
+// uses-cert: stamp GOLD 07CA-51F0-8427-2D30
+TEST(LateFsControlTest, IsUnavailableUntilAttached)
+{
+    storage_health::LateFsControl late;
+    EXPECT_EQ(late.requestFormat(power_test::command()).error(),
+              api::PortFailure::Unavailable);
+}
+
+/// A written U3 that does not mount waits for a person; their format
+/// through the port the web side holds formats and mounts it (condition 2:
+/// only on command).
+// uses-cert: stamp GOLD 3230-6DA3-6879-D345
+TEST(LateFsControlTest, APersonFormatsARuinedVolumeThroughIt)
+{
+    Rig rig;
+    rig.volume.mountResult =
+        std::unexpected{platform::PlatformError::Driver};
+    rig.boot(storage_test::kGd25q128Answer);
+    EXPECT_EQ(rig.service.snapshot().diag.reason, FsReason::MountFailed);
+    storage_health::FsControl control{rig.service};
+    storage_health::LateFsControl late;
+    late.attach(control);
+    rig.volume.mountResult = {};
+    ASSERT_TRUE(late.requestFormat(power_test::command()));
+    EXPECT_TRUE(rig.service.step());
+    rig.work();
+    EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
 }
 
 }  // namespace

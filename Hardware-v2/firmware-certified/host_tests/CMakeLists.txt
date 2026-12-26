@@ -2700,7 +2700,8 @@ add_test(NAME fs_format_endpoint_tests COMMAND fs_format_endpoint_tests)
 add_library(storage_health
   ../components/storage_health/src/fs_health_section.cpp
   ../components/storage_health/src/fs_diag_check.cpp
-  ../components/storage_health/src/fs_control.cpp)
+  ../components/storage_health/src/fs_control.cpp
+  ../components/storage_health/src/late_fs_control.cpp)
 target_include_directories(storage_health PUBLIC
   ../components/storage_health/include)
 target_link_libraries(storage_health PUBLIC storage_core boot_core net_api)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47E7-E786-FC2F-9584
+// uses-cert: stamp-file GOLD B4DC-322F-D4C0-035C
 /// @file
 /// Composition of the filesystem on U3 (filesystem.md 4-bis, W6) and of
 /// the services loop.
@@ -42,7 +42,7 @@ storage::PartitionHandle handleOf(storage_shell::U3BlockDevice& device)
 }  // namespace
 
 /// The files and the temporary file live in the directory of the slides.
-// uses-cert: stamp GOLD 91EE-8C15-FEA4-FBDB
+// uses-cert: stamp GOLD 7410-513D-9F51-090C
 FsFiles::FsFiles()
     : io(storage_shell::kSlidesPath), temp(storage_shell::kSlidesPath)
 {
@@ -99,7 +99,7 @@ FsRunner::FsRunner(FsSide& side, FsCore& core, Link& link,
 }
 
 /// Built in the order the parts depend on each other.
-// uses-cert: stamp GOLD 7949-03AE-C81B-06AC
+// uses-cert: stamp GOLD 5091-98AF-F9AD-7F23
 FsStack::FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
                  const boot::IRunCondition& run) noexcept
     : block(side.u3.transport, probe, side.conditions.ota),
@@ -135,7 +135,7 @@ FsSide::FsSide(const boot::IOtaState& update,
 
 /// Without a look there is no probe, so nothing is built. A task that
 /// cannot start is not retried: its heartbeat stays registered and silent.
-// uses-cert: stamp GOLD 79DB-8749-3F54-95E0
+// uses-cert: stamp GOLD B8BA-DD90-4257-003F
 void FsSide::start(Link& link, const boot::IRunCondition& run)
 {
     if (!u3.found) {
@@ -144,6 +144,7 @@ void FsSide::start(Link& link, const boot::IRunCondition& run)
     const storage::U3Probe& probe = u3.found->probe;
     stack.emplace(*this, probe, link, run);
     u3.watch.watchVolume(stack->core.service);
+    files.format.attach(stack->control);
     stack->core.service.start(probe);
     // The fs task mounts at its first round: no other task waits for U3.
     if (!stack->runner.task.start()) {

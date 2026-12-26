@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 508B-F7E4-370D-179B
+// uses-cert: stamp-file GOLD A554-B1D0-ACAC-D7E3
 /// @file
 /// The filesystem on U3 over the transport by hand, the fs task that is the
 /// only writer of U3, and the services loop that mounts it.
@@ -20,6 +20,8 @@
 #include "storage/file_store.hpp"
 #include "storage/flash_session.hpp"
 #include "storage/fs_access.hpp"
+#include "storage_health/fs_control.hpp"
+#include "storage_health/late_fs_control.hpp"
 #include "storage/fs_file_reader.hpp"
 #include "storage/fs_file_writer.hpp"
 #include "storage/fs_mount.hpp"
@@ -52,7 +54,7 @@ struct SystemSources;
 
 /// The files of the volume and the lock that guards them. They exist from
 /// the boot on and answer NotMounted until the volume is mounted.
-// uses-cert: stamp GOLD 9F63-5C75-5914-CF1E
+// uses-cert: stamp GOLD F402-552C-1A23-D880
 struct FsFiles {
     /// Puts the files under the directory of the slides.
     FsFiles();
@@ -65,6 +67,9 @@ struct FsFiles {
     storage::FsAccess access;
     /// The block reader that any task may use.
     storage::FsFileReader reader{access, io};
+    /// The format port the web side holds from the boot on: unavailable
+    /// until the stack exists, then the control of the stack.
+    storage_health::LateFsControl format;
 };
 
 /// The block device of U3, over the transport and a gate that knows the
@@ -126,7 +131,7 @@ struct FsRunner {
 };
 
 /// What exists once U3 has been looked at.
-// uses-cert: stamp GOLD 4A97-8E91-4C05-4745
+// uses-cert: stamp GOLD 8987-7967-53C1-DC31
 struct FsStack {
     /// Builds the device, the volume and the task over the probe.
     FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
@@ -138,6 +143,8 @@ struct FsStack {
     FsCore core;
     /// The fs task.
     FsRunner runner;
+    /// The format port of a person over the service.
+    storage_health::FsControl control{core.service};
 };
 
 /// The hook of a boot that registered none.
@@ -168,7 +175,7 @@ struct FsConditions {
 
 /// The filesystem of the board. Its tick, on the fs task, mounts the volume
 /// or hands over a format.
-// uses-cert: stamp GOLD 6FDC-D07E-98FC-4E99
+// uses-cert: stamp GOLD 59E4-CE79-BEB8-1BF0
 struct FsSide final : public core::IPeriodic {
     /// Builds what exists before the look at U3; touches nothing. U3 must
     /// outlive the filesystem.
