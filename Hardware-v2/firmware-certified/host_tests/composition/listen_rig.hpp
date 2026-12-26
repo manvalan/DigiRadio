@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93B0-708B-C9F1-724E
+// uses-cert: stamp-file GOLD 838D-EB8C-EE4D-A0E5
 /// @file
 /// The starter over the real dispatcher, analog control and gate, with the
 /// playback memory and the restore that reads it.
@@ -288,7 +288,7 @@ struct OutputParts : RadioParts {
 };
 
 /// The starter over its real parts.
-// uses-cert: stamp GOLD 6D07-53D9-4E37-8D34
+// uses-cert: stamp GOLD DA8C-2466-04C9-B513
 struct ListenRig : OutputParts {
     /// A charger start-up that worked, unless told otherwise.
     // uses-cert: stamp GOLD F07B-F592-09DF-FBE2
@@ -306,7 +306,7 @@ struct ListenRig : OutputParts {
     /// The switch-on by listening.
     composition::ListenStarter starter{composition::ListenPorts{
         dispatcher, control, memory.last, preference, quiet,
-        restart}};
+        restart, domain.battery}};
     /// The stop of a person.
     composition::ListenStopper stopper{
         {starter, quiet, dispatcher, control, desk}};

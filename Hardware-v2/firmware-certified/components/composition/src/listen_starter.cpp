@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75D5-E2AD-8362-3750
+// uses-cert: stamp-file GOLD BA1B-C70E-C6C6-1133
 /// @file
 /// The switch-on asked by a listening command and the preference it leaves.
 
@@ -6,13 +6,13 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD 518D-67DC-BC8D-E7F4
+// uses-cert: stamp GOLD C155-0DAE-AF21-95E7
 ListenStarter::ListenStarter(const ListenPorts& ports) noexcept
     : ports_{ports}
 {
 }
 
-// uses-cert: stamp GOLD 8D2F-0E3C-2072-1D23
+// uses-cert: stamp GOLD 7FC7-3E80-412F-7F01
 std::expected<api::ListenStart, platform::PlatformError> ListenStarter::start(
     const std::optional<svc::TuneTarget>& target, commands::Channel channel,
     core::Instant<core::ms> now)
@@ -20,6 +20,10 @@ std::expected<api::ListenStart, platform::PlatformError> ListenStarter::start(
     const std::lock_guard held{mutex_};
     if (restarting()) {
         return std::unexpected(platform::PlatformError::RestartPending);
+    }
+    // Before the holds are lifted: a cut that failed must not reopen.
+    if (ports_.battery.holdsAnalog()) {
+        return std::unexpected(platform::PlatformError::BatteryCritical);
     }
     ports_.quiet.playAsked();
     const auto found = raise(channel, now);
@@ -29,7 +33,7 @@ std::expected<api::ListenStart, platform::PlatformError> ListenStarter::start(
     return found;
 }
 
-// uses-cert: stamp GOLD 608A-280F-75B1-4B45
+// uses-cert: stamp GOLD 58BD-7700-B792-6B18
 std::expected<api::ListenStart, platform::PlatformError> ListenStarter::raise(
     commands::Channel channel, core::Instant<core::ms> now)
 {
@@ -51,14 +55,14 @@ std::expected<api::ListenStart, platform::PlatformError> ListenStarter::raise(
     return api::ListenStart::Starting;
 }
 
-// uses-cert: stamp GOLD 15FD-0FFA-5953-C3E4
+// uses-cert: stamp GOLD D174-437F-8F5F-EA39
 void ListenStarter::listened(commands::Channel channel)
 {
     const std::lock_guard held{mutex_};
     preferListening(channel);
 }
 
-// uses-cert: stamp GOLD 08AD-6E41-BF09-E8FE
+// uses-cert: stamp GOLD 78F9-C80E-C598-150C
 void ListenStarter::tick(core::Instant<core::ms> now)
 {
     const std::lock_guard held{mutex_};
@@ -76,14 +80,14 @@ void ListenStarter::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD A86F-400D-62A5-A9CF
+// uses-cert: stamp GOLD 4345-BFBD-BC9F-DE82
 void ListenStarter::forget()
 {
     const std::lock_guard held{mutex_};
     asker_.reset();
 }
 
-// uses-cert: stamp GOLD 2CC3-C528-3860-28A5
+// uses-cert: stamp GOLD 2D3A-C290-8798-0186
 void ListenStarter::expect(const std::optional<svc::TuneTarget>& target,
                            commands::Channel channel)
 {
@@ -95,7 +99,7 @@ void ListenStarter::expect(const std::optional<svc::TuneTarget>& target,
     asker_ = channel;
 }
 
-// uses-cert: stamp GOLD 5809-14D7-E106-2797
+// uses-cert: stamp GOLD C680-0BDE-9E5E-4F23
 void ListenStarter::preferListening(commands::Channel channel)
 {
     const auto command =
@@ -109,7 +113,7 @@ void ListenStarter::preferListening(commands::Channel channel)
         ports_.preference.set(*command, power::AutoPreference::On));
 }
 
-// uses-cert: stamp GOLD 222F-538C-6F8A-852B
+// uses-cert: stamp GOLD 588A-4B37-331C-2C98
 bool ListenStarter::restarting() const noexcept
 {
     return ports_.restart.pending() == core::RestartPending::Yes;

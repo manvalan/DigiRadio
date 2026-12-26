@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBB8-EE47-994A-77F1
+// uses-cert: stamp-file GOLD 72E8-DD85-50A5-0B48
 /// @file
 /// Host tests of the switch-on by a listening command: what it asks, what it
 /// refuses, what it records and when the preference is written.
@@ -122,6 +122,24 @@ TEST(ListenStarter, ACriticalBatteryRefusalRecordsNothing)
     rig.domain.battery.note(power::BatteryState::Critical);
 
     expectRefused(rig, PlatformError::BatteryCritical);
+}
+
+/// A cut that failed leaves the domain on: a play must not lift the holds
+/// of the sound nor answer AlreadyOn.
+// uses-cert: stamp GOLD 9415-6AD6-5200-491C
+TEST(ListenStarter, RefusesAPlayOnACriticalBatteryWithTheDomainOn)
+{
+    ListenRig rig;
+    ASSERT_TRUE(rig.play(kFirst));
+    rig.asleep.hold();
+    rig.domain.battery.note(power::BatteryState::Critical);
+    const auto answer =
+        rig.starter.start(kSecond, commands::Channel::Http, kSettled);
+
+    ASSERT_FALSE(answer.has_value());
+    EXPECT_EQ(answer.error(), PlatformError::BatteryCritical);
+    EXPECT_TRUE(rig.asleep.held);
+    EXPECT_EQ(rig.memory.station(), kFirst);
 }
 
 // uses-cert: stamp GOLD 672B-7363-C56A-3D13
