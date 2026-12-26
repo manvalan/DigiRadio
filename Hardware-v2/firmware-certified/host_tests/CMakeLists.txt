@@ -5281,3 +5281,11 @@ target_include_directories(wifi_set_busy_tests PRIVATE platform_core
 target_link_libraries(wifi_set_busy_tests PRIVATE ble_maint net_api
   recovery_shell GTest::gtest_main)
 add_test(NAME wifi_set_busy_tests COMMAND wifi_set_busy_tests)
+
+add_executable(safe_restart_upload_tests
+  recovery_shell/safe_restart_upload_tests.cpp)
+target_include_directories(safe_restart_upload_tests PRIVATE boot_core
+  platform_core power_core)
+target_link_libraries(safe_restart_upload_tests PRIVATE ble_maint
+  recovery_shell GTest::gtest_main)
+add_test(NAME safe_restart_upload_tests COMMAND safe_restart_upload_tests)
