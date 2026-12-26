@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 851A-98A9-BD50-7C2C
+// uses-cert: stamp-file GOLD FF1A-0DBE-FF55-FA8C
 /// @file
 /// Numbers of the host tests of the button. Values only.
 #pragma once
@@ -72,5 +72,11 @@ inline constexpr std::int64_t kRaceRounds = 500;
 inline constexpr std::int64_t kHeldFromPowerMs = 12000;
 /// One just too short for the recovery, in ms.
 inline constexpr std::int64_t kAlmostRecoveryMs = 9900;
+/// A press that starts just before the recovery window closes, in ms.
+inline constexpr std::int64_t kLateStartMs = 4900;
+/// Its release just before it would complete the recovery hold, in ms.
+inline constexpr std::int64_t kLateAlmostEndMs = 14800;
+/// Its release once the recovery hold is complete, in ms.
+inline constexpr std::int64_t kLateRecoveryEndMs = 15000;
 
 }  // namespace button_test

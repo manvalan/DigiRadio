@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D08C-15B0-53B6-A8CA
+// uses-cert: stamp-file GOLD 2FD0-EB98-C378-FA5A
 /// @file
 /// Host tests of the job: when it arms, what it does with a touch and with
 /// lost edges, and the report read from another thread (also under TSan).
@@ -71,6 +71,42 @@ void holdFromPowerOn(JobRig& rig, std::int64_t heldMs)
     rig.tickAt(heldMs + kRoundMs + kSecondPressAtMs);
 }
 
+/// What the recovery decides of a press held between the two instants.
+// uses-cert: stamp GOLD 568D-9040-7511-B684
+boot::ButtonAction recoveryOfPress(std::int64_t fromMs, std::int64_t toMs)
+{
+    boot::RecoveryButtonTimeline timeline{boot::kRecoveryWindow,
+                                          boot::kRecoveryHold};
+    for (core::Delay<core::ms> at{0};
+         at < boot::kRecoverySamplingLimit; at = at + boot::kButtonPoll) {
+        const bool held = at.value() >= fromMs && at.value() < toMs;
+        timeline.sample(at, held ? ButtonLevel::Pressed
+                                 : ButtonLevel::Released);
+        if (timeline.action() != boot::ButtonAction::Waiting) {
+            break;
+        }
+    }
+    return timeline.action();
+}
+
+/// Ticks the job from power on with the key pressed between the two
+/// instants, the interrupt seeing both edges once it is armed.
+// uses-cert: stamp GOLD 63B8-1E01-9FA0-9D4B
+void pressFromTo(JobRig& rig, std::int64_t fromMs, std::int64_t toMs)
+{
+    rig.job.start(rig.key);
+    for (std::int64_t at = 0; at < toMs; at += kTickMs) {
+        rig.key.level =
+            at >= fromMs ? ButtonLevel::Pressed : ButtonLevel::Released;
+        rig.tickAt(at);
+    }
+    rig.edges.edge(fromMs, ButtonLevel::Pressed);
+    rig.key.level = ButtonLevel::Released;
+    rig.edges.edge(toMs, ButtonLevel::Released);
+    rig.tickAt(toMs + kTickMs);
+    rig.tickAt(toMs + kRoundMs + kSecondPressAtMs);
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD F8D7-9B8F-C70C-0A6E
@@ -83,7 +119,7 @@ TEST(ButtonJob, ArmsNothingBeforeTheBootIsComplete)
     EXPECT_EQ(rig.edges.arms, 0);
 }
 
-// uses-cert: stamp GOLD 9C17-CB53-AB40-9E68
+// uses-cert: stamp GOLD E557-053C-8EE2-CBC3
 TEST(ButtonJob, ArmsOnlyOnceTheRecoveryWindowIsOver)
 {
     JobRig rig;
@@ -91,10 +127,12 @@ TEST(ButtonJob, ArmsOnlyOnceTheRecoveryWindowIsOver)
 
     rig.tickAt(kWindowMs - 1);
     EXPECT_EQ(rig.edges.arms, 0);
+    EXPECT_FALSE(rig.job.armed());
     rig.tickAt(kWindowMs);
     rig.tickAt(kWindowMs + kTickMs);
 
     EXPECT_EQ(rig.edges.arms, 1);
+    EXPECT_TRUE(rig.job.armed());
 }
 
 // uses-cert: stamp GOLD 8DDC-9272-0A5E-5904
@@ -111,12 +149,13 @@ TEST(ButtonJob, ArmsOnlyAfterTheButtonReadsReleased)
     EXPECT_EQ(rig.edges.arms, 1);
 }
 
-// uses-cert: stamp GOLD BF48-0EA1-F572-721F
+// uses-cert: stamp GOLD B2BD-E14F-AE53-01B6
 TEST(ButtonJob, TriesAgainWhenArmingFails)
 {
     JobRig rig;
     rig.edges.broken = true;
     rig.run();
+    EXPECT_FALSE(rig.job.armed());
     rig.edges.broken = false;
 
     rig.tickAt(kRunningMs + kTickMs);
@@ -230,4 +269,33 @@ TEST(ButtonJob, ReleasedJustBeforeTheRecoveryHoldIsNoTouchEither)
     holdFromPowerOn(rig, kAlmostRecoveryMs);
 
     EXPECT_TRUE(rig.log.empty());
+}
+
+/// A press begun as the recovery window closes and let go just before its
+/// hold completes is neither the recovery nor a touch.
+// uses-cert: stamp GOLD 014B-D968-6C33-49EF
+TEST(ButtonJob, APressBegunLateInTheWindowAndLetGoEarlyIsNoTouch)
+{
+    JobRig rig;
+
+    EXPECT_NE(recoveryOfPress(kLateStartMs, kLateAlmostEndMs),
+              boot::ButtonAction::GoToSafe);
+    pressFromTo(rig, kLateStartMs, kLateAlmostEndMs);
+
+    EXPECT_TRUE(rig.log.empty());
+    EXPECT_EQ(rig.job.lastOutcome(), ToggleOutcome::None);
+}
+
+/// The same press held to the end is the recovery, and still no touch.
+// uses-cert: stamp GOLD 08E1-C43D-452C-C043
+TEST(ButtonJob, APressBegunLateInTheWindowAndHeldIsTheRecoveryOnly)
+{
+    JobRig rig;
+
+    EXPECT_EQ(recoveryOfPress(kLateStartMs, kLateRecoveryEndMs),
+              boot::ButtonAction::GoToSafe);
+    pressFromTo(rig, kLateStartMs, kLateRecoveryEndMs);
+
+    EXPECT_TRUE(rig.log.empty());
+    EXPECT_EQ(rig.job.lastOutcome(), ToggleOutcome::None);
 }

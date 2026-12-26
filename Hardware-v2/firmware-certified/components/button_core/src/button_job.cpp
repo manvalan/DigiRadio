@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E05F-AA65-D7BF-1A6C
+// uses-cert: stamp-file GOLD 3421-3D57-3404-8357
 /// @file
 /// Arming, lost edges and touches of the button.
 #include "button/button_job.hpp"
@@ -9,19 +9,19 @@
 
 namespace button {
 
-// uses-cert: stamp GOLD 2765-ED61-B8B3-8374
+// uses-cert: stamp GOLD 4340-C2A3-1795-2B61
 ButtonJob::ButtonJob(IEdgeSource& edges, PowerToggle& toggle) noexcept
     : edges_{edges}, toggle_{toggle}
 {
 }
 
-// uses-cert: stamp GOLD 5F74-E9D1-E185-1F6D
+// uses-cert: stamp GOLD 5BCA-DC2F-5D8E-192B
 void ButtonJob::start(const boot::IButton& key) noexcept
 {
     key_.store(&key);
 }
 
-// uses-cert: stamp GOLD 18DE-C63D-141A-B892
+// uses-cert: stamp GOLD 65E9-A008-25F7-5C11
 void ButtonJob::tick(core::Instant<core::ms> now)
 {
     if (phase_ == Phase::Unarmed) {
@@ -33,7 +33,7 @@ void ButtonJob::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 5E1B-AE83-7CB1-B36C
+// uses-cert: stamp GOLD 1B2C-F980-E05C-839D
 void ButtonJob::arm(core::Instant<core::ms> now)
 {
     const boot::IButton* key = key_.load();
@@ -46,7 +46,7 @@ void ButtonJob::arm(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD CB03-239D-C372-75F3
+// uses-cert: stamp GOLD 8373-5F70-4BEB-C1B1
 void ButtonJob::waitForRelease()
 {
     std::array<Edge, kEdgeSlots> taken{};
@@ -58,7 +58,7 @@ void ButtonJob::waitForRelease()
     }
 }
 
-// uses-cert: stamp GOLD 81B9-9844-BBB8-A282
+// uses-cert: stamp GOLD C461-8E7F-A9B3-A994
 void ButtonJob::read(core::Instant<core::ms> now)
 {
     std::array<Edge, kEdgeSlots> taken{};
@@ -72,7 +72,7 @@ void ButtonJob::read(core::Instant<core::ms> now)
     act({taken.data(), batch.count}, now);
 }
 
-// uses-cert: stamp GOLD DE6E-DCFF-5D53-F67C
+// uses-cert: stamp GOLD 1E07-82E4-69C9-18DB
 void ButtonJob::act(std::span<const Edge> edges, core::Instant<core::ms> now)
 {
     const core::Instant<core::us> at{
@@ -82,7 +82,7 @@ void ButtonJob::act(std::span<const Edge> edges, core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD C237-D998-359A-D018
+// uses-cert: stamp GOLD 9ABC-E14E-7FEC-75BF
 void ButtonJob::count(Overflow overflow) noexcept
 {
     if (overflow == Overflow::Yes) {
@@ -90,16 +90,22 @@ void ButtonJob::count(Overflow overflow) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 1191-D826-65F7-2C01
+// uses-cert: stamp GOLD 71C6-8E90-F770-8542
 ToggleOutcome ButtonJob::lastOutcome() const noexcept
 {
     return last_.load();
 }
 
-// uses-cert: stamp GOLD 35B3-6F04-AB05-1294
+// uses-cert: stamp GOLD F1B5-6B8A-6060-EBE7
 std::uint32_t ButtonJob::overflows() const noexcept
 {
     return overflows_.load();
+}
+
+// uses-cert: stamp GOLD B419-73E0-1C82-4414
+bool ButtonJob::armed() const noexcept
+{
+    return phase_.load() != Phase::Unarmed;
 }
 
 }  // namespace button

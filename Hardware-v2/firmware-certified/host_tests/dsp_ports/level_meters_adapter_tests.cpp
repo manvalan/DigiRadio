@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC31-1D3D-3FD7-AF26
+// uses-cert: stamp-file GOLD 0719-97FD-A659-3F82
 /// @file
 /// The meters the app reads, from the sweep the DSP task published.
 
@@ -83,6 +83,31 @@ TEST_F(LevelMetersAdapterTest, WithoutTheSupplyBothSayAnalogOff)
 TEST_F(LevelMetersAdapterTest, WithoutASweepNothingIsInvented)
 {
     publish(dsp::DspState::Running);
+    EXPECT_EQ(meters_.levels().error(), PortFailure::Unavailable);
+    EXPECT_EQ(meters_.vu().error(), PortFailure::Unavailable);
+}
+
+/// Running with the audio read: the sweep is only not taken yet.
+// uses-cert: stamp GOLD A62F-BC51-70B8-C5FA
+TEST_F(LevelMetersAdapterTest, ARunningDspWithoutASweepIsWarming)
+{
+    dsp::DspSnapshot status;
+    status.state = dsp::DspState::Running;
+    status.audio = dsp::AudioSettings{};
+    snapshot_.publish(status);
+    EXPECT_EQ(meters_.levels().error(), PortFailure::Warming);
+    EXPECT_EQ(meters_.vu().error(), PortFailure::Warming);
+}
+
+/// A program that failed after its audio was read is not warming up: the
+/// measure cannot be had.
+// uses-cert: stamp GOLD 7034-34A4-22B0-F37B
+TEST_F(LevelMetersAdapterTest, AFailedDspWithItsAudioReadIsNotWarming)
+{
+    dsp::DspSnapshot status;
+    status.state = dsp::DspState::Failed;
+    status.audio = dsp::AudioSettings{};
+    snapshot_.publish(status);
     EXPECT_EQ(meters_.levels().error(), PortFailure::Unavailable);
     EXPECT_EQ(meters_.vu().error(), PortFailure::Unavailable);
 }

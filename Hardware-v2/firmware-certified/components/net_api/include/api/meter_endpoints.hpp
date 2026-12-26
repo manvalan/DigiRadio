@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1289-84CD-FBAA-3842
+// uses-cert: stamp-file GOLD E809-5978-F436-795E
 /// @file
 /// GET /api/audio/levels and /api/dsp/vu, from the cached measures.
 #pragma once
@@ -9,9 +9,10 @@
 
 namespace api {
 
-/// The levels. A measure that is not there is 500 dsp_failed, as the legacy
-/// firmware; with the analog section off 503 analog_off.
-// uses-cert: stamp GOLD CE59-D3D5-14A7-60BC
+/// The levels. A measure not taken yet is 503 warming, one that cannot be
+/// had 500 dsp_failed, as the legacy firmware; with the analog section off
+/// 503 analog_off.
+// uses-cert: stamp GOLD 0DB8-BB67-0546-B1A9
 class LevelsEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the port, which, with the gate, must outlive

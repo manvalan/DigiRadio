@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0504-F880-A232-9089
+// uses-cert: stamp-file GOLD C5E7-8935-5002-053A
 /// @file
 /// The HTTP answers the application endpoints share.
 
@@ -52,6 +52,8 @@ constexpr auto kFailureRows = std::to_array<FailureRow>({
      tokens::kTuneFailed},
     {HttpStatus::Conflict, HttpStatus::Conflict, HttpStatus::Conflict,
      tokens::kBatteryLow},
+    {HttpStatus::ServiceUnavailable, HttpStatus::ServiceUnavailable,
+     HttpStatus::ServiceUnavailable, tokens::kWarming},
     {HttpStatus::Conflict, HttpStatus::Conflict, HttpStatus::Conflict,
      tokens::kStopping},
     {HttpStatus::Conflict, HttpStatus::Conflict, HttpStatus::Conflict,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC74-7479-3DED-85FA
+// uses-cert: stamp-file GOLD 1C2D-ED7A-FF35-0A74
 /// @file
 /// Host tests of the "button" member of the health card.
 
@@ -14,7 +14,7 @@ using button::ToggleOutcome;
 namespace {
 
 /// A report the test sets.
-// uses-cert: stamp GOLD 3DE2-E3BE-D35C-7B80
+// uses-cert: stamp GOLD 94F1-C4B3-84B1-B1C7
 class SetReport final : public button::IButtonReport {
 public:
     /// The outcome set.
@@ -31,8 +31,14 @@ public:
         return lost;
     }
 
+    /// Whether it is armed, as set.
+    // uses-cert: stamp GOLD CBE5-A6F8-D589-7AE4
+    [[nodiscard]] bool armed() const noexcept override { return live; }
+
     /// What the last touch did.
     ToggleOutcome last{ToggleOutcome::None};
+    /// Whether touches are read.
+    bool live{false};
     /// Times edges were lost.
     std::uint32_t lost{0};
 };
@@ -48,7 +54,7 @@ TEST(ButtonHealth, IsNamedButtonAndSaysNothingUntilBound)
     EXPECT_FALSE(health.renderValue().has_value());
 }
 
-// uses-cert: stamp GOLD 296D-54E8-0782-531C
+// uses-cert: stamp GOLD 51D6-6B32-B2B9-90FD
 TEST(ButtonHealth, SaysTheLastTouchAndTheLostEdges)
 {
     button::ButtonHealth health;
@@ -56,11 +62,12 @@ TEST(ButtonHealth, SaysTheLastTouchAndTheLostEdges)
     health.bind(report);
     ASSERT_TRUE(health.renderValue().has_value());
     EXPECT_EQ(health.renderValue()->text(),
-              R"({"last":"none","overflows":0})");
+              R"({"armed":false,"last":"none","overflows":0})");
 
     report.last = ToggleOutcome::RefusedRestart;
     report.lost = 1;
+    report.live = true;
 
     EXPECT_EQ(health.renderValue()->text(),
-              R"({"last":"restart_pending","overflows":1})");
+              R"({"armed":true,"last":"restart_pending","overflows":1})");
 }

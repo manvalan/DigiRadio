@@ -1,9 +1,15 @@
-// uses-cert: stamp-file GOLD 2AAB-42BD-AB22-B66C
+// uses-cert: stamp-file GOLD 9B30-1B38-4A0A-6F84
 /// @file
 /// The edges of the BOOT button over the interrupt seam.
 #include "boot_shell/idf_button_edges.hpp"
 
 #include "boot/boot_constants.hpp"
+#include "platform/board_constants.hpp"
+
+// One BOOT pin: boot_core may not see the board, so the two names of GPIO61
+// are tied here, where both are seen.
+static_assert(boot::kBootButtonGpio == platform::kPinBootButton,
+              "the boot key and the board pin are the same GPIO");
 
 namespace boot_shell {
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA56-7A11-36C6-9560
+// uses-cert: stamp-file GOLD 3A78-65FD-6310-A513
 /// @file
 /// Status and code of each answer of the password endpoint.
 
@@ -11,6 +11,7 @@
 #include <string_view>
 
 #include "ble_maint/password_endpoint_constants.hpp"
+#include "ble_maint/router_constants.hpp"
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
 
@@ -39,7 +40,12 @@ constexpr auto kAnswerTexts = std::to_array<AnswerText>({
     {boot::HttpStatus::InternalError, kErrorStoreWrite},
     {boot::HttpStatus::Conflict, kErrorRecordCorrupt},
     {boot::HttpStatus::Conflict, kErrorRecordNewer},
+    {boot::HttpStatus::Conflict, kErrorBusy},
 });
+
+static_assert(kAnswerTexts.size() ==
+                  static_cast<std::size_t>(PasswordAnswer::Busy) + 1,
+              "one text for each answer");
 
 }  // namespace
 

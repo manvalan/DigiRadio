@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 334A-B7CF-F91D-51CD
+// uses-cert: stamp-file GOLD 2A8C-9613-FFB5-590B
 /// @file
 /// Consent in RAM: nothing is read from or written to storage.
 
@@ -6,14 +6,14 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 4DCB-BE11-6F17-AC93
+// uses-cert: stamp GOLD 8430-8079-B321-FB04
 ConfirmConsent RamConfirmConsent::consent() const
 {
     return source() == ConsentSource::None ? ConfirmConsent::Withheld
                                            : ConfirmConsent::Granted;
 }
 
-// uses-cert: stamp GOLD 39E1-A48E-1A09-A5C8
+// uses-cert: stamp GOLD B12B-DCAE-F722-CCE5
 ConsentSource RamConfirmConsent::source() const
 {
     const Word word = word_;
@@ -25,35 +25,59 @@ ConsentSource RamConfirmConsent::source() const
                : ConsentSource::None;
 }
 
-// uses-cert: stamp GOLD 811E-DCF9-8133-3081
+// uses-cert: stamp GOLD 6817-D523-7A8D-A522
 ConsentScope RamConfirmConsent::scope() const
 {
     return word_ == Word::SiteReleased ? ConsentScope::Release
                                        : ConsentScope::Trial;
 }
 
-// uses-cert: stamp GOLD 18C2-295F-7471-9FA9
+// uses-cert: stamp GOLD E4D8-04E1-831E-F938
+bool RamConfirmConsent::refusedByOwner() const
+{
+    return word_ == Word::OwnerRefused;
+}
+
+// uses-cert: stamp GOLD D915-79DC-F9C0-C1D1
 std::expected<void, ConsentError> RamConfirmConsent::grant()
 {
     word_ = Word::OwnerGranted;
     return {};
 }
 
-// uses-cert: stamp GOLD A40D-E466-7649-FA96
-std::expected<void, ConsentError> RamConfirmConsent::grantFromSite(
-    ConsentScope scope)
+// uses-cert: stamp GOLD 4EF2-9B9E-A09A-9BE4
+std::expected<void, ConsentError> RamConfirmConsent::followSite(
+    std::optional<ConsentScope> scope)
 {
-    Word found = Word::Unspoken;
-    const Word given = scope == ConsentScope::Release ? Word::SiteReleased
-                                                      : Word::SiteGranted;
-    word_.compare_exchange_strong(found, given);
+    const Word wanted = siteWordOf(scope);
+    Word found = word_.load();
+    while (isSiteWord(found) && !word_.compare_exchange_weak(found, wanted)) {
+    }
     if (found == Word::OwnerRefused) {
         return std::unexpected(ConsentError::RefusedByOwner);
     }
     return {};
 }
 
-// uses-cert: stamp GOLD A48F-BE25-AC30-1303
+// uses-cert: stamp GOLD 0835-B4FB-A4E2-DD04
+RamConfirmConsent::Word RamConfirmConsent::siteWordOf(
+    std::optional<ConsentScope> scope) noexcept
+{
+    if (!scope) {
+        return Word::Unspoken;
+    }
+    return *scope == ConsentScope::Release ? Word::SiteReleased
+                                           : Word::SiteGranted;
+}
+
+// uses-cert: stamp GOLD 4D62-336F-3FE9-1BC3
+bool RamConfirmConsent::isSiteWord(Word word) noexcept
+{
+    return word == Word::Unspoken || word == Word::SiteGranted
+           || word == Word::SiteReleased;
+}
+
+// uses-cert: stamp GOLD 4FF1-1D0E-5259-74E7
 std::expected<void, ConsentError> RamConfirmConsent::withdraw()
 {
     word_ = Word::OwnerRefused;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F213-2CA2-6AB1-9E82
+// uses-cert: stamp-file GOLD DCD5-2E6A-0D41-C104
 /// @file
 /// Timing and names of the BOOT button after the boot. Values only.
 #pragma once
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <string_view>
 
+#include "boot/boot_constants.hpp"
 #include "core/quantity.hpp"
 
 namespace button {
@@ -26,6 +27,10 @@ constexpr core::Delay<core::ms> kLongPress{15000};
 static_assert(kTapMin > kButtonStable,
               "a touch must be longer than the bounce it is told from");
 static_assert(kTapMax < kLongPress, "a touch is not a long press");
+// The hold that picks the safe image is ten times a touch at least: no
+// press of the recovery can ever be read as a touch.
+static_assert(kTapMax < boot::kRecoveryHold,
+              "a recovery hold is never a touch");
 
 /// Edges the interrupt can hold between two rounds of the reader.
 constexpr std::size_t kEdgeSlots = 16;
@@ -38,6 +43,9 @@ constexpr char kButtonSectionName[] = "button";
 
 /// Member of the health card: what the last touch did.
 constexpr char kLastToggleField[] = "last";
+
+/// Member of the health card: whether touches are read.
+constexpr char kArmedField[] = "armed";
 
 /// Member of the health card: times edges were lost.
 constexpr char kOverflowsField[] = "overflows";

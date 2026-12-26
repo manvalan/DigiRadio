@@ -13,7 +13,7 @@ namespace button {
 
 /// Writes last, what the last touch did, and overflows, the times edges
 /// were lost. Nothing until the job is bound.
-// uses-cert: stamp GOLD 443E-A6B3-AFD0-8AF5
+// uses-cert: stamp GOLD 2F22-33A0-51C1-52AE
 class ButtonHealth final : public boot::IHealthSection {
 public:
     /// The report must outlive the section; it is built after it.

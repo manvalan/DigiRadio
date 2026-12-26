@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9378-BB1B-DB12-528E
+// uses-cert: stamp-file GOLD A1A2-3DD6-08D2-3199
 /// @file
 /// Why a port of the HTTP layer could not serve a call.
 #pragma once
@@ -31,6 +31,8 @@ enum class PortFailure {
     /// The battery is too low for what was asked: a cut could leave it half
     /// done.
     BatteryLow,
+    /// The measure asked is not taken yet: nothing failed, ask again.
+    Warming,
     /// The sound is held and the request would open or raise it: nothing
     /// moved. One value for each reason, answered 409 sound_held.
     HeldStopping,
