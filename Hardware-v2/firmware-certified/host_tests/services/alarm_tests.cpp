@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E90F-EF79-7025-6C67
+// uses-cert: stamp-file GOLD 1256-B7EC-89AB-9753
 /// @file
 /// Tests of one alarm and of its limits.
 #include <gtest/gtest.h>
@@ -87,10 +87,12 @@ AlarmSpec turnOn(std::optional<svc::TuneTarget> station)
     return spec;
 }
 
-// uses-cert: stamp GOLD 7095-926C-35C7-CAE6
-TEST(Alarm, NeedsAStationToTurnOn)
+// uses-cert: stamp GOLD 8A24-F9A2-492E-43FB
+TEST(Alarm, TurnsOnWithTheBeepWithoutAStation)
 {
-    EXPECT_EQ(refusal(turnOn(std::nullopt)), AlarmError::MissingStation);
+    // Decided with the app on 26/12: an alarm "on" with no preset rings
+    // the beep (sveglie-timer-ora.md 6.1).
+    EXPECT_FALSE(refusal(turnOn(std::nullopt)));
     EXPECT_FALSE(refusal(turnOn(svc::TuneTarget{kFmKhz})));
     EXPECT_FALSE(
         refusal(turnOn(svc::DabTarget{channelOf(kDabIndex)})));

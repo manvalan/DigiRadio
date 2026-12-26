@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4CE-7F26-E4D8-F127
+// uses-cert: stamp-file GOLD 68C4-C562-731D-5C2E
 /// @file
 /// Checks of an alarm.
 
@@ -13,17 +13,12 @@ namespace svc {
 
 namespace {
 
-/// Checks that TurnOn has a station and that the station can be tuned.
-// uses-cert: stamp GOLD 2C14-20E8-DFA9-D61B
+/// Checks that the station, when there is one, can be tuned. TurnOn with
+/// no station rings the beep (decided with the app on 26/12).
+// uses-cert: stamp GOLD 923E-856D-D80B-62A7
 std::expected<void, AlarmError> checkStation(const AlarmSpec& spec)
 {
-    if (!spec.station) {
-        if (spec.action == AlarmAction::TurnOn) {
-            return std::unexpected(AlarmError::MissingStation);
-        }
-        return {};
-    }
-    if (!checkTuneTarget(*spec.station)) {
+    if (spec.station && !checkTuneTarget(*spec.station)) {
         return std::unexpected(AlarmError::BadStation);
     }
     return {};
