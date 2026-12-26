@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E74-2BE2-6F07-083B
+// uses-cert: stamp-file GOLD 74E3-9E23-0D23-7576
 /// @file
 /// What the routes do is routed by the selector and recorded.
 
@@ -103,6 +103,26 @@ TEST(ListenerPorts, ARefusedSourceStillLeavesTheVolumeApplied)
     EXPECT_EQ(run.board.log, glue_test::Log{});
     EXPECT_EQ(run.board.audio.now.master.leftDb, glue_test::kQuietDb);
     EXPECT_EQ(run.remembered().volume(), glue_test::kQuietLevel);
+}
+
+/// A PUT with the source in force asks the selector nothing, so it is the
+/// sync of the loop that reopens a mute left closed.
+// uses-cert: stamp GOLD 8152-F4C6-213E-F9AF
+TEST(ListenerPorts, TheSyncReopensAMuteLeftClosedThatASamePutLeaves)
+{
+    Running run;
+    svc::IStandby& standby = run.radio->side.listening.selector;
+    ASSERT_TRUE(standby.enter());
+    run.board.dsp.unmuteFails = true;
+    ASSERT_FALSE(standby.leave());
+    run.board.dsp.unmuteFails = false;
+    run.board.log.clear();
+
+    ASSERT_TRUE(run.radio->ports.audio.apply(quiet(api::AudioSource::Radio)));
+    EXPECT_EQ(run.radio->count("unmute"), 0);
+    run.radio->run(1);
+
+    EXPECT_EQ(run.radio->count("unmute"), 1);
 }
 
 /// A scene can leave the DSP on an input the selector refuses.
