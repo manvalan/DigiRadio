@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 878D-191A-93C8-59EB
+// uses-cert: stamp-file GOLD B1D4-EBF5-94FB-3052
 /// @file
 /// Limits of the health sections and the names they cannot take.
 #pragma once
@@ -39,10 +39,10 @@ constexpr std::size_t kMaxHealthFirmwareBytes = 64;
 constexpr std::size_t kMaxHealthImageVersionBytes = 32;
 
 /// Share of the body for the card, with every value at its longest.
-constexpr std::size_t kMaxHealthCardBytes = 640;
+constexpr std::size_t kMaxHealthCardBytes = 672;
 
 /// Share of the body for the members of the app, at their longest.
-constexpr std::size_t kMaxHealthAppBytes = 320;
+constexpr std::size_t kMaxHealthAppBytes = 288;
 
 /// Text around the value of a section counted by the body limit: twice the
 /// longest name, its two quotes, the colon and the comma. No name needs

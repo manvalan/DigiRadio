@@ -42,7 +42,7 @@ struct NetworkServices {
 /// Starts the stack once and connects the station; starts the server. After
 /// a failure of a confirmed image it retries from the failed step, on the
 /// calls of retry().
-// uses-cert: stamp GOLD 5B85-A074-5276-0D9D
+// uses-cert: stamp GOLD CD7E-55F6-FAD8-5D3A
 class NetworkStart {
 public:
     /// Uses the collaborators, which must outlive it.

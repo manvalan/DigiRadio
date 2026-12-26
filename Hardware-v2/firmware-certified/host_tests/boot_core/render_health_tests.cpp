@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D01D-36CF-5800-A50F
+// uses-cert: stamp-file GOLD B4AE-E1FB-402D-2673
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -128,7 +128,7 @@ boot::RoamStats sampleRoam(boot::BootError error)
 }
 
 /// Adds the members of a station that is not connected and never moved.
-// uses-cert: stamp GOLD 5FC8-7BC0-F1E7-D3DB
+// uses-cert: stamp GOLD 1C7C-902A-F14F-64DB
 void appendIdleRadio(std::vector<std::string>& members)
 {
     members.push_back(member(boot::kJsonRssiField, boot::kJsonNull));
@@ -142,7 +142,8 @@ void appendIdleRadio(std::vector<std::string>& members)
         boot::kJsonNetworkField,
         object({member(boot::kJsonStackField, quoted("started")),
                 member(boot::kJsonStackAttemptsField, "0"),
-                member(boot::kJsonAppServerField, quoted("waiting"))})));
+                member(boot::kJsonAppServerField, quoted("waiting")),
+                member(boot::kJsonEventLoopField, quoted("ready"))})));
 }
 
 /// Build information of the sample firmware.
@@ -474,7 +475,7 @@ TEST(HealthRender, RanksTheWifiStates)
 }
 
 /// A stack being retried says so, with the failed starts.
-// uses-cert: stamp GOLD 1DA7-41E9-E996-AC79
+// uses-cert: stamp GOLD B089-5B64-2513-BED7
 TEST(HealthNetworkTest, StackRetryingIsRendered)
 {
     boot::HealthReport report = healthyReport();
@@ -483,6 +484,7 @@ TEST(HealthNetworkTest, StackRetryingIsRendered)
     const std::string json = boot::renderHealth(report, sampleBuild());
     EXPECT_NE(json.find(R"("network":{"stack":"retrying",)"
                         R"("stack_attempts":3,"app_server":"waiting",)"
+                        R"("event_loop":"ready",)"
                         R"("checks_not_run":"stack_down"})"),
               std::string::npos)
         << json;
@@ -492,13 +494,15 @@ TEST(HealthNetworkTest, StackRetryingIsRendered)
 }
 
 /// An application server that did not start says so.
-// uses-cert: stamp GOLD CB63-BDF1-56F9-32AB
+// uses-cert: stamp GOLD D2F7-BC5D-66F3-D940
 TEST(HealthNetworkTest, AppServerFailedIsRendered)
 {
     boot::HealthReport report = healthyReport();
     report.radio.stack.appServer = boot::AppServerStatus::Failed;
     const std::string json = boot::renderHealth(report, sampleBuild());
-    EXPECT_NE(json.find(R"("app_server":"failed"})"), std::string::npos)
+    EXPECT_NE(json.find(R"("app_server":"failed",)"
+                        R"("event_loop":"ready"})"),
+              std::string::npos)
         << json;
 }
 

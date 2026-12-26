@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FEB-73C2-8D09-7C7D
+// uses-cert: stamp-file GOLD 8504-693D-2566-5423
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -62,6 +62,7 @@ constexpr auto kBleNames = std::to_array<std::string_view>({
     kJsonBleRunning,
     kJsonBleLocked,
     kJsonBleStopped,
+    kJsonBleNoEventLoop,
 });
 
 /// Names of the Wi-Fi states, in the order of WifiState.
@@ -260,9 +261,9 @@ std::string chipsText(const ChipStates& chips)
 }
 
 /// Writes "network": the state of the stack, its failed starts, the
-/// application server and, with the stack down, why the network checks did
-/// not run.
-// uses-cert: stamp GOLD B962-2D6A-3457-A2A8
+/// application server, the event loop and, with the stack down, why the
+/// network checks did not run.
+// uses-cert: stamp GOLD 7E92-7511-0FBE-05B3
 void addNetwork(JsonObjectBuilder& json, const NetworkStackReport& stack)
 {
     JsonObjectBuilder network;
@@ -271,6 +272,8 @@ void addNetwork(JsonObjectBuilder& json, const NetworkStackReport& stack)
     network.addNumber(kJsonStackAttemptsField, stack.attempts.value());
     network.addText(kJsonAppServerField,
                     nameOf(kAppServerStatusNames, stack.appServer));
+    network.addText(kJsonEventLoopField,
+                    nameOf(kEventLoopStatusNames, stack.eventLoop));
     if (stack.status != NetworkStackStatus::Started) {
         network.addText(kJsonChecksNotRunField, kJsonStackDown);
     }

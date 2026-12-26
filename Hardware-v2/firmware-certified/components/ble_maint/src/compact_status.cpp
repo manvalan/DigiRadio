@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BABA-7660-5A22-1792
+// uses-cert: stamp-file GOLD C932-EB99-CEB2-FCA5
 /// @file
 /// Members of the compact status, and the length of the longest one.
 
@@ -40,6 +40,7 @@ constexpr auto kBleNames = std::to_array<std::string_view>({
     boot::kJsonBleRunning,
     boot::kJsonBleLocked,
     boot::kJsonBleStopped,
+    boot::kJsonBleNoEventLoop,
 });
 
 /// Letters of the subsystems, in the order of SubsystemState.
@@ -53,7 +54,7 @@ constexpr auto kLetters = std::to_array<std::string_view>({
 static_assert(kResetNames.size() ==
               std::to_underlying(boot::ResetKind::Other) + 1);
 static_assert(kBleNames.size() ==
-              std::to_underlying(boot::BleStatus::Stopped) + 1);
+              std::to_underlying(boot::BleStatus::NoEventLoop) + 1);
 static_assert(kLetters.size() ==
               std::to_underlying(SubsystemState::Failed) + 1);
 

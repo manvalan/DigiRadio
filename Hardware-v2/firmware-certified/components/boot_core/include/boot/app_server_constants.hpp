@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C4F5-D452-FEB8-8EBE
+// uses-cert: stamp-file GOLD 7F2B-F5EB-9308-C683
 /// @file
 /// Names of the application server in the health card.
 #pragma once
@@ -18,5 +18,10 @@ constexpr char kJsonChecksNotRunField[] = "checks_not_run";
 
 /// Its value: the stack is not up.
 constexpr char kJsonStackDown[] = "stack_down";
+
+/// Member of "network" with the state of the default event loop, and the
+/// value of a loop that exists.
+constexpr char kJsonEventLoopField[] = "event_loop";
+constexpr char kJsonEventLoopReady[] = "ready";
 
 }  // namespace boot

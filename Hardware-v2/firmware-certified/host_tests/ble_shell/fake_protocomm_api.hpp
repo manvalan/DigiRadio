@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD F7AA-E069-9C77-8459
+// uses-cert: stamp-file GOLD C8D9-D208-A43D-6C09
 /// @file
 /// A protocomm seam that records the order of the calls, refuses the steps
 /// the test names and says whether the host has synchronised.
 #pragma once
 
+#include <algorithm>
 #include <map>
 #include <set>
 #include <string>
@@ -14,7 +15,7 @@
 namespace ble_shell_test {
 
 /// What the fake saw, and what the test makes it answer.
-// uses-cert: stamp GOLD 11C6-04CC-2BF6-C374
+// uses-cert: stamp GOLD EC5F-6875-6CC2-D654
 struct ProtocommLog {
     /// Every call that changes something, in order.
     std::vector<std::string> calls;
@@ -24,6 +25,13 @@ struct ProtocommLog {
     std::set<std::string> refused;
     /// Whether the host has found its controller.
     bool synced = false;
+
+    /// How many times the call was made.
+    // uses-cert: stamp GOLD 7C0C-14B6-5596-37B1
+    [[nodiscard]] auto countOf(const std::string& call) const
+    {
+        return std::ranges::count(calls, call);
+    }
 
     /// Takes a call and answers it.
     // uses-cert: stamp GOLD B0A4-E534-7FEF-6C04

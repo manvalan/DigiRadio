@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2CF6-9445-EE0C-9E3E
+// uses-cert: stamp-file GOLD BC93-3445-550D-17EE
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -318,6 +318,7 @@ constexpr char kJsonBleTransportFailed[] = "transport_failed";
 constexpr char kJsonBleRunning[] = "running";
 constexpr char kJsonBleLocked[] = "locked";
 constexpr char kJsonBleStopped[] = "stopped";
+constexpr char kJsonBleNoEventLoop[] = "no_event_loop";
 
 /// Name of the member with the state of the Bluetooth module.
 constexpr char kJsonBtField[] = "bt";

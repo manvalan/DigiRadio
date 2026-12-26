@@ -4467,6 +4467,12 @@ target_link_libraries(protocomm_link_tests PRIVATE ble_shell_logic
   GTest::gtest_main)
 add_test(NAME protocomm_link_tests COMMAND protocomm_link_tests)
 
+add_executable(ble_stack_down_tests ble_shell/ble_stack_down_tests.cpp)
+target_include_directories(ble_stack_down_tests PRIVATE ble_maint)
+target_link_libraries(ble_stack_down_tests PRIVATE ble_shell_logic
+  GTest::gtest_main)
+add_test(NAME ble_stack_down_tests COMMAND ble_stack_down_tests)
+
 add_executable(ble_endpoint_table_tests
   ble_shell/ble_endpoint_table_tests.cpp)
 target_link_libraries(ble_endpoint_table_tests PRIVATE ble_shell_logic
@@ -5350,9 +5356,19 @@ foreach(up_test network_up_starter application_network_up)
 endforeach()
 
 # ---- a network that does not start ----
-foreach(stack_test stack_retry_policy application_network)
+foreach(stack_test stack_retry_policy application_network
+    health_event_loop)
   add_executable(${stack_test}_tests boot_core/${stack_test}_tests.cpp)
   target_link_libraries(${stack_test}_tests PRIVATE boot_core
     GTest::gtest_main)
   add_test(NAME ${stack_test}_tests COMMAND ${stack_test}_tests)
 endforeach()
+
+# ---- every combination of the pieces of the network start that fail ----
+add_executable(stack_down_table_tests main_glue/stack_down_table_tests.cpp)
+target_include_directories(stack_down_table_tests PRIVATE
+  boot_core boot_shell ble_maint ble_shell ../main
+  ../components/composition/include ../components/recovery_shell/include)
+target_link_libraries(stack_down_table_tests PRIVATE boot_core
+  boot_shell_fakes setup_ap_policy ble_shell_logic GTest::gtest_main)
+add_test(NAME stack_down_table_tests COMMAND stack_down_table_tests)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BD7-10ED-5A17-36A5
+// uses-cert: stamp-file GOLD 837C-B759-A769-94CC
 /// @file
 /// Whether the network stack started, shared between the start that asks for
 /// it and the health cards that show it.
@@ -31,6 +31,20 @@ constexpr auto kNetworkStackStatusNames = std::to_array<std::string_view>({
     kJsonStackStarted,
     kJsonStackFailed,
     kJsonStackRetrying,
+});
+
+/// Whether the default event loop exists.
+enum class EventLoopStatus : std::uint8_t {
+    /// It exists, or was not asked for yet.
+    Ready,
+    /// It could not be created.
+    Failed,
+};
+
+/// Names of the states in JSON, in the order of EventLoopStatus.
+constexpr auto kEventLoopStatusNames = std::to_array<std::string_view>({
+    kJsonEventLoopReady,
+    kJsonStackFailed,
 });
 
 /// What the start of the application server gave.
@@ -90,7 +104,7 @@ private:
 };
 
 /// The status and the failed starts, as a health card shows them.
-// uses-cert: stamp GOLD AEA0-8F1E-5125-86A1
+// uses-cert: stamp GOLD F3C7-D558-2B49-1003
 struct NetworkStackReport {
     /// What the last start gave.
     NetworkStackStatus status = NetworkStackStatus::Started;
@@ -98,11 +112,13 @@ struct NetworkStackReport {
     StackAttempts attempts{};
     /// What the start of the application server gave.
     AppServerStatus appServer = AppServerStatus::Waiting;
+    /// Whether the default event loop exists.
+    EventLoopStatus eventLoop = EventLoopStatus::Ready;
 };
 
 /// The status, written by the main and confirm tasks and read by the HTTP
 /// and BLE tasks.
-// uses-cert: stamp GOLD 3536-CE59-24B0-0D11
+// uses-cert: stamp GOLD 90C7-AA10-CA9C-496A
 class NetworkStackStatusCell {
 public:
     /// Starts at Started: nothing has failed before the start.
@@ -118,6 +134,12 @@ public:
     /// The failed starts last published.
     [[nodiscard]] StackAttempts attempts() const noexcept;
 
+    /// Publishes whether the default event loop exists.
+    void setEventLoop(EventLoopStatus status) noexcept;
+
+    /// The state of the event loop last published.
+    [[nodiscard]] EventLoopStatus eventLoop() const noexcept;
+
     /// Publishes what the start of the application server gave.
     void setAppServer(AppServerStatus status) noexcept;
 
@@ -128,6 +150,7 @@ private:
     std::atomic<NetworkStackStatus> status_{NetworkStackStatus::Started};
     std::atomic<StackAttempts> attempts_{};
     std::atomic<AppServerStatus> appServer_{AppServerStatus::Waiting};
+    std::atomic<EventLoopStatus> eventLoop_{EventLoopStatus::Ready};
 };
 
 /// What a task asks before it uses the network: lwIP asserts, and the

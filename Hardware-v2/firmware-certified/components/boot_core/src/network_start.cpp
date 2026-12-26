@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB94-64CB-B5A4-58A8
+// uses-cert: stamp-file GOLD D507-A55E-7DAB-573F
 /// @file
 /// Steps of the network start and of its retries.
 
@@ -114,7 +114,7 @@ void NetworkStart::connectWifi()
 
 /// A stack that is up stays Started for an image on trial, whatever the
 /// server did.
-// uses-cert: stamp GOLD 35EB-5D5C-1CD4-9140
+// uses-cert: stamp GOLD D32A-56B5-B8A7-CBC0
 void NetworkStart::publish() noexcept
 {
     NetworkStackStatus status = NetworkStackStatus::Started;
@@ -123,6 +123,9 @@ void NetworkStart::publish() noexcept
     } else if (!stackUp_) {
         status = NetworkStackStatus::Failed;
     }
+    services_.stackStatus.setEventLoop(services_.stack.eventLoopReady()
+                                           ? EventLoopStatus::Ready
+                                           : EventLoopStatus::Failed);
     services_.stackStatus.set(status, policy_.attempts());
 }
 

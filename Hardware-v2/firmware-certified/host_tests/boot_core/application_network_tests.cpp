@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E04-2CEF-548B-4AE4
+// uses-cert: stamp-file GOLD 9729-9043-4AA1-3486
 /// @file
 /// Host tests of a network that does not start: a confirmed image stays and
 /// retries from the failed step, an image on trial leaves as before.
@@ -253,4 +253,27 @@ TEST_F(ApplicationNetworkTest, RetryDoesNotRunInMinimalMode)
     static_cast<void>(app.confirmTick(at(boot_test::kOneHourMs)));
     EXPECT_EQ(log_.countOf("stack.start"), 1U);
     EXPECT_EQ(log_.countOf("wifiTask.start.dormant"), 0U);
+}
+
+/// A netif that failed alone leaves the loop, and health says so.
+// uses-cert: stamp GOLD 6482-C5AE-FE08-E764
+TEST_F(ApplicationNetworkTest, StackFailureWithTheLoopUpSaysReady)
+{
+    network_.stack.failStart();
+    auto app = application();
+    startAndTick(app);
+    EXPECT_EQ(network_.stackStatus.eventLoop(),
+              boot::EventLoopStatus::Ready);
+}
+
+/// A loop that could not be created is told as failed, until a retry.
+// uses-cert: stamp GOLD 3200-E32F-D21E-71DE
+TEST_F(ApplicationNetworkTest, LoopFailureIsPublished)
+{
+    network_.stack.failLoop();
+    auto app = application();
+    startAndTick(app);
+    EXPECT_EQ(network_.stackStatus.eventLoop(),
+              boot::EventLoopStatus::Failed);
+    expectNoSwitch();
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 783C-70C7-2164-A3F2
+// uses-cert: stamp-file GOLD 153A-76DE-2DCB-CACC
 /// @file
 /// The atomic cell of the network stack status.
 
@@ -6,7 +6,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 026E-2FD0-C0CE-C86A
+// uses-cert: stamp GOLD B6FC-9FD1-B768-E0BD
 void NetworkStackStatusCell::set(NetworkStackStatus status,
                                  StackAttempts attempts) noexcept
 {
@@ -14,28 +14,40 @@ void NetworkStackStatusCell::set(NetworkStackStatus status,
     status_.store(status, std::memory_order_relaxed);
 }
 
-// uses-cert: stamp GOLD 7779-0EE0-49C9-E10C
+// uses-cert: stamp GOLD 15F2-FEE1-224F-6D4D
 NetworkStackStatus NetworkStackStatusCell::get() const noexcept
 {
     return status_.load(std::memory_order_relaxed);
 }
 
-// uses-cert: stamp GOLD CF40-3C7D-CBB3-2977
+// uses-cert: stamp GOLD FAAF-7886-73FE-7016
 StackAttempts NetworkStackStatusCell::attempts() const noexcept
 {
     return attempts_.load(std::memory_order_relaxed);
 }
 
-// uses-cert: stamp GOLD 68FA-C3D7-E23A-5F1D
+// uses-cert: stamp GOLD AFE6-834F-11E1-71E5
 void NetworkStackStatusCell::setAppServer(AppServerStatus status) noexcept
 {
     appServer_.store(status, std::memory_order_relaxed);
 }
 
-// uses-cert: stamp GOLD DC09-417C-01A5-0970
+// uses-cert: stamp GOLD 9F1D-3210-559F-F345
 AppServerStatus NetworkStackStatusCell::appServer() const noexcept
 {
     return appServer_.load(std::memory_order_relaxed);
+}
+
+// uses-cert: stamp GOLD 4555-A096-E197-CE56
+void NetworkStackStatusCell::setEventLoop(EventLoopStatus status) noexcept
+{
+    eventLoop_.store(status, std::memory_order_release);
+}
+
+// uses-cert: stamp GOLD 050A-626D-2088-F120
+EventLoopStatus NetworkStackStatusCell::eventLoop() const noexcept
+{
+    return eventLoop_.load(std::memory_order_acquire);
 }
 
 }  // namespace boot

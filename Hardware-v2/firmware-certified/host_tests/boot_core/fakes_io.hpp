@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 85CC-82CB-29F2-9DDB
+// uses-cert: stamp-file GOLD 2AD8-7D62-EA73-5FF8
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -416,7 +416,7 @@ private:
 };
 
 /// Network stack that records each start.
-// uses-cert: stamp GOLD B935-E7BF-580B-D569
+// uses-cert: stamp GOLD 88C6-5F4F-1B72-8F3D
 class FakeNetworkStack : public boot::INetworkStack {
 public:
     /// Binds the stack to the shared call log.
@@ -427,9 +427,21 @@ public:
     // uses-cert: stamp GOLD C4A1-9B4A-729B-ECAE
     void failStart() noexcept { failing_ = true; }
 
+    /// Makes every later start fail, with no event loop.
+    // uses-cert: stamp GOLD 5939-046A-B66B-562A
+    void failLoop() noexcept
+    {
+        failing_ = true;
+        loopless_ = true;
+    }
+
     /// Makes every later start succeed again.
     // uses-cert: stamp GOLD E348-83EF-B92C-CC0D
     void healStart() noexcept { failing_ = false; }
+
+    /// The loop exists unless the test lost it.
+    // uses-cert: stamp GOLD E014-2374-7A95-9EF8
+    bool eventLoopReady() const noexcept override { return !loopless_; }
 
     /// Records the start.
     // uses-cert: stamp GOLD C5DA-A931-6004-D98A
@@ -445,6 +457,7 @@ public:
 private:
     CallLog& log_;
     bool failing_ = false;
+    bool loopless_ = false;
 };
 
 /// Port of what starts with the network, that records each call.

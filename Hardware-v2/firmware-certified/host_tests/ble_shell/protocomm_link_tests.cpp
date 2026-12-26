@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 9304-1FFA-67F1-E607
+// uses-cert: stamp-file GOLD 39ED-7794-6FA1-A50E
 /// @file
 /// Host tests of the order in which the maintenance link is set up and taken
 /// down.
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -15,11 +16,13 @@
 namespace {
 
 using ble_maint::AdvertisingMode;
+using ble_maint::TransportError;
 using ble_shell_test::LinkFixture;
 
 /// The calls of a start that works.
 const std::vector<std::string> kStartCalls{
     "create",
+    "register",
     "startBle",
     "setVersion",
     "setSecurity",
@@ -27,8 +30,7 @@ const std::vector<std::string> kStartCalls{
     "addEndpoint.wifi-set",
     "addEndpoint.safe-restart",
     "addEndpoint.bt-status",
-    "addEndpoint.bt-pair",
-    "register"};
+    "addEndpoint.bt-pair"};
 
 /// The calls of a stop.
 const std::vector<std::string> kStopCalls{"unregister", "stopBle", "destroy"};
@@ -105,17 +107,94 @@ TEST_F(LinkFixture, ARefusedStopIsNotClean)
     EXPECT_FALSE(link_.stoppedCleanly());
 }
 
-/// A step that fails after the start fails the start, and the stack is taken
-/// down there and then.
-// uses-cert: stamp GOLD BBCA-7EC0-22B4-3C37
-TEST_F(LinkFixture, AFailedStepFailsTheStartAndStops)
+/// Without the event loop the handler is refused: the BLE is never started
+/// and the reason says why.
+// uses-cert: stamp GOLD 86D3-B0C9-25D5-DD36
+TEST_F(LinkFixture, WithoutTheEventLoopTheBleIsNeverStarted)
+{
+    log_.refused.insert("register");
+
+    const auto started = link_.start(record());
+
+    ASSERT_FALSE(started.has_value());
+    EXPECT_EQ(started.error(), TransportError::NoEventLoop);
+    EXPECT_EQ(log_.calls,
+              (std::vector<std::string>{"create", "register", "destroy"}));
+}
+
+/// A start of the BLE that is refused leaves nothing running to stop.
+// uses-cert: stamp GOLD 017C-182A-39C1-4781
+TEST_F(LinkFixture, ARefusedBleStartReleasesWithoutStopping)
+{
+    log_.refused.insert("startBle");
+
+    const auto started = link_.start(record());
+
+    ASSERT_FALSE(started.has_value());
+    EXPECT_EQ(started.error(), TransportError::StartFailed);
+    EXPECT_EQ(log_.calls, (std::vector<std::string>{
+                              "create", "register", "startBle", "unregister",
+                              "destroy"}));
+}
+
+/// A step that fails after the BLE started does not stop it there and then.
+// uses-cert: stamp GOLD 4B0D-5281-174E-AF47
+TEST_F(LinkFixture, AFailedStepDoesNotStopBeforeTheHostSynced)
 {
     log_.refused.insert("setSecurity");
 
     EXPECT_FALSE(link_.start(record()).has_value());
+    EXPECT_FALSE(link_.start(record()).has_value());
+    const auto off = advertise(AdvertisingMode::Off);
+    link_.stop();
 
-    EXPECT_EQ(log_.calls, (std::vector<std::string>{
-                              "create", "startBle", "setVersion",
-                              "setSecurity", "unregister", "stopBle",
-                              "destroy"}));
+    ASSERT_FALSE(off.has_value());
+    EXPECT_EQ(off.error(), TransportError::NotReady);
+    EXPECT_EQ(log_.countOf("create"), 1);
+    EXPECT_EQ(log_.countOf("stopBle"), 0);
+}
+
+/// Once the host has synchronised the next call takes the stack down, and a
+/// new start follows.
+// uses-cert: stamp GOLD 4618-AF36-E130-9EB8
+TEST_F(LinkFixture, AFailedStackIsStoppedOnceTheHostSynced)
+{
+    log_.refused.insert("setSecurity");
+    EXPECT_FALSE(link_.start(record()).has_value());
+    log_.refused.clear();
+    log_.synced = true;
+    log_.calls.clear();
+
+    ASSERT_TRUE(link_.start(record()).has_value());
+
+    ASSERT_GT(log_.calls.size(), kStopCalls.size());
+    EXPECT_TRUE(std::equal(kStopCalls.begin(), kStopCalls.end(),
+                           log_.calls.begin()));
+    EXPECT_EQ(log_.countOf("create"), 1);
+}
+
+/// A stack that did not come up does not pass for one that advertises.
+// uses-cert: stamp GOLD A7E2-126C-3514-6CEE
+TEST_F(LinkFixture, AFailedStackDoesNotAdvertise)
+{
+    log_.refused.insert("setSecurity");
+    EXPECT_FALSE(link_.start(record()).has_value());
+
+    EXPECT_FALSE(advertise(AdvertisingMode::Fast).has_value());
+}
+
+/// A healthy stack is not stopped before the host synchronised either.
+// uses-cert: stamp GOLD F88C-E85E-4C56-692A
+TEST_F(LinkFixture, OffRightAfterTheStartWaitsForTheHost)
+{
+    ASSERT_TRUE(link_.start(record()).has_value());
+
+    const auto off = advertise(AdvertisingMode::Off);
+
+    ASSERT_FALSE(off.has_value());
+    EXPECT_EQ(off.error(), TransportError::NotReady);
+    EXPECT_EQ(log_.countOf("stopBle"), 0);
+    log_.synced = true;
+    EXPECT_TRUE(advertise(AdvertisingMode::Off).has_value());
+    EXPECT_EQ(log_.countOf("stopBle"), 1);
 }
