@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B9FF-4266-41D0-B7D1
+// uses-cert: stamp-file GOLD 7238-9C30-C3F6-76A0
 /// @file
 /// Equalizer of the audio profile over the DSP task.
 
@@ -34,7 +34,7 @@ api::EqBandView shown(const dsp::EqBandSetting& band)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 45CF-6805-CF4A-9B87
+// uses-cert: stamp GOLD EEF0-B0DE-5C76-0098
 std::expected<SoundView, api::PortFailure> DspSound::current() const
 {
     const dsp::SoundSettings wanted = snapshot_.latest().sound;
@@ -50,7 +50,7 @@ std::expected<SoundView, api::PortFailure> DspSound::current() const
     });
 }
 
-// uses-cert: stamp GOLD 96A2-4F7D-5473-815D
+// uses-cert: stamp GOLD 5E59-2AEF-441D-B7D3
 std::expected<void, api::PortFailure> DspSound::apply(const SoundView& sound)
 {
     return factory_.current()
@@ -67,7 +67,7 @@ std::expected<void, api::PortFailure> DspSound::apply(const SoundView& sound)
 }
 
 /// The settings asked for the bands of the profile.
-// uses-cert: stamp GOLD D538-BB34-571F-FA9C
+// uses-cert: stamp GOLD D0AB-17CF-2734-6BC4
 std::expected<dsp::ProfileBands, api::PortFailure> DspSound::bandsOf(
     const SoundView& sound)
 {
@@ -85,7 +85,7 @@ std::expected<dsp::ProfileBands, api::PortFailure> DspSound::bandsOf(
 }
 
 /// None for a band sent as the program ships it.
-// uses-cert: stamp GOLD 6341-E99E-B6FD-52A2
+// uses-cert: stamp GOLD E17F-6A0C-16B8-A468
 std::expected<dsp::EqStageSetting, api::PortFailure> DspSound::settingOf(
     std::size_t band, const api::EqBandView& asked)
 {
@@ -104,7 +104,7 @@ std::expected<dsp::EqStageSetting, api::PortFailure> DspSound::settingOf(
 }
 
 /// Commands the change, unless it is what is wanted already.
-// uses-cert: stamp GOLD 0013-25A6-2906-4FE0
+// uses-cert: stamp GOLD 8B36-67E9-BEA3-00B3
 std::expected<void, api::PortFailure> DspSound::send(
     const dsp::ProfileBands& bands)
 {
@@ -113,7 +113,7 @@ std::expected<void, api::PortFailure> DspSound::send(
                    wanted.eq.begin() + dsp::kEqFirstProfileStage)) {
         return {};
     }
-    return carryOut(mailbox_, dsp::ChangeFeature{bands}, kSoundCommandTimeout)
+    return carryOut(mailbox_, dsp::ChangeFeature{bands}, kCurveCommandTimeout)
         .transform_error(portFailureOf);
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA56-E9AF-8C1A-F7A2
+// uses-cert: stamp-file GOLD C3ED-1949-B0E2-16FD
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -13,10 +13,6 @@
 #include "core/quantity.hpp"
 
 namespace dsp_ports {
-
-/// Longest wait for the DSP task to answer one command of source or volume
-/// sent by the audio control of the HTTP layer.
-constexpr std::chrono::milliseconds kCommandTimeout{900};
 
 /// Longest wait of a mute or unmute command of a change of source.
 constexpr std::chrono::milliseconds kSwitchCommandTimeout{250};
@@ -33,8 +29,7 @@ constexpr std::chrono::milliseconds kSwitchCommandTimeout{250};
 constexpr std::chrono::milliseconds kRouteCommandTimeout{430};
 
 /// Longest wait for the answer to a change of the sound: a few ticks of the
-/// task, its writes included. With two commands of kCommandTimeout, the most
-/// one call needs, it stays within the reply time of the HTTP ports.
+/// task, its writes included.
 constexpr std::chrono::milliseconds kSoundCommandTimeout{180};
 
 /// Longest wait for a change of strips or of scene. Worst case measured on
@@ -43,10 +38,13 @@ constexpr std::chrono::milliseconds kSoundCommandTimeout{180};
 /// the optical power and the tick that takes the command: 634 ms.
 constexpr std::chrono::milliseconds kSceneCommandTimeout{700};
 
-/// Longest wait for a change of curve (command_timing_tests): ten stages
-/// loaded and read back, the cross of the banks and, failing, the way back,
-/// with the tick that takes the command: 177 ms.
-constexpr std::chrono::milliseconds kCurveCommandTimeout{250};
+/// Longest wait for a change of curve, from the equalizer or from the bands
+/// of the profile (command_timing_tests): ten stages loaded and read back,
+/// the cross of the banks and, failing, the way back, with the tick that
+/// takes the command: 177 ms on the bench. A board takes longer than the
+/// bench says, by an amount not measured: 400 ms is provisional until the
+/// longest command time is read on a board.
+constexpr std::chrono::milliseconds kCurveCommandTimeout{400};
 
 /// Longest wait for a correction (command_timing_tests): the mute, eight
 /// stages and, failing, the old correction again, with the tick that takes
