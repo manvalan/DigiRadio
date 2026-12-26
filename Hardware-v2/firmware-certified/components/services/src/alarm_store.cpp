@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4803-89DA-9230-22CA
+// uses-cert: stamp-file GOLD A15E-8545-1F11-FC89
 /// @file
 /// Loading and saving of the alarms.
 
@@ -6,6 +6,7 @@
 
 #include <expected>
 #include <mutex>
+#include <span>
 #include <string_view>
 #include <utility>
 
@@ -66,10 +67,10 @@ AlarmsResetConfirmation::create(std::string_view text)
     return AlarmsResetConfirmation{};
 }
 
-// uses-cert: stamp GOLD 5525-F36E-EB57-B179
+// uses-cert: stamp GOLD 0438-A440-7DE5-1E00
 AlarmStore::AlarmStore(IKeyValueStore& store) : store_(store) {}
 
-// uses-cert: stamp GOLD DB42-0EF7-2B2B-B71D
+// uses-cert: stamp GOLD 7C31-336E-7D07-9C74
 std::expected<void, AlarmStoreError> AlarmStore::load()
 {
     const std::lock_guard lock(mutex_);
@@ -85,33 +86,33 @@ std::expected<void, AlarmStoreError> AlarmStore::load()
     return std::unexpected(saved.error());
 }
 
-// uses-cert: stamp GOLD E50A-0D62-520E-C5D1
+// uses-cert: stamp GOLD 942C-7516-E65E-FA77
 AlarmStoreCondition AlarmStore::condition() const
 {
     const std::lock_guard lock(mutex_);
     return condition_;
 }
 
-// uses-cert: stamp GOLD 3FEB-95AB-DE50-C8D2
+// uses-cert: stamp GOLD F0E1-9CEA-115F-67B4
 AlarmSchedule AlarmStore::snapshot() const
 {
     const std::lock_guard lock(mutex_);
     return schedule_;
 }
 
-// uses-cert: stamp GOLD 4EB5-C26D-1885-0303
+// uses-cert: stamp GOLD 664D-37FA-C948-9FCE
 std::expected<void, AlarmStoreError> AlarmStore::add(const Alarm& alarm)
 {
     return change([&alarm](AlarmSchedule& next) { return next.add(alarm); });
 }
 
-// uses-cert: stamp GOLD 83E3-C739-5F39-B17A
+// uses-cert: stamp GOLD 9234-7F92-4F1B-8672
 std::expected<void, AlarmStoreError> AlarmStore::remove(AlarmId id)
 {
     return change([id](AlarmSchedule& next) { return next.remove(id); });
 }
 
-// uses-cert: stamp GOLD 66F2-6EAE-E9D6-E37F
+// uses-cert: stamp GOLD 867F-A59F-7498-2330
 std::expected<void, AlarmStoreError> AlarmStore::replace(AlarmId id,
                                                          const Alarm& alarm)
 {
@@ -120,7 +121,17 @@ std::expected<void, AlarmStoreError> AlarmStore::replace(AlarmId id,
     });
 }
 
-// uses-cert: stamp GOLD 6202-437D-1439-CB66
+// uses-cert: stamp GOLD 0A45-9653-AF3A-5B87
+std::expected<void, AlarmStoreError> AlarmStore::replaceAll(
+    std::span<const Alarm> alarms)
+{
+    return change([alarms](AlarmSchedule& next) {
+        return next.replaceAll(alarms).transform(
+            [&next](const AlarmSchedule& table) { next = table; });
+    });
+}
+
+// uses-cert: stamp GOLD ED3F-5471-55AA-9033
 std::expected<void, AlarmStoreError> AlarmStore::resetUnreadable(
     AlarmsResetConfirmation /*confirmation*/)
 {
@@ -136,7 +147,7 @@ std::expected<void, AlarmStoreError> AlarmStore::resetUnreadable(
 }
 
 template <typename Edit>
-// uses-cert: stamp GOLD C049-AFC2-37DA-02E0
+// uses-cert: stamp GOLD ACDE-5697-81F9-786C
 std::expected<void, AlarmStoreError> AlarmStore::change(Edit edit)
 {
     const std::lock_guard lock(mutex_);
@@ -150,7 +161,7 @@ std::expected<void, AlarmStoreError> AlarmStore::change(Edit edit)
     return commit(std::move(next));
 }
 
-// uses-cert: stamp GOLD ADB6-7B5B-7E66-5C9C
+// uses-cert: stamp GOLD 545D-BFAD-845A-C529
 std::expected<void, AlarmStoreError> AlarmStore::commit(AlarmSchedule next)
 {
     if (!store_.write(StoreKey::Alarms, AlarmScheduleCodec::encode(next))) {

@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 0FC3-91C2-3BA0-274A
+// uses-cert: stamp-file GOLD B8A9-AE74-4BD2-9F26
 /// @file
 /// Port to the saved table of alarms.
 #pragma once
 
 #include <cstdint>
 #include <expected>
+#include <span>
 #include <string_view>
 
 #include "svc/alarm_schedule.hpp"
@@ -38,7 +39,7 @@ private:
 
 /// The saved alarms. Any task may call it; a change that returns success is
 /// durable. Unless the table is Loaded every change is refused.
-// uses-cert: stamp GOLD 8809-D051-A685-9075
+// uses-cert: stamp GOLD 279F-0F38-5F22-60A2
 class IAlarmStore {
 public:
     /// Lets the concrete store release its resources.
@@ -64,6 +65,11 @@ public:
     /// Puts an alarm in place of the one with this identity.
     [[nodiscard]] virtual std::expected<void, AlarmStoreError> replace(
         AlarmId id, const Alarm& alarm) = 0;
+
+    /// Puts these alarms in place of the table, in one write; see
+    /// AlarmSchedule::replaceAll for the identities.
+    [[nodiscard]] virtual std::expected<void, AlarmStoreError> replaceAll(
+        std::span<const Alarm> alarms) = 0;
 
     /// Replaces an Unreadable table with an empty one; in any other
     /// condition it is NotUnreadable and writes nothing.

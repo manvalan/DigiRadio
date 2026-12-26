@@ -5364,3 +5364,17 @@ add_test(NAME alarm_journal_store_tests COMMAND alarm_journal_store_tests)
 add_executable(alarm_store_tests services/alarm_store_tests.cpp)
 target_link_libraries(alarm_store_tests PRIVATE svc_alarms GTest::gtest_main)
 add_test(NAME alarm_store_tests COMMAND alarm_store_tests)
+
+add_executable(alarm_store_replace_all_tests
+  services/alarm_store_replace_all_tests.cpp)
+target_link_libraries(alarm_store_replace_all_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_store_replace_all_tests
+  COMMAND alarm_store_replace_all_tests)
+
+find_package(Threads REQUIRED)
+add_executable(alarm_store_thread_tests
+  services/alarm_store_thread_tests.cpp)
+target_link_libraries(alarm_store_thread_tests PRIVATE svc_alarms
+  GTest::gtest_main Threads::Threads)
+add_test(NAME alarm_store_thread_tests COMMAND alarm_store_thread_tests)

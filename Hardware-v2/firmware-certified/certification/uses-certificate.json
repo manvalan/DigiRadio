@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4197
+      "gold": 4199
     },
     "class": {
-      "gold": 4762
+      "gold": 4763
     },
     "function": {
-      "gold": 18577
+      "gold": 18589
     }
   },
   "failures": {},
@@ -342661,12 +342661,12 @@
       "path": "components/services/include/svc/alarm_store.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        62
+        2,
+        70
       ],
-      "sha256": "35afa31eefc232ad268417bbf7570a76817861b5048238a4f9043c4b683aafc8",
+      "sha256": "eb4543430a1a435e4f754d8ebe6c725ee4e6c108bfc1b1c2bc7ae44254af33b5",
       "metrics": {
-        "length_lines": 62,
+        "length_lines": 68,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -342677,7 +342677,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "ACCA-0EBC-9572-F6D2",
+      "stamp": "48FE-A60D-FB0B-F958",
       "children": [
         {
           "kind": "class",
@@ -342685,24 +342685,24 @@
           "path": "components/services/include/svc/alarm_store.hpp",
           "language": "cpp",
           "lines": [
-            15,
-            60
+            18,
+            68
           ],
-          "sha256": "f6d5a598dba121f5b07c9fcb8b8f7e9f447a9d9e64178d621de7c3122a241a50",
+          "sha256": "f189877242c30dfc42962cdbf84e1784004e10ac3c8bb3c1506ebc5d7877ae80",
           "metrics": {
             "field_count": 4,
-            "method_count": 10,
-            "length_lines": 46,
+            "method_count": 11,
+            "length_lines": 51,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 17
+            "weighted_complexity": 18
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6925-C6D6-6A83-B50A",
+          "stamp": "7B5F-9646-DAFC-69B1",
           "children": []
         }
       ]
@@ -342738,12 +342738,12 @@
       "path": "components/services/include/svc/alarm_store_port.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        71
+        2,
+        80
       ],
-      "sha256": "1a8af5f518e1d0866a2a8af024d773c8b7b185158a2bc2bdcea897fc3c501cbd",
+      "sha256": "031a76bdfdf17f741474095ef144345ff476e139b5e9a7e4d2ab849fa63a513a",
       "metrics": {
-        "length_lines": 71,
+        "length_lines": 77,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -342754,7 +342754,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0FC3-91C2-3BA0-274A",
+      "stamp": "B8A9-AE74-4BD2-9F26",
       "children": [
         {
           "kind": "class",
@@ -342762,8 +342762,8 @@
           "path": "components/services/include/svc/alarm_store_port.hpp",
           "language": "cpp",
           "lines": [
-            25,
-            35
+            28,
+            38
           ],
           "sha256": "0e0d63bdd50a35c79190b6825fd8cb373d33a4b4cbdc53789ab2f5bea4ad2ceb",
           "metrics": {
@@ -342788,14 +342788,14 @@
           "path": "components/services/include/svc/alarm_store_port.hpp",
           "language": "cpp",
           "lines": [
-            39,
-            69
+            43,
+            78
           ],
-          "sha256": "9619a1d02526f16b6193a1315fb7274b4231e207165af79327f53bda53f3ffda",
+          "sha256": "7081a9cf02be35a1d0c87a836c4cf39be686e640b6c7a58e733e70ca475b537f",
           "metrics": {
             "field_count": 0,
-            "method_count": 8,
-            "length_lines": 31,
+            "method_count": 9,
+            "length_lines": 36,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -342805,7 +342805,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8809-D051-A685-9075",
+          "stamp": "279F-0F38-5F22-60A2",
           "children": []
         }
       ]
@@ -351162,12 +351162,12 @@
       "path": "components/services/src/alarm_store.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        148
+        2,
+        174
       ],
-      "sha256": "b8f817db95a4b3440a9837f3ceaeef96d9d86ee6770a886a17934c260daa986d",
+      "sha256": "ffdcf3e660e3e124b237f97d9363c80370bd30dee2d0714d57562e5778b94c09",
       "metrics": {
-        "length_lines": 148,
+        "length_lines": 158,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -351178,7 +351178,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4803-89DA-9230-22CA",
+      "stamp": "A15E-8545-1F11-FC89",
       "children": [
         {
           "kind": "function",
@@ -351186,8 +351186,8 @@
           "path": "components/services/src/alarm_store.cpp",
           "language": "cpp",
           "lines": [
-            18,
-            23
+            21,
+            26
           ],
           "sha256": "f9cd173e8bbc50eca8a632d493d7db093af9ff196dfcc005fb97bbd67a34fd91",
           "metrics": {
@@ -351221,8 +351221,8 @@
           "path": "components/services/src/alarm_store.cpp",
           "language": "cpp",
           "lines": [
-            26,
-            30
+            30,
+            34
           ],
           "sha256": "9d3d90e7ede23f86ebb7794b0927e8667dcb233d1d13c3021613850c97eea90d",
           "metrics": {
@@ -351256,8 +351256,8 @@
           "path": "components/services/src/alarm_store.cpp",
           "language": "cpp",
           "lines": [
-            33,
-            51
+            38,
+            56
           ],
           "sha256": "1ab0d7d5effbe4b751191f9eb1338e68bce22f0618e5794c96ffe09e0feed263",
           "metrics": {
@@ -351291,8 +351291,8 @@
           "path": "components/services/src/alarm_store.cpp",
           "language": "cpp",
           "lines": [
-            56,
-            62
+            62,
+            68
           ],
           "sha256": "4bb33d352ee621b1fb62b21314674ccda2590f74f2a7a3a746534592abd62fdb",
           "metrics": {
@@ -351326,18 +351326,18 @@
           "path": "components/services/src/alarm_store.cpp",
           "language": "cpp",
           "lines": [
-            64,
-            146
+            71,
+            172
           ],
-          "sha256": "ea95a2afd6c02caf70f8ddccf5d2dbc817ccb94f36062c13132071934e5bb447",
+          "sha256": "08540007202da725c27ebb3119504e0c4f7188fd5260d83ba628828c86612208",
           "metrics": {
-            "length_lines": 83
+            "length_lines": 92
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CE82-CFB4-39CA-96EE",
+          "stamp": "B1FA-E772-C324-2A26",
           "children": [
             {
               "kind": "function",
@@ -351345,10 +351345,10 @@
               "path": "components/services/src/alarm_store.cpp",
               "language": "cpp",
               "lines": [
-                64,
-                64
+                71,
+                71
               ],
-              "sha256": "579d77f0f9a132b3f2613279c96bdbf50a01d272d97a02d916973c70e2c4bc32",
+              "sha256": "ed1daef7a0ac55ade5070bb7322153c56ac79c22f5988b8959841e07ad688385",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -351371,7 +351371,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "5525-F36E-EB57-B179",
+              "stamp": "0438-A440-7DE5-1E00",
               "children": []
             },
             {
@@ -351380,10 +351380,10 @@
               "path": "components/services/src/alarm_store.cpp",
               "language": "cpp",
               "lines": [
-                66,
-                79
+                74,
+                87
               ],
-              "sha256": "8f02855082736fc36505970f19731a305d91322f9bf5e6cdb8978b35a331cdc9",
+              "sha256": "3de380ff05ab1b42a8f02f4ab9d998017e19ef19fb589258c19b8a850d97f361",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 0,
@@ -351406,7 +351406,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "DB42-0EF7-2B2B-B71D",
+              "stamp": "7C31-336E-7D07-9C74",
               "children": []
             },
             {
@@ -351415,10 +351415,10 @@
               "path": "components/services/src/alarm_store.cpp",
               "language": "cpp",
               "lines": [
-                81,
-                85
+                90,
+                94
               ],
-              "sha256": "7ef39154952a0f7eaa240006944977472a163f90b00c8455b555dc4d3ab71a4c",
+              "sha256": "55323c21c9b6d8c1868481585facfb03d5bf350205b25b02227e007021f90ba1",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -351441,7 +351441,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "E50A-0D62-520E-C5D1",
+              "stamp": "942C-7516-E65E-FA77",
               "children": []
             },
             {
@@ -351450,10 +351450,10 @@
               "path": "components/services/src/alarm_store.cpp",
               "language": "cpp",
               "lines": [
-                87,
-                91
+                97,
+                101
               ],
-              "sha256": "490b87147f16020b43a4c57e8a8fd1a37c11e6ca1bed30c2c84b3158ba5c8273",
+              "sha256": "5e4f70963cbb86a0e31aa28caadc4600a090ece93aeda1561e287cd82860c270",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -351476,7 +351476,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3FEB-95AB-DE50-C8D2",
+              "stamp": "F0E1-9CEA-115F-67B4",
               "children": []
             },
             {
@@ -351485,10 +351485,10 @@
               "path": "components/services/src/alarm_store.cpp",
               "language": "cpp",
               "lines": [
-                93,
-                96
+                104,
+                107
               ],
-              "sha256": "a2625d2c329b3263839c5526f7467aca88b1676e3e40a13ad4df727942daefb5",
+              "sha256": "7d2d51b320017ac43684ded243ee723137ad27f9234b5b5e06586691c9f6f5ab",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -351511,7 +351511,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "4EB5-C26D-1885-0303",
+              "stamp": "664D-37FA-C948-9FCE",
               "children": []
             },
             {
@@ -351520,10 +351520,10 @@
               "path": "components/services/src/alarm_store.cpp",
               "language": "cpp",
               "lines": [
-                98,
-                101
+                110,
+                113
               ],
-              "sha256": "084c8733505eabe72f57bb2a7913bf6d8c79f47869cd69f46676000e5d2fb40e",
+              "sha256": "7fe97967eedab6537a46d38edd0affd1fe6c5a044c326d29abeb493df2217be1",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -351546,7 +351546,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "83E3-C739-5F39-B17A",
+              "stamp": "9234-7F92-4F1B-8672",
               "children": []
             },
             {
@@ -351555,10 +351555,10 @@
               "path": "components/services/src/alarm_store.cpp",
               "language": "cpp",
               "lines": [
-                103,
-                109
+                116,
+                122
               ],
-              "sha256": "67162ab43ddb2fb06d03d622b73fd8be3837b8f7c123f7ce8905173bd4a07a9a",
+              "sha256": "7aca97d0c87d8f1ceb49246dbca83ecc0a3aa0ffad1ecd56c8876014e7226ac5",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 2,
@@ -351581,7 +351581,42 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "66F2-6EAE-E9D6-E37F",
+              "stamp": "867F-A59F-7498-2330",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::AlarmStore::replaceAll",
+              "path": "components/services/src/alarm_store.cpp",
+              "language": "cpp",
+              "lines": [
+                125,
+                132
+              ],
+              "sha256": "8e1a91cb1bed62380b9752f6f2c6f8414fc240e04b51db830c113ca138da9f40",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0A45-9653-AF3A-5B87",
               "children": []
             },
             {
@@ -351590,10 +351625,10 @@
               "path": "components/services/src/alarm_store.cpp",
               "language": "cpp",
               "lines": [
-                111,
-                123
+                135,
+                147
               ],
-              "sha256": "e63665ddaef5acf0861441f9caaa80d3657dbe098bda8961ae77eed2182d5471",
+              "sha256": "4866dd7e1f27551f644d9437a7350d39743a14c4e7a735be151143591e147bbd",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
@@ -351616,7 +351651,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "6202-437D-1439-CB66",
+              "stamp": "ED3F-5471-55AA-9033",
               "children": []
             },
             {
@@ -351625,10 +351660,10 @@
               "path": "components/services/src/alarm_store.cpp",
               "language": "cpp",
               "lines": [
-                126,
-                137
+                151,
+                162
               ],
-              "sha256": "ac4608282ce3b784d1c2743743da29574f87aacf25f7ace4b4adacc350c8bef4",
+              "sha256": "278a35d89f28f5f929b1c93670516d6259eff7ece6ffaa92cee04dc222efc08b",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
@@ -351651,7 +351686,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C049-AFC2-37DA-02E0",
+              "stamp": "ACDE-5697-81F9-786C",
               "children": []
             },
             {
@@ -351660,10 +351695,10 @@
               "path": "components/services/src/alarm_store.cpp",
               "language": "cpp",
               "lines": [
-                139,
-                146
+                165,
+                172
               ],
-              "sha256": "a7aca5669233b2feb664f8f842cc875c56d12bac4c6441c16ecd06cafe8ada83",
+              "sha256": "0cb5109dc534de68090f3a19cc9b96441bf83f906f7df74929d572c7bffae3b4",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -351686,7 +351721,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "ADB6-7B5B-7E66-5C9C",
+              "stamp": "545D-BFAD-845A-C529",
               "children": []
             }
           ]
@@ -798477,12 +798512,380 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services/alarm_store_replace_all_tests.cpp",
+      "path": "host_tests/services/alarm_store_replace_all_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        125
+      ],
+      "sha256": "9db008fb62e53548e18a32d353f12e319445b45daa57c9d3ed647f4cb7f4aec5",
+      "metrics": {
+        "length_lines": 114,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C6AB-100E-7D51-E780",
+      "children": [
+        {
+          "kind": "function",
+          "name": "held",
+          "path": "host_tests/services/alarm_store_replace_all_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            30
+          ],
+          "sha256": "5a95794eae6f467568d7f5b3280e2beeadd06cf46d6aa6ba4e9c39c5ec4cae12",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DF63-5B3A-89B2-5B0B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "idsOf",
+          "path": "host_tests/services/alarm_store_replace_all_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            42
+          ],
+          "sha256": "bdd198f765b896c486472100c5c8915d4889dfaa70ba39ef91ca87743d4294ec",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5643-692C-3674-2A29",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "AlarmStoreReplaceAll",
+          "path": "host_tests/services/alarm_store_replace_all_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            61
+          ],
+          "sha256": "ce2059c1aeee21e68933ba760797497e516a42abdebdd2e6ae5129a2825a8e42",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F30C-AA6B-8B45-2D91",
+          "children": [
+            {
+              "kind": "function",
+              "name": "AlarmStoreReplaceAll::SetUp",
+              "path": "host_tests/services/alarm_store_replace_all_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                49,
+                53
+              ],
+              "sha256": "47421422057b915d5c60d73061786735c5c64d815ae0133d6631103c3544563b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E8DE-7377-D169-890A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "AlarmStoreReplaceAll::writes",
+              "path": "host_tests/services/alarm_store_replace_all_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                57
+              ],
+              "sha256": "5a4918a537885ec044fc1aed131c1c1924d774a5b7f1ca373631c5bb8b360c03",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3419-BE98-6348-F10B",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(AlarmStoreReplaceAll,WritesTheWholeNewTableOnce)",
+          "path": "host_tests/services/alarm_store_replace_all_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            73
+          ],
+          "sha256": "d74af959f773cc9d0bf64789e5df4207b846a4292dfc49187f72976e831d9a5f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A76C-883F-2912-81F7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(AlarmStoreReplaceAll,AnEmptyListEmptiesTheTableWithOneWrite)",
+          "path": "host_tests/services/alarm_store_replace_all_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            76,
+            82
+          ],
+          "sha256": "84dc9466d53b0b28c361b619fbb96665a211fc36f7537645be2ec8871bcc65d9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BE93-0A76-9AE3-0A3E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(AlarmStoreReplaceAll,TooManyAlarmsWriteNothing)",
+          "path": "host_tests/services/alarm_store_replace_all_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            85,
+            94
+          ],
+          "sha256": "cb083e0c08b4ef7257feed4cd17bb9555b849f2e856c01c7e1ae115a44fa8703",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3EF6-63B2-5CC8-3652",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(AlarmStoreReplaceAll,AFailedWriteKeepsTheOldList)",
+          "path": "host_tests/services/alarm_store_replace_all_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            97,
+            109
+          ],
+          "sha256": "0db7c7a48238d5615b5d2f45d59757f665e97f0a66d9a1bec85f6841a4791024",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A39A-539B-68C9-40CC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(AlarmStoreReplaceAll,IsRefusedUnlessLoaded)",
+          "path": "host_tests/services/alarm_store_replace_all_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            112,
+            123
+          ],
+          "sha256": "abf02e5660da125ab484b9f34696c84175f347792b20c3d5f4d3e0e7e04401fc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "908A-84E8-F70B-567F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/alarm_store_tests.cpp",
       "path": "host_tests/services/alarm_store_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        208
+        2,
+        226
       ],
       "sha256": "7b299acf8f7ceadde4353cb4a481164e4384ac697748b0274b2af05d6814d252",
       "metrics": {
@@ -798505,8 +798908,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            33,
-            36
+            35,
+            38
           ],
           "sha256": "700eaffc080ad6a16c91a4eda35e2fa422a1a952c3a26b28550941aaa9548b90",
           "metrics": {
@@ -798540,8 +798943,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            39,
-            42
+            42,
+            45
           ],
           "sha256": "5a95794eae6f467568d7f5b3280e2beeadd06cf46d6aa6ba4e9c39c5ec4cae12",
           "metrics": {
@@ -798575,8 +798978,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            45,
-            56
+            49,
+            61
           ],
           "sha256": "8a1bd458c8408d5a4e5d8e5866d1be44cde252c311f7abd916849b6a6b778467",
           "metrics": {
@@ -798600,8 +799003,8 @@
               "path": "host_tests/services/alarm_store_tests.cpp",
               "language": "cpp",
               "lines": [
-                48,
-                52
+                53,
+                57
               ],
               "sha256": "88711368a6f51f88143348f1cbcf338f6e41cf3ae1d3b2a13b88fb25bc146e9e",
               "metrics": {
@@ -798637,8 +799040,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            58,
-            65
+            64,
+            71
           ],
           "sha256": "575774eede98850fc3d1f7d76e22ae0e2dafd76c5be23c6cd97cf02ccb44846b",
           "metrics": {
@@ -798672,8 +799075,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            67,
-            83
+            74,
+            90
           ],
           "sha256": "12527c9704169b0274c8f9d6eb2952827d9ebaa00f6829c171f4e42456ef0d70",
           "metrics": {
@@ -798707,8 +799110,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            85,
-            98
+            93,
+            106
           ],
           "sha256": "4fb1524f23b179457aa1af3aa1a18c84c3d5e855b67da67793140dd150a27f10",
           "metrics": {
@@ -798742,8 +799145,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            100,
-            107
+            109,
+            116
           ],
           "sha256": "1e07fabe94f80bd31086473b593accb4cfd8c5c0c1d1521b0db2ba966a50536d",
           "metrics": {
@@ -798777,8 +799180,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            109,
-            120
+            119,
+            130
           ],
           "sha256": "0eed0b475477fc1e2a8f1eb85e8dbd907e389db25a4358f4f5be4ac8f6b01db5",
           "metrics": {
@@ -798812,8 +799215,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            122,
-            134
+            133,
+            145
           ],
           "sha256": "7fdba11160def06a0608248bf2c6b8f35c3024ba33d3d613a596e0d13412df73",
           "metrics": {
@@ -798847,8 +799250,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            136,
-            141
+            148,
+            153
           ],
           "sha256": "181435f6ebadef19172e51efde91108a2bfe84d788c30244aea01da34787b570",
           "metrics": {
@@ -798882,8 +799285,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            143,
-            154
+            156,
+            167
           ],
           "sha256": "c22e05cd13579538d8a1e78515d0f74ea43e36acd8c244374b74a688fa23d628",
           "metrics": {
@@ -798917,8 +799320,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            156,
-            161
+            170,
+            175
           ],
           "sha256": "082d0514d68f0ff7a57d7529e1d6017e0ed10a29372a9e2df5f20c6902000642",
           "metrics": {
@@ -798952,8 +799355,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            163,
-            171
+            178,
+            186
           ],
           "sha256": "70418a001bd4c1c708a9805556bb4c97b60be3a3a7b9391107fa7b22b69d3312",
           "metrics": {
@@ -798987,8 +799390,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            173,
-            184
+            189,
+            200
           ],
           "sha256": "ffac2d7132ab6d4d4d1bdd7612659226ac882071a6127d53b6f97544f22632be",
           "metrics": {
@@ -799022,8 +799425,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            186,
-            196
+            203,
+            213
           ],
           "sha256": "f70bbc13b2face537eb704b0ac4987fdb7962baa5bf2d61d0a881496d30dd705",
           "metrics": {
@@ -799057,8 +799460,8 @@
           "path": "host_tests/services/alarm_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            198,
-            206
+            216,
+            224
           ],
           "sha256": "21c67913f86941835f476477409f32fe02dac6e5d487be911c203353e63e4f5c",
           "metrics": {
@@ -799090,12 +799493,108 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services/alarm_store_thread_tests.cpp",
+      "path": "host_tests/services/alarm_store_thread_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        52
+      ],
+      "sha256": "d955e7aaed4e68128031c3b1a7a92ae7b212eacd7100d6954bdd67e1ff2c5548",
+      "metrics": {
+        "length_lines": 49,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8A0E-036C-A944-1C53",
+      "children": [
+        {
+          "kind": "function",
+          "name": "churn",
+          "path": "host_tests/services/alarm_store_thread_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            29
+          ],
+          "sha256": "0d41d0d63dbde56928760e057b111a1ded60b99f43a8e3f56951c9fdf8bf7411",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "279A-A2EF-21DF-6836",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/services/alarm_store_thread_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            50
+          ],
+          "sha256": "4d1044a8eb171201b60a6498be31e07e3395be9332b53dc36673e6a08958b351",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 19,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "00E3-5126-F1D4-2038",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/alarm_store_values.hpp",
       "path": "host_tests/services/alarm_store_values.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        28
+        2,
+        31
       ],
       "sha256": "d42d1bf4c15a823b5d61a8ae77910a75697bb8e6ab5efe857ac25e4010c19659",
       "metrics": {
@@ -799118,8 +799617,8 @@
           "path": "host_tests/services/alarm_store_values.hpp",
           "language": "cpp",
           "lines": [
-            13,
-            19
+            15,
+            21
           ],
           "sha256": "e75339f729f7598a9faf80dff438313b94eb3d5463407f4f392758aad9b365f8",
           "metrics": {
@@ -799153,8 +799652,8 @@
           "path": "host_tests/services/alarm_store_values.hpp",
           "language": "cpp",
           "lines": [
-            22,
-            26
+            25,
+            29
           ],
           "sha256": "93006593acad9e262f9348dab8cf13742611242ca3a7c10230c2040e52baff05",
           "metrics": {
@@ -877416,5 +877915,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "0406-E13D-2E71-80B9"
+  "certificate_id": "7732-A4A2-731C-0C56"
 }

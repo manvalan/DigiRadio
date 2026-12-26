@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD ACCA-0EBC-9572-F6D2
+// uses-cert: stamp-file GOLD 48FE-A60D-FB0B-F958
 /// @file
 /// The table of alarms, kept in the key-value store.
 #pragma once
 
 #include <expected>
 #include <mutex>
+#include <span>
 
 #include "svc/alarm_store_port.hpp"
 #include "svc/key_value_store.hpp"
@@ -13,7 +14,7 @@ namespace svc {
 
 /// Table in RAM, backed by the stored blob. Saved bytes that could not be
 /// read are never written over, save by an explicit reset.
-// uses-cert: stamp GOLD 6925-C6D6-6A83-B50A
+// uses-cert: stamp GOLD 7B5F-9646-DAFC-69B1
 class AlarmStore final : public IAlarmStore {
 public:
     /// Empty and refusing changes until load() succeeds. The store must
@@ -41,6 +42,11 @@ public:
     /// Changes an alarm and saves the table.
     [[nodiscard]] std::expected<void, AlarmStoreError> replace(
         AlarmId id, const Alarm& alarm) override;
+
+    /// Replaces the whole table with one write; the old one stays when
+    /// the alarms are too many or the write fails.
+    [[nodiscard]] std::expected<void, AlarmStoreError> replaceAll(
+        std::span<const Alarm> alarms) override;
 
     /// Writes an empty table over an Unreadable one; only its own key.
     [[nodiscard]] std::expected<void, AlarmStoreError> resetUnreadable(
