@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB05-B7CA-AAA0-3867
+// uses-cert: stamp-file GOLD 6729-E49F-88D3-5B21
 /// @file
 /// The held sounds of the DSP task, as the services name them.
 
@@ -32,11 +32,13 @@ constexpr std::array kHeldSinks{svc::SinkError::HeldStopping,
 static_assert(kHeldSinks.size() == kHeldSources.size(),
               "every held error needs its failure of the sink");
 
-/// The place of a held cause among the held ones; nothing for another.
-// uses-cert: stamp GOLD ABBF-3B2A-E5C7-7364
+/// The place of a held cause among the held ones; nothing for another,
+/// also for a value added after HeldStandby, which is not a hold.
+// uses-cert: stamp GOLD FD81-4F7B-9254-00AA
 std::optional<std::size_t> heldIndexOf(dsp::DspError cause) noexcept
 {
-    if (cause < dsp::DspError::HeldStopping) {
+    if (cause < dsp::DspError::HeldStopping
+        || cause > dsp::DspError::HeldStandby) {
         return std::nullopt;
     }
     return static_cast<std::size_t>(std::to_underlying(cause)
