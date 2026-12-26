@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46D4-E6E0-5574-CE02
+// uses-cert: stamp-file GOLD D145-962B-A2E3-56E7
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -481,6 +481,36 @@ static_assert(diag::kIdentityRefresh.value() +
                   storage_shell::kBlockEraseWorstMs +
                   storage_shell::kFormatYieldMs <
               diag::kIdentityMaxAgeMs);
+
+/// A known part that is blank and waits for its format, held by the trial
+/// of the image, is a sound chip: the boot pass stands and the watch renews
+/// it with a new read of the ID. Otherwise the trial never confirms.
+// uses-cert: stamp GOLD 3AFA-E93F-482E-D75E
+TEST(U3Watch, PassesAKnownBlankPartThatWaitsForItsFormat)
+{
+    Rig rig;
+    rig.fakes.window.hold = storage::FormatHold::ImageOnTrial;
+    rig.bootBlank(goodLook());
+    ASSERT_EQ(rig.service.snapshot().diag.reason,
+              storage::FsReason::BlankWaiting);
+    rig.watch.tick(at(diag_test::kBeforeRefresh));
+    expectPassAt(rig, diag_test::kFirstReadMs);
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    expectPassAt(rig, diag_test::kAtRefreshMs);
+    EXPECT_EQ(rig.identity.count.reads, 1);
+}
+
+/// While it waits, another ID still fails the part.
+// uses-cert: stamp GOLD 39E8-7505-5316-13B6
+TEST(U3Watch, FailsABlankPartThatWaitsWhenAnotherIdAnswers)
+{
+    Rig rig;
+    rig.fakes.window.hold = storage::FormatHold::ImageOnTrial;
+    rig.bootBlank(goodLook());
+    rig.identity.answer = diag_test::kW25q128jvId;
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    expectReading(rig.flash, Outcome::Failed, "identity_changed");
+}
 
 /// A read of the ID that waits for a sector erase, plus one period of the
 /// services loop, stays inside half of the silence the heartbeat monitor

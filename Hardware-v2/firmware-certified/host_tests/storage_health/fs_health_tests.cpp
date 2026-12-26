@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 414A-DB4D-74F7-FB03
+// uses-cert: stamp-file GOLD 9F67-0534-64DA-92F3
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -99,12 +99,13 @@ TEST(FsHealth, ShowsNullBeforeTheFirstStep)
               R"("u3":null,"total_bytes":null,"used_bytes":null})");
 }
 
-// uses-cert: stamp GOLD 1FB9-4118-1B24-017B
+// uses-cert: stamp GOLD 4A7F-7DA0-3E41-923B
 TEST(FsHealth, NamesEveryReasonAndStateWithinTheLimit)
 {
     const std::array reasons{"none", "not_run", "unknown_part", "wrong_part",
                              "absent", "read_failed", "busy",
-                             "mount_failed", "format_failed"};
+                             "mount_failed", "format_failed",
+                             "blank_waiting"};
     for (std::size_t i = 0; i < reasons.size(); ++i) {
         FsSnapshot snapshot;
         snapshot.state = FsState::Formatting;

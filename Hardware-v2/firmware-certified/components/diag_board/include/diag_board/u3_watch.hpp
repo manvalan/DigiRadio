@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 373B-F2C8-40C8-346A
+// uses-cert: stamp-file GOLD 6193-0A2D-2493-6F78
 /// @file
 /// Keeps the verdict of U3 true after the boot, by reading its ID again.
 /// It is in diag_board because it feeds a check: storage must not depend on
@@ -36,7 +36,7 @@ namespace diag {
 /// task is at most 700 ms after the one before, under half of the
 /// boot::kHeartbeatTimeout of 10000 ms. A static_assert of the host tests
 /// holds it.
-// uses-cert: stamp GOLD 357B-F127-5492-0140
+// uses-cert: stamp GOLD 128A-AB8E-8F0B-252A
 class U3Watch {
 public:
     /// The check it feeds, the service it asks and the chip it reads; all
@@ -97,6 +97,10 @@ private:
     /// The health the snapshot shows.
     [[nodiscard]] static Health healthOf(
         const storage::FsSnapshot& snapshot) noexcept;
+
+    /// The health of a volume that is not there.
+    [[nodiscard]] static Health unavailableHealth(
+        const storage::FsDiag& diag) noexcept;
 
     /// Gives the check what the health calls for.
     void publish(const Published& next);

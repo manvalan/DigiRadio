@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC76-D26F-2040-E0C8
+// uses-cert: stamp-file GOLD 4A38-2AEE-8D52-7E44
 /// @file
 /// Decides where the board filesystem lives from the identity of U3, and
 /// mounts it there. Only a blank part is formatted without a person's
@@ -37,6 +37,9 @@ enum class FsReason : std::uint8_t {
     MountFailed,
     /// The commanded format failed.
     FormatFailed,
+    /// A known part is blank and waits for its format, which no update, low
+    /// battery or trial of the image may let run yet. Not a failed mount.
+    BlankWaiting,
 };
 
 /// Target of the filesystem and, when there is none, why.

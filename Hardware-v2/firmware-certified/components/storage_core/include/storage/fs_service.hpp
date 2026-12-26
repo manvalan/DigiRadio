@@ -24,7 +24,7 @@
 namespace storage {
 
 /// Serialises mount, format and files.
-// uses-cert: stamp GOLD 1B68-C2EB-220E-698B
+// uses-cert: stamp GOLD 5E7E-7904-10B9-F4FC
 class FsService final : public IFileStore {
 public:
     /// What the service works with. All must outlive it.

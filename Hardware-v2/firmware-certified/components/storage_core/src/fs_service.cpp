@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BA1-5566-1BB1-94EA
+// uses-cert: stamp-file GOLD 15AF-851D-C9D1-B9E8
 /// @file
 /// Steps, requests and file calls of the filesystem service.
 #include "storage/fs_service.hpp"
@@ -15,6 +15,17 @@ FsState phaseOf(const FsDiag& diag) noexcept
     }
     return diag.verdict == Verdict::Pass ? FsState::Mounted
                                          : FsState::Unavailable;
+}
+
+/// The diagnostic of the mount as the others see it: a blank part whose
+/// format waits did not fail, it waits.
+// uses-cert: stamp GOLD 9750-6A59-DD67-5B57
+FsDiag published(FsDiag diag, const std::optional<FsJob>& blank) noexcept
+{
+    if (blank && diag.reason == FsReason::MountFailed) {
+        diag.reason = FsReason::BlankWaiting;
+    }
+    return diag;
 }
 
 /// The refusal of a file call while a format runs.
@@ -205,11 +216,11 @@ platform::PlatformStatus FsService::handOverNext()
     return pushed;
 }
 
-// uses-cert: stamp GOLD C56F-AB10-D9BA-A17F
+// uses-cert: stamp GOLD 9688-B6A1-642F-92C7
 void FsService::publish()
 {
     FsSnapshot now;
-    now.diag = parts_.mount.diag();
+    now.diag = published(parts_.mount.diag(), blank_);
     now.state = phaseOf(now.diag);
     if (const auto usage = parts_.volume.usage()) {
         now.usage = *usage;

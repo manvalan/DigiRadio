@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF9E-12D6-EFF9-697E
+// uses-cert: stamp-file GOLD A7D6-F746-7258-B74A
 /// @file
 /// Words of the "fs" health member and of the filesystem check. This file
 /// holds values only.
@@ -20,9 +20,10 @@ inline constexpr std::array<std::string_view, 2> kTargetNames{"external",
 inline constexpr std::array<std::string_view, 4> kStateNames{
     "starting", "mounted", "unavailable", "formatting"};
 /// In the order of storage::FsReason.
-inline constexpr std::array<std::string_view, 9> kReasonNames{
-    "none",        "not_run", "unknown_part", "wrong_part", "absent",
-    "read_failed", "busy",    "mount_failed", "format_failed"};
+inline constexpr std::array<std::string_view, 10> kReasonNames{
+    "none",         "not_run",      "unknown_part",  "wrong_part",
+    "absent",       "read_failed",  "busy",          "mount_failed",
+    "format_failed", "blank_waiting"};
 
 inline constexpr std::string_view kTargetField = "target";
 inline constexpr std::string_view kStateField = "state";

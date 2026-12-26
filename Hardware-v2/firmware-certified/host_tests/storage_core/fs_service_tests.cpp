@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55AE-6727-3C6F-2336
+// uses-cert: stamp-file GOLD 9846-554D-5B12-CD4F
 /// @file
 /// Host tests of the filesystem service: what runs on a step, what a
 /// format request gets and how files behave meanwhile, also between tasks.
@@ -287,9 +287,19 @@ void expectLateFormat(const Rig& rig)
     EXPECT_EQ(rig.volume.calls, wanted);
 }
 
+/// Expects a blank part that waits for its format, published as such and
+/// not as a failed mount.
+// uses-cert: stamp GOLD 4A2B-C254-C26C-672C
+void expectBlankWaiting(const Rig& rig)
+{
+    const auto now = rig.service.snapshot();
+    EXPECT_EQ(now.state, FsState::Unavailable);
+    EXPECT_EQ(now.diag.reason, storage::FsReason::BlankWaiting);
+}
+
 /// Expects a blank part held by the window to wait, published as missing,
 /// without a call or a look, and to be formatted once the window opens.
-// uses-cert: stamp GOLD 8947-028B-4A0F-3DB4
+// uses-cert: stamp GOLD 8632-AB70-3FE0-D17A
 void expectHeldThenFormatted(Rig& rig, storage::FormatHold hold)
 {
     rig.window.hold = hold;
@@ -299,8 +309,7 @@ void expectHeldThenFormatted(Rig& rig, storage::FormatHold hold)
     EXPECT_TRUE(rig.turn());
     EXPECT_TRUE(rig.volume.calls.empty());
     EXPECT_EQ(rig.volume.look.seen.size(), 1U);
-    EXPECT_EQ(rig.service.snapshot().diag.reason,
-              storage::FsReason::MountFailed);
+    expectBlankWaiting(rig);
     rig.window.hold = storage::FormatHold::None;
     EXPECT_TRUE(rig.turn());
     expectLateFormat(rig);
@@ -363,7 +372,7 @@ TEST(FsServiceBlank, NothingIsAskedOfAnAbsentOrUnknownPart)
     }
 }
 
-// uses-cert: stamp GOLD B4F6-CA7C-A9A3-7C26
+// uses-cert: stamp GOLD CDBC-0281-91B1-464A
 TEST(FsServiceBlank, AnUpdateThatStartsMeanwhileMakesItWait)
 {
     Rig rig;
@@ -372,8 +381,7 @@ TEST(FsServiceBlank, AnUpdateThatStartsMeanwhileMakesItWait)
     EXPECT_TRUE(rig.turn());
     EXPECT_TRUE(rig.turn());
     EXPECT_EQ(rig.volume.calls.size(), 1U);
-    EXPECT_EQ(rig.service.snapshot().diag.reason,
-              storage::FsReason::MountFailed);
+    expectBlankWaiting(rig);
     rig.ota.running = false;
     rig.volume.look.during = nullptr;
     rig.volume.calls.clear();
