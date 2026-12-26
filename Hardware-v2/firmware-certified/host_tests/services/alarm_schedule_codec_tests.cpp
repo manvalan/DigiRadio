@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FEF-52B0-CC6C-A91B
+// uses-cert: stamp-file GOLD 93F1-9913-B58B-9157
 /// @file
 /// Tests of the stored form of the alarms.
 #include <gtest/gtest.h>
@@ -60,13 +60,16 @@ AlarmSchedule scheduleOf(std::size_t count)
     return schedule;
 }
 
-// uses-cert: stamp GOLD BC25-190A-B647-4622
+// uses-cert: stamp GOLD 6D1A-D19E-8635-4B6B
 TEST(AlarmScheduleCodec, WritesVersionCountRecordsAndChecksum)
 {
     const auto bytes = AlarmScheduleCodec::encode(scheduleOf(2));
     ASSERT_EQ(bytes.size(), kTwoAlarmBytes);
     EXPECT_EQ(bytes[0], kWrittenVersion);
     EXPECT_EQ(bytes[1], 2);
+    EXPECT_EQ(core::readU32Le(bytes, kNextIdAt), kThirdId);
+    EXPECT_EQ(core::readU32Le(bytes, kFirstIdAt), 1U);
+    EXPECT_EQ(core::readU32Le(bytes, kSecondIdAt), 2U);
     const std::size_t body = bytes.size() - kChecksumBytes;
     EXPECT_EQ(core::readU32Le(bytes, body),
               core::crc32(std::span(bytes).first(body)));
@@ -156,13 +159,14 @@ TEST(AlarmScheduleCodec, RefusesAWrongChecksum)
     EXPECT_EQ(refusal(bytes), svc::AlarmBlobError::Corrupt);
 }
 
-// uses-cert: stamp GOLD 44D0-5589-C29A-372D
+// uses-cert: stamp GOLD BEC6-EE24-456E-5064
 TEST(AlarmScheduleCodec, RefusesNineAlarms)
 {
     auto bytes = AlarmScheduleCodec::encode(scheduleOf(kCapacity));
     const std::vector<std::uint8_t> record(
-        bytes.begin() + 2, bytes.begin() + 2 + kRecordBytes);
-    bytes.insert(bytes.begin() + 2, record.begin(), record.end());
+        bytes.begin() + kHeaderBytes,
+        bytes.begin() + kHeaderBytes + kRecordBytes);
+    bytes.insert(bytes.begin() + kHeaderBytes, record.begin(), record.end());
     bytes[1] = kCapacity + 1;
     EXPECT_EQ(refusal(resealed(bytes)), svc::AlarmBlobError::Corrupt);
 }
@@ -238,8 +242,8 @@ std::vector<std::uint8_t> firstVersion()
     return {kFirstVersionBlob.begin(), kFirstVersionBlob.end()};
 }
 
-// uses-cert: stamp GOLD DA1E-E95B-90D6-3A25
-TEST(AlarmScheduleCodec, ReadsTheFirstVersionAndWritesTheSecond)
+// uses-cert: stamp GOLD E747-B9CD-B385-9FE9
+TEST(AlarmScheduleCodec, ReadsTheFirstVersionAndWritesTheCurrentOne)
 {
     const auto read = AlarmScheduleCodec::decode(firstVersion());
     ASSERT_TRUE(read);
@@ -248,6 +252,8 @@ TEST(AlarmScheduleCodec, ReadsTheFirstVersionAndWritesTheSecond)
     EXPECT_EQ(spec.sound.volume.value(), kFirstVersionVolume);
     EXPECT_EQ(spec.sound.duration.value(), kFirstVersionDuration);
     EXPECT_EQ(spec.sound.fadeIn.value(), kFirstVersionFade);
+    EXPECT_EQ(read->entries().front().id, svc::AlarmId::fixed(1));
+    EXPECT_EQ(read->nextId(), svc::AlarmId::fixed(2));
     EXPECT_EQ(AlarmScheduleCodec::encode(*read)[0], kWrittenVersion);
 }
 
@@ -260,6 +266,67 @@ TEST(AlarmScheduleCodec, RefusesADamagedBlobOfTheFirstVersion)
     shorter.pop_back();
     EXPECT_EQ(refusal(flipped), svc::AlarmBlobError::Corrupt);
     EXPECT_EQ(refusal(shorter), svc::AlarmBlobError::Corrupt);
+}
+
+/// The blob of version 2 kept in the constants.
+// uses-cert: stamp GOLD C56A-47FF-ADE8-7D45
+std::vector<std::uint8_t> secondVersion()
+{
+    return {kSecondVersionBlob.begin(), kSecondVersionBlob.end()};
+}
+
+// uses-cert: stamp GOLD 96D7-8CC6-7F9E-8786
+TEST(AlarmScheduleCodec, ReadsTheSecondVersionAndGivesIdentities)
+{
+    const auto read = AlarmScheduleCodec::decode(secondVersion());
+    ASSERT_TRUE(read);
+    ASSERT_EQ(read->entries().size(), 1U);
+    EXPECT_EQ(read->entries().front().id, svc::AlarmId::fixed(1));
+    EXPECT_EQ(read->nextId(), svc::AlarmId::fixed(2));
+    EXPECT_EQ(read->entries().front().alarm.spec().sound.volume.value(),
+              kTenthsVolume);
+}
+
+// uses-cert: stamp GOLD E160-0AC1-24A0-F321
+TEST(AlarmScheduleCodec, RefusesADamagedBlobOfTheSecondVersion)
+{
+    auto flipped = secondVersion();
+    flipped.back() ^= 1;
+    auto shorter = secondVersion();
+    shorter.pop_back();
+    EXPECT_EQ(refusal(flipped), svc::AlarmBlobError::Corrupt);
+    EXPECT_EQ(refusal(shorter), svc::AlarmBlobError::Corrupt);
+}
+
+// uses-cert: stamp GOLD 0A10-EF4C-77B6-3BAB
+TEST(AlarmScheduleCodec, KeepsIdentitiesAndTheNextOne)
+{
+    AlarmSchedule schedule = scheduleOf(kFourthId);
+    ASSERT_TRUE(schedule.remove(svc::AlarmId::fixed(2)));
+    ASSERT_TRUE(schedule.remove(svc::AlarmId::fixed(kFourthId)));
+    const auto read =
+        AlarmScheduleCodec::decode(AlarmScheduleCodec::encode(schedule));
+    ASSERT_TRUE(read);
+    EXPECT_EQ(read->entries().back().id, svc::AlarmId::fixed(kThirdId));
+    EXPECT_EQ(read->nextId(), schedule.nextId());
+}
+
+// uses-cert: stamp GOLD 0157-7313-C4EF-E610
+TEST(AlarmScheduleCodec, RefusesWrongIdentities)
+{
+    EXPECT_EQ(refusal(changed(kSecondIdAt, 1)),
+              svc::AlarmBlobError::Corrupt);
+    EXPECT_EQ(refusal(changed(kFirstIdAt, 0)), svc::AlarmBlobError::Corrupt);
+    EXPECT_EQ(refusal(changed(kNextIdAt, 2)), svc::AlarmBlobError::Corrupt);
+    EXPECT_EQ(refusal(changed(kNextIdAt, 1)), svc::AlarmBlobError::Corrupt);
+}
+
+// uses-cert: stamp GOLD 34F2-BEAB-B096-BC6B
+TEST(AlarmScheduleCodec, RefusesAnEmptyTableWithoutANextIdentity)
+{
+    auto bytes = AlarmScheduleCodec::encode(AlarmSchedule{});
+    bytes[kNextIdAt] = 0;
+    EXPECT_EQ(refusal(resealed(bytes)), svc::AlarmBlobError::Corrupt);
 }
 
 }  // namespace
