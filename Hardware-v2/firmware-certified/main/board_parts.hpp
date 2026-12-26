@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A62-C67E-5D80-FAB5
+// uses-cert: stamp-file GOLD 20E0-A6C4-A707-1811
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -20,6 +20,7 @@
 #include "api/analog_endpoints.hpp"
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/follow_endpoints.hpp"
 #include "api/scan_endpoints.hpp"
 #include "composition/chip_identity_source.hpp"
 #include "meter_routes.hpp"
@@ -164,15 +165,24 @@ struct TunerRoutes {
     api::TunerPlayEndpoint play;
 };
 
+/// The radio ports of the routes besides the tuner.
+// uses-cert: stamp GOLD DECD-28A3-59E2-5115
+struct RadioReadPorts {
+    /// The scans.
+    api::IRadioScan& scan;
+    /// The quality of the signal.
+    const api::ISignalMeter& signal;
+};
+
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD 173C-04C2-F775-ABC4
+// uses-cert: stamp GOLD FAE7-BFAC-D93E-54F0
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
     /// The audio processing, through the mailbox of the DSP task.
     api::IAudioControl& audio;
-    /// The scans; Unavailable until the radio exists.
-    api::IRadioScan& scan;
+    /// The scans and the signal; Unavailable until the radio exists.
+    RadioReadPorts radio;
     /// Mixer, equalizer, outputs and the meters of the DSP from the sweep
     /// of its task.
     SoundPortsV6 sound;
@@ -189,12 +199,13 @@ struct PlayPorts {
 [[nodiscard]] StationPorts stationPortsOf(
     AudioSide& audio, const core::IMonotonicClock& clock) noexcept;
 
-/// The long routes of the radio that are composed: seek and station search.
-// uses-cert: stamp GOLD 0A30-ABB1-8B79-6CE9
-struct RadioLongRoutes {
+/// The radio routes besides the four of the tuner that are composed: seek,
+/// station search, band scan and signal.
+// uses-cert: stamp GOLD AC0A-0477-064F-C2B2
+struct RadioRoutes {
     /// Builds the routes over the ports and the command gate.
-    RadioLongRoutes(const PlayPorts& ports,
-                    const api::ICommandGate& gate) noexcept;
+    RadioRoutes(const PlayPorts& ports,
+                const api::ICommandGate& gate) noexcept;
 
     /// POST /api/tuner/seek.
     api::TunerSeekEndpoint seek;
@@ -202,19 +213,21 @@ struct RadioLongRoutes {
     api::StationScanEndpoint stationScan;
     /// POST /api/tuner/scan/full.
     api::BandScanEndpoint bandScan;
+    /// GET /api/tuner/signal.
+    api::SignalEndpoint signal;
 };
 
 /// What plays: the tuner routes, the long radio routes, the audio profile
 /// and the Bluetooth output.
-// uses-cert: stamp GOLD 6DC8-674C-6096-25B6
+// uses-cert: stamp GOLD 3EAD-E1F1-9A8C-6222
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
 
     /// The four tuner routes.
     TunerRoutes tuner;
-    /// The seek and the station search.
-    RadioLongRoutes radio;
+    /// The seek, the station search, the band scan and the signal.
+    RadioRoutes radio;
     /// GET and PUT /api/audio/profile: sound, source and volume.
     api::AudioProfileEndpoint profile;
     /// The saved-station routes.
