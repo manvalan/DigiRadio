@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B39-4AB5-5460-EF96
+// uses-cert: stamp-file GOLD A6B6-7430-3DA2-0FC7
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -80,6 +80,7 @@ struct Route {
 ///     Busy         409    409    409           busy
 ///     NotAvailable 503    503    503           not_available
 ///     TuneFailed   409    409    500           tune_failed
+///     Warming      503    503    503           warming
 ///     Held...      409    409    409           see below
 ///
 /// The reason a held sound is told with; nothing for any other failure.

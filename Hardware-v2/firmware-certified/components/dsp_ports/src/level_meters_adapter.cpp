@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9BF-ABCA-154F-56DE
+// uses-cert: stamp-file GOLD 38CF-92B9-727B-FE92
 /// @file
 /// The meters of the HTTP layer over the last sweep.
 
@@ -64,16 +64,26 @@ api::DspVuView vuViewOf(const dsp::MeterSweep& sweep)
     return view;
 }
 
+/// Why there is no sweep to show: a running program whose audio was read is
+/// only warming up.
+// uses-cert: stamp GOLD 1A32-9DF0-EDEA-D10B
+api::PortFailure missingIn(const dsp::DspSnapshot& status)
+{
+    return status.state == dsp::DspState::Running && status.audio
+               ? api::PortFailure::Warming
+               : api::PortFailure::Unavailable;
+}
+
 }  // namespace
 
 std::expected<api::AudioLevelsView, api::PortFailure>
-// uses-cert: stamp GOLD 7E44-EC68-7927-A11E
+// uses-cert: stamp GOLD EEF5-BEFD-B062-023F
 LevelMetersAdapter::levels() const
 {
     return current().transform(levelsViewOf);
 }
 
-// uses-cert: stamp GOLD 6ED9-56F1-7E30-FC10
+// uses-cert: stamp GOLD 4226-1D03-B43D-DD7E
 std::expected<api::DspVuView, api::PortFailure> LevelMetersAdapter::vu()
     const
 {
@@ -81,18 +91,19 @@ std::expected<api::DspVuView, api::PortFailure> LevelMetersAdapter::vu()
 }
 
 /// Notes the demand, then gives the sweep if it may be shown.
-// uses-cert: stamp GOLD 0563-1642-91A2-9199
+// uses-cert: stamp GOLD 2DC4-6668-2832-13A3
 std::expected<dsp::MeterSweep, api::PortFailure> LevelMetersAdapter::current()
     const
 {
     const dsp::BootInstant now = clock_.now();
     demand_.note(now);
-    if (snapshot_.latest().state == dsp::DspState::AnalogOff) {
+    const dsp::DspSnapshot status = snapshot_.latest();
+    if (status.state == dsp::DspState::AnalogOff) {
         return std::unexpected(api::PortFailure::AnalogOff);
     }
     const auto sweep = snapshot_.meters();
     if (!sweep || now.since(sweep->at) > kMeterMaxAge) {
-        return std::unexpected(api::PortFailure::Unavailable);
+        return std::unexpected(missingIn(status));
     }
     return *sweep;
 }
