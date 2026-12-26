@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D507-A55E-7DAB-573F
+// uses-cert: stamp-file GOLD 31FE-F9D8-7163-4E7B
 /// @file
 /// Steps of the network start and of its retries.
 
@@ -6,21 +6,38 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD F251-D219-6CB4-0C94
+namespace {
+
+/// Reads the credentials and asks the station to join; without them it says
+/// so.
+// uses-cert: stamp GOLD 4C03-CBAE-4465-99D9
+void connectStation(const NetworkServices& services)
+{
+    const auto credentials = services.credentials.read();
+    if (!credentials) {
+        services.presence.set(CredentialPresence::Missing);
+        return;
+    }
+    static_cast<void>(services.wifi.connect(*credentials));
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD B7A0-57EA-D08F-4561
 NetworkStart::NetworkStart(NetworkServices services) noexcept
     : services_(services),
       appRetry_(services.networkUp, services.stackStatus)
 {
 }
 
-// uses-cert: stamp GOLD 3C80-DEF2-E0BE-63F3
+// uses-cert: stamp GOLD 9894-E864-E95F-9459
 std::expected<void, BootError> NetworkStart::bringUp()
 {
     return bringStackUp().and_then(
         [this] { return services_.http.start(); });
 }
 
-// uses-cert: stamp GOLD D8B5-479E-5EF7-7BE4
+// uses-cert: stamp GOLD 8201-1952-0673-3EAF
 void NetworkStart::bringUpOnce()
 {
     if (!bringUp()) {
@@ -28,20 +45,30 @@ void NetworkStart::bringUpOnce()
     }
 }
 
-// uses-cert: stamp GOLD 764C-7A2A-2A11-77D1
+// uses-cert: stamp GOLD 8F6A-302E-DFA3-D13B
 void NetworkStart::fail(ImageTrust trust)
 {
     policy_.onFailure(trust);
     publish();
 }
 
-// uses-cert: stamp GOLD 8D96-38D8-FD31-BDBA
+// uses-cert: stamp GOLD DDC0-084B-737B-757D
+void NetworkStart::stayWithoutSafe()
+{
+    if (stackUp_) {
+        return;
+    }
+    policy_.stayWithoutSafe();
+    publish();
+}
+
+// uses-cert: stamp GOLD 1A5C-CD5A-228C-83A3
 StackVerdict NetworkStart::verdict() const noexcept
 {
     return policy_.verdict();
 }
 
-// uses-cert: stamp GOLD 6497-CE55-7778-B985
+// uses-cert: stamp GOLD 1384-845F-111D-01D9
 void NetworkStart::startStation(SetupAccess access)
 {
     if (!stackUp_) {
@@ -50,7 +77,7 @@ void NetworkStart::startStation(SetupAccess access)
     services_.networkUp.start(access);
 }
 
-// uses-cert: stamp GOLD 1433-A439-52E3-BD4D
+// uses-cert: stamp GOLD 30BD-8126-113C-D8FB
 void NetworkStart::retry(core::Instant<core::ms> now)
 {
     if (policy_.verdict() == StackVerdict::RetryLater) {
@@ -60,8 +87,9 @@ void NetworkStart::retry(core::Instant<core::ms> now)
     appRetry_.retry(now);
 }
 
-/// Only a confirmed image retries, so a failure here is one of its own.
-// uses-cert: stamp GOLD 9901-2BCC-0963-B54B
+/// Whoever retries stays in this image, so a failure here asks for one more
+/// retry, as for a confirmed image.
+// uses-cert: stamp GOLD 5E01-DED6-83E9-24DF
 void NetworkStart::retryStack(core::Instant<core::ms> now)
 {
     policy_.schedule(now);
@@ -77,7 +105,7 @@ void NetworkStart::retryStack(core::Instant<core::ms> now)
     policy_.schedule(now);
 }
 
-// uses-cert: stamp GOLD 4485-8686-22F0-BCCA
+// uses-cert: stamp GOLD 9FE6-AC82-1468-4745
 std::expected<void, BootError> NetworkStart::bringStackUp()
 {
     if (stackUp_) {
@@ -85,13 +113,13 @@ std::expected<void, BootError> NetworkStart::bringStackUp()
     }
     return services_.stack.start().transform([this] {
         stackUp_ = true;
-        connectWifi();
+        connectStation(services_);
     });
 }
 
 /// A retry has no start order behind it: the port is called here, after the
 /// server, whose failure does not hold the Wi-Fi task back.
-// uses-cert: stamp GOLD 7C71-7FAF-1FEA-B538
+// uses-cert: stamp GOLD D46D-6F4B-C028-CD32
 std::expected<void, BootError> NetworkStart::serveWithStation()
 {
     return bringStackUp().and_then([this] {
@@ -101,20 +129,9 @@ std::expected<void, BootError> NetworkStart::serveWithStation()
     });
 }
 
-// uses-cert: stamp GOLD 105B-BAC9-F0A3-6FEA
-void NetworkStart::connectWifi()
-{
-    const auto credentials = services_.credentials.read();
-    if (!credentials) {
-        services_.presence.set(CredentialPresence::Missing);
-        return;
-    }
-    static_cast<void>(services_.wifi.connect(*credentials));
-}
-
 /// A stack that is up stays Started for an image on trial, whatever the
 /// server did.
-// uses-cert: stamp GOLD D32A-56B5-B8A7-CBC0
+// uses-cert: stamp GOLD 0825-CA80-E39E-E6CF
 void NetworkStart::publish() noexcept
 {
     NetworkStackStatus status = NetworkStackStatus::Started;

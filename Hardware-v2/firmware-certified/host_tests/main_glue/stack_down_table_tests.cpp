@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 939C-97D7-E18E-682F
+// uses-cert: stamp-file GOLD D6A2-D03D-E04C-7680
 /// @file
 /// Every combination of the pieces of the network start that can fail, over
-/// the real stack, starter, BLE service and link: a confirmed image never
-/// restarts nor leaves, the BLE runs when the event loop exists, and health
-/// says what failed.
+/// the real stack, starter, BLE service and link: a confirmed image, and one
+/// on trial with no safe image and the stack down, never restarts, leaves nor
+/// is confirmed, the BLE runs when the event loop exists, and health says
+/// what failed.
 
 #include <cstddef>
 #include <string>
@@ -21,6 +22,7 @@ using boot::EventLoopStatus;
 using boot::NetworkStackStatus;
 using table_test::Piece;
 using table_test::StackDownTableTest;
+using table_test::Trust;
 using testing::Values;
 
 /// Whether every piece the status needs works.
@@ -33,7 +35,7 @@ bool stackWorks(const table_test::Faults& faults)
 }  // namespace
 
 /// Half an hour with the pieces of the row failing.
-// uses-cert: stamp GOLD E2AE-C7D6-21DC-1919
+// uses-cert: stamp GOLD 0E14-D9F7-E580-93E5
 TEST_P(StackDownTableTest, NeverRestartsAndTheBleFollowsTheEventLoop)
 {
     boot();
@@ -42,6 +44,13 @@ TEST_P(StackDownTableTest, NeverRestartsAndTheBleFollowsTheEventLoop)
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
     EXPECT_EQ(guarding_.history.abnormalCount().value(), 0U);
+    EXPECT_EQ(log_.countOf("control.confirm"), 0U);
+    EXPECT_EQ(log_.countOf("control.reject"), 0U);
+    EXPECT_EQ(ble_.seam.log.countOf("stopBle"), 0U);
+    if (!stackWorks(faults_)) {
+        // The start of the boot and more than one retry.
+        EXPECT_GT(network_.stackStatus.attempts().value(), 2U);
+    }
     const bool loop = faults_.loop == Piece::Works;
     EXPECT_EQ(service_.state() == BleState::Running, loop);
     EXPECT_EQ(service_.state() == BleState::NoEventLoop, !loop);
@@ -71,4 +80,20 @@ INSTANTIATE_TEST_SUITE_P(
     testing::Combine(Values(Piece::Works, Piece::Fails),
                      Values(Piece::Works, Piece::Fails),
                      Values(Piece::Works, Piece::Fails),
-                     Values(Piece::Works, Piece::Fails)));
+                     Values(Piece::Works, Piece::Fails),
+                     Values(Trust::Confirmed)));
+
+INSTANTIATE_TEST_SUITE_P(
+    OnTrialWithTheNetifDown, StackDownTableTest,
+    testing::Combine(Values(Piece::Fails),
+                     Values(Piece::Works, Piece::Fails),
+                     Values(Piece::Works, Piece::Fails),
+                     Values(Piece::Works, Piece::Fails),
+                     Values(Trust::OnTrialWithoutSafe)));
+
+INSTANTIATE_TEST_SUITE_P(
+    OnTrialWithTheLoopDown, StackDownTableTest,
+    testing::Combine(Values(Piece::Works), Values(Piece::Fails),
+                     Values(Piece::Works, Piece::Fails),
+                     Values(Piece::Works, Piece::Fails),
+                     Values(Trust::OnTrialWithoutSafe)));

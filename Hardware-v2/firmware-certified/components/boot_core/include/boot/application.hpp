@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDB0-A42B-853A-A874
+// uses-cert: stamp-file GOLD 03B1-D09B-DEE6-7E6D
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -72,7 +72,7 @@ struct Services {
 /// the guard, start the stack, connect, serve, start the Wi-Fi task.
 /// Confirmation and the retries of the network run later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 4FA4-B4B8-D77B-9E29
+// uses-cert: stamp GOLD BB0B-6AD5-1050-62DF
 class Application {
 public:
     /// Wires the application to its services.
@@ -80,9 +80,11 @@ public:
 
     /// Runs the start order once. Returns SafeRequested when a restart into
     /// the safe image was asked, which ends the start. A confirmed image
-    /// whose network cannot start stays and goes on. On trial, when neither
-    /// the network nor the safe image can be had, a counted restart is asked
-    /// and the error is returned; at the limit of the guard, MinimalMode.
+    /// whose network cannot start stays and goes on. On trial, with the stack
+    /// down and no safe image, it goes on too and the stack is retried. When
+    /// the safe image is there but cannot be chosen, a counted restart is
+    /// asked and the error is returned; at the limit of the guard,
+    /// MinimalMode, where nothing is retried.
     /// Any other end starts the Wi-Fi task once the stack allows it.
     [[nodiscard]] std::expected<StartOutcome, BootError> startOrder();
 

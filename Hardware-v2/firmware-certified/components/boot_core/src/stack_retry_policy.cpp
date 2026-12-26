@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8384-9D73-235B-B2BE
+// uses-cert: stamp-file GOLD 75BB-4A8F-1755-15CE
 /// @file
 /// Verdict and delay of the retries of the network start.
 
@@ -10,7 +10,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 73F8-44D2-EEA2-97AF
+// uses-cert: stamp GOLD 9523-DF47-841F-5324
 void StackRetryPolicy::onFailure(ImageTrust trust) noexcept
 {
     attempts_ = attempts_.next();
@@ -22,7 +22,15 @@ void StackRetryPolicy::onFailure(ImageTrust trust) noexcept
                                               : StackVerdict::GoToSafe;
 }
 
-// uses-cert: stamp GOLD 677C-F7F8-96B0-CAA8
+// uses-cert: stamp GOLD 7EFD-58A2-5A32-5C5A
+void StackRetryPolicy::stayWithoutSafe() noexcept
+{
+    if (verdict_ == StackVerdict::GoToSafe) {
+        verdict_ = StackVerdict::RetryLater;
+    }
+}
+
+// uses-cert: stamp GOLD 7861-3CB0-0DA0-9F43
 void StackRetryPolicy::schedule(core::Instant<core::ms> now) noexcept
 {
     if (!next_) {
@@ -30,7 +38,7 @@ void StackRetryPolicy::schedule(core::Instant<core::ms> now) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 9382-108B-2249-F759
+// uses-cert: stamp GOLD DA33-4848-D2A8-99BE
 void StackRetryPolicy::onSuccess() noexcept
 {
     delay_ = core::Delay<core::ms>{0};
@@ -38,19 +46,19 @@ void StackRetryPolicy::onSuccess() noexcept
     verdict_ = StackVerdict::Started;
 }
 
-// uses-cert: stamp GOLD 4E4F-587A-CCFB-A2CA
+// uses-cert: stamp GOLD 26D8-473D-0056-842F
 bool StackRetryPolicy::due(core::Instant<core::ms> now) const noexcept
 {
     return next_.has_value() && now >= *next_;
 }
 
-// uses-cert: stamp GOLD 9242-51EA-3C2E-DB80
+// uses-cert: stamp GOLD 801B-F004-FF1F-BC59
 StackVerdict StackRetryPolicy::verdict() const noexcept
 {
     return verdict_;
 }
 
-// uses-cert: stamp GOLD 5B5C-624E-DBFE-8827
+// uses-cert: stamp GOLD 762E-9F79-E832-25D8
 StackAttempts StackRetryPolicy::attempts() const noexcept
 {
     return attempts_;
