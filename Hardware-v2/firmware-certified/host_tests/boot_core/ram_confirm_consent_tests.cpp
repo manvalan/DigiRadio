@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F5A-20B3-E150-B699
+// uses-cert: stamp-file GOLD CDBC-B10D-D6AD-61AF
 /// @file
 /// Host tests of the consent in RAM: it lives for one boot. A restart is a
 /// new keeper, as the RAM of the board starts again.
@@ -110,7 +110,7 @@ private:
 
 /// One boot with the two voices on the same consent in RAM: the owner on the
 /// route and the release site through the real hook, at the Ready stage.
-// uses-cert: stamp GOLD ABBB-FF12-3550-008A
+// uses-cert: stamp GOLD A4E8-0E96-893C-8703
 class OwnerAndSite {
 public:
     /// The board has passed what the confirmation asks for.
@@ -128,11 +128,11 @@ public:
     }
 
     /// The site approves the running image and is asked.
-    // uses-cert: stamp GOLD F819-F741-DA2C-C05E
+    // uses-cert: stamp GOLD B869-0197-06A2-3065
     void siteApproves()
     {
         site_.approval.approve();
-        site_.hook.askUntilApproved();
+        site_.hook.followSite();
     }
 
     /// The consent kept by this boot.
@@ -284,4 +284,44 @@ TEST(RamConfirmConsent, AYesOfTheSiteKeepsTheSourceOfTheOwner)
     ASSERT_EQ(boot.post("granted"), boot::HttpStatus::Ok);
     boot.siteApproves();
     EXPECT_EQ(boot.source(), boot::ConsentSource::Owner);
+}
+
+/// The word of the site follows the site: up to Release, down to Trial, and
+/// back to none when the image is withdrawn.
+// uses-cert: stamp GOLD B2ED-8460-56C0-FEC3
+TEST(RamConfirmConsent, TheWordOfTheSiteFollowsTheSite)
+{
+    boot::RamConfirmConsent consent;
+    ASSERT_TRUE(consent.followSite(boot::ConsentScope::Trial));
+    EXPECT_EQ(consent.scope(), boot::ConsentScope::Trial);
+    ASSERT_TRUE(consent.followSite(boot::ConsentScope::Release));
+    EXPECT_EQ(consent.scope(), boot::ConsentScope::Release);
+    ASSERT_TRUE(consent.followSite(boot::ConsentScope::Trial));
+    EXPECT_EQ(consent.scope(), boot::ConsentScope::Trial);
+    ASSERT_TRUE(consent.followSite(std::nullopt));
+    EXPECT_EQ(consent.consent(), ConfirmConsent::Withheld);
+    EXPECT_EQ(consent.source(), boot::ConsentSource::None);
+}
+
+/// The site never takes back the yes of the owner.
+// uses-cert: stamp GOLD 0919-9223-B2D7-D1D5
+TEST(RamConfirmConsent, TheSiteNeverTakesTheYesOfTheOwnerBack)
+{
+    boot::RamConfirmConsent consent;
+    ASSERT_TRUE(consent.grant());
+    ASSERT_TRUE(consent.followSite(std::nullopt));
+    EXPECT_EQ(consent.consent(), ConfirmConsent::Granted);
+    EXPECT_EQ(consent.source(), boot::ConsentSource::Owner);
+}
+
+/// The site never writes over the no of the owner, not even a release.
+// uses-cert: stamp GOLD F8B3-7D08-A99B-9930
+TEST(RamConfirmConsent, TheSiteNeverWritesOverTheNoOfTheOwner)
+{
+    boot::RamConfirmConsent consent;
+    ASSERT_TRUE(consent.withdraw());
+    EXPECT_EQ(consent.followSite(boot::ConsentScope::Release).error(),
+              boot::ConsentError::RefusedByOwner);
+    EXPECT_EQ(consent.consent(), ConfirmConsent::Withheld);
+    EXPECT_EQ(consent.scope(), boot::ConsentScope::Trial);
 }

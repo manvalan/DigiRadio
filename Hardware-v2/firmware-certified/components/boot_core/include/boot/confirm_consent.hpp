@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD D2D7-F790-0161-6EDD
+// uses-cert: stamp-file GOLD 9884-604C-B3FB-A5BF
 /// @file
 /// The consent to confirm the running image, and the port that keeps it.
 #pragma once
 
 #include <cstdint>
 #include <expected>
+#include <optional>
 #include <string_view>
 
 namespace boot {
@@ -25,7 +26,7 @@ enum class ConsentScope : std::uint8_t { Trial, Release };
 enum class ConsentError : std::uint8_t { StoreFailed, RefusedByOwner };
 
 /// Consent for the running image, for one boot: every boot starts Withheld.
-// uses-cert: stamp GOLD F5EF-76BD-5E30-EDB3
+// uses-cert: stamp GOLD 6518-DB0D-CE0E-F27E
 class IConfirmConsent {
 public:
     /// Lets the concrete keeper release its resources.
@@ -45,11 +46,12 @@ public:
     [[nodiscard]] virtual std::expected<void, ConsentError>
     grant() = 0;
 
-    /// Gives the consent on the yes of the release site, with the scope it
-    /// read. A no of the owner given in this boot wins: it fails with
-    /// RefusedByOwner and changes nothing.
+    /// Follows the last answer of the release site: the consent with the
+    /// scope it read, or none when the site gives no yes any more. A word of
+    /// the owner given in this boot wins: a yes stays, and a no fails with
+    /// RefusedByOwner; neither is changed.
     [[nodiscard]] virtual std::expected<void, ConsentError>
-    grantFromSite(ConsentScope scope) = 0;
+    followSite(std::optional<ConsentScope> scope) = 0;
 
     /// Takes the consent back: the no of the owner. It is Withheld
     /// afterwards even when the storage fails.

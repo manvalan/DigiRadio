@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD0D-5904-2D84-23F4
+// uses-cert: stamp-file GOLD C663-F37A-F33D-6A23
 /// @file
 /// Host tests of the confirm cycle: it confirms only after one hour with the
 /// analog domain on, every check passed and the consent given; it rejects at
@@ -500,13 +500,13 @@ TEST_F(ThreeConditionsTest, AWithdrawnConsentConfirmsNothing)
 
 /// The site is asked once the short window is matured; its Approved yes is
 /// a Trial consent, which still waits for the hour.
-// uses-cert: stamp GOLD 4ADE-9EA6-D76E-C416
+// uses-cert: stamp GOLD 8B3F-1673-745A-E50C
 TEST_F(ThreeConditionsTest, AnApprovalReadEarlyStillWaitsForTheHour)
 {
     conditions_.analog.powerOn();
     conditions_.site.approval.approve();
     runBetween(core::Delay<core::ms>{0}, boot_test::kJustUnderOneHourMs);
-    EXPECT_EQ(conditions_.site.approval.reads(), 1U);
+    EXPECT_EQ(conditions_.consent.writes(), 1U);
     EXPECT_EQ(conditions_.consent.consent(), boot::ConfirmConsent::Granted);
     EXPECT_EQ(conditions_.consent.source(), boot::ConsentSource::Site);
     EXPECT_EQ(confirmations(), 0U);

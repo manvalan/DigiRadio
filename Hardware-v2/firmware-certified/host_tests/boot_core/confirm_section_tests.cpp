@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8561-2BEB-7675-FC66
+// uses-cert: stamp-file GOLD 8B1F-EDD5-289B-8376
 /// @file
 /// Host tests of the "confirm" member of the health card.
 
@@ -37,15 +37,15 @@ private:
 };
 
 /// Fixture: the section over the parts of a board and a clock.
-// uses-cert: stamp GOLD B044-AE02-AE8D-E560
+// uses-cert: stamp GOLD A0F0-702D-C734-6796
 class ConfirmSectionTest : public ::testing::Test {
 protected:
     /// Runs the hook once at the Ready stage.
-    // uses-cert: stamp GOLD 1D83-3D45-7B3B-742E
+    // uses-cert: stamp GOLD 1C64-4DBB-A9CC-5524
     void askTheSite()
     {
         board_.progress.publish(boot::ConfirmReadiness::Ready);
-        board_.site.hook.askUntilApproved();
+        board_.site.hook.followSite();
     }
 
     /// The text of the section.
@@ -176,11 +176,11 @@ TEST_F(ConfirmSectionTest, ShowsNoSourceOnceTheConsentIsTakenBack)
               std::string::npos);
 }
 
-// uses-cert: stamp GOLD C07A-8A81-EB6A-AAF8
+// uses-cert: stamp GOLD 9138-36A6-3436-69F0
 TEST_F(ConfirmSectionTest, ShowsTheScopeOfAReleaseConsent)
 {
     static_cast<void>(
-        board_.consent.grantFromSite(boot::ConsentScope::Release));
+        board_.consent.followSite(boot::ConsentScope::Release));
     EXPECT_NE(shown().find("\"confirm_scope\":\"release\""),
               std::string::npos);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C37-67D0-6A9A-DBD6
+// uses-cert: stamp-file GOLD E79A-5DAA-B5D2-D5E1
 /// @file
 /// Host tests of the consent from the release site: asked at every step until
 /// the yes, only on trial, after the hour, the checks and the network.
@@ -193,19 +193,19 @@ TEST_F(SiteConsentTest, WithTheNetworkDownTheSiteIsNotAsked)
     EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::NotAsked);
 }
 
-// uses-cert: stamp GOLD 7F4F-0B30-6760-98D3
+// uses-cert: stamp GOLD 8663-25F9-48FD-876A
 TEST_F(SiteConsentTest, BeforeTheShortWindowTheSiteIsNotAsked)
 {
     board_.progress.publish(boot::ConfirmReadiness::NotReady);
-    board_.site.hook.askUntilApproved();
+    board_.site.hook.followSite();
     EXPECT_EQ(board_.site.approval.reads(), 0U);
 }
 
-// uses-cert: stamp GOLD B260-1476-7E9C-365D
+// uses-cert: stamp GOLD 20C7-358C-9141-0E7D
 TEST_F(SiteConsentTest, AfterTheShortWindowTheSiteIsAsked)
 {
     board_.progress.publish(boot::ConfirmReadiness::Asking);
-    board_.site.hook.askUntilApproved();
+    board_.site.hook.followSite();
     EXPECT_EQ(board_.site.approval.reads(), 1U);
 }
 
@@ -239,14 +239,17 @@ TEST_F(SiteConsentTest, ALateYesIsReadAndGivesTheConsentOnce)
     EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Approved);
 }
 
-// uses-cert: stamp GOLD 99F1-459C-DFBA-99ED
-TEST_F(SiteConsentTest, AfterTheYesTheSiteIsNotAskedAgain)
+/// Changed by the v0.14.2: the first yes ended the questions, so a release
+/// or a withdrawal during the trial was never seen. The site is now asked
+/// until the confirmation, and a steady yes writes the consent once.
+// uses-cert: stamp GOLD FBE6-E076-E8C9-D5F0
+TEST_F(SiteConsentTest, AfterTheYesTheSiteIsAskedAndTheConsentWrittenOnce)
 {
     board_.site.approval.approve();
     board_.progress.publish(boot::ConfirmReadiness::Ready);
-    board_.site.hook.askUntilApproved();
-    board_.site.hook.askUntilApproved();
-    EXPECT_EQ(board_.site.approval.reads(), 1U);
+    board_.site.hook.followSite();
+    board_.site.hook.followSite();
+    EXPECT_EQ(board_.site.approval.reads(), 2U);
     EXPECT_EQ(board_.consent.writes(), 1U);
 }
 
@@ -280,7 +283,7 @@ TEST_F(SiteConsentTest, AWithheldAnswerGivesNoConsent)
     EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Withheld);
 }
 
-// uses-cert: stamp GOLD B931-AF91-25F2-D85B
+// uses-cert: stamp GOLD 83C9-5925-0A1D-2A68
 TEST_F(SiteConsentTest, TheOwnerCanTakeTheApprovedConsentBack)
 {
     board_.site.approval.approve();
@@ -292,29 +295,29 @@ TEST_F(SiteConsentTest, TheOwnerCanTakeTheApprovedConsentBack)
     stepOften();
     EXPECT_EQ(board_.consent.consent(), boot::ConfirmConsent::Withheld);
     EXPECT_EQ(confirmations(), 0U);
-    EXPECT_EQ(board_.site.approval.reads(), 1U);
+    EXPECT_EQ(board_.consent.writes(), 2U);
 }
 
-// uses-cert: stamp GOLD A2F3-1A83-D77E-755B
+// uses-cert: stamp GOLD 7946-7B1E-508C-C9C8
 TEST_F(SiteConsentTest, AConsentThatCannotBeKeptReadsWithheld)
 {
     board_.consent.failGrant();
     board_.site.approval.approve();
     stepOften();
     EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Withheld);
-    EXPECT_EQ(board_.site.approval.reads(), 1U);
+    EXPECT_EQ(confirmations(), 0U);
 }
 
-// uses-cert: stamp GOLD 6343-8AD3-4B63-D35A
+// uses-cert: stamp GOLD 5F4C-D3F6-7ADD-6EBF
 TEST_F(SiteConsentTest, ANewBootAsksAgain)
 {
     step();
     fakes::FakeSite nextBoot{board_.consent, board_.progress};
-    nextBoot.hook.askUntilApproved();
+    nextBoot.hook.followSite();
     EXPECT_EQ(nextBoot.approval.reads(), 1U);
 }
 
-// uses-cert: stamp GOLD ECD9-8A52-95FD-D993
+// uses-cert: stamp GOLD 930B-21A3-2549-C551
 TEST_F(SiteConsentTest, TheSiteIsAskedAboutTheAppendedNotTheElfDigest)
 {
     const TwoDigestBoard two;
@@ -322,7 +325,7 @@ TEST_F(SiteConsentTest, TheSiteIsAskedAboutTheAppendedNotTheElfDigest)
         board_.site.approval, board_.consent, board_.progress, two,
         boot::ReleaseVersion::of(boot_test::kCleanVersionText)}};
     board_.progress.publish(boot::ConfirmReadiness::Ready);
-    hook.askUntilApproved();
+    hook.followSite();
     EXPECT_TRUE(board_.site.approval.askedTheRunningImage());
     EXPECT_NE(two.runningImageDigest(), fakes::runningImage());
 }
@@ -361,13 +364,13 @@ TEST_F(SiteConsentTest, AFailedDigestReadIsNotTriedAgainInThisBoot)
 
 /// The consent route and the cycle change the consent while they hold the
 /// progress: so does the hook.
-// uses-cert: stamp GOLD 2A27-B587-BBF0-07E1
+// uses-cert: stamp GOLD FD0F-5330-94BF-C838
 TEST_F(SiteConsentTest, TheConsentWaitsForTheHeldProgress)
 {
     board_.site.approval.approve();
     board_.progress.publish(boot::ConfirmReadiness::Ready);
     auto held = board_.progress.hold();
-    std::jthread task{[this] { board_.site.hook.askUntilApproved(); }};
+    std::jthread task{[this] { board_.site.hook.followSite(); }};
     std::this_thread::sleep_for(boot_test::kRaceWindow);
     EXPECT_EQ(board_.consent.consent(), boot::ConfirmConsent::Withheld);
     held.unlock();
@@ -405,27 +408,27 @@ TEST(NoImageApproval, ApprovesNothing)
               boot::ApprovalVerdict::Withheld);
 }
 
-// uses-cert: stamp GOLD C39C-ACAA-5499-9149
+// uses-cert: stamp GOLD BDD0-4508-2606-4BCA
 TEST_F(SiteConsentTest, AReleasedImageGetsTheShortWindowConsent)
 {
     board_.site.approval.release();
     board_.progress.publish(boot::ConfirmReadiness::Ready);
-    board_.site.hook.askUntilApproved();
+    board_.site.hook.followSite();
     EXPECT_EQ(board_.consent.consent(), boot::ConfirmConsent::Granted);
     EXPECT_EQ(board_.consent.scope(), boot::ConsentScope::Release);
     EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Released);
 }
 
-// uses-cert: stamp GOLD 3BA0-7BD0-8277-9CE9
+// uses-cert: stamp GOLD BEF7-F784-51E1-EDDB
 TEST_F(SiteConsentTest, AnApprovedImageKeepsTheHour)
 {
     board_.site.approval.approve();
     board_.progress.publish(boot::ConfirmReadiness::Ready);
-    board_.site.hook.askUntilApproved();
+    board_.site.hook.followSite();
     EXPECT_EQ(board_.consent.scope(), boot::ConsentScope::Trial);
 }
 
-// uses-cert: stamp GOLD D85B-3702-4F6B-4CED
+// uses-cert: stamp GOLD 2F84-0BC4-FB7E-63DE
 TEST_F(SiteConsentTest, ATestVersionKeepsTheHourEvenWhenReleased)
 {
     board_.site.approval.release();
@@ -434,7 +437,7 @@ TEST_F(SiteConsentTest, ATestVersionKeepsTheHourEvenWhenReleased)
         board_.site.image,
         boot::ReleaseVersion::of(boot_test::kTestVersionText)}};
     board_.progress.publish(boot::ConfirmReadiness::Ready);
-    hook.askUntilApproved();
+    hook.followSite();
     EXPECT_EQ(board_.consent.consent(), boot::ConfirmConsent::Granted);
     EXPECT_EQ(board_.consent.scope(), boot::ConsentScope::Trial);
     EXPECT_EQ(hook.answer(), boot::SiteAnswer::Approved);
@@ -457,4 +460,77 @@ TEST_F(SiteConsentTest, AnApprovedImageDoesNotConfirmAfterTenMinutes)
     static_cast<void>(cycle_.step(at(boot_test::kTenMinutesMs)));
     EXPECT_EQ(board_.consent.consent(), boot::ConfirmConsent::Granted);
     EXPECT_EQ(confirmations(), 0U);
+}
+
+/// The case of board 3 on 26/12: approved at the boot, released during the
+/// trial. The scope is raised without a restart.
+// uses-cert: stamp GOLD 16B5-BFD8-E3CA-9BB8
+TEST_F(SiteConsentTest, AReleaseDuringTheTrialRaisesTheScope)
+{
+    board_.site.approval.approve();
+    step();
+    EXPECT_EQ(board_.consent.scope(), boot::ConsentScope::Trial);
+    board_.site.approval.release();
+    step();
+    EXPECT_EQ(board_.consent.scope(), boot::ConsentScope::Release);
+    EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Released);
+    EXPECT_EQ(board_.consent.writes(), 2U);
+}
+
+/// A withdrawn image loses the consent of the site before the confirmation.
+// uses-cert: stamp GOLD 8FA8-5AAF-98BA-EAC1
+TEST_F(SiteConsentTest, AWithdrawalTakesTheConsentOfTheSiteBack)
+{
+    board_.site.approval.release();
+    board_.progress.publish(boot::ConfirmReadiness::Ready);
+    board_.site.hook.followSite();
+    board_.site.approval.withhold();
+    board_.site.hook.followSite();
+    EXPECT_EQ(board_.consent.consent(), boot::ConfirmConsent::Withheld);
+    EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Withheld);
+}
+
+/// A release taken back while the image is still approved leaves the Trial
+/// scope, and with it the hour.
+// uses-cert: stamp GOLD C0C6-973C-76DC-A916
+TEST_F(SiteConsentTest, AReleaseTakenBackLeavesTheTrialScope)
+{
+    board_.site.approval.release();
+    board_.progress.publish(boot::ConfirmReadiness::Ready);
+    board_.site.hook.followSite();
+    board_.site.approval.approve();
+    board_.site.hook.followSite();
+    EXPECT_EQ(board_.consent.consent(), boot::ConfirmConsent::Granted);
+    EXPECT_EQ(board_.consent.scope(), boot::ConsentScope::Trial);
+    EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Approved);
+}
+
+/// The Release scope is given once a boot: once taken back, a new release
+/// read in the same boot gives Trial only.
+// uses-cert: stamp GOLD 1B30-E28C-2C5D-A865
+TEST_F(SiteConsentTest, AReleaseTakenBackIsNotGivenAgainInTheBoot)
+{
+    board_.progress.publish(boot::ConfirmReadiness::Ready);
+    board_.site.approval.release();
+    board_.site.hook.followSite();
+    board_.site.approval.approve();
+    board_.site.hook.followSite();
+    board_.site.approval.release();
+    board_.site.hook.followSite();
+    EXPECT_EQ(board_.consent.scope(), boot::ConsentScope::Trial);
+    EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Approved);
+}
+
+/// A confirmed image asks nothing more, whatever the site says.
+// uses-cert: stamp GOLD 9AF9-6E01-6F90-DE12
+TEST_F(SiteConsentTest, TheQuestionsEndWithTheConfirmation)
+{
+    board_.site.approval.release();
+    static_cast<void>(cycle_.step(at(boot_test::kTenMinutesMs)));
+    static_cast<void>(cycle_.step(at(boot_test::kTenMinutesMs)));
+    const std::size_t asked = board_.site.approval.reads();
+    board_.site.approval.withhold();
+    stepOften();
+    EXPECT_EQ(board_.site.approval.reads(), asked);
+    EXPECT_EQ(confirmations(), 1U);
 }

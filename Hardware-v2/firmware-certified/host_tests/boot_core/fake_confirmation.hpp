@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2519-71ED-5F59-F840
+// uses-cert: stamp-file GOLD A4BC-3893-2FBD-4253
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -57,7 +57,7 @@ private:
 };
 
 /// Consent kept in memory, which can refuse to store it.
-// uses-cert: stamp GOLD FFE6-CEFE-79A6-1EF5
+// uses-cert: stamp GOLD 8007-7F62-5028-87C3
 class FakeConfirmConsent : public boot::IConfirmConsent {
 public:
     /// Makes every later change fail.
@@ -110,12 +110,16 @@ public:
         return keep(boot::ConsentSource::Owner, boot::ConsentScope::Trial);
     }
 
-    /// Gives the consent of the site, unless set to fail.
-    // uses-cert: stamp GOLD 1F1B-028E-C414-E5D4
-    std::expected<void, boot::ConsentError> grantFromSite(
-        boot::ConsentScope scope) override
+    /// Follows the site: gives the consent with its scope, or takes it back
+    /// when there is none, unless set to fail.
+    // uses-cert: stamp GOLD 0B94-3363-EBEA-A145
+    std::expected<void, boot::ConsentError> followSite(
+        std::optional<boot::ConsentScope> scope) override
     {
-        return keep(boot::ConsentSource::Site, scope);
+        if (scope) {
+            return keep(boot::ConsentSource::Site, *scope);
+        }
+        return withdraw();
     }
 
 private:
@@ -187,7 +191,7 @@ private:
 };
 
 /// Approval source that answers what the test sets, and counts the reads.
-// uses-cert: stamp GOLD 4069-BAFF-13DC-04EE
+// uses-cert: stamp GOLD 9D33-3A1E-2344-DBBB
 class FakeImageApproval final : public boot::IImageApproval {
 public:
     /// Makes every later read answer Approved.
@@ -197,6 +201,10 @@ public:
     /// Makes every later read answer Released: Michele tried it himself.
     // uses-cert: stamp GOLD 379F-6D78-54E6-068A
     void release() noexcept { verdict_ = boot::ApprovalVerdict::Released; }
+
+    /// Makes every later read answer Withheld: the image was withdrawn.
+    // uses-cert: stamp GOLD C5E7-4EA6-2F58-1988
+    void withhold() noexcept { verdict_ = boot::ApprovalVerdict::Withheld; }
 
     /// Reads made so far.
     // uses-cert: stamp GOLD 723F-FE71-EB12-A4AF
