@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6013-81C4-824C-84CA
+// uses-cert: stamp-file GOLD 6DE3-5E14-6C4A-A75B
 /// @file
 /// The ordered table of alarms.
 #pragma once
@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "svc/alarm.hpp"
+#include "svc/alarm_local_time.hpp"
 
 namespace svc {
 
@@ -28,7 +29,7 @@ struct AlarmEntry {
 
 /// At most kMaxAlarms alarms, in the order they were added, each with its
 /// identity.
-// uses-cert: stamp GOLD F330-7A49-4205-76DE
+// uses-cert: stamp GOLD 0255-44FB-ED09-7ED5
 class AlarmSchedule {
 public:
     /// The table with these rows, or Corrupt when there are too many, two
@@ -55,12 +56,9 @@ public:
     [[nodiscard]] std::expected<void, AlarmScheduleError> replace(
         AlarmId id, const Alarm& alarm);
 
-    /// The first alarm that fires in this very minute. It answers the same
-    /// for the whole minute: the caller remembers what it already served.
-    [[nodiscard]] std::optional<AlarmId> due(LocalTime now) const;
-
-    /// The soonest enabled alarm within a week, the first of equal ones.
-    [[nodiscard]] std::optional<AlarmEntry> next(LocalTime now) const;
+    /// The soonest enabled alarm within a week of now, the first of equal
+    /// ones.
+    [[nodiscard]] std::optional<AlarmEntry> next(const LocalStamp& now) const;
 
 private:
     [[nodiscard]] std::optional<std::size_t> indexOf(AlarmId id) const;

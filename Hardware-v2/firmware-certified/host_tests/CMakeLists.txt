@@ -2740,7 +2740,8 @@ add_library(svc_alarms
   ../components/services/src/alarm_schedule_codec.cpp
   ../components/services/src/alarm_ramp.cpp
   ../components/services/src/alarm_local_time.cpp
-  ../components/services/src/alarm_journal.cpp)
+  ../components/services/src/alarm_journal.cpp
+  ../components/services/src/alarm_trigger.cpp)
 target_include_directories(svc_alarms PUBLIC ../components/services/include)
 target_link_libraries(svc_alarms PUBLIC svc_stations svc_stored_volume)
 
@@ -2772,6 +2773,11 @@ add_executable(alarm_journal_tests services/alarm_journal_tests.cpp)
 target_link_libraries(alarm_journal_tests PRIVATE svc_alarms
   GTest::gtest_main)
 add_test(NAME alarm_journal_tests COMMAND alarm_journal_tests)
+
+add_executable(alarm_trigger_tests services/alarm_trigger_tests.cpp)
+target_link_libraries(alarm_trigger_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_trigger_tests COMMAND alarm_trigger_tests)
 # Clock and sleep timer (10.10, 10.13).
 add_library(svc_clock
   ../components/services/src/rome_time.cpp
