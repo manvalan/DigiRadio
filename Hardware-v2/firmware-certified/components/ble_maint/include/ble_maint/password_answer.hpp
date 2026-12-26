@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DED1-62D1-5827-877E
+// uses-cert: stamp-file GOLD D56C-BE09-12D4-7281
 /// @file
 /// Answers of the password endpoint: one status and one code each, with no
 /// text of the request in them.
@@ -25,6 +25,8 @@ enum class PasswordAnswer {
     StoreWriteFailed,
     RecordCorrupt,
     RecordNewer,
+    /// The flash is being written: nothing is stored now.
+    Busy,
 };
 
 /// The answer with its status and its code as a JSON object.

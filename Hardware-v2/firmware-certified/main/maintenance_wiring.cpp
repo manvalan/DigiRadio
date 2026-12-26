@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F85-2355-6581-B3E1
+// uses-cert: stamp-file GOLD CE4C-F595-7256-185B
 /// @file
 /// Construction of the maintenance pieces: the password of the board, the
 /// production Wi-Fi credentials and the route that sets the password.
@@ -37,14 +37,16 @@ MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets,
 }
 
 /// The password route works over the stores, the crypto and the guard.
-// uses-cert: stamp GOLD 0AC0-C197-7652-1BD6
+// uses-cert: stamp GOLD 29D3-4EF7-779D-69CD
 Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
-                         Link& link)
+                         Link& link, const boot::IOtaState& busy)
     : stores(storage, persistence.credentials),
       guarding(persistence.history, link.clock),
-      passwordEndpoint(ble_maint::PasswordEndpointParts{
-          stores.password.records, stores.password.writer, crypto.factory,
-          crypto.check, guarding.guard, guarding.presence, guarding.clock}),
+      passwordEndpoint(
+          ble_maint::PasswordEndpointParts{
+              stores.password.records, stores.password.writer, crypto.factory,
+              crypto.check, guarding.guard, guarding.presence, guarding.clock},
+          busy),
       rejoin(stores.revisions, stores.production.store, link.station,
              start.wifiPresence)
 {
