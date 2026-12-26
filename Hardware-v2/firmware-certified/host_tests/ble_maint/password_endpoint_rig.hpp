@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7491-D352-3FD2-5A20
+// uses-cert: stamp-file GOLD B149-4648-3555-C2D4
 /// @file
 /// A password endpoint wired to fakes, for the tests of the maintenance link.
 #pragma once
@@ -13,6 +13,7 @@
 #include "ble_maint/password_record_factory.hpp"
 #include "ble_maint/physical_presence.hpp"
 #include "boot/http_types.hpp"
+#include "../setup_ap/fake_update_state.hpp"
 #include "fake_board_ap_secret.hpp"
 #include "fake_ble_seams.hpp"
 #include "fake_password_store.hpp"
@@ -48,8 +49,9 @@ struct TimeRig {
     ble_maint::PhysicalPresence presence{resets};
 };
 
-/// The access point secret, and the writer of it and of the record.
-// uses-cert: stamp GOLD 616B-40C6-2511-C759
+/// The access point secret, the writer of it and of the record, and the
+/// update state of the board.
+// uses-cert: stamp GOLD C475-843C-79F2-1229
 struct BoardRig {
     /// Writes through the given record store, which must outlive the rig.
     // uses-cert: stamp GOLD 45C6-3B69-20B5-5A37
@@ -62,10 +64,12 @@ struct BoardRig {
     FakeBoardApSecret apSecret;
     /// Writer of the record and of the secret.
     ble_maint::BoardPasswordWriter writer;
+    /// No update is received: the flash is free.
+    setup_ap_test::FakeUpdateState update;
 };
 
 /// The endpoint with the store, the guard and the clock it works with.
-// uses-cert: stamp GOLD 39D2-7DA8-B747-0610
+// uses-cert: stamp GOLD 7676-02C8-9529-432C
 struct PasswordRig {
     /// Crypto seams.
     CryptoRig crypto;
@@ -80,9 +84,11 @@ struct PasswordRig {
     /// Clock, reset kind and presence.
     TimeRig time;
     /// The endpoint under test.
-    ble_maint::BlePasswordEndpoint endpoint{ble_maint::PasswordEndpointParts{
-        store, board.writer, crypto.factory, crypto.check,
-        guard, time.presence, time.clock}};
+    ble_maint::BlePasswordEndpoint endpoint{
+        ble_maint::PasswordEndpointParts{
+            store, board.writer, crypto.factory, crypto.check,
+            guard, time.presence, time.clock},
+        board.update};
 
     /// Makes the store hold the record of the password, as if it had been set.
     // uses-cert: stamp GOLD 4F69-BB89-2367-71E7
