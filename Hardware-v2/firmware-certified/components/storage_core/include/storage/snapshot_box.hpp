@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD14-A680-7E1D-9A98
+// uses-cert: stamp-file GOLD 805F-8FD9-8EED-8D15
 /// @file
 /// The latest state, copied in and out under a lock, so that a reader never
 /// waits for a mount or a format.
@@ -11,7 +11,7 @@
 namespace storage {
 
 /// One published FsSnapshot. Safe between tasks.
-// uses-cert: stamp GOLD 658E-A74C-2D41-D5EE
+// uses-cert: stamp GOLD B2E7-54F0-DD7D-3467
 class SnapshotBox {
 public:
     /// Replaces the state.
@@ -20,6 +20,22 @@ public:
     {
         const std::lock_guard hold{lock_};
         value_ = value;
+    }
+
+    /// Notes when the fs task began the format that runs.
+    // uses-cert: stamp GOLD 0428-B2BF-03A3-74FA
+    void noteFormatStart(core::Instant<core::ms> at)
+    {
+        const std::lock_guard hold{lock_};
+        value_.format = FormatReport{.startedAt = at, .progress = {}};
+    }
+
+    /// Notes how far the format that runs has gone.
+    // uses-cert: stamp GOLD 2B9A-38E5-12FA-F235
+    void noteProgress(const FormatProgress& progress)
+    {
+        const std::lock_guard hold{lock_};
+        value_.format.progress = progress;
     }
 
     /// Marks that the volume failed; no later publish takes the mark away.

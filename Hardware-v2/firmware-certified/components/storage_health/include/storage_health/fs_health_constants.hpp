@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C3A-5398-F6A8-524D
+// uses-cert: stamp-file GOLD A4A1-2C7F-2122-FA1F
 /// @file
 /// Words of the "fs" health member and of the filesystem check. This file
 /// holds values only.
@@ -32,6 +32,14 @@ inline constexpr std::string_view kU3Field = "u3";
 inline constexpr std::string_view kTotalField = "total_bytes";
 inline constexpr std::string_view kUsedField = "used_bytes";
 inline constexpr std::string_view kNull = "null";
+/// Member with the format that runs, null when none does.
+inline constexpr std::string_view kFormatField = "format";
+/// Blocks the format already erased.
+inline constexpr std::string_view kDoneField = "done";
+/// Blocks the format erases in all.
+inline constexpr std::string_view kBlocksField = "total";
+/// Seconds since the fs task took the format.
+inline constexpr std::string_view kElapsedField = "elapsed_s";
 
 /// Digits of a byte written in hexadecimal.
 inline constexpr std::string_view kHexDigits = "0123456789abcdef";

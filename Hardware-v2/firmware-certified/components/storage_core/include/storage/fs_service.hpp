@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1230-C82F-D721-EB52
+// uses-cert: stamp-file GOLD C55F-5811-15D1-81A3
 /// @file
 /// The one owner of the filesystem: it mounts on the step of the services,
 /// formats on the fs task, and serves files and state to every task.
@@ -24,7 +24,7 @@
 namespace storage {
 
 /// Serialises mount, format and files.
-// uses-cert: stamp GOLD 3930-9D91-99DB-0D57
+// uses-cert: stamp GOLD 14B1-6AE2-BAA7-6D99
 class FsService final : public IFileStore {
 public:
     /// What the service works with. All must outlive it.
@@ -63,8 +63,10 @@ public:
     [[nodiscard]] platform::PlatformStatus step();
 
     /// Runs a handed format, mounts and publishes the result. Only the fs
-    /// task calls it: it blocks for as long as the format takes.
-    [[nodiscard]] platform::PlatformStatus runFormat(FsJob job);
+    /// task calls it, at the given instant: it blocks for as long as the
+    /// format takes, and the instant is published as its start.
+    [[nodiscard]] platform::PlatformStatus runFormat(
+        FsJob job, core::Instant<core::ms> startedAt);
 
     /// Asks the next step to format a missing volume. It does not block on
     /// a mount or a format.

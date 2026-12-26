@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BD4-359C-0F6D-72DC
+// uses-cert: stamp-file GOLD 40FF-0B30-848E-4CA4
 /// @file
 /// Mount, usage and format of U3. This is the only source that names the
 /// format of the library.
@@ -47,6 +47,40 @@ core::FlashRegion blockAt(core::FlashOffset start,
     const auto length = std::min(kFormatEraseBytes, region.end() - start);
     return core::FlashRegion::make(start, length).value();
 }
+
+/// The blocks of kFormatEraseBytes that cover the region, the last one
+/// perhaps short.
+// uses-cert: stamp GOLD 6212-6C1A-3202-AE22
+std::uint32_t blocksIn(const core::FlashRegion& region) noexcept
+{
+    const auto length = region.length().value();
+    const auto block = kFormatEraseBytes.value();
+    return static_cast<std::uint32_t>((length + block - 1) / block);
+}
+
+/// The erased blocks of a format, counted one at a time up to all of them.
+// uses-cert: stamp GOLD A50E-0ECD-4336-CD29
+class BlockCount {
+public:
+    /// Counts up to the given blocks, at least one.
+    // uses-cert: stamp GOLD F190-19F0-DE7F-E6DB
+    explicit BlockCount(std::uint32_t total) noexcept : total_{total} {}
+
+    /// One more block erased.
+    // uses-cert: stamp GOLD CC89-99E1-4056-DA9F
+    void add() noexcept { ++erased_; }
+
+    /// The progress so far; add never passes the total.
+    // uses-cert: stamp GOLD 55BC-9345-070C-8A50
+    [[nodiscard]] storage::FormatProgress progress() const noexcept
+    {
+        return storage::FormatProgress::make(erased_, total_).value();
+    }
+
+private:
+    std::uint32_t total_;
+    std::uint32_t erased_{0};
+};
 
 /// Shows U3 as erasing while it lives.
 // uses-cert: stamp GOLD 12D6-651A-9A3C-D891
@@ -103,7 +137,7 @@ private:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 10E9-CFDF-3D52-8AB4
+// uses-cert: stamp GOLD 3287-FA2F-A447-5434
 LittleFsVolume::LittleFsVolume(const LittleFsParts& parts,
                                const storage::U3Probe& probe) noexcept
     : parts_{parts}
@@ -113,7 +147,7 @@ LittleFsVolume::LittleFsVolume(const LittleFsParts& parts,
     }
 }
 
-// uses-cert: stamp GOLD D955-C6F1-6C89-628D
+// uses-cert: stamp GOLD E5CD-FA6D-E32A-E739
 platform::PlatformStatus LittleFsVolume::mount(storage::FsTarget target)
 {
     if (mounted_) {
@@ -130,7 +164,7 @@ platform::PlatformStatus LittleFsVolume::mount(storage::FsTarget target)
     return done;
 }
 
-// uses-cert: stamp GOLD 65C6-45EB-2D3E-DE84
+// uses-cert: stamp GOLD 3AEA-D1F7-F1CD-14D3
 platform::PlatformStatus LittleFsVolume::format(storage::FsTarget target)
 {
     if (const auto down = unmountIfMounted(); !down) {
@@ -146,7 +180,7 @@ platform::PlatformStatus LittleFsVolume::format(storage::FsTarget target)
     return wipe(*partition);
 }
 
-// uses-cert: stamp GOLD 97BE-DF59-F8DA-0811
+// uses-cert: stamp GOLD 9F4F-DF20-6E04-10CD
 platform::PlatformStatus LittleFsVolume::wipe(
     const storage::PartitionHandle& partition)
 {
@@ -157,7 +191,7 @@ platform::PlatformStatus LittleFsVolume::wipe(
     return parts_.calls.formatEmpty(partition);
 }
 
-// uses-cert: stamp GOLD EE3E-A795-DF83-E337
+// uses-cert: stamp GOLD AB6D-82F9-712F-E6B3
 platform::PlatformResult<storage::FsContent> LittleFsVolume::content(
     storage::FsTarget target)
 {
@@ -169,7 +203,7 @@ platform::PlatformResult<storage::FsContent> LittleFsVolume::content(
     return storage::sampledContent(reader);
 }
 
-// uses-cert: stamp GOLD 9674-1269-1774-D015
+// uses-cert: stamp GOLD 8D7E-3C32-A2CD-FE5A
 platform::PlatformResult<storage::FsUsage> LittleFsVolume::usage() const
 {
     if (!mounted_) {
@@ -179,7 +213,7 @@ platform::PlatformResult<storage::FsUsage> LittleFsVolume::usage() const
 }
 
 platform::PlatformResult<storage::PartitionHandle>
-// uses-cert: stamp GOLD 42F4-0DC5-7D49-DD94
+// uses-cert: stamp GOLD C9A6-6712-0FD7-345F
 LittleFsVolume::partitionFor(storage::FsTarget target)
 {
     if (target != storage::FsTarget::ExternalFlash) {
@@ -191,7 +225,7 @@ LittleFsVolume::partitionFor(storage::FsTarget target)
     return parts_.flash.attach(*probed_);
 }
 
-// uses-cert: stamp GOLD F5C7-A27E-7E64-7D61
+// uses-cert: stamp GOLD 7CCB-0CE0-5D78-D678
 platform::PlatformStatus LittleFsVolume::updateGuard() const
 {
     if (parts_.ota.activity() == storage::OtaActivity::Running) {
@@ -200,7 +234,7 @@ platform::PlatformStatus LittleFsVolume::updateGuard() const
     return {};
 }
 
-// uses-cert: stamp GOLD 96DE-89F8-DB8A-AD54
+// uses-cert: stamp GOLD CBB6-C36E-49A9-EE37
 platform::PlatformStatus LittleFsVolume::unmountIfMounted()
 {
     if (!mounted_) {
@@ -213,7 +247,7 @@ platform::PlatformStatus LittleFsVolume::unmountIfMounted()
     return done;
 }
 
-// uses-cert: stamp GOLD 926B-692E-A831-A9EB
+// uses-cert: stamp GOLD 0887-9041-2919-A5FF
 platform::PlatformStatus LittleFsVolume::eraseAll(
     const storage::PartitionHandle& partition)
 {
@@ -227,11 +261,12 @@ platform::PlatformStatus LittleFsVolume::eraseAll(
     return eraseBlocks(partition, *region);
 }
 
-// uses-cert: stamp GOLD 1CBD-6841-F314-A6F4
+// uses-cert: stamp GOLD E33B-1FA0-4651-AB9C
 platform::PlatformStatus LittleFsVolume::eraseBlocks(
     const storage::PartitionHandle& partition,
     const core::FlashRegion& region)
 {
+    BlockCount count{blocksIn(region)};
     for (auto at = region.start(); at < region.end();
          at = at + kFormatEraseBytes) {
         if (const auto idle = updateGuard(); !idle) {
@@ -241,6 +276,8 @@ platform::PlatformStatus LittleFsVolume::eraseBlocks(
         if (!done) {
             return done;
         }
+        count.add();
+        parts_.progress.reached(count.progress());
         parts_.heart.beat();
         parts_.yield.yieldFor(kFormatYieldMs);
     }

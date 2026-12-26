@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4912-CEE1-8162-F042
+// uses-cert: stamp-file GOLD 9A28-270C-C56F-B000
 /// @file
 /// Composition of the filesystem on U3 (filesystem.md 4-bis, W6) and of
 /// the services loop.
@@ -59,11 +59,12 @@ FsBlock::FsBlock(U3Transport& transport, const storage::U3Probe& probe,
 }
 
 /// The volume beats and yields between the erased blocks of a format.
-// uses-cert: stamp GOLD 5CF2-59C8-0175-6985
+// uses-cert: stamp GOLD 04B6-C897-6066-7814
 FsCore::FsCore(FsSide& side, FsBlock& block,
                const storage::U3Probe& probe) noexcept
     : volume({block.attach, block.calls, side.u3.transport.yield,
-              side.conditions.ota, side.u3.transport.heart},
+              side.conditions.ota, side.u3.transport.heart,
+              side.files.access},
              probe),
       mount(volume),
       files(side.files.io, volume),
@@ -158,20 +159,20 @@ void FsSide::tick(core::Instant<core::ms> /*now*/)
     }
 }
 
-// uses-cert: stamp GOLD 58A7-D261-CBC2-CDD8
+// uses-cert: stamp GOLD DE07-0C49-0C1A-BC45
 boot::SectionName FsHealthCard::name() const
 {
     return boot::SectionName::fixed(storage_health::kSectionName);
 }
 
-// uses-cert: stamp GOLD 1E71-DF00-966D-DBD4
+// uses-cert: stamp GOLD 5236-1DBD-F443-7357
 std::optional<boot::SectionValue> FsHealthCard::renderValue() const
 {
-    if (side_ == nullptr) {
+    if (side_ == nullptr || clock_ == nullptr) {
         return std::nullopt;
     }
-    return boot::sectionValueOrNone(
-        storage_health::renderFsMember(side_->snapshot()));
+    return boot::sectionValueOrNone(storage_health::renderFsMember(
+        side_->snapshot(), clock_->now()));
 }
 
 std::expected<api::DiagReport, api::PortFailure>

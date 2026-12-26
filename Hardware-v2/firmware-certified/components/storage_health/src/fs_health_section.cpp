@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 80F7-72BB-9C3C-0B53
+// uses-cert: stamp-file GOLD CD04-6D07-6077-41EE
 /// @file
 /// Fields of the "fs" object, in the order the card shows them.
 #include "storage_health/fs_health_section.hpp"
 
+#include <algorithm>
 #include <cstdint>
 #include <utility>
 
@@ -51,10 +52,53 @@ void addRoom(boot::JsonObjectBuilder& json,
                    static_cast<std::uint64_t>(usage->used().value()));
 }
 
+/// Writes a whole number of blocks, or null before the first one.
+// uses-cert: stamp GOLD E4FE-C7EA-D72E-0667
+void addBlocks(boot::JsonObjectBuilder& json,
+               const std::optional<storage::FormatProgress>& progress)
+{
+    if (!progress) {
+        json.addLiteral(kDoneField, kNull);
+        json.addLiteral(kBlocksField, kNull);
+        return;
+    }
+    json.addNumber(kDoneField, progress->done());
+    json.addNumber(kBlocksField, progress->total());
+}
+
+/// The running format as a JSON object: blocks and seconds so far.
+// uses-cert: stamp GOLD 9EA4-53B8-5377-4CBB
+std::string formatOf(const storage::FormatReport& report,
+                     core::Instant<core::ms> now)
+{
+    boot::JsonObjectBuilder json;
+    addBlocks(json, report.progress);
+    const auto elapsed =
+        std::max(now - *report.startedAt, core::Delay<core::ms>{0});
+    const auto seconds = core::truncateTo<core::s>(elapsed).value();
+    json.addNumber(kElapsedField, static_cast<std::uint64_t>(seconds));
+    return json.str();
+}
+
+/// Writes the format that runs, or null when none does.
+// uses-cert: stamp GOLD F9ED-96BE-3C9F-C240
+void addFormat(boot::JsonObjectBuilder& json,
+               const storage::FsSnapshot& snapshot,
+               core::Instant<core::ms> now)
+{
+    if (snapshot.state != storage::FsState::Formatting ||
+        !snapshot.format.startedAt) {
+        json.addLiteral(kFormatField, kNull);
+        return;
+    }
+    json.addLiteral(kFormatField, formatOf(snapshot.format, now));
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 0227-7B17-418E-DEE1
-std::string renderFsMember(const storage::FsSnapshot& snapshot)
+// uses-cert: stamp GOLD 73EE-3B06-50DF-E3AE
+std::string renderFsMember(const storage::FsSnapshot& snapshot,
+                           core::Instant<core::ms> now)
 {
     boot::JsonObjectBuilder json;
     json.addText(kTargetField,
@@ -65,19 +109,21 @@ std::string renderFsMember(const storage::FsSnapshot& snapshot)
                  kReasonNames[std::to_underlying(snapshot.diag.reason)]);
     addId(json, snapshot.diag);
     addRoom(json, snapshot.usage);
+    addFormat(json, snapshot, now);
     return json.str();
 }
 
-// uses-cert: stamp GOLD FE0D-59CF-09F5-472E
+// uses-cert: stamp GOLD 6898-D783-C4D0-5454
 boot::SectionName FsHealthSection::name() const
 {
     return boot::SectionName::fixed(kSectionName);
 }
 
-// uses-cert: stamp GOLD 4A5C-36D9-7559-994F
+// uses-cert: stamp GOLD F6A7-BEE6-76DF-D650
 std::optional<boot::SectionValue> FsHealthSection::renderValue() const
 {
-    return boot::sectionValueOrNone(renderFsMember(source_.snapshot()));
+    return boot::sectionValueOrNone(
+        renderFsMember(source_.snapshot(), clock_.now()));
 }
 
 }  // namespace storage_health

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F67-0534-64DA-92F3
+// uses-cert: stamp-file GOLD A4E4-49BC-8F4E-18CF
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -31,6 +31,20 @@ using storage::FsReason;
 using storage::FsSnapshot;
 using storage::FsState;
 using storage::U3Probe;
+
+/// The instant the health is read at.
+constexpr core::Instant<core::ms> kReadAt{core::Delay<core::ms>{0}};
+
+/// A clock that reads what the test sets.
+// uses-cert: stamp GOLD CEB4-4D8B-CCD4-C9D8
+class SetClock final : public core::IMonotonicClock {
+public:
+    // uses-cert: stamp GOLD 0692-BDFF-CD73-2C29
+    [[nodiscard]] core::Instant<core::ms> now() const override { return at; }
+
+    /// The instant it reads.
+    core::Instant<core::ms> at{kReadAt};
+};
 
 /// The fakes under the service.
 // uses-cert: stamp GOLD 7810-E6AC-233B-0D07
@@ -77,44 +91,82 @@ struct Rig : Fakes {
     storage_health::FsDiagCheck check{service};
 };
 
-// uses-cert: stamp GOLD DFAA-FA33-B175-02CF
+// uses-cert: stamp GOLD D7D9-B160-4987-ED13
 TEST(FsHealth, ShowsAMountedVolume)
 {
     Rig rig;
     rig.boot(storage_test::kGd25q128Answer);
-    const storage_health::FsHealthSection section{rig.service};
+    const SetClock clock;
+    const storage_health::FsHealthSection section{rig.service, clock};
     EXPECT_EQ(section.name().text(), "fs");
     EXPECT_EQ(section.renderValue().value().text(),
               R"({"target":"external","state":"mounted","reason":"none",)"
-              R"("u3":"c84018","total_bytes":16777216,"used_bytes":8192})");
+              R"("u3":"c84018","total_bytes":16777216,"used_bytes":8192,)"
+              R"("format":null})");
 }
 
-// uses-cert: stamp GOLD 6BAA-BC64-1DA4-1349
+// uses-cert: stamp GOLD 4E78-A4C1-D294-ABB2
 TEST(FsHealth, ShowsNullBeforeTheFirstStep)
 {
     const Rig rig;
-    const storage_health::FsHealthSection section{rig.service};
+    const SetClock clock;
+    const storage_health::FsHealthSection section{rig.service, clock};
     EXPECT_EQ(section.renderValue().value().text(),
               R"({"target":"none","state":"starting","reason":"not_run",)"
-              R"("u3":null,"total_bytes":null,"used_bytes":null})");
+              R"("u3":null,"total_bytes":null,"used_bytes":null,)"
+              R"("format":null})");
 }
 
-// uses-cert: stamp GOLD 4A7F-7DA0-3E41-923B
+// uses-cert: stamp GOLD 68F8-C924-4997-B088
 TEST(FsHealth, NamesEveryReasonAndStateWithinTheLimit)
 {
     const std::array reasons{"none", "not_run", "unknown_part", "wrong_part",
                              "absent", "read_failed", "busy",
                              "mount_failed", "format_failed",
-                             "blank_waiting"};
+                             "blank_waiting", "format_interrupted"};
     for (std::size_t i = 0; i < reasons.size(); ++i) {
         FsSnapshot snapshot;
         snapshot.state = FsState::Formatting;
         snapshot.diag.reason = static_cast<FsReason>(i);
-        const std::string json = storage_health::renderFsMember(snapshot);
+        const std::string json =
+            storage_health::renderFsMember(snapshot, kReadAt);
         EXPECT_NE(json.find('"' + std::string{reasons[i]} + '"'),
                   std::string::npos) << json;
         EXPECT_LE(json.size(), boot::kMaxHealthSectionBytes);
     }
+}
+
+/// A running format shows its blocks and its seconds; before the first
+/// block only the seconds.
+// uses-cert: stamp GOLD F84B-1349-0843-D1E9
+TEST(FsHealth, ShowsHowFarAFormatHasGone)
+{
+    FsSnapshot snapshot;
+    snapshot.state = FsState::Formatting;
+    snapshot.format.startedAt = kReadAt;
+    const auto later = kReadAt + storage_test::kFormatSeenAfter;
+    EXPECT_NE(storage_health::renderFsMember(snapshot, later).find(
+                  R"("format":{"done":null,"total":null,"elapsed_s":12})"),
+              std::string::npos);
+    snapshot.format.progress =
+        storage::FormatProgress::make(storage_test::kBlocksSeen,
+                                      storage_test::kBlocksInAll)
+            .value();
+    EXPECT_NE(storage_health::renderFsMember(snapshot, later).find(
+                  R"("format":{"done":3,"total":256,"elapsed_s":12})"),
+              std::string::npos);
+}
+
+/// A report left over without the Formatting state is not shown.
+// uses-cert: stamp GOLD BD92-E1DD-F708-6319
+TEST(FsHealth, ShowsNoFormatOutsideTheFormatting)
+{
+    FsSnapshot snapshot;
+    snapshot.state = FsState::Unavailable;
+    snapshot.format.startedAt = kReadAt;
+    EXPECT_NE(storage_health::renderFsMember(snapshot, kReadAt)
+                  .find(R"("format":null)"),
+              std::string::npos);
 }
 
 // uses-cert: stamp GOLD 0681-AD79-DA3F-7630

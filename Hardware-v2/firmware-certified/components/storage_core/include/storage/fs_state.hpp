@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF79-721E-2B2D-741A
+// uses-cert: stamp-file GOLD B218-F482-2C09-83BE
 /// @file
 /// What the filesystem service publishes and answers.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "storage/format_progress.hpp"
 #include "storage/fs_mount.hpp"
 #include "storage/fs_volume.hpp"
 
@@ -32,7 +33,7 @@ enum class VolumeIo : std::uint8_t {
 };
 
 /// The last published state.
-// uses-cert: stamp GOLD 8512-C031-27D3-6202
+// uses-cert: stamp GOLD 6652-13AA-9A75-7597
 struct FsSnapshot {
     /// The phase.
     FsState state{FsState::Starting};
@@ -42,6 +43,8 @@ struct FsSnapshot {
     std::optional<FsUsage> usage;
     /// Failures of the volume seen since the boot.
     VolumeIo io{VolumeIo::Sound};
+    /// The format that runs, while the state is Formatting.
+    FormatReport format{};
 };
 
 /// Why a format request is refused.

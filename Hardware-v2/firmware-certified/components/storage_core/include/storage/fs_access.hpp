@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A31E-F6A3-BAAF-EA07
+// uses-cert: stamp-file GOLD 7CF0-EDD4-A876-4EA7
 /// @file
 /// The lock of the files and the published state of the volume, shared by
 /// the service and the file ports so that a format never meets a file call.
@@ -8,6 +8,7 @@
 #include <mutex>
 
 #include "storage/file_types.hpp"
+#include "storage/format_progress.hpp"
 #include "storage/fs_state.hpp"
 #include "storage/snapshot_box.hpp"
 
@@ -15,8 +16,8 @@ namespace storage {
 
 /// One lock for every call that reaches the volume, and the state that
 /// tells whether the volume may be reached. Safe between tasks.
-// uses-cert: stamp GOLD 2F3C-5BAF-2892-2E64
-class FsAccess {
+// uses-cert: stamp GOLD 66FE-95DA-A0B0-F878
+class FsAccess final : public IFormatProgressSink {
 public:
     /// Holds the lock of the volume until the result goes.
     // uses-cert: stamp GOLD 2697-40F0-285F-F524
@@ -54,6 +55,13 @@ public:
             box_.markIoFailed();
         }
         return done;
+    }
+
+    /// Publishes how far the format that runs has gone.
+    // uses-cert: stamp GOLD 2202-6312-6BB0-99BF
+    void reached(const FormatProgress& progress) override
+    {
+        box_.noteProgress(progress);
     }
 
 private:

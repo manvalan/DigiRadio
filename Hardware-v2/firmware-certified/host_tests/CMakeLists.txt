@@ -2630,6 +2630,12 @@ target_link_libraries(fs_service_blank_tests PRIVATE storage_core
   GTest::gtest_main)
 add_test(NAME fs_service_blank_tests COMMAND fs_service_blank_tests)
 
+add_executable(format_progress_tests storage_core/format_progress_tests.cpp)
+target_include_directories(format_progress_tests PRIVATE platform_core)
+target_link_libraries(format_progress_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME format_progress_tests COMMAND format_progress_tests)
+
 # File adapter of the filesystem, on a temporary directory.
 add_library(storage_posix_io
   ../components/storage_shell/src/posix_file_io.cpp

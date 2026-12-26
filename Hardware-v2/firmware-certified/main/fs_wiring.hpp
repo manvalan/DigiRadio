@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06F9-B2BD-D661-E0C5
+// uses-cert: stamp-file GOLD 508B-F7E4-370D-179B
 /// @file
 /// The filesystem on U3 over the transport by hand, the fs task that is the
 /// only writer of U3, and the services loop that mounts it.
@@ -89,7 +89,7 @@ struct FsBlock {
 };
 
 /// The volume and its one owner.
-// uses-cert: stamp GOLD AA57-E08C-7BAF-1B97
+// uses-cert: stamp GOLD 6702-D47D-62BE-5F83
 struct FsCore {
     /// The volume beats and yields between the erased blocks of a format.
     FsCore(FsSide& side, FsBlock& block,
@@ -221,12 +221,16 @@ private:
 
 /// The "fs" member of the health card. The web side holds it, so it is bound
 /// to the filesystem once that exists, before any task starts.
-// uses-cert: stamp GOLD 37A4-C0CC-0D5A-4068
+// uses-cert: stamp GOLD 3CE3-06F5-A288-C421
 class FsHealthCard final : public boot::IHealthSection {
 public:
-    /// Reads the given side, which must outlive the card.
-    // uses-cert: stamp GOLD 8283-56A4-44DB-B75C
-    void bind(const FsSide& side) noexcept { side_ = &side; }
+    /// Reads the given side and clock, which must outlive the card.
+    // uses-cert: stamp GOLD 854F-2536-48F6-8AB1
+    void bind(const FsSide& side, const core::IMonotonicClock& clock) noexcept
+    {
+        side_ = &side;
+        clock_ = &clock;
+    }
 
     [[nodiscard]] boot::SectionName name() const override;
 
@@ -235,6 +239,7 @@ public:
 
 private:
     const FsSide* side_{nullptr};
+    const core::IMonotonicClock* clock_{nullptr};
 };
 
 /// The diagnostics of the board followed by the "filesystem" entry.
