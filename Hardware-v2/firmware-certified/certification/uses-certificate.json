@@ -28,7 +28,7 @@
       "gold": 4764
     },
     "function": {
-      "gold": 18510
+      "gold": 18511
     }
   },
   "failures": {},
@@ -632626,11 +632626,11 @@
       "language": "cpp",
       "lines": [
         2,
-        304
+        323
       ],
-      "sha256": "ad85e60ecd7a55401fd38f754cc1f1ccbe33fa017912ae35559c62d8fcc1aab4",
+      "sha256": "6ba460bb7daa9d9dbb47879b211b6e1fda4ecb721264e7997ad86e50a2232343",
       "metrics": {
-        "length_lines": 282,
+        "length_lines": 300,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -632641,7 +632641,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7054-8E83-C578-C972",
+      "stamp": "A086-9B2C-0AFC-8E32",
       "children": [
         {
           "kind": "class",
@@ -633368,6 +633368,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "F645-44C7-E6F6-48BE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AppSceneMixerContract,AHeldMixedChangeWithAnUnavailableInputIsWhole)",
+          "path": "host_tests/main_glue/app_scene_mixer_contract_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            309,
+            323
+          ],
+          "sha256": "74ee643310ce9a46feb38bfb2b9676bf4753f50787ef60963063f5aabc577f6f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AC31-D2AF-2937-DE2B",
           "children": []
         }
       ]
@@ -635176,11 +635211,11 @@
       "language": "cpp",
       "lines": [
         2,
-        99
+        105
       ],
-      "sha256": "bb8fb50a3773c3c93b1aca896ca943993bc04c08f8b4a781bcd5ffb05a058898",
+      "sha256": "88c9f70b00111140282194eb0ca87617a40561b562ba97b14371c8b480f13d27",
       "metrics": {
-        "length_lines": 98,
+        "length_lines": 104,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -635191,7 +635226,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0C63-FA86-1045-5108",
+      "stamp": "2261-792C-D214-FD08",
       "children": []
     },
     {
@@ -874858,5 +874893,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "BCB3-9FCD-C54E-40D0"
+  "certificate_id": "BC14-8563-72C5-8B93"
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C63-FA86-1045-5108
+// uses-cert: stamp-file GOLD 2261-792C-D214-FD08
 /// @file
 /// Values of the tests of the composed mixer route.
 #pragma once
@@ -92,6 +92,12 @@ constexpr char kOnlyEsp32[] =
     R"({"id":"radio","level_db":-80}]})";
 constexpr char kEveryInputClosed[] =
     R"({"inputs":[{"id":"radio","level_db":-80}]})";
+/// The radio muted and the speaker lowered, with Bluetooth opened.
+constexpr char kMixedWithBluetooth[] =
+    R"({"inputs":[{"id":"radio","muted":true},)"
+    R"({"id":"bluetooth","level_db":0}],)"
+    R"("outputs":[{"id":"bt_speaker","level_db":-50}]})";
+
 /// The radio input opened again.
 constexpr char kReopenRadio[] =
     R"({"inputs":[{"id":"radio","level_db":0}]})";

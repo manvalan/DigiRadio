@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7054-8E83-C578-C972
+// uses-cert: stamp-file GOLD A086-9B2C-0AFC-8E32
 /// @file
 /// The mixer route of program v6 over what main/ composes: the route, the v6
 /// adapter, the recording port and the DSP task on a fake chip.
@@ -301,4 +301,23 @@ TEST(AppSceneMixerContract, TheSpeakerIsMovedWhenAllInputsAreClosed)
     const auto put = scened.put(app_test::kRaiseSpeaker);
 
     EXPECT_EQ(put.status, boot::HttpStatus::Ok) << put.body;
+}
+
+/// Under a hold, a request that closes and also opens an input that may not
+/// be used is refused whole: nothing closes, the volume stays.
+// uses-cert: stamp GOLD AC31-D2AF-2937-DE2B
+TEST(AppSceneMixerContract, AHeldMixedChangeWithAnUnavailableInputIsWhole)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    scened.radio.chip.bench.hold.hold(dsp::HoldReason::Standby);
+    const auto before = scened.shown();
+    const auto saved = app_test::savedDb(scened.radio);
+
+    const auto refused = scened.put(app_test::kMixedWithBluetooth);
+
+    EXPECT_EQ(refused.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(refused.body, app_test::kNoBluetoothBody);
+    EXPECT_EQ(scened.shown(), before);
+    EXPECT_EQ(app_test::savedDb(scened.radio), saved);
 }
