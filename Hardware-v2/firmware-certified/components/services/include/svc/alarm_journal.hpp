@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66A4-F545-B79D-F1E7
+// uses-cert: stamp-file GOLD CA2A-DAB7-58C7-BECB
 /// @file
 /// When each alarm last fired and how it ended.
 #pragma once
@@ -29,13 +29,15 @@ enum class AlarmOutcome : std::uint8_t {
     TakenOver,
     /// A switch-off alarm fired: it closed what rang and asked for standby.
     TurnedOff,
-    /// Another alarm, more recent or first in the table, took its place.
+    /// Another alarm fired while this one rang, or fired ahead of it in
+    /// the same minute, being earlier in the table.
     Superseded,
     /// Tried, but powering the analog domain was refused.
     AnalogOff,
     /// The analog supply was asked to power on and did not.
     SupplyFailed,
-    /// The volume, the source or the standby did not obey in time.
+    /// A command to the DSP (volume, source or standby) was refused or
+    /// failed.
     AudioFailed,
     /// Neither the station nor the beep could be played.
     TuneFailed,
@@ -44,6 +46,8 @@ enum class AlarmOutcome : std::uint8_t {
     /// The station did not play: the beep rang in its place.
     BeepFallback,
     /// The station of the alarm is no longer stored: it goes to the beep.
+    /// Recorded instead of BeepFallback when the station is missing, so one
+    /// event has one outcome.
     StationGone,
     /// Not rung: an update or a busy flash at its time.
     SkippedBusy,
