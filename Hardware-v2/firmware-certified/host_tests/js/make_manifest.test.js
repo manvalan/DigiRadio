@@ -130,8 +130,13 @@ test("a missing argument", () => {
 
 // Runs the tool with --released and the given reference.
 // uses-cert: stamp GOLD E3C6-8128-0AA9-714E
-const releaseWith = (image, reference, version = "v1.3.0") =>
-  release(image, { version, extra: ["--released", reference] });
+// A release is always made over the manifest on the site: here one of an
+// older image, released by nobody.
+const releaseWith = (image, reference, version = "v1.3.0") => release(image, {
+  version, extra: ["--released", reference, "--previous", "@site.json"],
+  files: { "site.json": JSON.stringify(makeManifest(
+    makeImage({ version: "v1.2.0", size: 4160 }), { version: "v1.2.0" })) },
+});
 
 // uses-cert: stamp GOLD FFE9-37DF-4A48-DF3F
 test("a manifest without --released releases nothing", () => {
@@ -257,6 +262,8 @@ test("a recovery of another version, or a folder of another site", () => {
 test("a flag given twice or without its value is refused", () => {
   refused(release(makeImage(),
     { extra: ["--released", "a", "--released", "b"] }), /Uso/);
+  refused(release(makeImage(), { extra: ["--released", "Michele"] }),
+    /--released vuole --previous/);
   refused(release(makeImage(), { extra: ["--recovery", "x"] }), /Uso/);
 });
 
@@ -402,4 +409,15 @@ test("notes too large, not UTF-8 or in another folder are refused", () => {
   refused(withNotes(Buffer.from("x"), "altra/note.txt"), /cartella/);
   refused(afterPublished(makeImage(), ["--trial", "--notes-file", "x"]),
     /--trial/);
+});
+
+// The limits the tool and the page check are those of the radio's parser.
+test("the limits are those of release_constants.hpp", () => {
+  const header = fs.readFileSync(path.join(__dirname,
+    "../../components/net_api/include/api/release_constants.hpp"), "utf8");
+  const value = (name) => Number(new RegExp(
+    `${name}(?:\\{|\\s*=\\s*)(\\d+)`).exec(header)[1]);
+  assert.strictEqual(DR.limits.approvedEntries, value("kMaxApprovedImages"));
+  assert.strictEqual(DR.limits.manifestBytes, value("kManifestMaxBytes"));
+  assert.ok(DR.limits.manifestToolBytes < DR.limits.manifestBytes);
 });

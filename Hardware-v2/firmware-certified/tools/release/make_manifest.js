@@ -228,10 +228,13 @@ function optionsOf(extra) {
   return options;
 }
 
-// The flags that go together: a trial is made over the manifest on the
-// site and releases nothing.
+// The flags that go together: a release and a trial are made over the
+// manifest on the site, and a trial releases nothing.
 // uses-cert: stamp GOLD 7980-8DB2-9FF3-CDF5
 function checkFlags(options) {
+  if (options.releasedBy !== undefined && options.previous === undefined) {
+    fail("--released vuole --previous, il manifest del sito.");
+  }
   if (!options.given.has("--trial")) {
     return;
   }
