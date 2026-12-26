@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6483-A293-C422-C65F
+// uses-cert: stamp-file GOLD DFAF-A93D-1BBA-27D5
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -278,9 +278,9 @@ Foundations::Foundations(Seams& seams)
 /// The BLE status reads the health source of the web side; the safe restart is
 /// its recovery endpoint; new credentials are stored for production and
 /// announced to the Wi-Fi task.
-// uses-cert: stamp GOLD 5E3C-FBD3-20D4-BE25
+// uses-cert: stamp GOLD B0EE-EB3A-184B-B4A4
 BleSide::BleSide(const BleSideParts& parts)
-    : wifiSet(parts.maintenance.stores.sink),
+    : wifiSet(parts.maintenance.stores.sink, parts.busy),
       status(parts.web.bridge, boot::BuildInfo{kFirmwareName},
              parts.bluetooth.status, parts.maintenance.start.safeReturn),
       router(ble_maint::BleEndpoints{status, wifiSet,
@@ -331,7 +331,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 }  // namespace
 
 /// Builds the groups in dependency order; then binds what the health reads.
-// uses-cert: stamp GOLD F245-880A-C823-2AEB
+// uses-cert: stamp GOLD FCE2-EF58-4FE6-59B7
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -346,7 +346,7 @@ Board::Board()
                              web.members.identity.cache},
                servicesViews(base, web, seams)),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
-                     supervision})
+                     supervision, base.roaming.guard.busy})
 {
     web.power.bindPreference(services.power.preference);
     web.power.bindListening(services.loop.listening.keeper, base.link.clock);

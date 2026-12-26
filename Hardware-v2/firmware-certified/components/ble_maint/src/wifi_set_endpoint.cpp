@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E59-56E0-C481-0919
+// uses-cert: stamp-file GOLD 2AE3-B187-7D8D-CBC0
 /// @file
 /// Wi-Fi settings endpoint: parse, store, answer without the values.
 
@@ -36,13 +36,14 @@ boot::HttpResponse storedResponse()
 
 }  // namespace
 
-// uses-cert: stamp GOLD D163-2B51-A6AE-C9B0
-WifiSetEndpoint::WifiSetEndpoint(boot::IWifiCredentialSink& sink) noexcept
-    : sink_(sink)
+// uses-cert: stamp GOLD F12E-2AA2-1355-B4DD
+WifiSetEndpoint::WifiSetEndpoint(boot::IWifiCredentialSink& sink,
+                                 const boot::IOtaState& busy) noexcept
+    : sink_(sink), busy_(busy)
 {
 }
 
-// uses-cert: stamp GOLD D462-3825-B324-5305
+// uses-cert: stamp GOLD E5F0-0E2B-0560-7651
 boot::HttpResponse WifiSetEndpoint::handle(const boot::HttpRequest& request)
 {
     if (request.method != boot::HttpMethod::Post) {

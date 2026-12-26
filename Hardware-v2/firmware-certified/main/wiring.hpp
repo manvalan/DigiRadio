@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1003-67AC-CF39-17D5
+// uses-cert: stamp-file GOLD F57D-1FF3-FCA0-2274
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -404,7 +404,7 @@ struct Foundations {
 };
 
 /// What the BLE maintenance is built over, passed as one object.
-// uses-cert: stamp GOLD 290A-64C5-FF89-5DFD
+// uses-cert: stamp GOLD 1452-E09D-556F-6397
 struct BleSideParts {
     /// Password store, Wi-Fi credential sink and guard of the maintenance.
     Maintenance& maintenance;
@@ -416,10 +416,12 @@ struct BleSideParts {
     Link& link;
     /// Run condition, monitor and clock of the tasks.
     Supervision& supervision;
+    /// Whether the flash is busy: nothing is stored meanwhile.
+    const boot::IOtaState& busy;
 };
 
 /// BLE maintenance: its endpoints, router, service and task.
-// uses-cert: stamp GOLD 29C0-05FA-D80B-C8E2
+// uses-cert: stamp GOLD 8BA7-BAB8-2AB4-F5C9
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);
@@ -441,7 +443,7 @@ struct BleSide {
 };
 
 /// The whole board; it lives in the frame of the parking entry point.
-// uses-cert: stamp GOLD E037-4892-C97F-10D2
+// uses-cert: stamp GOLD 62C2-1DBF-C48B-7959
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

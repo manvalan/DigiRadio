@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E76B-47D0-C6C8-8313
+// uses-cert: stamp-file GOLD 789E-8C0A-ACB1-33C1
 /// @file
 /// Host tests of the Wi-Fi settings endpoint: valid credentials are stored,
 /// anything else changes nothing, and no answer repeats what was sent.
@@ -64,6 +64,15 @@ private:
     bool failing_ = false;
 };
 
+/// A flash that nothing is writing.
+// uses-cert: stamp GOLD FD57-2E74-4F38-4B4F
+class IdleFlash final : public boot::IOtaState {
+public:
+    /// Never busy.
+    // uses-cert: stamp GOLD 5B6D-D906-7994-6EE2
+    bool inProgress() const override { return false; }
+};
+
 /// A request body with the two values.
 // uses-cert: stamp GOLD F40E-D135-55F0-19C0
 std::string bodyOf(const std::string& ssid, const std::string& pass)
@@ -79,12 +88,13 @@ boot::HttpRequest postOf(const std::string& body)
 }
 
 /// Fixture: the endpoint over a fake sink.
-// uses-cert: stamp GOLD A719-86EA-FE4A-5BA9
+// uses-cert: stamp GOLD 1E75-A1B2-1B9D-644F
 class WifiSetFixture : public ::testing::Test {
 protected:
     SinkLog log_;
     FakeSink sink_{log_};
-    ble_maint::WifiSetEndpoint endpoint_{sink_};
+    IdleFlash flash_;
+    ble_maint::WifiSetEndpoint endpoint_{sink_, flash_};
 };
 
 }  // namespace
