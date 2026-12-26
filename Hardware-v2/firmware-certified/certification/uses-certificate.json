@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4222
+      "gold": 4226
     },
     "class": {
-      "gold": 4792
+      "gold": 4799
     },
     "function": {
-      "gold": 18720
+      "gold": 18745
     }
   },
   "failures": {},
@@ -345252,6 +345252,110 @@
     },
     {
       "kind": "module",
+      "name": "components/services/include/svc/alarm_wake_ports.hpp",
+      "path": "components/services/include/svc/alarm_wake_ports.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        109
+      ],
+      "sha256": "79e34f51510357886ef0e21ef6fe8e336122160d6138016d30ef993a55a8ffc2",
+      "metrics": {
+        "length_lines": 105,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7B4F-508E-97C8-141E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::IWakeSupply",
+          "path": "components/services/include/svc/alarm_wake_ports.hpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            56
+          ],
+          "sha256": "79871056c2a1ff6258147afb421971aaabe67a5068bd6ed08645807907adb4b4",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 5,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5808-D327-FE39-B9AD",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::IWakeSound",
+          "path": "components/services/include/svc/alarm_wake_ports.hpp",
+          "language": "cpp",
+          "lines": [
+            71,
+            85
+          ],
+          "sha256": "7773ec315cc56554269bb9aadbee9d9b778c9309238549003abe5c25c4b5e76c",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 4,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "155F-8E92-B9BD-3CAF",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::IAlarmWake",
+          "path": "components/services/include/svc/alarm_wake_ports.hpp",
+          "language": "cpp",
+          "lines": [
+            98,
+            107
+          ],
+          "sha256": "da1017a831d71f686d8bf8df529995a3668e2ec093c9df140b0f7fca6ecc9c65",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8700-CA90-49B6-D13C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services/include/svc/analog_cycle.hpp",
       "path": "components/services/include/svc/analog_cycle.hpp",
       "language": "cpp",
@@ -567961,8 +568065,8 @@
       "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        86
+        2,
+        93
       ],
       "sha256": "815026a3081ec2b6b4dc6f806c140b2a526d979454c15c25ddc0d9e4a2ebb466",
       "metrics": {
@@ -567985,8 +568089,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
           "language": "cpp",
           "lines": [
-            19,
-            24
+            21,
+            26
           ],
           "sha256": "0d9245cdb47a7c7b858d884760a60b64117010b7c264391b49e4c68f5857e46a",
           "metrics": {
@@ -568020,8 +568124,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
           "language": "cpp",
           "lines": [
-            27,
-            34
+            30,
+            37
           ],
           "sha256": "48ed970e64ec82fac3ee2bee241c5fe344d92b052c23c9c13d14e963c47fb40e",
           "metrics": {
@@ -568055,8 +568159,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
           "language": "cpp",
           "lines": [
-            40,
-            47
+            44,
+            51
           ],
           "sha256": "c79df3c382fd0e9d6310acd9d6afcce42a58f36e76823ea3eae44718adac6fa4",
           "metrics": {
@@ -568090,8 +568194,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
           "language": "cpp",
           "lines": [
-            51,
-            59
+            56,
+            64
           ],
           "sha256": "4a2ee785cc901e4e352e10fa7b45ac2a210c6f90d7cad2d7b9827f9fab67b70b",
           "metrics": {
@@ -568125,8 +568229,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
           "language": "cpp",
           "lines": [
-            63,
-            70
+            69,
+            76
           ],
           "sha256": "cf76fa13cc8c70f77c0ec8b34cc1b598f40b0d67194298028f6c8e62edf4cbcb",
           "metrics": {
@@ -568160,8 +568264,8 @@
           "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
           "language": "cpp",
           "lines": [
-            74,
-            86
+            81,
+            93
           ],
           "sha256": "740178d76c7b8e20926df76fe52f1c9b80215e83f231ef63f7d9d7de02afcace",
           "metrics": {
@@ -806562,6 +806666,127 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services/alarm_wake_ports_tests.cpp",
+      "path": "host_tests/services/alarm_wake_ports_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        43
+      ],
+      "sha256": "45375176d11926db89d06be1c50d20d99fd963330d33f11e76f63bee54830c78",
+      "metrics": {
+        "length_lines": 40,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "662B-7309-AC0F-9BF9",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakePorts,TheWakeLiftsTheStandbyOfTheFake)",
+          "path": "host_tests/services/alarm_wake_ports_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            29
+          ],
+          "sha256": "496e93f9c28466f74bf73c10f6a4b9eb5b35033d6904c49d94c62605ee262310",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "932B-76F8-C45F-47A6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakePorts,TheSupplyOfTheFakeRisesAndIsReleased)",
+          "path": "host_tests/services/alarm_wake_ports_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            43
+          ],
+          "sha256": "b0f3f7fcfa5ea1cd7553a50782ae0c69c3ec61e892bff5bf24c2b6e945614946",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0884-B729-335E-8718",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/alarm_wake_test_constants.hpp",
+      "path": "host_tests/services/alarm_wake_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        25
+      ],
+      "sha256": "ad56d104c5a8ec1c1212d780f34d5563ec7d038b94a131509eca17e1297b1d17",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EBB5-8001-A7A0-B740",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/civil_calendar_tests.cpp",
       "path": "host_tests/services/civil_calendar_tests.cpp",
       "language": "cpp",
@@ -808293,6 +808518,993 @@
               "level": "gold",
               "certified": true,
               "stamp": "FDF2-6919-B1C8-FD42",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/fake_wake_ports.hpp",
+      "path": "host_tests/services/fake_wake_ports.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        256
+      ],
+      "sha256": "b5c22df296d8b5f5b13be35361528d43d41fa4bf006c0d71d5155a4744004cff",
+      "metrics": {
+        "length_lines": 228,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "942E-760D-EE83-224C",
+      "children": [
+        {
+          "kind": "function",
+          "name": "alarm_test::dbText",
+          "path": "host_tests/services/fake_wake_ports.hpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            32
+          ],
+          "sha256": "1810cf961cc59bafdf8ca63fc7f5d9635ae01e2a3f97df9c658fc85767a747c7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C681-DF71-9C84-C48E",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "alarm_test::FakeWakeSupply",
+          "path": "host_tests/services/fake_wake_ports.hpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            89
+          ],
+          "sha256": "461fadd8ba56224637b7ecd5a2c87ff5d404f06024cdc1e69a27f098a4bab63c",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 5,
+            "length_lines": 49,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 7
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 36,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DE25-F430-7539-C706",
+          "children": [
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeSupply::FakeWakeSupply",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                40
+              ],
+              "sha256": "1eca1be8920da65948473c1488ca711f9e0ebd91298174b2300979060f4e964a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1B5C-93A7-1E24-D54C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeSupply::state",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                51,
+                51
+              ],
+              "sha256": "4fd966e2135a107d1559fb711571b135c0d1e4572a50a9b7d2f8e15e4e4dbd0c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6C8D-B95C-FDFF-CAD8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeSupply::mayPowerOn",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                55,
+                63
+              ],
+              "sha256": "2748f89ec7a61d391d5dbda7316156cf176dbffb289dc55d57dca3c4b3c9fef5",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7401-5AA5-EFED-F502",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeSupply::powerOn",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                67,
+                76
+              ],
+              "sha256": "daf9fca101639a96f30c7ec19539ba3032d975c434dc68fa1a58f7898e30641c",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1F33-E52F-41CA-464F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeSupply::release",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                80,
+                85
+              ],
+              "sha256": "fee9e26e19c7706d3e16e1a59eb63a798057e074c99e5e945a8018546ef1ca70",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A0BA-B205-8FD0-3F4E",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "alarm_test::FakeWakeSound",
+          "path": "host_tests/services/fake_wake_ports.hpp",
+          "language": "cpp",
+          "lines": [
+            93,
+            116
+          ],
+          "sha256": "eb6d4635f875e01e266f0c60f18892a79528d0e7e01ada1e19333e9d601390f2",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 3,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 3,
+            "weighted_complexity": 3
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 3,
+              "threshold": 0,
+              "operator": "==",
+              "line": 93,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D097-827E-4B01-E832",
+          "children": [
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeSound::ready",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                101,
+                101
+              ],
+              "sha256": "d81b65e996a68d69fa136ee62be960f395ca676b51a91f39460d290ab6b070c3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C265-B537-6457-8EB8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeSound::holds",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                105,
+                108
+              ],
+              "sha256": "3c7836822304788958628fca0a1567127c51ae4bd702c6af04867f8fe0d8f171",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7332-F898-31D0-D005",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeSound::volume",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                112,
+                115
+              ],
+              "sha256": "b022e56cc28a72d4eea02e9cd8042468e66a4e61b604ba3aba1fd04767b09a5e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CC30-9024-66C6-B99C",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "alarm_test::FakeWakeOutput",
+          "path": "host_tests/services/fake_wake_ports.hpp",
+          "language": "cpp",
+          "lines": [
+            120,
+            201
+          ],
+          "sha256": "20d243cf41d9f47ebcd61987197fd30647ed32aa8c55b17c9463a2317fae1b62",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 9,
+            "length_lines": 73,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 11
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 120,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A824-4D32-A62F-FC4E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeOutput::FakeWakeOutput",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                128,
+                129
+              ],
+              "sha256": "bb92f83565796bd4f5fbacc5926a3002bdc3a1bb4c954d38521fbaa6eb17e663",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 2,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "01DD-3DCE-AB13-27DA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeOutput::setVolume",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                136,
+                145
+              ],
+              "sha256": "8aa021e1e662244c164a9751ae0371964f007d6521e667eb82ccab9157f753a2",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D370-6CAA-40BA-7F3A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeOutput::volume",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                149,
+                149
+              ],
+              "sha256": "fab4e5543303542ead6b61b9ad890326cde4fe19dd44047e23778d57e58060a5",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8BF1-00F0-AF11-729D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeOutput::wake",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                153,
+                163
+              ],
+              "sha256": "b43fb62deea6ee8d62eaea27f449bd87264b4f208d2a5c6846472a27bbf7f733",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 11,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9C72-E4B8-6202-3EC9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeOutput::enter",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                167,
+                172
+              ],
+              "sha256": "c0fe140bd841184ed026bb7f5b00c1abe329a11c602b04e92355210521de876f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "439B-A94F-BFAF-7BE8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeOutput::leave",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                176,
+                181
+              ],
+              "sha256": "ab6198e2b4545b0828614d3da2311772e94f47b84f8219fd29a232a5d995130b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8C3A-D8DD-049A-9EDA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeOutput::arm",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                185,
+                185
+              ],
+              "sha256": "ef4f2bfc876e64a12630ba794a1488fb3e4d8108fcebe6ddf8914b2bbf277b5f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0D92-8808-86C0-A748",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeOutput::start",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                189,
+                192
+              ],
+              "sha256": "82375b920287c8a01383c93c287e82913b9e9e22e5859cd1501368fd98e91447",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 42,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1F29-FC8D-7DE2-5848",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeOutput::cancel",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                196,
+                196
+              ],
+              "sha256": "7a80d2f1af99b93f07d36800d3f44c9636077de3b2b6b8841921582ab663f14f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1F9E-FC17-8807-5F4E",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "alarm_test::FakeWakeRadio",
+          "path": "host_tests/services/fake_wake_ports.hpp",
+          "language": "cpp",
+          "lines": [
+            205,
+            254
+          ],
+          "sha256": "151f4b896b6c019a8fcdbd432f04b985f701d981ed7bf9eead8fc9277fd0e6dd",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 5,
+            "length_lines": 45,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 7
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 205,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3B69-F51F-AC96-1B45",
+          "children": [
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeRadio::FakeWakeRadio",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                210,
+                210
+              ],
+              "sha256": "8714dd1893de16a6f147b7c4c2f9e191a77cf97bd2cbbb2285be14756538581e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5209-88AA-22A9-6A9C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeRadio::select",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                217,
+                227
+              ],
+              "sha256": "d95b789d3c4b482bab9926d04690e3aaada4d673018e36c8fa2caef7ecb871fd",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E653-1F4D-CE9F-C649",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeRadio::current",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                231,
+                231
+              ],
+              "sha256": "7d0048a06e7620691d24c599ea7fd50366f7be3bc6278a3a27f849d7a564fe66",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D456-0778-D5FC-88BA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeRadio::lastRadio",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                235,
+                238
+              ],
+              "sha256": "0429882bc9ad6904fe3a1a227111f5a5ad609cdf04ada511de7a2945d6abbc76",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A9DB-CD7F-61EF-289B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeRadio::tune",
+              "path": "host_tests/services/fake_wake_ports.hpp",
+              "language": "cpp",
+              "lines": [
+                242,
+                249
+              ],
+              "sha256": "f785ba6ea9b3dfe7b17e909ade9a8b4619fc19a61c7f72c052431f3742c0a630",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6C7A-F306-E469-5C8C",
               "children": []
             }
           ]
@@ -883858,5 +885070,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "65A1-7EF9-79BA-787D"
+  "certificate_id": "3996-883C-2F9E-7C35"
 }

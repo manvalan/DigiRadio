@@ -5410,3 +5410,8 @@ add_executable(alarm_store_thread_tests
 target_link_libraries(alarm_store_thread_tests PRIVATE svc_alarms
   GTest::gtest_main Threads::Threads)
 add_test(NAME alarm_store_thread_tests COMMAND alarm_store_thread_tests)
+
+add_executable(alarm_wake_ports_tests services/alarm_wake_ports_tests.cpp)
+target_link_libraries(alarm_wake_ports_tests PRIVATE svc_alarms svc_playback
+  GTest::gtest_main)
+add_test(NAME alarm_wake_ports_tests COMMAND alarm_wake_ports_tests)
