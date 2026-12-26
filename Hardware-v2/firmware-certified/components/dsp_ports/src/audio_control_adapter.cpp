@@ -35,7 +35,7 @@ static_assert(kCurveCommandTimeout + kRouteCommandTimeout + kVolumeTimeout
               "apply must answer within the reply time of the port");
 
 std::expected<api::AudioProfileView, api::PortFailure>
-// uses-cert: stamp GOLD 48E1-5785-C188-8FD0
+// uses-cert: stamp GOLD 1532-3F50-67DD-051E
 AudioControlAdapter::profile() const
 {
     return current().and_then([this](const dsp::AudioSettings& now) {
@@ -45,7 +45,7 @@ AudioControlAdapter::profile() const
     });
 }
 
-// uses-cert: stamp GOLD 0658-F384-6CDE-8DD8
+// uses-cert: stamp GOLD E843-E07D-1722-69A1
 std::expected<void, api::PortFailure> AudioControlAdapter::apply(
     const api::AudioProfileView& profile)
 {
@@ -67,7 +67,7 @@ std::expected<void, api::PortFailure> AudioControlAdapter::apply(
 
 /// The audio last published, or why the app cannot have it.
 std::expected<dsp::AudioSettings, api::PortFailure>
-// uses-cert: stamp GOLD 1449-C69E-AE69-7954
+// uses-cert: stamp GOLD C396-5363-E5FD-7266
 AudioControlAdapter::current() const
 {
     const dsp::DspSnapshot status = snapshot_.latest();
@@ -85,7 +85,7 @@ AudioControlAdapter::current() const
 
 /// The sound section's bands with the levels the chip was last read to
 /// hold; Unavailable when they are not known.
-// uses-cert: stamp GOLD 9210-7AFB-6B0F-22EA
+// uses-cert: stamp GOLD 8F12-D772-18A0-EDDA
 std::expected<SoundView, api::PortFailure> AudioControlAdapter::soundNow()
     const
 {
@@ -103,7 +103,7 @@ std::expected<SoundView, api::PortFailure> AudioControlAdapter::soundNow()
 
 /// Levels other than those shown or zero are Rejected and the chip's stay;
 /// the bands are the sound section's to accept.
-// uses-cert: stamp GOLD 8249-8B7D-A65E-56CE
+// uses-cert: stamp GOLD 6523-2E01-C8DE-5DF8
 std::expected<void, api::PortFailure> AudioControlAdapter::applySound(
     const api::AudioProfileView& profile)
 {
@@ -121,7 +121,7 @@ std::expected<void, api::PortFailure> AudioControlAdapter::applySound(
 }
 
 /// Sends the selector command only when the input changes.
-// uses-cert: stamp GOLD 3F04-0546-B15C-3B3A
+// uses-cert: stamp GOLD 51BD-DD08-9FED-CCFB
 std::expected<void, api::PortFailure> AudioControlAdapter::select(
     dsp::SourceIndex from, dsp::SourceIndex to)
 {
@@ -132,7 +132,7 @@ std::expected<void, api::PortFailure> AudioControlAdapter::select(
 }
 
 /// Carries out one command and translates its failure.
-// uses-cert: stamp GOLD 6864-8CF9-684B-78B7
+// uses-cert: stamp GOLD 5486-EF58-BF7A-2435
 std::expected<void, api::PortFailure> AudioControlAdapter::send(
     dsp::AudioCommand command, std::chrono::milliseconds wait)
 {

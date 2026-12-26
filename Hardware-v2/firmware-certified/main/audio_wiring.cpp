@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B4D-CA0E-2018-87D1
+// uses-cert: stamp-file GOLD 3BB4-3F3A-6AD6-C809
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -152,11 +152,10 @@ DspSourcePorts::DspSourcePorts(dsp::AudioMailbox& mailbox) noexcept
 {
 }
 
-/// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD 3905-79C1-B403-F391
+/// The ports read and write only through the mailbox and the snapshot.
+// uses-cert: stamp GOLD F7B4-92CF-5162-C387
 DspExchange::DspExchange(const dsp::IDspClock& clock) noexcept
     : sound(mailbox, snapshot),
-      control(mailbox, snapshot, sound),
       sources(mailbox),
       meters(snapshot, clock)
 {
@@ -198,13 +197,15 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 }
 
 /// The mixer reads what the DSP task publishes and the services chose.
-// uses-cert: stamp GOLD 909B-BC72-E6AF-7A9A
+// uses-cert: stamp GOLD B421-CADD-A3B7-3B0E
 RoutePorts::RoutePorts(RadioAccess& tuner, DspExchange& exchange,
                        ServicesSide& services,
                        const core::IMonotonicClock& clock) noexcept
     : dspMixer({exchange.mailbox, exchange.snapshot,
                 services.listening.selector, services.library.playback}),
-      listener({tuner.routes, exchange.control, services, clock, dspMixer}),
+      control(exchange.mailbox, exchange.snapshot, exchange.sound,
+              services.listening.selector),
+      listener({tuner.routes, control, services, clock, dspMixer}),
       mixing({exchange.mailbox, exchange.snapshot}, listener.mixer,
              services.sound.records)
 {

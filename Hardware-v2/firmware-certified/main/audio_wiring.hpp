@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDBA-8C05-200D-5E90
+// uses-cert: stamp-file GOLD EB09-17C0-5C52-914D
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -306,10 +306,10 @@ struct DspMeterSide {
 };
 
 /// What the other tasks exchange with the DSP task: commands in, status
-/// out, and the port of the HTTP layer over them. Built with the board, so
+/// out, and the ports over them. Built with the board, so
 /// that the routes exist before the task; without the task a command waits
 /// for its reply time and answers Timeout.
-// uses-cert: stamp GOLD CF9C-BA50-0F87-1609
+// uses-cert: stamp GOLD BE87-5BF9-B572-4419
 struct DspExchange {
     /// Builds the ports over the mailbox and the snapshot; the clock must
     /// outlive them.
@@ -323,8 +323,6 @@ struct DspExchange {
     dsp::AudioSnapshot snapshot;
     /// The sound section, over the same mailbox.
     dsp_ports::DspSound sound;
-    /// The port of the HTTP layer: sound, source and volume.
-    dsp_ports::AudioControlAdapter control;
     /// Volume, mute and route of the services.
     DspSourcePorts sources;
     /// The meters.
@@ -416,7 +414,7 @@ struct DspSide {
 };
 
 /// The ports of the routes over the DSP and the services.
-// uses-cert: stamp GOLD 56C8-E4A7-811E-9473
+// uses-cert: stamp GOLD 7699-14DF-DB1D-4377
 struct RoutePorts {
     /// Builds them; commands nothing. All must outlive them.
     RoutePorts(RadioAccess& tuner, DspExchange& exchange,
@@ -425,6 +423,8 @@ struct RoutePorts {
 
     /// The mixer over the DSP task and the chosen source.
     dsp_ports::MixerAdapter dspMixer;
+    /// The audio port over the DSP task: sound, chosen source and volume.
+    dsp_ports::AudioControlAdapter control;
     /// The ports that record what the listener asks.
     ListenerPorts listener;
     /// The v6 sound: its records and its ports.

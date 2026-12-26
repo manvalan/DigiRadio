@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67BF-501A-1764-9726
+// uses-cert: stamp-file GOLD 9CC7-9343-D3C1-66E2
 /// @file
 /// Host tests of the writable sound section, against a published status and
 /// against the real DSP task.
@@ -17,6 +17,7 @@
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_sound.hpp"
 #include "dsp_ports_test_constants.hpp"
+#include "fixed_source.hpp"
 #include "eq_test_constants.hpp"
 #include "scripted_dsp.hpp"
 #include "shown_profile.hpp"
@@ -61,12 +62,15 @@ dsp::ProfileBands sentBands(ScriptedDsp& chip)
 }
 
 /// The adapter over the real task on a fake chip.
-// uses-cert: stamp GOLD B445-04B3-28BE-CC79
+// uses-cert: stamp GOLD F806-F8D9-9BC7-6F56
 struct LiveBench : dsp::test::TaskBench {
     /// Sound section over the task.
     dsp_ports::DspSound section{mailbox, snapshot};
+    /// The source chosen.
+    dsp_ports::test::FixedSource source;
     /// The adapter of the app.
-    dsp_ports::AudioControlAdapter adapter{mailbox, snapshot, section};
+    dsp_ports::AudioControlAdapter adapter{
+        mailbox, snapshot, section, source};
 };
 
 /// Applies the profile while the task runs.

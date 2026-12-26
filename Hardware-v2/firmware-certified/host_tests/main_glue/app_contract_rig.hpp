@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A760-EA5A-B0F4-51D5
+// uses-cert: stamp-file GOLD DA41-44FF-8B06-2FF8
 /// @file
 /// The volume flow of the app over what main/ composes: the audio profile
 /// route, the recording port, the DSP ports and the DSP task on a fake chip.
@@ -88,7 +88,7 @@ struct DspPorts {
 };
 
 /// The DSP side of main/: the task on a fake chip and its ports.
-// uses-cert: stamp GOLD FAB7-10BD-6542-75CD
+// uses-cert: stamp GOLD BDFD-DCEE-DC25-6F01
 struct Chip {
     /// Ticks once and then keeps ticking in its own thread.
     // uses-cert: stamp GOLD BC50-ACCA-4B36-637D
@@ -111,8 +111,6 @@ struct Chip {
 
     dsp::test::TaskBench bench;
     dsp_ports::DspSound sound{bench.mailbox, bench.snapshot};
-    dsp_ports::AudioControlAdapter audio{bench.mailbox, bench.snapshot,
-                                         sound};
     DspPorts ports{bench.mailbox};
     CountedMute mute{ports.mute};
     SupplyOn supply;
@@ -128,17 +126,33 @@ inline firmware::ServicesSideParts partsOf(glue_test::Board& board,
             chip.ports.volume, board.tuner, chip.bench.snapshot};
 }
 
+/// The ports of the routes over the DSP task and the chosen source.
+// uses-cert: stamp GOLD D80F-B231-FB03-338B
+struct RoutedViews {
+    /// Both must outlive the ports.
+    // uses-cert: stamp GOLD CB62-D2EA-B2FA-EADD
+    RoutedViews(Chip& chip, firmware::ServicesSide& side)
+        : mixer({chip.bench.mailbox, chip.bench.snapshot,
+                 side.listening.selector, side.library.playback}),
+          audio(chip.bench.mailbox, chip.bench.snapshot, chip.sound,
+                side.listening.selector)
+    {
+    }
+
+    dsp_ports::MixerAdapter mixer;
+    dsp_ports::AudioControlAdapter audio;
+};
+
 /// The radio as the app reaches it; the NVS of the board outlives it.
-// uses-cert: stamp GOLD FBAD-ECD1-60DA-583B
+// uses-cert: stamp GOLD 17AD-466A-9BB8-756F
 struct AppRadio {
     /// Composes and loads, as at a start.
-    // uses-cert: stamp GOLD ED45-4552-EC62-18B5
+    // uses-cert: stamp GOLD 817B-E7F2-BD43-9E05
     explicit AppRadio(glue_test::Board& board)
         : clock(board.clock),
           side(partsOf(board, chip, chip.mute)),
-          mixer({chip.bench.mailbox, chip.bench.snapshot,
-                 side.listening.selector, side.library.playback}),
-          ports({board.tuner, chip.audio, side, board.clock, mixer})
+          dsp(chip, side),
+          ports({board.tuner, dsp.audio, side, board.clock, dsp.mixer})
     {
         static_cast<void>(firmware::loadServices(side));
     }
@@ -172,7 +186,7 @@ struct AppRadio {
     glue_test::FakeUptime& clock;
     Chip chip;
     firmware::ServicesSide side;
-    dsp_ports::MixerAdapter mixer;
+    RoutedViews dsp;
     firmware::ListenerPorts ports;
     api::HttpCommandGate gate;
     api::AudioProfileEndpoint profile{ports.audio, gate};

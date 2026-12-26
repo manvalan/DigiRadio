@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1972-0CEE-F10E-3651
+// uses-cert: stamp-file GOLD 0A5B-E1B9-73E0-2DD4
 /// @file
 /// Host tests of the audio control over the DSP task.
 
@@ -11,6 +11,7 @@
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/factory_sound.hpp"
 #include "dsp_ports_test_constants.hpp"
+#include "fixed_source.hpp"
 #include "scripted_dsp.hpp"
 #include "shown_profile.hpp"
 #include "task_bench.hpp"
@@ -31,7 +32,7 @@ dsp::EnhancementLevels levelsAt(int percent)
 }
 
 /// An adapter over a status the test publishes.
-// uses-cert: stamp GOLD B569-D5C2-4B5E-6316
+// uses-cert: stamp GOLD 6F41-9DDF-8187-B79C
 struct AdapterBench {
     /// Publishes a state, with the chip on the radio input if it runs.
     // uses-cert: stamp GOLD 566F-005F-859F-5D21
@@ -49,8 +50,11 @@ struct AdapterBench {
     dsp::AudioSnapshot snapshot;
     /// Sound of the program.
     dsp_ports::FactorySound sound;
+    /// The source chosen.
+    dsp_ports::test::FixedSource source;
     /// The adapter under test.
-    dsp_ports::AudioControlAdapter adapter{mailbox, snapshot, sound};
+    dsp_ports::AudioControlAdapter adapter{
+        mailbox, snapshot, sound, source};
 };
 
 /// A profile the device can apply, from this source.
@@ -161,14 +165,15 @@ TEST(AudioControlAdapter, ShowsAndAcceptsTheLevelsReadFromTheChip)
 }
 
 /// Reading the profile reaches neither the bus nor the mailbox.
-// uses-cert: stamp GOLD 59ED-F194-B4F3-0C0C
+// uses-cert: stamp GOLD FA25-536E-CD51-8589
 TEST(AudioControlAdapter, ProfileNeverTouchesTheBus)
 {
     dsp::test::TaskBench bench;
     bench.task.tick();
     dsp_ports::FactorySound sound;
+    dsp_ports::test::FixedSource source;
     dsp_ports::AudioControlAdapter adapter{
-        bench.mailbox, bench.snapshot, sound};
+        bench.mailbox, bench.snapshot, sound, source};
     const auto actions = bench.board.log.size();
     for (std::size_t i = 0; i < dsp_ports::test::kRepeatedReads; ++i) {
         ASSERT_TRUE(adapter.profile());
