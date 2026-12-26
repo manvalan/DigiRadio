@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2AE3-B187-7D8D-CBC0
+// uses-cert: stamp-file GOLD BBA8-708E-927D-2AEF
 /// @file
 /// Wi-Fi settings endpoint: parse, store, answer without the values.
 
@@ -43,7 +43,7 @@ WifiSetEndpoint::WifiSetEndpoint(boot::IWifiCredentialSink& sink,
 {
 }
 
-// uses-cert: stamp GOLD E5F0-0E2B-0560-7651
+// uses-cert: stamp GOLD C620-1526-832B-AEFA
 boot::HttpResponse WifiSetEndpoint::handle(const boot::HttpRequest& request)
 {
     if (request.method != boot::HttpMethod::Post) {
@@ -52,6 +52,10 @@ boot::HttpResponse WifiSetEndpoint::handle(const boot::HttpRequest& request)
     const auto credentials = parseWifiSet(request.body);
     if (!credentials) {
         return refusalOf(credentials.error());
+    }
+    // Asked last, next to the save, as the Wi-Fi setup over HTTP does.
+    if (busy_.inProgress()) {
+        return errorResponse(boot::HttpStatus::Conflict, kErrorBusy);
     }
     if (!sink_.save(*credentials)) {
         return errorResponse(boot::HttpStatus::InternalError, kErrorStoreWrite);

@@ -5056,3 +5056,10 @@ add_executable(nvs_rollback_seen_tests
 target_link_libraries(nvs_rollback_seen_tests
   PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_rollback_seen_tests COMMAND nvs_rollback_seen_tests)
+
+add_executable(wifi_set_busy_tests ble_maint/wifi_set_busy_tests.cpp)
+target_include_directories(wifi_set_busy_tests PRIVATE platform_core
+  power_core)
+target_link_libraries(wifi_set_busy_tests PRIVATE ble_maint net_api
+  recovery_shell GTest::gtest_main)
+add_test(NAME wifi_set_busy_tests COMMAND wifi_set_busy_tests)

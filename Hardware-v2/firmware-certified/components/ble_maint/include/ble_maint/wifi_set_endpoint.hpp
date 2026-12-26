@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2932-9E2E-550C-F333
+// uses-cert: stamp-file GOLD 50B8-58C3-EC4C-0D78
 /// @file
 /// Endpoint that stores new Wi-Fi credentials, for the maintenance BLE.
 #pragma once
@@ -10,8 +10,9 @@
 namespace ble_maint {
 
 /// On POST, reads `{"ssid":"..","password":".."}` and stores the credentials
-/// when they are valid. The answers never repeat the values.
-// uses-cert: stamp GOLD 7B96-127A-BEAA-22CE
+/// when they are valid. While the flash is busy it stores nothing and answers
+/// "busy". The answers never repeat the values.
+// uses-cert: stamp GOLD 044C-20BE-2CEA-DEAE
 class WifiSetEndpoint final : public boot::IEndpoint {
 public:
     /// Stores through the sink while the flash is free. Both must outlive the
