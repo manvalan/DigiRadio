@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5329-C301-0BAD-80B8
+// uses-cert: stamp-file GOLD 3EA8-F4B3-2F1E-2A5C
 /// @file
 /// Times of the power chapter. This file holds values only, so that every
 /// number has one name.
@@ -27,5 +27,13 @@ constexpr core::Delay<core::ms> kFaultCooling{60000};
 /// Time between two new start-ups of a charger whose start-up failed
 /// (batteria/02-analisi-piano.md, 2.a).
 constexpr core::Delay<core::ms> kSafetyRetry{60000};
+
+/// Time after the boot in which the gauge must answer once, else the board
+/// counts as one without a gauge (batteria-senza-misuratore.md, 5).
+constexpr core::Delay<core::ms> kGaugeStartWindow{30000};
+
+/// Time on battery alone after which a board without a gauge switches the
+/// radio off as a person would (batteria-senza-misuratore.md, 7).
+constexpr core::Delay<core::ms> kUnmanagedOnBattery{60000};
 
 }  // namespace power

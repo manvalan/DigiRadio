@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31F8-4253-C4BE-8FC0
+// uses-cert: stamp-file GOLD A9B5-5BB6-EB63-2BE8
 /// @file
 /// Host tests of the charge enable that follows the declared battery.
 
@@ -38,13 +38,13 @@ std::optional<power::FaultReading> present(power::ChargerByte raw)
 }
 
 /// A keeper over a charger left as the start-up leaves it.
-// uses-cert: stamp GOLD A58B-202F-2428-71A8
+// uses-cert: stamp GOLD C1D8-D470-7650-A448
 struct KeeperRig {
-    // uses-cert: stamp GOLD A226-0BA6-984A-83EF
+    // uses-cert: stamp GOLD 2F7D-A9F2-3375-204F
     explicit KeeperRig(const platform::PlatformResult<power::StartupReport>&
                            boot = power::StartupReport{})
         : keeper{{charger, fitment, power::ChargeSafety::fromBoot(boot),
-                  *power::ChargeLimit::make(power::kMaxCharge)}}
+                  *power::ChargeLimit::make(power::kMaxCharge), &gauge}}
     {
         (void)charger.configureSafeCharge(
             *power::ChargeLimit::make(power::kMaxCharge));
@@ -61,6 +61,7 @@ struct KeeperRig {
     power_test::RecordingI2cBus bus;
     power::Bq25896 charger{bus};
     power_test::FakeBatteryFitment fitment;
+    power::GaugeAtStart gauge;
     power::ChargeKeeper keeper;
 };
 
@@ -85,6 +86,28 @@ TEST(ChargeKeeper, DoesNotChargeAnUndeclaredBattery)
     ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
     EXPECT_FALSE(rig.charging());
     EXPECT_EQ(rig.bus.writes().size(), writes);
+}
+
+// uses-cert: stamp GOLD 94A1-480D-966E-0BAC
+TEST(ChargeKeeper, HoldsAsUnmanagedWhenTheGaugeNeverAnswered)
+{
+    KeeperRig rig;
+    rig.fitment.value = BatteryFitted::Yes;
+    rig.gauge.observe(power::GaugePresence::Absent,
+                      core::Instant<core::ms>{power::kGaugeStartWindow});
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_FALSE(rig.charging());
+    EXPECT_EQ(rig.keeper.decision().reason, ChargeHoldReason::Unmanaged);
+    EXPECT_EQ(rig.keeper.decision().state, ChargeState::Off);
+}
+
+// uses-cert: stamp GOLD 31A7-3D81-4DAB-9C9E
+TEST(ChargeKeeper, IsNotUnmanagedWhileTheGaugeIsAwaited)
+{
+    KeeperRig rig;
+    rig.fitment.value = BatteryFitted::Yes;
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_EQ(rig.keeper.decision().reason, ChargeHoldReason::None);
 }
 
 // uses-cert: stamp GOLD 612D-B32D-D90B-50FB

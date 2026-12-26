@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8951-8869-6A1B-F020
+// uses-cert: stamp-file GOLD 2262-F985-8F35-6B81
 /// @file
 /// Keeps the charge enable as the declared battery requires.
 #pragma once
@@ -14,12 +14,13 @@
 #include "power/charge_temperature.hpp"
 #include "power/charger_upkeep.hpp"
 #include "power/fault_hold.hpp"
+#include "power/gauge_at_start.hpp"
 #include "power/i_battery_fitment.hpp"
 
 namespace power {
 
 /// What the keeper acts on. The charger and the fitment outlive it.
-// uses-cert: stamp GOLD C85B-DB56-B96F-4FCB
+// uses-cert: stamp GOLD 8D71-299A-DBEF-8DB1
 struct ChargeKeeperParts {
     /// The charger, already configured by the start-up.
     Bq25896& charger;
@@ -29,12 +30,15 @@ struct ChargeKeeperParts {
     ChargeSafety safety;
     /// The charge current the start-up asked for, kept for every new one.
     ChargeLimit limit;
+    /// Whether the gauge answered since the boot; nothing leaves the
+    /// battery as the fitment declares it.
+    const GaugeAtStart* gauge{nullptr};
 };
 
 /// Charges a declared battery and no other, and none while a fault is
 /// present or cooling. It runs in the power task, the
 /// only writer of the charger.
-// uses-cert: stamp GOLD 813D-75F5-A794-C005
+// uses-cert: stamp GOLD A703-8A7D-ABE7-F4B8
 class ChargeKeeper {
 public:
     /// Takes the parts without touching them.
@@ -69,6 +73,9 @@ public:
     [[nodiscard]] const ChargeDecision& decision() const noexcept;
 
 private:
+    /// Whether the board never saw its gauge, so the battery is unmanaged.
+    [[nodiscard]] bool unmanaged() const noexcept;
+
     /// The reason that holds the charge, given what the faults say.
     [[nodiscard]] ChargeHoldReason reasonOf(
         BatteryFitted battery, ChargeHoldReason faultHold) const;

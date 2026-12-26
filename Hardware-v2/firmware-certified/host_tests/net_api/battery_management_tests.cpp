@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 183E-620C-7C53-E342
+// uses-cert: stamp-file GOLD 46F4-0336-C6CF-7F51
 /// @file
 /// GET /api/system/battery: the members of the battery management.
 
@@ -88,6 +88,18 @@ TEST(BatteryManagement, TellsWhyTheKeeperHoldsTheCharge)
                             R"("hold_reason":"temperature","reapplied":3,)"
                             R"("die_rule":"too_hot","die_c":66,)"
                             R"("die_cal":{"state":"absent"}})"));
+}
+
+// uses-cert: stamp GOLD A147-1B46-CC3B-50D2
+TEST(BatteryManagement, SaysTheBatteryOfABoardWithoutAGaugeIsUnmanaged)
+{
+    const power::ChargeDecision decision{
+        .state = power::ChargeState::Off,
+        .reason = power::ChargeHoldReason::Unmanaged};
+    const std::string body = api::serializeBattery(
+        {BatteryFitted::No, api_test::batteryOnlyStatus(), decision});
+    EXPECT_TRUE(holds(body, R"("charge_enable":"off",)"
+                            R"("hold_reason":"unmanaged",)"));
 }
 
 // uses-cert: stamp GOLD 3927-6997-94C8-D436

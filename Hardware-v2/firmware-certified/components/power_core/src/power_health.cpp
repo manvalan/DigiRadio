@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6F0-DBFF-E829-278D
+// uses-cert: stamp-file GOLD 3BEF-D15A-3E33-4C30
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <string>
 #include <string_view>
+#include <utility>
 
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
@@ -46,7 +47,10 @@ constexpr auto kSourceWords =
 /// Words of OffCause, in its order.
 constexpr auto kOffCauseWords = std::to_array<std::string_view>(
     {"none", "person", "idle", "battery_critical", "ota", "restart",
-     "sleep"});
+     "sleep", "battery_unmanaged"});
+static_assert(kOffCauseWords.size() ==
+                  std::to_underlying(power::OffCause::BatteryUnmanaged) + 1,
+              "kOffCauseWords needs one word for every OffCause");
 
 /// The word of a value, from the table in the order of its type.
 template <typename Value, std::size_t Size>

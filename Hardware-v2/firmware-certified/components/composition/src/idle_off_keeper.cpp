@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD 6A66-AAD1-42E1-0717
+// uses-cert: stamp-file GOLD 0470-0182-25E4-23E3
 /// @file
 /// The idle switch-off over its readings.
 #include "composition/idle_off_keeper.hpp"
+
+#include "composition/supply_of.hpp"
 
 #include <array>
 #include <utility>
@@ -25,19 +27,6 @@ static_assert(std::to_underlying(svc::SpeakerListening::Paused) + 1 ==
 power::SpeakerState speakerOf(svc::SpeakerListening said) noexcept
 {
     return kSpeakerStates[std::to_underlying(said)];
-}
-
-/// Battery only when the charger says nothing feeds the board.
-// uses-cert: stamp GOLD 69F6-BD85-B23D-0CD4
-power::SupplyKind supplyOf(const power::PowerStatus& status) noexcept
-{
-    if (!status.reading) {
-        return power::SupplyKind::Usb;
-    }
-    const power::InputSource source = status.reading->status.source;
-    const bool unfed = source == power::InputSource::None ||
-        source == power::InputSource::Otg;
-    return unfed ? power::SupplyKind::Battery : power::SupplyKind::Usb;
 }
 
 }  // namespace
