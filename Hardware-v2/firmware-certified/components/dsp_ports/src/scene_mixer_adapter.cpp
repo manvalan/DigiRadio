@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB6A-C570-11C4-D278
+// uses-cert: stamp-file GOLD 9801-5A4F-BB75-DBCE
 /// @file
 /// Views, scene edits and scene slots.
 
@@ -76,6 +76,18 @@ bool isHeld(api::SoundRefusal refusal)
     return api::heldFailureOf(refusal).has_value();
 }
 
+/// Which inputs may be opened, as the app is shown them.
+// uses-cert: stamp GOLD 76C7-1C2C-0801-72B0
+std::array<mixer::InputAvailability, dsp::kMixerStripCount> availabilityOf(
+    const mixer::IInputAvailability& inputs)
+{
+    std::array<mixer::InputAvailability, dsp::kMixerStripCount> shown{};
+    for (std::size_t at = 0; at < shown.size(); ++at) {
+        shown[at] = inputs.of(static_cast<dsp::MixerInput>(at));
+    }
+    return shown;
+}
+
 /// What the app is told of a scene the rules refuse.
 // uses-cert: stamp GOLD AB7D-B213-C4C7-E034
 api::SoundRefusal refusalOfScene(const mixer::scene::SceneRefusal& refusal)
@@ -128,7 +140,7 @@ api::SoundRefusal refusalOfVolume(dsp::MixerRefusal refusal)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8471-8D5C-7FD3-4061
+// uses-cert: stamp GOLD F44A-714E-F30C-AF71
 api::SceneMixerView SceneMixerAdapter::view() const
 {
     const dsp::PlayingSound playing = playingOf(ports_.desk);
@@ -139,7 +151,7 @@ api::SceneMixerView SceneMixerAdapter::view() const
             activeOf(playing),
             mixer::headroomFor(playing.scene.openInputs(),
                                dsp::largestBoost(playing.curve)),
-            playing.listening};
+            playing.listening, availabilityOf(ports_.inputs)};
 }
 
 // uses-cert: stamp GOLD 0804-5F57-E89C-503E

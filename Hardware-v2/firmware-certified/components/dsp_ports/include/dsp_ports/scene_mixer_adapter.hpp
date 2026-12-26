@@ -26,7 +26,7 @@ struct SceneMixerPortSet {
     const dsp::mixer::IInputAvailability& inputs;
 };
 
-// uses-cert: stamp GOLD 4595-2271-C3D9-8312
+// uses-cert: stamp GOLD 85EB-CCB4-B047-D37D
 class SceneMixerAdapter final : public api::IMixerScenes {
 public:
     // uses-cert: stamp GOLD 27AD-2D43-B35E-1E21

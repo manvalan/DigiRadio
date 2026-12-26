@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E1A-7492-D79F-0356
+// uses-cert: stamp-file GOLD BB18-E088-7293-5152
 /// @file
 /// Member names and words of the bodies of the v6 sound routes. Those the
 /// app already knows are in api/json_keys.hpp and api/mixer_keys.hpp.
@@ -12,6 +12,8 @@
 namespace api::keys {
 
 constexpr std::string_view kRouting = "routing";
+constexpr std::string_view kAvailable = "available";
+constexpr std::string_view kInput = "input";
 constexpr std::string_view kHeadroomDb = "headroom_db";
 constexpr std::string_view kScene = "scene";
 constexpr std::string_view kKind = "kind";

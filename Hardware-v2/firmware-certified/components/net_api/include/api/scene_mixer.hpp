@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 945E-8F15-744A-4987
+// uses-cert: stamp-file GOLD BF6B-2423-150D-7834
 /// @file
 /// Port through which the HTTP layer reaches the v6 mixer and its scenes.
 #pragma once
@@ -11,6 +11,8 @@
 
 #include "api/sound_refusals.hpp"
 #include "api/sound_v6_constants.hpp"
+#include "dsp/input_availability.hpp"
+#include "dsp/mix_scene_constants.hpp"
 #include "dsp/mix_scene.hpp"
 #include "dsp/scene_change.hpp"
 #include "dsp/scene_id.hpp"
@@ -24,7 +26,7 @@ using ActiveScene = std::optional<dsp::mixer::SceneId>;
 enum class SlotUse : std::uint8_t { Empty, Used };
 
 /// The v6 mixer as it is now.
-// uses-cert: stamp GOLD 7793-809D-80F8-B4C6
+// uses-cert: stamp GOLD D9AB-B596-7F01-5B01
 struct SceneMixerView {
     /// Every strip; the level of the speaker is that of the volume.
     dsp::mixer::MixScene scene;
@@ -34,6 +36,9 @@ struct SceneMixerView {
     dsp::mixer::Headroom headroom;
     /// The input listened to.
     dsp::MixerInput listening;
+    /// Which inputs may be opened, in the order of dsp::MixerInput.
+    std::array<dsp::mixer::InputAvailability, dsp::kMixerStripCount>
+        available{};
 };
 
 /// The scenes there are.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4719-3662-2459-3828
+// uses-cert: stamp-file GOLD 2C64-D67E-42D8-B5BC
 /// @file
 /// Values of the tests of the composed mixer route.
 #pragma once
@@ -63,5 +63,26 @@ constexpr char kRadioShownMuted[] =
     R"({"id":"radio","level_db":0.0,"muted":true,)";
 constexpr char kEsp32ShownAsShipped[] =
     R"({"id":"esp32","level_db":-80.0,)";
+
+/// Bluetooth opened, its scene asked and the answer to both.
+constexpr char kOpenBluetooth[] =
+    R"({"inputs":[{"id":"bluetooth","level_db":0}]})";
+constexpr char kPhoneScene[] = R"({"kind":"factory","id":"bluetooth"})";
+constexpr char kNoBluetoothBody[] =
+    R"({"error":"input_unavailable","input":"bluetooth"})";
+
+/// The end of each input strip of an untouched radio, without meters.
+constexpr char kRadioShownAvailable[] =
+    R"({"id":"radio","level_db":0.0,"muted":false,"level":"variable",)"
+    R"("mute":"ramped","min_db":-80,"max_db":12,"meter_db":null,)"
+    R"("available":true})";
+constexpr char kBluetoothShownUnavailable[] =
+    R"({"id":"bluetooth","level_db":-80.0,"muted":false,)"
+    R"("level":"variable","mute":"ramped","min_db":-80,"max_db":12,)"
+    R"("meter_db":null,"available":false})";
+constexpr char kEsp32ShownAvailable[] =
+    R"({"id":"esp32","level_db":-80.0,"muted":false,"level":"variable",)"
+    R"("mute":"ramped","min_db":-80,"max_db":12,"meter_db":null,)"
+    R"("available":true})";
 
 }  // namespace app_test

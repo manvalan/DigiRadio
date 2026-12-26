@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 297E-4BBC-4D10-3336
+// uses-cert: stamp-file GOLD 8922-A1FE-7CE0-43AA
 /// @file
 /// The routes of scenes, equalizer and outputs of the v6 sound.
 
@@ -99,6 +99,24 @@ TEST(SoundV6Api, ARefusalIsAConflictByItsName)
         rig.shelf.handle(requestOf(HttpMethod::Delete, kSlotOne));
     EXPECT_EQ(response.status, HttpStatus::Conflict);
     EXPECT_EQ(response.body, R"({"error":"unknown_scene"})");
+}
+
+/// The input that may not be used is named in the body.
+// uses-cert: stamp GOLD 52DA-50AE-0FB3-FA26
+TEST(SoundV6Api, AnUnavailableInputIsNamedByBothMixerRoutes)
+{
+    Rig rig;
+    rig.fakes.mixer.record.refusal =
+        api::SoundRefusal::BluetoothUnavailable;
+    const auto edited = rig.mixing.handle(requestOf(HttpMethod::Put,
+        R"({"inputs":[{"id":"bluetooth","level_db":0}]})"));
+    const auto recalled = rig.shelf.handle(requestOf(HttpMethod::Post,
+        R"({"kind":"factory","id":"bluetooth"})"));
+    for (const auto& response : {edited, recalled}) {
+        EXPECT_EQ(response.status, HttpStatus::Conflict);
+        EXPECT_EQ(response.body,
+            R"({"error":"input_unavailable","input":"bluetooth"})");
+    }
 }
 
 // uses-cert: stamp GOLD D2ED-2101-85F8-FB52
