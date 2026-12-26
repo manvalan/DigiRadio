@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE1E-0534-AC16-E9B8
+// uses-cert: stamp-file GOLD C3EC-CC4A-A248-4BDA
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -11,6 +11,7 @@
 #include <utility>
 #include <vector>
 
+#include "mixing_bench.hpp"
 #include "dsp/compressor_setup.hpp"
 #include "dsp/core_probe.hpp"
 #include "dsp/dsp_service.hpp"
@@ -35,11 +36,11 @@ inline Buffer registerBytes(std::uint16_t value)
             static_cast<std::uint8_t>(value & dsp::kByteMask)};
 }
 
-/// The committed image of program v5.
-// uses-cert: stamp GOLD 04B8-501D-648E-051F
+/// The committed image of program v6.
+// uses-cert: stamp GOLD A2A0-EA2F-53D6-E12D
 inline Buffer committedImage()
 {
-    std::ifstream file{DSP_PROGRAM_V5_PATH, std::ios::binary};
+    std::ifstream file{DSP_PROGRAM_V6_PATH, std::ios::binary};
     return {std::istreambuf_iterator<char>{file}, {}};
 }
 
@@ -112,28 +113,45 @@ struct Parts {
 
 /// The equalizer of the running program, the owner of the wanted sound and
 /// the setup of a downloaded program.
-// uses-cert: stamp GOLD 7CCD-C480-C817-958A
+// uses-cert: stamp GOLD 04CE-E00A-5705-BA3A
 struct SoundBench {
     /// Over the bus and delay of the task.
-    // uses-cert: stamp GOLD C105-D4EB-B5A5-74E0
+    // uses-cert: stamp GOLD 937B-7238-4259-D96C
     SoundBench(dsp::IAdauBus& bus, dsp::IDspDelay& delay,
                const dsp::ICoreProbe& probe)
-        : safeload(bus, delay),
-          stages(safeload, bus, probe),
-          compressor(bus, delay) {}
+        : writers(bus, delay),
+          banks({writers.safeload, bus, probe, delay, writers.inputs}),
+          desk({writers.safeload, writers.inputs, banks, probe}),
+          compressor(bus, delay),
+          mixing({writers.safeload, bus, delay, desk, features, banks,
+                  writers.inputs}) {}
 
-    /// Safeload over the bus.
-    dsp::SafeloadWriter safeload;
-    /// Loads the stages.
-    dsp::VerifiedStageWriter stages;
-    /// EQ of the program.
-    dsp::EqWriter eq{stages};
+    /// Safeload over the bus, and the writer of the input strips.
+    // uses-cert: stamp GOLD 30E5-6F66-9486-898A
+    struct Writers {
+        /// Over the bus and delay of the task.
+        // uses-cert: stamp GOLD 3E41-B846-D032-F0C4
+        Writers(dsp::IAdauBus& bus, dsp::IDspDelay& delay)
+            : safeload(bus, delay), inputs(safeload, delay) {}
+
+        dsp::SafeloadWriter safeload;
+        dsp::mixer::InputStripWriter inputs;
+    };
+
+    /// The writers.
+    Writers writers;
+    /// The two banks of the equalizer.
+    dsp::mixer::EqBankSwitch banks;
     /// The wanted sound.
-    dsp::FeatureApplier features{eq};
+    dsp::FeatureApplier features{banks};
+    /// The input heard, or the beep.
+    dsp::ListeningDesk desk;
     /// The curve of a downloaded program.
     dsp::CompressorSetup compressor;
+    /// Mixer, equalizer and outputs.
+    MixingBench mixing;
     /// What completes the downloaded program.
-    dsp::SoundRestoringSetup startup{compressor, features};
+    dsp::SoundRestoringSetup startup{compressor, features, mixing.scenes};
 };
 
 /// The origin of the program on the chip, which outlives the service.

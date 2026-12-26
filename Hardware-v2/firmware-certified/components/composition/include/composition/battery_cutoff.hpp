@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84C2-57D3-D19F-CD8E
+// uses-cert: stamp-file GOLD 5843-E65C-4CDC-2D36
 /// @file
 /// Acts on a critical battery: mute, then the analog off command.
 #pragma once
@@ -12,12 +12,13 @@
 #include "power/power_observers.hpp"
 #include "power/power_status.hpp"
 #include "svc/sleep_ports.hpp"
+#include "svc/sound_hold_port.hpp"
 #include "svc/source_control.hpp"
 
 namespace composition {
 
 /// What the start gives the cut-off. All outlive the power side.
-// uses-cert: stamp GOLD AA08-B29E-AF3D-B445
+// uses-cert: stamp GOLD 78C8-74EE-8675-9692
 struct CutoffPorts {
     /// The standby every actor uses: it mutes.
     svc::IStandby& standby;
@@ -25,6 +26,8 @@ struct CutoffPorts {
     const boot::IOtaState& update;
     /// The sleep timer the switch-off ends.
     svc::ISleepControl& sleep;
+    /// Holds the sound while the standby is taken, until the user wakes it.
+    svc::ISoundHold& standbyHold;
 };
 
 /// The way of the analog off command. All outlive the cut-off.
@@ -48,7 +51,7 @@ struct BatteryListeners {
 /// Watches the battery each tick. While it is critical and the domain is
 /// powered, and no update is running, it mutes and then sends the analog off
 /// command. It never powers anything on.
-// uses-cert: stamp GOLD E463-5E56-93BE-D194
+// uses-cert: stamp GOLD ABBA-57FA-806C-F858
 class BatteryCutoff {
 public:
     /// Takes its parts without touching them.
@@ -63,8 +66,8 @@ public:
     void apply(const power::PowerStatus& status, core::Instant<core::ms> now);
 
 private:
-    /// Mute, then analog off, then end the sleep timer; nothing during an
-    /// update or with the domain off.
+    /// Hold the sound, mute, analog off, then end the sleep timer; nothing
+    /// during an update or with the domain off.
     void shutDown(core::Instant<core::ms> now);
 
     CutoffPorts ports_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70DD-BE99-D560-0C91
+// uses-cert: stamp-file GOLD 4A62-C67E-5D80-FAB5
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -165,7 +165,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD 018D-3CB7-95C7-436F
+// uses-cert: stamp GOLD 173C-04C2-F775-ABC4
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -173,8 +173,9 @@ struct PlayPorts {
     api::IAudioControl& audio;
     /// The scans; Unavailable until the radio exists.
     api::IRadioScan& scan;
-    /// The meters of the DSP, from the sweep of its task.
-    const api::ILevelMeters& meters;
+    /// Mixer, equalizer, outputs and the meters of the DSP from the sweep
+    /// of its task.
+    SoundPortsV6 sound;
     /// The saved stations, kept by the services.
     StationPorts stations;
     /// The Bluetooth speaker.
@@ -205,7 +206,7 @@ struct RadioLongRoutes {
 
 /// What plays: the tuner routes, the long radio routes, the audio profile
 /// and the Bluetooth output.
-// uses-cert: stamp GOLD 9006-8014-8331-2D3E
+// uses-cert: stamp GOLD 6DC8-674C-6096-25B6
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -220,8 +221,8 @@ struct PlayRoutes {
     StationRoutes stations;
     /// The Bluetooth routes.
     BtApiRoutes bluetooth;
-    /// The levels and the VU.
-    MeterRoutes meters;
+    /// The levels, the VU and the mixer.
+    SoundRoutes sound;
     /// GET and POST /api/system/sleep.
     api::SleepTimerEndpoint sleep;
 };

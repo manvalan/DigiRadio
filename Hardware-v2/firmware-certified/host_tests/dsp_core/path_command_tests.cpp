@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF51-7919-31CC-DBFD
+// uses-cert: stamp-file GOLD 9712-E2A4-1FB2-D1C3
 /// @file
 /// Host tests of the matrix, trim, ducking, test signal and TOSLINK delay
 /// commands.
@@ -13,6 +13,8 @@
 #include "dsp/cell_read.hpp"
 #include "dsp/dsp_task_tick.hpp"
 #include "dsp_test_constants.hpp"
+#include "v6_cell_test_constants.hpp"
+#include "desk_test_constants.hpp"
 #include "safeload_log.hpp"
 #include "sound_test_constants.hpp"
 #include "task_bench.hpp"
@@ -96,19 +98,20 @@ TEST(PathCommand, BalanceSilencesTheOtherSide)
     EXPECT_EQ(matrix(bench), left);
 }
 
-/// A trim writes both cells of its input only.
-// uses-cert: stamp GOLD 08C6-4DAB-AA04-A4D7
-TEST(PathCommand, TrimWritesItsInput)
+/// The level of the input heard is written; that of another input is kept
+/// until it is heard.
+// uses-cert: stamp GOLD 21BD-8655-8EF6-15F6
+TEST(PathCommand, TrimWritesTheInputHeard)
 {
     TaskBench bench;
-    const auto none = dsp::TrimGain::make(0).value();
+    const auto level = dsp::TrimGain::make(dsp::test::kDeskTrimDb).value();
     ASSERT_TRUE(bench.served(
-        dsp::SetSourceTrim{dsp::TrimInput::Bluetooth, none}));
-    EXPECT_EQ(held(bench, dsp::test::kTrimBtLeftCell),
-              dsp::test::kUnityCell);
-    EXPECT_EQ(held(bench, dsp::test::kTrimBtRightCell),
-              dsp::test::kUnityCell);
-    EXPECT_EQ(held(bench, dsp::test::kTrimRadioLeftCell), 0);
+        dsp::SetSourceTrim{dsp::TrimInput::Bluetooth, level}));
+    EXPECT_EQ(held(bench, dsp::test::kInputBluetoothLeftCell), 0);
+    ASSERT_TRUE(bench.served(
+        dsp::SetSourceTrim{dsp::TrimInput::Radio, level}));
+    EXPECT_EQ(held(bench, dsp::test::kInputRadioLeftCell),
+              dsp::test::kWordDeskTrim);
 }
 
 /// Ducking lowers the programme; off puts it back to unity.
@@ -150,7 +153,7 @@ TEST(PathCommand, TestSignalRunsOneSource)
 }
 
 /// The delay is in samples, the same on both channels, under the mute.
-// uses-cert: stamp GOLD 5CF6-46E1-516D-D483
+// uses-cert: stamp GOLD 473E-6B7A-C357-45D1
 TEST(PathCommand, ToslinkDelayIsWrittenInSamplesUnderTheMute)
 {
     TaskBench bench;
@@ -163,6 +166,25 @@ TEST(PathCommand, ToslinkDelayIsWrittenInSamplesUnderTheMute)
               dsp::test::kDelayLongestSamples);
     const std::vector<std::int32_t> closedOpen{0, dsp::test::kUnityCell};
     EXPECT_EQ(dsp::test::wordsOf(
-                  bench.board.bus, dsp::test::kSourceMuteLeftCell),
+                  bench.board.bus, dsp::test::kSourceMuteLeftCellV6),
               closedOpen);
+}
+
+/// A delay kept from the record, or asked before a new program, is written
+/// on it.
+// uses-cert: stamp GOLD B253-DED3-67FB-81C2
+TEST(PathCommand, TheKeptToslinkDelayIsWrittenAgain)
+{
+    TaskBench bench;
+    bench.paths.seed(
+        dsp::ToslinkDelay::make(dsp::test::kDelayLongest).value());
+    ASSERT_TRUE(bench.paths.reapply());
+    EXPECT_EQ(held(bench, dsp::test::kDelayLeftCell),
+              dsp::test::kDelayLongestSamples);
+    const auto written = bench.board.bus.writes().size();
+    ASSERT_TRUE(bench.paths.reapply());
+    EXPECT_EQ(bench.board.bus.writes().size(), written);
+    bench.paths.forget();
+    ASSERT_TRUE(bench.paths.reapply());
+    EXPECT_GT(bench.board.bus.writes().size(), written);
 }

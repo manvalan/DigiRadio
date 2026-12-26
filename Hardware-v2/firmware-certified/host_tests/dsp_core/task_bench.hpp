@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92B3-C812-ACF4-8398
+// uses-cert: stamp-file GOLD FD40-9D25-2C1E-2778
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -16,6 +16,7 @@
 #include "dsp/sound_controls.hpp"
 #include "dsp/path_controls.hpp"
 #include "dsp_test_constants.hpp"
+#include "v6_cell_test_constants.hpp"
 #include "service_bench.hpp"
 #include "sound_test_constants.hpp"
 
@@ -69,16 +70,17 @@ struct GateBench : MeterBench {
 };
 
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD 17C2-61F4-C9F4-6D2B
+// uses-cert: stamp GOLD EE62-A8FF-6C7B-6BA3
 struct TaskBench : GateBench {
     /// A chip holding the start volume, with the source not muted.
-    // uses-cert: stamp GOLD 4559-C6F2-4602-59FD
+    // uses-cert: stamp GOLD AD0C-CF2F-B293-EB3F
     TaskBench()
     {
-        preload(dsp::test::kMasterVolLeftCell, dsp::test::kStartWord);
-        preload(dsp::test::kMasterVolRightCell, dsp::test::kStartWord);
-        preload(dsp::test::kSourceMuteLeftCell, dsp::test::kUnityCell);
-        preload(dsp::test::kSourceMuteRightCell, dsp::test::kUnityCell);
+        preload(dsp::test::kMasterVolLeftCellV6, dsp::test::kStartWord);
+        preload(dsp::test::kMasterVolRightCellV6, dsp::test::kStartWord);
+        preload(dsp::test::kSourceMuteLeftCellV6, dsp::test::kUnityCell);
+        preload(dsp::test::kSourceMuteRightCellV6, dsp::test::kUnityCell);
+        preload(dsp::test::kInputRadioLeftCell, dsp::test::kUnityCell);
         preload(dsp::test::kSpreadCell, dsp::test::kSpreadShippedWord);
         preload(dsp::test::kBassTableLastCell,
                 dsp::test::kBassTableShippedLast);
@@ -111,12 +113,14 @@ struct TaskBench : GateBench {
     dsp::SoundControls effects{{parts.bus, board.delay, parts.probe},
                                controls};
     /// Path commands.
-    dsp::PathControls paths{{parts.bus, board.delay, parts.probe}, controls};
+    dsp::PathControls paths{
+        {parts.bus, board.delay, parts.probe}, controls, sound.desk};
     /// Long work of the task: none.
     NoJob job;
     /// The tick under test.
     dsp::DspTaskTick task{{service, controls, mailbox, snapshot, board.clock,
-                           {effects, paths, sound.features},
+                           {effects, paths, sound.features,
+            sound.mixing.scenes},
                            {origin, job, hold, update}},
                           sweeper};
 };

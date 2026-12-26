@@ -1,12 +1,12 @@
-// uses-cert: stamp-file GOLD 0754-5B71-E5A1-A88E
+// uses-cert: stamp-file GOLD 966A-95E6-3C1C-52A4
 /// @file
 /// The DSP program image, from the symbols that EMBED_FILES of dsp_core
 /// gives to the linker.
 #include "dsp_shell/embedded_program.hpp"
 
 extern const std::uint8_t programStart[] asm(
-    "_binary_dsp_program_v5_bin_start");
-extern const std::uint8_t programEnd[] asm("_binary_dsp_program_v5_bin_end");
+    "_binary_dsp_program_v6_bin_start");
+extern const std::uint8_t programEnd[] asm("_binary_dsp_program_v6_bin_end");
 
 namespace dsp_shell {
 

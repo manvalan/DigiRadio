@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74E0-F801-321C-4537
+// uses-cert: stamp-file GOLD 2DA9-A48F-87B0-E6ED
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -27,12 +27,12 @@ net_shell::TunerApiEndpoints tunerRoutesOf(ApiSide& api)
 
 /// The DSP routes: the reads of the meters; the others are not composed in
 /// this image.
-// uses-cert: stamp GOLD 7D19-3562-E5A7-2B5D
+// uses-cert: stamp GOLD 23B3-95BC-ECA0-F7F4
 net_shell::DspApiEndpoints dspRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
-    return net_shell::DspApiEndpoints{.levels = api.play.meters.levels,
-                                      .vu = api.play.meters.vu,
+    return net_shell::DspApiEndpoints{.levels = api.play.sound.meters.levels,
+                                      .vu = api.play.sound.meters.vu,
                                       .params = none,
                                       .features = none,
                                       .bridgeOn = none,
@@ -55,9 +55,9 @@ net_shell::BluetoothApiEndpoints bluetoothRoutesOf(BtApiRoutes& bt)
                      .autoReconnect = bt.commands.autoReconnect}};
 }
 
-/// The audio profile and the meters over the DSP and the Bluetooth output;
-/// the other sound routes are not composed in this image.
-// uses-cert: stamp GOLD B13B-987B-E91D-38B3
+/// The audio profile, the mixer and the meters over the DSP, and the
+/// Bluetooth output; the other sound routes are not composed in this image.
+// uses-cert: stamp GOLD 2230-DD28-030C-5DCC
 net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -67,7 +67,10 @@ net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
         .dsp = dspRoutesOf(api),
         .presets = {none, none, none, none, none},
         .espI2s = {none, none, none},
-        .bluetooth = bluetoothRoutesOf(api.play.bluetooth)};
+        .bluetooth = bluetoothRoutesOf(api.play.bluetooth),
+        .mixing = {api.play.sound.mixer, api.play.sound.scenes,
+                   api.play.sound.equalizer, api.play.sound.speaker,
+                   api.play.sound.toslink, api.play.sound.esp32}};
 }
 
 /// The version, the Wi-Fi routes, the safe image, the battery declaration and

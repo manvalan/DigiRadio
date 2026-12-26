@@ -55,7 +55,7 @@ std::expected<DuckDepth, DspError> DuckDepth::make(double decibels)
     return DuckDepth{decibels};
 }
 
-// uses-cert: stamp GOLD F35C-F96F-7DC3-3D1A
+// uses-cert: stamp GOLD 108E-232E-DC2D-69DA
 std::expected<ToslinkDelay, DspError> ToslinkDelay::make(
     std::chrono::milliseconds time)
 {
@@ -65,7 +65,7 @@ std::expected<ToslinkDelay, DspError> ToslinkDelay::make(
     return ToslinkDelay{time};
 }
 
-// uses-cert: stamp GOLD 20EB-509A-E886-B2D6
+// uses-cert: stamp GOLD 2032-2B33-FBCD-DAEE
 std::int32_t ToslinkDelay::samples() const noexcept
 {
     return static_cast<std::int32_t>(time_.count()) * kSamplesPerMs;

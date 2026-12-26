@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54F1-AE81-FB91-FF0A
+// uses-cert: stamp-file GOLD 3955-61F5-4D32-044F
 /// @file
 /// Why nothing may open or raise the sound just now.
 #pragma once
@@ -21,10 +21,13 @@ enum class HoldReason : std::uint8_t {
     Ota,
     /// A restart is pending; nothing holds it yet.
     Restart,
+    /// The standby is taken: only a command of the user ends it.
+    Standby,
 };
 
-/// The reasons in force. Any task may call it. Each reason has one holder,
-/// which is the one that releases it.
+/// The reasons in force. Any task may call it. Each reason is released by
+/// one holder only; Standby is taken by every path into the standby and
+/// released by the one that wakes it.
 // uses-cert: stamp GOLD EB7A-0F49-1434-EF65
 class SoundHold {
 public:

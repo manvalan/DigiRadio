@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 6DE0-91E9-B1CF-3BCC
+// uses-cert: stamp-file GOLD 9F4C-EFB8-F225-9992
 /// @file
 /// Composition of the ports of the routes: what the listener asks is brought
 /// to the radio and the DSP and recorded.
 #include "services_wiring.hpp"
+
+#include "api/held_source.hpp"
 
 #include <cmath>
 
@@ -30,7 +32,7 @@ svc::AudioSource sourceOf(api::AudioSource asked,
 }
 
 /// Why the source of a profile was not taken, as the route says it.
-// uses-cert: stamp GOLD 0483-A644-B998-D85A
+// uses-cert: stamp GOLD 38B9-4BD0-9976-6529
 api::PortFailure portFailureOf(svc::SourceError error) noexcept
 {
     switch (error) {
@@ -39,7 +41,8 @@ api::PortFailure portFailureOf(svc::SourceError error) noexcept
     case svc::SourceError::Unavailable:
         return api::PortFailure::Rejected;
     default:
-        return api::PortFailure::Unavailable;
+        return api::heldFailureOf(error).value_or(
+            api::PortFailure::Unavailable);
     }
 }
 
@@ -65,6 +68,29 @@ bool volumeMoved(const api::MasterView& asked,
                  const api::MasterView& shown) noexcept
 {
     return savedVolumeOf(asked.leftDb) != savedVolumeOf(shown.leftDb);
+}
+
+/// The level a request asks of the speaker, if it asks one.
+// uses-cert: stamp GOLD ABEF-364C-85DD-C3C2
+std::optional<core::Level<core::ddB>> speakerLevelOf(
+    std::span<const dsp::MixerChange> changes) noexcept
+{
+    std::optional<core::Level<core::ddB>> wanted;
+    for (const dsp::MixerChange& change : changes) {
+        const auto* level = std::get_if<dsp::mixer::SetOutputLevel>(&change);
+        if (level && level->output == dsp::MixerOutput::BtSpeaker) {
+            wanted = level->level;
+        }
+    }
+    return wanted;
+}
+
+/// A level in dB.
+// uses-cert: stamp GOLD 07AA-C4B3-8C86-01A3
+double decibelsOf(core::Level<core::ddB> level) noexcept
+{
+    using Tenth = core::ddB::Scale;
+    return static_cast<double>(level.value()) * Tenth::num / Tenth::den;
 }
 
 /// Whether the source is one of the two radio bands.
@@ -244,13 +270,51 @@ std::expected<void, api::PortFailure> RecordingAudio::apply(
     return desk_.askSource(profile.source).transform_error(portFailureOf);
 }
 
-// uses-cert: stamp GOLD 6175-8527-9369-F0AD
+// uses-cert: stamp GOLD 8BA5-B8A6-3FC6-D86F
+RecordingMixer::RecordingMixer(api::IMixer& mixer,
+                               ListenerDesk& desk) noexcept
+    : mixer_(mixer), desk_(desk)
+{
+}
+
+// uses-cert: stamp GOLD 689C-2AF2-2408-1F6C
+api::MixerView RecordingMixer::view() const
+{
+    return mixer_.view();
+}
+
+// uses-cert: stamp GOLD FC16-6254-B458-2083
+std::expected<void, dsp::MixerRefusal> RecordingMixer::apply(
+    std::span<const dsp::MixerChange> changes)
+{
+    const auto wanted = speakerLevelOf(changes);
+    const bool moved = wanted && !speakerAt(*wanted);
+    if (moved) {
+        desk_.takeVolume();
+    }
+    const auto applied = mixer_.apply(changes);
+    // A refusal leaves made what came before it: the speaker tells.
+    if (moved && (applied || speakerAt(*wanted))) {
+        desk_.volumeChosen(decibelsOf(*wanted));
+    }
+    return applied;
+}
+
+// uses-cert: stamp GOLD ED33-931B-2C28-8E6C
+bool RecordingMixer::speakerAt(core::Level<core::ddB> level) const
+{
+    const auto state = mixer_.view().state;
+    return state.output(dsp::MixerOutput::BtSpeaker).level.value() == level;
+}
+
+// uses-cert: stamp GOLD E98C-7408-1FFB-9D70
 ListenerPorts::ListenerPorts(const ListenerPortParts& parts) noexcept
     : desk(parts.services.listening.selector,
            parts.services.library.playback, parts.services.listening.ramp,
            parts.clock),
       tuner(parts.tuner, desk),
-      audio(parts.audio, desk)
+      audio(parts.audio, desk),
+      mixer(parts.mixer, desk)
 {
 }
 

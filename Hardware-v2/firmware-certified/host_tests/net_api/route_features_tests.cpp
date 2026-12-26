@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 447B-353C-0954-1C89
+// uses-cert: stamp-file GOLD 75B0-CE41-ACB7-2EA8
 /// @file
 /// The features of the route tables.
 #include <gtest/gtest.h>
@@ -83,14 +83,15 @@ TEST(RouteFeatures, AMissingARepeatedOrAForeignRowIsFound)
     EXPECT_FALSE(api::groupsCoverTable(foreign, api::kClockRoutes));
 }
 
-// uses-cert: stamp GOLD A032-948C-B099-9329
+// uses-cert: stamp GOLD BF71-549F-E793-8BE9
 TEST(RouteFeatures, AreListedOnceEachInTheOrderOfTheContract)
 {
     const Names expected{"tuner",  "stations",  "audio",       "diag",
                          "analog", "wifi",      "system",      "timer",
                          "clock",  "radio_tools", "dsp",       "bluetooth",
                          "speaker", "page", "update", "battery",
-                         "alarms", "electrical"};
+                         "alarms", "electrical", "mixer",
+                         "mixer_scenes", "eq", "outputs"};
 
     EXPECT_EQ(featuresOf(api::kRouteGroups), expected);
 }
@@ -181,4 +182,26 @@ TEST(RouteFeatures, TheSpeakerRoutesAreListedAsSpeaker)
         {{Feature::Speaker, api::kSpeakerRoutes}});
 
     EXPECT_EQ(featuresOf(served), (Names{"speaker"}));
+}
+
+// uses-cert: stamp GOLD 3E1E-204E-A0EA-7A87
+TEST(RouteFeatures, TheMixerRoutesBelongToMixerAlone)
+{
+    for (const auto method :
+         {boot::HttpMethod::Get, boot::HttpMethod::Put}) {
+        EXPECT_EQ(featuresServing(method, "/api/audio/mixer"),
+                  (std::vector{Feature::Mixer}));
+    }
+}
+
+// uses-cert: stamp GOLD 778E-A005-74AC-EB04
+TEST(RouteFeatures, NoOtherRouteIsListedAsMixer)
+{
+    for (const RouteGroup& group : api::kRouteGroups) {
+        for (const api::ApiRoute& route : group.routes) {
+            EXPECT_EQ(group.feature == Feature::Mixer,
+                      std::string_view(route.path) == "/api/audio/mixer")
+                << route.path;
+        }
+    }
 }

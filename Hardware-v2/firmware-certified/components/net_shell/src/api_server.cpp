@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C19F-D896-D1FA-BCD4
+// uses-cert: stamp-file GOLD 2B4E-75D0-0974-9149
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -27,7 +27,8 @@ constexpr std::size_t kCoreRouteCount = api::kEndpointRouteCount -
                                         api::kRadioRouteCount -
                                         api::kDspRouteCount -
                                         api::kDspEepromRouteCount -
-                                        api::kBluetoothRouteCount;
+                                        api::kBluetoothRouteCount -
+                                        api::kSoundV6RouteCount;
 
 /// The endpoints of the tuner, audio, station, diagnostics and analog rows.
 /// The audio profile and the station list appear twice: one row to read and
@@ -82,7 +83,7 @@ std::array<boot::IEndpoint*, api::kRadioRouteCount> radioRows(
 }
 
 /// The endpoints of the sound and DSP rows.
-// uses-cert: stamp GOLD 73AF-AF06-404B-7EFE
+// uses-cert: stamp GOLD 61C2-5C10-ACC8-F04A
 std::array<boot::IEndpoint*, api::kDspRouteCount> soundRows(
     const AudioApiEndpoints& audio)
 {
@@ -95,7 +96,8 @@ std::array<boot::IEndpoint*, api::kDspRouteCount> soundRows(
             &dsp.features, &dsp.features, &presets.list, &presets.apply,
             &presets.save, &presets.erase,  &presets.defaults,
             &dsp.bridgeOn, &dsp.bridgeOff,
-            &option.query, &option.on,      &option.off};
+            &option.query, &option.on,      &option.off,
+            &audio.mixing.mixer, &audio.mixing.mixer};
 }
 
 /// The endpoints of the DSP EEPROM rows: one reports, one reads.
@@ -118,8 +120,22 @@ std::array<boot::IEndpoint*, api::kBluetoothRouteCount> bluetoothRows(
             &drive.autoReconnect, &bt.codec};
 }
 
+/// The endpoints of the rows of scenes, equalizer and outputs.
+// uses-cert: stamp GOLD 63BF-6E78-AFF9-799E
+std::array<boot::IEndpoint*, api::kSoundV6RouteCount> soundV6Rows(
+    const MixingApiEndpoints& mixing)
+{
+    boot::IEndpoint* const scenes = &mixing.scenes;
+    boot::IEndpoint* const equalizer = &mixing.equalizer;
+    return {scenes,          scenes,          scenes,
+            scenes,          equalizer,       equalizer,
+            equalizer,       equalizer,       &mixing.speaker,
+            &mixing.speaker, &mixing.toslink, &mixing.toslink,
+            &mixing.esp32,   &mixing.esp32};
+}
+
 /// Puts the endpoints in the order of the table rows.
-// uses-cert: stamp GOLD 46CA-57BF-10B8-FD29
+// uses-cert: stamp GOLD DCC5-FE03-DD3E-E08D
 RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
 {
     return api::joinRows(coreRows(endpoints), systemRows(endpoints.system),
@@ -127,7 +143,8 @@ RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
                          radioRows(endpoints.tuner.radio),
                          soundRows(endpoints.audio),
                          eepromRows(endpoints.audio.dsp),
-                         bluetoothRows(endpoints.audio.bluetooth));
+                         bluetoothRows(endpoints.audio.bluetooth),
+                         soundV6Rows(endpoints.audio.mixing));
 }
 
 /// Builds the route of each row over its endpoint.

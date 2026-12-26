@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 95BC-BBA0-34DF-7F7B
+// uses-cert: stamp-file GOLD BAD1-AE18-4913-7A90
 /// @file
 /// Stereo spread and output matrix of the program.
 
@@ -9,7 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "dsp/cell_map_image_constants.hpp"
+#include "dsp/cell_map_v6_image_constants.hpp"
 #include "dsp/fixed_point.hpp"
 #include "dsp/table_write.hpp"
 #include "dsp/word_mix.hpp"
@@ -19,8 +19,8 @@ namespace dsp {
 namespace {
 
 /// Linear gains of the matrix, in cell order: LL, LR, RL, RR.
-// uses-cert: stamp GOLD 5DE2-ABB4-9693-3690
-std::array<double, kShippedMatrix.size()> gainsOf(
+// uses-cert: stamp GOLD 5C82-A918-2FE7-B9C1
+std::array<double, v6::kShippedMatrix.size()> gainsOf(
     const MatrixSetting& setting)
 {
     const double width =
@@ -34,12 +34,12 @@ std::array<double, kShippedMatrix.size()> gainsOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6D34-8B2A-AD3A-8568
+// uses-cert: stamp GOLD 6811-0E46-2D9A-8486
 std::expected<void, DspError> StereoImage::setMatrix(
     const MatrixSetting& setting)
 {
     const auto gains = gainsOf(setting);
-    std::array<std::int32_t, kShippedMatrix.size()> words{};
+    std::array<std::int32_t, v6::kShippedMatrix.size()> words{};
     for (std::size_t at = 0; at < gains.size(); ++at) {
         const auto word = toFixed824(gains[at]);
         if (!word) {
@@ -47,18 +47,18 @@ std::expected<void, DspError> StereoImage::setMatrix(
         }
         words[at] = *word;
     }
-    return writeTable(writer_, kCellMatrix, words);
+    return writeTable(writer_, v6::kCellMatrix, words);
 }
 
-// uses-cert: stamp GOLD 1C35-55FB-E009-4BD8
+// uses-cert: stamp GOLD E833-EF1C-DCBA-9024
 std::expected<void, DspError> StereoImage::setSpread(EnhanceLevel level)
 {
-    std::array<std::int32_t, kShippedSpread.size()> words{};
-    std::ranges::transform(kShippedSpread, words.begin(),
+    std::array<std::int32_t, v6::kShippedSpread.size()> words{};
+    std::ranges::transform(v6::kShippedSpread, words.begin(),
         [level](ParamWord full) {
             return mixedWord(ParamWord{0}, full, level).value();
         });
-    return writeTable(writer_, kCellSpread, words);
+    return writeTable(writer_, v6::kCellSpread, words);
 }
 
 }  // namespace dsp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B67-7CAC-CB0A-EDD6
+// uses-cert: stamp-file GOLD B726-21E7-2175-7E99
 /// @file
 /// What igiRadio does to change the volume, on the composition of main/.
 /// Also run under ThreadSanitizer.
@@ -48,17 +48,17 @@ TEST(AppContract, ThePutOfTheAppChangesTheMasterVolumeOfTheDsp)
     }
 }
 
-// uses-cert: stamp GOLD BDB5-9717-86C8-A67F
+// uses-cert: stamp GOLD 2473-8E27-8430-31DF
 TEST(AppContract, TheSourceTheRadioIsOnIsNeitherRoutedNorMuted)
 {
     Board board;
     AppRadio radio(board);
     radio.run(glue_test::kManyRounds);
-    const int muted = radio.mute.mutes;
+    const int muted = radio.chip.mute.mutes;
     const auto answer = slideTo(radio, app_test::kSliderLow);
     radio.run(glue_test::kManyRounds);
     EXPECT_EQ(answer.status, boot::HttpStatus::Ok) << answer.body;
-    EXPECT_EQ(radio.mute.mutes, muted);
+    EXPECT_EQ(radio.chip.mute.mutes, muted);
     EXPECT_NE(radio.get().body.find(R"("active_source":"radio")"),
               std::string::npos);
 }

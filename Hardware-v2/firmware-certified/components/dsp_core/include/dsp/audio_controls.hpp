@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD FBB0-EC37-8A67-B149
+// uses-cert: stamp-file GOLD 6490-925D-7C10-D5DD
 /// @file
-/// Volume, mute and source commands of the DSP program.
+/// Volume and mute commands of the DSP program.
 #pragma once
 
 #include <cstdint>
@@ -31,7 +31,7 @@ struct AudioPorts {
 /// Commands on the running program. Every command first asks whether the
 /// core runs; if not, it gives CoreNotRunning and writes nothing. Only
 /// setVolume can make the output louder than the user left it.
-// uses-cert: stamp GOLD 3CD2-223C-7225-892B
+// uses-cert: stamp GOLD 76F9-03AD-2728-C0E4
 class AudioControls {
 public:
     /// Assumes a freshly downloaded program is not muted; the volume is
@@ -62,15 +62,6 @@ public:
     /// Lets the source through again.
     std::expected<void, DspError> unmute();
 
-    /// Mutes, switches the selector and unmutes, without a click. A mute
-    /// asked with mute() is kept. After a bus error the source stays muted.
-    std::expected<void, DspError> selectSource(SourceIndex source);
-
-    /// Writes the selector index and the beep gate, and nothing else: the
-    /// caller mutes around it. selectSource is the command that mutes by
-    /// itself.
-    std::expected<void, DspError> routeTo(SourceIndex source);
-
     /// What the chip holds now; see readAudioSettings. It writes nothing.
     [[nodiscard]] std::expected<AudioSettings, DspError> settings() const;
 
@@ -86,8 +77,6 @@ public:
     [[nodiscard]] double volumeDb() const noexcept { return ramp_.volumeDb(); }
 
 private:
-    std::expected<void, DspError> switchMuted(SourceIndex source);
-
     const ICoreProbe& probe_;
     IAdauBus& bus_;
     IDspDelay& delay_;

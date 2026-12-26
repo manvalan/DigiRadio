@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C91D-C983-F3C2-FC34
+// uses-cert: stamp-file GOLD CB12-0AE9-1D69-3A8D
 /// @file
 /// The commands that change the sound of the running program.
 #pragma once
@@ -16,15 +16,6 @@ namespace dsp {
 struct SetLoudness {
     /// Wanted mode.
     LoudnessMode mode;
-};
-
-/// Set the bass enhancer.
-// uses-cert: stamp GOLD A0D2-E4B3-4DF7-D93D
-struct SetBassEnhancer {
-    /// In or out.
-    BassEnhancerMode mode;
-    /// Strength while in.
-    BassIntensity intensity;
 };
 
 /// Set the depth of the bass boost.
@@ -67,7 +58,7 @@ struct LoadCompressor {
 };
 
 /// One change of the sound.
-using SoundCommand = std::variant<SetLoudness, SetBassEnhancer, SetBassBoost,
-    SetSpread, SetMatrix, LoadCompressor>;
+using SoundCommand = std::variant<SetLoudness, SetBassBoost, SetSpread,
+    SetMatrix, LoadCompressor>;
 
 }  // namespace dsp

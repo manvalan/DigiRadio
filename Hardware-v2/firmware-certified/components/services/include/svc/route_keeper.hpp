@@ -24,7 +24,7 @@ enum class RouteState : std::uint8_t {
 
 /// The one owner of the route and profile ports: it keeps the chosen source
 /// and whether the DSP really has it, with its sound.
-// uses-cert: stamp GOLD 41D2-EB7A-E071-73FB
+// uses-cert: stamp GOLD E1BE-F94E-7E4A-26A9
 class RouteKeeper {
 public:
     /// Nothing is routed yet. The ports must outlive this.

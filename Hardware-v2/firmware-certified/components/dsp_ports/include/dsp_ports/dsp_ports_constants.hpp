@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93FC-9388-2CAE-84D7
+// uses-cert: stamp-file GOLD DA56-E9AF-8C1A-F7A2
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "api/api_constants.hpp"
+#include "boot/boot_constants.hpp"
 #include "core/quantity.hpp"
 
 namespace dsp_ports {
@@ -17,13 +18,53 @@ namespace dsp_ports {
 /// sent by the audio control of the HTTP layer.
 constexpr std::chrono::milliseconds kCommandTimeout{900};
 
-/// Longest wait of one command of a change of source: mute, route or unmute.
+/// Longest wait of a mute or unmute command of a change of source.
 constexpr std::chrono::milliseconds kSwitchCommandTimeout{250};
+
+/// Longest wait of the route command, the one that crosses the inputs. Worst
+/// case measured on the host bench (crossfade_timing_tests): the longest
+/// cross, from a +12 dB input to a muted +12 dB one, failing on any of its
+/// transfers and brought back in the same steps of 3 dB, is 366 ms of waits
+/// and transfers; the gate and duck of a beep left add 4 ms; the tick that
+/// takes the command, 50 ms: 420 ms. A cross that must first settle an older
+/// failed repair and then fails too takes about 550 ms: the DSP task ends it
+/// all the same, and the waiter, told of a failed route either way, has given
+/// up before.
+constexpr std::chrono::milliseconds kRouteCommandTimeout{430};
 
 /// Longest wait for the answer to a change of the sound: a few ticks of the
 /// task, its writes included. With two commands of kCommandTimeout, the most
 /// one call needs, it stays within the reply time of the HTTP ports.
 constexpr std::chrono::milliseconds kSoundCommandTimeout{180};
+
+/// Longest wait for a change of strips or of scene. Worst case measured on
+/// the host bench (command_timing_tests): every strip from closed and muted
+/// to +12 dB, failing on any transfer and written back, with the switch of
+/// the optical power and the tick that takes the command: 634 ms.
+constexpr std::chrono::milliseconds kSceneCommandTimeout{700};
+
+/// Longest wait for a change of curve (command_timing_tests): ten stages
+/// loaded and read back, the cross of the banks and, failing, the way back,
+/// with the tick that takes the command: 177 ms.
+constexpr std::chrono::milliseconds kCurveCommandTimeout{250};
+
+/// Longest wait for a correction (command_timing_tests): the mute, eight
+/// stages and, failing, the old correction again, with the tick that takes
+/// the command: 123 ms.
+constexpr std::chrono::milliseconds kCorrectionCommandTimeout{200};
+
+/// No command of the DSP task may hold it for half of the time after which a
+/// silent task is restarted; it takes one command in each tick.
+static_assert(kSceneCommandTimeout
+                  < std::chrono::milliseconds{
+                        boot::kHeartbeatTimeout.value()} / 2
+              && kCurveCommandTimeout <= kSceneCommandTimeout
+              && kCorrectionCommandTimeout <= kSceneCommandTimeout,
+              "a mixer command must leave the heartbeat in time");
+
+/// Most commands of one change of the mixer: a trim for each input, the
+/// source mute, the volume and the output mute.
+constexpr int kMixerCommandsPerRequest = 6;
 
 /// Time the source selector allows the profile sink: it waits with its own
 /// mutex held.
@@ -44,22 +85,27 @@ constexpr std::array<core::Level<core::ddB>, 3> kInputCalibration{
 /// Longest wait of a volume set, which the services and the HTTP layer ask.
 constexpr std::chrono::milliseconds kVolumeTimeout{800};
 
-/// A change of source asks mute, route, the profile, unmute and the volume,
-/// one after the other. Even when each takes all it may, with this margin
-/// for the work between them, it ends within the reply time of the ports.
-constexpr int kSwitchCommandsPerChange = 3;
+/// A change of source on program v6 asks the volume when due, the route, the
+/// profile and, for an output left muted, the unmute, one after the other:
+/// nothing is muted before the route (svc::Crossfade). Even when each takes
+/// all it may, with this margin for the work between them, it ends within
+/// the reply time of the ports.
 constexpr std::chrono::milliseconds kSourceChangeMargin{20};
-static_assert(kSwitchCommandsPerChange * kSwitchCommandTimeout
+static_assert(kRouteCommandTimeout + kSwitchCommandTimeout
                       + kProfileReplyBound + kVolumeTimeout
                       + kSourceChangeMargin
                   <= std::chrono::milliseconds{api::kPortReplyTimeoutMs},
               "a change of source must end within the time of its ports");
 
-/// Steps in one unit of the numbers of the audio profile, as the JSON writes
-/// them: api::kMaxDecimals decimals for a gain, api::kFineDecimals for a Q.
-/// What the app is shown is rounded so, and comes back equal.
-constexpr double kGainStepsPerDb = 100;
+/// Steps in one unit of a Q of the audio profile, as the JSON writes it:
+/// api::kFineDecimals decimals. What the app is shown is rounded so, and
+/// comes back equal.
 constexpr double kQStepsPerUnit = 1000;
+
+/// The subsonic filter fixed in program v6, Butterworth of fourth order, as
+/// the locked first band of the app.
+constexpr std::uint32_t kSubsonicShownHz = 25;
+constexpr double kSubsonicShownQ = 0.707;
 
 /// Volume the app is shown for a silent chip: the bottom of the range it
 /// sends, so that its slider reads zero.

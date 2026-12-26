@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7179-2281-A2B3-5829
+// uses-cert: stamp-file GOLD C1BF-AF7D-D446-2E1F
 /// @file
 /// GET and PUT /api/audio/profile.
 
@@ -135,7 +135,7 @@ TEST_F(AudioProfileEndpointTest, DeniedCommandDoesNotReachThePort)
 }
 
 /// A write refused by a held sound answers 409 with the reason.
-// uses-cert: stamp GOLD 8D2B-034E-9A3C-C58B
+// uses-cert: stamp GOLD DD3B-F38A-FC51-1BE8
 TEST_F(AudioProfileEndpointTest, AHeldSoundAnswersConflictWithTheReason)
 {
     const auto held = std::to_array<std::pair<api::PortFailure, std::string>>({
@@ -143,7 +143,8 @@ TEST_F(AudioProfileEndpointTest, AHeldSoundAnswersConflictWithTheReason)
         {api::PortFailure::HeldSleepFade, "sleep_fade"},
         {api::PortFailure::HeldDspDownload, "dsp_download"},
         {api::PortFailure::HeldOta, "ota"},
-        {api::PortFailure::HeldRestart, "restart_pending"}});
+        {api::PortFailure::HeldRestart, "restart_pending"},
+        {api::PortFailure::HeldStandby, "standby"}});
     for (const auto &[failure, reason] : held) {
         audio.failure = failure;
 

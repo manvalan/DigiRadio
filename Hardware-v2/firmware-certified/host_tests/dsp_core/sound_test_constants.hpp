@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F0A-5A1A-FD3B-7DC4
+// uses-cert: stamp-file GOLD F88D-677D-766C-6189
 /// @file
 /// Expected cells and words of the sound and path commands, repeated as
 /// literals on purpose.
@@ -12,35 +12,25 @@
 namespace dsp::test {
 
 /// Bluetooth output mute cells of program v5.
-constexpr std::uint16_t kOutputMuteLeftCell = 1202;
-constexpr std::uint16_t kOutputMuteRightCell = 1174;
+constexpr std::uint16_t kOutputMuteLeftCell = 1470;
+constexpr std::uint16_t kOutputMuteRightCell = 1464;
 
 /// Spread level and alpha cells, with their compiled words.
-constexpr std::uint16_t kSpreadCell = 1010;
-constexpr std::uint16_t kSpreadAlphaCell = 1011;
+constexpr std::uint16_t kSpreadCell = 1272;
+constexpr std::uint16_t kSpreadAlphaCell = 1273;
 constexpr std::int32_t kSpreadShippedWord = 0x001018C9;
 constexpr std::int32_t kSpreadAlphaShippedWord = 0x0004F118;
 constexpr std::int32_t kSpreadHalfWord = 527461;
 
 /// Bass boost cells of the left and right channel.
-constexpr std::uint16_t kBassFilterLeftCell = 1072;
-constexpr std::uint16_t kBassTableLeftCell = 1081;
-constexpr std::uint16_t kBassTableLastCell = 1120;
-constexpr std::uint16_t kBassTableRightCell = 1027;
+constexpr std::uint16_t kBassFilterLeftCell = 1223;
+constexpr std::uint16_t kBassTableLeftCell = 1232;
+constexpr std::uint16_t kBassTableLastCell = 1271;
+constexpr std::uint16_t kBassTableRightCell = 1178;
 constexpr std::int32_t kBassTableShippedFirst = 0x00817DBA;
 constexpr std::int32_t kBassTableShippedLast = 0x00D43286;
 constexpr std::int32_t kBassFilterB0Word = 0x000002C8;
 constexpr std::size_t kBassTableWordCount = 40;
-
-/// Bass enhancer cells and words.
-constexpr std::uint16_t kEnhancerSwitchCell = 24813;
-constexpr std::uint16_t kEnhancerIntensityCell = 24802;
-constexpr std::int32_t kEnhancerCompiledIntensity = 0x014CCCCD;
-constexpr std::int32_t kEnhancerDoubleIntensity = 0x0299999A;
-
-/// The switch word the program image ships (1.0, the enhancer active).
-constexpr std::array<std::uint8_t, 4> kEnhancerSwitchShippedBytes{
-    0x01, 0x00, 0x00, 0x00};
 
 /// Levels given to the commands.
 constexpr int kLevelNone = 0;
@@ -48,14 +38,17 @@ constexpr int kLevelHalf = 50;
 constexpr int kLevelFull = 100;
 constexpr int kLevelOver = 101;
 constexpr int kLevelUnder = -1;
-constexpr int kIntensityDouble = 200;
-constexpr int kIntensityOver = 201;
 
 /// Transfers after the first tick that fall inside the bass table.
 constexpr std::size_t kWritesBeforeTable = 40;
 
+/// Switch cells of the bass and spread sections, and their words.
+constexpr std::uint16_t kBypassBassCell = 1810;
+constexpr std::uint16_t kBypassSpreadCell = 1811;
+constexpr std::int32_t kSectionInWord = 1;
+
 /// Matrix cells: LL, LR, RL, RR.
-constexpr std::array<std::uint16_t, 4> kMatrixCells{1126, 1127, 1128, 1129};
+constexpr std::array<std::uint16_t, 4> kMatrixCells{1280, 1281, 1282, 1283};
 /// Bus writes of one safeload of four words.
 constexpr std::size_t kWritesOfFourWords = 6;
 
@@ -63,13 +56,13 @@ constexpr std::size_t kWritesOfFourWords = 6;
 constexpr std::uint16_t kTrimRadioLeftCell = 1347;
 constexpr std::uint16_t kTrimBtLeftCell = 1345;
 constexpr std::uint16_t kTrimBtRightCell = 1344;
-constexpr std::uint16_t kDuckLeftCell = 1139;
-constexpr std::uint16_t kDuckRightCell = 1131;
-constexpr std::uint16_t kTestSelectCell = 1352;
-constexpr std::uint16_t kToneGainCell = 32;
-constexpr std::uint16_t kNoiseSwitchCell = 1211;
-constexpr std::uint16_t kDelayLeftCell = 1183;
-constexpr std::uint16_t kDelayRightCell = 1155;
+constexpr std::uint16_t kDuckLeftCell = 1295;
+constexpr std::uint16_t kDuckRightCell = 1285;
+constexpr std::uint16_t kTestSelectCell = 1812;
+constexpr std::uint16_t kToneGainCell = 40;
+constexpr std::uint16_t kNoiseSwitchCell = 1783;
+constexpr std::uint16_t kDelayLeftCell = 1360;
+constexpr std::uint16_t kDelayRightCell = 1346;
 
 /// Values just outside the ranges.
 constexpr double kBalanceOver = 1.01;
@@ -87,7 +80,7 @@ constexpr std::int32_t kHalfTolerance = 64;
 
 /// First cell of each compressor table: left bands, then right bands.
 constexpr std::array<std::uint16_t, 8> kCompressorTables{
-    566, 620, 674, 728, 193, 247, 301, 355};
+    729, 783, 837, 891, 356, 410, 464, 518};
 /// Places of the last curve point and of the word after it.
 constexpr std::size_t kLastPoint = 52;
 constexpr std::size_t kExtraWord = 53;

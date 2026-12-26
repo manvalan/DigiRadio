@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 52E5-AFD3-1201-3508
+// uses-cert: stamp-file GOLD 8066-3D11-AE15-03EA
 /// @file
 /// Host tests of the end of the sleep timer over the real switch-off: the
 /// radio goes off as after the stop of a person, on battery and on USB.
@@ -28,11 +28,16 @@ using Ms = core::Delay<core::ms>;
 using Calls = std::vector<std::string>;
 using namespace idle_test;
 
+/// Rounds well after the end of a sleep.
+constexpr Ms kLaterOne = svc_test::kTwoMinutesMs;
+constexpr Ms kLaterTwo = kLaterOne * 2;
+constexpr Ms kLaterThree = kLaterTwo * 2;
+
 /// The station of these tests.
 const svc::TuneTarget kStation{svc::kFmMin};
 
 /// The listening rig with the sleep on top.
-// uses-cert: stamp GOLD 56F2-ECBE-8F73-C66D
+// uses-cert: stamp GOLD 4413-CCC3-188B-9252
 struct SleepRig : ListenRig {
     svc_test::FakeSleepBoard board{};
     svc::SleepOutput faded{board, ledger, status, memory.playback};
@@ -65,6 +70,25 @@ struct SleepRig : ListenRig {
     {
         ASSERT_TRUE(desk.request(svc::SleepStart{svc_test::kTwoMinutes}));
         round(Ms{0});
+    }
+
+    /// The sleep faded out and ended with a switch-off that fails.
+    // uses-cert: stamp GOLD 7250-E427-5F99-EFC1
+    void expireWithAFailedCut()
+    {
+        playing();
+        startSleep();
+        control.broken = true;
+        expire();
+    }
+
+    /// Some more rounds of the sleep and of the sequence.
+    // uses-cert: stamp GOLD 90D4-B062-1517-CFD6
+    void linger()
+    {
+        for (const Ms later : {kLaterOne, kLaterTwo, kLaterThree}) {
+            round(svc_test::kTwoMinutesMs + later);
+        }
     }
 
     /// The time is up, then the mute has settled.
@@ -225,4 +249,76 @@ TEST(SleepOff, AStartWithTheAnalogOffIsRefused)
     SleepRig rig;
     EXPECT_EQ(rig.desk.request(svc::SleepStart{svc_test::kTwoMinutes}).error(),
               svc::SleepRequestError::AnalogOff);
+}
+
+// uses-cert: stamp GOLD 9B70-5A6F-EDE2-9DFA
+TEST(StandbyHold, StaysOnceTheSleepHasEnded)
+{
+    SleepRig rig;
+    rig.playing();
+    rig.startSleep();
+    rig.expire();
+    ASSERT_TRUE(rig.off());
+    rig.linger();
+
+    EXPECT_TRUE(rig.asleep.held);
+    EXPECT_FALSE(rig.held.held);
+}
+
+// uses-cert: stamp GOLD FE8C-4DAC-1C08-83F2
+TEST(StandbyHold, StaysWhenTheCutFails)
+{
+    SleepRig rig;
+    rig.expireWithAFailedCut();
+    ASSERT_FALSE(rig.off());
+    rig.linger();
+
+    EXPECT_TRUE(rig.asleep.held);
+    EXPECT_FALSE(rig.held.held);
+    EXPECT_EQ(rig.log, (Calls{"mute", "off"}));
+}
+
+/// Neither a cancel of the sleep nor a new one is a wake-up.
+// uses-cert: stamp GOLD 20DB-F6C3-C234-6ECD
+TEST(StandbyHold, IsNotReleasedByTheSleep)
+{
+    SleepRig rig;
+    rig.expireWithAFailedCut();
+    ASSERT_TRUE(rig.desk.request(svc::SleepCancel{}));
+    rig.linger();
+    ASSERT_TRUE(rig.desk.request(svc::SleepStart{svc_test::kTwoMinutes}));
+    rig.linger();
+
+    EXPECT_TRUE(rig.asleep.held);
+}
+
+/// The wake-up of a person lifts it, and then reopens the output that the
+/// failed cut left in standby.
+// uses-cert: stamp GOLD 4C7D-93CC-71BA-F186
+TEST(StandbyHold, APlayLiftsItAndReopens)
+{
+    SleepRig rig;
+    rig.expireWithAFailedCut();
+    ASSERT_TRUE(rig.play(kStation));
+
+    EXPECT_FALSE(rig.asleep.held);
+    EXPECT_EQ(rig.log, (Calls{"mute", "off", "unmute"}));
+}
+
+/// A power-on command after the cut wakes the radio too.
+// uses-cert: stamp GOLD 0485-4B0A-0E61-3970
+TEST(StandbyHold, APowerOnAfterTheCutLiftsIt)
+{
+    SleepRig rig;
+    rig.playing();
+    rig.startSleep();
+    rig.expire();
+    ASSERT_TRUE(rig.asleep.held);
+    const core::Instant<core::ms> asked{kLaterTwo};
+    ASSERT_TRUE(rig.control.turnOn(power_test::command(), asked));
+    rig.quiet.tick(asked);
+    EXPECT_TRUE(rig.asleep.held);
+    rig.quiet.tick(core::Instant<core::ms>{kLaterThree});
+
+    EXPECT_FALSE(rig.asleep.held);
 }

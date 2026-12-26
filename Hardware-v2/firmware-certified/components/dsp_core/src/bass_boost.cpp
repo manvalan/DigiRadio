@@ -1,15 +1,17 @@
-// uses-cert: stamp-file GOLD D3BB-0052-9523-0EBB
+// uses-cert: stamp-file GOLD 558D-D8B1-63F8-0F51
 /// @file
 /// The dynamic bass boost of the program.
 
 #include "dsp/bass_boost.hpp"
+
+#include "dsp/bypass_controls.hpp"
 
 #include <algorithm>
 #include <array>
 #include <cstddef>
 #include <cstdint>
 
-#include "dsp/cell_map_bass_boost_constants.hpp"
+#include "dsp/cell_map_v6_bass_boost_constants.hpp"
 #include "dsp/sound_constants.hpp"
 #include "dsp/table_write.hpp"
 #include "dsp/word_mix.hpp"
@@ -53,13 +55,17 @@ std::expected<void, DspError> writeChannel(SafeloadWriter& writer,
 
 }  // namespace
 
-// uses-cert: stamp GOLD CF54-20BB-4ABE-D938
+// uses-cert: stamp GOLD 4B32-C52B-621A-05B4
 std::expected<void, DspError> BassBoost::set(EnhanceLevel level)
 {
     return silent_.run([this, level] {
-        return writeChannel(writer_, kBassLeft, level).and_then(
-            [this, level] {
+        return writeChannel(writer_, kBassLeft, level)
+            .and_then([this, level] {
                 return writeChannel(writer_, kBassRight, level);
+            })
+            .and_then([this, level] {
+                return mixer::BypassControls{writer_}.set(
+                    mixer::BypassSection::Bass, mixer::sectionFor(level));
             });
     });
 }

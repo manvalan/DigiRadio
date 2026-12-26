@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A58-BEB8-944E-A7E5
+// uses-cert: stamp-file GOLD 0B00-CB05-6137-B870
 /// @file
 /// Ranged values of the image and path commands. Local to dsp_core, to be
 /// moved to the common typed units of core once they exist.
@@ -88,7 +88,7 @@ private:
 };
 
 /// Delay of the TOSLINK output.
-// uses-cert: stamp GOLD 3FD2-3E85-1EAD-89E8
+// uses-cert: stamp GOLD AD37-BEEE-D11A-7C2C
 class ToslinkDelay {
 public:
     /// From 0 to 150 ms; else DspError::BadArgument.
@@ -97,6 +97,13 @@ public:
 
     /// The delay in samples of the 48 kHz program.
     [[nodiscard]] std::int32_t samples() const noexcept;
+
+    /// The delay as a time.
+    // uses-cert: stamp GOLD 8245-594E-327B-1C29
+    [[nodiscard]] std::chrono::milliseconds time() const noexcept
+    {
+        return time_;
+    }
 
 private:
     // uses-cert: stamp GOLD 70B3-30F1-B6C6-A54F

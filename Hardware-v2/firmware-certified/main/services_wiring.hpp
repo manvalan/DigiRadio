@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD 8FE3-907E-0CF4-681A
+// uses-cert: stamp-file GOLD BF6F-D4C7-7819-623C
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
-/// selector with its wait after the mute, the resume of the saved playback
+/// selector with its crossfade policy, the resume of the saved playback
 /// state and the works of the services loop. Plain C++: it asks the board
 /// only for ports, and building it touches no hardware and writes nothing.
 #pragma once
@@ -11,8 +11,8 @@
 #include <optional>
 
 #include "api/audio_control.hpp"
+#include "api/mixer.hpp"
 #include "api/tuner_control.hpp"
-#include "boot/delay.hpp"
 #include "boot/group_health_section.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot_shell/esp_nvs_api.hpp"
@@ -34,7 +34,9 @@
 #include "svc/resume_ramp.hpp"
 #include "svc/source_selector.hpp"
 #include "svc/station_migration.hpp"
+#include "svc/switch_policy.hpp"
 #include "svc/tune_target_port.hpp"
+#include "dsp_ports/active_sound_keeper.hpp"
 #include "svc_shell/locked_playback_memory.hpp"
 #include "svc_shell/locked_station_store.hpp"
 #include "svc_shell/nvs_legacy_stations.hpp"
@@ -53,7 +55,7 @@ struct RadioAccess {
 };
 
 /// What the services are built over.
-// uses-cert: stamp GOLD D652-3720-334D-F401
+// uses-cert: stamp GOLD CDFA-D02A-0CD6-F1D2
 struct ServicesSideParts {
     /// NVS seam; the services write only in their own namespace.
     boot_shell::IEspNvsApi& nvs;
@@ -67,23 +69,8 @@ struct ServicesSideParts {
     svc::IVolume& volume;
     /// The tuner; it may answer Unavailable until the radio exists.
     api::ITunerControl& tuner;
-    /// Delay of the calling task.
-    boot::IDelay& delay;
-};
-
-/// The wait of the selector after the mute, on the delay of the board.
-// uses-cert: stamp GOLD AE0A-2859-66D9-AFC3
-class SourceWait final : public svc::IWait {
-public:
-    /// The delay must outlive the wait.
-    // uses-cert: stamp GOLD 341E-4341-65AF-C21D
-    explicit SourceWait(boot::IDelay& delay) noexcept : delay_(delay) {}
-
-    /// Blocks the calling task for the given time.
-    void wait(core::Delay<core::ms> time) override;
-
-private:
-    boot::IDelay& delay_;
+    /// What the DSP task publishes; only read.
+    const dsp::AudioSnapshot& sound;
 };
 
 /// The saved station tuned through the tuner port of the radio, over as
@@ -185,14 +172,15 @@ struct LibrarySide {
 
 /// The ports of the selector and of the resume that the board does not give
 /// as they are.
-// uses-cert: stamp GOLD A9E3-25B6-DBF8-5698
+// uses-cert: stamp GOLD 7AFB-9F59-3928-6632
 struct ListeningAdapters {
     /// Builds them over the ports of the board and the saved state.
     ListeningAdapters(const ServicesSideParts& parts,
                       const svc::IPlaybackView& view) noexcept;
 
-    /// The wait after the mute.
-    SourceWait wait;
+    /// The change of source of the program in the image (v6): the DSP
+    /// crosses the input volumes, so nothing is muted around it.
+    svc::Crossfade switching;
     /// The saved station on the radio.
     TunerTarget tuner;
     /// No sound profiles yet.
@@ -204,7 +192,7 @@ struct ListeningAdapters {
 };
 
 /// The source selector and the resume of the saved state.
-// uses-cert: stamp GOLD 036B-35EB-8CCF-EC89
+// uses-cert: stamp GOLD 7195-DAF0-F8B9-EF17
 struct ListeningSide {
     /// Builds them; no command reaches the DSP nor the radio.
     ListeningSide(const ServicesSideParts& parts,
@@ -212,7 +200,7 @@ struct ListeningSide {
 
     /// Their adapters.
     ListeningAdapters adapters;
-    /// Changes of source: mute, wait, volume when due, route, unmute.
+    /// Changes of source: volume when due, route; the DSP crossfades.
     svc::SourceSelector selector;
     /// The selector as the resume sees it.
     compose::SelectorResume resumed;
@@ -224,13 +212,32 @@ struct ListeningSide {
     compose::StandbyLedger standby;
 };
 
+/// The record of the active sound and who keeps it.
+// uses-cert: stamp GOLD 620B-BFBF-B1A2-E34E
+struct SoundKeeping {
+    /// Both must outlive it; reads and writes nothing.
+    // uses-cert: stamp GOLD 602D-598C-ACAB-880E
+    SoundKeeping(svc::IKeyValueStore& values,
+                 const dsp::AudioSnapshot& snapshot)
+        : store(values), records(values),
+          keeper(snapshot, store, records) {}
+
+    /// The record.
+    dsp_ports::ActiveSoundStore store;
+    /// What the user writes on request.
+    dsp_ports::SoundRecords records;
+    /// Its periodic work and health part.
+    dsp_ports::ActiveSoundKeeper keeper;
+};
+
 /// The works of the services loop, in their order: reloader, write, resume,
-/// ramp, sync. The ramp comes after the resume, which ends it when the
-/// supply goes off.
-// uses-cert: stamp GOLD 4CC6-4178-A36E-70E7
+/// ramp, sync, active sound. The ramp comes after the resume, which ends it
+/// when the supply goes off.
+// uses-cert: stamp GOLD 8107-71A9-0EE8-98F1
 struct ServiceJobs {
     /// Builds the works and their list.
-    ServiceJobs(LibrarySide& library, ListeningSide& listening);
+    ServiceJobs(LibrarySide& library, ListeningSide& listening,
+                core::IPeriodic& sound);
 
     /// Writes the state once it is due.
     compose::PlaybackWriteJob write;
@@ -243,11 +250,12 @@ struct ServiceJobs {
 };
 
 /// The "services" section of the health card and its parts.
-// uses-cert: stamp GOLD B397-2905-39B8-06CB
+// uses-cert: stamp GOLD F1AA-32A0-E080-6551
 struct ServicesSections {
     /// Builds the parts and the group.
     ServicesSections(const LibrarySide& library,
-                     const ListeningSide& listening, const ServiceJobs& jobs);
+                     const ListeningSide& listening, const ServiceJobs& jobs,
+                     const boot::IHealthSection& sound);
 
     /// List and migration of the stations.
     compose::StationsHealth stations;
@@ -260,7 +268,7 @@ struct ServicesSections {
 };
 
 /// The services of the radio.
-// uses-cert: stamp GOLD 82F2-9CA7-76A8-EAB0
+// uses-cert: stamp GOLD DC64-E999-36DC-590E
 struct ServicesSide {
     /// Builds everything in order; reads, writes and commands nothing.
     explicit ServicesSide(const ServicesSideParts& parts);
@@ -269,6 +277,8 @@ struct ServicesSide {
     LibrarySide library;
     /// Selector and resume.
     ListeningSide listening;
+    /// The active sound.
+    SoundKeeping sound;
     /// The periodic works.
     ServiceJobs jobs;
     /// The health parts.
@@ -370,8 +380,32 @@ private:
     ListenerDesk& desk_;
 };
 
+/// The mixer port of the routes: the DSP port carries the changes out, and
+/// a moved speaker level is a volume command, ended and recorded as the one
+/// of the audio profile.
+// uses-cert: stamp GOLD 32D2-164D-A76C-D251
+class RecordingMixer final : public api::IMixer {
+public:
+    /// Both must outlive the port.
+    RecordingMixer(api::IMixer& mixer, ListenerDesk& desk) noexcept;
+
+    /// The DSP's mixer.
+    [[nodiscard]] api::MixerView view() const override;
+
+    /// Applies the changes. A moved speaker level is recorded when the
+    /// speaker has it, also in a request refused further on; else nothing.
+    [[nodiscard]] std::expected<void, dsp::MixerRefusal> apply(
+        std::span<const dsp::MixerChange> changes) override;
+
+private:
+    [[nodiscard]] bool speakerAt(core::Level<core::ddB> level) const;
+
+    api::IMixer& mixer_;
+    ListenerDesk& desk_;
+};
+
 /// What the ports of the routes are built over.
-// uses-cert: stamp GOLD 859D-D5DD-34BF-FF9D
+// uses-cert: stamp GOLD 4687-6B89-C554-2EBE
 struct ListenerPortParts {
     /// The radio.
     api::ITunerControl& tuner;
@@ -381,10 +415,12 @@ struct ListenerPortParts {
     ServicesSide& services;
     /// The clock the choices are dated with.
     const core::IMonotonicClock& clock;
+    /// The mixer of the audio processing.
+    api::IMixer& mixer;
 };
 
 /// The ports the routes are given in place of the radio and the DSP ones.
-// uses-cert: stamp GOLD E3FD-C52C-0534-231D
+// uses-cert: stamp GOLD 6408-86DA-3423-3936
 struct ListenerPorts {
     /// Builds them; commands nothing.
     explicit ListenerPorts(const ListenerPortParts& parts) noexcept;
@@ -395,6 +431,8 @@ struct ListenerPorts {
     RecordingTuner tuner;
     /// For the audio profile route.
     RecordingAudio audio;
+    /// For the mixer route.
+    RecordingMixer mixer;
 };
 
 /// Loads stations, then playback state, before the loop starts. A failed

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BD9-4952-F877-E491
+// uses-cert: stamp-file GOLD 1E61-EEBF-32D5-4E8D
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
@@ -291,6 +291,17 @@ TEST(BatteryCutoff, NeverActsWithUsb)
     fallToCritical(rig);
     expectUntouched(rig);
     EXPECT_EQ(rig.state(), BatteryState::Normal);
+}
+
+// uses-cert: stamp GOLD A986-AE24-DCF7-E992
+TEST(BatteryCutoff, HoldsTheSoundWithTheStandby)
+{
+    BatteryRig rig;
+    powerOn(rig);
+    ASSERT_FALSE(rig.watched.cutoff.asleep.held);
+    fallToCritical(rig);
+
+    EXPECT_TRUE(rig.watched.cutoff.asleep.held);
 }
 
 // uses-cert: stamp GOLD F0F6-0D5D-D161-0AF1

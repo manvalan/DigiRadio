@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9E4-5284-6D95-345B
+// uses-cert: stamp-file GOLD DD52-A33E-1D31-1FD3
 /// @file
 /// What the routes do is routed by the selector and recorded.
 
@@ -57,14 +57,15 @@ TEST(ListenerPorts, ARefusedProfileRoutesAndRecordsNothing)
     EXPECT_EQ(run.remembered(), before);
 }
 
-// uses-cert: stamp GOLD 6570-FE98-4979-CCE4
+// uses-cert: stamp GOLD EF33-152D-702D-2B47
 TEST(ListenerPorts, ASourceChangeGoesThroughTheSelector)
 {
     Running run;
     EXPECT_TRUE(run.radio->ports.audio.apply(quiet(api::AudioSource::Beep)));
     const std::string route =
         "route " + std::to_string(static_cast<int>(svc::AudioSource::Beep));
-    EXPECT_EQ(run.board.log, (glue_test::Log{"mute", route, "unmute"}));
+    // No program mute around it: the DSP crosses the inputs (v6).
+    EXPECT_EQ(run.board.log, (glue_test::Log{route}));
     // The DSP port was given its own source: only the selector moves it.
     EXPECT_EQ(run.board.audio.now.source, api::AudioSource::Radio);
     // A beep is not what the listener wants to find at the next power-on.

@@ -1,0 +1,59 @@
+// uses-cert: stamp-file GOLD A674-A40E-6459-78D5
+/// @file
+/// The v6 mixer of the HTTP layer over the DSP task and the scene slots.
+#pragma once
+
+#include <optional>
+#include <vector>
+
+#include "api/mixer.hpp"
+#include "api/scene_mixer.hpp"
+#include "dsp_ports/mix_scene_store.hpp"
+#include "dsp_ports/sound_desk_call.hpp"
+
+namespace dsp_ports {
+
+/// What the adapter uses. All must outlive it.
+// uses-cert: stamp GOLD D305-285D-9722-406E
+struct SceneMixerPortSet {
+    DeskLink desk;
+    /// Owner of the speaker level, which is the volume.
+    api::IMixer& speaker;
+    /// The scenes of the user.
+    MixSceneStore& scenes;
+};
+
+// uses-cert: stamp GOLD 620C-893F-8D41-751D
+class SceneMixerAdapter final : public api::IMixerScenes {
+public:
+    // uses-cert: stamp GOLD 27AD-2D43-B35E-1E21
+    explicit SceneMixerAdapter(const SceneMixerPortSet& ports) noexcept
+        : ports_(ports) {}
+
+    [[nodiscard]] api::SceneMixerView view() const override;
+    [[nodiscard]] api::SceneShelfView scenes() const override;
+
+    /// The speaker level is a volume command, the rest one scene edit. A
+    /// refused request changes nothing.
+    [[nodiscard]] Answer apply(
+        std::span<const dsp::mixer::scene::SceneChange> changes) override;
+
+    [[nodiscard]] Answer recall(const dsp::mixer::SceneId& scene) override;
+    [[nodiscard]] Answer save(dsp::mixer::UserSceneSlot slot) override;
+    [[nodiscard]] Answer clear(dsp::mixer::UserSceneSlot slot) override;
+
+private:
+    [[nodiscard]] api::ActiveScene activeOf(
+        const dsp::PlayingSound& playing) const;
+    [[nodiscard]] std::expected<dsp::mixer::MixScene, api::SoundRefusal>
+    sceneOf(const dsp::mixer::SceneId& scene) const;
+    [[nodiscard]] core::Level<core::ddB> volume() const;
+    [[nodiscard]] Answer moveVolume(core::Level<core::ddB> level);
+    [[nodiscard]] Answer editStrips(
+        const std::vector<dsp::mixer::scene::SceneChange>& strips,
+        core::Level<core::ddB> before);
+
+    SceneMixerPortSet ports_;
+};
+
+}  // namespace dsp_ports

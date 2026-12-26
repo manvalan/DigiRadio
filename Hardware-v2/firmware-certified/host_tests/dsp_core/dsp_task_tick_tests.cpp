@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2277-0514-382B-554D
+// uses-cert: stamp-file GOLD 1A4E-EA49-4311-DA4E
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -8,9 +8,15 @@
 #include <cstdint>
 #include <vector>
 
+#include "dsp/factory_presets.hpp"
+#include "dsp/factory_scenes.hpp"
+#include "dsp/chip_toslink_conditions.hpp"
 #include "dsp/dsp_service_constants.hpp"
 #include "dsp/dsp_task_tick.hpp"
+#include "dsp/output_strip_writer.hpp"
+#include "dsp/ramped_speaker_level.hpp"
 #include "dsp/snapshot_run_state.hpp"
+#include "dsp/toslink_enable_register.hpp"
 #include "dsp_test_constants.hpp"
 #include "mailbox_test_constants.hpp"
 #include "safeload_log.hpp"
@@ -90,11 +96,11 @@ TEST(DspTaskTick, AnswersATakenCommandWhenTheSupplyGoes)
 }
 
 /// Running: the snapshot holds what the chip holds, not a default.
-// uses-cert: stamp GOLD D509-16D3-C6E9-444D
+// uses-cert: stamp GOLD 17BE-46A0-4307-0B7D
 TEST(DspTaskTick, PublishesTheAudioOfTheChip)
 {
     TaskBench bench;
-    bench.preload(dsp::test::kSourceSelectCell, dsp::test::kBeepIndex);
+    bench.preload(dsp::test::kBeepPressedCellV6, dsp::test::kUnityCell);
     bench.task.tick();
     const auto seen = bench.snapshot.latest();
     EXPECT_EQ(seen.state, State::Running);
@@ -123,25 +129,42 @@ TEST(DspTaskTick, CarriesOutCommandsAndPublishes)
     EXPECT_FALSE(bench.snapshot.latest().audio->muted);
 }
 
-/// The source command writes the beep and index cells and nothing else.
-// uses-cert: stamp GOLD 6BBB-E9D6-1DCA-086C
+/// The source command crosses the inputs and leaves the source mute alone.
+// uses-cert: stamp GOLD 4A9D-519D-76FB-06C6
 TEST(DspTaskTick, SourceCommandDoesNotMute)
 {
     TaskBench bench;
     bench.task.tick();
-    const auto& writes = bench.board.bus.writes();
-    const auto before = writes.size();
+    const auto& bus = bench.board.bus;
     ASSERT_TRUE(bench.mailbox.submit(
         dsp::SetSourceIndex{dsp::SourceIndex::Bluetooth}));
     bench.task.tick();
-    ASSERT_EQ(writes.size(), before + 2 * dsp::test::kWritesPerSafeload);
-    const auto selector = before + dsp::test::kWritesPerSafeload;
-    EXPECT_EQ(dsp::test::busWord(writes[selector]),
-              dsp::test::kBluetoothIndex);
-    EXPECT_EQ(dsp::test::busWord(writes[selector + 1]),
-              dsp::test::kSourceSelectCell);
+    EXPECT_EQ(dsp::test::wordsOf(bus, dsp::test::kInputRadioLeftCell).back(),
+              dsp::test::kClosedInputWord);
+    EXPECT_EQ(
+        dsp::test::wordsOf(bus, dsp::test::kInputBluetoothLeftCell).back(),
+        dsp::test::kUnityCell);
+    EXPECT_TRUE(
+        dsp::test::wordsOf(bus, dsp::test::kSourceMuteLeftCellV6).empty());
     EXPECT_EQ(bench.snapshot.latest().audio->source,
               dsp::SourceIndex::Bluetooth);
+}
+
+/// The source selector mutes around its command: the cross works under that
+/// mute and leaves it to the unmute.
+// uses-cert: stamp GOLD 2707-7E0E-ACFB-BAC0
+TEST(DspTaskTick, ASourceCommandUnderTheMuteStaysMuted)
+{
+    TaskBench bench;
+    bench.task.tick();
+    ASSERT_TRUE(bench.served(dsp::Mute{}));
+    ASSERT_TRUE(bench.served(
+        dsp::SetSourceIndex{dsp::SourceIndex::Bluetooth}));
+    EXPECT_TRUE(bench.snapshot.latest().audio->muted);
+    EXPECT_EQ(bench.snapshot.latest().audio->source,
+              dsp::SourceIndex::Bluetooth);
+    ASSERT_TRUE(bench.served(dsp::Unmute{}));
+    EXPECT_FALSE(bench.snapshot.latest().audio->muted);
 }
 
 /// One command for each tick, oldest first.
@@ -187,12 +210,13 @@ TEST(DspTaskTick, AnswersWithTheCauseOfAFailedCommand)
     EXPECT_EQ(answerOf(bench, ticket).error(), dsp::DspError::BadArgument);
 }
 
-/// A source cell that names no source makes the audio unknown.
-// uses-cert: stamp GOLD 4E01-F1B7-0B18-C481
+/// With no input open and no beep the audio is unknown.
+// uses-cert: stamp GOLD A97C-2C2F-28B9-C409
 TEST(DspTaskTick, UnreadableAudioIsNotInvented)
 {
     TaskBench bench;
-    bench.preload(dsp::test::kSourceSelectCell, dsp::test::kNoSourceWord);
+    bench.preload(dsp::test::kInputRadioLeftCell,
+                  dsp::test::kClosedInputWord);
     bench.task.tick();
     const auto seen = bench.snapshot.latest();
     ASSERT_FALSE(seen.audio);
@@ -307,3 +331,106 @@ TEST(DspTaskTick, ServesAgainAfterTheFirmwareReload)
     EXPECT_TRUE(bench.snapshot.latest().audio.has_value());
 }
 
+namespace {
+
+/// No update is ever being received.
+// uses-cert: stamp GOLD 32F9-B926-6B75-2570
+class Idle final : public dsp::IUpdateActivity {
+public:
+    // uses-cert: stamp GOLD A1DC-E7DC-A611-01D0
+    bool inProgress() const override { return false; }
+};
+
+/// The optical output over the chip of the bench, never commanded.
+// uses-cert: stamp GOLD AAF7-6C46-2AB7-6CBB
+struct Optical {
+    // uses-cert: stamp GOLD B0C6-E876-629C-0373
+    explicit Optical(TaskBench& bench) : speaker(bench.controls),
+        outputs({bench.sound.writers.safeload, bench.board.delay, speaker}),
+        conditions(bench.board.power, bench.parts.probe, update),
+        transmitter(bench.parts.registers),
+        toslink({transmitter, conditions, outputs}) {}
+
+    Idle update;
+    dsp::RampedSpeakerLevel speaker;
+    dsp::mixer::OutputStripWriter outputs;
+    dsp::ChipToslinkConditions conditions;
+    dsp::mixer::ToslinkEnableRegister transmitter;
+    dsp::mixer::ToslinkPower toslink;
+};
+
+}  // namespace
+
+/// What the optical output is known to be goes out with the status.
+// uses-cert: stamp GOLD 82F7-0ECD-660F-948B
+TEST(DspTaskTick, PublishesWhatTheOpticalOutputIsKnownToBe)
+{
+    TaskBench bench;
+    bench.task.tick();
+    EXPECT_FALSE(bench.snapshot.optical().has_value());
+    Optical optical{bench};
+    dsp::DspTaskTick tick{{bench.service, bench.controls, bench.mailbox,
+                           bench.snapshot, bench.board.clock,
+                           {bench.effects, bench.paths, bench.sound.features,
+                            bench.sound.mixing.scenes, &optical.toslink},
+                           {bench.origin, bench.job, bench.hold, bench.update}},
+                          bench.sweeper};
+    tick.tick();
+    EXPECT_EQ(bench.snapshot.optical(), dsp::mixer::OpticalState::Unknown);
+}
+
+
+namespace {
+
+/// The desk of the task wants the optical output on and its switch is
+/// busy; the radio is then listened.
+// uses-cert: stamp GOLD C418-A7B8-541E-6D94
+void askOpticalRefused(TaskBench& bench)
+{
+    bench.sound.mixing.scenes.seed({dsp::mixer::factoryScene(
+            dsp::mixer::FactoryScene::Radio), std::nullopt,
+        dsp::factoryCurve(dsp::FactoryPreset::Neutral), std::nullopt,
+        dsp::mixer::OutputPower::On, dsp::SourceIndex::Radio,
+        {dsp::SpeakerCorrection::flat(dsp::MixerOutput::BtSpeaker),
+         dsp::SpeakerCorrection::flat(dsp::MixerOutput::Toslink),
+         dsp::SpeakerCorrection::flat(dsp::MixerOutput::Esp32)}});
+    static_cast<void>(bench.sound.mixing.scenes.restore());
+    bench.sound.mixing.power.refusal = dsp::DspError::Busy;
+    static_cast<void>(
+        bench.served(dsp::SetSourceIndex{dsp::SourceIndex::Radio}));
+}
+
+}  // namespace
+
+/// A refused optical output is published as such and tried again by the
+/// tick, but not while the sound is held.
+// uses-cert: stamp GOLD FD2D-7471-2B05-38DA
+TEST(DspTaskTick, TriesARefusedOpticalOutputAgainWhenNothingHoldsTheSound)
+{
+    TaskBench bench;
+    askOpticalRefused(bench);
+    EXPECT_EQ(bench.snapshot.optical(), dsp::mixer::OpticalState::Refused);
+    bench.sound.mixing.power.refusal.reset();
+    bench.update.receiving = true;
+    bench.task.tick();
+    EXPECT_EQ(bench.snapshot.optical(), dsp::mixer::OpticalState::Refused);
+    bench.update.receiving = false;
+    bench.task.tick();
+    EXPECT_NE(bench.snapshot.optical(), dsp::mixer::OpticalState::Refused);
+}
+
+/// With the analog section off the outputs are closed: the next program
+/// does not switch the optical output on by itself.
+// uses-cert: stamp GOLD EF41-C6B8-1140-8CE6
+TEST(DspTaskTick, AnalogOffClosesTheOutputsForTheOpticalOutput)
+{
+    TaskBench bench;
+    askOpticalRefused(bench);
+    bench.board.power.switchOff();
+    bench.task.tick();
+    ASSERT_EQ(bench.snapshot.latest().state, State::AnalogOff);
+    bench.sound.mixing.power.refusal.reset();
+    bench.sound.mixing.power.asked.clear();
+    static_cast<void>(bench.sound.mixing.scenes.restore());
+    EXPECT_TRUE(bench.sound.mixing.power.asked.empty());
+}

@@ -18,7 +18,7 @@ namespace dsp_ports {
 /// The writable sound section: bands from dsp::kEqFirstProfileStage on can be
 /// changed; the high pass and the enhancements stay those of the program. A
 /// band sent as the program ships it is the program's own filter.
-// uses-cert: stamp GOLD 58D1-6541-FB98-9B33
+// uses-cert: stamp GOLD C411-1432-ADE7-5BE1
 class DspSound final : public ISoundSection {
 public:
     /// Mailbox and snapshot of the DSP task must outlive the section.

@@ -1,9 +1,12 @@
-// uses-cert: stamp-file GOLD CCA8-1EF8-EFD0-6F14
+// uses-cert: stamp-file GOLD 7C9C-08EA-8CB3-3FE1
 /// @file
 /// The whole program v5 sent as SigmaStudio+ messages reaches a fake chip
 /// unchanged.
 
 #include <gtest/gtest.h>
+
+#include <fstream>
+#include <iterator>
 
 #include <algorithm>
 
@@ -27,6 +30,14 @@ Buffer joined(const std::vector<fakes::BusWrite>& writes)
         all.insert(all.end(), write.data.begin(), write.data.end());
     }
     return all;
+}
+
+/// The committed image of program v5.
+// uses-cert: stamp GOLD 8B87-6A15-A851-8E5B
+Buffer v5Image()
+{
+    std::ifstream file{DSP_PROGRAM_V5_PATH, std::ios::binary};
+    return {std::istreambuf_iterator<char>{file}, {}};
 }
 
 /// A bridge on a fresh fake chip.
@@ -55,10 +66,10 @@ void expectDownloaded(const ImageRecord& record)
               Buffer(record.data.begin(), record.data.end()));
 }
 
-// uses-cert: stamp GOLD 8D78-AA2F-C270-9E4A
+// uses-cert: stamp GOLD 18F7-650D-1330-CB41
 TEST(SigmaDownload, CarriesEveryRecordOfProgramV5)
 {
-    const Buffer bytes = committedImage();
+    const Buffer bytes = v5Image();
     const auto image = ProgramImage::parse(bytes);
     ASSERT_TRUE(image.has_value());
     std::size_t largest = 0;

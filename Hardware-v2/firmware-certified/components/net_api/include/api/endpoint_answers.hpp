@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FBC-155C-3489-02BA
+// uses-cert: stamp-file GOLD 5B39-4AB5-5460-EF96
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -7,6 +7,7 @@
 #include <string>
 #include <string_view>
 
+#include "api/json_builder.hpp"
 #include "api/api_error.hpp"
 #include "api/command_gate.hpp"
 #include "api/port_failure.hpp"
@@ -81,8 +82,17 @@ struct Route {
 ///     TuneFailed   409    409    500           tune_failed
 ///     Held...      409    409    409           see below
 ///
+/// The reason a held sound is told with; nothing for any other failure.
+[[nodiscard]] std::optional<std::string_view> heldReasonOf(
+    PortFailure failure);
+
+/// 409 sound_held for a held failure, with the mixer as it then is in
+/// "mixer": part of the request may have been made.
+[[nodiscard]] boot::HttpResponse heldMixerResponse(
+    PortFailure held, const JsonBuilder& mixer);
+
 /// A held sound answers {"error":"sound_held","reason":...} with stopping,
-/// sleep_fade, dsp_download, ota or restart_pending.
+/// sleep_fade, dsp_download, ota, restart_pending or standby.
 /// The tuner status column follows the legacy GET, which answers 500 with
 /// the reason to every failure of a tuner that is there. Busy is new and
 /// answers 409 in every family.

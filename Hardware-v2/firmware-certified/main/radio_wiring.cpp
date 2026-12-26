@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FDC9-1807-EE4A-DA13
+// uses-cert: stamp-file GOLD 842E-8F18-24DD-46F8
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -81,7 +81,7 @@ api::ListenPorts listenPortsOf(const PlayPorts& ports,
 }  // namespace
 
 /// The routes reach the radio and the DSP only through their ports.
-// uses-cert: stamp GOLD 2A4B-9BDC-22AB-17ED
+// uses-cert: stamp GOLD A0EF-93DA-16F1-DF2E
 PlayRoutes::PlayRoutes(const PlayPorts& ports,
                        const api::ICommandGate& gate) noexcept
     : tuner(ports.tuner, gate, listenPortsOf(ports, gate)),
@@ -89,8 +89,22 @@ PlayRoutes::PlayRoutes(const PlayPorts& ports,
       profile(ports.audio, gate),
       stations(ports.stations, gate, listenPortsOf(ports, gate)),
       bluetooth(ports.bluetooth, gate),
-      meters(ports.meters, gate),
+      sound(ports.sound, gate),
       sleep(ports.listen.sleep, gate)
+{
+}
+
+/// The mixer route reads the same meters as the two reads.
+// uses-cert: stamp GOLD 3759-9AC3-0ED0-97C4
+SoundRoutes::SoundRoutes(const SoundPortsV6& ports,
+                         const api::ICommandGate& gate) noexcept
+    : meters(ports.meters, gate),
+      mixer({ports.mixer, ports.meters}, gate),
+      scenes(ports.mixer, gate),
+      equalizer(ports.equalizer, gate),
+      speaker(ports.outputs, dsp::MixerOutput::BtSpeaker, gate),
+      toslink(ports.outputs, dsp::MixerOutput::Toslink, gate),
+      esp32(ports.outputs, dsp::MixerOutput::Esp32, gate)
 {
 }
 

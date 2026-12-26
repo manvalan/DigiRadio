@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDD3-3758-7F98-A0A4
+// uses-cert: stamp-file GOLD 56B2-74D9-7A71-D934
 /// @file
 /// Host tests of the reapplication of the saved profile, against the real
 /// selector and the real DSP task on a fake chip. Also run under
@@ -10,7 +10,6 @@
 #include <cstdint>
 #include <stop_token>
 #include <thread>
-#include <utility>
 #include <variant>
 
 #include "banded_profile.hpp"
@@ -50,7 +49,7 @@ struct SavedBook {
 };
 
 /// The adapter over the real selector, ports and task.
-// uses-cert: stamp GOLD 103B-8216-872F-6F92
+// uses-cert: stamp GOLD F18D-638B-4B8E-50D4
 struct Rig : dsp::test::TaskBench {
     /// Reapplies while the task runs.
     // uses-cert: stamp GOLD 3561-95D7-E588-79B2
@@ -63,14 +62,14 @@ struct Rig : dsp::test::TaskBench {
     /// Takes the supply away and gives it back: the program is downloaded
     /// again. The fake keeps single cells across a download, so those the
     /// test reads are put back to what the program holds.
-    // uses-cert: stamp GOLD B413-EC24-ED22-8569
+    // uses-cert: stamp GOLD 185B-8A6B-6C20-229D
     void reload()
     {
         board.power.switchOff();
         task.tick();
-        preload(values::kTrimEsp32LeftCell, dsp::test::kUnityCell);
-        preload(dsp::kCellSourceSelectIndex, 0);
-        preload(dsp::test::kBeepPressedCell, dsp::test::kSilenceWord);
+        preload(dsp::test::kInputRadioLeftCell, dsp::test::kUnityCell);
+        preload(dsp::test::kInputEsp32LeftCell, dsp::test::kClosedInputWord);
+        preload(dsp::test::kBeepPressedCellV6, dsp::test::kSilenceWord);
         board.power.switchOn();
         task.tick();
     }
@@ -137,28 +136,32 @@ struct ScriptRig {
 
 /// After a new download the saved sound and source are back, and the volume
 /// cells and the volume port are left alone.
-// uses-cert: stamp GOLD 85A5-59F0-4C32-AD74
+// uses-cert: stamp GOLD E329-3FFB-F501-8465
 TEST(StoredProfile, RestoresSoundAndSourceButNotVolume)
 {
     Rig rig;
     rig.task.tick();
     ASSERT_TRUE(rig.reapply());
     rig.reload();
-    rig.preload(dsp::kCellMasterVolLeft, values::kVolumeMarkLeft);
-    rig.preload(dsp::kCellMasterVolRight, values::kVolumeMarkRight);
+    rig.preload(dsp::v6::kCellMasterVolLeft, values::kVolumeMarkLeft);
+    rig.preload(dsp::v6::kCellMasterVolRight, values::kVolumeMarkRight);
     ASSERT_TRUE(rig.reapply());
-    EXPECT_EQ(rig.held(dsp::kCellSourceSelectIndex),
-              std::to_underlying(dsp::SourceIndex::Esp32));
-    EXPECT_LT(rig.held(values::kTrimEsp32LeftCell), dsp::test::kUnityCell);
+    EXPECT_EQ(rig.held(dsp::test::kInputRadioLeftCell),
+              dsp::test::kClosedInputWord);
+    // The ESP32 is heard again, at its level under 0 dB.
+    EXPECT_GT(rig.held(dsp::test::kInputEsp32LeftCell),
+              dsp::test::kClosedInputWord);
+    EXPECT_LT(rig.held(dsp::test::kInputEsp32LeftCell),
+              dsp::test::kUnityCell);
     EXPECT_TRUE(
         rig.sound.features.desired().eq.at(values::kProfileBandStage));
-    EXPECT_EQ(rig.held(dsp::kCellMasterVolLeft), values::kVolumeMarkLeft);
-    EXPECT_EQ(rig.held(dsp::kCellMasterVolRight), values::kVolumeMarkRight);
+    EXPECT_EQ(rig.held(dsp::v6::kCellMasterVolLeft), values::kVolumeMarkLeft);
+    EXPECT_EQ(rig.held(dsp::v6::kCellMasterVolRight), values::kVolumeMarkRight);
     EXPECT_TRUE(rig.others.log_.empty());
 }
 
 /// A download ships the beep shut: with the beep chosen it is opened again.
-// uses-cert: stamp GOLD E5C4-6525-7DC4-89D7
+// uses-cert: stamp GOLD DC56-6761-E704-60D1
 TEST(StoredProfile, OpensTheBeepAgainAfterANewDownload)
 {
     Rig rig;
@@ -166,11 +169,9 @@ TEST(StoredProfile, OpensTheBeepAgainAfterANewDownload)
     ASSERT_TRUE(rig.selector.select(svc::AudioSource::Beep));
     ASSERT_TRUE(rig.reapply());
     rig.reload();
-    ASSERT_EQ(rig.held(dsp::test::kBeepPressedCell), dsp::test::kSilenceWord);
+    ASSERT_EQ(rig.held(dsp::test::kBeepPressedCellV6), dsp::test::kSilenceWord);
     ASSERT_TRUE(rig.reapply());
-    EXPECT_EQ(rig.held(dsp::kCellSourceSelectIndex),
-              std::to_underlying(dsp::SourceIndex::Beep));
-    EXPECT_EQ(rig.held(dsp::test::kBeepPressedCell), dsp::test::kUnityCell);
+    EXPECT_EQ(rig.held(dsp::test::kBeepPressedCellV6), dsp::test::kUnityCell);
 }
 
 /// Without the supply nothing reaches the bus.
@@ -225,13 +226,15 @@ TEST(StoredProfile, RoutesTheBeepWithoutSound)
 }
 
 /// A route that fails ends the call: no sound is written.
-// uses-cert: stamp GOLD AFBC-694A-09E0-7227
+// uses-cert: stamp GOLD BFC3-B5FF-8197-88BC
 TEST(StoredProfile, StopsAtARefusedRoute)
 {
     for (const auto& [cause, failure] :
          {std::pair{dsp::DspError::NotPowered, PortFailure::AnalogOff},
           std::pair{dsp::DspError::Timeout, PortFailure::Unavailable},
-          std::pair{dsp::DspError::Unhealthy, PortFailure::Unavailable}}) {
+          std::pair{dsp::DspError::Unhealthy, PortFailure::Unavailable},
+          std::pair{dsp::DspError::HeldSleepFade,
+                    PortFailure::HeldSleepFade}}) {
         ScriptRig rig;
         values::ScriptedDsp chip{rig.dsp.mailbox, std::unexpected(cause)};
         EXPECT_EQ(rig.adapter.reapply(), std::unexpected(failure));

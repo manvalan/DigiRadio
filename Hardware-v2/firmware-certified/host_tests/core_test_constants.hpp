@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B10C-28F3-A60F-1631
+// uses-cert: stamp-file GOLD 8FA7-BBDC-4135-BB50
 /// @file
 /// Test values of the core tests: CRC-32 and little-endian vectors.
 #pragma once
@@ -30,6 +30,12 @@ constexpr std::array<std::uint8_t, 4> kLeBytes{0x01, 0x02, 0x03, 0x04};
 
 /// A value with the top bit of every byte set, to catch sign extension.
 constexpr std::uint32_t kLeHighBitsValue = 0xFCFDFEFF;
+
+/// A 16-bit value whose two bytes differ, with the top bit set.
+constexpr std::uint16_t kLeShortValue = 0xFE01;
+
+/// kLeShortValue as it is stored: lowest byte first.
+constexpr std::array<std::uint8_t, 2> kLeShortBytes{0x01, 0xFE};
 
 /// A byte that precedes a number in a buffer.
 constexpr std::uint8_t kLeLeadingByte = 0xAA;

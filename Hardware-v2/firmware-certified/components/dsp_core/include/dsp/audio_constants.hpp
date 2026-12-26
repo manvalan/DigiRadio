@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47D9-9ED0-193E-080D
+// uses-cert: stamp-file GOLD 51C6-5F06-B4EF-CC28
 /// @file
 /// Levels, waits and cell pairs of the audio controls. Values only: no
 /// function lives here.
@@ -6,8 +6,8 @@
 
 #include <cstdint>
 
-#include "dsp/cell_map_dynamics_constants.hpp"
-#include "dsp/cell_map_v5_constants.hpp"
+#include "dsp/cell_map_v6_constants.hpp"
+#include "dsp/cell_map_v6_dynamics_constants.hpp"
 #include "dsp/cell_override.hpp"
 #include "dsp/dsp_constants.hpp"
 #include "dsp/safeload_writer.hpp"
@@ -18,9 +18,10 @@ namespace dsp {
 /// word of a level gives that level again.
 constexpr double kReadStepsPerDb = 100.0;
 
-/// Volume the export gives the program. The download replaces it with silence
-/// (kStartSilent); VolumeRamp::volumeDb() reports it before the first ramp.
-constexpr double kStartVolumeDb = -6.0;
+/// Volume the v6 export gives the program (MASTERVOL, 0x0008186E). The
+/// download replaces it with silence (kStartSilent); VolumeRamp::volumeDb()
+/// reports it before the first ramp.
+constexpr double kStartVolumeDb = -30.0;
 
 /// Lowest audible volume; anything below it is silence.
 constexpr double kMinVolumeDb = -80.0;
@@ -55,22 +56,23 @@ constexpr std::int32_t kBeepOn = std::int32_t{1} << kFixedFractionBits;
 constexpr std::int32_t kBeepOff = 0;
 
 /// Master volume cells.
-constexpr StereoCells kMasterVolCells{kCellMasterVolLeft, kCellMasterVolRight};
+constexpr StereoCells kMasterVolCells{v6::kCellMasterVolLeft,
+    v6::kCellMasterVolRight};
 
 /// Source mute cells.
 constexpr StereoCells kSourceMuteCells{
-    kCellSourceMuteLeft, kCellSourceMuteRight};
+    v6::kCellSourceMuteLeft, v6::kCellSourceMuteRight};
 
 /// The word written when the loudness is off is the one the program ships.
 /// The owner decided on 23/12 that the loudness starts off.
-constexpr std::int32_t kLoudnessFlat = kShippedLoudnessSteer.value();
-static_assert(static_cast<std::uint16_t>(kCellLoudnessSteer) ==
-                  kCellLoudnessLevel,
+constexpr std::int32_t kLoudnessFlat = v6::kShippedLoudnessSteer.value();
+static_assert(static_cast<std::uint16_t>(v6::kCellLoudnessSteer) ==
+                  v6::kCellLoudnessLevel,
               "the loudness cell of the two maps must be the same");
 
 /// Bluetooth output mute cells.
 constexpr StereoCells kOutputMuteCells{
-    kCellOutputMuteLeft, kCellOutputMuteRight};
+    v6::kCellOutputMuteLeft, v6::kCellOutputMuteRight};
 
 /// The program starts with the master volume silent: whoever owns the
 /// volume raises it, and nothing plays at the level of the export before.

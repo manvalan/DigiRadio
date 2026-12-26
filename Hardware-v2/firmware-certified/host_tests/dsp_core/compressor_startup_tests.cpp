@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FFC-422B-36DE-4E86
+// uses-cert: stamp-file GOLD 68C8-3EA3-7F28-ADAB
 /// @file
 /// Host tests of the compressor curve loaded as part of the DSP start-up.
 
@@ -13,6 +13,7 @@
 
 #include "compressor_probe.hpp"
 #include "dsp_test_constants.hpp"
+#include "v6_cell_test_constants.hpp"
 #include "safeload_log.hpp"
 #include "sent_cells.hpp"
 #include "service_bench.hpp"
@@ -37,11 +38,11 @@ bool inCurves(const Loaded& loaded)
 }
 
 /// True for a master volume cell.
-// uses-cert: stamp GOLD 5AEA-FC5D-6FA3-71C1
+// uses-cert: stamp GOLD 00D7-461C-A359-4E91
 bool isMasterVolume(const Loaded& loaded)
 {
-    return loaded.cell == dsp::test::kMasterVolLeftCell
-        || loaded.cell == dsp::test::kMasterVolRightCell;
+    return loaded.cell == dsp::test::kMasterVolLeftCellV6
+        || loaded.cell == dsp::test::kMasterVolRightCellV6;
 }
 
 /// Transfers of a healthy start-up.

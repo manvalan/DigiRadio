@@ -1,8 +1,11 @@
-// uses-cert: stamp-file GOLD 9000-D33F-7713-5FA8
+// uses-cert: stamp-file GOLD 5C44-32A4-58C4-7F54
 /// @file
 /// The services as main/ composes them, over a fake board: DSP ports, tuner,
-/// NVS, delay and clock. Every command is written down in one log.
+/// NVS and clock. Every command is written down in one log.
 #pragma once
+
+#include "dsp/audio_snapshot.hpp"
+#include "net_api/fake_mixer.hpp"
 
 #include <gtest/gtest.h>
 
@@ -13,7 +16,6 @@
 
 #include "api/audio_control.hpp"
 #include "api/tuner_control.hpp"
-#include "boot/delay.hpp"
 #include "boot_shell/fake_esp_nvs_api.hpp"
 #include "core/monotonic_clock.hpp"
 #include "main_glue/main_glue_constants.hpp"
@@ -272,17 +274,8 @@ public:
     core::Instant<core::ms> time{core::Delay<core::ms>{0}};
 };
 
-/// A delay that does not wait.
-// uses-cert: stamp GOLD 96D0-6446-160C-A9A0
-class NoDelay final : public boot::IDelay {
-public:
-    /// Returns at once.
-    // uses-cert: stamp GOLD BAE5-17B7-59EA-667A
-    void wait(core::Delay<core::ms>) override {}
-};
-
 /// The fake board, which outlives a restart of the services.
-// uses-cert: stamp GOLD 10A5-4163-0318-2518
+// uses-cert: stamp GOLD 8C92-CB10-FD28-371E
 struct Board {
     Log log;
     boot_shell_test::FakeEspNvsApi nvs;
@@ -290,20 +283,19 @@ struct Board {
     FakeTuner tuner{log};
     FakeAudio audio;
     FakeUptime clock;
-    NoDelay delay;
 };
 
 /// The services and the ports of the routes over the board, loaded as at a
 /// start.
-// uses-cert: stamp GOLD 29CE-32B9-97A2-522E
+// uses-cert: stamp GOLD 99C2-53D2-8E80-46BC
 struct Radio {
     /// Composes and loads.
-    // uses-cert: stamp GOLD 782E-F8B9-0A27-ED08
+    // uses-cert: stamp GOLD 2025-CA5A-7627-DAD9
     explicit Radio(Board& fake)
         : board(fake),
-          side({fake.nvs, fake.dsp, fake.dsp, fake.dsp, fake.dsp, fake.tuner,
-                fake.delay}),
-          ports({fake.tuner, fake.audio, side, fake.clock})
+          side({fake.nvs, fake.dsp, fake.dsp, fake.dsp, fake.dsp,
+                fake.tuner, sound}),
+          ports({fake.tuner, fake.audio, side, fake.clock, mixer})
     {
         static_cast<void>(firmware::loadServices(side));
     }
@@ -330,7 +322,11 @@ struct Radio {
     }
 
     Board& board;
+    /// What the DSP task would publish.
+    dsp::AudioSnapshot sound;
     firmware::ServicesSide side;
+    /// The mixer behind the recording port.
+    api_test::FakeMixer mixer;
     firmware::ListenerPorts ports;
 };
 

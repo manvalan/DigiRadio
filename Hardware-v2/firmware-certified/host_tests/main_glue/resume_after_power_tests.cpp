@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54F3-A55B-4434-1CC2
+// uses-cert: stamp-file GOLD D131-00F6-B723-BA17
 /// @file
 /// The radio plugged in again resumes by itself the last station and volume.
 
@@ -33,11 +33,12 @@ std::string lastOf(const Log& log, const std::string& one,
     return {};
 }
 
-/// The output is open, at the start-up volume.
-// uses-cert: stamp GOLD BBA8-1F4F-C899-D393
+/// The output was never muted, and it is at the start-up volume.
+// uses-cert: stamp GOLD 64D9-7D88-E6C3-1528
 void expectOpenAtTheCeiling(const Log& log)
 {
-    EXPECT_EQ(lastOf(log, "mute", "unmute"), "unmute");
+    // v6 changes source by crossfading: no program mute around it.
+    EXPECT_EQ(lastOf(log, "mute", "unmute"), "");
     EXPECT_EQ(lastOf(withoutRamp(log), "volume ", "volume "),
               "volume " + glue_test::levelText(glue_test::kCeiling));
 }
@@ -60,7 +61,7 @@ void tuneFmAfterAFailedResume(Board& board)
     expectOpenAtTheCeiling(board.log);
 }
 
-// uses-cert: stamp GOLD 96B8-CD5B-3F43-C75E
+// uses-cert: stamp GOLD 86C6-FD60-2D1D-AA36
 TEST(ResumeAfterPower, WaitsForSupplyDspAndTunerThenVolumeRouteStation)
 {
     Board board;
@@ -81,12 +82,11 @@ TEST(ResumeAfterPower, WaitsForSupplyDspAndTunerThenVolumeRouteStation)
         "volume " + glue_test::levelText(glue_test::kCeiling);
     // The selector writes the due volume again before its first route.
     EXPECT_EQ(withoutRamp(board.log),
-              (Log{volume, "mute", volume, route, "unmute", ensembleLine(),
-                   playLine()}));
+              (Log{volume, volume, route, ensembleLine(), playLine()}));
     EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Done);
 }
 
-// uses-cert: stamp GOLD 558C-D636-DD61-B61F
+// uses-cert: stamp GOLD 8175-304E-CE32-D7C2
 TEST(ResumeAfterPower, ADabStationNotFoundIsReportedAndLeftAlone)
 {
     Board board;
@@ -98,7 +98,8 @@ TEST(ResumeAfterPower, ADabStationNotFoundIsReportedAndLeftAlone)
     radio.run(glue_test::kManyRounds);
     EXPECT_EQ(radio.count(playLine()), svc::kResumeTuneAttempts);
     EXPECT_EQ(radio.count(ensembleLine()), 1);
-    EXPECT_EQ(radio.count("unmute"), 1);
+    EXPECT_EQ(radio.count("mute"), 0);
+    EXPECT_EQ(radio.count("unmute"), 0);
     EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Failed);
     const auto report = radio.side.sections.playback.renderValue();
     ASSERT_TRUE(report);
@@ -137,7 +138,7 @@ TEST(ResumeAfterPower, AnFmChoiceAndAQuietVolumeComeBackAsTheyWere)
 
 /// The composition of Radio takes no Bluetooth port: the BT1058 has its own
 /// task, and no speaker is there for the restore to wait for.
-// uses-cert: stamp GOLD 71E6-641F-0351-C33A
+// uses-cert: stamp GOLD DA32-A223-9367-AFD1
 TEST(ResumeAfterPower, ASpeakerThatConnectsLaterNeitherDelaysNorFailsTheResume)
 {
     Board board;
@@ -150,8 +151,7 @@ TEST(ResumeAfterPower, ASpeakerThatConnectsLaterNeitherDelaysNorFailsTheResume)
         "route " + std::to_string(static_cast<int>(svc::AudioSource::Dab));
     const std::string volume =
         "volume " + glue_test::levelText(glue_test::kCeiling);
-    const Log restored{volume,   "mute",         volume,    route,
-                       "unmute", ensembleLine(), playLine()};
+    const Log restored{volume, volume, route, ensembleLine(), playLine()};
     EXPECT_EQ(withoutRamp(board.log), restored);
     EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Done);
     // However late the speaker comes, nothing is done again.

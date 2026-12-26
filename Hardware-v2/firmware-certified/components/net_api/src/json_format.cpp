@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA01-4FC6-009F-C786
+// uses-cert: stamp-file GOLD 0FF6-96D1-540F-ECCC
 /// @file
 /// Escaping of texts and formatting of decimal numbers.
 
@@ -64,6 +64,16 @@ std::string printed(double number, std::chars_format format, int precision)
     return {buffer.data(), written.ptr};
 }
 
+/// The fewest digits from which from_chars reads the same number back.
+// uses-cert: stamp GOLD 8784-3E28-957D-49E1
+std::string shortest(double number)
+{
+    std::array<char, kDecimalBufferSize> buffer{};
+    const auto written = std::to_chars(
+        buffer.data(), buffer.data() + buffer.size(), number);
+    return {buffer.data(), written.ptr};
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD DD55-B4B5-6196-E7EF
@@ -87,11 +97,14 @@ std::string decimalText(double number, int decimals)
         printed(number, std::chars_format::fixed, decimals));
 }
 
-// uses-cert: stamp GOLD B216-8049-8B6B-918B
+// uses-cert: stamp GOLD 45B8-6F36-6568-CB81
 std::string styledText(FormattedNumber number)
 {
     if (!std::isfinite(number.value)) {
         return kNullLiteral;
+    }
+    if (number.style == NumberStyle::Exact) {
+        return shortest(number.value);
     }
     if (number.style == NumberStyle::General) {
         return printed(number.value, std::chars_format::general,

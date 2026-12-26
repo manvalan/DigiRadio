@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F796-709E-2538-8796
+// uses-cert: stamp-file GOLD AF86-6D38-3A3E-5756
 /// @file
 /// The level and VU reads of the app: the routes, the meter port and the DSP
 /// task on a fake chip.
@@ -17,15 +17,16 @@
 namespace {
 
 /// The two meter routes composed over a fake DSP.
-// uses-cert: stamp GOLD A44E-0477-DE9B-59B5
+// uses-cert: stamp GOLD A352-9F5C-4332-EFFF
 class AppMeterContract : public ::testing::Test {
 protected:
     /// A running chip with half scale on the radio and on Bluetooth out.
-    // uses-cert: stamp GOLD E614-A606-884A-53B9
+    // uses-cert: stamp GOLD 5192-32F9-7029-10B3
     AppMeterContract()
     {
-        for (const dsp::CellAddress cell : {dsp::kCellMeterRadioLeft,
-                 dsp::kCellMeterOutBluetoothLeft, dsp::kCellMeterBand60}) {
+        for (const dsp::CellAddress cell : {dsp::v6::kCellMeterRadioLeft,
+                 dsp::v6::kCellMeterOutBluetoothLeft,
+                 dsp::v6::kCellMeterBand60}) {
             bench_.preload(dsp::addressOf(cell), app_test::kHalfScaleWord);
         }
         bench_.task.tick();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E557-A007-466F-E88B
+// uses-cert: stamp-file GOLD 93B0-708B-C9F1-724E
 /// @file
 /// The starter over the real dispatcher, analog control and gate, with the
 /// playback memory and the restore that reads it.
@@ -39,7 +39,7 @@ inline constexpr core::Instant<core::ms> kSettled =
     kAsked + platform::kAnalogSettle;
 
 /// The real analog control, counting the power-ons asked of it.
-// uses-cert: stamp GOLD 2316-CC61-0749-316F
+// uses-cert: stamp GOLD 6D2B-177F-3B6F-D91C
 class CountingControl final : public power::IAnalogControl {
 public:
     /// The control must outlive this.
@@ -61,14 +61,19 @@ public:
 
     /// Where each switch-off is noted, when the test watches.
     std::vector<std::string>* log{nullptr};
+    /// Whether the switch-off fails, the supplies staying up.
+    bool broken{false};
 
     /// Notes and passes on.
-    // uses-cert: stamp GOLD 5B8E-94DD-32C6-E602
+    // uses-cert: stamp GOLD A775-4003-29D7-4AAC
     [[nodiscard]] platform::PlatformStatus turnOff(
         const platform::ExplicitCommand& command) override
     {
         if (log != nullptr) {
             log->emplace_back("off");
+        }
+        if (broken) {
+            return std::unexpected(platform::PlatformError::Driver);
         }
         return control_.turnOff(command);
     }
@@ -283,7 +288,7 @@ struct OutputParts : RadioParts {
 };
 
 /// The starter over its real parts.
-// uses-cert: stamp GOLD BD71-F1E8-D3EE-10B8
+// uses-cert: stamp GOLD 6D07-53D9-4E37-8D34
 struct ListenRig : OutputParts {
     /// A charger start-up that worked, unless told otherwise.
     // uses-cert: stamp GOLD F07B-F592-09DF-FBE2
@@ -293,9 +298,11 @@ struct ListenRig : OutputParts {
     {
     }
 
+    /// The hold of the standby.
+    hold_test::FakeSoundHold asleep;
     /// The ordered switch-off.
     composition::QuietSequence quiet{
-        {ledger, dispatcher, control, held}};
+        {ledger, dispatcher, control, held, asleep}};
     /// The switch-on by listening.
     composition::ListenStarter starter{composition::ListenPorts{
         dispatcher, control, memory.last, preference, quiet,

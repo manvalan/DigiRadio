@@ -1,0 +1,265 @@
+// uses-cert: stamp-file GOLD C1AE-3C7D-02E3-435A
+/// @file
+/// Views, scene edits and scene slots.
+
+#include "api/api_constants.hpp"
+#include "dsp_ports/scene_mixer_adapter.hpp"
+
+#include <array>
+#include <cstddef>
+#include <utility>
+#include <variant>
+#include <vector>
+
+#include "dsp/custom_scene.hpp"
+#include "dsp/curve_boost.hpp"
+#include "dsp/factory_scenes.hpp"
+#include "dsp/headroom_rule.hpp"
+#include "dsp/scene_rules.hpp"
+#include "dsp_ports/dsp_ports_constants.hpp"
+
+namespace dsp_ports {
+
+namespace {
+
+namespace mixer = dsp::mixer;
+using Level = core::Level<core::ddB>;
+
+constexpr std::chrono::milliseconds kReplyTime{api::kPortReplyTimeoutMs};
+
+static_assert(kSceneCommandTimeout < kReplyTime,
+              "recall must answer within the reply time of the port");
+
+/// The volume and then the strips: what every request can wait, also when
+/// the held sound refuses one of the two.
+static_assert(kVolumeTimeout + kSceneCommandTimeout < kReplyTime,
+              "apply must answer within the reply time of the port");
+
+/// An open point: when the strips fail after the volume moved, its way back
+/// is one more volume command, and the chain is longer than the reply time.
+/// No command can be sent without waiting for its answer, and the request
+/// may not be refused for it. It never exceeds the reply time by more than
+/// that last wait.
+constexpr auto kApplyWithWayBack =
+    kVolumeTimeout + kSceneCommandTimeout + kVolumeTimeout;
+static_assert(kApplyWithWayBack > kReplyTime
+                  && kApplyWithWayBack - kReplyTime < kVolumeTimeout,
+              "the way back of the volume is the only wait past the reply");
+
+/// A request split in the volume and the strips of the program.
+// uses-cert: stamp GOLD 4D74-1374-6B05-531F
+struct Wanted {
+    std::optional<Level> volume;
+    std::vector<mixer::scene::SceneChange> strips;
+};
+
+// uses-cert: stamp GOLD C804-CF74-73BF-5F74
+Wanted split(std::span<const mixer::scene::SceneChange> changes)
+{
+    Wanted wanted;
+    for (const mixer::scene::SceneChange& change : changes) {
+        const auto* level =
+            std::get_if<mixer::scene::SetOutputLevel>(&change);
+        if (level && level->output == dsp::MixerOutput::BtSpeaker) {
+            wanted.volume = level->level.value();
+        } else {
+            wanted.strips.push_back(change);
+        }
+    }
+    return wanted;
+}
+
+/// Whether the request was refused by the held sound.
+// uses-cert: stamp GOLD 527E-85B4-E74C-C65B
+bool isHeld(api::SoundRefusal refusal)
+{
+    return api::heldFailureOf(refusal).has_value();
+}
+
+/// What the rules say of the strips, before anything is asked.
+// uses-cert: stamp GOLD 717C-7E5D-08D9-0821
+Answer checked(const dsp::PlayingSound& playing,
+    std::span<const mixer::scene::SceneChange> changes)
+{
+    const auto outcome = mixer::scene::SceneRules::apply(
+        playing.scene, changes, dsp::largestBoost(playing.curve));
+    if (!outcome) {
+        return std::unexpected(api::SoundRefusal::AlwaysOn);
+    }
+    return {};
+}
+
+/// What the app is told of a volume the v5.1 mixer refused.
+// uses-cert: stamp GOLD 17C4-4585-E3D6-FEFD
+api::SoundRefusal refusalOfVolume(dsp::MixerRefusal refusal)
+{
+    if (const auto held = api::heldFailureOf(refusal)) {
+        return *api::soundRefusalOf(*held);
+    }
+    if (refusal == dsp::MixerRefusal::AnalogOff) {
+        return api::SoundRefusal::AnalogOff;
+    }
+    return refusal == dsp::MixerRefusal::OutOfRange
+        ? api::SoundRefusal::OutOfRange
+        : api::SoundRefusal::Busy;
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 38B9-5605-0DF1-9C3C
+api::SceneMixerView SceneMixerAdapter::view() const
+{
+    const dsp::PlayingSound playing = playingOf(ports_.desk);
+    mixer::OutputStrip speaker =
+        playing.scene.output(dsp::MixerOutput::BtSpeaker);
+    speaker.level = *mixer::ChannelGain::make(volume());
+    return {*playing.scene.withOutput(dsp::MixerOutput::BtSpeaker, speaker),
+            activeOf(playing),
+            mixer::headroomFor(playing.scene.openInputs(),
+                               dsp::largestBoost(playing.curve)),
+            playing.listening};
+}
+
+// uses-cert: stamp GOLD 1F8C-DDB9-9AFF-D9BF
+api::SceneShelfView SceneMixerAdapter::scenes() const
+{
+    api::SceneShelfView shelf{activeOf(playingOf(ports_.desk)), {}};
+    for (std::size_t at = 0; at < shelf.user.size(); ++at) {
+        const auto slot = mixer::UserSceneSlot::make(static_cast<
+            std::uint8_t>(at + mixer::UserSceneSlotRange::kMin));
+        const auto held = ports_.scenes.load(*slot);
+        shelf.user[at] = held && *held ? api::SlotUse::Used
+                                       : api::SlotUse::Empty;
+    }
+    return shelf;
+}
+
+// uses-cert: stamp GOLD 9897-133E-F281-FFD8
+Answer SceneMixerAdapter::apply(
+    std::span<const mixer::scene::SceneChange> changes)
+{
+    const Wanted wanted = split(changes);
+    const Level before = volume();
+    return readyOf(ports_.desk)
+        .and_then([this, &wanted] {
+            return checked(playingOf(ports_.desk), wanted.strips);
+        })
+        .and_then([this, &wanted, before]() -> Answer {
+            const Answer moved =
+                moveVolume(wanted.volume.value_or(before));
+            if (!moved && !isHeld(moved.error())) {
+                return moved;
+            }
+            // A held sound refuses the raise, not what the strips close.
+            const Answer edited = editStrips(wanted.strips, before);
+            return moved ? edited : moved;
+        });
+}
+
+/// The volume goes back where it was when the strips are refused, except a
+/// lowering made while the sound is held: what closes stays.
+// uses-cert: stamp GOLD 4DF8-6CE0-4F30-D298
+Answer SceneMixerAdapter::editStrips(
+    const std::vector<mixer::scene::SceneChange>& strips, Level before)
+{
+    if (strips.empty()) {
+        return {};
+    }
+    const Answer done = sendToDesk(ports_.desk,
+        mixer::MixCommand{mixer::EditScene{strips}}, kSceneCommandTimeout);
+    if (!done && !(isHeld(done.error()) && volume() < before)) {
+        static_cast<void>(moveVolume(before));
+    }
+    return done;
+}
+
+// uses-cert: stamp GOLD ADCA-588D-7A25-AECE
+Answer SceneMixerAdapter::recall(const mixer::SceneId& scene)
+{
+    return readyOf(ports_.desk)
+        .and_then([this, &scene] { return sceneOf(scene); })
+        .and_then([this, &scene](const mixer::MixScene& strips) {
+            return sendToDesk(ports_.desk,
+                mixer::MixCommand{mixer::RecallScene{scene, strips}},
+                kSceneCommandTimeout);
+        });
+}
+
+// uses-cert: stamp GOLD 20BB-AD40-8A8B-0923
+Answer SceneMixerAdapter::save(mixer::UserSceneSlot slot)
+{
+    return readyOf(ports_.desk).and_then([this, slot]() -> Answer {
+        const auto kept =
+            dsp::CustomScene::of(playingOf(ports_.desk).scene);
+        if (!ports_.scenes.save(slot, kept.scene())) {
+            return std::unexpected(api::SoundRefusal::StoreFailed);
+        }
+        return {};
+    });
+}
+
+// uses-cert: stamp GOLD 7405-7BF0-3729-D69F
+Answer SceneMixerAdapter::clear(mixer::UserSceneSlot slot)
+{
+    return sceneOf(slot).and_then(
+        [this, slot](const mixer::MixScene&) -> Answer {
+            if (!ports_.scenes.clear(slot)) {
+                return std::unexpected(api::SoundRefusal::StoreFailed);
+            }
+            return {};
+        });
+}
+
+/// A slot emptied since is no longer the name of what plays.
+// uses-cert: stamp GOLD 8866-0D2C-C5E6-DEE3
+api::ActiveScene SceneMixerAdapter::activeOf(
+    const dsp::PlayingSound& playing) const
+{
+    const auto* slot = playing.named
+        ? std::get_if<mixer::UserSceneSlot>(&*playing.named)
+        : nullptr;
+    if (slot && ports_.scenes.condition(*slot) == StoredCondition::Empty) {
+        return std::nullopt;
+    }
+    return playing.named;
+}
+
+// uses-cert: stamp GOLD 58BE-4766-5B91-A6F0
+std::expected<mixer::MixScene, api::SoundRefusal> SceneMixerAdapter::sceneOf(
+    const mixer::SceneId& scene) const
+{
+    if (const auto* factory = std::get_if<mixer::FactoryScene>(&scene)) {
+        return mixer::factoryScene(*factory);
+    }
+    const auto held =
+        ports_.scenes.load(std::get<mixer::UserSceneSlot>(scene));
+    if (!held) {
+        return std::unexpected(api::SoundRefusal::StoreFailed);
+    }
+    if (!*held) {
+        return std::unexpected(api::SoundRefusal::UnknownScene);
+    }
+    return **held;
+}
+
+// uses-cert: stamp GOLD 7667-2FC6-1D1F-1EB0
+Level SceneMixerAdapter::volume() const
+{
+    return ports_.speaker.view()
+        .state.output(dsp::MixerOutput::BtSpeaker)
+        .level.value();
+}
+
+/// The same level asked again is no command.
+// uses-cert: stamp GOLD 5AE0-D778-73CE-698D
+Answer SceneMixerAdapter::moveVolume(Level level)
+{
+    if (level == volume()) {
+        return {};
+    }
+    const std::array<dsp::MixerChange, 1> change{
+        dsp::mixer::SetOutputLevel{dsp::MixerOutput::BtSpeaker, level}};
+    return ports_.speaker.apply(change).transform_error(refusalOfVolume);
+}
+
+}  // namespace dsp_ports

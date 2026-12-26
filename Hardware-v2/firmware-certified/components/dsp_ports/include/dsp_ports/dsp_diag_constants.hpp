@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 078E-6523-D577-EB10
+// uses-cert: stamp-file GOLD BCB2-42E2-3195-4028
 /// @file
 /// Words of the diag check of the DSP. This file holds values only.
 #pragma once
@@ -19,8 +19,12 @@ inline constexpr char kDspBadProgramDetail[] = "bad_program";
 /// The chip is lent to another program on purpose.
 inline constexpr char kDspMaintenanceDetail[] = "maintenance";
 
-/// The detail of a pass: the word and the program the firmware holds.
-inline constexpr char kDspProgramFormat[] = "%.*s prog=%.*s";
+/// The detail of a pass: the word, the program the firmware holds and what
+/// else is told.
+inline constexpr char kDspProgramFormat[] = "%.*s prog=%.*s%s";
+/// Added to a pass when the optical transmitter did not confirm.
+inline constexpr char kDspOpticalInDoubt[] = " optical=unknown";
+inline constexpr char kDspOpticalRefused[] = " optical=refused";
 /// Digits of the program digest told.
 inline constexpr int kDspProgramDigits = 8;
 
@@ -41,10 +45,10 @@ inline constexpr std::array kDspErrorDetails{
     "option_mismatch",  "busy",              "outcome_unknown",
     "unstable",         "readback_mismatch", "foreign_program",
     "held_stopping",    "held_sleep_fade",   "held_dsp_download",
-    "held_ota",         "held_restart"};
+    "held_ota",         "held_restart",      "held_standby"};
 
 static_assert(kDspErrorDetails.size()
-                  == static_cast<std::size_t>(dsp::DspError::HeldRestart) + 1,
+                  == static_cast<std::size_t>(dsp::DspError::HeldStandby) + 1,
               "a DspError was added or removed: review the words");
 
 }  // namespace dsp_ports

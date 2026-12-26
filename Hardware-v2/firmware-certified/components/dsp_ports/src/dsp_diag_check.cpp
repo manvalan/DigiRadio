@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 892C-1AC7-21FB-E7B2
+// uses-cert: stamp-file GOLD 9224-1E04-D4BC-CD9B
 /// @file
 /// The diag check of the DSP, answered from the published status.
 
@@ -91,7 +91,7 @@ void DspDiagCheck::reportBadProgram(dsp::BootInstant at)
 }
 
 /// The supply is asked here too: it may have gone since the last status.
-// uses-cert: stamp GOLD 2D59-CA0C-E1AD-F1C9
+// uses-cert: stamp GOLD 9AAA-8BA0-650A-5CF2
 diag::Reading DspDiagCheck::read() const
 {
     if (!watching_) {
@@ -101,7 +101,8 @@ diag::Reading DspDiagCheck::read() const
     const DspVerdict verdict = power_.analogOn()
         ? verdictOf(status)
         : DspVerdict{diag::Outcome::NotRun, kDspAnalogOffDetail};
-    const DspDetail detail = detailOf(verdict, status.core.words);
+    const DspDetail detail =
+        detailOf(verdict, {status.core.words, snapshot_.optical()});
     return diag::makeReading(verdict.outcome, detail.data(),
                              millisecondsOf(status.takenAt));
 }

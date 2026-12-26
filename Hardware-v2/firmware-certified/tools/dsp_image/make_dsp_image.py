@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD E6D3-65AC-F653-C052
+# uses-cert: stamp-file GOLD 9217-24B0-96BB-8B77
 """Converts the SigmaStudio+ export of the DSP program into a binary image.
 
 Format, version 1, all numbers big-endian:
@@ -8,7 +8,9 @@ Format, version 1, all numbers big-endian:
 A delay record keeps the export's form: address 0 and the 2-byte delay
 count as data. The same export always gives the same bytes.
 
-Usage: make_dsp_image.py [--export FOLDER] [--output FILE] [--stem NAME]
+Usage: make_dsp_image.py [--program NAME] [--export FOLDER] [--output FILE]
+    [--stem NAME]
+The program (program_constants) names what the other options leave out.
 Exit status is non-zero, with a message, when the export is malformed.
 """
 
@@ -23,6 +25,7 @@ sys.path.insert(0, str(HERE))
 
 import export_reader  # noqa: E402
 import image_constants as const  # noqa: E402
+import program_constants as programs  # noqa: E402
 
 
 # uses-cert: stamp GOLD 15A0-55C6-5D40-E3A2
@@ -56,16 +59,27 @@ def build_image(steps):
     return head + b"".join(_record(step) for step in steps)
 
 
-# uses-cert: stamp GOLD A1A9-9FAE-536E-C722
+# uses-cert: stamp GOLD 8C05-D155-8BBA-47C6
 def _arguments(argv):
     """Reads the command line."""
     parser = argparse.ArgumentParser(description="Build the DSP image.")
     parser.add_argument(
-        "--export", type=Path, default=HERE / const.DEFAULT_EXPORT)
-    parser.add_argument(
-        "--output", type=Path, default=HERE / const.DEFAULT_OUTPUT)
-    parser.add_argument("--stem", default=const.EXPORT_STEM)
-    return parser.parse_args(argv)
+        "--program", choices=sorted(programs.PROGRAMS),
+        default=programs.DEFAULT_PROGRAM)
+    parser.add_argument("--export", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--stem")
+    return _completed(parser.parse_args(argv))
+
+
+# uses-cert: stamp GOLD 46DA-E96C-4240-FCA9
+def _completed(options):
+    """Takes from the program what the command line did not name."""
+    program = programs.PROGRAMS[options.program]
+    options.export = options.export or HERE / program.export
+    options.output = options.output or HERE / program.image
+    options.stem = options.stem or program.stem
+    return options
 
 
 # uses-cert: stamp GOLD 2383-6246-2428-4328

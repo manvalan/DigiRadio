@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 943E-DFDF-42DF-97C7
+// uses-cert: stamp-file GOLD 3206-84AF-5F01-1573
 /// @file
 /// Host tests of the sound section of a device that cannot write it.
 
@@ -33,7 +33,8 @@ bool refused(Change change)
 
 }  // namespace
 
-/// The bands and levels of program v5, not those of the legacy profile.
+/// The flat equalizer of program v6 as downloaded, over the centres of the
+/// profile.
 // uses-cert: stamp GOLD 565D-F1E3-FA08-D59E
 TEST(FactorySound, ShowsTheSoundOfTheProgram)
 {
