@@ -22,7 +22,7 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4175
+      "gold": 4176
     },
     "class": {
       "gold": 4743
@@ -519233,12 +519233,12 @@
       "language": "cpp",
       "lines": [
         2,
-        295
+        58
       ],
-      "sha256": "419810b8bfc6fb7d7c27dfc4299c25cdd0acf40ad878582b09c5770260b616c1",
+      "sha256": "7ab640d919ae7d0cb43c0cbebbdee4a916b9812270972eda02c4a965ad9a0aa8",
       "metrics": {
-        "length_lines": 273,
-        "max_line_width": 79,
+        "length_lines": 55,
+        "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -519248,622 +519248,16 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C7A9-D82F-7A3E-EC49",
+      "stamp": "FAC0-43C3-E4F5-E9E9",
       "children": [
-        {
-          "kind": "class",
-          "name": "LiveSupply",
-          "path": "host_tests/composition/button_resume_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            44,
-            70
-          ],
-          "sha256": "54aa07949335c530168041a5ac80fa303b9e98720eff747347af48624155cc59",
-          "metrics": {
-            "field_count": 1,
-            "method_count": 3,
-            "length_lines": 24,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 3
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "80E1-58FF-E997-445C",
-          "children": [
-            {
-              "kind": "function",
-              "name": "LiveSupply::LiveSupply",
-              "path": "host_tests/composition/button_resume_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                48,
-                51
-              ],
-              "sha256": "b18a7c7689b08f06132c00c1ba86a79546a84f52d1f6d7d53fd1560262a06ba5",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 4,
-                "max_line_width": 67,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "BFF6-9E28-986F-C8E3",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "LiveSupply::analogOn",
-              "path": "host_tests/composition/button_resume_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                55,
-                59
-              ],
-              "sha256": "c3b4510f86299a697414502b754076bdfcbe7417d3377b35b280c952b8f7318c",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 5,
-                "max_line_width": 55,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "7710-835E-D648-E00E",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "LiveSupply::powerEpoch",
-              "path": "host_tests/composition/button_resume_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                63,
-                66
-              ],
-              "sha256": "2c47d8a39cdff4436a75db846c5e0978dd9a58343dc7785099e28909bb6916a2",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 4,
-                "max_line_width": 62,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "7B89-0409-B917-B14D",
-              "children": []
-            }
-          ]
-        },
-        {
-          "kind": "class",
-          "name": "SoundParts",
-          "path": "host_tests/composition/button_resume_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            74,
-            96
-          ],
-          "sha256": "e3f604ad335cc4f50193640dc37f2a8d66fb54bb66e13c28e19f6bda8403eb03",
-          "metrics": {
-            "field_count": 6,
-            "method_count": 1,
-            "length_lines": 22,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 1
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "E1AA-BA93-6542-A09D",
-          "children": [
-            {
-              "kind": "function",
-              "name": "SoundParts::SoundParts",
-              "path": "host_tests/composition/button_resume_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                76,
-                79
-              ],
-              "sha256": "e63442ee351ed9e252d6dba5b5dcaa2a5ee6c1ec9a3aefcbdcbe568fb4bc13da",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 4,
-                "max_line_width": 60,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "478C-08D5-9BBF-74CF",
-              "children": []
-            }
-          ]
-        },
-        {
-          "kind": "class",
-          "name": "SwitchParts",
-          "path": "host_tests/composition/button_resume_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            100,
-            117
-          ],
-          "sha256": "1b390f0f2e9f7538e41f782e1b7997844b17dafaab4e5030b158ccf3f6146770",
-          "metrics": {
-            "field_count": 6,
-            "method_count": 0,
-            "length_lines": 18,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "8CF1-63F0-9947-8B7C",
-          "children": []
-        },
-        {
-          "kind": "class",
-          "name": "ToggleParts",
-          "path": "host_tests/composition/button_resume_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            121,
-            137
-          ],
-          "sha256": "b093d269736b87d290710fc60833934a1a0bd95a758e9a15328f7a4b575d6639",
-          "metrics": {
-            "field_count": 6,
-            "method_count": 0,
-            "length_lines": 17,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "C0A2-DADE-5341-6458",
-          "children": []
-        },
-        {
-          "kind": "class",
-          "name": "RestoreParts",
-          "path": "host_tests/composition/button_resume_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            141,
-            151
-          ],
-          "sha256": "99add45bcc0e8bc0a0f76c9dd567a820f1cde3bb7da0967c0a6ba96df2cb0352",
-          "metrics": {
-            "field_count": 4,
-            "method_count": 0,
-            "length_lines": 11,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "F9D4-C5B5-DB03-B99F",
-          "children": []
-        },
-        {
-          "kind": "class",
-          "name": "ButtonRig",
-          "path": "host_tests/composition/button_resume_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            155,
-            232
-          ],
-          "sha256": "f0c02fc7e8a011448c02bece25361d2b1de6baae8f3a2283e43d8a8eb3e6cd7e",
-          "metrics": {
-            "field_count": 0,
-            "method_count": 7,
-            "length_lines": 71,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 10
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "7C70-E6A5-7597-B4B5",
-          "children": [
-            {
-              "kind": "function",
-              "name": "ButtonRig::remember",
-              "path": "host_tests/composition/button_resume_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                158,
-                164
-              ],
-              "sha256": "e4ff6e766105d5fe39d55e04b107f82724d963f7b9d0581d3aacb8122598e3b5",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 7,
-                "max_line_width": 79,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "13F9-D717-BB37-E642",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ButtonRig::loop",
-              "path": "host_tests/composition/button_resume_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                168,
-                176
-              ],
-              "sha256": "6b5acbca45be0a032e92a8c794953b969370c78029b865792a45e5e84ce6d029",
-              "metrics": {
-                "cyclomatic_complexity": 2,
-                "parameter_count": 1,
-                "length_lines": 9,
-                "max_line_width": 59,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 1,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "B3FF-5F24-01F4-EE40",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ButtonRig::playing",
-              "path": "host_tests/composition/button_resume_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                180,
-                185
-              ],
-              "sha256": "2a4a29e6698b0e9618c7926fa6dae9ac57cbc49a81804881a7e5ce281b784f83",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 6,
-                "max_line_width": 65,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "7BB5-E271-7371-EC61",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ButtonRig::touchOff",
-              "path": "host_tests/composition/button_resume_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                189,
-                193
-              ],
-              "sha256": "0fd030ec14ba00ae8f3d7d0a88a76acabeddcdc1fd3c2a32a4522e6bb862957a",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 5,
-                "max_line_width": 68,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "50C8-9756-B991-4A02",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ButtonRig::forgetCalls",
-              "path": "host_tests/composition/button_resume_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                197,
-                203
-              ],
-              "sha256": "bbaf80b55c7974beefbc1de890a1745da9414a6c086bafc26767e6a6f616c1a9",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 7,
-                "max_line_width": 39,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "224B-62B7-CFC1-22E3",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ButtonRig::audible",
-              "path": "host_tests/composition/button_resume_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                207,
-                215
-              ],
-              "sha256": "9fed8b9756af36d003148ac90747e4a1fd0b3550ceb942dcaf56aac7beb864d0",
-              "metrics": {
-                "cyclomatic_complexity": 3,
-                "parameter_count": 0,
-                "length_lines": 9,
-                "max_line_width": 78,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "BEFC-A8E9-A94F-73C8",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ButtonRig::expectSavedStateBack",
-              "path": "host_tests/composition/button_resume_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                219,
-                231
-              ],
-              "sha256": "a342f8b157b883bb0ac47d844864a985154cdc715557d1ddf9deaf427ce608c7",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 13,
-                "max_line_width": 74,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "BF85-38F5-D424-9083",
-              "children": []
-            }
-          ]
-        },
-        {
-          "kind": "class",
-          "name": "SleepButtonRig",
-          "path": "host_tests/composition/button_resume_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            236,
-            255
-          ],
-          "sha256": "b5d80975a38d2131650df3416a3a3193249562d06a1d6f5a2b01298ce77e88a2",
-          "metrics": {
-            "field_count": 4,
-            "method_count": 1,
-            "length_lines": 19,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 1
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "39F2-348A-AF3E-A73B",
-          "children": [
-            {
-              "kind": "function",
-              "name": "SleepButtonRig::asleepSoon",
-              "path": "host_tests/composition/button_resume_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                248,
-                254
-              ],
-              "sha256": "831e71d9399334d456afce08b09a8123dfbd1c92c514918169e8550e991c1303",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 7,
-                "max_line_width": 74,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "BA3E-C272-5A81-AB91",
-              "children": []
-            }
-          ]
-        },
         {
           "kind": "function",
           "name": "TEST(ButtonResume,OffThenOnBringsTheSavedStateBackAudible)",
           "path": "host_tests/composition/button_resume_tests.cpp",
           "language": "cpp",
           "lines": [
-            260,
-            277
+            23,
+            40
           ],
           "sha256": "b5e300ffceaec112438d10cffaef6bf0fa88e95e8373f47a8bb9cb315b0be317",
           "metrics": {
@@ -519897,8 +519291,8 @@
           "path": "host_tests/composition/button_resume_tests.cpp",
           "language": "cpp",
           "lines": [
-            280,
-            295
+            43,
+            58
           ],
           "sha256": "e6df72fd754418fbfe0b4f0a8ad5840a18b73c3565591db5b06e3a91efd6ede7",
           "metrics": {
@@ -519925,6 +519319,662 @@
           "certified": true,
           "stamp": "F4B2-09A5-684F-4699",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/composition/button_rig.hpp",
+      "path": "host_tests/composition/button_rig.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        259
+      ],
+      "sha256": "d3bab5eb68881771524cd379536a3b880caab4ce2c49fcc3b8c6023980b62281",
+      "metrics": {
+        "length_lines": 239,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8183-EC88-5172-1FE6",
+      "children": [
+        {
+          "kind": "class",
+          "name": "button_rig_test::LiveSupply",
+          "path": "host_tests/composition/button_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            72
+          ],
+          "sha256": "54aa07949335c530168041a5ac80fa303b9e98720eff747347af48624155cc59",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 24,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "84D0-0C31-29AF-8F0E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button_rig_test::LiveSupply::LiveSupply",
+              "path": "host_tests/composition/button_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                53
+              ],
+              "sha256": "b18a7c7689b08f06132c00c1ba86a79546a84f52d1f6d7d53fd1560262a06ba5",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1766-51BB-52E2-331D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_rig_test::LiveSupply::analogOn",
+              "path": "host_tests/composition/button_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                61
+              ],
+              "sha256": "c3b4510f86299a697414502b754076bdfcbe7417d3377b35b280c952b8f7318c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3CB7-00A0-E935-85C3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_rig_test::LiveSupply::powerEpoch",
+              "path": "host_tests/composition/button_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                68
+              ],
+              "sha256": "2c47d8a39cdff4436a75db846c5e0978dd9a58343dc7785099e28909bb6916a2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "91A9-13AB-3580-01E2",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "button_rig_test::SoundParts",
+          "path": "host_tests/composition/button_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            76,
+            98
+          ],
+          "sha256": "e3f604ad335cc4f50193640dc37f2a8d66fb54bb66e13c28e19f6bda8403eb03",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 1,
+            "length_lines": 22,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 1,
+            "weighted_complexity": 1
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 1,
+              "threshold": 0,
+              "operator": "==",
+              "line": 76,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "40C4-092C-1576-B10C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button_rig_test::SoundParts::SoundParts",
+              "path": "host_tests/composition/button_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                78,
+                81
+              ],
+              "sha256": "e63442ee351ed9e252d6dba5b5dcaa2a5ee6c1ec9a3aefcbdcbe568fb4bc13da",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 78,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0456-D7B4-1F57-5B4E",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "button_rig_test::SwitchParts",
+          "path": "host_tests/composition/button_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            102,
+            119
+          ],
+          "sha256": "1b390f0f2e9f7538e41f782e1b7997844b17dafaab4e5030b158ccf3f6146770",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 0,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C60E-B312-9F68-FD90",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "button_rig_test::ToggleParts",
+          "path": "host_tests/composition/button_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            123,
+            139
+          ],
+          "sha256": "b093d269736b87d290710fc60833934a1a0bd95a758e9a15328f7a4b575d6639",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 0,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B696-96F0-7DC6-EC1B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "button_rig_test::RestoreParts",
+          "path": "host_tests/composition/button_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            143,
+            153
+          ],
+          "sha256": "99add45bcc0e8bc0a0f76c9dd567a820f1cde3bb7da0967c0a6ba96df2cb0352",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "96AC-A393-6295-C1B0",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "button_rig_test::ButtonRig",
+          "path": "host_tests/composition/button_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            157,
+            234
+          ],
+          "sha256": "f0c02fc7e8a011448c02bece25361d2b1de6baae8f3a2283e43d8a8eb3e6cd7e",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 7,
+            "length_lines": 71,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 10
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "824A-2775-B76E-E289",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button_rig_test::ButtonRig::remember",
+              "path": "host_tests/composition/button_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                160,
+                166
+              ],
+              "sha256": "e4ff6e766105d5fe39d55e04b107f82724d963f7b9d0581d3aacb8122598e3b5",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 79,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FC6A-BB53-B2F3-7A4B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_rig_test::ButtonRig::loop",
+              "path": "host_tests/composition/button_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                170,
+                178
+              ],
+              "sha256": "6b5acbca45be0a032e92a8c794953b969370c78029b865792a45e5e84ce6d029",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3744-3C9E-7108-86B0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_rig_test::ButtonRig::playing",
+              "path": "host_tests/composition/button_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                182,
+                187
+              ],
+              "sha256": "2a4a29e6698b0e9618c7926fa6dae9ac57cbc49a81804881a7e5ce281b784f83",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1683-C8E3-4E22-35DF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_rig_test::ButtonRig::touchOff",
+              "path": "host_tests/composition/button_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                191,
+                195
+              ],
+              "sha256": "0fd030ec14ba00ae8f3d7d0a88a76acabeddcdc1fd3c2a32a4522e6bb862957a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B701-CDD2-8B79-742F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_rig_test::ButtonRig::forgetCalls",
+              "path": "host_tests/composition/button_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                199,
+                205
+              ],
+              "sha256": "bbaf80b55c7974beefbc1de890a1745da9414a6c086bafc26767e6a6f616c1a9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 39,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "19AA-2EE9-79B5-2DFE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_rig_test::ButtonRig::audible",
+              "path": "host_tests/composition/button_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                209,
+                217
+              ],
+              "sha256": "9fed8b9756af36d003148ac90747e4a1fd0b3550ceb942dcaf56aac7beb864d0",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7927-ECBC-B300-E339",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button_rig_test::ButtonRig::expectSavedStateBack",
+              "path": "host_tests/composition/button_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                221,
+                233
+              ],
+              "sha256": "a342f8b157b883bb0ac47d844864a985154cdc715557d1ddf9deaf427ce608c7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 13,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2A01-27C7-588B-F73F",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "button_rig_test::SleepButtonRig",
+          "path": "host_tests/composition/button_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            238,
+            257
+          ],
+          "sha256": "b5d80975a38d2131650df3416a3a3193249562d06a1d6f5a2b01298ce77e88a2",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "85CD-E74A-C8B0-2372",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button_rig_test::SleepButtonRig::asleepSoon",
+              "path": "host_tests/composition/button_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                250,
+                256
+              ],
+              "sha256": "831e71d9399334d456afce08b09a8123dfbd1c92c514918169e8550e991c1303",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "00A7-3F42-6A5B-28D8",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -872137,5 +872187,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "3F3E-2B6C-D2A0-2912"
+  "certificate_id": "12B3-78E6-7A78-1F62"
 }
