@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C299-AAA9-E8B9-BC21
+// uses-cert: stamp-file GOLD 1CF3-DE74-881A-B3FA
 /// @file
 /// Host tests of the stored wish of the optical output, over the DSP task
 /// and the real switch of the transmitter: it comes back only from a tick
@@ -36,6 +36,14 @@ constexpr std::array kGivenHolds{HoldReason::Stopping,
 
 /// The cells of the optical mute.
 const dsp::StereoCells kOpticalMute = dsp::mixer::kOutputMuteCellsV6[1];
+
+/// The volume cell of that input.
+// uses-cert: stamp GOLD 6E3A-EBC0-0DC5-8A66
+std::uint16_t volumeCell(dsp::MixerInput input)
+{
+    return dsp::mixer::kInputVolumeCells[static_cast<std::size_t>(input)]
+        .left;
+}
 
 /// The task whose desk switches the real transmitter on the fake chip.
 // uses-cert: stamp GOLD D4B0-4754-C2F1-6AB5
@@ -136,6 +144,37 @@ struct ReturnBench : TaskBench {
     dsp::mixer::ToslinkEnableRegister transmitter{parts.registers};
     dsp::mixer::ToslinkPower toslink{{transmitter, conditions, outputs}};
 };
+
+/// The wish stored, the radio listened and the try owed to the next tick;
+/// then that volume cell refuses every load.
+// uses-cert: stamp GOLD 3F28-E002-2C93-DFB7
+void owedWithDeadCell(ReturnBench& bench, dsp::MixerInput dead)
+{
+    bench.seed(OutputPower::On);
+    bench.listen();
+    bench.board.bus.refuse(dsp::test::LoadFault{volumeCell(dead),
+                                                std::nullopt});
+}
+
+/// The tick switches nothing on while the change cannot be settled, and
+/// switches on once it can.
+// uses-cert: stamp GOLD 2B1E-A44C-3031-B135
+void expectSettledFirst(ReturnBench& bench)
+{
+    bench.idle();
+    EXPECT_EQ(bench.switchedOn(), 0);
+    bench.board.bus.refuse(std::nullopt);
+    bench.task.tick();
+    EXPECT_EQ(bench.switchedOn(), 1);
+}
+
+/// A download under no hold, and the quiet ticks after it.
+// uses-cert: stamp GOLD C178-DB95-D741-BE0A
+void downloadAndWait(ReturnBench& bench)
+{
+    bench.download();
+    bench.idle();
+}
 
 /// A download while that reason holds, then the release of it.
 // uses-cert: stamp GOLD A836-4588-328C-9BD1
@@ -275,4 +314,81 @@ TEST(OpticalReturn, AFailedReadbackIsNotTriedAtEveryTick)
         dsp::SetSourceIndex{dsp::SourceIndex::Radio}));
     bench.idle();
     EXPECT_EQ(bench.switchedOn(), 2 * kTxAttempts);
+}
+
+/// A source change left half way is settled before the output comes back.
+// uses-cert: stamp GOLD BF17-47AC-B074-753F
+TEST(OpticalReturn, ASourceLeftHalfWayKeepsItOff)
+{
+    ReturnBench bench;
+    owedWithDeadCell(bench, dsp::MixerInput::Bluetooth);
+    ASSERT_FALSE(bench.sound.mixing.scenes.listen(
+        dsp::SourceIndex::Bluetooth));
+    expectSettledFirst(bench);
+}
+
+/// A scene left half way is settled before the output comes back.
+// uses-cert: stamp GOLD E29E-645F-11CF-E31A
+TEST(OpticalReturn, ASceneLeftHalfWayKeepsItOff)
+{
+    ReturnBench bench;
+    owedWithDeadCell(bench, dsp::MixerInput::Radio);
+    ASSERT_FALSE(bench.sound.mixing.scenes.run(dsp::mixer::EditScene{
+        {scene::SetInputLevel{dsp::MixerInput::Radio,
+                              dsp::mixer::kClosedChannel}}}));
+    expectSettledFirst(bench);
+}
+
+/// Switched on but not opened, it still waits: after a scene, the next
+/// source listened brings it back with its mute open.
+// uses-cert: stamp GOLD B4FA-DE5C-0DED-FE40
+TEST(OpticalReturn, AFailedOpeningIsStillOwedAfterAScene)
+{
+    ReturnBench bench;
+    bench.seed(OutputPower::On);
+    bench.listen();
+    bench.board.bus.refuse(
+        dsp::test::LoadFault{kOpticalMute.left, dsp::kMuteOpen});
+    bench.task.tick();
+    ASSERT_EQ(bench.switchedOn(), 1);
+    ASSERT_EQ(bench.muteWord(), kWordMuted);
+    bench.board.bus.refuse(std::nullopt);
+    ASSERT_TRUE(bench.served(dsp::mixer::MixCommand{
+        dsp::mixer::RecallScene{dsp::mixer::FactoryScene::Radio,
+            dsp::mixer::factoryScene(dsp::mixer::FactoryScene::Radio)}}));
+    ASSERT_TRUE(bench.served(
+        dsp::SetSourceIndex{dsp::SourceIndex::Radio}));
+    bench.task.tick();
+    EXPECT_EQ(bench.switchedOn(), 2);
+    EXPECT_TRUE(bench.muteOpenedLast());
+}
+
+/// A mute edited on an output nobody wishes does not make it wait.
+// uses-cert: stamp GOLD 547C-D018-4022-87F4
+TEST(OpticalReturn, AMuteEditedWithoutAWishOwesNothing)
+{
+    ReturnBench bench;
+    bench.lit();
+    ASSERT_TRUE(bench.edit(
+        scene::SetOutputPower{MixerOutput::Toslink, OutputPower::Off}));
+    ASSERT_TRUE(bench.edit(
+        scene::SetOutputMute{MixerOutput::Toslink, MuteState::Passing}));
+    downloadAndWait(bench);
+    EXPECT_EQ(bench.switchedOn(), 1);
+}
+
+/// Nor does a scene recalled on it, which keeps its name.
+// uses-cert: stamp GOLD 8359-88FB-FA4D-76D2
+TEST(OpticalReturn, ASceneRecalledWithoutAWishOwesNothing)
+{
+    ReturnBench bench;
+    bench.seed(OutputPower::Off);
+    bench.listen();
+    ASSERT_TRUE(bench.served(dsp::mixer::MixCommand{
+        dsp::mixer::RecallScene{dsp::mixer::FactoryScene::Radio,
+            dsp::mixer::factoryScene(dsp::mixer::FactoryScene::Radio)}}));
+    EXPECT_EQ(bench.sound.mixing.scenes.playing().named,
+              dsp::mixer::SceneId{dsp::mixer::FactoryScene::Radio});
+    downloadAndWait(bench);
+    EXPECT_EQ(bench.switchedOn(), 0);
 }

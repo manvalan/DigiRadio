@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3EC-CC4A-A248-4BDA
+// uses-cert: stamp-file GOLD 8855-A94C-7495-1F0E
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -22,6 +22,7 @@
 #include "dsp/sound_restoring_setup.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
+#include "faulty_load_bus.hpp"
 
 namespace dsp::test {
 
@@ -74,7 +75,7 @@ private:
 };
 
 /// The fake hardware.
-// uses-cert: stamp GOLD 2CF3-C975-B7F2-4B1C
+// uses-cert: stamp GOLD E671-09EF-77AB-1AA7
 struct Board {
     /// Calls on the fakes.
     dsp::fakes::CallLog log;
@@ -85,7 +86,7 @@ struct Board {
     /// Analog supply.
     dsp::fakes::FakeAnalogPower power;
     /// Slave port of the chip.
-    dsp::fakes::ScriptedCoreBus bus{log};
+    FaultyLoadBus bus{log};
     /// Registers over the bus.
     dsp::AdauRegisters registers{bus};
     /// Time since boot.
