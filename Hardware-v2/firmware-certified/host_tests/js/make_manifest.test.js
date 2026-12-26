@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1C1-03ED-4E6E-4274
+// uses-cert: stamp-file GOLD 3D75-3A8A-B112-DF15
 // The release tool: the manifest it writes from a .bin.
 "use strict";
 const test = require("node:test");
@@ -8,39 +8,58 @@ const os = require("node:os");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const DR = require("./load.js")();
-const { sha, seal, digestOf, makeImage } = require("./fixtures.js");
+const { sha, seal, digestOf, makeImage, makeManifest } =
+  require("./fixtures.js");
 
 const tool = path.join(__dirname, "../../tools/release/make_manifest.js");
 const base = "https://digiradio.michelebigi.it/firmware/v2/";
 
+// The manifests the tool may write in the folder; null for one not written.
+// uses-cert: stamp GOLD 102E-A9A4-E0D4-412D
+function outputsOf(folder) {
+  // uses-cert: stamp GOLD EFBB-EF52-3AB9-2667
+  const read = (name) => {
+    const file = path.join(folder, name);
+    return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
+  };
+  return { text: read("manifest.json"), trial: read("prova/manifest.json"),
+    withdrawal: read("ritiro/manifest.json") };
+}
+
 // Runs the tool on the image, in a directory of its own.
 // Other files are written next to it, and "@name" in extra is their path.
-// uses-cert: stamp GOLD 1451-9F7D-D50D-38D1
+// The result holds the manifest written next to the image (text), the one
+// of the trial (trial), the copy kept to withdraw (withdrawal) and stdout.
+// uses-cert: stamp GOLD 4454-2461-92D9-7B3F
 function release(image,
-  { version = "v1.3.0", url = base, extra = [], files = {} } = {}) {
+  { version = "v1.3.0", url = base, extra = [], files = {},
+    notes = "Più stabile." } = {}) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "release-"));
   const bin = path.join(folder, "digiradio-v2-v1.3.0.bin");
   fs.writeFileSync(bin, image);
-  // uses-cert: stamp GOLD 7E2F-F36C-9617-8112
-  Object.entries(files).forEach(([name, bytes]) =>
-    fs.writeFileSync(path.join(folder, name), bytes));
+  // uses-cert: stamp GOLD D288-9ED1-D4EA-C233
+  Object.entries(files).forEach(([name, bytes]) => {
+    fs.mkdirSync(path.dirname(path.join(folder, name)), { recursive: true });
+    fs.writeFileSync(path.join(folder, name), bytes);
+  });
   // uses-cert: stamp GOLD AC11-F337-B773-60F2
   const args = extra.map((value) =>
     value.startsWith("@") ? path.join(folder, value.slice(1)) : value);
   const run = spawnSync(process.execPath,
-    [tool, bin, version, "Più stabile.", url, ...args],
+    [tool, bin, version, notes, url, ...args],
     { encoding: "utf8" });
-  const file = path.join(folder, "manifest.json");
-  const text = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
+  const result = { status: run.status, errors: run.stderr, out: run.stdout,
+    ...outputsOf(folder) };
   fs.rmSync(folder, { recursive: true });
-  return { status: run.status, errors: run.stderr, text };
+  return result;
 }
 
-// uses-cert: stamp GOLD DF90-BD41-51DB-21A2
+// uses-cert: stamp GOLD F21D-E1DA-1CEA-1E09
 const refused = (run, pattern) => {
   assert.strictEqual(run.status, 1);
   assert.match(run.errors, pattern);
   assert.strictEqual(run.text, null);
+  assert.strictEqual(run.trial, null);
 };
 
 // uses-cert: stamp GOLD 1EC4-57C6-1187-18F7
@@ -239,4 +258,122 @@ test("a flag given twice or without its value is refused", () => {
   refused(release(makeImage(),
     { extra: ["--released", "a", "--released", "b"] }), /Uso/);
   refused(release(makeImage(), { extra: ["--recovery", "x"] }), /Uso/);
+});
+
+// The manifest on the site before this release: an older image, released.
+const older = makeImage({ version: "v1.2.0", size: 4160 });
+// uses-cert: stamp GOLD C627-D0CD-C06A-646A
+const publishedText = (changes = {}) => `${JSON.stringify(makeManifest(older,
+  { version: "v1.2.0", released: [digestOf(older)], released_by: "Michele",
+    ...changes }), null, 2)}\n`;
+// Runs the tool with --previous on that manifest, and the extra flags.
+// uses-cert: stamp GOLD D32F-E377-23A1-3B7C
+const afterPublished = (image, extra = [], changes = {}) => release(image, {
+  files: { "published.json": publishedText(changes) },
+  extra: ["--previous", "@published.json", ...extra],
+});
+// Digests other than the image's, as many as asked.
+// uses-cert: stamp GOLD AF87-5167-CF5F-5622
+const otherDigests = (count) => Array.from({ length: count },
+  // uses-cert: stamp GOLD 0FF3-901A-FF3D-3180
+  (_, index) => index.toString(16).padStart(64, "f"));
+
+// uses-cert: stamp GOLD FDED-CE3D-806F-C3C8
+test("the previous approved are kept after the new one", () => {
+  const image = makeImage();
+  const run = afterPublished(image);
+  assert.strictEqual(run.status, 0, run.errors);
+  assert.deepStrictEqual(JSON.parse(run.text).approved,
+    [digestOf(image), digestOf(older)]);
+});
+
+// uses-cert: stamp GOLD 553B-EE63-1C40-3658
+test("at most 16 approved: the oldest are dropped and named", () => {
+  const image = makeImage();
+  const previous = otherDigests(DR.limits.approvedEntries);
+  const run = afterPublished(image, [], { approved: previous, released: [] });
+  assert.strictEqual(run.status, 0, run.errors);
+  assert.deepStrictEqual(JSON.parse(run.text).approved,
+    [digestOf(image), ...previous.slice(0, -1)]);
+  assert.match(run.out, new RegExp(previous.at(-1)));
+});
+
+// uses-cert: stamp GOLD 4ECB-21E3-54C9-541D
+test("an image already approved is not listed twice", () => {
+  const image = makeImage();
+  const run = afterPublished(image, [],
+    { approved: [digestOf(image), digestOf(older)] });
+  assert.deepStrictEqual(JSON.parse(run.text).approved,
+    [digestOf(image), digestOf(older)]);
+});
+
+// uses-cert: stamp GOLD 2580-F5CD-8A48-F68A
+test("a release keeps the previous released that stay approved", () => {
+  const image = makeImage();
+  const run = afterPublished(image, ["--released", "Michele, 26/12"]);
+  assert.strictEqual(run.status, 0, run.errors);
+  assert.deepStrictEqual(JSON.parse(run.text).released,
+    [digestOf(image), digestOf(older)]);
+  assert.strictEqual(JSON.parse(afterPublished(image).text).released,
+    undefined);
+});
+
+test("a released digest dropped from approved is dropped from released",
+  // uses-cert: stamp GOLD E809-E02D-82A0-BCBD
+  () => {
+    const previous = otherDigests(DR.limits.approvedEntries);
+    const run = afterPublished(makeImage(), ["--released", "Michele"],
+      { approved: previous, released: [previous.at(-1), previous[0]] });
+    assert.strictEqual(run.status, 0, run.errors);
+    assert.deepStrictEqual(JSON.parse(run.text).released,
+      [digestOf(makeImage()), previous[0]]);
+  });
+
+test("--trial writes the published manifest with the new digest first",
+  // uses-cert: stamp GOLD 593C-2FB5-4B04-4BF2
+  () => {
+    const image = makeImage();
+    const run = afterPublished(image, ["--trial"]);
+    assert.strictEqual(run.status, 0, run.errors);
+    assert.strictEqual(run.text, null);
+    assert.deepStrictEqual(JSON.parse(run.trial), {
+      ...JSON.parse(publishedText()),
+      approved: [digestOf(image), digestOf(older)] });
+  });
+
+// uses-cert: stamp GOLD ACC1-2468-BE2D-72B8
+test("a trial needs --previous, releases nothing and adds a new image", () => {
+  refused(release(makeImage(), { extra: ["--trial"] }), /--previous/);
+  refused(afterPublished(makeImage(), ["--trial", "--released", "M"]),
+    /--released/);
+  refused(afterPublished(makeImage(), ["--trial"],
+    { approved: [digestOf(makeImage())], released: [] }), /già/);
+});
+
+// uses-cert: stamp GOLD 5025-712C-1E28-D912
+test("the published manifest is kept, ready to withdraw", () => {
+  for (const extra of [[], ["--trial"]]) {
+    const run = afterPublished(makeImage(), extra);
+    assert.strictEqual(run.withdrawal, publishedText());
+    assert.match(run.out, new RegExp(sha(Buffer.from(publishedText()))));
+  }
+});
+
+// uses-cert: stamp GOLD 7587-B4FF-2A7A-A3A1
+test("a manifest above the limit of the tool is refused", () => {
+  refused(release(makeImage(),
+    { notes: "n".repeat(DR.limits.manifestToolBytes) }),
+  new RegExp(String(DR.limits.manifestToolBytes)));
+});
+
+// uses-cert: stamp GOLD EC25-4E85-E5E6-4542
+test("a trial drops a released digest that leaves approved", () => {
+  const previous = otherDigests(DR.limits.approvedEntries);
+  const kept = afterPublished(makeImage(), ["--trial"],
+    { approved: previous, released: [previous.at(-1), previous[0]] });
+  assert.deepStrictEqual(JSON.parse(kept.trial).released, [previous[0]]);
+  const none = JSON.parse(afterPublished(makeImage(), ["--trial"],
+    { approved: previous, released: [previous.at(-1)] }).trial);
+  assert.strictEqual(none.released, undefined);
+  assert.strictEqual(none.released_by, undefined);
 });
