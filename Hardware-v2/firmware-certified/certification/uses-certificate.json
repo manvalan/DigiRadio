@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4221
+      "gold": 4222
     },
     "class": {
       "gold": 4792
     },
     "function": {
-      "gold": 18714
+      "gold": 18720
     }
   },
   "failures": {},
@@ -567957,6 +567957,242 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
+      "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        86
+      ],
+      "sha256": "815026a3081ec2b6b4dc6f806c140b2a526d979454c15c25ddc0d9e4a2ebb466",
+      "metrics": {
+        "length_lines": 86,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C192-E0EE-8B67-80D3",
+      "children": [
+        {
+          "kind": "function",
+          "name": "lend",
+          "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            24
+          ],
+          "sha256": "0d9245cdb47a7c7b858d884760a60b64117010b7c264391b49e4c68f5857e46a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DE9B-CFA3-730C-F28E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "publishedVolume",
+          "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            34
+          ],
+          "sha256": "48ed970e64ec82fac3ee2bee241c5fe344d92b052c23c9c13d14e963c47fb40e",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "003B-ECD1-AF70-696E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DspTaskTickVolumeKnown,BeforeRunningEveryCommandIsRefused)",
+          "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            47
+          ],
+          "sha256": "c79df3c382fd0e9d6310acd9d6afcce42a58f36e76823ea3eae44718adac6fa4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D15D-895C-8748-2765",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DspTaskTickVolumeKnown,FirstRunningTickAcceptsADescent)",
+          "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            59
+          ],
+          "sha256": "4a2ee785cc901e4e352e10fa7b45ac2a210c6f90d7cad2d7b9827f9fab67b70b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "677F-8EDB-CF4E-3376",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DspTaskTickVolumeKnown,FirstRunningTickRefusesARise)",
+          "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            63,
+            70
+          ],
+          "sha256": "cf76fa13cc8c70f77c0ec8b34cc1b598f40b0d67194298028f6c8e62edf4cbcb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4700-FAC9-AAD9-FAF4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DspTaskTickVolumeKnown,AFailedReadRefusesTheDescentAndIsRetried)",
+          "path": "host_tests/dsp_core/dsp_task_tick_volume_known_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            86
+          ],
+          "sha256": "740178d76c7b8e20926df76fe52f1c9b80215e83f231ef63f7d9d7de02afcace",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8A2D-8D40-A55C-765E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/dsp_core/dsp_test_constants.hpp",
       "path": "host_tests/dsp_core/dsp_test_constants.hpp",
       "language": "cpp",
@@ -883622,5 +883858,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "95CF-491E-AFD5-5B1C"
+  "certificate_id": "65A1-7EF9-79BA-787D"
 }
