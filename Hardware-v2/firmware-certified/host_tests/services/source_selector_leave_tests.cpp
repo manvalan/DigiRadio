@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DD3-9BF3-8755-452A
+// uses-cert: stamp-file GOLD 7596-CB9A-736B-6BFC
 /// @file
 /// Host tests of the source selector leaving the standby: a refused or
 /// failed reopening keeps its cause and is still owed.
@@ -49,6 +49,24 @@ TEST_F(SourceSelectorFixture, ALeaveAfterAFailedUnmuteUnmutesAgain)
     EXPECT_TRUE(selector_.leave().has_value());
 
     EXPECT_EQ(log_, CallLog{Call::Unmute});
+}
+
+/// Out of a standby, a leave does not unmute a DSP that still waits for its
+/// start-up volume: it goes through the whole switch, as the sync does.
+// uses-cert: stamp GOLD C44B-40E4-400E-A031
+TEST_F(SourceSelectorFixture, ALeaveWithTheVolumeStillDueDoesNotUnmute)
+{
+    routeInitialSource();
+    mute_.unmuteAnswer = std::unexpected(SourceError::UnmuteFailed);
+    static_cast<void>(selector_.select(AudioSource::Bluetooth));
+    mute_.unmuteAnswer = Answer{};
+    analog_.epoch = analog_.epoch.next();
+    volume_.answer = std::unexpected(svc::VolumeError::NotReady);
+    log_.clear();
+
+    EXPECT_EQ(selector_.leave(), std::unexpected(SourceError::VolumeFailed));
+
+    EXPECT_EQ(log_, (CallLog{Call::Mute, Call::Wait, Call::Volume}));
 }
 
 /// After a refused leave nothing opens the output behind the standby: the
