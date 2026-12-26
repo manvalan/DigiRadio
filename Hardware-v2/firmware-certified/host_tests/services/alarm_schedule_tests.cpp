@@ -1,13 +1,14 @@
-// uses-cert: stamp-file GOLD 1B15-9FC5-E8D8-71FC
+// uses-cert: stamp-file GOLD E544-B60D-FCB7-2343
 /// @file
 /// Tests of the table of alarms and of what fires when.
 #include <gtest/gtest.h>
 
 #include <cstddef>
 #include <cstdint>
-#include <utility>
+#include <optional>
 #include <vector>
 
+#include "alarm_journal_test_constants.hpp"
 #include "alarm_test_constants.hpp"
 #include "local_time_values.hpp"
 #include "svc/alarm_schedule.hpp"
@@ -20,11 +21,11 @@ using svc::Alarm;
 using svc::AlarmSchedule;
 using svc::AlarmScheduleError;
 
-/// The position of the table.
-// uses-cert: stamp GOLD 3F83-D342-70CE-3C3F
-svc::AlarmPosition positionAt(std::size_t index)
+/// The identity with this number.
+// uses-cert: stamp GOLD 2BBE-ADC3-ED1B-064F
+svc::AlarmId idOf(std::uint32_t number)
 {
-    return *svc::AlarmPosition::make(index);
+    return *svc::AlarmId::make(number);
 }
 
 /// An alarm that turns the radio off at that hour and minute of those days.
@@ -47,14 +48,35 @@ Alarm disabledAt(int hour)
 }
 
 /// The hours of the alarms in order.
-// uses-cert: stamp GOLD EDF1-02C9-CC97-16CE
+// uses-cert: stamp GOLD E606-CDD6-54E1-4A9B
 std::vector<int> hours(const AlarmSchedule& schedule)
 {
     std::vector<int> result;
-    for (const Alarm& alarm : schedule.alarms()) {
-        result.push_back(alarm.spec().time.hour.value());
+    for (const svc::AlarmEntry& entry : schedule.entries()) {
+        result.push_back(entry.alarm.spec().time.hour.value());
     }
     return result;
+}
+
+/// The identities of the alarms in order.
+// uses-cert: stamp GOLD B1C5-8D37-A3D9-3E5A
+std::vector<std::uint32_t> ids(const AlarmSchedule& schedule)
+{
+    std::vector<std::uint32_t> result;
+    for (const svc::AlarmEntry& entry : schedule.entries()) {
+        result.push_back(entry.id.value());
+    }
+    return result;
+}
+
+/// That time of the week that starts on Monday 2027-01-04.
+// uses-cert: stamp GOLD 1599-E42A-5C20-58DE
+svc::LocalStamp stampAt(svc::Weekday weekday, int hour, int minute)
+{
+    const std::chrono::days fromMonday{static_cast<int>(weekday)};
+    const svc::LocalTime time = localAt(weekday, hour, minute);
+    return svc::LocalStamp::of(svc::LocalDay{kMondayDay} + fromMonday,
+                               time.hour, time.minute);
 }
 
 /// A schedule with alarms at hours 0, 1 and 2.
@@ -68,7 +90,7 @@ AlarmSchedule three()
     return schedule;
 }
 
-// uses-cert: stamp GOLD 3287-7467-41B6-B6B0
+// uses-cert: stamp GOLD 01CB-8D0D-3B56-FDC0
 TEST(AlarmSchedule, AddsUpToEightAlarmsInOrder)
 {
     AlarmSchedule schedule;
@@ -76,124 +98,133 @@ TEST(AlarmSchedule, AddsUpToEightAlarmsInOrder)
         EXPECT_TRUE(schedule.add(alarmAt(kHour, 0)));
     }
     EXPECT_EQ(schedule.add(alarmAt(0, 0)).error(), AlarmScheduleError::Full);
-    EXPECT_EQ(schedule.alarms().size(), kCapacity);
+    EXPECT_EQ(schedule.entries().size(), kCapacity);
 }
 
-// uses-cert: stamp GOLD 2ED0-0065-7C0C-BDF8
-TEST(AlarmSchedule, RemovesTheAlarmAtAPosition)
+// uses-cert: stamp GOLD 8D12-10AD-246D-3D71
+TEST(AlarmSchedule, GivesEveryAlarmANewIdentity)
+{
+    AlarmSchedule schedule;
+    EXPECT_TRUE(schedule.add(alarmAt(0, 0)));
+    EXPECT_TRUE(schedule.add(alarmAt(0, 0)));
+    EXPECT_EQ(ids(schedule), (std::vector<std::uint32_t>{1, 2}));
+}
+
+// uses-cert: stamp GOLD 32B6-41D9-0108-8F3E
+TEST(AlarmSchedule, RemovesByIdentityAndNeverGivesItAgain)
 {
     AlarmSchedule schedule = three();
-    EXPECT_TRUE(schedule.removeAt(positionAt(1)));
+    EXPECT_TRUE(schedule.remove(idOf(2)));
     EXPECT_EQ(hours(schedule), (std::vector<int>{0, 2}));
-    EXPECT_EQ(schedule.removeAt(positionAt(2)).error(),
-              AlarmScheduleError::NotFound);
-}
-
-// uses-cert: stamp GOLD C64E-D401-8AC2-D626
-TEST(AlarmSchedule, ReplacesTheAlarmAtAPosition)
-{
-    AlarmSchedule schedule = three();
-    EXPECT_TRUE(schedule.replaceAt(positionAt(1), alarmAt(kHour, 0)));
-    EXPECT_EQ(hours(schedule), (std::vector<int>{0, kHour, 2}));
-    EXPECT_FALSE(svc::AlarmPosition::make(kCapacity));
-    EXPECT_EQ(
-        schedule.replaceAt(positionAt(kCapacity - 1), alarmAt(0, 0)).error(),
-        AlarmScheduleError::NotFound);
-    EXPECT_EQ(hours(schedule), (std::vector<int>{0, kHour, 2}));
-}
-
-// uses-cert: stamp GOLD E25C-A815-8F8C-3D07
-TEST(AlarmSchedule, HasNothingDueWhenEmpty)
-{
-    EXPECT_FALSE(AlarmSchedule{}.due(localAt(svc::Weekday::Monday, 0, 0)));
-}
-
-// uses-cert: stamp GOLD 3F4D-976D-E513-78E3
-TEST(AlarmSchedule, IsDueOnlyInTheExactMinute)
-{
-    AlarmSchedule schedule;
-    EXPECT_TRUE(schedule.add(alarmAt(kHour, kMinute, kMondayOnly)));
-    EXPECT_EQ(schedule.due(localAt(svc::Weekday::Monday, kHour, kMinute)),
-              positionAt(0));
-    EXPECT_FALSE(
-        schedule.due(localAt(svc::Weekday::Monday, kHour, kMinute - 1)));
-    EXPECT_FALSE(
-        schedule.due(localAt(svc::Weekday::Monday, kHour, kMinute + 1)));
-    EXPECT_FALSE(schedule.due(localAt(kSunday, kHour, kMinute)));
-}
-
-// uses-cert: stamp GOLD 55DA-1FDF-B5B3-1082
-TEST(AlarmSchedule, GivesTheFirstOfTheDueAlarms)
-{
-    AlarmSchedule schedule = three();
-    EXPECT_TRUE(schedule.add(alarmAt(1, 0)));
-    EXPECT_EQ(schedule.due(localAt(svc::Weekday::Monday, 1, 0)), positionAt(1));
-}
-
-// uses-cert: stamp GOLD 45E2-E254-CA82-BB19
-TEST(AlarmSchedule, SkipsADisabledAlarmThatWouldBeDue)
-{
-    AlarmSchedule schedule;
-    EXPECT_TRUE(schedule.add(
-        disabledAt(kHour)));
-    EXPECT_FALSE(schedule.due(localAt(svc::Weekday::Monday, kHour, 0)));
+    EXPECT_EQ(schedule.remove(idOf(2)).error(), AlarmScheduleError::NotFound);
     EXPECT_TRUE(schedule.add(alarmAt(kHour, 0)));
-    EXPECT_EQ(schedule.due(localAt(svc::Weekday::Monday, kHour, 0)),
-              positionAt(1));
+    EXPECT_EQ(ids(schedule),
+              (std::vector<std::uint32_t>{1, kThirdId, kFourthId}));
 }
 
-/// Position and minutes of the next alarm, to compare them at once.
-std::pair<std::size_t, core::Delay<core::s>>
-// uses-cert: stamp GOLD B8BE-AC9F-5AD8-078F
-nextAt(const AlarmSchedule& schedule, svc::LocalTime now) {
+// uses-cert: stamp GOLD 6995-78B4-A2B3-C1A0
+TEST(AlarmSchedule, ReplacesAnAlarmAndKeepsItsIdentity)
+{
+    AlarmSchedule schedule = three();
+    EXPECT_TRUE(schedule.replace(idOf(2), alarmAt(kHour, 0)));
+    EXPECT_EQ(hours(schedule), (std::vector<int>{0, kHour, 2}));
+    EXPECT_EQ(schedule.replace(idOf(kUnknownId), alarmAt(0, 0)).error(),
+              AlarmScheduleError::NotFound);
+    EXPECT_EQ(hours(schedule), (std::vector<int>{0, kHour, 2}));
+    EXPECT_EQ(ids(schedule), (std::vector<std::uint32_t>{1, 2, kThirdId}));
+}
+
+/// Why the rows and the next identity are not a table, or nothing.
+// uses-cert: stamp GOLD F7DC-BE57-00A1-524F
+std::optional<AlarmScheduleError> restoreRefusal(
+    const std::vector<std::uint32_t>& numbers, std::uint32_t nextId)
+{
+    std::vector<svc::AlarmEntry> entries;
+    for (const std::uint32_t number : numbers) {
+        entries.push_back({idOf(number), alarmAt(kHour, 0)});
+    }
+    const auto schedule = AlarmSchedule::restore(entries, idOf(nextId));
+    return schedule ? std::nullopt : std::optional(schedule.error());
+}
+
+// uses-cert: stamp GOLD D22A-51B0-2B24-185A
+TEST(AlarmSchedule, RestoresRowsAndTheNextIdentity)
+{
+    const AlarmSchedule first = three();
+    auto restored = AlarmSchedule::restore(first.entries(), idOf(kUnknownId));
+    ASSERT_TRUE(restored);
+    EXPECT_EQ(ids(*restored), ids(first));
+    EXPECT_EQ(restored->nextId(), idOf(kUnknownId));
+    EXPECT_TRUE(restored->add(alarmAt(0, 0)));
+    EXPECT_EQ(restored->entries().back().id, idOf(kUnknownId));
+}
+
+// uses-cert: stamp GOLD F6DA-F3F5-396A-2422
+TEST(AlarmSchedule, RefusesToRestoreAWrongTable)
+{
+    EXPECT_EQ(restoreRefusal({1, 1}, kUnknownId),
+              AlarmScheduleError::Corrupt);
+    EXPECT_EQ(restoreRefusal({1, kThirdId}, kThirdId),
+              AlarmScheduleError::Corrupt);
+    EXPECT_EQ(restoreRefusal({kThirdId, 1}, 2), AlarmScheduleError::Corrupt);
+    EXPECT_EQ(restoreRefusal({kNineIds.begin(), kNineIds.end()},
+                             kUnknownId + 1),
+              AlarmScheduleError::Corrupt);
+    EXPECT_FALSE(restoreRefusal({}, 1));
+}
+
+// uses-cert: stamp GOLD 6F09-E4D8-0854-495A
+TEST(AlarmSchedule, IsFullWhenTheIdentitiesAreUsedUp)
+{
+    auto schedule = AlarmSchedule::restore({}, idOf(kLastId));
+    ASSERT_TRUE(schedule);
+    EXPECT_EQ(schedule->add(alarmAt(0, 0)).error(), AlarmScheduleError::Full);
+    EXPECT_TRUE(schedule->entries().empty());
+}
+
+/// The identity of the next alarm, 0 when there is none.
+// uses-cert: stamp GOLD FDF9-C2C8-8236-D6AC
+std::uint32_t nextAt(const AlarmSchedule& schedule, const svc::LocalStamp& now)
+{
     const auto next = schedule.next(now);
-    EXPECT_TRUE(next);
-    const svc::NextAlarm found = next.value_or(svc::NextAlarm{});
-    return {found.position.value(), found.fromNow};
+    return next ? next->id.value() : 0;
 }
 
-// uses-cert: stamp GOLD E981-B4B4-184B-219A
+// uses-cert: stamp GOLD 13C7-407D-0657-281A
 TEST(AlarmSchedule, HasNoNextAlarmWhenNoneIsEnabled)
 {
     AlarmSchedule schedule;
-    EXPECT_FALSE(schedule.next(localAt(svc::Weekday::Monday, 0, 0)));
+    EXPECT_FALSE(schedule.next(stampAt(svc::Weekday::Monday, 0, 0)));
     EXPECT_TRUE(schedule.add(
         disabledAt(kHour)));
-    EXPECT_FALSE(schedule.next(localAt(svc::Weekday::Monday, 0, 0)));
+    EXPECT_FALSE(schedule.next(stampAt(svc::Weekday::Monday, 0, 0)));
 }
 
-// uses-cert: stamp GOLD 3067-6751-6EED-BD7B
+// uses-cert: stamp GOLD 0CDF-CFE1-0352-79E8
 TEST(AlarmSchedule, NamesTheSoonestAlarm)
 {
     const AlarmSchedule schedule = three();
-    EXPECT_EQ(nextAt(schedule, localAt(svc::Weekday::Monday, 1, 0)),
-              (std::pair<std::size_t, core::Delay<core::s>>{
-                  1, core::Delay<core::s>{0}}));
-    EXPECT_EQ(nextAt(schedule, localAt(svc::Weekday::Monday, 1, 1)),
-              (std::pair<std::size_t, core::Delay<core::s>>{
-                  2, core::convertTo<core::s>(kMinutesToNextHour)}));
+    EXPECT_EQ(nextAt(schedule, stampAt(svc::Weekday::Monday, 1, 0)), 2U);
+    EXPECT_EQ(nextAt(schedule, stampAt(svc::Weekday::Monday, 1, 1)),
+              kThirdId);
 }
 
-// uses-cert: stamp GOLD 7F19-D5AF-C061-1984
+// uses-cert: stamp GOLD 6959-8CBA-CAEF-FC03
 TEST(AlarmSchedule, LooksPastTheEndOfSunday)
 {
     AlarmSchedule schedule;
     EXPECT_TRUE(schedule.add(alarmAt(kHour, kMinute, kMondayOnly)));
     EXPECT_TRUE(schedule.add(alarmAt(kHour, kMinute, kSundayOnly)));
-    EXPECT_EQ(nextAt(schedule, localAt(kSunday, kLastHour, kLastMinute)),
-              (std::pair<std::size_t, core::Delay<core::s>>{
-                  0, core::convertTo<core::s>(kMinutesFromSundayEnd)}));
+    EXPECT_EQ(nextAt(schedule, stampAt(kSunday, kLastHour, kLastMinute)), 1U);
 }
 
-// uses-cert: stamp GOLD 3BD9-F329-8F26-65AD
+// uses-cert: stamp GOLD 2612-CC21-9E45-3DE2
 TEST(AlarmSchedule, PrefersTheFirstOfTwoAtTheSameTime)
 {
     AlarmSchedule schedule;
     EXPECT_TRUE(schedule.add(alarmAt(kHour, 0)));
     EXPECT_TRUE(schedule.add(alarmAt(kHour, 0)));
-    EXPECT_EQ(nextAt(schedule, localAt(svc::Weekday::Monday, kHour, 0)),
-              (std::pair<std::size_t, core::Delay<core::s>>{
-                  0, core::Delay<core::s>{0}}));
+    EXPECT_EQ(nextAt(schedule, stampAt(svc::Weekday::Monday, kHour, 0)), 1U);
 }
 
 }  // namespace

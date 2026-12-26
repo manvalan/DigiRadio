@@ -2738,7 +2738,13 @@ add_library(svc_alarms
   ../components/services/src/alarm.cpp
   ../components/services/src/alarm_schedule.cpp
   ../components/services/src/alarm_schedule_codec.cpp
-  ../components/services/src/alarm_ramp.cpp)
+  ../components/services/src/alarm_ramp.cpp
+  ../components/services/src/alarm_local_time.cpp
+  ../components/services/src/alarm_journal.cpp
+  ../components/services/src/alarm_trigger.cpp
+  ../components/services/src/alarm_journal_codec.cpp
+  ../components/services/src/alarm_journal_store.cpp
+  ../components/services/src/alarm_store.cpp)
 target_include_directories(svc_alarms PUBLIC ../components/services/include)
 target_link_libraries(svc_alarms PUBLIC svc_stations svc_stored_volume)
 
@@ -2760,6 +2766,26 @@ add_test(NAME alarm_schedule_codec_tests COMMAND alarm_schedule_codec_tests)
 add_executable(alarm_ramp_tests services/alarm_ramp_tests.cpp)
 target_link_libraries(alarm_ramp_tests PRIVATE svc_alarms GTest::gtest_main)
 add_test(NAME alarm_ramp_tests COMMAND alarm_ramp_tests)
+
+add_executable(alarm_local_time_tests services/alarm_local_time_tests.cpp)
+target_link_libraries(alarm_local_time_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_local_time_tests COMMAND alarm_local_time_tests)
+
+add_executable(alarm_journal_tests services/alarm_journal_tests.cpp)
+target_link_libraries(alarm_journal_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_journal_tests COMMAND alarm_journal_tests)
+
+add_executable(alarm_trigger_tests services/alarm_trigger_tests.cpp)
+target_link_libraries(alarm_trigger_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_trigger_tests COMMAND alarm_trigger_tests)
+
+add_executable(alarm_replace_all_tests services/alarm_replace_all_tests.cpp)
+target_link_libraries(alarm_replace_all_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_replace_all_tests COMMAND alarm_replace_all_tests)
 # Clock and sleep timer (10.10, 10.13).
 add_library(svc_clock
   ../components/services/src/rome_time.cpp
@@ -5339,3 +5365,33 @@ target_include_directories(safe_restart_upload_tests PRIVATE boot_core
 target_link_libraries(safe_restart_upload_tests PRIVATE ble_maint
   recovery_shell GTest::gtest_main)
 add_test(NAME safe_restart_upload_tests COMMAND safe_restart_upload_tests)
+
+add_executable(alarm_journal_codec_tests
+  services/alarm_journal_codec_tests.cpp)
+target_link_libraries(alarm_journal_codec_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_journal_codec_tests COMMAND alarm_journal_codec_tests)
+
+add_executable(alarm_journal_store_tests
+  services/alarm_journal_store_tests.cpp)
+target_link_libraries(alarm_journal_store_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_journal_store_tests COMMAND alarm_journal_store_tests)
+
+add_executable(alarm_store_tests services/alarm_store_tests.cpp)
+target_link_libraries(alarm_store_tests PRIVATE svc_alarms GTest::gtest_main)
+add_test(NAME alarm_store_tests COMMAND alarm_store_tests)
+
+add_executable(alarm_store_replace_all_tests
+  services/alarm_store_replace_all_tests.cpp)
+target_link_libraries(alarm_store_replace_all_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_store_replace_all_tests
+  COMMAND alarm_store_replace_all_tests)
+
+find_package(Threads REQUIRED)
+add_executable(alarm_store_thread_tests
+  services/alarm_store_thread_tests.cpp)
+target_link_libraries(alarm_store_thread_tests PRIVATE svc_alarms
+  GTest::gtest_main Threads::Threads)
+add_test(NAME alarm_store_thread_tests COMMAND alarm_store_thread_tests)
