@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6826-C65F-AA36-F4C2
+// uses-cert: stamp-file GOLD C667-DA6C-5ACE-3F59
 /// @file
 /// Host tests that each mixer command fits in its timeout, its worst
 /// failure and repair included. They live here: the waits are of dsp_core
@@ -185,6 +185,51 @@ TEST(CommandTiming, AChangeOfCurveEndsInTheCurveTimeout)
     EXPECT_LE(needed, dsp_ports::kCurveCommandTimeout);
     EXPECT_GT(needed + dsp_ports::test::kCommandSlack,
               dsp_ports::kCurveCommandTimeout);
+}
+
+/// The five bands of the profile, each away from flat.
+// uses-cert: stamp GOLD 719D-FFDE-4A67-DF3B
+dsp::ProfileBands everyProfileBand()
+{
+    dsp::ProfileBands bands;
+    for (std::size_t band = 0; band < bands.stages.size(); ++band) {
+        bands.stages[band] = dsp::EqBandSetting::make(
+            dsp_ports::test::kProfileCentresHz[band],
+            dsp_ports::test::kProfileQ,
+            dsp_ports::test::kProfileGainsDb[band]).value();
+    }
+    return bands;
+}
+
+/// The bands of the profile over the flat sound, failing on that transfer
+/// (none for 0).
+// uses-cert: stamp GOLD 7EBD-0BE9-D086-4AB8
+std::pair<std::chrono::microseconds, std::size_t> profileCost(
+    std::size_t failing)
+{
+    TimedBench bench;
+    bench.desk.adopt(
+        dsp::mixer::factoryScene(dsp::mixer::FactoryScene::Radio));
+    if (failing != 0) {
+        bench.chip.bus.failOnCall(failing);
+    }
+    const auto done = bench.features.change(everyProfileBand());
+    EXPECT_EQ(done.has_value(), failing == 0);
+    return {bench.cost(), bench.transfers()};
+}
+
+/// The profile of the app changes the bands as the curve command does: the
+/// same wait serves both.
+// uses-cert: stamp GOLD 7E08-025A-2D4B-051F
+TEST(CommandTiming, AChangeOfBandsFromTheProfileEndsInTheCurveTimeout)
+{
+    auto [worst, transfers] = profileCost(0);
+    for (std::size_t at = 1; at <= transfers; ++at) {
+        worst = std::max(worst, profileCost(at).first);
+    }
+    const auto needed = needOf(worst);
+    RecordProperty("need_us", static_cast<int>(needed.count()));
+    EXPECT_LE(needed, dsp_ports::kCurveCommandTimeout);
 }
 
 // uses-cert: stamp GOLD 8378-8F9B-7606-65E1
