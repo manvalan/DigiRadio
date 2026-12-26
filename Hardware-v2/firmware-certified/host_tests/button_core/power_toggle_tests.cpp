@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AED2-FE5A-DCE4-58A8
+// uses-cert: stamp-file GOLD 5490-4640-0428-62AD
 /// @file
 /// Host tests of the touch: which way it goes, what it asks, when it is
 /// dropped or refused.
@@ -132,4 +132,94 @@ TEST(PowerToggle, AStopThatFindsItOffIsStillAnOff)
     rig.stop.answer = api::ListenStopped::AlreadyOff;
 
     EXPECT_EQ(rig.toggle.onTap(kTouched), ToggleOutcome::TurnedOff);
+}
+
+/// A radio the app put in standby is silent by a person's choice: the
+/// touch makes it play, it does not switch it off.
+// uses-cert: stamp GOLD D481-571F-06C1-A95A
+TEST(PowerToggle, WithTheRadioInStandbyItWakesAndPlays)
+{
+    ToggleRig rig;
+    rig.domain.now = power::AnalogState::On;
+    rig.listening.stands = power::ListeningState::Idle;
+    rig.listening.holding = true;
+    rig.start.answer = api::ListenStart::AlreadyOn;
+
+    EXPECT_EQ(rig.toggle.onTap(kTouched), ToggleOutcome::Woke);
+
+    EXPECT_EQ(rig.log, (Calls{"start", "wake"}));
+    EXPECT_EQ(rig.start.asked, commands::Channel::Button);
+}
+
+/// A wake the selector refuses is said and nothing else is asked.
+// uses-cert: stamp GOLD D03C-CA41-5501-B24D
+TEST(PowerToggle, AWakeThatFailsIsSaidAndStopsThere)
+{
+    ToggleRig rig;
+    rig.domain.now = power::AnalogState::On;
+    rig.listening.holding = true;
+    rig.listening.answer = std::unexpected(button::WakeRefusal::Failed);
+
+    EXPECT_EQ(rig.toggle.onTap(kTouched), ToggleOutcome::Failed);
+
+    EXPECT_EQ(rig.log, (Calls{"start", "wake"}));
+}
+
+/// A sound held by a cut that did not finish keeps the standby, and the
+/// touch says so rather than a failure.
+// uses-cert: stamp GOLD 7B35-15E8-D0E9-23A5
+TEST(PowerToggle, ASoundHeldByAnUnfinishedCutIsSaidAsHeld)
+{
+    ToggleRig rig;
+    rig.domain.now = power::AnalogState::On;
+    rig.listening.holding = true;
+    rig.listening.answer = std::unexpected(button::WakeRefusal::SoundHeld);
+
+    EXPECT_EQ(rig.toggle.onTap(kTouched), ToggleOutcome::RefusedHeld);
+
+    EXPECT_EQ(rig.log, (Calls{"start", "wake"}));
+}
+
+/// A restart that refuses the start keeps the standby: the radio stays
+/// silent until it reboots.
+// uses-cert: stamp GOLD E0B0-5321-DF79-F2AA
+TEST(PowerToggle, BeforeARestartTheStandbyIsNotLeft)
+{
+    ToggleRig rig;
+    rig.domain.now = power::AnalogState::On;
+    rig.listening.holding = true;
+    rig.start.answer = std::unexpected(PlatformError::RestartPending);
+
+    EXPECT_EQ(rig.toggle.onTap(kTouched), ToggleOutcome::RefusedRestart);
+
+    EXPECT_EQ(rig.log, Calls{"start"});
+}
+
+/// The mute of a stop holds the standby too: a touch then is the start
+/// that ends the stop, not a wake.
+// uses-cert: stamp GOLD 1773-B6A7-01E2-69A7
+TEST(PowerToggle, TheMuteOfAStopIsNotTheStandbyOfTheApp)
+{
+    ToggleRig rig;
+    rig.domain.now = power::AnalogState::On;
+    rig.listening.stands = power::ListeningState::Stopping;
+    rig.listening.holding = true;
+
+    EXPECT_EQ(rig.toggle.onTap(kTouched), ToggleOutcome::TurnedOn);
+
+    EXPECT_EQ(rig.log, Calls{"start"});
+}
+
+/// During an update the standby is not left either.
+// uses-cert: stamp GOLD B73A-EAB1-49B7-36BE
+TEST(PowerToggle, DuringAnUpdateTheStandbyStays)
+{
+    ToggleRig rig;
+    rig.domain.now = power::AnalogState::On;
+    rig.listening.holding = true;
+    rig.update.receiving = true;
+
+    EXPECT_EQ(rig.toggle.onTap(kTouched), ToggleOutcome::RefusedOta);
+
+    EXPECT_TRUE(rig.log.empty());
 }

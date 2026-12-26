@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0CA0-0BAB-9A6D-1802
+// uses-cert: stamp-file GOLD 7B39-8CAA-E5F1-C6BA
 /// @file
 /// Host tests of the touch of the button over the real starter, stopper,
 /// analog control and gate.
@@ -10,6 +10,7 @@
 
 #include "../button_core/toggle_fakes.hpp"
 #include "composition/idle_off_keeper.hpp"
+#include "composition/standby_wake.hpp"
 #include "listen_rig.hpp"
 #include "power/listening_constants.hpp"
 
@@ -23,8 +24,11 @@ namespace {
 constexpr auto kMuting =
     kSettled + core::Delay<core::ms>{power::kQuietSettle.value() / 2};
 
+/// Well after the mute of a stop asked at kSettled.
+constexpr auto kLater = kSettled + power::kQuietSettle + power::kQuietSettle;
+
 /// The toggle over the starter and the stopper of the listening rig.
-// uses-cert: stamp GOLD 750B-3132-86E6-7185
+// uses-cert: stamp GOLD 46FB-05F2-3A5B-3059
 struct TouchRig : listen_test::ListenRig {
     /// Whether an update is being received.
     button_test::FakeUpdate update{};
@@ -35,9 +39,11 @@ struct TouchRig : listen_test::ListenRig {
     /// The real view of the listening.
     composition::IdleOffKeeper keeper{
         {control, speaker, ledger, supply, domain.battery, update}, quiet};
+    /// The standby of the app, for a touch.
+    composition::StandbyWake wake{ledger};
     /// The toggle under test.
     button::PowerToggle toggle{
-        {starter, stopper, control, update, keeper}};
+        {starter, stopper, control, update, keeper, wake}};
 
     /// Switches on, settles and touches the radio off: the mute runs.
     // uses-cert: stamp GOLD 78DE-1E44-8365-4496
@@ -116,4 +122,46 @@ TEST(ButtonTouch, DuringTheMuteBeforeARestartTheStopStillRuns)
     rig.runTheStop();
 
     EXPECT_EQ(rig.log, (std::vector<std::string>{"mute", "off"}));
+}
+
+/// The app put the radio in standby: a touch leaves it and the radio
+/// plays, it is not switched off.
+// uses-cert: stamp GOLD 6A8E-6776-7A12-92BB
+TEST(ButtonTouch, ARadioTheAppHoldsInStandbyWakesAtATouch)
+{
+    TouchRig rig;
+    rig.control.log = &rig.log;
+    EXPECT_EQ(rig.toggle.onTap(kAsked), ToggleOutcome::TurnedOn);
+    rig.starter.tick(kSettled);
+    ASSERT_TRUE(rig.ledger.enter());
+    ASSERT_TRUE(rig.ledger.held());
+
+    EXPECT_EQ(rig.toggle.onTap(kSettled), ToggleOutcome::Woke);
+
+    rig.starter.tick(kLater);
+
+    EXPECT_FALSE(rig.ledger.held());
+    EXPECT_EQ(rig.log, (std::vector<std::string>{"mute", "unmute"}));
+    EXPECT_EQ(rig.control.ons, 1);
+    EXPECT_TRUE(rig.listening());
+}
+
+/// A stop whose cut failed leaves the domain on and the standby held by
+/// the mute: a touch starts and leaves the standby, and the radio plays,
+/// as a start of the app would.
+// uses-cert: stamp GOLD F075-4B24-665E-9A81
+TEST(ButtonTouch, AfterACutThatFailedATouchTakesTheRadioBack)
+{
+    TouchRig rig;
+    rig.control.log = &rig.log;
+    rig.touchItOff();
+    rig.control.broken = true;
+    rig.runTheStop();
+
+    EXPECT_EQ(rig.toggle.onTap(kLater), ToggleOutcome::Woke);
+    rig.starter.tick(kLater);
+
+    EXPECT_FALSE(rig.ledger.held());
+    EXPECT_EQ(rig.control.state(kLater).state, power::AnalogState::On);
+    EXPECT_TRUE(rig.listening());
 }

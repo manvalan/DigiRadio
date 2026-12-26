@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3FD-CD9D-4419-540A
+// uses-cert: stamp-file GOLD 54A6-05E8-9761-FEAB
 /// @file
 /// The touch of the button over the stop and the start of a person.
 #include "button/power_toggle.hpp"
@@ -21,22 +21,51 @@ ToggleOutcome refusalOf(platform::PlatformError error) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8E83-C586-F15D-E168
+// uses-cert: stamp GOLD 76E1-F9D7-0CC7-682C
 PowerToggle::PowerToggle(const TogglePorts& ports) noexcept : ports_{ports}
 {
 }
 
-// uses-cert: stamp GOLD 3F1C-E399-0DA4-BAB9
+// uses-cert: stamp GOLD E499-EE60-DA25-85AE
 ToggleOutcome PowerToggle::onTap(core::Instant<core::ms> now)
 {
     if (ports_.update.inProgress()) {
         return ToggleOutcome::RefusedOta;
     }
+    if (heldByTheApp(now)) {
+        return wake(now);
+    }
     return wantsOff(now) ? switchOff(now) : switchOn(now);
 }
 
+/// The mute of a stop holds the standby too: that one is not the app's.
+// uses-cert: stamp GOLD 2C39-F363-BB6C-4C98
+bool PowerToggle::heldByTheApp(core::Instant<core::ms> now) const
+{
+    return ports_.standby.held() &&
+           ports_.listening.view(now).state !=
+               power::ListeningState::Stopping;
+}
+
+// uses-cert: stamp GOLD EF53-4219-2664-4C6E
+ToggleOutcome PowerToggle::wake(core::Instant<core::ms> now)
+{
+    // The start first: a restart that refuses it keeps the radio silent.
+    const auto asked =
+        ports_.start.start(std::nullopt, commands::Channel::Button, now);
+    if (!asked) {
+        return refusalOf(asked.error());
+    }
+    const auto left = ports_.standby.wake();
+    if (left) {
+        return ToggleOutcome::Woke;
+    }
+    return left.error() == WakeRefusal::SoundHeld ? ToggleOutcome::RefusedHeld
+                                                  : ToggleOutcome::Failed;
+}
+
 /// A radio still on while it mutes to stop counts as off for a touch.
-// uses-cert: stamp GOLD 564B-BC96-FF19-8F03
+// uses-cert: stamp GOLD 84C5-2BC2-1B99-3302
 bool PowerToggle::wantsOff(core::Instant<core::ms> now) const
 {
     return ports_.analog.state(now).state == power::AnalogState::On &&
@@ -44,7 +73,7 @@ bool PowerToggle::wantsOff(core::Instant<core::ms> now) const
                power::ListeningState::Stopping;
 }
 
-// uses-cert: stamp GOLD 7470-3012-97A3-EB7B
+// uses-cert: stamp GOLD 8E49-F95F-C318-A49C
 ToggleOutcome PowerToggle::switchOn(core::Instant<core::ms> now)
 {
     const auto asked =
@@ -52,7 +81,7 @@ ToggleOutcome PowerToggle::switchOn(core::Instant<core::ms> now)
     return asked ? ToggleOutcome::TurnedOn : refusalOf(asked.error());
 }
 
-// uses-cert: stamp GOLD 0201-464D-5F30-C0F5
+// uses-cert: stamp GOLD 3671-EAED-DDE0-71FF
 ToggleOutcome PowerToggle::switchOff(core::Instant<core::ms> now)
 {
     const auto asked = ports_.stop.stop(commands::Channel::Button, now);
