@@ -69,6 +69,7 @@ idf_component_register(SRCS
     "src/cell_override.cpp"
     "src/cell_read.cpp"
     "src/muted_maintenance.cpp"
+    "src/command_clock.cpp"
     "src/u14_gate.cpp"
     "src/u14_writer_session.cpp"
     "src/u14_service.cpp"

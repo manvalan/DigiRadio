@@ -938,6 +938,7 @@ add_library(dsp_core
   ../components/dsp_core/src/cell_override.cpp
   ../components/dsp_core/src/cell_read.cpp
   ../components/dsp_core/src/muted_maintenance.cpp
+  ../components/dsp_core/src/command_clock.cpp
   ../components/dsp_core/src/u14_gate.cpp
   ../components/dsp_core/src/u14_writer_session.cpp
   ../components/dsp_core/src/u14_service.cpp
@@ -1046,6 +1047,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_service_start_tests.cpp
   dsp_core/audio_controls_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
+  dsp_core/command_clock_tests.cpp
   dsp_core/bridge_exchange_tests.cpp
   dsp_core/bridge_session_tests.cpp
   dsp_core/bridge_tick_tests.cpp
