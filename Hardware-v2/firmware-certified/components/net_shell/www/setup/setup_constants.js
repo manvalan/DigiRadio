@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4236-7C3D-FB42-70B0
+// uses-cert: stamp-file GOLD 1EF8-0E51-92D3-A3F2
 /// @file
 /// Values and words of the setup page.
 "use strict";
@@ -20,7 +20,8 @@
       saved: "Salvato. La radio si collega senza riavvio; ricollega il " +
           "telefono alla rete di casa. Se tra un minuto la rete DigiRadio " +
           "c'è ancora, la password è sbagliata: riprova.",
-      busy: "La radio è occupata. Riprova tra poco.",
+      busy: "La radio è occupata: sta aggiornando il recupero o il " +
+          "firmware. Riprova tra qualche minuto.",
       failed: "Non salvato. Riprova.",
       noAnswer: "La radio non risponde. Resta sulla rete DigiRadio e riprova.",
       reasons: Object.freeze({
