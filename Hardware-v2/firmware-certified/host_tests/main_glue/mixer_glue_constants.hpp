@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F774-5A3E-F084-24D4
+// uses-cert: stamp-file GOLD 0C63-FA86-1045-5108
 /// @file
 /// Values of the tests of the composed mixer route.
 #pragma once
@@ -92,5 +92,8 @@ constexpr char kOnlyEsp32[] =
     R"({"id":"radio","level_db":-80}]})";
 constexpr char kEveryInputClosed[] =
     R"({"inputs":[{"id":"radio","level_db":-80}]})";
+/// The radio input opened again.
+constexpr char kReopenRadio[] =
+    R"({"inputs":[{"id":"radio","level_db":0}]})";
 
 }  // namespace app_test

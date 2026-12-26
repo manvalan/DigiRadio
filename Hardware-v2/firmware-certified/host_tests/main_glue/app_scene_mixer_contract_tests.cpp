@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ACAE-50C6-D558-F70E
+// uses-cert: stamp-file GOLD 7054-8E83-C578-C972
 /// @file
 /// The mixer route of program v6 over what main/ composes: the route, the v6
 /// adapter, the recording port and the DSP task on a fake chip.
@@ -252,4 +252,53 @@ TEST(AppSceneMixerContract, TheBluetoothInputIsUnavailableOnBothRoutes)
     EXPECT_EQ(recalled.status, boot::HttpStatus::Conflict);
     EXPECT_EQ(recalled.body, app_test::kNoBluetoothBody);
     EXPECT_EQ(scened.shown(), now);
+}
+
+/// Under a hold, an input cannot be reopened when every input is closed.
+// uses-cert: stamp GOLD 7803-7654-DFAF-8145
+TEST(AppSceneMixerContract, AHeldSoundReopensNoInputWhenAllAreClosed)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    ASSERT_EQ(scened.put(app_test::kEveryInputClosed).status,
+              boot::HttpStatus::Ok);
+    scened.radio.chip.bench.hold.hold(dsp::HoldReason::Standby);
+    const auto closed = scened.shown();
+
+    const auto held = scened.put(app_test::kReopenRadio);
+
+    EXPECT_EQ(held.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(held.body, heldBody("standby", closed));
+    EXPECT_EQ(scened.shown(), closed);
+}
+
+/// With every input closed and no hold the mixer route opens one again.
+// uses-cert: stamp GOLD B6E1-FA6C-68AD-F36A
+TEST(AppSceneMixerContract, AnInputIsReopenedWhenAllAreClosed)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    ASSERT_EQ(scened.put(app_test::kEveryInputClosed).status,
+              boot::HttpStatus::Ok);
+
+    const auto put = scened.put(app_test::kReopenRadio);
+
+    EXPECT_EQ(put.status, boot::HttpStatus::Ok) << put.body;
+    EXPECT_TRUE(shows(scened.shown(), app_test::kRadioShownAvailable))
+        << scened.shown();
+}
+
+/// With every input closed and no hold the mixer route still moves the
+/// speaker level, which asks the chip read of the volume.
+// uses-cert: stamp GOLD F645-44C7-E6F6-48BE
+TEST(AppSceneMixerContract, TheSpeakerIsMovedWhenAllInputsAreClosed)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    ASSERT_EQ(scened.put(app_test::kEveryInputClosed).status,
+              boot::HttpStatus::Ok);
+
+    const auto put = scened.put(app_test::kRaiseSpeaker);
+
+    EXPECT_EQ(put.status, boot::HttpStatus::Ok) << put.body;
 }

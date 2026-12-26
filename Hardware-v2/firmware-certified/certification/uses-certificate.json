@@ -28,7 +28,7 @@
       "gold": 4758
     },
     "function": {
-      "gold": 18490
+      "gold": 18494
     }
   },
   "failures": {},
@@ -594350,11 +594350,11 @@
       "language": "cpp",
       "lines": [
         2,
-        404
+        425
       ],
-      "sha256": "8c7eac8128f10030ba39517eb8bb17fe415a815380de21975d5caf4308d430c9",
+      "sha256": "e82776f643c7f04cefcb4867e7bb2d060fe4ab3008f8f8968d86a07f84324f83",
       "metrics": {
-        "length_lines": 374,
+        "length_lines": 394,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -594365,7 +594365,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C826-2A0D-78F2-87E8",
+      "stamp": "CE13-6BDF-644F-5A80",
       "children": [
         {
           "kind": "function",
@@ -595380,6 +595380,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "FE90-09D7-DF9D-FBE5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoundGate,ForgetsTheVolumeOfADeadCoreWithEveryInputClosedWhileHeld)",
+          "path": "host_tests/dsp_core/sound_gate_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            410,
+            425
+          ],
+          "sha256": "251a1ab83dbd60739a80bb330ddaac50c40f0e2037331eae98bdfe474b8df1d6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A51C-D527-7411-B8DD",
           "children": []
         }
       ]
@@ -631883,11 +631918,11 @@
       "language": "cpp",
       "lines": [
         2,
-        255
+        304
       ],
-      "sha256": "0025ce29b3827ea48f252d526d53799d6f4b857d8cb8bf76542b0ba3c8a6aeb0",
+      "sha256": "ad85e60ecd7a55401fd38f754cc1f1ccbe33fa017912ae35559c62d8fcc1aab4",
       "metrics": {
-        "length_lines": 236,
+        "length_lines": 282,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -631898,7 +631933,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "ACAE-50C6-D558-F70E",
+      "stamp": "7054-8E83-C578-C972",
       "children": [
         {
           "kind": "class",
@@ -632520,6 +632555,111 @@
           "level": "gold",
           "certified": true,
           "stamp": "1502-F038-CCA6-B753",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AppSceneMixerContract,AHeldSoundReopensNoInputWhenAllAreClosed)",
+          "path": "host_tests/main_glue/app_scene_mixer_contract_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            259,
+            273
+          ],
+          "sha256": "eca58980e9cc3e0683828779648a1bcbff115bb239bee6c78ff349781e3b65f2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7803-7654-DFAF-8145",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AppSceneMixerContract,AnInputIsReopenedWhenAllAreClosed)",
+          "path": "host_tests/main_glue/app_scene_mixer_contract_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            277,
+            289
+          ],
+          "sha256": "6d818529d453746b575852adde90dc92c3f51e2c99c0960862ef982146997d63",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B6E1-FA6C-68AD-F36A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AppSceneMixerContract,TheSpeakerIsMovedWhenAllInputsAreClosed)",
+          "path": "host_tests/main_glue/app_scene_mixer_contract_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            294,
+            304
+          ],
+          "sha256": "0a88cd5fad9209926100c7ca3165237630aec65096292a98367f5a6222f418d8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F645-44C7-E6F6-48BE",
           "children": []
         }
       ]
@@ -634293,11 +634433,11 @@
       "language": "cpp",
       "lines": [
         2,
-        96
+        99
       ],
-      "sha256": "baa16842eec3243be5fa1d5f0188c62ff0ba43cb95b9dc0ec18edf043a6159c4",
+      "sha256": "bb8fb50a3773c3c93b1aca896ca943993bc04c08f8b4a781bcd5ffb05a058898",
       "metrics": {
-        "length_lines": 95,
+        "length_lines": 98,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -634308,7 +634448,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F774-5A3E-F084-24D4",
+      "stamp": "0C63-FA86-1045-5108",
       "children": []
     },
     {
@@ -873975,5 +874115,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "7919-A3B2-EEF0-5D3A"
+  "certificate_id": "374F-8200-1CAD-3F3C"
 }

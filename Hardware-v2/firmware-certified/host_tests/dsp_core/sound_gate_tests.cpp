@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C826-2A0D-78F2-87E8
+// uses-cert: stamp-file GOLD CE13-6BDF-644F-5A80
 /// @file
 /// Host tests of the one gate of the sound: the reasons, the rule and what
 /// the DSP task refuses.
@@ -401,4 +401,25 @@ TEST(SoundGate, KnowsTheVolumeWithEveryInputClosedWhileHeld)
         DspError::HeldStandby);
     EXPECT_EQ(bench.served(dsp::SetVolumeDb{kBelowStart}).error(),
         DspError::HeldStandby);
+}
+
+/// With every input closed, a core that stopped answering leaves the volume
+/// unknown: the chip is not read on its word, and under a hold even a lower
+/// volume is refused.
+// uses-cert: stamp GOLD A51C-D527-7411-B8DD
+TEST(SoundGate, ForgetsTheVolumeOfADeadCoreWithEveryInputClosedWhileHeld)
+{
+    TaskBench bench;
+    bench.preload(dsp::test::kInputRadioLeftCell,
+                  dsp::test::kClosedInputWord);
+    bench.task.tick();
+    ASSERT_TRUE(bench.snapshot.latest().audio);
+    bench.hold.hold(HoldReason::Standby);
+    bench.serve(dsp::test::kCoreStatusAddress, 0);
+    static_cast<void>(bench.served(dsp::Mute{}));
+    EXPECT_FALSE(bench.snapshot.latest().audio);
+    const auto before = bench.board.bus.writes().size();
+    EXPECT_EQ(bench.served(dsp::SetVolumeDb{kGateLower}).error(),
+        DspError::HeldStandby);
+    EXPECT_EQ(bench.board.bus.writes().size(), before);
 }
