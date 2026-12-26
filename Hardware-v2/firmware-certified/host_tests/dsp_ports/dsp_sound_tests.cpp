@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9878-7F94-C42B-2E29
+// uses-cert: stamp-file GOLD 67BF-501A-1764-9726
 /// @file
 /// Host tests of the writable sound section, against a published status and
 /// against the real DSP task.
@@ -139,7 +139,7 @@ TEST(DspSound, RefusesWhatCannotBeMade)
 }
 
 /// Loading and crossing the bands takes the board longer than the bench
-/// says: an answer after 300 ms is still in time.
+/// says: an answer after 550 ms is still in time.
 // uses-cert: stamp GOLD 5404-F50C-016D-A72E
 TEST(DspSound, AProfileWithNewBandsAnswersInTime)
 {

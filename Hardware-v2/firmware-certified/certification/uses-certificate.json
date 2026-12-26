@@ -28,7 +28,7 @@
       "gold": 4730
     },
     "function": {
-      "gold": 18354
+      "gold": 18356
     }
   },
   "failures": {},
@@ -599408,11 +599408,11 @@
       "language": "cpp",
       "lines": [
         2,
-        248
+        264
       ],
-      "sha256": "b3b637a9049680b21fb83e926e4bf9cbde6810c9ca780b6f28b35c668e73fc09",
+      "sha256": "6f3b480ef596de68fb8700699e542569de95ffffe27b9186f13c42467b7e386c",
       "metrics": {
-        "length_lines": 228,
+        "length_lines": 242,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -599423,7 +599423,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5AF7-216A-4415-9E43",
+      "stamp": "1972-0CEE-F10E-3651",
       "children": [
         {
           "kind": "function",
@@ -599734,12 +599734,82 @@
         },
         {
           "kind": "function",
-          "name": "TEST(AudioControlAdapter,ShowsThePublishedStatus)",
+          "name": "TEST(AudioControlAdapter,ASlowSourceCommandIsStillInTime)",
           "path": "host_tests/dsp_ports/audio_control_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
             122,
-            130
+            126
+          ],
+          "sha256": "3a748e059d3d2d5e8ffc57dc855763d08c7ca07bedbe9f36588f0670696af330",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FCF1-9EFB-0446-CE8E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AudioControlAdapter,ASlowVolumeCommandIsStillInTime)",
+          "path": "host_tests/dsp_ports/audio_control_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            130,
+            134
+          ],
+          "sha256": "f4884a78d5fda3bb80d02804b99451e924e2b77237c33f34f221d4c2b5cf2a1d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5192-6ECA-6037-5A5F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AudioControlAdapter,ShowsThePublishedStatus)",
+          "path": "host_tests/dsp_ports/audio_control_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            138,
+            146
           ],
           "sha256": "c8e22933438be38937d623b5e9284d48ab9cf1456a81eb1ee9ed97a6b3f8ff76",
           "metrics": {
@@ -599773,8 +599843,8 @@
           "path": "host_tests/dsp_ports/audio_control_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            135,
-            145
+            151,
+            161
           ],
           "sha256": "0b273a2784e6b550f13c0883dbda69257bd51f4abcf5a8bb1061f6caec01fa9e",
           "metrics": {
@@ -599808,8 +599878,8 @@
           "path": "host_tests/dsp_ports/audio_control_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            149,
-            162
+            165,
+            178
           ],
           "sha256": "cb035ebb9194a782f717a83f66b0aab6a31600371f9410b5a794b3e730b54787",
           "metrics": {
@@ -599843,8 +599913,8 @@
           "path": "host_tests/dsp_ports/audio_control_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            166,
-            172
+            182,
+            188
           ],
           "sha256": "a70aaa63258d37499422536b725154177b1a389000063ab0f975657ca7a9620a",
           "metrics": {
@@ -599878,8 +599948,8 @@
           "path": "host_tests/dsp_ports/audio_control_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            176,
-            182
+            192,
+            198
           ],
           "sha256": "0121de0a62107d115a2e486e50523771fd1ed4f3faa73853939c015b3f1c1e7b",
           "metrics": {
@@ -599913,8 +599983,8 @@
           "path": "host_tests/dsp_ports/audio_control_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            186,
-            198
+            202,
+            214
           ],
           "sha256": "fca57b8495c11274d8a60fa3504bf918c81b249b7973d1345d2cff768bb06772",
           "metrics": {
@@ -599948,8 +600018,8 @@
           "path": "host_tests/dsp_ports/audio_control_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            202,
-            211
+            218,
+            227
           ],
           "sha256": "b42088c640ba62f0b0b45b7e3f5a66be8c011ef078a4a92c548fdcdd468fecb6",
           "metrics": {
@@ -599983,8 +600053,8 @@
           "path": "host_tests/dsp_ports/audio_control_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            215,
-            226
+            231,
+            242
           ],
           "sha256": "c952aec65669f33a7deedcb0c60fd10a34dbe69a0648441235cdf887d0d3c433",
           "metrics": {
@@ -600018,8 +600088,8 @@
           "path": "host_tests/dsp_ports/audio_control_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            230,
-            234
+            246,
+            250
           ],
           "sha256": "5a5159aa9af3ad4286d73067012f5a693978a8405195f5f9f4b8e68c6863ff5f",
           "metrics": {
@@ -600053,8 +600123,8 @@
           "path": "host_tests/dsp_ports/audio_control_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            238,
-            248
+            254,
+            264
           ],
           "sha256": "cfb82dd376ee185ee364c990c0521500cf669a6a92d104e6958b8c58d1859cd5",
           "metrics": {
@@ -602470,11 +602540,11 @@
       "language": "cpp",
       "lines": [
         2,
-        142
+        146
       ],
-      "sha256": "c0c9d715e7f509f99ae05130af885a32cb4538223a5428f7452ab88f68c6e2c7",
+      "sha256": "d9eb756211ddf5fe9e0c1315ec3653d5d49f27af23b49f4a7465877950ef62f3",
       "metrics": {
-        "length_lines": 141,
+        "length_lines": 145,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -602485,7 +602555,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D136-453F-17BC-11F5",
+      "stamp": "F38B-275B-997F-35E1",
       "children": []
     },
     {
@@ -602497,7 +602567,7 @@
         2,
         236
       ],
-      "sha256": "833f7566c3eb6f284eb081db7258bc32e3959c721d4079a074b0c940288301fd",
+      "sha256": "4a5f8e26a13d093eb36058cb93fb03fdcd33a4cd91f929782c6fe37529b2796b",
       "metrics": {
         "length_lines": 219,
         "max_line_width": 79,
@@ -602510,7 +602580,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9878-7F94-C42B-2E29",
+      "stamp": "67BF-501A-1764-9726",
       "children": [
         {
           "kind": "class",
@@ -867915,5 +867985,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "A405-C9A7-D2B4-362D"
+  "certificate_id": "0080-0650-E12E-B385"
 }

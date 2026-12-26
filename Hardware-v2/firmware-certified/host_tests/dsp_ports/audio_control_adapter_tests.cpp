@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AF7-216A-4415-9E43
+// uses-cert: stamp-file GOLD 1972-0CEE-F10E-3651
 /// @file
 /// Host tests of the audio control over the DSP task.
 
@@ -115,6 +115,22 @@ TEST(AudioControlAdapter, AVolumeCommandWaitsTheVolumeTime)
     EXPECT_EQ(appliedWhenLate(api::AudioSource::Radio,
                               dsp_ports::test::kPastVolumeWait),
               std::unexpected(PortFailure::Timeout));
+}
+
+/// A change of source that takes most of the route time is still in time.
+// uses-cert: stamp GOLD FCF1-9EFB-0446-CE8E
+TEST(AudioControlAdapter, ASlowSourceCommandIsStillInTime)
+{
+    EXPECT_TRUE(appliedWhenLate(api::AudioSource::Bluetooth,
+                                dsp_ports::test::kSlowRouteAnswer));
+}
+
+/// A volume that takes most of the volume time is still in time.
+// uses-cert: stamp GOLD 5192-6ECA-6037-5A5F
+TEST(AudioControlAdapter, ASlowVolumeCommandIsStillInTime)
+{
+    EXPECT_TRUE(appliedWhenLate(api::AudioSource::Radio,
+                                dsp_ports::test::kSlowVolumeAnswer));
 }
 
 /// The profile is the published status.
