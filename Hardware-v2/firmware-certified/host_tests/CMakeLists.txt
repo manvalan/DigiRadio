@@ -2129,7 +2129,8 @@ add_library(svc_stations
   ../components/services/src/station_list.cpp
   ../components/services/src/station_blob_codec.cpp
   ../components/services/src/station_store.cpp
-  ../components/services/src/tune_target_codec.cpp)
+  ../components/services/src/tune_target_codec.cpp
+  ../components/services/src/station_index.cpp)
 target_include_directories(svc_stations PUBLIC ../components/services/include)
 target_link_libraries(svc_stations PUBLIC core radio_core)
 
@@ -2142,6 +2143,11 @@ add_executable(station_store_tests services/station_store_tests.cpp)
 target_link_libraries(station_store_tests PRIVATE svc_stations
   GTest::gtest_main)
 add_test(NAME station_store_tests COMMAND station_store_tests)
+
+add_executable(station_index_tests services/station_index_tests.cpp)
+target_link_libraries(station_index_tests PRIVATE svc_stations
+  GTest::gtest_main)
+add_test(NAME station_index_tests COMMAND station_index_tests)
 
 add_executable(station_tests services/station_tests.cpp)
 target_link_libraries(station_tests PRIVATE svc_stations GTest::gtest_main)
