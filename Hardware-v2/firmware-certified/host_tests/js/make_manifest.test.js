@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D75-3A8A-B112-DF15
+// uses-cert: stamp-file GOLD 48F0-AFA9-4CD7-3AFC
 // The release tool: the manifest it writes from a .bin.
 "use strict";
 const test = require("node:test");
@@ -376,4 +376,30 @@ test("a trial drops a released digest that leaves approved", () => {
     { approved: previous, released: [previous.at(-1)] }).trial);
   assert.strictEqual(none.released, undefined);
   assert.strictEqual(none.released_by, undefined);
+});
+
+// Runs the tool with --notes-file on the given text, written as name.
+// uses-cert: stamp GOLD D0DA-9CDA-A443-B8AD
+const withNotes = (bytes, name = "note-v1.3.0.txt") => release(makeImage(), {
+  files: { [name]: bytes }, extra: ["--notes-file", `@${name}`] });
+
+// uses-cert: stamp GOLD 9835-82C2-F7C9-5F9A
+test("--notes-file names the whole notes and their sha", () => {
+  const notes = Buffer.from("Tutte le note.\nàèìòù");
+  const run = withNotes(notes);
+  assert.strictEqual(run.status, 0, run.errors);
+  const manifest = JSON.parse(run.text);
+  assert.strictEqual(manifest.notes, "Più stabile.");
+  assert.strictEqual(manifest.notes_url, `${base}note-v1.3.0.txt`);
+  assert.strictEqual(manifest.notes_sha256, sha(notes));
+});
+
+// uses-cert: stamp GOLD ED5E-B2AA-B7A5-26E9
+test("notes too large, not UTF-8 or in another folder are refused", () => {
+  refused(withNotes(Buffer.alloc(DR.limits.notesFileBytes + 1, 0x6e)),
+    /note/);
+  refused(withNotes(Buffer.from([0xc3, 0x28])), /UTF-8/);
+  refused(withNotes(Buffer.from("x"), "altra/note.txt"), /cartella/);
+  refused(afterPublished(makeImage(), ["--trial", "--notes-file", "x"]),
+    /--trial/);
 });

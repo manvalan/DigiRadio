@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 85D3-E3AA-F8A4-5875
+// uses-cert: stamp-file GOLD 7B7E-A820-E23B-4716
 // Writes manifest.json, next to the .bin, for a release of the firmware:
 //   node tools/release/make_manifest.js <image.bin> <version> <notes> <url>
 //        [--released <who said yes, and when>]
@@ -20,6 +20,9 @@
 // only the digest of the image added first to "approved", so that Michele's
 // board can try the image while no radio is offered it. It needs
 // --previous; <notes> and <url> are then not used.
+// --notes-file names the whole notes, a UTF-8 file next to the .bin served
+// from the same folder, as "notes_url" with its "notes_sha256": <notes> is
+// then the summary that radios and pages before v0.14.2 show.
 // The image is read and checked with the same code as the update page, so
 // that no value is copied by hand. Nothing is published.
 "use strict";
@@ -37,14 +40,16 @@ const DR = globalThis.DR;
 const usage = "Uso: make_manifest.js <immagine.bin> <versione> <note> <url>" +
   " [--released <riferimento al sì>]" +
   " [--recovery <recupero.bin> <versione>] [--previous <manifest.json>]" +
-  " [--trial]";
+  " [--trial] [--notes-file <note.txt>]";
 // Each flag, with the names of the values that follow it.
 const flags = Object.freeze({
   "--released": ["releasedBy"],
   "--recovery": ["recoveryBinary", "recoveryVersion"],
   "--previous": ["previous"],
   "--trial": [],
+  "--notes-file": ["notesFile"],
 });
+const { notesMember } = require("./notes_file.js");
 const { approvedList, releasedList } = require("./manifest_lists.js");
 const plainVersion = /^v\d+\.\d+\.\d+$/;
 
@@ -154,7 +159,7 @@ function approvedAfter(digest, previous) {
 }
 
 // The members of the manifest of the image, in the order they are written.
-// uses-cert: stamp GOLD 4C97-AFDA-93ED-5224
+// uses-cert: stamp GOLD 31DB-E6BB-AF2C-DCA6
 function membersOf(image, { version, notes, url, releasedBy, extra }) {
   const digest = approvalOf(image, version);
   const approved = approvedAfter(digest, extra.previous);
@@ -167,6 +172,7 @@ function membersOf(image, { version, notes, url, releasedBy, extra }) {
     sha256: DR.sha256Hex(image),
     url,
     notes,
+    ...extra.notes,
     approved,
     ...releaseOf({ digest, approved, previous: extra.previous?.parsed },
       version, releasedBy),
@@ -224,7 +230,7 @@ function optionsOf(extra) {
 
 // The flags that go together: a trial is made over the manifest on the
 // site and releases nothing.
-// uses-cert: stamp GOLD 90CE-2EF3-DAA9-510B
+// uses-cert: stamp GOLD 7980-8DB2-9FF3-CDF5
 function checkFlags(options) {
   if (!options.given.has("--trial")) {
     return;
@@ -233,8 +239,9 @@ function checkFlags(options) {
     fail("--trial vuole --previous, il manifest del sito.");
   }
   if (options.releasedBy !== undefined ||
-      options.recoveryBinary !== undefined) {
-    fail("--trial non va con --released né con --recovery.");
+      options.recoveryBinary !== undefined ||
+      options.notesFile !== undefined) {
+    fail("--trial non va con --released, --recovery o --notes-file.");
   }
 }
 
@@ -259,8 +266,15 @@ function keepWithdrawal(binary, previous) {
   console.log(`Ritiro: ritiro/${DR.config.manifestName} sha256 ${sha}`);
 }
 
+// The members naming the whole notes; none without --notes-file.
+// uses-cert: stamp GOLD F0F3-75C6-A162-8B02
+function notesOf(options, folder) {
+  return options.notesFile === undefined ? {} :
+    notesMember(options.notesFile, options.binary, folder);
+}
+
 // The text of the manifest asked, and the name it is saved under.
-// uses-cert: stamp GOLD 09C3-F8DD-19EF-AD1E
+// uses-cert: stamp GOLD D0EA-917C-DFF8-F2A1
 function manifestOf(image, { version, notes, folder, url }, options) {
   const previous = previousOf(options);
   if (options.given.has("--trial")) {
@@ -270,16 +284,17 @@ function manifestOf(image, { version, notes, folder, url }, options) {
   return { previous, name: DR.config.manifestName,
     text: checkedText(membersOf(image, { version, notes, url,
       releasedBy: options.releasedBy, extra: { previous,
-        recovery: recoveryMember(options, folder, previous) } })) };
+        recovery: recoveryMember(options, folder, previous),
+        notes: notesOf(options, folder) } })) };
 }
 
-// uses-cert: stamp GOLD 45FE-16F3-F437-450B
+// uses-cert: stamp GOLD 49FA-B67E-931A-52B3
 function write(args) {
   const [binary, version, notes, folder, ...extra] = args;
   if (folder === undefined) {
     fail(usage);
   }
-  const options = optionsOf(extra);
+  const options = { ...optionsOf(extra), binary };
   checkFlags(options);
   if (!folder.endsWith("/")) {
     fail("L'indirizzo deve finire con \"/\".");
