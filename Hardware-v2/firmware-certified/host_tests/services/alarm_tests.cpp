@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE1B-4DBF-9ED5-E9F6
+// uses-cert: stamp-file GOLD E90F-EF79-7025-6C67
 /// @file
 /// Tests of one alarm and of its limits.
 #include <gtest/gtest.h>
@@ -233,6 +233,17 @@ TEST(Alarm, NeverFiresWhenDisabled)
     spec.state = svc::AlarmState::Disabled;
     EXPECT_FALSE(Alarm::create(spec)->timeUntil(
         localAt(svc::Weekday::Monday, kHour, kMinute)));
+}
+
+// uses-cert: stamp GOLD 1E90-D709-4CD4-62B5
+TEST(Alarm, OccursOnItsDaysOnlyEvenWhenDisabled)
+{
+    AlarmSpec spec = at(kHour, kMinute, kMondayAndSunday);
+    spec.state = svc::AlarmState::Disabled;
+    const auto alarm = Alarm::create(spec);
+    EXPECT_EQ(alarm->occursOn(svc::Weekday::Monday), svc::AlarmOccursOn::Yes);
+    EXPECT_EQ(alarm->occursOn(kSunday), svc::AlarmOccursOn::Yes);
+    EXPECT_EQ(alarm->occursOn(kSaturday), svc::AlarmOccursOn::No);
 }
 
 }  // namespace
