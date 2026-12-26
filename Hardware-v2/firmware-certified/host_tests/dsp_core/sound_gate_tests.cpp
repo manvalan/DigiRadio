@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE13-6BDF-644F-5A80
+// uses-cert: stamp-file GOLD 47B0-8B6A-0B82-61BF
 /// @file
 /// Host tests of the one gate of the sound: the reasons, the rule and what
 /// the DSP task refuses.
@@ -422,4 +422,19 @@ TEST(SoundGate, ForgetsTheVolumeOfADeadCoreWithEveryInputClosedWhileHeld)
     EXPECT_EQ(bench.served(dsp::SetVolumeDb{kGateLower}).error(),
         DspError::HeldStandby);
     EXPECT_EQ(bench.board.bus.writes().size(), before);
+}
+
+/// A volume the first read could not take is read again by the next tick,
+/// also while the effects were read: an alarm does not find it unknown.
+// uses-cert: stamp GOLD 4494-0EB2-9DB8-9A29
+TEST(SoundGate, AVolumeUnreadAtTheStartIsReadByTheNextTick)
+{
+    TaskBench bench;
+    bench.preload(dsp::test::kMasterVolLeftCellV6, dsp::test::kFloatingWord);
+    bench.task.tick();
+    ASSERT_FALSE(bench.snapshot.latest().audio);
+    bench.preload(dsp::test::kMasterVolLeftCellV6, dsp::test::kStartWord);
+    bench.hold.hold(HoldReason::Standby);
+
+    EXPECT_TRUE(bench.served(dsp::SetVolumeDb{dsp::test::kGateLower}));
 }

@@ -28,7 +28,7 @@
       "gold": 4764
     },
     "function": {
-      "gold": 18511
+      "gold": 18512
     }
   },
   "failures": {},
@@ -594655,11 +594655,11 @@
       "language": "cpp",
       "lines": [
         2,
-        425
+        440
       ],
-      "sha256": "e82776f643c7f04cefcb4867e7bb2d060fe4ab3008f8f8968d86a07f84324f83",
+      "sha256": "0b173059c8d69aa4f09521be17d50a6c4958fb194390e7b8222e21dc3e51fe0b",
       "metrics": {
-        "length_lines": 394,
+        "length_lines": 408,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -594670,7 +594670,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CE13-6BDF-644F-5A80",
+      "stamp": "47B0-8B6A-0B82-61BF",
       "children": [
         {
           "kind": "function",
@@ -595720,6 +595720,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "A51C-D527-7411-B8DD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoundGate,AVolumeUnreadAtTheStartIsReadByTheNextTick)",
+          "path": "host_tests/dsp_core/sound_gate_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            430,
+            440
+          ],
+          "sha256": "18627db2cc79a67215ca5a4bc9bf7acae77e3eeae6f9cd996d6fa76d9a9fc5f6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4494-0EB2-9DB8-9A29",
           "children": []
         }
       ]
@@ -874893,5 +874928,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "BC14-8563-72C5-8B93"
+  "certificate_id": "55A7-40C7-3D5F-46C5"
 }
