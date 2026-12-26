@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4169
+      "gold": 4172
     },
     "class": {
-      "gold": 4739
+      "gold": 4743
     },
     "function": {
-      "gold": 18426
+      "gold": 18434
     }
   },
   "failures": {},
@@ -85490,6 +85490,58 @@
     },
     {
       "kind": "module",
+      "name": "components/composition/include/composition/late_signal_meter.hpp",
+      "path": "components/composition/include/composition/late_signal_meter.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        30
+      ],
+      "sha256": "7ad904d5c55f231f5f7daa59f22f17f538164192d818edff3174d036000525d1",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "BDF2-C469-0617-95C3",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::LateSignalMeter",
+          "path": "components/composition/include/composition/late_signal_meter.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            28
+          ],
+          "sha256": "5852320afcf4a71316e08405c2bdda668a07c88a89751b6959ee8faf985907b0",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2AA4-A56F-8030-D6FD",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/composition/include/composition/late_sound_hold.hpp",
       "path": "components/composition/include/composition/late_sound_hold.hpp",
       "language": "cpp",
@@ -89665,6 +89717,123 @@
               "level": "gold",
               "certified": true,
               "stamp": "4C72-0448-625C-DB1D",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/composition/src/late_signal_meter.cpp",
+      "path": "components/composition/src/late_signal_meter.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        24
+      ],
+      "sha256": "af03dd249f1cebd5f69edd2f4a62469c86dbd116fb6cd4fabc13eec0f825f311",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "32D3-3788-04B7-BC0D",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::LateSignalMeter",
+          "path": "components/composition/src/late_signal_meter.cpp",
+          "language": "cpp",
+          "lines": [
+            9,
+            22
+          ],
+          "sha256": "0898c5041345d302595bb42d2b042d0d0471ba5b54d8add7493a1c05e151b3c9",
+          "metrics": {
+            "length_lines": 13
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "88B1-5973-A935-C23D",
+          "children": [
+            {
+              "kind": "function",
+              "name": "composition::LateSignalMeter::attach",
+              "path": "components/composition/src/late_signal_meter.cpp",
+              "language": "cpp",
+              "lines": [
+                9,
+                12
+              ],
+              "sha256": "7f4a4b9b6be44b8b5a9463e4a49b13f27fb8447a054d0f5b8ff21a64633c6875",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E0AF-71B4-4880-B7B4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::LateSignalMeter::quality",
+              "path": "components/composition/src/late_signal_meter.cpp",
+              "language": "cpp",
+              "lines": [
+                16,
+                22
+              ],
+              "sha256": "4b432138ec69d9f7067fb70a45cded513cb934525a4671e9b950bc69a533148b",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FD08-FD06-313D-0CFB",
               "children": []
             }
           ]
@@ -523650,6 +523819,296 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/composition/late_signal_meter_tests.cpp",
+      "path": "host_tests/composition/late_signal_meter_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        87
+      ],
+      "sha256": "619d81f86ecdc74ec81dcd9769273b90d4454833a42eee6e666d71dea7768e32",
+      "metrics": {
+        "length_lines": 78,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6862-8674-DA1D-5711",
+      "children": [
+        {
+          "kind": "class",
+          "name": "FakeMeter",
+          "path": "host_tests/composition/late_signal_meter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            26
+          ],
+          "sha256": "58846bb51a2208ae1722fcf1bed6e78c8b7c1ccc5bd12de5919366e1bb85b6d6",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CC20-53BA-813B-2063",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FakeMeter::quality",
+              "path": "host_tests/composition/late_signal_meter_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                25
+              ],
+              "sha256": "1cd8a63c9e05ead258646b4c083c9c9b183834ddd0dcf22b20ee2f66333e8246",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 44,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C136-80F2-7830-2E15",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "OffMeter",
+          "path": "host_tests/composition/late_signal_meter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            38
+          ],
+          "sha256": "c3d3cbda2cf6fd72aec496bafcf06644b46ee5576802ec3873d66daa037dbed4",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7466-8254-44C7-1B48",
+          "children": [
+            {
+              "kind": "function",
+              "name": "OffMeter::quality",
+              "path": "host_tests/composition/late_signal_meter_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                37
+              ],
+              "sha256": "46042750a9431802fc0c3b2386f5130675a2e42356f5448f4a1acedd25a67338",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4375-0464-63EC-5F5A",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateSignalMeter,ReadingIsUnavailableBeforeTheRadioExists)",
+          "path": "host_tests/composition/late_signal_meter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            48
+          ],
+          "sha256": "170d6aae35484ab11f4cab58ea2ed7b0864165b9d9ada5886c76f17d3a6a22f0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D59C-F333-A3F0-007F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateSignalMeter,ReadingComesFromTheAttachedMeter)",
+          "path": "host_tests/composition/late_signal_meter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            62
+          ],
+          "sha256": "c32e22a0003cb07f541f022bf85d8aea6c387168b2deb38039efe635c6ee7d70",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9519-5DBE-CC35-DC8F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateSignalMeter,RefusalOfTheMeterIsPassedOn)",
+          "path": "host_tests/composition/late_signal_meter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            72
+          ],
+          "sha256": "378b6cc6adb8e2bbf5d5f2e19a30ccd5c0f7ee9d58ddd098687b448f1f59d2bf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "85B7-6474-DC22-18EF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateSignalMeter,ReadersAfterTheAttachSeeTheMeter)",
+          "path": "host_tests/composition/late_signal_meter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            87
+          ],
+          "sha256": "f52b89ff8912b8da022c1de5cbf6d33f703b3e03f2268cddc13f245bf03c7a6e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C1DB-4EB0-DC7C-B81A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/composition/late_tuner_control_tests.cpp",
       "path": "host_tests/composition/late_tuner_control_tests.cpp",
       "language": "cpp",
@@ -870827,5 +871286,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "A412-6474-DDC5-0989"
+  "certificate_id": "FF1C-FD1B-A965-1373"
 }
