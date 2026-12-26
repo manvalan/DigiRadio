@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 687C-F153-F843-D8E1
+// uses-cert: stamp-file GOLD DB47-B9C2-F65B-A981
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -159,6 +159,31 @@ TEST(FsHealth, ShowsHowFarAFormatHasGone)
               std::string::npos);
 }
 
+/// The three shapes a client reads: no format, a format at its first
+/// instant, a format half way.
+// uses-cert: stamp GOLD B571-4EDC-8BF7-5F7D
+TEST(FsHealth, FixesTheThreeShapesOfTheFormat)
+{
+    FsSnapshot snapshot;
+    snapshot.state = FsState::Formatting;
+    const auto formatOf = [&snapshot] {
+        const std::string json =
+            storage_health::renderFsMember(snapshot, {.now = kReadAt});
+        const auto from = json.find(R"("format":)");
+        return json.substr(from, json.find(R"(,"format_error")") - from);
+    };
+    EXPECT_EQ(formatOf(), R"("format":null)");
+    snapshot.format.startedAt = kReadAt;
+    EXPECT_EQ(formatOf(),
+              R"("format":{"done":null,"total":null,"elapsed_s":0})");
+    snapshot.format.progress =
+        storage::FormatProgress::make(storage_test::kBlocksInAll / 2,
+                                      storage_test::kBlocksInAll)
+            .value();
+    EXPECT_EQ(formatOf(),
+              R"("format":{"done":128,"total":256,"elapsed_s":0})");
+}
+
 /// A report left over without the Formatting state is not shown.
 // uses-cert: stamp GOLD 8508-2300-DAFB-9737
 TEST(FsHealth, ShowsNoFormatOutsideTheFormatting)
@@ -273,22 +298,44 @@ TEST(BootOtaStateTest, FollowsTheBootFlag)
     EXPECT_EQ(state.activity(), storage::OtaActivity::Running);
 }
 
-// uses-cert: stamp GOLD 70CD-3138-19E9-4448
-TEST(FsControlTest, MapsTheRefusalsToPortFailures)
+// uses-cert: stamp GOLD 2A1E-253F-A5D0-B88E
+TEST(FsControlTest, NamesEachRefusalOfTheService)
 {
-    const auto command = platform::CommandAuthority::fromCommand(
-        platform_test::CommandKeyForTests::make(),
-        platform::CommandSource::Http);
+    const auto command = power_test::command();
     Rig rig;
     storage_health::FsControl control{rig.service};
     EXPECT_EQ(control.requestFormat(command).error(),
-              api::PortFailure::Unavailable);
+              api::FsFormatRefusal::Unavailable);
     rig.boot(storage_test::kGd25q128Answer);
     EXPECT_EQ(control.requestFormat(command).error(),
-              api::PortFailure::Rejected);
+              api::FsFormatRefusal::VolumeMounted);
 }
 
-// uses-cert: stamp GOLD CC2D-5621-DA4A-6496
+/// A second request, an update and a command that is not a person's are
+/// each named.
+// uses-cert: stamp GOLD A3C0-45D7-0823-ED61
+TEST(FsControlTest, NamesARequestThatCannotRunNow)
+{
+    Rig rig;
+    rig.volume.mountResult =
+        std::unexpected{platform::PlatformError::Driver};
+    rig.boot(storage_test::kGd25q128Answer);
+    storage_health::FsControl control{rig.service};
+    const auto alarm = platform::CommandAuthority::fromCommand(
+        platform_test::CommandKeyForTests::make(),
+        platform::CommandSource::Alarm);
+    EXPECT_EQ(control.requestFormat(alarm).error(),
+              api::FsFormatRefusal::NotAPerson);
+    rig.ota.running = true;
+    EXPECT_EQ(control.requestFormat(power_test::command()).error(),
+              api::FsFormatRefusal::OtaInProgress);
+    rig.ota.running = false;
+    ASSERT_TRUE(control.requestFormat(power_test::command()));
+    EXPECT_EQ(control.requestFormat(power_test::command()).error(),
+              api::FsFormatRefusal::AlreadyRunning);
+}
+
+// uses-cert: stamp GOLD 5C77-8F76-7FD0-B5B9
 TEST(FsControlTest, NamesARefusalOnALowBattery)
 {
     const auto command = platform::CommandAuthority::fromCommand(
@@ -301,7 +348,7 @@ TEST(FsControlTest, NamesARefusalOnALowBattery)
     rig.window.hold = storage::FormatHold::LowPower;
     storage_health::FsControl control{rig.service};
     EXPECT_EQ(control.requestFormat(command).error(),
-              api::PortFailure::BatteryLow);
+              api::FsFormatRefusal::BatteryLow);
 }
 
 // uses-cert: stamp GOLD 1E44-6EFF-F95B-98B2
@@ -319,12 +366,12 @@ TEST(FsControlTest, TakesTheFormatOfAMissingVolume)
 }
 
 /// Before the filesystem exists there is nothing to format.
-// uses-cert: stamp GOLD 07CA-51F0-8427-2D30
+// uses-cert: stamp GOLD DFF2-8381-03F7-649B
 TEST(LateFsControlTest, IsUnavailableUntilAttached)
 {
     storage_health::LateFsControl late;
     EXPECT_EQ(late.requestFormat(power_test::command()).error(),
-              api::PortFailure::Unavailable);
+              api::FsFormatRefusal::Unavailable);
 }
 
 /// A written U3 that does not mount waits for a person; their format

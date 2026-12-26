@@ -14,7 +14,7 @@ namespace api {
 /// for a format and answers 202; the outcome shows in the health. 400
 /// invalid_json or not_confirmed, 403 refused, 409 rejected, 503
 /// unavailable.
-// uses-cert: stamp GOLD 2879-2CB9-E50C-ED75
+// uses-cert: stamp GOLD 78E9-DDF7-B66E-9351
 class FsFormatEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the parts, which must outlive the endpoint.
