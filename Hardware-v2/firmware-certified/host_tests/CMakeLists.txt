@@ -3087,6 +3087,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/dsp_words_reading.cpp
   ../components/dsp_ports/src/eq_preset_store.cpp
   ../components/dsp_ports/src/factory_sound.cpp
+  ../components/dsp_ports/src/held_errors.cpp
   ../components/dsp_ports/src/level_meters_adapter.cpp
   ../components/dsp_ports/src/mixer_adapter.cpp
   ../components/dsp_ports/src/equalizer_adapter.cpp
@@ -3123,6 +3124,7 @@ add_executable(dsp_ports_tests
   dsp_ports/end_to_end_tests.cpp
   dsp_ports/level_meters_adapter_tests.cpp
   dsp_ports/factory_sound_tests.cpp
+  dsp_ports/held_errors_tests.cpp
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/mixer_adapter_tests.cpp
