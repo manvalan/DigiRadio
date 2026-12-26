@@ -5203,6 +5203,15 @@ target_link_libraries(button_resume_tests PRIVATE composition compose_lib
   svc_sleep svc_source button_core GTest::gtest_main)
 add_test(NAME button_resume_tests COMMAND button_resume_tests)
 
+# A touch that wakes the standby of the app, over the real gate.
+add_executable(button_wake_tests composition/button_wake_tests.cpp)
+target_include_directories(button_wake_tests PRIVATE power_core
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}/services)
+target_link_libraries(button_wake_tests PRIVATE composition compose_lib
+  svc_sleep svc_source button_core GTest::gtest_main)
+add_test(NAME button_wake_tests COMMAND button_wake_tests)
+
 # The interrupt of the BOOT button over its seam, the test as interrupt.
 target_sources(boot_shell_logic PRIVATE
   ../components/boot_shell/src/idf_button_edges.cpp)

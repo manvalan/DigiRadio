@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4176
+      "gold": 4177
     },
     "class": {
-      "gold": 4743
+      "gold": 4744
     },
     "function": {
-      "gold": 18456
+      "gold": 18462
     }
   },
   "failures": {},
@@ -520313,6 +520313,269 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/composition/button_wake_tests.cpp",
+      "path": "host_tests/composition/button_wake_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        97
+      ],
+      "sha256": "8d0061ccdcf1f04c5bd3cbd45a41ed4f8ab5d9338cfaa521bddd1fd6164c5061",
+      "metrics": {
+        "length_lines": 97,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7E06-5DD3-D99D-1DD5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "HeldRig",
+          "path": "host_tests/composition/button_wake_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            45
+          ],
+          "sha256": "740938abfb13c6c58239d698fcd85ba0bec5b10edaaecb11b878b2a243d25557",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 3,
+            "length_lines": 22,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F26B-35B9-B7F6-89E5",
+          "children": [
+            {
+              "kind": "function",
+              "name": "HeldRig::standbyOfTheApp",
+              "path": "host_tests/composition/button_wake_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                32
+              ],
+              "sha256": "e3b5129ec16f2e9e729f584c449984ad94b57d2f07de0daa4b774e3246ddfb06",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 36,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A4EC-2A46-456E-D4EA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "HeldRig::unmuteAnswers",
+              "path": "host_tests/composition/button_wake_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                38
+              ],
+              "sha256": "ef624f7ccb8d85de35ac80ec14a1862f62a4789e0658f1191312556d02eda4c1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 47,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C6CC-CDAD-0F2D-D9E6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "HeldRig::unmutesAsked",
+              "path": "host_tests/composition/button_wake_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                41,
+                44
+              ],
+              "sha256": "1c0ec9afc67ae57552cfb22c49b64d98ffb4f95b5c01ac2d59f0967337ba6871",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D93F-412D-38A1-8B0E",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonWake,AHeldSoundIsSaidAndTheNextTouchTriesAgain)",
+          "path": "host_tests/composition/button_wake_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            64
+          ],
+          "sha256": "f6386c541d3d95be952949e1ec598055a0f15041093e186fe35f1ba010dfd520",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CD14-929A-2607-EC1F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonWake,ABrokenUnmuteFailsAndTheNextTouchWakes)",
+          "path": "host_tests/composition/button_wake_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            81
+          ],
+          "sha256": "3c75a67a32dcde21505c966d9d405929c5ff2f6c2d628f692f6c63da0aa1272a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5D72-088E-C69C-94A5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonWake,AHeldSoundNeverOpensTheOutput)",
+          "path": "host_tests/composition/button_wake_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            85,
+            97
+          ],
+          "sha256": "5faa72198d2657c8f8d31dd43887e2d0ad5e80705ce84c0a1ee604065741b471",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3098-8B5C-E39D-D5AD",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/composition/chip_identity_source_tests.cpp",
       "path": "host_tests/composition/chip_identity_source_tests.cpp",
       "language": "cpp",
@@ -872187,5 +872450,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "12B3-78E6-7A78-1F62"
+  "certificate_id": "1F69-7A30-EA54-E0D6"
 }
