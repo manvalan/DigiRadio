@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 486B-B619-F89C-3C3E
+// uses-cert: stamp-file GOLD B250-3FCF-1276-49E7
 /// @file
 /// Host tests of the words and of the timing of the button.
 
@@ -10,7 +10,7 @@
 using button::ToggleOutcome;
 
 // The six words of the health card, one per outcome.
-// uses-cert: stamp GOLD 0660-69AD-98C0-52A0
+// uses-cert: stamp GOLD CAB3-9776-747B-3E4A
 TEST(ButtonWords, EveryOutcomeHasItsWord)
 {
     EXPECT_EQ(button::wordOf(ToggleOutcome::None), "none");
@@ -20,11 +20,13 @@ TEST(ButtonWords, EveryOutcomeHasItsWord)
     EXPECT_EQ(button::wordOf(ToggleOutcome::RefusedRestart),
               "restart_pending");
     EXPECT_EQ(button::wordOf(ToggleOutcome::Failed), "failed");
+    EXPECT_EQ(button::wordOf(ToggleOutcome::RefusedBattery),
+              "battery_critical");
 }
 
-// uses-cert: stamp GOLD B9AD-97D8-F947-6673
+// uses-cert: stamp GOLD 971F-B192-FAC8-84AE
 TEST(ButtonWords, OneWordForEachOutcome)
 {
     EXPECT_EQ(button::kToggleWords.size(),
-              static_cast<std::size_t>(ToggleOutcome::Failed) + 1);
+              static_cast<std::size_t>(ToggleOutcome::RefusedBattery) + 1);
 }
