@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3ED-1949-B0E2-16FD
+// uses-cert: stamp-file GOLD 5F22-ED3D-DD33-3B1F
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -42,9 +42,9 @@ constexpr std::chrono::milliseconds kSceneCommandTimeout{700};
 /// of the profile (command_timing_tests): ten stages loaded and read back,
 /// the cross of the banks and, failing, the way back, with the tick that
 /// takes the command: 177 ms on the bench. A board takes longer than the
-/// bench says, by an amount not measured: 400 ms is provisional until the
+/// bench says, by an amount not measured: 700 ms is provisional until the
 /// longest command time is read on a board.
-constexpr std::chrono::milliseconds kCurveCommandTimeout{400};
+constexpr std::chrono::milliseconds kCurveCommandTimeout{700};
 
 /// Longest wait for a correction (command_timing_tests): the mute, eight
 /// stages and, failing, the old correction again, with the tick that takes
