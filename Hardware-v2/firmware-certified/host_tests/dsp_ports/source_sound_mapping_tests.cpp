@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E13-FB1D-28A1-4889
+// uses-cert: stamp-file GOLD DA1B-6DFE-E27D-BDF6
 /// @file
 /// Host tests of the translation of a sound profile into the DSP command.
 
@@ -167,7 +167,7 @@ TEST(SourceSoundMapping, MapsEveryCause)
 }
 
 /// A held sound keeps its reason, in the order of the held causes.
-// uses-cert: stamp GOLD 15F2-CEAD-93D4-5924
+// uses-cert: stamp GOLD 90DF-F020-A4B8-FBB9
 TEST(SourceSoundMapping, AHeldSoundKeepsItsReason)
 {
     using dsp::DspError;
@@ -183,4 +183,5 @@ TEST(SourceSoundMapping, AHeldSoundKeepsItsReason)
         EXPECT_TRUE(svc::isHeld(failure));
     }
     EXPECT_FALSE(svc::isHeld(SinkError::Failed));
+    EXPECT_FALSE(svc::isHeld(SinkError::Rejected));
 }
