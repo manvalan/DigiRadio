@@ -1,0 +1,89 @@
+// uses-cert: stamp-file GOLD 3DD3-9BF3-8755-452A
+/// @file
+/// Host tests of the source selector leaving the standby: a refused or
+/// failed reopening keeps its cause and is still owed.
+#include <gtest/gtest.h>
+
+#include <expected>
+
+#include "source_selector_fixture.hpp"
+#include "svc/source_selector.hpp"
+
+namespace {
+
+using svc::AudioSource;
+using svc::SourceError;
+using svc_test::Answer;
+using svc_test::Call;
+using svc_test::CallLog;
+using svc_test::SourceSelectorFixture;
+
+/// An unmute the chip refuses because the sound is held keeps its cause:
+/// whoever left the standby learns that the sound is held, not that the
+/// driver failed.
+// uses-cert: stamp GOLD 0CCB-F3B4-6E16-D503
+TEST_F(SourceSelectorFixture, AHeldUnmuteOnLeaveKeepsItsCause)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    mute_.unmuteAnswer = std::unexpected(SourceError::HeldStandby);
+
+    const auto left = selector_.leave();
+
+    ASSERT_FALSE(left.has_value());
+    EXPECT_TRUE(svc::isHeld(left.error()));
+}
+
+/// A leave whose unmute failed is still owed: the next leave sends the
+/// unmute again instead of saying the standby is over with the output shut.
+// uses-cert: stamp GOLD 41ED-ABAC-652B-4B73
+TEST_F(SourceSelectorFixture, ALeaveAfterAFailedUnmuteUnmutesAgain)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    mute_.unmuteAnswer = std::unexpected(SourceError::HeldStandby);
+    static_cast<void>(selector_.leave());
+    mute_.unmuteAnswer = Answer{};
+    log_.clear();
+
+    EXPECT_TRUE(selector_.leave().has_value());
+
+    EXPECT_EQ(log_, CallLog{Call::Unmute});
+}
+
+/// After a refused leave nothing opens the output behind the standby: the
+/// same source asked again sends no unmute.
+// uses-cert: stamp GOLD 2C78-E656-C86A-FE38
+TEST_F(SourceSelectorFixture, ARefusedLeaveLeavesTheOutputShut)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    mute_.unmuteAnswer = std::unexpected(SourceError::HeldStopping);
+    ASSERT_FALSE(selector_.leave().has_value());
+    mute_.unmuteAnswer = Answer{};
+    log_.clear();
+
+    EXPECT_TRUE(selector_.select(AudioSource::Fm).has_value());
+
+    EXPECT_EQ(log_, CallLog{});
+}
+
+/// An unmute that failed for the bus is told as a failed unmute, and the
+/// next leave asks it again.
+// uses-cert: stamp GOLD 1D8A-2C49-EA1E-7363
+TEST_F(SourceSelectorFixture, ABrokenUnmuteOnLeaveIsAFailedUnmuteStillOwed)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    mute_.unmuteAnswer = std::unexpected(SourceError::MuteFailed);
+    EXPECT_EQ(selector_.leave(),
+              std::unexpected(SourceError::UnmuteFailed));
+    mute_.unmuteAnswer = Answer{};
+    log_.clear();
+
+    EXPECT_TRUE(selector_.leave().has_value());
+
+    EXPECT_EQ(log_, CallLog{Call::Unmute});
+}
+
+}  // namespace

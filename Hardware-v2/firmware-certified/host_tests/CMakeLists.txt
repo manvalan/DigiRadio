@@ -2221,7 +2221,8 @@ add_library(svc_source
 target_include_directories(svc_source PUBLIC ../components/services/include)
 target_link_libraries(svc_source PUBLIC core radio_core)
 
-add_executable(source_selector_tests services/source_selector_tests.cpp)
+add_executable(source_selector_tests services/source_selector_tests.cpp
+  services/source_selector_leave_tests.cpp)
 target_link_libraries(source_selector_tests PRIVATE svc_source
   svc_playback GTest::gtest_main)
 add_test(NAME source_selector_tests COMMAND source_selector_tests)
