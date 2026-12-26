@@ -56,7 +56,7 @@ struct TogglePorts {
 
 /// Turns a touch into the same stop or start the app asks. It has no
 /// sequence of its own.
-// uses-cert: stamp GOLD 0F2B-CDA8-4D03-1E36
+// uses-cert: stamp GOLD F685-40BC-C30C-B14B
 class PowerToggle {
 public:
     /// Takes the ports; touches nothing.

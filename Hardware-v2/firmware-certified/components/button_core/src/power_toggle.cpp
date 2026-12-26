@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54A6-05E8-9761-FEAB
+// uses-cert: stamp-file GOLD FB39-B473-6E49-311F
 /// @file
 /// The touch of the button over the stop and the start of a person.
 #include "button/power_toggle.hpp"
@@ -47,7 +47,7 @@ bool PowerToggle::heldByTheApp(core::Instant<core::ms> now) const
                power::ListeningState::Stopping;
 }
 
-// uses-cert: stamp GOLD EF53-4219-2664-4C6E
+// uses-cert: stamp GOLD AB9B-BF21-8711-6693
 ToggleOutcome PowerToggle::wake(core::Instant<core::ms> now)
 {
     // The start first: a restart that refuses it keeps the radio silent.
@@ -55,6 +55,11 @@ ToggleOutcome PowerToggle::wake(core::Instant<core::ms> now)
         ports_.start.start(std::nullopt, commands::Channel::Button, now);
     if (!asked) {
         return refusalOf(asked.error());
+    }
+    // A start that reopened the sound itself left the standby: no second
+    // unmute goes to the chip.
+    if (!ports_.standby.held()) {
+        return ToggleOutcome::Woke;
     }
     const auto left = ports_.standby.wake();
     if (left) {

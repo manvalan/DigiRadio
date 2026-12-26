@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 27C5-391B-A92F-5396
+// uses-cert: stamp-file GOLD 7810-35B8-AE26-743D
 /// @file
 /// Host tests of the touch of the button over the real starter, stopper,
 /// analog control and gate.
@@ -149,7 +149,7 @@ TEST(ButtonTouch, ARadioTheAppHoldsInStandbyWakesAtATouch)
 /// A stop whose cut failed leaves the domain on and the sound held. The
 /// start of a touch lifts the holds and reopens, as a start of the app
 /// does, before the standby is left: the unmute is never refused.
-// uses-cert: stamp GOLD FAC7-C10F-9023-4A3D
+// uses-cert: stamp GOLD 5A18-3148-325D-72B7
 TEST(ButtonTouch, AfterACutThatFailedTheStartLiftsTheHoldsFirst)
 {
     TouchRig rig;
@@ -163,8 +163,8 @@ TEST(ButtonTouch, AfterACutThatFailedTheStartLiftsTheHoldsFirst)
     EXPECT_EQ(rig.toggle.onTap(kLater), ToggleOutcome::Woke);
 
     EXPECT_FALSE(rig.asleep.held);
-    EXPECT_EQ(rig.log, (std::vector<std::string>{"mute", "off", "unmute",
-                                                 "unmute"}));
+    EXPECT_EQ(rig.log,
+              (std::vector<std::string>{"mute", "off", "unmute"}));
 }
 
 
