@@ -1279,6 +1279,7 @@ add_library(power_core
   ../components/power_core/src/power_monitor.cpp
   ../components/power_core/src/power_status_cell.cpp
   ../components/power_core/src/power_health.cpp
+  ../components/power_core/src/health_text.cpp
   ../components/power_core/src/ota_power_guard.cpp
   ../components/power_core/src/power_boot.cpp
   ../components/power_core/src/analog_control.cpp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BEF-D15A-3E33-4C30
+// uses-cert: stamp-file GOLD 738C-CA65-4F48-7318
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -12,6 +12,7 @@
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
 #include "power/gauge_constants.hpp"
+#include "power/health_text.hpp"
 #include "power/max17048_registers.hpp"
 #include "power/power_health_constants.hpp"
 
@@ -40,10 +41,6 @@ constexpr auto kGaugeWords =
 constexpr auto kBatteryWords = std::to_array<std::string_view>(
     {"unknown", "normal", "low", "critical"});
 
-/// Words of VbusPresence, in its order.
-constexpr auto kSourceWords =
-    std::to_array<std::string_view>({"none", "usb"});
-
 /// Words of OffCause, in its order.
 constexpr auto kOffCauseWords = std::to_array<std::string_view>(
     {"none", "person", "idle", "battery_critical", "ota", "restart",
@@ -51,25 +48,6 @@ constexpr auto kOffCauseWords = std::to_array<std::string_view>(
 static_assert(kOffCauseWords.size() ==
                   std::to_underlying(power::OffCause::BatteryUnmanaged) + 1,
               "kOffCauseWords needs one word for every OffCause");
-
-/// The word of a value, from the table in the order of its type.
-template <typename Value, std::size_t Size>
-// uses-cert: stamp GOLD 2FD7-6F4B-A4DD-DD6D
-std::string_view wordOf(
-    const std::array<std::string_view, Size>& words, Value value) noexcept
-{
-    return words[static_cast<std::size_t>(value)];
-}
-
-/// The byte as "0x" and two digits.
-// uses-cert: stamp GOLD EB4A-6821-8858-1905
-std::string hexOf(ChargerByte byte)
-{
-    std::string text{kHexPrefix};
-    text += boot::kJsonHexDigits[byte.value() >> kHexDigitBits];
-    text += boot::kJsonHexDigits[byte.value() & kLowDigitMask];
-    return text;
-}
 
 /// The declaration, the charge and why it is held.
 // uses-cert: stamp GOLD C145-28DD-DE58-775F
