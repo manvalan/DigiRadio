@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D25B-B159-A83F-D5C1
+// uses-cert: stamp-file GOLD 2934-155A-8ADE-702B
 /// @file
 /// The conditions of the automatic power-on of the analog domain.
 #pragma once
@@ -9,6 +9,7 @@
 #include "core/point.hpp"
 #include "platform/analog_gate.hpp"
 #include "platform/platform_error.hpp"
+#include "power/battery_state.hpp"
 #include "power/boot_preset.hpp"
 #include "power/charge_safety.hpp"
 #include "power/i_analog_auto_policy.hpp"
@@ -18,7 +19,7 @@
 namespace power {
 
 /// What the policy reads. The preference, the gate and the latch outlive it.
-// uses-cert: stamp GOLD 87DF-102A-9E66-B737
+// uses-cert: stamp GOLD 1625-62E6-8C9D-7CD7
 struct AnalogAutoParts {
     /// The stored automatic power-on preference.
     const IAnalogPreference& preference;
@@ -30,6 +31,8 @@ struct AnalogAutoParts {
     boot::GuardAction guard;
     /// Whether the boot preset is over.
     const BootPresetLatch& preset;
+    /// The last battery reading, for the power-on of an alarm.
+    const BatteryLatch& battery;
     /// Whether the radio comes back by itself after a restart.
     ResumeRule resume{kResumeAfterRestart};
 };
@@ -38,7 +41,7 @@ struct AnalogAutoParts {
 /// finished at least kAnalogAutoDelay ago, the charging is safe, no OTA
 /// locks the gate and the boot-loop guard is not in alarm. The boot preset
 /// also needs the latch armed; an alarm does not. It switches nothing.
-// uses-cert: stamp GOLD A58C-146E-EEA7-C2C2
+// uses-cert: stamp GOLD 5941-60A8-7D9A-C604
 class AnalogAutoPolicy final : public IAnalogAutoPolicy {
 public:
     /// Takes what it reads, without touching it.
@@ -63,7 +66,17 @@ public:
     [[nodiscard]] bool mayAlarmEnable(
         core::Instant<core::ms> now) const override;
 
+    /// The power-on of an active alarm, which is the preset of the user:
+    /// the same conditions as mayAlarmEnable without the preference, and a
+    /// battery that reads Normal (not Unknown, Low or Critical).
+    [[nodiscard]] bool mayAlarmPowerOn(
+        core::Instant<core::ms> now) const override;
+
 private:
+    /// The conditions of every automatic power-on: the delay after the
+    /// boot, a safe charge, no OTA on the gate and the guard not in alarm.
+    [[nodiscard]] bool startAllows(core::Instant<core::ms> now) const;
+
     /// True when the boot completed long enough before the reading.
     [[nodiscard]] bool delayElapsed(
         core::Instant<core::ms> now) const noexcept;

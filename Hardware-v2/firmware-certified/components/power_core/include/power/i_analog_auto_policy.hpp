@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59AA-787D-6EC1-3F52
+// uses-cert: stamp-file GOLD 3C52-455C-B949-8618
 /// @file
 /// Port that decides whether the analog domain may power on by itself.
 #pragma once
@@ -8,7 +8,7 @@
 namespace power {
 
 /// Rule of the automatic power-on of the analog domain.
-// uses-cert: stamp GOLD F595-9B97-0A7B-3FCA
+// uses-cert: stamp GOLD F7E0-4606-B582-AC39
 class IAnalogAutoPolicy {
 public:
     /// Lets the concrete policy release its resources.
@@ -24,6 +24,11 @@ public:
     /// The same for an alarm, which the end of the boot preset does not
     /// stop. Changes nothing.
     [[nodiscard]] virtual bool mayAlarmEnable(
+        core::Instant<core::ms> now) const = 0;
+
+    /// True when an active alarm, the preset of the user, may power the
+    /// domain on whatever the stored preference. Changes nothing.
+    [[nodiscard]] virtual bool mayAlarmPowerOn(
         core::Instant<core::ms> now) const = 0;
 
 protected:

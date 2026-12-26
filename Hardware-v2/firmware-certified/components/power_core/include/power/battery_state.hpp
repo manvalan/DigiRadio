@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31E6-42F4-0B54-6A7E
+// uses-cert: stamp-file GOLD C624-E72C-1204-63A5
 /// @file
 /// What is known of the low battery, and the hold it puts on the analog
 /// power-on.
@@ -23,7 +23,7 @@ enum class BatteryState : std::uint8_t {
 
 /// The last state read, written by the task that polls the chips and read by
 /// whoever asks to power the analog domain on.
-// uses-cert: stamp GOLD C927-58C9-AAD3-231E
+// uses-cert: stamp GOLD 5EDD-D0F6-E54B-246A
 class BatteryLatch {
 public:
     /// Records the state of the latest round. A round that could not read
@@ -51,6 +51,14 @@ public:
     {
         const BatteryState now = state_;
         return now == BatteryState::Low || now == BatteryState::Critical;
+    }
+
+    /// Whether the last valid reading was Normal: an input present, or a
+    /// battery neither low nor critical. Unknown is not Normal.
+    // uses-cert: stamp GOLD 3C06-5F48-D152-0791
+    [[nodiscard]] bool readsNormal() const noexcept
+    {
+        return state_ == BatteryState::Normal;
     }
 
 private:

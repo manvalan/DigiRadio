@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06F9-B2BD-D661-E0C5
+// uses-cert: stamp-file GOLD 14DC-CAEE-C262-FC38
 /// @file
 /// The filesystem on U3 over the transport by hand, the fs task that is the
 /// only writer of U3, and the services loop that mounts it.
@@ -36,7 +36,7 @@
 #include "storage_shell/u3_block_device.hpp"
 #include "storage_shell/u3_block_ops.hpp"
 #include "listen_side.hpp"
-#include "sleep_side.hpp"
+#include "time_side.hpp"
 #include "svc/sleep_desk.hpp"
 #include "u3_wiring.hpp"
 
@@ -272,13 +272,12 @@ struct ServicesLoopParts {
 
 /// What the services task ticks, with U3, one of its steps, and the
 /// filesystem it builds.
-// uses-cert: stamp GOLD C901-7289-0832-A8AE
+// uses-cert: stamp GOLD 1C93-A4FB-6841-87DD
 struct ServicesLoop {
     /// Builds the loop; starts nothing. The parts of the listening and of
-    /// the sleep must outlive it.
+    /// the time must outlive it.
     ServicesLoop(const ServicesLoopParts& parts,
-                 const ListenSideParts& listen,
-                 const SleepSources& timer) noexcept;
+                 const ListenSideParts& listen, const TimeSources& timing);
 
     /// Looks at U3, then builds the filesystem and starts its task, which
     /// mounts it. Call it once, from the boot task, before the services
@@ -295,8 +294,8 @@ struct ServicesLoop {
     ListenSide listening;
     /// The BOOT button, one of the steps.
     ButtonSide button;
-    /// The sleep timer, one of the steps.
-    SleepSide sleep;
+    /// The sleep timer and the clock, two of the steps.
+    TimeKeeping time;
     /// The steps of the loop, all ticked in order at every period. The list
     /// is written in the constructor: add a step there, as one more entry.
     boot::PeriodicList work;

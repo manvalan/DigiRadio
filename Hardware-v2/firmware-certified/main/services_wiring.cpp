@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45D9-EBF6-7691-A5E1
+// uses-cert: stamp-file GOLD 3DF8-7EB7-E411-CC6E
 /// @file
 /// Composition of the services: the glue adapters and the groups, built in
 /// the order of the approved recipe (composizione-servizi.md, section 10).
@@ -198,28 +198,6 @@ std::expected<void, svc::SourceError> NoSourceProfile::apply(
     return {};
 }
 
-// uses-cert: stamp GOLD 7F65-7A59-03FD-D13D
-void ServicesHealthBridge::bind(const boot::IHealthSection& section) noexcept
-{
-    section_.store(&section);
-}
-
-// uses-cert: stamp GOLD 5A6A-C54B-F74E-DD42
-boot::SectionName ServicesHealthBridge::name() const
-{
-    return boot::SectionName::fixed("services");
-}
-
-// uses-cert: stamp GOLD 7B69-A176-EF97-05CF
-std::optional<boot::SectionValue> ServicesHealthBridge::renderValue() const
-{
-    const boot::IHealthSection* section = section_.load();
-    if (section == nullptr) {
-        return std::nullopt;
-    }
-    return section->renderValue();
-}
-
 // uses-cert: stamp GOLD 4E5B-76ED-EFCA-C65F
 LibrarySide::LibrarySide(boot_shell::IEspNvsApi& nvs)
     : values(nvs),
@@ -285,7 +263,7 @@ ServiceJobs::ServiceJobs(LibrarySide& library, ListeningSide& listening,
 {
 }
 
-// uses-cert: stamp GOLD DE9D-3544-A6E0-C9CB
+// uses-cert: stamp GOLD ECBC-F45A-4BC5-1FD4
 ServicesSections::ServicesSections(const LibrarySide& library,
                                    const ListeningSide& listening,
                                    const ServiceJobs& jobs,
@@ -296,7 +274,7 @@ ServicesSections::ServicesSections(const LibrarySide& library,
       group(boot::GroupHealthSection::make(
           boot::SectionName::fixed("services"),
           std::to_array<const boot::IHealthSection*>(
-              {&stations, &playback, &source, &sound})))
+              {&stations, &playback, &source, &sound, &clock, &sleep})))
 {
 }
 

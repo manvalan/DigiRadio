@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9587-6EE4-87D0-0808
+// uses-cert: stamp-file GOLD 2758-41C6-18AC-8C82
 /// @file
 /// The sleep timer: its mailbox for the route, its run on the services loop
 /// and the ordered switch-off at the end of its time.
@@ -13,6 +13,7 @@
 #include "svc/sleep_output.hpp"
 #include "svc/sleep_runner.hpp"
 #include "svc/sound_hold_port.hpp"
+#include "svc_shell/sleep_health_part.hpp"
 #include "svc/source_ports.hpp"
 
 namespace firmware {
@@ -40,7 +41,7 @@ struct SleepSources {
 
 /// The sleep over the listening side. The timer lives in memory: a restart
 /// forgets it.
-// uses-cert: stamp GOLD FA50-B87B-D650-C191
+// uses-cert: stamp GOLD 2A3E-6A90-43A5-F974
 struct SleepSide {
     /// Builds it; touches nothing. All must outlive it.
     SleepSide(const SleepSources& sources, ListenSide& listening,
@@ -56,6 +57,8 @@ struct SleepSide {
     svc::SleepRunner runner;
     /// The step of the loop: the runner at its own period.
     boot::ThrottledPeriodic paced;
+    /// "sleep" in the "services" section of the health, over the desk.
+    svc_shell::SleepHealthPart health;
 };
 
 }  // namespace firmware

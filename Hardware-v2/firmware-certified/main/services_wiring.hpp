@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF6F-D4C7-7819-623C
+// uses-cert: stamp-file GOLD 3299-39B3-A00B-1784
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its crossfade policy, the resume of the saved playback
@@ -6,7 +6,6 @@
 /// only for ports, and building it touches no hardware and writes nothing.
 #pragma once
 
-#include <atomic>
 #include <expected>
 #include <optional>
 
@@ -36,7 +35,10 @@
 #include "svc/station_migration.hpp"
 #include "svc/switch_policy.hpp"
 #include "svc/tune_target_port.hpp"
+#include "composition/late_health_part.hpp"
 #include "dsp_ports/active_sound_keeper.hpp"
+#include "svc_shell/clock_health_constants.hpp"
+#include "svc_shell/services_shell_constants.hpp"
 #include "svc_shell/locked_playback_memory.hpp"
 #include "svc_shell/locked_station_store.hpp"
 #include "svc_shell/nvs_legacy_stations.hpp"
@@ -127,25 +129,6 @@ public:
     /// Succeeds without writing anything.
     [[nodiscard]] std::expected<void, svc::SourceError> apply(
         svc::AudioSource source) override;
-};
-
-/// The "services" member of the health card for a card built before the
-/// services: null until bound. Bound once, read from any task.
-// uses-cert: stamp GOLD F725-E63A-6BAA-5A7D
-class ServicesHealthBridge final : public boot::IHealthSection {
-public:
-    /// The section must outlive the bridge.
-    void bind(const boot::IHealthSection& section) noexcept;
-
-    /// The name of the group of the services.
-    [[nodiscard]] boot::SectionName name() const override;
-
-    /// The value of the bound section; nothing before.
-    [[nodiscard]] std::optional<boot::SectionValue> renderValue()
-        const override;
-
-private:
-    std::atomic<const boot::IHealthSection*> section_{nullptr};
 };
 
 /// The archives of the services in NVS.
@@ -250,7 +233,7 @@ struct ServiceJobs {
 };
 
 /// The "services" section of the health card and its parts.
-// uses-cert: stamp GOLD F1AA-32A0-E080-6551
+// uses-cert: stamp GOLD 1404-ED69-D505-0EAD
 struct ServicesSections {
     /// Builds the parts and the group.
     ServicesSections(const LibrarySide& library,
@@ -263,6 +246,13 @@ struct ServicesSections {
     compose::PlaybackHealth playback;
     /// Selected source, standby and route.
     compose::SourceHealth source;
+    /// "clock": the clock of the services loop, bound once it is built.
+    composition::LateHealthPart clock{
+        boot::SectionName::fixed(svc_shell::kClockPartName)};
+    /// "sleep": the sleep timer of the services loop, bound once it is
+    /// built.
+    composition::LateHealthPart sleep{
+        boot::SectionName::fixed(svc_shell::kSleepPartName)};
     /// The parts as one section, or why they were refused.
     std::expected<boot::GroupHealthSection, boot::GroupHealthError> group;
 };
