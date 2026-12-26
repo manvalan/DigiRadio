@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3833
+      "gold": 3834
     },
     "class": {
-      "gold": 4417
+      "gold": 4421
     },
     "function": {
-      "gold": 16776
+      "gold": 16790
     }
   },
   "failures": {},
@@ -717804,6 +717804,628 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+      "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        177
+      ],
+      "sha256": "3eaa24e626874c79091a0e597738933f6ced6cbecaad9a519a0dc7100a329c96",
+      "metrics": {
+        "length_lines": 177,
+        "max_line_width": 80,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A3D5-2918-C112-796B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "AcceptingSink",
+          "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            61
+          ],
+          "sha256": "f3306261f967e031abc818afe5b2376dff268327f5b63972e6ed91bf2bff9ae2",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 4,
+            "length_lines": 22,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2354-FB4C-D6CC-E0DA",
+          "children": [
+            {
+              "kind": "function",
+              "name": "AcceptingSink::begin",
+              "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                47
+              ],
+              "sha256": "326232513a11d7a85121ff9f90b54d373f8050b4d3671d7cb7bd50fb19f4d56b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 80,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E158-E596-5F72-14FD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "AcceptingSink::write",
+              "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                54
+              ],
+              "sha256": "4c36f33c899c33c43dbd04a40fb5a4e18cfa50dc3de58c76cb4d987d89d69c8a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 47,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0496-C0E4-F5E2-EA80",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "AcceptingSink::finish",
+              "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                57
+              ],
+              "sha256": "cfcaf68317f09509e70bd89f1d5d04b85cab3bcb610c0519cf8ea91cd0bbca4e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D407-CB44-58C1-0490",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "AcceptingSink::abort",
+              "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                60,
+                60
+              ],
+              "sha256": "dbe1d449750ecb2d5ccfab541b786d81ccf283bca81c3289cfddae5084b6013f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 37,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "47C5-0379-66B1-7043",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "Upload",
+          "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            70
+          ],
+          "sha256": "bc26279bf8bdeeae66ad975a28707b51af439698708d8c7fbd9ad9d18f554502",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9B80-DA65-B66A-FC56",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Board",
+          "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            73,
+            80
+          ],
+          "sha256": "eabfcb66d3d201c17af7b8c6df882c7ac84af27f9f42e356d38e0486f1f944b9",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7122-3FF1-B0D0-1DAD",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "SafeRestartDuringUpload",
+          "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            84,
+            131
+          ],
+          "sha256": "b8e7881e0956fa45049b8bff4b425caa8ceaecbc78f181ca7546f89c1973e2f8",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 5,
+            "length_lines": 48,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F0FE-196A-32AE-34F0",
+          "children": [
+            {
+              "kind": "function",
+              "name": "SafeRestartDuringUpload::SetUp",
+              "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                87,
+                91
+              ],
+              "sha256": "10e89bb05cbaed03be67771e46c647a22ca9546d1a414c794155f394e55a035e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CAAC-BEEB-57FF-1755",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "SafeRestartDuringUpload::post",
+              "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                94,
+                97
+              ],
+              "sha256": "36487b029ee4d35ea8420f6c2400ce0d1c2bc14657ba64bbd0efcf67036e0d2d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EB2F-665A-942F-B653",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "SafeRestartDuringUpload::command",
+              "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                100,
+                105
+              ],
+              "sha256": "bc8f35d4227ac3d46d367b5b3c9f20212d7b0cd28c56b8ea81e686ad4b4407cd",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "488C-95DD-117D-BD92",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "SafeRestartDuringUpload::expectRestart",
+              "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                108,
+                114
+              ],
+              "sha256": "22c4879fb5e6935b063bd6be8c0e2fbb99f12aee924b338cc3d6b963c60f4146",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A283-F969-0B79-42B2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "SafeRestartDuringUpload::expectConflict",
+              "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                117,
+                123
+              ],
+              "sha256": "11c6b8156b096c28db7ae312c885d2c8e757e6c06e1cfcdeceb73b47b5190570",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8F66-3878-3DA4-50B5",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(SafeRestartDuringUpload,AnIntactSafeSlotIsBooted)",
+          "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            136,
+            141
+          ],
+          "sha256": "3047cfea4b1328d27b71ba31b004e62361610e258cbeed3468ce20ffb01dfdea",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8A45-2512-2B04-E65D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(SafeRestartDuringUpload,TheBleCommandBootsItToo)",
+          "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            144,
+            149
+          ],
+          "sha256": "fc6d1f88c3b09cda3329d5ab68de7142037820a9507e4da216cd149c1d75ca44",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "792E-D616-9A90-484D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(SafeRestartDuringUpload,ASlotBeingRewrittenIsStillRefused)",
+          "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            152,
+            159
+          ],
+          "sha256": "38c2c2aaec67d68ef232e0e7429571a1ffa6c7a0b5f048af497df0f863e71fd2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5B6A-CCE8-4A4A-FAFF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(SafeRestartDuringUpload,ATakenSlotIsStillRefused)",
+          "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            162,
+            168
+          ],
+          "sha256": "0993e56d08b92b566e2d9584609640b7f0b558a9aa17ed55325e60727dfd8dae",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DD16-2280-3CE6-31E0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(SafeRestartDuringUpload,FromTheSafeImageThereIsNothingToBoot)",
+          "path": "host_tests/recovery_shell/safe_restart_upload_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            172,
+            177
+          ],
+          "sha256": "203569d0e7338d3a278e08ec54cbc928fe25952c0c1fb6171b882648415fcef2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B142-0220-D7D2-D4D4",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/recovery_shell/shell_fakes.hpp",
       "path": "host_tests/recovery_shell/shell_fakes.hpp",
       "language": "cpp",
@@ -795352,5 +795974,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "421D-27D0-1F6F-90BB"
+  "certificate_id": "93B5-E823-AD7E-E961"
 }
