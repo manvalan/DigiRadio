@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6495-D532-3779-147A
+// uses-cert: stamp-file GOLD 23D0-98D4-7D72-AB50
 /// @file
 /// Reading of the MAX17048 fuel gauge and its diagnostic.
 #include "power/max17048.hpp"
@@ -21,9 +21,13 @@ core::Voltage<core::mV> cellVoltage(std::uint16_t raw) noexcept
         static_cast<core::mV::Rep>(raw * kVcellStepNv / kNvPerMv)};
 }
 
+/// Mask of a register whose every bit is read back.
+constexpr GaugeWord kWholeWord{
+    std::numeric_limits<GaugeWord::Rep>::max()};
+
 }  // namespace
 
-// uses-cert: stamp GOLD 642C-B790-D4AE-4046
+// uses-cert: stamp GOLD 64CA-F590-EDB7-5F60
 platform::PlatformResult<GaugeReading> Max17048::read()
 {
     const auto answer = io_.probe();
@@ -36,7 +40,7 @@ platform::PlatformResult<GaugeReading> Max17048::read()
     return std::unexpected(answer.error());
 }
 
-// uses-cert: stamp GOLD 9C63-7EB5-2400-B0F5
+// uses-cert: stamp GOLD 5F36-56A7-1028-057C
 platform::PlatformResult<GaugeReading> Max17048::readPresent()
 {
     const auto version = io_.read(kRegVersion);
@@ -50,7 +54,7 @@ platform::PlatformResult<GaugeReading> Max17048::readPresent()
     return readLevel();
 }
 
-// uses-cert: stamp GOLD A024-34BA-51F4-ED19
+// uses-cert: stamp GOLD 9DF8-78F3-A500-CBDB
 platform::PlatformResult<GaugeReading> Max17048::readLevel()
 {
     const auto cell = io_.read(kRegVcell);
@@ -66,23 +70,14 @@ platform::PlatformResult<GaugeReading> Max17048::readLevel()
     return GaugeReading{GaugePresence::Present, level};
 }
 
-// uses-cert: stamp GOLD 7277-E09E-A027-8E16
+// uses-cert: stamp GOLD A818-2C72-DE9C-8034
 platform::PlatformStatus Max17048::configure()
 {
     const auto version = readPresent();
     if (!version.has_value()) {
         return std::unexpected(version.error());
     }
-    platform::PlatformStatus done =
-        io_.update(kRegConfig, kBoardConfigWord, kConfigCheckedMask);
-    if (done.has_value()) {
-        done = io_.update(kRegVoltageAlert, kBoardVoltageAlertWord,
-                          GaugeWord{std::numeric_limits<
-                              GaugeWord::Rep>::max()});
-    }
-    if (done.has_value()) {
-        done = updateReset();
-    }
+    platform::PlatformStatus done = writeBoardWords();
     if (done.has_value()) {
         // Read back: RI must stay clear, or the gauge reset again.
         done = io_.update(kRegGaugeStatus, GaugeWord{0}, kStatusResetBit);
@@ -90,7 +85,25 @@ platform::PlatformStatus Max17048::configure()
     return done;
 }
 
-// uses-cert: stamp GOLD 3F26-5961-F8A1-6B49
+// uses-cert: stamp GOLD CDC2-20FA-02FC-9CB9
+platform::PlatformStatus Max17048::writeBoardWords()
+{
+    platform::PlatformStatus done =
+        io_.update(kRegConfig, kBoardConfigWord, kConfigCheckedMask);
+    if (done.has_value()) {
+        done = io_.update(
+            kRegVoltageAlert, kBoardVoltageAlertWord, kWholeWord);
+    }
+    if (done.has_value()) {
+        done = updateReset();
+    }
+    if (done.has_value()) {
+        done = io_.update(kRegHibernate, kBoardHibernateWord, kWholeWord);
+    }
+    return done;
+}
+
+// uses-cert: stamp GOLD 171B-EE04-AFB6-BE49
 platform::PlatformResult<GaugeFlags> Max17048::flags()
 {
     const auto status = io_.read(kRegGaugeStatus);
@@ -104,7 +117,7 @@ platform::PlatformResult<GaugeFlags> Max17048::flags()
     return GaugeFlags{*status, *config};
 }
 
-// uses-cert: stamp GOLD 5855-A999-B5D9-67C2
+// uses-cert: stamp GOLD 6AEB-7D0D-2E7E-3863
 platform::PlatformStatus Max17048::clearAlerts(const GaugeFlags& found)
 {
     const GaugeWord status{static_cast<GaugeWord::Rep>(
@@ -119,7 +132,7 @@ platform::PlatformStatus Max17048::clearAlerts(const GaugeFlags& found)
     return io_.update(kRegConfig, config, kConfigAlertBit);
 }
 
-// uses-cert: stamp GOLD BCE9-BD7A-3A19-FF2C
+// uses-cert: stamp GOLD FF9E-F987-B484-BD26
 platform::PlatformResult<ChargeRate> Max17048::rate()
 {
     const auto raw = io_.read(kRegChargeRate);
@@ -129,7 +142,7 @@ platform::PlatformResult<ChargeRate> Max17048::rate()
     return ChargeRate{static_cast<ChargeRate::Rep>(raw->value())};
 }
 
-// uses-cert: stamp GOLD 566A-7378-45B9-BFC4
+// uses-cert: stamp GOLD 3A06-467C-9CB8-4C43
 platform::PlatformStatus Max17048::updateReset()
 {
     const auto old = io_.read(kRegReset);
