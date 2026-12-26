@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAAF-A325-60B8-E8CE
+// uses-cert: stamp-file GOLD 6419-043C-1BFE-EAE1
 /// @file
 /// Member names and tokens that the battery management adds to GET
 /// /api/system/battery. Values only.
@@ -36,6 +36,16 @@ constexpr std::string_view kReapplied = "reapplied";
 constexpr std::string_view kDieC = "die_c";
 /// What the temperature rule made of the die.
 constexpr std::string_view kDieRule = "die_rule";
+/// The factory calibration of the die sensor, read once at the start.
+constexpr std::string_view kDieCal = "die_cal";
+/// What the calibration word says.
+constexpr std::string_view kCalState = "state";
+/// The raw eFuse word, as a number, when it was read.
+constexpr std::string_view kCalWord = "word";
+/// The offset to subtract, in tenths of a degree Celsius.
+constexpr std::string_view kCalOffsetDc = "offset_dc";
+/// The die reading less the offset, in tenths of a degree Celsius.
+constexpr std::string_view kCalCorrectedDc = "corrected_dc";
 
 }  // namespace api::keys
 
@@ -87,5 +97,10 @@ constexpr std::string_view kDieUnknown = "unknown";
 constexpr std::string_view kDieAllowed = "allowed";
 constexpr std::string_view kDieTooCold = "too_cold";
 constexpr std::string_view kDieTooHot = "too_hot";
+
+/// Values of "state" in "die_cal", in the order of CalibrationState.
+constexpr std::string_view kCalAbsent = "absent";
+constexpr std::string_view kCalRead = "read";
+constexpr std::string_view kCalInvalid = "invalid";
 
 }  // namespace api::tokens

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5AE-753F-1179-ACC1
+// uses-cert: stamp-file GOLD 79CF-D04D-73C5-34EA
 /// @file
 /// The temperature rule of the charge: the board has no sensor on the cell,
 /// so the die of the ESP32 stands in for it (batteria/02-analisi-piano.md,
@@ -12,6 +12,7 @@
 #include <optional>
 
 #include "core/point.hpp"
+#include "power/die_calibration.hpp"
 
 namespace power {
 
@@ -31,12 +32,17 @@ enum class TemperatureVerdict : std::uint8_t {
 using DieTemperature = core::Temperature<core::degC>;
 
 /// The last reading of the die and what the rule made of it.
-// uses-cert: stamp GOLD 8787-6C3F-8EDF-2491
+// uses-cert: stamp GOLD C710-3AA3-FBBB-A60D
 struct DieNote {
     /// The reading; nothing when the sensor gave none.
     std::optional<DieTemperature> reading{};
     /// The verdict of the rule.
     TemperatureVerdict verdict{TemperatureVerdict::Unknown};
+    /// The factory calibration read at the start.
+    DieCalibration calibration{};
+    /// The reading less the offset; only with a reading and a calibration
+    /// Read. Shown beside the reading: the rule does not use it.
+    std::optional<core::Temperature<core::ddegC>> corrected{};
 };
 
 /// Gives the temperature of the die of the ESP32.
@@ -72,7 +78,7 @@ private:
 
 /// Reads the die at most once every kPowerPoll, the period of the power
 /// round, and keeps the last reading with the verdict of the rule.
-// uses-cert: stamp GOLD 0E89-BBAE-7342-1333
+// uses-cert: stamp GOLD C7F2-F3B5-5080-8718
 class DieWatch {
 public:
     /// Reads the sensor when a period has passed since the last read; a
@@ -82,13 +88,22 @@ public:
     /// The last reading and the verdict it left.
     [[nodiscard]] DieNote note() const noexcept;
 
+    /// Keeps the calibration read once at the start. The rule of the charge
+    /// still takes the raw reading (taratura-temperatura-chip.md, 8.2).
+    void calibrate(const DieCalibration& found) noexcept;
+
 private:
+    /// The last reading less the offset, when both are there.
+    [[nodiscard]] std::optional<core::Temperature<core::ddegC>> corrected()
+        const noexcept;
+
     /// True before the first read and once a period has passed.
     [[nodiscard]] bool due(core::Instant<core::ms> now) const noexcept;
 
     ChargeTemperatureRule rule_;
     std::optional<DieTemperature> reading_{};
     std::optional<core::Instant<core::ms>> lastRead_{};
+    DieCalibration calibration_{};
 };
 
 }  // namespace power

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7907-45E9-0373-9F69
+// uses-cert: stamp-file GOLD 774C-85C1-5E4F-31B1
 /// @file
 /// Host tests of the temperature rule of the charge.
 
@@ -127,4 +127,57 @@ TEST(DieWatch, ReadsTheDieOnceARound)
     watch.poll(sensor, power_test::kStart + power::kPowerPoll);
     EXPECT_EQ(watch.note().verdict, TemperatureVerdict::Allowed);
     EXPECT_EQ(watch.note().reading, power_test::kBelowHotResume);
+}
+
+namespace {
+
+/// A calibration Read with the plausible limit as its offset.
+// uses-cert: stamp GOLD 3BB7-602F-CAB7-40AB
+power::DieCalibration largestPlausibleCalibration()
+{
+    return power::parseDieCalibration(
+        power::CalibrationWord{power_test::kCalAtTheLimit});
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD F5FF-BB9E-4B20-90A0
+TEST(DieWatch, KeepsTheRawReadingForTheRule)
+{
+    power_test::FakeCoreTemperature sensor;
+    power::DieWatch watch;
+    watch.calibrate(largestPlausibleCalibration());
+    sensor.set(power_test::kAboveHotStop);
+    watch.poll(sensor, power_test::kStart);
+    EXPECT_EQ(watch.note().verdict, TemperatureVerdict::TooHot);
+    EXPECT_EQ(watch.note().reading, power_test::kAboveHotStop);
+}
+
+// uses-cert: stamp GOLD 4129-8CAC-FFE2-0B64
+TEST(DieWatch, GivesTheCorrectedReadingBeside)
+{
+    power_test::FakeCoreTemperature sensor;
+    power::DieWatch watch;
+    const power::DieCalibration calibration = largestPlausibleCalibration();
+    watch.calibrate(calibration);
+    sensor.set(power_test::kAboveHotStop);
+    watch.poll(sensor, power_test::kStart);
+    const auto raw =
+        core::convertTo<core::ddegC>(power_test::kAboveHotStop.fromOrigin());
+    const power::DieNote note = watch.note();
+    EXPECT_EQ(note.calibration.state, power::CalibrationState::Read);
+    EXPECT_EQ(note.corrected,
+              core::Temperature<core::ddegC>{raw - *calibration.offset});
+}
+
+// uses-cert: stamp GOLD D529-600A-7967-7CA2
+TEST(DieWatch, GivesNoCorrectionWithoutACalibration)
+{
+    power_test::FakeCoreTemperature sensor;
+    power::DieWatch watch;
+    sensor.set(power_test::kAboveHotStop);
+    watch.poll(sensor, power_test::kStart);
+    EXPECT_FALSE(watch.note().corrected.has_value());
+    EXPECT_EQ(watch.note().calibration.state,
+              power::CalibrationState::Absent);
 }

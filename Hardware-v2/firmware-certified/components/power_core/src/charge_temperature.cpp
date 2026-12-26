@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 30B7-C846-8454-A40D
+// uses-cert: stamp-file GOLD 7E89-F83A-2BC7-72E1
 /// @file
 /// The temperature rule of the charge.
 
@@ -42,7 +42,7 @@ TemperatureVerdict ChargeTemperatureRule::next(
     return TemperatureVerdict::Allowed;
 }
 
-// uses-cert: stamp GOLD 4F80-BA92-BA19-67B7
+// uses-cert: stamp GOLD E181-1BE4-B824-3BED
 void DieWatch::poll(ICoreTemperature& sensor, core::Instant<core::ms> now)
 {
     if (!due(now)) {
@@ -53,13 +53,33 @@ void DieWatch::poll(ICoreTemperature& sensor, core::Instant<core::ms> now)
     rule_.observe(reading_);
 }
 
-// uses-cert: stamp GOLD 8DB1-207C-C119-6168
+// uses-cert: stamp GOLD 1E32-BD5F-2BE5-4277
 DieNote DieWatch::note() const noexcept
 {
-    return {reading_, rule_.verdict()};
+    return {.reading = reading_,
+            .verdict = rule_.verdict(),
+            .calibration = calibration_,
+            .corrected = corrected()};
 }
 
-// uses-cert: stamp GOLD 2FC6-1588-24FC-C8CA
+// uses-cert: stamp GOLD 872A-DA5C-E1AA-A27D
+void DieWatch::calibrate(const DieCalibration& found) noexcept
+{
+    calibration_ = found;
+}
+
+// uses-cert: stamp GOLD 4581-13B2-507D-76C2
+std::optional<core::Temperature<core::ddegC>> DieWatch::corrected()
+    const noexcept
+{
+    if (!reading_ || !calibration_.offset) {
+        return std::nullopt;
+    }
+    const auto raw = core::convertTo<core::ddegC>(reading_->fromOrigin());
+    return core::Temperature<core::ddegC>{raw - *calibration_.offset};
+}
+
+// uses-cert: stamp GOLD 674A-C988-5E74-5E70
 bool DieWatch::due(core::Instant<core::ms> now) const noexcept
 {
     return !lastRead_.has_value() || now < *lastRead_ ||
