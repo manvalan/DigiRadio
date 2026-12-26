@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C079-6DA7-1ECE-7D30
+// uses-cert: stamp-file GOLD CDBA-8C05-200D-5E90
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -43,6 +43,7 @@
 #include "dsp/strip_start_setup.hpp"
 #include "dsp/toslink_enable_register.hpp"
 #include "dsp/toslink_power.hpp"
+#include "dsp_ports/selectable_inputs.hpp"
 #include "dsp_ports/sound_hold_adapter.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_diag_check.hpp"
@@ -176,7 +177,7 @@ struct DspStripParts {
 };
 
 /// What the listener changes while the program runs.
-// uses-cert: stamp GOLD 477E-7E2F-6CA6-DDEB
+// uses-cert: stamp GOLD DCA5-C446-A8A7-4944
 struct DspMixParts {
     /// Builds the writers over the chip; all must outlive them.
     DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
@@ -193,6 +194,8 @@ struct DspMixParts {
     dsp::ListeningDesk desk;
     /// Writer of the corrections of the outputs.
     dsp::mixer::SpeakerCorrectionWriter corrections;
+    /// The inputs a scene may open.
+    dsp_ports::SelectableInputs selectable{svc::kRoleSelectability};
     /// Mixer, equalizer and outputs.
     dsp::mixer::SceneDesk scenes;
 };

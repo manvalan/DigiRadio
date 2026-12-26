@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 043F-4D07-A8A9-D795
+// uses-cert: stamp-file GOLD 8250-A75E-FFDA-02ED
 /// @file
 /// The mixer route of program v6 over what main/ composes: the route, the v6
 /// adapter, the recording port and the DSP task on a fake chip.
@@ -86,7 +86,7 @@ TEST(AppSceneMixerContract, ARefusedRaiseDoesNotStopTheMuteOfItsRequest)
 
 /// Of the strips what only closes is made, what opens is not, and the lower
 /// speaker level is made and saved.
-// uses-cert: stamp GOLD D218-349D-27B8-5E09
+// uses-cert: stamp GOLD 48F6-2463-7C5B-CBB2
 TEST(AppSceneMixerContract, OfAMixedChangeWhatClosesIsMadeAndSaved)
 {
     glue_test::Board board;
@@ -98,7 +98,7 @@ TEST(AppSceneMixerContract, OfAMixedChangeWhatClosesIsMadeAndSaved)
     const auto now = scened.shown();
     EXPECT_EQ(held.body, heldBody("standby", now));
     EXPECT_TRUE(shows(now, app_test::kRadioShownMuted)) << now;
-    EXPECT_TRUE(shows(now, app_test::kBluetoothShownAsShipped)) << now;
+    EXPECT_TRUE(shows(now, app_test::kEsp32ShownAsShipped)) << now;
     EXPECT_DOUBLE_EQ(app_test::savedDb(scened.radio),
                      app_test::kLoweredVolumeDb);
 }

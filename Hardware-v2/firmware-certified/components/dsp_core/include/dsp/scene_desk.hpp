@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B6A6-779D-A725-F11C
+// uses-cert: stamp-file GOLD 41F1-C8CB-5D8F-CD59
 /// @file
 /// Carries out the mixer, equalizer and output commands on the sound that
 /// plays. It is the one owner of that sound.
@@ -13,6 +13,7 @@
 #include "dsp/dsp_error.hpp"
 #include "dsp/eq_bank_switch.hpp"
 #include "dsp/feature_applier.hpp"
+#include "dsp/input_availability.hpp"
 #include "dsp/listening_desk.hpp"
 #include "dsp/mix_command.hpp"
 #include "dsp/playing_sound.hpp"
@@ -23,7 +24,7 @@
 namespace dsp::mixer {
 
 /// What the desk of the scenes uses. All must outlive it.
-// uses-cert: stamp GOLD CC6D-DDA4-B025-7146
+// uses-cert: stamp GOLD 92FB-6D93-85A7-FB74
 struct SceneDeskPorts {
     /// Owner of the strips as last written.
     ListeningDesk& desk;
@@ -35,10 +36,12 @@ struct SceneDeskPorts {
     scene::SceneWriters writers;
     /// Who writes the corrections of the outputs.
     SpeakerCorrectionWriter& corrections;
+    /// Which inputs a command may open.
+    const IInputAvailability& inputs;
 };
 
 /// Belongs to the task that owns the bus.
-// uses-cert: stamp GOLD C9EE-10BC-4272-FF72
+// uses-cert: stamp GOLD C70D-15DB-3E93-2047
 class SceneDesk {
 public:
     /// The factory sound: the radio scene, no correction, optical off.
@@ -48,6 +51,7 @@ public:
     /// brought back first. A change of strips that fails is undone; see
     /// ScenePlayback. A change the rules refuse, or of the level of the
     /// speaker, which is the volume's, is BadArgument and writes nothing.
+    /// So is a scene, edited or recalled, that the inputs do not admit.
     [[nodiscard]] std::expected<void, DspError> run(const MixCommand& command);
 
     /// Changes the source listened; see ListeningDesk::listen. A waiting

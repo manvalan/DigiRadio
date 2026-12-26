@@ -3094,6 +3094,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/equalizer_adapter.cpp
   ../components/dsp_ports/src/outputs_adapter.cpp
   ../components/dsp_ports/src/scene_mixer_adapter.cpp
+  ../components/dsp_ports/src/selectable_inputs.cpp
   ../components/dsp_ports/src/sound_desk_call.cpp
   ../components/dsp_ports/src/active_sound_keeper.cpp
   ../components/dsp_ports/src/stored_sound.cpp
@@ -3129,6 +3130,7 @@ add_executable(dsp_ports_tests
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/mixer_adapter_tests.cpp
   dsp_ports/sound_desk_adapter_tests.cpp
+  dsp_ports/selectable_inputs_tests.cpp
   dsp_ports/mix_scene_store_tests.cpp
   dsp_ports/active_sound_store_tests.cpp
   dsp_ports/stored_sound_tests.cpp
