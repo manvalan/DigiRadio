@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0995-3B7A-22DA-74F1
+// uses-cert: stamp-file GOLD 94B7-E38B-3E90-D4AD
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -161,7 +161,7 @@ constexpr std::string_view kUnreadPowerText =
     R"("reapplied":0,"faults":null,"source":null,"soc":null,"cell_mv":null,)"
     R"("gauge":"unknown","battery":"unknown","analog_held":"no",)"
     R"("charge_limit_mv":null,"full_soc":null,"analog_auto":null,)"
-    R"("listening":null,"idle_off_in_s":null,"last_off":null})";
+    R"("listening":null,"idle_off_in_s":null,"last_off":null,"ship":null})";
 /// A cell at 57 % and 3912 mV.
 constexpr power::BatteryLevel kShownLevel{
     core::Voltage<core::mV>{3912}, power::StateOfCharge{57 * 256}};
@@ -171,7 +171,7 @@ constexpr std::string_view kFaultedPowerText =
     R"("reapplied":0,"faults":"0x08","source":"none","soc":57,"cell_mv":3912,)"
     R"("gauge":"present","battery":"unknown","analog_held":"no",)"
     R"("charge_limit_mv":null,"full_soc":null,"analog_auto":null,)"
-    R"("listening":null,"idle_off_in_s":null,"last_off":null})";
+    R"("listening":null,"idle_off_in_s":null,"last_off":null,"ship":null})";
 /// The member of an unidentified charger with USB attached.
 constexpr std::string_view kUnidentifiedPowerText =
     R"({"battery_fitted":"yes","charge":"unknown",)"
@@ -180,7 +180,7 @@ constexpr std::string_view kUnidentifiedPowerText =
     R"("soc":null,"cell_mv":null,"gauge":"absent",)"
     R"("battery":"unknown","analog_held":"no",)"
     R"("charge_limit_mv":null,"full_soc":null,"analog_auto":null,)"
-    R"("listening":null,"idle_off_in_s":null,"last_off":null})";
+    R"("listening":null,"idle_off_in_s":null,"last_off":null,"ship":null})";
 /// The charge members while the temperature holds the charge.
 constexpr std::string_view kTemperatureHoldText =
     R"("charge":"off","hold_reason":"temperature")";
@@ -191,13 +191,13 @@ constexpr std::string_view kAutoOffText = R"("analog_auto":"off",)";
 /// The end of the card with a listening view bound: idle, switch-off in
 /// 90 s, last stopped by a person.
 constexpr std::string_view kIdleListeningText =
-    R"("listening":"idle","idle_off_in_s":90,"last_off":"person"})";
+    R"("listening":"idle","idle_off_in_s":90,"last_off":"person","ship":null})";
 /// Time left before the idle switch-off in the bound view.
 constexpr core::Delay<core::ms> kIdleOffLeft{90500};
 /// The end of the card when no switch-off is counting.
 constexpr std::string_view kOffListeningText =
     R"("listening":"off","idle_off_in_s":null,)"
-    R"("last_off":"battery_critical"})";
+    R"("last_off":"battery_critical","ship":null})";
 /// The battery members while a critical battery holds the analog off.
 constexpr std::string_view kHeldBatteryText =
     R"("battery":"critical","analog_held":"yes")";
@@ -283,5 +283,11 @@ constexpr int kThousandRounds = 1000;
 constexpr std::uint8_t kReg09OtherBits = 0xD7;
 /// REG09 with every bit set.
 constexpr std::uint8_t kReg09AllBits = 0xFF;
+
+/// The ship member of the full trace of kFullTraceBlob.
+constexpr std::string_view kFullTraceShipText =
+    R"("ship":{"last":"battery_shutdown_refused","reason":"storage",)"
+    R"("state":"refused","step":"retry","reg09_before":"0x08",)"
+    R"("reg09_after":"0x28","vbus":"usb","since_s":4660}})";
 
 }  // namespace power_test

@@ -1280,6 +1280,8 @@ add_library(power_core
   ../components/power_core/src/power_status_cell.cpp
   ../components/power_core/src/power_health.cpp
   ../components/power_core/src/health_text.cpp
+  ../components/power_core/src/ship_health.cpp
+  ../components/power_core/src/remembered_trace.cpp
   ../components/power_core/src/ota_power_guard.cpp
   ../components/power_core/src/power_boot.cpp
   ../components/power_core/src/analog_control.cpp
@@ -1437,6 +1439,12 @@ target_include_directories(power_health_tests PRIVATE platform_core net_api)
 target_link_libraries(power_health_tests PRIVATE power_core
   GTest::gtest_main)
 add_test(NAME power_health_tests COMMAND power_health_tests)
+
+add_executable(remembered_trace_tests power_core/remembered_trace_tests.cpp)
+target_include_directories(remembered_trace_tests PRIVATE platform_core)
+target_link_libraries(remembered_trace_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME remembered_trace_tests COMMAND remembered_trace_tests)
 
 add_executable(ota_power_guard_tests power_core/ota_power_guard_tests.cpp)
 target_include_directories(ota_power_guard_tests PRIVATE platform_core)
@@ -3013,7 +3021,8 @@ add_test(NAME analog_auto_policy_tests COMMAND analog_auto_policy_tests)
 add_library(power_shell_logic
   ../components/power_shell/src/nvs_analog_preference.cpp
   ../components/power_shell/src/nvs_battery_fitment.cpp
-  ../components/power_shell/src/nvs_full_charge.cpp)
+  ../components/power_shell/src/nvs_full_charge.cpp
+  ../components/power_shell/src/nvs_shutdown_trace.cpp)
 target_include_directories(power_shell_logic PUBLIC
   ../components/power_shell/include)
 target_link_libraries(power_shell_logic PUBLIC power_core boot_shell_logic)
@@ -4886,6 +4895,14 @@ target_include_directories(nvs_full_charge_tests PRIVATE platform_core
 target_link_libraries(nvs_full_charge_tests PRIVATE power_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_full_charge_tests COMMAND nvs_full_charge_tests)
+
+add_executable(nvs_shutdown_trace_tests
+  power_shell/nvs_shutdown_trace_tests.cpp)
+target_include_directories(nvs_shutdown_trace_tests PRIVATE platform_core
+  boot_shell power_core ${CMAKE_CURRENT_SOURCE_DIR}/power_core)
+target_link_libraries(nvs_shutdown_trace_tests PRIVATE power_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_shutdown_trace_tests COMMAND nvs_shutdown_trace_tests)
 
 # ---- the switch-on by a listening command (v0.13.5) ----
 target_sources(composition PRIVATE

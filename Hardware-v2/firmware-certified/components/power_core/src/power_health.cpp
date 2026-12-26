@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 738C-CA65-4F48-7318
+// uses-cert: stamp-file GOLD 0929-A994-BD4E-6160
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -15,6 +15,7 @@
 #include "power/health_text.hpp"
 #include "power/max17048_registers.hpp"
 #include "power/power_health_constants.hpp"
+#include "power/ship_health.hpp"
 
 namespace power {
 
@@ -176,15 +177,26 @@ void addListeningOf(boot::JsonObjectBuilder& json,
     addListening(json, listening->view(clock->now()));
 }
 
+/// The ship member; null while no trace is bound.
+// uses-cert: stamp GOLD 50F1-2AF8-5C26-1964
+void addShipOf(boot::JsonObjectBuilder& json, const IShutdownTrace* ship)
+{
+    if (ship == nullptr) {
+        json.addLiteral("ship", boot::kJsonNull);
+        return;
+    }
+    json.addLiteral("ship", shipHealthText(ship->last()));
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 45AD-3BD7-254D-37D0
+// uses-cert: stamp GOLD 7E21-4F4D-4AE4-0684
 boot::SectionName PowerHealth::name() const
 {
     return boot::SectionName::fixed(kPowerSectionName);
 }
 
-// uses-cert: stamp GOLD 8DAF-7808-AF72-42D9
+// uses-cert: stamp GOLD B36F-E0C4-732F-3AA8
 std::optional<boot::SectionValue> PowerHealth::renderValue() const
 {
     const auto report = cell_.report();
@@ -200,27 +212,34 @@ std::optional<boot::SectionValue> PowerHealth::renderValue() const
     addCeiling(json, *report);
     addPreference(json, preference_);
     addListeningOf(json, listening_, clock_);
+    addShipOf(json, ship_);
     return boot::sectionValueOrNone(json.str());
 }
 
-// uses-cert: stamp GOLD 2A8B-67E8-315A-1C19
+// uses-cert: stamp GOLD EA22-E3FE-F3F1-8DAB
 PowerStatusCell& PowerHealth::cell() noexcept
 {
     return cell_;
 }
 
-// uses-cert: stamp GOLD 54D3-4075-BD9B-15A7
+// uses-cert: stamp GOLD 67DC-25BF-3667-D722
 void PowerHealth::bindPreference(const IAnalogPreference& preference) noexcept
 {
     preference_ = &preference;
 }
 
-// uses-cert: stamp GOLD 3579-5CCD-140D-797F
+// uses-cert: stamp GOLD CD6E-2C83-9BC8-5DD9
 void PowerHealth::bindListening(const IListeningView& view,
                                 const core::IMonotonicClock& clock) noexcept
 {
     listening_ = &view;
     clock_ = &clock;
+}
+
+// uses-cert: stamp GOLD A200-A411-0B2D-82B0
+void PowerHealth::bindShipTrace(const IShutdownTrace& trace) noexcept
+{
+    ship_ = &trace;
 }
 
 }  // namespace power
