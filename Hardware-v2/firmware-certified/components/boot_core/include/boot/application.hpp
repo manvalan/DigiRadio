@@ -93,7 +93,7 @@ struct Services {
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 6AA7-CCD8-3938-ECA4
+// uses-cert: stamp GOLD 0846-310C-5295-DE59
 class Application {
 public:
     /// Wires the application to its services.

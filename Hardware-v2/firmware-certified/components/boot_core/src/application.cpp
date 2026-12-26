@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CD5-7F83-C372-7945
+// uses-cert: stamp-file GOLD 5A72-AB08-4960-7BD5
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -128,14 +128,14 @@ std::expected<void, BootError> Application::confirmTick(
 /// The guard measures that the boot holds, not that the image is good: the
 /// count is cleared whatever the confirmation does. A write that fails is
 /// tried again at every tick.
-// uses-cert: stamp GOLD 0FC3-F2F6-03D1-64CD
+// uses-cert: stamp GOLD 1111-9C40-6D36-0057
 void Application::markStability(core::Instant<core::ms> now)
 {
     StabilityRecord& stability = services_.conditions.stability;
     if (stability.write() == StableWrite::Recorded
         || now.fromOrigin()
                < core::convertTo<core::ms>(stableUptimeFor(
-                   services_.conditions.progress.window()))) {
+                   services_.conditions.progress.scope()))) {
         return;
     }
     const auto cleared = services_.guard.onStable();

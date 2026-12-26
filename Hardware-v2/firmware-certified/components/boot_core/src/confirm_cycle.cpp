@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA59-D4CC-2B76-41B9
+// uses-cert: stamp-file GOLD C24A-553F-00C9-FFE5
 /// @file
 /// Confirm cycle: builds the snapshot, asks the policy, applies the answer.
 
@@ -77,7 +77,7 @@ std::expected<void, BootError> ConfirmCycle::decide(
 
 /// Publishes the checks and whether the consent may be given, and returns
 /// the decision.
-// uses-cert: stamp GOLD CD86-FFBD-D10C-BB54
+// uses-cert: stamp GOLD E812-A733-B46F-0BD1
 ConfirmDecision ConfirmCycle::judge(core::Instant<core::ms> now)
 {
     const SelfTestReport selfTest = sources_.selfTest.report();
@@ -86,7 +86,7 @@ ConfirmDecision ConfirmCycle::judge(core::Instant<core::ms> now)
     const HealthSnapshot health = snapshotAt(now);
     const ConfirmEvidence evidence = evidenceAt(now);
     sources_.conditions.progress.publishWindow(
-        policy_.windowOf(evidence.scope));
+        evidence.scope, policy_.windowOf(evidence.scope));
     sources_.conditions.progress.publish(
         readinessOf(policy_, health, selfTest, evidence));
     return policy_.evaluate(health, selfTest, evidence);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EE1-5D97-FB25-996A
+// uses-cert: stamp-file GOLD 9C9A-7A52-5D88-2D50
 /// @file
 /// Host tests of the trial snapshot: the matured analog-on time and the
 /// pending checks, as the confirm cycle publishes them.
@@ -163,26 +163,44 @@ TEST_F(TrialSnapshotTest, ItIsReadWhileTheChecksArePublished)
 /// Changed by the v0.14.2: a short window matured at five minutes and then
 /// waited for the ten minutes of the guard. Under a Release consent the boot
 /// is stable at five minutes too, so nothing waits for the boot.
-// uses-cert: stamp GOLD 9B61-2E7A-4FB1-7D32
+// uses-cert: stamp GOLD 8D07-FE2A-8268-B646
 TEST_F(TrialSnapshotTest, AShortWindowWaitsForTheFiveMinutesThenForTheSite)
 {
     selfTest_.setReport(fixtures::passedReport());
     board_.analog.powerOn();
     stepAt(kStart);
     board_.progress.publishChecks(fixtures::passedReport());
-    board_.progress.publishWindow(boot::kReleaseAnalogWindow);
+    board_.progress.publishWindow(boot::ConsentScope::Release,
+                                  boot::kReleaseAnalogWindow);
     EXPECT_EQ(snapshotAt(boot_test::kJustUnderReleaseStableMs).waiting,
               boot::TrialWaiting::Listening);
     EXPECT_EQ(snapshotAt(boot_test::kReleaseStableMs).waiting,
               boot::TrialWaiting::Site);
 }
 
-/// The stable uptime of each window.
-// uses-cert: stamp GOLD A784-0A64-149F-521D
-TEST(StableUptime, FiveMinutesForAReleaseTenOtherwise)
+/// The stable uptime of each scope.
+// uses-cert: stamp GOLD 1921-89E1-0B18-AF0D
+TEST(StableUptime, FiveMinutesForAReleaseTenForATrial)
 {
-    EXPECT_EQ(boot::stableUptimeFor(boot::kReleaseAnalogWindow),
+    EXPECT_EQ(boot::stableUptimeFor(boot::ConsentScope::Release),
               boot::kReleaseStableUptime);
-    EXPECT_EQ(boot::stableUptimeFor(boot::kConfirmAnalogWindow),
+    EXPECT_EQ(boot::stableUptimeFor(boot::ConsentScope::Trial),
               boot::kGuardStableUptime);
+}
+
+/// A Required check missing in one report and back in the next clears the
+/// fault, and a failed rejection wins over it for the whole boot.
+// uses-cert: stamp GOLD 1236-B8DD-C4AE-3277
+TEST_F(TrialSnapshotTest, TheMissingCheckClearsAndTheFailedRejectionStays)
+{
+    boot::SelfTestReport missing = fixtures::passedReport();
+    missing.record(boot::CheckId::Peripherals, boot::CheckResult::Failed);
+    board_.progress.publishChecks(missing);
+    EXPECT_EQ(board_.progress.fault(), boot::ConfirmFault::MissingRequired);
+    board_.progress.publishChecks(fixtures::passedReport());
+    EXPECT_EQ(board_.progress.fault(), boot::ConfirmFault::None);
+    board_.progress.publishChecks(missing);
+    board_.progress.publishRejectFailure();
+    board_.progress.publishChecks(fixtures::passedReport());
+    EXPECT_EQ(board_.progress.fault(), boot::ConfirmFault::RejectFailed);
 }

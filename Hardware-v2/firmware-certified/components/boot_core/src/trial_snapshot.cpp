@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91CA-355A-7886-6372
+// uses-cert: stamp-file GOLD 1879-864A-43D7-0381
 /// @file
 /// Trial of the running image: the image state first, then the published
 /// window and checks.
@@ -23,8 +23,8 @@ constexpr auto kWaitingWords = std::to_array<std::string_view>(
 
 /// The first thing missing of a trial on its way. Before the stable uptime
 /// the boot is not yet recorded as holding, so no consent can confirm.
-// uses-cert: stamp GOLD C6A5-BA34-FEA6-8E0F
-TrialWaiting waitingOf(const TrialSnapshot& trial,
+// uses-cert: stamp GOLD 3EC5-9CFD-2FB0-E671
+TrialWaiting waitingOf(const TrialSnapshot& trial, ConsentScope scope,
                        core::Instant<core::ms> now) noexcept
 {
     if (trial.audio < trial.required) {
@@ -34,22 +34,27 @@ TrialWaiting waitingOf(const TrialSnapshot& trial,
         return TrialWaiting::Checks;
     }
     return now.fromOrigin()
-                   < core::convertTo<core::ms>(stableUptimeFor(trial.required))
+                   < core::convertTo<core::ms>(stableUptimeFor(scope))
                ? TrialWaiting::Boot
                : TrialWaiting::Site;
 }
 
 }  // namespace
 
-/// A window shorter than the hour is the one of a Release consent.
-// uses-cert: stamp GOLD 8126-437F-FEDA-50EB
-core::Delay<core::s> stableUptimeFor(core::Delay<core::s> required) noexcept
+/// Every scope is named, so that a new one cannot take a value unseen.
+// uses-cert: stamp GOLD 5FC5-438F-2CD6-7A35
+core::Delay<core::s> stableUptimeFor(ConsentScope scope) noexcept
 {
-    return required < kConfirmAnalogWindow ? kReleaseStableUptime
-                                           : kGuardStableUptime;
+    switch (scope) {
+    case ConsentScope::Release:
+        return kReleaseStableUptime;
+    case ConsentScope::Trial:
+        break;
+    }
+    return kGuardStableUptime;
 }
 
-// uses-cert: stamp GOLD EBE0-D031-ED6A-A164
+// uses-cert: stamp GOLD 3E25-A260-17EB-8B8B
 TrialSnapshot trialSnapshot(const AnalogOnWindow& window,
                             const ConfirmProgress& progress,
                             core::Instant<core::ms> now)
@@ -60,7 +65,7 @@ TrialSnapshot trialSnapshot(const AnalogOnWindow& window,
     }
     TrialSnapshot trial{std::min(window.matured(now), required), required,
                         progress.pendingChecks(), TrialWaiting::Site};
-    trial.waiting = waitingOf(trial, now);
+    trial.waiting = waitingOf(trial, progress.scope(), now);
     return trial;
 }
 
