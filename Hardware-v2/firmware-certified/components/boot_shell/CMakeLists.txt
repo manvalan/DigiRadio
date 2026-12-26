@@ -40,6 +40,7 @@ idf_component_register(
         "src/nvs_wifi_prod_store.cpp"
         "src/nvs_production_newer_mark.cpp"
         "src/wifi_station.cpp"
+        "src/gated_wifi_api.cpp"
         "src/esp_wifi_roaming.cpp"
         "src/idf_roaming_api.cpp"
         "src/idf_roam_scan_api.cpp"

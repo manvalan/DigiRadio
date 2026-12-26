@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B5A-462A-DFA7-B6C4
+// uses-cert: stamp-file GOLD F8A2-299E-606D-E85A
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -6,7 +6,6 @@
 
 #include "composition/idf_running_image.hpp"
 
-#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <utility>
@@ -269,7 +268,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
 }
 
 /// The groups every other group stands on, in dependency order.
-// uses-cert: stamp GOLD 19B7-3B84-ED33-9A85
+// uses-cert: stamp GOLD 33C4-BDF4-ED3C-9394
 Foundations::Foundations(Seams& seams)
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
@@ -279,6 +278,7 @@ Foundations::Foundations(Seams& seams)
       platform(persistence.boot.restartPending),
       confirmation(seams.storage, link.clock, platform.gate)
 {
+    seams.radio.wifi.watch(maintenance.start.stackStatus);
 }
 
 /// The BLE status reads the health source of the web side; the safe restart is

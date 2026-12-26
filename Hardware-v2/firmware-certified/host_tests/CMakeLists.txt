@@ -368,6 +368,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
   ../components/boot_shell/src/nvs_production_newer_mark.cpp
   ../components/boot_shell/src/wifi_station.cpp
+  ../components/boot_shell/src/gated_wifi_api.cpp
   ../components/boot_shell/src/wifi_config_field.cpp
   ../components/boot_shell/src/esp_wifi_roaming.cpp
   ../components/boot_shell/src/roam_scanner.cpp
@@ -498,6 +499,13 @@ add_executable(wifi_station_tests boot_shell/wifi_station_tests.cpp)
 target_link_libraries(wifi_station_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME wifi_station_tests COMMAND wifi_station_tests)
+
+add_executable(gated_wifi_api_tests boot_shell/gated_wifi_api_tests.cpp)
+target_compile_definitions(gated_wifi_api_tests PRIVATE
+  DIGIRADIO_MAIN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../main")
+target_link_libraries(gated_wifi_api_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME gated_wifi_api_tests COMMAND gated_wifi_api_tests)
 
 add_executable(station_mode_tests boot_shell/station_mode_tests.cpp)
 target_link_libraries(station_mode_tests PRIVATE boot_shell_logic
@@ -4710,8 +4718,8 @@ add_test(NAME page_loader_tests COMMAND page_loader_tests)
 
 add_executable(site_read_tests composition/site_read_tests.cpp)
 target_include_directories(site_read_tests PRIVATE net_api)
-target_link_libraries(site_read_tests PRIVATE composition GTest::gtest_main
-  Threads::Threads)
+target_link_libraries(site_read_tests PRIVATE composition boot_shell_fakes
+  GTest::gtest_main Threads::Threads)
 add_test(NAME site_read_tests COMMAND site_read_tests)
 
 # ---- the state of the safe network, as the update page reads it ----
@@ -5016,7 +5024,7 @@ add_executable(recovery_job_tests recovery_shell/recovery_job_tests.cpp)
 target_include_directories(recovery_job_tests PRIVATE platform_core
   power_core)
 target_link_libraries(recovery_job_tests PRIVATE recovery_shell
-  GTest::gtest_main)
+  boot_shell_fakes GTest::gtest_main)
 add_test(NAME recovery_job_tests COMMAND recovery_job_tests)
 
 add_executable(recovery_worker_tests

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E7C7-B5D3-10A7-2449
+// uses-cert: stamp-file GOLD F13F-136F-2DDA-8411
 /// @file
 /// The read of the release site as a background job: its cell, its schedule
 /// and the periodic work that submits it.
@@ -7,6 +7,9 @@
 
 #include <thread>
 
+#include "../boot_shell/fake_esp_wifi_api.hpp"
+#include "boot_shell/gated_wifi_api.hpp"
+#include "boot_shell/wifi_station.hpp"
 #include "composition/site_read_periodic.hpp"
 #include "composition/site_read_schedule.hpp"
 #include "site_read_fakes.hpp"
@@ -256,6 +259,33 @@ TEST_F(SiteReadPeriodicTest, TheNextReadComesAfterTheFirstWait)
     work.tick(kStart + kExpectedWaits.front());
 
     EXPECT_EQ(slot.taken, 2);
+}
+
+/// The chain of the board: the station of the board, over its gated seam,
+/// reads down with the stack down, so nothing asks the site.
+// uses-cert: stamp GOLD 63EE-2B19-E1B9-CAC8
+TEST_F(SiteReadPeriodicTest, NoReadWithStackDown)
+{
+    boot_shell_test::FakeEspWifiApi driver;
+    driver.setAddress(station.address);
+    boot_shell::GatedWifiApi api{driver};
+    boot::NetworkStackStatusCell stack;
+    api.watch(stack);
+    boot_shell::ScanTurn turn;
+    boot_shell::WifiStation gated{api, turn};
+    composition::SiteReadPeriodic chained{{image, gated, slot, rig.job}};
+    for (const auto down : {boot::NetworkStackStatus::Failed,
+                            boot::NetworkStackStatus::Retrying}) {
+        stack.set(down);
+        chained.tick(kStart);
+    }
+    EXPECT_EQ(rig.site.asked.times, 0);
+    EXPECT_EQ(driver.addressAsks, 0U);
+
+    stack.set(boot::NetworkStackStatus::Started);
+    chained.tick(kStart);
+
+    EXPECT_EQ(rig.site.asked.times, 1);
 }
 
 }  // namespace

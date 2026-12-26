@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47D8-3CC7-FD13-B396
+// uses-cert: stamp-file GOLD 4470-7390-EEE6-A243
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -55,6 +55,7 @@
 #include "boot_shell/deferred_restart.hpp"
 #include "boot_shell/delay_adapter.hpp"
 #include "boot_shell/esp_wifi_roaming.hpp"
+#include "boot_shell/gated_wifi_api.hpp"
 #include "boot_shell/health_bridge.hpp"
 #include "boot_shell/health_probe.hpp"
 #include "boot_shell/http_server.hpp"
@@ -118,12 +119,14 @@ struct StorageSeams {
 };
 
 /// ESP-IDF seams of the radio and of the pins: GPIO, Wi-Fi, HTTP server.
-// uses-cert: stamp GOLD 4FED-B328-D6E3-0DCF
+// uses-cert: stamp GOLD 7756-01CE-018F-2712
 struct RadioSeams {
     /// BOOT pin.
     boot_shell::IdfGpioApi gpio;
-    /// Wi-Fi station.
-    boot_shell::IdfWifiApi wifi;
+    /// Driver of the Wi-Fi station.
+    boot_shell::IdfWifiApi wifiDriver;
+    /// Wi-Fi station: the driver behind the gate of the network stack.
+    boot_shell::GatedWifiApi wifi{wifiDriver};
     /// HTTP server.
     boot_shell::IdfHttpApi http;
     /// The radio scan, taken in turn by the roaming and by the page.
@@ -393,7 +396,7 @@ struct Seams {
 
 /// The groups every other group stands on: persistence, link, roaming,
 /// maintenance, Bluetooth, platform and confirmation.
-// uses-cert: stamp GOLD D338-C6C9-BE36-3099
+// uses-cert: stamp GOLD 0BEA-9D31-BB22-9D9D
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
