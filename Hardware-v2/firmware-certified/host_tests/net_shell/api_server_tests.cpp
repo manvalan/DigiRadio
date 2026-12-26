@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF9E-DE04-0243-072B
+// uses-cert: stamp-file GOLD 7FF4-C1D1-015C-CB98
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -355,6 +355,24 @@ TEST(ApiServerMapping, EachLongRowReachesItsOwnEndpoint)
             rig.http.deliver(route.method, route.path, exchange));
         EXPECT_EQ(exchange.state.replyBody, route.path);
     }
+}
+
+// uses-cert: stamp GOLD 562A-C504-C9B1-1EBA
+TEST_F(ApiServerTest, TheFormatIsRegisteredForPostOnly)
+{
+    ASSERT_TRUE(server_.start().has_value());
+    const auto& files = endpoints_.extended.system.fs.files;
+
+    FakeHttpExchange post{std::string(R"({"confirm":"erase-filesystem"})")};
+    const auto status =
+        http_.deliver(HttpMethod::Post, api::kFsFormatPath, post);
+    FakeHttpExchange get{std::string()};
+    const auto read = http_.deliver(HttpMethod::Get, api::kFsFormatPath, get);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusAccepted);
+    EXPECT_EQ(files.source, platform::CommandSource::Http);
+    EXPECT_FALSE(read.has_value());
 }
 
 // uses-cert: stamp GOLD 1034-D686-D492-D476

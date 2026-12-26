@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D048-F811-7831-6290
+// uses-cert: stamp-file GOLD C96B-E5F4-7B8F-CC49
 /// @file
 /// POST /api/fs/format over a fake port.
 
@@ -12,6 +12,7 @@
 
 #include "api/fs_format_endpoint.hpp"
 #include "endpoint_test_support.hpp"
+#include "fake_fs_control.hpp"
 
 namespace {
 
@@ -21,21 +22,7 @@ using boot::HttpStatus;
 
 constexpr std::string_view kConfirmed = R"({"confirm":"erase-filesystem"})";
 
-/// Port that records the command it got.
-// uses-cert: stamp GOLD B6B0-C261-BC02-03B4
-class FakeFsControl final : public api::IFsControl {
-public:
-    // uses-cert: stamp GOLD 95DB-3C77-1B85-F533
-    [[nodiscard]] std::expected<void, api::FsFormatRefusal> requestFormat(
-        const platform::ExplicitCommand& command) override
-    {
-        source.emplace(command.source());
-        return answer;
-    }
-
-    std::optional<platform::CommandSource> source;
-    std::expected<void, api::FsFormatRefusal> answer{};
-};
+using api_test::FakeFsControl;
 
 // uses-cert: stamp GOLD C824-CA98-7B3E-DE0D
 class FsFormatEndpointTest : public ::testing::Test {

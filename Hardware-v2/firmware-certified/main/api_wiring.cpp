@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 25F0-2865-D0EF-3DE6
+// uses-cert: stamp-file GOLD AED0-D90A-56B8-BFFA
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -75,7 +75,7 @@ net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
 
 /// The version, the Wi-Fi routes, the safe image, the battery declaration and
 /// reading, and the pages; standby is not composed in this image.
-// uses-cert: stamp GOLD EFBB-CE14-2436-E893
+// uses-cert: stamp GOLD 6AF1-C938-BB5B-BE5F
 net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -90,6 +90,7 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
                     api.board.battery.endpoint,
                     api.board.electrical.endpoint},
         .version = system.version.endpoint,
+        .fsFormat = api.board.fsFormat,
         .pages = {pages.root, pages.update, pages.setup}};
 }
 
@@ -166,7 +167,7 @@ DiagRoute::DiagRoute(const ServicesParts& parts,
 }
 
 /// The diagnostics, system and battery routes share the command gate.
-// uses-cert: stamp GOLD 70DB-14D7-C460-4587
+// uses-cert: stamp GOLD 2D19-71CD-C236-023F
 BoardRoutes::BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                          const api::ICommandGate& gate, const BoardPower& power)
     : diag(parts, gate, start.fs), system(parts, start.system, gate),
@@ -175,7 +176,8 @@ BoardRoutes::BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                                            parts.platform.charge.charger,
                                            gate},
               power.stores.status),
-      electrical(power.loads, power.stores.status, gate)
+      electrical(power.loads, power.stores.status, gate),
+      fsFormat(start.fsFormat, gate, power.stores.dispatcher)
 {
 }
 

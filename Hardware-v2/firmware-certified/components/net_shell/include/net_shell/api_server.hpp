@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E05-3566-B249-5C29
+// uses-cert: stamp-file GOLD E9DF-F16A-B955-0ABB
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -136,7 +136,7 @@ struct WifiApiEndpoints {
 };
 
 /// The endpoints of Wi-Fi and system, all on the server task.
-// uses-cert: stamp GOLD 2226-1062-941C-3390
+// uses-cert: stamp GOLD 8C37-E6CC-2709-158C
 struct SystemApiEndpoints {
     /// The Wi-Fi credentials.
     WifiApiEndpoints wifi;
@@ -148,6 +148,8 @@ struct SystemApiEndpoints {
     BatteryApiEndpoints battery;
     /// GET the running version.
     boot::IEndpoint& version;
+    /// POST the format of a missing filesystem.
+    boot::IEndpoint& fsFormat;
     /// The gzip pages.
     PageContents pages;
 };

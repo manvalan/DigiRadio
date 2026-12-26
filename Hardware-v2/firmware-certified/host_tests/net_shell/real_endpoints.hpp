@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5254-C2D1-83A1-168E
+// uses-cert: stamp-file GOLD F19C-B989-38AA-A160
 /// @file
 /// Every real endpoint of net_api over its fake port, as ApiServer tests use.
 #pragma once
@@ -9,6 +9,7 @@
 #include "api/battery_reading_endpoint.hpp"
 #include "api/clock_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/fs_format_endpoint.hpp"
 #include "api/legacy_recovery_answer.hpp"
 #include "api/power_endpoint.hpp"
 #include "api/sleep_endpoint.hpp"
@@ -22,6 +23,7 @@
 #include "fake_clock_view.hpp"
 #include "fake_time_sink.hpp"
 #include "fake_battery_fitment.hpp"
+#include "fake_fs_control.hpp"
 #include "real_electrical.hpp"
 #include "fake_esp_http_api.hpp"
 #include "fake_long_parts.hpp"
@@ -68,15 +70,34 @@ struct VersionFakes {
     api::ComposedFeatures features{api::kRouteGroups};
 };
 
+/// The real format of the filesystem over a fake port.
+// uses-cert: stamp GOLD 15DB-2A79-5C07-28B0
+struct FsFormatSide {
+    /// Asks the gate of the given ports.
+    // uses-cert: stamp GOLD F2EB-EECA-758F-0896
+    explicit FsFormatSide(Ports& ports)
+        : endpoint(files, ports.gate, dispatcher)
+    {
+    }
+
+    /// The port, which records the command it got.
+    api_test::FakeFsControl files;
+    /// Gives the token of an HTTP command.
+    commands::CommandDispatcher dispatcher;
+    /// POST /api/fs/format.
+    api::FsFormatEndpoint endpoint;
+};
+
 /// The real alias of the recovery over a fake recovery.
-// uses-cert: stamp GOLD F027-B39F-C577-E43B
+// uses-cert: stamp GOLD 6BCD-B5CD-3865-52DE
 struct SystemSide {
-    // uses-cert: stamp GOLD 3109-98B2-B064-4DC9
+    // uses-cert: stamp GOLD BC2D-12ED-36C2-6059
     explicit SystemSide(Ports& ports)
         : safe(recovery, ports.gate), power(standby, ports.gate),
           version({about.image, about.station, ports.gate, about.safeAp,
                    about.trial, {about.site, about.safeNetwork},
-                   about.features})
+                   about.features}),
+          fs(ports)
     {
     }
 
@@ -86,6 +107,7 @@ struct SystemSide {
     api::PowerEndpoint power;
     VersionFakes about;
     api::VersionEndpoint version;
+    FsFormatSide fs;
 };
 
 /// The real battery endpoints over a fake declaration.
@@ -189,7 +211,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 6ADD-3839-9E21-29C6
+// uses-cert: stamp GOLD 1953-D28C-5922-62AA
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -221,7 +243,7 @@ struct RealEndpoints {
     }
 
     /// The references the server takes, over the given page sources.
-    // uses-cert: stamp GOLD 0C79-944C-F4E9-07F2
+    // uses-cert: stamp GOLD EBD1-2A23-4F0B-0150
     net_shell::ApiEndpoints all(
         const net_shell::PageContents& pages = fakePages())
     {
@@ -238,6 +260,7 @@ struct RealEndpoints {
                   extended.powered.battery.reading,
                   extended.powered.electrical.reading},
                  extended.system.version,
+                 extended.system.fs.endpoint,
                  pages},
                 {extended.timer.sleepTimer, extended.timer.alarms,
                  extended.timer.alarmRefusal, extended.timer.clock.api}};
