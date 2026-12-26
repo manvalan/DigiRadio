@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94DF-0E40-259F-2763
+// uses-cert: stamp-file GOLD 1E87-7603-B8E7-87C6
 /// @file
 /// The v6 mixer as the app reads it.
 
@@ -33,7 +33,7 @@ JsonBuilder stripBody(std::string_view id, const Strip& held)
 }
 
 /// One input of the list.
-// uses-cert: stamp GOLD A6BF-1D24-D2DC-71C9
+// uses-cert: stamp GOLD B32C-9E42-C678-CF10
 JsonBuilder inputBody(const SceneMixerView& view, dsp::MixerInput input,
                       const std::optional<DspVuView>& meters)
 {
@@ -44,6 +44,9 @@ JsonBuilder inputBody(const SceneMixerView& view, dsp::MixerInput input,
     strip.addDecimal(keys::kMaxDb,
         tenthsInDb(dsp::mixer::ChannelGainRange::kMax).value);
     addMeter(strip, input, meters);
+    strip.addBool(keys::kAvailable,
+        {view.available[static_cast<std::size_t>(input)]
+         == dsp::mixer::InputAvailability::Available});
     return strip;
 }
 

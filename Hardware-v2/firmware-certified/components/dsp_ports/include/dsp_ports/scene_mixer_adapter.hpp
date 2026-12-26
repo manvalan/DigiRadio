@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A674-A40E-6459-78D5
+// uses-cert: stamp-file GOLD 919B-53D4-BD07-7E7D
 /// @file
 /// The v6 mixer of the HTTP layer over the DSP task and the scene slots.
 #pragma once
@@ -8,22 +8,25 @@
 
 #include "api/mixer.hpp"
 #include "api/scene_mixer.hpp"
+#include "dsp/input_availability.hpp"
 #include "dsp_ports/mix_scene_store.hpp"
 #include "dsp_ports/sound_desk_call.hpp"
 
 namespace dsp_ports {
 
 /// What the adapter uses. All must outlive it.
-// uses-cert: stamp GOLD D305-285D-9722-406E
+// uses-cert: stamp GOLD 8CAD-565E-E2E6-B6B0
 struct SceneMixerPortSet {
     DeskLink desk;
     /// Owner of the speaker level, which is the volume.
     api::IMixer& speaker;
     /// The scenes of the user.
     MixSceneStore& scenes;
+    /// Which inputs a scene may open.
+    const dsp::mixer::IInputAvailability& inputs;
 };
 
-// uses-cert: stamp GOLD 620C-893F-8D41-751D
+// uses-cert: stamp GOLD 85EB-CCB4-B047-D37D
 class SceneMixerAdapter final : public api::IMixerScenes {
 public:
     // uses-cert: stamp GOLD 27AD-2D43-B35E-1E21
@@ -34,7 +37,8 @@ public:
     [[nodiscard]] api::SceneShelfView scenes() const override;
 
     /// The speaker level is a volume command, the rest one scene edit. A
-    /// refused request changes nothing.
+    /// refused request changes nothing. A scene, edited or recalled, that
+    /// opens an input which may not be used is refused with that input.
     [[nodiscard]] Answer apply(
         std::span<const dsp::mixer::scene::SceneChange> changes) override;
 

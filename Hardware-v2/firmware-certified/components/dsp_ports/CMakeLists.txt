@@ -14,6 +14,7 @@ idf_component_register(SRCS
     "src/equalizer_adapter.cpp"
     "src/outputs_adapter.cpp"
     "src/scene_mixer_adapter.cpp"
+    "src/selectable_inputs.cpp"
     "src/sound_desk_call.cpp"
     "src/factory_sound.cpp"
     "src/level_meters_adapter.cpp"

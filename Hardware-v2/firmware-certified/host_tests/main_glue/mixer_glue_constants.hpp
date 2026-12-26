@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B16-7272-7F4A-D522
+// uses-cert: stamp-file GOLD 2C64-D67E-42D8-B5BC
 /// @file
 /// Values of the tests of the composed mixer route.
 #pragma once
@@ -46,13 +46,14 @@ constexpr char kOpenRadio[] =
 constexpr char kLoudProfileDb[] = "-5";
 
 /// Requests of the mixer of v6: the optical output muted with the speaker
-/// raised; the radio muted and Bluetooth opened with the speaker lowered.
+/// raised; the radio muted and the ESP32 input opened with the speaker
+/// lowered.
 constexpr char kMuteOutputAndRaise[] =
     R"({"outputs":[{"id":"toslink","muted":true},)"
     R"({"id":"bt_speaker","level_db":-5}]})";
 constexpr char kMixedScene[] =
     R"({"inputs":[{"id":"radio","muted":true},)"
-    R"({"id":"bluetooth","level_db":0}],)"
+    R"({"id":"esp32","level_db":0}],)"
     R"("outputs":[{"id":"bt_speaker","level_db":-50}]})";
 
 /// Strips as the body of GET of v6 starts them.
@@ -60,7 +61,28 @@ constexpr char kToslinkShownMuted[] =
     R"({"id":"toslink","level_db":0.0,"muted":true,)";
 constexpr char kRadioShownMuted[] =
     R"({"id":"radio","level_db":0.0,"muted":true,)";
-constexpr char kBluetoothShownAsShipped[] =
-    R"({"id":"bluetooth","level_db":-80.0,)";
+constexpr char kEsp32ShownAsShipped[] =
+    R"({"id":"esp32","level_db":-80.0,)";
+
+/// Bluetooth opened, its scene asked and the answer to both.
+constexpr char kOpenBluetooth[] =
+    R"({"inputs":[{"id":"bluetooth","level_db":0}]})";
+constexpr char kPhoneScene[] = R"({"kind":"factory","id":"bluetooth"})";
+constexpr char kNoBluetoothBody[] =
+    R"({"error":"input_unavailable","input":"bluetooth"})";
+
+/// The end of each input strip of an untouched radio, without meters.
+constexpr char kRadioShownAvailable[] =
+    R"({"id":"radio","level_db":0.0,"muted":false,"level":"variable",)"
+    R"("mute":"ramped","min_db":-80,"max_db":12,"meter_db":null,)"
+    R"("available":true})";
+constexpr char kBluetoothShownUnavailable[] =
+    R"({"id":"bluetooth","level_db":-80.0,"muted":false,)"
+    R"("level":"variable","mute":"ramped","min_db":-80,"max_db":12,)"
+    R"("meter_db":null,"available":false})";
+constexpr char kEsp32ShownAvailable[] =
+    R"({"id":"esp32","level_db":-80.0,"muted":false,"level":"variable",)"
+    R"("mute":"ramped","min_db":-80,"max_db":12,"meter_db":null,)"
+    R"("available":true})";
 
 }  // namespace app_test

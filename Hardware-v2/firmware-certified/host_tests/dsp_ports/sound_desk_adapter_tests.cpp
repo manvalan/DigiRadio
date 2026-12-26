@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D76-ACEF-D0E4-D195
+// uses-cert: stamp-file GOLD CD08-5479-0D40-020E
 /// @file
 /// Host tests of the ports of the v6 sound over the DSP task.
 
@@ -27,11 +27,11 @@ namespace mix = dsp::mixer;
 const auto kSlot = *mix::UserSceneSlot::make(1);
 const auto kPresetSlot = *dsp::UserPresetSlot::make(0);
 
-// uses-cert: stamp GOLD 8CCB-909B-812D-7D6E
+// uses-cert: stamp GOLD C475-7E32-B68E-1A65
 mix::scene::SceneChange inputChange()
 {
     return mix::scene::SetInputLevel{
-        MixerInput::Bluetooth, *mix::ChannelGain::make(kAskedInput)};
+        MixerInput::Esp32, *mix::ChannelGain::make(kAskedInput)};
 }
 
 // uses-cert: stamp GOLD D19F-5432-0E4D-6E07

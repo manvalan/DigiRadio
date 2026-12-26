@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF6F-D4C7-7819-623C
+// uses-cert: stamp-file GOLD D825-077E-EB95-3063
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its crossfade policy, the resume of the saved playback
@@ -358,9 +358,10 @@ private:
 };
 
 /// The audio port of the routes: the DSP port takes sound and volume with
-/// its source unchanged, the selector changes the source, and both are
-/// recorded. A profile with another master volume than the one shown is a
-/// volume command: it ends the resume ramp and is recorded.
+/// its source unchanged, the selector changes the source when the profile
+/// asks for another than the one shown, and both are recorded. A profile
+/// with another master volume than the one shown is a volume command: it
+/// ends the resume ramp and is recorded.
 // uses-cert: stamp GOLD 3E4A-5D4E-5F02-C204
 class RecordingAudio final : public api::IAudioControl {
 public:

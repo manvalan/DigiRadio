@@ -2217,11 +2217,13 @@ add_library(svc_source
   ../components/services/src/source_selector.cpp
   ../components/services/src/output_gate.cpp
   ../components/services/src/switch_policy.cpp
-  ../components/services/src/route_keeper.cpp)
+  ../components/services/src/route_keeper.cpp
+  ../components/services/src/source_selectability.cpp)
 target_include_directories(svc_source PUBLIC ../components/services/include)
 target_link_libraries(svc_source PUBLIC core radio_core)
 
-add_executable(source_selector_tests services/source_selector_tests.cpp)
+add_executable(source_selector_tests services/source_selector_tests.cpp
+  services/source_selectability_tests.cpp)
 target_link_libraries(source_selector_tests PRIVATE svc_source
   svc_playback GTest::gtest_main)
 add_test(NAME source_selector_tests COMMAND source_selector_tests)
@@ -3092,6 +3094,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/equalizer_adapter.cpp
   ../components/dsp_ports/src/outputs_adapter.cpp
   ../components/dsp_ports/src/scene_mixer_adapter.cpp
+  ../components/dsp_ports/src/selectable_inputs.cpp
   ../components/dsp_ports/src/sound_desk_call.cpp
   ../components/dsp_ports/src/active_sound_keeper.cpp
   ../components/dsp_ports/src/stored_sound.cpp
@@ -3127,6 +3130,7 @@ add_executable(dsp_ports_tests
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/mixer_adapter_tests.cpp
   dsp_ports/sound_desk_adapter_tests.cpp
+  dsp_ports/selectable_inputs_tests.cpp
   dsp_ports/mix_scene_store_tests.cpp
   dsp_ports/active_sound_store_tests.cpp
   dsp_ports/stored_sound_tests.cpp

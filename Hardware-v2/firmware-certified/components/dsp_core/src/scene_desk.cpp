@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 145F-904D-000E-CA22
+// uses-cert: stamp-file GOLD EA7A-0853-FC13-2B2F
 /// @file
 /// The commands on the sound that plays.
 
@@ -225,7 +225,7 @@ Done moveTo(const SceneDeskPorts& ports, scene::ScenePlayback& playback,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6D3F-B8CB-B200-318D
+// uses-cert: stamp GOLD 84B0-2E85-9E70-93F1
 SceneDesk::SceneDesk(const SceneDeskPorts& ports)
     : ports_(ports),
       playback_(ports.writers),
@@ -236,7 +236,7 @@ SceneDesk::SceneDesk(const SceneDeskPorts& ports)
 {
 }
 
-// uses-cert: stamp GOLD AE84-137A-6345-992C
+// uses-cert: stamp GOLD 8CA4-A681-E9E7-FB0B
 std::expected<void, DspError> SceneDesk::run(const MixCommand& command)
 {
     return readyOf(ports_, playback_).and_then([this, &command] {
@@ -256,7 +256,7 @@ std::expected<void, DspError> SceneDesk::run(const MixCommand& command)
     });
 }
 
-// uses-cert: stamp GOLD 0D6D-BE12-91DD-8304
+// uses-cert: stamp GOLD 23A9-D611-C5AC-E317
 std::expected<void, DspError> SceneDesk::listen(SourceIndex source)
 {
     return playback_.settle().and_then([this, source] {
@@ -271,7 +271,7 @@ std::expected<void, DspError> SceneDesk::listen(SourceIndex source)
     });
 }
 
-// uses-cert: stamp GOLD 4183-BE13-5DCA-8556
+// uses-cert: stamp GOLD E1BE-5063-C8E1-BA18
 PlayingSound SceneDesk::playing() const
 {
     const MixScene strips = ports_.desk.scene();
@@ -283,7 +283,7 @@ PlayingSound SceneDesk::playing() const
             ports_.features.preset(), optical_.wanted, optical_.refused};
 }
 
-// uses-cert: stamp GOLD 8028-02A3-7920-45D4
+// uses-cert: stamp GOLD 094E-81E4-A9CD-A62C
 void SceneDesk::seed(const SoundSeed& sound)
 {
     ports_.desk.adopt(sound.scene);
@@ -299,7 +299,7 @@ void SceneDesk::seed(const SoundSeed& sound)
     source_ = sound.source;
 }
 
-// uses-cert: stamp GOLD 8941-DAF0-B0D0-FB94
+// uses-cert: stamp GOLD 8F36-AF9A-B192-6B19
 std::expected<void, DspError> SceneDesk::restore()
 {
     const MixScene wanted = ports_.desk.scene();
@@ -320,7 +320,7 @@ std::expected<void, DspError> SceneDesk::restore()
 
 /// The saved source first, so that the radio only ever closes; then the
 /// strips, with the optical output closed.
-// uses-cert: stamp GOLD 536D-CE3D-3CFE-15D3
+// uses-cert: stamp GOLD FEED-9F78-8781-A6D3
 std::expected<void, DspError> SceneDesk::write(const MixScene& wanted)
 {
     const Done crossed = source_ == SourceIndex::Radio
@@ -336,7 +336,7 @@ std::expected<void, DspError> SceneDesk::write(const MixScene& wanted)
 
 /// Switches the optical output that waited. One that may not be switched
 /// on stays off and muted.
-// uses-cert: stamp GOLD D4E9-12AB-17E1-66F5
+// uses-cert: stamp GOLD DB31-8B8A-C81C-F8BA
 void SceneDesk::relight()
 {
     if (!optical_.waiting) {
@@ -359,7 +359,7 @@ void SceneDesk::relight()
     }
 }
 
-// uses-cert: stamp GOLD EB28-8B38-70A9-1326
+// uses-cert: stamp GOLD C073-AEEA-9C24-B238
 void SceneDesk::retryOptical()
 {
     if (optical_.due && optical_.open && readyOf(ports_, playback_)) {
@@ -367,12 +367,13 @@ void SceneDesk::retryOptical()
     }
 }
 
-// uses-cert: stamp GOLD 8A1B-4F2D-881B-D3BB
+// uses-cert: stamp GOLD E469-B758-AB8C-704A
 std::expected<void, DspError> SceneDesk::apply(const EditScene& wanted)
 {
     const std::span<const scene::SceneChange> changes = wanted.changes;
     const auto outcome = scene::SceneRules::apply(
-        ports_.desk.scene(), changes, ports_.banks.soundingBoost());
+        ports_.desk.scene(), changes, ports_.banks.soundingBoost(),
+        ports_.inputs);
     if (!outcome || std::ranges::any_of(changes, movesVolume)) {
         return std::unexpected(DspError::BadArgument);
     }
@@ -388,11 +389,15 @@ std::expected<void, DspError> SceneDesk::apply(const EditScene& wanted)
         });
 }
 
-// uses-cert: stamp GOLD DA20-EA21-802F-AACE
+// uses-cert: stamp GOLD ACF2-E14A-1321-AD1C
 std::expected<void, DspError> SceneDesk::apply(const RecallScene& wanted)
 {
     const MixScene target =
         keepingVolume(ports_.desk.scene(), wanted.scene);
+    if (!scene::SceneRules::admits(ports_.desk.scene(), target,
+                                   ports_.inputs)) {
+        return std::unexpected(DspError::BadArgument);
+    }
     const auto steps = scene::transition(
         ports_.desk.scene(), target, ports_.banks.soundingBoost());
     const Done done = moveTo(ports_, playback_, {target, steps});

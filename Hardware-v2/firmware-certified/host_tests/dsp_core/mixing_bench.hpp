@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 85D4-BFD8-9C0F-9F07
+// uses-cert: stamp-file GOLD FCF3-5009-94CE-CF9B
 /// @file
 /// The desk of the scenes of the benches, with a speaker and a power that
 /// take anything.
@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "dsp/scene_desk.hpp"
+#include "fake_inputs.hpp"
 
 namespace dsp::test {
 
@@ -62,20 +63,22 @@ struct MixingPorts {
 };
 
 /// The desk of the scenes over the equalizer and the input desk.
-// uses-cert: stamp GOLD 0EDF-52D8-FEAC-3ED7
+// uses-cert: stamp GOLD 4255-32DC-962D-F893
 struct MixingBench {
     /// Over the parts of the sound.
-    // uses-cert: stamp GOLD B4E0-B86E-6C97-3D14
+    // uses-cert: stamp GOLD 3383-0D34-42DA-3ED4
     explicit MixingBench(const MixingPorts& on)
         : outputs({on.safeload, on.delay, speaker}),
           corrections({on.safeload, on.bus, outputs}),
           scenes({on.desk, on.features, on.banks,
-                  {on.inputs, outputs, power}, corrections}) {}
+                  {on.inputs, outputs, power}, corrections, available}) {}
 
     /// Owner of the speaker volume.
     SilentSpeaker speaker;
     /// Power of the outputs.
     SilentPower power;
+    /// The inputs that may open.
+    FakeInputs available;
     /// Writer of the output strips.
     dsp::mixer::OutputStripWriter outputs;
     /// Writer of the corrections.

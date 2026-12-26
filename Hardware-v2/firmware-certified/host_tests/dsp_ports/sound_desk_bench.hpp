@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 954F-0BA6-54ED-5369
+// uses-cert: stamp-file GOLD EC66-5420-E1B3-5A9A
 /// @file
 /// The ports of the v6 sound over a published status, a speaker and flash.
 #pragma once
@@ -9,6 +9,7 @@
 #include "dsp_ports/outputs_adapter.hpp"
 #include "dsp/mixer_capabilities_constants.hpp"
 #include "dsp_ports/scene_mixer_adapter.hpp"
+#include "dsp_ports/selectable_inputs.hpp"
 #include "services/fake_key_value_store.hpp"
 #include "sound_desk_test_constants.hpp"
 
@@ -82,7 +83,7 @@ struct DeskRecords {
 };
 
 /// The three adapters and everything they reach.
-// uses-cert: stamp GOLD 02FB-F050-64E0-B9CC
+// uses-cert: stamp GOLD 960D-483C-3AF3-DC5D
 struct SoundDeskBench {
     /// Publishes a running chip that plays the factory sound.
     // uses-cert: stamp GOLD C04D-B01D-C67F-5F7C
@@ -99,8 +100,10 @@ struct SoundDeskBench {
     /// The records over the flash.
     DeskRecords records{MixSceneStore{side.flash},
         EqPresetStore{side.flash}, OutputSettingsStore{side.flash}};
+    /// The inputs as the product allows them.
+    SelectableInputs inputs{svc::kRoleSelectability};
     /// The mixer under test.
-    SceneMixerAdapter mixer{{side.link, speaker, records.scenes}};
+    SceneMixerAdapter mixer{{side.link, speaker, records.scenes, inputs}};
     /// The equalizer under test.
     EqualizerAdapter equalizer{side.link, records.presets};
     /// The outputs under test.

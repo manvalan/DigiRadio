@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 043F-4D07-A8A9-D795
+// uses-cert: stamp-file GOLD 3484-4C0F-18BF-F8DD
 /// @file
 /// The mixer route of program v6 over what main/ composes: the route, the v6
 /// adapter, the recording port and the DSP task on a fake chip.
@@ -86,7 +86,7 @@ TEST(AppSceneMixerContract, ARefusedRaiseDoesNotStopTheMuteOfItsRequest)
 
 /// Of the strips what only closes is made, what opens is not, and the lower
 /// speaker level is made and saved.
-// uses-cert: stamp GOLD D218-349D-27B8-5E09
+// uses-cert: stamp GOLD 48F6-2463-7C5B-CBB2
 TEST(AppSceneMixerContract, OfAMixedChangeWhatClosesIsMadeAndSaved)
 {
     glue_test::Board board;
@@ -98,7 +98,7 @@ TEST(AppSceneMixerContract, OfAMixedChangeWhatClosesIsMadeAndSaved)
     const auto now = scened.shown();
     EXPECT_EQ(held.body, heldBody("standby", now));
     EXPECT_TRUE(shows(now, app_test::kRadioShownMuted)) << now;
-    EXPECT_TRUE(shows(now, app_test::kBluetoothShownAsShipped)) << now;
+    EXPECT_TRUE(shows(now, app_test::kEsp32ShownAsShipped)) << now;
     EXPECT_DOUBLE_EQ(app_test::savedDb(scened.radio),
                      app_test::kLoweredVolumeDb);
 }
@@ -133,4 +133,26 @@ TEST(AppSceneMixerContract, TheWakeUpReleasesItsHoldAndThenOpens)
     EXPECT_FALSE(scened.radio.side.listening.standby.held());
     EXPECT_EQ(scened.put(app_test::kRaiseSpeaker).status,
               boot::HttpStatus::Ok);
+}
+
+/// The product's module sends sound: Bluetooth is shown and refused as an
+/// input that cannot be used.
+// uses-cert: stamp GOLD 1502-F038-CCA6-B753
+TEST(AppSceneMixerContract, TheBluetoothInputIsUnavailableOnBothRoutes)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    api::SceneShelfEndpoint shelf{scened.sound.mixer, scened.radio.gate};
+
+    const auto now = scened.shown();
+    EXPECT_TRUE(shows(now, app_test::kRadioShownAvailable)) << now;
+    EXPECT_TRUE(shows(now, app_test::kBluetoothShownUnavailable)) << now;
+    EXPECT_TRUE(shows(now, app_test::kEsp32ShownAvailable)) << now;
+    const auto edited = scened.put(app_test::kOpenBluetooth);
+    const auto recalled = shelf.handle({boot::HttpMethod::Post,
+        api::kMixerScenesPath, app_test::kPhoneScene});
+    EXPECT_EQ(edited.body, app_test::kNoBluetoothBody);
+    EXPECT_EQ(recalled.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(recalled.body, app_test::kNoBluetoothBody);
+    EXPECT_EQ(scened.shown(), now);
 }

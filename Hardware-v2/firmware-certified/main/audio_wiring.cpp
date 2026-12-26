@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4E4-4756-2A0E-A47D
+// uses-cert: stamp-file GOLD 1B4D-CA0E-2018-87D1
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -73,7 +73,7 @@ DspProgram::DspProgram(DspChip& chip, const dsp::IAnalogPower& power)
 }
 
 /// The desk and the equalizer write through the same safeload.
-// uses-cert: stamp GOLD F0C8-A40C-BA81-02F6
+// uses-cert: stamp GOLD 7A28-518F-6A58-7C59
 DspMixParts::DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
                          const dsp::ICoreProbe& probe, DspStripParts& strips)
     : inputs(safeload, chip.delay),
@@ -82,7 +82,8 @@ DspMixParts::DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
       desk({safeload, inputs, banks, probe}),
       corrections({safeload, chip.bus, strips.outputs}),
       scenes({desk, features, banks,
-              {inputs, strips.outputs, strips.toslink}, corrections})
+              {inputs, strips.outputs, strips.toslink}, corrections,
+              selectable})
 {
 }
 
