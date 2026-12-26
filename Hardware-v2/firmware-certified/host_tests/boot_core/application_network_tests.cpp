@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9729-9043-4AA1-3486
+// uses-cert: stamp-file GOLD E27B-4213-B63B-B13B
 /// @file
 /// Host tests of a network that does not start: a confirmed image stays and
 /// retries from the failed step, an image on trial leaves as before.
@@ -276,4 +276,20 @@ TEST_F(ApplicationNetworkTest, LoopFailureIsPublished)
     EXPECT_EQ(network_.stackStatus.eventLoop(),
               boot::EventLoopStatus::Failed);
     expectNoSwitch();
+}
+
+/// Only a Valid image is confirmed: a state that is neither Valid nor
+/// PendingVerify is taken as on trial. An undefined state and an otadata
+/// that cannot be read reach the application as Other
+/// (idf_boot_state_query_tests).
+// uses-cert: stamp GOLD 145B-165C-BD95-6E1A
+TEST_F(ApplicationNetworkTest, AnyOtherImageStateIsTakenAsOnTrial)
+{
+    conditions_.image.setState(boot::BootImageState::Other);
+    network_.stack.failStart();
+    auto app = application();
+    const auto outcome = app.startOrder();
+    ASSERT_TRUE(outcome.has_value());
+    EXPECT_EQ(*outcome, StartOutcome::SafeRequested);
+    EXPECT_EQ(network_.stackStatus.get(), NetworkStackStatus::Failed);
 }

@@ -28,7 +28,7 @@
       "gold": 4793
     },
     "function": {
-      "gold": 18603
+      "gold": 18605
     }
   },
   "failures": {},
@@ -420970,11 +420970,11 @@
       "language": "cpp",
       "lines": [
         2,
-        279
+        295
       ],
-      "sha256": "9e9d9dbcf3c904a4dc0a0344ec3847ef73d65da86c38731c992ec1a3aec09372",
+      "sha256": "b6a2b10b6f3e50140ab94d21716a4b67ff1ec131d33692443573679d59c256c3",
       "metrics": {
-        "length_lines": 257,
+        "length_lines": 272,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -420985,7 +420985,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9729-9043-4AA1-3486",
+      "stamp": "E27B-4213-B63B-B13B",
       "children": [
         {
           "kind": "class",
@@ -421712,6 +421712,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "3200-E32F-D21E-71DE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ApplicationNetworkTest,AnyOtherImageStateIsTakenAsOnTrial)",
+          "path": "host_tests/boot_core/application_network_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            286,
+            295
+          ],
+          "sha256": "45b259dda4ea8cf4546dc79e6287746848b6ebe2fc1934cf87633c8d131d0f74",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "145B-165C-BD95-6E1A",
           "children": []
         }
       ]
@@ -477341,12 +477376,12 @@
       "language": "cpp",
       "lines": [
         2,
-        121
+        140
       ],
-      "sha256": "42645c0beab16cbc84e6113daf76f670f8cb5051efdef7917e3145dd5d93ed1d",
+      "sha256": "3c6ffb2f0e7ac954a2fee702382f92ce83f830ef640c022176eaf2ccd9016770",
       "metrics": {
-        "length_lines": 110,
-        "max_line_width": 76,
+        "length_lines": 128,
+        "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -477356,7 +477391,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6D86-921B-EC3C-F979",
+      "stamp": "7C36-4ECE-9608-6211",
       "children": [
         {
           "kind": "class",
@@ -477698,6 +477733,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "7D2B-9D6D-C287-FCD9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GatedWifiApi,TheBoardWatchesTheStackBeforeAnyTask)",
+          "path": "host_tests/boot_shell/gated_wifi_api_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            126,
+            140
+          ],
+          "sha256": "094f3db94e07b35bb21753358853f91900df11c5a3f909bef5a2462dd424f9a3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 79,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "95B1-4A0B-42E0-FD02",
           "children": []
         }
       ]
@@ -879276,5 +879346,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "3D90-2499-38B0-E249"
+  "certificate_id": "9028-D75A-0CC8-CCC6"
 }

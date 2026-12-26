@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D86-921B-EC3C-F979
+// uses-cert: stamp-file GOLD 7C36-4ECE-9608-6211
 /// @file
 /// The station of the board behind the gate of the network stack.
 
@@ -118,4 +118,23 @@ TEST(GatedWifiApi, TheBoardGatesItsStation)
     EXPECT_NE(sourceOf("wiring.cpp")
                   .find("radio.wifi.watch(maintenance.start.stackStatus);"),
               std::string::npos);
+}
+
+/// The stack is watched while the first group is built: before the other
+/// groups exist and before any task is started.
+// uses-cert: stamp GOLD 95B1-4A0B-42E0-FD02
+TEST(GatedWifiApi, TheBoardWatchesTheStackBeforeAnyTask)
+{
+    const std::string wiring = sourceOf("wiring.cpp");
+    const std::string board = sourceOf("wiring.hpp");
+    const auto group = wiring.find("Foundations::Foundations(");
+    const auto watch =
+        wiring.find("radio.wifi.watch(maintenance.start.stackStatus);");
+    ASSERT_NE(group, std::string::npos);
+    ASSERT_NE(watch, std::string::npos);
+
+    EXPECT_LT(group, watch);
+    EXPECT_LT(watch, wiring.find("\n}\n", group));
+    EXPECT_LT(watch, wiring.find(".start("));
+    EXPECT_LT(board.find("    Foundations base;"), board.find("    Web web;"));
 }
