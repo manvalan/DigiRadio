@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4226
+      "gold": 4242
     },
     "class": {
-      "gold": 4799
+      "gold": 4822
     },
     "function": {
-      "gold": 18745
+      "gold": 18846
     }
   },
   "failures": {},
@@ -344289,7 +344289,7 @@
         2,
         104
       ],
-      "sha256": "d398389328858609e3341c02044f36eedb6c98cd7b9923b486df5f8c5f09b5ce",
+      "sha256": "df1e2c99dc763b54b0056af3088924daf0dd80ae4df9209766d6b72538e74709",
       "metrics": {
         "length_lines": 101,
         "max_line_width": 79,
@@ -344302,7 +344302,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CA2A-DAB7-58C7-BECB",
+      "stamp": "5C9A-60E6-67C4-C6E8",
       "children": [
         {
           "kind": "class",
@@ -345252,6 +345252,420 @@
     },
     {
       "kind": "module",
+      "name": "components/services/include/svc/alarm_wake_arrival.hpp",
+      "path": "components/services/include/svc/alarm_wake_arrival.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        43
+      ],
+      "sha256": "bfbceecc76f5328df679b93fe07d0fc7eccdc97b405c66249ed857ef251281a1",
+      "metrics": {
+        "length_lines": 39,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "086A-212A-5A89-1AD0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::WakeArrival",
+          "path": "components/services/include/svc/alarm_wake_arrival.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            41
+          ],
+          "sha256": "2bf8201805ebe3bd84f550c5dd02d9281ae41be992377fddabec2d0bbfbb31d6",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 6,
+            "length_lines": 27,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 18
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6C71-84A4-5C71-D888",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::WakeArrival::WakeArrival",
+              "path": "components/services/include/svc/alarm_wake_arrival.hpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                18
+              ],
+              "sha256": "2571a4a1e9082060e68846a1b852350de9e274aa2bd0c10ae6fa9ad0d5bf8002",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 2,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A786-2697-90A4-8A71",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeArrival::supply",
+              "path": "components/services/include/svc/alarm_wake_arrival.hpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                26
+              ],
+              "sha256": "88e1fa3965bcf3bf2e59425ac2631787dbfd97165f0daa7276e4ba0582f87232",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "656C-9156-818D-7F57",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/alarm_wake_closing.hpp",
+      "path": "components/services/include/svc/alarm_wake_closing.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        64
+      ],
+      "sha256": "a52df2e7dee44946a2b63be840e337e145bff53214199fcd29125275db8b3181",
+      "metrics": {
+        "length_lines": 59,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C008-3CBD-080C-F0BA",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::ClosingPlan",
+          "path": "components/services/include/svc/alarm_wake_closing.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            22
+          ],
+          "sha256": "8c5693e1a68c01e043645db22b2ac8aed9957bd37da883cdbe55ebe500a4fb54",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2F20-AE53-AF15-1D6B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::WakeClosingPorts",
+          "path": "components/services/include/svc/alarm_wake_closing.hpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            31
+          ],
+          "sha256": "68ba12720e08714b9aa87444cdc32e834cdbd0f5308f7586242dd0a815746186",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 4,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 4,
+              "threshold": 0,
+              "operator": "==",
+              "line": 26,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "75E2-CB9F-A939-4A9D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::WakeClosing",
+          "path": "components/services/include/svc/alarm_wake_closing.hpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            62
+          ],
+          "sha256": "94102359775337527ada4f1cb51dff0afe4dedeac21a8d237ba3d3dd1e928833",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 8,
+            "length_lines": 25,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 16
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D452-7222-3FE2-E81D",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::WakeClosing::WakeClosing",
+              "path": "components/services/include/svc/alarm_wake_closing.hpp",
+              "language": "cpp",
+              "lines": [
+                41,
+                42
+              ],
+              "sha256": "c16fcd9ef1bd44aa28778ce0ac17527b11b8256347349678b086f06818dc04e2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A2E8-CD3A-6C3B-C98D",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/alarm_wake_constants.hpp",
+      "path": "components/services/include/svc/alarm_wake_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        27
+      ],
+      "sha256": "04058b67f1700877ce8f9ab840a91cb6f4ac37579aa3c2a7c06f4c7dfe4fd685",
+      "metrics": {
+        "length_lines": 26,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7124-2E1D-415D-B023",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/alarm_wake_opening.hpp",
+      "path": "components/services/include/svc/alarm_wake_opening.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        51
+      ],
+      "sha256": "39dbc042a6d0715da8d7a5748e6bce0d42a95a07874ca0d42aaa6955b9eba143",
+      "metrics": {
+        "length_lines": 47,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B142-3816-3F54-9BA5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::WakeOpeningPorts",
+          "path": "components/services/include/svc/alarm_wake_opening.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            26
+          ],
+          "sha256": "dcb418598c3d58a543662fadbf604a1f2d1648bf1667b244a9ca7546bd5272a0",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2A3F-83FF-7F9B-FDE4",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::WakeOpening",
+          "path": "components/services/include/svc/alarm_wake_opening.hpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            49
+          ],
+          "sha256": "380bc48a216f9da2a5f270023013417b1e67d53ec282d754e80855747b7003bd",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 4,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 10
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8895-CFB6-2988-63DE",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::WakeOpening::WakeOpening",
+              "path": "components/services/include/svc/alarm_wake_opening.hpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                36
+              ],
+              "sha256": "9d51c8e4c4c9cf2a92c03a6ae084fb7c919941fb1a569cf28ffda595040a42d8",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BB9C-9C1A-5817-813F",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services/include/svc/alarm_wake_ports.hpp",
       "path": "components/services/include/svc/alarm_wake_ports.hpp",
       "language": "cpp",
@@ -345351,6 +345765,438 @@
           "certified": true,
           "stamp": "8700-CA90-49B6-D13C",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/alarm_wake_sequence.hpp",
+      "path": "components/services/include/svc/alarm_wake_sequence.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        107
+      ],
+      "sha256": "671c64a72cacb36aa3aef77becacc1838f5a677889de09e52fde92063ba0de33",
+      "metrics": {
+        "length_lines": 101,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "83D2-0D1E-9B13-2A11",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::WakePowerPorts",
+          "path": "components/services/include/svc/alarm_wake_sequence.hpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            24
+          ],
+          "sha256": "52e2a073f3c6c0d39e21565473f6e19421a8109594afb5faf61610d819042903",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 21,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2938-070A-4825-769E",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::WakeOutputPorts",
+          "path": "components/services/include/svc/alarm_wake_sequence.hpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            34
+          ],
+          "sha256": "e5989a4ba0a33d8669bb8367b836c8e79c7492d1f2a22b22368337267eae53aa",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 5,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 5,
+              "threshold": 0,
+              "operator": "==",
+              "line": 28,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BAF6-BDFE-BB61-0213",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::WakePorts",
+          "path": "components/services/include/svc/alarm_wake_sequence.hpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            44
+          ],
+          "sha256": "137e29f6108c9f5b76025f8536a11d4ad3fb44fe64ec3ae58c8e21bb6987bf00",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 3,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 3,
+              "threshold": 0,
+              "operator": "==",
+              "line": 38,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "842E-6112-7DA1-57AF",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::WakeSequence",
+          "path": "components/services/include/svc/alarm_wake_sequence.hpp",
+          "language": "cpp",
+          "lines": [
+            54,
+            105
+          ],
+          "sha256": "120eb1000fb409c20445b76bcad1434e0a7801ed440439e1389b6895e3e89be3",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 12,
+            "length_lines": 51,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 32
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7F7B-3618-353A-22C9",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::WakeSequence::Run",
+          "path": "components/services/include/svc/alarm_wake_sequence.hpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            81
+          ],
+          "sha256": "eeb154e52d50e883dade4e868575d900b16adcd4dd40ad54c9a94f5085f19fd1",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 5,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 5,
+              "threshold": 0,
+              "operator": "==",
+              "line": 75,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3172-AC26-CC8D-DD26",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/alarm_wake_station.hpp",
+      "path": "components/services/include/svc/alarm_wake_station.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        57
+      ],
+      "sha256": "38eae486a54b4b506ec0e4d0f48c918563e98eba865738bb7d6815597ccc75cf",
+      "metrics": {
+        "length_lines": 53,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C9F7-8898-F785-1055",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::WakeStationPorts",
+          "path": "components/services/include/svc/alarm_wake_station.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            23
+          ],
+          "sha256": "97f866be5e210806be1cb69771caa334c25f18a1e898d3de8ad9b9880db3665a",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5864-4DF9-B629-7D28",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::WakeStation",
+          "path": "components/services/include/svc/alarm_wake_station.hpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            55
+          ],
+          "sha256": "a5c967fe92fa8a2f27b93b6e54c99f1ae15b87a39d083e4ea530f6726eb51b77",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 7,
+            "length_lines": 27,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 18
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "177B-00C6-C938-DA09",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::WakeStation::WakeStation",
+              "path": "components/services/include/svc/alarm_wake_station.hpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                34
+              ],
+              "sha256": "99b5c3d7c7ca5893d70dcf2b177cb2f81f4970380a5e8b1c1f1ef38105d6399a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 3,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8A64-BD2B-29F6-C843",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/alarm_wake_step.hpp",
+      "path": "components/services/include/svc/alarm_wake_step.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        90
+      ],
+      "sha256": "be30e7cac593696a7c8dcd732c52b0b0157913af3b6fe3016e73ce66441fbf03",
+      "metrics": {
+        "length_lines": 86,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "83A1-34B0-B11D-FB8E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::WakeTurn",
+          "path": "components/services/include/svc/alarm_wake_step.hpp",
+          "language": "cpp",
+          "lines": [
+            53,
+            62
+          ],
+          "sha256": "44ed2f2b14679b228b83ff3fafb4d82abeca8ff0e3c010d31d928d1e6ea3f895",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "596C-EABE-1751-E774",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::WakeMemo",
+          "path": "components/services/include/svc/alarm_wake_step.hpp",
+          "language": "cpp",
+          "lines": [
+            66,
+            88
+          ],
+          "sha256": "2100212b9be607d0ec63cf02dbe98c4bd0a378ddca516adf550f0960062cc90a",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 22,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "084D-F53C-DB28-FEC1",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::WakeMemo::note",
+              "path": "components/services/include/svc/alarm_wake_step.hpp",
+              "language": "cpp",
+              "lines": [
+                78,
+                87
+              ],
+              "sha256": "8846d2be41a7f15cf76e29c37e9c25654d6d9d9b0783309a6ae884f73c97303e",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 2,
+                "length_lines": 10,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AEA0-73BD-062D-19C3",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -354306,6 +355152,1466 @@
               "level": "gold",
               "certified": true,
               "stamp": "B663-9573-B025-1DF2",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/alarm_wake_arrival.cpp",
+      "path": "components/services/src/alarm_wake_arrival.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        66
+      ],
+      "sha256": "3622f2b05fcd1c1d6e85bd70f2bf00fcb6a2badda279fdba62ece1d41630ab6f",
+      "metrics": {
+        "length_lines": 61,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6B42-1380-8663-9A03",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::WakeArrival",
+          "path": "components/services/src/alarm_wake_arrival.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            64
+          ],
+          "sha256": "eb2af317820adbe80541dc0041d7c86f40660216b502cca146c07bcab811c88d",
+          "metrics": {
+            "length_lines": 50
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "87E3-DC5F-11D0-C4D5",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::WakeArrival::advance",
+              "path": "components/services/src/alarm_wake_arrival.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                20
+              ],
+              "sha256": "63e52c36c0a5bf8c90365b95710d491c7b81913b653808fbd98a9442c501ac6c",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 9,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3AF1-8454-6005-153B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeArrival::powerOn",
+              "path": "components/services/src/alarm_wake_arrival.cpp",
+              "language": "cpp",
+              "lines": [
+                23,
+                38
+              ],
+              "sha256": "02cf10d339217e2c7af28e41aea1b0cc4b5c4062abe8388e44a14c66b34db0b7",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 16,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 4,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8937-206A-F584-9EF4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeArrival::settle",
+              "path": "components/services/src/alarm_wake_arrival.cpp",
+              "language": "cpp",
+              "lines": [
+                41,
+                50
+              ],
+              "sha256": "6f949fcfbc58c9bd970d89c3e4a044461ddbfea30cd12ce0268d014565c4f619",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FCA7-4BC5-9D53-2D40",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeArrival::program",
+              "path": "components/services/src/alarm_wake_arrival.cpp",
+              "language": "cpp",
+              "lines": [
+                53,
+                64
+              ],
+              "sha256": "2542362dcdb76de6842d7940042ce40976950498c412931ac487660ec9991286",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E2B4-ADD1-0647-A8D7",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/alarm_wake_closing.cpp",
+      "path": "components/services/src/alarm_wake_closing.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        67
+      ],
+      "sha256": "656fe2474708f37f54942f1792b03803f30829b44e15a5639c09168590bea3c7",
+      "metrics": {
+        "length_lines": 59,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2C68-C3CE-516A-CE4A",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::WakeClosing",
+          "path": "components/services/src/alarm_wake_closing.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            65
+          ],
+          "sha256": "5be18d306682d28fa214e6b9185726bf71ab4c262adc09db5e94d98cb48dad78",
+          "metrics": {
+            "length_lines": 48
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "19F5-26A6-A5ED-7ECC",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::WakeClosing::start",
+              "path": "components/services/src/alarm_wake_closing.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                17
+              ],
+              "sha256": "c66b25d70ce92bca256e566c3ee6baea83087cbd4c682b2a43ab1d6f5d6af4be",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 6,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CF5C-8A9B-7606-7081",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeClosing::advance",
+              "path": "components/services/src/alarm_wake_closing.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                29
+              ],
+              "sha256": "26e82ca85c9a182e4104a1abe7ea549bd00b8d5fdfbde97205b80461c23fe0cf",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "46C5-C1E5-5826-9596",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeClosing::done",
+              "path": "components/services/src/alarm_wake_closing.cpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                35
+              ],
+              "sha256": "cce31a42d268c71dcd1c57a25920d687651e6d4e1c484969c216ea4ee5cf8dac",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FD00-35B4-79E8-A964",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeClosing::enterStandby",
+              "path": "components/services/src/alarm_wake_closing.cpp",
+              "language": "cpp",
+              "lines": [
+                38,
+                44
+              ],
+              "sha256": "dd13c96c86aae9422189f323b14edc6bea4deb95cfdd5ccf529ab11f0564e7be",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 34,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "053E-DB40-0134-46CD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeClosing::restore",
+              "path": "components/services/src/alarm_wake_closing.cpp",
+              "language": "cpp",
+              "lines": [
+                47,
+                52
+              ],
+              "sha256": "6741ebd62db8798569c7bc2459f247cd4458b68169267a42c5792b24062eae9b",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F850-AE9F-BCA7-99A5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeClosing::release",
+              "path": "components/services/src/alarm_wake_closing.cpp",
+              "language": "cpp",
+              "lines": [
+                55,
+                59
+              ],
+              "sha256": "f0a15a190b727c20f4909ac5040a82b87e87139f648d2a7ade4a9442191749be",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9984-D01E-9A2F-F5DB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeClosing::expired",
+              "path": "components/services/src/alarm_wake_closing.cpp",
+              "language": "cpp",
+              "lines": [
+                62,
+                65
+              ],
+              "sha256": "5bf607e20d9a3297ea0a2cba5ad62db6cce92175bd533a5a0131f1a17c81230e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EF5B-24B0-3A99-B3AF",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/alarm_wake_opening.cpp",
+      "path": "components/services/src/alarm_wake_opening.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        44
+      ],
+      "sha256": "a96fbe69d5d1973d12b9d84e016e48954f2b57df46fb44784a73d3b146a6e03a",
+      "metrics": {
+        "length_lines": 40,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A251-B363-8F1B-42C5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::WakeOpening",
+          "path": "components/services/src/alarm_wake_opening.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            42
+          ],
+          "sha256": "edd1444bb9db8d48ec9711ca9567b2ea4c1c586adfb3965774d24ad9fcc46544",
+          "metrics": {
+            "length_lines": 29
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8B3C-BCC0-F296-54DA",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::WakeOpening::advance",
+              "path": "components/services/src/alarm_wake_opening.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                19
+              ],
+              "sha256": "da2a39321b958afda6d944f8cfbb5cf71cdbc4abe69b54cf9319ac2973a5681b",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7921-BF80-B4D0-1DCB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeOpening::lower",
+              "path": "components/services/src/alarm_wake_opening.cpp",
+              "language": "cpp",
+              "lines": [
+                22,
+                33
+              ],
+              "sha256": "9679b457ea8721fbc3cd88f9a0fe3457cc2ab2abfb02c05cebe1e636e7ff71c0",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 0,
+                "length_lines": 12,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4FDE-9F71-7D0C-B336",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeOpening::wake",
+              "path": "components/services/src/alarm_wake_opening.cpp",
+              "language": "cpp",
+              "lines": [
+                36,
+                42
+              ],
+              "sha256": "a19191bdb61ad83c40eff8fd8793703760e927d554e0b2c43b841807777a6338",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BE27-7BF5-A20A-F7B3",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/alarm_wake_sequence.cpp",
+      "path": "components/services/src/alarm_wake_sequence.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        183
+      ],
+      "sha256": "99cbb85c8a41a618c36a9de8fbc1463a09f05d3e37ab450af6b10e72a4231345",
+      "metrics": {
+        "length_lines": 168,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0D02-6B3E-ECC8-52DB",
+      "children": [
+        {
+          "kind": "function",
+          "name": "svc::progressOf",
+          "path": "components/services/src/alarm_wake_sequence.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            29
+          ],
+          "sha256": "cae0a66cee1540014eb09dcbb0f82bc602a57d05ef854662d1306f01511b44f5",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 13,
+            "max_line_width": 40,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 4,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6ED6-2A84-6BAD-7050",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::endingHold",
+          "path": "components/services/src/alarm_wake_sequence.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            42
+          ],
+          "sha256": "85bf4f6aba9579344df43a86ffbc3f76b73af9f6c907437fdaaaf31c022e9f88",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "11FE-ECBA-46CB-5A47",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::WakeSequence",
+          "path": "components/services/src/alarm_wake_sequence.cpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            181
+          ],
+          "sha256": "73df7be87b686f40218a0dbe1e5cb8a580b80b1b781642c716db9cac00f033f0",
+          "metrics": {
+            "length_lines": 124
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EA32-E366-6FAA-5DFC",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::WakeSequence::WakeSequence",
+              "path": "components/services/src/alarm_wake_sequence.cpp",
+              "language": "cpp",
+              "lines": [
+                47,
+                56
+              ],
+              "sha256": "916fa9dd322f6f5f2589ef282829230df429527b5249f1a25b9d2e706bb579dc",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DA43-E413-56B8-D3B0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeSequence::begin",
+              "path": "components/services/src/alarm_wake_sequence.cpp",
+              "language": "cpp",
+              "lines": [
+                59,
+                69
+              ],
+              "sha256": "26dd8612922d1185775e055b7588bdd757a362a6e38bf7b75dad57b08ee36126",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 11,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "25D9-2CD9-707F-3A2F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeSequence::advance",
+              "path": "components/services/src/alarm_wake_sequence.cpp",
+              "language": "cpp",
+              "lines": [
+                72,
+                83
+              ],
+              "sha256": "0e8cd9dba9f68a666d09a12684e85223b97c85179ece6e8e95a70b9a5cbd91b2",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9870-9E80-3A0E-E155",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeSequence::close",
+              "path": "components/services/src/alarm_wake_sequence.cpp",
+              "language": "cpp",
+              "lines": [
+                86,
+                94
+              ],
+              "sha256": "2113841e943449df99258d8184196621ecb07eab0f2cd0548c01e716adbf2992",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "09F3-CE33-3CE6-BF1B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeSequence::cancel",
+              "path": "components/services/src/alarm_wake_sequence.cpp",
+              "language": "cpp",
+              "lines": [
+                97,
+                100
+              ],
+              "sha256": "48e0703ae6bc6c9b95292b52927ab0620a2105264310eab257f4be2486cfe849",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 36,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FED3-4CED-10A8-E898",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeSequence::turn",
+              "path": "components/services/src/alarm_wake_sequence.cpp",
+              "language": "cpp",
+              "lines": [
+                103,
+                116
+              ],
+              "sha256": "59fbc9b5a4b45705f3f8a8cfb9ba9260183b4fbcd118075daef37c3ac27fa56e",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 14,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1A6C-8C9A-50D5-1C03",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeSequence::veto",
+              "path": "components/services/src/alarm_wake_sequence.cpp",
+              "language": "cpp",
+              "lines": [
+                119,
+                134
+              ],
+              "sha256": "eee180cf9cfdcef81613c6d9517d347bd913ccb2ce4c868816ccdfd7062338bb",
+              "metrics": {
+                "cyclomatic_complexity": 6,
+                "parameter_count": 1,
+                "length_lines": 16,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 4,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B7D0-05BC-1F64-AD08",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeSequence::run",
+              "path": "components/services/src/alarm_wake_sequence.cpp",
+              "language": "cpp",
+              "lines": [
+                137,
+                146
+              ],
+              "sha256": "1856306f506634b11881f47df21e417a1ff862e79722717f99b68a1e129e43f2",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 50,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B9CE-B27A-640D-F6DA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeSequence::move",
+              "path": "components/services/src/alarm_wake_sequence.cpp",
+              "language": "cpp",
+              "lines": [
+                149,
+                157
+              ],
+              "sha256": "e867773413529f7bdcb9228d5740eedc10c430107258b8fc1bee3c3094f0bad5",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 9,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B4D7-6893-527E-AD46",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeSequence::fail",
+              "path": "components/services/src/alarm_wake_sequence.cpp",
+              "language": "cpp",
+              "lines": [
+                160,
+                166
+              ],
+              "sha256": "d0300089cf72094ff8fa0ad14292c46507b8a618f633802b1a8fc94a69260b92",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1871-B5CA-00F6-00C4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeSequence::record",
+              "path": "components/services/src/alarm_wake_sequence.cpp",
+              "language": "cpp",
+              "lines": [
+                170,
+                174
+              ],
+              "sha256": "4a497e405a8b5399732b2c81864c466de376f63ce2e4c750d98bfa9c61ca6fb7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F67F-CEEC-C861-6513",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeSequence::shut",
+              "path": "components/services/src/alarm_wake_sequence.cpp",
+              "language": "cpp",
+              "lines": [
+                177,
+                181
+              ],
+              "sha256": "8c3f371a9eb394745a7db1a5cb022ae06d8428f9791078b6dd2c47f1904cdb08",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "95DE-F404-22C7-2BD0",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/alarm_wake_station.cpp",
+      "path": "components/services/src/alarm_wake_station.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        97
+      ],
+      "sha256": "4b518f862d66ec075a837c01af8c847a4fd77b883408bc582d94d6b427180fe8",
+      "metrics": {
+        "length_lines": 89,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "459D-C047-539A-EF32",
+      "children": [
+        {
+          "kind": "function",
+          "name": "svc::bandOf",
+          "path": "components/services/src/alarm_wake_station.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            29
+          ],
+          "sha256": "1a745a09f6598c6a0ff66da641d4b28e912d3945bc1ffe88073a8229ada5a153",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E386-BC80-8E18-ABFC",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::WakeStation",
+          "path": "components/services/src/alarm_wake_station.cpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            95
+          ],
+          "sha256": "290bcd39bba768221c9f4910c6a9ad5319c6209e355b7b24992bfa6908fdf652",
+          "metrics": {
+            "length_lines": 57
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "329F-76A4-C885-1C3D",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::WakeStation::advance",
+              "path": "components/services/src/alarm_wake_station.cpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                41
+              ],
+              "sha256": "ac18d3800e1a181122cf2f5e0d7b0b9b0e0e7b2477c23c8f17a0a209bc2a21d0",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BC57-5F37-DB0F-23BE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeStation::select",
+              "path": "components/services/src/alarm_wake_station.cpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                54
+              ],
+              "sha256": "24758240f4e087ab7da5d99e86a94f55a8138ad4d7ef305c86589e6bc88eef32",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C015-CB83-BF4A-DE1E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeStation::tune",
+              "path": "components/services/src/alarm_wake_station.cpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                71
+              ],
+              "sha256": "4c62b7e21cd32e1e011227d42d939e78a2f2a35846b030c5bdb39d1baa0d0538",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 15,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 4,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7CF7-0386-FF16-51BF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeStation::beep",
+              "path": "components/services/src/alarm_wake_station.cpp",
+              "language": "cpp",
+              "lines": [
+                74,
+                80
+              ],
+              "sha256": "b9d72c3f8a1612cc1a3a7da99d862a5def7d952336c43f1434bd75468361ac67",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DCB0-C5DD-4988-0101",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeStation::held",
+              "path": "components/services/src/alarm_wake_station.cpp",
+              "language": "cpp",
+              "lines": [
+                83,
+                88
+              ],
+              "sha256": "ca8268dfe5a2cedc787137e0f90db6c70cd0173088d69401107a290b7c757257",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4CA1-D85A-798B-55B2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::WakeStation::gone",
+              "path": "components/services/src/alarm_wake_station.cpp",
+              "language": "cpp",
+              "lines": [
+                91,
+                95
+              ],
+              "sha256": "9f66d0355bec1cbd0b64bffa124a86d89110b2abd6d54e9cba5cfeb7d8d58729",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2EAA-080E-4C52-6366",
               "children": []
             }
           ]
@@ -806666,6 +808972,452 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services/alarm_wake_closing_tests.cpp",
+      "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        176
+      ],
+      "sha256": "102d2b3f7e51d8df07f2758f20f2ff1ad7a018826198e034432a5921ea700e75",
+      "metrics": {
+        "length_lines": 163,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "73D2-FB76-EF5B-B07E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "ring",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            25
+          ],
+          "sha256": "8e3bdb3aeaaf737f9b279fc0f072661e4fef6c59214bacf98c6cdc764e2bf3ce",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 30,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EB3E-3E4E-FFA4-25CA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "close",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            33
+          ],
+          "sha256": "a302ee31a67f03988275761fbc9aea722554e143d8bce79757e14c9b1f61c3d3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 32,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "47FC-D6AC-1E36-1CA0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeClosing,GivesBackARadioItPowered)",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            49
+          ],
+          "sha256": "7042c990d62d4e7e74a136a35cb2df81d111487e75e0b1135986e508554e9383",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FDE2-F769-031E-8748",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeClosing,LeavesOnARadioThatWasOn)",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            53,
+            59
+          ],
+          "sha256": "dfc68030b082721398095b5cda7eb1fba0f1b3f1ff20affc8c6a58f83d312a77",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "45ED-E604-ADE7-EC2A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeClosing,MakesOneCallEachRound)",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            63,
+            72
+          ],
+          "sha256": "4ca58ac74b247d6ff2d4e9ddb0e68a3463f5fd8235c1d6652fb7a69a16545264",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4339-E065-D82C-E09E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeClosing,GivesBackTheSupplyWhenTheVolumeNeverGoes)",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            77,
+            90
+          ],
+          "sha256": "c8ccecf4c2b98688f1ee5f6ee6bb6dcbe778f630e23d4aec0fa9a952f0527dc6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5BE8-1CD6-1001-2A96",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeClosing,ClosesAfterASelectThatKeepsFailing)",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            95,
+            104
+          ],
+          "sha256": "8ab3b129b43bdd9668bded075e22c775c65f563385da19e8cb7d5941c056165c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BBD7-4359-E1AC-F99E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeClosing,ReturnsToTheStandbyItWoke)",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            109,
+            121
+          ],
+          "sha256": "74a6367b20dc8df0d1d0f3a900d4244294e6d63511e26071d6bd7765606bd60e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C9D0-C70F-60A5-CD14",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeClosing,KeepsPlayingARadioThatWasPlaying)",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            125,
+            133
+          ],
+          "sha256": "2c740ce2188b7dd227417ba8a378636814bd429b6cefa2dfbae0173c4f5a5275",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A834-D012-EFE4-4574",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeClosing,ACancelAsksNothing)",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            138,
+            151
+          ],
+          "sha256": "31e15bf67fbdebbf90698f9d5a78a34fda4b98b3f6a6dec52dea4d42a00153ee",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 49,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A75B-1092-FEDD-D467",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeClosing,ForgetsWhatWasBeforeAfterACancel)",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            155,
+            164
+          ],
+          "sha256": "65fc74aed9d38516f7a08a8d04777ec1a4df23647a780387e1448f3c5f882f32",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4FE1-1C8B-1A3A-B6BE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeClosing,ClosingBeforeTheWakeRaisesNothing)",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            168,
+            176
+          ],
+          "sha256": "913b8da3bcd0cf38ce140ce45b4439c80f0d12473d55c6365505ac7dbede138e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E0F2-B9D3-6F4A-8A8A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/alarm_wake_ports_tests.cpp",
       "path": "host_tests/services/alarm_wake_ports_tests.cpp",
       "language": "cpp",
@@ -806762,16 +809514,16 @@
     },
     {
       "kind": "module",
-      "name": "host_tests/services/alarm_wake_test_constants.hpp",
-      "path": "host_tests/services/alarm_wake_test_constants.hpp",
+      "name": "host_tests/services/alarm_wake_rig.hpp",
+      "path": "host_tests/services/alarm_wake_rig.hpp",
       "language": "cpp",
       "lines": [
         2,
-        25
+        151
       ],
-      "sha256": "ad56d104c5a8ec1c1212d780f34d5563ec7d038b94a131509eca17e1297b1d17",
+      "sha256": "223b29c63a9261c81d2ed6ed236717d6a746d5ccf68ed017959fbf0c4c70a87e",
       "metrics": {
-        "length_lines": 24,
+        "length_lines": 135,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -806782,7 +809534,1845 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "EBB5-8001-A7A0-B740",
+      "stamp": "2C63-5F7E-2924-D83D",
+      "children": [
+        {
+          "kind": "class",
+          "name": "alarm_test::FakeWakeJournal",
+          "path": "host_tests/services/alarm_wake_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            43
+          ],
+          "sha256": "9fbb0b19e43656a71e0afb31f10c051e72c75e4cf77cfc272b89e8b19712193e",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 22,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D9EE-8CCB-B39E-7C5C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeJournal::load",
+              "path": "host_tests/services/alarm_wake_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                26
+              ],
+              "sha256": "6a00017319df9284d8cef4e9c463374237f19dafc61a28cffa28002f9890d9df",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D415-63EF-4911-12B2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeJournal::journal",
+              "path": "host_tests/services/alarm_wake_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                30,
+                30
+              ],
+              "sha256": "0b2946da1b449b54bf851a79b37b41e8965e8ba6b49a2db567988f4ded1580d9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B1F6-1AE3-C6D4-015B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::FakeWakeJournal::record",
+              "path": "host_tests/services/alarm_wake_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                39
+              ],
+              "sha256": "bf5054c1fedad5724620d06f4794f0eb7788e8b94de4bbc8150fdd2595f27b97",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5D4F-8DF6-04C0-5CBE",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "alarm_test::dueAlarm",
+          "path": "host_tests/services/alarm_wake_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            53
+          ],
+          "sha256": "37c53f1128f21661906b6ead70d6fd526ac104cea4e6cd7903236b413fa01fc0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1CAA-3706-76F1-C76B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "alarm_test::WakeFakes",
+          "path": "host_tests/services/alarm_wake_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            57,
+            72
+          ],
+          "sha256": "161763327a85d380eb191c2d4342e565047b337ec0c00bf2b7127a82d8bcc27f",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 0,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "706A-4E8F-CBE3-14C2",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "alarm_test::WakeRig",
+          "path": "host_tests/services/alarm_wake_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            76,
+            142
+          ],
+          "sha256": "5a442d9b79a324b97798c746ffbed90743bd4209afc99de45b4f59895d362550",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 7,
+            "length_lines": 60,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5066-5895-2285-C929",
+          "children": [
+            {
+              "kind": "function",
+              "name": "alarm_test::WakeRig::WakeRig",
+              "path": "host_tests/services/alarm_wake_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                89,
+                93
+              ],
+              "sha256": "1b90bf6d63915ab4589ff13c5b2d811a22c4054950bf126b9d84b93c427888e3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A682-3071-058B-9243",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::WakeRig::switchedOff",
+              "path": "host_tests/services/alarm_wake_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                97,
+                101
+              ],
+              "sha256": "6666dfbf1d8c132ba0032ddc94acbc539cbe7ab469dc0eb62be47780253a05d9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F06A-1DC9-04D5-180E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::WakeRig::begin",
+              "path": "host_tests/services/alarm_wake_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                105,
+                105
+              ],
+              "sha256": "8cb2f54498741ca58785322a07921c8492e4039e2eda11445899b887af93b792",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A4F5-F929-2C2A-34DF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::WakeRig::round",
+              "path": "host_tests/services/alarm_wake_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                109,
+                113
+              ],
+              "sha256": "eb5072a48a8ad5b90b6a3147c4d4c0c9873c212e3428380d66b7cb6b19445cd8",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 37,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2964-CB40-DA76-333C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::WakeRig::rounds",
+              "path": "host_tests/services/alarm_wake_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                117,
+                122
+              ],
+              "sha256": "b96418540249528601f5915bb6d625970240ec48c0d836f05668a0ec3ca3b961",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5798-84B0-8BC5-B60B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::WakeRig::after",
+              "path": "host_tests/services/alarm_wake_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                126,
+                130
+              ],
+              "sha256": "b21c86d6c0e7aaa5f491a76b0e34456ae9223fa94cfe0ff8a440561a0d17245c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 42,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "97DB-FCC6-CD1C-ACCF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "alarm_test::WakeRig::outcomes",
+              "path": "host_tests/services/alarm_wake_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                134,
+                141
+              ],
+              "sha256": "26247c0b32aa45f27dbd320a6b087d78fa793008727c08d0683e12195d64ce6b",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "871C-B034-09CC-0F46",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "alarm_test::only",
+          "path": "host_tests/services/alarm_wake_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            146,
+            149
+          ],
+          "sha256": "b1e54336e0c65c78c0fb947990a97a9ae14fb4f49daff8eb6792d323228514db",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E99A-F8EF-B75E-A746",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/alarm_wake_sequence_tests.cpp",
+      "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        227
+      ],
+      "sha256": "13ac48616f55daa31092f58d37b0797f7f0f5e8ba5f59f27aac768692ce210d6",
+      "metrics": {
+        "length_lines": 212,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5903-A127-44B5-E4C3",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,AsksThePassesInOrder)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            36
+          ],
+          "sha256": "fb17a4406c76b35c01b05b36a432703b01b21d3a8747d400eca3c0c4c53d17e3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2C3D-80EF-9CD8-37C5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,DoesAtMostOneCallEachRound)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            54
+          ],
+          "sha256": "50e5337ff70770beb4da272b177ad180041a23bd3e2aaa7c2392260445e8b99e",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8641-C7B7-C1EC-F177",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,TellsWhereItIs)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            58,
+            69
+          ],
+          "sha256": "1f465da056cfe02cd2699a9c968a966201626f9e6fb3a757df33dc936e79f5fe",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EFB3-1FAF-02E4-8140",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,WithTheSupplyOnNothingIsPowered)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            73,
+            80
+          ],
+          "sha256": "fea6c82ff92214a5c53bae1b959b5c9cb4be14e4f5342beafa6b2a330905a449",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C1CB-7F08-7245-34E2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,LeavesALowVolumeAlone)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            84,
+            92
+          ],
+          "sha256": "16cbc23a544ca4dc0c9f46276c92255d8b8014cf7124efa48a6f3006fdb1ed50",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "811B-8E0C-3B3B-A0D9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,NothingOpensBeforeTheWake)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            97,
+            107
+          ],
+          "sha256": "c57a0a85d69dae0edc93f21ba811bae8522511391ed046a5fd423af3e3b545dd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "840B-EEC3-1802-9A36",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,TheResumeClimbDoesNotWriteAfterTheWake)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            112,
+            130
+          ],
+          "sha256": "a663f77882c92231b64dbd1dd3dfe7edcbd3800c2e33176ff8dddb1e8a3e56c1",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 19,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FEDF-3230-C66B-74B3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,RingsTheBeepWithoutAStation)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            134,
+            142
+          ],
+          "sha256": "f4b59320f655fcd7fc08463305128298dc55307a61be38868dc92710ae5a46d8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C805-0A6F-C90E-1C7D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,RingsTheBeepForAStationGone)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            146,
+            154
+          ],
+          "sha256": "3816192db7b13bb0fef2b137e8178a342ed269dbf5e6a30697bc5cf1188e9c26",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B47A-7EF0-9387-A792",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,TunesWhenTheListIsNotRead)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            158,
+            166
+          ],
+          "sha256": "69d15db5a01d4fe360a6197618443d5d93f2282a656e0b4156877c3e4bfd1426",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9B83-B5D0-05B9-AEF8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,RingsTheBeepWhenTheTuningIsRejected)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            170,
+            178
+          ],
+          "sha256": "a741305bb4ad547edc004930ba31d315035f4ec6d1cb386e9372cba9dd1f2794",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "21DB-5E81-8E6A-E330",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,WaitsForTheTunerThenRingsTheBeep)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            182,
+            192
+          ],
+          "sha256": "6471020830c5ce397223c36b6a7776b63c90880c699e2fd225776b6cfe0ac488",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8846-2DF3-1DFE-B0B6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,SelectsOnlyWithNoHold)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            196,
+            209
+          ],
+          "sha256": "131f12c57094531a318929de1dbf0e0bba17216c271c6c90d5c09109b1a6222e",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "163B-B922-A3EC-B752",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSequence,ASecondAlarmKeepsWhatWasBeforeTheFirst)",
+          "path": "host_tests/services/alarm_wake_sequence_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            214,
+            227
+          ],
+          "sha256": "e7163aa482d8fef0d59729e1b5c60115bdb34e7271dbab3abb031b715da13d84",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0D58-088A-FA12-5D45",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/alarm_wake_silent_tests.cpp",
+      "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        298
+      ],
+      "sha256": "1cd6d85dd968931f822ce272a3dc327f0b3a80adfc572b6e53f0299253575fb4",
+      "metrics": {
+        "length_lines": 275,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F581-7781-ED6D-AB06",
+      "children": [
+        {
+          "kind": "function",
+          "name": "times",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            26
+          ],
+          "sha256": "2e76f9e0d6fe6cf706c54698187d2000aada183c8999456109eaf455e13cacc5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A9F9-8470-6353-078C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "expectSilent",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            35
+          ],
+          "sha256": "8f504203bcc5f22b56acf96df34ab653b90dfa7b90738e9441a1d95d7902e515",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E672-536E-3426-8A99",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "expectGivenBack",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            43
+          ],
+          "sha256": "c3d3565b701cdc8f6e26fcf3523b05b1f656470c1cea06a6ab322a16a119124e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5A8D-D1A0-5000-2104",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "expectStillOn",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            51
+          ],
+          "sha256": "6de02ec08c24a85a14fc945eadeccc4707c789b7ed8c44e8d5c1f256ec0d3f1a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7CD4-08C0-E077-444F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "stallTheProgram",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            62
+          ],
+          "sha256": "88c9e97242ea350e00659e6cb506b2fd7777f485c93d72fb4cb4439a2acb0b11",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 40,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "02D6-149D-C947-9E3B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,AForbiddenPowerOnSwitchesNothing)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            77
+          ],
+          "sha256": "73341b74c8cff76cb9a843d2d284ccaa898769047425201c72b3bd3a0473ded4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D395-5904-C785-CCC9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,AnUpdateRefusingThePowerOnIsToldApart)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            81,
+            90
+          ],
+          "sha256": "cabedcd44886f2d533ce70cbaafc454a749030fead6c305cf95e1c07f20b5f26",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C097-A61B-C54C-169D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,ASupplyThatDoesNotSwitch)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            94,
+            103
+          ],
+          "sha256": "17a4a0c0294872ad75e2ea36fef75846fc258a4039da9b5df60f5c6dc68d593b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EE82-018C-8517-9F02",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,ASupplyThatNeverSettles)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            107,
+            117
+          ],
+          "sha256": "923d624353a42a82795b71b33f80817c5cdcca0d8ec32168bf03b0a3666ef79f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5BB1-F8AA-CE3A-0741",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,ASupplyThatGoesAway)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            121,
+            130
+          ],
+          "sha256": "7364fb704329f2cc5d692a84aa88756b82d64a45e938df926398eed82c377792",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 49,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8AAB-1510-3F0B-FB19",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,AProgramThatNeverRunsFromOff)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            134,
+            142
+          ],
+          "sha256": "20314f6e1b4a157df272ee4382c4f1b117e398e7a701f1ce9854b922486507af",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D409-5F3A-7C4E-F5CB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,AProgramThatNeverRunsWithTheRadioOn)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            146,
+            152
+          ],
+          "sha256": "3d8540add3f5829a8a3bf3be870cbe984db3590fec44e5a2f5d2c8ab4f2f0f55",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "117E-2E50-EF42-7F57",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,ADownloadOrAFadeIsWaitedFor)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            156,
+            169
+          ],
+          "sha256": "697c2d0ab537a5bc262c6897767ecd2f4b5fded93dba5bf5fe53a9e52ceb3b21",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "30AA-6B33-9FEE-83DF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,AnUnknownVolumeFromOff)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            173,
+            183
+          ],
+          "sha256": "c9b8ea3ca09ac59cc5e43f8abad03fbf452a3d4d445eedd9cb732acd40de1307",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 46,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A6B1-BFA8-D9D9-2545",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,AnUnknownVolumeWithTheRadioOn)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            187,
+            196
+          ],
+          "sha256": "ee69b96d575696631d1c59c3b30b77eeb73606f8329723b6f4d9c36db0ea655f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "17B2-E679-2FBC-A251",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,AVolumeNeverTaken)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            200,
+            211
+          ],
+          "sha256": "837c308a9ac5c8c9beed20f2436fb2297ea6ecd6180d7ee23f88c19afa1e957e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7569-1C1E-8413-52DD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,ARefusedWakeFromOff)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            216,
+            226
+          ],
+          "sha256": "9f0ebec3f1fcf24e2262bf6dece41feec8e4c0634594e852073f41f02aef4833",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "33AA-2405-E816-259A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,ARefusedWakeWithTheRadioOn)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            230,
+            238
+          ],
+          "sha256": "f579dc86262a86bd78c4b3619d5b06b975a356f5e3c258bedf24fd3a4e0a1419",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8C27-E8A8-DBF6-74AD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,AnUpdateOrARestartIsNotWaitedFor)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            242,
+            253
+          ],
+          "sha256": "1a12a185fd61549de0689f6168ee44e3f89f1614778970df33b9c914af59dfab",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ED55-1EDA-8918-3401",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,AnUpdateAfterThePowerOnFromOff)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            257,
+            268
+          ],
+          "sha256": "8811d4f1d8d8a0037a63543ce70f5a530f5e619adff184c0f32bb25cbf94dc27",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DDD7-B471-6C49-4BCD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,AStoppingRadioStaysSilent)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            272,
+            280
+          ],
+          "sha256": "7c455b885f3be014d853e5092e411175d63dcf25ca9413befa3da4a5b4e5c84a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F77D-18EE-C1CA-3A27",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSilent,OneRecordForOneEvent)",
+          "path": "host_tests/services/alarm_wake_silent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            284,
+            298
+          ],
+          "sha256": "64334da485a267460b8758ea30262dba04f262852d6be11368f3fce7e3181822",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B246-76E5-23AA-8BDC",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/alarm_wake_test_constants.hpp",
+      "path": "host_tests/services/alarm_wake_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        48
+      ],
+      "sha256": "71e229ca91a4a0a3d22cb5cdad3b7b071030d3547d4fe23be705d70a44a7fa0b",
+      "metrics": {
+        "length_lines": 47,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FA1E-505E-BE1D-5195",
       "children": []
     },
     {
@@ -885070,5 +889660,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "3996-883C-2F9E-7C35"
+  "certificate_id": "B151-1B53-1B09-A556"
 }

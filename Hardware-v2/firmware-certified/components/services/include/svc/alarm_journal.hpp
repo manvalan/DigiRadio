@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA2A-DAB7-58C7-BECB
+// uses-cert: stamp-file GOLD 5C9A-60E6-67C4-C6E8
 /// @file
 /// When each alarm last fired and how it ended.
 #pragma once
@@ -49,7 +49,7 @@ enum class AlarmOutcome : std::uint8_t {
     /// Recorded instead of BeepFallback when the station is missing, so one
     /// event has one outcome.
     StationGone,
-    /// Not rung: an update or a busy flash at its time.
+    /// Not rung: an update, a busy flash or a restart at its time.
     SkippedBusy,
     /// Not tried: the radio was off, on battery or off by key on battery;
     /// written at the next start, from asleepSince.
