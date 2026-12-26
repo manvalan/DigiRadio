@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8A2-4EC7-344B-05BC
+// uses-cert: stamp-file GOLD C7A9-D82F-7A3E-EC49
 /// @file
 /// Host tests of the radio switched off and on again with the button: the
 /// real starter, stopper, sleep timer, source selector and resume, wired
@@ -16,6 +16,7 @@
 #include "compose/selector_resume.hpp"
 #include "composition/idle_off_keeper.hpp"
 #include "composition/sleep_off.hpp"
+#include "composition/standby_wake.hpp"
 #include "listen_rig.hpp"
 #include "sleep_test_constants.hpp"
 #include "source_selector_fakes.hpp"
@@ -116,7 +117,7 @@ struct SwitchParts : SoundParts {
 };
 
 /// The button over them.
-// uses-cert: stamp GOLD 5BDB-7C72-5262-522F
+// uses-cert: stamp GOLD C0A2-DADE-5341-6458
 struct ToggleParts : SwitchParts {
     /// Whether an update is being received.
     button_test::FakeUpdate update{};
@@ -128,9 +129,11 @@ struct ToggleParts : SwitchParts {
     composition::IdleOffKeeper keeper{
         {control, speaker, ledger, power_reading, domain.battery, update},
         quiet};
+    /// The standby of the app, for a touch.
+    composition::StandbyWake wake{ledger};
     /// The toggle under test.
     button::PowerToggle toggle{
-        {starter, stopper, control, update, keeper}};
+        {starter, stopper, control, update, keeper, wake}};
 };
 
 /// The restore of the services loop.
