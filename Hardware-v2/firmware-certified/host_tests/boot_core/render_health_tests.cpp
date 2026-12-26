@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E23-3167-D9C2-711A
+// uses-cert: stamp-file GOLD 86AC-2013-F68D-8BAF
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -21,6 +21,7 @@
 #include "boot/roam_types.hpp"
 #include "boot/slot_info.hpp"
 #include "roam_test_constants.hpp"
+#include "test_constants.hpp"
 #include "../instant_at.hpp"
 
 namespace {
@@ -127,7 +128,7 @@ boot::RoamStats sampleRoam(boot::BootError error)
 }
 
 /// Adds the members of a station that is not connected and never moved.
-// uses-cert: stamp GOLD EAF3-E85F-1795-87CE
+// uses-cert: stamp GOLD F884-1631-A8E7-5FF6
 void appendIdleRadio(std::vector<std::string>& members)
 {
     members.push_back(member(boot::kJsonRssiField, boot::kJsonNull));
@@ -137,6 +138,10 @@ void appendIdleRadio(std::vector<std::string>& members)
     members.push_back(member(boot::kJsonRoamErrorField, boot::kJsonNull));
     members.push_back(member(boot::kJsonBleField,
                              quoted(boot::kJsonBleNotStarted)));
+    members.push_back(member(
+        boot::kJsonNetworkField,
+        object({member(boot::kJsonStackField, quoted("started")),
+                member(boot::kJsonStackAttemptsField, "0")})));
 }
 
 /// Build information of the sample firmware.
@@ -147,13 +152,13 @@ boot::BuildInfo sampleBuild()
 }
 
 /// A board in the given Wi-Fi conditions.
-// uses-cert: stamp GOLD D5ED-2500-02A7-78D6
+// uses-cert: stamp GOLD 1C67-5079-2C13-7C8F
 boot::HealthReport wifiReport(WifiConditions conditions)
 {
     boot::HealthReport report = healthyReport();
     report.snapshot.wifiConnected = conditions.link == Link::Up;
     report.radio.credentials = conditions.credentials;
-    report.radio.stack = conditions.stack;
+    report.radio.stack.status = conditions.stack;
     return report;
 }
 
@@ -465,4 +470,31 @@ TEST(HealthRender, RanksTheWifiStates)
             boot::renderHealth(wifiReport(conditions), sampleBuild());
         EXPECT_NE(json.find(expected), std::string::npos) << expected;
     }
+}
+
+/// A stack being retried says so, with the failed starts.
+// uses-cert: stamp GOLD 9364-B370-80DD-08ED
+TEST(HealthNetworkTest, StackRetryingIsRendered)
+{
+    boot::HealthReport report = healthyReport();
+    report.radio.stack = {boot::NetworkStackStatus::Retrying,
+                          boot::StackAttempts{boot_test::kShownAttempts}};
+    const std::string json = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(json.find(R"("network":{"stack":"retrying",)"
+                        R"("stack_attempts":3})"),
+              std::string::npos)
+        << json;
+    EXPECT_NE(json.find(member(boot::kJsonWifiStateField,
+                               quoted(boot::kJsonWifiStateStackError))),
+              std::string::npos);
+}
+
+/// A stack that failed on trial is told as failed.
+// uses-cert: stamp GOLD 0F34-8FD9-4E40-1874
+TEST(HealthNetworkTest, StackFailedIsRendered)
+{
+    boot::HealthReport report = healthyReport();
+    report.radio.stack.status = boot::NetworkStackStatus::Failed;
+    const std::string json = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(json.find(R"("stack":"failed")"), std::string::npos) << json;
 }

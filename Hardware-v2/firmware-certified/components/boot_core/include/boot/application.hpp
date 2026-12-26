@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 249F-51DE-D6D3-8C99
+// uses-cert: stamp-file GOLD CDB0-A42B-853A-A874
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -13,20 +13,15 @@
 #include "boot/brownout_tally.hpp"
 #include "boot/button.hpp"
 #include "boot/confirm_cycle.hpp"
-#include "boot/credential_presence.hpp"
 #include "boot/delay.hpp"
 #include "boot/health_source.hpp"
-#include "boot/http_listener.hpp"
-#include "boot/network_stack.hpp"
-#include "boot/network_stack_status.hpp"
+#include "boot/network_start.hpp"
 #include "boot/no_access_path_policy.hpp"
 #include "boot/recovery_button_timeline.hpp"
 #include "boot/safe_return_status.hpp"
 #include "boot/safe_switch.hpp"
 #include "boot/self_test_source.hpp"
 #include "boot/slot_table.hpp"
-#include "boot/wifi.hpp"
-#include "boot/wifi_credential_source.hpp"
 
 namespace boot {
 
@@ -54,23 +49,6 @@ struct RecoveryServices {
     SafeSlotWay safeWay;
 };
 
-/// Collaborators of the network start.
-// uses-cert: stamp GOLD A010-D26F-EEA1-4C1F
-struct NetworkServices {
-    /// TCP/IP stack, started before anything that opens a socket.
-    INetworkStack& stack;
-    /// Source of the stored home Wi-Fi credentials.
-    IWifiCredentialSource& credentials;
-    /// Station that joins the network.
-    IWifi& wifi;
-    /// HTTP server that serves the boot endpoints.
-    IHttpListener& http;
-    /// Where the start publishes whether it found credentials.
-    CredentialPresenceCell& presence;
-    /// Where the start publishes a stack that did not start.
-    NetworkStackStatusCell& stackStatus;
-};
-
 /// Every collaborator of the boot path, passed as one object.
 // uses-cert: stamp GOLD C730-9E6B-5DF4-715D
 struct Services {
@@ -91,24 +69,27 @@ struct Services {
 };
 
 /// Runs the start order: record the boot, sample the recovery button, apply
-/// the guard, start the stack, connect, serve. Confirmation runs later, through
+/// the guard, start the stack, connect, serve, start the Wi-Fi task.
+/// Confirmation and the retries of the network run later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 5AB6-BF5E-43AF-3566
+// uses-cert: stamp GOLD 4FA4-B4B8-D77B-9E29
 class Application {
 public:
     /// Wires the application to its services.
     explicit Application(Services services) noexcept;
 
     /// Runs the start order once. Returns SafeRequested when a restart into
-    /// the safe image was asked, which ends the start. When neither the
-    /// network nor the safe image can be had, a counted restart is asked and
-    /// the error is returned; at the limit of the guard, MinimalMode.
+    /// the safe image was asked, which ends the start. A confirmed image
+    /// whose network cannot start stays and goes on. On trial, when neither
+    /// the network nor the safe image can be had, a counted restart is asked
+    /// and the error is returned; at the limit of the guard, MinimalMode.
+    /// Any other end starts the Wi-Fi task once the stack allows it.
     [[nodiscard]] std::expected<StartOutcome, BootError> startOrder();
 
-    /// Gives the guard, the confirm cycle and the rule of the board with no
-    /// way in the instant of the clock, once per period. In minimal mode it
-    /// does nothing. A confirmed image, and a board with a way in, never
-    /// leave for safe for lack of a network.
+    /// Gives the guard, the confirm cycle, the rule of the board with no way
+    /// in and the retry of the network the instant of the clock, once per
+    /// period. In minimal mode it does nothing. A confirmed image, and a
+    /// board with a way in, never leave for safe for lack of a network.
     [[nodiscard]] std::expected<void, BootError> confirmTick(
         core::Instant<core::ms> now);
 
@@ -117,16 +98,16 @@ private:
     [[nodiscard]] bool runRecoveryWindow();
     [[nodiscard]] std::expected<StartOutcome, BootError> goToSafe(
         SafeSwitchReason reason);
-    [[nodiscard]] std::expected<StartOutcome, BootError> startNetwork();
+    [[nodiscard]] std::expected<StartOutcome, BootError> decideStart();
     [[nodiscard]] std::expected<StartOutcome, BootError> startNetworkOrSafe();
     [[nodiscard]] std::expected<StartOutcome, BootError> restartOrStay(
         BootError cause);
     void enterMinimalMode();
-    void connectWifi();
     [[nodiscard]] std::expected<void, BootError> superviseAccess(
         core::Instant<core::ms> now);
 
     Services services_;
+    NetworkStart network_;
     RecoveryButtonTimeline timeline_;
     ConfirmCycle confirm_;
     NoAccessPathPolicy noAccess_{

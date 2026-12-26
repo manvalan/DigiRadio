@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 959D-51D6-B18C-EC92
+// uses-cert: stamp-file GOLD C894-C91E-1766-A66F
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -228,5 +228,38 @@ constexpr std::uint8_t kNotFoundReason = 201;
 
 /// Reason code of a lost beacon.
 constexpr std::uint8_t kBeaconLostReason = 200;
+
+/// Instant of a first confirm tick, which starts the count of a retry.
+constexpr core::Delay<core::ms> kFailureSeenMs{1000};
+
+/// One millisecond short of the first retry, and the first retry, counted
+/// from the instant of the failure.
+constexpr core::Delay<core::ms> kJustUnderRetryMs{4999};
+constexpr core::Delay<core::ms> kRetryDueMs{5000};
+
+/// Waits between the retries: doubling from 5 s, never past 300 s.
+constexpr auto kRetryWaits = std::to_array<core::Delay<core::ms>>({
+    core::Delay<core::ms>{5000},
+    core::Delay<core::ms>{10000},
+    core::Delay<core::ms>{20000},
+    core::Delay<core::ms>{40000},
+    core::Delay<core::ms>{80000},
+    core::Delay<core::ms>{160000},
+    core::Delay<core::ms>{300000},
+    core::Delay<core::ms>{300000},
+});
+
+/// Largest count of failed starts, and more failures than it holds.
+constexpr std::uint16_t kFullAttempts = 65535;
+constexpr std::size_t kFailuresPastFull = 65540;
+
+/// Starts of the stack made by the boot and two retries.
+constexpr std::size_t kStartsAfterTwoRetries = 3;
+
+/// Ticks, one a second, of half an hour.
+constexpr std::size_t kHalfHourTicks = 1800;
+
+/// A count of failed starts shown by a card.
+constexpr std::uint16_t kShownAttempts = 3;
 
 }  // namespace boot_test

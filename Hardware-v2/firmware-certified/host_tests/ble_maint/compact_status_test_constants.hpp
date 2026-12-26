@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 859C-1011-2A9D-6645
+// uses-cert: stamp-file GOLD 6FB4-E2A7-6063-357B
 /// @file
 /// Values of the compact status tests.
 #pragma once
@@ -37,5 +37,10 @@ constexpr std::size_t kHugeFirmwareChars = 4096;
 
 /// A value outside every enumeration of the status.
 constexpr std::uint8_t kOutOfRangeValue = 200;
+
+/// A count of failed starts of the stack, and the largest one.
+constexpr std::uint16_t kShownAttempts = 3;
+constexpr std::uint16_t kLargestAttempts =
+    std::numeric_limits<std::uint16_t>::max();
 
 }  // namespace ble_maint_test

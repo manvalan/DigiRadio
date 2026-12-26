@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAF9-0DA0-BB71-ECE6
+// uses-cert: stamp-file GOLD A06A-B601-6543-7A92
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -361,11 +361,13 @@ TEST_F(BoardHealthFixture, CredentialPresenceComesFromTheCell)
 }
 
 /// The stack status on the card is the one the start published.
-// uses-cert: stamp GOLD 9B28-9D1D-5CFB-A445
+// uses-cert: stamp GOLD 3426-9446-9337-3BCA
 TEST_F(BoardHealthFixture, StackStatusComesFromTheCell)
 {
-    cells_.stack.set(boot::NetworkStackStatus::Failed);
-    EXPECT_EQ(report().radio.stack, boot::NetworkStackStatus::Failed);
+    cells_.stack.set(boot::NetworkStackStatus::Failed,
+                     boot::StackAttempts{1});
+    EXPECT_EQ(report().radio.stack.status, boot::NetworkStackStatus::Failed);
+    EXPECT_EQ(report().radio.stack.attempts, boot::StackAttempts{1});
 }
 
 /// From the first erase on, the card no longer offers the image the boot

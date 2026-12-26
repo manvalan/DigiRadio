@@ -157,6 +157,8 @@ add_library(boot_core
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp
   ../components/boot_core/src/network_stack_status.cpp
+  ../components/boot_core/src/network_start.cpp
+  ../components/boot_core/src/stack_retry_policy.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
   ../components/boot_core/src/install_status.cpp
@@ -5312,3 +5314,11 @@ target_include_directories(wifi_task_starter_tests PRIVATE
 target_link_libraries(wifi_task_starter_tests PRIVATE boot_shell_fakes
   setup_ap_policy GTest::gtest_main)
 add_test(NAME wifi_task_starter_tests COMMAND wifi_task_starter_tests)
+
+# ---- a network that does not start ----
+foreach(stack_test stack_retry_policy application_network)
+  add_executable(${stack_test}_tests boot_core/${stack_test}_tests.cpp)
+  target_link_libraries(${stack_test}_tests PRIVATE boot_core
+    GTest::gtest_main)
+  add_test(NAME ${stack_test}_tests COMMAND ${stack_test}_tests)
+endforeach()

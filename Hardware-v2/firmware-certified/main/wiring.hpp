@@ -358,7 +358,7 @@ struct WifiSide {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD D2E4-8BBA-A386-4E8F
+// uses-cert: stamp GOLD 1D37-B1BB-95DD-3D3C
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
