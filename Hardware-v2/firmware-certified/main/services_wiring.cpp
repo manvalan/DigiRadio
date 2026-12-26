@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A76B-95CC-DA34-5871
+// uses-cert: stamp-file GOLD 3DF8-7EB7-E411-CC6E
 /// @file
 /// Composition of the services: the glue adapters and the groups, built in
 /// the order of the approved recipe (composizione-servizi.md, section 10).
@@ -263,7 +263,7 @@ ServiceJobs::ServiceJobs(LibrarySide& library, ListeningSide& listening,
 {
 }
 
-// uses-cert: stamp GOLD 0678-279F-940A-1F39
+// uses-cert: stamp GOLD ECBC-F45A-4BC5-1FD4
 ServicesSections::ServicesSections(const LibrarySide& library,
                                    const ListeningSide& listening,
                                    const ServiceJobs& jobs,
@@ -274,7 +274,7 @@ ServicesSections::ServicesSections(const LibrarySide& library,
       group(boot::GroupHealthSection::make(
           boot::SectionName::fixed("services"),
           std::to_array<const boot::IHealthSection*>(
-              {&stations, &playback, &source, &sound, &clock})))
+              {&stations, &playback, &source, &sound, &clock, &sleep})))
 {
 }
 

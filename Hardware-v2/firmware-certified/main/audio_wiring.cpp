@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4428-71F6-63D4-929A
+// uses-cert: stamp-file GOLD 184C-0986-866A-DDBC
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -293,13 +293,14 @@ namespace {
 
 /// The health shows the filesystem, the services and their late parts once
 /// the start has built them.
-// uses-cert: stamp GOLD E37D-50CD-632A-F351
+// uses-cert: stamp GOLD FFE2-06B2-0547-6925
 void bindServicesHealth(Board& board)
 {
     ServicesLoop& loop = board.services.loop;
     ServicesSections& sections = board.services.audio.services.sections;
     board.web.members.fs.bind(loop.fs);
     sections.clock.bind(loop.time.clock.health);
+    sections.sleep.bind(loop.time.sleep.health);
     if (const auto& group = sections.group) {
         board.web.members.bound.services.bind(*group);
     }

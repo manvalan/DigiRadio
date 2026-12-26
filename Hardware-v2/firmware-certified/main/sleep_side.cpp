@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FE3-69F4-8134-6968
+// uses-cert: stamp-file GOLD 9A07-3B46-F93E-86E4
 /// @file
 /// The sleep timer over its parts.
 #include "sleep_side.hpp"
@@ -18,14 +18,15 @@ SleepSources sleepSourcesOf(
             audio.dsp.exchange.gate.fading};
 }
 
-// uses-cert: stamp GOLD A724-E64F-F1C3-170D
+// uses-cert: stamp GOLD BA8C-F754-D491-2CA9
 SleepSide::SleepSide(const SleepSources& sources, ListenSide& listening,
                      svc::SleepDesk& mailbox) noexcept
     : desk(mailbox),
       output(sources.volume, sources.standby, sources.analog, sources.view),
       ending({listening.starter, listening.quiet}),
       runner(desk, output, ending, sources.fading),
-      paced(runner, svc::kSleepTickPeriod)
+      paced(runner, svc::kSleepTickPeriod),
+      health(desk)
 {
 }
 
