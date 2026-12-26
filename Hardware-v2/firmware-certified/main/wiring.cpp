@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED66-20DB-E9F4-A59B
+// uses-cert: stamp-file GOLD E175-3AF3-5289-B7CA
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -236,12 +236,12 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 468F-A144-D8ED-62BA
+// uses-cert: stamp GOLD 7A2F-8349-12BF-5AEB
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work, views.system.update),
-      loop({parts.link, views.system, power.side, audio.loop},
+      loop({parts.link, views.system, power.side, power.ship.job, audio.loop},
            listenPartsOf(parts.link.clock, audio, power, views),
            sleepSourcesOf(audio, views.analog)),
       task(parts.link.tasks,
@@ -331,7 +331,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 }  // namespace
 
 /// Builds the groups in dependency order; then binds what the health reads.
-// uses-cert: stamp GOLD FCE2-EF58-4FE6-59B7
+// uses-cert: stamp GOLD 6282-25F9-32BE-28D0
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -350,6 +350,7 @@ Board::Board()
 {
     web.power.bindPreference(services.power.preference);
     web.power.bindListening(services.loop.listening.keeper, base.link.clock);
+    web.power.bindShipTrace(services.power.ship.trace);
     web.members.bound.button.bind(services.loop.button.job);
 }
 
@@ -409,7 +410,7 @@ void runPlatformSteps(Board& board)
 /// continue. U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up. The restart after
 /// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD FE5D-C022-0301-9891
+// uses-cert: stamp GOLD 429A-023F-C8B5-40C5
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -427,6 +428,7 @@ void startServices(Board& board)
                       &services.api.board.electrical.observer,
                       &services.power.status, &services.power.status}});
     board.base.roaming.guard.power.attach(services.power.side.battery());
+    services.power.ship.trace.prime();
     services.loop.start(board.base.link, board.supervision.run);
     static_cast<void>(services.task.start());
     static_cast<void>(services.upkeep.longWork.worker.start());

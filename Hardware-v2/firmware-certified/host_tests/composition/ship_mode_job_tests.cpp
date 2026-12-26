@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54BF-5E28-CBB4-3B07
+// uses-cert: stamp-file GOLD D5E5-F547-3C5A-856F
 /// @file
 /// Host tests of the battery shutdown as a step of the services loop.
 
@@ -8,10 +8,12 @@
 #include <string>
 #include <vector>
 
+#include "composition/boot_state_trial.hpp"
 #include "composition/ship_mode_job.hpp"
 #include "power/power_constants.hpp"
 #include "power/ship_mode_constants.hpp"
 #include "ship_fakes.hpp"
+#include "site_read_fakes.hpp"
 #include "toggle_fakes.hpp"
 
 namespace {
@@ -159,6 +161,18 @@ TEST(ShipModeJob, DoesNothingWhenItIsNotBuiltIn)
     rig.run(job, Ms{0}, kLong + kLong);
     EXPECT_EQ(rig.entry.state(), ShipState::Idle);
     EXPECT_TRUE(rig.log.empty());
+}
+
+// uses-cert: stamp GOLD 58F6-5FC0-9A73-384A
+TEST(BootStateTrial, IsOnTrialOnlyWhilePendingVerification)
+{
+    composition_test::FakeImageState state;
+    const composition::BootStateTrial trial{state};
+    EXPECT_TRUE(trial.onTrial());
+    state.state = boot::BootImageState::Valid;
+    EXPECT_FALSE(trial.onTrial());
+    state.state = boot::BootImageState::Other;
+    EXPECT_FALSE(trial.onTrial());
 }
 
 }  // namespace

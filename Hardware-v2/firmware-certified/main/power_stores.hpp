@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BAC-5E6E-7B18-9CD0
+// uses-cert: stamp-file GOLD 22B5-4133-333D-0E3C
 /// @file
 /// The power stores and the power side built over them.
 #pragma once
@@ -14,6 +14,7 @@
 #include "power_shell/nvs_analog_preference.hpp"
 #include "power_shell/nvs_battery_fitment.hpp"
 #include "power_shell/nvs_full_charge.hpp"
+#include "ship_side.hpp"
 
 namespace firmware {
 
@@ -40,8 +41,9 @@ struct DeclaredBattery {
 };
 
 /// The power stores and the power side: the declared battery, the stored
-/// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 1E73-5766-F200-2F7D
+/// preference, the dispatcher of the preset token, the side itself and
+/// the battery shutdown over it.
+// uses-cert: stamp GOLD 1C9A-4490-9740-71E1
 struct PowerStores {
     /// Builds the stores over the NVS seam and the side over the platform;
     /// the status cell of the views is the one the health section reads.
@@ -58,6 +60,8 @@ struct PowerStores {
     commands::CommandDispatcher dispatcher;
     /// Charge keeper, power monitor and analog control.
     composition::PowerSide side;
+    /// The battery shutdown, over the side.
+    ShipSide ship;
     /// The last report of the monitor, for the battery reading and health.
     power::PowerStatusCell& status;
 };

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F8E-7E66-2E02-2446
+// uses-cert: stamp-file GOLD E309-FF07-7415-1AD1
 /// @file
 /// Composition of the filesystem on U3 (filesystem.md 4-bis, W6) and of
 /// the services loop.
@@ -187,7 +187,7 @@ FsDiagEntry::diagnostics() const
 
 /// U3 comes after the power side and the audio: its read never delays
 /// them. The filesystem is not a step: the fs task mounts it.
-// uses-cert: stamp GOLD C42F-1BD9-6569-CD55
+// uses-cert: stamp GOLD 87C9-3761-53E2-B98A
 ServicesLoop::ServicesLoop(const ServicesLoopParts& parts,
                            const ListenSideParts& listen,
                            const SleepSources& timer) noexcept
@@ -199,7 +199,7 @@ ServicesLoop::ServicesLoop(const ServicesLoopParts& parts,
       button({listening.starter, listening.stopper, listen.control,
               listen.idle.update, listening.keeper}),
       sleep(timer, listening, desk),
-      work(stepList({&parts.power, &parts.audio, &button.job,
+      work(stepList({&parts.power, &parts.ship, &parts.audio, &button.job,
                      &listening.starter, &sleep.paced, &listening.quiet,
                      &listening.keeper, &listening.unmanaged, &u3}))
 {
