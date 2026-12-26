@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 78A5-CB89-4154-255F
+// uses-cert: stamp-file GOLD 1DEF-4E89-E2DD-6EA6
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its crossfade policy, the resume of the saved playback
@@ -35,7 +35,9 @@
 #include "svc/station_migration.hpp"
 #include "svc/switch_policy.hpp"
 #include "svc/tune_target_port.hpp"
+#include "composition/late_health_part.hpp"
 #include "dsp_ports/active_sound_keeper.hpp"
+#include "svc_shell/clock_health_constants.hpp"
 #include "svc_shell/locked_playback_memory.hpp"
 #include "svc_shell/locked_station_store.hpp"
 #include "svc_shell/nvs_legacy_stations.hpp"
@@ -230,7 +232,7 @@ struct ServiceJobs {
 };
 
 /// The "services" section of the health card and its parts.
-// uses-cert: stamp GOLD F1AA-32A0-E080-6551
+// uses-cert: stamp GOLD 58CF-7E74-1B32-D12B
 struct ServicesSections {
     /// Builds the parts and the group.
     ServicesSections(const LibrarySide& library,
@@ -243,6 +245,9 @@ struct ServicesSections {
     compose::PlaybackHealth playback;
     /// Selected source, standby and route.
     compose::SourceHealth source;
+    /// "clock": the clock of the services loop, bound once it is built.
+    composition::LateHealthPart clock{
+        boot::SectionName::fixed(svc_shell::kClockPartName)};
     /// The parts as one section, or why they were refused.
     std::expected<boot::GroupHealthSection, boot::GroupHealthError> group;
 };

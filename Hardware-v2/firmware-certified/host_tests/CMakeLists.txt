@@ -4063,13 +4063,20 @@ foreach(radio_port late_tuner_control late_radio_scan radio_ports)
   add_test(NAME ${radio_port}_tests COMMAND ${radio_port}_tests)
 endforeach()
 
-# ---- health part bound after its group ----
+# ---- health part bound after its group (v0.15.0 V1) ----
 target_sources(composition PRIVATE
   ../components/composition/src/late_health_part.cpp)
 add_executable(late_health_part_tests composition/late_health_part_tests.cpp)
 target_link_libraries(late_health_part_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME late_health_part_tests COMMAND late_health_part_tests)
+
+# ---- the clock as main composes it (v0.15.0 V1) ----
+add_executable(clock_route_tests composition/clock_route_tests.cpp)
+target_include_directories(clock_route_tests PRIVATE net_api services_shell)
+target_link_libraries(clock_route_tests PRIVATE net_api svc_clock_shell
+  GTest::gtest_main)
+add_test(NAME clock_route_tests COMMAND clock_route_tests)
 
 # ---- dsp_shell: the DSP task on the board (5.11n) ----
 add_library(dsp_shell_logic
