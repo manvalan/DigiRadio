@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A4E-EA49-4311-DA4E
+// uses-cert: stamp-file GOLD 3479-620A-0848-8032
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -384,7 +384,7 @@ namespace {
 
 /// The desk of the task wants the optical output on and its switch is
 /// busy; the radio is then listened.
-// uses-cert: stamp GOLD C418-A7B8-541E-6D94
+// uses-cert: stamp GOLD 8B6C-41FF-1BB7-17A9
 void askOpticalRefused(TaskBench& bench)
 {
     bench.sound.mixing.scenes.seed({dsp::mixer::factoryScene(
@@ -398,6 +398,8 @@ void askOpticalRefused(TaskBench& bench)
     bench.sound.mixing.power.refusal = dsp::DspError::Busy;
     static_cast<void>(
         bench.served(dsp::SetSourceIndex{dsp::SourceIndex::Radio}));
+    // The tick after the listen carries the wish out.
+    bench.task.tick();
 }
 
 }  // namespace

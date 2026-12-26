@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BE6-3E28-52CA-B82E
+// uses-cert: stamp-file GOLD 7114-4103-6F54-B81E
 /// @file
 /// GET and PUT /api/audio/mixer.
 
@@ -166,11 +166,14 @@ TEST(MixerApi, AnUnreadableBodyOrAnUnknownStripAsksNothing)
     expectBadRequest(R"({"inputs":{"id":"radio"}})", "missing_field");
 }
 
-// uses-cert: stamp GOLD 75D5-9A91-3850-38D8
+// uses-cert: stamp GOLD 6CC9-93D4-7D7E-2A83
 TEST(MixerApi, TheSameStripTwiceAsksNothing)
 {
     expectBadRequest(R"({"inputs":[{"id":"radio","muted":true},)"
                      R"({"id":"radio","muted":false}]})",
+                     "missing_field");
+    expectBadRequest(R"({"outputs":[{"id":"toslink","muted":true},)"
+                     R"({"id":"toslink","muted":false}]})",
                      "missing_field");
 }
 

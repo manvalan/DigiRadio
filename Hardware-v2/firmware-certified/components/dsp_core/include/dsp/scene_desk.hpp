@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BD5-ABAC-61CB-FC62
+// uses-cert: stamp-file GOLD B6A6-779D-A725-F11C
 /// @file
 /// Carries out the mixer, equalizer and output commands on the sound that
 /// plays. It is the one owner of that sound.
@@ -38,7 +38,7 @@ struct SceneDeskPorts {
 };
 
 /// Belongs to the task that owns the bus.
-// uses-cert: stamp GOLD E96A-427F-C4E7-4638
+// uses-cert: stamp GOLD C9EE-10BC-4272-FF72
 class SceneDesk {
 public:
     /// The factory sound: the radio scene, no correction, optical off.
@@ -50,7 +50,8 @@ public:
     /// speaker, which is the volume's, is BadArgument and writes nothing.
     [[nodiscard]] std::expected<void, DspError> run(const MixCommand& command);
 
-    /// Changes the source listened; see ListeningDesk::listen.
+    /// Changes the source listened; see ListeningDesk::listen. A waiting
+    /// optical output is due again, for retryOptical.
     [[nodiscard]] std::expected<void, DspError> listen(SourceIndex source);
 
     /// The sound that plays.
@@ -62,9 +63,8 @@ public:
     void seed(const SoundSeed& sound);
 
     /// Call after each download: writes the sound held on the program, with
-    /// no input open that the sound has closed. A wanted optical output is
-    /// switched on if a source was listened since the outputs were closed;
-    /// otherwise it waits closed for the next listen().
+    /// no input open that the sound has closed. It never switches the
+    /// optical output on: a wanted one waits closed for retryOptical.
     [[nodiscard]] std::expected<void, DspError> restore();
 
     /// The analog section is off: no output is open until a source is
@@ -72,13 +72,16 @@ public:
     // uses-cert: stamp GOLD 232C-BC73-A3CA-3A97
     void outputsClosed() noexcept { optical_.open = false; }
 
-    /// Switches on the waiting optical output, when the last try was refused
-    /// for a condition that may have passed.
+    /// The only way the stored wish switches the optical output on: the
+    /// waiting one, if a try is due and a source was listened since the
+    /// outputs were closed. A try is due after a download, after a source
+    /// change and after a refusal that may have passed. The caller asks
+    /// only on a running program while nothing holds the sound.
     void retryOptical();
 
 private:
     /// The optical output as wanted and as waiting.
-    // uses-cert: stamp GOLD 7E3B-B515-C0F0-E164
+    // uses-cert: stamp GOLD EAEC-C1FB-11F4-0049
     struct Optical {
         /// What the listener wants, whatever the transmitter answered.
         OutputPower wanted = OutputPower::Off;
@@ -88,7 +91,7 @@ private:
         bool open = false;
         /// The last try to switch it on was refused.
         bool refused = false;
-        /// That refusal may have passed by the next tick.
+        /// A try to switch it on is owed to the next tick.
         bool due = false;
     };
 

@@ -126,7 +126,7 @@ MixerAction sourceMuteFor(MuteState mute)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8E7B-DEF7-9813-C975
+// uses-cert: stamp GOLD A3A6-71BE-448C-6C39
 std::expected<MixerOutcome, MixerRefusal> MixerRules::apply(
     const MixerState& state, std::span<const MixerChange> changes) const
 {
@@ -148,7 +148,7 @@ std::expected<MixerOutcome, MixerRefusal> MixerRules::apply(
         });
 }
 
-// uses-cert: stamp GOLD 0C42-162E-2BD2-2D16
+// uses-cert: stamp GOLD FBC9-5D7B-E47A-58F0
 std::expected<void, MixerRefusal> MixerRules::take(
     Draft& draft, const mixer::SetInputLevel& wanted) const
 {
@@ -171,7 +171,7 @@ std::expected<void, MixerRefusal> MixerRules::take(
     return {};
 }
 
-// uses-cert: stamp GOLD F6EF-8834-7360-98FC
+// uses-cert: stamp GOLD 393F-68D4-F3E4-4490
 std::expected<void, MixerRefusal> MixerRules::take(
     Draft& draft, const mixer::SetInputMute& wanted) const
 {
@@ -188,7 +188,7 @@ std::expected<void, MixerRefusal> MixerRules::take(
         });
 }
 
-// uses-cert: stamp GOLD 4577-F4F0-F6F5-781F
+// uses-cert: stamp GOLD 9862-BF48-FCF8-538C
 std::expected<void, MixerRefusal> MixerRules::take(
     Draft& draft, const mixer::SetOutputLevel& wanted) const
 {
@@ -214,7 +214,7 @@ std::expected<void, MixerRefusal> MixerRules::take(
     return {};
 }
 
-// uses-cert: stamp GOLD 20EE-B684-A2EC-57DF
+// uses-cert: stamp GOLD 1153-F227-417B-54E0
 std::expected<void, MixerRefusal> MixerRules::take(
     Draft& draft, const mixer::SetOutputMute& wanted) const
 {

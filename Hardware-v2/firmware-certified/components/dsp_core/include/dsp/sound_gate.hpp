@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2A5-6F6D-418E-2606
+// uses-cert: stamp-file GOLD EAB8-066A-1CF7-C724
 /// @file
 /// Which commands a held sound still takes.
 #pragma once
@@ -57,6 +57,9 @@ struct HeldLevels {
 /// What of a command that opensSound may still be carried out: of a change
 /// of strips the changes that only mute, lower or switch off; nothing of any
 /// other command, and nothing when there is no such change.
+/// Precondition: at most one change of each kind for each strip, since each
+/// is judged against what plays before the request; the codec keeps this by
+/// refusing a body that lists a strip twice.
 [[nodiscard]] std::optional<AudioCommand> closingPartOf(
     const AudioCommand& command, const HeldLevels& levels);
 

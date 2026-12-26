@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A490-3825-6B6B-A1A3
+// uses-cert: stamp-file GOLD 79C6-7C8E-37CC-86B7
 /// @file
 /// What a change of the mixer does on the program. Pure: nothing is written.
 #pragma once
@@ -30,7 +30,7 @@ struct MixerOutcome {
 };
 
 /// The rules under the capabilities of one program.
-// uses-cert: stamp GOLD AF7F-3E2B-5F9F-09DD
+// uses-cert: stamp GOLD 9070-F710-92D4-2338
 class MixerRules {
 public:
     /// The capabilities must outlive this object.
@@ -40,6 +40,10 @@ public:
 
     /// The outcome of all the changes of one request, or the refusal of the
     /// first that cannot be made; then none of them is.
+    /// Precondition: at most one level and at most one mute for each strip.
+    /// Each action is judged, to close before it opens, against the state
+    /// before the request; the codec keeps this by refusing a body that
+    /// lists a strip twice.
     [[nodiscard]] std::expected<MixerOutcome, MixerRefusal> apply(
         const MixerState& state, std::span<const MixerChange> changes) const;
 
