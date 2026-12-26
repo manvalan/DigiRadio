@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86E6-FB61-4A76-90B9
+// uses-cert: stamp-file GOLD F6D3-D49D-C4FC-F62B
 /// @file
 /// Host tests of the sound read at start-up and of the record kept of it.
 
@@ -147,6 +147,18 @@ TEST(SoundRecords, WithNothingSavedTheyAreOk)
     Records records;
     static_cast<void>(records.read());
     EXPECT_TRUE(recordsSay(records, "ok"));
+}
+
+/// What a corrupt record held is unknown: the optical output is not wished.
+// uses-cert: stamp GOLD 87E8-3429-3B89-47F0
+TEST(StoredSound, ACorruptActiveRecordGivesNoOpticalWish)
+{
+    Records records;
+    spoil(records, svc::StoreKey::ActiveSound);
+    records.active.load();
+    EXPECT_EQ(records.active.status().load,
+              dsp_ports::StoredCondition::Corrupt);
+    EXPECT_EQ(records.read().sound.optical, OutputPower::Off);
 }
 
 // uses-cert: stamp GOLD 9DD5-CBE0-E8FF-A762

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B321-A430-457A-F7A3
+// uses-cert: stamp-file GOLD 8C21-BC02-6927-1500
 /// @file
 /// Register, words and log entries of the tests of the optical power. Values
 /// only: no function lives here.
@@ -34,5 +34,8 @@ constexpr std::size_t kTxMuteWrites = 6;
 
 /// Reasons to refuse a command.
 constexpr std::size_t kTxRefusals = 4;
+
+/// Ticks watched while nothing is to be written.
+constexpr std::size_t kTxQuietTicks = 5;
 
 }  // namespace dsp::test

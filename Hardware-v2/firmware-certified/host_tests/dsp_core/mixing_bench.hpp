@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F54-9124-9C9A-439A
+// uses-cert: stamp-file GOLD 85D4-BFD8-9C0F-9F07
 /// @file
 /// The desk of the scenes of the benches, with a speaker and a power that
 /// take anything.
@@ -25,11 +25,11 @@ public:
 };
 
 /// The power of the outputs, taken without a chip.
-// uses-cert: stamp GOLD D851-4F60-18BE-E5CC
+// uses-cert: stamp GOLD C826-16E3-8592-B77F
 class SilentPower : public dsp::mixer::IOutputPowerSwitch {
 public:
     /// Takes any power.
-    // uses-cert: stamp GOLD 451D-4D45-B757-D7AC
+    // uses-cert: stamp GOLD 61DC-6EE6-9F64-0949
     std::expected<void, dsp::DspError> set(dsp::MixerOutput /*output*/,
         dsp::mixer::OutputPower power) override
     {
@@ -37,13 +37,16 @@ public:
         if (refusal) {
             return std::unexpected(*refusal);
         }
-        return {};
+        return real != nullptr ? real->set(dsp::MixerOutput::Toslink, power)
+                               : std::expected<void, dsp::DspError>{};
     }
 
     /// Every power asked, in order.
     std::vector<dsp::mixer::OutputPower> asked;
     /// When set, the switch refuses with it.
     std::optional<dsp::DspError> refusal;
+    /// When set, what really switches.
+    dsp::mixer::IOutputPowerSwitch* real = nullptr;
 };
 
 /// What the desk of the scenes of a bench stands on.
