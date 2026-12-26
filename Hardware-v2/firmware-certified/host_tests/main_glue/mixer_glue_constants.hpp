@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C64-D67E-42D8-B5BC
+// uses-cert: stamp-file GOLD F774-5A3E-F084-24D4
 /// @file
 /// Values of the tests of the composed mixer route.
 #pragma once
@@ -84,5 +84,13 @@ constexpr char kEsp32ShownAvailable[] =
     R"({"id":"esp32","level_db":-80.0,"muted":false,"level":"variable",)"
     R"("mute":"ramped","min_db":-80,"max_db":12,"meter_db":null,)"
     R"("available":true})";
+
+/// The esp32 input opened and the radio closed, as a scene may leave them,
+/// and every input closed (-80 dB is the closed level).
+constexpr char kOnlyEsp32[] =
+    R"({"inputs":[{"id":"esp32","level_db":0},)"
+    R"({"id":"radio","level_db":-80}]})";
+constexpr char kEveryInputClosed[] =
+    R"({"inputs":[{"id":"radio","level_db":-80}]})";
 
 }  // namespace app_test

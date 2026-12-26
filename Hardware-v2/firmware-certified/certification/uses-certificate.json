@@ -28,7 +28,7 @@
       "gold": 4748
     },
     "function": {
-      "gold": 18468
+      "gold": 18472
     }
   },
   "failures": {},
@@ -631032,11 +631032,11 @@
       "language": "cpp",
       "lines": [
         2,
-        158
+        215
       ],
-      "sha256": "1a7a01408e871ac4468d5924058036a03a1c9a9708b8f476dbe4b12015f16b5c",
+      "sha256": "41d06ee18cd27c561d4c5ce40dc0801b547b081b6ed9456a63fd13525eb7ac53",
       "metrics": {
-        "length_lines": 146,
+        "length_lines": 199,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -631047,7 +631047,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3484-4C0F-18BF-F8DD",
+      "stamp": "7807-B916-7E66-97F5",
       "children": [
         {
           "kind": "class",
@@ -631393,12 +631393,152 @@
         },
         {
           "kind": "function",
-          "name": "TEST(AppSceneMixerContract,TheBluetoothInputIsUnavailableOnBothRoutes)",
+          "name": "profileAfter",
           "path": "host_tests/main_glue/app_scene_mixer_contract_tests.cpp",
           "language": "cpp",
           "lines": [
             141,
-            158
+            145
+          ],
+          "sha256": "3496602acacaa99d207108108a2934bef72e68824bf25ef8ebc7d83f1196fe92",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0A72-8248-4351-2F72",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AppProfileSource,FollowsTheStripsAndNotTheSelector)",
+          "path": "host_tests/main_glue/app_scene_mixer_contract_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            150,
+            168
+          ],
+          "sha256": "bc4e446ac63ada828e8591a03fbe540972625f3698f0a258ede06a41758fae85",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 19,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2234-37CB-0F04-2BF4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AppProfileSource,IsUnavailableWithTheEsp32InputOpenTheWidest)",
+          "path": "host_tests/main_glue/app_scene_mixer_contract_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            173,
+            181
+          ],
+          "sha256": "9dc85af700b02585d6ef6e15e3856c378f2de742d210bf481c8e4a0a338e55e9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "96FD-7AAE-1F78-408F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AppProfileSource,IsUnavailableWithEveryInputClosed)",
+          "path": "host_tests/main_glue/app_scene_mixer_contract_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            185,
+            193
+          ],
+          "sha256": "64f0817970c7434be8de25dcd9b2ab94a1a660e331c5f5a26347ca40838a18af",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1518-97B6-42A5-8A49",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AppSceneMixerContract,TheBluetoothInputIsUnavailableOnBothRoutes)",
+          "path": "host_tests/main_glue/app_scene_mixer_contract_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            198,
+            215
           ],
           "sha256": "bcb7c93462d37516503391f384b29f1d5282d2f13dbc4876f3370184897eb244",
           "metrics": {
@@ -633197,11 +633337,11 @@
       "language": "cpp",
       "lines": [
         2,
-        88
+        96
       ],
-      "sha256": "e91cdb068807db0dae0bca7c8ab32defa48af359cc22c20730496719f957551e",
+      "sha256": "baa16842eec3243be5fa1d5f0188c62ff0ba43cb95b9dc0ec18edf043a6159c4",
       "metrics": {
-        "length_lines": 87,
+        "length_lines": 95,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -633212,7 +633352,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2C64-D67E-42D8-B5BC",
+      "stamp": "F774-5A3E-F084-24D4",
       "children": []
     },
     {
@@ -872792,5 +872932,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "8545-A8FD-2A8A-E2DF"
+  "certificate_id": "F6EB-FD70-CB9D-2C51"
 }

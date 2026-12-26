@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3484-4C0F-18BF-F8DD
+// uses-cert: stamp-file GOLD 7807-B916-7E66-97F5
 /// @file
 /// The mixer route of program v6 over what main/ composes: the route, the v6
 /// adapter, the recording port and the DSP task on a fake chip.
@@ -133,6 +133,63 @@ TEST(AppSceneMixerContract, TheWakeUpReleasesItsHoldAndThenOpens)
     EXPECT_FALSE(scened.radio.side.listening.standby.held());
     EXPECT_EQ(scened.put(app_test::kRaiseSpeaker).status,
               boot::HttpStatus::Ok);
+}
+
+/// What GET of the profile answers once the strips are that way: the source
+/// it names follows them.
+// uses-cert: stamp GOLD 0A72-8248-4351-2F72
+boot::HttpResponse profileAfter(ScenedRadio& scened, const char* strips)
+{
+    EXPECT_EQ(scened.put(strips).status, boot::HttpStatus::Ok);
+    return scened.radio.get();
+}
+
+/// Characterization: the profile names the input the strips have open, also
+/// one the selector never chose.
+// uses-cert: stamp GOLD 2234-37CB-0F04-2BF4
+TEST(AppProfileSource, FollowsTheStripsAndNotTheSelector)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    for (const auto& [routed, named] :
+         {std::pair{svc::AudioSource::Bluetooth, R"("bluetooth")"},
+          std::pair{svc::AudioSource::Beep, R"("beep")"},
+          std::pair{svc::AudioSource::Fm, R"("radio")"}}) {
+        ASSERT_TRUE(scened.radio.chip.ports.route.route(routed));
+
+        const auto got = scened.radio.get();
+
+        EXPECT_TRUE(shows(got.body,
+                          std::string(R"("active_source":)") + named))
+            << got.body;
+    }
+    EXPECT_EQ(scened.radio.side.listening.selector.current(),
+              svc::AudioSource::Fm);
+}
+
+/// Characterization: the app has no name for the esp32 input, and a scene
+/// that leaves it open the widest takes the whole profile away.
+// uses-cert: stamp GOLD 96FD-7AAE-1F78-408F
+TEST(AppProfileSource, IsUnavailableWithTheEsp32InputOpenTheWidest)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+
+    const auto got = profileAfter(scened, app_test::kOnlyEsp32);
+
+    EXPECT_EQ(got.status, boot::HttpStatus::ServiceUnavailable) << got.body;
+}
+
+/// Characterization: with every input closed the profile is not answered.
+// uses-cert: stamp GOLD 1518-97B6-42A5-8A49
+TEST(AppProfileSource, IsUnavailableWithEveryInputClosed)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+
+    const auto got = profileAfter(scened, app_test::kEveryInputClosed);
+
+    EXPECT_EQ(got.status, boot::HttpStatus::ServiceUnavailable) << got.body;
 }
 
 /// The product's module sends sound: Bluetooth is shown and refused as an
