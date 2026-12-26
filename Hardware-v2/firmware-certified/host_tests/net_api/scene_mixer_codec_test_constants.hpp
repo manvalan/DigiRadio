@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 165F-CE75-2E06-EC61
+// uses-cert: stamp-file GOLD BA1C-6182-54CB-AE0E
 /// @file
 /// The bodies of the v6 mixer: the contract with the app.
 #pragma once
@@ -94,7 +94,7 @@ constexpr std::array<RefusedBody, 5> kRefusedMixerBodies{{
 
 using MalformedBody = std::pair<std::string_view, api::ApiError>;
 
-constexpr std::array<MalformedBody, 14> kMalformedMixerBodies{{
+constexpr std::array<MalformedBody, 15> kMalformedMixerBodies{{
     {"{", api::ApiError::InvalidJson},
     {"{}", api::ApiError::MissingField},
     {R"({"inputs":[]})", api::ApiError::MissingField},
@@ -116,6 +116,9 @@ constexpr std::array<MalformedBody, 14> kMalformedMixerBodies{{
      api::ApiError::WrongType},
     {R"({"inputs":[{"id":"radio","muted":true},)"
      R"({"id":"radio","muted":false}]})",
+     api::ApiError::OutOfRange},
+    {R"({"outputs":[{"id":"toslink","level_db":-6},)"
+     R"({"id":"toslink","level_db":-3}]})",
      api::ApiError::OutOfRange},
 }};
 
