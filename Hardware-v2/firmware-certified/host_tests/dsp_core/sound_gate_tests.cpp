@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E7B8-42CD-3077-1740
+// uses-cert: stamp-file GOLD C826-2A0D-78F2-87E8
 /// @file
 /// Host tests of the one gate of the sound: the reasons, the rule and what
 /// the DSP task refuses.
@@ -9,6 +9,7 @@
 #include <optional>
 #include <vector>
 
+#include "dsp/cell_read.hpp"
 #include "dsp/sound_gate.hpp"
 #include "eq_test_constants.hpp"
 #include "sound_gate_constants.hpp"
@@ -374,4 +375,30 @@ TEST(SoundGate, ASourceChangeIsRefusedWholeWhileHeld)
                   .error(),
         DspError::HeldSleepFade);
     EXPECT_EQ(bench.board.bus.writes().size(), before);
+}
+
+/// With every input closed the task still knows the volume the chip holds,
+/// so under a hold a lower one passes and an equal or higher one does not.
+// uses-cert: stamp GOLD FE90-09D7-DF9D-FBE5
+TEST(SoundGate, KnowsTheVolumeWithEveryInputClosedWhileHeld)
+{
+    TaskBench bench;
+    bench.preload(dsp::test::kInputRadioLeftCell,
+                  dsp::test::kClosedInputWord);
+    bench.task.tick();
+    ASSERT_TRUE(bench.served(dsp::SetVolumeDb{kBelowStart}));
+    bench.hold.hold(HoldReason::Standby);
+    EXPECT_TRUE(bench.served(dsp::SetVolumeDb{kGateLower}));
+    const auto seen = bench.snapshot.latest();
+    ASSERT_TRUE(seen.audio);
+    const double known = seen.audio->volumeDb;
+    EXPECT_EQ(known, bench.controls.settings()->volumeDb);
+    EXPECT_LT(known, kBelowStart);
+    EXPECT_NE(dsp::readCellWord(bench.board.bus,
+                  dsp::test::kMasterVolLeftCellV6).value(),
+              dsp::test::kStartWord);
+    EXPECT_EQ(bench.served(dsp::SetVolumeDb{known}).error(),
+        DspError::HeldStandby);
+    EXPECT_EQ(bench.served(dsp::SetVolumeDb{kBelowStart}).error(),
+        DspError::HeldStandby);
 }

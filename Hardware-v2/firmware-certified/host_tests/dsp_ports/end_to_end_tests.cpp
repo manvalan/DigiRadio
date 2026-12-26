@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74DA-FF83-2EF5-9335
+// uses-cert: stamp-file GOLD CD8C-C035-8FC3-D029
 /// @file
 /// The audio control against the real DSP task tick on a fake chip, each in
 /// its own thread. Also run under ThreadSanitizer.
@@ -147,4 +147,24 @@ TEST(DspPortsEndToEnd, AHoldRefusesTheUnmuteAfterTheLowering)
     EXPECT_DOUBLE_EQ(chip->trims.front().decibels(),
                      dsp_ports::test::kLoweredTrimDb);
     EXPECT_EQ(chip->outputMute, dsp::MuteState::Muted);
+}
+
+/// With every input closed the mixer shows the levels read from the chip,
+/// not the stored ones.
+// uses-cert: stamp GOLD 9F90-479C-93AA-F34A
+TEST(DspPortsEndToEnd, ShowsTheChipMixerWithEveryInputClosed)
+{
+    MixerOverTask rig;
+    rig.bench.preload(dsp::test::kInputRadioLeftCell,
+                      dsp::test::kClosedInputWord);
+    ASSERT_TRUE(rig.bench.served(
+        dsp::SetVolumeDb{dsp_ports::test::kWantedVolumeDb}));
+    ASSERT_TRUE(rig.bench.served(dsp::PathCommand{dsp::SetSourceTrim{
+        dsp::TrimInput::Bluetooth,
+        dsp::TrimGain::make(dsp_ports::test::kChipTrimDb).value()}}));
+    const auto view = rig.adapter.view();
+    EXPECT_EQ(view.state.output(dsp::MixerOutput::BtSpeaker).level.value(),
+              dsp_ports::test::kWantedVolume);
+    EXPECT_EQ(view.state.input(dsp::MixerInput::Bluetooth).level.value(),
+              dsp_ports::test::kChipTrim);
 }
