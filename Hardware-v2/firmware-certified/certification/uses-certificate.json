@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4169
+      "gold": 4172
     },
     "class": {
-      "gold": 4739
+      "gold": 4740
     },
     "function": {
-      "gold": 18426
+      "gold": 18433
     }
   },
   "failures": {},
@@ -85334,6 +85334,58 @@
     },
     {
       "kind": "module",
+      "name": "components/composition/include/composition/late_health_part.hpp",
+      "path": "components/composition/include/composition/late_health_part.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        38
+      ],
+      "sha256": "c9590ad32872c1f3de6671d2da2811efc2794fa14647866fb4c0d9c5873727f2",
+      "metrics": {
+        "length_lines": 36,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FC8D-DE16-7162-4A4F",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::LateHealthPart",
+          "path": "components/composition/include/composition/late_health_part.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            36
+          ],
+          "sha256": "086723ba5eaf0d0e93b637308b5f6630334cc113a638e079be7cad1c2eb7bb08",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 4,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2767-629F-47D7-7116",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/composition/include/composition/late_i2c_bus.hpp",
       "path": "components/composition/include/composition/late_i2c_bus.hpp",
       "language": "cpp",
@@ -89104,6 +89156,193 @@
               "level": "gold",
               "certified": true,
               "stamp": "E201-2985-1C68-B094",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/composition/src/late_health_part.cpp",
+      "path": "components/composition/src/late_health_part.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        35
+      ],
+      "sha256": "8de3f9ccf7ad32d8fde824d6c91ff9cdb0c302b5dad37a78c530c38e618b6e97",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7FED-3674-458C-0EAC",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::LateHealthPart",
+          "path": "components/composition/src/late_health_part.cpp",
+          "language": "cpp",
+          "lines": [
+            9,
+            33
+          ],
+          "sha256": "115e5beaf26f6af6dc4742ab44bf53ef4f9844f1d4735f45916c9c5945c88520",
+          "metrics": {
+            "length_lines": 22
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DE1B-69EE-D082-A01C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "composition::LateHealthPart::LateHealthPart",
+              "path": "components/composition/src/late_health_part.cpp",
+              "language": "cpp",
+              "lines": [
+                9,
+                11
+              ],
+              "sha256": "5a7e18c0720bc83776003e38a7ccb50e884a1a6540249db5608680ce29b6bd25",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 3,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7672-9121-CDE3-63E5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::LateHealthPart::bind",
+              "path": "components/composition/src/late_health_part.cpp",
+              "language": "cpp",
+              "lines": [
+                14,
+                17
+              ],
+              "sha256": "47afad4ad673d7fae2a4a7dd2d7977dd909e67e64d015c15787386873eddbd9d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "63E2-7DE9-AC5A-FD34",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::LateHealthPart::name",
+              "path": "components/composition/src/late_health_part.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                23
+              ],
+              "sha256": "286ff1dc54abaa3b0b69db4cc4bfac042d2ac8c4cc36082c975c42cccaa4d5aa",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FD10-E396-E5F9-D014",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::LateHealthPart::renderValue",
+              "path": "components/composition/src/late_health_part.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                33
+              ],
+              "sha256": "4b1ec97abc572a751db58152a4efc208f1d6bd4a41405515f13e6cf03bd17655",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "80E5-B22C-9449-3C1B",
               "children": []
             }
           ]
@@ -523098,6 +523337,269 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/composition/late_health_part_tests.cpp",
+      "path": "host_tests/composition/late_health_part_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        79
+      ],
+      "sha256": "886af93353babf1dad25e0d26ef7c1bab3737cae1a5c5191bb2b11302ebbe53f",
+      "metrics": {
+        "length_lines": 71,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "49BC-4F45-C334-568E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "FixedSection",
+          "path": "host_tests/composition/late_health_part_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            29
+          ],
+          "sha256": "4893f23ad7e04d974b47521916c0c24da59844384aa22a1ac11153ffd220a47d",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B9C8-84F6-DB9C-1675",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FixedSection::name",
+              "path": "host_tests/composition/late_health_part_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                21
+              ],
+              "sha256": "43ad5098e6920e3ba2a36eaec7f1d8f045f82327a8f5af58647881e26d7b5e84",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "33CD-75BA-3317-03F9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FixedSection::renderValue",
+              "path": "host_tests/composition/late_health_part_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                28
+              ],
+              "sha256": "f62051afb676ae83cca5aec4a4adaf9aa57551a26a6c88dbc7c7af21621f8a88",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7703-59FD-9FB7-8E92",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateHealthPart,ItsNameIsTheOneItWasBuiltWith)",
+          "path": "host_tests/composition/late_health_part_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            39
+          ],
+          "sha256": "5af3cc3226bfc7b854468a89c915135ce1baf6439a7e14fbedd2cca884997352",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D8AE-F1E5-A710-3D36",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateHealthPart,ValueIsMissingBeforeTheSectionIsBound)",
+          "path": "host_tests/composition/late_health_part_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            47
+          ],
+          "sha256": "7ba55b6353eb10a57b701672dfefde8c7234670ab115f470e58ba502fbc6477a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1D52-0C2E-53C0-1A2D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateHealthPart,ValueIsTheOneOfTheBoundSectionUnderItsOwnName)",
+          "path": "host_tests/composition/late_health_part_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            50,
+            60
+          ],
+          "sha256": "1b3b8356f06cf16ec5275bf6bf7b6da28c75cf5d457b66a5822f8a1897647ba2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E1DC-CDDF-3121-ABBF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateHealthPart,AReaderOnAnotherTaskSeesTheBinding)",
+          "path": "host_tests/composition/late_health_part_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            63,
+            79
+          ],
+          "sha256": "381bbae0908d7019e9a30f2891a44fea4780dad707f21d0bb292120d14f06e73",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "01DE-BAF8-BA88-DC9A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/composition/late_i2c_bus_tests.cpp",
       "path": "host_tests/composition/late_i2c_bus_tests.cpp",
       "language": "cpp",
@@ -855658,11 +856160,11 @@
       "language": "cpp",
       "lines": [
         2,
-        65
+        67
       ],
-      "sha256": "704fe78dc081ddb8a3a51a72f08158c755bf814959e0ae340818ecbe8573dc8f",
+      "sha256": "55a898bcf191d293aebeff8ad1a75ce20c7307174cd10a2e2affb9f150df679c",
       "metrics": {
-        "length_lines": 61,
+        "length_lines": 63,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -855673,7 +856175,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E932-A7F5-4720-B207",
+      "stamp": "6EB1-A33F-2417-F2A8",
       "children": [
         {
           "kind": "class",
@@ -855681,8 +856183,8 @@
           "path": "main/health_members.hpp",
           "language": "cpp",
           "lines": [
-            22,
-            27
+            23,
+            28
           ],
           "sha256": "60c59dda6a1c5adfc7d758e8c55820c32a58cf48aeae92b1adaf1a511b259f69",
           "metrics": {
@@ -855707,14 +856209,14 @@
           "path": "main/health_members.hpp",
           "language": "cpp",
           "lines": [
-            31,
-            36
+            32,
+            38
           ],
-          "sha256": "cd7509314f52c69da7c737c430661fd288cbe0c1a47da8fe399dde848b608c05",
+          "sha256": "094089e9bbd0f590862a6f1d2d8dbd16f5445b63a3b5940ad51b7378377510c6",
           "metrics": {
             "field_count": 2,
             "method_count": 0,
-            "length_lines": 6,
+            "length_lines": 7,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -855724,7 +856226,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E12E-CE34-B597-96AD",
+          "stamp": "04C6-29C6-6A16-893C",
           "children": []
         },
         {
@@ -855733,8 +856235,8 @@
           "path": "main/health_members.hpp",
           "language": "cpp",
           "lines": [
-            42,
-            63
+            44,
+            65
           ],
           "sha256": "9ea3d7dd8ab7b9173817088356f0ce4cf6239eb4e5cd390566af063dfd7f8f9e",
           "metrics": {
@@ -859801,11 +860303,11 @@
       "language": "cpp",
       "lines": [
         2,
-        321
+        299
       ],
-      "sha256": "a4da41f16ff09abc0a6ef8df8e1e0f5b7873808cab23e95debf2c7add7d6b05f",
+      "sha256": "71a457f6b0189de787631f67cdd101b14978bc627900a3c85195adcb4d9688b1",
       "metrics": {
-        "length_lines": 297,
+        "length_lines": 278,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -859816,7 +860318,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "45D9-EBF6-7691-A5E1",
+      "stamp": "77C4-1670-A43B-8AF7",
       "children": [
         {
           "kind": "function",
@@ -860282,138 +860784,12 @@
         },
         {
           "kind": "class",
-          "name": "firmware::ServicesHealthBridge",
-          "path": "main/services_wiring.cpp",
-          "language": "cpp",
-          "lines": [
-            202,
-            221
-          ],
-          "sha256": "f98d06465b1c1c8123bed7127b82a92343afbed0ea1a909bdcb5d45968e33a37",
-          "metrics": {
-            "length_lines": 18
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "2490-74E0-7697-21B7",
-          "children": [
-            {
-              "kind": "function",
-              "name": "firmware::ServicesHealthBridge::bind",
-              "path": "main/services_wiring.cpp",
-              "language": "cpp",
-              "lines": [
-                202,
-                205
-              ],
-              "sha256": "cb0820b161d1f33516a3629494976edfbe8753d23378ef4747f53ed1ea4c88fb",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 4,
-                "max_line_width": 77,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "7F65-7A59-03FD-D13D",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "firmware::ServicesHealthBridge::name",
-              "path": "main/services_wiring.cpp",
-              "language": "cpp",
-              "lines": [
-                208,
-                211
-              ],
-              "sha256": "34d5ac3b662aa5c9fc67d8d02c247137ba89126bfb371d697c4da24f0972a57e",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 4,
-                "max_line_width": 52,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "5A6A-C54B-F74E-DD42",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "firmware::ServicesHealthBridge::renderValue",
-              "path": "main/services_wiring.cpp",
-              "language": "cpp",
-              "lines": [
-                214,
-                221
-              ],
-              "sha256": "2410201afb81d9efa8c6a4c540f07adddfb0602ac56ee68fb4579a50b319d663",
-              "metrics": {
-                "cyclomatic_complexity": 2,
-                "parameter_count": 0,
-                "length_lines": 8,
-                "max_line_width": 75,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 1,
-                "return_count": 2,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "7B69-A176-EF97-05CF",
-              "children": []
-            }
-          ]
-        },
-        {
-          "kind": "class",
           "name": "firmware::LibrarySide",
           "path": "main/services_wiring.cpp",
           "language": "cpp",
           "lines": [
-            224,
-            233
+            202,
+            211
           ],
           "sha256": "40e44170a323d6836633fde7a989007b0cbdc5c5c191450273ff532e52abdbed",
           "metrics": {
@@ -860431,8 +860807,8 @@
               "path": "main/services_wiring.cpp",
               "language": "cpp",
               "lines": [
-                224,
-                233
+                202,
+                211
               ],
               "sha256": "572cd6e81f1e7243745bfeb463b82d52609ccc53581dc709cc38eeec64c64d7a",
               "metrics": {
@@ -860468,8 +860844,8 @@
           "path": "main/services_wiring.cpp",
           "language": "cpp",
           "lines": [
-            236,
-            242
+            214,
+            220
           ],
           "sha256": "fccf7cde0669f331eceb9f62148f18ed2aea932729dc24a5ed6bd0e7425680b8",
           "metrics": {
@@ -860487,8 +860863,8 @@
               "path": "main/services_wiring.cpp",
               "language": "cpp",
               "lines": [
-                236,
-                242
+                214,
+                220
               ],
               "sha256": "4e0bfa8390a5fde9c58ad2f98cd1db2a935b415b316986d529cad6fb37d7bd72",
               "metrics": {
@@ -860524,8 +860900,8 @@
           "path": "main/services_wiring.cpp",
           "language": "cpp",
           "lines": [
-            246,
-            259
+            224,
+            237
           ],
           "sha256": "bc66d43b400462cfe91038422a24de92066c5bdb776de10cc129a1422943de24",
           "metrics": {
@@ -860543,8 +860919,8 @@
               "path": "main/services_wiring.cpp",
               "language": "cpp",
               "lines": [
-                246,
-                259
+                224,
+                237
               ],
               "sha256": "d17643b7194c41bd02467fae430d728574815ce5bac11e8d5e9a775707e473aa",
               "metrics": {
@@ -860580,8 +860956,8 @@
           "path": "main/services_wiring.cpp",
           "language": "cpp",
           "lines": [
-            265,
-            274
+            243,
+            252
           ],
           "sha256": "d7d697c95b67226e686a98aa641a44659c25b362f4a8afc9511e399983235d02",
           "metrics": {
@@ -860611,7 +860987,7 @@
               "value": 4,
               "threshold": 3,
               "operator": "<=",
-              "line": 265,
+              "line": 243,
               "suppressed": false
             }
           ],
@@ -860627,8 +861003,8 @@
           "path": "main/services_wiring.cpp",
           "language": "cpp",
           "lines": [
-            279,
-            286
+            257,
+            264
           ],
           "sha256": "9dfddaff28b228f8b3ccd3657d06d45b9062078d025571061527858a2f161fe2",
           "metrics": {
@@ -860646,8 +861022,8 @@
               "path": "main/services_wiring.cpp",
               "language": "cpp",
               "lines": [
-                279,
-                286
+                257,
+                264
               ],
               "sha256": "840bc2b2ace56225df791b5175f8eb6052ab0f8cd2f2e90538d6ac0a2daf0042",
               "metrics": {
@@ -860683,8 +861059,8 @@
           "path": "main/services_wiring.cpp",
           "language": "cpp",
           "lines": [
-            289,
-            301
+            267,
+            279
           ],
           "sha256": "622ab0c96d1c696da8904ca0c3011963b0be47321b097b4328869e3a2d28c161",
           "metrics": {
@@ -860702,8 +861078,8 @@
               "path": "main/services_wiring.cpp",
               "language": "cpp",
               "lines": [
-                289,
-                301
+                267,
+                279
               ],
               "sha256": "24e27a8832bb04447b882df273d2591d9d5cfde1f2bc9128bca67350abaae1be",
               "metrics": {
@@ -860733,7 +861109,7 @@
                   "value": 4,
                   "threshold": 3,
                   "operator": "<=",
-                  "line": 289,
+                  "line": 267,
                   "suppressed": false
                 }
               ],
@@ -860751,8 +861127,8 @@
           "path": "main/services_wiring.cpp",
           "language": "cpp",
           "lines": [
-            304,
-            311
+            282,
+            289
           ],
           "sha256": "b68705b42780f52535544bfa42a083978e7ad7955f63ff8cda29beb5eaa298ae",
           "metrics": {
@@ -860770,8 +861146,8 @@
               "path": "main/services_wiring.cpp",
               "language": "cpp",
               "lines": [
-                304,
-                311
+                282,
+                289
               ],
               "sha256": "55c9757277c75c6e7d346c912430906d80002341d02c7d52407ef28e7d6fb80f",
               "metrics": {
@@ -860807,8 +861183,8 @@
           "path": "main/services_wiring.cpp",
           "language": "cpp",
           "lines": [
-            314,
-            319
+            292,
+            297
           ],
           "sha256": "19e69444c357c4b04eafd9a9c4589f26ce0f2d480d16d9792aec379762683fe7",
           "metrics": {
@@ -860845,11 +861221,11 @@
       "language": "cpp",
       "lines": [
         2,
-        443
+        423
       ],
-      "sha256": "c486a5ab1474c102ee1a87ca38aa38f148dd7a3688a6b45a59f6912f82869702",
+      "sha256": "f09a3c75bf65090d4619e39066da3d0a6c9ef1903fd7520a42add620fe0dbbc2",
       "metrics": {
-        "length_lines": 421,
+        "length_lines": 402,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -860860,7 +861236,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BF6F-D4C7-7819-623C",
+      "stamp": "78A5-CB89-4154-255F",
       "children": [
         {
           "kind": "class",
@@ -860868,8 +861244,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            50,
-            55
+            49,
+            54
           ],
           "sha256": "e856d4a4412a392046c81cead47d1ab2b7c2f00b830c2d4b033812095b0988d1",
           "metrics": {
@@ -860894,8 +861270,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            59,
-            74
+            58,
+            73
           ],
           "sha256": "1f60267a3706e9af88195ef98b39a421aec20079d26cdf6c4da4071d43b12784",
           "metrics": {
@@ -860920,8 +861296,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            84,
-            120
+            83,
+            119
           ],
           "sha256": "5cdfedafb5b9257af8da0848f5acaa7f188022bcd8c3f09f80df921f83968a46",
           "metrics": {
@@ -860945,8 +861321,8 @@
               "path": "main/services_wiring.hpp",
               "language": "cpp",
               "lines": [
-                88,
-                90
+                87,
+                89
               ],
               "sha256": "7e67dd999d457b400a2f09feaa998eb715ab5443b5d9d663aa7d8856816a98d0",
               "metrics": {
@@ -860982,8 +861358,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            100,
-            105
+            99,
+            104
           ],
           "sha256": "d37897ff7f4e11a7b0883d72d963018f182e2a03ad3b826dfcdb15e483ccba64",
           "metrics": {
@@ -861008,8 +861384,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            125,
-            130
+            124,
+            129
           ],
           "sha256": "28172efe036262582893332d133460c0980d8e658f634268d7f756b2d39d0adb",
           "metrics": {
@@ -861030,38 +861406,12 @@
         },
         {
           "kind": "class",
-          "name": "firmware::ServicesHealthBridge",
-          "path": "main/services_wiring.hpp",
-          "language": "cpp",
-          "lines": [
-            135,
-            149
-          ],
-          "sha256": "9beb1e849d89ca25913aa66fc11a42eff1282ca52ae70c039c24b0f37db42b51",
-          "metrics": {
-            "field_count": 1,
-            "method_count": 3,
-            "length_lines": 15,
-            "has_docstring": true,
-            "is_public": true,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 4
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "F725-E63A-6BAA-5A7D",
-          "children": []
-        },
-        {
-          "kind": "class",
           "name": "firmware::LibrarySide",
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            153,
-            171
+            133,
+            151
           ],
           "sha256": "49906f00d3cf44a8a5a95357e9a4ac29565fb8a2cf447fd4ebf75a36163f798a",
           "metrics": {
@@ -861086,8 +861436,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            176,
-            192
+            156,
+            172
           ],
           "sha256": "f24b598ed7da4ee4658ee7057f8d415d870eb5271206a4767ec012dfcfe05581",
           "metrics": {
@@ -861112,8 +861462,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            196,
-            213
+            176,
+            193
           ],
           "sha256": "9d8bfe332588ec0e6abe3d4364a8426f8d8837a08158848163828271b9e527f6",
           "metrics": {
@@ -861138,8 +861488,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            217,
-            231
+            197,
+            211
           ],
           "sha256": "b34be3b10219cdebf6ced5673db5990ec0bd2cd0d9b7ee50c4154e3fd97b2dcc",
           "metrics": {
@@ -861163,8 +861513,8 @@
               "path": "main/services_wiring.hpp",
               "language": "cpp",
               "lines": [
-                220,
-                223
+                200,
+                203
               ],
               "sha256": "a7004933a54e270274381b62624cb794c680b7bfd54050e79386d61811df5d2a",
               "metrics": {
@@ -861200,8 +861550,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            237,
-            250
+            217,
+            230
           ],
           "sha256": "faf6196e837c8f98a0a39f531284b9224c653f4b3c5b3547bed4791e604edbca",
           "metrics": {
@@ -861226,8 +861576,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            254,
-            268
+            234,
+            248
           ],
           "sha256": "2d74848c804753fea4a76efadddf6127e343d76b2469fc005a291d172fd828f7",
           "metrics": {
@@ -861252,8 +861602,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            272,
-            286
+            252,
+            266
           ],
           "sha256": "d572e3ad3fec161ae8d5f2f3358ef1ffb12144f32ef1f93e2ad108ac5429bdec",
           "metrics": {
@@ -861278,8 +861628,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            292,
-            320
+            272,
+            300
           ],
           "sha256": "d44cffdf03495ffa46e811ed000a7e897ec6bb8bcfddac8a6106a806ecf6f98c",
           "metrics": {
@@ -861304,8 +861654,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            325,
-            358
+            305,
+            338
           ],
           "sha256": "29cf17779f2cee77aad49c5f5ff1e95ad7e2de8b84a8a6033126413e0bd1197d",
           "metrics": {
@@ -861330,8 +861680,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            365,
-            381
+            345,
+            361
           ],
           "sha256": "1e8424e16baa127f04a86565d3689bb8bda748eb9b2ce333e808906e740c3627",
           "metrics": {
@@ -861356,8 +861706,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            387,
-            405
+            367,
+            385
           ],
           "sha256": "74af8437fc134e0e3c4d34f9bba76bc9d9b5abde42e9cb558d5c9255024a4eb2",
           "metrics": {
@@ -861382,8 +861732,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            409,
-            420
+            389,
+            400
           ],
           "sha256": "5af5707251da31ba63bf9db34902ef62667a08eea7a96f538f84b664983c8f23",
           "metrics": {
@@ -861408,8 +861758,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            424,
-            436
+            404,
+            416
           ],
           "sha256": "cb6b8b64306d1cef57a126299df508442e59062a5fece877c233cc301fbb0313",
           "metrics": {
@@ -870827,5 +871177,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "A412-6474-DDC5-0989"
+  "certificate_id": "826A-5722-6A48-DC4B"
 }

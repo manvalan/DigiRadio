@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45D9-EBF6-7691-A5E1
+// uses-cert: stamp-file GOLD 77C4-1670-A43B-8AF7
 /// @file
 /// Composition of the services: the glue adapters and the groups, built in
 /// the order of the approved recipe (composizione-servizi.md, section 10).
@@ -196,28 +196,6 @@ std::expected<void, svc::SourceError> NoSourceProfile::apply(
     svc::AudioSource)
 {
     return {};
-}
-
-// uses-cert: stamp GOLD 7F65-7A59-03FD-D13D
-void ServicesHealthBridge::bind(const boot::IHealthSection& section) noexcept
-{
-    section_.store(&section);
-}
-
-// uses-cert: stamp GOLD 5A6A-C54B-F74E-DD42
-boot::SectionName ServicesHealthBridge::name() const
-{
-    return boot::SectionName::fixed("services");
-}
-
-// uses-cert: stamp GOLD 7B69-A176-EF97-05CF
-std::optional<boot::SectionValue> ServicesHealthBridge::renderValue() const
-{
-    const boot::IHealthSection* section = section_.load();
-    if (section == nullptr) {
-        return std::nullopt;
-    }
-    return section->renderValue();
 }
 
 // uses-cert: stamp GOLD 4E5B-76ED-EFCA-C65F

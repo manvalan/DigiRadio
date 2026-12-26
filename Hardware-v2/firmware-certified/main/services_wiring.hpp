@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF6F-D4C7-7819-623C
+// uses-cert: stamp-file GOLD 78A5-CB89-4154-255F
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its crossfade policy, the resume of the saved playback
@@ -6,7 +6,6 @@
 /// only for ports, and building it touches no hardware and writes nothing.
 #pragma once
 
-#include <atomic>
 #include <expected>
 #include <optional>
 
@@ -127,25 +126,6 @@ public:
     /// Succeeds without writing anything.
     [[nodiscard]] std::expected<void, svc::SourceError> apply(
         svc::AudioSource source) override;
-};
-
-/// The "services" member of the health card for a card built before the
-/// services: null until bound. Bound once, read from any task.
-// uses-cert: stamp GOLD F725-E63A-6BAA-5A7D
-class ServicesHealthBridge final : public boot::IHealthSection {
-public:
-    /// The section must outlive the bridge.
-    void bind(const boot::IHealthSection& section) noexcept;
-
-    /// The name of the group of the services.
-    [[nodiscard]] boot::SectionName name() const override;
-
-    /// The value of the bound section; nothing before.
-    [[nodiscard]] std::optional<boot::SectionValue> renderValue()
-        const override;
-
-private:
-    std::atomic<const boot::IHealthSection*> section_{nullptr};
 };
 
 /// The archives of the services in NVS.
