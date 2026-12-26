@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4169
+      "gold": 4177
     },
     "class": {
       "gold": 4739
     },
     "function": {
-      "gold": 18426
+      "gold": 18438
     }
   },
   "failures": {},
@@ -865120,6 +865120,631 @@
     },
     {
       "kind": "module",
+      "name": "recovery_app/main/app_main.cpp",
+      "path": "recovery_app/main/app_main.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        30
+      ],
+      "sha256": "fe493a56b27c9b2cb6053a83dac045377d2830ee1f9fee5fc16fbdeb03d93878",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "62F1-8625-868D-F6D8",
+      "children": [
+        {
+          "kind": "function",
+          "name": "app_main",
+          "path": "recovery_app/main/app_main.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            30
+          ],
+          "sha256": "6af8e2d8e8b4cea8a7d5c6718ac91d630d07da3dc0027e7107b4642271bd0a8e",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 0,
+            "length_lines": 13,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B5AC-1B2E-4776-D245",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "recovery_app/main/boot_error.hpp",
+      "path": "recovery_app/main/boot_error.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        37
+      ],
+      "sha256": "561d9b5feebe624198b51e406f44062dc130daf7fc31f63b76f3c08ff8e32550",
+      "metrics": {
+        "length_lines": 37,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B071-4FBD-696B-8706",
+      "children": [
+        {
+          "kind": "function",
+          "name": "recovery_app::stepOf",
+          "path": "recovery_app/main/boot_error.hpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            35
+          ],
+          "sha256": "7c6571921adb7190ad20111e98dd5d28830f261d4c95c09a82f0fe2b1821ff11",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5895-A2FF-4D9E-3C4C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "recovery_app/main/download.cpp",
+      "path": "recovery_app/main/download.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        22
+      ],
+      "sha256": "3fba5f78464728b58dc3d522cf168f34af1787193da89ed9f79a145e65f81775",
+      "metrics": {
+        "length_lines": 22,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "816D-616C-8E5B-A287",
+      "children": [
+        {
+          "kind": "function",
+          "name": "recoveryDownload",
+          "path": "recovery_app/main/download.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            22
+          ],
+          "sha256": "c8fd991d18f7b13e2df67fea145eed1979e6ab31110d49fc93a8781252866c47",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4075-5C3A-0A1B-0455",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "recovery_app/main/network.cpp",
+      "path": "recovery_app/main/network.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        90
+      ],
+      "sha256": "a7e2e5e785488b7aa95b6641dbf772338003cbdbba834bbc207b6a9380a5bb71",
+      "metrics": {
+        "length_lines": 90,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6DBC-BF5D-32E3-121F",
+      "children": [
+        {
+          "kind": "function",
+          "name": "recovery_app::createInterfaces",
+          "path": "recovery_app/main/network.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            32
+          ],
+          "sha256": "8c046d4ad07b9056ce94010d0ab558f9c36e6308a783a7b684833f36081336de",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 12,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "209B-6FB6-ECDD-49C7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "recovery_app::initDriver",
+          "path": "recovery_app/main/network.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            40
+          ],
+          "sha256": "e55776dedecacc354d96ab5d38d13de7c27de1a0cae5f1845f5da5a39c976bd1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 6,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7E63-D0AD-E943-175F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "recovery_app::drawPassphrase",
+          "path": "recovery_app/main/network.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            50
+          ],
+          "sha256": "439c1c37dd920fbaef402d6a3798431e1cd7888ec4e5e6e08cfa3364a7099011",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2789-4879-920E-CBCC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "recovery_app::accessPointConfig",
+          "path": "recovery_app/main/network.cpp",
+          "language": "cpp",
+          "lines": [
+            53,
+            62
+          ],
+          "sha256": "2c0125b7d3428e5cdd87afe8138c9e3f32015cdbb7320efaf51c5775c54c2393",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 10,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7F19-345A-D387-A3CB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "recovery_app::startRadio",
+          "path": "recovery_app/main/network.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            74
+          ],
+          "sha256": "aeb89b09a6efa588e2fffa585a46e3d8df351b3f597fa6f033357877876d0a4b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 10,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "88BF-4E32-1216-039C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "recovery_app::startNetwork",
+          "path": "recovery_app/main/network.cpp",
+          "language": "cpp",
+          "lines": [
+            78,
+            81
+          ],
+          "sha256": "7ecea9c4e2b0d4e6db7a7c03adc905a88e1e24bca6520ed1ef8ac7cb0ee9052a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C5FC-9143-B38A-962C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "recovery_app::announceName",
+          "path": "recovery_app/main/network.cpp",
+          "language": "cpp",
+          "lines": [
+            83,
+            88
+          ],
+          "sha256": "9a677818b7647aa92942104087f25e2c041b2d86106f51f2ddd68781e0c442e4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 6,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8399-C5E8-3B0A-5C78",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "recovery_app/main/network.hpp",
+      "path": "recovery_app/main/network.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        16
+      ],
+      "sha256": "ba433ed069bb2f38038a278bcbf9b3509671a4816ed018462cd4b8f8f9805356",
+      "metrics": {
+        "length_lines": 16,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D113-DF47-2A86-3A70",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "recovery_app/main/recovery_constants.hpp",
+      "path": "recovery_app/main/recovery_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        35
+      ],
+      "sha256": "0f6af7f3443925062a66c9ed4c28007019d61bf49379dd0b76fdc4e08c2b8cc0",
+      "metrics": {
+        "length_lines": 35,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B5A4-024C-2B8C-D8A2",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "recovery_app/main/status_server.cpp",
+      "path": "recovery_app/main/status_server.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        40
+      ],
+      "sha256": "573de1b17bfe3c849fe9ed80b1ca0381b0f9f89f39f06895b5e06ed38c7974a1",
+      "metrics": {
+        "length_lines": 40,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "88B1-92B4-C014-63D7",
+      "children": [
+        {
+          "kind": "function",
+          "name": "recovery_app::answerStatus",
+          "path": "recovery_app/main/status_server.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            21
+          ],
+          "sha256": "81bbd4041c626f2c5ced57824fbb0f0d11f379185d13b2c4374306930d050c80",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C865-0DB2-0020-98E9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "recovery_app::startStatusServer",
+          "path": "recovery_app/main/status_server.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            38
+          ],
+          "sha256": "1c4dbdf0f8d66ef7503f099038ff3a806fd7b503d080b515332ec91439e9e241",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 14,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4282-8956-6144-0F8E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "recovery_app/main/status_server.hpp",
+      "path": "recovery_app/main/status_server.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        13
+      ],
+      "sha256": "a701af5b5f90224b4200c7790930e0a06724aa158fbdbcc00b4327fb36a191ef",
+      "metrics": {
+        "length_lines": 13,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "007D-58FE-B6BF-6BB7",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "tools/dsp_image/bank_maps.py",
       "path": "tools/dsp_image/bank_maps.py",
       "language": "python",
@@ -870827,5 +871452,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "A412-6474-DDC5-0989"
+  "certificate_id": "6371-395C-467E-46D5"
 }

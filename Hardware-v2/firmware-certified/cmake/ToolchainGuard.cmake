@@ -8,10 +8,12 @@
 # Decision of the Architetto, 23/12 10:25 UTC.
 
 set(DIGIRADIO_ARCH_CHECK_SCRIPT "${CMAKE_CURRENT_LIST_DIR}/check_elf_arch.cmake")
+# Next to this folder, so that every app of the tree reads the same pin.
+set(DIGIRADIO_IDF_VERSION_FILE "${CMAKE_CURRENT_LIST_DIR}/../IDF_VERSION")
 
 # Fails the configuration unless ESP-IDF is exactly the pinned version.
 function(digiradio_require_idf_version)
-    file(STRINGS "${CMAKE_SOURCE_DIR}/IDF_VERSION" _pinned LIMIT_COUNT 1)
+    file(STRINGS "${DIGIRADIO_IDF_VERSION_FILE}" _pinned LIMIT_COUNT 1)
     string(STRIP "${_pinned}" _pinned)
     set(_running "${IDF_VERSION_MAJOR}.${IDF_VERSION_MINOR}.${IDF_VERSION_PATCH}")
     if(NOT _running STREQUAL _pinned)
