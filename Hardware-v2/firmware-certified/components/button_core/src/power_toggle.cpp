@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3FD-CD9D-4419-540A
+// uses-cert: stamp-file GOLD 35B6-66EB-DF01-81C2
 /// @file
 /// The touch of the button over the stop and the start of a person.
 #include "button/power_toggle.hpp"
@@ -8,11 +8,14 @@ namespace button {
 namespace {
 
 /// What the health card says of a refusal.
-// uses-cert: stamp GOLD 05B4-5354-86E4-3820
+// uses-cert: stamp GOLD 4C46-EE9A-1C05-B509
 ToggleOutcome refusalOf(platform::PlatformError error) noexcept
 {
     if (error == platform::PlatformError::OtaInProgress) {
         return ToggleOutcome::RefusedOta;
+    }
+    if (error == platform::PlatformError::BatteryCritical) {
+        return ToggleOutcome::RefusedBattery;
     }
     return error == platform::PlatformError::RestartPending
                ? ToggleOutcome::RefusedRestart
