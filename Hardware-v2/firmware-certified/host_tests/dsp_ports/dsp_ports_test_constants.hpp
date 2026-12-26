@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45BA-9DB7-4854-E1D1
+// uses-cert: stamp-file GOLD F38B-275B-997F-35E1
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -132,5 +132,15 @@ constexpr std::chrono::milliseconds kReplySlack{300};
 
 /// Readings taken, and periods run, by two tasks at once.
 constexpr int kConcurrentReads = 500;
+
+/// The answer of a task that takes most of the provisional 700 ms of the
+/// bands; answers still inside the waits of the route (430 ms) and of the
+/// volume (800 ms) but past the shorter waits of the other commands; and
+/// those past the waits of the route and of the volume, within 900 ms.
+constexpr std::chrono::milliseconds kSlowBandsAnswer{550};
+constexpr std::chrono::milliseconds kSlowRouteAnswer{350};
+constexpr std::chrono::milliseconds kSlowVolumeAnswer{600};
+constexpr std::chrono::milliseconds kPastRouteWait{600};
+constexpr std::chrono::milliseconds kPastVolumeWait{850};
 
 }  // namespace dsp_ports::test

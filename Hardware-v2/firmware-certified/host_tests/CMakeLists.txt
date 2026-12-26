@@ -5191,6 +5191,15 @@ target_link_libraries(button_toggle_tests PRIVATE composition compose_lib
   svc_sleep button_core GTest::gtest_main)
 add_test(NAME button_toggle_tests COMMAND button_toggle_tests)
 
+# Off and on again with the button: the resume and the sleep timer.
+add_executable(button_resume_tests composition/button_resume_tests.cpp)
+target_include_directories(button_resume_tests PRIVATE power_core
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}/services)
+target_link_libraries(button_resume_tests PRIVATE composition compose_lib
+  svc_sleep svc_source button_core GTest::gtest_main)
+add_test(NAME button_resume_tests COMMAND button_resume_tests)
+
 # The interrupt of the BOOT button over its seam, the test as interrupt.
 target_sources(boot_shell_logic PRIVATE
   ../components/boot_shell/src/idf_button_edges.cpp)
@@ -5298,6 +5307,13 @@ target_include_directories(wifi_set_busy_tests PRIVATE platform_core
 target_link_libraries(wifi_set_busy_tests PRIVATE ble_maint net_api
   recovery_shell GTest::gtest_main)
 add_test(NAME wifi_set_busy_tests COMMAND wifi_set_busy_tests)
+
+add_executable(password_busy_tests ble_maint/password_busy_tests.cpp)
+target_include_directories(password_busy_tests PRIVATE ble_maint platform_core
+  power_core)
+target_link_libraries(password_busy_tests PRIVATE ble_maint recovery_shell
+  GTest::gtest_main)
+add_test(NAME password_busy_tests COMMAND password_busy_tests)
 
 add_executable(safe_restart_upload_tests
   recovery_shell/safe_restart_upload_tests.cpp)

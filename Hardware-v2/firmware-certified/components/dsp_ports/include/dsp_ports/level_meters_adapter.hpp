@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 852A-FB70-6F9B-886E
+// uses-cert: stamp-file GOLD 086F-CECD-693F-DEF4
 /// @file
 /// The meters of the HTTP layer over the last sweep of the DSP task.
 #pragma once
@@ -16,7 +16,7 @@ namespace dsp_ports {
 /// Answers from the published sweep and never touches the bus. Every call,
 /// answered or not, notes the demand that makes the DSP task sweep: the
 /// first call after a pause finds no recent sweep.
-// uses-cert: stamp GOLD 405D-5BF2-B6C7-5EF6
+// uses-cert: stamp GOLD B22C-0666-9A67-5DE6
 class LevelMetersAdapter final : public api::ILevelMeters {
 public:
     /// All three must outlive the adapter.
@@ -27,8 +27,8 @@ public:
         : snapshot_(snapshot), demand_(demand), clock_(clock) {}
 
     /// Inputs Radio and Bluetooth; the output is the one to Bluetooth.
-    /// AnalogOff without the supply, Unavailable without a sweep younger
-    /// than kMeterMaxAge.
+    /// AnalogOff without the supply. Without a sweep younger than
+    /// kMeterMaxAge: Warming if the program runs, else Unavailable.
     [[nodiscard]] std::expected<api::AudioLevelsView, api::PortFailure>
     levels() const override;
 

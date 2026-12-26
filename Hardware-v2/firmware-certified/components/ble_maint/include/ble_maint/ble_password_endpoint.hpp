@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B266-52C2-9BE5-0869
+// uses-cert: stamp-file GOLD C23A-A41A-53EB-D56F
 /// @file
 /// Endpoint that sets or changes the maintenance password over Wi-Fi.
 #pragma once
@@ -17,6 +17,7 @@
 #include "ble_maint/password_store.hpp"
 #include "core/monotonic_clock.hpp"
 #include "boot/endpoint.hpp"
+#include "boot/wifi_roaming.hpp"
 
 namespace ble_maint {
 
@@ -45,13 +46,16 @@ struct PasswordEndpointParts {
 /// A wrong current password feeds the brute-force guard,
 /// and a record that is corrupt or of a newer version is replaced only with
 /// someone at the board. While
-/// the guard says to wait the password is not even compared. The
+/// the guard says to wait the password is not even compared. While the flash
+/// is busy a password that would be stored is answered "busy" instead. The
 /// answers never hold a password.
-// uses-cert: stamp GOLD 671F-8303-59D9-4A0D
+// uses-cert: stamp GOLD 6B9A-C1B1-AD2E-13FC
 class BlePasswordEndpoint final : public boot::IEndpoint {
 public:
-    /// Works with the given parts.
-    explicit BlePasswordEndpoint(const PasswordEndpointParts& parts);
+    /// Works with the given parts; `busy` tells whether the flash is being
+    /// written. Both must outlive the endpoint.
+    BlePasswordEndpoint(const PasswordEndpointParts& parts,
+                        const boot::IOtaState& busy);
 
     /// Answers a request to set or change the password.
     [[nodiscard]] boot::HttpResponse handle(
@@ -70,6 +74,7 @@ private:
 
     PasswordEndpointParts parts_;
     PasswordSetPolicy policy_;
+    const boot::IOtaState& busy_;
 };
 
 }  // namespace ble_maint
