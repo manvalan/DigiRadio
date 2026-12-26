@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 217A-6BAD-CD7E-68BD
+// uses-cert: stamp-file GOLD 9B25-E8D3-6B6C-6951
 /// @file
 /// Levels of the mixer tests, in tenths of a dB unless said otherwise.
 #pragma once
@@ -15,6 +15,7 @@ constexpr core::Level<core::ddB> kLineLevel{0};
 constexpr core::Level<core::ddB> kLineOffLevel{-10};
 
 constexpr core::Level<core::ddB> kNewTrim{-30};
+constexpr core::Level<core::ddB> kLowerTrim{-50};
 constexpr core::Level<core::ddB> kNewSpeakerLevel{-255};
 constexpr core::Level<core::ddB> kTrimTooLoud{125};
 constexpr core::Level<core::ddB> kTrimTooSoft{-245};

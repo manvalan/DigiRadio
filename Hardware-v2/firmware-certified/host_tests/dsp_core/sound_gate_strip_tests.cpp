@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AD6-C1C7-2865-0ADC
+// uses-cert: stamp-file GOLD BB73-80D4-3920-49E5
 /// @file
 /// Host tests of the gate of the sound over the changes of the strips of
 /// program v6: what passes, what is kept of a mixed one and what the DSP
@@ -86,13 +86,15 @@ TEST(SoundGate, ChangesOfStripsThatOnlyCloseOrLowerPass)
     }
 }
 
-// uses-cert: stamp GOLD B0B9-633D-16D0-D41A
+// uses-cert: stamp GOLD 8286-0076-E7EB-0F71
 TEST(SoundGate, ChangesOfStripsThatOpenOrRaiseDoNot)
 {
     const auto higher = dsp::test::stripGain(dsp::test::kMixRaisedLevel);
     for (const scene::SceneChange& change :
          {scene::SceneChange{scene::SetInputMute{dsp::MixerInput::Radio,
                                                  dsp::MuteState::Passing}},
+          scene::SceneChange{scene::SetOutputMute{
+              dsp::MixerOutput::Esp32, dsp::MuteState::Passing}},
           scene::SceneChange{scene::SetOutputPower{
               dsp::MixerOutput::Toslink, dsp::mixer::OutputPower::On}},
           scene::SceneChange{scene::SetInputLevel{dsp::MixerInput::Radio,

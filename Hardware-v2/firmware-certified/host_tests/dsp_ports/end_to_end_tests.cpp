@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46E3-E63A-B83F-ACDE
+// uses-cert: stamp-file GOLD 45CC-2C0B-30AA-37D6
 /// @file
 /// The audio control against the real DSP task tick on a fake chip, each in
 /// its own thread. Also run under ThreadSanitizer.
@@ -11,12 +11,48 @@
 #include "api/audio_codec.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/factory_sound.hpp"
+#include "mixer_bench.hpp"
 #include "dsp_ports_test_constants.hpp"
 #include "shown_profile.hpp"
 #include "task_bench.hpp"
 #include "task_thread.hpp"
 
 using dsp_ports::test::runTask;
+
+namespace {
+
+namespace mix = dsp::mixer;
+
+/// The mixer adapter over the real task, the program started.
+// uses-cert: stamp GOLD 3CCB-1013-94A9-22D7
+struct MixerOverTask {
+    // uses-cert: stamp GOLD 7A50-8282-B48C-89FC
+    MixerOverTask() { bench.task.tick(); }
+
+    /// Asks the change while the task runs in its own thread.
+    // uses-cert: stamp GOLD B27A-D417-23A6-7B64
+    std::expected<void, dsp::MixerRefusal> apply(
+        const std::vector<dsp::MixerChange>& changes)
+    {
+        std::jthread dspTask{runTask, std::ref(bench.task)};
+        return adapter.apply(changes);
+    }
+
+    dsp::test::TaskBench bench;
+    dsp_ports::test::StillSource source;
+    dsp_ports::test::SavedVolume saved;
+    dsp_ports::MixerAdapter adapter{
+        {bench.mailbox, bench.snapshot, source, saved}};
+};
+
+/// The speaker unmuted, listed before a lowering of the radio.
+const std::vector<dsp::MixerChange> kUnmuteThenLower{
+    mix::SetOutputMute{
+        dsp::MixerOutput::BtSpeaker, dsp::MuteState::Passing},
+    mix::SetInputLevel{
+        dsp::MixerInput::Radio, dsp_ports::test::kLoweredTrim}};
+
+}  // namespace
 
 /// The applied source and volume reach the chip and show in the profile.
 // uses-cert: stamp GOLD E375-8656-7D1F-6E9C
@@ -87,4 +123,23 @@ TEST(DspPortsEndToEnd, AcceptsTheBodyOfASilentChip)
     dspTask.request_stop();
     dspTask.join();
     EXPECT_TRUE(applied);
+}
+
+/// Under a hold the unmute of the speaker is an opening and is refused; the
+/// lowering asked with it, listed after, is carried out first.
+// uses-cert: stamp GOLD 5D46-9EE3-B1D2-7272
+TEST(DspPortsEndToEnd, AHoldRefusesTheUnmuteAfterTheLowering)
+{
+    MixerOverTask rig;
+    ASSERT_TRUE(rig.apply({mix::SetOutputMute{
+        dsp::MixerOutput::BtSpeaker, dsp::MuteState::Muted}}));
+    rig.bench.hold.hold(dsp::HoldReason::Standby);
+    const auto applied = rig.apply(kUnmuteThenLower);
+    ASSERT_FALSE(applied);
+    EXPECT_EQ(applied.error(), dsp::MixerRefusal::HeldStandby);
+    const auto chip = rig.bench.snapshot.mixer();
+    ASSERT_TRUE(chip);
+    EXPECT_DOUBLE_EQ(chip->trims.front().decibels(),
+                     dsp_ports::test::kLoweredTrimDb);
+    EXPECT_EQ(chip->outputMute, dsp::MuteState::Muted);
 }

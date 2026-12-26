@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4C7-F651-1B59-9433
+// uses-cert: stamp-file GOLD 8603-CDE5-02DB-3DC2
 /// @file
 /// Values of the tests of the mixer adapter.
 #pragma once
@@ -23,5 +23,10 @@ constexpr double kWantedTrimDb = -3.0;
 constexpr core::Level<core::ddB> kWantedVolume{-250};
 constexpr double kWantedVolumeDb = -25.0;
 constexpr core::Level<core::ddB> kZeroLevel{0};
+/// One step above the highest trim of an input, +12 dB.
+constexpr core::Level<core::ddB> kTrimAboveTop{121};
+/// A trim below the one the chip holds for the radio.
+constexpr core::Level<core::ddB> kLoweredTrim{-50};
+constexpr double kLoweredTrimDb = -5.0;
 
 }  // namespace dsp_ports::test

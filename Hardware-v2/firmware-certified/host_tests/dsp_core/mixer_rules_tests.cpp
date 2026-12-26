@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAB1-96BF-6A43-677C
+// uses-cert: stamp-file GOLD 3EE0-F5CA-EC0E-405B
 /// @file
 /// Host tests of the rules of the mixer and of its names.
 
@@ -290,6 +290,38 @@ TEST(MixerRules, TheOrderOfTheRequestDoesNotMatter)
          mix::SetOutputMute{MixerOutput::BtSpeaker, MuteState::Muted}});
     EXPECT_EQ(kindsOf(open.value()),
         (Kinds{"output_mute", "unmute"}));
+}
+
+/// Unmuting the speaker is an opening: a lowering listed after it still
+/// goes first.
+// uses-cert: stamp GOLD D8A8-1246-A3FD-D046
+TEST(MixerRules, UnmutingTheSpeakerWaitsForTheLowering)
+{
+    const auto muted = applied(dsp::test::usualState(),
+        {mix::SetOutputMute{MixerOutput::BtSpeaker, MuteState::Muted}});
+    ASSERT_TRUE(muted);
+    const auto done = applied(muted->state,
+        {mix::SetOutputMute{MixerOutput::BtSpeaker, MuteState::Passing},
+         mix::SetInputLevel{MixerInput::Radio, dsp::test::kLowerTrim}});
+    ASSERT_TRUE(done);
+    EXPECT_EQ(kindsOf(*done), (Kinds{"trim", "output_mute"}));
+}
+
+/// A level above the strip's highest is refused where it is asked, even
+/// when a later change of the list brings the strip back in range: no
+/// command above the span is ever made.
+// uses-cert: stamp GOLD D94D-8138-59B1-6024
+TEST(MixerRules, RefusesALevelAboveTheHighestOfTheTable)
+{
+    auto capabilities = dsp::kProgramV51Mixer;
+    capabilities.inputs.front().span.highest = dsp::test::kRadioTrim;
+    const dsp::MixerRules rules{capabilities};
+    const std::vector<MixerChange> changes{
+        mix::SetInputLevel{MixerInput::Radio, dsp::test::kNewTrim},
+        mix::SetInputLevel{MixerInput::Radio, dsp::test::kLowerTrim}};
+    const auto done = rules.apply(dsp::test::usualState(), changes);
+    ASSERT_FALSE(done);
+    EXPECT_EQ(done.error(), MixerRefusal::OutOfRange);
 }
 
 /// One refused change refuses the whole list: no state, no action.

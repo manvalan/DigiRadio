@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5562-C766-2650-F55E
+// uses-cert: stamp-file GOLD BB3E-53D6-1FFB-2456
 /// @file
 /// Host tests of the mixer over the DSP task.
 
@@ -176,6 +176,18 @@ TEST(MixerAdapter, SendsNothingWhenOneChangeIsRefused)
         MixerOutput::Toslink, MuteState::Muted});
     EXPECT_EQ(refusedWithNothingQueued(bench, changes),
               MixerRefusal::NoMute);
+}
+
+/// A trim above the top of its range is refused, not clamped.
+// uses-cert: stamp GOLD 850C-CF11-675E-6046
+TEST(MixerAdapter, RefusesATrimAboveTheTopOfTheRange)
+{
+    MixerBench bench;
+    bench.run();
+    EXPECT_EQ(refusedWithNothingQueued(bench,
+                  {mix::SetInputLevel{MixerInput::Radio,
+                                      dsp_ports::test::kTrimAboveTop}}),
+              MixerRefusal::OutOfRange);
 }
 
 /// Without the supply nothing is queued.
