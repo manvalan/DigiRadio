@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4164
+      "gold": 4165
     },
     "class": {
-      "gold": 4730
+      "gold": 4732
     },
     "function": {
-      "gold": 18354
+      "gold": 18366
     }
   },
   "failures": {},
@@ -3211,11 +3211,11 @@
       "language": "cpp",
       "lines": [
         2,
-        79
+        80
       ],
-      "sha256": "f1ce7ce71a4b01a778ffda2fd09021a8e5b9fdeb850a67306cb8db5fa1fd7b96",
+      "sha256": "839cd865822e3aea6103f069c3c126dfa76cfdcfd2e6ef711337e9fd2953b7cf",
       "metrics": {
-        "length_lines": 76,
+        "length_lines": 77,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -3226,7 +3226,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1BEF-2677-7165-5876",
+      "stamp": "C23A-A41A-53EB-D56F",
       "children": [
         {
           "kind": "class",
@@ -3260,10 +3260,10 @@
           "path": "components/ble_maint/include/ble_maint/ble_password_endpoint.hpp",
           "language": "cpp",
           "lines": [
-            52,
-            77
+            53,
+            78
           ],
-          "sha256": "d693066a43291d87aa6dba90cb63cd6de674d66e82d6d00ffc3549da9d50cfd8",
+          "sha256": "f70d0f3a0aba5324e11c3ed29e718e67ead36d3d7da42e1f63d01df9caa3d187",
           "metrics": {
             "field_count": 3,
             "method_count": 6,
@@ -3271,13 +3271,13 @@
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 22
+            "weighted_complexity": 23
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7BA1-2310-9C38-5A46",
+          "stamp": "6B9A-C1B1-AD2E-13FC",
           "children": []
         }
       ]
@@ -4037,11 +4037,11 @@
       "language": "cpp",
       "lines": [
         2,
-        36
+        38
       ],
-      "sha256": "fc2b88e8776b6946d0134e545b2a065dc8fc6bf8a528247eca042efb3ab1b69b",
+      "sha256": "21c1181a2f59f32e4ecf91aa78529303886b1a9b3430b5e3cf4ccc51545ec971",
       "metrics": {
-        "length_lines": 35,
+        "length_lines": 37,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -4052,7 +4052,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "DED1-62D1-5827-877E",
+      "stamp": "D56C-BE09-12D4-7281",
       "children": []
     },
     {
@@ -5773,11 +5773,11 @@
       "language": "cpp",
       "lines": [
         2,
-        146
+        150
       ],
-      "sha256": "309d46339952797c99be5e6bbd25f8a51fccf520b106cb81e5a76bdca71c94a9",
+      "sha256": "3a1279b224fd2551e774730326c1ab90cddd7844d9896aeeb8361ba94ee5e3c2",
       "metrics": {
-        "length_lines": 136,
+        "length_lines": 140,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -5788,7 +5788,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2395-E2AC-2DC9-C841",
+      "stamp": "D73E-DA89-69A2-AFAF",
       "children": [
         {
           "kind": "function",
@@ -5902,17 +5902,17 @@
           "language": "cpp",
           "lines": [
             59,
-            144
+            148
           ],
-          "sha256": "abf1303df529741d2ad91df4f4ca55303df1d239417dd5c50e8dc660bd689c3e",
+          "sha256": "e19c587fdcff07e3323e14f51a2539eba362d9d032a009c237473860949f5d51",
           "metrics": {
-            "length_lines": 81
+            "length_lines": 85
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3D89-CBEC-2056-1FBE",
+          "stamp": "B7EC-8DF4-7840-C329",
           "children": [
             {
               "kind": "function",
@@ -6096,32 +6096,44 @@
               "language": "cpp",
               "lines": [
                 127,
-                144
+                148
               ],
-              "sha256": "382315b7162382880d6dde3fa90451310f999e8406e8e9c88c88c20ada51c22b",
+              "sha256": "214812cc97e955ca5352ed5b0ddc563f47b072f719e99f65f17aecffc2f9b9a9",
               "metrics": {
-                "cyclomatic_complexity": 4,
+                "cyclomatic_complexity": 5,
                 "parameter_count": 1,
-                "length_lines": 18,
+                "length_lines": 22,
                 "max_line_width": 76,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 1,
-                "return_count": 4,
+                "return_count": 5,
                 "boolean_parameters": 0,
-                "activated_objects": 4,
+                "activated_objects": 5,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
                 "is_public": false,
                 "duplicate_count": 0
               },
-              "violations": [],
-              "score": 100,
+              "violations": [
+                {
+                  "rule_id": "CC-006",
+                  "severity": "info",
+                  "title": "At most 4 returns per function",
+                  "metric": "return_count",
+                  "value": 5,
+                  "threshold": 4,
+                  "operator": "<=",
+                  "line": 127,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "0B14-58D8-A248-C8F0",
+              "stamp": "5B9C-451C-0BF5-AA74",
               "children": []
             }
           ]
@@ -9074,11 +9086,11 @@
       "language": "cpp",
       "lines": [
         2,
-        70
+        76
       ],
-      "sha256": "b6de253f03814e5a500d728f65f745f338e8b97ad9d177a10f6ccddc29eb6332",
+      "sha256": "8aa1fe6c75d345b8ffee959ed6173933fd3d9bd772bedc49928e17fa9d7e2669",
       "metrics": {
-        "length_lines": 66,
+        "length_lines": 72,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -9089,7 +9101,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "EA56-7A11-36C6-9560",
+      "stamp": "3A78-65FD-6310-A513",
       "children": [
         {
           "kind": "class",
@@ -9097,8 +9109,8 @@
           "path": "components/ble_maint/src/password_answer.cpp",
           "language": "cpp",
           "lines": [
-            23,
-            26
+            24,
+            27
           ],
           "sha256": "baf84c46de4ad34ce368fb90d325ae234eb7dfeb3ea3b4d579324a66ad966004",
           "metrics": {
@@ -9123,8 +9135,8 @@
           "path": "components/ble_maint/src/password_answer.cpp",
           "language": "cpp",
           "lines": [
-            47,
-            55
+            53,
+            61
           ],
           "sha256": "a6adb0556ba7b6bebaf0316422ccaa80f11a3c28a68ca338aa41b64d5445266b",
           "metrics": {
@@ -9158,8 +9170,8 @@
           "path": "components/ble_maint/src/password_answer.cpp",
           "language": "cpp",
           "lines": [
-            58,
-            68
+            64,
+            74
           ],
           "sha256": "bd6a92ebce8429eb72e08390e4f5c54520335c3c38853d9465e5b0e0bfcf230b",
           "metrics": {
@@ -406157,6 +406169,505 @@
           "level": "gold",
           "certified": true,
           "stamp": "0974-143A-5690-32C5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/ble_maint/password_busy_tests.cpp",
+      "path": "host_tests/ble_maint/password_busy_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        193
+      ],
+      "sha256": "e609f784c11d3fcac4b0c7bff914fb373a2d13aaf82f0ecf3edd914145c1b4e7",
+      "metrics": {
+        "length_lines": 178,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0157-6CCD-3267-4029",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Flash",
+          "path": "host_tests/ble_maint/password_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            42
+          ],
+          "sha256": "45f086b4f7e6e76f97749ff9e54faceac28d2d6c2faa89567ccf0e5fbe562121",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6089-FFF7-2799-BA18",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "PasswordBusy",
+          "path": "host_tests/ble_maint/password_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            91
+          ],
+          "sha256": "4d1a27d9526e02ea5801b4dd5b8c2baf2b7e4a1402bbc7e24620d3ffeba561cc",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 4,
+            "length_lines": 42,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9A71-C7FE-7B83-2EC4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "PasswordBusy::post",
+              "path": "host_tests/ble_maint/password_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                54
+              ],
+              "sha256": "ae83fa3a0827e2eb16fd46fcf817a151f5c962a3a7e3e91a18b6d1089343f4ce",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D4BF-2B76-98BA-2E49",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "PasswordBusy::sendWrongCurrent",
+              "path": "host_tests/ble_maint/password_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                58,
+                63
+              ],
+              "sha256": "76ea68f3dced1382ae7161c70148caba60e61504b81464c0750fcb393d342350",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B4A2-CCFC-4CA7-2C7B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "PasswordBusy::waitNow",
+              "path": "host_tests/ble_maint/password_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                67,
+                71
+              ],
+              "sha256": "8ef9b3dc49da53d1b11dcc1c0e52e79e1ea8e202c92ed5b200a75e434c48958a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D52D-BF2E-F7D4-E818",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "PasswordBusy::expectRefused",
+              "path": "host_tests/ble_maint/password_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                75,
+                81
+              ],
+              "sha256": "aeb88438a3e94571633e97677ce16aa4cfd93bd3d2c0b7e70381be28ec56237b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "68A9-8EB0-930F-8CA5",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PasswordBusy,AnUploadRefusesTheFirstPassword)",
+          "path": "host_tests/ble_maint/password_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            98,
+            104
+          ],
+          "sha256": "23e77f84bdb86b3ff8addacf539d469b6e2b4aa1430d2d21190114aec15ff4e1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F238-B9C9-714E-28F9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PasswordBusy,AnUploadRefusesAChangeOfPassword)",
+          "path": "host_tests/ble_maint/password_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            108,
+            116
+          ],
+          "sha256": "8e024c1f97b2d5965898e3823e2917f55407ce62465ce841a49ea5868b0d0dc8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FE2F-431C-E029-F746",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PasswordBusy,TheDownloadOfTheInstallerRefusesThePassword)",
+          "path": "host_tests/ble_maint/password_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            120,
+            125
+          ],
+          "sha256": "790f59dd13918087bb9937a9a58bbf92ae7cc7953de051ad4d50202faae7f9c4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B35C-FCFD-18A1-2FF8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PasswordBusy,TheClaimOfTheInstallerRefusesThePassword)",
+          "path": "host_tests/ble_maint/password_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            129,
+            134
+          ],
+          "sha256": "7b42c15fae05f760210f3d7c928cedc5c89f687cff4697d1ce7eb45eda3ae7e0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C1E2-26D3-12D0-1A52",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PasswordBusy,AtRestThePasswordIsStored)",
+          "path": "host_tests/ble_maint/password_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            138,
+            148
+          ],
+          "sha256": "f4dcb83bf88eb97eda930d336a2c00fc758199cde427218528479b31fe977d1f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D9B2-799A-9AA4-546C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PasswordBusy,ABusyAnswerLeavesTheGuardAsItWas)",
+          "path": "host_tests/ble_maint/password_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            153,
+            166
+          ],
+          "sha256": "cd8886ec555c5017725b63ee39f4476d2caf483cff4607644304c9060c961c7e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7A73-EB19-642E-24ED",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PasswordBusy,AnInvalidRequestIsABadRequestWhileBusy)",
+          "path": "host_tests/ble_maint/password_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            171,
+            179
+          ],
+          "sha256": "742ea6b15b05a5e8b5771e3fdb135c71a8070afa8022d6104e354c4f2c787c03",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 79,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8A9E-1636-779C-CD3D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PasswordBusy,AWrongCurrentPasswordIsCountedWhileBusy)",
+          "path": "host_tests/ble_maint/password_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            184,
+            193
+          ],
+          "sha256": "4a56c0d932f6180021c7ca7583f434e09832e51d7cc0c8f91ce95a71fcbb8334",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "877F-B365-7CBC-B14D",
           "children": []
         }
       ]
@@ -867927,5 +868438,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "9796-72C8-C082-7AE6"
+  "certificate_id": "9173-0383-A736-A31D"
 }

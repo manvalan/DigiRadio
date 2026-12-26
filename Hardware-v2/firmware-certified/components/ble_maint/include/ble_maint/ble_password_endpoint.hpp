@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BEF-2677-7165-5876
+// uses-cert: stamp-file GOLD C23A-A41A-53EB-D56F
 /// @file
 /// Endpoint that sets or changes the maintenance password over Wi-Fi.
 #pragma once
@@ -46,9 +46,10 @@ struct PasswordEndpointParts {
 /// A wrong current password feeds the brute-force guard,
 /// and a record that is corrupt or of a newer version is replaced only with
 /// someone at the board. While
-/// the guard says to wait the password is not even compared. The
+/// the guard says to wait the password is not even compared. While the flash
+/// is busy a password that would be stored is answered "busy" instead. The
 /// answers never hold a password.
-// uses-cert: stamp GOLD 7BA1-2310-9C38-5A46
+// uses-cert: stamp GOLD 6B9A-C1B1-AD2E-13FC
 class BlePasswordEndpoint final : public boot::IEndpoint {
 public:
     /// Works with the given parts; `busy` tells whether the flash is being

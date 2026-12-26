@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2395-E2AC-2DC9-C841
+// uses-cert: stamp-file GOLD D73E-DA89-69A2-AFAF
 /// @file
 /// Password endpoint: parse, ask the policy, build the record, save it.
 
@@ -123,7 +123,7 @@ boot::HttpResponse BlePasswordEndpoint::verdict(
     return answerResponse(PasswordAnswer::WrongCurrent);
 }
 
-// uses-cert: stamp GOLD 0B14-58D8-A248-C8F0
+// uses-cert: stamp GOLD 5B9C-451C-0BF5-AA74
 boot::HttpResponse BlePasswordEndpoint::storePassword(
     const MaintenancePassword& password)
 {
@@ -131,6 +131,10 @@ boot::HttpResponse BlePasswordEndpoint::storePassword(
     const auto passphrase = boot::parseBoardApPassphrase(password.reveal());
     if (!passphrase) {
         return answerResponse(PasswordAnswer::PasswordInvalid);
+    }
+    // Asked after the request is judged, and before the costly record.
+    if (busy_.inProgress()) {
+        return answerResponse(PasswordAnswer::Busy);
     }
     const auto record = parts_.factory.create(password);
     if (!record) {
