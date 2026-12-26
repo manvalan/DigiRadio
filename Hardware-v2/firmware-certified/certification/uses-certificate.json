@@ -18299,11 +18299,11 @@
       "language": "cpp",
       "lines": [
         2,
-        87
+        86
       ],
-      "sha256": "d27b7bb6c13695d8596d359eb66bc47a0acd7dc72f8f2f8cbf1a6bf3b0c23c2b",
+      "sha256": "22bc00825987d9e186a17abb2f9805d7ad3eea9307100680a3e7c8c859038bba",
       "metrics": {
-        "length_lines": 84,
+        "length_lines": 83,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -18314,7 +18314,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CCEF-7988-88EF-0371",
+      "stamp": "8127-F022-08F9-DDFB",
       "children": [
         {
           "kind": "class",
@@ -18349,23 +18349,23 @@
           "language": "cpp",
           "lines": [
             46,
-            85
+            84
           ],
-          "sha256": "ee7413c86e4a9babf880d4ab1b9a49a20fb16fe8c766c5cf820594b2953ccf5e",
+          "sha256": "c68f4f77cd8311bbea354b5fd3f8db3cd5898b1de63eeb45c81aeec25eeada20",
           "metrics": {
             "field_count": 4,
-            "method_count": 12,
-            "length_lines": 40,
+            "method_count": 11,
+            "length_lines": 39,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 22
+            "weighted_complexity": 20
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CD7E-55F6-FAD8-5D3A",
+          "stamp": "6A1F-A1C1-BA6B-94EF",
           "children": []
         }
       ]
@@ -32038,11 +32038,11 @@
       "language": "cpp",
       "lines": [
         2,
-        132
+        138
       ],
-      "sha256": "30ff92e7a4406cb08c17b9ae24920ddd42d3608de7e256a1282a96d03310f8e6",
+      "sha256": "e08dffcad0986953673372c4f070f99c0e703aa7729f365c629c6c2c60119a84",
       "metrics": {
-        "length_lines": 119,
+        "length_lines": 125,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -32053,26 +32053,61 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D507-A55E-7DAB-573F",
+      "stamp": "48B0-252F-FD52-B620",
       "children": [
+        {
+          "kind": "function",
+          "name": "boot::connectStation",
+          "path": "components/boot_core/src/network_start.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            22
+          ],
+          "sha256": "6cb4f35b630b72a0965ad4cfe096f1ec68b07d87855183430d423770a72cc30d",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4C03-CBAE-4465-99D9",
+          "children": []
+        },
         {
           "kind": "class",
           "name": "boot::NetworkStart",
           "path": "components/boot_core/src/network_start.cpp",
           "language": "cpp",
           "lines": [
-            10,
-            130
+            27,
+            136
           ],
-          "sha256": "7c603fdf8ef7b1f27f7983c0e30c1dd0ed1d8e0e672ec50bced2bce1c7be2b32",
+          "sha256": "ec2888735760dda30b82dc895bbad42a907d865269f82f8ad4946caeb6515b89",
           "metrics": {
-            "length_lines": 110
+            "length_lines": 100
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "11F9-8388-051A-00A9",
+          "stamp": "2E2B-FF05-4CC9-2E5A",
           "children": [
             {
               "kind": "function",
@@ -32080,10 +32115,10 @@
               "path": "components/boot_core/src/network_start.cpp",
               "language": "cpp",
               "lines": [
-                10,
-                14
+                27,
+                31
               ],
-              "sha256": "9bc32dc779e38a844d200d7b6805e5a42ae51c0ed67b687016c61178627dfbdc",
+              "sha256": "6426e20b95b07b4ad102639a4104d7be11c66d5441730a888901dbd8627f5667",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -32106,7 +32141,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F251-D219-6CB4-0C94",
+              "stamp": "6CFE-CF17-1141-6728",
               "children": []
             },
             {
@@ -32115,10 +32150,10 @@
               "path": "components/boot_core/src/network_start.cpp",
               "language": "cpp",
               "lines": [
-                17,
-                21
+                34,
+                38
               ],
-              "sha256": "59d67343fdd41061e07b0db3fdd96bd826a0001ca4be6267e26dadd2ebc350d6",
+              "sha256": "9a8b0b10c5549086a807bf38600c5531229776914564f27d652774e66bc66d56",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -32141,7 +32176,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3C80-DEF2-E0BE-63F3",
+              "stamp": "FFCA-D8BF-DE7E-47E3",
               "children": []
             },
             {
@@ -32150,10 +32185,10 @@
               "path": "components/boot_core/src/network_start.cpp",
               "language": "cpp",
               "lines": [
-                24,
-                29
+                41,
+                46
               ],
-              "sha256": "110d33c3a151987af7cef68a0bb5cc4f513755752d99d21c89620ef8b5ff9451",
+              "sha256": "a4d561ea940a995a7cff9db3ec72b3d88c2bc2449ae33d5746f2c53d5dd2df72",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -32176,7 +32211,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D8B5-479E-5EF7-7BE4",
+              "stamp": "98D7-D3D3-47B4-AE1E",
               "children": []
             },
             {
@@ -32185,10 +32220,10 @@
               "path": "components/boot_core/src/network_start.cpp",
               "language": "cpp",
               "lines": [
-                32,
-                36
+                49,
+                53
               ],
-              "sha256": "07a63d7d09944802992bee5e6d8b2643ad66288c28c8c2a8ff050eb233be205d",
+              "sha256": "ea9784ed141ca8c269c8de64d76e1e24c9d65e9a085952c883ce049c3eaf37c0",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -32211,7 +32246,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "764C-7A2A-2A11-77D1",
+              "stamp": "2646-C33A-1253-FB09",
               "children": []
             },
             {
@@ -32220,10 +32255,10 @@
               "path": "components/boot_core/src/network_start.cpp",
               "language": "cpp",
               "lines": [
-                39,
-                42
+                56,
+                59
               ],
-              "sha256": "0cdfd9745c3689ddd013facaf2ccd7984bdc892686d61bce8e97d8a59875dc6b",
+              "sha256": "fe233a677993a76f03d8550d429935b30fcb30256029f1c227edc79671dc580f",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -32246,7 +32281,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "8D96-38D8-FD31-BDBA",
+              "stamp": "FAC4-E20B-EF03-5530",
               "children": []
             },
             {
@@ -32255,10 +32290,10 @@
               "path": "components/boot_core/src/network_start.cpp",
               "language": "cpp",
               "lines": [
-                45,
-                51
+                62,
+                68
               ],
-              "sha256": "de66f4d5ff7acf5e10100adcd83e9b746220751c9d9760c08a5d58783541da28",
+              "sha256": "efee2f2c9b115fd085ea9b088dbde419d35c174a1957a7e9d3d203bb7ac8ad36",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -32281,7 +32316,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "6497-CE55-7778-B985",
+              "stamp": "3021-A64D-F5CE-C009",
               "children": []
             },
             {
@@ -32290,10 +32325,10 @@
               "path": "components/boot_core/src/network_start.cpp",
               "language": "cpp",
               "lines": [
-                54,
-                61
+                71,
+                78
               ],
-              "sha256": "1266d6440816f834a05195fc6546b2651e2e1fc92ce1ba7e95564b3ffe8583f0",
+              "sha256": "9f73245e9397c92ef38de6d63073934ea6ccc0e7706e63dd7f9d5b8b937cdca0",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -32316,7 +32351,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "1433-A439-52E3-BD4D",
+              "stamp": "B018-FEC6-CBD1-CCF2",
               "children": []
             },
             {
@@ -32325,10 +32360,10 @@
               "path": "components/boot_core/src/network_start.cpp",
               "language": "cpp",
               "lines": [
-                65,
-                78
+                82,
+                95
               ],
-              "sha256": "907bdf0997dac95ea71e525c776ff47db18321175444ac4f2480363184a7988c",
+              "sha256": "35b5175360bd17ec3fbb6374328fb707564a151866f96167e2ddc945ec0c807f",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
@@ -32351,7 +32386,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "9901-2BCC-0963-B54B",
+              "stamp": "A877-659F-F9CD-2992",
               "children": []
             },
             {
@@ -32360,10 +32395,10 @@
               "path": "components/boot_core/src/network_start.cpp",
               "language": "cpp",
               "lines": [
-                81,
-                90
+                98,
+                107
               ],
-              "sha256": "55a093532940b9615849d8b485c55ddc3e56204c79f8052d10a4bb4d4fcfe95f",
+              "sha256": "a4e7298ce6f7388164c4729972c91b499d99fd1a4526aa1a26b76570f8cb7f8b",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -32386,7 +32421,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "4485-8686-22F0-BCCA",
+              "stamp": "5A5C-0D1B-C091-DBD1",
               "children": []
             },
             {
@@ -32395,10 +32430,10 @@
               "path": "components/boot_core/src/network_start.cpp",
               "language": "cpp",
               "lines": [
-                95,
-                102
+                112,
+                119
               ],
-              "sha256": "561d99a894c7786005ebf3c9d5b46a3dbcec66db35cad734c58d8377b0f86279",
+              "sha256": "5646ed1619373e2a17a08cd4ccc33586592a1422e63d85c0ffe75e4146642119",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -32421,42 +32456,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "7C71-7FAF-1FEA-B538",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "boot::NetworkStart::connectWifi",
-              "path": "components/boot_core/src/network_start.cpp",
-              "language": "cpp",
-              "lines": [
-                105,
-                113
-              ],
-              "sha256": "70e01c5ad583be6e923fbe532e7b094cb4f45d968a806ab030e5bff226bcf77b",
-              "metrics": {
-                "cyclomatic_complexity": 2,
-                "parameter_count": 0,
-                "length_lines": 9,
-                "max_line_width": 60,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 1,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "105B-BAC9-F0A3-6FEA",
+              "stamp": "3090-E98A-FE18-6FEE",
               "children": []
             },
             {
@@ -32465,10 +32465,10 @@
               "path": "components/boot_core/src/network_start.cpp",
               "language": "cpp",
               "lines": [
-                118,
-                130
+                124,
+                136
               ],
-              "sha256": "633fa56fa8bfb0bb09376fdb5cd7e63d8f8a1ca4e199f22a5b8ea329d7db37a4",
+              "sha256": "84b9e96b0aefcca71ae87fe09733b094213c6864390d012b9ec509ddc5e3ca8d",
               "metrics": {
                 "cyclomatic_complexity": 4,
                 "parameter_count": 0,
@@ -32491,7 +32491,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D32A-56B5-B8A7-CBC0",
+              "stamp": "6C60-3B9D-889C-D884",
               "children": []
             }
           ]
@@ -879346,5 +879346,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "9028-D75A-0CC8-CCC6"
+  "certificate_id": "F99B-A1A4-8345-BA96"
 }

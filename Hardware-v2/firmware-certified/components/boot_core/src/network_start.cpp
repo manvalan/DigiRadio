@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D507-A55E-7DAB-573F
+// uses-cert: stamp-file GOLD 48B0-252F-FD52-B620
 /// @file
 /// Steps of the network start and of its retries.
 
@@ -6,21 +6,38 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD F251-D219-6CB4-0C94
+namespace {
+
+/// Reads the credentials and asks the station to join; without them it says
+/// so.
+// uses-cert: stamp GOLD 4C03-CBAE-4465-99D9
+void connectStation(const NetworkServices& services)
+{
+    const auto credentials = services.credentials.read();
+    if (!credentials) {
+        services.presence.set(CredentialPresence::Missing);
+        return;
+    }
+    static_cast<void>(services.wifi.connect(*credentials));
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 6CFE-CF17-1141-6728
 NetworkStart::NetworkStart(NetworkServices services) noexcept
     : services_(services),
       appRetry_(services.networkUp, services.stackStatus)
 {
 }
 
-// uses-cert: stamp GOLD 3C80-DEF2-E0BE-63F3
+// uses-cert: stamp GOLD FFCA-D8BF-DE7E-47E3
 std::expected<void, BootError> NetworkStart::bringUp()
 {
     return bringStackUp().and_then(
         [this] { return services_.http.start(); });
 }
 
-// uses-cert: stamp GOLD D8B5-479E-5EF7-7BE4
+// uses-cert: stamp GOLD 98D7-D3D3-47B4-AE1E
 void NetworkStart::bringUpOnce()
 {
     if (!bringUp()) {
@@ -28,20 +45,20 @@ void NetworkStart::bringUpOnce()
     }
 }
 
-// uses-cert: stamp GOLD 764C-7A2A-2A11-77D1
+// uses-cert: stamp GOLD 2646-C33A-1253-FB09
 void NetworkStart::fail(ImageTrust trust)
 {
     policy_.onFailure(trust);
     publish();
 }
 
-// uses-cert: stamp GOLD 8D96-38D8-FD31-BDBA
+// uses-cert: stamp GOLD FAC4-E20B-EF03-5530
 StackVerdict NetworkStart::verdict() const noexcept
 {
     return policy_.verdict();
 }
 
-// uses-cert: stamp GOLD 6497-CE55-7778-B985
+// uses-cert: stamp GOLD 3021-A64D-F5CE-C009
 void NetworkStart::startStation(SetupAccess access)
 {
     if (!stackUp_) {
@@ -50,7 +67,7 @@ void NetworkStart::startStation(SetupAccess access)
     services_.networkUp.start(access);
 }
 
-// uses-cert: stamp GOLD 1433-A439-52E3-BD4D
+// uses-cert: stamp GOLD B018-FEC6-CBD1-CCF2
 void NetworkStart::retry(core::Instant<core::ms> now)
 {
     if (policy_.verdict() == StackVerdict::RetryLater) {
@@ -61,7 +78,7 @@ void NetworkStart::retry(core::Instant<core::ms> now)
 }
 
 /// Only a confirmed image retries, so a failure here is one of its own.
-// uses-cert: stamp GOLD 9901-2BCC-0963-B54B
+// uses-cert: stamp GOLD A877-659F-F9CD-2992
 void NetworkStart::retryStack(core::Instant<core::ms> now)
 {
     policy_.schedule(now);
@@ -77,7 +94,7 @@ void NetworkStart::retryStack(core::Instant<core::ms> now)
     policy_.schedule(now);
 }
 
-// uses-cert: stamp GOLD 4485-8686-22F0-BCCA
+// uses-cert: stamp GOLD 5A5C-0D1B-C091-DBD1
 std::expected<void, BootError> NetworkStart::bringStackUp()
 {
     if (stackUp_) {
@@ -85,13 +102,13 @@ std::expected<void, BootError> NetworkStart::bringStackUp()
     }
     return services_.stack.start().transform([this] {
         stackUp_ = true;
-        connectWifi();
+        connectStation(services_);
     });
 }
 
 /// A retry has no start order behind it: the port is called here, after the
 /// server, whose failure does not hold the Wi-Fi task back.
-// uses-cert: stamp GOLD 7C71-7FAF-1FEA-B538
+// uses-cert: stamp GOLD 3090-E98A-FE18-6FEE
 std::expected<void, BootError> NetworkStart::serveWithStation()
 {
     return bringStackUp().and_then([this] {
@@ -101,20 +118,9 @@ std::expected<void, BootError> NetworkStart::serveWithStation()
     });
 }
 
-// uses-cert: stamp GOLD 105B-BAC9-F0A3-6FEA
-void NetworkStart::connectWifi()
-{
-    const auto credentials = services_.credentials.read();
-    if (!credentials) {
-        services_.presence.set(CredentialPresence::Missing);
-        return;
-    }
-    static_cast<void>(services_.wifi.connect(*credentials));
-}
-
 /// A stack that is up stays Started for an image on trial, whatever the
 /// server did.
-// uses-cert: stamp GOLD D32A-56B5-B8A7-CBC0
+// uses-cert: stamp GOLD 6C60-3B9D-889C-D884
 void NetworkStart::publish() noexcept
 {
     NetworkStackStatus status = NetworkStackStatus::Started;

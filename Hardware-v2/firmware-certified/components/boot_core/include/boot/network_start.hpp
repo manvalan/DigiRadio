@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CCEF-7988-88EF-0371
+// uses-cert: stamp-file GOLD 8127-F022-08F9-DDFB
 /// @file
 /// The start of the network, step by step: stack, station, server, and the
 /// retries of the step that failed.
@@ -42,7 +42,7 @@ struct NetworkServices {
 /// Starts the stack once and connects the station; starts the server. After
 /// a failure of a confirmed image it retries from the failed step, on the
 /// calls of retry().
-// uses-cert: stamp GOLD CD7E-55F6-FAD8-5D3A
+// uses-cert: stamp GOLD 6A1F-A1C1-BA6B-94EF
 class NetworkStart {
 public:
     /// Uses the collaborators, which must outlive it.
@@ -75,7 +75,6 @@ private:
     [[nodiscard]] std::expected<void, BootError> bringStackUp();
     [[nodiscard]] std::expected<void, BootError> serveWithStation();
     void retryStack(core::Instant<core::ms> now);
-    void connectWifi();
     void publish() noexcept;
 
     NetworkServices services_;
