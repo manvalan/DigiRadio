@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB88-F881-9BE5-CD9E
+// uses-cert: stamp-file GOLD BCFA-3CC9-957D-39D5
 /// @file
 /// A stored sound with an input open that may not be used, from its record
 /// through the DSP task on a fake chip and back to the keeper.
@@ -35,7 +35,7 @@ mixer::MixScene radioAndBluetooth()
 }
 
 /// A radio started from a record of that scene, the module sending sound.
-// uses-cert: stamp GOLD 20D0-570D-D72E-97E0
+// uses-cert: stamp GOLD 048C-2EE0-059F-16F4
 struct StartedFromRecord {
     // uses-cert: stamp GOLD 44FE-55AB-C8CE-A970
     explicit StartedFromRecord(const dsp::ActiveScene& scene =
@@ -60,6 +60,19 @@ struct StartedFromRecord {
     {
         keeper.tick(at(kStart));
         keeper.tick(at(kStart) + dsp_ports::kActiveSoundWriteDelay);
+    }
+
+    /// The DSP task and the keeper go round for a long time.
+    // uses-cert: stamp GOLD 9FDB-82D5-B5AB-17A9
+    void quietRounds()
+    {
+        auto now = at(sound_store_test::kMuchLater);
+        for (std::size_t round = 0; round < sound_store_test::kQuietRounds;
+             ++round) {
+            bench.task.tick();
+            keeper.tick(now);
+            now = now + dsp_ports::kActiveSoundWriteDelay;
+        }
     }
 
     /// Whether the health part of the sound holds that text.
@@ -171,4 +184,33 @@ TEST(StartWithheld, HealthHasNoFieldWhenNothingIsWithheld)
 
     EXPECT_TRUE(rig.healthSays(R"("load":)"));
     EXPECT_FALSE(rig.healthSays("withheld_input"));
+}
+
+/// Nothing of the record is written while nobody touches the strips.
+// uses-cert: stamp GOLD A81C-9C93-1E58-D183
+TEST(StartWithheld, NothingIsWrittenOverManyRounds)
+{
+    StartedFromRecord rig;
+    const auto writes = rig.store.state().writes;
+
+    rig.quietRounds();
+
+    EXPECT_EQ(rig.store.state().writes, writes);
+    EXPECT_TRUE(rig.healthSays("withheld_input"));
+}
+
+/// One change of a person is one write, however long the radio stays on.
+// uses-cert: stamp GOLD 5ABE-AF73-BF6E-C5C3
+TEST(StartWithheld, OneChangeOfAPersonIsOneWrite)
+{
+    StartedFromRecord rig;
+    const auto writes = rig.store.state().writes;
+
+    ASSERT_TRUE(rig.bench.served(mixer::MixCommand{mixer::EditScene{
+        {mixer::scene::SetInputLevel{
+            dsp::MixerInput::Esp32, mixer::kUnityChannel}}}}));
+    rig.later();
+    rig.quietRounds();
+
+    EXPECT_EQ(rig.store.state().writes, writes + 1);
 }
