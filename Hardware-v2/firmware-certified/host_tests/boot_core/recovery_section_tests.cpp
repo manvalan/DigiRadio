@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEF6-F1B5-5CF7-FB5C
+// uses-cert: stamp-file GOLD 70DF-EC2E-1436-B697
 /// @file
 /// Host tests of the "recovery" section of the health card.
 
@@ -104,36 +104,6 @@ TEST(RecoverySectionTest, ReportsTheMinimalMode)
               "{\"safe_return\":\"minimal_mode\","
               "\"brownout_count\":null,\"restart_pending\":false,"
               "\"last_switch\":\"none\"}");
-}
-
-/// A board that stays for want of a safe image says so.
-// uses-cert: stamp GOLD EEDD-2853-BB25-7282
-TEST(RecoverySectionTest, ReportsTheMissingSafeImage)
-{
-    boot::SafeReturnStatusCell cell;
-    const boot::RecoverySection section{cell, kNothingCounted,
-                                        kNoRestart, kNoSwitch};
-    cell.set(boot::SafeReturnStatus::SafeMissing);
-    EXPECT_EQ(section.renderValue().value().text(),
-              "{\"safe_return\":\"safe_missing\","
-              "\"brownout_count\":null,\"restart_pending\":false,"
-              "\"last_switch\":\"none\"}");
-}
-
-/// Only the missing safe image goes away when the stack is up.
-// uses-cert: stamp GOLD 01A6-0442-304C-4BEA
-TEST(RecoverySectionTest, ClearingKeepsEveryOtherStatus)
-{
-    boot::SafeReturnStatusCell cell;
-    cell.set(boot::SafeReturnStatus::SafeMissing);
-    cell.clearSafeMissing();
-    EXPECT_EQ(cell.get(), boot::SafeReturnStatus::NotFailed);
-    cell.set(boot::SafeReturnStatus::Failed);
-    cell.clearSafeMissing();
-    EXPECT_EQ(cell.get(), boot::SafeReturnStatus::Failed);
-    cell.set(boot::SafeReturnStatus::MinimalMode);
-    cell.clearSafeMissing();
-    EXPECT_EQ(cell.get(), boot::SafeReturnStatus::MinimalMode);
 }
 
 /// The brownouts counted at this boot are read only in the section.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEDE-6E67-B778-55D2
+// uses-cert: stamp-file GOLD E27B-4213-B63B-B13B
 /// @file
 /// Host tests of a network that does not start: a confirmed image stays and
 /// retries from the failed step, an image on trial leaves as before.
@@ -213,6 +213,21 @@ TEST_F(ApplicationNetworkTest, OnTrialStackFailureStillSwitches)
     EXPECT_EQ(log_.countOf("control.restart"), 1U);
     EXPECT_EQ(log_.countOf("wifiTask.start"), 0U);
     EXPECT_EQ(network_.stackStatus.get(), NetworkStackStatus::Failed);
+}
+
+/// On trial with nowhere to go nothing is retried, and the Wi-Fi task, which
+/// needs the stack, does not start.
+// uses-cert: stamp GOLD 96B4-AD1D-37F0-CD73
+TEST_F(ApplicationNetworkTest, OnTrialWithoutSafeDoesNotStartWifiWithStackDown)
+{
+    conditions_.image.setState(boot::BootImageState::PendingVerify);
+    recovery_.slots.setRunning(kSecondSlot);
+    network_.stack.failStart();
+    auto app = application();
+    startAndTick(app);
+    static_cast<void>(app.confirmTick(at(boot_test::kOneHourMs)));
+    EXPECT_EQ(log_.countOf("wifiTask.start"), 0U);
+    EXPECT_EQ(log_.countOf("stack.start"), 1U);
 }
 
 /// A healthy boot starts the Wi-Fi task once, after the server.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E25-1A58-F571-0E8B
+// uses-cert: stamp-file GOLD 6D64-7CF3-4977-94AA
 /// @file
 /// Host tests of the retries of the network start: the verdict by trust, the
 /// delay that doubles and saturates, the count and the instant due.
@@ -45,28 +45,6 @@ TEST(StackRetryPolicyTest, OnTrialFailureGoesToSafe)
     boot::StackRetryPolicy policy;
     policy.onFailure(ImageTrust::OnTrial);
     EXPECT_EQ(policy.verdict(), StackVerdict::GoToSafe);
-}
-
-/// With no safe image to leave for, a GoToSafe retries after the delay it
-/// already had, and counts nothing more.
-// uses-cert: stamp GOLD 536C-6FA9-93DA-8E40
-TEST(StackRetryPolicyTest, WithoutSafeAGoToSafeRetries)
-{
-    boot::StackRetryPolicy policy;
-    policy.onFailure(ImageTrust::OnTrial);
-    policy.stayWithoutSafe();
-    EXPECT_EQ(policy.verdict(), StackVerdict::RetryLater);
-    EXPECT_EQ(policy.attempts().value(), 1U);
-    expectWait(policy, boot_test::kFailureSeenMs, boot_test::kRetryDueMs);
-}
-
-/// Where nothing failed there is nothing to retry.
-// uses-cert: stamp GOLD B6D9-B93A-B648-4DD3
-TEST(StackRetryPolicyTest, WithoutSafeAStartedStackStaysStarted)
-{
-    boot::StackRetryPolicy policy;
-    policy.stayWithoutSafe();
-    EXPECT_EQ(policy.verdict(), StackVerdict::Started);
 }
 
 /// A confirmed image stays and waits the first delay.

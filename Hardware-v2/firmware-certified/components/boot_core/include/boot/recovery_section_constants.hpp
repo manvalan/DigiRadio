@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B55-1AEB-AA3C-9B4C
+// uses-cert: stamp-file GOLD 9A0A-8930-4CEB-139E
 /// @file
 /// Member and value names of the "recovery" health section.
 #pragma once
@@ -37,9 +37,6 @@ constexpr char kRecoverySafeReturnFailed[] = "failed";
 
 /// The safe image is needed and cannot be had: the board is in minimal mode.
 constexpr char kRecoverySafeReturnMinimal[] = "minimal_mode";
-
-/// Value when the stack is down and there is no safe image to leave for.
-constexpr char kRecoverySafeReturnMissing[] = "safe_missing";
 
 /// Members with the installation of the recovery image.
 constexpr char kRecoveryStageField[] = "stage";

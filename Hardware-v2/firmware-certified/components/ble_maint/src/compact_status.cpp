@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67DF-4400-8B63-5B8D
+// uses-cert: stamp-file GOLD C932-EB99-CEB2-FCA5
 /// @file
 /// Members of the compact status, and the length of the longest one.
 
@@ -142,9 +142,8 @@ constexpr auto kMembers = std::to_array<Member>({
     {kBleStatusChargeKey, kLetterBytes},
     {kBleStatusRecoveryKey,
      quotedBytes(std::max(
-         {std::string_view(kBleStatusRecoveryFailed).size(),
-          std::string_view(kBleStatusRecoveryMinimal).size(),
-          std::string_view(kBleStatusRecoveryMissing).size()}))},
+         std::string_view(kBleStatusRecoveryFailed).size(),
+         std::string_view(kBleStatusRecoveryMinimal).size()))},
 });
 
 /// The braces, then for each member its name, colon, value and comma; the
@@ -234,28 +233,18 @@ void addSubsystems(boot::JsonObjectBuilder& json,
     json.addText(kBleStatusChargeKey, nameOf(kLetters, states.charge));
 }
 
-/// The value of a recovery member that is written.
-// uses-cert: stamp GOLD DB98-376B-733B-88F2
-const char* recoveryText(boot::SafeReturnStatus status) noexcept
-{
-    if (status == boot::SafeReturnStatus::MinimalMode) {
-        return kBleStatusRecoveryMinimal;
-    }
-    return status == boot::SafeReturnStatus::SafeMissing
-               ? kBleStatusRecoveryMissing
-               : kBleStatusRecoveryFailed;
-}
-
-/// Writes the recovery member, only when a return to the safe image was not
-/// possible.
-// uses-cert: stamp GOLD C792-2FC2-4D39-D1E4
+/// Writes the recovery member, only when a return to the safe image failed.
+// uses-cert: stamp GOLD 5577-2A1F-1FEA-0BA8
 void addRecovery(boot::JsonObjectBuilder& json,
                  boot::SafeReturnStatus status)
 {
     if (status == boot::SafeReturnStatus::NotFailed) {
         return;
     }
-    json.addText(kBleStatusRecoveryKey, recoveryText(status));
+    json.addText(kBleStatusRecoveryKey,
+                 status == boot::SafeReturnStatus::MinimalMode
+                     ? kBleStatusRecoveryMinimal
+                     : kBleStatusRecoveryFailed);
 }
 
 }  // namespace

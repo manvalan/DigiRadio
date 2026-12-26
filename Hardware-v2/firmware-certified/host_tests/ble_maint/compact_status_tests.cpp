@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39CE-9C40-99EB-3068
+// uses-cert: stamp-file GOLD BB7F-5E68-834F-2B36
 /// @file
 /// Host tests of the compact BLE status: its members, its bound and the
 /// endpoint the BLE status command reaches.
@@ -164,13 +164,13 @@ TEST(CompactStatus, NoLinkGivesANullSignal)
 }
 
 /// The longest status is whole, fits and is as long as the computed bound.
-// uses-cert: stamp GOLD 0CA3-43B9-3138-F6EB
+// uses-cert: stamp GOLD F674-0593-80C2-2A92
 TEST(CompactStatus, WorstCaseFitsTheLimit)
 {
     const std::string huge(ble_maint_test::kHugeFirmwareChars, 'x');
     const auto text = renderCompactStatus(
         worstReport(),
-        CompactExtras{huge, {}, boot::SafeReturnStatus::SafeMissing});
+        CompactExtras{huge, {}, boot::SafeReturnStatus::MinimalMode});
     RecordProperty("worst_bytes", std::to_string(text.size()));
 
     EXPECT_TRUE(isFlatJsonObject(text)) << text;
@@ -312,17 +312,6 @@ TEST_F(CompactEndpointFixture, RecoveryIsShownWhenItFailed)
 
     EXPECT_TRUE(holds(failed.body, R"("c":"-","rec":"failed"})"));
     EXPECT_TRUE(holds(minimal.body, R"("c":"-","rec":"minimal"})"));
-}
-
-/// The stack down with no safe image to leave for is told over the BLE, the
-/// only way left to read it.
-// uses-cert: stamp GOLD 9612-C5E9-7B08-9D67
-TEST_F(CompactEndpointFixture, RecoveryIsShownWhenTheSafeImageIsMissing)
-{
-    safeReturn_.set(boot::SafeReturnStatus::SafeMissing);
-    const auto missing = endpoint_.handle({boot::HttpMethod::Get, {}, {}});
-
-    EXPECT_TRUE(holds(missing.body, R"("c":"-","rec":"safe_missing"})"));
 }
 
 /// The status is read-only: a POST is not served.

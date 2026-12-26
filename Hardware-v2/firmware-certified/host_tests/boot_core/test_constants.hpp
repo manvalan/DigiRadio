@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C89A-2101-B721-D725
+// uses-cert: stamp-file GOLD C894-C91E-1766-A66F
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -258,16 +258,6 @@ constexpr std::size_t kStartsAfterTwoRetries = 3;
 
 /// Ticks, one a second, of half an hour.
 constexpr std::size_t kHalfHourTicks = 1800;
-
-/// Ticks of a quarter of an hour, past the stable boot, and of more than the
-/// hour of the analog window.
-constexpr std::size_t kQuarterHourTicks = 900;
-constexpr std::size_t kPastTheHourTicks = 3700;
-
-/// Shares of the health body for the card and the app members, together, and
-/// the whole body.
-constexpr std::size_t kCardAndAppBytes = 960;
-constexpr std::size_t kHealthBodyBytes = 7920;
 
 /// A count of failed starts shown by a card.
 constexpr std::uint16_t kShownAttempts = 3;

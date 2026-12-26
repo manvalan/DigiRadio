@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF32-FAED-46A0-2855
+// uses-cert: stamp-file GOLD A023-66BA-995F-EEBF
 /// @file
 /// JSON value of the "recovery" health section.
 
@@ -15,7 +15,7 @@ namespace boot {
 namespace {
 
 /// The text of the state of the return to the safe image.
-// uses-cert: stamp GOLD 9500-3F15-0E63-F787
+// uses-cert: stamp GOLD 85EE-ADAC-D7D1-D8C4
 const char* safeReturnText(SafeReturnStatus status) noexcept
 {
     switch (status) {
@@ -23,8 +23,6 @@ const char* safeReturnText(SafeReturnStatus status) noexcept
         return kRecoverySafeReturnFailed;
     case SafeReturnStatus::MinimalMode:
         return kRecoverySafeReturnMinimal;
-    case SafeReturnStatus::SafeMissing:
-        return kRecoverySafeReturnMissing;
     case SafeReturnStatus::NotFailed:
         break;
     }

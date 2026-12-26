@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8384-2FAD-4583-14EC
+// uses-cert: stamp-file GOLD C49F-CB9B-6D57-6169
 /// @file
 /// Fakes of the brownout counter used by the host tests.
 #pragma once
@@ -11,7 +11,7 @@
 namespace fakes {
 
 /// Brownout counter in RAM, whose reads and writes a test can make fail.
-// uses-cert: stamp GOLD 92D9-CFE1-FDE5-0823
+// uses-cert: stamp GOLD 1656-98F8-E061-C0FF
 class FakeBrownoutLog final : public boot::IBrownoutLog {
 public:
     /// Makes every later read fail.
@@ -21,10 +21,6 @@ public:
     /// Makes every later write fail.
     // uses-cert: stamp GOLD 73E9-3D6F-25E1-D45D
     void failWrites() noexcept { writesFail_ = true; }
-
-    /// Writes of the count asked so far.
-    // uses-cert: stamp GOLD D7C5-DD02-CF9D-44E0
-    [[nodiscard]] std::size_t writes() const noexcept { return writes_; }
 
     /// Sets the count the boot starts with.
     // uses-cert: stamp GOLD 6F21-AFAE-2BEE-546D
@@ -42,11 +38,10 @@ public:
     }
 
     /// Stores the count unless writes fail.
-    // uses-cert: stamp GOLD 36C6-85FA-1F82-9348
+    // uses-cert: stamp GOLD 2BC9-48B3-B7DC-A7AD
     [[nodiscard]] std::expected<void, boot::HistoryError> storeBrownoutCount(
         std::uint8_t count) noexcept override
     {
-        ++writes_;
         if (!writesFail_) {
             count_ = count;
             return {};
@@ -58,7 +53,6 @@ private:
     std::uint8_t count_ = 0;
     bool readsFail_ = false;
     bool writesFail_ = false;
-    std::size_t writes_ = 0;
 };
 
 }  // namespace fakes
