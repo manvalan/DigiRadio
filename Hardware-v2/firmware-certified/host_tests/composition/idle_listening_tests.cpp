@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 359C-68E3-6B87-164B
+// uses-cert: stamp-file GOLD 6FFE-A4DE-A77C-EB91
 /// @file
 /// Host tests of the ordered switch-off, of the stop of a person, of the
 /// idle switch-off and of the boot preset after them.
@@ -103,15 +103,15 @@ int count(const Calls& calls, const std::string& call)
 }
 
 /// The boot preset over the rig, complete long ago.
-// uses-cert: stamp GOLD 24A8-2E51-720D-AA1D
+// uses-cert: stamp GOLD 3DA1-438F-8227-4B5B
 struct Preset {
-    // uses-cert: stamp GOLD CF6F-5699-756F-7A4C
+    // uses-cert: stamp GOLD 6A3F-5256-7A92-6DAD
     explicit Preset(ListenRig& rig, power::ResumeRule resume)
         : rig_{rig},
           policy{{rig.preference,
                   power::ChargeSafety::fromBoot(power::StartupReport{}),
                   rig.domain.power.gate, boot::GuardAction::ContinueBoot,
-                  rig.domain.latch, resume}}
+                  rig.domain.latch, rig.domain.battery, resume}}
     {
         EXPECT_TRUE(policy.markBootComplete(core::Instant<core::ms>{Ms{0}}));
     }

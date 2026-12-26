@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9472-D40A-2D86-AF59
+// uses-cert: stamp-file GOLD 9372-D2CC-3E4D-F8B5
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -10,7 +10,7 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD 6673-A5B3-582F-FDA4
+// uses-cert: stamp GOLD 3E8D-0B2E-FF75-371D
 PowerRuntime::PowerRuntime(
     const PowerParts& parts, PowerLatches& latches, const StartFacts& facts,
     const commands::CommandDispatcher& dispatcher) noexcept
@@ -28,7 +28,8 @@ PowerRuntime::PowerRuntime(
                                         .charge = facts.charge,
                                         .gate = parts.gate,
                                         .guard = facts.guard,
-                                        .preset = latches.preset}),
+                                        .preset = latches.preset,
+                                        .battery = latches.battery}),
       cutoff(facts.cutoff, AnalogOffPath{dispatcher, control},
              BatteryListeners{latches.battery, facts.observers.battery})
 {

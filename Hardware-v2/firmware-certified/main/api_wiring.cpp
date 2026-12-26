@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DA9-A48F-87B0-E6ED
+// uses-cert: stamp-file GOLD 5841-9F46-73BD-1855
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -95,9 +95,9 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 }
 
 /// The routes of the application API: diagnostics, analog, tuner, audio
-/// profile, saved stations, system and the sleep timer are composed; the
-/// long ones are in longPartsOf().
-// uses-cert: stamp GOLD 0211-81A6-97B1-328F
+/// profile, saved stations, system, the sleep timer and the clock are
+/// composed; the long ones are in longPartsOf().
+// uses-cert: stamp GOLD 25DB-AF79-A3AA-7435
 net_shell::ApiEndpoints routesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -111,7 +111,7 @@ net_shell::ApiEndpoints routesOf(ApiSide& api)
         .analog = {api.analog.on, api.analog.off, api.analog.autoOn,
                    api.analog.autoOff, api.analog.off},
         .system = systemRoutesOf(api),
-        .timer = {api.play.sleep, none, none, none}};
+        .timer = {api.play.sleep, none, none, api.board.clock}};
 }
 
 /// The long routes: the Wi-Fi scan, the seek, the station search and the
@@ -167,7 +167,7 @@ DiagRoute::DiagRoute(const ServicesParts& parts,
 }
 
 /// The diagnostics, system and battery routes share the command gate.
-// uses-cert: stamp GOLD 70DB-14D7-C460-4587
+// uses-cert: stamp GOLD 395A-831F-FB42-B5FB
 BoardRoutes::BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                          const api::ICommandGate& gate, const BoardPower& power)
     : diag(parts, gate, start.fs), system(parts, start.system, gate),
@@ -176,7 +176,8 @@ BoardRoutes::BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                                            parts.platform.charge.charger,
                                            gate},
               power.stores.status),
-      electrical(power.loads, power.stores.status, gate)
+      electrical(power.loads, power.stores.status, gate),
+      clock(start.clock.clock, start.clock.clock, parts.link.clock, gate)
 {
 }
 

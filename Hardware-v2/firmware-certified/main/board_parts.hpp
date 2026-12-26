@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A62-C67E-5D80-FAB5
+// uses-cert: stamp-file GOLD 61B8-4417-E094-B6DC
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -18,6 +18,7 @@
 #include "boot_shell/self_test_runner.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "api/analog_endpoints.hpp"
+#include "api/clock_endpoint.hpp"
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
 #include "api/scan_endpoints.hpp"
@@ -73,6 +74,7 @@ namespace firmware {
 
 struct Foundations;
 struct ApiStart;
+struct ClockSide;
 struct Link;
 struct StorageSeams;
 
@@ -282,7 +284,7 @@ struct BoardPower {
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD 3F87-499F-ABBB-CEBA
+// uses-cert: stamp GOLD 179F-CA57-C73E-764C
 struct BoardRoutes {
     /// Builds them over the start, the command gate and the power side.
     BoardRoutes(const ServicesParts& parts, const ApiStart& start,
@@ -296,10 +298,12 @@ struct BoardRoutes {
     BatteryRoute battery;
     /// The history and GET /api/system/electrical.
     ElectricalRoute electrical;
+    /// GET and POST /api/clock.
+    api::ClockEndpoint clock;
 };
 
 /// What the API takes of the start besides the parts of the services.
-// uses-cert: stamp GOLD 5023-2237-7A54-5DD1
+// uses-cert: stamp GOLD FE2B-6BF7-9CB5-4788
 struct ApiStart {
     /// What the system routes take.
     const SystemSources& system;
@@ -309,6 +313,8 @@ struct ApiStart {
     const FsSide& fs;
     /// The analog domain, one of the loads of the electrical figures.
     const boot::IAnalogView& analog;
+    /// The clock of Rome, which the clock route reads and sets.
+    ClockSide& clock;
 };
 
 /// The application API of this image: diagnostics, analog, tuner, seek,

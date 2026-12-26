@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51C4-2A5E-1255-5131
+// uses-cert: stamp-file GOLD 3E1D-BBDF-0058-8029
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -235,15 +235,28 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation,
     parts.web.members.identity.source.bind(parts.diagnostics.peripherals);
 }
 
+namespace {
+
+/// What the API reads of the start, of the upkeep and of the loop.
+// uses-cert: stamp GOLD 16B2-E495-EFD3-ADA0
+ApiStart apiStartOf(const ServicesViews& views, UpkeepSide& upkeep,
+                    ServicesLoop& loop) noexcept
+{
+    return ApiStart{views.system, upkeep.longWork, loop.fs, views.analog,
+                    loop.time.clock};
+}
+
+}  // namespace
+
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 468F-A144-D8ED-62BA
+// uses-cert: stamp GOLD 34A1-6A5D-EAD8-61B3
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work, views.system.update),
       loop({parts.link, views.system, power.side, audio.loop},
            listenPartsOf(parts.link.clock, audio, power, views),
-           sleepSourcesOf(audio, views.analog)),
+           timeSourcesOf(audio, views)),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
@@ -257,8 +270,8 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
           PlayPorts{audio.ports.listener.tuner, audio.ports.listener.audio,
                     radio.scan, soundPortsOf(audio),
                     stationPortsOf(audio, parts.link.clock),
-                    views.bluetooth, loop.listening.controls(loop.sleep.desk)},
-          ApiStart{views.system, upkeep.longWork, loop.fs, views.analog})
+                    views.bluetooth, loop.listening.controls(loop.desk)},
+          apiStartOf(views, upkeep, loop))
 {
 }
 
