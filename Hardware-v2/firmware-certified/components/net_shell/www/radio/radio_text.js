@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C4E-A436-6D43-3FA2
+// uses-cert: stamp-file GOLD FE62-149A-5607-F3BD
 // The words the radio page shows, in Italian: no code here.
 "use strict";
 {
@@ -17,7 +17,8 @@
     analog_off: "L'audio è spento.",
     battery_critical: "Batteria quasi scarica: l'audio non si accende.",
     restart_pending: "La radio si sta riavviando. Riprova tra poco.",
-    busy: "La radio è occupata. Riprova tra poco.",
+    busy: "La radio è occupata, per esempio da un aggiornamento del " +
+      "firmware o del recupero. Riprova tra qualche minuto.",
     timeout: "La radio non ha finito in tempo. Riprova.",
     full: "L'elenco è pieno: togli una stazione prima.",
     duplicate: "Questa stazione c'è già.",
