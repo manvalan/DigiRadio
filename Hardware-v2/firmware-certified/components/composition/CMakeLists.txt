@@ -2,6 +2,7 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     "src/chip_identity_source.cpp"
     "src/idf_running_image.cpp" "src/idf_sta_mac.cpp"
     "src/late_analog_control.cpp" "src/late_restart_quiet.cpp"
+    "src/late_sound_hold.cpp" "src/sound_holding_boot_control.cpp"
     "src/battery_update_power.cpp" "src/boot_format_window.cpp"
     "src/mdns_periodic.cpp"
     "src/late_i2c_bus.cpp" "src/late_tuner_control.cpp"

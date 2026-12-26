@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E088-B7DF-FC3B-00F7
+// uses-cert: stamp-file GOLD E4E4-4756-2A0E-A47D
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -289,11 +289,14 @@ void startDsp(Board& board)
     static_cast<void>(started.task->task.start());
 }
 
-// uses-cert: stamp GOLD 8224-013F-750B-8F59
+// uses-cert: stamp GOLD 3B66-8F7F-87BE-BA12
 void startAudio(Board& board)
 {
-    startRadio(board);
     AudioSide& audio = board.services.audio;
+    // Before the DSP task: a restart asked already holds the sound at once.
+    board.base.persistence.boot.restartHold.attach(
+        audio.dsp.exchange.gate.restarting);
+    startRadio(board);
     RadioSide& radio = board.services.radio;
     audio.tuner.routes.attach(radio.tuner);
     audio.tuner.restore.attach(
