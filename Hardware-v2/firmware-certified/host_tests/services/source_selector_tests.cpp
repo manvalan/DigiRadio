@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D86E-1E3E-DB0B-3752
+// uses-cert: stamp-file GOLD A001-E56F-BE6B-D44B
 /// @file
 /// Tests of the source selection on fake ports.
 #include <gtest/gtest.h>
@@ -457,3 +457,36 @@ TEST_F(SourceSelectorFixture, ANewPowerOnEndsStandby)
 }
 
 }  // namespace
+
+/// An unmute the chip refuses because the sound is held keeps its cause:
+/// whoever left the standby learns that the sound is held, not that the
+/// driver failed.
+// uses-cert: stamp GOLD 6D61-EF39-26F0-C0DE
+TEST_F(SourceSelectorFixture, AHeldUnmuteOnLeaveKeepsItsCause)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    mute_.unmuteAnswer = std::unexpected(SourceError::HeldStandby);
+
+    const auto left = selector_.leave();
+
+    ASSERT_FALSE(left.has_value());
+    EXPECT_TRUE(svc::isHeld(left.error()));
+}
+
+/// A leave whose unmute failed is still owed: the next leave sends the
+/// unmute again instead of saying the standby is over with the output shut.
+// uses-cert: stamp GOLD 4356-75F9-12B3-768C
+TEST_F(SourceSelectorFixture, ALeaveAfterAFailedUnmuteUnmutesAgain)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    mute_.unmuteAnswer = std::unexpected(SourceError::HeldStandby);
+    static_cast<void>(selector_.leave());
+    mute_.unmuteAnswer = Answer{};
+    log_.clear();
+
+    EXPECT_TRUE(selector_.leave().has_value());
+
+    EXPECT_EQ(log_, CallLog{Call::Unmute});
+}
