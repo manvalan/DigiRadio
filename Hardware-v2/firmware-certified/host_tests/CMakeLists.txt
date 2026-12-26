@@ -3138,6 +3138,7 @@ add_executable(dsp_ports_tests
   dsp_ports/active_sound_store_tests.cpp
   dsp_ports/start_withheld_tests.cpp
   dsp_ports/stored_sound_tests.cpp
+  dsp_ports/sound_longest_health_tests.cpp
   dsp_ports/eq_preset_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp

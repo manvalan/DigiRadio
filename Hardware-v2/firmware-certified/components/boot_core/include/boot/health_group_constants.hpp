@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F187-347F-2FA2-B48F
+// uses-cert: stamp-file GOLD 8D8A-9DEF-E1BA-5553
 /// @file
 /// Limits of a health section composed of parts, and the share of each part.
 #pragma once
@@ -52,6 +52,10 @@ constexpr std::size_t kWebRadioPartBytes = 180;
 /// Share of the part "phone_audio".
 constexpr std::size_t kPhoneAudioPartBytes = 140;
 
+/// Share of the part "sound": the record words and the longest command
+/// times, at their longest.
+constexpr std::size_t kSoundPartBytes = 220;
+
 /// Shares of the planned parts. A part with another name gets an equal
 /// share of its group.
 constexpr auto kHealthPartQuotas = std::to_array<HealthPartQuota>({
@@ -65,6 +69,7 @@ constexpr auto kHealthPartQuotas = std::to_array<HealthPartQuota>({
     {"i2s", kI2sPartBytes},
     {"web_radio", kWebRadioPartBytes},
     {"phone_audio", kPhoneAudioPartBytes},
+    {"sound", kSoundPartBytes},
 });
 
 // The planned groups must fit in one section: the shares, a comma between
@@ -75,6 +80,11 @@ static_assert(kStationsPartBytes + kPlaybackPartBytes + kSourcePartBytes +
               kMaxHealthSectionBytes);
 static_assert(kI2sPartBytes + kWebRadioPartBytes + kPhoneAudioPartBytes +
                   2 + 2 <=
+              kMaxHealthSectionBytes);
+
+// The parts the radio composes in "services" today.
+static_assert(kStationsPartBytes + kPlaybackPartBytes + kSourcePartBytes +
+                  kSoundPartBytes + 3 + 2 <=
               kMaxHealthSectionBytes);
 
 }  // namespace boot

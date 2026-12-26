@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EF0-9034-9908-7DD8
+// uses-cert: stamp-file GOLD 9E98-3B67-6642-C629
 /// @file
 /// Words of the health part of the sound. Values only.
 #pragma once
@@ -14,6 +14,13 @@ constexpr std::string_view kSoundWriteField = "write";
 constexpr std::string_view kSoundRecordsField = "records";
 /// Present only while the start keeps a stored input closed.
 constexpr std::string_view kSoundClosedInputField = "closed_input";
+
+/// The longest command times, in milliseconds; the last member.
+constexpr std::string_view kSoundLongestField = "longest_ms";
+
+/// In the order of dsp::CommandKind, without Other, which is not told.
+constexpr std::array<std::string_view, 5> kCommandKindWords{
+    "curve", "scene", "route", "volume", "correction"};
 
 /// Every record of the user is empty or whole.
 constexpr std::string_view kSoundRecordsOk = "ok";
