@@ -28,7 +28,7 @@
       "gold": 4730
     },
     "function": {
-      "gold": 18341
+      "gold": 18342
     }
   },
   "failures": {},
@@ -626386,11 +626386,11 @@
       "language": "cpp",
       "lines": [
         2,
-        155
+        157
       ],
-      "sha256": "7cb9bb824c29843360af29a141a758dbe108f632e397b33aeef03db650ac3ebf",
+      "sha256": "60fef1be9409087fe5691275e1aa0368be51d27f4a29869c7c875eb5a7400df5",
       "metrics": {
-        "length_lines": 142,
+        "length_lines": 144,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -626401,7 +626401,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5006-1922-A8BD-928A",
+      "stamp": "7E74-2BE2-6F07-083B",
       "children": [
         {
           "kind": "class",
@@ -626712,26 +626712,26 @@
         },
         {
           "kind": "function",
-          "name": "TEST(ListenerPorts,ARefusedSourceAlreadyShownIsRejected)",
+          "name": "TEST(ListenerPorts,AShownSourceTheSelectorRefusesTakesANewVolume)",
           "path": "host_tests/main_glue/listener_ports_tests.cpp",
           "language": "cpp",
           "lines": [
             110,
-            118
+            120
           ],
-          "sha256": "a6f7b3db27b140c01900d46e0a81687c102e2b638cb21e25be673a206c32ec68",
+          "sha256": "bcd48e8711f7771392604952828ef278f086b6b58b92c3915993296fe99aaa19",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 9,
-            "max_line_width": 73,
+            "length_lines": 11,
+            "max_line_width": 74,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 0,
             "return_count": 0,
             "boolean_parameters": 0,
-            "activated_objects": 2,
+            "activated_objects": 1,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": true,
@@ -626742,7 +626742,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "66FC-627B-29B3-A73E",
+          "stamp": "4C14-9566-0030-EE01",
           "children": []
         },
         {
@@ -626751,8 +626751,8 @@
           "path": "host_tests/main_glue/listener_ports_tests.cpp",
           "language": "cpp",
           "lines": [
-            121,
-            136
+            123,
+            138
           ],
           "sha256": "2a204388e5dbc8418e5fed9eae7c737e4dce43c12572384e5f2970f9262c4e7a",
           "metrics": {
@@ -626786,8 +626786,8 @@
           "path": "host_tests/main_glue/listener_ports_tests.cpp",
           "language": "cpp",
           "lines": [
-            139,
-            153
+            141,
+            155
           ],
           "sha256": "6f81e46ea2c61b548c7c379f1870de8d906104315c50b4658e8778bc35721449",
           "metrics": {
@@ -852875,11 +852875,11 @@
       "language": "cpp",
       "lines": [
         2,
-        321
+        334
       ],
-      "sha256": "3371050e44430f17a5d473ed954d451a123d726ed06cc9069a3d6adafd2aa8c9",
+      "sha256": "e5b0e6fc691b10906599737cbc22854de4052035a1c47f523930807b17d292f8",
       "metrics": {
-        "length_lines": 291,
+        "length_lines": 303,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -852890,7 +852890,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9F4C-EFB8-F225-9992",
+      "stamp": "191B-94C5-F839-E8FA",
       "children": [
         {
           "kind": "function",
@@ -853139,12 +853139,47 @@
         },
         {
           "kind": "function",
+          "name": "firmware::askAnother",
+          "path": "main/listener_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            107,
+            114
+          ],
+          "sha256": "4229aec90e0ca9bd7c593f77fe802b22cf669f1d5922efa297894e723e412c2c",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "length_lines": 8,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8FA2-9D33-E0C5-96F1",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "firmware::ListenerDesk::ListenerDesk",
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            106,
-            112
+            119,
+            125
           ],
           "sha256": "bb74cf989d64b5d34f31140e6218a8fd53cd079ab4d43612c9ee9bff655f12bc",
           "metrics": {
@@ -853174,7 +853209,7 @@
               "value": 4,
               "threshold": 3,
               "operator": "<=",
-              "line": 106,
+              "line": 119,
               "suppressed": false
             }
           ],
@@ -853190,8 +853225,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            115,
-            124
+            128,
+            137
           ],
           "sha256": "67ad3b79cd9fd99b58674cc6abfa58cb005c03573e7f06b582992476902c2f98",
           "metrics": {
@@ -853225,8 +853260,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            127,
-            130
+            140,
+            143
           ],
           "sha256": "8d97379fe6060441399bc4c37b4630dbf69c01191457bba8ec955e7b6f4f9056",
           "metrics": {
@@ -853260,8 +853295,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            133,
-            136
+            146,
+            149
           ],
           "sha256": "483716f800d2a545278bedbd709823ee81d19020fd0460b729674565e275ff54",
           "metrics": {
@@ -853295,8 +853330,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            139,
-            148
+            152,
+            161
           ],
           "sha256": "7ffa4b05006b6ef9a7659b1defc928fab7ef36d344aa9f59750b90b32a43d4c3",
           "metrics": {
@@ -853330,8 +853365,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            151,
-            154
+            164,
+            167
           ],
           "sha256": "5621042d56fb13c3556ed027b8e933566f4aa7bde5fb7f410bbc62050500ff15",
           "metrics": {
@@ -853365,8 +853400,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            157,
-            161
+            170,
+            174
           ],
           "sha256": "dd1f5bd39cbc2d460c173e52b0e855429cc7d3ebfa13da98682dd51dcbcd4322",
           "metrics": {
@@ -853400,8 +853435,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            165,
-            168
+            178,
+            181
           ],
           "sha256": "b21b166c9668b0011137de7a702aaead390b1e44881f3c827bfd6f59cabbd6be",
           "metrics": {
@@ -853435,8 +853470,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            171,
-            180
+            184,
+            193
           ],
           "sha256": "d09cb7fffb5f8ea093a00c41aee18637453f719753c0d7a959af7f8ae114f898",
           "metrics": {
@@ -853470,8 +853505,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            183,
-            191
+            196,
+            204
           ],
           "sha256": "b39af01498e2d96074058acb81a4039131b3c2c2a318ae95ccceeb08e1a6be1c",
           "metrics": {
@@ -853505,8 +853540,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            195,
-            203
+            208,
+            216
           ],
           "sha256": "2f8b028b27b7c960cfd23bd21e98692ed621109ddf592081438d298ac2233e67",
           "metrics": {
@@ -853540,8 +853575,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            207,
-            210
+            220,
+            223
           ],
           "sha256": "c97843a440002753fc9fd63e58431e90d7ba8dee6a887526eac38802d5f4d7c4",
           "metrics": {
@@ -853575,8 +853610,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            213,
-            216
+            226,
+            229
           ],
           "sha256": "231ab41c6b93b0b4bca01023d2267fd2ad66204af40cb0691ec9e7119d45830a",
           "metrics": {
@@ -853610,8 +853645,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            220,
-            233
+            233,
+            246
           ],
           "sha256": "98e779c27f1e10461d78672e3c1b1e6651a9a65455bbc0fdd6412bf34495401c",
           "metrics": {
@@ -853645,8 +853680,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            236,
-            240
+            249,
+            253
           ],
           "sha256": "7fac9a3078d06049c8bc27b70620b2e825085ad6947e5162a0bf791e58a43d38",
           "metrics": {
@@ -853680,8 +853715,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            244,
-            247
+            257,
+            260
           ],
           "sha256": "711c5460ae734a092cea37a9476f0d2b0c9e5fa0a2caded6636cfc376724041a",
           "metrics": {
@@ -853715,15 +853750,15 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            250,
-            271
+            263,
+            284
           ],
-          "sha256": "6bd4fc05484787feca62f96670e2a420c18746084f87d40655cb3b464befd33c",
+          "sha256": "823b57489130777944ac02680a27c624ee3893bc7cbd4947f03a34ce6a4813c8",
           "metrics": {
             "cyclomatic_complexity": 5,
             "parameter_count": 1,
             "length_lines": 22,
-            "max_line_width": 74,
+            "max_line_width": 64,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -853741,7 +853776,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2F06-5D4E-DCFB-0C59",
+          "stamp": "8DF2-0621-EC4F-98C0",
           "children": []
         },
         {
@@ -853750,8 +853785,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            274,
-            278
+            287,
+            291
           ],
           "sha256": "39c53c45a0fe11f5a4b3b649f5e66442701c4e52233cf796136e641b03464157",
           "metrics": {
@@ -853785,8 +853820,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            281,
-            284
+            294,
+            297
           ],
           "sha256": "6cda5280fbaae0db3f05f5cd4b72209ccefd24ebdbde1278263c76dc5bd29744",
           "metrics": {
@@ -853820,8 +853855,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            287,
-            301
+            300,
+            314
           ],
           "sha256": "e974d8e511934a11c303d5f0bcdbd4a33643822519ea107650f07be3861664e0",
           "metrics": {
@@ -853855,8 +853890,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            304,
-            308
+            317,
+            321
           ],
           "sha256": "3fe593930823a5ffe52268e390c541337996be00001780d0f7518bce412f6023",
           "metrics": {
@@ -853890,8 +853925,8 @@
           "path": "main/listener_wiring.cpp",
           "language": "cpp",
           "lines": [
-            311,
-            319
+            324,
+            332
           ],
           "sha256": "a158ca512af3ea026058b42f71cb23e0f4706af6ebe998f01a52dd57fbedc250",
           "metrics": {
@@ -857478,11 +857513,11 @@
       "language": "cpp",
       "lines": [
         2,
-        443
+        444
       ],
-      "sha256": "c486a5ab1474c102ee1a87ca38aa38f148dd7a3688a6b45a59f6912f82869702",
+      "sha256": "0634b8a5b3f216dfd7a39da90ebff3b07f3686484dda417843a4cedb8c995f24",
       "metrics": {
-        "length_lines": 421,
+        "length_lines": 422,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -857493,7 +857528,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BF6F-D4C7-7819-623C",
+      "stamp": "D825-077E-EB95-3063",
       "children": [
         {
           "kind": "class",
@@ -857963,8 +857998,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            365,
-            381
+            366,
+            382
           ],
           "sha256": "1e8424e16baa127f04a86565d3689bb8bda748eb9b2ce333e808906e740c3627",
           "metrics": {
@@ -857989,8 +858024,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            387,
-            405
+            388,
+            406
           ],
           "sha256": "74af8437fc134e0e3c4d34f9bba76bc9d9b5abde42e9cb558d5c9255024a4eb2",
           "metrics": {
@@ -858015,8 +858050,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            409,
-            420
+            410,
+            421
           ],
           "sha256": "5af5707251da31ba63bf9db34902ef62667a08eea7a96f538f84b664983c8f23",
           "metrics": {
@@ -858041,8 +858076,8 @@
           "path": "main/services_wiring.hpp",
           "language": "cpp",
           "lines": [
-            424,
-            436
+            425,
+            437
           ],
           "sha256": "cb6b8b64306d1cef57a126299df508442e59062a5fece877c233cc301fbb0313",
           "metrics": {
@@ -867460,5 +867495,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "D81F-A95B-E892-6F0B"
+  "certificate_id": "06E5-2878-5DBE-11E2"
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5006-1922-A8BD-928A
+// uses-cert: stamp-file GOLD 7E74-2BE2-6F07-083B
 /// @file
 /// What the routes do is routed by the selector and recorded.
 
@@ -106,15 +106,17 @@ TEST(ListenerPorts, ARefusedSourceStillLeavesTheVolumeApplied)
 }
 
 /// A scene can leave the DSP on an input the selector refuses.
-// uses-cert: stamp GOLD 66FC-627B-29B3-A73E
-TEST(ListenerPorts, ARefusedSourceAlreadyShownIsRejected)
+// uses-cert: stamp GOLD 4C14-9566-0030-EE01
+TEST(ListenerPorts, AShownSourceTheSelectorRefusesTakesANewVolume)
 {
     Running run;
     run.board.audio.now.source = api::AudioSource::Bluetooth;
-    const auto applied =
-        run.radio->ports.audio.apply(quiet(api::AudioSource::Bluetooth));
-    ASSERT_FALSE(applied);
-    EXPECT_EQ(applied.error(), api::PortFailure::Rejected);
+    EXPECT_TRUE(
+        run.radio->ports.audio.apply(quiet(api::AudioSource::Bluetooth)));
+    EXPECT_EQ(run.board.log, glue_test::Log{});
+    EXPECT_EQ(run.board.audio.now.master.leftDb, glue_test::kQuietDb);
+    EXPECT_EQ(run.remembered().volume(), glue_test::kQuietLevel);
+    EXPECT_EQ(run.remembered().source(), svc::AudioSource::Fm);
 }
 
 // uses-cert: stamp GOLD 5EAF-B4F9-581B-4A37
