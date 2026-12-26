@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEFA-F239-0568-CEB8
+// uses-cert: stamp-file GOLD 57ED-90CE-1C59-45E4
 /// @file
 /// Host tests of the choice of the filesystem target and of its mount.
 
@@ -255,22 +255,22 @@ void leaveBlank(Rig& rig)
 }
 
 /// Expects that the policy would not format on its own, and does not.
-// uses-cert: stamp GOLD E67B-0FB6-D7D2-3130
+// uses-cert: stamp GOLD A8E6-3030-A5AD-97B4
 void expectNoOwnFormat(Rig& rig)
 {
     rig.volume.calls.clear();
-    EXPECT_FALSE(rig.fs.blankToFormat());
-    EXPECT_EQ(rig.fs.formatBlank().error(), PlatformError::BadArgument);
+    EXPECT_FALSE(rig.fs.unattendedToFormat());
+    EXPECT_EQ(rig.fs.formatUnattended().error(), PlatformError::BadArgument);
     EXPECT_TRUE(rig.volume.calls.empty());
 }
 
-// uses-cert: stamp GOLD D32A-01A5-9C28-847A
+// uses-cert: stamp GOLD 57D6-69E7-E495-8E59
 TEST(FsBlankFormat, ABlankKnownPartIsFormattedAndMounted)
 {
     Rig rig;
     leaveBlank(rig);
-    EXPECT_TRUE(rig.fs.blankToFormat());
-    EXPECT_TRUE(rig.fs.formatBlank());
+    EXPECT_TRUE(rig.fs.unattendedToFormat());
+    EXPECT_TRUE(rig.fs.formatUnattended());
     EXPECT_EQ(rig.volume.calls,
               (Calls{{FsOp::Format, FsTarget::ExternalFlash},
                      {FsOp::Mount, FsTarget::ExternalFlash}}));
@@ -310,13 +310,13 @@ TEST(FsBlankFormat, DoesNotEvenLookWithoutAMissingVolume)
     }
 }
 
-// uses-cert: stamp GOLD 2862-1180-2789-1AE4
+// uses-cert: stamp GOLD 4BCA-7B07-2986-AFC7
 TEST(FsBlankFormat, IsNotTriedASecondTime)
 {
     Rig rig;
     leaveBlank(rig);
     rig.volume.formatResult = std::unexpected{PlatformError::Driver};
-    EXPECT_FALSE(rig.fs.formatBlank());
+    EXPECT_FALSE(rig.fs.formatUnattended());
     expectDiag(rig.fs, FsReason::FormatFailed, FsTarget::ExternalFlash);
     expectNoOwnFormat(rig);
     leaveMissing(rig);

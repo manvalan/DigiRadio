@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A38-2AEE-8D52-7E44
+// uses-cert: stamp-file GOLD 7BCF-058B-AA9C-C2A9
 /// @file
 /// Decides where the board filesystem lives from the identity of U3, and
 /// mounts it there. Only a blank part is formatted without a person's
@@ -68,8 +68,9 @@ struct FsDiag {
 [[nodiscard]] FsDecision decideFsTarget(FlashPart u3) noexcept;
 
 /// Mounts the board filesystem on the target that U3 calls for. The only
-/// format without a person is formatBlank, once for the life of the object.
-// uses-cert: stamp GOLD 9629-D917-D581-A715
+/// format without a person is formatUnattended, once for the life of the
+/// object.
+// uses-cert: stamp GOLD 9066-BA3F-716D-64BF
 class FsMount {
 public:
     /// Works on the given volume, which must outlive this object.
@@ -91,15 +92,15 @@ public:
     [[nodiscard]] platform::PlatformStatus formatOnCommand(
         const platform::ExplicitCommand& command);
 
-    /// Whether formatBlank would act: the volume of a known part did not
+    /// Whether formatUnattended would act: the volume of a known part did not
     /// mount, none was formatted this way yet and the part reads blank. It
     /// reads U3 only in the first two cases.
-    [[nodiscard]] bool blankToFormat() const;
+    [[nodiscard]] bool unattendedToFormat() const;
 
     /// Formats a blank part, then mounts it. It needs no command, because
-    /// nothing is lost. When blankToFormat is false it fails with
+    /// nothing is lost. When unattendedToFormat is false it fails with
     /// BadArgument and writes nothing.
-    [[nodiscard]] platform::PlatformStatus formatBlank();
+    [[nodiscard]] platform::PlatformStatus formatUnattended();
 
     /// Verdict, reason, target and ID of the last operation.
     [[nodiscard]] FsDiag diag() const noexcept;

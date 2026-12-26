@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15AF-851D-C9D1-B9E8
+// uses-cert: stamp-file GOLD D877-63FD-FFC2-D27D
 /// @file
 /// Steps, requests and file calls of the filesystem service.
 #include "storage/fs_service.hpp"
@@ -47,12 +47,12 @@ void publishFormatting(SnapshotBox& box, const FsMount& mount)
 
 /// Runs the format of the job on the mount. Formatting is published, so
 /// no other task touches the mount meanwhile.
-// uses-cert: stamp GOLD 3EBC-CABB-B66E-E9D7
+// uses-cert: stamp GOLD DA4F-BE88-F574-C084
 platform::PlatformStatus formatted(FsMount& mount, FormatSlot& slot,
                                    FsJob job)
 {
     if (job == FsJob::FormatBlank) {
-        return mount.formatBlank();
+        return mount.formatUnattended();
     }
     const auto command = slot.waiting();
     if (!command) {
@@ -183,12 +183,12 @@ std::expected<void, FsRequestError> FsService::requestFormat(
     return slot_.put(command);
 }
 
-// uses-cert: stamp GOLD FBE2-AF09-F04C-A601
+// uses-cert: stamp GOLD 532C-910C-7AEF-F746
 platform::PlatformStatus FsService::mountProbed()
 {
     const platform::PlatformStatus mounted = parts_.mount.mountFor(*probe_);
     probe_.reset();
-    if (!mounted && parts_.mount.blankToFormat()) {
+    if (!mounted && parts_.mount.unattendedToFormat()) {
         blank_ = FsJob::FormatBlank;
     }
     publish();
