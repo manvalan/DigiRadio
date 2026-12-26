@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47E2-B33B-67ED-EAF8
+// uses-cert: stamp-file GOLD 561E-5471-8FD8-33DF
 /// @file
 /// Byte layout of the stored journal.
 
@@ -66,13 +66,13 @@ std::expected<void, AlarmBlobError> checkFrame(
 
 /// The entry of a record, or nothing for an identity or an outcome that
 /// encode never writes.
-// uses-cert: stamp GOLD 1DAB-9FB2-7189-CD4E
+// uses-cert: stamp GOLD 0C76-3BC9-D592-BE6F
 std::optional<JournalEntry> entryOf(std::span<const std::uint8_t> record)
 {
     const auto id = AlarmId::make(core::readU32Le(record, 0));
     const std::uint8_t outcome = record[kJournalOutcomeOffset];
     if (!id ||
-        outcome > static_cast<std::uint8_t>(AlarmOutcome::SkippedBusy)) {
+        outcome > static_cast<std::uint8_t>(AlarmOutcome::WakeRefused)) {
         return std::nullopt;
     }
     return JournalEntry{*id, minuteAt(record),

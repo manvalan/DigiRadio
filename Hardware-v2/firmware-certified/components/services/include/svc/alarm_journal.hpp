@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4618-58D4-0002-52BA
+// uses-cert: stamp-file GOLD 66A4-F545-B79D-F1E7
 /// @file
 /// When each alarm last fired and how it ended.
 #pragma once
@@ -14,24 +14,46 @@
 
 namespace svc {
 
-/// How a firing ended, or how far it got.
+/// How a firing ended, or how far it got. The journal stores the number
+/// and the app reads it: a value never changes, new ones go at the end.
 enum class AlarmOutcome : std::uint8_t {
+    /// Recorded before acting, so a panic in the alarm does not ring it again.
     Triggered,
+    /// The wake sequence is done: the sound is on and the ramp begins.
     Started,
+    /// It rang for its whole duration and was closed.
     Completed,
+    /// A person stopped it with the stop of the alarm.
     Stopped,
+    /// A person's command took the sound: ramp and duration are cancelled.
     TakenOver,
+    /// A switch-off alarm fired: it closed what rang and asked for standby.
     TurnedOff,
+    /// Another alarm, more recent or first in the table, took its place.
     Superseded,
+    /// Tried, but powering the analog domain was refused.
     AnalogOff,
+    /// The analog supply was asked to power on and did not.
     SupplyFailed,
+    /// The volume, the source or the standby did not obey in time.
     AudioFailed,
+    /// Neither the station nor the beep could be played.
     TuneFailed,
+    /// The wake sequence ran out of time, DSP download wait included.
     Timeout,
+    /// The station did not play: the beep rang in its place.
     BeepFallback,
+    /// The station of the alarm is no longer stored: it goes to the beep.
     StationGone,
     /// Not rung: an update or a busy flash at its time.
-    SkippedBusy
+    SkippedBusy,
+    /// Not tried: the radio was off, on battery or off by key on battery;
+    /// written at the next start, from asleepSince.
+    MissedOff,
+    /// Not rung: the volume to wake with is not known.
+    VolumeUnknown,
+    /// ListenStarter::wake refused the wake.
+    WakeRefused
 };
 
 /// Whether the journal holds that firing.

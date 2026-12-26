@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6BC0-CC73-5939-88A7
+// uses-cert: stamp-file GOLD 4A70-3D70-E8D6-1A22
 /// @file
 /// Tests of the stored form of the journal of the alarms.
 #include <gtest/gtest.h>
@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <optional>
 #include <span>
+#include <utility>
 #include <vector>
 
 #include "alarm_journal_codec_test_constants.hpp"
@@ -102,6 +103,26 @@ TEST(AlarmJournalCodec, ReadsBackEveryValue)
     EXPECT_EQ(first.outcome, AlarmOutcome::SkippedBusy);
     EXPECT_EQ(first.minute.fromOrigin().value(), kWideMinute);
     EXPECT_EQ(AlarmJournalCodec::encode(*read), bytes);
+}
+
+// uses-cert: stamp GOLD 38C7-8198-1504-7BC4
+TEST(AlarmJournalCodec, ReadsBackTheOutcomesOfAnAlarmNotRung)
+{
+    const std::pair<AlarmOutcome, std::uint8_t> outcomes[] = {
+        {AlarmOutcome::MissedOff, kMissedOffNumber},
+        {AlarmOutcome::VolumeUnknown, kVolumeUnknownNumber},
+        {AlarmOutcome::WakeRefused, kWakeRefusedNumber}};
+    for (const auto& [outcome, number] : outcomes) {
+        AlarmJournal journal;
+        journal.record(entryOf(1, kMondaySeven, outcome));
+
+        const Bytes bytes = AlarmJournalCodec::encode(journal);
+        const auto read = AlarmJournalCodec::decode(bytes);
+
+        ASSERT_TRUE(read);
+        EXPECT_EQ(bytes[kJournalFirstOutcomeAt], number);
+        EXPECT_EQ(read->entries().front()->outcome, outcome);
+    }
 }
 
 // uses-cert: stamp GOLD 9C78-353D-9BA5-8D20

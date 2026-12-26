@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A7C-5FCA-FF13-0E51
+// uses-cert: stamp-file GOLD E63B-3116-2F9B-F9FD
 /// @file
 /// Values used by the tests of the stored journal of the alarms.
 #pragma once
@@ -27,9 +27,12 @@ inline constexpr std::size_t kJournalSecondIdentityAt = 15;
 inline constexpr std::uint8_t kJournalWrittenVersion = 1;
 inline constexpr std::uint8_t kJournalFutureVersion = 2;
 
-/// The number of the last outcome known and of the first unknown one.
+/// Numbers written for the outcomes, and the first one never written.
 inline constexpr std::uint8_t kSkippedBusyNumber = 14;
-inline constexpr std::uint8_t kUnknownOutcomeNumber = 15;
+inline constexpr std::uint8_t kMissedOffNumber = 15;
+inline constexpr std::uint8_t kVolumeUnknownNumber = 16;
+inline constexpr std::uint8_t kWakeRefusedNumber = 17;
+inline constexpr std::uint8_t kUnknownOutcomeNumber = 18;
 
 /// A minute that needs more than 32 bits, and one before 1970.
 inline constexpr std::int64_t kWideMinute = 0x123456789A;
