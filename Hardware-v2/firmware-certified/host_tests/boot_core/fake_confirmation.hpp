@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3428-8744-88BE-34C4
+// uses-cert: stamp-file GOLD ABE2-D288-89C2-9833
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -57,7 +57,7 @@ private:
 };
 
 /// Consent kept in memory, which can refuse to store it.
-// uses-cert: stamp GOLD 6A65-C153-2B62-B70B
+// uses-cert: stamp GOLD D4FE-9FEB-6698-305E
 class FakeConfirmConsent : public boot::IConfirmConsent {
 public:
     /// Makes every later change fail.
@@ -90,8 +90,45 @@ public:
     [[nodiscard]] std::size_t writes() const noexcept { return writes_; }
 
     /// Takes the consent back, reporting the failure when set to fail.
-    // uses-cert: stamp GOLD A0CD-8D0C-70D6-06C0
+    // uses-cert: stamp GOLD B638-5A89-480D-AB95
     std::expected<void, boot::ConsentError> withdraw() override
+    {
+        refused_ = true;
+        return clear();
+    }
+
+    /// Gives the consent, unless set to fail.
+    // uses-cert: stamp GOLD 352E-2967-FB3D-E939
+    std::expected<void, boot::ConsentError> grant() override
+    {
+        refused_ = false;
+        return keep(boot::ConsentSource::Owner, boot::ConsentScope::Trial);
+    }
+
+    /// Follows the site: gives the consent with its scope, or takes it back
+    /// when there is none, unless set to fail. A yes of the owner stays, as
+    /// in the real consent.
+    // uses-cert: stamp GOLD F9AA-95EA-2C0F-B6C5
+    std::expected<void, boot::ConsentError> followSite(
+        std::optional<boot::ConsentScope> scope) override
+    {
+        if (source_ == boot::ConsentSource::Owner) {
+            return {};
+        }
+        if (scope) {
+            return keep(boot::ConsentSource::Site, *scope);
+        }
+        return clear();
+    }
+
+    /// Whether the owner took the consent back and has not given it since.
+    // uses-cert: stamp GOLD 03C2-7E85-379E-0A49
+    [[nodiscard]] bool refusedByOwner() const override { return refused_; }
+
+private:
+    /// Takes the consent back, reporting the failure when set to fail.
+    // uses-cert: stamp GOLD 49B2-158F-F0A7-BBD3
+    std::expected<void, boot::ConsentError> clear()
     {
         ++writes_;
         consent_ = boot::ConfirmConsent::Withheld;
@@ -103,30 +140,6 @@ public:
         return {};
     }
 
-    /// Gives the consent, unless set to fail.
-    // uses-cert: stamp GOLD 64AA-E8FD-C067-54F4
-    std::expected<void, boot::ConsentError> grant() override
-    {
-        return keep(boot::ConsentSource::Owner, boot::ConsentScope::Trial);
-    }
-
-    /// Follows the site: gives the consent with its scope, or takes it back
-    /// when there is none, unless set to fail. A yes of the owner stays, as
-    /// in the real consent.
-    // uses-cert: stamp GOLD 9CC1-21BC-AB66-5714
-    std::expected<void, boot::ConsentError> followSite(
-        std::optional<boot::ConsentScope> scope) override
-    {
-        if (source_ == boot::ConsentSource::Owner) {
-            return {};
-        }
-        if (scope) {
-            return keep(boot::ConsentSource::Site, *scope);
-        }
-        return withdraw();
-    }
-
-private:
     // uses-cert: stamp GOLD 900C-7F6E-9CB1-03F0
     std::expected<void, boot::ConsentError> keep(boot::ConsentSource source,
                                                  boot::ConsentScope scope)
@@ -145,6 +158,7 @@ private:
     boot::ConsentSource source_ = boot::ConsentSource::None;
     boot::ConsentScope scope_ = boot::ConsentScope::Trial;
     bool failing_ = false;
+    bool refused_ = false;
     std::size_t writes_ = 0;
 };
 

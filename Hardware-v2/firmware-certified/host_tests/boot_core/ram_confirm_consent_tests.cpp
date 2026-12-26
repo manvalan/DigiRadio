@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDBC-B10D-D6AD-61AF
+// uses-cert: stamp-file GOLD A242-EBE3-5DE9-69B7
 /// @file
 /// Host tests of the consent in RAM: it lives for one boot. A restart is a
 /// new keeper, as the RAM of the board starts again.
@@ -324,4 +324,16 @@ TEST(RamConfirmConsent, TheSiteNeverWritesOverTheNoOfTheOwner)
               boot::ConsentError::RefusedByOwner);
     EXPECT_EQ(consent.consent(), ConfirmConsent::Withheld);
     EXPECT_EQ(consent.scope(), boot::ConsentScope::Trial);
+}
+
+/// The no of the owner is told until the owner says yes.
+// uses-cert: stamp GOLD C2A1-F636-530F-C0E1
+TEST(RamConfirmConsent, TheNoOfTheOwnerIsToldUntilAYes)
+{
+    boot::RamConfirmConsent consent;
+    EXPECT_FALSE(consent.refusedByOwner());
+    ASSERT_TRUE(consent.withdraw());
+    EXPECT_TRUE(consent.refusedByOwner());
+    ASSERT_TRUE(consent.grant());
+    EXPECT_FALSE(consent.refusedByOwner());
 }

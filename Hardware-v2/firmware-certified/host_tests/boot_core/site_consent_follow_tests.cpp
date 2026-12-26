@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3056-6A61-371E-7610
+// uses-cert: stamp-file GOLD A8F4-ACB7-E20E-05D5
 /// @file
 /// Host tests of the consent that follows the release site during the trial
 /// (v0.14.2): a release or a withdrawal seen without a restart, and the
@@ -140,4 +140,16 @@ TEST_F(SiteConsentTest, TheShownWindowDecidesNothing)
     }
     EXPECT_EQ(board_.progress.window(), boot::kConfirmAnalogWindow);
     EXPECT_EQ(confirmations(), 0U);
+}
+
+/// Review of G (G2): after a no of the owner no consent will come, so a
+/// release of the site shows the hour, not five minutes.
+// uses-cert: stamp GOLD BC11-531B-828B-1247
+TEST_F(SiteConsentTest, ANoOfTheOwnerShowsTheHour)
+{
+    static_cast<void>(board_.consent.withdraw());
+    board_.site.approval.release();
+    static_cast<void>(cycle_.step(at(boot_test::kOneMinuteMs)));
+    static_cast<void>(cycle_.step(at(boot_test::kOneMinuteMs)));
+    EXPECT_EQ(board_.progress.window(), boot::kConfirmAnalogWindow);
 }

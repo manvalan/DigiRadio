@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC8A-FBAF-520A-00B8
+// uses-cert: stamp-file GOLD 2A8C-9613-FFB5-590B
 /// @file
 /// Consent in RAM: nothing is read from or written to storage.
 
@@ -6,14 +6,14 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 7318-E32A-3186-64D5
+// uses-cert: stamp GOLD 8430-8079-B321-FB04
 ConfirmConsent RamConfirmConsent::consent() const
 {
     return source() == ConsentSource::None ? ConfirmConsent::Withheld
                                            : ConfirmConsent::Granted;
 }
 
-// uses-cert: stamp GOLD E8DA-D0B1-5147-7044
+// uses-cert: stamp GOLD B12B-DCAE-F722-CCE5
 ConsentSource RamConfirmConsent::source() const
 {
     const Word word = word_;
@@ -25,21 +25,27 @@ ConsentSource RamConfirmConsent::source() const
                : ConsentSource::None;
 }
 
-// uses-cert: stamp GOLD 7AA5-5F94-E22D-FAA4
+// uses-cert: stamp GOLD 6817-D523-7A8D-A522
 ConsentScope RamConfirmConsent::scope() const
 {
     return word_ == Word::SiteReleased ? ConsentScope::Release
                                        : ConsentScope::Trial;
 }
 
-// uses-cert: stamp GOLD 9470-2C17-93CF-E947
+// uses-cert: stamp GOLD E4D8-04E1-831E-F938
+bool RamConfirmConsent::refusedByOwner() const
+{
+    return word_ == Word::OwnerRefused;
+}
+
+// uses-cert: stamp GOLD D915-79DC-F9C0-C1D1
 std::expected<void, ConsentError> RamConfirmConsent::grant()
 {
     word_ = Word::OwnerGranted;
     return {};
 }
 
-// uses-cert: stamp GOLD F5BB-64B2-3A48-C08C
+// uses-cert: stamp GOLD 4EF2-9B9E-A09A-9BE4
 std::expected<void, ConsentError> RamConfirmConsent::followSite(
     std::optional<ConsentScope> scope)
 {
@@ -53,7 +59,7 @@ std::expected<void, ConsentError> RamConfirmConsent::followSite(
     return {};
 }
 
-// uses-cert: stamp GOLD D07E-B88B-6EFE-524B
+// uses-cert: stamp GOLD 0835-B4FB-A4E2-DD04
 RamConfirmConsent::Word RamConfirmConsent::siteWordOf(
     std::optional<ConsentScope> scope) noexcept
 {
@@ -64,14 +70,14 @@ RamConfirmConsent::Word RamConfirmConsent::siteWordOf(
                                            : Word::SiteGranted;
 }
 
-// uses-cert: stamp GOLD 61B1-E05A-B7A8-3DF1
+// uses-cert: stamp GOLD 4D62-336F-3FE9-1BC3
 bool RamConfirmConsent::isSiteWord(Word word) noexcept
 {
     return word == Word::Unspoken || word == Word::SiteGranted
            || word == Word::SiteReleased;
 }
 
-// uses-cert: stamp GOLD 20EE-018B-E755-C6E6
+// uses-cert: stamp GOLD 4FF1-1D0E-5259-74E7
 std::expected<void, ConsentError> RamConfirmConsent::withdraw()
 {
     word_ = Word::OwnerRefused;

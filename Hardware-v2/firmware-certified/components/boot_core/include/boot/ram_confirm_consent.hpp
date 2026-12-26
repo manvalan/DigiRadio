@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C8B7-2B53-7BBB-5FC2
+// uses-cert: stamp-file GOLD 184B-2F61-5CEA-BD09
 /// @file
 /// Consent to confirm, kept in RAM for one boot.
 #pragma once
@@ -17,7 +17,7 @@ namespace boot {
 /// once the hour and the checks are matured, and the confirmation follows at
 /// once, so nothing has to outlive the boot. The no of the owner is kept the
 /// same way, and it wins over the site until the owner says yes.
-// uses-cert: stamp GOLD 6BAD-F04E-F4A8-C211
+// uses-cert: stamp GOLD E942-04AC-D411-45DD
 class RamConfirmConsent final : public IConfirmConsent {
 public:
     /// The consent given in this boot; Withheld until it is given.
@@ -28,6 +28,9 @@ public:
 
     /// Release only when the site gave it.
     [[nodiscard]] ConsentScope scope() const override;
+
+    /// Whether the last word is the no of the owner.
+    [[nodiscard]] bool refusedByOwner() const override;
 
     /// Gives the consent of the owner. It never fails.
     [[nodiscard]] std::expected<void, ConsentError> grant() override;

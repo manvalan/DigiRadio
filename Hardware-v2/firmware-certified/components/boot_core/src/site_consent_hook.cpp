@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74AC-A87A-41C3-E724
+// uses-cert: stamp-file GOLD ED68-740E-DDFD-E2DF
 /// @file
 /// The question to the site until the confirmation, and the consent that
 /// follows its answer.
@@ -9,7 +9,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 4576-98B2-1A4E-4142
+// uses-cert: stamp GOLD 9687-AD58-79B3-3EDD
 SiteConsentHook::SiteConsentHook(SiteConsentParts parts) noexcept
     : parts_(parts)
 {
@@ -19,7 +19,7 @@ SiteConsentHook::SiteConsentHook(SiteConsentParts parts) noexcept
 /// leads to can be shown before the consent; the consent is given only from
 /// Asking on. Asking or Ready already means an image on trial and a board
 /// that is connected. A digest that failed stays Withheld.
-// uses-cert: stamp GOLD D8FA-EBC4-8E78-8900
+// uses-cert: stamp GOLD 3B85-08E2-118E-5DAE
 void SiteConsentHook::followSite()
 {
     const ConfirmStage stage = parts_.progress.stage();
@@ -37,16 +37,20 @@ void SiteConsentHook::followSite()
     }
 }
 
-// uses-cert: stamp GOLD 0D4B-6993-AE1C-21E6
+// uses-cert: stamp GOLD 5EF2-ADAE-AEC0-BEFD
 ConsentScope SiteConsentHook::foreseenScope() const noexcept
 {
     return foreseen_;
 }
 
-/// The owner's consent is never changed by the site, so it shows its own.
-// uses-cert: stamp GOLD E7CF-FF2E-1070-0E42
+/// The owner's word is never changed by the site: a yes shows its own
+/// scope, and a no shows the hour, since no consent will come.
+// uses-cert: stamp GOLD 2D28-28BC-FB13-5A87
 ConsentScope shownScope(const IConfirmConsent& consent, ConsentScope foreseen)
 {
+    if (consent.refusedByOwner()) {
+        return ConsentScope::Trial;
+    }
     if (consent.source() == ConsentSource::Owner
         || consent.scope() == ConsentScope::Release) {
         return consent.scope();
@@ -55,7 +59,7 @@ ConsentScope shownScope(const IConfirmConsent& consent, ConsentScope foreseen)
 }
 
 /// The failure is kept like a digest: there is no second read.
-// uses-cert: stamp GOLD 4FB9-1DD3-9FFC-9574
+// uses-cert: stamp GOLD 40AE-8C7C-0AB3-C0F9
 void SiteConsentHook::readDigestOnce()
 {
     if (!digest_) {
@@ -63,7 +67,7 @@ void SiteConsentHook::readDigestOnce()
     }
 }
 
-// uses-cert: stamp GOLD D67C-0308-194C-3371
+// uses-cert: stamp GOLD DCC2-AACD-38F1-9046
 SiteAnswer SiteConsentHook::answer() const noexcept
 {
     return answer_;
@@ -72,7 +76,7 @@ SiteAnswer SiteConsentHook::answer() const noexcept
 /// The consent is written only when the scope the site allows changes, so a
 /// steady answer writes once, and a consent the owner took back is not
 /// written over.
-// uses-cert: stamp GOLD 0CFD-3BF9-6BAC-8570
+// uses-cert: stamp GOLD 811A-F4DF-5426-2CAC
 void SiteConsentHook::keep(ApprovalVerdict verdict)
 {
     const auto scope = allowedScope(verdict);
@@ -84,7 +88,7 @@ void SiteConsentHook::keep(ApprovalVerdict verdict)
 }
 
 /// A test image, or a release taken back in this boot, gets Trial.
-// uses-cert: stamp GOLD 94A5-6F48-3181-FFB8
+// uses-cert: stamp GOLD D976-6E93-A375-69C0
 std::optional<ConsentScope> SiteConsentHook::allowedScope(
     ApprovalVerdict verdict) const noexcept
 {
@@ -98,7 +102,7 @@ std::optional<ConsentScope> SiteConsentHook::allowedScope(
 
 /// The consent changes while the progress is held, as for the POST; the read
 /// of the image and of the site are made before, so they never hold the route.
-// uses-cert: stamp GOLD E460-9F95-9619-D0FA
+// uses-cert: stamp GOLD 1E5F-8C73-EDBA-D849
 void SiteConsentHook::give(std::optional<ConsentScope> scope)
 {
     const auto held = parts_.progress.hold();

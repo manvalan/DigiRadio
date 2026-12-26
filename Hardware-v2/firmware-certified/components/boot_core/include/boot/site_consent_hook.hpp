@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 795B-BF43-A599-16C9
+// uses-cert: stamp-file GOLD 7D4D-9183-F90D-D2B5
 /// @file
 /// The consent that comes from the release site.
 #pragma once
@@ -58,7 +58,7 @@ struct SiteConsentParts {
 /// of the whole image, is read once; one that cannot be read is Withheld for
 /// the rest of the boot. It confirms nothing.
 /// The confirm task runs it.
-// uses-cert: stamp GOLD 5B76-3E3A-E579-8C22
+// uses-cert: stamp GOLD 4662-9853-ADE2-3CAF
 class SiteConsentHook {
 public:
     /// Binds the hook to its collaborators.
@@ -89,13 +89,15 @@ private:
     std::optional<ConsentScope> followed_;
     /// Set when a Release scope was taken back: not given again this boot.
     bool releaseDropped_ = false;
-    /// The scope of the last answer, given or not; read by the cycle only.
+    /// The scope of the last answer, given or not. Written and read on the
+    /// confirm task only (followSite and the judge of the cycle), so it
+    /// needs no atomic.
     ConsentScope foreseen_ = ConsentScope::Trial;
 };
 
-/// The scope whose window is shown for the trial: the consent's when the
-/// owner gave it or it is Release, else the one the site leads to. It
-/// decides nothing.
+/// The scope whose window is shown for the trial: Trial after a no of the
+/// owner, the consent's when the owner gave it or it is Release, else the
+/// one the site leads to. It decides nothing.
 [[nodiscard]] ConsentScope shownScope(const IConfirmConsent& consent,
                                       ConsentScope foreseen);
 
