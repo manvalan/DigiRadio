@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D7F-9AEB-1AA7-89E5
+// uses-cert: stamp-file GOLD 853C-AB8D-48E7-D49E
 /// @file
 /// GET /api/audio/levels and /api/dsp/vu.
 #include <gtest/gtest.h>
@@ -78,6 +78,19 @@ TEST(LevelsApi, AFailedReadIsDspFailed)
 
     EXPECT_EQ(response.status, HttpStatus::InternalError);
     EXPECT_EQ(response.body, R"({"status":"error","reason":"dsp_failed"})");
+}
+
+/// A sweep not taken yet is not a failure of the DSP.
+// uses-cert: stamp GOLD DEF0-9E8A-F403-94A6
+TEST(LevelsApi, AMeasureNotThereYetIsNotAFailure)
+{
+    Rig rig;
+    rig.meters.failure = api::PortFailure::Warming;
+
+    const auto response = get(rig.levels);
+
+    EXPECT_EQ(response.status, HttpStatus::ServiceUnavailable);
+    EXPECT_EQ(response.body, R"({"status":"error","reason":"warming"})");
 }
 
 // uses-cert: stamp GOLD 3370-0C33-B555-DBBE

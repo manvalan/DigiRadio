@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF19-B959-A926-A4B5
+// uses-cert: stamp-file GOLD 9878-7F94-C42B-2E29
 /// @file
 /// Host tests of the writable sound section, against a published status and
 /// against the real DSP task.
@@ -136,6 +136,17 @@ TEST(DspSound, RefusesWhatCannotBeMade)
         EXPECT_EQ(done.error(), PortFailure::Rejected);
     }
     EXPECT_FALSE(bench.mailbox.takeNext());
+}
+
+/// Loading and crossing the bands takes the board longer than the bench
+/// says: an answer after 300 ms is still in time.
+// uses-cert: stamp GOLD 5404-F50C-016D-A72E
+TEST(DspSound, AProfileWithNewBandsAnswersInTime)
+{
+    SectionBench bench;
+    ScriptedDsp chip{bench.mailbox, dsp_ports::test::Outcome(),
+                     dsp_ports::test::kSlowBandsAnswer};
+    EXPECT_TRUE(bench.sound.apply(changed(*bench.sound.current())));
 }
 
 /// The failure of the command reaches the app.
