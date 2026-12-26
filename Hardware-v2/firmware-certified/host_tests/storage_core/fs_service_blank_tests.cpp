@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D32B-C75B-3AA9-8BE2
+// uses-cert: stamp-file GOLD EB23-5418-8707-09E7
 /// @file
 /// Host tests of the filesystem service over a blank part: the format it
 /// starts by itself, what holds it and what a person may still do.
@@ -92,6 +92,21 @@ TEST(FsServiceBlank, AnInterruptedFormatWaitsAndResumesByItself)
     EXPECT_TRUE(rig.turn());
     expectLateFormat(rig);
     EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
+}
+
+/// While the cut format resumes, the health still names why it runs: a
+/// format that was cut, not a mount that failed (Verifica 1, condition 4).
+// uses-cert: stamp GOLD 6EA5-A30B-9F3C-600C
+TEST(FsServiceBlank, AResumedFormatIsNamedWhileItRuns)
+{
+    Rig rig;
+    startBlank(rig);
+    rig.volume.look.result = storage::FsContent::PrefixErased;
+    EXPECT_TRUE(rig.service.step());
+
+    const auto running = rig.service.snapshot();
+    EXPECT_EQ(running.state, FsState::Formatting);
+    EXPECT_EQ(running.diag.reason, storage::FsReason::FormatInterrupted);
 }
 
 // uses-cert: stamp GOLD 9BF2-BE90-688B-EE92
