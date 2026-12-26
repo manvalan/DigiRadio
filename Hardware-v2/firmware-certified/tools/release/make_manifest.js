@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B7E-A820-E23B-4716
+// uses-cert: stamp-file GOLD 10E8-B2E6-9BF7-C25C
 // Writes manifest.json, next to the .bin, for a release of the firmware:
 //   node tools/release/make_manifest.js <image.bin> <version> <notes> <url>
 //        [--released <who said yes, and when>]
@@ -230,14 +230,19 @@ function optionsOf(extra) {
 
 // The flags that go together: a release and a trial are made over the
 // manifest on the site, and a trial releases nothing.
-// uses-cert: stamp GOLD 7980-8DB2-9FF3-CDF5
+// uses-cert: stamp GOLD 3C77-FC03-42A4-5C71
 function checkFlags(options) {
   if (options.releasedBy !== undefined && options.previous === undefined) {
     fail("--released vuole --previous, il manifest del sito.");
   }
-  if (!options.given.has("--trial")) {
-    return;
+  if (options.given.has("--trial")) {
+    checkTrialFlags(options);
   }
+}
+
+// A trial is made over the manifest on the site and adds only a digest.
+// uses-cert: stamp GOLD 7485-3D67-4A22-3CF0
+function checkTrialFlags(options) {
   if (options.previous === undefined) {
     fail("--trial vuole --previous, il manifest del sito.");
   }

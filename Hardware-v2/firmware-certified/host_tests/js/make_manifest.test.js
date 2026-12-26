@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48F0-AFA9-4CD7-3AFC
+// uses-cert: stamp-file GOLD 9E0D-9720-9C7E-38B5
 // The release tool: the manifest it writes from a .bin.
 "use strict";
 const test = require("node:test");
@@ -129,9 +129,9 @@ test("a missing argument", () => {
 });
 
 // Runs the tool with --released and the given reference.
-// uses-cert: stamp GOLD E3C6-8128-0AA9-714E
 // A release is always made over the manifest on the site: here one of an
 // older image, released by nobody.
+// uses-cert: stamp GOLD CD99-8ACD-74DF-655F
 const releaseWith = (image, reference, version = "v1.3.0") => release(image, {
   version, extra: ["--released", reference, "--previous", "@site.json"],
   files: { "site.json": JSON.stringify(makeManifest(
@@ -258,7 +258,7 @@ test("a recovery of another version, or a folder of another site", () => {
   }), /recupero/i);
 });
 
-// uses-cert: stamp GOLD 3E12-7B00-93AE-BD25
+// uses-cert: stamp GOLD B782-435E-F4D6-8557
 test("a flag given twice or without its value is refused", () => {
   refused(release(makeImage(),
     { extra: ["--released", "a", "--released", "b"] }), /Uso/);
@@ -412,9 +412,11 @@ test("notes too large, not UTF-8 or in another folder are refused", () => {
 });
 
 // The limits the tool and the page check are those of the radio's parser.
+// uses-cert: stamp GOLD 8DBB-E646-B46F-422B
 test("the limits are those of release_constants.hpp", () => {
   const header = fs.readFileSync(path.join(__dirname,
     "../../components/net_api/include/api/release_constants.hpp"), "utf8");
+  // uses-cert: stamp GOLD 2B12-2FAA-62D8-DBDC
   const value = (name) => Number(new RegExp(
     `${name}(?:\\{|\\s*=\\s*)(\\d+)`).exec(header)[1]);
   assert.strictEqual(DR.limits.approvedEntries, value("kMaxApprovedImages"));

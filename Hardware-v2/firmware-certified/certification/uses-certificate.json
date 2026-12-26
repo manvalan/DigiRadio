@@ -19,18 +19,16 @@
     "silver",
     "bronze"
   ],
-  "level": "none",
+  "level": "gold",
   "summary": {
     "module": {
-      "gold": 4171,
-      "none": 1
+      "gold": 4172
     },
     "class": {
       "gold": 4740
     },
     "function": {
-      "gold": 18473,
-      "none": 1
+      "gold": 18475
     }
   },
   "failures": {},
@@ -620435,7 +620433,7 @@
       "language": "javascript",
       "lines": [
         2,
-        423
+        425
       ],
       "sha256": "acb5daadcebe96f1c81ca6b2b38b7e0dae18c6d6d5bf0676a95fde0ccbda6b81",
       "metrics": {
@@ -621677,8 +621675,8 @@
           "path": "host_tests/js/make_manifest.test.js",
           "language": "javascript",
           "lines": [
-            418,
-            419
+            420,
+            421
           ],
           "sha256": "6df8531a1ac005809f5bad7525f6d4d3686e7b6a103773b8dfd9e872446f8a1f",
           "metrics": {
@@ -621703,8 +621701,8 @@
           "path": "host_tests/js/make_manifest.test.js",
           "language": "javascript",
           "lines": [
-            415,
-            423
+            416,
+            425
           ],
           "sha256": "24d93ece872c1fc13829bc5e71476831de6b6be806b563d06e77b0f86ec69879",
           "metrics": {
@@ -871265,19 +871263,19 @@
       "language": "javascript",
       "lines": [
         2,
-        318
+        323
       ],
-      "sha256": "14d4613f72cb8d00990aec559a1d7653ae0bad00a46825b81ddb2a11a97e7530",
+      "sha256": "fadf88d724d07c18f45bdafa0beadfdee7a5adcb2697c6cc3d0b2d5f07de6797",
       "metrics": {
-        "length_lines": 296,
+        "length_lines": 300,
         "max_line_width": 78,
         "todo_count": 0
       },
       "violations": [],
       "score": 100,
-      "level": "none",
-      "certified": false,
-      "stamp": "4F64-0126-E041-2EED",
+      "level": "gold",
+      "certified": true,
+      "stamp": "10E8-B2E6-9BF7-C25C",
       "children": [
         {
           "kind": "function",
@@ -871676,35 +871674,49 @@
           "language": "javascript",
           "lines": [
             234,
-            249
+            241
           ],
-          "sha256": "bd552415c266c41cc6cbc5e3403e249c19450400a40567bd1f0a6fee0a109d90",
+          "sha256": "20a7f743e825faff51a6aff43a1225066d3ef21c67fd3026254fb98b74fdcb7a",
           "metrics": {
-            "cyclomatic_complexity": 8,
+            "cyclomatic_complexity": 4,
             "parameter_count": 1,
-            "length_lines": 16,
+            "length_lines": 8,
             "max_line_width": 75,
             "generic_name": false,
             "swallowed_errors": 0,
             "duplicate_count": 0
           },
-          "violations": [
-            {
-              "rule_id": "CTF-001",
-              "severity": "error",
-              "title": "Cyclomatic complexity of at most 7",
-              "metric": "cyclomatic_complexity",
-              "value": 8,
-              "threshold": 7,
-              "operator": "<=",
-              "line": 234,
-              "suppressed": false
-            }
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3C77-FC03-42A4-5C71",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "checkTrialFlags",
+          "path": "tools/release/make_manifest.js",
+          "language": "javascript",
+          "lines": [
+            245,
+            254
           ],
-          "score": 80,
-          "level": "none",
-          "certified": false,
-          "stamp": "3EC3-3051-4013-3C7B",
+          "sha256": "4880f3857e468faf079fd4e56584b14a823374f8ec0a3f5eedbecd93d491265e",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7485-3D67-4A22-3CF0",
           "children": []
         },
         {
@@ -871713,8 +871725,8 @@
           "path": "tools/release/make_manifest.js",
           "language": "javascript",
           "lines": [
-            253,
-            258
+            258,
+            263
           ],
           "sha256": "ed4cb92d1acf18c9f0638e98bbbb373f18cbc2fe6bd52a497731e5329b2a57f1",
           "metrics": {
@@ -871739,8 +871751,8 @@
           "path": "tools/release/make_manifest.js",
           "language": "javascript",
           "lines": [
-            263,
-            270
+            268,
+            275
           ],
           "sha256": "76276870cb1b8e0bd040a58d3f1cd6fdcb9baadb82937114c95f406ac0d8a371",
           "metrics": {
@@ -871765,8 +871777,8 @@
           "path": "tools/release/make_manifest.js",
           "language": "javascript",
           "lines": [
-            274,
-            277
+            279,
+            282
           ],
           "sha256": "760fa55621f4fd2be5d34f9aba4253956d0c7fce1f0acd23a13d0dd639c81f3c",
           "metrics": {
@@ -871791,8 +871803,8 @@
           "path": "tools/release/make_manifest.js",
           "language": "javascript",
           "lines": [
-            281,
-            292
+            286,
+            297
           ],
           "sha256": "0a647ed4dc7f2f83c365c6d72ae5f73585d29e844088e76ede7f5e3710cf94ed",
           "metrics": {
@@ -871817,8 +871829,8 @@
           "path": "tools/release/make_manifest.js",
           "language": "javascript",
           "lines": [
-            295,
-            311
+            300,
+            316
           ],
           "sha256": "104171cc19d7966e532083df726909bcd3cab858eb942e96d499f3a533794651",
           "metrics": {
@@ -872181,5 +872193,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "C2A7-9071-9841-1857"
+  "certificate_id": "0AFB-D49B-DC5E-3111"
 }
