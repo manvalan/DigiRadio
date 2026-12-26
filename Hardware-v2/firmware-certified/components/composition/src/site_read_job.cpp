@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF0E-DE82-D604-61E2
+// uses-cert: stamp-file GOLD 05D4-8B06-693D-375B
 /// @file
 /// One read of the site, published in the cell.
 
@@ -13,6 +13,20 @@ bool settles(api::SiteApprovalOutcome found) noexcept
            found != api::SiteApprovalOutcome::SiteUnreachable;
 }
 
+/// Only Approved, Released and NotListed are answers of the site about the
+/// image: an unreachable site keeps one of them.
+// uses-cert: stamp GOLD AF65-C83A-DE63-54C3
+api::SiteApprovalOutcome mergedOutcome(api::SiteApprovalOutcome held,
+                                       api::SiteApprovalOutcome found) noexcept
+{
+    const bool answered = held == api::SiteApprovalOutcome::Approved ||
+                          held == api::SiteApprovalOutcome::Released ||
+                          held == api::SiteApprovalOutcome::NotListed;
+    return found == api::SiteApprovalOutcome::SiteUnreachable && answered
+               ? held
+               : found;
+}
+
 // uses-cert: stamp GOLD B535-F6D4-A292-212B
 SiteReadJob::SiteReadJob(const api::SiteApproval& site,
                          const boot::IRunningImage& image) noexcept
@@ -22,7 +36,7 @@ SiteReadJob::SiteReadJob(const api::SiteApproval& site,
 
 /// Only this run writes the cell, and it stops for good once settled: the
 /// digest is never rewritten after a reader may look at it.
-// uses-cert: stamp GOLD 97D0-06EE-DB19-B5F3
+// uses-cert: stamp GOLD 73DC-C6D6-D333-8D95
 void SiteReadJob::run()
 {
     if (settles(cell_.load(std::memory_order_relaxed))) {
@@ -38,7 +52,9 @@ void SiteReadJob::run()
     if (site_.approvalOf(*digest_) != boot::ApprovalVerdict::Withheld) {
         approved_ = *digest_;
     }
-    cell_.store(site_.outcome(), std::memory_order_release);
+    cell_.store(mergedOutcome(cell_.load(std::memory_order_relaxed),
+                              site_.outcome()),
+                std::memory_order_release);
 }
 
 /// The outcome is read first: its acquire pairs with the release of run(),

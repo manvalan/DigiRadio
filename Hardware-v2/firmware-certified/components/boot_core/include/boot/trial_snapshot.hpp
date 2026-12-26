@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32B0-CF5B-B9E9-9A1E
+// uses-cert: stamp-file GOLD A763-EB29-A650-AFED
 /// @file
 /// How far the trial of the running image has gone, read from what the
 /// confirm task publishes, so that any task may ask.
@@ -39,6 +39,11 @@ struct TrialSnapshot {
 /// Name of what the trial waits for, in JSON.
 [[nodiscard]] std::string_view trialWaitingName(
     TrialWaiting waiting) noexcept;
+
+/// Uptime after which the boot counts as stable, for the analog-on time
+/// the consent in force needs: the guard and the trial read the same one.
+[[nodiscard]] core::Delay<core::s> stableUptimeFor(
+    core::Delay<core::s> required) noexcept;
 
 /// The trial at the instant. It changes nothing.
 [[nodiscard]] TrialSnapshot trialSnapshot(const AnalogOnWindow& window,

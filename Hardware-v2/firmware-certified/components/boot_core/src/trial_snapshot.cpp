@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BEF-1CAA-946D-6DA0
+// uses-cert: stamp-file GOLD 3C89-0BD3-640E-0C96
 /// @file
 /// Trial of the running image: the image state first, then the published
 /// window and checks.
@@ -23,7 +23,7 @@ constexpr auto kWaitingWords = std::to_array<std::string_view>(
 
 /// The first thing missing of a trial on its way. Before the stable uptime
 /// the boot is not yet recorded as holding, so no consent can confirm.
-// uses-cert: stamp GOLD 5F18-E33A-869B-DE1C
+// uses-cert: stamp GOLD C6A5-BA34-FEA6-8E0F
 TrialWaiting waitingOf(const TrialSnapshot& trial,
                        core::Instant<core::ms> now) noexcept
 {
@@ -33,12 +33,19 @@ TrialWaiting waitingOf(const TrialSnapshot& trial,
     if (!trial.pending.empty()) {
         return TrialWaiting::Checks;
     }
-    return now.fromOrigin() < core::convertTo<core::ms>(kGuardStableUptime)
+    return now.fromOrigin()
+                   < core::convertTo<core::ms>(stableUptimeFor(trial.required))
                ? TrialWaiting::Boot
                : TrialWaiting::Site;
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD 4EB4-3D01-672A-BD0C
+core::Delay<core::s> stableUptimeFor(core::Delay<core::s>) noexcept
+{
+    return kGuardStableUptime;
+}
 
 // uses-cert: stamp GOLD EBE0-D031-ED6A-A164
 TrialSnapshot trialSnapshot(const AnalogOnWindow& window,

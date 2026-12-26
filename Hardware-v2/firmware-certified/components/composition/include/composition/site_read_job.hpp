@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3019-88BC-DC53-BDCB
+// uses-cert: stamp-file GOLD 8033-BD31-D2C6-6789
 /// @file
 /// The read of the release site, as a job of the long worker.
 #pragma once
@@ -18,10 +18,16 @@ namespace composition {
 /// there is nothing to ask again.
 [[nodiscard]] bool settles(api::SiteApprovalOutcome found) noexcept;
 
+/// What the cell holds after a read that found this, over what it held. A
+/// site that could not be reached says nothing about the manifest, so the
+/// last answer of the site is kept.
+[[nodiscard]] api::SiteApprovalOutcome mergedOutcome(
+    api::SiteApprovalOutcome held, api::SiteApprovalOutcome found) noexcept;
+
 /// Reads the manifest once per run and keeps what it found in an atomic
 /// cell. The confirm task and the HTTP server read the cell, and never wait
 /// for the network. Once the outcome settles, a run does nothing.
-// uses-cert: stamp GOLD A99C-815A-E14F-8A86
+// uses-cert: stamp GOLD 997B-F6B1-3552-C6C3
 class SiteReadJob final : public net_shell::IBackgroundJob,
                           public boot::IImageApproval,
                           public api::ISiteApprovalStatus {
