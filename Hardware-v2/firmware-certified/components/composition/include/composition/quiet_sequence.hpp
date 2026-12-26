@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AB9-7860-FFB6-AD0B
+// uses-cert: stamp-file GOLD F646-AA1D-E274-89A7
 /// @file
 /// The ordered switch-off: mute, a short wait on the tick, then the
 /// analog off command. Nothing here blocks the wait.
@@ -20,6 +20,19 @@ namespace composition {
 
 /// How many times a person has asked to listen.
 enum class PlayCount : std::uint32_t {};
+
+/// How many switch-offs have been given a cause; it wraps around.
+enum class OffCount : std::uint16_t {};
+
+/// The last cause and its number, read and written as one.
+// uses-cert: stamp GOLD 932B-BFE2-BA8F-F0C8
+struct OffNote {
+    power::OffCause cause;
+    OffCount count;
+};
+
+static_assert(std::atomic<OffNote>::is_always_lock_free,
+              "a cause and its count must not need a lock");
 
 /// A switch-off asked of the sequence.
 // uses-cert: stamp GOLD EC05-4F32-8F91-4B14
@@ -48,7 +61,7 @@ struct QuietPorts {
 };
 
 /// Idle, or muting until kQuietSettle has passed. Any task may call it.
-// uses-cert: stamp GOLD 155A-D424-B9A2-E473
+// uses-cert: stamp GOLD 6FB8-C103-E732-9A3C
 class QuietSequence final : public core::IPeriodic {
 public:
     /// Takes the ports; touches nothing.
@@ -77,6 +90,9 @@ public:
     /// Why the radio was last switched off.
     [[nodiscard]] power::OffCause lastOff() const noexcept;
 
+    /// The causes noted so far: a change says someone named a switch-off.
+    [[nodiscard]] OffCount offs() const noexcept;
+
     /// The plays so far.
     [[nodiscard]] PlayCount plays() const noexcept;
 
@@ -104,7 +120,7 @@ private:
     QuietPorts ports_;
     std::optional<Muting> muting_;
     Hold hold_{Hold::None};
-    std::atomic<power::OffCause> lastOff_{power::OffCause::None};
+    std::atomic<OffNote> lastOff_{OffNote{power::OffCause::None, {}}};
     std::atomic<PlayCount> plays_{};
     bool seenOff_{false};
     mutable std::mutex mutex_;

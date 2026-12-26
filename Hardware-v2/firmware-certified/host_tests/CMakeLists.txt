@@ -5130,7 +5130,8 @@ target_sources(net_api PRIVATE
 target_sources(net_api PRIVATE
   ../components/net_api/src/output_parse_codec.cpp)
 # ---- ordered switch-off and idle switch-off (audio completo) ----
-add_executable(idle_listening_tests composition/idle_listening_tests.cpp)
+add_executable(idle_listening_tests composition/idle_listening_tests.cpp
+  composition/idle_install_tests.cpp)
 target_include_directories(idle_listening_tests PRIVATE power_core
   platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(idle_listening_tests PRIVATE composition compose_lib
