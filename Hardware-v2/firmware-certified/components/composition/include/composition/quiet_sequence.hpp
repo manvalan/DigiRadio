@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F646-AA1D-E274-89A7
+// uses-cert: stamp-file GOLD C06A-6312-2936-2076
 /// @file
 /// The ordered switch-off: mute, a short wait on the tick, then the
 /// analog off command. Nothing here blocks the wait.
@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <mutex>
 #include <optional>
+#include <type_traits>
 
 #include "commands/command_dispatcher.hpp"
 #include "compose/standby_ledger.hpp"
@@ -25,11 +26,17 @@ enum class PlayCount : std::uint32_t {};
 enum class OffCount : std::uint16_t {};
 
 /// The last cause and its number, read and written as one.
-// uses-cert: stamp GOLD 932B-BFE2-BA8F-F0C8
+// uses-cert: stamp GOLD 1115-AD77-85CC-3807
 struct OffNote {
     power::OffCause cause;
+    /// Always zero: keeps the representation free of padding for the
+    /// compare-exchange, which compares bytes.
+    std::uint8_t noPadding{0};
     OffCount count;
 };
+
+static_assert(std::has_unique_object_representations_v<OffNote>,
+              "the compare-exchange must not see padding bytes");
 
 static_assert(std::atomic<OffNote>::is_always_lock_free,
               "a cause and its count must not need a lock");
@@ -61,7 +68,7 @@ struct QuietPorts {
 };
 
 /// Idle, or muting until kQuietSettle has passed. Any task may call it.
-// uses-cert: stamp GOLD 6FB8-C103-E732-9A3C
+// uses-cert: stamp GOLD B565-9A3B-B280-D8A3
 class QuietSequence final : public core::IPeriodic {
 public:
     /// Takes the ports; touches nothing.
@@ -120,7 +127,7 @@ private:
     QuietPorts ports_;
     std::optional<Muting> muting_;
     Hold hold_{Hold::None};
-    std::atomic<OffNote> lastOff_{OffNote{power::OffCause::None, {}}};
+    std::atomic<OffNote> lastOff_{OffNote{power::OffCause::None, {}, {}}};
     std::atomic<PlayCount> plays_{};
     bool seenOff_{false};
     mutable std::mutex mutex_;

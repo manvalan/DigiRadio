@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 648D-1915-9664-8766
+// uses-cert: stamp-file GOLD 3605-8BC4-7290-1133
 /// @file
 /// Mute, wait on the tick, switch off.
 #include "composition/quiet_sequence.hpp"
@@ -13,13 +13,13 @@ namespace composition {
 static_assert(power::kQuietSettle >= svc::kSourceMuteSettle,
               "the supplies must outlast the slew of the mute");
 
-// uses-cert: stamp GOLD 6856-D889-5707-D98E
+// uses-cert: stamp GOLD BC30-27C8-DC5A-C449
 QuietSequence::QuietSequence(const QuietPorts& ports) noexcept
     : ports_{ports}
 {
 }
 
-// uses-cert: stamp GOLD 5FEF-7B80-922E-024C
+// uses-cert: stamp GOLD CB2C-B0E0-9736-6976
 void QuietSequence::begin(
     const OffRequest& request, core::Instant<core::ms> now)
 {
@@ -36,7 +36,7 @@ void QuietSequence::begin(
     silence();
 }
 
-// uses-cert: stamp GOLD 0759-126A-6281-7E21
+// uses-cert: stamp GOLD EA7E-6905-7699-3DAF
 void QuietSequence::tick(core::Instant<core::ms> now)
 {
     const std::lock_guard held{mutex_};
@@ -60,7 +60,7 @@ void QuietSequence::tick(core::Instant<core::ms> now)
     followSupply(now);
 }
 
-// uses-cert: stamp GOLD DD40-25A2-4B83-6BDC
+// uses-cert: stamp GOLD 5EA4-952E-37C8-6C90
 void QuietSequence::playAsked()
 {
     const std::lock_guard held{mutex_};
@@ -75,43 +75,43 @@ void QuietSequence::playAsked()
     }
 }
 
-// uses-cert: stamp GOLD CAA7-A178-D2A1-FE2E
+// uses-cert: stamp GOLD 35F9-167D-785C-8F73
 void QuietSequence::note(power::OffCause cause) noexcept
 {
     OffNote before = lastOff_.load();
-    OffNote after{cause, {}};
+    OffNote after{cause, {}, {}};
     do {
         after.count = OffCount{static_cast<std::uint16_t>(
             std::to_underlying(before.count) + 1)};
     } while (!lastOff_.compare_exchange_weak(before, after));
 }
 
-// uses-cert: stamp GOLD 4FC6-C8A3-FDA2-F86F
+// uses-cert: stamp GOLD 31D7-2233-22A8-A7AE
 bool QuietSequence::stopping() const
 {
     const std::lock_guard held{mutex_};
     return muting_.has_value();
 }
 
-// uses-cert: stamp GOLD 9AA9-3B71-4B5F-0772
+// uses-cert: stamp GOLD BFE8-A182-E94E-B8D7
 power::OffCause QuietSequence::lastOff() const noexcept
 {
     return lastOff_.load().cause;
 }
 
-// uses-cert: stamp GOLD A1DC-E3CA-6F65-615B
+// uses-cert: stamp GOLD C740-EE02-041B-5AD9
 OffCount QuietSequence::offs() const noexcept
 {
     return lastOff_.load().count;
 }
 
-// uses-cert: stamp GOLD E8BF-17A5-B63E-8E40
+// uses-cert: stamp GOLD 05D7-A62D-62D6-1321
 PlayCount QuietSequence::plays() const noexcept
 {
     return plays_;
 }
 
-// uses-cert: stamp GOLD E921-3170-C4F4-78C9
+// uses-cert: stamp GOLD EFFF-3CE3-BE00-0810
 void QuietSequence::silence()
 {
     // Held first: from here on nothing opens the sound.
@@ -125,7 +125,7 @@ void QuietSequence::silence()
     hold_ = ports_.output.enter() ? Hold::Ours : Hold::None;
 }
 
-// uses-cert: stamp GOLD 83EF-7E41-8377-74DC
+// uses-cert: stamp GOLD BFCA-7324-0B76-66CB
 void QuietSequence::followSupply(core::Instant<core::ms> now)
 {
     const power::AnalogState domain = ports_.control.state(now).state;
@@ -137,7 +137,7 @@ void QuietSequence::followSupply(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 21CB-C263-3DF8-BE5E
+// uses-cert: stamp GOLD F819-0BDE-058A-6A72
 void QuietSequence::cut(
     const OffRequest& request, core::Instant<core::ms> now)
 {
