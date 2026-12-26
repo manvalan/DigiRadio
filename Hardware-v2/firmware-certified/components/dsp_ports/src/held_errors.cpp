@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD F691-5E05-63F4-475F
+// uses-cert: stamp-file GOLD EB05-B7CA-AAA0-3867
 /// @file
 /// The held sounds of the DSP task, as the services name them.
 
 #include "dsp_ports/held_errors.hpp"
 
 #include <array>
+#include <cstddef>
 #include <utility>
 
 namespace dsp_ports {
@@ -22,7 +23,34 @@ static_assert(kHeldSources.size()
                       - std::to_underlying(dsp::DspError::HeldStopping) + 1,
               "every held error needs its failure");
 
+/// The same, as the sink of the profiles names them.
+constexpr std::array kHeldSinks{svc::SinkError::HeldStopping,
+    svc::SinkError::HeldSleepFade, svc::SinkError::HeldDspDownload,
+    svc::SinkError::HeldOta, svc::SinkError::HeldRestart,
+    svc::SinkError::HeldStandby};
+
+static_assert(kHeldSinks.size() == kHeldSources.size(),
+              "every held error needs its failure of the sink");
+
+/// The place of a held cause among the held ones; nothing for another.
+// uses-cert: stamp GOLD ABBF-3B2A-E5C7-7364
+std::optional<std::size_t> heldIndexOf(dsp::DspError cause) noexcept
+{
+    if (cause < dsp::DspError::HeldStopping) {
+        return std::nullopt;
+    }
+    return static_cast<std::size_t>(std::to_underlying(cause)
+        - std::to_underlying(dsp::DspError::HeldStopping));
+}
+
 }  // namespace
+
+// uses-cert: stamp GOLD AA7D-4BC0-093F-ED5E
+std::optional<svc::SinkError> heldSinkErrorOf(dsp::DspError cause) noexcept
+{
+    return heldIndexOf(cause).transform(
+        [](std::size_t index) { return kHeldSinks.at(index); });
+}
 
 // uses-cert: stamp GOLD 104D-0FB3-B8D4-4D32
 std::optional<svc::SourceError> heldSourceErrorOf(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E24-39D9-C100-EB66
+// uses-cert: stamp-file GOLD AAD6-3435-F957-895D
 /// @file
 /// Changes to the profile of the source in use.
 
@@ -9,7 +9,7 @@ namespace svc {
 namespace {
 
 /// What a failure of the sink is to who asked for the change.
-// uses-cert: stamp GOLD 9357-06DF-0893-8FAE
+// uses-cert: stamp GOLD 31F5-B298-0FF5-AAF3
 ProfileEditError editErrorOf(SinkError error)
 {
     switch (error) {
@@ -23,6 +23,9 @@ ProfileEditError editErrorOf(SinkError error)
         return ProfileEditError::Rejected;
     case SinkError::Failed:
         break;
+    default:
+        return isHeld(error) ? ProfileEditError::Held
+                             : ProfileEditError::Failed;
     }
     return ProfileEditError::Failed;
 }

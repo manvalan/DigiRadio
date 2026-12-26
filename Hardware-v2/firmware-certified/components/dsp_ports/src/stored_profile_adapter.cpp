@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03EF-1CC0-3B1A-0026
+// uses-cert: stamp-file GOLD 39A7-9D60-C8A3-85AE
 /// @file
 /// The saved audio profile, applied again over the DSP task.
 
@@ -48,7 +48,7 @@ api::PortFailure failureOfRoute(svc::SourceError cause)
 }
 
 /// What the HTTP layer is told about a sound that was not written.
-// uses-cert: stamp GOLD A329-CE67-7FC7-9D0B
+// uses-cert: stamp GOLD A974-C325-239B-9252
 api::PortFailure failureOfSound(svc::SinkError cause)
 {
     switch (cause) {
@@ -62,6 +62,9 @@ api::PortFailure failureOfSound(svc::SinkError cause)
         return api::PortFailure::Rejected;
     case svc::SinkError::Failed:
         break;
+    default:
+        return api::heldFailureOf(cause).value_or(
+            api::PortFailure::Unavailable);
     }
     return api::PortFailure::Unavailable;
 }
