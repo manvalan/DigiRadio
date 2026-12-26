@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF25-F0CC-7484-45BB
+// uses-cert: stamp-file GOLD 8119-B1FE-9588-A228
 /// @file
 /// The button after the boot, as one step of the services loop.
 #pragma once
@@ -19,7 +19,7 @@ namespace button {
 /// over and the button reads released, then turns every touch into the
 /// toggle. After lost edges it waits for a released button with no edge for
 /// a whole round, so it never makes up a gesture.
-// uses-cert: stamp GOLD E143-47F5-71D4-94F7
+// uses-cert: stamp GOLD 96DC-84A6-70A4-00FB
 class ButtonJob final : public core::IPeriodic, public IButtonReport {
 public:
     /// Both must outlive the job.
@@ -37,6 +37,9 @@ public:
 
     /// Times edges were lost.
     [[nodiscard]] std::uint32_t overflows() const noexcept override;
+
+    /// Whether the interrupt is armed and touches are read.
+    [[nodiscard]] bool armed() const noexcept override;
 
 private:
     /// Where the job stands.
@@ -68,7 +71,7 @@ private:
     PowerToggle& toggle_;
     std::atomic<const boot::IButton*> key_{nullptr};
     GestureReader reader_;
-    Phase phase_{Phase::Unarmed};
+    std::atomic<Phase> phase_{Phase::Unarmed};
     std::atomic<ToggleOutcome> last_{ToggleOutcome::None};
     std::atomic<std::uint32_t> overflows_{0};
 };
