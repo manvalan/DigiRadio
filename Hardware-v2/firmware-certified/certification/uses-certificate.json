@@ -22,7 +22,7 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4174
+      "gold": 4175
     },
     "class": {
       "gold": 4745
@@ -85123,11 +85123,11 @@
       "language": "cpp",
       "lines": [
         2,
-        40
+        32
       ],
-      "sha256": "92a3e848ec9168fac37781775021898bcbe917867676bf545128e27eb4503cf0",
+      "sha256": "ddcf40046e90d87671a3778f7ae639868e527946a95dbb0159eda167b3ff53d6",
       "metrics": {
-        "length_lines": 39,
+        "length_lines": 31,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -85138,7 +85138,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9DFF-D147-EE79-C7B8",
+      "stamp": "99BB-603C-CE37-B914",
       "children": []
     },
     {
@@ -238543,6 +238543,31 @@
     },
     {
       "kind": "module",
+      "name": "components/platform_core/include/platform/platform_error_names.hpp",
+      "path": "components/platform_core/include/platform/platform_error_names.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        27
+      ],
+      "sha256": "523fd747eaaeb8d0f53bbb4784c67834de133b6bbafdcf59c422364b5f94658e",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 80,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8929-09E8-092D-C359",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/platform_core/include/platform/power_epoch_source.hpp",
       "path": "components/platform_core/include/platform/power_epoch_source.hpp",
       "language": "cpp",
@@ -375471,8 +375496,8 @@
       "path": "components/storage_core/include/storage/format_progress.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        72
+        2,
+        80
       ],
       "sha256": "1f6609446b8401df8dce00ed0aecbb0b263c87e2fe5976d3f20562aec18ce96c",
       "metrics": {
@@ -375495,8 +375520,8 @@
           "path": "components/storage_core/include/storage/format_progress.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            46
+            19,
+            52
           ],
           "sha256": "3637057fef551451cdde15a76b961c1bbd6132540eeb9d194517ac4d3b3deb48",
           "metrics": {
@@ -375520,8 +375545,8 @@
               "path": "components/storage_core/include/storage/format_progress.hpp",
               "language": "cpp",
               "lines": [
-                21,
-                27
+                24,
+                30
               ],
               "sha256": "d0d73aa2112db97bd73e6e1b4ee3fe5a74e0c343ff5a2f310afe1b7327fec307",
               "metrics": {
@@ -375555,8 +375580,8 @@
               "path": "components/storage_core/include/storage/format_progress.hpp",
               "language": "cpp",
               "lines": [
-                30,
-                30
+                34,
+                34
               ],
               "sha256": "1f4ce389bf6f9373d5a10b87f314dd75ef11765c2e2533542e8538ca29df3e68",
               "metrics": {
@@ -375590,8 +375615,8 @@
               "path": "components/storage_core/include/storage/format_progress.hpp",
               "language": "cpp",
               "lines": [
-                33,
-                33
+                38,
+                38
               ],
               "sha256": "588d564cffbff22457579b60db381546d3819e1c6a1c280acd3fb9242be67d38",
               "metrics": {
@@ -375625,8 +375650,8 @@
               "path": "components/storage_core/include/storage/format_progress.hpp",
               "language": "cpp",
               "lines": [
-                39,
-                42
+                45,
+                48
               ],
               "sha256": "151c77434fcf51c74e433f51556d7b610629fa0e9c61a4ff4366eb87853b8b20",
               "metrics": {
@@ -375662,8 +375687,8 @@
           "path": "components/storage_core/include/storage/format_progress.hpp",
           "language": "cpp",
           "lines": [
-            49,
-            62
+            56,
+            69
           ],
           "sha256": "b7a216ab0ab93218fcb74dbc5408eb2baf5441c1f3dafc5350a9059be5fe3aee",
           "metrics": {
@@ -375688,8 +375713,8 @@
           "path": "components/storage_core/include/storage/format_progress.hpp",
           "language": "cpp",
           "lines": [
-            65,
-            70
+            73,
+            78
           ],
           "sha256": "f2779899e0eafcadb4226b461cf1aecc3206c7995cc40df479aec40075df6f02",
           "metrics": {
@@ -375847,7 +375872,7 @@
       "language": "cpp",
       "lines": [
         2,
-        71
+        72
       ],
       "sha256": "601d544b6c77121d89e65c638085e841ad23e0ea87b52499cff9f6da85c74eef",
       "metrics": {
@@ -375871,7 +375896,7 @@
           "language": "cpp",
           "lines": [
             20,
-            69
+            70
           ],
           "sha256": "920e442c234e1e61fbd0515a13153b8db309afe36856738fb0a25988e33204d8",
           "metrics": {
@@ -376070,8 +376095,8 @@
               "path": "components/storage_core/include/storage/fs_access.hpp",
               "language": "cpp",
               "lines": [
-                61,
-                64
+                62,
+                65
               ],
               "sha256": "08abdb32df5c8b0f52e1fe50559686f27685a0ead4a20fca4e15c3f20231f4e6",
               "metrics": {
@@ -377831,7 +377856,7 @@
       "language": "cpp",
       "lines": [
         2,
-        63
+        65
       ],
       "sha256": "6dc502daecef010c65d4f078705f487e3d98876528628635048a682ca643ca18",
       "metrics": {
@@ -377855,7 +377880,7 @@
           "language": "cpp",
           "lines": [
             15,
-            61
+            63
           ],
           "sha256": "8f7759bb869c3db0681035a2abf54ff2e1b9bb3f87a6c5c6269afe3a0419abc4",
           "metrics": {
@@ -377914,8 +377939,8 @@
               "path": "components/storage_core/include/storage/snapshot_box.hpp",
               "language": "cpp",
               "lines": [
-                26,
-                30
+                27,
+                31
               ],
               "sha256": "6527f64a4c327bb41570d2ab54876b22a317100dc5c29b785b59f13b140a4e5e",
               "metrics": {
@@ -377949,8 +377974,8 @@
               "path": "components/storage_core/include/storage/snapshot_box.hpp",
               "language": "cpp",
               "lines": [
-                33,
-                37
+                35,
+                39
               ],
               "sha256": "c1c4ede30790dc2f911dcbdd929be5f78bcbf0b5ef896c65120ba84423453dd0",
               "metrics": {
@@ -377984,8 +378009,8 @@
               "path": "components/storage_core/include/storage/snapshot_box.hpp",
               "language": "cpp",
               "lines": [
-                41,
-                45
+                43,
+                47
               ],
               "sha256": "5f88f6e0341ccacbfe63ae647f5e3b66d68f884ee2f07d9122465e08557a327d",
               "metrics": {
@@ -378019,8 +378044,8 @@
               "path": "components/storage_core/include/storage/snapshot_box.hpp",
               "language": "cpp",
               "lines": [
-                49,
-                55
+                51,
+                57
               ],
               "sha256": "a0f1ad42e1e7a5a890c4e9e21677f1127a50aa8041323d342b0384afec9f8221",
               "metrics": {
@@ -387295,7 +387320,7 @@
       "language": "cpp",
       "lines": [
         2,
-        42
+        43
       ],
       "sha256": "3afd173f1775a201fc665f7497ceaf42f883d1fa7645807bb986d8363c749961",
       "metrics": {
@@ -387319,7 +387344,7 @@
           "language": "cpp",
           "lines": [
             23,
-            40
+            41
           ],
           "sha256": "8f6257cb070376f166c64cc655425d82814e3b6ab1460b8b10ade47da931063e",
           "metrics": {
@@ -387355,8 +387380,8 @@
               "path": "components/storage_health/include/storage_health/fs_health_section.hpp",
               "language": "cpp",
               "lines": [
-                26,
-                30
+                27,
+                31
               ],
               "sha256": "2f7302b30a1fae1061c6f385bb80ff5854ceda784695fc2629166ff3111a5b98",
               "metrics": {
@@ -387608,7 +387633,7 @@
       "language": "cpp",
       "lines": [
         2,
-        126
+        129
       ],
       "sha256": "b689dba99fab833e7c0e9cbf36fac85360f501de67dce028e2fdb56338bc4cbf",
       "metrics": {
@@ -387736,8 +387761,8 @@
           "path": "components/storage_health/src/fs_health_section.cpp",
           "language": "cpp",
           "lines": [
-            56,
-            66
+            57,
+            67
           ],
           "sha256": "b872492fb752448238d9cdc18e83390dc249430b8dbf347ffa726a3838418cea",
           "metrics": {
@@ -387771,8 +387796,8 @@
           "path": "components/storage_health/src/fs_health_section.cpp",
           "language": "cpp",
           "lines": [
-            69,
-            79
+            71,
+            81
           ],
           "sha256": "7f1ef069ba8b7ace74040827cd5e09b1037c9de0fc30e89c98936f86729a0337",
           "metrics": {
@@ -387806,8 +387831,8 @@
           "path": "components/storage_health/src/fs_health_section.cpp",
           "language": "cpp",
           "lines": [
-            82,
-            92
+            85,
+            95
           ],
           "sha256": "fd2ab63907d614b99112a2d6652986d2744e93700cb0bab9373588b395c3a5fd",
           "metrics": {
@@ -387841,8 +387866,8 @@
           "path": "components/storage_health/src/fs_health_section.cpp",
           "language": "cpp",
           "lines": [
-            97,
-            111
+            100,
+            114
           ],
           "sha256": "4d9fc77a54c6a779d135a6359747bd8f3e278109824a83832d2db64e9cf5c824",
           "metrics": {
@@ -387876,8 +387901,8 @@
           "path": "components/storage_health/src/fs_health_section.cpp",
           "language": "cpp",
           "lines": [
-            114,
-            124
+            117,
+            127
           ],
           "sha256": "88731a340b1fcd4a815ebf6ec8d9486779cd0a93e079375e7ba0329d64a0a58e",
           "metrics": {
@@ -387895,8 +387920,8 @@
               "path": "components/storage_health/src/fs_health_section.cpp",
               "language": "cpp",
               "lines": [
-                114,
-                117
+                117,
+                120
               ],
               "sha256": "6c78e17a9f04b1a9cf03df6599585105fe0fb2042f66f72a96ab8f9e0c99ce22",
               "metrics": {
@@ -387930,8 +387955,8 @@
               "path": "components/storage_health/src/fs_health_section.cpp",
               "language": "cpp",
               "lines": [
-                120,
-                124
+                123,
+                127
               ],
               "sha256": "055369ed6d035e81e8619b38ccbccde9a4e6365845b50df539fc82cd43345670",
               "metrics": {
@@ -392900,7 +392925,7 @@
       "language": "cpp",
       "lines": [
         2,
-        292
+        297
       ],
       "sha256": "96083f5369deade7f3009702b07610bdc02f92d6d63503b04182f803ee08b0ad",
       "metrics": {
@@ -392993,8 +393018,8 @@
           "path": "components/storage_shell/src/littlefs_volume.cpp",
           "language": "cpp",
           "lines": [
-            53,
-            58
+            54,
+            59
           ],
           "sha256": "e01e92ddb19a8e8a4c0cd9315e399bc1d46c7df4fbbacaae54a167a2ca00c5d9",
           "metrics": {
@@ -393028,8 +393053,8 @@
           "path": "components/storage_shell/src/littlefs_volume.cpp",
           "language": "cpp",
           "lines": [
-            61,
-            78
+            63,
+            83
           ],
           "sha256": "f12644632db2ec29380a880a8668e7d4467a9c3a5561a33ffd93077ad3b4ac4e",
           "metrics": {
@@ -393053,8 +393078,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                64,
-                64
+                67,
+                67
               ],
               "sha256": "84637d7890a354dab8820e2f7ef4e2df338bcb72e518e508f8bac05a644c05c5",
               "metrics": {
@@ -393088,8 +393113,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                67,
-                67
+                71,
+                71
               ],
               "sha256": "ab545f46960422e642ce7dc9a008e7ab9b71e38f30f12eb125e3c3fc035a2366",
               "metrics": {
@@ -393123,8 +393148,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                70,
-                73
+                75,
+                78
               ],
               "sha256": "1cf65ea853c264038f92f86115222df05d5b77c04cc8dd7b411814851cc56b11",
               "metrics": {
@@ -393160,8 +393185,8 @@
           "path": "components/storage_shell/src/littlefs_volume.cpp",
           "language": "cpp",
           "lines": [
-            82,
-            101
+            87,
+            106
           ],
           "sha256": "cc6a72dbb556bf21a62681615b50af52ecb0f0858ca08da7f8551a8c1d6b8612",
           "metrics": {
@@ -393185,8 +393210,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                86,
-                90
+                91,
+                95
               ],
               "sha256": "54304b9fbf37dcf75263f75af19b98195f1183428ae3ee4727406061cd70f139",
               "metrics": {
@@ -393220,8 +393245,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                94,
-                94
+                99,
+                99
               ],
               "sha256": "c7e94512fa51c0b5be72c7a16ebb7476aaaa828a176ba3bdae63de4cf5ac6626",
               "metrics": {
@@ -393257,8 +393282,8 @@
           "path": "components/storage_shell/src/littlefs_volume.cpp",
           "language": "cpp",
           "lines": [
-            105,
-            131
+            110,
+            136
           ],
           "sha256": "af1ef9c0e24f5582642bef28d5b67b440c149aba2ac909e54615cd14dd5a2439",
           "metrics": {
@@ -393282,8 +393307,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                109,
-                113
+                114,
+                118
               ],
               "sha256": "8b92b9d9b48ff18e03f8c68fa85b7a7cc510b9b8417d1eb88b75983740a5caa0",
               "metrics": {
@@ -393317,8 +393342,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                117,
-                126
+                122,
+                131
               ],
               "sha256": "bb897fde97e46aeac543ac838bc52c23ec32d2e75d1f52b811b74711be6940eb",
               "metrics": {
@@ -393354,8 +393379,8 @@
           "path": "components/storage_shell/src/littlefs_volume.cpp",
           "language": "cpp",
           "lines": [
-            136,
-            280
+            141,
+            285
           ],
           "sha256": "62bb9f67835cb86c0790d1b7fbb8b1173814dcfbf0f092b39fabb94d2e838763",
           "metrics": {
@@ -393373,8 +393398,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                136,
-                143
+                141,
+                148
               ],
               "sha256": "e627b2a2c94e70185c20e4644e77926c0a4affd618fef919407ab9e08053211d",
               "metrics": {
@@ -393408,8 +393433,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                146,
-                160
+                151,
+                165
               ],
               "sha256": "ceadfd0a72f6e4f753c6d066c25d7cb38781b798239ec3809cdc4248ef26e103",
               "metrics": {
@@ -393443,8 +393468,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                163,
-                176
+                168,
+                181
               ],
               "sha256": "97c923af417b383b42eca3b02ea4108eca89fbacd66193cd3acc694098bf939a",
               "metrics": {
@@ -393478,8 +393503,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                179,
-                187
+                184,
+                192
               ],
               "sha256": "65d3b7d671d9c50bab65d4490cbb29c2f642773b8fdf70b00e5c18554e6f63e8",
               "metrics": {
@@ -393513,8 +393538,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                190,
-                199
+                195,
+                204
               ],
               "sha256": "513aa7b8ba5d1522dde895082710ab10b0a5ffec5005559561c65f6b7012ee04",
               "metrics": {
@@ -393548,8 +393573,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                202,
-                208
+                207,
+                213
               ],
               "sha256": "27dd7f3b608b80c79399cc19674cd8173454cb3c8d869ae922eee434b67c50ca",
               "metrics": {
@@ -393583,8 +393608,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                212,
-                221
+                217,
+                226
               ],
               "sha256": "11e4cf5c6dcfe62f43e6ba91ac1d2cbd81686588cc5b2d963b0c1e4d12dae0e7",
               "metrics": {
@@ -393618,8 +393643,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                224,
-                230
+                229,
+                235
               ],
               "sha256": "a15d44661cd52c4138e676c565a9f292be3a4a082cc301462938746e7d01d859",
               "metrics": {
@@ -393653,8 +393678,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                233,
-                243
+                238,
+                248
               ],
               "sha256": "5d8556d0e2a1912c7414e7813348392f8616348699a0975b8c839a4b8d9e1f17",
               "metrics": {
@@ -393688,8 +393713,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                246,
-                257
+                251,
+                262
               ],
               "sha256": "a2aaf8e038e6b9acaa18e69976372aa5a1bdc273b87a84bcdc489b28c9a26dc0",
               "metrics": {
@@ -393723,8 +393748,8 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                260,
-                280
+                265,
+                285
               ],
               "sha256": "6cb535b570058fe2424a2c2b2d9a5b1499b4c1d4bbcec42fb7011f37e67bbc9c",
               "metrics": {
@@ -393760,8 +393785,8 @@
           "path": "components/storage_shell/src/littlefs_volume.cpp",
           "language": "cpp",
           "lines": [
-            284,
-            289
+            289,
+            294
           ],
           "sha256": "7e994707a5417d6e5ac38b115d29d4a45f001bb9d849b3f116ec3ae40243b94c",
           "metrics": {
@@ -833268,8 +833293,8 @@
       "path": "host_tests/storage_core/format_progress_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        64
+        2,
+        69
       ],
       "sha256": "f5a1c7bedd0024ad2de292d3b13411e65ebc00c43a3b717aafac9863bd1fc0d7",
       "metrics": {
@@ -833292,8 +833317,8 @@
           "path": "host_tests/storage_core/format_progress_tests.cpp",
           "language": "cpp",
           "lines": [
-            19,
-            24
+            21,
+            26
           ],
           "sha256": "26db494f42ce7245711593909dcd776c9b6e69456e70e3b30979cff2effd3dc2",
           "metrics": {
@@ -833327,8 +833352,8 @@
           "path": "host_tests/storage_core/format_progress_tests.cpp",
           "language": "cpp",
           "lines": [
-            26,
-            30
+            29,
+            33
           ],
           "sha256": "c4642458989119363f6a7680d27c1f79a8916d3bf30697d6664a7711b2398e2b",
           "metrics": {
@@ -833362,8 +833387,8 @@
           "path": "host_tests/storage_core/format_progress_tests.cpp",
           "language": "cpp",
           "lines": [
-            33,
-            39
+            37,
+            43
           ],
           "sha256": "055674eb793b3f08f8515d7930c86b501dd8d7bfeb6c44219d40710f281437b2",
           "metrics": {
@@ -833397,8 +833422,8 @@
           "path": "host_tests/storage_core/format_progress_tests.cpp",
           "language": "cpp",
           "lines": [
-            43,
-            62
+            48,
+            67
           ],
           "sha256": "12afd8ce2e5eef7990a74ae08384e4649d9a57fe96488eda06d8abe97aab1edf",
           "metrics": {
@@ -843469,7 +843494,7 @@
       "language": "cpp",
       "lines": [
         2,
-        277
+        282
       ],
       "sha256": "7200302c1d936afa36b57d3aeb312069711f27e8270ac87b4609aa970a48a7fb",
       "metrics": {
@@ -843492,8 +843517,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            39,
-            45
+            40,
+            47
           ],
           "sha256": "6797b4a23241668834d96d12227b89a5f2ec69a83cfb1d36c3fca7b9059b3dbc",
           "metrics": {
@@ -843517,8 +843542,8 @@
               "path": "host_tests/storage_health/fs_health_tests.cpp",
               "language": "cpp",
               "lines": [
-                41,
-                41
+                43,
+                43
               ],
               "sha256": "bcf6d4a29d09cc69175bf538789ffa04a1d4d681f90bd439e7bce8014e37b9aa",
               "metrics": {
@@ -843554,8 +843579,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            48,
-            54
+            51,
+            57
           ],
           "sha256": "13d01d7fdef5766babb68d73c7ddf4a6629d8aefd7f7d794352b363a2a3aab33",
           "metrics": {
@@ -843580,8 +843605,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            58,
-            89
+            61,
+            92
           ],
           "sha256": "76601a507ebb7974179d6cad04905fc62e92f17e07db02c300434a333eed28a3",
           "metrics": {
@@ -843605,8 +843630,8 @@
               "path": "host_tests/storage_health/fs_health_tests.cpp",
               "language": "cpp",
               "lines": [
-                60,
-                64
+                63,
+                67
               ],
               "sha256": "0e9b4a369408c25b527ff67c3ba81e0eec4348e400b7ca51b88bf9a3591e5976",
               "metrics": {
@@ -843640,8 +843665,8 @@
               "path": "host_tests/storage_health/fs_health_tests.cpp",
               "language": "cpp",
               "lines": [
-                67,
-                72
+                70,
+                75
               ],
               "sha256": "dd53962e39eb3b68bbedf40f9ee8323e7e39ce0977da18c4e69ee48b72476a26",
               "metrics": {
@@ -843675,8 +843700,8 @@
               "path": "host_tests/storage_health/fs_health_tests.cpp",
               "language": "cpp",
               "lines": [
-                76,
-                80
+                79,
+                83
               ],
               "sha256": "ef848940ea0d1a2e3c9b65c25de2c4a78b7a56ac472daa46caf363c17ce6f97b",
               "metrics": {
@@ -843712,8 +843737,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            92,
-            103
+            95,
+            106
           ],
           "sha256": "cf2e200c35ea60ce55a592d1f543207e4ac87e019f8ca808585270ced94c0d13",
           "metrics": {
@@ -843747,8 +843772,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            106,
-            115
+            109,
+            118
           ],
           "sha256": "f3b069f1afc8bda155f23fd8673713387b618ca1143d9802194115f68a0d9c7d",
           "metrics": {
@@ -843782,8 +843807,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            118,
-            134
+            121,
+            137
           ],
           "sha256": "9dad1557e348f595fa5e666d6d3c8018d49d4403e8d3945dd397a126ee469e2c",
           "metrics": {
@@ -843817,8 +843842,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            138,
-            154
+            142,
+            158
           ],
           "sha256": "7376fc2e1497774b4c8834ad96cb35b0ecad475fd87e4acd2845e17430798eb0",
           "metrics": {
@@ -843852,8 +843877,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            157,
-            165
+            162,
+            170
           ],
           "sha256": "c79ad7d13677293ad83c32ef86d20acc4a0219b50445c90157a5f521ee5a0b22",
           "metrics": {
@@ -843887,8 +843912,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            168,
-            174
+            173,
+            179
           ],
           "sha256": "65830f6f83d108870ce1dea5d81e5a66deed4591f6a71bca32ddeb230da5c6c2",
           "metrics": {
@@ -843922,8 +843947,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            177,
-            186
+            182,
+            191
           ],
           "sha256": "e06b0cf573c49d0449a4f9eccce17e3596f4529eeecde8f4aeb1c3714d378433",
           "metrics": {
@@ -843957,8 +843982,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            189,
-            196
+            194,
+            201
           ],
           "sha256": "458ac984567424258937a0c55b53ca3b89e7067727c76d5a8e91d097529d5a25",
           "metrics": {
@@ -843992,8 +844017,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            199,
-            211
+            204,
+            216
           ],
           "sha256": "90a7171a598791a29edee1fee10618c4ab2182790a533f3169951bf2285a2262",
           "metrics": {
@@ -844027,8 +844052,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            215,
-            220
+            220,
+            225
           ],
           "sha256": "18e0f4262179443758375e2ca68071d1df7fcb2b174ecf479aae3dc8c49bffce",
           "metrics": {
@@ -844052,8 +844077,8 @@
               "path": "host_tests/storage_health/fs_health_tests.cpp",
               "language": "cpp",
               "lines": [
-                218,
-                218
+                223,
+                223
               ],
               "sha256": "3b45b684a73aade3d161ee30a7619da11921ccb0ec1ac2790221af5b33e617df",
               "metrics": {
@@ -844089,8 +844114,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            223,
-            230
+            228,
+            235
           ],
           "sha256": "380896cd89d1a3189559e8a1ca389bdd58bfe7e812db03713cb719a309ba8265",
           "metrics": {
@@ -844124,8 +844149,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            233,
-            245
+            238,
+            250
           ],
           "sha256": "ea54ab6638b2e9264b408b6967eae86c16cc0abd7a168b29b47d2f19b3f103a4",
           "metrics": {
@@ -844159,8 +844184,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            248,
-            261
+            253,
+            266
           ],
           "sha256": "2a2d5da16cfe139539baf2b8e9765a91f180634d836dcd9a214f6499849aa207",
           "metrics": {
@@ -844194,8 +844219,8 @@
           "path": "host_tests/storage_health/fs_health_tests.cpp",
           "language": "cpp",
           "lines": [
-            264,
-            275
+            269,
+            280
           ],
           "sha256": "28dd66b66c7a6c3b11cb8c780a59d44e1452ca6c5a348286e28d05e2d201d1c4",
           "metrics": {
@@ -846156,7 +846181,7 @@
       "language": "cpp",
       "lines": [
         2,
-        180
+        182
       ],
       "sha256": "cc380346f7ad0b49c912f3fa1e370b392b6ad81cb6adaaf590f82b1825709531",
       "metrics": {
@@ -846317,8 +846342,8 @@
           "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
           "language": "cpp",
           "lines": [
-            62,
-            71
+            63,
+            73
           ],
           "sha256": "1495d564744fe1ea3f9dca3556e1378e0802fce77eb4394050e384849c2b0441",
           "metrics": {
@@ -846339,7 +846364,7 @@
               "value": 1,
               "threshold": 0,
               "operator": "==",
-              "line": 62,
+              "line": 63,
               "suppressed": false
             }
           ],
@@ -846354,8 +846379,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                64,
-                67
+                66,
+                69
               ],
               "sha256": "c7c18f3f3bc47e6d2a6e1bca82a72dcb7ae51baaff4d57a3c4313a3ce83beaca",
               "metrics": {
@@ -846385,7 +846410,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 64,
+                  "line": 66,
                   "suppressed": false
                 }
               ],
@@ -846403,8 +846428,8 @@
           "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
           "language": "cpp",
           "lines": [
-            75,
-            144
+            77,
+            146
           ],
           "sha256": "a208b71d7257785c22bbc36152dd70f0542d25f101f01bab8a46caa7495710b8",
           "metrics": {
@@ -846425,7 +846450,7 @@
               "value": 13,
               "threshold": 0,
               "operator": "==",
-              "line": 75,
+              "line": 77,
               "suppressed": false
             }
           ],
@@ -846440,8 +846465,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                78,
-                82
+                80,
+                84
               ],
               "sha256": "a3169b40365de90bb1bb32fd01def69f0af9dbdbe3f8e2d2bd92bf7a25c0b3ee",
               "metrics": {
@@ -846471,7 +846496,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 78,
+                  "line": 80,
                   "suppressed": false
                 }
               ],
@@ -846487,8 +846512,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                85,
-                92
+                87,
+                94
               ],
               "sha256": "751c71b394931f226f761b46b05adc67dd36bc1d1e79c27c738ac88825f7e264",
               "metrics": {
@@ -846518,7 +846543,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 85,
+                  "line": 87,
                   "suppressed": false
                 }
               ],
@@ -846534,8 +846559,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                95,
-                105
+                97,
+                107
               ],
               "sha256": "444003bf6462d1740ef5ef27ee77b97124d792525cd60fe0d0c825b33ad1744b",
               "metrics": {
@@ -846565,7 +846590,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 95,
+                  "line": 97,
                   "suppressed": false
                 }
               ],
@@ -846581,8 +846606,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                108,
-                113
+                110,
+                115
               ],
               "sha256": "20e8253de4a35eea870fc96035840031477f97cf41643aea4875425481d800ed",
               "metrics": {
@@ -846612,7 +846637,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 108,
+                  "line": 110,
                   "suppressed": false
                 }
               ],
@@ -846628,8 +846653,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                116,
-                121
+                118,
+                123
               ],
               "sha256": "2a6158ee714a62d4a3d0aa2d9f6d4e80b05518441a6718ac12bc7f63bc8113f4",
               "metrics": {
@@ -846659,7 +846684,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 116,
+                  "line": 118,
                   "suppressed": false
                 }
               ],
@@ -846675,8 +846700,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                124,
-                129
+                126,
+                131
               ],
               "sha256": "df913c2c69dbadf067bc8d31b67a5e5aab9bcd63d44ddf61cf687de3fbf70f76",
               "metrics": {
@@ -846706,7 +846731,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 124,
+                  "line": 126,
                   "suppressed": false
                 }
               ],
@@ -846722,8 +846747,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                132,
-                136
+                134,
+                138
               ],
               "sha256": "e9f813ad312cd267372ddc8a48c0f0c1a68d550890797fb734aac0e39517716a",
               "metrics": {
@@ -846753,7 +846778,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 132,
+                  "line": 134,
                   "suppressed": false
                 }
               ],
@@ -846771,8 +846796,8 @@
           "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
           "language": "cpp",
           "lines": [
-            148,
-            164
+            150,
+            166
           ],
           "sha256": "6b02d31cbcaeec937d5b0293194666ad9d674a37f1128478b213cfe05e5c115c",
           "metrics": {
@@ -846793,7 +846818,7 @@
               "value": 3,
               "threshold": 0,
               "operator": "==",
-              "line": 148,
+              "line": 150,
               "suppressed": false
             }
           ],
@@ -846808,8 +846833,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                151,
-                151
+                153,
+                153
               ],
               "sha256": "a4f0b55d1b3ab83d80153a8bcb15cef0b0767d17283eef832e687fc5e8727830",
               "metrics": {
@@ -846839,7 +846864,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 151,
+                  "line": 153,
                   "suppressed": false
                 }
               ],
@@ -846855,8 +846880,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                154,
-                158
+                156,
+                160
               ],
               "sha256": "56a81e8b2b2c11141ff530133e9438bcbb9ffd266f85acfc7b667bc99656f87f",
               "metrics": {
@@ -846886,7 +846911,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 154,
+                  "line": 156,
                   "suppressed": false
                 }
               ],
@@ -846904,8 +846929,8 @@
           "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
           "language": "cpp",
           "lines": [
-            168,
-            178
+            170,
+            180
           ],
           "sha256": "5fdd925b4be0af8e46301deb96a0b00802b75529a2d423e80df0c6f3919e09f6",
           "metrics": {
@@ -846926,7 +846951,7 @@
               "value": 2,
               "threshold": 0,
               "operator": "==",
-              "line": 168,
+              "line": 170,
               "suppressed": false
             }
           ],
@@ -846941,8 +846966,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                171,
-                171
+                173,
+                173
               ],
               "sha256": "c6da200983a37e0ba8abb879acf20053924145cbfd2833851e7959eb53d1583f",
               "metrics": {
@@ -846972,7 +846997,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 171,
+                  "line": 173,
                   "suppressed": false
                 }
               ],
@@ -846988,8 +847013,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                174,
-                174
+                176,
+                176
               ],
               "sha256": "3c8a64660f37cc8bad0cdc9c48721e95be2d62ea3948d29c12d08f17711bbf0d",
               "metrics": {
@@ -847019,7 +847044,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 174,
+                  "line": 176,
                   "suppressed": false
                 }
               ],
@@ -847906,7 +847931,7 @@
       "language": "cpp",
       "lines": [
         2,
-        339
+        341
       ],
       "sha256": "d4a3ae41722f7bf05fa14210f446a562e693a8f02f8e75b8ec873861f2a59f2f",
       "metrics": {
@@ -848516,8 +848541,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            206,
-            216
+            207,
+            217
           ],
           "sha256": "7b300ee0e0f2a2850d40c7988371a5e6256286d302552959e51dba20bcd3c0ef",
           "metrics": {
@@ -848551,8 +848576,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            219,
-            225
+            221,
+            227
           ],
           "sha256": "c694da8c4208641af18987a626ffbf9eebff3edd6cb0497ba9798cc621141c50",
           "metrics": {
@@ -848586,8 +848611,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            228,
-            235
+            230,
+            237
           ],
           "sha256": "fe2263e202d49b4f97002a0ce55c775a1fc5a085907defc14a7a2ad8ec9732d7",
           "metrics": {
@@ -848621,8 +848646,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            238,
-            245
+            240,
+            247
           ],
           "sha256": "c7ac16cf8152feb7c1682486f82db7edda54e3a8ae0480717e124e5031c23773",
           "metrics": {
@@ -848656,8 +848681,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            248,
-            255
+            250,
+            257
           ],
           "sha256": "dea0ffa0aead4b721c8ed3a92af87d9660fc6dad64619930a0aa15688e681729",
           "metrics": {
@@ -848691,8 +848716,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            258,
-            266
+            260,
+            268
           ],
           "sha256": "01424414957cefa7261aa03c004ae14933a2184173a314cc14004eea84d76bae",
           "metrics": {
@@ -848726,8 +848751,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            269,
-            282
+            271,
+            284
           ],
           "sha256": "e185019cc767faa40f0dd2521661279e1664a86a028e2cf26952fe066ef65fcb",
           "metrics": {
@@ -848761,8 +848786,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            285,
-            293
+            287,
+            295
           ],
           "sha256": "99fc1a611d5b651f4611ebaec92f99f9bad87b83c540174856c395f89a7aaf58",
           "metrics": {
@@ -848796,8 +848821,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            296,
-            303
+            298,
+            305
           ],
           "sha256": "9af7e6b606c37d4b424a9e7d184bcf6e8925af37f4612549eb9339d37e008a80",
           "metrics": {
@@ -848831,8 +848856,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            306,
-            312
+            308,
+            314
           ],
           "sha256": "e790c097979b9b49f0f84af740238c381cce2539bfc4bef4ad144fcbb2a73b34",
           "metrics": {
@@ -848866,8 +848891,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            315,
-            328
+            317,
+            330
           ],
           "sha256": "2b09f0068df8daa40965715f2288ff173c23ee331e1a09d3f9a820d557193232",
           "metrics": {
@@ -848901,8 +848926,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            331,
-            337
+            333,
+            339
           ],
           "sha256": "1c5874c0fbe16e1036937503a281966eef497f39680916deeed8f41d8d44910a",
           "metrics": {
@@ -856822,7 +856847,7 @@
       "language": "cpp",
       "lines": [
         2,
-        309
+        310
       ],
       "sha256": "c9650a1879d739423556077aa50283cca243bb6b050289a8ad9eb29c6d489a37",
       "metrics": {
@@ -857160,7 +857185,7 @@
           "language": "cpp",
           "lines": [
             225,
-            242
+            243
           ],
           "sha256": "893ed4bd2baa3530bf099f19c41136bf0dadcfe908f539b6a1ca3d121e01882f",
           "metrics": {
@@ -857196,8 +857221,8 @@
               "path": "main/fs_wiring.hpp",
               "language": "cpp",
               "lines": [
-                228,
-                232
+                229,
+                233
               ],
               "sha256": "69a4735c26d22c05b486aa16e5cc12d9ae73307736d0a86c5b8b231fdeeaa8b4",
               "metrics": {
@@ -857233,8 +857258,8 @@
           "path": "main/fs_wiring.hpp",
           "language": "cpp",
           "lines": [
-            246,
-            261
+            247,
+            262
           ],
           "sha256": "7f156febf8667948487bf9ddc7d2aac898eef6cd9ebcf19b934514610ad86a6b",
           "metrics": {
@@ -857255,7 +857280,7 @@
               "value": 1,
               "threshold": 0,
               "operator": "==",
-              "line": 246,
+              "line": 247,
               "suppressed": false
             }
           ],
@@ -857270,8 +857295,8 @@
               "path": "main/fs_wiring.hpp",
               "language": "cpp",
               "lines": [
-                250,
-                253
+                251,
+                254
               ],
               "sha256": "fefd09e371b5bf1e0c956713eca8fa53a297be10e24fbdb209f6263485d2f4f1",
               "metrics": {
@@ -857307,8 +857332,8 @@
           "path": "main/fs_wiring.hpp",
           "language": "cpp",
           "lines": [
-            265,
-            275
+            266,
+            276
           ],
           "sha256": "5a18b2badf62d69f1441d1f6e18be2b14c1e7cd7ba4a49d075d2173d3ccdc144",
           "metrics": {
@@ -857333,8 +857358,8 @@
           "path": "main/fs_wiring.hpp",
           "language": "cpp",
           "lines": [
-            280,
-            307
+            281,
+            308
           ],
           "sha256": "ccd554535b541cca45544e485a14cd6cf225fea34452102054531f46ade463c6",
           "metrics": {
@@ -872531,5 +872556,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "CAFD-8A0F-722E-1B30"
+  "certificate_id": "9CC7-6AB5-011A-1C43"
 }
