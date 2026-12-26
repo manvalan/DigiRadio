@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA2D-4B18-BED2-3811
+// uses-cert: stamp-file GOLD 74DA-FF83-2EF5-9335
 /// @file
 /// The audio control against the real DSP task tick on a fake chip, each in
 /// its own thread. Also run under ThreadSanitizer.
@@ -67,8 +67,9 @@ struct AdapterOverTask : dsp::test::TaskBench {
         mailbox, snapshot, sound, source};
 };
 
-/// The applied source and volume reach the chip and show in the profile.
-// uses-cert: stamp GOLD 0968-3B09-E6F2-05F0
+/// The applied source and volume reach the chip; the profile shows the
+/// volume, and the source that is chosen, which the adapter does not set.
+// uses-cert: stamp GOLD 825F-3292-0804-CCAC
 TEST(AudioControlEndToEnd, AppliesAProfileThroughTheTask)
 {
     AdapterOverTask bench;
@@ -84,7 +85,7 @@ TEST(AudioControlEndToEnd, AppliesAProfileThroughTheTask)
     dspTask.join();
     ASSERT_TRUE(applied);
     ASSERT_TRUE(seen);
-    EXPECT_EQ(seen->source, api::AudioSource::Bluetooth);
+    EXPECT_EQ(seen->source, api::AudioSource::Radio);
     EXPECT_EQ(seen->master.leftDb, dsp_ports::test::kAskedDb);
     EXPECT_EQ(bench.controls.settings()->source,
               dsp::SourceIndex::Bluetooth);

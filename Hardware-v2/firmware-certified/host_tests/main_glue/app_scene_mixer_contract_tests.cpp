@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7807-B916-7E66-97F5
+// uses-cert: stamp-file GOLD ACAE-50C6-D558-F70E
 /// @file
 /// The mixer route of program v6 over what main/ composes: the route, the v6
 /// adapter, the recording port and the DSP task on a fake chip.
@@ -15,6 +15,7 @@
 
 namespace {
 
+using app_test::appBody;
 using app_test::AppRadio;
 
 /// The composed radio with the mixer route of v6 and the switch-off.
@@ -135,8 +136,7 @@ TEST(AppSceneMixerContract, TheWakeUpReleasesItsHoldAndThenOpens)
               boot::HttpStatus::Ok);
 }
 
-/// What GET of the profile answers once the strips are that way: the source
-/// it names follows them.
+/// What GET of the profile answers once the strips are that way.
 // uses-cert: stamp GOLD 0A72-8248-4351-2F72
 boot::HttpResponse profileAfter(ScenedRadio& scened, const char* strips)
 {
@@ -144,52 +144,92 @@ boot::HttpResponse profileAfter(ScenedRadio& scened, const char* strips)
     return scened.radio.get();
 }
 
-/// Characterization: the profile names the input the strips have open, also
-/// one the selector never chose.
-// uses-cert: stamp GOLD 2234-37CB-0F04-2BF4
-TEST(AppProfileSource, FollowsTheStripsAndNotTheSelector)
+/// Whether GET of the profile answered and named that source.
+// uses-cert: stamp GOLD F50D-9933-3734-4632
+bool names(const boot::HttpResponse& got, const std::string& source)
+{
+    return got.status == boot::HttpStatus::Ok
+        && shows(got.body, R"("active_source":")" + source + '"');
+}
+
+/// An input opened behind the selector does not rename the source.
+// uses-cert: stamp GOLD C2CE-44AA-B803-3EB9
+TEST(AppProfileSource, IsTheChosenOneWhateverTheStripsHaveOpen)
 {
     glue_test::Board board;
     ScenedRadio scened(board);
-    for (const auto& [routed, named] :
-         {std::pair{svc::AudioSource::Bluetooth, R"("bluetooth")"},
-          std::pair{svc::AudioSource::Beep, R"("beep")"},
-          std::pair{svc::AudioSource::Fm, R"("radio")"}}) {
+    for (const auto routed :
+         {svc::AudioSource::Bluetooth, svc::AudioSource::Beep}) {
         ASSERT_TRUE(scened.radio.chip.ports.route.route(routed));
 
         const auto got = scened.radio.get();
 
-        EXPECT_TRUE(shows(got.body,
-                          std::string(R"("active_source":)") + named))
-            << got.body;
+        EXPECT_TRUE(names(got, "radio")) << got.body;
     }
-    EXPECT_EQ(scened.radio.side.listening.selector.current(),
-              svc::AudioSource::Fm);
 }
 
-/// Characterization: the app has no name for the esp32 input, and a scene
-/// that leaves it open the widest takes the whole profile away.
-// uses-cert: stamp GOLD 96FD-7AAE-1F78-408F
-TEST(AppProfileSource, IsUnavailableWithTheEsp32InputOpenTheWidest)
+/// A scene that leaves the esp32 input open the widest keeps the profile.
+// uses-cert: stamp GOLD 0A97-B3E5-C990-1F9F
+TEST(AppProfileSource, IsStillShownAfterASceneThatOpensTheEsp32)
 {
     glue_test::Board board;
     ScenedRadio scened(board);
 
     const auto got = profileAfter(scened, app_test::kOnlyEsp32);
 
-    EXPECT_EQ(got.status, boot::HttpStatus::ServiceUnavailable) << got.body;
+    EXPECT_TRUE(names(got, "radio")) << got.body;
 }
 
-/// Characterization: with every input closed the profile is not answered.
-// uses-cert: stamp GOLD 1518-97B6-42A5-8A49
-TEST(AppProfileSource, IsUnavailableWithEveryInputClosed)
+/// A new volume sent back after such a scene leaves its strips alone.
+// uses-cert: stamp GOLD 06E6-C823-9852-5016
+TEST(AppProfileSource, TakesAVolumeAfterASceneAndLeavesItsStrips)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    const auto got = profileAfter(scened, app_test::kOnlyEsp32);
+    const auto scene = scened.shown();
+
+    const auto put =
+        scened.radio.put(appBody(got.body, app_test::kSliderMiddle));
+
+    EXPECT_EQ(put.status, boot::HttpStatus::Ok) << put.body;
+    const auto inputs = [](const std::string& body) {
+        return body.substr(0, body.find(R"("outputs")"));
+    };
+    EXPECT_EQ(inputs(scened.shown()), inputs(scene));
+}
+
+/// With every input closed the profile is still answered.
+// uses-cert: stamp GOLD 56AF-EC80-B51D-3B78
+TEST(AppProfileSource, IsAnsweredWithEveryInputClosed)
 {
     glue_test::Board board;
     ScenedRadio scened(board);
 
     const auto got = profileAfter(scened, app_test::kEveryInputClosed);
 
-    EXPECT_EQ(got.status, boot::HttpStatus::ServiceUnavailable) << got.body;
+    EXPECT_TRUE(names(got, "radio")) << got.body;
+}
+
+/// The beep chosen through the profile is the one shown, and the radio again
+/// once it is chosen back.
+// uses-cert: stamp GOLD B40E-D56B-589B-7F2B
+TEST(AppProfileSource, FollowsWhatTheProfileChooses)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    for (const char* source : {"beep", "radio"}) {
+        std::string body = scened.radio.get().body;
+        const std::string key = R"("active_source":")";
+        const auto from = body.find(key) + key.size();
+        body.replace(from, body.find('"', from) - from, source);
+
+        const auto put =
+            scened.radio.put(appBody(body, app_test::kSliderMiddle));
+
+        ASSERT_EQ(put.status, boot::HttpStatus::Ok) << put.body;
+        EXPECT_TRUE(names(scened.radio.get(), source));
+    }
 }
 
 /// The product's module sends sound: Bluetooth is shown and refused as an

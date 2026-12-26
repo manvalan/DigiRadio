@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A5B-E1B9-73E0-2DD4
+// uses-cert: stamp-file GOLD 6E05-07CE-6102-A1C1
 /// @file
 /// Host tests of the audio control over the DSP task.
 
@@ -147,6 +147,24 @@ TEST(AudioControlAdapter, ShowsThePublishedStatus)
     ASSERT_TRUE(seen);
     EXPECT_EQ(seen->source, api::AudioSource::Radio);
     EXPECT_EQ(seen->master.leftDb, dsp_ports::test::kOtherDb);
+}
+
+/// The source shown is the chosen one, also with the chip on another input,
+/// and a profile that repeats it sends no selector command.
+// uses-cert: stamp GOLD 2A34-3D1A-5568-735E
+TEST(AudioControlAdapter, ShowsTheChosenSourceNotTheInputOfTheChip)
+{
+    AdapterBench bench;
+    bench.publish(DspState::Running);
+    bench.source.chosen = svc::AudioSource::Bluetooth;
+    const auto seen = bench.adapter.profile();
+    ASSERT_TRUE(seen);
+    EXPECT_EQ(seen->source, api::AudioSource::Bluetooth);
+    ScriptedDsp chip{bench.mailbox};
+    EXPECT_TRUE(bench.adapter.apply(asking(api::AudioSource::Bluetooth)));
+    const auto sent = chip.commands();
+    ASSERT_EQ(sent.size(), 1);
+    EXPECT_TRUE(std::holds_alternative<dsp::SetVolumeDb>(sent.front()));
 }
 
 /// The levels shown are those read from the chip, and a profile that

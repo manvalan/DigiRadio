@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6FC-D32D-9C51-1248
+// uses-cert: stamp-file GOLD 16FA-68EC-7A10-54CA
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 
@@ -35,17 +35,17 @@ static_assert(kCurveCommandTimeout + kRouteCommandTimeout + kVolumeTimeout
               "apply must answer within the reply time of the port");
 
 std::expected<api::AudioProfileView, api::PortFailure>
-// uses-cert: stamp GOLD 1532-3F50-67DD-051E
+// uses-cert: stamp GOLD B004-022F-309B-342C
 AudioControlAdapter::profile() const
 {
     return current().and_then([this](const dsp::AudioSettings& now) {
-        return soundNow().and_then([&now](const SoundView& sound) {
-            return profileOf(now, sound);
+        return soundNow().transform([this, &now](const SoundView& sound) {
+            return profileOf(now, chosen_.current(), sound);
         });
     });
 }
 
-// uses-cert: stamp GOLD E843-E07D-1722-69A1
+// uses-cert: stamp GOLD 8F82-9169-5012-C91E
 std::expected<void, api::PortFailure> AudioControlAdapter::apply(
     const api::AudioProfileView& profile)
 {
@@ -54,9 +54,10 @@ std::expected<void, api::PortFailure> AudioControlAdapter::apply(
     }
     // The chip is asked for first: without it not even the sound is sent.
     return current()
-        .and_then([this, &profile](const dsp::AudioSettings& now) {
-            return applySound(profile).and_then([this, &now, &profile] {
-                return select(now.source, inputOf(profile.source));
+        .and_then([this, &profile](const dsp::AudioSettings&) {
+            return applySound(profile).and_then([this, &profile] {
+                return select(inputOf(shownSource(chosen_.current())),
+                              inputOf(profile.source));
             });
         })
         .and_then([this, &profile] {
@@ -120,7 +121,8 @@ std::expected<void, api::PortFailure> AudioControlAdapter::applySound(
         });
 }
 
-/// Sends the selector command only when the input changes.
+/// Sends the selector command only when the profile asks for another input
+/// than the chosen one's.
 // uses-cert: stamp GOLD 51BD-DD08-9FED-CCFB
 std::expected<void, api::PortFailure> AudioControlAdapter::select(
     dsp::SourceIndex from, dsp::SourceIndex to)

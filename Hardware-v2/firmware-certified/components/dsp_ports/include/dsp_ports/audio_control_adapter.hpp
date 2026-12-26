@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3138-8B4E-160A-4659
+// uses-cert: stamp-file GOLD E68E-EF7C-DA38-F8D5
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 #pragma once
@@ -18,10 +18,10 @@ namespace dsp_ports {
 
 /// Reads the published status and commands the DSP task; the equalizer is the
 /// sound section's and the enhancement levels are those read from the chip,
-/// which a profile cannot change yet. It never touches the bus. A change of
-/// source is written with no mute around it and is not told to
-/// svc::SourceSelector.
-// uses-cert: stamp GOLD 4FC4-9847-82EB-1541
+/// which a profile cannot change yet. It never touches the bus. The source
+/// shown is the chosen one, not what the mixer has open. A change of source
+/// is written with no mute around it and is not told to svc::SourceSelector.
+// uses-cert: stamp GOLD ACD5-175D-86E0-0369
 class AudioControlAdapter final : public api::IAudioControl {
 public:
     /// All four must outlive the adapter.
