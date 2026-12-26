@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C5F-0358-ADBE-C674
+// uses-cert: stamp-file GOLD CD1E-0C25-6BD5-96C2
 /// @file
 /// Volumes of the tests of the gate of the sound, in dB.
 #pragma once
@@ -12,6 +12,9 @@ inline constexpr double kGateHigher = -19.0;
 /// Below and above the start volume of the bench.
 inline constexpr double kBelowStart = -12.0;
 inline constexpr double kAboveStart = -3.0;
+/// The volume an alarm starts from before it opens the sound
+/// (sveglie-timer-ora.md, condition 11).
+inline constexpr double kAlarmStartDb = -45.0;
 
 /// Trims of two inputs, one between them and one beyond each, in dB.
 inline constexpr double kRadioTrim = -3.0;
