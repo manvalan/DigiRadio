@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4C5-CC73-D741-B518
+// uses-cert: stamp-file GOLD 9A65-A8CA-22D6-F77B
 /// @file
 /// Host tests of the automatic power-on: policy, preset token and control.
 
@@ -13,6 +13,7 @@
 #include "power/analog_auto_policy.hpp"
 #include "power/analog_control.hpp"
 #include "power/power_constants.hpp"
+#include "alarm_power_test_constants.hpp"
 #include "power_test_constants.hpp"
 
 namespace {
@@ -40,14 +41,14 @@ const platform::PlatformResult<power::StartupReport> kBootFailed{
     std::unexpected(PlatformError::Nack)};
 
 /// A policy and a control over the fake domain, with the preference On.
-// uses-cert: stamp GOLD 6F2E-9708-E6B2-BD41
+// uses-cert: stamp GOLD F11E-20E6-5A48-42E7
 struct AutoRig {
-    // uses-cert: stamp GOLD E5E0-8080-9883-0A21
+    // uses-cert: stamp GOLD B0FA-8168-18C3-AB25
     explicit AutoRig(
         const platform::PlatformResult<power::StartupReport>& boot = kBootOk,
         GuardAction guard = GuardAction::ContinueBoot)
         : policy{{preference, power::ChargeSafety::fromBoot(boot),
-                  domain.gate, guard, preset}}
+                  domain.gate, guard, preset, battery}}
     {
         preference.value = AutoPreference::On;
     }
@@ -369,4 +370,93 @@ TEST(BootPreset, APresetThatFailsMayBeTriedAgain)
     ASSERT_FALSE(rig.control.turnOn(*token, kReady).has_value());
 
     EXPECT_TRUE(rig.policy.mayAutoEnable(kReady));
+}
+
+namespace {
+
+/// The conditions of the power-on of an alarm, one bit of a row each.
+enum class AlarmInput : unsigned { Delay, Charge, NoOta, Guard, Battery };
+
+/// Whether the row meets the condition.
+// uses-cert: stamp GOLD BD7A-3CC7-5EEE-BBD0
+bool meets(unsigned row, AlarmInput input)
+{
+    return ((row >> static_cast<unsigned>(input)) & 1U) != 0U;
+}
+
+/// One row of the truth table of mayAlarmPowerOn.
+// uses-cert: stamp GOLD 0A35-1541-882B-BD1F
+class AlarmPowerTable : public ::testing::TestWithParam<unsigned> {};
+
+}  // namespace
+
+// The preference is Off in every row: an active alarm is the preset of the
+// user and does not need it.
+// uses-cert: stamp GOLD 71D8-58A2-257E-7CFF
+TEST_P(AlarmPowerTable, IsTrueOnlyWhenEveryConditionIsMet)
+{
+    const unsigned row = GetParam();
+    AutoRig rig{meets(row, AlarmInput::Charge) ? kBootOk : kBootFailed,
+                meets(row, AlarmInput::Guard) ? GuardAction::ContinueBoot
+                                               : GuardAction::GoToSafe};
+    rig.preference.value = AutoPreference::Off;
+    rig.finishBoot();
+    if (!meets(row, AlarmInput::NoOta)) {
+        rig.domain.gate.lockForOta();
+    }
+    rig.battery.note(meets(row, AlarmInput::Battery)
+                         ? power::BatteryState::Normal
+                         : power::BatteryState::Low);
+    const auto at = meets(row, AlarmInput::Delay) ? kReady : kReady - kOneMs;
+
+    EXPECT_EQ(rig.policy.mayAlarmPowerOn(at),
+              row == power_test::kAlarmPowerAllMet);
+}
+
+INSTANTIATE_TEST_SUITE_P(EveryRow, AlarmPowerTable,
+                         ::testing::Range(0U, power_test::kAlarmPowerRows));
+
+// uses-cert: stamp GOLD 670C-D79C-5C6C-3227
+TEST(AlarmPowerOn, IsFalseBeforeTheBootIsComplete)
+{
+    AutoRig rig;
+    rig.battery.note(power::BatteryState::Normal);
+
+    EXPECT_FALSE(rig.policy.mayAlarmPowerOn(kReady));
+}
+
+// uses-cert: stamp GOLD 3EDE-7C08-DFB0-0CDD
+TEST(AlarmPowerOn, AnUnknownOrCriticalBatteryRefuses)
+{
+    AutoRig unknown;
+    unknown.finishBoot();
+    AutoRig critical;
+    critical.finishBoot();
+    critical.battery.note(power::BatteryState::Critical);
+
+    EXPECT_FALSE(unknown.policy.mayAlarmPowerOn(kReady));
+    EXPECT_FALSE(critical.policy.mayAlarmPowerOn(kReady));
+}
+
+// uses-cert: stamp GOLD 95D4-7A47-FECB-B883
+TEST(AlarmPowerOn, AnUnreadRoundKeepsALowBatteryRefused)
+{
+    AutoRig rig;
+    rig.finishBoot();
+    rig.battery.note(power::BatteryState::Low);
+    rig.battery.note(power::BatteryState::Unknown);
+
+    EXPECT_FALSE(rig.policy.mayAlarmPowerOn(kReady));
+}
+
+// uses-cert: stamp GOLD 83E5-1784-6E19-A958
+TEST(AlarmPowerOn, LeavesTheRuleOfThePreferenceAsItWas)
+{
+    AutoRig rig;
+    rig.finishBoot();
+    rig.battery.note(power::BatteryState::Normal);
+    rig.preference.value = AutoPreference::Off;
+
+    EXPECT_TRUE(rig.policy.mayAlarmPowerOn(kReady));
+    EXPECT_FALSE(rig.policy.mayAlarmEnable(kReady));
 }

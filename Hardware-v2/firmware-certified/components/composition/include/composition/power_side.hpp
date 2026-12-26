@@ -91,7 +91,7 @@ struct FullMarkWatch {
 };
 
 /// The parts that need the outcome of the start-up.
-// uses-cert: stamp GOLD 59F1-E14C-4901-209E
+// uses-cert: stamp GOLD 711E-EB3A-B5B0-4948
 struct PowerRuntime {
     /// Builds the keeper, the monitor and the control over the parts.
     PowerRuntime(const PowerParts& parts, PowerLatches& latches,
