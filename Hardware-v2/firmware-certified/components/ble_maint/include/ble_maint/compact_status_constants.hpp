@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C25-5CE5-B99D-08B5
+// uses-cert: stamp-file GOLD 2B8B-6725-E44F-8430
 /// @file
 /// Limits, member names and letters of the compact BLE status.
 #pragma once
@@ -58,6 +58,13 @@ constexpr char kBleStatusRssiKey[] = "rssi";
 
 /// Member with the state of the maintenance BLE.
 constexpr char kBleStatusBleKey[] = "ble";
+
+/// Member with the state of the network stack. With the stack down there is
+/// no HTTP card, so this one tells it.
+constexpr char kBleStatusStackKey[] = "stack";
+
+/// Member with the failed starts of the network stack in this boot.
+constexpr char kBleStatusStackAttemptsKey[] = "stack_attempts";
 
 /// Member with the letter of the analog subsystem.
 constexpr char kBleStatusAnalogKey[] = "a";

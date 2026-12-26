@@ -58,6 +58,7 @@ idf_component_register(
         "src/http_answer.cpp"
         "src/http_status_line.cpp"
         "src/http_server.cpp"
+        "src/resuming_http_api.cpp"
         "src/health_probe.cpp"
         "src/clock_adapter.cpp"
         "src/delay_adapter.cpp"

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BE1-2FAB-B0B3-39FB
+// uses-cert: stamp-file GOLD B73D-FEB1-BA5B-8C68
 /// @file
 /// Fakes of one whole board and the fixture that wires the application over
 /// them, shared by the host tests of the start order.
@@ -119,31 +119,42 @@ public:
     SafeWayFakes safeWay;
 };
 
+/// Where the start publishes, as the health card reads it.
+// uses-cert: stamp GOLD 4522-4782-669A-49CB
+struct StartCells {
+    boot::CredentialPresenceCell presence;
+    boot::NetworkStackStatusCell stackStatus;
+};
+
 /// Fakes of the network start: the credentials, the station and the server.
-// uses-cert: stamp GOLD BEAF-987E-4843-2C9B
-class NetworkFakes {
+// uses-cert: stamp GOLD F986-415B-5511-92A5
+class NetworkFakes : public StartCells {
 public:
     /// Binds the fakes to the shared log.
-    // uses-cert: stamp GOLD B973-4ECE-880D-C63F
+    // uses-cert: stamp GOLD 49DF-DA22-73DC-5F71
     explicit NetworkFakes(fakes::CallLog& log)
-        : stack(log), credentials(log), wifi(log), http(log), waysIn(log)
+        : stack(log),
+          credentials(log),
+          wifi(log),
+          http(log),
+          wifiTask(log),
+          waysIn(log)
     {
     }
 
     /// Collaborators of the network start, as the application takes them.
-    // uses-cert: stamp GOLD 1E42-6609-279F-D426
+    // uses-cert: stamp GOLD A6B7-55C7-7B69-525D
     [[nodiscard]] boot::NetworkServices services()
     {
-        return boot::NetworkServices{stack, credentials, wifi, http, presence,
-                                     stackStatus};
+        return boot::NetworkServices{stack,    credentials, wifi,    http,
+                                     presence, stackStatus, wifiTask};
     }
 
     fakes::FakeNetworkStack stack;
     fakes::FakeCredentialSource credentials;
     fakes::FakeWifi wifi;
     fakes::FakeHttpListener http;
-    boot::CredentialPresenceCell presence;
-    boot::NetworkStackStatusCell stackStatus;
+    fakes::FakeNetworkUpStart wifiTask;
     fakes::FakeWaysIn waysIn;
 };
 

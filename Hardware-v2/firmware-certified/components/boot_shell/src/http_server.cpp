@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A10-DCCF-F3CF-F0CE
+// uses-cert: stamp-file GOLD 5D01-3D4E-59A3-F026
 /// @file
 /// HTTP server of the boot path: listen, then register the routes.
 
@@ -26,7 +26,7 @@ boot::BootError listenFailed(EspCode code) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD D021-8857-73DB-6A8C
+// uses-cert: stamp GOLD B57E-49E8-2F29-CD4B
 HttpServer::HttpServer(IEspHttpApi& http, ServerEndpoints endpoints) noexcept
     : http_(http),
       healthRoute_(endpoints.health, boot::HttpMethod::Get, boot::kHealthPath),
@@ -41,9 +41,10 @@ HttpServer::HttpServer(IEspHttpApi& http, ServerEndpoints endpoints) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 1FBD-02B1-C480-6C5B
+// uses-cert: stamp GOLD 16CF-ED75-B452-7E99
 std::expected<void, boot::BootError> HttpServer::start()
 {
+    http_.rewind();
     return http_.start(boot::kHttpPort.value().value())
         .transform_error(listenFailed)
         .and_then([this] { return registerRoutes(); })
@@ -52,14 +53,14 @@ std::expected<void, boot::BootError> HttpServer::start()
         });
 }
 
-// uses-cert: stamp GOLD 3BB1-DFF7-F30C-D2DC
+// uses-cert: stamp GOLD 9C48-DEC7-1619-2584
 bool HttpServer::isResponding() const noexcept
 {
     return listening_.load(std::memory_order_relaxed) &&
            anyRouteServed();
 }
 
-// uses-cert: stamp GOLD 55D1-F33D-49F6-DE56
+// uses-cert: stamp GOLD B107-415B-3C35-E118
 std::expected<void, boot::BootError> HttpServer::registerRoutes()
 {
     return http_
@@ -78,13 +79,13 @@ std::expected<void, boot::BootError> HttpServer::registerRoutes()
         .transform_error(listenFailed);
 }
 
-// uses-cert: stamp GOLD 5410-E42D-5362-CC2D
+// uses-cert: stamp GOLD F352-17D1-9135-0316
 EspResult<void> HttpServer::registerPost(EndpointRoute& route)
 {
     return http_.registerRoute(route.path(), boot::HttpMethod::Post, route);
 }
 
-// uses-cert: stamp GOLD ACB8-CC88-98FD-6B90
+// uses-cert: stamp GOLD A368-6220-0463-94B2
 bool HttpServer::anyRouteServed() const noexcept
 {
     return healthRoute_.served() || recoveryRoute_.served() ||

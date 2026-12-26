@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F795-29FA-A2B6-7B48
+// uses-cert: stamp-file GOLD 2483-BBD5-2EF0-3CD9
 /// @file
 /// Implementation of the fake HTTP server seam of the boot-shell tests.
 #include "fake_esp_http_api.hpp"
@@ -130,18 +130,22 @@ boot_shell::EspResult<void> FakeHttpExchange::endChunks()
     return {};
 }
 
-// uses-cert: stamp GOLD 1F66-3C94-3264-ACBF
+// uses-cert: stamp GOLD 1D59-E4D2-625C-B1E1
 boot_shell::EspResult<void> FakeEspHttpApi::start(std::uint16_t port)
 {
+    ++state.starts;
     if (state.faults.start != boot_shell::kEspOk) {
         return std::unexpected(state.faults.start);
+    }
+    if (state.listening) {
+        return std::unexpected(boot_shell::kEspFail);
     }
     state.listening = true;
     state.port = port;
     return {};
 }
 
-// uses-cert: stamp GOLD B8EC-523C-AEDC-EBA3
+// uses-cert: stamp GOLD 8784-0651-AAFE-05DE
 boot_shell::EspResult<void> FakeEspHttpApi::registerRoute(
     std::string_view path, boot::HttpMethod method,
     boot_shell::IEspHttpHandler& handler)
@@ -149,12 +153,20 @@ boot_shell::EspResult<void> FakeEspHttpApi::registerRoute(
     if (state.faults.route != boot_shell::kEspOk) {
         return std::unexpected(state.faults.route);
     }
+    if (state.faults.routeSlots == state.routes.size()) {
+        return std::unexpected(boot_shell::kEspFail);
+    }
+    for (const HttpState::Route& route : state.routes) {
+        if (route.method == method && route.path == path) {
+            return std::unexpected(boot_shell::kEspFail);
+        }
+    }
     state.routes.push_back(HttpState::Route{std::string(path), method,
                                             &handler});
     return {};
 }
 
-// uses-cert: stamp GOLD 5D10-1447-2820-84AF
+// uses-cert: stamp GOLD F90D-378B-34E8-50B6
 boot_shell::EspResult<std::uint16_t> FakeEspHttpApi::requestStatus(
     std::uint16_t port, std::string_view path) const
 {
@@ -165,7 +177,7 @@ boot_shell::EspResult<std::uint16_t> FakeEspHttpApi::requestStatus(
     return deliver(boot::HttpMethod::Get, path, exchange);
 }
 
-// uses-cert: stamp GOLD 0021-986F-EB20-9DED
+// uses-cert: stamp GOLD E831-4A60-5066-3B23
 boot_shell::EspResult<std::uint16_t> FakeEspHttpApi::deliver(
     boot::HttpMethod method, std::string_view path,
     FakeHttpExchange& exchange) const

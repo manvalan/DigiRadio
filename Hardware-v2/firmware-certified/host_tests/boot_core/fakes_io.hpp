@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5EB-8947-ABEF-3DFF
+// uses-cert: stamp-file GOLD 85CC-82CB-29F2-9DDB
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -19,6 +19,7 @@
 #include "boot/confirm_consent.hpp"
 #include "boot/confirm_progress.hpp"
 #include "boot/network_stack.hpp"
+#include "boot/network_up_start.hpp"
 #include "boot/body_reader.hpp"
 #include "boot/boot_control.hpp"
 #include "boot/boot_loop_guard.hpp"
@@ -415,7 +416,7 @@ private:
 };
 
 /// Network stack that records each start.
-// uses-cert: stamp GOLD 5BFD-2666-552F-F0E0
+// uses-cert: stamp GOLD B935-E7BF-580B-D569
 class FakeNetworkStack : public boot::INetworkStack {
 public:
     /// Binds the stack to the shared call log.
@@ -425,6 +426,10 @@ public:
     /// Makes every later start fail.
     // uses-cert: stamp GOLD C4A1-9B4A-729B-ECAE
     void failStart() noexcept { failing_ = true; }
+
+    /// Makes every later start succeed again.
+    // uses-cert: stamp GOLD E348-83EF-B92C-CC0D
+    void healStart() noexcept { failing_ = false; }
 
     /// Records the start.
     // uses-cert: stamp GOLD C5DA-A931-6004-D98A
@@ -440,6 +445,27 @@ public:
 private:
     CallLog& log_;
     bool failing_ = false;
+};
+
+/// Port of what starts with the network, that records each call.
+// uses-cert: stamp GOLD 7F7F-E1E9-4FFD-5BD6
+class FakeNetworkUpStart : public boot::INetworkUpStart {
+public:
+    /// Binds the starter to the shared call log.
+    // uses-cert: stamp GOLD 5FEE-07BD-0DD2-70D7
+    explicit FakeNetworkUpStart(CallLog& log) noexcept : log_(log) {}
+
+    /// Records the call, and whether the access point stays dormant.
+    // uses-cert: stamp GOLD D563-B644-5830-3DC7
+    void start(boot::SetupAccess access) override
+    {
+        log_.record(access == boot::SetupAccess::Dormant
+                        ? "wifiTask.start.dormant"
+                        : "wifiTask.start");
+    }
+
+private:
+    CallLog& log_;
 };
 
 /// Source of the safe Wi-Fi credentials that records each read.
@@ -477,7 +503,7 @@ private:
 };
 
 /// HTTP listener that records when it starts.
-// uses-cert: stamp GOLD BC87-4CBE-B054-73C7
+// uses-cert: stamp GOLD 6A32-075B-E2C7-C4E3
 class FakeHttpListener : public boot::IHttpListener {
 public:
     /// Binds the listener to the shared call log.
@@ -487,6 +513,10 @@ public:
     /// Makes every later start fail with ListenFailed.
     // uses-cert: stamp GOLD 05C2-AFF5-238B-9040
     void failStart() noexcept { failing_ = true; }
+
+    /// Makes every later start succeed again.
+    // uses-cert: stamp GOLD 8489-B265-53F9-3376
+    void healStart() noexcept { failing_ = false; }
 
     /// Starts listening; the start is logged.
     // uses-cert: stamp GOLD 8E29-F6B4-9BF5-A92A

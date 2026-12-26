@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E62-4451-BEBD-8F8A
+// uses-cert: stamp-file GOLD 7F3B-01AE-9EF0-E21D
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -116,9 +116,18 @@ struct AppWiring {
     boot::ISelfTestSource& selfTest;
 };
 
+/// Where the start publishes, as the health card reads it.
+// uses-cert: stamp GOLD 6C10-E106-961B-F6D0
+struct StartCells {
+    /// Where the start publishes the presence of the credentials.
+    boot::CredentialPresenceCell presence;
+    /// Where the start publishes a stack that did not start.
+    boot::NetworkStackStatusCell stackStatus;
+};
+
 /// Fakes of the network start, writing to the shared call log.
-// uses-cert: stamp GOLD 21CF-06A1-C378-C9E3
-struct NetworkRig {
+// uses-cert: stamp GOLD 73E3-5027-743F-B7CA
+struct NetworkRig : StartCells {
     /// Builds the fakes over the log.
     explicit NetworkRig(fakes::CallLog& log);
 
@@ -130,10 +139,8 @@ struct NetworkRig {
     fakes::FakeWifi wifi;
     /// Fake HTTP listener.
     fakes::FakeHttpListener listener;
-    /// Where the start publishes the presence of the credentials.
-    boot::CredentialPresenceCell presence;
-    /// Where the start publishes a stack that did not start.
-    boot::NetworkStackStatusCell stackStatus;
+    /// What starts with the network.
+    fakes::FakeNetworkUpStart wifiTask;
     /// Stored ways into the board: some, unless a test says otherwise.
     fakes::FakeWaysIn waysIn;
 };
@@ -155,7 +162,7 @@ struct SafeReturnCells {
 
 /// Application over the rigs: the services of the boot path, with fake
 /// button, delay, credentials, station and listener on the shared log.
-// uses-cert: stamp GOLD 960B-89DB-6831-FA1E
+// uses-cert: stamp GOLD 778F-8312-860A-DA6B
 class AppRig {
 public:
     /// Builds the application over the wiring it is given.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EED5-6038-27D2-1C01
+// uses-cert: stamp-file GOLD BABA-7660-5A22-1792
 /// @file
 /// Members of the compact status, and the length of the longest one.
 
@@ -131,6 +131,9 @@ constexpr auto kMembers = std::to_array<Member>({
     {kBleStatusWifiKey, kWifiBytes},
     {kBleStatusRssiKey, kRssiBytes},
     {kBleStatusBleKey, longestOf(kBleNames)},
+    {kBleStatusStackKey, longestOf(boot::kNetworkStackStatusNames)},
+    {kBleStatusStackAttemptsKey,
+     digitsOf(std::numeric_limits<std::uint16_t>::max())},
     {kBleStatusAnalogKey, kLetterBytes},
     {kBleStatusDspKey, kLetterBytes},
     {kBleStatusRadioKey, kLetterBytes},
@@ -207,6 +210,16 @@ void addLinks(boot::JsonObjectBuilder& json, const boot::HealthReport& report)
     json.addText(kBleStatusBleKey, nameOf(kBleNames, report.radio.ble));
 }
 
+/// Writes the state of the network stack and its failed starts.
+// uses-cert: stamp GOLD 557C-18EF-A903-4ACF
+void addStack(boot::JsonObjectBuilder& json,
+              const boot::NetworkStackReport& stack)
+{
+    json.addText(kBleStatusStackKey,
+                 nameOf(boot::kNetworkStackStatusNames, stack.status));
+    json.addNumber(kBleStatusStackAttemptsKey, stack.attempts.value());
+}
+
 /// Writes the letter of each subsystem.
 // uses-cert: stamp GOLD A664-E50E-1F98-A319
 void addSubsystems(boot::JsonObjectBuilder& json,
@@ -235,13 +248,14 @@ void addRecovery(boot::JsonObjectBuilder& json,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6CAB-F038-D10B-1866
+// uses-cert: stamp GOLD 05A2-44E6-9F55-1EF6
 std::string renderCompactStatus(const boot::HealthReport& report,
                                 const CompactExtras& extras)
 {
     boot::JsonObjectBuilder json;
     addIdentity(json, report, extras.firmware);
     addLinks(json, report);
+    addStack(json, report.radio.stack);
     addSubsystems(json, extras.subsystems);
     addRecovery(json, extras.safeReturn);
     return json.str();
