@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4155
+      "gold": 4156
     },
     "class": {
-      "gold": 4711
+      "gold": 4716
     },
     "function": {
-      "gold": 18244
+      "gold": 18256
     }
   },
   "failures": {},
@@ -4737,12 +4737,12 @@
       "language": "cpp",
       "lines": [
         2,
-        17
+        21
       ],
-      "sha256": "1daeea3f7542953023114bcf5ffbd986b45f345751e2f1607604531f0b00b510",
+      "sha256": "09be109c29959a3bb8168c615a30c34a2fdd54fbaadee84a7f4f72cb7a97add8",
       "metrics": {
-        "length_lines": 16,
-        "max_line_width": 73,
+        "length_lines": 20,
+        "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -4752,7 +4752,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "022C-523A-2715-9D15",
+      "stamp": "A382-44E7-31AF-7D8A",
       "children": []
     },
     {
@@ -4944,12 +4944,12 @@
       "language": "cpp",
       "lines": [
         2,
-        27
+        32
       ],
-      "sha256": "b3b08720d5d1a64dd0f3d9f8442f7a64f2732b8015775f92004f71e3acc3a9ed",
+      "sha256": "421eff79c583621bfff2027609bcc8e23e2ecd813ce06ba6f76ae802e79341ea",
       "metrics": {
-        "length_lines": 25,
-        "max_line_width": 77,
+        "length_lines": 30,
+        "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -4959,7 +4959,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "29B9-95FD-632F-FD1F",
+      "stamp": "50B8-58C3-EC4C-0D78",
       "children": [
         {
           "kind": "class",
@@ -4967,24 +4967,24 @@
           "path": "components/ble_maint/include/ble_maint/wifi_set_endpoint.hpp",
           "language": "cpp",
           "lines": [
-            14,
-            25
+            16,
+            30
           ],
-          "sha256": "e2487715c7702e980c0976308c53e367ce501b4964c05a642ce2efae169f3710",
+          "sha256": "6d2ebced4f7ec295a02a63df67d695219b0997a485f237c4287f5be62fc423fb",
           "metrics": {
-            "field_count": 1,
+            "field_count": 2,
             "method_count": 2,
-            "length_lines": 12,
+            "length_lines": 15,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 5
+            "weighted_complexity": 6
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6A3C-6957-2FC8-45D7",
+          "stamp": "044C-20BE-2CEA-DEAE",
           "children": []
         }
       ]
@@ -10963,11 +10963,11 @@
       "language": "cpp",
       "lines": [
         2,
-        61
+        66
       ],
-      "sha256": "c1363a6a650179f5848e1fe98259de6dbce8fab04ba78dd1ef3eb619e8bf160b",
+      "sha256": "9470d3a08d1407d8ba58df9ba7fb56b69fa7cd923233af75bb2002db3771b722",
       "metrics": {
-        "length_lines": 56,
+        "length_lines": 61,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -10978,7 +10978,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4E59-56E0-C481-0919",
+      "stamp": "BBA8-708E-927D-2AEF",
       "children": [
         {
           "kind": "function",
@@ -11057,17 +11057,17 @@
           "language": "cpp",
           "lines": [
             40,
-            59
+            64
           ],
-          "sha256": "17ef7d8dc0c493328a05025fe7886bd320b12a8076de7cc8ad646005a4e19cb5",
+          "sha256": "211c8b2206302c9768cf09c751e2b3c9d27e38df8e14faec2d323102ad7903bd",
           "metrics": {
-            "length_lines": 19
+            "length_lines": 24
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "25B3-B4EC-BF9C-0BEE",
+          "stamp": "4DF6-28BB-FD41-49B7",
           "children": [
             {
               "kind": "function",
@@ -11076,21 +11076,21 @@
               "language": "cpp",
               "lines": [
                 40,
-                43
+                44
               ],
-              "sha256": "9d52511a3b0bf9a0738f7794251a77e2137162126e09bd9acd6e7b8ec0e47429",
+              "sha256": "e3765ded02f3e00581251dd0ef2a4414739bc85e7b16097b16004f9d6bc95dee",
               "metrics": {
                 "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 4,
-                "max_line_width": 74,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 70,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 0,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 1,
+                "activated_objects": 2,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -11101,7 +11101,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D163-2B51-A6AE-C9B0",
+              "stamp": "F12E-2AA2-1355-B4DD",
               "children": []
             },
             {
@@ -11110,33 +11110,45 @@
               "path": "components/ble_maint/src/wifi_set_endpoint.cpp",
               "language": "cpp",
               "lines": [
-                46,
-                59
+                47,
+                64
               ],
-              "sha256": "c80b1e875308e0ed6534adf44701d566f042b019e6e65d61aad7bf2c5f488fc3",
+              "sha256": "1dc96729575006a3e60797c6370c1f1cf10cab93d1a9b3a01c3a18e09d2ff551",
               "metrics": {
-                "cyclomatic_complexity": 4,
+                "cyclomatic_complexity": 5,
                 "parameter_count": 1,
-                "length_lines": 14,
+                "length_lines": 18,
                 "max_line_width": 80,
                 "generic_name": true,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 1,
-                "return_count": 4,
+                "return_count": 5,
                 "boolean_parameters": 0,
-                "activated_objects": 3,
+                "activated_objects": 4,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
                 "is_public": false,
                 "duplicate_count": 0
               },
-              "violations": [],
-              "score": 100,
+              "violations": [
+                {
+                  "rule_id": "CC-006",
+                  "severity": "info",
+                  "title": "At most 4 returns per function",
+                  "metric": "return_count",
+                  "value": 5,
+                  "threshold": 4,
+                  "operator": "<=",
+                  "line": 47,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "D462-3825-B324-5305",
+              "stamp": "C620-1526-832B-AEFA",
               "children": []
             }
           ]
@@ -409812,16 +409824,534 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+      "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        168
+      ],
+      "sha256": "0078393b2496ae0b948f403a9666355b0fdd9d9fe06767d324c8e9d45f2e13c1",
+      "metrics": {
+        "length_lines": 152,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1724-9A26-D01F-C3B5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "UpdateFlag",
+          "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            41
+          ],
+          "sha256": "6a25a74fdbe143994009f8df29ad5d4f827ec0dd20b51b4c20248b52c4b2744a",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4CF3-61A5-38C4-5F75",
+          "children": [
+            {
+              "kind": "function",
+              "name": "UpdateFlag::inProgress",
+              "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                40
+              ],
+              "sha256": "5116f8f94ab17ccfe2b71879ce9f004d7e1f87f8153b75b6f914067d083acc12",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5D6B-A07F-BA25-8188",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "CountingSink",
+          "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            45,
+            58
+          ],
+          "sha256": "527d9387d91d51744ea5a356d8713cb846c0f691cf42445efba091431a0d024d",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0AAE-902E-A9E0-D803",
+          "children": [
+            {
+              "kind": "function",
+              "name": "CountingSink::save",
+              "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                52,
+                57
+              ],
+              "sha256": "b156860925460755ebbf4da0935f5eddec06f22463d3c2bdb8af9113e382ff17",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3E2A-BD96-A338-EBF9",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "Flash",
+          "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            62,
+            68
+          ],
+          "sha256": "0f0c246f9551d4b5e002da09263ba69a763f04acaf6014ca39047d94f92b264b",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DD60-010C-EB0A-F141",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "WifiSetBusy",
+          "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            72,
+            93
+          ],
+          "sha256": "bbf449554bcfaa799d5c665b1ec5e8a5a29a135e105239c62b00ec6e5dcc864a",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 2,
+            "length_lines": 20,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "44AE-0449-0C15-4AF1",
+          "children": [
+            {
+              "kind": "function",
+              "name": "WifiSetBusy::post",
+              "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                76,
+                79
+              ],
+              "sha256": "4faea4fcc86b9cdb2aee124de6596e2331166cfdb39083139981ebb2511ac6b3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BE96-1CE6-86B1-4D4B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "WifiSetBusy::expectRefused",
+              "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                83,
+                88
+              ],
+              "sha256": "4a34b70dea5bb6c3e426475b5733d88c694ecfd87c90cb56894b77120d6cd86e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D770-886B-7594-92B4",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiSetBusy,AnUploadRefusesTheCredentials)",
+          "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            99,
+            104
+          ],
+          "sha256": "b799b83e0a436ec66fac11a9a2c9019c02b369771363d00f01ed2620dbbb4625",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5DEF-60F9-6379-4154",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiSetBusy,TheDownloadOfTheInstallerRefusesTheCredentials)",
+          "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            108,
+            113
+          ],
+          "sha256": "b7ba395201ba826f3f127c17deb7046285532e5e4c08f24d060ad8e19c54bb54",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D01E-A22A-6FAF-AED6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiSetBusy,TheClaimOfTheInstallerRefusesTheCredentials)",
+          "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            117,
+            122
+          ],
+          "sha256": "c81fb5fc52616a1aa4e6769344c20b49f6aaca20ca4e1ce99485ccfce07734b1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "13E1-4556-B17A-973D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiSetBusy,AtRestTheCredentialsAreStored)",
+          "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            126,
+            136
+          ],
+          "sha256": "353a7b25434de8472da9468faf60cb2e69b4f67a0ddbbbd41c0ffd3e264494ff",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "737C-70BB-D171-D9EF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiSetBusy,ABadBodyIsABadRequestWhileBusy)",
+          "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            141,
+            150
+          ],
+          "sha256": "cb724d11358e848e71ef9affdca28e37f6c3f75763199f87b9c6b660e77c086f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "165D-378F-A488-1B2B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiSetBusy,TheBleCommandIsRefused)",
+          "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            154,
+            161
+          ],
+          "sha256": "88ea926363ee263afb46942b03ee0584b97c37a7a8c56adc3137d04e0a41110a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E4F3-5D61-49A8-8498",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/ble_maint/wifi_set_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            165,
+            168
+          ],
+          "sha256": "6efca420da155915625b2a629809ecc671f016dfadbc61bee3f88b6b0e6bef81",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E8F0-1D29-788D-97A8",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
       "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
       "language": "cpp",
       "lines": [
         2,
-        172
+        182
       ],
-      "sha256": "ff5ab3f0f51813364047bc1a6e2371bf00b72de237f38d669a840cd8c644077d",
+      "sha256": "d5f0f753c2a32872479e8b6a906b767f53388b6bd88159bc04a09fe00cbcad8b",
       "metrics": {
-        "length_lines": 156,
+        "length_lines": 164,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -409832,7 +410362,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E76B-47D0-C6C8-8313",
+      "stamp": "789E-8C0A-ACB1-33C1",
       "children": [
         {
           "kind": "class",
@@ -409993,13 +410523,75 @@
           ]
         },
         {
+          "kind": "class",
+          "name": "IdleFlash",
+          "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            69,
+            74
+          ],
+          "sha256": "5ead5a87dbec03a8285e1916ade2b095cb0b6b17f59fe1fb4b82467e68fc065f",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FD57-2E74-4F38-4B4F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "IdleFlash::inProgress",
+              "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                73,
+                73
+              ],
+              "sha256": "8b1ed31ad0866ec16eb93a19d86ae7475e01c732935bb668650f34cc2914eb64",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5B6D-D906-7994-6EE2",
+              "children": []
+            }
+          ]
+        },
+        {
           "kind": "function",
           "name": "bodyOf",
           "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            69,
-            72
+            78,
+            81
           ],
           "sha256": "5d9a6c5ea809246d85f3514b007776de59cbb4bbbe1c799ae958651d6742f9db",
           "metrics": {
@@ -410033,8 +410625,8 @@
           "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            76,
-            79
+            85,
+            88
           ],
           "sha256": "8f46b49791dbe2e80b95d2b7cd805039c0d25e232c94dace19164a9c72a6fe9b",
           "metrics": {
@@ -410068,14 +410660,14 @@
           "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            83,
-            88
+            92,
+            98
           ],
-          "sha256": "8b4af0a640ae3970949d9e77138fd4f8b9f862e3d4b7f5f5219099370fb44f12",
+          "sha256": "2126ccc248f658f7440f9749bbd94b1186fc94dddd515c5e25c2f4e568d65e5f",
           "metrics": {
-            "field_count": 3,
+            "field_count": 4,
             "method_count": 0,
-            "length_lines": 6,
+            "length_lines": 7,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
@@ -410085,7 +410677,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A719-86EA-FE4A-5BA9",
+          "stamp": "1E75-A1B2-1B9D-644F",
           "children": []
         },
         {
@@ -410094,8 +410686,8 @@
           "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            94,
-            101
+            104,
+            111
           ],
           "sha256": "342ec65ce2beba56354d76cd484072a894d19290c1e3e4f1f094ac827e84ede5",
           "metrics": {
@@ -410129,8 +410721,8 @@
           "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            106,
-            117
+            116,
+            127
           ],
           "sha256": "30d911978eccc424032f76b88aaef3828c71e19cdace551f16a4ee6f21ad61da",
           "metrics": {
@@ -410164,8 +410756,8 @@
           "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            121,
-            127
+            131,
+            137
           ],
           "sha256": "6b93408f887ab7b80ce755141e6cf0054e8898e01b945ac32700e5fabe9b2c3d",
           "metrics": {
@@ -410199,8 +410791,8 @@
           "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            131,
-            138
+            141,
+            148
           ],
           "sha256": "54519d9952aef5ad96c5ded09f0dbe9f515835e4f1d2931bdd46fcaf186fa724",
           "metrics": {
@@ -410234,8 +410826,8 @@
           "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            142,
-            148
+            152,
+            158
           ],
           "sha256": "62638e249e20097019e6f77a68f9d0f42998df69f7c533689e396074daca2f18",
           "metrics": {
@@ -410269,8 +410861,8 @@
           "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            152,
-            161
+            162,
+            171
           ],
           "sha256": "fd3c357e7b1ae69656a4fb7a9aeb05e5f54e6418605b4b9088ecf72104489d35",
           "metrics": {
@@ -410304,8 +410896,8 @@
           "path": "host_tests/ble_maint/wifi_set_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            165,
-            172
+            175,
+            182
           ],
           "sha256": "58264d4d12ca71116ef0a516f6c18adb3d62a61451763e282f47f09077e42a44",
           "metrics": {
@@ -855974,7 +856566,7 @@
         2,
         487
       ],
-      "sha256": "83bc829977c9271d55cdcdec2385ffd920603cb1e35faf71a32a05712ab0dfa6",
+      "sha256": "83eabb34c1aa8aabc5de3d78c2600fde20464d2c0d4805533cf9d004f98bf600",
       "metrics": {
         "length_lines": 460,
         "max_line_width": 79,
@@ -855987,7 +856579,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2DBA-1F97-A417-B671",
+      "stamp": "5C78-F9D3-EFD8-5F01",
       "children": [
         {
           "kind": "function",
@@ -856663,7 +857255,7 @@
             282,
             301
           ],
-          "sha256": "8b1c05d88cd108a24ffcb2ff935bb0758e8eb8b011f8f17e8e825e12bb338e5a",
+          "sha256": "14e10673fa44901e7645a6db9147aff74353fc9977197337f2cffed40b14e377",
           "metrics": {
             "length_lines": 20
           },
@@ -856671,7 +857263,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4B8C-817E-87D8-60AF",
+          "stamp": "E2E2-D5B0-BAAA-B983",
           "children": [
             {
               "kind": "function",
@@ -856682,7 +857274,7 @@
                 282,
                 301
               ],
-              "sha256": "179f7f3d16f3b7f43465db20f28292ff32b638d335ab0bb0ba4402b264af9900",
+              "sha256": "d2e36faf75e5511444c0527a8c59872e6274b710a9f4240beee2423568cb5668",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -856705,7 +857297,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "5E3C-FBD3-20D4-BE25",
+              "stamp": "B0EE-EB3A-184B-B4A4",
               "children": []
             }
           ]
@@ -856754,7 +857346,7 @@
             335,
             354
           ],
-          "sha256": "044342d25dfd2dbcb257fbaa515639e0831c73b68844d019982d342234c68e15",
+          "sha256": "36bd7b1d1d2375a6e3632ae9920dc305618a2066b0b12307f26bfdaa1a26bffb",
           "metrics": {
             "length_lines": 20
           },
@@ -856762,7 +857354,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A76A-6878-FAB3-E592",
+          "stamp": "C1D1-D85F-835F-6F86",
           "children": [
             {
               "kind": "function",
@@ -856773,7 +857365,7 @@
                 335,
                 354
               ],
-              "sha256": "ad9b1af1afc5a679c09df23adb218af6902940173dc559e854f82064c1f574ea",
+              "sha256": "ef959aad588ffc6eaedbe8891014625df34371c698540720a25f21423f49f20d",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -856796,7 +857388,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F245-880A-C823-2AEB",
+              "stamp": "FCE2-EF58-4FE6-59B7",
               "children": []
             }
           ]
@@ -857055,11 +857647,11 @@
       "language": "cpp",
       "lines": [
         2,
-        471
+        473
       ],
-      "sha256": "75884feb589b354e3e938a860c5f4408331aa3b61cadd67ea35d3baa3b071b86",
+      "sha256": "ae166ceeae04d9bf159bf9dbf6307c5db2798de7349453d49e661428e2e8c012",
       "metrics": {
-        "length_lines": 451,
+        "length_lines": 453,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -857070,7 +857662,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1003-67AC-CF39-17D5",
+      "stamp": "F57D-1FF3-FCA0-2274",
       "children": [
         {
           "kind": "class",
@@ -857531,13 +858123,13 @@
           "language": "cpp",
           "lines": [
             408,
-            419
+            421
           ],
-          "sha256": "704537b4290c08c64f3eb7baa2dde7ac538d95f86ad661a3e075400688451ef4",
+          "sha256": "0dfd77f4e44b1e2bf020507e90d27b134d05fba5f8794023afe4001a640f3e48",
           "metrics": {
-            "field_count": 5,
+            "field_count": 6,
             "method_count": 0,
-            "length_lines": 12,
+            "length_lines": 14,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -857547,7 +858139,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "290A-64C5-FF89-5DFD",
+          "stamp": "1452-E09D-556F-6397",
           "children": []
         },
         {
@@ -857556,10 +858148,10 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            423,
-            441
+            425,
+            443
           ],
-          "sha256": "3c06c3407a52100d81248d40c83c85334cd42beeca64eef39dd43b14f7bb17e6",
+          "sha256": "c9cb75a4e262ad46ad59c9eddf45e0f030d4ab3ec13764a5fb03efa0cf72cc85",
           "metrics": {
             "field_count": 7,
             "method_count": 1,
@@ -857573,7 +858165,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "29C0-05FA-D80B-C8E2",
+          "stamp": "8BA7-BAB8-2AB4-F5C9",
           "children": []
         },
         {
@@ -857582,10 +858174,10 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            445,
-            463
+            447,
+            465
           ],
-          "sha256": "c79926539f004d04f1713d339ab01addcc082e70c7a2c6e6a4952f5a0c61f747",
+          "sha256": "79770fe5c6e82d05df77da449b2967bb723703482f88cefd8d7570d14dd9c3e0",
           "metrics": {
             "field_count": 7,
             "method_count": 1,
@@ -857599,7 +858191,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E037-4892-C97F-10D2",
+          "stamp": "62C2-1DBF-C48B-7959",
           "children": []
         }
       ]
@@ -863313,5 +863905,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "F8BB-A477-E70E-8F14"
+  "certificate_id": "7AE2-128D-ECE0-5584"
 }
