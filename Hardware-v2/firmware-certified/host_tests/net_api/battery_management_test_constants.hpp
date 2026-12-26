@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10DE-DC2B-8D45-5DC0
+// uses-cert: stamp-file GOLD 13F8-E910-2DF8-5197
 /// @file
 /// Values of the tests of the battery management members.
 #pragma once
@@ -28,6 +28,8 @@ constexpr std::int32_t kInputCeilingMa = 1450;
 
 /// A calibration word of +10.0 degrees, the plausible limit.
 constexpr std::uint32_t kDieCalTenDegrees = 100;
+/// The same field with every bit above it set, as word 4 of BLK2 may be.
+constexpr std::uint32_t kDieCalTenDegreesHighBits = 0xFFFFFC64;
 
 /// A calibration word of 51.1 degrees, beyond the plausible limit.
 constexpr std::uint32_t kDieCalBeyondTheLimit = 511;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46F4-0336-C6CF-7F51
+// uses-cert: stamp-file GOLD 3A7D-263B-47A6-0C3A
 /// @file
 /// GET /api/system/battery: the members of the battery management.
 
@@ -119,6 +119,19 @@ TEST(BatteryManagement, WritesTheCalibrationOnlyWhenRead)
     EXPECT_TRUE(holds(body, R"("die_c":66,"die_cal":{"state":"read",)"
                             R"("word":100,"offset_dc":100,)"
                             R"("corrected_dc":560}})"));
+}
+
+// uses-cert: stamp GOLD 22B8-F00B-1B2A-6E15
+TEST(BatteryManagement, WritesOnlyTheTenBitsOfTheCalibrationField)
+{
+    const power::DieNote die{.calibration = power::parseDieCalibration(
+                                 power::CalibrationWord{
+                                     api_test::kDieCalTenDegreesHighBits})};
+    const power::ChargeDecision decision{.temperature = die};
+    const std::string body = api::serializeBattery(
+        {BatteryFitted::Yes, api_test::batteryOnlyStatus(), decision});
+    EXPECT_TRUE(holds(body, R"("die_cal":{"state":"read",)"
+                            R"("word":100,"offset_dc":100}})"));
 }
 
 // uses-cert: stamp GOLD 993A-6F43-9867-216A

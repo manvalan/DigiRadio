@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79CF-D04D-73C5-34EA
+// uses-cert: stamp-file GOLD FD12-2B25-BC60-311A
 /// @file
 /// The temperature rule of the charge: the board has no sensor on the cell,
 /// so the die of the ESP32 stands in for it (batteria/02-analisi-piano.md,
@@ -78,7 +78,7 @@ private:
 
 /// Reads the die at most once every kPowerPoll, the period of the power
 /// round, and keeps the last reading with the verdict of the rule.
-// uses-cert: stamp GOLD C7F2-F3B5-5080-8718
+// uses-cert: stamp GOLD D99F-33AF-CE85-71CB
 class DieWatch {
 public:
     /// Reads the sensor when a period has passed since the last read; a
@@ -93,7 +93,10 @@ public:
     void calibrate(const DieCalibration& found) noexcept;
 
 private:
-    /// The last reading less the offset, when both are there.
+    /// The last reading less the offset, when both are there. Less, as
+    /// ESP-IDF v6.1.1 does it: "result = tsens_raw - (float)s_deltaT / 10.0"
+    /// (components/esp_driver_tsens/src/temperature_sensor.c, line 287).
+    /// The reading is in whole degrees, so the result carries its +-0.5 C.
     [[nodiscard]] std::optional<core::Temperature<core::ddegC>> corrected()
         const noexcept;
 
