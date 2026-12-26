@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F57D-1FF3-FCA0-2274
+// uses-cert: stamp-file GOLD DB9D-CFB7-4D39-49AE
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -222,11 +222,12 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD 8275-B129-B226-AB57
+// uses-cert: stamp GOLD 49A8-18F5-9A2C-67CA
 struct Maintenance {
     /// Builds the maintenance pieces over the storage, the persistence and
-    /// the board clock.
-    Maintenance(StorageSeams& storage, Persistence& persistence, Link& link);
+    /// the board clock; `busy` tells whether the flash is being written.
+    Maintenance(StorageSeams& storage, Persistence& persistence, Link& link,
+                const boot::IOtaState& busy);
 
     /// Stores of the password and of the Wi-Fi credentials.
     MaintenanceStores stores;
@@ -382,7 +383,7 @@ struct Seams {
 
 /// The groups every other group stands on: persistence, link, roaming,
 /// maintenance, Bluetooth, platform and confirmation.
-// uses-cert: stamp GOLD 768C-8556-49DB-031E
+// uses-cert: stamp GOLD D338-C6C9-BE36-3099
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);

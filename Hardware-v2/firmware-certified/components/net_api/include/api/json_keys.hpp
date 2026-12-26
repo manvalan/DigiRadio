@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44CA-0010-D1BB-F700
+// uses-cert: stamp-file GOLD 4407-595A-C2BC-DA9D
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -383,6 +383,8 @@ constexpr std::string_view kNoSafeImageInOtherSlot =
 
 /// Value of "state" of a radio that waits muted; "on" is above.
 constexpr std::string_view kStandby = "standby";
+/// Reason of a measure that is not taken yet.
+constexpr std::string_view kWarming = "warming";
 /// Reason of a standby change the device refused.
 constexpr std::string_view kDspFailed = "dsp_failed";
 

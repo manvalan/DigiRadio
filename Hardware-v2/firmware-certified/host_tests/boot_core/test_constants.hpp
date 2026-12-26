@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 959D-51D6-B18C-EC92
+// uses-cert: stamp-file GOLD C166-4D1C-193F-7528
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -71,6 +71,10 @@ constexpr core::Delay<core::ms> kRestartedHourMs{6601000};
 constexpr core::Delay<core::ms> kJustUnderStableMs{599999};
 constexpr core::Delay<core::ms> kStableMs{600000};
 constexpr core::Delay<core::ms> kPastStableMs{601000};
+
+/// The same two instants under a Release consent.
+constexpr core::Delay<core::ms> kJustUnderReleaseStableMs{299999};
+constexpr core::Delay<core::ms> kReleaseStableMs{300000};
 
 /// Boots in a row the guard tests run through: twice the abnormal limit.
 constexpr std::size_t kManyBoots = 6;
@@ -153,6 +157,9 @@ constexpr core::Delay<core::ms> kSecondPressCompleted{14500};
 
 /// Confirmations raced against the consent route, one fresh cycle each.
 constexpr std::size_t kRaceRounds = 20;
+
+/// One minute into the trial, well before the short window.
+constexpr core::Delay<core::ms> kOneMinuteMs{60000};
 
 /// Pause of the confirmation, wide enough for a withdrawal to slip in.
 constexpr std::chrono::milliseconds kRaceWindow{5};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C88-49F1-8A24-520B
+// uses-cert: stamp-file GOLD 338D-816C-FE3F-D19F
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -69,6 +69,17 @@ static_assert(kReleaseAnalogWindow >= kReleaseWindowFloor,
               "the release window must leave the checks time to run");
 static_assert(kReleaseAnalogWindow < kConfirmAnalogWindow,
               "a released image must not wait the hour of a trial");
+
+/// Uptime after which the boot of an image under a Release consent counts as
+/// stable: five minutes, so that a released image confirms after its five
+/// minutes and not after the ten of the guard (Michele, 26/12: "con le altre
+/// 5 minuti"). Every check must still have passed.
+constexpr core::Delay<core::s> kReleaseStableUptime{300};
+
+static_assert(kReleaseStableUptime >= kReleaseWindowFloor,
+              "a released boot must hold at least the shortest window");
+static_assert(kReleaseStableUptime <= kGuardStableUptime,
+              "a release never waits longer than the guard");
 
 /// Uptime after which a safe image that is still missing fails its check:
 /// ten minutes, the time the safe image may take to be placed on the flash.

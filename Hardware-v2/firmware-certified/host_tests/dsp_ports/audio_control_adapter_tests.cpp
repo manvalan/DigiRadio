@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 0F6E-3F47-84D9-3F20
+// uses-cert: stamp-file GOLD 1972-0CEE-F10E-3651
 /// @file
 /// Host tests of the audio control over the DSP task.
 
 #include <gtest/gtest.h>
 
+#include <chrono>
+#include <expected>
 #include <variant>
 
 #include "dsp_ports/audio_control_adapter.hpp"
@@ -84,7 +86,52 @@ void expectRefused(DspState state, PortFailure failure)
     EXPECT_FALSE(bench.mailbox.takeNext());
 }
 
+/// Applies on a running chip that answers each command that late.
+// uses-cert: stamp GOLD 61F2-D0EA-0CD7-8038
+std::expected<void, PortFailure> appliedWhenLate(
+    api::AudioSource source, std::chrono::milliseconds after)
+{
+    AdapterBench bench;
+    bench.publish(DspState::Running);
+    ScriptedDsp chip{bench.mailbox, dsp_ports::test::Outcome(), after};
+    return bench.adapter.apply(asking(source));
+}
+
 }  // namespace
+
+/// The source command waits as long as the route, not longer.
+// uses-cert: stamp GOLD AB80-C9D3-821D-D0BD
+TEST(AudioControlAdapter, ASourceCommandWaitsTheRouteTime)
+{
+    EXPECT_EQ(appliedWhenLate(api::AudioSource::Bluetooth,
+                              dsp_ports::test::kPastRouteWait),
+              std::unexpected(PortFailure::Timeout));
+}
+
+/// The volume command waits as long as a volume set, not longer.
+// uses-cert: stamp GOLD 477D-208A-C28A-D30B
+TEST(AudioControlAdapter, AVolumeCommandWaitsTheVolumeTime)
+{
+    EXPECT_EQ(appliedWhenLate(api::AudioSource::Radio,
+                              dsp_ports::test::kPastVolumeWait),
+              std::unexpected(PortFailure::Timeout));
+}
+
+/// A change of source that takes most of the route time is still in time.
+// uses-cert: stamp GOLD FCF1-9EFB-0446-CE8E
+TEST(AudioControlAdapter, ASlowSourceCommandIsStillInTime)
+{
+    EXPECT_TRUE(appliedWhenLate(api::AudioSource::Bluetooth,
+                                dsp_ports::test::kSlowRouteAnswer));
+}
+
+/// A volume that takes most of the volume time is still in time.
+// uses-cert: stamp GOLD 5192-6ECA-6037-5A5F
+TEST(AudioControlAdapter, ASlowVolumeCommandIsStillInTime)
+{
+    EXPECT_TRUE(appliedWhenLate(api::AudioSource::Radio,
+                                dsp_ports::test::kSlowVolumeAnswer));
+}
 
 /// The profile is the published status.
 // uses-cert: stamp GOLD A7B0-2E77-3B69-8C74

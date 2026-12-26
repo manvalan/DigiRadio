@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 405F-2499-FF6C-ADA5
+// uses-cert: stamp-file GOLD 8D3C-991E-A781-FAB3
 /// @file
 /// The meter routes: gate, one read of the cache, answer.
 #include "api/meter_endpoints.hpp"
@@ -17,7 +17,7 @@ constexpr Route kReadRoute{boot::HttpMethod::Get,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0772-A215-3D82-FA3D
+// uses-cert: stamp GOLD C1CB-EFF8-B3D5-001F
 boot::HttpResponse LevelsEndpoint::handle(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kReadRoute, gate_)) {
@@ -27,7 +27,8 @@ boot::HttpResponse LevelsEndpoint::handle(const boot::HttpRequest& request)
     if (levels) {
         return okResponse(serializeLevels(*levels));
     }
-    if (levels.error() == PortFailure::AnalogOff) {
+    if (levels.error() == PortFailure::AnalogOff
+        || levels.error() == PortFailure::Warming) {
         return portFailureResponse(PortDomain::Audio, levels.error());
     }
     return {boot::HttpStatus::InternalError,

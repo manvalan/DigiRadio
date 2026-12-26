@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 02F8-B2D7-8958-DF3E
+// uses-cert: stamp-file GOLD D73E-DA89-69A2-AFAF
 /// @file
 /// Password endpoint: parse, ask the policy, build the record, save it.
 
@@ -55,13 +55,14 @@ PasswordAnswer refusalOf(StoreError error)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3875-E9E3-FFDB-3E99
-BlePasswordEndpoint::BlePasswordEndpoint(const PasswordEndpointParts& parts)
-    : parts_(parts), policy_(parts.check)
+// uses-cert: stamp GOLD 63AA-3860-B6B0-B685
+BlePasswordEndpoint::BlePasswordEndpoint(const PasswordEndpointParts& parts,
+                                         const boot::IOtaState& busy)
+    : parts_(parts), policy_(parts.check), busy_(busy)
 {
 }
 
-// uses-cert: stamp GOLD 1ECC-B964-54AC-FEE8
+// uses-cert: stamp GOLD 6CE2-06CF-F69E-8719
 boot::HttpResponse BlePasswordEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -76,7 +77,7 @@ boot::HttpResponse BlePasswordEndpoint::handle(
     return change(*parsed);
 }
 
-// uses-cert: stamp GOLD A00D-B236-4C4D-49A5
+// uses-cert: stamp GOLD 40ED-E599-F70F-1314
 boot::HttpResponse BlePasswordEndpoint::change(const PasswordRequest& request)
 {
     const auto loaded = parts_.store.load();
@@ -91,7 +92,7 @@ boot::HttpResponse BlePasswordEndpoint::change(const PasswordRequest& request)
     return decide(request, stored);
 }
 
-// uses-cert: stamp GOLD 4C23-FC10-E861-F197
+// uses-cert: stamp GOLD E9AD-1ACE-EC27-330C
 boot::HttpResponse BlePasswordEndpoint::decide(
     const PasswordRequest& request, const std::optional<PasswordRecord>& stored)
 {
@@ -105,7 +106,7 @@ boot::HttpResponse BlePasswordEndpoint::decide(
     return verdict(request, stored);
 }
 
-// uses-cert: stamp GOLD 8256-C4D5-6D7A-C72C
+// uses-cert: stamp GOLD DF02-C488-25A8-BA20
 boot::HttpResponse BlePasswordEndpoint::verdict(
     const PasswordRequest& request, const std::optional<PasswordRecord>& stored)
 {
@@ -122,7 +123,7 @@ boot::HttpResponse BlePasswordEndpoint::verdict(
     return answerResponse(PasswordAnswer::WrongCurrent);
 }
 
-// uses-cert: stamp GOLD B278-9515-F5BE-1240
+// uses-cert: stamp GOLD 5B9C-451C-0BF5-AA74
 boot::HttpResponse BlePasswordEndpoint::storePassword(
     const MaintenancePassword& password)
 {
@@ -130,6 +131,10 @@ boot::HttpResponse BlePasswordEndpoint::storePassword(
     const auto passphrase = boot::parseBoardApPassphrase(password.reveal());
     if (!passphrase) {
         return answerResponse(PasswordAnswer::PasswordInvalid);
+    }
+    // Asked after the request is judged, and before the costly record.
+    if (busy_.inProgress()) {
+        return answerResponse(PasswordAnswer::Busy);
     }
     const auto record = parts_.factory.create(password);
     if (!record) {

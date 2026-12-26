@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B389-3B80-7895-ABB0
+// uses-cert: stamp-file GOLD 73C2-5952-2F42-AF98
 /// @file
 /// How far the confirmation of the running image has gone, shared by the
 /// confirm cycle and the consent route.
@@ -12,6 +12,7 @@
 
 #include "boot/boot_constants.hpp"
 #include "boot/boot_state_query.hpp"
+#include "boot/confirm_consent.hpp"
 #include "boot/self_test_report.hpp"
 
 namespace boot {
@@ -35,7 +36,7 @@ enum class ConfirmFault : std::uint8_t { None, MissingRequired, RejectFailed };
 /// pending checks. Whoever changes the consent or confirms holds the
 /// progress, so that the consent cannot change between the reading of it and
 /// the confirmation of the image.
-// uses-cert: stamp GOLD BCC2-1813-9621-AEE0
+// uses-cert: stamp GOLD A408-9AFB-FBDF-C502
 class ConfirmProgress {
 public:
     /// Reads the image state through the query, which must outlive it.
@@ -55,11 +56,17 @@ public:
     /// Takes the failure of the rejection; it holds for the whole boot.
     void publishRejectFailure() noexcept;
 
-    /// Takes the analog-on time the consent in force needs.
-    void publishWindow(core::Delay<core::s> window) noexcept;
+    /// Takes the scope of the consent in force, which the guard reads, and
+    /// the analog-on time shown for the trial: the one the last answer of
+    /// the site leads to. Neither changes the decision of the cycle.
+    void publishWindow(ConsentScope scope,
+                       core::Delay<core::s> window) noexcept;
 
-    /// The analog-on time the confirmation needs now: the hour until a
-    /// Release consent is given.
+    /// The scope of the consent in force, as last published; Trial before.
+    [[nodiscard]] ConsentScope scope() const noexcept;
+
+    /// The analog-on time shown for the trial: five minutes once the site
+    /// answers Released for a Clean version, else the hour. Only shown.
     [[nodiscard]] core::Delay<core::s> window() const noexcept;
 
     /// None until a fault is published; a failed rejection wins over a
@@ -78,9 +85,17 @@ private:
     std::atomic<ConfirmReadiness> readiness_ = ConfirmReadiness::NotReady;
     /// One bit for each CheckId that had passed.
     std::atomic<std::uint32_t> passed_ = 0;
-    std::atomic<bool> rejectFailed_ = false;
-    std::atomic<bool> requiredMissing_ = false;
+    /// The two faults, one bit each.
+    enum class FaultBit : std::uint8_t {
+        RejectFailed = 1,
+        RequiredMissing = 2
+    };
+    [[nodiscard]] bool has(FaultBit bit) const noexcept;
+
+    /// The bits of FaultBit that hold.
+    std::atomic<std::uint8_t> faults_ = 0;
     std::atomic<core::Delay<core::s>> window_ = kConfirmAnalogWindow;
+    std::atomic<ConsentScope> scope_ = ConsentScope::Trial;
 };
 
 /// Name of the fault in JSON.

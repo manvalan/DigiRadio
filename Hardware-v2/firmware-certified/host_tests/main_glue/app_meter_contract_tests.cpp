@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF86-6D38-3A3E-5756
+// uses-cert: stamp-file GOLD 50AE-46C4-9F52-EE5D
 /// @file
 /// The level and VU reads of the app: the routes, the meter port and the DSP
 /// task on a fake chip.
@@ -55,11 +55,12 @@ protected:
     api::VuEndpoint vu_{meters_, gate_};
 };
 
-// uses-cert: stamp GOLD 58B2-D343-2378-6865
+// uses-cert: stamp GOLD 1A4D-9197-24C6-1D16
 TEST_F(AppMeterContract, TheFirstReadAsksForASweepThatTheNextOneShows)
 {
     const auto first = get(levels_, api::kAudioLevelsPath);
-    EXPECT_EQ(first.status, boot::HttpStatus::InternalError);
+    EXPECT_EQ(first.status, boot::HttpStatus::ServiceUnavailable);
+    EXPECT_EQ(first.body, R"({"status":"error","reason":"warming"})");
     tickAfterQuiet();
     const auto levels = get(levels_, api::kAudioLevelsPath);
     EXPECT_EQ(levels.status, boot::HttpStatus::Ok) << levels.body;

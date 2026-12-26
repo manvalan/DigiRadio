@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79A6-523B-4A2E-8FFA
+// uses-cert: stamp-file GOLD B07D-4A41-5F60-0522
 /// @file
 /// Equalizer of the audio profile over the DSP task.
 #pragma once
@@ -18,7 +18,7 @@ namespace dsp_ports {
 /// The writable sound section: bands from dsp::kEqFirstProfileStage on can be
 /// changed; the high pass and the enhancements stay those of the program. A
 /// band sent as the program ships it is the program's own filter.
-// uses-cert: stamp GOLD C411-1432-ADE7-5BE1
+// uses-cert: stamp GOLD DFAF-BC1B-FCA9-3F8C
 class DspSound final : public ISoundSection {
 public:
     /// Mailbox and snapshot of the DSP task must outlive the section.
@@ -34,7 +34,7 @@ public:
     /// Rejected, with nothing sent, for a change of the high pass or of the
     /// enhancements and for a band outside the limits of the EQ. A sound
     /// already wanted sends nothing. It blocks for one command at most
-    /// kSoundCommandTimeout.
+    /// kCurveCommandTimeout.
     [[nodiscard]] std::expected<void, api::PortFailure> apply(
         const SoundView& sound) override;
 

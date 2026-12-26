@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD BD09-DB3A-626B-FF03
+// uses-cert: stamp-file GOLD 68C6-D2A4-982A-CC8A
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 #pragma once
 
+#include <chrono>
 #include <expected>
 
 #include "api/audio_control.hpp"
@@ -19,7 +20,7 @@ namespace dsp_ports {
 /// which a profile cannot change yet. It never touches the bus. A change of
 /// source is written with no mute around it and is not told to
 /// svc::SourceSelector.
-// uses-cert: stamp GOLD 78D8-3712-7044-EAAD
+// uses-cert: stamp GOLD CB5E-D380-331C-6AF1
 class AudioControlAdapter final : public api::IAudioControl {
 public:
     /// All three must outlive the adapter.
@@ -47,7 +48,8 @@ private:
     current() const;
     std::expected<void, api::PortFailure> select(
         dsp::SourceIndex from, dsp::SourceIndex to);
-    std::expected<void, api::PortFailure> send(dsp::AudioCommand command);
+    std::expected<void, api::PortFailure> send(
+        dsp::AudioCommand command, std::chrono::milliseconds wait);
     [[nodiscard]] std::expected<SoundView, api::PortFailure> soundNow() const;
     std::expected<void, api::PortFailure> applySound(
         const api::AudioProfileView& profile);

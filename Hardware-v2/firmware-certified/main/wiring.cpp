@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C78-F9D3-EFD8-5F01
+// uses-cert: stamp-file GOLD 51C4-2A5E-1255-5131
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -263,12 +263,12 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
 }
 
 /// The groups every other group stands on, in dependency order.
-// uses-cert: stamp GOLD 7346-A35A-205F-15DC
+// uses-cert: stamp GOLD 19B7-3B84-ED33-9A85
 Foundations::Foundations(Seams& seams)
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
       roaming(seams.radio, link.station, persistence.sink),
-      maintenance(seams.storage, persistence, link),
+      maintenance(seams.storage, persistence, link, roaming.guard.busy),
       bluetooth(seams.storage.nvs, link.clock, link.delay),
       platform(persistence.boot.restartPending),
       confirmation(seams.storage, link.clock, platform.gate)
