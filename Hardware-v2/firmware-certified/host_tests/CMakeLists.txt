@@ -2778,6 +2778,11 @@ add_executable(alarm_trigger_tests services/alarm_trigger_tests.cpp)
 target_link_libraries(alarm_trigger_tests PRIVATE svc_alarms
   GTest::gtest_main)
 add_test(NAME alarm_trigger_tests COMMAND alarm_trigger_tests)
+
+add_executable(alarm_replace_all_tests services/alarm_replace_all_tests.cpp)
+target_link_libraries(alarm_replace_all_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_replace_all_tests COMMAND alarm_replace_all_tests)
 # Clock and sleep timer (10.10, 10.13).
 add_library(svc_clock
   ../components/services/src/rome_time.cpp

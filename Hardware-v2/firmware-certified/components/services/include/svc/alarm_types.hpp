@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 57CF-BE47-A936-4643
+// uses-cert: stamp-file GOLD A36F-B325-FABE-B372
 /// @file
 /// The values of an alarm, each valid by construction.
 #pragma once
@@ -77,7 +77,7 @@ struct AlarmIdRange {
 using AlarmId = core::Bounded<std::uint32_t, AlarmIdRange>;
 
 /// When an alarm fires, in local time.
-// uses-cert: stamp GOLD 0C8C-FB1B-1859-F61F
+// uses-cert: stamp GOLD A527-AC7E-1ACE-39EF
 struct AlarmTime {
     /// Hour of the day.
     HourOfDay hour{HourOfDay::fixed(0)};
@@ -86,13 +86,16 @@ struct AlarmTime {
     /// The days it fires on.
     WeekdayMask days{WeekdayMask::fixed(kAllWeekdaysMask)};
 
+    /// Equal when the hour, the minute and the days are equal.
+    [[nodiscard]] bool operator==(const AlarmTime&) const = default;
+
     /// The time of the raw numbers, or the first one outside its range.
     [[nodiscard]] static std::expected<AlarmTime, AlarmError> make(
         int hour, int minute, int days) noexcept;
 };
 
 /// How an alarm sounds once it has turned the radio on.
-// uses-cert: stamp GOLD 98CB-B661-2F3E-0378
+// uses-cert: stamp GOLD DDD9-780D-79F3-211D
 struct AlarmSound {
     /// Volume reached by the fade-in: any volume of the radio.
     core::VolumeLevel volume{kDefaultVolume};
@@ -100,6 +103,9 @@ struct AlarmSound {
     AlarmDuration duration{AlarmDuration::fixed(core::Delay<svc::minute>{0})};
     /// Duration of the fade-in.
     FadeIn fadeIn{FadeIn::fixed(kDefaultAlarmFadeIn)};
+
+    /// Equal when the volume, the duration and the fade-in are equal.
+    [[nodiscard]] bool operator==(const AlarmSound&) const = default;
 
     /// The sound, or the first value outside its range.
     [[nodiscard]] static std::expected<AlarmSound, AlarmError> make(

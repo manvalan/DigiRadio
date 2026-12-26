@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B91-48A1-5B76-2AD7
+// uses-cert: stamp-file GOLD 4ABB-2F34-0622-2DE1
 /// @file
 /// One alarm: what it does, when and how it sounds.
 #pragma once
@@ -23,7 +23,7 @@ enum class AlarmState : std::uint8_t { Enabled, Disabled };
 enum class AlarmOccursOn : std::uint8_t { Yes, No };
 
 /// The values asked for an alarm, not yet checked.
-// uses-cert: stamp GOLD D1C5-3AE0-6F9D-14FA
+// uses-cert: stamp GOLD 3FD1-724D-AC2F-CBBF
 struct AlarmSpec {
     /// Turn the radio on or off.
     AlarmAction action{AlarmAction::TurnOn};
@@ -35,15 +35,21 @@ struct AlarmSpec {
     std::optional<TuneTarget> station{};
     /// Volume, duration and fade-in.
     AlarmSound sound{};
+
+    /// Equal when every value is equal.
+    [[nodiscard]] bool operator==(const AlarmSpec&) const = default;
 };
 
 /// An alarm that is valid by construction.
-// uses-cert: stamp GOLD F1F0-A9F7-B697-784C
+// uses-cert: stamp GOLD 451E-1619-EF5B-5E64
 class Alarm {
 public:
     /// The alarm, or the first value that is outside its limits.
     [[nodiscard]] static std::expected<Alarm, AlarmError> create(
         const AlarmSpec& spec);
+
+    /// Two alarms are the same when all their values are.
+    [[nodiscard]] bool operator==(const Alarm&) const = default;
 
     /// The checked values.
     [[nodiscard]] const AlarmSpec& spec() const noexcept;

@@ -79,7 +79,7 @@ std::expected<AlarmSound, AlarmError> AlarmSound::make(
     return AlarmSound{*level, *checkedDuration, *checkedFade};
 }
 
-// uses-cert: stamp GOLD 9529-02BA-1FA0-D90B
+// uses-cert: stamp GOLD 8728-20AC-0E8E-CB90
 std::expected<Alarm, AlarmError> Alarm::create(const AlarmSpec& spec)
 {
     if (const auto station = checkStation(spec); !station) {
@@ -88,17 +88,17 @@ std::expected<Alarm, AlarmError> Alarm::create(const AlarmSpec& spec)
     return Alarm(spec);
 }
 
-// uses-cert: stamp GOLD 1A7E-7AAF-97F2-A8AB
+// uses-cert: stamp GOLD 4FFA-169A-E6F7-7DF4
 const AlarmSpec& Alarm::spec() const noexcept { return spec_; }
 
-// uses-cert: stamp GOLD 9A00-F1FF-FA6D-F769
+// uses-cert: stamp GOLD 8C0F-BEE6-EB54-6E2C
 AlarmOccursOn Alarm::occursOn(Weekday day) const noexcept
 {
     const int bit = (spec_.time.days.value() >> static_cast<int>(day)) & 1;
     return bit == 1 ? AlarmOccursOn::Yes : AlarmOccursOn::No;
 }
 
-// uses-cert: stamp GOLD E610-794B-47F8-F890
+// uses-cert: stamp GOLD 817A-D089-C292-E40A
 std::optional<core::Delay<core::s>> Alarm::timeUntil(
     LocalTime now) const noexcept
 {
@@ -120,7 +120,7 @@ std::optional<core::Delay<core::s>> Alarm::timeUntil(
     return core::convertTo<core::s>(nearest);
 }
 
-// uses-cert: stamp GOLD D6C1-3085-AF68-0F8D
+// uses-cert: stamp GOLD 58F3-619B-6E4B-67AA
 Alarm::Alarm(const AlarmSpec& spec) : spec_(spec) {}
 
 }  // namespace svc

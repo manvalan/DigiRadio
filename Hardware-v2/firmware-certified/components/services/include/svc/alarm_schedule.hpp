@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DE3-5E14-6C4A-A75B
+// uses-cert: stamp-file GOLD 921D-9955-4546-2E72
 /// @file
 /// The ordered table of alarms.
 #pragma once
@@ -29,7 +29,7 @@ struct AlarmEntry {
 
 /// At most kMaxAlarms alarms, in the order they were added, each with its
 /// identity.
-// uses-cert: stamp GOLD 0255-44FB-ED09-7ED5
+// uses-cert: stamp GOLD E287-9887-2D6E-451F
 class AlarmSchedule {
 public:
     /// The table with these rows, or Corrupt when there are too many, two
@@ -56,11 +56,23 @@ public:
     [[nodiscard]] std::expected<void, AlarmScheduleError> replace(
         AlarmId id, const Alarm& alarm);
 
+    /// The table that holds these alarms in this order, or Full. An alarm
+    /// equal to a row keeps the identity of that row, one row for one alarm,
+    /// the first rows first; the others get new identities. This table does
+    /// not change.
+    [[nodiscard]] std::expected<AlarmSchedule, AlarmScheduleError> replaceAll(
+        std::span<const Alarm> alarms) const;
+
     /// The soonest enabled alarm within a week of now, the first of equal
     /// ones.
     [[nodiscard]] std::optional<AlarmEntry> next(const LocalStamp& now) const;
 
 private:
+    /// Appends the row of unmatched equal to the alarm, which leaves it, or
+    /// else the alarm with a new identity.
+    [[nodiscard]] std::expected<void, AlarmScheduleError> keepOrAdd(
+        const Alarm& alarm, std::vector<AlarmEntry>& unmatched);
+
     [[nodiscard]] std::optional<std::size_t> indexOf(AlarmId id) const;
 
     std::vector<AlarmEntry> entries_;
