@@ -25,10 +25,10 @@
       "gold": 4169
     },
     "class": {
-      "gold": 4739
+      "gold": 4740
     },
     "function": {
-      "gold": 18427
+      "gold": 18430
     }
   },
   "failures": {},
@@ -519140,12 +519140,12 @@
       "language": "cpp",
       "lines": [
         2,
-        119
+        197
       ],
-      "sha256": "e52d7ed99291f837cfcbdbb4b1d9a51616b6d3f764f72f9922258df762eb96a3",
+      "sha256": "1e28237966a5ca958af73fec68a3cdded005d97ebbd1c252100c100806a09071",
       "metrics": {
-        "length_lines": 111,
-        "max_line_width": 75,
+        "length_lines": 185,
+        "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -519155,7 +519155,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0CA0-0BAB-9A6D-1802",
+      "stamp": "A4BF-934B-2CCD-F800",
       "children": [
         {
           "kind": "class",
@@ -519163,8 +519163,8 @@
           "path": "host_tests/composition/button_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
-            28,
-            58
+            35,
+            65
           ],
           "sha256": "9e14a2b676fbb46d34467a6fb9802c4ba1b63b4cf73428e0d55a1b37a8721a32",
           "metrics": {
@@ -519188,8 +519188,8 @@
               "path": "host_tests/composition/button_toggle_tests.cpp",
               "language": "cpp",
               "lines": [
-                44,
-                49
+                51,
+                56
               ],
               "sha256": "604ae64e2f6342561e533a4ba6c34718d4493540d21db28e903fb892e363a7b0",
               "metrics": {
@@ -519223,8 +519223,8 @@
               "path": "host_tests/composition/button_toggle_tests.cpp",
               "language": "cpp",
               "lines": [
-                53,
-                57
+                60,
+                64
               ],
               "sha256": "5eec75a1611d613888821f48756d8be12e52d6ccf4ecee48f0333bfbb5c4a03a",
               "metrics": {
@@ -519260,8 +519260,8 @@
           "path": "host_tests/composition/button_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
-            63,
-            78
+            70,
+            85
           ],
           "sha256": "3eadd26512c5f6f477d61dd595d7044c96cf24e8fe5994c5cc348a8d0235864f",
           "metrics": {
@@ -519295,8 +519295,8 @@
           "path": "host_tests/composition/button_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
-            81,
-            90
+            88,
+            97
           ],
           "sha256": "2db30a1c55cd23649b1960ad27f1b7c6c6dcbe0c00ab73a9bc65f0b7f549d0d2",
           "metrics": {
@@ -519330,8 +519330,8 @@
           "path": "host_tests/composition/button_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
-            93,
-            105
+            100,
+            112
           ],
           "sha256": "a8bf8d2ec688ff560af8ef301ede596eeb03ad37792fb2f58a3e805865079d69",
           "metrics": {
@@ -519365,8 +519365,8 @@
           "path": "host_tests/composition/button_toggle_tests.cpp",
           "language": "cpp",
           "lines": [
-            108,
-            119
+            115,
+            126
           ],
           "sha256": "85892e085e922e3422174a1c272b42a184970baae6592bff87b14d0e68673d21",
           "metrics": {
@@ -519392,6 +519392,138 @@
           "level": "gold",
           "certified": true,
           "stamp": "955F-613D-794E-E365",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "CutRig",
+          "path": "host_tests/composition/button_toggle_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            133,
+            150
+          ],
+          "sha256": "84ff36e3a6e145db627bc674e3d215995c1ce8bc302c230f6168fa03cc1be5d2",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "25AE-E821-C5A3-4489",
+          "children": [
+            {
+              "kind": "function",
+              "name": "CutRig::criticalFrom",
+              "path": "host_tests/composition/button_toggle_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                144,
+                149
+              ],
+              "sha256": "d2b1fd9410c60c77cc2cdbca74eec59c90c24cc29bc4bbd890de1cf58284a9d2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D55E-219C-2389-A3CF",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonTouch,OnACriticalBatteryAfterAFailedCutATouchKeepsItShut)",
+          "path": "host_tests/composition/button_toggle_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            158,
+            177
+          ],
+          "sha256": "d1155b879915b4e4dc30c1dcc633f8d1615bd4b8e34b77dcae4c94293585ad16",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 20,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5032-5BAC-D345-73B2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonTouch,OnACriticalBatteryATouchSaysBatteryCritical)",
+          "path": "host_tests/composition/button_toggle_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            183,
+            197
+          ],
+          "sha256": "384a2982872e9abd638fd4e2e8fc3ef7aaecb08aa81e94e0b07e048bc6191adf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E0BC-E8DA-EFCA-737F",
           "children": []
         }
       ]
@@ -870862,5 +870994,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "7A1D-7AC2-164B-6B84"
+  "certificate_id": "0CB4-BBBC-E4C4-344B"
 }
