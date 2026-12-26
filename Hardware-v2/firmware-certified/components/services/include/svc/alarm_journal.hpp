@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7246-3955-4A04-293A
+// uses-cert: stamp-file GOLD 4618-58D4-0002-52BA
 /// @file
 /// When each alarm last fired and how it ended.
 #pragma once
@@ -29,7 +29,9 @@ enum class AlarmOutcome : std::uint8_t {
     TuneFailed,
     Timeout,
     BeepFallback,
-    StationGone
+    StationGone,
+    /// Not rung: an update or a busy flash at its time.
+    SkippedBusy
 };
 
 /// Whether the journal holds that firing.

@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4182
+      "gold": 4187
     },
     "class": {
-      "gold": 4751
+      "gold": 4753
     },
     "function": {
-      "gold": 18511
+      "gold": 18531
     }
   },
   "failures": {},
@@ -342170,11 +342170,11 @@
       "language": "cpp",
       "lines": [
         2,
-        76
+        78
       ],
-      "sha256": "87dc8c0809f376e848a5acb3cfa73f7c1bf18a7afa400265178147276ab5239a",
+      "sha256": "173c8c3f638d08a057c09c054778b4c63bf95342bbe8d5c5eb93c19792acb840",
       "metrics": {
-        "length_lines": 73,
+        "length_lines": 75,
         "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -342185,7 +342185,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7246-3955-4A04-293A",
+      "stamp": "4618-58D4-0002-52BA",
       "children": [
         {
           "kind": "class",
@@ -342193,8 +342193,8 @@
           "path": "components/services/include/svc/alarm_journal.hpp",
           "language": "cpp",
           "lines": [
-            40,
-            47
+            42,
+            49
           ],
           "sha256": "54f9971b2ccb01a1d1233a1fe8c6528099875dd8f65f6341f93909887626ff4b",
           "metrics": {
@@ -342219,8 +342219,8 @@
           "path": "components/services/include/svc/alarm_journal.hpp",
           "language": "cpp",
           "lines": [
-            51,
-            74
+            53,
+            76
           ],
           "sha256": "e7f06d32d2f0c74f30df9193d4810931460fc39aa5e35bc0797ea8c9fe8264eb",
           "metrics": {
@@ -342240,6 +342240,83 @@
           "children": []
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/alarm_journal_codec.hpp",
+      "path": "components/services/include/svc/alarm_journal_codec.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        27
+      ],
+      "sha256": "457527d1d760de8bb1256a466e5c988cef41a47f04c8f2dcec93f814bad34d51",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "BD5E-122D-5280-10E9",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::AlarmJournalCodec",
+          "path": "components/services/include/svc/alarm_journal_codec.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            25
+          ],
+          "sha256": "5b99d940f2eb30ed5821c0425f84dfd3040ee3f4e7963d43c3a8cf0cfd2921aa",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D929-6FE2-9380-5E28",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/alarm_journal_constants.hpp",
+      "path": "components/services/include/svc/alarm_journal_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        28
+      ],
+      "sha256": "e83b12813569f149dea89a7225288321f621aa017f9cdf6e4c9ab1f102e51cfb",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3C11-9066-9E41-495E",
+      "children": []
     },
     {
       "kind": "module",
@@ -348835,6 +348912,333 @@
               "level": "gold",
               "certified": true,
               "stamp": "842B-26F0-0538-310C",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/alarm_journal_codec.cpp",
+      "path": "components/services/src/alarm_journal_codec.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        128
+      ],
+      "sha256": "a4373fa2ad606865d6c1aaf1027baa03910ec2174ec113c57c8f57fbd67efaf4",
+      "metrics": {
+        "length_lines": 128,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "47E2-B33B-67ED-EAF8",
+      "children": [
+        {
+          "kind": "function",
+          "name": "svc::appendMinute",
+          "path": "components/services/src/alarm_journal_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            30
+          ],
+          "sha256": "600685723a051676d9f21f6d43949e37affc16b11326a78c2b51b2a74916cbb7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3B7D-1602-BE7C-736C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::minuteAt",
+          "path": "components/services/src/alarm_journal_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            41
+          ],
+          "sha256": "22efe7d1fe350b00f5ecd597343241bb9a7b5903fa73686b7acd85638196baa5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F7C4-0C26-30FF-3361",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::checkFrame",
+          "path": "components/services/src/alarm_journal_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            61
+          ],
+          "sha256": "d07206b5d8df8e74ff17b5d6d74dc7416786b26be11997d54514f1804e57c8f0",
+          "metrics": {
+            "cyclomatic_complexity": 6,
+            "parameter_count": 1,
+            "length_lines": 18,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 4,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B739-A58C-E4F6-96DA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::entryOf",
+          "path": "components/services/src/alarm_journal_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            75
+          ],
+          "sha256": "dfcf18325511883db59229d1d3f5980b0eab2d44c4cb0ec9d6ab170465a67833",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 11,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1DAB-9FB2-7189-CD4E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::holds",
+          "path": "components/services/src/alarm_journal_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            78,
+            83
+          ],
+          "sha256": "6b960a0fdd893f0254ca45ea5d8717fb348bf6c3613e07bb41fa0c15c279790a",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7BCD-6194-A611-4793",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::readRecords",
+          "path": "components/services/src/alarm_journal_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            86,
+            101
+          ],
+          "sha256": "b292234b45d0758ef0777068bad74ab05a63fafb95ddc12a2691e4f3a9e79980",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 16,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DABA-33AF-013B-157E",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::AlarmJournalCodec",
+          "path": "components/services/src/alarm_journal_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            105,
+            126
+          ],
+          "sha256": "ba3d8d383e0b24d459c367ed13486818f8bb1466b71a90631f84f093b30f7538",
+          "metrics": {
+            "length_lines": 22
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "290C-7D2E-FFC4-AB58",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::AlarmJournalCodec::encode",
+              "path": "components/services/src/alarm_journal_codec.cpp",
+              "language": "cpp",
+              "lines": [
+                105,
+                119
+              ],
+              "sha256": "da0e48e8340bba088a2dfbe48006506512f4ff6b4c0f5c53774936f5be5fd138",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 15,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AF43-CF34-4D92-5345",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::AlarmJournalCodec::decode",
+              "path": "components/services/src/alarm_journal_codec.cpp",
+              "language": "cpp",
+              "lines": [
+                121,
+                126
+              ],
+              "sha256": "f8a387406bfe26bacd6ad48c27b9244dc6711ea566737281614c037994883e19",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FD99-0FE0-85CB-0E27",
               "children": []
             }
           ]
@@ -793001,6 +793405,477 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services/alarm_journal_codec_test_constants.hpp",
+      "path": "host_tests/services/alarm_journal_codec_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        37
+      ],
+      "sha256": "41d5745c8498d146c071798bdcb932862a95e15e17944de04cac263355bfd0e8",
+      "metrics": {
+        "length_lines": 37,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6A7C-5FCA-FF13-0E51",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/alarm_journal_codec_tests.cpp",
+      "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        143
+      ],
+      "sha256": "8f0335e49e83298ed7eab902986a6682f980f9ccd1ff80d207604174e42df857",
+      "metrics": {
+        "length_lines": 143,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6BC0-CC73-5939-88A7",
+      "children": [
+        {
+          "kind": "function",
+          "name": "entryOf",
+          "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            32
+          ],
+          "sha256": "38829a02d2310677e7b501bf4e9fc6e0470bf307b71de27139d89422e9225f45",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "length_lines": 6,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C81C-61B8-74AC-9765",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "journalOf",
+          "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            43
+          ],
+          "sha256": "afa7c5bfc42c8d3f9b085e306f49aaa07664c518537ff10be7efd593776b8240",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E69E-769C-6649-FE34",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "resealed",
+          "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            51
+          ],
+          "sha256": "61d6714f0a8b58d4dc7c58dc69b485e71281b93b8b07052904c264e73b952ed6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2562-1523-3B57-5880",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "changed",
+          "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            54,
+            59
+          ],
+          "sha256": "7238cfd975aadb981db042753714640ac807af56efadae171ccc7708c76a9900",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1470-CEA4-0CE2-2B0B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "refusal",
+          "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            62,
+            66
+          ],
+          "sha256": "404cedd5b993caecf7c20b7462d02eb7ed1fa87a869a04913668ddcf78b126aa",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0280-EF22-51AA-F562",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmJournalCodec,WritesVersionCountRecordsAndChecksum)",
+          "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            80
+          ],
+          "sha256": "8e260be8f4ea741b6721e16260e9e73ce3c512ad3205c82b2aff9e6ff287af99",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E386-7CD7-C15A-5787",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmJournalCodec,ReadsBackEveryValue)",
+          "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            82,
+            97
+          ],
+          "sha256": "d94c22ff3d94e9066d8e7196799475677fba1805855a36ded704f6491170342c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9E2E-0DE2-B6F8-D0F9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmJournalCodec,RefusesAnotherVersion)",
+          "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            99,
+            103
+          ],
+          "sha256": "5c66dbe1b0afd88d9b05f11d806949f1e8a83b368d08bd017dd3005c07042b9c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9C78-353D-9BA5-8D20",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmJournalCodec,RefusesAnUnknownOutcomeOrIdentity)",
+          "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            105,
+            112
+          ],
+          "sha256": "11c65508c40cb6277c50466be86edd15acd6b13819dc271f7ad2117fd37d5757",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0B7D-4BC6-DB27-7985",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmJournalCodec,RefusesAnAlarmHeldTwice)",
+          "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            114,
+            118
+          ],
+          "sha256": "cbe8bf8693236b5374763aa76a53bbca9ba4d963ec652efed8ed7a215c8642b1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B2E6-C0ED-351E-E94C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmJournalCodec,RefusesBytesThatAreNotAWholeBlob)",
+          "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            120,
+            129
+          ],
+          "sha256": "cf0b9a394639556cd87c8cb4fc40ee9e6b95e8ae74cdd7cecd26239d4b9a8bf9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7C7E-8741-24C5-C238",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmJournalCodec,RefusesNineEntries)",
+          "path": "host_tests/services/alarm_journal_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            131,
+            141
+          ],
+          "sha256": "45d0391bd94aebf433925c2e1073b9b23559f4b057d615ca306bd09220a9b016",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6406-2481-A3F7-E9CA",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/alarm_journal_test_constants.hpp",
       "path": "host_tests/services/alarm_journal_test_constants.hpp",
       "language": "cpp",
@@ -874447,5 +875322,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "FD98-129F-ACA5-F97A"
+  "certificate_id": "58B7-6DEB-C08C-7B3A"
 }
