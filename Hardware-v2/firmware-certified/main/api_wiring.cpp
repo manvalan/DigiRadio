@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DA9-A48F-87B0-E6ED
+// uses-cert: stamp-file GOLD 25F0-2865-D0EF-3DE6
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -75,15 +75,14 @@ net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
 
 /// The version, the Wi-Fi routes, the safe image, the battery declaration and
 /// reading, and the pages; standby is not composed in this image.
-// uses-cert: stamp GOLD D5C8-70F0-AEB1-C554
+// uses-cert: stamp GOLD EFBB-CE14-2436-E893
 net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
     SystemRoutes& system = api.board.system;
     PageRoutes& pages = system.pages;
     return net_shell::SystemApiEndpoints{
-        .wifiProvision = system.wifi.provision,
-        .wifiReset = system.wifi.reset,
+        .wifi = {system.wifi.provision, system.wifi.reset},
         .safe = system.safe,
         .power = none,
         .battery = {api.board.battery.declaration.yes(),

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05DB-CE47-D474-BE02
+// uses-cert: stamp-file GOLD 5254-C2D1-83A1-168E
 /// @file
 /// Every real endpoint of net_api over its fake port, as ApiServer tests use.
 #pragma once
@@ -189,7 +189,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD EA6B-0E68-790C-94ED
+// uses-cert: stamp GOLD 6ADD-3839-9E21-29C6
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -221,7 +221,7 @@ struct RealEndpoints {
     }
 
     /// The references the server takes, over the given page sources.
-    // uses-cert: stamp GOLD D0CD-608A-8824-7B73
+    // uses-cert: stamp GOLD 0C79-944C-F4E9-07F2
     net_shell::ApiEndpoints all(
         const net_shell::PageContents& pages = fakePages())
     {
@@ -232,7 +232,7 @@ struct RealEndpoints {
                 diag,
                 {analog.on, analog.off, analog.autoOn,
                  analog.autoOff, analog.stop},
-                {extended.wifi.provision, extended.wifi.reset,
+                {{extended.wifi.provision, extended.wifi.reset},
                  extended.system.safe, extended.system.power,
                  {extended.powered.battery.yes, extended.powered.battery.no,
                   extended.powered.battery.reading,

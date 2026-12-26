@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20A8-DBAF-82D2-6C83
+// uses-cert: stamp-file GOLD 7E05-3566-B249-5C29
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -126,13 +126,20 @@ struct PageContents {
     const ITaggedPageSource& setup;
 };
 
-/// The endpoints of Wi-Fi and system, all on the server task.
-// uses-cert: stamp GOLD 7298-1D94-3ECC-DF43
-struct SystemApiEndpoints {
+/// The endpoints of the Wi-Fi credentials, both POST.
+// uses-cert: stamp GOLD 0014-D778-C057-15F0
+struct WifiApiEndpoints {
     /// POST the Wi-Fi credentials.
-    boot::IEndpoint& wifiProvision;
+    boot::IEndpoint& provision;
     /// POST the erase of the Wi-Fi credentials.
-    boot::IEndpoint& wifiReset;
+    boot::IEndpoint& reset;
+};
+
+/// The endpoints of Wi-Fi and system, all on the server task.
+// uses-cert: stamp GOLD 2226-1062-941C-3390
+struct SystemApiEndpoints {
+    /// The Wi-Fi credentials.
+    WifiApiEndpoints wifi;
     /// POST the boot of the safe image.
     boot::IEndpoint& safe;
     /// GET and POST the standby.
