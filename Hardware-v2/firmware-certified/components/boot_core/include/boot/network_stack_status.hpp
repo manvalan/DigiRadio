@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24DF-136D-2EED-177D
+// uses-cert: stamp-file GOLD 5BD7-10ED-5A17-36A5
 /// @file
 /// Whether the network stack started, shared between the start that asks for
 /// it and the health cards that show it.
@@ -128,6 +128,29 @@ private:
     std::atomic<NetworkStackStatus> status_{NetworkStackStatus::Started};
     std::atomic<StackAttempts> attempts_{};
     std::atomic<AppServerStatus> appServer_{AppServerStatus::Waiting};
+};
+
+/// What a task asks before it uses the network: lwIP asserts, and the
+/// board restarts, when it is called with the stack down.
+// uses-cert: stamp GOLD 4CF6-4E30-B66C-8231
+class NetworkUpGate {
+public:
+    /// Reads the status in the cell, which must outlive the gate.
+    // uses-cert: stamp GOLD 248B-787F-3041-E978
+    explicit NetworkUpGate(const NetworkStackStatusCell& stack) noexcept
+        : stack_(stack)
+    {
+    }
+
+    /// True only while the status is Started.
+    // uses-cert: stamp GOLD A897-834C-859A-B796
+    [[nodiscard]] bool isOpen() const noexcept
+    {
+        return stack_.get() == NetworkStackStatus::Started;
+    }
+
+private:
+    const NetworkStackStatusCell& stack_;
 };
 
 }  // namespace boot

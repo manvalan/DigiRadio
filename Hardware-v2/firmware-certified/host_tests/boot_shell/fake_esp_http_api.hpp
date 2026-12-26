@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E0D8-66F2-4D35-951C
+// uses-cert: stamp-file GOLD 8E1A-CFC9-B142-A2D8
 /// @file
 /// Fake HTTP server seam of the boot-shell tests. Routes are kept in a list;
 /// a request delivered by a test reaches the handler of its route, as the
@@ -133,13 +133,16 @@ struct HttpFaults {
 };
 
 /// Everything the tests set and read on the fake HTTP seam.
-// uses-cert: stamp GOLD D68A-A25C-C4C8-3F60
+// uses-cert: stamp GOLD C696-D771-6D9E-E60F
 struct HttpState {
     /// Failures of the calls.
     HttpFaults faults;
 
     /// True once start has succeeded.
     bool listening = false;
+
+    /// Loopback requests asked so far.
+    mutable std::size_t loopbacks = 0;
 
     /// Calls of start so far.
     std::size_t starts = 0;
@@ -165,7 +168,7 @@ struct HttpState {
 };
 
 /// HTTP server seam backed by an HttpState.
-// uses-cert: stamp GOLD F01D-BD14-52D1-2C68
+// uses-cert: stamp GOLD 160E-0927-932F-82CB
 class FakeEspHttpApi final : public boot_shell::IEspHttpApi {
 public:
     /// Everything the tests set and read on this fake.

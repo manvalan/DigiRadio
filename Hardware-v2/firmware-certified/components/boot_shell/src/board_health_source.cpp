@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 881B-EEA7-C621-6106
+// uses-cert: stamp-file GOLD F2D1-5538-A035-6863
 /// @file
 /// Assembly of the health report from its live and recorded sources.
 
@@ -12,7 +12,7 @@
 namespace boot_shell {
 
 /// Keeps the sources; the slot facts start empty until a refresh.
-// uses-cert: stamp GOLD DF88-7600-68E3-C07A
+// uses-cert: stamp GOLD 699C-BA31-A6C0-5294
 BoardHealthSource::BoardHealthSource(LiveSources live,
                                      RecordSources records) noexcept
     : live_(live), records_(records)
@@ -21,7 +21,7 @@ BoardHealthSource::BoardHealthSource(LiveSources live,
 
 /// The report is the snapshot, the boot records and the last slot facts, with
 /// the safe image as the installer left it.
-// uses-cert: stamp GOLD 3BA0-18EF-A218-0369
+// uses-cert: stamp GOLD 868C-EA4B-175E-9FD1
 boot::HealthReport BoardHealthSource::report() const
 {
     return boot::HealthReport{
@@ -32,7 +32,7 @@ boot::HealthReport BoardHealthSource::report() const
                             facts_.safeSlotAvailable)},
         isConfirmed(),
         boot::RadioHealth{
-            live_.radio.linkInfo(), live_.wifiStatus.read().roaming,
+            linkNow(), live_.wifiStatus.read().roaming,
             live_.ble.get(), records_.credentials.get(),
             {records_.stack.get(), records_.stack.attempts(),
              records_.stack.appServer()},
@@ -40,9 +40,19 @@ boot::HealthReport BoardHealthSource::report() const
             live_.wifiStatus.read().origin}};
 }
 
+/// With the stack down the Wi-Fi driver is not asked: there is no link.
+// uses-cert: stamp GOLD B145-3943-A7CF-0B07
+std::optional<boot::LinkInfo> BoardHealthSource::linkNow() const
+{
+    if (!boot::NetworkUpGate{records_.stack}.isOpen()) {
+        return std::nullopt;
+    }
+    return live_.radio.linkInfo();
+}
+
 /// Describes the running slot, then looks for a safe image on the other one.
 /// A slot that cannot be read leaves the previous facts in place.
-// uses-cert: stamp GOLD D073-8ADB-FE07-C58B
+// uses-cert: stamp GOLD 6CCA-76E5-C374-CF3A
 std::expected<void, boot::BootError> BoardHealthSource::refreshSlotFacts()
 {
     const auto running =
@@ -60,7 +70,7 @@ std::expected<void, boot::BootError> BoardHealthSource::refreshSlotFacts()
 
 /// Uptime from the clock, the link and the server, the stuck flag from the
 /// heartbeats and the history flag from the guard.
-// uses-cert: stamp GOLD F2A1-EBD7-AE64-682D
+// uses-cert: stamp GOLD 05C1-78EB-A147-18F9
 boot::HealthSnapshot BoardHealthSource::snapshot() const
 {
     const core::Instant<core::ms> now = live_.clock.now();
@@ -71,7 +81,7 @@ boot::HealthSnapshot BoardHealthSource::snapshot() const
 }
 
 /// A failed counter access of the boot is reported, never hidden.
-// uses-cert: stamp GOLD 7EFA-80D2-6A3A-9AA6
+// uses-cert: stamp GOLD 8746-912C-20CF-FDD8
 boot::HistoryHealth BoardHealthSource::historyHealth() const
 {
     if (records_.guard.historyError().has_value()) {
@@ -81,7 +91,7 @@ boot::HistoryHealth BoardHealthSource::historyHealth() const
 }
 
 /// The count the history holds, or no value when the counter cannot be read.
-// uses-cert: stamp GOLD 77A0-BD18-3902-E456
+// uses-cert: stamp GOLD 3DDD-78C2-881B-1697
 std::optional<std::uint8_t> BoardHealthSource::abnormalCount() const
 {
     const auto counted = records_.history.abnormalCount();
@@ -92,7 +102,7 @@ std::optional<std::uint8_t> BoardHealthSource::abnormalCount() const
 }
 
 /// The first failed access of the boot history, or no value when none failed.
-// uses-cert: stamp GOLD BF75-FFA7-C8EF-D2B9
+// uses-cert: stamp GOLD 49C4-60CC-6048-AF2A
 std::optional<boot::HistoryError> BoardHealthSource::historyError() const
 {
     const auto outcome = records_.guard.historyError();
@@ -103,7 +113,7 @@ std::optional<boot::HistoryError> BoardHealthSource::historyError() const
 }
 
 /// Confirmed exactly when the running image is in the Valid state.
-// uses-cert: stamp GOLD D3FF-5932-3548-FD87
+// uses-cert: stamp GOLD AB81-7A0F-EEE8-5F8A
 bool BoardHealthSource::isConfirmed() const
 {
     return records_.image.runningState() == boot::BootImageState::Valid;

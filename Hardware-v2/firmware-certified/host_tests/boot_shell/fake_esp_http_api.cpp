@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2483-BBD5-2EF0-3CD9
+// uses-cert: stamp-file GOLD 4250-6B00-9B3A-C30B
 /// @file
 /// Implementation of the fake HTTP server seam of the boot-shell tests.
 #include "fake_esp_http_api.hpp"
@@ -166,10 +166,11 @@ boot_shell::EspResult<void> FakeEspHttpApi::registerRoute(
     return {};
 }
 
-// uses-cert: stamp GOLD F90D-378B-34E8-50B6
+// uses-cert: stamp GOLD C1FF-AA18-188D-ED16
 boot_shell::EspResult<std::uint16_t> FakeEspHttpApi::requestStatus(
     std::uint16_t port, std::string_view path) const
 {
+    ++state.loopbacks;
     if (!state.listening || port != state.port) {
         return std::unexpected(boot_shell::kEspErrNotFound);
     }

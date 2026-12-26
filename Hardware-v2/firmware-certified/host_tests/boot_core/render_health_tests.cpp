@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EF8-3F42-83B3-A574
+// uses-cert: stamp-file GOLD D01D-36CF-5800-A50F
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -474,7 +474,7 @@ TEST(HealthRender, RanksTheWifiStates)
 }
 
 /// A stack being retried says so, with the failed starts.
-// uses-cert: stamp GOLD EF6B-05FB-DFFB-62F8
+// uses-cert: stamp GOLD 1DA7-41E9-E996-AC79
 TEST(HealthNetworkTest, StackRetryingIsRendered)
 {
     boot::HealthReport report = healthyReport();
@@ -482,7 +482,8 @@ TEST(HealthNetworkTest, StackRetryingIsRendered)
                           boot::StackAttempts{boot_test::kShownAttempts}};
     const std::string json = boot::renderHealth(report, sampleBuild());
     EXPECT_NE(json.find(R"("network":{"stack":"retrying",)"
-                        R"("stack_attempts":3,"app_server":"waiting"})"),
+                        R"("stack_attempts":3,"app_server":"waiting",)"
+                        R"("checks_not_run":"stack_down"})"),
               std::string::npos)
         << json;
     EXPECT_NE(json.find(member(boot::kJsonWifiStateField,
@@ -502,11 +503,23 @@ TEST(HealthNetworkTest, AppServerFailedIsRendered)
 }
 
 /// A stack that failed on trial is told as failed.
-// uses-cert: stamp GOLD 0F34-8FD9-4E40-1874
+// uses-cert: stamp GOLD 0924-AA30-72AC-9D6A
 TEST(HealthNetworkTest, StackFailedIsRendered)
 {
     boot::HealthReport report = healthyReport();
     report.radio.stack.status = boot::NetworkStackStatus::Failed;
     const std::string json = boot::renderHealth(report, sampleBuild());
     EXPECT_NE(json.find(R"("stack":"failed")"), std::string::npos) << json;
+    EXPECT_NE(json.find(R"("checks_not_run":"stack_down")"),
+              std::string::npos)
+        << json;
+}
+
+/// A stack that is up says nothing about checks left out.
+// uses-cert: stamp GOLD A316-8B40-D783-88DF
+TEST(HealthNetworkTest, NoReasonWithTheStackUp)
+{
+    const std::string json =
+        boot::renderHealth(healthyReport(), sampleBuild());
+    EXPECT_EQ(json.find("checks_not_run"), std::string::npos) << json;
 }

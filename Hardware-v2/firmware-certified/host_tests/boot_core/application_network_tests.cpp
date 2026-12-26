@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CEA8-3933-2AF4-7EFD
+// uses-cert: stamp-file GOLD 2E04-2CEF-548B-4AE4
 /// @file
 /// Host tests of a network that does not start: a confirmed image stays and
 /// retries from the failed step, an image on trial leaves as before.
@@ -215,10 +215,10 @@ TEST_F(ApplicationNetworkTest, OnTrialStackFailureStillSwitches)
     EXPECT_EQ(network_.stackStatus.get(), NetworkStackStatus::Failed);
 }
 
-/// On trial with nowhere to go the task starts and nothing is retried, as
-/// before.
-// uses-cert: stamp GOLD EE6C-3B3D-0490-F1AE
-TEST_F(ApplicationNetworkTest, OnTrialWithoutSafeStartsTheTaskAsBefore)
+/// On trial with nowhere to go nothing is retried, and the Wi-Fi task, which
+/// needs the stack, does not start.
+// uses-cert: stamp GOLD 96B4-AD1D-37F0-CD73
+TEST_F(ApplicationNetworkTest, OnTrialWithoutSafeDoesNotStartWifiWithStackDown)
 {
     conditions_.image.setState(boot::BootImageState::PendingVerify);
     recovery_.slots.setRunning(kSecondSlot);
@@ -226,7 +226,7 @@ TEST_F(ApplicationNetworkTest, OnTrialWithoutSafeStartsTheTaskAsBefore)
     auto app = application();
     startAndTick(app);
     static_cast<void>(app.confirmTick(at(boot_test::kOneHourMs)));
-    EXPECT_EQ(log_.countOf("wifiTask.start"), 1U);
+    EXPECT_EQ(log_.countOf("wifiTask.start"), 0U);
     EXPECT_EQ(log_.countOf("stack.start"), 1U);
 }
 
@@ -240,8 +240,8 @@ TEST_F(ApplicationNetworkTest, HealthyBootStartsTheTaskAfterTheServer)
     EXPECT_LT(log_.indexOf("http.start"), log_.indexOf("wifiTask.start"));
 }
 
-/// Minimal mode retries nothing and leaves the access point dormant.
-// uses-cert: stamp GOLD 330C-6D9F-5059-8B0C
+/// Minimal mode retries nothing and, with the stack down, starts no task.
+// uses-cert: stamp GOLD 84FC-4A18-64D1-8AA0
 TEST_F(ApplicationNetworkTest, RetryDoesNotRunInMinimalMode)
 {
     recovery_.control.failSelect();
@@ -252,5 +252,5 @@ TEST_F(ApplicationNetworkTest, RetryDoesNotRunInMinimalMode)
     startAndTick(app);
     static_cast<void>(app.confirmTick(at(boot_test::kOneHourMs)));
     EXPECT_EQ(log_.countOf("stack.start"), 1U);
-    EXPECT_EQ(log_.countOf("wifiTask.start.dormant"), 1U);
+    EXPECT_EQ(log_.countOf("wifiTask.start.dormant"), 0U);
 }

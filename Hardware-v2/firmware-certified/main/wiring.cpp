@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 38A9-49D8-D466-9EC1
+// uses-cert: stamp-file GOLD 0B5A-462A-DFA7-B6C4
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -198,10 +198,12 @@ Web::Web(Foundations& base, RadioSeams& radio)
 
 /// The self-test reads the same storage, link and state as the boot does;
 /// the platform steps record into their checks and into the identity.
-// uses-cert: stamp GOLD BC5E-E8E4-5F91-056F
+// uses-cert: stamp GOLD 10A2-FFEE-E927-0206
 Diagnostics::Diagnostics(const DiagnosticsParts& parts)
     : checks(boot_shell::SelfTestInputs{
-          parts.storage.nvs, parts.base.link.station, parts.base.link.probe,
+          parts.storage.nvs, parts.base.link.station,
+          {parts.base.link.probe,
+           boot::NetworkUpGate{parts.base.maintenance.start.stackStatus}},
           parts.base.link.monitor, parts.base.link.clock,
           parts.base.persistence.guard,
           {parts.base.persistence.table,

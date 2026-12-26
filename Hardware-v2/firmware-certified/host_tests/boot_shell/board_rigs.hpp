@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F3B-01AE-9EF0-E21D
+// uses-cert: stamp-file GOLD 7689-EDBA-3775-080D
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -87,7 +87,7 @@ public:
 };
 
 /// Board runtime: the storage, the link, the clock and the heartbeats.
-// uses-cert: stamp GOLD E2B1-D93F-1981-4FBC
+// uses-cert: stamp GOLD C58E-8A70-5547-D136
 class RuntimeRig {
 public:
     /// Builds an empty runtime: no link, no time passed, no task beating.
@@ -97,6 +97,8 @@ public:
     FakeEspNvsApi nvs;
     /// Fake Wi-Fi station, down until the test brings it up.
     FakeStation station;
+    /// Status of the network stack the self-test reads, up from the start.
+    boot::NetworkStackStatusCell network;
     /// Fake clock that moves only when the test or a delay moves it.
     FakeTimeline clock;
     /// Heartbeat monitor of the board, empty until a task registers.

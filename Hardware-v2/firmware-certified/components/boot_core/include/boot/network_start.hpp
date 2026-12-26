@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE51-D963-A08C-4682
+// uses-cert: stamp-file GOLD CCEF-7988-88EF-0371
 /// @file
 /// The start of the network, step by step: stack, station, server, and the
 /// retries of the step that failed.
@@ -42,7 +42,7 @@ struct NetworkServices {
 /// Starts the stack once and connects the station; starts the server. After
 /// a failure of a confirmed image it retries from the failed step, on the
 /// calls of retry().
-// uses-cert: stamp GOLD 8A61-33FC-E3D7-A751
+// uses-cert: stamp GOLD 5B85-A074-5276-0D9D
 class NetworkStart {
 public:
     /// Uses the collaborators, which must outlive it.
@@ -63,7 +63,7 @@ public:
     [[nodiscard]] StackVerdict verdict() const noexcept;
 
     /// Calls the port of the Wi-Fi task and of the application server,
-    /// unless a retry still owes the stack.
+    /// unless the stack is not up: the Wi-Fi driver needs it.
     void startStation(SetupAccess access);
 
     /// When a retry is due, starts the steps not yet done and calls the

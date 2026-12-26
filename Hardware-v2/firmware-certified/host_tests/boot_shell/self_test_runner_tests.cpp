@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E77B-669A-21E4-75C7
+// uses-cert: stamp-file GOLD 9DA9-3ED6-2EF8-7349
 /// @file
 /// Host tests of the self-test runner: each of the six checks records the
 /// outcome the board really shows, and a check that did not run stays NotRun.
@@ -54,7 +54,7 @@ constexpr boot::ConfirmEvidence kAllGiven{boot::kConfirmAnalogWindow,
 
 /// Fixture: the runner over fake sources, with a real HTTP server, probe,
 /// monitor and slot table, so that every check reads a real condition.
-// uses-cert: stamp GOLD 3718-01EB-C3D4-D431
+// uses-cert: stamp GOLD 383D-9482-5F7E-F16E
 class SelfTestRunnerFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Outcome the runner recorded for the check.
@@ -104,7 +104,8 @@ protected:
     boot_shell_test::RuntimeRig runtime_;
     boot_shell::HealthProbe probe_{rig_.http};
     boot_shell::SelfTestRunner runner_{boot_shell::SelfTestInputs{
-        runtime_.nvs, runtime_.station, probe_, runtime_.monitor,
+        runtime_.nvs, runtime_.station,
+        {probe_, boot::NetworkUpGate{runtime_.network}}, runtime_.monitor,
         runtime_.clock, records_.guard, {table_, records_.install}}};
 };
 
@@ -419,4 +420,49 @@ TEST_F(SelfTestRunnerFixture, PeripheralsIsNeverRecordedByTheRunner)
     runner_.recheck();
     EXPECT_EQ(resultOf(CheckId::Peripherals), CheckResult::NotRun);
     EXPECT_FALSE(runner_.report().allPassed());
+}
+
+/// With the stack down the probe is never asked: lwIP would assert.
+// uses-cert: stamp GOLD 99DF-D291-C5B7-9E86
+TEST_F(SelfTestRunnerFixture, HttpCheckDoesNotProbeWithStackDown)
+{
+    startServer();
+    runtime_.network.set(boot::NetworkStackStatus::Failed);
+    runner_.recheck();
+    EXPECT_EQ(rig_.http.state.loopbacks, 0U);
+    EXPECT_EQ(resultOf(CheckId::HttpLoopback), CheckResult::NotRun);
+}
+
+/// A stack being retried is down too.
+// uses-cert: stamp GOLD 8AA6-0307-F5EE-E07A
+TEST_F(SelfTestRunnerFixture, HttpCheckDoesNotProbeWhileRetrying)
+{
+    startServer();
+    runtime_.network.set(boot::NetworkStackStatus::Retrying);
+    runner_.runLiveChecks();
+    EXPECT_EQ(rig_.http.state.loopbacks, 0U);
+    EXPECT_EQ(resultOf(CheckId::HttpLoopback), CheckResult::NotRun);
+}
+
+/// The station is not asked either.
+// uses-cert: stamp GOLD 5C36-D454-3C80-35F8
+TEST_F(SelfTestRunnerFixture, WifiCheckIsNotRunWithStackDown)
+{
+    runtime_.station.linkUp();
+    runtime_.network.set(boot::NetworkStackStatus::Failed);
+    runner_.runLiveChecks();
+    EXPECT_EQ(resultOf(CheckId::Wifi), CheckResult::NotRun);
+}
+
+/// Once a retry succeeds the probe runs again and can pass.
+// uses-cert: stamp GOLD 591F-1EC0-36E4-87A0
+TEST_F(SelfTestRunnerFixture, HttpCheckProbesOnceTheStackIsBack)
+{
+    startServer();
+    runtime_.network.set(boot::NetworkStackStatus::Retrying);
+    runner_.runLiveChecks();
+    runtime_.network.set(boot::NetworkStackStatus::Started);
+    runner_.runLiveChecks();
+    EXPECT_EQ(rig_.http.state.loopbacks, 1U);
+    EXPECT_EQ(resultOf(CheckId::HttpLoopback), CheckResult::Passed);
 }

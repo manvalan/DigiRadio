@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A06A-B601-6543-7A92
+// uses-cert: stamp-file GOLD 506A-22F4-0656-9C06
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -317,6 +317,18 @@ TEST_F(BoardHealthFixture, TheLinkComesFromTheRoamingSeam)
         roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel};
     ASSERT_TRUE(report().radio.link.has_value());
     EXPECT_EQ(report().radio.link->bssid, roam_test::kCurrent);
+}
+
+/// With the stack down the driver is not asked for the joined node.
+// uses-cert: stamp GOLD F3A9-CB9A-FF50-216B
+TEST_F(BoardHealthFixture, TheLinkIsNotReadWithStackDown)
+{
+    roaming_.api.state.link = boot::LinkInfo{
+        roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel};
+    cells_.stack.set(boot::NetworkStackStatus::Retrying);
+    EXPECT_FALSE(report().radio.link.has_value());
+    cells_.stack.set(boot::NetworkStackStatus::Failed);
+    EXPECT_FALSE(report().radio.link.has_value());
 }
 
 /// The failures of the roaming service are in the report.
