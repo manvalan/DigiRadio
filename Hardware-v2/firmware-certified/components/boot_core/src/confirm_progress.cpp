@@ -13,25 +13,25 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD C0E6-5359-4239-B767
+// uses-cert: stamp GOLD 0785-BA5D-AC6F-0DBA
 ConfirmProgress::ConfirmProgress(const IBootStateQuery& image) noexcept
     : image_(image)
 {
 }
 
-// uses-cert: stamp GOLD 25AE-813D-9279-7371
+// uses-cert: stamp GOLD 2015-CF7D-4114-2E65
 std::unique_lock<std::mutex> ConfirmProgress::hold()
 {
     return std::unique_lock<std::mutex>{mutex_};
 }
 
-// uses-cert: stamp GOLD 0384-7261-7D0A-EC10
+// uses-cert: stamp GOLD A95D-67C5-9454-4B52
 void ConfirmProgress::publish(ConfirmReadiness readiness) noexcept
 {
     readiness_ = readiness;
 }
 
-// uses-cert: stamp GOLD 09F5-BD49-8FD4-E1FE
+// uses-cert: stamp GOLD E929-20CB-48BB-BE3C
 void ConfirmProgress::publishChecks(const SelfTestReport& report) noexcept
 {
     static_assert(kCheckCount <= std::numeric_limits<std::uint32_t>::digits,
@@ -52,13 +52,13 @@ void ConfirmProgress::publishChecks(const SelfTestReport& report) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 06C0-4C1C-CE10-7EF8
+// uses-cert: stamp GOLD B2EC-D34B-EFE6-3266
 void ConfirmProgress::publishRejectFailure() noexcept
 {
     faults_.fetch_or(std::to_underlying(FaultBit::RejectFailed));
 }
 
-// uses-cert: stamp GOLD 37AA-AD83-363D-3FC1
+// uses-cert: stamp GOLD 3621-E0D3-4677-7C26
 void ConfirmProgress::publishWindow(ConsentScope scope,
                                     core::Delay<core::s> window) noexcept
 {
@@ -66,25 +66,25 @@ void ConfirmProgress::publishWindow(ConsentScope scope,
     window_ = window;
 }
 
-// uses-cert: stamp GOLD 4700-E09C-3B4A-7DEF
+// uses-cert: stamp GOLD EBD5-F666-7DCF-1238
 ConsentScope ConfirmProgress::scope() const noexcept
 {
     return scope_;
 }
 
-// uses-cert: stamp GOLD 3164-5FE7-AE71-E6A0
+// uses-cert: stamp GOLD 2F3F-1995-161F-4B1F
 bool ConfirmProgress::has(FaultBit bit) const noexcept
 {
     return (faults_.load() & std::to_underlying(bit)) != 0;
 }
 
-// uses-cert: stamp GOLD 4CF5-F309-3CB5-E5EF
+// uses-cert: stamp GOLD E58F-C64D-E0DB-0D2D
 core::Delay<core::s> ConfirmProgress::window() const noexcept
 {
     return window_;
 }
 
-// uses-cert: stamp GOLD 2065-5606-05AD-5E49
+// uses-cert: stamp GOLD 3801-F85C-B444-7F2E
 ConfirmFault ConfirmProgress::fault() const noexcept
 {
     if (has(FaultBit::RejectFailed)) {
@@ -94,7 +94,7 @@ ConfirmFault ConfirmProgress::fault() const noexcept
                                           : ConfirmFault::None;
 }
 
-// uses-cert: stamp GOLD 8A6F-E5BD-3160-E8CB
+// uses-cert: stamp GOLD 99C6-B26B-28E7-7BAF
 std::vector<CheckId> ConfirmProgress::pendingChecks() const
 {
     const std::uint32_t passed = passed_;
@@ -107,7 +107,7 @@ std::vector<CheckId> ConfirmProgress::pendingChecks() const
     return pending;
 }
 
-// uses-cert: stamp GOLD CFFF-CC7A-21DF-627E
+// uses-cert: stamp GOLD A4A5-4F95-B2DB-8BE0
 ConfirmStage ConfirmProgress::stage() const noexcept
 {
     if (image_.runningState() == BootImageState::Valid) {

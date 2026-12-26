@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 762F-01B5-7B81-2CDE
+// uses-cert: stamp-file GOLD BB38-F675-9BE1-9FBE
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -353,11 +353,12 @@ TEST_F(GuardStabilityTest, TheCountIsClearedAtTheStableUptime)
 
 /// Under a Release consent the count is cleared at five minutes, so that the
 /// image can confirm then.
-// uses-cert: stamp GOLD 96FD-71F1-3AF6-335D
+// uses-cert: stamp GOLD EDAC-0D6A-3A21-DA25
 TEST_F(GuardStabilityTest, AReleaseConsentClearsTheCountAtFiveMinutes)
 {
     auto app = application();
     static_cast<void>(app.startOrder());
+    static_cast<void>(conditions_.consent.withdraw());
     static_cast<void>(
         conditions_.consent.followSite(boot::ConsentScope::Release));
     static_cast<void>(
@@ -369,11 +370,12 @@ TEST_F(GuardStabilityTest, AReleaseConsentClearsTheCountAtFiveMinutes)
 
 /// Michele, 26/12: a released image confirms after five minutes with every
 /// check passed, not after the ten of the guard.
-// uses-cert: stamp GOLD 72E1-6BAD-6829-0F55
+// uses-cert: stamp GOLD B667-C998-2C0E-DA6B
 TEST_F(GuardStabilityTest, AReleasedImageConfirmsAtFiveMinutes)
 {
     auto app = application();
     static_cast<void>(app.startOrder());
+    static_cast<void>(conditions_.consent.withdraw());
     static_cast<void>(
         conditions_.consent.followSite(boot::ConsentScope::Release));
     core::Delay<core::ms> uptime{0};
@@ -389,11 +391,12 @@ TEST_F(GuardStabilityTest, AReleasedImageConfirmsAtFiveMinutes)
 
 /// The trial of Michele keeps its hour: a consent of the Trial scope does
 /// not confirm at five or ten minutes.
-// uses-cert: stamp GOLD 4A1B-F74C-C349-614A
+// uses-cert: stamp GOLD 7E18-338A-1114-2D1A
 TEST_F(GuardStabilityTest, AnApprovedImageStillWaitsForTheHour)
 {
     auto app = application();
     static_cast<void>(app.startOrder());
+    static_cast<void>(conditions_.consent.withdraw());
     static_cast<void>(
         conditions_.consent.followSite(boot::ConsentScope::Trial));
     for (core::Delay<core::ms> uptime{0}; uptime <= boot_test::kPastStableMs;

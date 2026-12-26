@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E5F-3A07-B0A0-0C2D
+// uses-cert: stamp-file GOLD 73C2-5952-2F42-AF98
 /// @file
 /// How far the confirmation of the running image has gone, shared by the
 /// confirm cycle and the consent route.
@@ -36,7 +36,7 @@ enum class ConfirmFault : std::uint8_t { None, MissingRequired, RejectFailed };
 /// pending checks. Whoever changes the consent or confirms holds the
 /// progress, so that the consent cannot change between the reading of it and
 /// the confirmation of the image.
-// uses-cert: stamp GOLD 4EA6-3F03-F33A-34F9
+// uses-cert: stamp GOLD A408-9AFB-FBDF-C502
 class ConfirmProgress {
 public:
     /// Reads the image state through the query, which must outlive it.
@@ -56,16 +56,17 @@ public:
     /// Takes the failure of the rejection; it holds for the whole boot.
     void publishRejectFailure() noexcept;
 
-    /// Takes the scope of the consent in force and the analog-on time it
-    /// needs.
+    /// Takes the scope of the consent in force, which the guard reads, and
+    /// the analog-on time shown for the trial: the one the last answer of
+    /// the site leads to. Neither changes the decision of the cycle.
     void publishWindow(ConsentScope scope,
                        core::Delay<core::s> window) noexcept;
 
     /// The scope of the consent in force, as last published; Trial before.
     [[nodiscard]] ConsentScope scope() const noexcept;
 
-    /// The analog-on time the confirmation needs now: the one of the consent
-    /// in force, the hour while it has no Release scope.
+    /// The analog-on time shown for the trial: five minutes once the site
+    /// answers Released for a Clean version, else the hour. Only shown.
     [[nodiscard]] core::Delay<core::s> window() const noexcept;
 
     /// None until a fault is published; a failed rejection wins over a

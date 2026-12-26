@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4BC-3893-2FBD-4253
+// uses-cert: stamp-file GOLD 3428-8744-88BE-34C4
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -57,7 +57,7 @@ private:
 };
 
 /// Consent kept in memory, which can refuse to store it.
-// uses-cert: stamp GOLD 8007-7F62-5028-87C3
+// uses-cert: stamp GOLD 6A65-C153-2B62-B70B
 class FakeConfirmConsent : public boot::IConfirmConsent {
 public:
     /// Makes every later change fail.
@@ -111,11 +111,15 @@ public:
     }
 
     /// Follows the site: gives the consent with its scope, or takes it back
-    /// when there is none, unless set to fail.
-    // uses-cert: stamp GOLD 0B94-3363-EBEA-A145
+    /// when there is none, unless set to fail. A yes of the owner stays, as
+    /// in the real consent.
+    // uses-cert: stamp GOLD 9CC1-21BC-AB66-5714
     std::expected<void, boot::ConsentError> followSite(
         std::optional<boot::ConsentScope> scope) override
     {
+        if (source_ == boot::ConsentSource::Owner) {
+            return {};
+        }
         if (scope) {
             return keep(boot::ConsentSource::Site, *scope);
         }
