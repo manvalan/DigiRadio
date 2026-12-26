@@ -168,7 +168,7 @@ struct FsConditions {
 
 /// The filesystem of the board. Its tick, on the fs task, mounts the volume
 /// or hands over a format.
-// uses-cert: stamp GOLD 690A-031E-8ECF-6A51
+// uses-cert: stamp GOLD 6FDC-D07E-98FC-4E99
 struct FsSide final : public core::IPeriodic {
     /// Builds what exists before the look at U3; touches nothing. U3 must
     /// outlive the filesystem.

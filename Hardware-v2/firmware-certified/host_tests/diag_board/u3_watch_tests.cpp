@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72B3-F3B7-1131-C563
+// uses-cert: stamp-file GOLD EE6E-BD6B-2DEF-D0B8
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -357,6 +357,17 @@ TEST(U3Watch, DoesNotReadWithoutAVolume)
     rig.boot(busyLook());
     rig.watch.tick(at(diag_test::kAtRefresh));
     EXPECT_EQ(rig.identity.count.reads, 0);
+    expectReading(rig.flash, Outcome::Failed, "volume_unavailable");
+}
+
+/// Without the fs task nothing mounts: a declared fault of U3.
+// uses-cert: stamp GOLD 2ABB-1906-6CCA-7121
+TEST(U3Watch, FailsWhenTheFsTaskDidNotStart)
+{
+    Rig rig;
+    rig.boot(goodLook());
+    rig.layers.access.markTaskFailed();
+    rig.watch.tick(at(diag_test::kAtRefresh));
     expectReading(rig.flash, Outcome::Failed, "volume_unavailable");
 }
 

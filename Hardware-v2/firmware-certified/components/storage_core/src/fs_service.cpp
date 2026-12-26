@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B998-00B8-3975-270C
+// uses-cert: stamp-file GOLD E902-DCCA-8634-27BC
 /// @file
 /// Steps, requests and file calls of the filesystem service.
 #include "storage/fs_service.hpp"
@@ -162,7 +162,7 @@ platform::PlatformStatus FsService::step()
     return handOverNext();
 }
 
-// uses-cert: stamp GOLD 58DE-F233-4456-257B
+// uses-cert: stamp GOLD 3082-435D-5820-5377
 platform::PlatformStatus FsService::runFormat(
     FsJob job, core::Instant<core::ms> startedAt)
 {
@@ -170,6 +170,9 @@ platform::PlatformStatus FsService::runFormat(
     // Without the lock: an erase must make no other task wait.
     const platform::PlatformStatus done =
         formatted(parts_.mount, slot_, job);
+    if (!done) {
+        parts_.access.box().noteFormatError(done.error());
+    }
     const auto hold = parts_.access.hold();
     publish();
     return cleared(parts_.io, parts_.access.box(), done);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD04-6D07-6077-41EE
+// uses-cert: stamp-file GOLD 6482-761C-8E22-9B47
 /// @file
 /// Fields of the "fs" object, in the order the card shows them.
 #include "storage_health/fs_health_section.hpp"
@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "boot/json_writer.hpp"
+#include "platform/platform_error_names.hpp"
 #include "storage_health/fs_health_constants.hpp"
 
 namespace storage_health {
@@ -80,6 +81,19 @@ std::string formatOf(const storage::FormatReport& report,
     return json.str();
 }
 
+/// Writes why the last failed format failed, or null.
+// uses-cert: stamp GOLD CB9B-068D-BDA4-BABD
+void addFormatError(boot::JsonObjectBuilder& json,
+                    const std::optional<platform::PlatformError>& error)
+{
+    if (!error) {
+        json.addLiteral(kFormatErrorField, kNull);
+        return;
+    }
+    json.addText(kFormatErrorField,
+                 platform::kPlatformErrorNames[std::to_underlying(*error)]);
+}
+
 /// Writes the format that runs, or null when none does.
 // uses-cert: stamp GOLD F9ED-96BE-3C9F-C240
 void addFormat(boot::JsonObjectBuilder& json,
@@ -96,7 +110,7 @@ void addFormat(boot::JsonObjectBuilder& json,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 73EE-3B06-50DF-E3AE
+// uses-cert: stamp GOLD 15DC-E926-5CEE-30A1
 std::string renderFsMember(const storage::FsSnapshot& snapshot,
                            core::Instant<core::ms> now)
 {
@@ -110,6 +124,7 @@ std::string renderFsMember(const storage::FsSnapshot& snapshot,
     addId(json, snapshot.diag);
     addRoom(json, snapshot.usage);
     addFormat(json, snapshot, now);
+    addFormatError(json, snapshot.formatError);
     return json.str();
 }
 

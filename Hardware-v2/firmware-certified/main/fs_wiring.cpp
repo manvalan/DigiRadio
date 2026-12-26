@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A28-270C-C56F-B000
+// uses-cert: stamp-file GOLD 4DD5-9C68-C728-CB59
 /// @file
 /// Composition of the filesystem on U3 (filesystem.md 4-bis, W6) and of
 /// the services loop.
@@ -135,7 +135,7 @@ FsSide::FsSide(const boot::IOtaState& update,
 
 /// Without a look there is no probe, so nothing is built. A task that
 /// cannot start is not retried: its heartbeat stays registered and silent.
-// uses-cert: stamp GOLD 3AC6-83AA-E59E-75E0
+// uses-cert: stamp GOLD 79DB-8749-3F54-95E0
 void FsSide::start(Link& link, const boot::IRunCondition& run)
 {
     if (!u3.found) {
@@ -146,7 +146,9 @@ void FsSide::start(Link& link, const boot::IRunCondition& run)
     u3.watch.watchVolume(stack->core.service);
     stack->core.service.start(probe);
     // The fs task mounts at its first round: no other task waits for U3.
-    static_cast<void>(stack->runner.task.start());
+    if (!stack->runner.task.start()) {
+        files.access.markTaskFailed();
+    }
 }
 
 /// Ticked by the fs task. A step that fails is tried again at a later one,

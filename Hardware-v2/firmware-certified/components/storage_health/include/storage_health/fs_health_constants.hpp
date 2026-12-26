@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4A1-2C7F-2122-FA1F
+// uses-cert: stamp-file GOLD 4EC7-EACF-849C-E291
 /// @file
 /// Words of the "fs" health member and of the filesystem check. This file
 /// holds values only.
@@ -17,8 +17,8 @@ inline constexpr std::string_view kCheckName = "filesystem";
 inline constexpr std::array<std::string_view, 2> kTargetNames{"external",
                                                              "none"};
 /// In the order of storage::FsState.
-inline constexpr std::array<std::string_view, 4> kStateNames{
-    "starting", "mounted", "unavailable", "formatting"};
+inline constexpr std::array<std::string_view, 5> kStateNames{
+    "starting", "mounted", "unavailable", "formatting", "task_failed"};
 /// In the order of storage::FsReason.
 inline constexpr std::array<std::string_view, 11> kReasonNames{
     "none",          "not_run",       "unknown_part",  "wrong_part",
@@ -40,6 +40,8 @@ inline constexpr std::string_view kDoneField = "done";
 inline constexpr std::string_view kBlocksField = "total";
 /// Seconds since the fs task took the format.
 inline constexpr std::string_view kElapsedField = "elapsed_s";
+/// Member with why the last failed format of this boot failed, or null.
+inline constexpr std::string_view kFormatErrorField = "format_error";
 
 /// Digits of a byte written in hexadecimal.
 inline constexpr std::string_view kHexDigits = "0123456789abcdef";

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B89-6D23-6E84-6FA0
+// uses-cert: stamp-file GOLD 90E8-7EF1-DCCB-8238
 /// @file
 /// Read the ID again, or publish the failure of the volume.
 #include "diag_board/u3_watch.hpp"
@@ -42,7 +42,7 @@ U3Watch::Health U3Watch::volumeHealth() const noexcept
     return files_ != nullptr ? healthOf(files_->snapshot()) : Health::Sound;
 }
 
-// uses-cert: stamp GOLD F25E-AFA9-3889-4F5D
+// uses-cert: stamp GOLD F61B-FAD1-39B7-97A0
 U3Watch::Health U3Watch::healthOf(
     const storage::FsSnapshot& snapshot) noexcept
 {
@@ -51,6 +51,11 @@ U3Watch::Health U3Watch::healthOf(
     }
     if (snapshot.state == storage::FsState::Unavailable) {
         return unavailableHealth(snapshot.diag);
+    }
+    if (snapshot.state == storage::FsState::TaskFailed) {
+        // Nothing mounts without the fs task: a declared fault, whatever
+        // the chip answers.
+        return Health::Unavailable;
     }
     if (snapshot.state == storage::FsState::Formatting) {
         return Health::Formatting;

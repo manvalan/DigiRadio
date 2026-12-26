@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4E4-49BC-8F4E-18CF
+// uses-cert: stamp-file GOLD 2C5E-93D6-A825-B3B5
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -91,7 +91,7 @@ struct Rig : Fakes {
     storage_health::FsDiagCheck check{service};
 };
 
-// uses-cert: stamp GOLD D7D9-B160-4987-ED13
+// uses-cert: stamp GOLD 08C0-997E-0D68-BDF1
 TEST(FsHealth, ShowsAMountedVolume)
 {
     Rig rig;
@@ -102,10 +102,10 @@ TEST(FsHealth, ShowsAMountedVolume)
     EXPECT_EQ(section.renderValue().value().text(),
               R"({"target":"external","state":"mounted","reason":"none",)"
               R"("u3":"c84018","total_bytes":16777216,"used_bytes":8192,)"
-              R"("format":null})");
+              R"("format":null,"format_error":null})");
 }
 
-// uses-cert: stamp GOLD 4E78-A4C1-D294-ABB2
+// uses-cert: stamp GOLD 98D5-6AF5-61BA-81E8
 TEST(FsHealth, ShowsNullBeforeTheFirstStep)
 {
     const Rig rig;
@@ -114,7 +114,7 @@ TEST(FsHealth, ShowsNullBeforeTheFirstStep)
     EXPECT_EQ(section.renderValue().value().text(),
               R"({"target":"none","state":"starting","reason":"not_run",)"
               R"("u3":null,"total_bytes":null,"used_bytes":null,)"
-              R"("format":null})");
+              R"("format":null,"format_error":null})");
 }
 
 // uses-cert: stamp GOLD 68F8-C924-4997-B088
@@ -188,6 +188,31 @@ TEST(FsDiagCheckTest, PassesOnlyWhenMounted)
     stranger.boot(storage_test::kStrangerAnswer);
     EXPECT_EQ(stranger.check.read().outcome, CheckOutcome::MeasuredFailed);
     EXPECT_EQ(stranger.check.read().detail, "unknown_part");
+}
+
+/// The error of the last failed format and a task that did not start
+/// are named with their words.
+// uses-cert: stamp GOLD E7ED-0058-EBF0-A5AD
+TEST(FsHealth, NamesAFailedFormatAndAFailedTask)
+{
+    FsSnapshot snapshot;
+    snapshot.state = FsState::TaskFailed;
+    snapshot.formatError = platform::PlatformError::OtaInProgress;
+    const std::string json =
+        storage_health::renderFsMember(snapshot, kReadAt);
+    EXPECT_NE(json.find(R"("state":"task_failed")"), std::string::npos);
+    EXPECT_NE(json.find(R"("format_error":"ota_in_progress")"),
+              std::string::npos);
+}
+
+/// A task that did not start fails the check with its own word.
+// uses-cert: stamp GOLD CB5D-5429-73BD-ACFD
+TEST(FsDiagCheckTest, FailsWhenTheTaskDidNotStart)
+{
+    Rig rig;
+    rig.layers.access.markTaskFailed();
+    EXPECT_EQ(rig.check.read().outcome, CheckOutcome::MeasuredFailed);
+    EXPECT_EQ(rig.check.read().detail, "task_failed");
 }
 
 // uses-cert: stamp GOLD A939-EA65-0591-77DA

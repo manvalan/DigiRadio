@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E303-92B0-1800-BECA
+// uses-cert: stamp-file GOLD E53A-08AD-81B6-617B
 /// @file
 /// Host tests of the filesystem service: what runs on a step, what a
 /// format request gets and how files behave meanwhile, also between tasks.
@@ -238,6 +238,37 @@ TEST(FsService, AMissingFileIsNotAFailureOfTheVolume)
     EXPECT_FALSE(rig.service.read(*name, out));
     EXPECT_FALSE(rig.service.remove(*name));
     EXPECT_EQ(rig.service.snapshot().io, storage::VolumeIo::Sound);
+}
+
+/// Without the fs task nothing mounts: the state says so for the rest of
+/// the boot, also after a step that publishes again.
+// uses-cert: stamp GOLD AE2B-362D-8819-CDA0
+TEST(FsService, ATaskThatDidNotStartStaysFailed)
+{
+    Rig rig;
+    rig.service.start(bomProbe());
+    rig.layers.access.markTaskFailed();
+    EXPECT_EQ(rig.service.snapshot().state, FsState::TaskFailed);
+    EXPECT_TRUE(rig.service.step());
+    EXPECT_EQ(rig.service.snapshot().state, FsState::TaskFailed);
+}
+
+/// The error of a failed format stays for the rest of the boot.
+// uses-cert: stamp GOLD CC4C-507B-52C8-162B
+TEST(FsService, AFailedFormatKeepsItsError)
+{
+    Rig rig;
+    startMissing(rig);
+    EXPECT_FALSE(rig.service.snapshot().formatError.has_value());
+    rig.volume.formatResult =
+        std::unexpected{platform::PlatformError::OtaInProgress};
+    ASSERT_TRUE(rig.service.requestFormat(kPerson));
+    EXPECT_TRUE(rig.turn());
+    EXPECT_EQ(rig.service.snapshot().formatError,
+              platform::PlatformError::OtaInProgress);
+    EXPECT_TRUE(rig.turn());
+    EXPECT_EQ(rig.service.snapshot().formatError,
+              platform::PlatformError::OtaInProgress);
 }
 
 }  // namespace

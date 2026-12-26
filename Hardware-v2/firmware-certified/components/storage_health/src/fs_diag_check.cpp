@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD05-9BF3-4C08-426C
+// uses-cert: stamp-file GOLD A653-3A5A-472F-2352
 /// @file
 /// Outcome of the filesystem check.
 #include "storage_health/fs_diag_check.hpp"
@@ -24,14 +24,24 @@ api::CheckOutcome outcomeOf(const storage::FsSnapshot& snapshot) noexcept
                : api::CheckOutcome::MeasuredFailed;
 }
 
+/// The word of the check: the state when the fs task did not start, the
+/// reason of the mount otherwise.
+// uses-cert: stamp GOLD 66F1-038C-2C28-B9B5
+std::string_view detailOf(const storage::FsSnapshot& snapshot) noexcept
+{
+    if (snapshot.state == storage::FsState::TaskFailed) {
+        return kStateNames[std::to_underlying(snapshot.state)];
+    }
+    return kReasonNames[std::to_underlying(snapshot.diag.reason)];
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 62E2-AA44-B7FC-2021
+// uses-cert: stamp GOLD 3F38-C3E6-37A9-4B79
 api::DiagCheck fsDiagOf(const storage::FsSnapshot& snapshot)
 {
     return {std::string{kCheckName}, outcomeOf(snapshot),
-            std::string{
-                kReasonNames[std::to_underlying(snapshot.diag.reason)]}};
+            std::string{detailOf(snapshot)}};
 }
 
 }  // namespace storage_health

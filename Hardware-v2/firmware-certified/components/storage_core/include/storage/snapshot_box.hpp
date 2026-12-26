@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 805F-8FD9-8EED-8D15
+// uses-cert: stamp-file GOLD 04E9-3B96-3F0E-A698
 /// @file
 /// The latest state, copied in and out under a lock, so that a reader never
 /// waits for a mount or a format.
@@ -11,7 +11,7 @@
 namespace storage {
 
 /// One published FsSnapshot. Safe between tasks.
-// uses-cert: stamp GOLD B2E7-54F0-DD7D-3467
+// uses-cert: stamp GOLD 7F2F-4EBB-9187-37E9
 class SnapshotBox {
 public:
     /// Replaces the state.
@@ -38,6 +38,23 @@ public:
         value_.format.progress = progress;
     }
 
+    /// Notes why a format failed; it stays until the next boot.
+    // uses-cert: stamp GOLD 2B0C-1A02-48DD-C948
+    void noteFormatError(platform::PlatformError error)
+    {
+        const std::lock_guard hold{lock_};
+        formatError_ = error;
+    }
+
+    /// Marks that the fs task did not start; no later publish takes the
+    /// mark away.
+    // uses-cert: stamp GOLD EA4D-EAA3-A25E-4BE1
+    void markTaskFailed()
+    {
+        const std::lock_guard hold{lock_};
+        taskFailed_ = true;
+    }
+
     /// Marks that the volume failed; no later publish takes the mark away.
     // uses-cert: stamp GOLD 007E-C977-35D0-5F53
     void markIoFailed()
@@ -47,12 +64,16 @@ public:
     }
 
     /// A copy of the state.
-    // uses-cert: stamp GOLD E65D-BE47-D8AD-1354
+    // uses-cert: stamp GOLD 7D27-FB3E-0B9A-B492
     [[nodiscard]] FsSnapshot read() const
     {
         const std::lock_guard hold{lock_};
         FsSnapshot now = value_;
         now.io = io_;
+        now.formatError = formatError_;
+        if (taskFailed_) {
+            now.state = FsState::TaskFailed;
+        }
         return now;
     }
 
@@ -60,6 +81,8 @@ private:
     mutable std::mutex lock_;
     FsSnapshot value_;
     VolumeIo io_{VolumeIo::Sound};
+    std::optional<platform::PlatformError> formatError_;
+    bool taskFailed_{false};
 };
 
 }  // namespace storage
