@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB3F-2A0F-65EC-1EB5
+// uses-cert: stamp-file GOLD 020C-ECFC-88DE-700C
 /// @file
 /// GET /api/system/battery: the members of the battery management.
 
@@ -35,13 +35,14 @@ power::PowerStatus fallingStatus()
     return status;
 }
 
-// uses-cert: stamp GOLD D24C-6813-C208-4858
+// uses-cert: stamp GOLD FB22-1AF7-2A9F-73C0
 TEST(BatteryManagement, NamesTheSourceAndTheLimits)
 {
     power::PowerStatus status = api_test::batteryOnlyStatus();
     status.reading->status.source = power::InputSource::Adapter;
     status.reading->regulation = power::ChargerRegulation{
-        power::DieRegulation::Regulating, power::InputLimit::Current};
+        power::DieRegulation::Regulating, power::InputLimit::Current,
+        core::Current<core::mA>{api_test::kInputCeilingMa}};
     const std::string body =
         api::serializeBattery({BatteryFitted::No, status});
     EXPECT_TRUE(holds(body, R"("input_type":"adapter","thermal_reg":true,)"

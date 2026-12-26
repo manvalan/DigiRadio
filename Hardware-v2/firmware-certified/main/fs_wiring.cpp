@@ -115,7 +115,7 @@ void NoMountedWork::afterMount(storage::IFileWriter& /*writer*/,
 
 /// Nothing here talks to U3.
 /// The battery is read through the source an update reads too.
-// uses-cert: stamp GOLD 2C92-7DBB-7CC3-5A37
+// uses-cert: stamp GOLD BAC2-BBFA-EF23-FE28
 FsConditions::FsConditions(const boot::IOtaState& update,
                            const power::BatteryLatch& battery,
                            const boot::IBootStateQuery& image) noexcept

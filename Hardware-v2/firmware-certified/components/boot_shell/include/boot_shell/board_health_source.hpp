@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C8F-FE50-4BB0-2C08
+// uses-cert: stamp-file GOLD DB3F-B976-453A-5C14
 /// @file
 /// Health of the running board, gathered from the live sources and from the
 /// boot records. Reading it changes nothing.
@@ -16,6 +16,7 @@
 #include "boot/health_report.hpp"
 #include "boot/health_source.hpp"
 #include "boot/heartbeat_monitor.hpp"
+#include "boot/install_status.hpp"
 #include "boot/network_stack_status.hpp"
 #include "boot/reset_history.hpp"
 #include "boot/slot_info.hpp"
@@ -48,8 +49,9 @@ struct LiveSources {
     const boot::BleStatusCell& ble;
 };
 
-/// Records read at every report: the guard, the reset history and the slots.
-// uses-cert: stamp GOLD 187D-4ABB-3C21-1793
+/// Records read at every report: the guard, the reset history, the slots and
+/// what was published about them.
+// uses-cert: stamp GOLD 33EB-08F0-9302-A204
 struct RecordSources {
     /// Guard whose last counter write is reported.
     const boot::BootLoopGuard& guard;
@@ -63,22 +65,25 @@ struct RecordSources {
     const boot::CredentialPresenceCell& credentials;
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
+    /// What the installer of the recovery image did to the slot since then.
+    const boot::InstallStatusCell& install;
 };
 
 /// What the slots held at the last refresh. The flash is scanned only at a
 /// refresh, never at every health read.
-// uses-cert: stamp GOLD 1195-87B2-B433-304C
+// uses-cert: stamp GOLD 332D-91CF-BAA6-F8E3
 struct ShellSlotFacts {
     /// Content of the slot the firmware runs from.
     boot::SlotContent runningContent = boot::SlotContent::Empty;
-    /// True when a safe image sits on the slot that is not running.
+    /// True when a safe image sat there at the refresh; the installer may
+    /// have changed it since.
     bool safeSlotAvailable = false;
 };
 
 /// Reports the health of the board. The live values are read at each report;
 /// the slot facts are refreshed by a command, so that a health read never
 /// scans the flash.
-// uses-cert: stamp GOLD BE91-29E6-7AE1-2210
+// uses-cert: stamp GOLD 400B-D3F1-B7B1-0CF7
 class BoardHealthSource final : public boot::IHealthSource {
 public:
     /// Reads the sources it is given, which must outlive the source.

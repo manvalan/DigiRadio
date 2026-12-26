@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 80EA-1E55-92ED-9E9F
+// uses-cert: stamp-file GOLD ACDE-40A4-FA7B-58EF
 /// @file
 /// Host tests of the one restart of a trial image whose rejection failed.
 
@@ -24,19 +24,20 @@ using test_time::at;
 
 /// A rejection that succeeds: the board is quiet before the image is left.
 const std::vector<std::string> kQuietRejection{
-    "quiet.mute", "quiet.analogOff", "control.reject"};
+    "quiet.mute", "quiet.analogOff", "note.record.6", "control.reject"};
 
 /// The restart, in the order it must be made after the failed rejection:
 /// the restart quiets the board again on its own.
 const std::vector<std::string> kOrderedRestart{
-    "quiet.mute",     "quiet.analogOff", "control.reject", "quiet.mute",
-    "quiet.analogOff", "note.record",    "control.restart"};
+    "quiet.mute",     "quiet.analogOff", "note.record.6",
+    "control.reject", "quiet.mute",      "quiet.analogOff",
+    "note.record",    "control.restart"};
 
 }  // namespace
 
 /// Fixture: an image on trial with a missing Required check, so that the
 /// first step rejects it.
-// uses-cert: stamp GOLD 3566-1013-3801-7D74
+// uses-cert: stamp GOLD 6444-70DF-EDF5-4B86
 class RejectRestartTest : public ::testing::Test {
 protected:
     /// Healthy board at the start of its boot, peripherals failed.
@@ -52,18 +53,19 @@ protected:
     }
 
     /// One boot: a new cycle over the same board, stepped twice.
-    // uses-cert: stamp GOLD 1C6C-8951-7C85-20CC
+    // uses-cert: stamp GOLD B7AF-591F-0FDB-DB77
     void boot()
     {
         boot::ConfirmCycle cycle{
             boot::ConfirmSources{health_, selfTest_, control_,
-                                 board_.conditions()},
+                                 board_.conditions(), note_},
             boot::kConfirmAnalogWindow};
         static_cast<void>(cycle.step(at(core::Delay<core::ms>{0})));
         static_cast<void>(cycle.step(at(boot::kConfirmPoll)));
     }
 
     fakes::CallLog log_;
+    fakes::FakeSafeSwitchNote note_{log_};
     fakes::FakeHealthSource health_;
     fakes::FakeSelfTestSource selfTest_;
     fakes::FakeBootControl control_{log_};
@@ -141,4 +143,20 @@ TEST_F(RejectRestartTest, AnUnwrittenNoteMeansNoRestart)
     board_.rejection.restart.restartOnce(control_);
     EXPECT_EQ(log_.countOf("note.record"), 1U);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
+}
+
+/// The rejection is noted before it is made, which reboots from inside.
+// uses-cert: stamp GOLD 5AEB-B513-AA46-DE94
+TEST_F(RejectRestartTest, ARejectionIsNoted)
+{
+    boot();
+    EXPECT_EQ(note_.held, boot::SafeSwitchReason::Rejected);
+}
+
+// uses-cert: stamp GOLD 3DC7-6195-A883-28FA
+TEST_F(RejectRestartTest, ANoteThatCannotBeWrittenStopsNoRejection)
+{
+    note_.broken = true;
+    boot();
+    EXPECT_EQ(log_.countOf("control.reject"), 1U);
 }

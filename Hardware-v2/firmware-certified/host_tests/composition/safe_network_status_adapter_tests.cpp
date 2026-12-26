@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8552-1AB2-5C91-3E32
+// uses-cert: stamp-file GOLD 6930-89EC-A676-1326
 /// @file
 /// Tests of the state of the copy as the port of the API names it.
 #include <gtest/gtest.h>
@@ -83,4 +83,10 @@ TEST(SafeNetworkStatusAdapter, BeforeAnyCopyItIsNotTried)
 
     EXPECT_EQ(composition::SafeNetworkStatusAdapter{cell}.state(),
               SafeNetworkState::NotTried);
+}
+
+// uses-cert: stamp GOLD 0AF4-154C-5633-0F13
+TEST(SafeNetworkStatusAdapter, ASafeNetworkThatWasKeptIsNotTried)
+{
+    EXPECT_EQ(told(MirrorOutcome::SafeKept), SafeNetworkState::NotTried);
 }

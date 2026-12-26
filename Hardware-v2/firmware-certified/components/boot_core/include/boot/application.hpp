@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FB5-23FB-F5EA-8686
+// uses-cert: stamp-file GOLD 249F-51DE-D6D3-8C99
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -22,6 +22,7 @@
 #include "boot/no_access_path_policy.hpp"
 #include "boot/recovery_button_timeline.hpp"
 #include "boot/safe_return_status.hpp"
+#include "boot/safe_switch.hpp"
 #include "boot/self_test_source.hpp"
 #include "boot/slot_table.hpp"
 #include "boot/wifi.hpp"
@@ -35,7 +36,7 @@ namespace boot {
 enum class StartOutcome { Continued, SafeRequested, MinimalMode };
 
 /// Collaborators of the recovery window and of the boot decision to safe.
-// uses-cert: stamp GOLD AE6A-6B2D-C1EA-7FA2
+// uses-cert: stamp GOLD 4CE4-B5C2-D378-C1D4
 struct RecoveryServices {
     /// BOOT button sampled during the window.
     IButton& button;
@@ -49,6 +50,8 @@ struct RecoveryServices {
     SafeReturnStatusCell& safeReturn;
     /// Count of the boots that followed a brownout, shown by the health card.
     BrownoutSources brownouts;
+    /// What a way into the safe slot takes and notes.
+    SafeSlotWay safeWay;
 };
 
 /// Collaborators of the network start.
@@ -90,7 +93,7 @@ struct Services {
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 37A0-0808-688B-085C
+// uses-cert: stamp GOLD 5AB6-BF5E-43AF-3566
 class Application {
 public:
     /// Wires the application to its services.
@@ -104,15 +107,16 @@ public:
 
     /// Gives the guard, the confirm cycle and the rule of the board with no
     /// way in the instant of the clock, once per period. In minimal mode it
-    /// does nothing. A board with a way in never leaves for safe for lack of
-    /// a network.
+    /// does nothing. A confirmed image, and a board with a way in, never
+    /// leave for safe for lack of a network.
     [[nodiscard]] std::expected<void, BootError> confirmTick(
         core::Instant<core::ms> now);
 
 private:
     void markStability(core::Instant<core::ms> now);
     [[nodiscard]] bool runRecoveryWindow();
-    [[nodiscard]] std::expected<StartOutcome, BootError> goToSafe();
+    [[nodiscard]] std::expected<StartOutcome, BootError> goToSafe(
+        SafeSwitchReason reason);
     [[nodiscard]] std::expected<StartOutcome, BootError> startNetwork();
     [[nodiscard]] std::expected<StartOutcome, BootError> startNetworkOrSafe();
     [[nodiscard]] std::expected<StartOutcome, BootError> restartOrStay(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F52F-7C2C-8CB8-D790
+// uses-cert: stamp-file GOLD 3A70-ED7C-1949-AF5D
 /// @file
 /// ESP-IDF forwarders of the Wi-Fi station seam. Each method is a short run
 /// of ESP-IDF calls; no event handler is registered.
@@ -11,6 +11,7 @@
 #include <string>
 #include <string_view>
 
+#include "boot/join_failure_constants.hpp"
 #include "boot/wifi_roam_constants.hpp"
 #include "boot_shell/esp_constants.hpp"
 #include "boot_shell/esp_result.hpp"
@@ -112,21 +113,59 @@ void applyJoinSettings(wifi_sta_config_t& sta)
     sta.mbo_enabled = settings.multiBandOperation ? 1 : 0;
 }
 
+// The reason codes of the pure rule are those of this driver.
+static_assert(boot::kReasonMicFailure == WIFI_REASON_MIC_FAILURE);
+static_assert(boot::kReasonFourWayTimeout ==
+              WIFI_REASON_4WAY_HANDSHAKE_TIMEOUT);
+static_assert(boot::kReasonNoApFound == WIFI_REASON_NO_AP_FOUND);
+static_assert(boot::kReasonAuthFail == WIFI_REASON_AUTH_FAIL);
+static_assert(boot::kReasonHandshakeTimeout ==
+              WIFI_REASON_HANDSHAKE_TIMEOUT);
+
 }  // namespace
 
-// uses-cert: stamp GOLD 260C-6541-6FDF-E30A
+// uses-cert: stamp GOLD 22A8-D760-CA97-18C8
 EspResult<void> IdfWifiApi::startStation()
 {
-    return createStationInterface().and_then([] { return startRadio(); });
+    return createStationInterface()
+        .and_then([this] { return listen(); })
+        .and_then([] { return startRadio(); });
 }
 
-// uses-cert: stamp GOLD 30E4-7661-D597-E6BE
+// uses-cert: stamp GOLD A325-ECD1-8BCC-65B2
+EspResult<void> IdfWifiApi::listen()
+{
+    if (listener_ != nullptr) {
+        return {};
+    }
+    return statusOf(esp_event_handler_instance_register(
+        WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED,
+        &IdfWifiApi::onDisconnected, this, &listener_));
+}
+
+/// Runs on the event loop task.
+// uses-cert: stamp GOLD 6597-F34E-BFAF-4917
+void IdfWifiApi::onDisconnected(void* self, esp_event_base_t /*base*/,
+                                std::int32_t /*event*/, void* data)
+{
+    const auto* ended =
+        static_cast<const wifi_event_sta_disconnected_t*>(data);
+    static_cast<IdfWifiApi*>(self)->failure_.note(ended->reason);
+}
+
+// uses-cert: stamp GOLD 358E-1626-9B86-ED64
+boot::JoinFailureCause IdfWifiApi::joinFailure() const
+{
+    return failure_.cause();
+}
+
+// uses-cert: stamp GOLD FDE2-1664-FFC4-A33E
 EspResult<void> IdfWifiApi::setTxPowerQuarterDbm(std::int8_t quarterDbm)
 {
     return statusOf(esp_wifi_set_max_tx_power(quarterDbm));
 }
 
-// uses-cert: stamp GOLD FBF1-F128-44F6-64E8
+// uses-cert: stamp GOLD 7DC4-866D-3B4F-9887
 EspResult<void> IdfWifiApi::configure(std::string_view ssid,
                                       std::string_view password)
 {
@@ -140,16 +179,17 @@ EspResult<void> IdfWifiApi::configure(std::string_view ssid,
     return statusOf(esp_wifi_set_config(WIFI_IF_STA, &config));
 }
 
-// uses-cert: stamp GOLD 8EE6-1E95-99EB-9E2E
+// uses-cert: stamp GOLD A93E-4614-4272-7925
 EspResult<void> IdfWifiApi::join()
 {
     if (const auto freed = clearPinnedNode(); !freed) {
         return std::unexpected(freed.error());
     }
+    failure_.clear();
     return statusOf(esp_wifi_connect());
 }
 
-// uses-cert: stamp GOLD D204-BB65-45F4-4C12
+// uses-cert: stamp GOLD EF46-6B0F-A1F9-E69D
 std::string IdfWifiApi::ipAddress() const
 {
     esp_netif_t* netif = esp_netif_get_handle_from_ifkey(

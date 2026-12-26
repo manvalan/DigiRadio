@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 773B-4CC1-EB55-DB7D
+// uses-cert: stamp-file GOLD 1070-1938-A924-AC2B
 /// @file
 /// Host tests of the confirm cycle on an image already confirmed: it is never
 /// rejected nor confirmed again, and a missing check is only told.
@@ -26,7 +26,7 @@ enum class Tasks { Alive, Stuck };
 
 /// Fixture: a healthy board with the consent given and the analog domain on;
 /// the image is on trial until a test confirms it.
-// uses-cert: stamp GOLD CDCE-D9AD-A6A4-DC2B
+// uses-cert: stamp GOLD 4403-560B-206F-6142
 class ConfirmedImageTest : public ::testing::Test {
 protected:
     /// Healthy at the hour, with every check passed.
@@ -73,7 +73,7 @@ protected:
     fakes::FakeConfirmation board_;
     boot::ConfirmCycle cycle_{
         boot::ConfirmSources{health_, selfTest_, control_,
-                             board_.conditions()},
+                             board_.conditions(), board_.switchNote},
         boot::kConfirmAnalogWindow};
 };
 

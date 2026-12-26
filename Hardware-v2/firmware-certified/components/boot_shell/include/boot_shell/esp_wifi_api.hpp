@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0139-1D43-1577-0AFF
+// uses-cert: stamp-file GOLD C48A-8DCF-9D85-CF08
 /// @file
 /// Seam over the ESP-IDF Wi-Fi station calls. Each method forwards one call
 /// (or a fixed pair of calls); the decisions live in the classes that use it.
@@ -8,12 +8,13 @@
 #include <string>
 #include <string_view>
 
+#include "boot/join_failure.hpp"
 #include "boot_shell/esp_values.hpp"
 
 namespace boot_shell {
 
 /// The Wi-Fi station of the board. Only values of this project cross it.
-// uses-cert: stamp GOLD A3A3-2EEF-9664-0710
+// uses-cert: stamp GOLD 3248-3831-6A36-6C13
 class IEspWifiApi {
 public:
     /// Lets the concrete seam release its resources.
@@ -30,6 +31,9 @@ public:
     /// Stores the network name and the passphrase for the next join.
     [[nodiscard]] virtual EspResult<void> configure(
         std::string_view ssid, std::string_view password) = 0;
+
+    /// Why the link ended since the last join was started.
+    [[nodiscard]] virtual boot::JoinFailureCause joinFailure() const = 0;
 
     /// Starts a join with the stored settings, now.
     [[nodiscard]] virtual EspResult<void> join() = 0;

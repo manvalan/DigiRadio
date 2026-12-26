@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B30-9CD5-B9EE-2F82
+// uses-cert: stamp-file GOLD 0D79-AD4D-27C7-EC54
 /// @file
 /// Construction of the system routes of the API.
 #include "wiring.hpp"
@@ -34,8 +34,8 @@ VersionRoute::VersionRoute(const ServicesParts& parts,
 {
 }
 
-/// Both adapters refuse while a firmware update is being received.
-// uses-cert: stamp GOLD E66B-21DC-DD16-DE79
+/// Both adapters refuse while the flash is busy.
+// uses-cert: stamp GOLD D37A-CE11-86A7-9F92
 WifiRoutes::WifiRoutes(const SystemSources& start,
                        const api::ICommandGate& gate)
     : setup(start.sink, start.update),

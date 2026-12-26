@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E8E-64B7-096A-F09B
+// uses-cert: stamp-file GOLD 3425-FF41-64B1-987B
 /// @file
 /// Host tests of the trial snapshot: the matured analog-on time and the
 /// pending checks, as the confirm cycle publishes them.
@@ -36,7 +36,7 @@ std::vector<boot::CheckId> allChecks()
 }  // namespace
 
 /// Fixture with a confirm cycle that publishes to the snapshot's cells.
-// uses-cert: stamp GOLD 4A87-B2E3-1342-1040
+// uses-cert: stamp GOLD E3C7-2672-A2E7-1DD8
 class TrialSnapshotTest : public ::testing::Test {
 protected:
     /// Runs one cycle step at the given uptime.
@@ -62,7 +62,7 @@ protected:
     std::optional<boot::ConfirmCycle> cycle_{
         std::in_place,
         boot::ConfirmSources{health_, selfTest_, control_,
-                             board_.conditions()},
+                             board_.conditions(), board_.switchNote},
         boot::kConfirmAnalogWindow};
 };
 

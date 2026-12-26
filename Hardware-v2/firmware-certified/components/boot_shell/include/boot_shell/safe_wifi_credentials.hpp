@@ -14,7 +14,7 @@ namespace boot_shell {
 
 /// Reads the network name and passphrase of the safe image from its NVS
 /// namespace. The namespace is opened read-only and nothing is written.
-// uses-cert: stamp GOLD 6AA5-1634-C2F2-0379
+// uses-cert: stamp GOLD EA11-5A6C-D1AE-69FA
 class SafeWifiCredentials final : public boot::IWifiCredentialSource {
 public:
     /// Reads through the NVS seam, which must outlive the source.

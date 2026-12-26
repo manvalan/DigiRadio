@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59FF-0B0E-2F66-CCBA
+// uses-cert: stamp-file GOLD 047D-B2F2-B6D3-997D
 /// @file
 /// What a RadioService is given.
 #pragma once
@@ -7,7 +7,7 @@
 #include "radio/analog_window.hpp"
 #include "radio/boot_loader.hpp"
 #include "radio/crystal_settings.hpp"
-#include "radio/flash_reader.hpp"
+#include "radio/chosen_images.hpp"
 #include "radio/scan_box.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/time_seams.hpp"
@@ -48,7 +48,7 @@ struct OperationParts {
 
 /// Collaborators of the service. All must outlive it. Only the task that
 /// runs the service may use the loader, the transport and the waiter.
-// uses-cert: stamp GOLD 958F-A158-78B7-887A
+// uses-cert: stamp GOLD E4B0-C64B-223D-6BBA
 struct RadioParts {
     /// Boot of the chip.
     BootLoader& loader;
@@ -56,8 +56,8 @@ struct RadioParts {
     SiTransport& transport;
     /// Wait for the end of a tune.
     StcWaiter& stc;
-    /// The image store.
-    const IFlashReader& flash;
+    /// The copies of the images, chosen before every boot.
+    ChosenImages& images;
     /// The power-on of the analog section; the loader and the transport
     /// reach the chip through gates on this same window.
     AnalogWindow& window;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C70-5824-A5D8-490A
+// uses-cert: stamp-file GOLD E435-B7EF-6608-733C
 /// @file
 /// ESP-IDF implementation of the Wi-Fi station seam. Compiled for the target
 /// only.
@@ -9,12 +9,13 @@
 #include <string_view>
 
 #include "boot_shell/esp_wifi_api.hpp"
+#include "esp_event.h"
 
 namespace boot_shell {
 
-/// Drives the ESP-IDF Wi-Fi station. It registers no event handler: the
-/// link is read by the caller, through the address.
-// uses-cert: stamp GOLD CCCE-11F2-2AD8-2629
+/// Drives the ESP-IDF Wi-Fi station. The link is read by the caller, through
+/// the address; one event handler keeps why a link ended.
+// uses-cert: stamp GOLD 4C77-40D4-8243-E97A
 class IdfWifiApi final : public IEspWifiApi {
 public:
     /// Creates the station interface and starts the station mode, keeping
@@ -29,11 +30,24 @@ public:
     [[nodiscard]] EspResult<void> configure(
         std::string_view ssid, std::string_view password) override;
 
+    /// Why the link ended since the last join was started.
+    [[nodiscard]] boot::JoinFailureCause joinFailure() const override;
+
     /// Starts a join with the stored settings, now.
     [[nodiscard]] EspResult<void> join() override;
 
     /// Dotted IPv4 address of the station; empty when it has none.
     [[nodiscard]] std::string ipAddress() const override;
+
+private:
+    /// Registers the handler once.
+    [[nodiscard]] EspResult<void> listen();
+
+    static void onDisconnected(void* self, esp_event_base_t base,
+                               std::int32_t event, void* data);
+
+    boot::JoinFailureLatch failure_;
+    esp_event_handler_instance_t listener_{nullptr};
 };
 
 }  // namespace boot_shell

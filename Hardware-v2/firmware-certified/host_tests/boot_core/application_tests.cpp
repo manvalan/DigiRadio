@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7B3-37CB-7C13-889B
+// uses-cert: stamp-file GOLD 2DC2-2015-1A0D-8587
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -419,6 +419,24 @@ TEST_F(NoAccessPathTest, AWayInKeepsTheBoard)
     runPastTheDelay();
     static_cast<void>(app_.confirmTick(at(boot_test::kOneHourMs)));
 
+    EXPECT_EQ(log_.countOf("control.restart"), 0U);
+}
+
+/// A confirmed image off the network with no way in stays in production: an
+/// hour of ticks selects no slot and restarts nothing.
+// uses-cert: stamp GOLD 753C-894C-2478-C9F7
+TEST_F(NoAccessPathTest, AConfirmedImageStaysInProductionForAnHour)
+{
+    conditions_.image.setState(boot::BootImageState::Valid);
+    network_.credentials.setMissing();
+    static_cast<void>(app_.startOrder());
+
+    for (core::Delay<core::ms> now{0}; now <= boot_test::kOneHourMs;
+         now = now + boot_test::kOneSecondStep) {
+        static_cast<void>(app_.confirmTick(at(now)));
+    }
+
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
 

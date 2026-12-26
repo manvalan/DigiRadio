@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A18-D35D-D3A3-5F3E
+// uses-cert: stamp-file GOLD EBAF-3690-AC69-E2A1
 /// @file
 /// Values of the tests of the battery management members.
 #pragma once
@@ -22,5 +22,8 @@ constexpr std::uint32_t kThreeRewrites = 3;
 /// A hot die, above the hot stop.
 constexpr core::Temperature<core::degC> kHotDie{
     core::TemperatureInterval<core::degC>{66}};
+
+/// An input current limit the reading carries, in milliamperes.
+constexpr std::int32_t kInputCeilingMa = 1450;
 
 }  // namespace api_test

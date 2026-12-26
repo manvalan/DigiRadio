@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA85-D8C3-039F-7520
+// uses-cert: stamp-file GOLD DAF9-0DA0-BB71-ECE6
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -34,8 +34,10 @@ namespace {
 
 using test_time::at;
 
+using boot::CardSlot;
 using boot::HistoryError;
 using boot::HistoryHealth;
+using boot::InstallStage;
 using boot::ResetKind;
 using boot::SlotContent;
 using boot_shell_test::FakeEspHttpApi;
@@ -45,18 +47,20 @@ using boot_shell_test::productionImage;
 }  // namespace
 
 /// The cells that other tasks write and the health card reads.
-// uses-cert: stamp GOLD 1E0C-0038-8C9E-3976
+// uses-cert: stamp GOLD EB96-4622-AB56-BA1B
 struct StatusCells {
     /// Where the maintenance BLE is.
     boot::BleStatusCell ble;
     /// Whether the start found credentials.
     boot::CredentialPresenceCell presence;
     boot::NetworkStackStatusCell stack;
+    /// Where the installer of the recovery image is.
+    boot::InstallStatusCell install;
 };
 
 /// Fixture: a board whose sources the tests drive. The slots are the real
 /// slot table over the fake flash, so the slot facts read the flash.
-// uses-cert: stamp GOLD 380A-D6F0-ECD6-03DE
+// uses-cert: stamp GOLD E460-1850-0BDE-358D
 class BoardHealthFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Reads the health report of the board.
@@ -84,6 +88,23 @@ protected:
         ASSERT_TRUE(health_.refreshSlotFacts().has_value());
     }
 
+    /// Starts with a safe image on the other slot, seen by the boot scan.
+    // uses-cert: stamp GOLD 5328-8B4F-F59F-3CF1
+    void bootWithSafeSlot()
+    {
+        installSlot(boot_shell_test::kRunningSlotIndex, productionImage());
+        installSlot(boot_shell_test::kOtherSlotIndex, safeImage());
+        refreshSlots();
+    }
+
+    /// Publishes what the installer says, then reads the field of the card.
+    // uses-cert: stamp GOLD 2781-2DBA-5D08-1D1D
+    bool safeAfter(InstallStage stage, CardSlot slot)
+    {
+        cells_.install.set({.stage = stage, .last = {}, .slot = slot});
+        return report().slot.safeAvailable;
+    }
+
     /// Image that holds the safe marker, for the other slot.
     // uses-cert: stamp GOLD C4D0-3A87-7944-A349
     static std::vector<std::uint8_t> safeImage()
@@ -105,7 +126,7 @@ protected:
                                 cells_.ble},
         boot_shell::RecordSources{records_.guard, records_.history,
                                   table_, image_, cells_.presence,
-                                  cells_.stack}};
+                                  cells_.stack, cells_.install}};
 };
 
 
@@ -345,4 +366,58 @@ TEST_F(BoardHealthFixture, StackStatusComesFromTheCell)
 {
     cells_.stack.set(boot::NetworkStackStatus::Failed);
     EXPECT_EQ(report().radio.stack, boot::NetworkStackStatus::Failed);
+}
+
+/// From the first erase on, the card no longer offers the image the boot
+/// scan found, whatever was read of the slot before.
+// uses-cert: stamp GOLD 44ED-3A6C-2C5B-BA66
+TEST_F(BoardHealthFixture, TouchedSlotIsNotAvailableInTheSameBoot)
+{
+    bootWithSafeSlot();
+    for (const InstallStage stage :
+         {InstallStage::Erasing, InstallStage::Writing, InstallStage::Sealing,
+          InstallStage::Checking, InstallStage::Recording,
+          InstallStage::Restoring, InstallStage::Retrying}) {
+        EXPECT_FALSE(safeAfter(stage, CardSlot::Unknown));
+        EXPECT_FALSE(safeAfter(stage, CardSlot::Safe));
+    }
+}
+
+/// A slot read without the recovery image is not available, at rest too.
+// uses-cert: stamp GOLD 5A69-10CD-2F2E-A2F8
+TEST_F(BoardHealthFixture, SlotReadWithoutSafeImageIsNotAvailable)
+{
+    bootWithSafeSlot();
+    EXPECT_FALSE(safeAfter(InstallStage::Idle, CardSlot::Empty));
+    EXPECT_FALSE(safeAfter(InstallStage::Failed, CardSlot::Empty));
+    EXPECT_FALSE(safeAfter(InstallStage::Idle, CardSlot::Production));
+}
+
+/// The new image read back is offered, also where the boot found none.
+// uses-cert: stamp GOLD B0F0-7B18-99EF-8E87
+TEST_F(BoardHealthFixture, DoneAndReadBackIsAvailable)
+{
+    refreshSlots();
+    EXPECT_TRUE(safeAfter(InstallStage::Done, CardSlot::Safe));
+}
+
+/// The old image written back and read is offered again.
+// uses-cert: stamp GOLD F617-19D1-E29E-D39A
+TEST_F(BoardHealthFixture, RestoredSafeImageIsAvailableAgain)
+{
+    bootWithSafeSlot();
+    EXPECT_FALSE(safeAfter(InstallStage::Restoring, CardSlot::Unknown));
+    EXPECT_TRUE(safeAfter(InstallStage::Failed, CardSlot::Safe));
+}
+
+/// An installer that read and touched nothing leaves the value of the boot.
+// uses-cert: stamp GOLD D75D-AD4E-26C6-EE9F
+TEST_F(BoardHealthFixture, InstallerThatNeverStartedKeepsTheBootValue)
+{
+    refreshSlots();
+    EXPECT_FALSE(safeAfter(InstallStage::Idle, CardSlot::Unknown));
+    bootWithSafeSlot();
+    EXPECT_TRUE(safeAfter(InstallStage::Idle, CardSlot::Unknown));
+    EXPECT_TRUE(safeAfter(InstallStage::Fetching, CardSlot::Unknown));
+    EXPECT_TRUE(safeAfter(InstallStage::Verified, CardSlot::Unknown));
 }

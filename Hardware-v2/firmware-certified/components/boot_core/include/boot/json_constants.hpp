@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFB3-FA97-0530-9CD2
+// uses-cert: stamp-file GOLD D8C3-94D6-B1F8-20C8
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -55,6 +55,15 @@ constexpr char kJsonWifiStateNoCredentials[] = "no_credentials";
 
 /// Wi-Fi state value when the network stack did not start.
 constexpr char kJsonWifiStateStackError[] = "stack_error";
+
+/// Field with the namespace the joined network comes from.
+constexpr char kJsonWifiOriginField[] = "wifi_origin";
+
+/// Value of "wifi_origin": the production credentials.
+constexpr char kJsonOriginProduction[] = "production";
+
+/// Value of "wifi_origin": the copy the safe image uses.
+constexpr char kJsonOriginSafeCopy[] = "safe_copy";
 
 /// Member with the HTTP state.
 constexpr char kJsonHttpField[] = "http";
@@ -254,6 +263,13 @@ constexpr char kErrorBatteryLow[] = "battery_low";
 /// Text of the error code battery_low.
 constexpr char kMessageBatteryLow[] =
     "batteria scarica: collega l'USB prima di aggiornare";
+
+/// Error code: the recovery image is being installed, no update may start.
+constexpr char kErrorRecoveryInstalling[] = "recovery_installing";
+
+/// Text of the error code recovery_installing.
+constexpr char kMessageRecoveryInstalling[] =
+    "installazione del recupero in corso: riprova dopo";
 
 /// Name of the member with the signal of the joined node, in dBm.
 constexpr char kJsonRssiField[] = "rssi";
@@ -465,5 +481,6 @@ constexpr char kJsonCopySameAlready[] = "same_already";
 constexpr char kJsonCopyTooLong[] = "too_long";
 constexpr char kJsonCopyOtaInProgress[] = "ota_in_progress";
 constexpr char kJsonCopyStoreFailed[] = "store_failed";
+constexpr char kJsonCopySafeKept[] = "safe_kept";
 
 }  // namespace boot

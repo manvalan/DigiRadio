@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EEB8-F1C3-9AAE-0471
+// uses-cert: stamp-file GOLD BA96-A9E3-D1AA-B86F
 /// @file
 /// Dimension tags, unit tags and the concepts that bind them.
 #pragma once
@@ -44,6 +44,15 @@ struct Deviation {};
 /// Share of a whole.
 // uses-cert: stamp GOLD 824D-A449-647A-A65F
 struct Fraction {};
+/// Rate at which energy is used; an absolute power level is PowerLevel.
+// uses-cert: stamp GOLD 92CA-DF04-5296-64A6
+struct Power {};
+/// Electric charge.
+// uses-cert: stamp GOLD 13CF-25D8-6233-3EF4
+struct Charge {};
+/// Energy.
+// uses-cert: stamp GOLD 0839-293C-A189-210E
+struct Energy {};
 /// Amount of memory.
 // uses-cert: stamp GOLD A7E8-BAFC-27B5-2BF5
 struct Storage {};
@@ -258,6 +267,39 @@ struct baud {
     using Dimension = dim::SymbolRate;
     /// Size of one unit, relative to the baud.
     using Scale = std::ratio<1>;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Milliwatts.
+// uses-cert: stamp GOLD 5103-F2B5-4E08-5FFD
+struct mW {
+    /// What the unit measures.
+    using Dimension = dim::Power;
+    /// Size of one unit, relative to the watt.
+    using Scale = std::milli;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Milliampere hours.
+// uses-cert: stamp GOLD 120A-7D46-E6C7-9E12
+struct mAh {
+    /// What the unit measures.
+    using Dimension = dim::Charge;
+    /// Size of one unit, relative to the ampere hour.
+    using Scale = std::milli;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Milliwatt hours.
+// uses-cert: stamp GOLD DB47-427D-003E-491C
+struct mWh {
+    /// What the unit measures.
+    using Dimension = dim::Energy;
+    /// Size of one unit, relative to the watt hour.
+    using Scale = std::milli;
     /// Integer that holds the count.
     using Rep = std::int32_t;
 };

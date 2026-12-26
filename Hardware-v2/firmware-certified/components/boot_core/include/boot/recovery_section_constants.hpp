@@ -1,7 +1,10 @@
-// uses-cert: stamp-file GOLD 0A88-FF5E-F680-3CF3
+// uses-cert: stamp-file GOLD 9A0A-8930-4CEB-139E
 /// @file
 /// Member and value names of the "recovery" health section.
 #pragma once
+
+#include <array>
+#include <string_view>
 
 namespace boot {
 
@@ -17,6 +20,15 @@ constexpr char kRecoveryBrownoutCountField[] = "brownout_count";
 /// Member telling, as true or false, whether the board is about to reboot.
 constexpr char kRecoveryRestartPendingField[] = "restart_pending";
 
+/// Member with the reason of the last switch to the safe image.
+constexpr char kRecoveryLastSwitchField[] = "last_switch";
+
+/// No switch was ever noted.
+constexpr char kRecoveryNoSwitch[] = "none";
+
+/// The note of the last switch cannot be read.
+constexpr char kRecoveryUnknownSwitch[] = "unknown";
+
 /// No return to the safe image failed.
 constexpr char kRecoverySafeReturnOk[] = "ok";
 
@@ -25,5 +37,19 @@ constexpr char kRecoverySafeReturnFailed[] = "failed";
 
 /// The safe image is needed and cannot be had: the board is in minimal mode.
 constexpr char kRecoverySafeReturnMinimal[] = "minimal_mode";
+
+/// Members with the installation of the recovery image.
+constexpr char kRecoveryStageField[] = "stage";
+constexpr char kRecoveryLastField[] = "last";
+constexpr char kRecoverySlotField[] = "slot";
+
+/// The words of the stages, in the order of boot::InstallStage.
+constexpr auto kRecoveryStageNames = std::to_array<std::string_view>(
+    {"idle", "fetching", "verified", "erasing", "writing", "sealing",
+     "checking", "recording", "done", "failed", "restoring", "retrying"});
+
+/// The words of the slot, in the order of boot::CardSlot.
+constexpr auto kRecoverySlotNames = std::to_array<std::string_view>(
+    {"unknown", "empty", "production", "safe"});
 
 }  // namespace boot

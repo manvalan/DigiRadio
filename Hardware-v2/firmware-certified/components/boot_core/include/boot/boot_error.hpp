@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A3B-8780-7616-9E41
+// uses-cert: stamp-file GOLD BB66-5132-E9BE-4614
 /// @file
 /// Reasons why a command of the boot path fails.
 #pragma once
@@ -21,7 +21,9 @@ enum class BootError {
     /// The radio is taken by another scan: nothing was looked at.
     ScanBusy,
     RoamFailed,
-    NetworkStackFailed
+    NetworkStackFailed,
+    /// The installer is rewriting the safe slot: it cannot be chosen now.
+    SafeSlotBusy
 };
 
 }  // namespace boot
