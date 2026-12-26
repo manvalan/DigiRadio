@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF55-3E31-E812-A6F5
+// uses-cert: stamp-file GOLD 125E-4BCC-9B76-E900
 /// @file
 /// Registers and scales of the MAX17048 fuel gauge, from the Analog Devices
 /// MAX17048/MAX17049 datasheet. This file holds values only, so that every
@@ -33,6 +33,8 @@ constexpr GaugeRegister kRegVcell{0x02};
 constexpr GaugeRegister kRegSoc{0x04};
 /// Address of VERSION, the production version (p.10-11).
 constexpr GaugeRegister kRegVersion{0x08};
+/// Address of HIBRT: HibThr in the high byte, ActThr in the low byte.
+constexpr GaugeRegister kRegHibernate{0x0A};
 
 /// Address of CONFIG: RCOMP, SLEEP, ALSC, ALRT and ATHD (p.11-12).
 constexpr GaugeRegister kRegConfig{0x0C};

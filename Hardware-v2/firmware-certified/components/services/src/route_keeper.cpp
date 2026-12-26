@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D42-7593-E729-B8A4
+// uses-cert: stamp-file GOLD 7D51-FCAF-6A69-C95C
 /// @file
 /// Which source is really connected to the output.
 
@@ -42,10 +42,14 @@ void RouteKeeper::suspend() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 33B1-DCBA-810D-C2DF
+// uses-cert: stamp GOLD AAB6-D98B-085A-C70F
 std::expected<void, SourceError> RouteKeeper::route(AudioSource target)
 {
-    if (!route_.route(target)) {
+    if (const auto routed = route_.route(target); !routed) {
+        // A held route never left the old source: nothing to write back.
+        if (isHeld(routed.error())) {
+            return routed;
+        }
         restore();
         return std::unexpected(SourceError::RouteFailed);
     }

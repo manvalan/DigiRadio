@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B8C-C7F4-0B63-6CD0
+// uses-cert: stamp-file GOLD 600F-2B66-9ED7-6FAC
 /// @file
 /// Tests of the profile applied at a change of source.
 #include <gtest/gtest.h>
@@ -79,14 +79,14 @@ TEST_F(ProfileApplierFixture, EveryFailureOfTheSinkIsAFailedProfile)
     }
 }
 
-// uses-cert: stamp GOLD 0A07-2FF8-A394-8ABB
+// uses-cert: stamp GOLD FC30-48DF-9F35-9DA5
 TEST_F(ProfileApplierFixture, TheSelectorShapesBetweenRouteAndUnmute)
 {
     FakeBoard board;
     sink_.during = [&board] { board.log_.push_back(Call::Profile); };
     svc::SourcePorts ports = board.ports();
     svc::SourceSelector selector{
-        {ports.route, ports.mute, ports.analog, ports.wait, ports.volume,
+        {ports.route, ports.mute, ports.analog, ports.switching, ports.volume,
          ports.chosen, applier_},
         AudioSource::Fm};
     ASSERT_TRUE(selector.sync().has_value());

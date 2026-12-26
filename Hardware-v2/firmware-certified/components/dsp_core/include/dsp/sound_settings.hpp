@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1400-B4EF-9B71-BA6F
+// uses-cert: stamp-file GOLD 9B95-8F04-0AFD-B0F2
 /// @file
 /// The sound wanted from the DSP program, and the changes one command makes
 /// to it.
@@ -8,7 +8,7 @@
 #include <optional>
 #include <variant>
 
-#include "dsp/cell_map_v5_constants.hpp"
+#include "dsp/cell_map_v6_constants.hpp"
 #include "dsp/eq_constants.hpp"
 #include "dsp/eq_settings.hpp"
 
@@ -19,10 +19,10 @@ namespace dsp {
 using EqStageSetting = std::optional<EqBandSetting>;
 
 /// Everything wanted that differs, or may differ, from the program.
-// uses-cert: stamp GOLD 53C0-6AA3-A20C-5E0A
+// uses-cert: stamp GOLD 3579-9FCA-5FF8-1F9E
 struct SoundSettings {
     /// One setting per stage of the EQ block.
-    std::array<EqStageSetting, kEqStageCount> eq{};
+    std::array<EqStageSetting, v6::kEqStageCount> eq{};
 };
 
 /// The bands of the app's audio profile: the stages from

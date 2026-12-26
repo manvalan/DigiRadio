@@ -1,10 +1,10 @@
-// uses-cert: stamp-file GOLD 8E81-7AFE-E747-EAD5
+// uses-cert: stamp-file GOLD D8A9-D9A0-FBBC-0315
 /// @file
 /// Validated band and stage of the parametric EQ.
 
 #include "dsp/eq_settings.hpp"
 
-#include "dsp/cell_map_v5_constants.hpp"
+#include "dsp/cell_map_v6_constants.hpp"
 #include "dsp/eq_constants.hpp"
 
 namespace dsp {
@@ -32,10 +32,10 @@ std::expected<EqBandSetting, DspError> EqBandSetting::make(
     return EqBandSetting{centerHz, q, gainDb};
 }
 
-// uses-cert: stamp GOLD 79FB-6A6F-0382-40B2
+// uses-cert: stamp GOLD AD17-2F3E-7D39-16B4
 std::expected<EqStage, DspError> EqStage::make(std::size_t index)
 {
-    if (index >= kEqStageCount) {
+    if (index >= v6::kEqStageCount) {
         return std::unexpected(DspError::BadArgument);
     }
     return EqStage{index};

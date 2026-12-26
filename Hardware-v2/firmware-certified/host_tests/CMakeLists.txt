@@ -15,6 +15,10 @@ FetchContent_MakeAvailable(googletest)
 # so it keeps its own flags).
 add_compile_options(-Wextra -Werror=missing-field-initializers)
 
+# A read past a span, an array or a view stops the test that makes it: a
+# length check taken away would otherwise still give the right result.
+add_compile_definitions(_GLIBCXX_ASSERTIONS)
+
 add_library(core
   ../components/core/src/identity.cpp
   ../components/core/src/firmware_version.cpp
@@ -863,12 +867,57 @@ uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_library(dsp_core
   ../components/dsp_core/src/adau_boot.cpp
+  ../components/dsp_core/src/mixer_inputs.cpp
+  ../components/dsp_core/src/mixer_state.cpp
+  ../components/dsp_core/src/mixer_rules.cpp
+  ../components/dsp_core/src/mixer_names.cpp
+  ../components/dsp_core/src/mixer_chip_state.cpp
+  ../components/dsp_core/src/mix_scene.cpp
+  ../components/dsp_core/src/factory_scenes.cpp
+  ../components/dsp_core/src/headroom_rule.cpp
+  ../components/dsp_core/src/routing_matrix.cpp
+  ../components/dsp_core/src/scene_transition.cpp
+  ../components/dsp_core/src/scene_apply.cpp
+  ../components/dsp_core/src/scene_rules.cpp
+  ../components/dsp_core/src/eq_curve.cpp
+  ../components/dsp_core/src/curve_boost.cpp
+  ../components/dsp_core/src/eq_designer.cpp
+  ../components/dsp_core/src/eq_preset.cpp
+  ../components/dsp_core/src/factory_presets.cpp
+  ../components/dsp_core/src/preset_book.cpp
+  ../components/dsp_core/src/record_frame.cpp
+  ../components/dsp_core/src/active_sound_record.cpp
+  ../components/dsp_core/src/custom_scene.cpp
+  ../components/dsp_core/src/preset_record.cpp
+  ../components/dsp_core/src/scene_record.cpp
+  ../components/dsp_core/src/cell_pair.cpp
+  ../components/dsp_core/src/gain_glide.cpp
+  ../components/dsp_core/src/input_strip_writer.cpp
+  ../components/dsp_core/src/output_strip_writer.cpp
+  ../components/dsp_core/src/bypass_controls.cpp
+  ../components/dsp_core/src/after_download.cpp
+  ../components/dsp_core/src/scene_step_player.cpp
+  ../components/dsp_core/src/scene_lowering.cpp
+  ../components/dsp_core/src/scene_undo.cpp
+  ../components/dsp_core/src/scene_playback.cpp
+  ../components/dsp_core/src/speaker_correction_writer.cpp
+  ../components/dsp_core/src/scene_desk.cpp
+  ../components/dsp_core/src/source_crossfade.cpp
+  ../components/dsp_core/src/eq_bank_switch.cpp
+  ../components/dsp_core/src/stage_load.cpp
+  ../components/dsp_core/src/output_record.cpp
+  ../components/dsp_core/src/toslink_enable_register.cpp
+  ../components/dsp_core/src/toslink_power.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
   ../components/dsp_core/src/toslink_delay_control.cpp
   ../components/dsp_core/src/test_signal_control.cpp
-  ../components/dsp_core/src/source_trims.cpp
   ../components/dsp_core/src/sound_values.cpp
+  ../components/dsp_core/src/beep_route.cpp
+  ../components/dsp_core/src/listening_desk.cpp
+  ../components/dsp_core/src/strip_start_setup.cpp
+  ../components/dsp_core/src/ramped_speaker_level.cpp
+  ../components/dsp_core/src/chip_toslink_conditions.cpp
   ../components/dsp_core/src/ducking.cpp
   ../components/dsp_core/src/word_mix.cpp
   ../components/dsp_core/src/table_write.cpp
@@ -880,7 +929,6 @@ add_library(dsp_core
   ../components/dsp_core/src/meter_id.cpp
   ../components/dsp_core/src/meter_level.cpp
   ../components/dsp_core/src/meter_sweeper.cpp
-  ../components/dsp_core/src/bass_enhancer.cpp
   ../components/dsp_core/src/bass_boost.cpp
   ../components/dsp_core/src/adau_registers.cpp
   ../components/dsp_core/src/audio_controls.cpp
@@ -911,9 +959,11 @@ add_library(dsp_core
   ../components/dsp_core/src/bridge_exchange.cpp
   ../components/dsp_core/src/bridge_controller.cpp
   ../components/dsp_core/src/biquad.cpp
+  ../components/dsp_core/src/biquad_coeffs.cpp
+  ../components/dsp_core/src/imported_biquad.cpp
+  ../components/dsp_core/src/speaker_correction.cpp
   ../components/dsp_core/src/eq_settings.cpp
   ../components/dsp_core/src/eq_words.cpp
-  ../components/dsp_core/src/eq_writer.cpp
   ../components/dsp_core/src/feature_applier.cpp
   ../components/dsp_core/src/fixed_point.cpp
   ../components/dsp_core/src/gated_adau_bus.cpp
@@ -942,7 +992,6 @@ add_library(dsp_core
   ../components/dsp_core/src/sigma_protocol.cpp
   ../components/dsp_core/src/spi_adau_bus.cpp
   ../components/dsp_core/src/spi_frame.cpp
-  ../components/dsp_core/src/verified_stage_writer.cpp
   ../components/dsp_core/src/volume_ramp.cpp
   ../components/dsp_core/src/volume_readback.cpp
   ../components/dsp_core/src/zone_fit.cpp)
@@ -952,12 +1001,51 @@ target_link_libraries(dsp_core PUBLIC core platform_core boot_core)
 add_executable(dsp_core_tests
   dsp_core/adau_spi_device_tests.cpp
   dsp_core/adau_boot_tests.cpp
+  dsp_core/record_frame_tests.cpp
+  dsp_core/scene_record_tests.cpp
+  dsp_core/preset_record_tests.cpp
+  dsp_core/active_sound_record_tests.cpp
+  dsp_core/mixer_state_tests.cpp
+  dsp_core/mixer_rules_tests.cpp
+  dsp_core/mixer_chip_state_tests.cpp
+  dsp_core/mix_strips_tests.cpp
+  dsp_core/mix_scene_tests.cpp
+  dsp_core/headroom_rule_tests.cpp
+  dsp_core/routing_matrix_tests.cpp
+  dsp_core/input_strip_writer_tests.cpp
+  dsp_core/output_strip_writer_tests.cpp
+  dsp_core/bypass_controls_tests.cpp
+  dsp_core/after_download_tests.cpp
+  dsp_core/scene_step_player_tests.cpp
+  dsp_core/scene_playback_tests.cpp
+  dsp_core/speaker_correction_writer_tests.cpp
+  dsp_core/scene_desk_tests.cpp
+  dsp_core/sound_restore_tests.cpp
+  dsp_core/source_crossfade_tests.cpp
+  dsp_core/beep_route_tests.cpp
+  dsp_core/strip_start_tests.cpp
+  dsp_core/v6_start_tests.cpp
+  dsp_core/listening_desk_tests.cpp
+  dsp_core/eq_bank_switch_tests.cpp
+  dsp_core/toslink_enable_register_tests.cpp
+  dsp_core/toslink_power_tests.cpp
+  dsp_core/scene_input_tests.cpp
+  dsp_core/scene_output_tests.cpp
+  dsp_core/scene_optical_tests.cpp
+  dsp_core/scene_rules_tests.cpp
+  dsp_core/scene_replay_tests.cpp
+  dsp_core/eq_curve_tests.cpp
+  dsp_core/curve_boost_tests.cpp
+  dsp_core/eq_designer_tests.cpp
+  dsp_core/biquad_coeffs_tests.cpp
+  dsp_core/imported_biquad_tests.cpp
+  dsp_core/speaker_correction_tests.cpp
+  dsp_core/factory_presets_tests.cpp
+  dsp_core/preset_book_tests.cpp
   dsp_core/adau_registers_tests.cpp
   dsp_core/dsp_service_start_tests.cpp
   dsp_core/audio_controls_tests.cpp
-  dsp_core/audio_beep_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
-  dsp_core/bass_enhancer_startup_tests.cpp
   dsp_core/bridge_exchange_tests.cpp
   dsp_core/bridge_session_tests.cpp
   dsp_core/bridge_tick_tests.cpp
@@ -969,6 +1057,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_task_tick_meter_tests.cpp
   dsp_core/dsp_task_tick_sound_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
+  dsp_core/sound_gate_strip_tests.cpp
   dsp_core/sound_gate_tests.cpp
   dsp_core/u14_read_tests.cpp
   dsp_core/u14_service_tests.cpp
@@ -979,7 +1068,6 @@ add_executable(dsp_core_tests
   dsp_core/meter_sweeper_tests.cpp
   dsp_core/eeprom_25aa1024_tests.cpp
   dsp_core/eq_design_tests.cpp
-  dsp_core/eq_writer_tests.cpp
   dsp_core/feature_applier_tests.cpp
   dsp_core/fixed_point_tests.cpp
   dsp_core/gated_ports_tests.cpp
@@ -995,6 +1083,8 @@ add_executable(dsp_core_tests
   dsp_core/source_sound_tests.cpp
   dsp_core/startup_order_tests.cpp
   dsp_core/program_image_tests.cpp
+  dsp_core/program_v6_image_tests.cpp
+  dsp_core/program_v6_map_tests.cpp
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
@@ -1065,6 +1155,35 @@ add_test(NAME dsp_image_reproducible
 set_tests_properties(dsp_image_reproducible PROPERTIES
   FIXTURES_REQUIRED dsp_image)
 
+# Program v6 is built beside v5.1: the tests read its image and its export,
+# and it must be what the converter makes from that export. The firmware does
+# not embed it yet.
+set(DSP_PROGRAM_V6
+  ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/data/dsp_program_v6.bin)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  ${DSP_PROGRAM_V6})
+file(SHA256 ${DSP_PROGRAM_V6} DSP_PROGRAM_V6_SHA256)
+string(CONCAT DSP_V6_EXPORT_STEM
+  ${CMAKE_CURRENT_SOURCE_DIR}/../../dsp/v6/export/
+  DigiRadio_ADAU1452_v6_ADAU145xSchematic_0)
+target_compile_definitions(dsp_core_tests PRIVATE
+  DSP_PROGRAM_V6_PATH="${DSP_PROGRAM_V6}"
+  DSP_PROGRAM_V6_SHA256="${DSP_PROGRAM_V6_SHA256}"
+  DSP_V6_EXPORT_STEM="${DSP_V6_EXPORT_STEM}")
+add_test(NAME dsp_program_v6_tool_tests
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_program_v6.py)
+add_test(NAME dsp_image_v6_generate
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_dsp_image.py
+          --program v6
+          --output ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v6.bin)
+set_tests_properties(dsp_image_v6_generate PROPERTIES
+  FIXTURES_SETUP dsp_image_v6)
+add_test(NAME dsp_image_v6_reproducible
+  COMMAND ${CMAKE_COMMAND} -E compare_files
+          ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v6.bin ${DSP_PROGRAM_V6})
+set_tests_properties(dsp_image_v6_reproducible PROPERTIES
+  FIXTURES_REQUIRED dsp_image_v6)
+
 # The EEPROM writer program must be what the converter makes from the export
 # of its own SigmaStudio+ project; the self boot image is the one that project
 # folder of the DSP holds.
@@ -1088,24 +1207,22 @@ add_test(NAME dsp_selfboot_image_is_current
           ${DSP_DATA}/selfboot_v5.bin
           ${CMAKE_CURRENT_SOURCE_DIR}/../../dsp/selfboot/adau1452_selfboot_v5.bin)
 
-# The committed cell map must be what the generator makes from the export.
-set(DSP_CELL_MAP
-  ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp/cell_map_v5_constants.hpp)
+# The converter of the cell maps, over synthetic exports.
 add_test(NAME dsp_cell_map_converter_tests
   COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_make_cell_map.py)
-add_test(NAME dsp_cell_map_reproducible
-  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
-          --output ${CMAKE_CURRENT_BINARY_DIR}/cell_map_v5_constants.hpp
-          --compare ${DSP_CELL_MAP})
-# The same for the headers of the other groups of cells.
-set(DSP_GROUP_MAPS ${CMAKE_CURRENT_BINARY_DIR}/group_maps)
-file(MAKE_DIRECTORY ${DSP_GROUP_MAPS})
 add_test(NAME dsp_group_map_tests
   COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_group_maps.py)
-add_test(NAME dsp_group_maps_reproducible
+
+# And the headers of program v6, main map and groups.
+set(DSP_V6_MAPS ${CMAKE_CURRENT_BINARY_DIR}/v6_maps)
+file(MAKE_DIRECTORY ${DSP_V6_MAPS})
+add_test(NAME dsp_cell_map_v6_reproducible
   COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
-          --output ${DSP_GROUP_MAPS}/cell_map_v5_constants.hpp
-          --groups ${DSP_GROUP_MAPS}
+          --program v6
+          --output ${DSP_V6_MAPS}/cell_map_v6_constants.hpp
+          --compare
+          ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp/cell_map_v6_constants.hpp
+          --groups ${DSP_V6_MAPS}
           --compare-groups
           ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp)
 
@@ -1861,6 +1978,11 @@ add_library(net_api
   ../components/net_api/src/dsp_answers.cpp
   ../components/net_api/src/meter_codec.cpp
   ../components/net_api/src/meter_endpoints.cpp
+  ../components/net_api/src/mixer_serialize_codec.cpp
+  ../components/net_api/src/mixer_parse_codec.cpp
+  ../components/net_api/src/mixer_json.cpp
+  ../components/net_api/src/mixer_endpoint.cpp
+  ../components/net_api/src/sound_v6_endpoints.cpp
   ../components/net_api/src/dsp_param_codec.cpp
   ../components/net_api/src/dsp_param_endpoint.cpp
   ../components/net_api/src/dsp_features_parse.cpp
@@ -2093,6 +2215,7 @@ add_test(NAME locked_playback_memory_tests
 add_library(svc_source
   ../components/services/src/source_selector.cpp
   ../components/services/src/output_gate.cpp
+  ../components/services/src/switch_policy.cpp
   ../components/services/src/route_keeper.cpp)
 target_include_directories(svc_source PUBLIC ../components/services/include)
 target_link_libraries(svc_source PUBLIC core radio_core)
@@ -2101,6 +2224,18 @@ add_executable(source_selector_tests services/source_selector_tests.cpp)
 target_link_libraries(source_selector_tests PRIVATE svc_source
   svc_playback GTest::gtest_main)
 add_test(NAME source_selector_tests COMMAND source_selector_tests)
+
+add_executable(source_sequence_tests services/source_sequence_tests.cpp)
+target_link_libraries(source_sequence_tests PRIVATE svc_source
+  GTest::gtest_main)
+add_test(NAME source_sequence_tests COMMAND source_sequence_tests)
+
+add_executable(source_switch_policy_tests
+  services/source_switch_policy_tests.cpp)
+target_link_libraries(source_switch_policy_tests PRIVATE svc_source
+  GTest::gtest_main)
+add_test(NAME source_switch_policy_tests
+  COMMAND source_switch_policy_tests)
 
 add_executable(source_concurrency_tests
   services/source_concurrency_tests.cpp)
@@ -2217,6 +2352,14 @@ add_executable(enhancement_endpoint_tests
 target_link_libraries(enhancement_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME enhancement_endpoint_tests COMMAND enhancement_endpoint_tests)
+
+add_executable(mixer_endpoint_tests net_api/mixer_endpoint_tests.cpp)
+target_link_libraries(mixer_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME mixer_endpoint_tests COMMAND mixer_endpoint_tests)
+add_executable(sound_v6_endpoint_tests net_api/sound_v6_endpoint_tests.cpp)
+target_link_libraries(sound_v6_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME sound_v6_endpoint_tests COMMAND sound_v6_endpoint_tests)
 
 add_executable(meter_endpoint_tests net_api/meter_endpoint_tests.cpp)
 target_link_libraries(meter_endpoint_tests PRIVATE net_api GTest::gtest_main)
@@ -2577,6 +2720,10 @@ add_test(NAME no_whole_erase_tests COMMAND no_whole_erase_tests)
 add_test(NAME command_authority_callers COMMAND ${CMAKE_COMMAND}
   -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
   -P ${CMAKE_CURRENT_SOURCE_DIR}/check_command_callers.cmake)
+# SPDIF_TX_EN has one user; no other control register write appears.
+add_test(NAME toslink_register_users COMMAND ${CMAKE_COMMAND}
+  -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
+  -P ${CMAKE_CURRENT_SOURCE_DIR}/check_toslink_register_users.cmake)
 target_sources(bt1058 PRIVATE
   ../components/bt1058/src/bt_command_channel.cpp)
 
@@ -2930,14 +3077,23 @@ add_test(NAME compact_status_tests COMMAND compact_status_tests)
 
 # ---- dsp_ports: adapters of the DSP task ----
 add_library(dsp_ports
+  ../components/dsp_ports/src/active_sound_store.cpp
   ../components/dsp_ports/src/audio_control_adapter.cpp
   ../components/dsp_ports/src/bridge_health_section.cpp
   ../components/dsp_ports/src/command_call.cpp
   ../components/dsp_ports/src/dsp_diag_check.cpp
   ../components/dsp_ports/src/dsp_sound.cpp
   ../components/dsp_ports/src/dsp_words_reading.cpp
+  ../components/dsp_ports/src/eq_preset_store.cpp
   ../components/dsp_ports/src/factory_sound.cpp
   ../components/dsp_ports/src/level_meters_adapter.cpp
+  ../components/dsp_ports/src/mixer_adapter.cpp
+  ../components/dsp_ports/src/equalizer_adapter.cpp
+  ../components/dsp_ports/src/outputs_adapter.cpp
+  ../components/dsp_ports/src/scene_mixer_adapter.cpp
+  ../components/dsp_ports/src/sound_desk_call.cpp
+  ../components/dsp_ports/src/active_sound_keeper.cpp
+  ../components/dsp_ports/src/stored_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/ota_update_activity.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
@@ -2952,13 +3108,15 @@ add_library(dsp_ports
   ../components/dsp_ports/src/volume_adapter.cpp)
 target_include_directories(dsp_ports PUBLIC ../components/dsp_ports/include)
 target_link_libraries(dsp_ports PUBLIC core dsp_core svc_source
-  svc_profiles net_api diag_core)
+  svc_profiles svc_playback net_api diag_core)
 
 add_executable(dsp_ports_tests
   dsp_ports/audio_control_adapter_tests.cpp
   dsp_ports/sound_held_tests.cpp
   dsp_ports/bridge_health_section_tests.cpp
   dsp_ports/command_call_tests.cpp
+  dsp_ports/crossfade_timing_tests.cpp
+  dsp_ports/command_timing_tests.cpp
   dsp_ports/dsp_diag_check_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
   dsp_ports/end_to_end_tests.cpp
@@ -2966,6 +3124,12 @@ add_executable(dsp_ports_tests
   dsp_ports/factory_sound_tests.cpp
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
+  dsp_ports/mixer_adapter_tests.cpp
+  dsp_ports/sound_desk_adapter_tests.cpp
+  dsp_ports/mix_scene_store_tests.cpp
+  dsp_ports/active_sound_store_tests.cpp
+  dsp_ports/stored_sound_tests.cpp
+  dsp_ports/eq_preset_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
   dsp_ports/source_change_wait_tests.cpp
@@ -2983,6 +3147,7 @@ target_include_directories(dsp_ports_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/services)
 target_compile_definitions(dsp_ports_tests PRIVATE
   DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
+  DSP_PROGRAM_V6_PATH="${DSP_PROGRAM_V6}"
   SELFBOOT_V5_PATH="${DSP_DATA}/selfboot_v5.bin"
   EEPROM_WRITER_PATH="${DSP_DATA}/eeprom_writer.bin")
 target_link_libraries(dsp_ports_tests PRIVATE dsp_ports GTest::gtest_main)
@@ -3918,7 +4083,8 @@ add_executable(dsp_shell_tests
 target_include_directories(dsp_shell_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_definitions(dsp_shell_tests PRIVATE
-  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}")
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
+  DSP_PROGRAM_V6_PATH="${DSP_PROGRAM_V6}")
 target_link_libraries(dsp_shell_tests PRIVATE dsp_shell_logic platform_core
   boot_shell_fakes
   GTest::gtest_main)
@@ -4378,7 +4544,7 @@ foreach(glue_test resume_after_power resume_steps listener_ports
   target_sources(${glue_test}_tests PRIVATE
     ../components/composition/src/late_tuner_control.cpp)
   target_link_libraries(${glue_test}_tests PRIVATE compose_lib svc_shell_lib
-    boot_shell_fakes net_api GTest::gtest_main)
+    boot_shell_fakes net_api dsp_ports GTest::gtest_main)
   add_test(NAME ${glue_test}_tests COMMAND ${glue_test}_tests)
 endforeach()
 
@@ -4386,6 +4552,9 @@ endforeach()
 add_executable(app_contract_tests
   main_glue/app_contract_tests.cpp
   main_glue/app_meter_contract_tests.cpp
+  main_glue/app_mixer_contract_tests.cpp
+  main_glue/app_scene_mixer_contract_tests.cpp
+  main_glue/recording_mixer_tests.cpp
   ../main/services_wiring.cpp
   ../main/listener_wiring.cpp
   ../components/services_shell/src/locked_station_store.cpp
@@ -4393,10 +4562,12 @@ add_executable(app_contract_tests
 target_include_directories(app_contract_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
   ${CMAKE_CURRENT_SOURCE_DIR}/net_api
+  ${CMAKE_CURRENT_SOURCE_DIR}/power_core
   ${CMAKE_CURRENT_SOURCE_DIR}/services ../main
   ../components/radio_api/include ../components/composition/include)
 target_compile_definitions(app_contract_tests PRIVATE
   DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
+  DSP_PROGRAM_V6_PATH="${DSP_PROGRAM_V6}"
   SELFBOOT_V5_PATH="${DSP_DATA}/selfboot_v5.bin"
   EEPROM_WRITER_PATH="${DSP_DATA}/eeprom_writer.bin")
 target_link_libraries(app_contract_tests PRIVATE dsp_ports compose_lib
@@ -4906,6 +5077,53 @@ target_link_libraries(idle_speaker_tests PRIVATE bt_api boot_shell_fakes
   composition compose_lib svc_sleep GTest::gtest_main Threads::Threads)
 add_test(NAME idle_speaker_tests COMMAND idle_speaker_tests)
 
+add_executable(sound_refusals_tests
+  net_api/sound_refusals_tests.cpp)
+target_link_libraries(sound_refusals_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME sound_refusals_tests COMMAND sound_refusals_tests)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/sound_refusals.cpp)
+
+add_executable(scene_mixer_codec_tests
+  net_api/scene_mixer_codec_tests.cpp)
+target_link_libraries(scene_mixer_codec_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME scene_mixer_codec_tests COMMAND scene_mixer_codec_tests)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/sound_json.cpp)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/scene_mixer_serialize_codec.cpp)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/scene_mixer_parse_codec.cpp)
+
+add_executable(scene_shelf_codec_tests
+  net_api/scene_shelf_codec_tests.cpp)
+target_link_libraries(scene_shelf_codec_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME scene_shelf_codec_tests COMMAND scene_shelf_codec_tests)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/scene_shelf_codec.cpp)
+
+add_executable(equalizer_codec_tests
+  net_api/equalizer_codec_tests.cpp)
+target_link_libraries(equalizer_codec_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME equalizer_codec_tests COMMAND equalizer_codec_tests)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/equalizer_serialize_codec.cpp)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/equalizer_parse_codec.cpp)
+
+add_executable(output_codec_tests
+  net_api/output_codec_tests.cpp)
+target_link_libraries(output_codec_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME output_codec_tests COMMAND output_codec_tests)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/output_serialize_codec.cpp)
+target_sources(net_api PRIVATE
+  ../components/net_api/src/output_parse_codec.cpp)
 # ---- ordered switch-off and idle switch-off (audio completo) ----
 add_executable(idle_listening_tests composition/idle_listening_tests.cpp)
 target_include_directories(idle_listening_tests PRIVATE power_core
@@ -5068,3 +5286,10 @@ add_executable(nvs_rollback_seen_tests
 target_link_libraries(nvs_rollback_seen_tests
   PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_rollback_seen_tests COMMAND nvs_rollback_seen_tests)
+
+add_executable(wifi_set_busy_tests ble_maint/wifi_set_busy_tests.cpp)
+target_include_directories(wifi_set_busy_tests PRIVATE platform_core
+  power_core)
+target_link_libraries(wifi_set_busy_tests PRIVATE ble_maint net_api
+  recovery_shell GTest::gtest_main)
+add_test(NAME wifi_set_busy_tests COMMAND wifi_set_busy_tests)

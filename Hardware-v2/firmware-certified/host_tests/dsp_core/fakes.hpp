@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1951-6D28-5B69-FC03
+// uses-cert: stamp-file GOLD 2381-EB52-33B1-6BEB
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
@@ -45,16 +45,20 @@ struct BusWrite {
 /// Bus that records writes and reads them back like a memory, keyed by the
 /// start address. A safeload trigger moves the data slots to their cells. It
 /// can force a value, corrupt a read or fail once.
-// uses-cert: stamp GOLD E760-515D-60DF-0CC4
+// uses-cert: stamp GOLD 0217-FBA8-BA91-BC49
 class FakeAdauBus : public IAdauBus {
 public:
     /// Binds the bus to the shared call log.
     // uses-cert: stamp GOLD ED3F-BDCD-B551-E033
     explicit FakeAdauBus(CallLog& log) noexcept : log_(log) {}
 
-    /// Makes the transfer with this ordinal (from 1) fail.
-    // uses-cert: stamp GOLD 1CC0-E405-56F5-C6B9
-    void failOnCall(std::size_t ordinal) noexcept { failAt_ = ordinal; }
+    /// Makes the transfer with this ordinal (from 1) fail, and another one
+    /// too when asked.
+    // uses-cert: stamp GOLD 7ED1-EA8C-F489-648F
+    void failOnCall(std::size_t ordinal, std::size_t another = 0) noexcept
+    {
+        failAt_ = {ordinal, another};
+    }
 
     /// Makes reads of the address differ from what the memory holds.
     // uses-cert: stamp GOLD C8CE-85F9-68BB-16CA
@@ -144,10 +148,10 @@ private:
         return forced != served_.end() ? forced->second : memory_[address];
     }
 
-    // uses-cert: stamp GOLD 0DC0-1157-BCA6-F1AF
+    // uses-cert: stamp GOLD FFB6-AA4C-C284-876A
     std::expected<void, DspError> outcome()
     {
-        if (++calls_ == failAt_) {
+        if (std::ranges::count(failAt_, ++calls_) > 0) {
             return std::unexpected(DspError::Spi);
         }
         return {};
@@ -159,7 +163,7 @@ private:
     std::map<std::uint16_t, std::vector<std::uint8_t>> served_;
     std::optional<std::uint16_t> corrupted_;
     std::size_t calls_ = 0;
-    std::size_t failAt_ = 0;
+    std::array<std::size_t, 2> failAt_{};
 };
 
 /// Bus whose core takes time to start: each read of CORE_STATUS takes the

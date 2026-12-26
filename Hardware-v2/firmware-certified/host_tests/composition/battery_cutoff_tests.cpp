@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BD9-4952-F877-E491
+// uses-cert: stamp-file GOLD 765E-0249-6402-0BAE
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
@@ -201,21 +201,22 @@ void expectUntouched(const BatteryRig& rig)
 
 /// The side cut off through the real busy flash, as the board wires it,
 /// with the lock of the installer on the same gate.
-// uses-cert: stamp GOLD 3DB4-C212-816D-35EE
+// uses-cert: stamp GOLD 4299-AC56-0A57-E147
 struct InstallRig : BatteryRig {
     recovery_shell::SlotClaim claim;
     recovery_shell::InstallLock lock{domain.gate, claim};
     recovery_shell::FlashBusyState busy{watched.cutoff.update, claim};
 
     /// Starts the side over the busy flash.
-    // uses-cert: stamp GOLD 05AF-9853-FDE4-E161
+    // uses-cert: stamp GOLD F4DB-B36D-0599-449D
     void startBusy()
     {
         composition::StartFacts facts{
             .charge =
                 power::ChargeSafety::fromBoot(power::StartupReport{}),
             .guard = boot::GuardAction::ContinueBoot,
-            .cutoff = {watched.cutoff.standby, busy, watched.cutoff.desk}};
+            .cutoff = {watched.cutoff.standby, busy, watched.cutoff.desk,
+                       watched.cutoff.asleep}};
         facts.observers.battery = &watched.cell;
         facts.observers.status = &watched.cell;
         side.start(facts);
@@ -291,6 +292,17 @@ TEST(BatteryCutoff, NeverActsWithUsb)
     fallToCritical(rig);
     expectUntouched(rig);
     EXPECT_EQ(rig.state(), BatteryState::Normal);
+}
+
+// uses-cert: stamp GOLD A986-AE24-DCF7-E992
+TEST(BatteryCutoff, HoldsTheSoundWithTheStandby)
+{
+    BatteryRig rig;
+    powerOn(rig);
+    ASSERT_FALSE(rig.watched.cutoff.asleep.held);
+    fallToCritical(rig);
+
+    EXPECT_TRUE(rig.watched.cutoff.asleep.held);
 }
 
 // uses-cert: stamp GOLD F0F6-0D5D-D161-0AF1

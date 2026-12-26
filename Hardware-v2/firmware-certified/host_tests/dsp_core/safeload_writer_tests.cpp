@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADF5-C3D5-CB36-31CA
+// uses-cert: stamp-file GOLD 5B02-5C48-6147-5478
 /// @file
 /// Host tests of the safeload writer.
 
@@ -11,6 +11,7 @@
 
 #include "dsp/safeload_writer.hpp"
 #include "dsp_test_constants.hpp"
+#include "v6_cell_test_constants.hpp"
 #include "fakes.hpp"
 
 namespace {
@@ -96,24 +97,24 @@ TEST(SafeloadWriter, StopsAtTheFirstBusError)
 }
 
 /// A stereo pair is two safeloads, left first.
-// uses-cert: stamp GOLD 8CC5-0440-E265-4832
+// uses-cert: stamp GOLD 59A0-54E4-CAAC-B63A
 TEST(SafeloadWriter, WritesAStereoPairLeftThenRight)
 {
     Bench bench;
-    const dsp::StereoCells cells{dsp::test::kSourceMuteLeftCell,
-                                 dsp::test::kSourceMuteRightCell};
+    const dsp::StereoCells cells{dsp::test::kSourceMuteLeftCellV6,
+                                 dsp::test::kSourceMuteRightCellV6};
     ASSERT_TRUE(bench.writer.writeStereo(cells, dsp::test::kUnityCell));
     ASSERT_EQ(bench.bus.writes().size(), 2 * dsp::test::kWritesPerSafeload);
 }
 
 /// A failed left channel leaves the right one untouched.
-// uses-cert: stamp GOLD AC37-B4B5-4603-BDA3
+// uses-cert: stamp GOLD 2EE1-2152-C7AB-58B0
 TEST(SafeloadWriter, FailedLeftChannelSkipsTheRight)
 {
     Bench bench;
     bench.bus.failOnCall(dsp::test::kFirstCall);
-    const dsp::StereoCells cells{dsp::test::kSourceMuteLeftCell,
-                                 dsp::test::kSourceMuteRightCell};
+    const dsp::StereoCells cells{dsp::test::kSourceMuteLeftCellV6,
+                                 dsp::test::kSourceMuteRightCellV6};
     EXPECT_FALSE(bench.writer.writeStereo(cells, dsp::test::kUnityCell));
     EXPECT_EQ(bench.bus.writes().size(), 1U);
 }

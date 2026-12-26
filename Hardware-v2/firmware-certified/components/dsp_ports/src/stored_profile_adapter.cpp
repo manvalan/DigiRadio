@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA87-20A4-5CBB-A894
+// uses-cert: stamp-file GOLD 03EF-1CC0-3B1A-0026
 /// @file
 /// The saved audio profile, applied again over the DSP task.
 
@@ -7,12 +7,13 @@
 #include <chrono>
 
 #include "api/api_constants.hpp"
+#include "api/held_source.hpp"
 #include "dsp_ports/dsp_ports_constants.hpp"
 #include "svc/profiled_source.hpp"
 
 namespace dsp_ports {
 
-static_assert(kSwitchCommandTimeout + kProfileReplyBound
+static_assert(kRouteCommandTimeout + kProfileReplyBound
                   < std::chrono::milliseconds{api::kPortReplyTimeoutMs},
               "reapply must answer within the reply time of the port");
 
@@ -37,12 +38,13 @@ RoutedInput inputWanted(svc::AudioSource source)
 }
 
 /// What the HTTP layer is told about a refused route.
-// uses-cert: stamp GOLD A9AE-1EA8-273C-17ED
+// uses-cert: stamp GOLD 15FD-4DED-68E1-BCB4
 api::PortFailure failureOfRoute(svc::SourceError cause)
 {
-    return cause == svc::SourceError::AnalogOff
-        ? api::PortFailure::AnalogOff
-        : api::PortFailure::Unavailable;
+    if (cause == svc::SourceError::AnalogOff) {
+        return api::PortFailure::AnalogOff;
+    }
+    return api::heldFailureOf(cause).value_or(api::PortFailure::Unavailable);
 }
 
 /// What the HTTP layer is told about a sound that was not written.

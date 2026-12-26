@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 8DDC-B84E-8B60-E37B
+// uses-cert: stamp-file GOLD 9735-2D6B-2C88-FB3C
 /// @file
-/// Volume, mute and source commands of the DSP program.
+/// Volume and mute commands of the DSP program.
 
 #include "dsp/audio_controls.hpp"
 
@@ -8,37 +8,7 @@
 
 namespace dsp {
 
-namespace {
-
-/// Writes the index of the source selector.
-// uses-cert: stamp GOLD 1B8A-E450-53D6-810F
-std::expected<void, DspError> writeSelector(
-    SafeloadWriter& writer, SourceIndex source)
-{
-    return writer.writeWord(
-        kCellSourceSelectIndex, static_cast<std::int32_t>(source));
-}
-
-/// Routes a source and its beep gate. The beep is opened only after the
-/// selector has moved to it and stopped before it leaves, so no tone is
-/// heard over another source.
-// uses-cert: stamp GOLD 650F-8357-CE27-8105
-std::expected<void, DspError> writeRoute(
-    SafeloadWriter& writer, SourceIndex source)
-{
-    if (source == SourceIndex::Beep) {
-        return writeSelector(writer, source).and_then([&writer] {
-            return writer.writeWord(kCellBeepPressed, kBeepOn);
-        });
-    }
-    return writer.writeWord(kCellBeepPressed, kBeepOff)
-        .and_then(
-            [&writer, source] { return writeSelector(writer, source); });
-}
-
-}  // namespace
-
-// uses-cert: stamp GOLD F361-C3B3-9746-DEFC
+// uses-cert: stamp GOLD 60E1-9E2F-B2AC-0A90
 std::expected<void, DspError> AudioControls::setVolume(double db)
 {
     return requireRunning(probe_)
@@ -48,7 +18,7 @@ std::expected<void, DspError> AudioControls::setVolume(double db)
         });
 }
 
-// uses-cert: stamp GOLD 3222-A7DB-DDC0-013E
+// uses-cert: stamp GOLD 93BE-BBE5-1A79-AAA7
 std::expected<void, DspError> AudioControls::setLoudness(LoudnessMode mode)
 {
     return requireRunning(probe_)
@@ -58,7 +28,7 @@ std::expected<void, DspError> AudioControls::setLoudness(LoudnessMode mode)
         });
 }
 
-// uses-cert: stamp GOLD 5759-04E9-CE25-84D9
+// uses-cert: stamp GOLD 661E-238C-BD3A-5345
 std::expected<void, DspError> AudioControls::mute()
 {
     return requireRunning(probe_).and_then([this] {
@@ -68,7 +38,7 @@ std::expected<void, DspError> AudioControls::mute()
     });
 }
 
-// uses-cert: stamp GOLD 3E06-4F92-B9C7-45B7
+// uses-cert: stamp GOLD 229A-C376-8B83-B9E9
 std::expected<void, DspError> AudioControls::silence()
 {
     return requireRunning(probe_)
@@ -78,7 +48,7 @@ std::expected<void, DspError> AudioControls::silence()
         .transform([this] { delay_.waitMs(kSourceMuteSlewMs); });
 }
 
-// uses-cert: stamp GOLD 9DAF-E8E2-3364-2895
+// uses-cert: stamp GOLD C2DD-FD91-748E-AD02
 std::expected<void, DspError> AudioControls::unmute()
 {
     return requireRunning(probe_)
@@ -88,40 +58,11 @@ std::expected<void, DspError> AudioControls::unmute()
         .transform([this] { muted_ = false; });
 }
 
-// uses-cert: stamp GOLD AC66-4E37-A349-3E26
-std::expected<void, DspError> AudioControls::selectSource(SourceIndex source)
-{
-    return requireRunning(probe_).and_then(
-        [this, source] { return switchMuted(source); });
-}
-
-// uses-cert: stamp GOLD CC03-52A4-E2D5-798D
-std::expected<void, DspError> AudioControls::routeTo(SourceIndex source)
-{
-    return requireRunning(probe_).and_then(
-        [this, source] { return writeRoute(writer_, source); });
-}
-
-// uses-cert: stamp GOLD C2C4-7876-C57D-0582
+// uses-cert: stamp GOLD 2208-E02A-F2B2-0CFD
 std::expected<AudioSettings, DspError> AudioControls::settings() const
 {
     return requireRunning(probe_).and_then(
         [this] { return readAudioSettings(bus_); });
-}
-
-// uses-cert: stamp GOLD 56EC-1799-F4AA-7B49
-std::expected<void, DspError> AudioControls::switchMuted(SourceIndex source)
-{
-    const auto switched =
-        writer_.writeStereo(kSourceMuteCells, kMuteClosed)
-            .and_then([this, source] {
-                delay_.waitMs(kSourceMuteSlewMs);
-                return writeRoute(writer_, source);
-            });
-    if (!switched || muted_) {
-        return switched;
-    }
-    return writer_.writeStereo(kSourceMuteCells, kMuteOpen);
 }
 
 }  // namespace dsp

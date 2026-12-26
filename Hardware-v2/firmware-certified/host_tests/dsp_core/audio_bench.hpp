@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F59-DE5C-233B-E6A2
+// uses-cert: stamp-file GOLD 05A1-5A9F-A43B-8127
 /// @file
 /// The audio controls on a fake chip, shared by their host tests.
 #pragma once
@@ -9,13 +9,14 @@
 #include "dsp/audio_controls.hpp"
 #include "dsp/safeload.hpp"
 #include "dsp_test_constants.hpp"
+#include "v6_cell_test_constants.hpp"
 #include "fakes.hpp"
 #include "safeload_log.hpp"
 
 namespace dsp::test {
 
 /// The controls on fake ports, on a chip with the export volume.
-// uses-cert: stamp GOLD 6C24-CE44-B040-B644
+// uses-cert: stamp GOLD 6C69-A0CF-BFB8-2318
 struct AudioBench {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -29,15 +30,20 @@ struct AudioBench {
     dsp::AudioControls controls{{bus, delay, run}};
 
     /// Loads both volume cells with the export default.
-    // uses-cert: stamp GOLD 2C86-C0FA-3C67-5EAD
-    AudioBench() { chipHolds(dsp::test::kStartWord, dsp::test::kStartWord); }
+    // uses-cert: stamp GOLD 8662-BDB8-9E8A-37AA
+    AudioBench()
+    {
+        chipHolds(dsp::test::kStartWord, dsp::test::kStartWord);
+        // As the image ships it: the radio is heard.
+        preload(dsp::test::kInputRadioLeftCell, dsp::test::kUnityCell);
+    }
 
     /// Puts words in the two master volume cells of the chip.
-    // uses-cert: stamp GOLD A39B-E347-C234-5365
+    // uses-cert: stamp GOLD CB7B-FC16-4538-EAF0
     void chipHolds(std::int32_t left, std::int32_t right)
     {
-        preload(dsp::test::kMasterVolLeftCell, left);
-        preload(dsp::test::kMasterVolRightCell, right);
+        preload(dsp::test::kMasterVolLeftCellV6, left);
+        preload(dsp::test::kMasterVolRightCellV6, right);
     }
 
     /// Puts one word in a cell.
@@ -57,11 +63,11 @@ inline std::vector<Loaded> loads(const AudioBench& bench)
 }
 
 /// The loads that mute or unmute both source cells with a word.
-// uses-cert: stamp GOLD 13ED-D36F-3D77-6E7E
+// uses-cert: stamp GOLD 7395-B04C-843F-29F4
 inline std::vector<Loaded> sourceMute(std::int32_t word)
 {
-    return {{dsp::test::kSourceMuteLeftCell, word},
-            {dsp::test::kSourceMuteRightCell, word}};
+    return {{dsp::test::kSourceMuteLeftCellV6, word},
+            {dsp::test::kSourceMuteRightCellV6, word}};
 }
 
 }  // namespace dsp::test

@@ -1,29 +1,27 @@
-// uses-cert: stamp-file GOLD 37B3-326D-BCF2-7952
+// uses-cert: stamp-file GOLD 0EA6-3176-10A6-A8D9
 /// @file
 /// Volume, mute and source as the chip holds them.
 
 #include "dsp/audio_settings.hpp"
 
 #include <algorithm>
+#include <array>
+#include <cstddef>
 
 #include "dsp/audio_constants.hpp"
 #include "dsp/cell_read.hpp"
+#include "dsp/gain_glide.hpp"
+#include "dsp/mix_scene_constants.hpp"
+#include "dsp/strip_writer_constants.hpp"
 #include "dsp/volume_readback.hpp"
 
 namespace dsp {
 
 namespace {
 
-/// The source a selector word names.
-// uses-cert: stamp GOLD AB56-A748-0FBB-72AB
-std::expected<SourceIndex, DspError> toSource(std::int32_t word)
-{
-    if (word < static_cast<std::int32_t>(SourceIndex::Radio)
-        || word > static_cast<std::int32_t>(SourceIndex::Esp32)) {
-        return std::unexpected(DspError::Unhealthy);
-    }
-    return static_cast<SourceIndex>(word);
-}
+/// The source of each input strip, in the order of MixerInput.
+constexpr std::array<SourceIndex, kMixerStripCount> kInputSources{
+    SourceIndex::Radio, SourceIndex::Bluetooth, SourceIndex::Esp32};
 
 /// True when both source mute cells hold the closed word.
 // uses-cert: stamp GOLD 1C7C-2A49-8974-324B
@@ -38,14 +36,53 @@ std::expected<bool, DspError> readMuted(IAdauBus& bus)
         });
 }
 
+/// The input open the widest, judged by its left cell.
+// uses-cert: stamp GOLD 70F7-3654-4093-7458
+std::expected<SourceIndex, DspError> widestInput(
+    IAdauBus& bus, std::int32_t closed)
+{
+    SourceIndex heard = SourceIndex::Radio;
+    std::int32_t widest = closed;
+    for (std::size_t input = 0; input < kInputSources.size(); ++input) {
+        const auto word =
+            readCellWord(bus, mixer::kInputVolumeCells.at(input).left);
+        if (!word) {
+            return std::unexpected(word.error());
+        }
+        if (*word > widest) {
+            widest = *word;
+            heard = kInputSources.at(input);
+        }
+    }
+    if (widest == closed) {
+        return std::unexpected(DspError::Unhealthy);
+    }
+    return heard;
+}
+
+/// The beep while its gate is open, else the input heard.
+// uses-cert: stamp GOLD 49D7-3ACA-4E2F-9237
+std::expected<SourceIndex, DspError> readSource(IAdauBus& bus)
+{
+    return readCellWord(bus, v6::kCellBeepPressed)
+        .and_then([&bus](std::int32_t gate)
+                      -> std::expected<SourceIndex, DspError> {
+            if (gate == kBeepOn) {
+                return SourceIndex::Beep;
+            }
+            return mixer::levelWord(mixer::kClosedLevel)
+                .and_then([&bus](ParamWord closed) {
+                    return widestInput(bus, closed.value());
+                });
+        });
+}
+
 /// Adds mute and source to the volume already read.
-// uses-cert: stamp GOLD C21D-121E-D52D-275E
+// uses-cert: stamp GOLD 58B0-92E1-203C-22EF
 std::expected<AudioSettings, DspError> readWith(IAdauBus& bus, double db)
 {
     return readMuted(bus).and_then([&bus, db](bool muted) {
-        return readCellWord(bus, kCellSourceSelectIndex)
-            .and_then(toSource)
-            .transform([db, muted](SourceIndex source) {
+        return readSource(bus).transform([db, muted](SourceIndex source) {
                 return AudioSettings{db, muted, source};
             });
     });

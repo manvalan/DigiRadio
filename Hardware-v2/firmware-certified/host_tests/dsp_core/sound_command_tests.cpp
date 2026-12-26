@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B5A-86E9-3BF5-08A3
+// uses-cert: stamp-file GOLD C8FD-6276-6615-EDB1
 /// @file
 /// Host tests of the loudness and output mute commands through the task.
 
@@ -10,6 +10,7 @@
 #include "dsp/audio_constants.hpp"
 #include "dsp/dsp_task_tick.hpp"
 #include "dsp_test_constants.hpp"
+#include "v6_cell_test_constants.hpp"
 #include "safeload_log.hpp"
 #include "sound_test_constants.hpp"
 #include "task_bench.hpp"
@@ -23,32 +24,32 @@ using dsp::test::wordsOf;
 
 /// Off holds the loudness at the word the program ships, and a volume
 /// change does not touch it.
-// uses-cert: stamp GOLD 825F-3859-97DF-AEFF
+// uses-cert: stamp GOLD 85AF-8E7E-E434-DB0D
 TEST(SoundCommand, LoudnessOffStaysFlatAcrossVolumeChanges)
 {
     TaskBench bench;
     ASSERT_TRUE(bench.served(dsp::SetLoudness{dsp::LoudnessMode::Off}));
     ASSERT_TRUE(bench.served(dsp::SetVolumeDb{dsp::test::kMidDb}));
-    const auto levels = wordsOf(bench.board.bus, dsp::test::kLoudnessCell);
+    const auto levels = wordsOf(bench.board.bus, dsp::test::kLoudnessCellV6);
     ASSERT_EQ(levels.size(), 1U);
     EXPECT_EQ(levels.front(), dsp::kLoudnessFlat);
 }
 
 /// On again, the loudness follows the volume the chip holds.
-// uses-cert: stamp GOLD 7D35-EE7D-EBEA-B5AB
+// uses-cert: stamp GOLD 56C1-121C-E078-BDBD
 TEST(SoundCommand, LoudnessOnFollowsTheVolume)
 {
     TaskBench bench;
     ASSERT_TRUE(bench.served(dsp::SetLoudness{dsp::LoudnessMode::Off}));
     ASSERT_TRUE(bench.served(dsp::SetLoudness{dsp::LoudnessMode::On}));
-    const auto levels = wordsOf(bench.board.bus, dsp::test::kLoudnessCell);
+    const auto levels = wordsOf(bench.board.bus, dsp::test::kLoudnessCellV6);
     ASSERT_FALSE(levels.empty());
     EXPECT_EQ(levels.back(), dsp::test::kStartWord);
 }
 
 /// The output mute closes and opens the two Bluetooth cells and leaves the
 /// volume alone.
-// uses-cert: stamp GOLD D448-73F1-07B8-EB5F
+// uses-cert: stamp GOLD 94E8-FBDC-F0E1-2A72
 TEST(SoundCommand, OutputMuteLeavesTheVolume)
 {
     TaskBench bench;
@@ -59,7 +60,7 @@ TEST(SoundCommand, OutputMuteLeavesTheVolume)
     EXPECT_EQ(wordsOf(bench.board.bus, dsp::test::kOutputMuteRightCell),
               both);
     EXPECT_TRUE(
-        wordsOf(bench.board.bus, dsp::test::kMasterVolLeftCell).empty());
+        wordsOf(bench.board.bus, dsp::test::kMasterVolLeftCellV6).empty());
 }
 
 /// A stopped core refuses both and nothing is written.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D95-DEE1-4538-2145
+// uses-cert: stamp-file GOLD 89BD-2E9D-3E46-3071
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -134,6 +134,15 @@ constexpr std::size_t kElectricalFake = 59;
 /// Position of the stop of a person among the fakes.
 constexpr std::size_t kListenStopFake = 58;
 
+/// Position of the mixer endpoint among the fakes.
+constexpr std::size_t kMixerFake = 59;
+/// Positions of the scenes, the equalizer and the outputs among the fakes.
+constexpr std::size_t kScenesFake = 60;
+constexpr std::size_t kEqualizerFake = 61;
+constexpr std::size_t kSpeakerOutputFake = 62;
+constexpr std::size_t kToslinkOutputFake = 63;
+constexpr std::size_t kEsp32OutputFake = 64;
+
 /// One request the app sends.
 // uses-cert: stamp GOLD 98F9-DAAB-0B2B-0361
 struct Sent {
@@ -176,7 +185,7 @@ constexpr auto kBtLongOperations = std::to_array<Sent>({
 constexpr std::size_t kBtStateQueries = 3;
 
 /// Rows that share their endpoint with the row before them.
-constexpr std::size_t kSharedRows = 13;
+constexpr std::size_t kSharedRows = 22;
 
 /// Endpoint references of the server: one per row but the shared ones.
 constexpr std::size_t kFakeCount = api::kEndpointRouteCount - kSharedRows;
@@ -191,8 +200,9 @@ constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
     18, 18, 19, 20, 56, 57, 59, 21, 21, 22, 23, 24, 24,
     25, 25, 26, 27, 27, 28, 29, 30, 31, 32,
     33, 34, 35, 35, 36, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,
-    55, 55, 47, 48, 49, 50,
-    51, 52, 53, 50, 50, 54, 49};
+    59, 59, 55, 55, 47, 48, 49, 50,
+    51, 52, 53, 50, 50, 54, 49,
+    60, 60, 60, 60, 61, 61, 61, 61, 62, 62, 63, 63, 64, 64};
 
 /// Positions of the long endpoints, in the order of the long rows.
 constexpr std::size_t kWifiScanLong = 0;
@@ -234,5 +244,10 @@ constexpr api::ApiRoute kLongRow{"/api/test/long", boot::HttpMethod::Post,
 
 /// Requests of the test that loads the long worker.
 constexpr int kStormRequests = 200;
+
+/// Most bytes of a row of the route table and of the object that serves one
+/// endpoint route, on the 64-bit host; on the target they are smaller.
+constexpr std::size_t kRouteRowMaxBytes = 24;
+constexpr std::size_t kRouteObjectMaxBytes = 200;
 
 }  // namespace net_shell_test

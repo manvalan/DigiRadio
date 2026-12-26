@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A23-60CB-41AE-1355
+// uses-cert: stamp-file GOLD CAC0-D0BD-EB4B-A59C
 /// @file
 /// Host tests of the source route over the DSP task.
 
@@ -59,6 +59,20 @@ TEST(SourceRouteAdapter, MapsTheFailures)
     EXPECT_EQ(errorFor(dsp::DspError::Spi), svc::SourceError::RouteFailed);
     EXPECT_EQ(errorFor(dsp::DspError::Unhealthy),
               svc::SourceError::RouteFailed);
+}
+
+/// A held sound keeps its reason.
+// uses-cert: stamp GOLD 52D5-4DEF-4F62-1F8F
+TEST(SourceRouteAdapter, TellsAHeldSoundWithItsReason)
+{
+    using dsp::DspError;
+    using svc::SourceError;
+    EXPECT_EQ(errorFor(DspError::HeldStopping), SourceError::HeldStopping);
+    EXPECT_EQ(errorFor(DspError::HeldSleepFade), SourceError::HeldSleepFade);
+    EXPECT_EQ(errorFor(DspError::HeldDspDownload),
+              SourceError::HeldDspDownload);
+    EXPECT_EQ(errorFor(DspError::HeldOta), SourceError::HeldOta);
+    EXPECT_EQ(errorFor(DspError::HeldRestart), SourceError::HeldRestart);
 }
 
 /// With no DSP task the route fails within the wait and leaves no command.

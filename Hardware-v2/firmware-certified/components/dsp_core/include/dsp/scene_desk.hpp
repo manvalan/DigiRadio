@@ -1,0 +1,115 @@
+// uses-cert: stamp-file GOLD 0BD5-ABAC-61CB-FC62
+/// @file
+/// Carries out the mixer, equalizer and output commands on the sound that
+/// plays. It is the one owner of that sound.
+#pragma once
+
+#include <array>
+#include <expected>
+#include <optional>
+#include <span>
+
+#include "dsp/audio_settings.hpp"
+#include "dsp/dsp_error.hpp"
+#include "dsp/eq_bank_switch.hpp"
+#include "dsp/feature_applier.hpp"
+#include "dsp/listening_desk.hpp"
+#include "dsp/mix_command.hpp"
+#include "dsp/playing_sound.hpp"
+#include "dsp/scene_playback.hpp"
+#include "dsp/sound_seed.hpp"
+#include "dsp/speaker_correction_writer.hpp"
+
+namespace dsp::mixer {
+
+/// What the desk of the scenes uses. All must outlive it.
+// uses-cert: stamp GOLD CC6D-DDA4-B025-7146
+struct SceneDeskPorts {
+    /// Owner of the strips as last written.
+    ListeningDesk& desk;
+    /// Owner of the curve.
+    FeatureApplier& features;
+    /// The equalizer, for the boost of the curve heard.
+    const EqBankSwitch& banks;
+    /// Who writes the steps of a scene.
+    scene::SceneWriters writers;
+    /// Who writes the corrections of the outputs.
+    SpeakerCorrectionWriter& corrections;
+};
+
+/// Belongs to the task that owns the bus.
+// uses-cert: stamp GOLD E96A-427F-C4E7-4638
+class SceneDesk {
+public:
+    /// The factory sound: the radio scene, no correction, optical off.
+    explicit SceneDesk(const SceneDeskPorts& ports);
+
+    /// Carries out one command. What was left part way by an earlier one is
+    /// brought back first. A change of strips that fails is undone; see
+    /// ScenePlayback. A change the rules refuse, or of the level of the
+    /// speaker, which is the volume's, is BadArgument and writes nothing.
+    [[nodiscard]] std::expected<void, DspError> run(const MixCommand& command);
+
+    /// Changes the source listened; see ListeningDesk::listen.
+    [[nodiscard]] std::expected<void, DspError> listen(SourceIndex source);
+
+    /// The sound that plays.
+    [[nodiscard]] PlayingSound playing() const;
+
+    /// Takes the stored sound, before the task starts. Writes nothing. The
+    /// input of the saved source is the one heard: it is open in the scene,
+    /// and alone when the stored scene does not have it.
+    void seed(const SoundSeed& sound);
+
+    /// Call after each download: writes the sound held on the program, with
+    /// no input open that the sound has closed. A wanted optical output is
+    /// switched on if a source was listened since the outputs were closed;
+    /// otherwise it waits closed for the next listen().
+    [[nodiscard]] std::expected<void, DspError> restore();
+
+    /// The analog section is off: no output is open until a source is
+    /// listened again.
+    // uses-cert: stamp GOLD 232C-BC73-A3CA-3A97
+    void outputsClosed() noexcept { optical_.open = false; }
+
+    /// Switches on the waiting optical output, when the last try was refused
+    /// for a condition that may have passed.
+    void retryOptical();
+
+private:
+    /// The optical output as wanted and as waiting.
+    // uses-cert: stamp GOLD 7E3B-B515-C0F0-E164
+    struct Optical {
+        /// What the listener wants, whatever the transmitter answered.
+        OutputPower wanted = OutputPower::Off;
+        /// Its mute, while it waits to be switched on.
+        std::optional<MuteState> waiting;
+        /// A source was listened since the outputs were closed.
+        bool open = false;
+        /// The last try to switch it on was refused.
+        bool refused = false;
+        /// That refusal may have passed by the next tick.
+        bool due = false;
+    };
+
+    /// A scene applied by name.
+    // uses-cert: stamp GOLD 6CC4-62BA-BBB7-8539
+    struct Named {
+        SceneId id;
+        MixScene strips;
+    };
+
+    std::expected<void, DspError> apply(const EditScene& wanted);
+    std::expected<void, DspError> apply(const RecallScene& wanted);
+    std::expected<void, DspError> write(const MixScene& wanted);
+    void relight();
+
+    SceneDeskPorts ports_;
+    scene::ScenePlayback playback_;
+    std::optional<Named> named_;
+    Optical optical_;
+    Corrections corrections_;
+    SourceIndex source_ = SourceIndex::Radio;
+};
+
+}  // namespace dsp::mixer

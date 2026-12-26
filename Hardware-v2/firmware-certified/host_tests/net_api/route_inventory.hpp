@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40F4-132E-2EB7-3136
+// uses-cert: stamp-file GOLD B96A-BE81-A67C-EB22
 /// @file
 /// The routes of the legacy contract listed in section 1.2 of the plan of
 /// the extended API, and the ones this release leaves out. Data only.
@@ -130,6 +130,8 @@ constexpr auto kVersionTwoRoutes = std::to_array<LegacyRoute>({
     {HttpMethod::Get, "/api/system/version"},
     {HttpMethod::Get, "/update"},
     {HttpMethod::Get, "/setup"},
+    {HttpMethod::Get, "/api/audio/mixer"},
+    {HttpMethod::Put, "/api/audio/mixer"},
 });
 
 }  // namespace api_test

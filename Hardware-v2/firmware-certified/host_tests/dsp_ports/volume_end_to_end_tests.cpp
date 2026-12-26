@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E11-275F-EFC7-2D7F
+// uses-cert: stamp-file GOLD 7F15-22C7-2EA4-6606
 /// @file
 /// The volume port against the real DSP task tick on a fake chip, each in
 /// its own thread. Also run under ThreadSanitizer.
@@ -80,22 +80,21 @@ void setRepeatedly(svc::IVolume& volume)
 
 /// The radio starts silent; a set raises both channels to the word of the
 /// level and, with the loudness off, leaves the loudness cell alone.
-// uses-cert: stamp GOLD 0D87-C233-DC1A-C6B4
+// uses-cert: stamp GOLD DE19-D55A-F812-6A66
 TEST(VolumeEndToEnd, RaisesTheSilentChipToTheLevel)
 {
     dsp::test::TaskBench bench;
-    const auto loudness = wordIn(bench, dsp::kCellLoudnessLevel);
+    const auto loudness = wordIn(bench, dsp::v6::kCellLoudnessLevel);
     TickingDsp task{bench};
-    const auto silent = bench.controls.settings();
     dsp_ports::VolumeAdapter adapter{bench.mailbox};
     const auto set = adapter.setVolume(dsp_ports::test::kAskedLevel);
     task.stop();
     EXPECT_TRUE(set);
     for (const auto cell :
-         {dsp::kCellMasterVolLeft, dsp::kCellMasterVolRight}) {
+         {dsp::v6::kCellMasterVolLeft, dsp::v6::kCellMasterVolRight}) {
         EXPECT_EQ(wordIn(bench, cell), dsp_ports::test::kAskedLevelWord);
     }
-    EXPECT_EQ(wordIn(bench, dsp::kCellLoudnessLevel), loudness);
+    EXPECT_EQ(wordIn(bench, dsp::v6::kCellLoudnessLevel), loudness);
 }
 
 /// Without the analog supply a set is refused and the chip left alone.
@@ -123,7 +122,7 @@ TEST(VolumeEndToEnd, RefusesWhileNotRunning)
 }
 
 /// Two tasks, such as HTTP and an alarm, may set the volume at once.
-// uses-cert: stamp GOLD 6D91-0592-121F-E344
+// uses-cert: stamp GOLD 57C3-AF46-BA51-5EF4
 TEST(VolumeEndToEnd, ServesTwoTasksAtOnce)
 {
     dsp::test::TaskBench bench;
@@ -134,6 +133,6 @@ TEST(VolumeEndToEnd, ServesTwoTasksAtOnce)
         setRepeatedly(adapter);
     }
     task.stop();
-    EXPECT_EQ(wordIn(bench, dsp::kCellMasterVolLeft),
+    EXPECT_EQ(wordIn(bench, dsp::v6::kCellMasterVolLeft),
               dsp_ports::test::kAskedLevelWord);
 }

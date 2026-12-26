@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD F99D-8733-9FA5-2E03
+# uses-cert: stamp-file GOLD FE70-0077-0BDC-C9C8
 """Tests of the cell map generator on a synthetic PARAM header."""
 
 import contextlib
@@ -17,7 +17,7 @@ import image_constants as const  # noqa: E402
 import make_cell_map  # noqa: E402
 
 
-# uses-cert: stamp GOLD F594-3E3B-5779-6BD9
+# uses-cert: stamp GOLD 636D-41A9-BE93-0E01
 class CellMapTest(unittest.TestCase):
     """The generator goes through its command line."""
 
@@ -54,6 +54,15 @@ class CellMapTest(unittest.TestCase):
         self.assertIn("GENERATED", text)
         for line in samples.EXPECTED_LINES:
             self.assertIn(line, text)
+
+    # uses-cert: stamp GOLD 5E8B-5C10-F0A9-8733
+    def test_a_program_without_a_committed_map_asks_for_the_output(self):
+        """v5.1 has no header in the firmware: nothing is written."""
+        self._write_export(samples.PARAM_HEADER)
+        with contextlib.redirect_stderr(io.StringIO()) as errors:
+            status = make_cell_map.main(["--export", str(self.folder)])
+        self.assertEqual(status, 1)
+        self.assertIn("--output", errors.getvalue())
 
     # uses-cert: stamp GOLD 1057-2D69-D769-F889
     def test_missing_or_oversized_cell_is_refused(self):

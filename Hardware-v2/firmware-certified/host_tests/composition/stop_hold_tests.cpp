@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 608A-85FB-C6FC-ED83
+// uses-cert: stamp-file GOLD A971-1C64-954A-3B43
 /// @file
 /// Host tests of the sound held by the ordered switch-off.
 
@@ -20,11 +20,12 @@ const core::Instant<core::ms> kStop = kSettled;
 const core::Instant<core::ms> kCut = kStop + power::kQuietSettle;
 
 /// The listening rig with a sequence whose hold notes among the calls.
-// uses-cert: stamp GOLD 66C2-8636-C5E9-C462
+// uses-cert: stamp GOLD 9760-C205-C283-A4DA
 struct StopRig : listen_test::ListenRig {
     hold_test::FakeSoundHold noted{&log};
+    hold_test::FakeSoundHold woken{&log};
     composition::QuietSequence sequence{
-        {ledger, dispatcher, control, noted}};
+        {ledger, dispatcher, control, noted, woken}};
 
     /// A radio on, then a person's stop.
     // uses-cert: stamp GOLD 5EEF-91FD-0204-37A1
@@ -40,7 +41,7 @@ struct StopRig : listen_test::ListenRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9FAA-CDEF-D907-4D2F
+// uses-cert: stamp GOLD FFA7-D7D4-4B3C-F14D
 TEST(StopHold, HoldsFromTheStartUntilTheCut)
 {
     StopRig rig;
@@ -49,14 +50,15 @@ TEST(StopHold, HoldsFromTheStartUntilTheCut)
     rig.sequence.tick(kStop);
     EXPECT_TRUE(rig.noted.held);
     rig.sequence.tick(kCut);
-    EXPECT_EQ(rig.log, (Calls{"hold", "mute", "off", "release"}));
+    EXPECT_EQ(rig.log, (Calls{"hold", "hold", "mute", "off", "release"}));
 }
 
-// uses-cert: stamp GOLD 4ECC-5CFC-5818-E059
-TEST(StopHold, APlayReleasesBeforeTheOutputReopens)
+// uses-cert: stamp GOLD 4B1D-CD9E-DD73-F5B6
+TEST(StopHold, APlayReleasesBothHoldsBeforeTheOutputReopens)
 {
     StopRig rig;
     rig.stopping();
     rig.sequence.playAsked();
-    EXPECT_EQ(rig.log, (Calls{"hold", "mute", "release", "unmute"}));
+    EXPECT_EQ(rig.log,
+        (Calls{"hold", "hold", "mute", "release", "release", "unmute"}));
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F52B-6EFD-0923-1800
+// uses-cert: stamp-file GOLD FB5A-5EFF-5CA7-66CB
 /// @file
 /// Curves of the four-band compressor.
 
@@ -17,7 +17,7 @@ namespace dsp {
 
 namespace {
 
-using Words = std::array<std::int32_t, kCompressorCurveV1.size()>;
+using Words = std::array<std::int32_t, v6::kCompressorCurveV1.size()>;
 
 /// Passes only when every cell from `first` holds its word.
 // uses-cert: stamp GOLD 5298-FCB3-2B82-9000
@@ -39,11 +39,11 @@ std::expected<void, DspError> verifyTable(
 }
 
 /// The words this profile puts in a table.
-// uses-cert: stamp GOLD 3A8D-24A0-099C-CED3
+// uses-cert: stamp GOLD 70FC-94E9-42E6-3AB6
 Words wordsFor(CompressorProfile profile, const CompressorTable& table)
 {
     const CurveWords& curve = profile == CompressorProfile::Factory
-        ? kCompressorCurveV1
+        ? v6::kCompressorCurveV1
         : table.shipped;
     Words words{};
     std::ranges::transform(curve, words.begin(),

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3351-0A23-5976-B777
+// uses-cert: stamp-file GOLD A135-0D7F-7894-01CE
 /// @file
 /// The enhancement levels the chip holds. It writes nothing.
 #pragma once
@@ -20,7 +20,8 @@ struct EnhancementLevels {
     EnhanceLevel bass;
 };
 
-/// Reads the spread level and the last point of the left bass curve. A bus
+/// A section the program goes around is at level 0, whatever its cells
+/// hold. Else reads the spread level and the last point of the curve. A bus
 /// error is passed on; a word no level gives is Unhealthy.
 [[nodiscard]] std::expected<EnhancementLevels, DspError> readEnhancements(
     IAdauBus& bus);

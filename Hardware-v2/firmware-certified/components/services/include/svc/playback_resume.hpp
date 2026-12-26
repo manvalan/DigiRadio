@@ -38,7 +38,7 @@ struct ResumePorts {
 /// Applies the start-up volume, then lets the source unmute, starts the
 /// climb back to the saved volume and tunes. While volume or source fail,
 /// the station is still tuned once: the radio does not wait for the DSP.
-// uses-cert: stamp GOLD A205-217A-246C-3020
+// uses-cert: stamp GOLD A6AA-D0D8-8521-B9C9
 class PlaybackResume final : public IResumeStatus {
 public:
     /// The ports must outlive this.

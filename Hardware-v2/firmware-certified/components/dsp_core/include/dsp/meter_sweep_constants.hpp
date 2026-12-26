@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D907-4E23-6900-9883
+// uses-cert: stamp-file GOLD EFB2-07ED-7601-96A0
 /// @file
 /// What one sweep of the meters reads and when. Values only: no function
 /// lives here.
@@ -10,7 +10,7 @@
 #include <cstdint>
 
 #include "core/quantity.hpp"
-#include "dsp/cell_map_meters_constants.hpp"
+#include "dsp/cell_map_v6_meters_constants.hpp"
 #include "dsp/meter_types.hpp"
 
 namespace dsp {
@@ -20,8 +20,8 @@ constexpr std::size_t kMeterCount =
     static_cast<std::size_t>(MeterId::OutLineRight) + 1;
 
 /// Cells of the analyser bands, from the lowest.
-constexpr std::array kBandCells{kCellMeterBand60, kCellMeterBand200,
-    kCellMeterBand800, kCellMeterBand3000, kCellMeterBand10000};
+constexpr std::array kBandCells{v6::kCellMeterBand60, v6::kCellMeterBand200,
+    v6::kCellMeterBand800, v6::kCellMeterBand3000, v6::kCellMeterBand10000};
 
 /// Reads of one cell in a sweep; odd, so that one read is the middle one.
 constexpr std::uint8_t kSweepReads = 5;

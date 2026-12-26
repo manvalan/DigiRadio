@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10A8-34E7-63D2-D8A9
+// uses-cert: stamp-file GOLD 46E3-E63A-B83F-ACDE
 /// @file
 /// The audio control against the real DSP task tick on a fake chip, each in
 /// its own thread. Also run under ThreadSanitizer.
@@ -66,12 +66,12 @@ TEST(DspPortsEndToEnd, AcceptsTheBodyItGave)
 }
 
 /// The body of GET of a muted chip, sent back as PUT, is accepted.
-// uses-cert: stamp GOLD 9A3A-1F48-8D5A-2D4D
+// uses-cert: stamp GOLD D4DE-6F3D-09B7-4C7F
 TEST(DspPortsEndToEnd, AcceptsTheBodyOfASilentChip)
 {
     dsp::test::TaskBench bench;
-    bench.preload(dsp::test::kMasterVolLeftCell, dsp::test::kSilenceWord);
-    bench.preload(dsp::test::kMasterVolRightCell, dsp::test::kSilenceWord);
+    bench.preload(dsp::test::kMasterVolLeftCellV6, dsp::test::kSilenceWord);
+    bench.preload(dsp::test::kMasterVolRightCellV6, dsp::test::kSilenceWord);
     bench.task.tick();
     dsp_ports::FactorySound sound;
     dsp_ports::AudioControlAdapter adapter{

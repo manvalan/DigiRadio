@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69D8-8DE2-58CF-0E21
+// uses-cert: stamp-file GOLD 45D9-EBF6-7691-A5E1
 /// @file
 /// Composition of the services: the glue adapters and the groups, built in
 /// the order of the approved recipe (composizione-servizi.md, section 10).
@@ -104,12 +104,6 @@ std::optional<api::PlayRequest> programmeOf(
 }
 
 }  // namespace
-
-// uses-cert: stamp GOLD EEA9-0D1C-7BA6-EE77
-void SourceWait::wait(core::Delay<core::ms> time)
-{
-    delay_.wait(time);
-}
 
 // uses-cert: stamp GOLD 280C-4198-822A-7725
 std::expected<void, svc::TuneError> TunerTarget::tune(
@@ -238,24 +232,23 @@ LibrarySide::LibrarySide(boot_shell::IEspNvsApi& nvs)
 {
 }
 
-// uses-cert: stamp GOLD AB5B-DE13-7B07-C0BB
+// uses-cert: stamp GOLD 84E0-FD12-A3D5-C33F
 ListeningAdapters::ListeningAdapters(const ServicesSideParts& parts,
                                      const svc::IPlaybackView& view) noexcept
-    : wait(parts.delay),
-      tuner(parts.tuner),
+    : tuner(parts.tuner),
       chosen(view),
       cycle(parts.analog)
 {
 }
 
 /// The selector starts on FM; the resume then asks for the saved source.
-// uses-cert: stamp GOLD E687-40EE-76AC-5FC3
+// uses-cert: stamp GOLD A482-EC40-E48B-3C23
 ListeningSide::ListeningSide(const ServicesSideParts& parts,
                              svc_shell::LockedPlaybackMemory& playback)
     : adapters(parts, playback),
       selector(svc::SourcePorts{parts.route, parts.mute, parts.analog,
-                                adapters.wait, parts.volume, adapters.chosen,
-                                adapters.profile},
+                                adapters.switching, parts.volume,
+                                adapters.chosen, adapters.profile},
                svc::AudioSource::Fm),
       resumed(selector, playback),
       ramp(parts.volume),
@@ -268,12 +261,13 @@ ListeningSide::ListeningSide(const ServicesSideParts& parts,
 namespace {
 
 /// The works in the order of the loop. A list of this size is never refused.
-// uses-cert: stamp GOLD 9C3E-976C-B978-1D40
+// uses-cert: stamp GOLD E204-79D0-7932-6A82
 boot::PeriodicList listOf(core::IPeriodic& reloader, core::IPeriodic& ramp,
-                          ServiceJobs& jobs)
+                          ServiceJobs& jobs, core::IPeriodic& sound)
 {
     const auto works = std::to_array<core::IPeriodic*>(
-        {&reloader, &jobs.write, &jobs.resumeJob, &ramp, &jobs.sync});
+        {&reloader, &jobs.write, &jobs.resumeJob, &ramp, &jobs.sync,
+         &sound});
     static_assert(std::tuple_size_v<decltype(works)> <=
                   boot::kMaxPeriodicJobs);
     return *boot::PeriodicList::make(works);
@@ -281,35 +275,38 @@ boot::PeriodicList listOf(core::IPeriodic& reloader, core::IPeriodic& ramp,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3087-F67B-C9D5-FF27
-ServiceJobs::ServiceJobs(LibrarySide& library, ListeningSide& listening)
+// uses-cert: stamp GOLD 564A-6696-7B51-73FA
+ServiceJobs::ServiceJobs(LibrarySide& library, ListeningSide& listening,
+                         core::IPeriodic& sound)
     : write(library.playback),
       resumeJob(listening.resume),
       sync(listening.selector, resumeJob),
-      list(listOf(library.reloader, listening.ramp, *this))
+      list(listOf(library.reloader, listening.ramp, *this, sound))
 {
 }
 
-// uses-cert: stamp GOLD ABBE-8067-CC42-E583
+// uses-cert: stamp GOLD DE9D-3544-A6E0-C9CB
 ServicesSections::ServicesSections(const LibrarySide& library,
                                    const ListeningSide& listening,
-                                   const ServiceJobs& jobs)
+                                   const ServiceJobs& jobs,
+                                   const boot::IHealthSection& sound)
     : stations(library.stations, library.migration, library.watch),
       playback(library.playback, jobs.resumeJob),
       source(listening.selector, listening.standby, jobs.sync),
       group(boot::GroupHealthSection::make(
           boot::SectionName::fixed("services"),
           std::to_array<const boot::IHealthSection*>(
-              {&stations, &playback, &source})))
+              {&stations, &playback, &source, &sound})))
 {
 }
 
-// uses-cert: stamp GOLD E47C-5230-9E88-A76F
+// uses-cert: stamp GOLD 3CFC-79F3-D151-330A
 ServicesSide::ServicesSide(const ServicesSideParts& parts)
     : library(parts.nvs),
       listening(parts, library.playback),
-      jobs(library, listening),
-      sections(library, listening, jobs)
+      sound(library.values, parts.sound),
+      jobs(library, listening, sound.keeper),
+      sections(library, listening, jobs, sound.keeper)
 {
 }
 

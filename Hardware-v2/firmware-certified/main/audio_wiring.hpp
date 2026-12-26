@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB57-4FB1-3AF6-90F4
+// uses-cert: stamp-file GOLD C079-6DA7-1ECE-7D30
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -13,33 +13,42 @@
 #include "dsp/audio_controls.hpp"
 #include "dsp/audio_mailbox.hpp"
 #include "dsp/audio_snapshot.hpp"
+#include "dsp/chip_toslink_conditions.hpp"
 #include "dsp/compressor_setup.hpp"
 #include "dsp/core_probe.hpp"
 #include "dsp/dsp_service.hpp"
 #include "dsp/dsp_task_tick.hpp"
-#include "dsp/eq_writer.hpp"
+#include "dsp/eq_bank_switch.hpp"
 #include "dsp/feature_applier.hpp"
 #include "dsp/gated_adau_bus.hpp"
 #include "dsp/gated_dsp_pins.hpp"
 #include "dsp/gpio_dsp_pins.hpp"
+#include "dsp/input_strip_writer.hpp"
+#include "dsp/listening_desk.hpp"
 #include "dsp/meter_demand.hpp"
 #include "dsp/meter_sweeper.hpp"
+#include "dsp/output_strip_writer.hpp"
 #include "dsp/path_controls.hpp"
 #include "dsp/program_image.hpp"
 #include "dsp/program_loader.hpp"
 #include "dsp/program_origin.hpp"
+#include "dsp/ramped_speaker_level.hpp"
 #include "dsp/safeload_writer.hpp"
+#include "dsp/scene_desk.hpp"
+#include "dsp/speaker_correction_writer.hpp"
 #include "dsp/snapshot_run_state.hpp"
 #include "dsp/sound_controls.hpp"
 #include "dsp/sound_restoring_setup.hpp"
 #include "dsp/spi_adau_bus.hpp"
-#include "dsp/verified_stage_writer.hpp"
-#include "dsp_ports/ota_update_activity.hpp"
+#include "dsp/strip_start_setup.hpp"
+#include "dsp/toslink_enable_register.hpp"
+#include "dsp/toslink_power.hpp"
 #include "dsp_ports/sound_hold_adapter.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_diag_check.hpp"
 #include "dsp_ports/dsp_sound.hpp"
 #include "dsp_ports/level_meters_adapter.hpp"
+#include "dsp_ports/mixer_adapter.hpp"
 #include "dsp_ports/mute_adapter.hpp"
 #include "dsp_ports/source_route_adapter.hpp"
 #include "dsp_ports/volume_adapter.hpp"
@@ -47,6 +56,7 @@
 #include "dsp_shell/dsp_clock_adapter.hpp"
 #include "dsp_shell/dsp_periodic.hpp"
 #include "dsp_shell/idf_busy_wait_api.hpp"
+#include "dsp_ports/ota_update_activity.hpp"
 #include "dsp_shell/idf_dsp_delay.hpp"
 #include "dsp_shell/idle_dsp_job.hpp"
 #include "dsp_shell/pinned_task_api.hpp"
@@ -59,8 +69,11 @@
 #include "bt_wiring.hpp"
 #include "platform_side.hpp"
 #include "services_wiring.hpp"
+#include "sound_v6_wiring.hpp"
 
 namespace firmware {
+
+struct SoundPortsV6;
 
 struct Board;
 struct Link;
@@ -123,26 +136,89 @@ struct DspProgram {
     std::optional<dsp::ProgramImage> image;
 };
 
+/// What the writers of the outputs stand on. All must outlive them.
+// uses-cert: stamp GOLD 4392-F972-261F-06CF
+struct DspStripPorts {
+    /// The chip.
+    DspChip& chip;
+    /// Its registers.
+    dsp::AdauRegisters& registers;
+    /// Safeload of the parameters.
+    dsp::SafeloadWriter& safeload;
+    /// Whether the core runs.
+    const dsp::ICoreProbe& probe;
+    /// The analog supply, only asked.
+    const dsp::IAnalogPower& power;
+    /// Whether a firmware update is being received.
+    const boot::IOtaState& update;
+};
+
+/// The output strips and the power of the optical output.
+// uses-cert: stamp GOLD 1D0E-49BB-904D-31CA
+struct DspStripParts {
+    /// Builds the writers over the chip.
+    explicit DspStripParts(const DspStripPorts& ports) noexcept;
+
+    /// Commands on the running program; the speaker volume is one of them.
+    dsp::AudioControls controls;
+    /// The volume of the speaker over the controls.
+    dsp::RampedSpeakerLevel speaker;
+    /// Writer of the output strips.
+    dsp::mixer::OutputStripWriter outputs;
+    /// The firmware update as the DSP asks about it.
+    dsp_ports::OtaUpdateActivity updates;
+    /// When the optical transmitter may be touched.
+    dsp::ChipToslinkConditions conditions;
+    /// SPDIF_TX_EN, only for ToslinkPower.
+    dsp::mixer::ToslinkEnableRegister transmitter;
+    /// The optical output.
+    dsp::mixer::ToslinkPower toslink;
+};
+
+/// What the listener changes while the program runs.
+// uses-cert: stamp GOLD 477E-7E2F-6CA6-DDEB
+struct DspMixParts {
+    /// Builds the writers over the chip; all must outlive them.
+    DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
+                const dsp::ICoreProbe& probe,
+                DspStripParts& strips);
+
+    /// Writer of the input strips and of their headroom.
+    dsp::mixer::InputStripWriter inputs;
+    /// The equalizer: its two banks.
+    dsp::mixer::EqBankSwitch banks;
+    /// The wanted features over the equalizer.
+    dsp::FeatureApplier features;
+    /// The input heard, or the beep.
+    dsp::ListeningDesk desk;
+    /// Writer of the corrections of the outputs.
+    dsp::mixer::SpeakerCorrectionWriter corrections;
+    /// Mixer, equalizer and outputs.
+    dsp::mixer::SceneDesk scenes;
+};
+
 /// What writes the sound of the running program.
-// uses-cert: stamp GOLD F4F4-92D7-155B-6F9B
+// uses-cert: stamp GOLD C8FF-8832-EA04-CB75
 struct DspSoundParts {
     /// Builds the writers over the slave port of the chip.
-    DspSoundParts(DspChip& chip, const dsp::AdauRegisters& registers) noexcept;
+    DspSoundParts(DspChip& chip, dsp::AdauRegisters& registers,
+                  const dsp::IAnalogPower& power,
+                  const boot::IOtaState& update);
 
     /// Whether the core runs.
     dsp::CoreProbe probe;
     /// Safeload of the parameters.
     dsp::SafeloadWriter safeload;
-    /// Stages written and read back.
-    dsp::VerifiedStageWriter stages;
-    /// The equalizer.
-    dsp::EqWriter eq;
-    /// The wanted features over the equalizer.
-    dsp::FeatureApplier features;
+    /// The output strips.
+    DspStripParts strips;
+    /// What the listener changes.
+    DspMixParts mix;
     /// The compressor set after each download.
     dsp::CompressorSetup compressor;
-    /// Compressor, then the features, after each download.
+    /// Compressor, then the features and levels, after each download.
     dsp::SoundRestoringSetup setup;
+    /// The strips and then the setup: what completes a download.
+    dsp::StripStartSetup start;
 };
 
 /// The parts the service of the chip stands on.
@@ -163,7 +239,7 @@ struct DspCoreParts {
 };
 
 /// The service of the chip and the commands on its program.
-// uses-cert: stamp GOLD 1107-6070-7EBB-1903
+// uses-cert: stamp GOLD 1C91-C680-3615-2DF5
 struct DspCore {
     /// Builds the service; touches nothing until the first tick.
     explicit DspCore(const DspCoreParts& parts) noexcept;
@@ -175,7 +251,7 @@ struct DspCore {
     /// One start for each power-on, then watch over the core.
     dsp::DspService service;
     /// Commands on the running program.
-    dsp::AudioControls controls;
+    dsp::AudioControls& controls;
     /// Enhancement and dynamics.
     dsp::SoundControls sound;
     /// Paths and outputs.
@@ -199,7 +275,7 @@ struct DspSourcePorts {
 };
 
 /// The gate of the DSP task and the reasons the services hold.
-// uses-cert: stamp GOLD EEBC-C497-A1D5-6364
+// uses-cert: stamp GOLD 8DEB-4EC3-3FAD-CB1A
 struct SoundGate {
     /// The reasons in force, read by the DSP task.
     dsp::SoundHold hold;
@@ -207,6 +283,8 @@ struct SoundGate {
     dsp_ports::SoundHoldAdapter stopping{hold, dsp::HoldReason::Stopping};
     /// Held by the fade of the sleep.
     dsp_ports::SoundHoldAdapter fading{hold, dsp::HoldReason::SleepFade};
+    /// Held from the standby to the wake-up of the user.
+    dsp_ports::SoundHoldAdapter standby{hold, dsp::HoldReason::Standby};
     /// Held before a restart or a rejection, and never lifted.
     dsp_ports::SoundHoldAdapter restarting{hold, dsp::HoldReason::Restart};
 };
@@ -270,16 +348,13 @@ struct DspTaskParts {
 };
 
 /// The supervised task that owns the work on the chip.
-// uses-cert: stamp GOLD 873B-9390-099E-186C
+// uses-cert: stamp GOLD 3E1D-D9B8-AF45-3E3F
 struct DspTask {
-    /// Builds the tick and the task; starts nothing. The state of the
-    /// updates must outlive it.
-    DspTask(const DspTaskParts& parts, const boot::IOtaState& ota);
+    /// Builds the tick and the task; starts nothing.
+    explicit DspTask(const DspTaskParts& parts);
 
     /// No long work borrows the chip yet.
     dsp_shell::IdleDspJob job;
-    /// Whether an update is being received, as the gate asks it.
-    dsp_ports::OtaUpdateActivity update;
     /// One step of the service and the commands.
     dsp::DspTaskTick tick;
     /// The tick as a periodic work.
@@ -301,14 +376,24 @@ struct DspStarted {
     std::optional<dsp::SnapshotRunState> running;
 };
 
+/// What the DSP asks of the rest of the board; all outlive it.
+// uses-cert: stamp GOLD 2371-929F-5910-A097
+struct DspSideSources {
+    /// The analog supply, only asked.
+    const analog_views::AnalogGateView& analog;
+    /// Time since boot.
+    const core::IMonotonicClock& uptime;
+    /// Whether a firmware update is being received.
+    const boot::IOtaState& update;
+};
+
 /// The DSP: chip, program and sound built with the board; service and task
 /// only once the program parsed.
-// uses-cert: stamp GOLD 4619-DDA0-A0C9-3643
+// uses-cert: stamp GOLD A932-0450-777E-A7E4
 struct DspSide {
     /// Builds the chip, the program and the sound writers.
     DspSide(platform::ISpiDevice& device, PlatformSide& side,
-            const analog_views::AnalogGateView& analog,
-            const core::IMonotonicClock& uptime);
+            const DspSideSources& sources);
 
     /// Time of the DSP, from the clock of the board.
     dsp_shell::DspClockAdapter clock;
@@ -327,15 +412,31 @@ struct DspSide {
     dsp_ports::DspDiagCheck health;
 };
 
+/// The ports of the routes over the DSP and the services.
+// uses-cert: stamp GOLD 56C8-E4A7-811E-9473
+struct RoutePorts {
+    /// Builds them; commands nothing. All must outlive them.
+    RoutePorts(RadioAccess& tuner, DspExchange& exchange,
+               ServicesSide& services,
+               const core::IMonotonicClock& clock) noexcept;
+
+    /// The mixer over the DSP task and the chosen source.
+    dsp_ports::MixerAdapter dspMixer;
+    /// The ports that record what the listener asks.
+    ListenerPorts listener;
+    /// The v6 sound: its records and its ports.
+    SoundV6Side mixing;
+};
+
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
 /// stand between the routes and the tuner and DSP ports.
-// uses-cert: stamp GOLD 29E3-2E3E-99D3-D660
+// uses-cert: stamp GOLD EE8F-3EFB-77FB-B3C0
 struct AudioSide {
     /// Builds everything over the board; reads, writes and starts nothing.
     /// The upkeep work runs before the works of the services in the loop.
     AudioSide(const ServicesParts& parts,
               const analog_views::AnalogGateView& analog,
-              core::IPeriodic& upkeep);
+              core::IPeriodic& upkeep, const boot::IOtaState& update);
 
     /// SPI2 and its chips.
     AudioSpi spi;
@@ -348,12 +449,15 @@ struct AudioSide {
     RadioAccess tuner;
     /// Saved state, source selector, restore and their works.
     ServicesSide services;
-    /// The tuner and audio ports the routes are given.
-    ListenerPorts ports;
+    /// The tuner, audio and mixer ports the routes are given.
+    RoutePorts ports;
     /// The upkeep, then the works of the services: what the loop owes this
     /// side.
     boot::PeriodicPair loop;
 };
+
+/// What the routes of mixer, equalizer and outputs reach.
+[[nodiscard]] SoundPortsV6 soundPortsOf(AudioSide& audio) noexcept;
 
 /// Registers the diag check of the DSP; call it before any task reads the
 /// registry. A refusal fails the peripheral summary.

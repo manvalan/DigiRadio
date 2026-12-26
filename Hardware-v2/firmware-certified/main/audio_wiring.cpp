@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4FA-EF60-205A-C600
+// uses-cert: stamp-file GOLD E4E4-4756-2A0E-A47D
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -7,6 +7,8 @@
 #include <utility>
 
 #include "dsp/adau_spi_device.hpp"
+#include "dsp_ports/source_route_adapter.hpp"
+#include "dsp_ports/stored_sound.hpp"
 #include "dsp_shell/dsp_task_plan.hpp"
 #include "dsp_shell/dsp_task_constants.hpp"
 #include "dsp_shell/embedded_program.hpp"
@@ -70,37 +72,65 @@ DspProgram::DspProgram(DspChip& chip, const dsp::IAnalogPower& power)
 {
 }
 
+/// The desk and the equalizer write through the same safeload.
+// uses-cert: stamp GOLD F0C8-A40C-BA81-02F6
+DspMixParts::DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
+                         const dsp::ICoreProbe& probe, DspStripParts& strips)
+    : inputs(safeload, chip.delay),
+      banks({safeload, chip.bus, probe, chip.delay, inputs}),
+      features(banks),
+      desk({safeload, inputs, banks, probe}),
+      corrections({safeload, chip.bus, strips.outputs}),
+      scenes({desk, features, banks,
+              {inputs, strips.outputs, strips.toslink}, corrections})
+{
+}
+
+/// The speaker volume is the master volume of the program.
+// uses-cert: stamp GOLD 3C72-9B92-D25E-998A
+DspStripParts::DspStripParts(const DspStripPorts& ports) noexcept
+    : controls(dsp::AudioPorts{ports.chip.bus, ports.chip.delay,
+                               ports.probe}),
+      speaker(controls),
+      outputs({ports.safeload, ports.chip.delay, speaker}),
+      updates(ports.update),
+      conditions(ports.power, ports.probe, updates),
+      transmitter(ports.registers),
+      toslink({transmitter, conditions, outputs})
+{
+}
+
 /// Every writer goes through the gated slave port.
-// uses-cert: stamp GOLD 2E39-8ADE-1D90-2051
-DspSoundParts::DspSoundParts(DspChip& chip,
-                             const dsp::AdauRegisters& registers) noexcept
+// uses-cert: stamp GOLD 6F30-ED4A-20BB-0F09
+DspSoundParts::DspSoundParts(DspChip& chip, dsp::AdauRegisters& registers,
+                             const dsp::IAnalogPower& power,
+                             const boot::IOtaState& update)
     : probe(registers),
       safeload(chip.bus, chip.delay),
-      stages(safeload, chip.bus, probe),
-      eq(stages),
-      features(eq),
+      strips({chip, registers, safeload, probe, power, update}),
+      mix(chip, safeload, probe, strips),
       compressor(chip.bus, chip.delay),
-      setup(compressor, features)
+      setup(compressor, mix.features, mix.scenes),
+      start(setup, strips.outputs, strips.toslink)
 {
 }
 
 /// The image of the program part must hold a value.
-// uses-cert: stamp GOLD 3B29-CE15-5F45-6F8D
+// uses-cert: stamp GOLD A3F1-9C93-F93E-8A49
 DspCore::DspCore(const DspCoreParts& parts) noexcept
     : service(dsp::DspServicePorts{parts.power, parts.program.boot,
                                    parts.program.loader,
                                    *parts.program.image, options,
                                    parts.program.registers,
                                    parts.chip.pins},
-              parts.sound.probe, dsp::ProgramHooks{origin, parts.sound.setup}),
-      controls(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
-                               parts.sound.probe}),
+              parts.sound.probe, dsp::ProgramHooks{origin, parts.sound.start}),
+      controls(parts.sound.strips.controls),
       sound(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
                             parts.sound.probe},
             controls),
       paths(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
                             parts.sound.probe},
-            controls),
+            controls, parts.sound.mix.desk),
       meters(dsp::MeterSweeperPorts{parts.chip.bus, parts.chip.delay,
                                     parts.clock, parts.demand})
 {
@@ -132,15 +162,16 @@ DspExchange::DspExchange(const dsp::IDspClock& clock) noexcept
 }
 
 /// The task is pinned to the core of the DSP and fed to the heartbeat.
-// uses-cert: stamp GOLD 7C89-3312-0CCD-69E7
-DspTask::DspTask(const DspTaskParts& parts, const boot::IOtaState& ota)
-    : update(ota),
-      tick(dsp::DspTaskPorts{
+// uses-cert: stamp GOLD 0B9F-863D-56E8-8EC5
+DspTask::DspTask(const DspTaskParts& parts)
+    : tick(dsp::DspTaskPorts{
           parts.core.service, parts.core.controls, parts.exchange.mailbox,
           parts.exchange.snapshot,
           parts.clock,
-          {parts.core.sound, parts.core.paths, parts.sound.features},
-          {parts.core.origin, job, parts.exchange.gate.hold, update}},
+          {parts.core.sound, parts.core.paths, parts.sound.mix.features,
+           parts.sound.mix.scenes, &parts.sound.strips.toslink},
+          {parts.core.origin, job, parts.exchange.gate.hold,
+           parts.sound.strips.updates}},
           parts.core.meters),
       periodic(tick),
       tasks(dsp_shell::kDspTaskCore),
@@ -153,35 +184,55 @@ DspTask::DspTask(const DspTaskParts& parts, const boot::IOtaState& ota)
 }
 
 /// The DSP asks the analog supply from the view of the gate.
-// uses-cert: stamp GOLD 55C4-F7D2-9E33-6B91
+// uses-cert: stamp GOLD 44D4-58D0-FECE-C8A8
 DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
-                 const analog_views::AnalogGateView& analog,
-                 const core::IMonotonicClock& uptime)
-    : clock(uptime),
-      chip(device, side, analog),
-      program(chip, analog),
-      sound(chip, program.registers),
+                 const DspSideSources& sources)
+    : clock(sources.uptime),
+      chip(device, side, sources.analog),
+      program(chip, sources.analog),
+      sound(chip, program.registers, sources.analog, sources.update),
       exchange(clock),
-      health(exchange.snapshot, analog)
+      health(exchange.snapshot, sources.analog)
+{
+}
+
+/// The mixer reads what the DSP task publishes and the services chose.
+// uses-cert: stamp GOLD 909B-BC72-E6AF-7A9A
+RoutePorts::RoutePorts(RadioAccess& tuner, DspExchange& exchange,
+                       ServicesSide& services,
+                       const core::IMonotonicClock& clock) noexcept
+    : dspMixer({exchange.mailbox, exchange.snapshot,
+                services.listening.selector, services.library.playback}),
+      listener({tuner.routes, exchange.control, services, clock, dspMixer}),
+      mixing({exchange.mailbox, exchange.snapshot}, listener.mixer,
+             services.sound.records)
 {
 }
 
 /// The DSP device is the one of the shared host; the Bluetooth has its own
 /// UART. The services sit on the ports of the DSP and on the tuner port that
 /// startAudio attaches to the radio.
-// uses-cert: stamp GOLD 2F62-EF25-EEA8-D313
+// uses-cert: stamp GOLD E2B4-69C9-7E39-5339
 AudioSide::AudioSide(const ServicesParts& parts,
                      const analog_views::AnalogGateView& analog,
-                     core::IPeriodic& upkeep)
+                     core::IPeriodic& upkeep, const boot::IOtaState& update)
     : spi(analog),
-      dsp(spi.dsp, parts.platform, analog, parts.link.clock),
+      dsp(spi.dsp, parts.platform, {analog, parts.link.clock, update}),
       bt(parts.platform, parts.link.clock),
       services({parts.storage.nvs, analog, dsp.exchange.sources.route,
                 dsp.exchange.sources.mute, dsp.exchange.sources.volume,
-                tuner.restore, parts.link.delay}),
-      ports({tuner.routes, dsp.exchange.control, services, parts.link.clock}),
+                tuner.restore, dsp.exchange.snapshot}),
+      ports(tuner, dsp.exchange, services, parts.link.clock),
       loop(upkeep, services.jobs.list)
 {
+}
+
+// uses-cert: stamp GOLD 4253-EBCA-568D-F307
+SoundPortsV6 soundPortsOf(AudioSide& audio) noexcept
+{
+    SoundV6Side& side = audio.ports.mixing;
+    return {side.mixer, side.equalizer, side.outputs,
+            audio.dsp.exchange.meters.port};
 }
 
 // uses-cert: stamp GOLD 6733-ACEC-5030-3BE7
@@ -191,7 +242,29 @@ void registerDspCheck(Board& board)
         diag::PeripheralCheck::Dsp, board.services.audio.dsp.health));
 }
 
-// uses-cert: stamp GOLD 97E8-0DD3-B5D5-771A
+namespace {
+
+/// Hands the stored sound to the DSP task, before it starts.
+// uses-cert: stamp GOLD D839-D775-4871-DE51
+void seedSound(AudioSide& audio, DspCore& core)
+{
+    ServicesSide& services = audio.services;
+    services.sound.store.load();
+    dsp_ports::SoundRecords& records = services.sound.records;
+    const auto start = dsp_ports::startSound(
+        {services.sound.store, records.scenes, records.presets,
+         records.outputs,
+         dsp_ports::dspSourceOf(
+             services.library.playback.current().source())});
+    audio.dsp.sound.mix.scenes.seed(start.sound);
+    if (start.delay) {
+        core.paths.seed(*start.delay);
+    }
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 9BBA-01A6-417C-2BDD
 void startDsp(Board& board)
 {
     Services& services = board.services;
@@ -208,15 +281,15 @@ void startDsp(Board& board)
                      dsp.exchange.meters.demand});
     started.task.emplace(
         DspTaskParts{*started.core, dsp.sound, dsp.exchange, dsp.clock,
-                     board.base.link, board.supervision.run, analog},
-        board.base.roaming.guard.busy);
+                     board.base.link, board.supervision.run, analog});
     dsp.health.watch();
     started.running.emplace(dsp.exchange.snapshot, analog, dsp.clock,
                             started.core->origin);
+    seedSound(board.services.audio, *started.core);
     static_cast<void>(started.task->task.start());
 }
 
-// uses-cert: stamp GOLD FA20-F072-77B7-EB74
+// uses-cert: stamp GOLD 3B66-8F7F-87BE-BA12
 void startAudio(Board& board)
 {
     AudioSide& audio = board.services.audio;
@@ -228,12 +301,13 @@ void startAudio(Board& board)
     audio.tuner.routes.attach(radio.tuner);
     audio.tuner.restore.attach(
         radio.stack->tuner(radio_shell::TunerCaller::Background));
+    // Before the DSP, whose first sound follows the saved source. A failed
+    // load leaves the defaults; the health part says which one.
+    static_cast<void>(loadServices(audio.services));
     startDsp(board);
     // No scan for a saved network while the sound is held.
     board.supervision.wifiWork.saved.quiet.attach(audio.dsp.exchange.gate.hold);
     startBluetooth(board);
-    // A failed load leaves the defaults; the health part says which one.
-    static_cast<void>(loadServices(audio.services));
     board.web.members.fs.bind(board.services.loop.fs);
     if (const auto& group = audio.services.sections.group) {
         board.web.members.bound.services.bind(*group);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9DD-2BF4-1513-F329
+// uses-cert: stamp-file GOLD ECD7-FCB0-A5BF-C6F6
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values.
@@ -85,10 +85,11 @@ namespace {
 /// The failures of a held sound, in the order of the Held errors.
 constexpr std::array kHeldFailures{api::PortFailure::HeldStopping,
     api::PortFailure::HeldSleepFade, api::PortFailure::HeldDspDownload,
-    api::PortFailure::HeldOta, api::PortFailure::HeldRestart};
+    api::PortFailure::HeldOta, api::PortFailure::HeldRestart,
+    api::PortFailure::HeldStandby};
 
 static_assert(kHeldFailures.size()
-                  == std::to_underlying(dsp::DspError::HeldRestart)
+                  == std::to_underlying(dsp::DspError::HeldStandby)
                       - std::to_underlying(dsp::DspError::HeldStopping) + 1,
               "every held error needs its failure");
 

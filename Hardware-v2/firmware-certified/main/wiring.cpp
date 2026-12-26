@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6483-A293-C422-C65F
+// uses-cert: stamp-file GOLD 5C78-F9D3-EFD8-5F01
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -236,11 +236,11 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 9C0F-F438-55DC-C279
+// uses-cert: stamp GOLD 468F-A144-D8ED-62BA
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
-      audio(parts, views.analog, upkeep.work),
+      audio(parts, views.analog, upkeep.work, views.system.update),
       loop({parts.link, views.system, power.side, audio.loop},
            listenPartsOf(parts.link.clock, audio, power, views),
            sleepSourcesOf(audio, views.analog)),
@@ -254,8 +254,8 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
                                     svc_shell::kServicesPeriod}),
       radio(parts, views, loop.fs),
       api(parts, power,
-          PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
-                    audio.dsp.exchange.meters.port,
+          PlayPorts{audio.ports.listener.tuner, audio.ports.listener.audio,
+                    radio.scan, soundPortsOf(audio),
                     stationPortsOf(audio, parts.link.clock),
                     views.bluetooth, loop.listening.controls(loop.sleep.desk)},
           ApiStart{views.system, upkeep.longWork, loop.fs, views.analog})
@@ -278,9 +278,9 @@ Foundations::Foundations(Seams& seams)
 /// The BLE status reads the health source of the web side; the safe restart is
 /// its recovery endpoint; new credentials are stored for production and
 /// announced to the Wi-Fi task.
-// uses-cert: stamp GOLD 5E3C-FBD3-20D4-BE25
+// uses-cert: stamp GOLD B0EE-EB3A-184B-B4A4
 BleSide::BleSide(const BleSideParts& parts)
-    : wifiSet(parts.maintenance.stores.sink),
+    : wifiSet(parts.maintenance.stores.sink, parts.busy),
       status(parts.web.bridge, boot::BuildInfo{kFirmwareName},
              parts.bluetooth.status, parts.maintenance.start.safeReturn),
       router(ble_maint::BleEndpoints{status, wifiSet,
@@ -331,7 +331,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 }  // namespace
 
 /// Builds the groups in dependency order; then binds what the health reads.
-// uses-cert: stamp GOLD F245-880A-C823-2AEB
+// uses-cert: stamp GOLD FCE2-EF58-4FE6-59B7
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -346,7 +346,7 @@ Board::Board()
                              web.members.identity.cache},
                servicesViews(base, web, seams)),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
-                     supervision})
+                     supervision, base.roaming.guard.busy})
 {
     web.power.bindPreference(services.power.preference);
     web.power.bindListening(services.loop.listening.keeper, base.link.clock);
@@ -407,7 +407,7 @@ void runPlatformSteps(Board& board)
 /// continue. U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up. The restart after
 /// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD 529F-0BDA-D5F3-FF15
+// uses-cert: stamp GOLD FE5D-C022-0301-9891
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -418,8 +418,8 @@ void startServices(Board& board)
         .charge = power::ChargeSafety::fromBoot(
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot,
-        .cutoff = {services.audio.services.listening.standby,
-                   board.base.roaming.guard.busy, services.loop.desk},
+        .cutoff = cutoffPortsOf(services.audio, board.base.roaming.guard.busy,
+                                services.loop.desk),
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
                       &services.api.board.electrical.observer,

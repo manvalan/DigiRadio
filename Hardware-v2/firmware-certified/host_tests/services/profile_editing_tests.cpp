@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAB6-5D82-6D6C-F767
+// uses-cert: stamp-file GOLD DE93-B43B-CC5F-0E3C
 /// @file
 /// Tests of the changes to the profile of the source in use.
 #include <gtest/gtest.h>
@@ -184,7 +184,7 @@ TEST_F(ProfileEditingFixture, TheBeepHasNoProfileAndShowsTheLastRadio)
 }
 
 /// A selector, a book and an editor wired as in the radio, over fakes.
-// uses-cert: stamp GOLD 09C2-CEDF-D106-B9FB
+// uses-cert: stamp GOLD 3AB0-2C63-593D-5CBB
 struct Radio : FakeBoard {
     station_test::FakeKeyValueStore store;
     svc::ProfileBook book{store};
@@ -195,11 +195,11 @@ struct Radio : FakeBoard {
     svc::ProfileEditing editing{book, sink, selector, clock};
 
     /// The fake ports, with the real applier as the profile port.
-    // uses-cert: stamp GOLD A255-1F8F-00AB-5AC7
+    // uses-cert: stamp GOLD 17FA-5DF2-3BE9-5BBB
     svc::SourcePorts shapingPorts()
     {
         const svc::SourcePorts fakes = ports();
-        return {fakes.route,  fakes.mute,   fakes.analog, fakes.wait,
+        return {fakes.route,  fakes.mute,   fakes.analog, fakes.switching,
                 fakes.volume, fakes.chosen, applier};
     }
 };

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33DC-D640-F47B-30F3
+// uses-cert: stamp-file GOLD C006-C432-D524-1482
 /// @file
 /// Tests of the restore at every switch-on of the analog supply.
 
@@ -70,10 +70,10 @@ std::string bottomTuneCall()
 }
 
 /// The calls of a whole restore on FM at that volume.
-// uses-cert: stamp GOLD 92F2-BDC5-7C19-5135
+// uses-cert: stamp GOLD 3A5A-F6EB-1A99-9AAE
 Log restoreAt(core::VolumeLevel volumeDb)
 {
-    return {volumeCall(volumeDb), "sync", selectCall(svc::AudioSource::Fm),
+    return {volumeCall(volumeDb), selectCall(svc::AudioSource::Fm), "sync",
             tuneCall()};
 }
 
@@ -118,15 +118,16 @@ TEST(PlaybackResume, ALoudChoiceStartsAtTheStartUpVolume)
     EXPECT_EQ(rig.memory.current().volume(), svc_test::kLoudVolumeDb);
 }
 
-// uses-cert: stamp GOLD 30D4-360D-FF94-FCB5
+// uses-cert: stamp GOLD B0C0-F20C-3144-BD11
 TEST(PlaybackResume, WithoutAStationTheBottomOfFmIsTuned)
 {
     Rig rig;
     EXPECT_TRUE(rig.resume.step(svc_test::kBoot));
     EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Done);
     EXPECT_EQ(rig.board.script().log,
-              (Log{volumeCall(svc::kDefaultVolume), "sync",
-                   selectCall(svc::AudioSource::Fm), bottomTuneCall()}));
+              (Log{volumeCall(svc::kDefaultVolume),
+                   selectCall(svc::AudioSource::Fm),
+                   "sync", bottomTuneCall()}));
 }
 
 // uses-cert: stamp GOLD E75E-00E2-A9D9-2BF5
@@ -190,29 +191,31 @@ TEST(PlaybackResume, ANewSwitchOnTunesAheadAgain)
     EXPECT_EQ(std::ranges::count(log, tuneCall()), 2);
 }
 
-// uses-cert: stamp GOLD 91D9-3B36-8F92-E4A8
-TEST(PlaybackResume, AFailedSyncSelectsNothing)
+/// The saved source is selected before the sync, which would open the radio.
+// uses-cert: stamp GOLD 58A6-D95A-ABC5-7CDF
+TEST(PlaybackResume, AFailedSyncFailsTheSourceAfterTheSelection)
 {
     Rig rig;
     rig.board.script().syncFailure = svc::SourceResumeError::Failed;
     expectFailure(rig, svc_test::kBoot, svc::ResumeError::Source);
     EXPECT_EQ(rig.board.script().log,
-              (Log{volumeCall(svc::kDefaultVolume), "sync",
+              (Log{volumeCall(svc::kDefaultVolume),
+                   selectCall(svc::AudioSource::Fm), "sync",
                    bottomTuneCall()}));
 }
 
-// uses-cert: stamp GOLD 84AC-6F08-8C1E-E57A
+// uses-cert: stamp GOLD 70C4-109D-DEC4-D816
 TEST(PlaybackResume, AFailedSelectionIsNotReplacedByTheLastRadio)
 {
     Rig rig;
     rig.board.script().chosenFailure = svc::SourceResumeError::Failed;
     expectFailure(rig, svc_test::kBoot, svc::ResumeError::Source);
     EXPECT_EQ(rig.board.script().log,
-              (Log{volumeCall(svc::kDefaultVolume), "sync",
+              (Log{volumeCall(svc::kDefaultVolume),
                    selectCall(svc::AudioSource::Fm), bottomTuneCall()}));
 }
 
-// uses-cert: stamp GOLD 5957-4D0C-BE0A-071D
+// uses-cert: stamp GOLD 78DB-4107-E84C-9AF0
 TEST(PlaybackResume, AnUnavailableSourceGivesTheLastRadio)
 {
     Rig rig;
@@ -221,9 +224,10 @@ TEST(PlaybackResume, AnUnavailableSourceGivesTheLastRadio)
     rig.board.script().chosenFailure = svc::SourceResumeError::Unavailable;
     EXPECT_TRUE(rig.resume.step(svc_test::kBoot));
     EXPECT_EQ(rig.board.script().log,
-              (Log{volumeCall(svc::kDefaultVolume), "sync",
+              (Log{volumeCall(svc::kDefaultVolume),
                    selectCall(svc::AudioSource::Bluetooth),
-                   selectCall(svc::AudioSource::Dab), bottomTuneCall()}));
+                   selectCall(svc::AudioSource::Dab), "sync",
+                   bottomTuneCall()}));
 }
 
 // uses-cert: stamp GOLD EC31-4A95-9417-ED02

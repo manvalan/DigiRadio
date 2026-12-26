@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F19-1A47-5791-9E2B
+// uses-cert: stamp-file GOLD 27B7-85B8-C743-AC36
 /// @file
 /// Host tests of the profile sink, against a published status and against
 /// the real DSP task.
@@ -180,7 +180,7 @@ TEST(SoundProfileSink, FailsAtOnceWithAFullMailbox)
 }
 
 /// On the real task the profile reaches the cells, within the time.
-// uses-cert: stamp GOLD 5051-5103-D8FE-C696
+// uses-cert: stamp GOLD 8E5C-A669-1ABF-146C
 TEST(SoundProfileSinkEndToEnd, WritesTheProfileInTime)
 {
     LiveSink bench;
@@ -192,7 +192,6 @@ TEST(SoundProfileSinkEndToEnd, WritesTheProfileInTime)
     EXPECT_LT(took, dsp_ports::kProfileReplyBound);
     EXPECT_TRUE(
         bench.sound.features.desired().eq.at(values::kProfileBandStage));
-    EXPECT_LT(bench.held(dsp::test::kTrimBtLeftCell), dsp::test::kUnityCell);
-    EXPECT_EQ(bench.held(dsp::test::kTrimBtLeftCell),
-              bench.held(dsp::test::kTrimBtRightCell));
+    // The Bluetooth input is not the one heard: its level is kept.
+    EXPECT_LT(bench.sound.desk.levels().at(1).decibels(), 0);
 }

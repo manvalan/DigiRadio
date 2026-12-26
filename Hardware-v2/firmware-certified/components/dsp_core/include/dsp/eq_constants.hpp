@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BC3-66AD-C40D-5D85
+// uses-cert: stamp-file GOLD 3EC7-6826-6EEE-E5DD
 /// @file
 /// Sample rate and limits of the parametric EQ. Values only: no function
 /// lives here.
@@ -28,6 +28,9 @@ constexpr double kEqMinGainDb = -12.0;
 
 /// Highest boost of a band.
 constexpr double kEqMaxGainDb = 12.0;
+
+/// Steps of the gain of a band of a curve in one dB.
+constexpr double kEqGainStepsPerDb = 10.0;
 
 /// Divisor of the cookbook's peaking amplitude: A = 10^(dB / divisor).
 constexpr double kEqPeakingDbDivisor = 40.0;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4181-BB9D-0ABF-4FCE
+// uses-cert: stamp-file GOLD 5AB9-7860-FFB6-AD0B
 /// @file
 /// The ordered switch-off: mute, a short wait on the tick, then the
 /// analog off command. Nothing here blocks the wait.
@@ -33,7 +33,7 @@ struct OffRequest {
 };
 
 /// What the sequence acts through. All of it outlives the sequence.
-// uses-cert: stamp GOLD 4BEB-5277-A982-DAD0
+// uses-cert: stamp GOLD AF28-1E0C-5C90-2FF0
 struct QuietPorts {
     /// The standby every actor uses: it mutes through the output gate.
     compose::StandbyLedger& output;
@@ -43,10 +43,12 @@ struct QuietPorts {
     power::IAnalogControl& control;
     /// Holds the sound from the mute to the cut.
     svc::ISoundHold& stopping;
+    /// Holds the sound while the standby is taken, until the user wakes it.
+    svc::ISoundHold& standbyHold;
 };
 
 /// Idle, or muting until kQuietSettle has passed. Any task may call it.
-// uses-cert: stamp GOLD B4EA-7D5A-736F-1AB4
+// uses-cert: stamp GOLD 155A-D424-B9A2-E473
 class QuietSequence final : public core::IPeriodic {
 public:
     /// Takes the ports; touches nothing.
@@ -58,10 +60,12 @@ public:
     void begin(const OffRequest& request, core::Instant<core::ms> now);
 
     /// Once kQuietSettle has passed, sends the off command of the request.
+    /// The hold of the standby stays, also when the supplies did not drop,
+    /// until a person asks to listen or a command powers the domain again.
     void tick(core::Instant<core::ms> now) override;
 
-    /// A person asked to listen: a switch-off under way is dropped, the
-    /// sound is released and then the output reopens.
+    /// A person asked to listen: a switch-off under way is dropped, both
+    /// holds are released and then the output reopens.
     void playAsked();
 
     /// Records a switch-off made by someone else.
@@ -90,6 +94,10 @@ private:
     /// Holds the sound, then takes the standby unless someone holds it.
     void silence();
 
+    /// Releases the hold of a standby that ended with its supplies: the
+    /// domain was seen off and a command has powered it again.
+    void followSupply(core::Instant<core::ms> now);
+
     /// Sends the off command and records the cause.
     void cut(const OffRequest& request, core::Instant<core::ms> now);
 
@@ -98,6 +106,7 @@ private:
     Hold hold_{Hold::None};
     std::atomic<power::OffCause> lastOff_{power::OffCause::None};
     std::atomic<PlayCount> plays_{};
+    bool seenOff_{false};
     mutable std::mutex mutex_;
 };
 

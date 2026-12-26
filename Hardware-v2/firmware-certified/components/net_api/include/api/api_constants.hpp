@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B253-8702-2EC0-9B91
+// uses-cert: stamp-file GOLD 3B59-DF6A-9AAB-32E6
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -20,6 +20,12 @@ constexpr core::Size<core::bytes> kDefaultBodyBytes{512};
 
 /// Body limit of the audio profile routes.
 constexpr core::Size<core::bytes> kProfileBodyBytes{2048};
+
+/// Ten bands of the equalizer.
+constexpr core::Size<core::bytes> kEqualizerBodyBytes{2048};
+
+/// Eight stages of a correction.
+constexpr core::Size<core::bytes> kOutputBodyBytes{2048};
 
 /// Body limit of the alarm table routes.
 constexpr core::Size<core::bytes> kAlarmBodyBytes{4096};

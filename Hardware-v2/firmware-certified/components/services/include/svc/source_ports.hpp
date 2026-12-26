@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4CE-0860-C49B-E110
+// uses-cert: stamp-file GOLD 535C-B4CE-79F6-BC50
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -13,6 +13,8 @@
 
 namespace svc {
 
+class ISwitchPolicy;
+
 /// Why a source selection did not fully succeed.
 enum class SourceError : std::uint8_t {
     AnalogOff,
@@ -25,7 +27,22 @@ enum class SourceError : std::uint8_t {
     VolumeFailed,
     /// The profile of the source could not be applied; the source is heard.
     ProfileFailed,
+    /// The sound is held and the route was not asked of the chip: the old
+    /// source stays. One value for each reason, last, in their order.
+    HeldStopping,
+    HeldSleepFade,
+    HeldDspDownload,
+    HeldOta,
+    HeldRestart,
+    HeldStandby,
 };
+
+/// Whether the failure is a held sound.
+// uses-cert: stamp GOLD 8F83-C533-57A4-32F9
+[[nodiscard]] constexpr bool isHeld(SourceError error) noexcept
+{
+    return error >= SourceError::HeldStopping;
+}
 
 /// Connects one source to the audio output.
 // uses-cert: stamp GOLD 9275-1D09-52A4-B994
@@ -79,28 +96,29 @@ public:
 };
 
 /// Gives the output the sound profile of a source.
-// uses-cert: stamp GOLD 3F84-8101-CC4C-C844
+// uses-cert: stamp GOLD DA81-2A21-ED3A-4143
 class ISourceProfile {
 public:
     /// Lets the concrete profile release its resources.
     virtual ~ISourceProfile() = default;
 
-    /// Applies the profile of the source; called while the output is muted.
+    /// Applies the profile of the source once it is routed; whether the
+    /// output is muted meanwhile is up to the switch policy.
     [[nodiscard]] virtual std::expected<void, SourceError> apply(
         AudioSource source) = 0;
 };
 
 /// The ports the source selection drives; all must outlive the selector.
-// uses-cert: stamp GOLD 1217-288D-C8FD-5A86
+// uses-cert: stamp GOLD 1B0A-5672-A299-BBFE
 struct SourcePorts {
     /// Connects the chosen source.
     ISourceRoute& route;
-    /// Silences the output during a change.
+    /// Silences the output, for standby and as the policy asks.
     IMute& mute;
     /// Says whether the analog supply is on.
     const IAnalogStatus& analog;
-    /// Lets the mute settle.
-    IWait& wait;
+    /// What happens to the output around a new route.
+    ISwitchPolicy& switching;
     /// Sets the volume of a DSP just powered.
     IVolume& volume;
     /// The volume to set, before the start-up ceiling.

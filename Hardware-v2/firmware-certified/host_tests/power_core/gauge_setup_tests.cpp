@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C805-08BB-1E25-0A55
+// uses-cert: stamp-file GOLD 7DB3-B691-A62D-5F53
 /// @file
 /// Host tests of the MAX17048 setup, alert clearing, rate and of the time
 /// left that the rate gives.
@@ -44,7 +44,7 @@ std::uint16_t wordAt(platform::II2cBus& bus, GaugeRegister reg)
 }
 
 /// Gives the bus a gauge as it starts after a power-on reset.
-// uses-cert: stamp GOLD 3177-0769-F4BF-8988
+// uses-cert: stamp GOLD 49DA-8676-2753-115E
 void addResetGauge(RecordingI2cBus& bus)
 {
     bus.setBytes(platform::kAddrMax17048, power::kRegVersion.value(),
@@ -58,6 +58,7 @@ void addResetGauge(RecordingI2cBus& bus)
     setWord(bus, power::kRegVoltageAlert,
             power_test::kResetVoltageAlertWord);
     setWord(bus, power::kRegReset, power_test::kResetResetWord);
+    setWord(bus, power::kRegHibernate, power_test::kResetHibernateWord);
     setWord(bus, power::kRegGaugeStatus, power_test::kResetIndicatorWord);
     setWord(bus, power::kRegChargeRate, power_test::kFallingRateWord);
 }
@@ -72,7 +73,7 @@ power::BatteryLevel levelWithRate(std::optional<power::ChargeRate> rate)
     return level;
 }
 
-// uses-cert: stamp GOLD 5B7C-2AA7-D6D7-AAE6
+// uses-cert: stamp GOLD 42A0-823D-5FB1-8AD3
 TEST(GaugeSetup, ConfigureWritesTheBoardWords)
 {
     RecordingI2cBus bus;
@@ -85,6 +86,8 @@ TEST(GaugeSetup, ConfigureWritesTheBoardWords)
               power_test::kExpectedVoltageAlertWord);
     EXPECT_EQ(wordAt(bus, power::kRegReset),
               power_test::kExpectedResetWord);
+    EXPECT_EQ(wordAt(bus, power::kRegHibernate),
+              power_test::kExpectedHibernateWord);
     EXPECT_EQ(wordAt(bus, power::kRegGaugeStatus), 0);
 }
 
@@ -156,7 +159,7 @@ TEST(GaugeKeeper, LeavesAConfiguredGaugeAlone)
     EXPECT_EQ(bus.writes().size(), written);
 }
 
-// uses-cert: stamp GOLD 6908-7124-96E1-4EFE
+// uses-cert: stamp GOLD D3A0-DF91-0C7E-ADB1
 TEST(GaugeKeeper, ConfiguresAgainAfterAReset)
 {
     RecordingI2cBus bus;
@@ -166,9 +169,12 @@ TEST(GaugeKeeper, ConfiguresAgainAfterAReset)
     keeper.service();
     setWord(bus, power::kRegGaugeStatus, power_test::kResetIndicatorWord);
     setWord(bus, power::kRegConfig, power_test::kResetConfigWord);
+    setWord(bus, power::kRegHibernate, power_test::kResetHibernateWord);
     keeper.service();
     EXPECT_EQ(wordAt(bus, power::kRegConfig),
               power_test::kExpectedConfigWord);
+    EXPECT_EQ(wordAt(bus, power::kRegHibernate),
+              power_test::kExpectedHibernateWord);
     EXPECT_EQ(wordAt(bus, power::kRegGaugeStatus), 0);
 }
 
@@ -223,6 +229,60 @@ TEST(GaugeKeeper, ClearsAlertsThatKeepComingOncePerRest)
         clears += bus.writes().size() > before ? 1 : 0;
     }
     EXPECT_EQ(clears, 1U);
+}
+
+/// Setup of a reset gauge on a bus with these faults, as the keeper says.
+// uses-cert: stamp GOLD 21EC-2B12-732F-F9CB
+power::GaugeSetup setupUnder(const power_test::BusFaults& faults)
+{
+    RecordingI2cBus bus;
+    addResetGauge(bus);
+    bus.inject(faults);
+    power::Max17048 gauge{bus};
+    power::GaugeKeeper keeper{gauge};
+    keeper.service();
+    return keeper.last().setup;
+}
+
+/// HIBRT as the register that a fault of the recording bus names.
+constexpr power::ChargerRegister kFaultedHibernate{
+    power::kRegHibernate.value()};
+
+// uses-cert: stamp GOLD 6C77-9CE6-7322-3DA7
+TEST(GaugeHibernate, AWriteThatDoesNotStickFailsTheSetup)
+{
+    EXPECT_EQ(setupUnder({.stuckWrite = kFaultedHibernate}),
+              power::GaugeSetup::Failed);
+}
+
+// uses-cert: stamp GOLD 1E81-F18F-3EC3-0437
+TEST(GaugeHibernate, ARefusedWriteFailsTheSetup)
+{
+    EXPECT_EQ(setupUnder({.refusedWrite = kFaultedHibernate}),
+              power::GaugeSetup::Failed);
+}
+
+// uses-cert: stamp GOLD 449D-7DF0-1BF6-34E6
+TEST(GaugeHibernate, ARefusedReadBackFailsTheSetup)
+{
+    EXPECT_EQ(setupUnder({.refusedRead = kFaultedHibernate}),
+              power::GaugeSetup::Failed);
+}
+
+// uses-cert: stamp GOLD CB87-9762-941A-CFE8
+TEST(GaugeHibernate, MonitoringRoundsWriteNothing)
+{
+    RecordingI2cBus bus;
+    addResetGauge(bus);
+    power::Max17048 gauge{bus};
+    power::GaugeKeeper keeper{gauge};
+    keeper.service();
+    const std::size_t written = bus.writes().size();
+    for (std::uint32_t round = 0; round <= power::kGaugeRestRounds;
+         ++round) {
+        keeper.service();
+    }
+    EXPECT_EQ(bus.writes().size(), written);
 }
 
 // uses-cert: stamp GOLD 3A3F-0DB0-E0BA-C007

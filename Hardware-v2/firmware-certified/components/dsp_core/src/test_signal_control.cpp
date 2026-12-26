@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0981-0248-81EA-4DF9
+// uses-cert: stamp-file GOLD 7B82-8432-35FA-9A1D
 /// @file
 /// Speaker test: programme, tone or pink noise.
 
@@ -12,17 +12,17 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 3F5B-FDAA-666E-DCFA
+// uses-cert: stamp GOLD FDB9-2DCA-081E-70C4
 std::expected<void, DspError> TestSignalControl::select(TestSignal signal)
 {
     return runSources(signal).and_then([this, signal] {
-        return writer_.writeWord(addressOf(kCellTestSelect),
+        return writer_.writeWord(addressOf(v6::kCellTestSelect),
             static_cast<std::int32_t>(signal));
     });
 }
 
 /// The tone has its gain only while selected, the noise likewise.
-// uses-cert: stamp GOLD 4A27-864E-1805-8E30
+// uses-cert: stamp GOLD 4C70-FF2E-D980-BA47
 std::expected<void, DspError> TestSignalControl::runSources(
     TestSignal signal)
 {
@@ -30,11 +30,12 @@ std::expected<void, DspError> TestSignalControl::runSources(
         signal == TestSignal::Pink ? kMuteOpen : kMuteClosed;
     return gainDbToFixed824(kTestToneDb)
         .and_then([this, signal](std::int32_t tone) {
-            return writer_.writeWord(addressOf(kCellTestToneGain),
+            return writer_.writeWord(addressOf(v6::kCellTestToneGain),
                 signal == TestSignal::Tone ? tone : kMuteClosed);
         })
         .and_then([this, noise] {
-            return writer_.writeWord(addressOf(kCellTestNoiseSwitch), noise);
+            return writer_.writeWord(addressOf(v6::kCellTestNoiseSwitch),
+            noise);
         });
 }
 

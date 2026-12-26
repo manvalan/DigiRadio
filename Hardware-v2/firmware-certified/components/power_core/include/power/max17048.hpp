@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CB8-8FC6-3814-8D62
+// uses-cert: stamp-file GOLD 9E0D-5D64-2CF9-9669
 /// @file
 /// Driver of the MAX17048 fuel gauge and its diagnostic.
 #pragma once
@@ -159,7 +159,7 @@ enum class GaugeFault : std::uint8_t {
 };
 
 /// The MAX17048 on the board bus.
-// uses-cert: stamp GOLD CB1B-3F0A-3278-D55A
+// uses-cert: stamp GOLD F74B-04DA-FB3C-E9AD
 class Max17048 {
 public:
     /// Uses the bus without talking to the gauge yet.
@@ -175,10 +175,10 @@ public:
     /// detected here.
     [[nodiscard]] platform::PlatformResult<GaugeReading> read();
 
-    /// Writes CONFIG, VALRT and the high byte of VRESET/ID, reads each back
-    /// (Driver when one differs), then writes STATUS 0, which clears RI and
-    /// the flags (p.14). Nothing is written to a device that is not a
-    /// MAX17048.
+    /// Writes CONFIG, VALRT, the high byte of VRESET/ID and HIBRT, reads
+    /// each back (Driver when one differs), then writes STATUS 0, which
+    /// clears RI and the flags (p.14). Nothing is written to a device that
+    /// is not a MAX17048.
     [[nodiscard]] platform::PlatformStatus configure();
 
     /// STATUS and CONFIG, as read now.
@@ -199,6 +199,10 @@ private:
 
     /// Reads VCELL and SOC.
     [[nodiscard]] platform::PlatformResult<GaugeReading> readLevel();
+
+    /// Writes and reads back the board words, stopping at the first that
+    /// fails.
+    [[nodiscard]] platform::PlatformStatus writeBoardWords();
 
     /// Writes the high byte of VRESET/ID, keeping the ID, and reads it back.
     [[nodiscard]] platform::PlatformStatus updateReset();

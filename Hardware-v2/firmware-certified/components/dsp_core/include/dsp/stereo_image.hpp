@@ -13,7 +13,7 @@
 namespace dsp {
 
 /// Writes the parameters of the stereo image, each group in one safeload.
-// uses-cert: stamp GOLD CC90-C6CB-5E6F-2044
+// uses-cert: stamp GOLD 8870-34AD-F23D-9E51
 class StereoImage {
 public:
     /// Uses the writer, which must outlive this object.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 751A-A75C-2D72-2E66
+// uses-cert: stamp-file GOLD D7C8-09E6-8355-497A
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -139,6 +139,10 @@ constexpr std::uint8_t kVersionHighByte = 0x00;
 constexpr std::uint8_t kVersionLowByte = 0x12;
 /// VERSION low byte of another family (0x002x).
 constexpr std::uint8_t kOtherVersionLowByte = 0x22;
+/// HIBRT after chip reset: the gauge hibernates on its own.
+constexpr std::uint16_t kResetHibernateWord = 0x8030;
+/// HIBRT expected from the board: hibernate off.
+constexpr std::uint16_t kExpectedHibernateWord = 0x0000;
 
 /// REG0C bytes with a fault that forbids the charge: watchdog, thermal,
 /// safety timer, battery and each NTC bit.

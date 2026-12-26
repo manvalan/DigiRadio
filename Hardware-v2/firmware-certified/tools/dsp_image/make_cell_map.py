@@ -1,9 +1,11 @@
-# uses-cert: stamp-file GOLD 903A-099E-2D0A-8CC7
+# uses-cert: stamp-file GOLD 895D-034A-A20C-AFF7
 """Writes the C++ header of the DSP parameter cells from the PARAM header of
 the SigmaStudio+ export.
 
-Usage: make_cell_map.py [--export FOLDER] [--output FILE] [--compare FILE]
-    [--groups FOLDER] [--compare-groups FOLDER]
+Usage: make_cell_map.py [--program NAME] [--export FOLDER] [--output FILE]
+    [--compare FILE] [--groups FOLDER] [--compare-groups FOLDER]
+The program (map_program_constants) names the cells that must exist and what
+the other options leave out.
 --groups also writes one header per group of the other cells; with
 --compare-groups each must equal the file of that name. With --compare the
 generated header must equal that file, apart from
@@ -21,127 +23,90 @@ HERE = Path(__file__).resolve().parent
 # Isolated mode (python3 -I) does not put the script's folder on the path.
 sys.path.insert(0, str(HERE))
 
+import bank_maps  # noqa: E402
 import cell_map_constants as cells  # noqa: E402
+import eq_stage_map  # noqa: E402
 import export_reader  # noqa: E402
 import generated_file  # noqa: E402
 import group_maps  # noqa: E402
 import image_constants as const  # noqa: E402
+import map_program_constants as maps  # noqa: E402
+import program_constants as programs  # noqa: E402
+
+V5 = maps.CELL_PROGRAMS[programs.DEFAULT_PROGRAM]
 
 
-# uses-cert: stamp GOLD E1DB-174C-EF95-552A
-def _address(defines, name):
-    """Returns the address of one cell, which must fit in 16 bits."""
-    define = cells.ADDRESS_PATTERN.format(name=name)
-    if define not in defines:
-        raise export_reader.ExportError(f"the export does not define {define}")
-    address = int(defines[define])
-    if address > const.U16_MAX:
-        raise export_reader.ExportError(f"{define} is not a 16-bit address")
-    return address
-
-
-# uses-cert: stamp GOLD 8A92-6B97-C2FB-EA80
-def _fixed_word(tokens, name):
-    """Returns the shipped 8.24 word of a cell as a signed 32-bit number."""
-    if tokens.get(cells.TYPE_DEFINE.format(name=name)) != cells.FIXPT_TYPE:
-        raise export_reader.ExportError(f"{name} is not an 8.24 cell")
-    token = tokens.get(cells.FIXPT_DEFINE.format(name=name), "")
-    if not re.fullmatch(cells.FIXPT_PATTERN, token):
-        raise export_reader.ExportError(f"{name} has no 32-bit FIXPT word")
-    raw = bytes.fromhex(token[2:])
-    return int.from_bytes(raw, const.BYTE_ORDER, signed=True)
-
-
-# uses-cert: stamp GOLD 3597-9FC9-D6C8-0D9E
-def _stage_layout(defines, stage):
-    """Returns the first address of a stage and its coefficients in memory
-    order; its cells must be consecutive."""
-    found = {}
-    for coefficient in cells.EQ_COEFFICIENTS:
-        name = cells.EQ_CELL.format(stage=stage, coefficient=coefficient)
-        found[_address(defines, name)] = coefficient
-    addresses = sorted(found)
-    first = addresses[0]
-    if addresses != list(range(first, first + len(cells.EQ_COEFFICIENTS))):
-        raise export_reader.ExportError(
-            f"EQ stage {stage} is not {len(cells.EQ_COEFFICIENTS)} "
-            "consecutive cells")
-    return first, tuple(found[address] for address in addresses)
-
-
-# uses-cert: stamp GOLD 52AB-86D8-C60F-5C38
-def _eq_layout(defines):
-    """Returns the base of every stage and the one order they all share."""
-    layouts = [
-        _stage_layout(defines, stage)
-        for stage in range(cells.EQ_STAGE_COUNT)]
-    orders = {order for _, order in layouts}
-    if len(orders) != 1:
-        raise export_reader.ExportError(
-            "the EQ stages do not share one coefficient order")
-    return [base for base, _ in layouts], orders.pop()
-
-
-# uses-cert: stamp GOLD D2A2-2B9D-E5DC-D5AA
-def _eq_row(tokens, stage, order):
-    """Returns the line of the shipped words of one stage."""
-    names = [
-        cells.EQ_CELL.format(stage=stage, coefficient=coefficient)
-        for coefficient in order]
-    words = ", ".join(str(_fixed_word(tokens, name)) for name in names)
-    return cells.EQ_ROW_TEMPLATE.format(words=words)
-
-
-# uses-cert: stamp GOLD 8DE1-5D6E-BEAB-0C0A
-def _eq_section(defines, tokens):
+# uses-cert: stamp GOLD 2B87-CAD1-3FD3-3305
+def _eq_section(tokens):
     """Returns the C++ constants of the parametric EQ."""
-    bases, order = _eq_layout(defines)
+    bases, order = eq_stage_map.block_layout(
+        tokens, cells.EQ_BLOCK, cells.EQ_STAGE_COUNT)
     head = cells.EQ_COUNTS_TEMPLATE.format(
         stages=len(bases), coefficients=len(order))
-    head += "".join(
-        cells.EQ_SLOT_TEMPLATE.format(name=name, slot=slot)
-        for slot, name in enumerate(order))
-    rows = "".join(
-        _eq_row(tokens, stage, order) for stage in range(len(bases)))
+    head += eq_stage_map.slot_lines(order)
     tables = cells.EQ_TABLES_TEMPLATE.format(
-        bases=", ".join(str(base) for base in bases), rows=rows)
+        bases=", ".join(str(base) for base in bases),
+        rows=eq_stage_map.shipped_rows(
+            tokens, cells.EQ_BLOCK, order, len(bases)))
     return head + tables
 
 
-# uses-cert: stamp GOLD E489-03B4-78AF-23F6
-def build_header(text):
-    """Returns the C++ header made from the text of the PARAM header."""
+# uses-cert: stamp GOLD 1ACC-0D0E-4F19-B38C
+def build_header(text, program=V5):
+    """Returns the main C++ header of a program from its PARAM header."""
     defines = dict(re.findall(const.DEFINE_PATTERN, text, flags=re.M))
     body = "".join(
         cells.CELL_TEMPLATE.format(
-            doc=doc, cpp_name=cpp_name, address=_address(defines, name))
-        for name, cpp_name, doc in cells.CELLS)
+            doc=doc, cpp_name=cpp_name,
+            address=eq_stage_map.address(defines, name))
+        for name, cpp_name, doc in program.cells)
+    head = cells.HEADER_HEAD.format(
+        release=program.release, space=program.namespace)
+    tail = cells.HEADER_TAIL.format(space=program.namespace)
+    return head + body + _stages(text, program) + tail
+
+
+# uses-cert: stamp GOLD DC12-2344-FF66-6848
+def _stages(text, program):
+    """Returns the banks of the program, or its single equalizer."""
     tokens = dict(re.findall(cells.TOKEN_PATTERN, text, flags=re.M))
-    body += _eq_section(defines, tokens)
-    return cells.HEADER_HEAD + body + cells.HEADER_TAIL
+    if program.banks:
+        return bank_maps.section(tokens, program.banks)
+    return _eq_section(tokens)
 
 
-# uses-cert: stamp GOLD D176-8CC9-71EE-07DF
+# uses-cert: stamp GOLD B937-9BAC-AE8A-DDEC
 def _options(argv):
     """Reads the command line."""
     parser = argparse.ArgumentParser(description="Build the DSP cell map.")
     parser.add_argument(
-        "--export", type=Path, default=HERE / const.DEFAULT_EXPORT)
-    parser.add_argument(
-        "--output", type=Path, default=HERE / cells.DEFAULT_OUTPUT)
-    parser.add_argument("--compare", type=Path)
-    parser.add_argument("--groups", type=Path)
-    parser.add_argument("--compare-groups", type=Path)
+        "--program", choices=sorted(maps.CELL_PROGRAMS),
+        default=programs.DEFAULT_PROGRAM)
+    for name in ("--export", "--output", "--compare", "--groups",
+                 "--compare-groups"):
+        parser.add_argument(name, type=Path)
     parser.add_argument(
         "--curve", type=Path, default=HERE / cells.DEFAULT_CURVE)
-    return parser.parse_args(argv)
+    return _completed(parser.parse_args(argv))
 
 
-# uses-cert: stamp GOLD 3B42-CF12-30AA-FC49
+# uses-cert: stamp GOLD 7D48-13AF-2B4D-833B
+def _completed(options):
+    """Takes from the program what the command line did not name."""
+    program = maps.CELL_PROGRAMS[options.program]
+    options.export = (
+        options.export or HERE / programs.PROGRAMS[options.program].export)
+    if program.cell_map:
+        options.output = options.output or HERE / program.cell_map
+    return options
+
+
+# uses-cert: stamp GOLD 79C8-C9D2-2536-9825
 def _write_groups(options, text):
     """Writes the headers of the groups and compares them if asked."""
     script = options.curve.read_text(encoding="utf-8")
-    for name, header in group_maps.build_groups(text, script):
+    program = maps.CELL_PROGRAMS[options.program]
+    for name, header in group_maps.build_groups(text, script, program):
         (options.groups / name).write_text(
             header, encoding="utf-8", newline="\n")
         if options.compare_groups:
@@ -149,14 +114,19 @@ def _write_groups(options, text):
                 header, options.compare_groups / name)
 
 
-# uses-cert: stamp GOLD 9F2A-FD7F-5A1A-0E3B
+# uses-cert: stamp GOLD DCDF-FD97-9DA9-CB22
 def main(argv=None):
     """Writes the header; returns 1 on a bad export or a difference."""
     options = _options(argv)
-    source = options.export / (const.EXPORT_STEM + cells.PARAM_SUFFIX)
+    if options.output is None:
+        print("make_cell_map: the firmware keeps no cell map of this "
+              "program: name --output", file=sys.stderr)
+        return 1
+    stem = programs.PROGRAMS[options.program].stem
+    source = options.export / (stem + cells.PARAM_SUFFIX)
     try:
         text = source.read_text(encoding="utf-8")
-        header = build_header(text)
+        header = build_header(text, maps.CELL_PROGRAMS[options.program])
         options.output.write_text(header, encoding="utf-8", newline="\n")
         if options.compare:
             generated_file.require_equal(header, options.compare)

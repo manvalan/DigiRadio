@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2592-F657-C4FC-3B6B
+// uses-cert: stamp-file GOLD AC31-1D3D-3FD7-AF26
 /// @file
 /// The meters the app reads, from the sweep the DSP task published.
 
@@ -7,8 +7,11 @@
 #include <cstddef>
 #include <thread>
 
+#include "api/mixer_codec.hpp"
+#include "dsp/meter_level.hpp"
 #include "dsp_ports/dsp_ports_constants.hpp"
 #include "dsp_ports/level_meters_adapter.hpp"
+#include "fake_mixer.hpp"
 #include "fakes.hpp"
 #include "level_meters_test_constants.hpp"
 #include "task_bench.hpp"
@@ -93,6 +96,25 @@ TEST_F(LevelMetersAdapterTest, AnOldSweepIsNotShown)
     clock_.advance(kTick);
     EXPECT_EQ(meters_.levels().error(), PortFailure::Unavailable);
     EXPECT_EQ(meters_.vu().error(), PortFailure::Unavailable);
+}
+
+// uses-cert: stamp GOLD D8A9-1B1E-027C-499A
+TEST_F(LevelMetersAdapterTest, ASilentMeterReachesTheMixerAsAFiniteNumber)
+{
+    publish(dsp::DspState::Running);
+    dsp::MeterSweep sweep;
+    sweep.at = dsp::BootInstant{kTaken};
+    sweep.meters.fill(dsp::meterLevel(dsp::ParamWord{0}));
+    snapshot_.publishMeters(sweep);
+    const api_test::FakeMixer mixer;
+
+    const auto vu = meters_.vu();
+    ASSERT_TRUE(vu);
+    const auto body = api::serializeMixer(mixer.view(), *vu);
+
+    EXPECT_NE(body.find(R"("meter_db":[-120.0,-120.0])"), std::string::npos)
+        << body;
+    EXPECT_EQ(body.find("null"), std::string::npos) << body;
 }
 
 // uses-cert: stamp GOLD 441E-683B-7A40-1D26
