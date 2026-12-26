@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 184E-B97D-375B-631B
+// uses-cert: stamp-file GOLD 3D04-B76C-BD77-F538
 /// @file
 /// What the source route and the mute say for every failure of the DSP task.
 #pragma once
@@ -59,19 +59,18 @@ inline constexpr std::array kCauses{
                  Says::UnmuteFailed},
     CauseOutcome{ForeignProgram, Says::RouteFailed, Says::MuteFailed,
                  Says::UnmuteFailed},
-    // A held sound: the route keeps the reason, the mute loses it.
-    CauseOutcome{HeldStopping, Says::HeldStopping, Says::MuteFailed,
-                 Says::UnmuteFailed},
-    CauseOutcome{HeldSleepFade, Says::HeldSleepFade, Says::MuteFailed,
-                 Says::UnmuteFailed},
-    CauseOutcome{HeldDspDownload, Says::HeldDspDownload, Says::MuteFailed,
-                 Says::UnmuteFailed},
-    CauseOutcome{HeldOta, Says::HeldOta, Says::MuteFailed,
-                 Says::UnmuteFailed},
-    CauseOutcome{HeldRestart, Says::HeldRestart, Says::MuteFailed,
-                 Says::UnmuteFailed},
-    CauseOutcome{HeldStandby, Says::HeldStandby, Says::MuteFailed,
-                 Says::UnmuteFailed},
+    // A held sound keeps its reason everywhere.
+    CauseOutcome{HeldStopping, Says::HeldStopping,
+                 Says::HeldStopping, Says::HeldStopping},
+    CauseOutcome{HeldSleepFade, Says::HeldSleepFade,
+                 Says::HeldSleepFade, Says::HeldSleepFade},
+    CauseOutcome{HeldDspDownload, Says::HeldDspDownload,
+                 Says::HeldDspDownload, Says::HeldDspDownload},
+    CauseOutcome{HeldOta, Says::HeldOta, Says::HeldOta, Says::HeldOta},
+    CauseOutcome{HeldRestart, Says::HeldRestart,
+                 Says::HeldRestart, Says::HeldRestart},
+    CauseOutcome{HeldStandby, Says::HeldStandby,
+                 Says::HeldStandby, Says::HeldStandby},
 };
 
 static_assert(kCauses.size() == std::to_underlying(HeldStandby) + 1,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7774-63C0-FF8E-0082
+// uses-cert: stamp-file GOLD 64FF-C020-EC49-B7AF
 /// @file
 /// Host tests of the mute over the DSP task.
 
@@ -53,8 +53,7 @@ TEST(MuteAdapter, NamesTheFailedOperation)
     EXPECT_EQ(adapter.unmute().error(), svc::SourceError::UnmuteFailed);
 }
 
-/// Every cause of the DSP task has its fixed answer to mute and unmute. A
-/// held sound gives MuteFailed and UnmuteFailed: its reason is lost.
+/// Every cause of the DSP task has its fixed answer to mute and unmute.
 // uses-cert: stamp GOLD 0114-675D-A157-236C
 TEST(MuteAdapter, AnswersEveryCauseOfTheDspTask)
 {
@@ -66,5 +65,21 @@ TEST(MuteAdapter, AnswersEveryCauseOfTheDspTask)
         dsp_ports::MuteAdapter adapter{mailbox};
         EXPECT_EQ(adapter.mute().error(), row.mute) << "cause " << at;
         EXPECT_EQ(adapter.unmute().error(), row.unmute) << "cause " << at;
+    }
+}
+
+/// Under a held sound both mute() and unmute() give its reason.
+// uses-cert: stamp GOLD 02FA-0C47-7564-ABC4
+TEST(MuteAdapter, TellsAHeldSoundWithItsReason)
+{
+    for (const auto& row : dsp_ports::test::outcomes::kCauses) {
+        if (!svc::isHeld(row.route)) {
+            continue;
+        }
+        dsp::AudioMailbox mailbox;
+        ScriptedDsp chip{mailbox, std::unexpected(row.cause)};
+        dsp_ports::MuteAdapter adapter{mailbox};
+        EXPECT_EQ(adapter.mute().error(), row.route);
+        EXPECT_EQ(adapter.unmute().error(), row.route);
     }
 }
