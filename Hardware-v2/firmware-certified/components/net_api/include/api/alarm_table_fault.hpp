@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 549D-BA99-BB9A-A9E9
+// uses-cert: stamp-file GOLD 6126-8C1E-2FBB-B3D4
 /// @file
 /// Why a request on /api/alarms is refused, and how the refusal is told.
 #pragma once
@@ -34,8 +34,8 @@ using AlarmTableFault =
 /// route (contract 6.1):
 ///
 ///     fault                              status  token
-///     every AlarmError (MissingStation,
-///       BadStation and the values)       400     invalid_alarms
+///     every AlarmError (BadStation
+///       and the values)                  400     invalid_alarms
 ///     BadPreset, StationGone,
 ///       WebNotAvailable, TooMany         400     invalid_alarms
 ///     ListNotLoaded                      503     stations_not_loaded

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75C1-8D52-F863-16E3
+// uses-cert: stamp-file GOLD 3F17-1161-D03B-58AA
 /// @file
 /// GET and PUT /api/alarms over the saved alarms and the station list.
 #pragma once
@@ -42,11 +42,13 @@ struct AlarmTablePorts {
 ///
 /// PUT takes the whole table and answers the GET after it. A body naming a
 /// "revision" other than the current one is 409 alarms_changed and writes
-/// nothing; the revision lives in RAM, starts at 0 and grows by one at each
-/// table saved. The station list must be Loaded (503 stations_not_loaded);
-/// a failed save is 503 persist_failed and leaves the table as it was.
+/// nothing; a body without "revision" always wins. The revision lives in
+/// RAM, starts at 0 at each start and grows by one at each table saved, so
+/// after a restart an app that kept an old one may match again. The station
+/// list must be Loaded (503 stations_not_loaded); a failed save is 503
+/// persist_failed and leaves the table as it was.
 /// Every refusal is told by alarmFaultResponse.
-// uses-cert: stamp GOLD 71A1-E5F4-F709-3C0D
+// uses-cert: stamp GOLD E24F-A468-3FE7-95D5
 class AlarmTableEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the ports; the gate must outlive it too.

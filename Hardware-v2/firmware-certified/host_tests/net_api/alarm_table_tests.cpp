@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A279-248A-12AC-61E1
+// uses-cert: stamp-file GOLD 7DE4-75A2-8087-E946
 /// @file
 /// GET and PUT /api/alarms: the JSON of the app, its refusals and the
 /// revision of the table.
@@ -269,6 +269,23 @@ TEST(AlarmTablePut, AnOnRowWithoutPresetIsSavedAsABeepAlarm)
     EXPECT_EQ(rig.alarms.writes, 1U);
     EXPECT_NE(response.body.find(R"("source":"preset","url":"",)"),
               std::string::npos);
+}
+
+// A PUT that ends while the GET reads the table: the GET must not pair the
+// old rows with the new revision, or the next PUT would overwrite a change
+// the app never saw (review of F, B1). Old rows go with the old revision.
+// uses-cert: stamp GOLD 0A1C-032F-2F07-ACAD
+TEST(AlarmTableRevision, AGetNeverPairsOldRowsWithANewRevision)
+{
+    Rig rig;
+    rig.alarms.afterSnapshot = [&rig] {
+        static_cast<void>(rig.put(tableOf(R"({"hour":6,"minute":0})")));
+    };
+
+    const auto response = rig.get();
+
+    EXPECT_NE(response.body.find(R"("revision":0,)"), std::string::npos);
+    EXPECT_NE(response.body.find(R"("alarms":[])"), std::string::npos);
 }
 
 // uses-cert: stamp GOLD 7CFB-0C93-9210-A6D5

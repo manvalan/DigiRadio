@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F13C-3AE5-AFC1-91DD
+// uses-cert: stamp-file GOLD 3B72-DA2A-B58D-BF05
 /// @file
 /// The alarm table route: gate, body, resolution of the presets, store.
 
@@ -180,12 +180,15 @@ std::expected<void, AlarmTableFault> AlarmTableEndpoint::admit(
     return {};
 }
 
-// uses-cert: stamp GOLD C262-5A58-06D6-50BC
+// uses-cert: stamp GOLD 2F46-AFC2-10EA-17B7
 boot::HttpResponse AlarmTableEndpoint::table() const
 {
+    // The revision before the rows: a PUT ending in between pairs new rows
+    // with the old revision, which costs a safe 409, never a lost change.
+    const std::int64_t revision = revision_.load();
     const auto utc = ports_.clock.utc(ports_.time.now());
     const svc::AlarmSchedule schedule = ports_.alarms.snapshot();
-    AlarmTableView view{std::nullopt, revision_.load(), std::nullopt,
+    AlarmTableView view{std::nullopt, revision, std::nullopt,
                         rowsOf(schedule, ports_.stations.list())};
     if (utc) {
         view.local = romeMinuteOf(*utc);

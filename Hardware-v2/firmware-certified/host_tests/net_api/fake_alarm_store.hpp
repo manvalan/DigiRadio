@@ -1,19 +1,21 @@
-// uses-cert: stamp-file GOLD FA92-8B47-8A09-A13C
+// uses-cert: stamp-file GOLD 1200-4B0D-BDBE-6DE6
 /// @file
 /// Alarm store over a table in memory, whose save can be made to fail.
 #pragma once
 
 #include <cstddef>
 #include <expected>
+#include <functional>
 #include <optional>
 #include <span>
+#include <utility>
 
 #include "svc/alarm_store_port.hpp"
 
 namespace api_test {
 
 /// Keeps the table in RAM; only replaceAll changes it.
-// uses-cert: stamp GOLD 38F8-4701-257F-1A5F
+// uses-cert: stamp GOLD B10E-42D2-93C4-9893
 class FakeAlarmStore final : public svc::IAlarmStore {
 public:
     /// The table snapshot() answers.
@@ -22,6 +24,9 @@ public:
     std::optional<svc::AlarmStoreError> failure;
     /// Saves asked so far.
     std::size_t writes = 0;
+    /// Runs once after the next snapshot was copied, as another task
+    /// would between two reads of the route.
+    mutable std::function<void()> afterSnapshot;
 
     /// Nothing to read.
     // uses-cert: stamp GOLD F37B-8885-D931-17C3
@@ -38,10 +43,14 @@ public:
     }
 
     /// The table.
-    // uses-cert: stamp GOLD 9C36-2CA1-3A40-6B2D
+    // uses-cert: stamp GOLD 0FEB-F7B6-33C7-A402
     [[nodiscard]] svc::AlarmSchedule snapshot() const override
     {
-        return table;
+        svc::AlarmSchedule copy = table;
+        if (afterSnapshot) {
+            std::exchange(afterSnapshot, {})();
+        }
+        return copy;
     }
 
     /// Not used by the route.
