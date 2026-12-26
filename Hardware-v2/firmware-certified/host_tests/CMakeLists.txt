@@ -4894,7 +4894,8 @@ target_sources(composition PRIVATE
   ../components/composition/src/sleep_off.cpp
   ../components/composition/src/idle_off_keeper.cpp
   ../components/composition/src/supply_of.cpp
-  ../components/composition/src/unmanaged_battery_off.cpp)
+  ../components/composition/src/unmanaged_battery_off.cpp
+  ../components/composition/src/ship_mode_job.cpp)
 target_link_libraries(composition PUBLIC compose_lib)
 add_executable(listen_starter_tests composition/listen_starter_tests.cpp
   composition/stop_hold_tests.cpp)
@@ -5188,6 +5189,14 @@ target_include_directories(unmanaged_battery_tests PRIVATE power_core
 target_link_libraries(unmanaged_battery_tests PRIVATE composition compose_lib
   recovery_shell svc_sleep GTest::gtest_main)
 add_test(NAME unmanaged_battery_tests COMMAND unmanaged_battery_tests)
+
+add_executable(ship_mode_job_tests composition/ship_mode_job_tests.cpp)
+target_include_directories(ship_mode_job_tests PRIVATE power_core
+  platform_core ${CMAKE_CURRENT_SOURCE_DIR}/power_core
+  ${CMAKE_CURRENT_SOURCE_DIR}/button_core)
+target_link_libraries(ship_mode_job_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME ship_mode_job_tests COMMAND ship_mode_job_tests)
 
 add_executable(sleep_off_tests composition/sleep_off_tests.cpp)
 target_include_directories(sleep_off_tests PRIVATE power_core

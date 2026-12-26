@@ -79,6 +79,7 @@ idf_component_register(
         "src/wifi_station_address.cpp"
         "src/idf_ap_record_api.cpp"
         "src/idf_linked_network.cpp"
+        "src/idf_modem_power.cpp"
     INCLUDE_DIRS "include"
     REQUIRES core boot_core button_core bt1058 net_api esp_partition app_update nvs_flash
              esp_driver_gpio

@@ -18,6 +18,7 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     "src/quiet_sequence.cpp" "src/listen_stopper.cpp"
     "src/idle_off_keeper.cpp" "src/sleep_off.cpp" "src/page_loader.cpp"
     "src/supply_of.cpp" "src/unmanaged_battery_off.cpp"
+    "src/ship_mode_job.cpp"
     "src/page_first_fill.cpp" "src/page_files_hook.cpp"
     INCLUDE_DIRS "include"
     REQUIRES boot_core commands diag_api diag_core net_api net_shell radio_core
