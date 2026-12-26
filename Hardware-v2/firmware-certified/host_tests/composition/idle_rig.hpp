@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F3D-5626-9F76-887B
+// uses-cert: stamp-file GOLD D801-78BB-0ABC-AA3C
 /// @file
 /// The rigs of the idle switch-off tests, with and without the installer.
 #pragma once
@@ -91,7 +91,7 @@ inline int count(const Calls& calls, const std::string& call)
 }
 
 /// The listening rig with the keeper reading the real busy flash.
-// uses-cert: stamp GOLD 080D-0C09-EAF2-AE62
+// uses-cert: stamp GOLD ACDB-B7B3-FFD8-429D
 struct InstallIdleRig : IdleRig {
     recovery_shell::SlotClaim claim;
     recovery_shell::InstallLock lock{domain.power.gate, claim};
@@ -101,6 +101,17 @@ struct InstallIdleRig : IdleRig {
         {control, speaker, ledger, supply, domain.battery, busy,
          power::IdleOffRule::Enabled},
         quiet};
+
+    /// When the latest single round ran.
+    Ms clock{0};
+
+    /// One round, kRound after the latest single one.
+    // uses-cert: stamp GOLD 194C-18DF-979D-37E4
+    void nextRound()
+    {
+        clock = clock + kRound;
+        rounds(clock, clock);
+    }
 
     /// Rounds of the busy keeper and of the sequence, both ends included.
     // uses-cert: stamp GOLD 3EE9-16EB-6F86-9D04
