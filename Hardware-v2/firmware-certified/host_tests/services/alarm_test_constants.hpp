@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F8C-B10E-0929-356A
+// uses-cert: stamp-file GOLD BDDB-A0F7-A432-4405
 /// @file
 /// Values used by the tests of the alarms.
 #pragma once
@@ -57,6 +57,16 @@ inline constexpr core::Delay<svc::minute> kWeekMinutes{10080};
 inline constexpr core::Delay<svc::minute> kMinutesFromSundayEnd{451};
 
 inline constexpr std::size_t kCapacity = 8;
+
+/// Identities of the alarms: the one after the first three, one that a
+/// table of eight never gave and the last there is.
+inline constexpr std::uint32_t kThirdId = 3;
+inline constexpr std::uint32_t kFourthId = 4;
+/// One identity more than the table holds.
+inline constexpr std::array<std::uint32_t, 9> kNineIds{1, 2, 3, 4, 5,
+                                                       6, 7, 8, 9};
+inline constexpr std::uint32_t kUnknownId = 9;
+inline constexpr std::uint32_t kLastId = 0xFFFFFFFF;
 
 inline constexpr int kSundayOnly = 0x40;
 /// From 01:01 to 02:00.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7860-DBC4-A1AC-B778
+// uses-cert: stamp-file GOLD 6013-81C4-824C-84CA
 /// @file
 /// The ordered table of alarms.
 #pragma once
@@ -7,52 +7,66 @@
 #include <cstdint>
 #include <expected>
 #include <optional>
+#include <span>
 #include <vector>
 
 #include "svc/alarm.hpp"
 
 namespace svc {
 
-/// Why the table could not be changed.
-enum class AlarmScheduleError : std::uint8_t { Full, NotFound };
+/// Why the table could not be changed or rebuilt.
+enum class AlarmScheduleError : std::uint8_t { Full, NotFound, Corrupt };
 
-/// The alarm that fires soonest.
-// uses-cert: stamp GOLD 4581-8414-E953-DB99
-struct NextAlarm {
-    /// Position in the table.
-    AlarmPosition position{AlarmPosition::fixed(0)};
-    /// 0 is this very minute.
-    core::Delay<core::s> fromNow{0};
+/// One row of the table.
+// uses-cert: stamp GOLD 138C-0754-D7CE-D609
+struct AlarmEntry {
+    /// Given by the table; it stays with the alarm and is never reused.
+    AlarmId id;
+    /// The alarm.
+    Alarm alarm;
 };
 
-/// At most kMaxAlarms alarms, in the order they were added.
-// uses-cert: stamp GOLD 65E2-A705-32AA-A60F
+/// At most kMaxAlarms alarms, in the order they were added, each with its
+/// identity.
+// uses-cert: stamp GOLD F330-7A49-4205-76DE
 class AlarmSchedule {
 public:
-    /// The alarms, first to last.
-    [[nodiscard]] const std::vector<Alarm>& alarms() const noexcept;
+    /// The table with these rows, or Corrupt when there are too many, two
+    /// have the same identity or one is not below nextId.
+    [[nodiscard]] static std::expected<AlarmSchedule, AlarmScheduleError>
+    restore(std::span<const AlarmEntry> entries, AlarmId nextId);
 
-    /// Appends an alarm at the end, or Full.
+    /// The rows, first to last.
+    [[nodiscard]] const std::vector<AlarmEntry>& entries() const noexcept;
+
+    /// The identity the next added alarm gets; above those of all rows.
+    [[nodiscard]] AlarmId nextId() const noexcept;
+
+    /// Appends an alarm at the end with a new identity, the one nextId
+    /// told before, or Full.
     [[nodiscard]] std::expected<void, AlarmScheduleError> add(
         const Alarm& alarm);
 
-    /// Deletes the alarm at this position, or NotFound.
-    [[nodiscard]] std::expected<void, AlarmScheduleError> removeAt(
-        AlarmPosition position);
+    /// Deletes the alarm with this identity, or NotFound.
+    [[nodiscard]] std::expected<void, AlarmScheduleError> remove(AlarmId id);
 
-    /// Puts an alarm in place of the one at this position, or NotFound.
-    [[nodiscard]] std::expected<void, AlarmScheduleError> replaceAt(
-        AlarmPosition position, const Alarm& alarm);
+    /// Puts an alarm in place of the one with this identity, which it
+    /// keeps, or NotFound.
+    [[nodiscard]] std::expected<void, AlarmScheduleError> replace(
+        AlarmId id, const Alarm& alarm);
 
     /// The first alarm that fires in this very minute. It answers the same
     /// for the whole minute: the caller remembers what it already served.
-    [[nodiscard]] std::optional<AlarmPosition> due(LocalTime now) const;
+    [[nodiscard]] std::optional<AlarmId> due(LocalTime now) const;
 
     /// The soonest enabled alarm within a week, the first of equal ones.
-    [[nodiscard]] std::optional<NextAlarm> next(LocalTime now) const;
+    [[nodiscard]] std::optional<AlarmEntry> next(LocalTime now) const;
 
 private:
-    std::vector<Alarm> alarms_;
+    [[nodiscard]] std::optional<std::size_t> indexOf(AlarmId id) const;
+
+    std::vector<AlarmEntry> entries_;
+    AlarmId nextId_{AlarmId::fixed(kFirstAlarmId)};
 };
 
 }  // namespace svc

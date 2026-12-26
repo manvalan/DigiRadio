@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E6E-04F5-9859-1674
+// uses-cert: stamp-file GOLD 4BF0-7666-E6BE-FA30
 /// @file
 /// Byte layout of the stored alarms.
 
@@ -209,15 +209,15 @@ std::expected<AlarmSchedule, AlarmBlobError> readRecords(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 25B7-50B3-43F1-3891
+// uses-cert: stamp GOLD 0F63-B594-2ACC-AE99
 std::vector<std::uint8_t> AlarmScheduleCodec::encode(
     const AlarmSchedule& schedule)
 {
     std::vector<std::uint8_t> bytes{
         kAlarmBlobVersion,
-        static_cast<std::uint8_t>(schedule.alarms().size())};
-    for (const Alarm& alarm : schedule.alarms()) {
-        appendRecord(bytes, alarm.spec());
+        static_cast<std::uint8_t>(schedule.entries().size())};
+    for (const AlarmEntry& entry : schedule.entries()) {
+        appendRecord(bytes, entry.alarm.spec());
     }
     core::appendU32Le(bytes, core::crc32(bytes));
     return bytes;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A61-1539-F571-30FE
+// uses-cert: stamp-file GOLD 4FEF-52B0-CC6C-A91B
 /// @file
 /// Tests of the stored form of the alarms.
 #include <gtest/gtest.h>
@@ -99,7 +99,7 @@ std::vector<std::uint8_t> changed(std::size_t offset, std::uint8_t value)
     return resealed(bytes);
 }
 
-// uses-cert: stamp GOLD EABD-9C90-5157-304D
+// uses-cert: stamp GOLD 07B1-8F3F-DCE2-FDCD
 TEST(AlarmScheduleCodec, ReadsBackNoneOneAndEightAlarms)
 {
     for (const std::size_t count : {std::size_t{0}, std::size_t{1},
@@ -107,18 +107,18 @@ TEST(AlarmScheduleCodec, ReadsBackNoneOneAndEightAlarms)
         const auto bytes = AlarmScheduleCodec::encode(scheduleOf(count));
         const auto read = AlarmScheduleCodec::decode(bytes);
         ASSERT_TRUE(read);
-        EXPECT_EQ(read->alarms().size(), count);
+        EXPECT_EQ(read->entries().size(), count);
         EXPECT_EQ(AlarmScheduleCodec::encode(*read), bytes);
     }
 }
 
-// uses-cert: stamp GOLD 9254-039B-54CB-24CE
+// uses-cert: stamp GOLD 2525-C8A3-B9D6-3E86
 TEST(AlarmScheduleCodec, ReadsBackEveryValue)
 {
     const auto read = AlarmScheduleCodec::decode(
         AlarmScheduleCodec::encode(scheduleOf(2)));
     ASSERT_TRUE(read);
-    const svc::AlarmSpec& spec = read->alarms().back().spec();
+    const svc::AlarmSpec& spec = read->entries().back().alarm.spec();
     EXPECT_EQ(spec.state, svc::AlarmState::Disabled);
     EXPECT_EQ(spec.time.days.value(), kMondayAndSunday);
     EXPECT_EQ(spec.station,
@@ -203,15 +203,15 @@ AlarmSchedule scheduleAt(core::Level<core::ddB> volume)
 }
 
 /// The volume of the first alarm held by the bytes, or nothing.
-// uses-cert: stamp GOLD 5BE6-5657-34B7-44E9
+// uses-cert: stamp GOLD 8915-ED26-A9B7-EFF3
 std::optional<core::Level<core::ddB>> volumeIn(
     const std::vector<std::uint8_t>& bytes)
 {
     const auto read = AlarmScheduleCodec::decode(bytes);
-    if (!read || read->alarms().empty()) {
+    if (!read || read->entries().empty()) {
         return std::nullopt;
     }
-    return read->alarms().front().spec().sound.volume.value();
+    return read->entries().front().alarm.spec().sound.volume.value();
 }
 
 // uses-cert: stamp GOLD C45E-AB04-5C67-F62D
@@ -238,13 +238,13 @@ std::vector<std::uint8_t> firstVersion()
     return {kFirstVersionBlob.begin(), kFirstVersionBlob.end()};
 }
 
-// uses-cert: stamp GOLD CEC2-7A41-D5E8-5B9E
+// uses-cert: stamp GOLD DA1E-E95B-90D6-3A25
 TEST(AlarmScheduleCodec, ReadsTheFirstVersionAndWritesTheSecond)
 {
     const auto read = AlarmScheduleCodec::decode(firstVersion());
     ASSERT_TRUE(read);
-    ASSERT_EQ(read->alarms().size(), 1U);
-    const svc::AlarmSpec& spec = read->alarms().front().spec();
+    ASSERT_EQ(read->entries().size(), 1U);
+    const svc::AlarmSpec& spec = read->entries().front().alarm.spec();
     EXPECT_EQ(spec.sound.volume.value(), kFirstVersionVolume);
     EXPECT_EQ(spec.sound.duration.value(), kFirstVersionDuration);
     EXPECT_EQ(spec.sound.fadeIn.value(), kFirstVersionFade);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EBC-73D1-28C5-1C7B
+// uses-cert: stamp-file GOLD 57CF-BE47-A936-4643
 /// @file
 /// The values of an alarm, each valid by construction.
 #pragma once
@@ -64,17 +64,17 @@ struct FadeInRange {
 /// Duration of the wake-up fade-in.
 using FadeIn = core::Bounded<core::Delay<core::s>, FadeInRange>;
 
-/// Positions a table of kMaxAlarms can have.
-// uses-cert: stamp GOLD E614-6FAB-B778-864D
-struct AlarmPositionRange {
-    /// The first alarm.
-    static constexpr std::size_t kMin = 0;
-    /// The last alarm of a full table.
-    static constexpr std::size_t kMax = kMaxAlarms - 1;
+/// Numbers an alarm can be identified by.
+// uses-cert: stamp GOLD 6DDD-F32C-449B-3140
+struct AlarmIdRange {
+    /// The first identity given.
+    static constexpr std::uint32_t kMin = kFirstAlarmId;
+    /// The largest number.
+    static constexpr std::uint32_t kMax = kLastAlarmId;
 };
 
-/// Position in the table of alarms, from 0.
-using AlarmPosition = core::Bounded<std::size_t, AlarmPositionRange>;
+/// Stable identity of an alarm; it takes no arithmetic.
+using AlarmId = core::Bounded<std::uint32_t, AlarmIdRange>;
 
 /// When an alarm fires, in local time.
 // uses-cert: stamp GOLD 0C8C-FB1B-1859-F61F

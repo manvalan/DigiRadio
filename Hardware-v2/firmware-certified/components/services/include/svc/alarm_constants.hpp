@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 7037-84D2-AA82-4A24
+// uses-cert: stamp-file GOLD 9419-DAC7-9B80-48B4
 /// @file
 /// Limits of the alarms and of the wake-up fade-in.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 
 #include "core/quantity.hpp"
 #include "core/units.hpp"
@@ -16,6 +17,11 @@ namespace svc {
 
 /// Most alarms the radio keeps.
 inline constexpr std::size_t kMaxAlarms = 8;
+
+/// First identity of an alarm, and the largest number one can be.
+inline constexpr std::uint32_t kFirstAlarmId = 1;
+inline constexpr std::uint32_t kLastAlarmId =
+    std::numeric_limits<std::uint32_t>::max();
 
 /// Weekday mask of every day: bit 0 is Monday, bit 6 is Sunday.
 inline constexpr int kAllWeekdaysMask = 0x7F;
