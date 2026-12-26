@@ -4077,6 +4077,14 @@ target_link_libraries(late_health_part_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME late_health_part_tests COMMAND late_health_part_tests)
 
+# ---- slide store attached after the radio (v0.15.0 S1) ----
+target_sources(composition PRIVATE
+  ../components/composition/src/late_slide_store.cpp)
+add_executable(late_slide_store_tests composition/late_slide_store_tests.cpp)
+target_link_libraries(late_slide_store_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME late_slide_store_tests COMMAND late_slide_store_tests)
+
 # ---- the clock as main composes it (v0.15.0 V1) ----
 add_executable(clock_route_tests composition/clock_route_tests.cpp)
 target_include_directories(clock_route_tests PRIVATE net_api services_shell)

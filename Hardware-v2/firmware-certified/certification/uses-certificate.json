@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4182
+      "gold": 4185
     },
     "class": {
-      "gold": 4753
+      "gold": 4756
     },
     "function": {
-      "gold": 18479
+      "gold": 18488
     }
   },
   "failures": {},
@@ -85542,6 +85542,58 @@
     },
     {
       "kind": "module",
+      "name": "components/composition/include/composition/late_slide_store.hpp",
+      "path": "components/composition/include/composition/late_slide_store.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        37
+      ],
+      "sha256": "d0ca7c0947464c894b00abcee1c42c00d9a8aeca2bab6981c2cda91d2105e7eb",
+      "metrics": {
+        "length_lines": 37,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DF57-1151-9484-AC59",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::LateSlideStore",
+          "path": "components/composition/include/composition/late_slide_store.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            35
+          ],
+          "sha256": "275940bcc876015def08297dde4b07b770da16b8b9194d1afe1b410974e9d6f0",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3290-FACE-4331-0195",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/composition/include/composition/late_sound_hold.hpp",
       "path": "components/composition/include/composition/late_sound_hold.hpp",
       "language": "cpp",
@@ -89904,6 +89956,158 @@
               "level": "gold",
               "certified": true,
               "stamp": "4C72-0448-625C-DB1D",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/composition/src/late_slide_store.cpp",
+      "path": "components/composition/src/late_slide_store.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        39
+      ],
+      "sha256": "47fdd903e3243854fbf3ea41d135249664f4cd6ada78ad2621429f74648f8dff",
+      "metrics": {
+        "length_lines": 39,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "972F-D3D5-8B32-1269",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::LateSlideStore",
+          "path": "components/composition/src/late_slide_store.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            37
+          ],
+          "sha256": "12c7bb30df89e157e0892110f29029242af0a8fb5d18a281cd35524c4bc5bf80",
+          "metrics": {
+            "length_lines": 25
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "585F-41A0-043E-973E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "composition::LateSlideStore::attach",
+              "path": "components/composition/src/late_slide_store.cpp",
+              "language": "cpp",
+              "lines": [
+                13,
+                16
+              ],
+              "sha256": "be19d49fb41770d697fb14aaf8875b67ee15f0946b0e0874277b14539923abbe",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FD62-D9A8-C87C-1075",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::LateSlideStore::current",
+              "path": "components/composition/src/late_slide_store.cpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                26
+              ],
+              "sha256": "de422db4dd814573ac63eb285835c11e222f296b639c44c26606df5f931dd0c2",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8B26-7371-F364-4C03",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::LateSlideStore::read",
+              "path": "components/composition/src/late_slide_store.cpp",
+              "language": "cpp",
+              "lines": [
+                28,
+                37
+              ],
+              "sha256": "33dd602ffd0865ee5036f4687a940cd818133c29db18799ce264c17930844dcf",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 3,
+                "length_lines": 10,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "752A-FAB4-EF40-689C",
               "children": []
             }
           ]
@@ -525014,6 +525218,269 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/composition/late_slide_store_tests.cpp",
+      "path": "host_tests/composition/late_slide_store_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        97
+      ],
+      "sha256": "fd80e14ca0b9159793a6d23d627296b53441b06d38cfca04a4248d7fae7fa27c",
+      "metrics": {
+        "length_lines": 97,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7CC6-B5B4-4E7A-2D01",
+      "children": [
+        {
+          "kind": "class",
+          "name": "TwoByteSlide",
+          "path": "host_tests/composition/late_slide_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            41
+          ],
+          "sha256": "165647249b2f8c65ab61ae0dd3542675543fc142d5fc305388caa2c717b7b0ef",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 22,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3882-F377-38CA-6649",
+          "children": [
+            {
+              "kind": "function",
+              "name": "TwoByteSlide::current",
+              "path": "host_tests/composition/late_slide_store_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                22,
+                27
+              ],
+              "sha256": "e6eee06777ce9f72122e0ecf8cfc37498ef3bfed108cd776de1f6ac67615b323",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8B6F-F5B5-120B-809F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "TwoByteSlide::read",
+              "path": "host_tests/composition/late_slide_store_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                37
+              ],
+              "sha256": "e0a5973e2770faa27668bdb1b25d11b5a36b2c25dee6dc9b11eeab9035a9798f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 9,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7CB4-7ECF-499D-4877",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateSlideStore,ThereIsNoSlideBeforeTheRadio)",
+          "path": "host_tests/composition/late_slide_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            45,
+            53
+          ],
+          "sha256": "04df624847eee5a610e2f971e4d1b5717c043c3c65422a62ad71779e767a9f78",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A6A5-F99F-F124-9576",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateSlideStore,AfterTheRadioItTellsItsSlide)",
+          "path": "host_tests/composition/late_slide_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            66
+          ],
+          "sha256": "a3993466783018ba31b64dec59fbc35d6eef18695af8426dc195d103300ee460",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F5B6-4BCA-3E71-BDD6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateSlideStore,AfterTheRadioTheBytesAreReadInPieces)",
+          "path": "host_tests/composition/late_slide_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            79
+          ],
+          "sha256": "fbc86a57d8cd117a23cb4f2f2c3140acfd399ce6382917da722a2c6cef233944",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E532-0653-8261-9024",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LateSlideStore,AReaderOnAnotherTaskSeesTheAttach)",
+          "path": "host_tests/composition/late_slide_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            81,
+            97
+          ],
+          "sha256": "e8dce7f9a0a874fabcb477f80049fd5e7c9f0c60669522c6e25ca0a4b22052f7",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7FA7-C8F9-4734-617E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/composition/late_tuner_control_tests.cpp",
       "path": "host_tests/composition/late_tuner_control_tests.cpp",
       "language": "cpp",
@@ -873388,5 +873855,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "184A-1E2C-2AFA-3C08"
+  "certificate_id": "5BEE-D779-51D5-0E69"
 }
