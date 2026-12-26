@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4175
+      "gold": 4176
     },
     "class": {
       "gold": 4749
     },
     "function": {
-      "gold": 18448
+      "gold": 18449
     }
   },
   "failures": {},
@@ -15257,11 +15257,11 @@
       "language": "cpp",
       "lines": [
         2,
-        80
+        85
       ],
-      "sha256": "0e76f0ac73492b88d3a4c66ad90e38f63ae3244990ac63753139c76c04d9cd24",
+      "sha256": "971f0a100947092738945c6b7647175a85d541db701c9cf0294f205aa56e0fe5",
       "metrics": {
-        "length_lines": 78,
+        "length_lines": 83,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -15272,7 +15272,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F187-347F-2FA2-B48F",
+      "stamp": "6EE7-21DE-7E36-4A43",
       "children": [
         {
           "kind": "class",
@@ -633773,6 +633773,67 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/main_glue/services_health_group_tests.cpp",
+      "path": "host_tests/main_glue/services_health_group_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        24
+      ],
+      "sha256": "cc4869639e8ad9b205cf113747e1f6f27cf70e9aba67eab8c4e09de9fd94960e",
+      "metrics": {
+        "length_lines": 22,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "09C4-D4F3-826A-3085",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/main_glue/services_health_group_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            22
+          ],
+          "sha256": "e436b3b0f0271ad87c196065190ec9c560f8f954a0b7a3c2dcdf0b35d94d1621",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "334B-DAAF-A252-7313",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/main_glue/standby_switch.hpp",
       "path": "host_tests/main_glue/standby_switch.hpp",
       "language": "cpp",
@@ -872012,5 +872073,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "D642-A13B-6FD9-4718"
+  "certificate_id": "4299-34D1-5C6F-529A"
 }

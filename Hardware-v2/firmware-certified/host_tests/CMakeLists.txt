@@ -4552,6 +4552,7 @@ add_test(NAME monitor_heartbeat_tests COMMAND monitor_heartbeat_tests)
 
 # ---- composition in main/: the radio resumes by itself ----
 foreach(glue_test resume_after_power resume_steps listener_ports
+    services_health_group
     resume_ramp)
   add_executable(${glue_test}_tests
     main_glue/${glue_test}_tests.cpp
