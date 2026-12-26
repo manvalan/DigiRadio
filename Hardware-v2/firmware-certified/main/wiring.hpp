@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5202-0AC6-BF6D-98AA
+// uses-cert: stamp-file GOLD F5B9-7947-775B-9866
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -345,15 +345,15 @@ struct SupervisionParts {
 };
 
 /// The Wi-Fi task: what it runs, its supervised loop and the port that
-/// starts it.
-// uses-cert: stamp GOLD 868E-4EBF-1521-0D3B
+/// starts it, then the application server.
+// uses-cert: stamp GOLD AC1A-3EB3-E391-53F3
 struct WifiSide {
     /// Join, station, roaming and setup access point.
     WifiWork work;
     /// Supervised Wi-Fi sampling loop: it joins a lost link again.
     boot_shell::PeriodicTask task;
     /// Starts the loop once, when the boot allows it.
-    WifiTaskStarter starter{work.setup.gate, task};
+    NetworkUpStarter starter{work.setup.gate, task};
 };
 
 /// Decisions of the boot: the health source, the application, the stop

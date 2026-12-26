@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A033-E684-A8FA-B772
+// uses-cert: stamp-file GOLD B73D-FEB1-BA5B-8C68
 /// @file
 /// Fakes of one whole board and the fixture that wires the application over
 /// them, shared by the host tests of the start order.
@@ -127,7 +127,7 @@ struct StartCells {
 };
 
 /// Fakes of the network start: the credentials, the station and the server.
-// uses-cert: stamp GOLD 21AF-A7E3-067D-231E
+// uses-cert: stamp GOLD F986-415B-5511-92A5
 class NetworkFakes : public StartCells {
 public:
     /// Binds the fakes to the shared log.
@@ -154,7 +154,7 @@ public:
     fakes::FakeCredentialSource credentials;
     fakes::FakeWifi wifi;
     fakes::FakeHttpListener http;
-    fakes::FakeWifiTaskStart wifiTask;
+    fakes::FakeNetworkUpStart wifiTask;
     fakes::FakeWaysIn waysIn;
 };
 

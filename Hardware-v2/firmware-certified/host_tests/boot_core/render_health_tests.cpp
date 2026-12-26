@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86AC-2013-F68D-8BAF
+// uses-cert: stamp-file GOLD 4EF8-3F42-83B3-A574
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -128,7 +128,7 @@ boot::RoamStats sampleRoam(boot::BootError error)
 }
 
 /// Adds the members of a station that is not connected and never moved.
-// uses-cert: stamp GOLD F884-1631-A8E7-5FF6
+// uses-cert: stamp GOLD 5FC8-7BC0-F1E7-D3DB
 void appendIdleRadio(std::vector<std::string>& members)
 {
     members.push_back(member(boot::kJsonRssiField, boot::kJsonNull));
@@ -141,7 +141,8 @@ void appendIdleRadio(std::vector<std::string>& members)
     members.push_back(member(
         boot::kJsonNetworkField,
         object({member(boot::kJsonStackField, quoted("started")),
-                member(boot::kJsonStackAttemptsField, "0")})));
+                member(boot::kJsonStackAttemptsField, "0"),
+                member(boot::kJsonAppServerField, quoted("waiting"))})));
 }
 
 /// Build information of the sample firmware.
@@ -473,7 +474,7 @@ TEST(HealthRender, RanksTheWifiStates)
 }
 
 /// A stack being retried says so, with the failed starts.
-// uses-cert: stamp GOLD 9364-B370-80DD-08ED
+// uses-cert: stamp GOLD EF6B-05FB-DFFB-62F8
 TEST(HealthNetworkTest, StackRetryingIsRendered)
 {
     boot::HealthReport report = healthyReport();
@@ -481,12 +482,23 @@ TEST(HealthNetworkTest, StackRetryingIsRendered)
                           boot::StackAttempts{boot_test::kShownAttempts}};
     const std::string json = boot::renderHealth(report, sampleBuild());
     EXPECT_NE(json.find(R"("network":{"stack":"retrying",)"
-                        R"("stack_attempts":3})"),
+                        R"("stack_attempts":3,"app_server":"waiting"})"),
               std::string::npos)
         << json;
     EXPECT_NE(json.find(member(boot::kJsonWifiStateField,
                                quoted(boot::kJsonWifiStateStackError))),
               std::string::npos);
+}
+
+/// An application server that did not start says so.
+// uses-cert: stamp GOLD CB63-BDF1-56F9-32AB
+TEST(HealthNetworkTest, AppServerFailedIsRendered)
+{
+    boot::HealthReport report = healthyReport();
+    report.radio.stack.appServer = boot::AppServerStatus::Failed;
+    const std::string json = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(json.find(R"("app_server":"failed"})"), std::string::npos)
+        << json;
 }
 
 /// A stack that failed on trial is told as failed.

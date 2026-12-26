@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8644-E208-AF00-AD59
+// uses-cert: stamp-file GOLD 3161-F96B-8D16-882E
 /// @file
 /// Steps of the network start and of its retries.
 
@@ -6,20 +6,21 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 4A78-9205-B71B-84A9
+// uses-cert: stamp GOLD 7E97-B247-0BF3-AE9C
 NetworkStart::NetworkStart(NetworkServices services) noexcept
-    : services_(services)
+    : services_(services),
+      appRetry_(services.networkUp, services.stackStatus)
 {
 }
 
-// uses-cert: stamp GOLD 9749-1395-4261-F87C
+// uses-cert: stamp GOLD C8CA-EBB5-EFAE-5A3E
 std::expected<void, BootError> NetworkStart::bringUp()
 {
     return bringStackUp().and_then(
         [this] { return services_.http.start(); });
 }
 
-// uses-cert: stamp GOLD CEF0-2A91-A0FD-A6B3
+// uses-cert: stamp GOLD CAD2-0A0D-56B2-FCAC
 void NetworkStart::bringUpOnce()
 {
     if (!bringUp()) {
@@ -27,35 +28,42 @@ void NetworkStart::bringUpOnce()
     }
 }
 
-// uses-cert: stamp GOLD 81D0-1D1A-6CAF-1057
+// uses-cert: stamp GOLD 3B89-A814-303B-53D9
 void NetworkStart::fail(ImageTrust trust)
 {
     policy_.onFailure(trust);
     publish();
 }
 
-// uses-cert: stamp GOLD 112F-842B-9EC1-8A0F
+// uses-cert: stamp GOLD D656-E9C5-C9F9-5164
 StackVerdict NetworkStart::verdict() const noexcept
 {
     return policy_.verdict();
 }
 
-// uses-cert: stamp GOLD AA1C-C149-E764-8644
+// uses-cert: stamp GOLD C700-8481-7D32-1A4A
 void NetworkStart::startStation(SetupAccess access)
 {
     if (policy_.verdict() == StackVerdict::RetryLater && !stackUp_) {
         return;
     }
-    services_.wifiTask.start(access);
+    services_.networkUp.start(access);
+}
+
+// uses-cert: stamp GOLD 6034-BB06-6029-CA0D
+void NetworkStart::retry(core::Instant<core::ms> now)
+{
+    if (policy_.verdict() == StackVerdict::RetryLater) {
+        retryStack(now);
+        return;
+    }
+    appRetry_.retry(now);
 }
 
 /// Only a confirmed image retries, so a failure here is one of its own.
-// uses-cert: stamp GOLD DE99-377A-85A1-A6BA
-void NetworkStart::retry(core::Instant<core::ms> now)
+// uses-cert: stamp GOLD 3248-0E64-9F03-E5F1
+void NetworkStart::retryStack(core::Instant<core::ms> now)
 {
-    if (policy_.verdict() != StackVerdict::RetryLater) {
-        return;
-    }
     policy_.schedule(now);
     if (!policy_.due(now)) {
         return;
@@ -69,7 +77,7 @@ void NetworkStart::retry(core::Instant<core::ms> now)
     policy_.schedule(now);
 }
 
-// uses-cert: stamp GOLD 9E61-39A5-DF66-3FE8
+// uses-cert: stamp GOLD E259-F41C-170E-8A21
 std::expected<void, BootError> NetworkStart::bringStackUp()
 {
     if (stackUp_) {
@@ -81,18 +89,19 @@ std::expected<void, BootError> NetworkStart::bringStackUp()
     });
 }
 
-/// A retry has no start order behind it: the Wi-Fi task is started here,
-/// between the station and the server.
-// uses-cert: stamp GOLD 1E9A-8602-7D35-28FE
+/// A retry has no start order behind it: the port is called here, after the
+/// server, whose failure does not hold the Wi-Fi task back.
+// uses-cert: stamp GOLD 1245-AEC8-DFF2-2C28
 std::expected<void, BootError> NetworkStart::serveWithStation()
 {
     return bringStackUp().and_then([this] {
-        services_.wifiTask.start(SetupAccess::Allowed);
-        return services_.http.start();
+        const auto served = services_.http.start();
+        services_.networkUp.start(SetupAccess::Allowed);
+        return served;
     });
 }
 
-// uses-cert: stamp GOLD CF38-4591-C40D-F61B
+// uses-cert: stamp GOLD 1910-1223-2E01-B8A5
 void NetworkStart::connectWifi()
 {
     const auto credentials = services_.credentials.read();
@@ -105,7 +114,7 @@ void NetworkStart::connectWifi()
 
 /// A stack that is up stays Started for an image on trial, whatever the
 /// server did.
-// uses-cert: stamp GOLD 85C6-061F-4621-FE1D
+// uses-cert: stamp GOLD 4596-8D06-E0FA-3311
 void NetworkStart::publish() noexcept
 {
     NetworkStackStatus status = NetworkStackStatus::Started;

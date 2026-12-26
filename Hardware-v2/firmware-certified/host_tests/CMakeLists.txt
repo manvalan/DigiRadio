@@ -158,6 +158,7 @@ add_library(boot_core
   ../components/boot_core/src/credential_presence.cpp
   ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/network_start.cpp
+  ../components/boot_core/src/app_server_retry.cpp
   ../components/boot_core/src/stack_retry_policy.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
@@ -5305,15 +5306,16 @@ target_link_libraries(safe_restart_upload_tests PRIVATE ble_maint
   recovery_shell GTest::gtest_main)
 add_test(NAME safe_restart_upload_tests COMMAND safe_restart_upload_tests)
 
-# ---- the starter of the Wi-Fi task, as main/ composes it ----
-add_executable(wifi_task_starter_tests
-  main_glue/wifi_task_starter_tests.cpp)
-target_include_directories(wifi_task_starter_tests PRIVATE
-  boot_shell ../main ../components/composition/include
-  ../components/recovery_shell/include)
-target_link_libraries(wifi_task_starter_tests PRIVATE boot_shell_fakes
-  setup_ap_policy GTest::gtest_main)
-add_test(NAME wifi_task_starter_tests COMMAND wifi_task_starter_tests)
+# ---- what starts with the network, as main/ composes it ----
+foreach(up_test network_up_starter application_network_up)
+  add_executable(${up_test}_tests main_glue/${up_test}_tests.cpp)
+  target_include_directories(${up_test}_tests PRIVATE
+    boot_core boot_shell ../main ../components/composition/include
+    ../components/recovery_shell/include)
+  target_link_libraries(${up_test}_tests PRIVATE boot_core boot_shell_fakes
+    setup_ap_policy GTest::gtest_main)
+  add_test(NAME ${up_test}_tests COMMAND ${up_test}_tests)
+endforeach()
 
 # ---- a network that does not start ----
 foreach(stack_test stack_retry_policy application_network)

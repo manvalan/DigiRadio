@@ -19,6 +19,7 @@ idf_component_register(SRCS "src/safe_image_scanner.cpp" "src/slot_info.cpp" "sr
         "src/credential_presence.cpp"
         "src/network_stack_status.cpp"
         "src/network_start.cpp"
+        "src/app_server_retry.cpp"
         "src/stack_retry_policy.cpp"
         "src/app_identity.cpp"
         "src/wifi_status.cpp"

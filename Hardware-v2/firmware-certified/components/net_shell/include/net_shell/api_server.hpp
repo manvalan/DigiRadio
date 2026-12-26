@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20A8-DBAF-82D2-6C83
+// uses-cert: stamp-file GOLD 92A2-5C58-7A32-34FF
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -17,6 +17,7 @@
 #include <span>
 
 #include "api/route_table.hpp"
+#include "boot/http_listener.hpp"
 #include "boot/boot_error.hpp"
 #include "boot/endpoint.hpp"
 #include "boot_shell/endpoint_route.hpp"
@@ -345,8 +346,8 @@ struct LongApiParts {
 };
 
 /// Serves every row of api::kApiRouteTable with its endpoint.
-// uses-cert: stamp GOLD D7ED-F123-6F65-230B
-class ApiServer {
+// uses-cert: stamp GOLD 3D3A-F365-D308-0631
+class ApiServer final : public boot::IHttpListener {
 public:
     /// Uses the seam, the endpoints and the long parts, which must outlive
     /// the server.
@@ -354,8 +355,9 @@ public:
               const LongApiParts& parts);
 
     /// Registers the routes on the listening server. Stops at the first
-    /// refusal and answers ListenFailed.
-    [[nodiscard]] std::expected<void, boot::BootError> start();
+    /// refusal and answers ListenFailed; a later call resumes at that row,
+    /// since the server refuses a route it already has.
+    [[nodiscard]] std::expected<void, boot::BootError> start() override;
 
     /// True once at least one request of the API has been answered.
     [[nodiscard]] bool isServing() const noexcept;
@@ -368,6 +370,8 @@ private:
     SlideRoute slide_;
     std::array<StaticPageRoute, api::kPageRouteCount> pages_;
     std::array<LongRoute, api::kLongRouteCount> longRoutes_;
+    /// Rows of the tables registered so far.
+    std::size_t registered_ = 0;
 };
 
 }  // namespace net_shell

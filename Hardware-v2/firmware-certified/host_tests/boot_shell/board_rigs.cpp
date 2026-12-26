@@ -32,7 +32,7 @@ RecordRig::RecordRig()
 /// Nothing set: the link is down and the clock reads zero.
 RuntimeRig::RuntimeRig() = default;
 
-// uses-cert: stamp GOLD 1AA9-F05E-53B3-3053
+// uses-cert: stamp GOLD 4B85-3FFF-935B-6E5E
 NetworkRig::NetworkRig(fakes::CallLog& log)
     : stack(log),
       credentials(log),

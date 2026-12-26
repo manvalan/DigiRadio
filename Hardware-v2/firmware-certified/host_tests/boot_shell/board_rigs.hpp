@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDF5-72D7-9C4D-CF05
+// uses-cert: stamp-file GOLD 7F3B-01AE-9EF0-E21D
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -126,7 +126,7 @@ struct StartCells {
 };
 
 /// Fakes of the network start, writing to the shared call log.
-// uses-cert: stamp GOLD F4D0-5A95-2420-9D30
+// uses-cert: stamp GOLD 73E3-5027-743F-B7CA
 struct NetworkRig : StartCells {
     /// Builds the fakes over the log.
     explicit NetworkRig(fakes::CallLog& log);
@@ -139,8 +139,8 @@ struct NetworkRig : StartCells {
     fakes::FakeWifi wifi;
     /// Fake HTTP listener.
     fakes::FakeHttpListener listener;
-    /// Starter of the Wi-Fi task.
-    fakes::FakeWifiTaskStart wifiTask;
+    /// What starts with the network.
+    fakes::FakeNetworkUpStart wifiTask;
     /// Stored ways into the board: some, unless a test says otherwise.
     fakes::FakeWaysIn waysIn;
 };

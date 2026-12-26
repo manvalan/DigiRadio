@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F795-29FA-A2B6-7B48
+// uses-cert: stamp-file GOLD D06B-715C-8E55-18FD
 /// @file
 /// Implementation of the fake HTTP server seam of the boot-shell tests.
 #include "fake_esp_http_api.hpp"
@@ -141,13 +141,16 @@ boot_shell::EspResult<void> FakeEspHttpApi::start(std::uint16_t port)
     return {};
 }
 
-// uses-cert: stamp GOLD B8EC-523C-AEDC-EBA3
+// uses-cert: stamp GOLD 35A8-FB42-3352-763E
 boot_shell::EspResult<void> FakeEspHttpApi::registerRoute(
     std::string_view path, boot::HttpMethod method,
     boot_shell::IEspHttpHandler& handler)
 {
     if (state.faults.route != boot_shell::kEspOk) {
         return std::unexpected(state.faults.route);
+    }
+    if (state.faults.routeSlots == state.routes.size()) {
+        return std::unexpected(boot_shell::kEspFail);
     }
     state.routes.push_back(HttpState::Route{std::string(path), method,
                                             &handler});

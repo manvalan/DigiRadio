@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C777-8824-1830-C1A8
+// uses-cert: stamp-file GOLD 5E6C-7C1F-2C39-CD25
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -61,9 +61,9 @@ boot_shell::RecordSources recordSources(
 
 /// Collaborators of the network start: the stack, the stored credentials,
 /// the station and the server.
-// uses-cert: stamp GOLD 48E4-20A9-0D97-0B14
+// uses-cert: stamp GOLD 5D11-B530-E14D-4042
 boot::NetworkServices networkServices(const SupervisionParts& parts,
-                                      boot::IWifiTaskStart& wifiTask)
+                                      boot::INetworkUpStart& wifiTask)
 {
     return boot::NetworkServices{
         parts.link.network, parts.maintenance.stores.credentials,
@@ -106,11 +106,11 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 }
 
 /// Every collaborator of the boot path.
-// uses-cert: stamp GOLD 7A1E-C5FA-F985-E057
+// uses-cert: stamp GOLD 7CE5-A817-0D54-1D0F
 boot::Services bootServices(const SupervisionParts& parts,
                             boot::IHealthSource& health,
                             Confirmation& confirmation,
-                            boot::IWifiTaskStart& wifiTask)
+                            boot::INetworkUpStart& wifiTask)
 {
     return boot::Services{
         parts.persistence.guard,
@@ -405,13 +405,12 @@ void runPlatformSteps(Board& board)
     registerDspCheck(board);
 }
 
-/// Builds the power side from the outcome of the charger start-up, then
-/// starts the services task that ticks it and adds the API routes to the
-/// boot server, which the start order started. The guard let the boot
-/// continue. U3 is looked at before the services task, which watches it.
-/// The alert line is made an input first: R11 pulls it up. The restart after
-/// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD FE5D-C022-0301-9891
+/// Builds the power side from the charger start-up, starts the services task
+/// that ticks it and hands the API to the port that adds its routes once the
+/// network is up. The guard let the boot continue. U3 is looked at before
+/// that task, which watches it. The alert line is made an input first: R11
+/// pulls it up. A failed rejection gets the mute before confirm starts.
+// uses-cert: stamp GOLD BE84-8283-0C18-C411
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -432,7 +431,8 @@ void startServices(Board& board)
     services.loop.start(board.base.link, board.supervision.run);
     static_cast<void>(services.task.start());
     static_cast<void>(services.upkeep.longWork.worker.start());
-    static_cast<void>(services.api.server.start());
+    board.supervision.wifi.starter.serveApp(
+        {services.api.server, board.base.maintenance.start.stackStatus});
 }
 
 /// The confirm task, the end of the boot for the analog preset and, from

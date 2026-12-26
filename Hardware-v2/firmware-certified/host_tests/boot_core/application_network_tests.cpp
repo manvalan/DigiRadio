@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 502E-CD14-7932-4240
+// uses-cert: stamp-file GOLD CEA8-3933-2AF4-7EFD
 /// @file
 /// Host tests of a network that does not start: a confirmed image stays and
 /// retries from the failed step, an image on trial leaves as before.
@@ -118,9 +118,9 @@ TEST_F(ApplicationNetworkTest, NoRetryBeforeTheDelay)
     EXPECT_EQ(log_.countOf("stack.start"), 1U);
 }
 
-/// At the delay: the stack, the station, its task, then the server.
-// uses-cert: stamp GOLD C243-44FC-1F0C-42E9
-TEST_F(ApplicationNetworkTest, RetryAtDueStartsStackThenWifiThenHttp)
+/// At the delay: the stack, the station, the server, then the port.
+// uses-cert: stamp GOLD B5D5-5ACE-A292-EA83
+TEST_F(ApplicationNetworkTest, RetryAtDueStartsStackThenHttpThenTask)
 {
     network_.stack.failStart();
     auto app = application();
@@ -129,7 +129,7 @@ TEST_F(ApplicationNetworkTest, RetryAtDueStartsStackThenWifiThenHttp)
     static_cast<void>(app.confirmTick(at(kFirstRetry)));
     EXPECT_EQ(log_.countOf("stack.start"), 2U);
     EXPECT_LT(log_.indexOf("wifi.connect"), log_.indexOf("wifiTask.start"));
-    EXPECT_LT(log_.indexOf("wifiTask.start"), log_.indexOf("http.start"));
+    EXPECT_LT(log_.indexOf("http.start"), log_.indexOf("wifiTask.start"));
     EXPECT_EQ(network_.stackStatus.get(), NetworkStackStatus::Started);
 }
 

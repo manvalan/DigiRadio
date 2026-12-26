@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 145B-2346-45A0-B429
+// uses-cert: stamp-file GOLD 85CC-82CB-29F2-9DDB
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -19,7 +19,7 @@
 #include "boot/confirm_consent.hpp"
 #include "boot/confirm_progress.hpp"
 #include "boot/network_stack.hpp"
-#include "boot/wifi_task_start.hpp"
+#include "boot/network_up_start.hpp"
 #include "boot/body_reader.hpp"
 #include "boot/boot_control.hpp"
 #include "boot/boot_loop_guard.hpp"
@@ -447,16 +447,16 @@ private:
     bool failing_ = false;
 };
 
-/// Starter of the Wi-Fi task that records each call.
-// uses-cert: stamp GOLD 3A6F-A6DA-6CD6-6BD2
-class FakeWifiTaskStart : public boot::IWifiTaskStart {
+/// Port of what starts with the network, that records each call.
+// uses-cert: stamp GOLD 7F7F-E1E9-4FFD-5BD6
+class FakeNetworkUpStart : public boot::INetworkUpStart {
 public:
     /// Binds the starter to the shared call log.
-    // uses-cert: stamp GOLD B098-A79D-8949-9F12
-    explicit FakeWifiTaskStart(CallLog& log) noexcept : log_(log) {}
+    // uses-cert: stamp GOLD 5FEE-07BD-0DD2-70D7
+    explicit FakeNetworkUpStart(CallLog& log) noexcept : log_(log) {}
 
     /// Records the call, and whether the access point stays dormant.
-    // uses-cert: stamp GOLD 4FE3-62D3-FAB9-1E31
+    // uses-cert: stamp GOLD D563-B644-5830-3DC7
     void start(boot::SetupAccess access) override
     {
         log_.record(access == boot::SetupAccess::Dormant

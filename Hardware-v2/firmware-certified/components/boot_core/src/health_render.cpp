@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 300F-C330-B15E-5304
+// uses-cert: stamp-file GOLD 446A-9DD1-6AF1-622C
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -259,14 +259,17 @@ std::string chipsText(const ChipStates& chips)
     return json.str();
 }
 
-/// Writes "network": the state of the stack and its failed starts.
-// uses-cert: stamp GOLD EA7E-8065-C555-A5D5
+/// Writes "network": the state of the stack, its failed starts and the
+/// application server.
+// uses-cert: stamp GOLD A403-6F85-619B-C25F
 void addNetwork(JsonObjectBuilder& json, const NetworkStackReport& stack)
 {
     JsonObjectBuilder network;
     network.addText(kJsonStackField,
                     nameOf(kNetworkStackStatusNames, stack.status));
     network.addNumber(kJsonStackAttemptsField, stack.attempts.value());
+    network.addText(kJsonAppServerField,
+                    nameOf(kAppServerStatusNames, stack.appServer));
     json.addLiteral(kJsonNetworkField, network.str());
 }
 
