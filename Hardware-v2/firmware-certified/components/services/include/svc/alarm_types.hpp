@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A36F-B325-FABE-B372
+// uses-cert: stamp-file GOLD 2849-C55F-E673-1E7A
 /// @file
 /// The values of an alarm, each valid by construction.
 #pragma once
@@ -20,7 +20,6 @@ enum class AlarmError : std::uint8_t {
     BadHour,
     BadMinute,
     BadDays,
-    MissingStation,
     BadStation,
     BadVolume,
     BadDuration,
