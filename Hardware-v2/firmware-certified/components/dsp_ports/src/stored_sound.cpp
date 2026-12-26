@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 27E4-7DD5-C97A-5F6D
+// uses-cert: stamp-file GOLD B511-4336-E41D-02DB
 /// @file
 /// From the records to the sound, and from the sound to its record.
 
@@ -97,6 +97,20 @@ void takeOutput(const SoundSources& sources, dsp::MixerOutput output,
     }
 }
 
+/// The scene the record keeps: the stored one while an input of it is kept
+/// closed, else the one playing, by name or whole.
+// uses-cert: stamp GOLD 136C-905F-5DA8-338A
+dsp::ActiveScene sceneToKeep(const dsp::PlayingSound& playing)
+{
+    if (playing.withheld) {
+        return playing.withheld->recorded;
+    }
+    if (playing.named) {
+        return *playing.named;
+    }
+    return dsp::CustomScene::of(playing.scene);
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD AF40-64BD-6041-B5A3
@@ -135,12 +149,10 @@ StartSound startSound(const SoundSources& sources)
     return start;
 }
 
-// uses-cert: stamp GOLD ECF3-E151-A6AE-26C3
+// uses-cert: stamp GOLD 4A1C-2665-84BC-C528
 dsp::ActiveSoundState activeStateOf(const dsp::PlayingSound& playing)
 {
-    const dsp::ActiveScene scene = playing.named
-        ? dsp::ActiveScene{*playing.named}
-        : dsp::ActiveScene{dsp::CustomScene::of(playing.scene)};
+    const dsp::ActiveScene scene = sceneToKeep(playing);
     const dsp::ActiveCurve curve = playing.preset
         ? dsp::ActiveCurve{*playing.preset}
         : dsp::ActiveCurve{playing.curve};

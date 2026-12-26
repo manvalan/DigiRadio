@@ -3133,6 +3133,7 @@ add_executable(dsp_ports_tests
   dsp_ports/selectable_inputs_tests.cpp
   dsp_ports/mix_scene_store_tests.cpp
   dsp_ports/active_sound_store_tests.cpp
+  dsp_ports/start_withheld_tests.cpp
   dsp_ports/stored_sound_tests.cpp
   dsp_ports/eq_preset_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB03-3E44-8794-B78A
+// uses-cert: stamp-file GOLD 4704-763E-CB8A-272E
 /// @file
 /// The active sound into its record.
 
@@ -7,6 +7,7 @@
 #include <cstddef>
 
 #include "boot/json_writer.hpp"
+#include "dsp/mixer_names.hpp"
 #include "dsp_ports/sound_health_constants.hpp"
 #include "dsp_ports/stored_sound.hpp"
 
@@ -23,9 +24,20 @@ std::string_view recordsWord(StoredCondition worst)
         : kStoredWords[static_cast<std::size_t>(worst)];
 }
 
+/// Names the input the start keeps closed, if there is one.
+// uses-cert: stamp GOLD 4E3C-AB04-03E7-2E80
+void addClosedInput(boot::JsonObjectBuilder& json,
+                    const std::optional<dsp::PlayingSound>& playing)
+{
+    if (playing && playing->withheld) {
+        json.addText(kSoundClosedInputField,
+                     dsp::nameOf(playing->withheld->input));
+    }
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD F270-0B09-C030-6C30
+// uses-cert: stamp GOLD 6373-10EE-A89B-143A
 void ActiveSoundKeeper::tick(core::Instant<core::ms> now)
 {
     // Asked before the store reads again, so that no failure goes unseen.
@@ -37,7 +49,7 @@ void ActiveSoundKeeper::tick(core::Instant<core::ms> now)
     store_.tick(now);
 }
 
-// uses-cert: stamp GOLD F190-BB5C-F3BC-92C0
+// uses-cert: stamp GOLD CC07-0BF2-D923-231C
 void ActiveSoundKeeper::offer(
     const dsp::ActiveSoundState& state, core::Instant<core::ms> now)
 {
@@ -55,13 +67,13 @@ void ActiveSoundKeeper::offer(
     static_cast<void>(store_.take(state, now));
 }
 
-// uses-cert: stamp GOLD 040B-42A0-4E0A-7FE3
+// uses-cert: stamp GOLD 734E-45CE-F84B-2B38
 boot::SectionName ActiveSoundKeeper::name() const
 {
     return boot::SectionName::fixed(kSoundPartName);
 }
 
-// uses-cert: stamp GOLD 4D82-24BE-E62A-DA3C
+// uses-cert: stamp GOLD 8A4C-2502-2C19-4CC9
 std::optional<boot::SectionValue> ActiveSoundKeeper::renderValue() const
 {
     const ActiveSoundStatus status = store_.status();
@@ -71,6 +83,7 @@ std::optional<boot::SectionValue> ActiveSoundKeeper::renderValue() const
     json.addText(kSoundWriteField,
         kActiveWriteWords[static_cast<std::size_t>(status.write)]);
     json.addText(kSoundRecordsField, recordsWord(records_.worst()));
+    addClosedInput(json, snapshot_.sound());
     return boot::sectionValueOrNone(json.str());
 }
 

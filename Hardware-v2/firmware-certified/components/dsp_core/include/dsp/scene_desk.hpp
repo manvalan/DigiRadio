@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41F1-C8CB-5D8F-CD59
+// uses-cert: stamp-file GOLD A215-7662-5E96-D834
 /// @file
 /// Carries out the mixer, equalizer and output commands on the sound that
 /// plays. It is the one owner of that sound.
@@ -41,7 +41,7 @@ struct SceneDeskPorts {
 };
 
 /// Belongs to the task that owns the bus.
-// uses-cert: stamp GOLD ADA2-3942-DFC2-3065
+// uses-cert: stamp GOLD E5C2-EDC1-FF51-3280
 class SceneDesk {
 public:
     /// The factory sound: the radio scene, no correction, optical off.
@@ -63,7 +63,8 @@ public:
 
     /// Takes the stored sound, before the task starts. Writes nothing. The
     /// input of the saved source is the one heard: it is open in the scene,
-    /// and alone when the stored scene does not have it.
+    /// and alone when the stored scene does not have it. A stored input that
+    /// the inputs do not admit stays closed; see PlayingSound::withheld.
     void seed(const SoundSeed& sound);
 
     /// Call after each download: writes the sound held on the program, with
@@ -106,6 +107,15 @@ private:
         MixScene strips;
     };
 
+    /// Where the strips come from.
+    // uses-cert: stamp GOLD B514-267D-82EA-CA3A
+    struct Origin {
+        /// The scene last applied by name.
+        std::optional<Named> named;
+        /// What the start kept closed.
+        std::optional<WithheldInput> withheld;
+    };
+
     std::expected<void, DspError> apply(const EditScene& wanted);
     std::expected<void, DspError> apply(const RecallScene& wanted);
     std::expected<void, DspError> write(const MixScene& wanted);
@@ -113,7 +123,7 @@ private:
 
     SceneDeskPorts ports_;
     scene::ScenePlayback playback_;
-    std::optional<Named> named_;
+    Origin origin_;
     Optical optical_;
     Corrections corrections_;
     SourceIndex source_ = SourceIndex::Radio;

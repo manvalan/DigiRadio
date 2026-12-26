@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD B22A-968D-E374-F133
+// uses-cert: stamp-file GOLD A67D-1B25-DBCD-C21C
 /// @file
 /// The sound the program plays, as the DSP task publishes it.
 #pragma once
 
 #include <optional>
 
+#include "dsp/active_sound_state.hpp"
 #include "dsp/eq_curve.hpp"
 #include "dsp/eq_preset.hpp"
 #include "dsp/mix_scene.hpp"
@@ -22,8 +23,18 @@ struct OpticalWish {
     bool refused = false;
 };
 
+/// A stored input that may not be used, kept closed since the start.
+// uses-cert: stamp GOLD C128-0AD7-70CF-9594
+struct WithheldInput {
+    /// The first such input.
+    MixerInput input;
+    /// The scene as stored, which the record keeps until a person changes
+    /// the strips.
+    ActiveScene recorded;
+};
+
 /// Scene, curve and what they come from.
-// uses-cert: stamp GOLD DF1C-9E79-AC74-2593
+// uses-cert: stamp GOLD 6787-8A9C-107C-93A1
 struct PlayingSound {
     /// Every strip; the level of the speaker is not held here.
     mixer::MixScene scene;
@@ -37,6 +48,8 @@ struct PlayingSound {
     std::optional<PresetId> preset;
     /// The optical output as wanted.
     OpticalWish optical;
+    /// What the start kept closed, until a person changes the strips.
+    std::optional<WithheldInput> withheld{};
 };
 
 }  // namespace dsp

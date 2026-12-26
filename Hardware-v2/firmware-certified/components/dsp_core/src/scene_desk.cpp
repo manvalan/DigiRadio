@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3D5-DE15-2E20-D4E5
+// uses-cert: stamp-file GOLD F66A-989C-71BF-7AE3
 /// @file
 /// The commands on the sound that plays.
 
@@ -165,6 +165,69 @@ MixScene heardThrough(const ListeningDesk& desk, const SoundSeed& sound)
         input, {*ChannelGain::make(tenths), MuteState::Passing});
 }
 
+/// The strips with what may not be used closed.
+// uses-cert: stamp GOLD 9436-1DD5-A954-8789
+struct Admitted {
+    MixScene scene;
+    std::optional<MixerInput> withheld;
+};
+
+/// `stored` with every input that may not be opened closed: the rule of a
+/// recalled scene, applied to one with no input open.
+// uses-cert: stamp GOLD 24AF-8C72-47CE-DA19
+Admitted admittedOf(
+    const MixScene& stored, const IInputAvailability& inputs)
+{
+    Admitted result{stored, std::nullopt};
+    const MixScene silent = inputsClosed(stored);
+    auto admitted = scene::SceneRules::admits(silent, result.scene, inputs);
+    while (!admitted) {
+        const MixerInput input =
+            std::get<scene::InputNotSelectable>(admitted.error()).input;
+        InputStrip strip = result.scene.input(input);
+        strip.level = kClosedChannel;
+        result.scene = result.scene.withInput(input, strip);
+        result.withheld = result.withheld.value_or(input);
+        admitted = scene::SceneRules::admits(silent, result.scene, inputs);
+    }
+    return result;
+}
+
+/// What the record keeps while an input of the stored sound is closed.
+// uses-cert: stamp GOLD C156-CEB3-931E-6FFE
+std::optional<WithheldInput> withheldOf(
+    std::optional<MixerInput> input, const SoundSeed& sound)
+{
+    if (!input) {
+        return std::nullopt;
+    }
+    const ActiveScene recorded = sound.named
+        ? ActiveScene{*sound.named}
+        : ActiveScene{CustomScene::of(sound.scene)};
+    return WithheldInput{*input, recorded};
+}
+
+/// What the desk starts from.
+// uses-cert: stamp GOLD 44D5-A6ED-CA70-D07C
+struct Start {
+    MixScene strips;
+    std::optional<WithheldInput> withheld;
+};
+
+/// The stored sound as it may start: what may not be used closed, the saved
+/// source heard and the optical output as wished.
+// uses-cert: stamp GOLD 4A54-9FB9-2EFD-C906
+Start startOf(const SceneDeskPorts& ports, const SoundSeed& sound)
+{
+    // Keeps the level given to each input, also to a closed one.
+    ports.desk.adopt(sound.scene);
+    const Admitted admitted = admittedOf(sound.scene, ports.inputs);
+    SoundSeed usable = sound;
+    usable.scene = admitted.scene;
+    return {withOptical(heardThrough(ports.desk, usable), sound.optical),
+            withheldOf(admitted.withheld, sound)};
+}
+
 /// A new program holds flat stages: only the others are written.
 // uses-cert: stamp GOLD 6228-7282-B6A9-E7E4
 Done loadChanged(const SceneDeskPorts& ports, const Corrections& kept)
@@ -225,18 +288,18 @@ Done moveTo(const SceneDeskPorts& ports, scene::ScenePlayback& playback,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 84B0-2E85-9E70-93F1
+// uses-cert: stamp GOLD D78F-0F51-93CB-71BD
 SceneDesk::SceneDesk(const SceneDeskPorts& ports)
     : ports_(ports),
       playback_(ports.writers),
-      named_(Named{FactoryScene::Radio, ports.desk.scene()}),
+      origin_{Named{FactoryScene::Radio, ports.desk.scene()}, std::nullopt},
       corrections_{SpeakerCorrection::flat(MixerOutput::BtSpeaker),
                    SpeakerCorrection::flat(MixerOutput::Toslink),
                    SpeakerCorrection::flat(MixerOutput::Esp32)}
 {
 }
 
-// uses-cert: stamp GOLD 8CA4-A681-E9E7-FB0B
+// uses-cert: stamp GOLD D914-9DE8-259E-85AB
 std::expected<void, DspError> SceneDesk::run(const MixCommand& command)
 {
     return readyOf(ports_, playback_).and_then([this, &command] {
@@ -256,7 +319,7 @@ std::expected<void, DspError> SceneDesk::run(const MixCommand& command)
     });
 }
 
-// uses-cert: stamp GOLD 23A9-D611-C5AC-E317
+// uses-cert: stamp GOLD B7C5-FB4F-340C-8E90
 std::expected<void, DspError> SceneDesk::listen(SourceIndex source)
 {
     return playback_.settle().and_then([this, source] {
@@ -271,35 +334,37 @@ std::expected<void, DspError> SceneDesk::listen(SourceIndex source)
     });
 }
 
-// uses-cert: stamp GOLD EE89-B56E-907A-DEA5
+// uses-cert: stamp GOLD 1EBC-4B8B-1831-89B2
 PlayingSound SceneDesk::playing() const
 {
     const MixScene strips = ports_.desk.scene();
+    const std::optional<Named>& named = origin_.named;
     const bool kept =
-        named_ && named_->strips == withWaiting(strips, optical_.waiting);
+        named && named->strips == withWaiting(strips, optical_.waiting);
     return {strips,
-            kept ? std::optional{named_->id} : std::nullopt,
+            kept ? std::optional{named->id} : std::nullopt,
             ports_.desk.listened(), ports_.features.curve(),
-            ports_.features.preset(), {optical_.wanted, optical_.refused}};
+            ports_.features.preset(), {optical_.wanted, optical_.refused},
+            origin_.withheld};
 }
 
-// uses-cert: stamp GOLD 094E-81E4-A9CD-A62C
+// uses-cert: stamp GOLD AEB9-C632-1310-2495
 void SceneDesk::seed(const SoundSeed& sound)
 {
-    ports_.desk.adopt(sound.scene);
-    const MixScene strips =
-        withOptical(heardThrough(ports_.desk, sound), sound.optical);
-    ports_.desk.adopt(strips);
+    const Start start = startOf(ports_, sound);
+    ports_.desk.adopt(start.strips);
     ports_.features.seed(sound.curve, sound.preset);
-    if (sound.named) {
-        named_ = Named{*sound.named, strips};
+    origin_.withheld = start.withheld;
+    // With an input closed the strips are no longer those of the name.
+    if (sound.named && !start.withheld) {
+        origin_.named = Named{*sound.named, start.strips};
     }
     optical_.wanted = sound.optical;
     corrections_ = sound.corrections;
     source_ = sound.source;
 }
 
-// uses-cert: stamp GOLD 8F36-AF9A-B192-6B19
+// uses-cert: stamp GOLD 872A-DE8C-F8F7-DDE5
 std::expected<void, DspError> SceneDesk::restore()
 {
     const MixScene wanted = ports_.desk.scene();
@@ -320,7 +385,7 @@ std::expected<void, DspError> SceneDesk::restore()
 
 /// The saved source first, so that the radio only ever closes; then the
 /// strips, with the optical output closed.
-// uses-cert: stamp GOLD FEED-9F78-8781-A6D3
+// uses-cert: stamp GOLD 269F-C22F-B6B9-3A43
 std::expected<void, DspError> SceneDesk::write(const MixScene& wanted)
 {
     const Done crossed = source_ == SourceIndex::Radio
@@ -336,7 +401,7 @@ std::expected<void, DspError> SceneDesk::write(const MixScene& wanted)
 
 /// Switches the optical output that waited. One that may not be switched
 /// on stays off and muted.
-// uses-cert: stamp GOLD DB31-8B8A-C81C-F8BA
+// uses-cert: stamp GOLD 37B7-413C-BF64-8026
 void SceneDesk::relight()
 {
     if (!optical_.waiting) {
@@ -359,7 +424,7 @@ void SceneDesk::relight()
     }
 }
 
-// uses-cert: stamp GOLD C073-AEEA-9C24-B238
+// uses-cert: stamp GOLD 7D71-F5AB-2A31-86AF
 void SceneDesk::retryOptical()
 {
     if (optical_.due && optical_.open && readyOf(ports_, playback_)) {
@@ -367,7 +432,7 @@ void SceneDesk::retryOptical()
     }
 }
 
-// uses-cert: stamp GOLD E469-B758-AB8C-704A
+// uses-cert: stamp GOLD 5A9A-BA0B-110A-BE98
 std::expected<void, DspError> SceneDesk::apply(const EditScene& wanted)
 {
     const std::span<const scene::SceneChange> changes = wanted.changes;
@@ -379,6 +444,7 @@ std::expected<void, DspError> SceneDesk::apply(const EditScene& wanted)
     }
     return moveTo(ports_, playback_, {outcome->scene, outcome->steps})
         .transform([this, changes] {
+            origin_.withheld.reset();
             if (const auto asked = powerAsked(changes)) {
                 optical_ = {*asked, std::nullopt, optical_.open};
             }
@@ -389,7 +455,7 @@ std::expected<void, DspError> SceneDesk::apply(const EditScene& wanted)
         });
 }
 
-// uses-cert: stamp GOLD ACF2-E14A-1321-AD1C
+// uses-cert: stamp GOLD 835F-35C0-1778-EE4F
 std::expected<void, DspError> SceneDesk::apply(const RecallScene& wanted)
 {
     const MixScene target =
@@ -405,7 +471,8 @@ std::expected<void, DspError> SceneDesk::apply(const RecallScene& wanted)
         if (optical_.waiting) {
             optical_.waiting = target.output(MixerOutput::Toslink).mute;
         }
-        named_ = Named{wanted.id, withWaiting(target, optical_.waiting)};
+        origin_ = {Named{wanted.id, withWaiting(target, optical_.waiting)},
+                   std::nullopt};
     });
 }
 

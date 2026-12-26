@@ -1,0 +1,163 @@
+// uses-cert: stamp-file GOLD 60B8-2356-1FFD-DE74
+/// @file
+/// A stored sound with an input open that may not be used, from its record
+/// through the DSP task on a fake chip and back to the keeper.
+
+#include <gtest/gtest.h>
+
+#include <string>
+
+#include "dsp/factory_presets.hpp"
+#include "dsp/factory_scenes.hpp"
+#include "dsp_ports/active_sound_keeper.hpp"
+#include "dsp_ports/selectable_inputs.hpp"
+#include "dsp_ports/stored_sound.hpp"
+#include "instant_at.hpp"
+#include "dsp_ports/sound_store_constants.hpp"
+#include "services/fake_key_value_store.hpp"
+#include "sound_store_test_constants.hpp"
+#include "svc/source_selectability.hpp"
+#include "task_bench.hpp"
+
+namespace {
+
+namespace mixer = dsp::mixer;
+using sound_store_test::kStart;
+using test_time::at;
+
+/// The strips of the radio with the Bluetooth input open beside it.
+// uses-cert: stamp GOLD CE92-7CFD-7BCD-1AD4
+mixer::MixScene radioAndBluetooth()
+{
+    return mixer::factoryScene(mixer::FactoryScene::Radio).withInput(
+        dsp::MixerInput::Bluetooth,
+        {mixer::kUnityChannel, dsp::MuteState::Passing});
+}
+
+/// A radio started from a record of that scene, the module sending sound.
+// uses-cert: stamp GOLD 20D0-570D-D72E-97E0
+struct StartedFromRecord {
+    // uses-cert: stamp GOLD 44FE-55AB-C8CE-A970
+    explicit StartedFromRecord(const dsp::ActiveScene& scene =
+        dsp::CustomScene::of(radioAndBluetooth()))
+    {
+        const dsp::ActiveSoundState saved{
+            scene, dsp::FactoryPreset::Neutral, mixer::OutputPower::Off};
+        active.load();
+        EXPECT_TRUE(active.take(saved, at(kStart)));
+        active.tick(at(kStart) + dsp_ports::kActiveSoundWriteDelay);
+        EXPECT_EQ(store.state().writes, 1U);
+        bench.sound.mixing.available.real = &inputs;
+        bench.sound.mixing.scenes.seed(dsp_ports::startSound(
+            {active, records.scenes, records.presets, records.outputs,
+             dsp::SourceIndex::Radio}).sound);
+        bench.task.tick();
+    }
+
+    /// The keeper sees the sound and stays quiet long enough to write.
+    // uses-cert: stamp GOLD 48D0-DE77-9DEC-6768
+    void later()
+    {
+        keeper.tick(at(kStart));
+        keeper.tick(at(kStart) + dsp_ports::kActiveSoundWriteDelay);
+    }
+
+    /// Whether the health part of the sound holds that text.
+    // uses-cert: stamp GOLD 2DA5-3144-EE11-99E2
+    bool healthSays(const std::string& text) const
+    {
+        const auto value = keeper.renderValue();
+        return value && value->text().find(text) != std::string_view::npos;
+    }
+
+    station_test::FakeKeyValueStore store;
+    dsp_ports::ActiveSoundStore active{store};
+    dsp_ports::SoundRecords records{store};
+    dsp_ports::SelectableInputs inputs{svc::kRoleSelectability};
+    dsp::test::TaskBench bench;
+    dsp_ports::ActiveSoundKeeper keeper{bench.snapshot, active, records};
+};
+
+/// The level the playing sound has for the input.
+// uses-cert: stamp GOLD 0DFF-D617-A513-37A1
+mixer::ChannelGain levelOf(const StartedFromRecord& rig,
+                           dsp::MixerInput input)
+{
+    return rig.bench.snapshot.sound()->scene.input(input).level;
+}
+
+}  // namespace
+
+/// The input that may not be used starts closed; the rest plays as saved.
+// uses-cert: stamp GOLD 8FEB-261F-0E34-0623
+TEST(StartWithheld, TheUnavailableInputStartsClosedAndTheRestIsApplied)
+{
+    const StartedFromRecord rig;
+
+    EXPECT_TRUE(mixer::isClosed(levelOf(rig, dsp::MixerInput::Bluetooth)));
+    EXPECT_EQ(levelOf(rig, dsp::MixerInput::Radio), mixer::kUnityChannel);
+}
+
+/// The record is left for the first save of a person, and health says which
+/// input was closed.
+// uses-cert: stamp GOLD 126A-F706-6E25-48F2
+TEST(StartWithheld, TheRecordIsNotRewrittenAndHealthSaysWhy)
+{
+    StartedFromRecord rig;
+    const auto writes = rig.store.state().writes;
+
+    rig.later();
+
+    EXPECT_EQ(rig.store.state().writes, writes);
+    EXPECT_TRUE(rig.healthSays(R"("closed_input":"bluetooth")"));
+}
+
+/// A change of a person replaces the record, and health stops saying it.
+// uses-cert: stamp GOLD BF10-41B4-02C3-A5B9
+TEST(StartWithheld, TheFirstChangeOfAPersonIsRecorded)
+{
+    StartedFromRecord rig;
+    const auto writes = rig.store.state().writes;
+
+    ASSERT_TRUE(rig.bench.served(mixer::MixCommand{mixer::EditScene{
+        {mixer::scene::SetInputLevel{
+            dsp::MixerInput::Esp32, mixer::kUnityChannel}}}}));
+    rig.later();
+
+    EXPECT_GT(rig.store.state().writes, writes);
+    EXPECT_FALSE(rig.healthSays("closed_input"));
+}
+
+/// A curve is not a change of the strips: the stored scene is kept.
+// uses-cert: stamp GOLD D792-0531-850D-594D
+TEST(StartWithheld, AChangeOfTheCurveKeepsTheStoredScene)
+{
+    StartedFromRecord rig;
+    const auto stored = rig.active.state().scene;
+    const auto rock = dsp::factoryCurve(dsp::FactoryPreset::Rock);
+
+    ASSERT_TRUE(rig.bench.served(mixer::MixCommand{
+        mixer::ShapeEq{rock, dsp::FactoryPreset::Rock}}));
+    rig.later();
+
+    EXPECT_EQ(rig.active.state().scene, stored);
+    EXPECT_TRUE(rig.healthSays("closed_input"));
+}
+
+/// A scene stored by name keeps its name in the record, while the radio
+/// does not say that it plays it.
+// uses-cert: stamp GOLD 6E5D-A52A-8B84-9FAB
+TEST(StartWithheld, ANamedSceneKeepsItsNameInTheRecordOnly)
+{
+    const dsp::ActiveScene stored{
+        mixer::SceneId{mixer::FactoryScene::Bluetooth}};
+    StartedFromRecord rig{stored};
+    const auto writes = rig.store.state().writes;
+
+    rig.later();
+
+    EXPECT_EQ(rig.store.state().writes, writes);
+    EXPECT_EQ(rig.active.state().scene, stored);
+    EXPECT_FALSE(rig.bench.snapshot.sound()->named.has_value());
+    EXPECT_TRUE(rig.healthSays(R"("closed_input":"bluetooth")"));
+}
