@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DDB-4E1C-CBDD-57C9
+// uses-cert: stamp-file GOLD C884-C484-803D-1B6C
 /// @file
 /// Tests of HttpServer on the fake HTTP seam: the routes, the listening
 /// state, and the served-request rule behind isResponding().
@@ -195,6 +195,20 @@ TEST_F(HttpServerFixture, ARetryNeverStartsTheServerTwice)
     ASSERT_TRUE(server_.start().has_value());
 
     EXPECT_EQ(http_.state.starts, 1U);
+}
+
+/// A start after a whole one succeeds and asks the seam for nothing: there
+/// is no stop, so the server still listens with all its routes.
+// uses-cert: stamp GOLD 6F81-7102-D629-64EE
+TEST_F(HttpServerFixture, AStartedServerIsNeverStartedAgain)
+{
+    ASSERT_TRUE(server_.start().has_value());
+    const auto routes = http_.state.routes.size();
+
+    ASSERT_TRUE(server_.start().has_value());
+
+    EXPECT_EQ(http_.state.starts, 1U);
+    EXPECT_EQ(http_.state.routes.size(), routes);
 }
 
 /// A server that never listened is started again.

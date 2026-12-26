@@ -28,7 +28,7 @@
       "gold": 4763
     },
     "function": {
-      "gold": 18483
+      "gold": 18485
     }
   },
   "failures": {},
@@ -473986,11 +473986,11 @@
       "language": "cpp",
       "lines": [
         2,
-        379
+        393
       ],
-      "sha256": "73cd337148d459eac760d59c7b265258c7debb9cf185bb09f61ed78cbcb8c3fa",
+      "sha256": "9be29145beb0102b9aef7ad47a8a87cdfd9c0421471c4a7e710cb1a1b3369dc4",
       "metrics": {
-        "length_lines": 355,
+        "length_lines": 368,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -474001,7 +474001,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2DDB-4E1C-CBDD-57C9",
+      "stamp": "C884-C484-803D-1B6C",
       "children": [
         {
           "kind": "class",
@@ -474382,12 +474382,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST_F(HttpServerFixture,AStartedServerIsNeverStartedAgain)",
+          "path": "host_tests/boot_shell/http_server_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            203,
+            212
+          ],
+          "sha256": "eb33c58613cd07665592973b72217f017074311aac620ccad207023081f1cbd2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6F81-7102-D629-64EE",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST_F(HttpServerFixture,AFailedListenIsTriedAgain)",
           "path": "host_tests/boot_shell/http_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            202,
-            212
+            216,
+            226
           ],
           "sha256": "4f8fbf1a9b56c28cf8cac8b89a1a5d9cb317a01a37f7608cf4fac5ab07ee0b72",
           "metrics": {
@@ -474421,8 +474456,8 @@
           "path": "host_tests/boot_shell/http_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            215,
-            220
+            229,
+            234
           ],
           "sha256": "ab58f229ef6c823de3ee5189ae9e4cf4271108f7b939c02818223cc74fdd8caf",
           "metrics": {
@@ -474456,8 +474491,8 @@
           "path": "host_tests/boot_shell/http_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            223,
-            234
+            237,
+            248
           ],
           "sha256": "d8424dec7feb16a25543c15dccadbf9c9212d23c46a574bb1c41951ba24d0227",
           "metrics": {
@@ -474491,8 +474526,8 @@
           "path": "host_tests/boot_shell/http_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            237,
-            250
+            251,
+            264
           ],
           "sha256": "92a463d84e7b0b25740f54870dbeaf4cb270543443984cf4c3e93037277ba3e8",
           "metrics": {
@@ -474526,8 +474561,8 @@
           "path": "host_tests/boot_shell/http_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            253,
-            263
+            267,
+            277
           ],
           "sha256": "f2f94ee7c21556c28e157f12d44eeefc435adf57e8bfd6c165f17548014b8022",
           "metrics": {
@@ -474561,8 +474596,8 @@
           "path": "host_tests/boot_shell/http_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            266,
-            276
+            280,
+            290
           ],
           "sha256": "fdb26341bb049761dd1c5e1bdd93a7f09489f6ad5ff7e750039e646f0ff01782",
           "metrics": {
@@ -474596,8 +474631,8 @@
           "path": "host_tests/boot_shell/http_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            279,
-            291
+            293,
+            305
           ],
           "sha256": "57f75296241d4917d36c09516aaa775eab6586192f0b160e9d91f3159bccfc33",
           "metrics": {
@@ -474631,8 +474666,8 @@
           "path": "host_tests/boot_shell/http_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            295,
-            307
+            309,
+            321
           ],
           "sha256": "ad3a5bdc3fa7590e0ce507b3bd581fb139699db92bdcfa85bf57dadcfaf957b5",
           "metrics": {
@@ -474666,8 +474701,8 @@
           "path": "host_tests/boot_shell/http_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            311,
-            321
+            325,
+            335
           ],
           "sha256": "2b9832f34ce20abba18eafcf07363ceb8d8349cb8b3299a33e18c6add63ca872",
           "metrics": {
@@ -474701,8 +474736,8 @@
           "path": "host_tests/boot_shell/http_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            325,
-            342
+            339,
+            356
           ],
           "sha256": "3769164c86a5b390d2dd69ed9fbfe98065fa1a526f0c33c43dd698e3ba0a405e",
           "metrics": {
@@ -474736,8 +474771,8 @@
           "path": "host_tests/boot_shell/http_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            347,
-            361
+            361,
+            375
           ],
           "sha256": "b465373212d0142ef493ee5e3cdb3ed29497715ee4e97c07d5afcc0441b94b8f",
           "metrics": {
@@ -474771,8 +474806,8 @@
           "path": "host_tests/boot_shell/http_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            365,
-            379
+            379,
+            393
           ],
           "sha256": "716c697c4893e3549e23405891ad021ea3d70eecb04acc02417500697ef29b84",
           "metrics": {
@@ -633911,11 +633946,11 @@
       "language": "cpp",
       "lines": [
         2,
-        107
+        120
       ],
-      "sha256": "bc0074af2e3cf93e77e42157a918207defe19cb5a1bf1bd675642fca67ca1baf",
+      "sha256": "de8d2f4d4f829b71dd41b1804a8e7d425dd926692592922deb7a456075b82d39",
       "metrics": {
-        "length_lines": 97,
+        "length_lines": 109,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -633926,7 +633961,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C2D4-1996-56B9-B058",
+      "stamp": "76F5-33F9-7FA3-CDF2",
       "children": [
         {
           "kind": "class",
@@ -634167,12 +634202,47 @@
         },
         {
           "kind": "function",
-          "name": "TEST_F(NetworkUpStarterTest,AllowedStartWakesTheGate)",
+          "name": "TEST_F(NetworkUpStarterTest,ARecoveredAppServerIsNotStartedAgain)",
           "path": "host_tests/main_glue/network_up_starter_tests.cpp",
           "language": "cpp",
           "lines": [
             93,
-            98
+            102
+          ],
+          "sha256": "33061fdc097fcefdac5943a46ee631c09488ef0d1360516b43886874b8cae538",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B502-285E-9BF9-7686",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NetworkUpStarterTest,AllowedStartWakesTheGate)",
+          "path": "host_tests/main_glue/network_up_starter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            106,
+            111
           ],
           "sha256": "f00f6f13f571272be2141bdb8f969437b7946efa54b2b0bec7ac2fcd354139f0",
           "metrics": {
@@ -634206,8 +634276,8 @@
           "path": "host_tests/main_glue/network_up_starter_tests.cpp",
           "language": "cpp",
           "lines": [
-            102,
-            107
+            115,
+            120
           ],
           "sha256": "71433965e3f4a13354f5c64712df1fa27e16e12dbacfc2af3ed1696f1f7c58de",
           "metrics": {
@@ -873844,5 +873914,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "1A56-68F6-7639-E819"
+  "certificate_id": "C2F1-D8FE-486D-907D"
 }

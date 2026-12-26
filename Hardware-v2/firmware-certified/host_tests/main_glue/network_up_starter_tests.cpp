@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2D4-1996-56B9-B058
+// uses-cert: stamp-file GOLD 76F5-33F9-7FA3-CDF2
 /// @file
 /// Host tests of the starter of what comes up with the network: the Wi-Fi
 /// task, then the application server, each once, and the setup access point
@@ -86,6 +86,19 @@ TEST_F(NetworkUpStarterTest, FailedAppServerIsStartedAgain)
     rig_.starter.start(boot::SetupAccess::Allowed);
     EXPECT_EQ(rig_.server.starts(), 2U);
     EXPECT_EQ(status_.appServer(), AppServerStatus::Started);
+}
+
+/// A server that came up at a later call is left alone by the ones after.
+// uses-cert: stamp GOLD B502-285E-9BF9-7686
+TEST_F(NetworkUpStarterTest, ARecoveredAppServerIsNotStartedAgain)
+{
+    rig_.server.set(ServerHealth::Broken);
+    rig_.starter.start(boot::SetupAccess::Allowed);
+    serveApp();
+    rig_.server.set(ServerHealth::Sound);
+    rig_.starter.start(boot::SetupAccess::Allowed);
+    rig_.starter.start(boot::SetupAccess::Allowed);
+    EXPECT_EQ(rig_.server.starts(), 2U);
 }
 
 /// An allowed start wakes the access point and starts the task.
