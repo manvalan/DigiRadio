@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 959A-E749-EC38-059D
+// uses-cert: stamp-file GOLD EF62-7AD8-7E44-2D0E
 /// @file
 /// Construction of the choice among the saved networks.
 
@@ -8,12 +8,12 @@
 
 namespace firmware {
 
-// uses-cert: stamp GOLD FDCF-E95D-AF81-B905
+// uses-cert: stamp GOLD AD94-4504-3151-0257
 SavedNetworkSide::SavedNetworkSide(const WifiWorkParts& parts,
                                    const boot::ILinkedNetwork& link)
     : radio(parts.shared.done),
       scanner(radio, parts.shared.turn),
-      quiet(parts.roaming.update),
+      quiet(parts.roaming.guard.busy),
       scan({parts.maintenance.stores.credentials, scanner, quiet}),
       report({parts.link.station, parts.link.station.joined(), link,
               parts.maintenance.stores.production.store,

@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD D39F-2159-EDD4-DB8B
+// uses-cert: stamp-file GOLD 7BD9-4952-F877-E491
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
 
 #include <gtest/gtest.h>
 
+#include "../recovery_shell/board_fakes.hpp"
 #include "../sound_hold_fake.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "composition/power_side.hpp"
@@ -24,6 +25,9 @@
 #include "power/power_status_cell.hpp"
 #include "power_chapter_test_constants.hpp"
 #include "power_core_test_constants.hpp"
+#include "recovery/install_preconditions.hpp"
+#include "recovery_shell/flash_busy_state.hpp"
+#include "recovery_shell/install_lock.hpp"
 #include "recording_i2c_bus.hpp"
 #include "sleep_fakes.hpp"
 #include "svc/sleep_runner.hpp"
@@ -193,6 +197,38 @@ void expectUntouched(const BatteryRig& rig)
 {
     EXPECT_TRUE(rig.analogOn());
     EXPECT_EQ(rig.watched.cutoff.standby.entries, 0);
+}
+
+/// The side cut off through the real busy flash, as the board wires it,
+/// with the lock of the installer on the same gate.
+// uses-cert: stamp GOLD 3DB4-C212-816D-35EE
+struct InstallRig : BatteryRig {
+    recovery_shell::SlotClaim claim;
+    recovery_shell::InstallLock lock{domain.gate, claim};
+    recovery_shell::FlashBusyState busy{watched.cutoff.update, claim};
+
+    /// Starts the side over the busy flash.
+    // uses-cert: stamp GOLD 05AF-9853-FDE4-E161
+    void startBusy()
+    {
+        composition::StartFacts facts{
+            .charge =
+                power::ChargeSafety::fromBoot(power::StartupReport{}),
+            .guard = boot::GuardAction::ContinueBoot,
+            .cutoff = {watched.cutoff.standby, busy, watched.cutoff.desk}};
+        facts.observers.battery = &watched.cell;
+        facts.observers.status = &watched.cell;
+        side.start(facts);
+    }
+};
+
+/// Starts the busy side with the analog on over a healthy cell.
+// uses-cert: stamp GOLD 93BE-6663-62E1-C227
+void powerOnBusy(InstallRig& rig)
+{
+    rig.startBusy();
+    ASSERT_TRUE(rig.turnOn().has_value());
+    rig.run(1);
 }
 
 }  // namespace
@@ -420,4 +456,55 @@ TEST(BatteryLatch, AnUnreadRoundChangesNoHold)
     EXPECT_FALSE(latch.holdsAnalog());
     latch.note(BatteryState::Normal);
     EXPECT_FALSE(latch.holdsUpdate());
+}
+
+// The download of the installer holds no slot and locks no gate: the analog
+// may be on. The cut-off waits for the end of the window, then acts.
+// uses-cert: stamp GOLD C2F4-D85C-934E-EA7C
+TEST(BatteryCutoffInstall, WaitsForTheEndOfTheDownloadThenCutsTheAnalog)
+{
+    InstallRig rig;
+    powerOnBusy(rig);
+    rig.lock.announce();
+    fallToCritical(rig);
+    expectUntouched(rig);
+    EXPECT_EQ(rig.state(), BatteryState::Critical);
+    rig.lock.withdraw();
+    rig.run(1);
+    EXPECT_FALSE(rig.analogOn());
+    EXPECT_EQ(rig.watched.cutoff.standby.entries, 1);
+}
+
+// While the installer writes, the analog is already off. A critical cell
+// takes nothing from the installer: its claim and its lock stay.
+// uses-cert: stamp GOLD 4CEA-4E9F-973D-209B
+TEST(BatteryCutoffInstall, LeavesTheWritingInstallerAlone)
+{
+    InstallRig rig;
+    rig.startBusy();
+    rig.lock.take();
+    fallToCritical(rig);
+    EXPECT_EQ(rig.state(), BatteryState::Critical);
+    EXPECT_EQ(rig.claim.holder(), recovery_shell::FlashUser::Installer);
+    EXPECT_TRUE(rig.domain.gate.otaLocked());
+    EXPECT_EQ(rig.watched.cutoff.standby.entries, 0);
+}
+
+// The next look of the installer at the board refuses a critical cell, so
+// an installation not yet writing does not start to.
+// uses-cert: stamp GOLD 386C-32DB-CB4E-6C0F
+TEST(BatteryCutoffInstall, TellsTheInstallerThePowerIsLow)
+{
+    InstallRig rig;
+    rig.startBusy();
+    fallToCritical(rig);
+    const recovery_shell_test::FakeImageState image;
+    const recovery_shell_test::FakeWifi wifi;
+    const recovery_shell_test::FakeControl control;
+    const recovery_shell::BoardInstallFacts facts{
+        {image, wifi, control, rig.watched.cell, rig.domain.gate, rig.lock}};
+    const auto passed =
+        recovery::InstallPreconditions::checkBoard(facts.board());
+    ASSERT_FALSE(passed.has_value());
+    EXPECT_EQ(passed.error(), recovery::InstallRefusal::PowerLow);
 }

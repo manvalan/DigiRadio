@@ -44,7 +44,7 @@ struct WifiWorkParts {
 
 /// The setup access point: the driver, the configuration of this board and
 /// the controller that opens and closes it. Dormant until woken.
-// uses-cert: stamp GOLD B6D5-5ABD-5EE1-CEB6
+// uses-cert: stamp GOLD 2991-172A-91A7-8BD6
 struct SetupApSide {
     /// Builds it over the station, the secret and the state cell.
     explicit SetupApSide(const WifiWorkParts& parts);
@@ -62,7 +62,7 @@ struct SetupApSide {
 };
 
 /// The copy of the proven network into the safe namespace.
-// uses-cert: stamp GOLD 314D-46C0-942B-6D59
+// uses-cert: stamp GOLD 1E8F-0659-E19D-6E89
 struct SafeCopySide {
     /// Builds it over the station, the safe reader and the status cell.
     explicit SafeCopySide(const WifiWorkParts& parts);

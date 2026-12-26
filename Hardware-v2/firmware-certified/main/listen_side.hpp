@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71A9-5F8A-390A-00B0
+// uses-cert: stamp-file GOLD 7EF4-8C38-4DCF-F6BC
 /// @file
 /// The listening side: the switch-on by listening, the ordered switch-off
 /// and the idle switch-off.
@@ -24,7 +24,7 @@
 namespace firmware {
 
 /// What the idle switch-off reads besides the analog domain.
-// uses-cert: stamp GOLD 2FC2-7477-B198-36E7
+// uses-cert: stamp GOLD 3256-115C-A21D-E688
 struct IdleSources {
     /// The standby every actor uses.
     compose::StandbyLedger& standby;
@@ -32,7 +32,7 @@ struct IdleSources {
     const power::PowerStatusCell& power;
     /// Whether a critical battery holds the domain off.
     const power::BatteryLatch& battery;
-    /// Whether an update is being received.
+    /// Whether the flash is busy.
     const boot::IOtaState& update;
     /// What the Bluetooth speaker says.
     const svc::ISpeakerListening& speaker;
@@ -48,7 +48,7 @@ struct ListenGuards {
 };
 
 /// What the listening side is built over. All of it outlives the side.
-// uses-cert: stamp GOLD 7FD0-971E-FB20-C6E3
+// uses-cert: stamp GOLD 882B-BE27-A4B7-1E84
 struct ListenSideParts {
     /// Dates the last station.
     const core::IMonotonicClock& uptime;
@@ -60,7 +60,7 @@ struct ListenSideParts {
     power::IAnalogControl& control;
     /// The stored automatic power-on preference.
     power::IAnalogPreference& preference;
-    /// Standby, supply, battery, update and speaker.
+    /// Standby, supply, battery, busy flash and speaker.
     IdleSources idle;
     /// The restart that refuses and the hold of the switch-off.
     ListenGuards guards;

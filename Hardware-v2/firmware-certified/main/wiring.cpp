@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F867-0F64-FA1C-2D8A
+// uses-cert: stamp-file GOLD 6483-A293-C422-C65F
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -303,14 +303,14 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD 1B29-BECF-6EB2-A26B
+// uses-cert: stamp GOLD AEC6-5381-D140-DF29
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
                          base.confirmation.analog,
                          SystemSources{base.confirmation,
                                        base.maintenance.stores.sink,
-                                       base.roaming.update,
+                                       base.roaming.guard.busy,
                                        web.recoveryEndpoint,
                                        base.maintenance.start.apState,
                                        seams.radio.scan,
@@ -407,7 +407,7 @@ void runPlatformSteps(Board& board)
 /// continue. U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up. The restart after
 /// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD D07C-97A3-217C-B0AD
+// uses-cert: stamp GOLD 529F-0BDA-D5F3-FF15
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -419,7 +419,7 @@ void startServices(Board& board)
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot,
         .cutoff = {services.audio.services.listening.standby,
-                   board.base.roaming.update, services.loop.desk},
+                   board.base.roaming.guard.busy, services.loop.desk},
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
                       &services.api.board.electrical.observer,

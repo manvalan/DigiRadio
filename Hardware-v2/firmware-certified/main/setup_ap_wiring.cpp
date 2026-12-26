@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC5E-D31C-EB01-571F
+// uses-cert: stamp-file GOLD 3195-0C1C-F994-D1BB
 /// @file
 /// Construction of the setup access point on the Wi-Fi task.
 #include "wiring.hpp"
@@ -25,19 +25,19 @@ core::MacAddress bluetoothMac()
 }  // namespace
 
 /// The controller publishes in the cell the pages and the health read.
-// uses-cert: stamp GOLD F470-E06A-DAF5-A09D
+// uses-cert: stamp GOLD 90E0-3CEB-D517-7BB7
 SetupApSide::SetupApSide(const WifiWorkParts& parts)
     : accessPoint(parts.link.station, api),
       config(parts.maintenance.stores.password.apSecret, bluetoothMac()),
       controller(setup_ap::ControllerParts{
           {parts.link.station, parts.maintenance.start.wifiPresence,
-           parts.roaming.update},
+           parts.roaming.guard.busy},
           accessPoint, config, parts.maintenance.start.apState,
           setup_ap::kDefaultApTiming})
 {
 }
 
-// uses-cert: stamp GOLD D1BD-2DDE-03C1-DF6C
+// uses-cert: stamp GOLD 05A3-09F4-DFFB-C9E5
 SafeCopySide::SafeCopySide(const WifiWorkParts& parts)
     : mirror(parts.nvs, writer),
       job(boot::MirrorJobParts{
@@ -45,7 +45,7 @@ SafeCopySide::SafeCopySide(const WifiWorkParts& parts)
           {parts.persistence.credentials, mirror,
            parts.maintenance.stores.production.newer,
            parts.maintenance.stores.production.store},
-          parts.roaming.update,
+          parts.roaming.guard.busy,
           parts.maintenance.start.safeCopy.cell})
 {
 }
