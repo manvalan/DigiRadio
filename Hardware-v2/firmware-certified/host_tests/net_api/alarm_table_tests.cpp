@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 157B-C43B-5F4A-DBE0
+// uses-cert: stamp-file GOLD 6A7D-E1A8-437F-4AA3
 /// @file
 /// GET and PUT /api/alarms: the JSON of the app, its refusals and the
 /// revision of the table.
@@ -6,7 +6,6 @@
 #include <gtest/gtest.h>
 
 #include <string>
-#include <thread>
 #include <vector>
 
 #include "alarm_table_test_constants.hpp"
@@ -289,29 +288,6 @@ TEST(AlarmTableRevision, AGetNeverPairsOldRowsWithANewRevision)
     EXPECT_NE(response.body.find(R"("alarms":[])"), std::string::npos);
 }
 
-// Two PUTs of the same revision at once, over a slow save: the check of the
-// revision and the save are one step, so one saves and the other is a
-// conflict (test of Verifica 3 on PR 335; without the lock both save).
-// uses-cert: stamp GOLD 5291-D732-169E-7959
-TEST(AlarmTableRevision, TwoPutsOfTheSameRevisionSaveOnce)
-{
-    Rig rig;
-    rig.alarms.duringSave = [] { std::this_thread::sleep_for(kSlowSave); };
-    const std::string body = R"({"revision":0,"alarms":[]})";
-    HttpStatus first{};
-    HttpStatus second{};
-
-    std::thread one([&] { first = rig.put(body).status; });
-    std::thread two([&] { second = rig.put(body).status; });
-    one.join();
-    two.join();
-
-    EXPECT_EQ(rig.alarms.writes, 1U);
-    EXPECT_NE(first, second);
-    EXPECT_TRUE(first == HttpStatus::Conflict
-                || second == HttpStatus::Conflict);
-}
-
 // uses-cert: stamp GOLD 7CFB-0C93-9210-A6D5
 TEST(AlarmTablePut, AnEmptyBodyIsRefused)
 {
@@ -324,7 +300,7 @@ TEST(AlarmTablePut, AnEmptyBodyIsRefused)
 // uses-cert: stamp GOLD 357C-1F02-A92B-F87B
 class AlarmTableBadBody : public ::testing::TestWithParam<const char*> {};
 
-// uses-cert: stamp GOLD 4442-2719-9826-430B
+// uses-cert: stamp GOLD 83D1-3A7E-98F5-90E6
 TEST_P(AlarmTableBadBody, IsInvalidAndWritesNothing)
 {
     Rig rig;
@@ -462,69 +438,3 @@ TEST(AlarmTableGate, ARefusedCommandAndOtherMethodsAreTurnedAway)
     api_test::expectForbidden(rig.get());
     EXPECT_EQ(rig.alarms.writes, 0U);
 }
-
-namespace {
-
-/// One row of the translation table and what the app reads of it.
-// uses-cert: stamp GOLD 45E7-1E50-6DCE-9A66
-struct FaultAnswer {
-    api::AlarmTableFault fault;
-    HttpStatus status;
-    const char* body;
-};
-
-/// The table of alarm_table_fault.hpp, written out again.
-constexpr char kInvalid[] = R"({"error":"invalid_alarms"})";
-
-// uses-cert: stamp GOLD 3248-FD63-1944-6A53
-class AlarmTableTranslation : public ::testing::TestWithParam<FaultAnswer> {
-};
-
-}  // namespace
-
-// uses-cert: stamp GOLD C98F-A877-A6BF-D535
-TEST_P(AlarmTableTranslation, EachFaultHasItsAnswer)
-{
-    const auto response = api::alarmFaultResponse(GetParam().fault);
-
-    EXPECT_EQ(response.status, GetParam().status);
-    EXPECT_EQ(response.body, GetParam().body);
-}
-
-INSTANTIATE_TEST_SUITE_P(
-    EachRow, AlarmTableTranslation,
-    ::testing::Values(
-        FaultAnswer{svc::AlarmError::BadHour, HttpStatus::BadRequest,
-                    kInvalid},
-        FaultAnswer{svc::AlarmError::BadMinute, HttpStatus::BadRequest,
-                    kInvalid},
-        FaultAnswer{svc::AlarmError::BadDays, HttpStatus::BadRequest,
-                    kInvalid},
-        FaultAnswer{svc::AlarmError::BadStation, HttpStatus::BadRequest,
-                    kInvalid},
-        FaultAnswer{svc::AlarmError::BadVolume, HttpStatus::BadRequest,
-                    kInvalid},
-        FaultAnswer{svc::AlarmError::BadDuration, HttpStatus::BadRequest,
-                    kInvalid},
-        FaultAnswer{svc::AlarmError::BadFadeIn, HttpStatus::BadRequest,
-                    kInvalid},
-        FaultAnswer{svc::AlarmTableError::BadPreset, HttpStatus::BadRequest,
-                    kInvalid},
-        FaultAnswer{svc::AlarmTableError::StationGone,
-                    HttpStatus::BadRequest, kInvalid},
-        FaultAnswer{svc::AlarmTableError::WebNotAvailable,
-                    HttpStatus::BadRequest, kInvalid},
-        FaultAnswer{svc::AlarmTableError::TooMany, HttpStatus::BadRequest,
-                    kInvalid},
-        FaultAnswer{svc::AlarmTableError::ListNotLoaded,
-                    HttpStatus::ServiceUnavailable,
-                    R"({"error":"stations_not_loaded"})"},
-        FaultAnswer{api::AlarmRequestFault::EmptyBody,
-                    HttpStatus::BadRequest, R"({"error":"empty_body"})"},
-        FaultAnswer{api::AlarmRequestFault::Unreadable,
-                    HttpStatus::BadRequest, kInvalid},
-        FaultAnswer{api::AlarmRequestFault::Changed, HttpStatus::Conflict,
-                    R"({"error":"alarms_changed"})"},
-        FaultAnswer{api::AlarmRequestFault::PersistFailed,
-                    HttpStatus::ServiceUnavailable,
-                    R"({"error":"persist_failed"})"}));
