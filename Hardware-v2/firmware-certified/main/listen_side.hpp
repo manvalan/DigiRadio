@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 975C-EBEC-7364-4431
+// uses-cert: stamp-file GOLD 96CE-BE32-367F-8C99
 /// @file
 /// The listening side: the switch-on by listening, the ordered switch-off
 /// and the idle switch-off.
@@ -12,6 +12,7 @@
 #include "composition/listen_starter.hpp"
 #include "composition/listen_stopper.hpp"
 #include "composition/quiet_sequence.hpp"
+#include "composition/unmanaged_battery_off.hpp"
 #include "compose/standby_ledger.hpp"
 #include "core/monotonic_clock.hpp"
 #include "listen_controls.hpp"
@@ -25,7 +26,7 @@
 namespace firmware {
 
 /// What the idle switch-off reads besides the analog domain.
-// uses-cert: stamp GOLD 3256-115C-A21D-E688
+// uses-cert: stamp GOLD D8E9-F665-7790-726F
 struct IdleSources {
     /// The standby every actor uses.
     compose::StandbyLedger& standby;
@@ -37,6 +38,8 @@ struct IdleSources {
     const boot::IOtaState& update;
     /// What the Bluetooth speaker says.
     const svc::ISpeakerListening& speaker;
+    /// Whether the gauge answered since the boot.
+    const power::GaugeAtStart& gauge;
 };
 
 /// What refuses or holds the sound around a switch.
@@ -83,7 +86,7 @@ struct ServicesViews;
     const boot::IOtaState& update, svc::ISleepControl& sleep) noexcept;
 
 /// The starter, the stopper and the idle keeper over one quiet sequence.
-// uses-cert: stamp GOLD 5EC5-6358-B19F-E146
+// uses-cert: stamp GOLD A5DF-9F47-AFBA-3260
 struct ListenSide {
     /// Builds them; touches nothing. The stop ends that sleep.
     ListenSide(const ListenSideParts& parts,
@@ -108,6 +111,9 @@ struct ListenSide {
     composition::ListenStopper stopper;
     /// The idle switch-off and the listening view; a step of the loop.
     composition::IdleOffKeeper keeper;
+    /// The switch-off of a board without a gauge on battery; a step of
+    /// the loop.
+    composition::UnmanagedBatteryOff unmanaged;
 };
 
 }  // namespace firmware

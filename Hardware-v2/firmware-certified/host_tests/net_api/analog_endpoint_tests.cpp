@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20ED-1A66-239E-630B
+// uses-cert: stamp-file GOLD 722E-F7AC-290A-CD7B
 /// @file
 /// POST /api/analog/on, off, auto/on and auto/off.
 
@@ -45,6 +45,8 @@ constexpr auto kErrorRows = std::to_array<ErrorRow>({
      R"({"status":"error","reason":"battery_critical"})"},
     {PlatformError::RestartPending, HttpStatus::Conflict,
      R"({"status":"error","reason":"restart_pending"})"},
+    {PlatformError::GaugeAbsent, HttpStatus::Conflict,
+     R"({"status":"error","reason":"gauge_absent"})"},
     {PlatformError::Timeout, HttpStatus::InternalError, kPinBody},
     {PlatformError::Nack, HttpStatus::InternalError, kPinBody},
     {PlatformError::Busy, HttpStatus::InternalError, kPinBody},

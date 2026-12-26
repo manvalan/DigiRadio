@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DFF-D147-EE79-C7B8
+// uses-cert: stamp-file GOLD 326C-FF77-858E-F183
 /// @file
 /// Words of the readings the start steps record. Values only.
 #pragma once
@@ -35,6 +35,6 @@ inline constexpr std::array<std::string_view, kPlatformErrorCount>
                      "bad_argument",   "not_powered",  "driver",
                      "ota_in_progress", "wrong_device", "write_protected",
                      "charger_not_identified", "battery_critical",
-                     "restart_pending", "denied"};
+                     "restart_pending", "gauge_absent", "denied"};
 
 }  // namespace composition

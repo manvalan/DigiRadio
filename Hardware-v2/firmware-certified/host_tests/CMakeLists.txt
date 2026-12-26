@@ -1258,6 +1258,8 @@ add_test(NAME probe_http_tests COMMAND probe_http_tests)
 
 # Power management.
 add_library(power_core
+  ../components/power_core/src/gauge_at_start.cpp
+  ../components/power_core/src/gauged_battery_fitment.cpp
   ../components/power_core/src/charge_limit.cpp
   ../components/power_core/src/bq25896.cpp
   ../components/power_core/src/bq25896_adc.cpp
@@ -1304,6 +1306,18 @@ add_test(NAME bq25896_registers_tests COMMAND bq25896_registers_tests)
 add_executable(charge_limit_tests power_core/charge_limit_tests.cpp)
 target_link_libraries(charge_limit_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME charge_limit_tests COMMAND charge_limit_tests)
+
+add_executable(gauge_at_start_tests power_core/gauge_at_start_tests.cpp)
+target_link_libraries(gauge_at_start_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME gauge_at_start_tests COMMAND gauge_at_start_tests)
+
+add_executable(gauged_battery_fitment_tests
+  power_core/gauged_battery_fitment_tests.cpp)
+target_include_directories(gauged_battery_fitment_tests PRIVATE platform_core)
+target_link_libraries(gauged_battery_fitment_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME gauged_battery_fitment_tests
+  COMMAND gauged_battery_fitment_tests)
 
 add_executable(bq25896_tests power_core/bq25896_tests.cpp)
 target_include_directories(bq25896_tests PRIVATE platform_core)
@@ -4849,7 +4863,9 @@ target_sources(composition PRIVATE
   ../components/composition/src/quiet_sequence.cpp
   ../components/composition/src/listen_stopper.cpp
   ../components/composition/src/sleep_off.cpp
-  ../components/composition/src/idle_off_keeper.cpp)
+  ../components/composition/src/idle_off_keeper.cpp
+  ../components/composition/src/supply_of.cpp
+  ../components/composition/src/unmanaged_battery_off.cpp)
 target_link_libraries(composition PUBLIC compose_lib)
 add_executable(listen_starter_tests composition/listen_starter_tests.cpp
   composition/stop_hold_tests.cpp)
@@ -5136,6 +5152,13 @@ target_include_directories(idle_listening_tests PRIVATE power_core
 target_link_libraries(idle_listening_tests PRIVATE composition compose_lib
   recovery_shell svc_sleep GTest::gtest_main)
 add_test(NAME idle_listening_tests COMMAND idle_listening_tests)
+
+add_executable(unmanaged_battery_tests composition/unmanaged_battery_tests.cpp)
+target_include_directories(unmanaged_battery_tests PRIVATE power_core
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(unmanaged_battery_tests PRIVATE composition compose_lib
+  recovery_shell svc_sleep GTest::gtest_main)
+add_test(NAME unmanaged_battery_tests COMMAND unmanaged_battery_tests)
 
 add_executable(sleep_off_tests composition/sleep_off_tests.cpp)
 target_include_directories(sleep_off_tests PRIVATE power_core

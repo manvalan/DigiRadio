@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F513-ACBC-7085-351B
+// uses-cert: stamp-file GOLD 801B-E9E8-279C-A9CD
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -20,6 +20,7 @@ inline constexpr std::array kBootSafeDetails = {
     "bootsafe_write_protected", "bootsafe_charger_not_identified",
     "bootsafe_battery_critical",
     "bootsafe_restart_pending",
+    "bootsafe_gauge_absent",
     "bootsafe_denied"};
 
 /// Detail of a failed safe charge configuration, indexed by
@@ -32,6 +33,7 @@ inline constexpr std::array kSafeConfigDetails = {
     "safe_config_write_protected", "safe_config_charger_not_identified",
     "safe_config_battery_critical",
     "safe_config_restart_pending",
+    "safe_config_gauge_absent",
     "safe_config_denied"};
 
 /// Detail of a chip whose bus was not opened.

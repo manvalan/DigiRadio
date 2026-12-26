@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 765E-0249-6402-0BAE
+// uses-cert: stamp-file GOLD 52B1-65BF-6D6A-CAE4
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
@@ -74,7 +74,7 @@ struct Watched {
 };
 
 /// The power side on the battery alone, ticked once a second.
-// uses-cert: stamp GOLD E9CA-5C7A-A868-3D32
+// uses-cert: stamp GOLD 0DB9-9F2F-7B13-C461
 struct BatteryRig {
     // uses-cert: stamp GOLD 1377-C9B6-AD1D-D799
     BatteryRig()
@@ -159,6 +159,7 @@ struct BatteryRig {
     platform_test::FakePowerDomain domain;
     Stores stores;
     Watched watched;
+    power::GaugeAtStart gaugeSeen;
     composition::PowerSide side{
         composition::PowerParts{.charger = chips.charger,
                                 .limit = *power::ChargeLimit::make(
@@ -167,7 +168,7 @@ struct BatteryRig {
                                 .alert = chips.alert,
                                 .conditions = {stores.fitment,
                                                stores.temperature,
-                                               stores.fullCharge},
+                                               stores.fullCharge, gaugeSeen},
                                 .gate = domain.gate,
                                 .preference = stores.preference},
         stores.dispatcher};

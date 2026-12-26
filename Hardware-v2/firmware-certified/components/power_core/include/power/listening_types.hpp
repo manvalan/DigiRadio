@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 82E3-4B31-DAE6-3D34
+// uses-cert: stamp-file GOLD BDAF-121C-E8F1-43BB
 /// @file
 /// What "listening" is made of and what the radio reports about it.
 #pragma once
@@ -63,6 +63,8 @@ enum class OffCause : std::uint8_t {
     Restart,
     /// The sleep timer of a listener ran out.
     Sleep,
+    /// A board without a gauge ran on battery for kUnmanagedOnBattery.
+    BatteryUnmanaged,
 };
 
 /// Whether the idle rule asks for the switch-off.

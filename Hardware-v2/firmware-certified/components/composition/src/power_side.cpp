@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9472-D40A-2D86-AF59
+// uses-cert: stamp-file GOLD 9569-CB5B-42AC-F397
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -10,14 +10,15 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD 6673-A5B3-582F-FDA4
+// uses-cert: stamp GOLD 1D99-07C5-326A-6575
 PowerRuntime::PowerRuntime(
     const PowerParts& parts, PowerLatches& latches, const StartFacts& facts,
     const commands::CommandDispatcher& dispatcher) noexcept
     : keeper(power::ChargeKeeperParts{.charger = parts.charger,
                                       .fitment = parts.conditions.fitment,
                                       .safety = facts.charge,
-                                      .limit = parts.limit}),
+                                      .limit = parts.limit,
+                                      .gauge = &parts.conditions.gaugeSeen}),
       gaugeKeeper(parts.gauge),
       monitor(parts.charger, gaugeKeeper, parts.alert, keeper),
       control(parts.gate, facts.charge,
@@ -76,7 +77,7 @@ const power::BatteryLatch& PowerSide::battery() const noexcept
     return latches_.battery;
 }
 
-// uses-cert: stamp GOLD 66CC-2822-A8B9-DC85
+// uses-cert: stamp GOLD F473-587E-0844-5F08
 void PowerSide::tick(core::Instant<core::ms> now)
 {
     if (!runtime_) {
@@ -85,6 +86,7 @@ void PowerSide::tick(core::Instant<core::ms> now)
     noteTemperature(now);
     static_cast<void>(runtime_->monitor.poll(
         static_cast<std::uint32_t>(now.fromOrigin().value())));
+    parts_.conditions.gaugeSeen.observe(runtime_->monitor.last().gauge, now);
     noteFullCharge();
     runtime_->cutoff.apply(runtime_->monitor.last(), now);
     applyBootPreset(now);

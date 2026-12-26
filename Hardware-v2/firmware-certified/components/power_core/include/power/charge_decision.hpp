@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0CAD-637D-F856-B9E6
+// uses-cert: stamp-file GOLD 55BC-349F-8EBA-FB4C
 /// @file
 /// What the charge keeper decided at its last round, and why.
 #pragma once
@@ -32,6 +32,9 @@ enum class ChargeHoldReason : std::uint8_t {
     /// The cell reached kChargeStopCharge and is not yet back below
     /// kChargeResumeCharge.
     Full,
+    /// The gauge never answered since the boot, so nothing watches the
+    /// charge of the cell (batteria-senza-misuratore.md).
+    Unmanaged,
 };
 
 /// Family of the counts of new start-ups of the charger.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CE0-3E6C-3D89-CB5E
+// uses-cert: stamp-file GOLD A76C-812F-4337-6059
 /// @file
 /// One table for the failures of every command of the platform.
 
@@ -8,6 +8,7 @@
 #include <array>
 #include <string_view>
 
+#include "api/battery_management_keys.hpp"
 #include "api/json_keys.hpp"
 #include "api/status_answers.hpp"
 
@@ -37,6 +38,8 @@ constexpr auto kPlatformFailureRows = std::to_array<PlatformFailureRow>({
      tokens::kBatteryCritical},
     {PlatformError::RestartPending, HttpStatus::Conflict,
      tokens::kRestartPending},
+    {PlatformError::GaugeAbsent, HttpStatus::Conflict,
+     tokens::kNoGaugeRefusal},
 });
 
 /// The answer of every other error.

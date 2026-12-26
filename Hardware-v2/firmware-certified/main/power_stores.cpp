@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70C1-D1F6-A8A4-0599
+// uses-cert: stamp-file GOLD FF20-691A-B77E-F206
 /// @file
 /// The power stores over the NVS seam and the platform.
 #include "power_stores.hpp"
@@ -9,7 +9,7 @@ namespace firmware {
 
 /// The stores read and write through the NVS seam; the side is built over
 /// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD A9B2-6E11-AA56-4BFF
+// uses-cert: stamp GOLD BF96-EB86-50B4-FEEF
 PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
                          const ServicesViews& views)
     : fitment(nvs),
@@ -20,9 +20,9 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
                                    .limit = platform.charge.limit,
                                    .gauge = platform.charge.gauge,
                                    .alert = platform.charge.alert,
-                                   .conditions = {fitment,
+                                   .conditions = {fitment.managed,
                                        platform.charge.dieTemperature,
-                                       fullCharge},
+                                       fullCharge, fitment.seen},
                                    .gate = platform.gate,
                                    .preference = preference},
            dispatcher),

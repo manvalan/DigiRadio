@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F15F-9698-2B5A-A988
+// uses-cert: stamp-file GOLD C284-5428-0F98-F2CB
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -21,6 +21,7 @@
 #include "power/full_charge.hpp"
 #include "power/full_mark.hpp"
 #include "power/i_battery_fitment.hpp"
+#include "power/gauge_at_start.hpp"
 #include "power/gauge_keeper.hpp"
 #include "power/max17048.hpp"
 #include "power/power_alert.hpp"
@@ -29,7 +30,7 @@
 namespace composition {
 
 /// What the charge follows besides the faults. All outlive the power side.
-// uses-cert: stamp GOLD 08B2-74A6-D409-4BAC
+// uses-cert: stamp GOLD 93E1-EEDB-E654-1D8B
 struct ChargeConditions {
     /// The declared battery.
     const power::IBatteryFitment& fitment;
@@ -37,6 +38,8 @@ struct ChargeConditions {
     power::ICoreTemperature& temperature;
     /// The stored full charge.
     power::IFullChargeStore& fullCharge;
+    /// Whether the gauge answered since the boot; told each round.
+    power::GaugeAtStart& gaugeSeen;
 };
 
 /// The drivers and stores the power side is built over. All outlive it.
@@ -91,7 +94,7 @@ struct FullMarkWatch {
 };
 
 /// The parts that need the outcome of the start-up.
-// uses-cert: stamp GOLD 59F1-E14C-4901-209E
+// uses-cert: stamp GOLD AEBE-9A32-A9CE-1000
 struct PowerRuntime {
     /// Builds the keeper, the monitor and the control over the parts.
     PowerRuntime(const PowerParts& parts, PowerLatches& latches,
@@ -120,7 +123,7 @@ struct PowerRuntime {
 /// each tick of the services task reads the die temperature, polls the
 /// chips, acts on a critical battery and applies the boot preset when the
 /// policy allows it, once.
-// uses-cert: stamp GOLD 1F3D-15B2-A2F5-1206
+// uses-cert: stamp GOLD 725B-083F-047C-F1C8
 class PowerSide final : public core::IPeriodic {
 public:
     /// Takes the parts and the dispatcher; touches nothing.

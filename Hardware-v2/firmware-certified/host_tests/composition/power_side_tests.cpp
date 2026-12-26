@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 7988-3B2D-D402-07F5
+// uses-cert: stamp-file GOLD A96E-F295-340A-0574
 /// @file
 /// Host tests of the power side that the start completes: nothing runs
 /// before start(), an unsafe start-up keeps the domain off, a safe one lets
 /// a command and the boot preset power it on.
 
 #include <expected>
+#include <optional>
 
 #include <gtest/gtest.h>
 
@@ -21,6 +22,7 @@
 #include "gate_rig.hpp"
 #include "person_command.hpp"
 #include "platform/board_constants.hpp"
+#include "power/gauged_battery_fitment.hpp"
 #include "power/max17048_registers.hpp"
 #include "power/power_constants.hpp"
 #include "power/power_status_cell.hpp"
@@ -71,9 +73,71 @@ struct PowerChips {
     composition_test::FakeCutoff cutoff;
 };
 
+/// What the charge follows, as the side reads it.
+// uses-cert: stamp GOLD AE28-EFC8-E639-BB2F
+struct SideStores {
+    power_test::FakeBatteryFitment fitment;
+    power_test::FakeCoreTemperature temperature;
+    power_test::FakeFullChargeStore fullCharge;
+    power::GaugeAtStart gaugeSeen;
+    /// The declaration as main gives it: No until the gauge answered.
+    power::GaugedBatteryFitment managed{fitment, gaugeSeen};
+};
+
+/// Keeps the charge decision of the last round.
+// uses-cert: stamp GOLD 3CBF-9BBD-60FA-E225
+class RoundRecorder final : public power::IPowerStatusObserver {
+public:
+    /// Keeps the decision; the status is not looked at.
+    // uses-cert: stamp GOLD 1D9F-8CC2-E066-CA95
+    void onRound([[maybe_unused]] const power::PowerStatus& status,
+                 const power::ChargeDecision& charge) override
+    {
+        last = charge;
+    }
+
+    /// The decision of the last round, if any.
+    std::optional<power::ChargeDecision> last;
+};
+
+/// Which declaration the charge of the rig follows.
+enum class FitmentRead : std::uint8_t {
+    /// The fake store, as set by the test.
+    AsStored,
+    /// Through the gauge guard, as in main.
+    ThroughTheGauge,
+};
+
 /// The power side over the fake chips and the fake domain.
-// uses-cert: stamp GOLD E8A8-F6A8-8687-9328
+// uses-cert: stamp GOLD 585B-C285-531D-D5A0
 struct SideRig : PowerChips {
+    /// The rig, with the declaration as stored.
+    SideRig() = default;
+
+    /// The rig, with the declaration read as asked.
+    // uses-cert: stamp GOLD E933-AA2B-5A60-7555
+    explicit SideRig(FitmentRead read) : side{partsWith(read), dispatcher}
+    {
+    }
+
+    /// The parts of the side over the chips and stores of the rig.
+    // uses-cert: stamp GOLD A4CE-0640-0EAF-8299
+    composition::PowerParts partsWith(FitmentRead read)
+    {
+        const power::IBatteryFitment& declared =
+            read == FitmentRead::AsStored
+                ? static_cast<const power::IBatteryFitment&>(stores.fitment)
+                : stores.managed;
+        return {.charger = charger,
+                .limit = *power::ChargeLimit::make(power::kMaxCharge),
+                .gauge = gauge,
+                .alert = alert,
+                .conditions = {declared, stores.temperature,
+                               stores.fullCharge, stores.gaugeSeen},
+                .gate = domain.gate,
+                .preference = preference};
+    }
+
     /// Puts a MAX17048 at 91 % on the bus.
     // uses-cert: stamp GOLD 8DF2-48EE-43F5-5451
     void addGauge()
@@ -109,22 +173,11 @@ struct SideRig : PowerChips {
     }
 
     platform_test::FakePowerDomain domain;
-    power_test::FakeBatteryFitment fitment;
+    SideStores stores;
     power_test::FakeAnalogPreference preference;
-    power_test::FakeCoreTemperature temperature;
-    power_test::FakeFullChargeStore fullCharge;
     commands::CommandDispatcher dispatcher;
-    composition::PowerSide side{
-        composition::PowerParts{.charger = charger,
-                                .limit = *power::ChargeLimit::make(
-                                    power::kMaxCharge),
-                                .gauge = gauge,
-                                .alert = alert,
-                                .conditions = {fitment, temperature,
-                                               fullCharge},
-                                .gate = domain.gate,
-                                .preference = preference},
-        dispatcher};
+    composition::PowerSide side{partsWith(FitmentRead::AsStored),
+                                dispatcher};
 };
 
 }  // namespace
@@ -163,16 +216,16 @@ TEST(PowerSide, SafeStartLetsACommandPowerOn)
     EXPECT_TRUE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD 3A82-2C90-C376-1F83
+// uses-cert: stamp GOLD E2A2-7EF0-F16E-A77E
 TEST(PowerSide, AHotDieHoldsTheChargeUntilItCools)
 {
     SideRig rig;
-    rig.fitment.value = power::BatteryFitted::Yes;
-    rig.temperature.set(power_test::kAboveHotStop);
+    rig.stores.fitment.value = power::BatteryFitted::Yes;
+    rig.stores.temperature.set(power_test::kAboveHotStop);
     rig.side.start(safeStart(rig.cutoff));
     rig.side.tick(kStart);
     EXPECT_FALSE(rig.charging());
-    rig.temperature.set(power_test::kBelowHotResume);
+    rig.stores.temperature.set(power_test::kBelowHotResume);
     rig.side.tick(kStart + power::kSafetyRetry);
     EXPECT_TRUE(rig.charging());
 }
@@ -216,6 +269,51 @@ TEST(PowerSide, TheObserversOfTheStartAreToldTheChargerReadings)
     EXPECT_EQ(readings.count, 1);
 }
 
+// uses-cert: stamp GOLD BF08-16FA-7B92-3DB3
+TEST(PowerSide, ABoardWhoseGaugeNeverAnswersDoesNotCharge)
+{
+    SideRig rig;
+    rig.stores.fitment.value = power::BatteryFitted::Yes;
+    RoundRecorder rounds;
+    composition::StartFacts facts = safeStart(rig.cutoff);
+    facts.observers.status = &rounds;
+    rig.side.start(facts);
+    const core::Instant<core::ms> over{power::kGaugeStartWindow};
+    rig.side.tick(over);
+    rig.side.tick(over + power::kPowerPoll);
+    EXPECT_EQ(rig.stores.gaugeSeen.state(),
+              power::GaugeAtStartState::NeverSeen);
+    EXPECT_FALSE(rig.charging());
+    ASSERT_TRUE(rounds.last.has_value());
+    EXPECT_EQ(rounds.last->reason, power::ChargeHoldReason::Unmanaged);
+}
+
+// uses-cert: stamp GOLD 5F1F-E426-691D-6DDF
+TEST(PowerSide, ABoardWhoseGaugeAnswersIsSeen)
+{
+    SideRig rig;
+    rig.addGauge();
+    rig.side.start(safeStart(rig.cutoff));
+    rig.side.tick(kStart);
+    EXPECT_EQ(rig.stores.gaugeSeen.state(), power::GaugeAtStartState::Seen);
+}
+
+// uses-cert: stamp GOLD 9FC3-1A40-1110-B5AB
+TEST(PowerSide, AGoodBoardChargesAsSoonAsItsGaugeIsSeen)
+{
+    // The round that first reads the gauge charges no more than the round
+    // after it: the keeper runs before the reading. Never the window.
+    SideRig rig{FitmentRead::ThroughTheGauge};
+    rig.stores.fitment.value = power::BatteryFitted::Yes;
+    rig.addGauge();
+    rig.side.start(safeStart(rig.cutoff));
+    rig.side.tick(kStart);
+    ASSERT_EQ(rig.stores.gaugeSeen.state(), power::GaugeAtStartState::Seen);
+    rig.side.tick(kStart + power::kPowerPoll);
+    EXPECT_TRUE(rig.charging());
+    static_assert(power::kPowerPoll < power::kGaugeStartWindow);
+}
+
 // uses-cert: stamp GOLD 0B2A-ECB8-84F1-35D9
 TEST(PowerSide, StoredPreferencePowersOnAfterTheBootDelay)
 {
@@ -229,11 +327,11 @@ TEST(PowerSide, StoredPreferencePowersOnAfterTheBootDelay)
     EXPECT_TRUE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD BDFF-AE90-157B-5236
+// uses-cert: stamp GOLD 8A4E-348D-8D88-1E90
 TEST(PowerSide, TheEndOfAChargeIsStoredAndTold)
 {
     SideRig rig;
-    rig.fitment.value = power::BatteryFitted::Yes;
+    rig.stores.fitment.value = power::BatteryFitted::Yes;
     rig.addGauge();
     power::PowerStatusCell cell;
     composition::StartFacts facts = safeStart(rig.cutoff);
@@ -248,16 +346,16 @@ TEST(PowerSide, TheEndOfAChargeIsStoredAndTold)
     rig.chargerBus.setByte(power::kRegStatus, power_test::kAdapterDoneByte);
     rig.side.tick(kStart + power::kSafetyRetry);
     ASSERT_TRUE(cell.report()->full.has_value());
-    EXPECT_EQ(rig.fullCharge.writes, 1);
+    EXPECT_EQ(rig.stores.fullCharge.writes, 1);
     EXPECT_EQ(cell.report()->charge.chargeLimit->value(),
               power_test::kExpectedLimitMv);
 }
 
-// uses-cert: stamp GOLD 65DE-892B-4F09-76A1
+// uses-cert: stamp GOLD 2540-48FB-3F9A-742E
 TEST(PowerSide, TheStoredFullChargeIsToldFromTheFirstRound)
 {
     SideRig rig;
-    rig.fullCharge.value = power::FullCharge::make(
+    rig.stores.fullCharge.value = power::FullCharge::make(
         power::StateOfCharge{power_test::kSoc91});
     power::PowerStatusCell cell;
     composition::StartFacts facts = safeStart(rig.cutoff);
@@ -265,7 +363,7 @@ TEST(PowerSide, TheStoredFullChargeIsToldFromTheFirstRound)
     facts.observers.full = &cell;
     rig.side.start(facts);
     rig.side.tick(kStart);
-    EXPECT_EQ(cell.report()->full, rig.fullCharge.value);
+    EXPECT_EQ(cell.report()->full, rig.stores.fullCharge.value);
 }
 
 // uses-cert: stamp GOLD AF30-EFCE-16F8-6B49

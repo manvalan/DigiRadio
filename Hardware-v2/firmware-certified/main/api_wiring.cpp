@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DA9-A48F-87B0-E6ED
+// uses-cert: stamp-file GOLD 33F8-F633-7B41-0010
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -167,12 +167,12 @@ DiagRoute::DiagRoute(const ServicesParts& parts,
 }
 
 /// The diagnostics, system and battery routes share the command gate.
-// uses-cert: stamp GOLD 70DB-14D7-C460-4587
+// uses-cert: stamp GOLD F97A-92AE-8F42-9B5E
 BoardRoutes::BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                          const api::ICommandGate& gate, const BoardPower& power)
     : diag(parts, gate, start.fs), system(parts, start.system, gate),
       battery(api::BatteryDeclarationPorts{power.stores.dispatcher,
-                                           power.stores.fitment,
+                                           power.stores.fitment.managed,
                                            parts.platform.charge.charger,
                                            gate},
               power.stores.status),

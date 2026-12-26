@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AB9-7860-FFB6-AD0B
+// uses-cert: stamp-file GOLD 3D9D-1D24-EA7F-CC90
 /// @file
 /// The ordered switch-off: mute, a short wait on the tick, then the
 /// analog off command. Nothing here blocks the wait.
@@ -22,9 +22,9 @@ namespace composition {
 enum class PlayCount : std::uint32_t {};
 
 /// A switch-off asked of the sequence.
-// uses-cert: stamp GOLD EC05-4F32-8F91-4B14
+// uses-cert: stamp GOLD DE04-FC6F-0DAC-2064
 struct OffRequest {
-    /// Person, Sleep or Idle.
+    /// Person, Sleep, Idle or BatteryUnmanaged.
     power::OffCause cause;
     /// Where the person asked from, also for Sleep; not read for Idle.
     commands::Channel channel;
@@ -48,7 +48,7 @@ struct QuietPorts {
 };
 
 /// Idle, or muting until kQuietSettle has passed. Any task may call it.
-// uses-cert: stamp GOLD 155A-D424-B9A2-E473
+// uses-cert: stamp GOLD 0ECB-A196-FCE6-E035
 class QuietSequence final : public core::IPeriodic {
 public:
     /// Takes the ports; touches nothing.
@@ -56,7 +56,8 @@ public:
 
     /// Holds the sound, mutes and notes the instant; a failed mute does not
     /// stop the off.
-    /// While muting, a person takes over an idle request, not the reverse.
+    /// While muting, a person takes over an idle or unmanaged-battery
+    /// request, not the reverse.
     void begin(const OffRequest& request, core::Instant<core::ms> now);
 
     /// Once kQuietSettle has passed, sends the off command of the request.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAAF-A325-60B8-E8CE
+// uses-cert: stamp-file GOLD 9290-32B9-63FA-1D26
 /// @file
 /// Member names and tokens that the battery management adds to GET
 /// /api/system/battery. Values only.
@@ -81,6 +81,10 @@ constexpr std::string_view kHoldFault = "fault";
 constexpr std::string_view kHoldFaultCooling = "fault_cooling";
 constexpr std::string_view kHoldTemperature = "temperature";
 constexpr std::string_view kHoldFull = "full";
+constexpr std::string_view kHoldUnmanaged = "unmanaged";
+
+/// Reason of a battery refused on a board without a gauge.
+constexpr std::string_view kNoGaugeRefusal = "gauge_absent";
 
 /// Values of "die_rule", in the order of TemperatureVerdict.
 constexpr std::string_view kDieUnknown = "unknown";

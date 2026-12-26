@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DEEA-78C9-264E-531C
+// uses-cert: stamp-file GOLD 255E-138D-C893-DD98
 /// @file
 /// Writes the members of the battery management.
 
@@ -33,7 +33,10 @@ constexpr auto kHoldWords = std::to_array<std::string_view>(
     {tokens::kHoldNone, tokens::kHoldNotIdentified,
      tokens::kHoldUnsafeSession, tokens::kHoldNotFitted, tokens::kHoldFault,
      tokens::kHoldFaultCooling, tokens::kHoldTemperature,
-     tokens::kHoldFull});
+     tokens::kHoldFull, tokens::kHoldUnmanaged});
+static_assert(kHoldWords.size() ==
+                  std::to_underlying(power::ChargeHoldReason::Unmanaged) + 1,
+              "kHoldWords needs one word for every ChargeHoldReason");
 
 /// Words of TemperatureVerdict, indexed by its value.
 constexpr auto kVerdictWords = std::to_array<std::string_view>(
