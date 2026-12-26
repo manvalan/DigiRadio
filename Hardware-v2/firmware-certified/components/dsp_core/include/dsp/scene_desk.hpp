@@ -41,7 +41,7 @@ struct SceneDeskPorts {
 };
 
 /// Belongs to the task that owns the bus.
-// uses-cert: stamp GOLD C70D-15DB-3E93-2047
+// uses-cert: stamp GOLD ADA2-3942-DFC2-3065
 class SceneDesk {
 public:
     /// The factory sound: the radio scene, no correction, optical off.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6551-6E73-4366-5095
+// uses-cert: stamp-file GOLD 3051-3096-D16B-0A18
 /// @file
 /// Host tests of the commands on the sound that plays.
 
@@ -141,16 +141,16 @@ TEST(SceneDesk, AnOutputThatIsAlwaysOnCannotBeSwitchedOff)
     EXPECT_EQ(done.error(), dsp::DspError::BadArgument);
 }
 
-// uses-cert: stamp GOLD 08EB-3F1E-8E83-9F93
+// uses-cert: stamp GOLD 3F01-BACF-A64C-64B0
 TEST(SceneDesk, ThePowerAskedOfTheOpticalOutputIsRemembered)
 {
     SceneDeskBench bench;
     ASSERT_TRUE(bench.edit(
         scene::SetOutputPower{MixerOutput::Toslink, OutputPower::On}));
-    EXPECT_EQ(bench.mixing.scenes.playing().optical, OutputPower::On);
+    EXPECT_EQ(bench.mixing.scenes.playing().optical.wanted, OutputPower::On);
     ASSERT_TRUE(bench.recall(FactoryScene::Bluetooth));
     const auto playing = bench.mixing.scenes.playing();
-    EXPECT_EQ(playing.optical, OutputPower::On);
+    EXPECT_EQ(playing.optical.wanted, OutputPower::On);
     EXPECT_EQ(playing.scene.output(MixerOutput::Toslink).power,
               OutputPower::On);
 }

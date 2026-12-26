@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA7A-0853-FC13-2B2F
+// uses-cert: stamp-file GOLD A3D5-DE15-2E20-D4E5
 /// @file
 /// The commands on the sound that plays.
 
@@ -271,7 +271,7 @@ std::expected<void, DspError> SceneDesk::listen(SourceIndex source)
     });
 }
 
-// uses-cert: stamp GOLD E1BE-5063-C8E1-BA18
+// uses-cert: stamp GOLD EE89-B56E-907A-DEA5
 PlayingSound SceneDesk::playing() const
 {
     const MixScene strips = ports_.desk.scene();
@@ -280,7 +280,7 @@ PlayingSound SceneDesk::playing() const
     return {strips,
             kept ? std::optional{named_->id} : std::nullopt,
             ports_.desk.listened(), ports_.features.curve(),
-            ports_.features.preset(), optical_.wanted, optical_.refused};
+            ports_.features.preset(), {optical_.wanted, optical_.refused}};
 }
 
 // uses-cert: stamp GOLD 094E-81E4-A9CD-A62C

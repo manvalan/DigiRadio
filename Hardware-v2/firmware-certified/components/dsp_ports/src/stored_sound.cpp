@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C4A-3DDC-121C-1296
+// uses-cert: stamp-file GOLD 27E4-7DD5-C97A-5F6D
 /// @file
 /// From the records to the sound, and from the sound to its record.
 
@@ -135,7 +135,7 @@ StartSound startSound(const SoundSources& sources)
     return start;
 }
 
-// uses-cert: stamp GOLD DD05-1059-8B74-4399
+// uses-cert: stamp GOLD ECF3-E151-A6AE-26C3
 dsp::ActiveSoundState activeStateOf(const dsp::PlayingSound& playing)
 {
     const dsp::ActiveScene scene = playing.named
@@ -144,7 +144,7 @@ dsp::ActiveSoundState activeStateOf(const dsp::PlayingSound& playing)
     const dsp::ActiveCurve curve = playing.preset
         ? dsp::ActiveCurve{*playing.preset}
         : dsp::ActiveCurve{playing.curve};
-    return {scene, curve, playing.optical};
+    return {scene, curve, playing.optical.wanted};
 }
 
 }  // namespace dsp_ports
