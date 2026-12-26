@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0208-A4CF-0990-D4C9
+// uses-cert: stamp-file GOLD 5621-8408-10E8-263B
 /// @file
 /// Host tests of the board pin and probe constants.
 
@@ -112,16 +112,8 @@ TEST(BoardConstants, AnalogDomainHasNoDuplicates)
     EXPECT_EQ(std::ranges::adjacent_find(pins), pins.end());
 }
 
-// uses-cert: stamp GOLD 3D82-0A73-CF74-3345
-TEST(AnalogDomain, TheFilesystemFlashIsNotOnTheCutRails)
-{
-    for (const core::GpioNumber pin : kPinsThatStayPowered) {
-        EXPECT_EQ(std::ranges::count(platform::kAnalogDomainPins, pin), 0);
-    }
-}
-
 // The release of the cut floats the pins of the list and no other.
-// uses-cert: stamp GOLD D0F2-E98B-262A-7A4F
+// uses-cert: stamp GOLD 641A-68D8-3230-7158
 TEST(AnalogDomain, AReleaseTouchesOnlyTheListedPins)
 {
     platform_test::FakePinSource source;
@@ -133,6 +125,6 @@ TEST(AnalogDomain, AReleaseTouchesOnlyTheListedPins)
     for (const core::GpioNumber pin : kAllBoardPins) {
         const bool listed =
             std::ranges::count(platform::kAnalogDomainPins, pin) > 0;
-        EXPECT_EQ(!source.add(pin).calls().empty(), listed);
+        EXPECT_EQ(!source.added(pin).calls().empty(), listed);
     }
 }

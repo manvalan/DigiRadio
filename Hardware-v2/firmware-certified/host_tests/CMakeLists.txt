@@ -769,7 +769,7 @@ target_compile_definitions(command_inventory_tests PRIVATE
   DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components"
   DIGIRADIO_MAIN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../main")
 target_include_directories(command_inventory_tests PRIVATE
-  ${CMAKE_CURRENT_SOURCE_DIR})
+  ${CMAKE_CURRENT_SOURCE_DIR} ../components/commands/include)
 target_link_libraries(command_inventory_tests PRIVATE GTest::gtest_main)
 add_test(NAME command_inventory_tests COMMAND command_inventory_tests)
 
