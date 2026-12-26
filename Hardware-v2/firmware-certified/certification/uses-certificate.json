@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4178
+      "gold": 4179
     },
     "class": {
-      "gold": 4749
+      "gold": 4752
     },
     "function": {
-      "gold": 18486
+      "gold": 18493
     }
   },
   "failures": {},
@@ -786724,6 +786724,357 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/recovery_shell/fs_format_busy_tests.cpp",
+      "path": "host_tests/recovery_shell/fs_format_busy_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        113
+      ],
+      "sha256": "f308663ce75f493b9307be985bc44cd7f583c7708ca5403d84abcaf72b15d3ac",
+      "metrics": {
+        "length_lines": 113,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "82D1-CBD6-73C3-3F8A",
+      "children": [
+        {
+          "kind": "class",
+          "name": "NoUpload",
+          "path": "host_tests/recovery_shell/fs_format_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            25
+          ],
+          "sha256": "129c5ad8b66102a7b2296a9e71410676668ec47af9e8a0ed058ab32a77c31fa9",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1166-071E-0DD7-3621",
+          "children": [
+            {
+              "kind": "function",
+              "name": "NoUpload::inProgress",
+              "path": "host_tests/recovery_shell/fs_format_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                24
+              ],
+              "sha256": "105d710ff1c373a2a071c785c2353ce37633a4c55af20cdd439de764665a82e2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6F81-7FC5-1F9E-DE30",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "BusyFlash",
+          "path": "host_tests/recovery_shell/fs_format_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            33
+          ],
+          "sha256": "46017a93aa664083e067826a71101cc7948129826c681bb67c338e68d2b6cd52",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EC32-925F-8E14-9C6D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "BusyRig",
+          "path": "host_tests/recovery_shell/fs_format_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            80
+          ],
+          "sha256": "d911a6cbfe19f9129ebde184dc5aa4891a068f671dc6bf3679a51b3078a66c2d",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 4,
+            "length_lines": 45,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3CE0-2DAE-D851-3887",
+          "children": [
+            {
+              "kind": "function",
+              "name": "BusyRig::BusyRig",
+              "path": "host_tests/recovery_shell/fs_format_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                41
+              ],
+              "sha256": "c62236de1292f36e8fa1bb1ec08b7bf4634808c4c78fe8fd1fe8f1f23205fc2e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3642-6A3F-2539-A9A5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "BusyRig::turn",
+              "path": "host_tests/recovery_shell/fs_format_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                56,
+                61
+              ],
+              "sha256": "07ad441a228f74480e6c4b8b5cf03b8e17caab7aa5c55a53e612dbd588940d5f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1530-6A33-BF98-483F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "BusyRig::startBlank",
+              "path": "host_tests/recovery_shell/fs_format_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                64,
+                71
+              ],
+              "sha256": "3423d547396dfd7ecb68fb139c567371fc04adcc23989a0d4068bbb36ec25056",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FED5-077A-730A-DBAC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "BusyRig::formatted",
+              "path": "host_tests/recovery_shell/fs_format_busy_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                74,
+                79
+              ],
+              "sha256": "fb1c6699a127b2dcbe67355ed4b29b93cd527d5d06fa1ce10d4ce3f4c28e1f10",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "52B2-EC80-1678-81F7",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FsFormatBusyFlash,ABlankPartWaitsWhileTheInstallerHoldsTheFlash)",
+          "path": "host_tests/recovery_shell/fs_format_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            86,
+            99
+          ],
+          "sha256": "3e01c7ea3c1c054109abb62889a6274d6e64c35fb2f63b7175e9a571860c572e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3ED9-524A-AB7F-16D3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FsFormatBusyFlash,AnAnnouncedInstallerHoldsTheFormatBack)",
+          "path": "host_tests/recovery_shell/fs_format_busy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            102,
+            113
+          ],
+          "sha256": "dc62867886ca71f0a9a8accd8142d95a3d34c8feb5f7d15f60713dc583b0f11d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0851-F25D-749D-4A12",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/recovery_shell/health_install_report_tests.cpp",
       "path": "host_tests/recovery_shell/health_install_report_tests.cpp",
       "language": "cpp",
@@ -873515,5 +873866,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "A950-C2CA-A2D1-5DBD"
+  "certificate_id": "0BC5-D202-D11E-7159"
 }

@@ -5246,6 +5246,14 @@ target_link_libraries(image_mirror_busy_tests PRIVATE radio_shell_logic
   recovery_shell GTest::gtest_main)
 add_test(NAME image_mirror_busy_tests COMMAND image_mirror_busy_tests)
 
+# The unattended format of U3 while the installer holds the flash.
+add_executable(fs_format_busy_tests recovery_shell/fs_format_busy_tests.cpp)
+target_include_directories(fs_format_busy_tests PRIVATE platform_core
+  storage_core ../components/storage_health/include)
+target_link_libraries(fs_format_busy_tests PRIVATE storage_core
+  recovery_shell GTest::gtest_main)
+add_test(NAME fs_format_busy_tests COMMAND fs_format_busy_tests)
+
 # ---- the saved networks while offline ----
 add_executable(saved_network_scan_tests
   boot_shell/saved_network_scan_tests.cpp)
