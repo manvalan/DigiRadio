@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88DC-A998-2993-76D6
+// uses-cert: stamp-file GOLD 20E0-A6C4-A707-1811
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -219,14 +219,14 @@ struct RadioRoutes {
 
 /// What plays: the tuner routes, the long radio routes, the audio profile
 /// and the Bluetooth output.
-// uses-cert: stamp GOLD 75FB-4124-5900-6869
+// uses-cert: stamp GOLD 3EAD-E1F1-9A8C-6222
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
 
     /// The four tuner routes.
     TunerRoutes tuner;
-    /// The seek and the station search.
+    /// The seek, the station search, the band scan and the signal.
     RadioRoutes radio;
     /// GET and PUT /api/audio/profile: sound, source and volume.
     api::AudioProfileEndpoint profile;
