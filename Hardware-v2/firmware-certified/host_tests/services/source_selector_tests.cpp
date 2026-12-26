@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A001-E56F-BE6B-D44B
+// uses-cert: stamp-file GOLD D276-AE00-2D72-6B96
 /// @file
 /// Tests of the source selection on fake ports.
 #include <gtest/gtest.h>
@@ -483,6 +483,41 @@ TEST_F(SourceSelectorFixture, ALeaveAfterAFailedUnmuteUnmutesAgain)
     ASSERT_TRUE(selector_.enter().has_value());
     mute_.unmuteAnswer = std::unexpected(SourceError::HeldStandby);
     static_cast<void>(selector_.leave());
+    mute_.unmuteAnswer = Answer{};
+    log_.clear();
+
+    EXPECT_TRUE(selector_.leave().has_value());
+
+    EXPECT_EQ(log_, CallLog{Call::Unmute});
+}
+
+/// After a refused leave nothing opens the output behind the standby: the
+/// same source asked again sends no unmute.
+// uses-cert: stamp GOLD 7DE2-DE62-4DB7-FB89
+TEST_F(SourceSelectorFixture, ARefusedLeaveLeavesTheOutputShut)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    mute_.unmuteAnswer = std::unexpected(SourceError::HeldStopping);
+    ASSERT_FALSE(selector_.leave().has_value());
+    mute_.unmuteAnswer = Answer{};
+    log_.clear();
+
+    EXPECT_TRUE(selector_.select(AudioSource::Fm).has_value());
+
+    EXPECT_EQ(log_, CallLog{});
+}
+
+/// An unmute that failed for the bus is told as a failed unmute, and the
+/// next leave asks it again.
+// uses-cert: stamp GOLD 434D-679E-F4E3-543D
+TEST_F(SourceSelectorFixture, ABrokenUnmuteOnLeaveIsAFailedUnmuteStillOwed)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    mute_.unmuteAnswer = std::unexpected(SourceError::MuteFailed);
+    EXPECT_EQ(selector_.leave(),
+              std::unexpected(SourceError::UnmuteFailed));
     mute_.unmuteAnswer = Answer{};
     log_.clear();
 

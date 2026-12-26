@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 324B-744D-F63C-16CE
+// uses-cert: stamp-file GOLD F6C2-84CF-E8D0-D0A9
 /// @file
 /// Change of the audio source.
 
@@ -186,24 +186,28 @@ std::expected<void, SourceError> SourceSelector::enter()
     return {};
 }
 
-// uses-cert: stamp GOLD 84F9-AC73-B552-9DE5
+// uses-cert: stamp GOLD 85D2-C523-BCBC-62BB
 std::expected<void, SourceError> SourceSelector::leave()
 {
     const std::lock_guard lock(mutex_);
     refreshPower();
     if (!gate_.inStandby()) {
-        return {};
+        // A reopening that failed is still owed: it is asked again, not
+        // told as done.
+        return gate_.openIfLeftMuted();
     }
     if (!ports_.analog.analogOn()) {
         gate_.forgetStandby();
         keeper_.suspend();
         return {};
     }
-    gate_.endStandby();
     if (keeper_.state() != RouteState::Routed) {
+        gate_.endStandby();
         return switchTo(keeper_.current());
     }
-    return gate_.open();
+    // A held sound keeps the standby; any other failed unmute is asked
+    // again by the next leave or by the sync.
+    return gate_.leaveStandby();
 }
 
 }  // namespace svc
