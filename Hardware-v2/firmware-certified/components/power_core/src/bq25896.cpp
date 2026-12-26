@@ -102,7 +102,7 @@ platform::PlatformResult<StartupReport> readStartupReport(
 
 }  // namespace
 
-// uses-cert: stamp GOLD E798-8D49-3714-028F
+// uses-cert: stamp GOLD 320D-9352-5F40-CF3A
 platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     const ChargeLimit& limit)
 {
@@ -114,7 +114,7 @@ platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     return report;
 }
 
-// uses-cert: stamp GOLD DA52-A695-AD15-C36D
+// uses-cert: stamp GOLD A33A-C266-5DB1-1C4B
 platform::PlatformResult<StartupReport> Bq25896::applySafeCharge(
     const ChargeLimit& limit)
 {
@@ -132,7 +132,7 @@ platform::PlatformResult<StartupReport> Bq25896::applySafeCharge(
     return std::unexpected(applied.error());
 }
 
-// uses-cert: stamp GOLD 78AF-F0BB-66FD-A0B6
+// uses-cert: stamp GOLD A5C6-FCCC-4543-DE75
 platform::PlatformResult<ChargerStatus> Bq25896::status()
 {
     const platform::PlatformStatus known = io_.confirmIdentity();
@@ -153,7 +153,7 @@ platform::PlatformResult<ChargerStatus> Bq25896::status()
     return decodeStatus(*state, *faults);
 }
 
-// uses-cert: stamp GOLD A4AA-7270-B85F-5467
+// uses-cert: stamp GOLD 2E7D-5F04-D339-EDF5
 platform::PlatformStatus Bq25896::setCharge(ChargeEnable enable)
 {
     const platform::PlatformStatus safe = enable == ChargeEnable::Enabled
@@ -170,7 +170,7 @@ platform::PlatformStatus Bq25896::setCharge(ChargeEnable enable)
     return safe.has_value() ? kept : safe;
 }
 
-// uses-cert: stamp GOLD F820-0203-8902-8202
+// uses-cert: stamp GOLD DE35-C0FC-C061-88A9
 platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
 {
     const FieldWrite current = currentField(limit);
@@ -193,7 +193,7 @@ platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
     return status;
 }
 
-// uses-cert: stamp GOLD 81B8-0C9C-0D07-AA81
+// uses-cert: stamp GOLD 01E1-5750-4DA4-6661
 platform::PlatformResult<SettingsAudit> Bq25896::auditSafeSettings(
     const ChargeLimit& limit)
 {
@@ -211,7 +211,7 @@ platform::PlatformResult<SettingsAudit> Bq25896::auditSafeSettings(
 }
 
 platform::PlatformResult<core::Voltage<core::mV>>
-// uses-cert: stamp GOLD 9D5D-AC69-E821-F536
+// uses-cert: stamp GOLD 63A2-71DA-3A9B-ACD8
 Bq25896::chargeVoltageLimit()
 {
     const platform::PlatformStatus known = io_.confirmIdentity();
@@ -227,7 +227,7 @@ Bq25896::chargeVoltageLimit()
     return kChargeVoltageBase + kChargeVoltageStep * code;
 }
 
-// uses-cert: stamp GOLD 4D4F-C764-91DF-B9CF
+// uses-cert: stamp GOLD 7DD6-A445-DDB5-8FE0
 platform::PlatformStatus Bq25896::verifyChargeLimits()
 {
     const auto current = io_.read(kRegChargeCurrent);

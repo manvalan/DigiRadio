@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AAF1-52CB-08F3-B7CE
+// uses-cert: stamp-file GOLD 0995-3B7A-22DA-74F1
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -6,10 +6,12 @@
 
 #include "power/max17048.hpp"
 #include <string_view>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
 #include "core/quantity.hpp"
+#include "power/ship_mode.hpp"
 
 namespace power_test {
 
@@ -252,5 +254,34 @@ constexpr std::uint32_t kCalAtTheLimit = 0x064;
 
 /// 1.5 degrees in tenths.
 constexpr std::int32_t kOneAndHalfDegree = 15;
+
+/// REG09 of a trace before the shutdown: BATFET_DLY set.
+constexpr std::uint8_t kShipBitsBefore = 0x08;
+/// REG09 of a trace after it: BATFET_DLY and BATFET_DIS set.
+constexpr std::uint8_t kShipBitsAfter = 0x28;
+/// Time of a trace: 0x1234 s.
+constexpr std::int64_t kTraceSeconds = 4660;
+/// A time longer than a trace holds.
+constexpr std::int64_t kTraceSecondsBeyond = 70000;
+/// The stored bytes of the full trace of the tests: Storage, Retry,
+/// Refused, the two REG09, Present, then 0x1234 low byte first.
+constexpr power::ShutdownTraceBlob kFullTraceBlob{
+    0x01, 0x05, 0x06, 0x08, 0x28, 0x01, 0x34, 0x12};
+/// The places of a trace that hold an enum.
+constexpr std::array<std::size_t, 4> kTraceEnumPlaces{0, 1, 2, 5};
+/// At those places, the byte just past the last value of each enum.
+constexpr std::array<std::uint8_t, 4> kTraceOnePastTheLast{2, 7, 8, 2};
+/// A byte that names no value of any enum of the trace.
+constexpr std::uint8_t kNoEnumByte = 0x7F;
+/// A byte of an erased store.
+constexpr std::uint8_t kErasedTraceByte = 0xFF;
+
+/// Rounds that a store must survive without being written each time.
+constexpr int kThousandRounds = 1000;
+
+/// REG09 with every bit but the shutdown ones set.
+constexpr std::uint8_t kReg09OtherBits = 0xD7;
+/// REG09 with every bit set.
+constexpr std::uint8_t kReg09AllBits = 0xFF;
 
 }  // namespace power_test

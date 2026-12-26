@@ -1262,6 +1262,9 @@ add_library(power_core
   ../components/power_core/src/die_calibration.cpp
   ../components/power_core/src/gauge_at_start.cpp
   ../components/power_core/src/gauged_battery_fitment.cpp
+  ../components/power_core/src/ship_mode.cpp
+  ../components/power_core/src/ship_mode_entry.cpp
+  ../components/power_core/src/bq25896_ship.cpp
   ../components/power_core/src/bq25896.cpp
   ../components/power_core/src/bq25896_adc.cpp
   ../components/power_core/src/bq25896_io.cpp
@@ -1315,6 +1318,23 @@ add_test(NAME die_calibration_tests COMMAND die_calibration_tests)
 add_executable(gauge_at_start_tests power_core/gauge_at_start_tests.cpp)
 target_link_libraries(gauge_at_start_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME gauge_at_start_tests COMMAND gauge_at_start_tests)
+
+add_executable(ship_mode_trace_tests power_core/ship_mode_trace_tests.cpp)
+target_link_libraries(ship_mode_trace_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME ship_mode_trace_tests COMMAND ship_mode_trace_tests)
+
+add_executable(ship_mode_entry_tests power_core/ship_mode_entry_tests.cpp)
+target_include_directories(ship_mode_entry_tests PRIVATE platform_core)
+target_link_libraries(ship_mode_entry_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME ship_mode_entry_tests COMMAND ship_mode_entry_tests)
+
+add_executable(bq25896_ship_tests power_core/bq25896_ship_tests.cpp)
+target_include_directories(bq25896_ship_tests PRIVATE platform_core)
+target_link_libraries(bq25896_ship_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME bq25896_ship_tests COMMAND bq25896_ship_tests)
 
 add_executable(gauged_battery_fitment_tests
   power_core/gauged_battery_fitment_tests.cpp)
