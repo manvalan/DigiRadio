@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7DE4-75A2-8087-E946
+// uses-cert: stamp-file GOLD 157B-C43B-5F4A-DBE0
 /// @file
 /// GET and PUT /api/alarms: the JSON of the app, its refusals and the
 /// revision of the table.
@@ -6,6 +6,7 @@
 #include <gtest/gtest.h>
 
 #include <string>
+#include <thread>
 #include <vector>
 
 #include "alarm_table_test_constants.hpp"
@@ -286,6 +287,29 @@ TEST(AlarmTableRevision, AGetNeverPairsOldRowsWithANewRevision)
 
     EXPECT_NE(response.body.find(R"("revision":0,)"), std::string::npos);
     EXPECT_NE(response.body.find(R"("alarms":[])"), std::string::npos);
+}
+
+// Two PUTs of the same revision at once, over a slow save: the check of the
+// revision and the save are one step, so one saves and the other is a
+// conflict (test of Verifica 3 on PR 335; without the lock both save).
+// uses-cert: stamp GOLD 5291-D732-169E-7959
+TEST(AlarmTableRevision, TwoPutsOfTheSameRevisionSaveOnce)
+{
+    Rig rig;
+    rig.alarms.duringSave = [] { std::this_thread::sleep_for(kSlowSave); };
+    const std::string body = R"({"revision":0,"alarms":[]})";
+    HttpStatus first{};
+    HttpStatus second{};
+
+    std::thread one([&] { first = rig.put(body).status; });
+    std::thread two([&] { second = rig.put(body).status; });
+    one.join();
+    two.join();
+
+    EXPECT_EQ(rig.alarms.writes, 1U);
+    EXPECT_NE(first, second);
+    EXPECT_TRUE(first == HttpStatus::Conflict
+                || second == HttpStatus::Conflict);
 }
 
 // uses-cert: stamp GOLD 7CFB-0C93-9210-A6D5
