@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2229-6AD3-341C-31E4
+// uses-cert: stamp-file GOLD AE5C-6044-7A3C-7B5E
 /// @file
 /// Host tests of the commands on the sound that plays.
 
@@ -55,6 +55,18 @@ struct SceneDeskBench : DeskBench {
                         banks, inputs}};
 };
 
+/// The Bluetooth scene as a restore leaves it: the optical output, not
+/// wished on, is muted.
+// uses-cert: stamp GOLD C471-6D93-D388-3E79
+dsp::mixer::MixScene restorableScene()
+{
+    const auto scene =
+        dsp::mixer::factoryScene(FactoryScene::Bluetooth);
+    dsp::mixer::OutputStrip optical = scene.output(MixerOutput::Toslink);
+    optical.mute = dsp::MuteState::Muted;
+    return *scene.withOutput(MixerOutput::Toslink, optical);
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 0066-1A11-2B0C-61F4
@@ -92,6 +104,20 @@ TEST(SceneDesk, AFailedSceneLeavesTheOneThatPlayed)
     EXPECT_EQ(bench.mixing.scenes.playing().scene, bench.radio());
     EXPECT_EQ(heldLike(bench.chip.bus, bench.radio()),
               cellsOf(bench.radio()));
+}
+
+/// A restore that fails on the bus keeps what was wanted: the next download
+/// brings that back, not the program's own scene.
+// uses-cert: stamp GOLD 0B54-6638-5617-9684
+TEST(SceneDesk, AFailedRestoreKeepsTheSceneForTheNextDownload)
+{
+    SceneDeskBench bench;
+    const auto wanted = restorableScene();
+    bench.desk.adopt(wanted);
+    bench.chip.bus.failOnCall(1);
+    ASSERT_FALSE(bench.mixing.scenes.restore());
+    ASSERT_TRUE(bench.mixing.scenes.restore());
+    EXPECT_EQ(bench.mixing.scenes.playing().scene, wanted);
 }
 
 // uses-cert: stamp GOLD 6088-B9BB-1A2B-EB0B
