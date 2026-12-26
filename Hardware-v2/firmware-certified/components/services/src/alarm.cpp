@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41A4-09A7-9843-7BD7
+// uses-cert: stamp-file GOLD D4CE-7F26-E4D8-F127
 /// @file
 /// Checks of an alarm.
 
@@ -98,7 +98,7 @@ AlarmOccursOn Alarm::occursOn(Weekday day) const noexcept
     return bit == 1 ? AlarmOccursOn::Yes : AlarmOccursOn::No;
 }
 
-// uses-cert: stamp GOLD 817A-D089-C292-E40A
+// uses-cert: stamp GOLD A439-5056-3C21-F199
 std::optional<core::Delay<core::s>> Alarm::timeUntil(
     LocalTime now) const noexcept
 {
@@ -109,7 +109,7 @@ std::optional<core::Delay<core::s>> Alarm::timeUntil(
         static_cast<int>(now.weekday), now.hour, now.minute);
     core::Delay<minute> nearest = kOneWeek;
     for (int day = 0; day < kDaysPerWeek; ++day) {
-        if ((spec_.time.days.value() >> day) & 1) {
+        if (occursOn(static_cast<Weekday>(day)) == AlarmOccursOn::Yes) {
             const core::Delay<minute> at =
                 sinceMonday(day, spec_.time.hour, spec_.time.minute);
             const core::Delay<minute> wait = at - from + kOneWeek;
