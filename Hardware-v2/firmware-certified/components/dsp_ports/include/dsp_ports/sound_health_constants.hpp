@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EF0-9034-9908-7DD8
+// uses-cert: stamp-file GOLD 3F35-B180-9964-18F3
 /// @file
 /// Words of the health part of the sound. Values only.
 #pragma once
@@ -13,7 +13,7 @@ constexpr std::string_view kSoundLoadField = "load";
 constexpr std::string_view kSoundWriteField = "write";
 constexpr std::string_view kSoundRecordsField = "records";
 /// Present only while the start keeps a stored input closed.
-constexpr std::string_view kSoundClosedInputField = "closed_input";
+constexpr std::string_view kSoundWithheldInputField = "withheld_input";
 
 /// Every record of the user is empty or whole.
 constexpr std::string_view kSoundRecordsOk = "ok";

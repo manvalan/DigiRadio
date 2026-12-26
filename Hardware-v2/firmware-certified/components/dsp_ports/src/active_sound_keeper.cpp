@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4704-763E-CB8A-272E
+// uses-cert: stamp-file GOLD A533-29D7-0C8E-440D
 /// @file
 /// The active sound into its record.
 
@@ -25,12 +25,12 @@ std::string_view recordsWord(StoredCondition worst)
 }
 
 /// Names the input the start keeps closed, if there is one.
-// uses-cert: stamp GOLD 4E3C-AB04-03E7-2E80
-void addClosedInput(boot::JsonObjectBuilder& json,
+// uses-cert: stamp GOLD CD25-CE00-67E2-0CC9
+void addWithheldInput(boot::JsonObjectBuilder& json,
                     const std::optional<dsp::PlayingSound>& playing)
 {
     if (playing && playing->withheld) {
-        json.addText(kSoundClosedInputField,
+        json.addText(kSoundWithheldInputField,
                      dsp::nameOf(playing->withheld->input));
     }
 }
@@ -73,7 +73,7 @@ boot::SectionName ActiveSoundKeeper::name() const
     return boot::SectionName::fixed(kSoundPartName);
 }
 
-// uses-cert: stamp GOLD 8A4C-2502-2C19-4CC9
+// uses-cert: stamp GOLD C781-72EB-2AE1-0005
 std::optional<boot::SectionValue> ActiveSoundKeeper::renderValue() const
 {
     const ActiveSoundStatus status = store_.status();
@@ -83,7 +83,7 @@ std::optional<boot::SectionValue> ActiveSoundKeeper::renderValue() const
     json.addText(kSoundWriteField,
         kActiveWriteWords[static_cast<std::size_t>(status.write)]);
     json.addText(kSoundRecordsField, recordsWord(records_.worst()));
-    addClosedInput(json, snapshot_.sound());
+    addWithheldInput(json, snapshot_.sound());
     return boot::sectionValueOrNone(json.str());
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60B8-2356-1FFD-DE74
+// uses-cert: stamp-file GOLD DB88-F881-9BE5-CD9E
 /// @file
 /// A stored sound with an input open that may not be used, from its record
 /// through the DSP task on a fake chip and back to the keeper.
@@ -100,7 +100,7 @@ TEST(StartWithheld, TheUnavailableInputStartsClosedAndTheRestIsApplied)
 
 /// The record is left for the first save of a person, and health says which
 /// input was closed.
-// uses-cert: stamp GOLD 126A-F706-6E25-48F2
+// uses-cert: stamp GOLD A1A9-B28D-68E8-2F83
 TEST(StartWithheld, TheRecordIsNotRewrittenAndHealthSaysWhy)
 {
     StartedFromRecord rig;
@@ -109,11 +109,11 @@ TEST(StartWithheld, TheRecordIsNotRewrittenAndHealthSaysWhy)
     rig.later();
 
     EXPECT_EQ(rig.store.state().writes, writes);
-    EXPECT_TRUE(rig.healthSays(R"("closed_input":"bluetooth")"));
+    EXPECT_TRUE(rig.healthSays(R"("withheld_input":"bluetooth")"));
 }
 
 /// A change of a person replaces the record, and health stops saying it.
-// uses-cert: stamp GOLD BF10-41B4-02C3-A5B9
+// uses-cert: stamp GOLD D9B3-DB55-02B4-A79D
 TEST(StartWithheld, TheFirstChangeOfAPersonIsRecorded)
 {
     StartedFromRecord rig;
@@ -125,11 +125,11 @@ TEST(StartWithheld, TheFirstChangeOfAPersonIsRecorded)
     rig.later();
 
     EXPECT_GT(rig.store.state().writes, writes);
-    EXPECT_FALSE(rig.healthSays("closed_input"));
+    EXPECT_FALSE(rig.healthSays("withheld_input"));
 }
 
 /// A curve is not a change of the strips: the stored scene is kept.
-// uses-cert: stamp GOLD D792-0531-850D-594D
+// uses-cert: stamp GOLD 84B1-F6C8-A486-F70B
 TEST(StartWithheld, AChangeOfTheCurveKeepsTheStoredScene)
 {
     StartedFromRecord rig;
@@ -141,12 +141,12 @@ TEST(StartWithheld, AChangeOfTheCurveKeepsTheStoredScene)
     rig.later();
 
     EXPECT_EQ(rig.active.state().scene, stored);
-    EXPECT_TRUE(rig.healthSays("closed_input"));
+    EXPECT_TRUE(rig.healthSays("withheld_input"));
 }
 
 /// A scene stored by name keeps its name in the record, while the radio
 /// does not say that it plays it.
-// uses-cert: stamp GOLD 6E5D-A52A-8B84-9FAB
+// uses-cert: stamp GOLD 05DE-8AA6-9E89-073A
 TEST(StartWithheld, ANamedSceneKeepsItsNameInTheRecordOnly)
 {
     const dsp::ActiveScene stored{
@@ -159,5 +159,16 @@ TEST(StartWithheld, ANamedSceneKeepsItsNameInTheRecordOnly)
     EXPECT_EQ(rig.store.state().writes, writes);
     EXPECT_EQ(rig.active.state().scene, stored);
     EXPECT_FALSE(rig.bench.snapshot.sound()->named.has_value());
-    EXPECT_TRUE(rig.healthSays(R"("closed_input":"bluetooth")"));
+    EXPECT_TRUE(rig.healthSays(R"("withheld_input":"bluetooth")"));
+}
+
+/// With no input kept closed health has no such field at all.
+// uses-cert: stamp GOLD 7491-596E-345E-0EF1
+TEST(StartWithheld, HealthHasNoFieldWhenNothingIsWithheld)
+{
+    const StartedFromRecord rig{dsp::CustomScene::of(
+        mixer::factoryScene(mixer::FactoryScene::Radio))};
+
+    EXPECT_TRUE(rig.healthSays(R"("load":)"));
+    EXPECT_FALSE(rig.healthSays("withheld_input"));
 }

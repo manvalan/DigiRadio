@@ -14,7 +14,7 @@
 namespace dsp_ports {
 
 /// The work of the services loop on the active sound, and its health part.
-// uses-cert: stamp GOLD 0D3D-5446-04AD-20A5
+// uses-cert: stamp GOLD 373A-6CFC-1143-92C2
 class ActiveSoundKeeper final : public core::IPeriodic,
                                 public boot::IHealthSection {
 public:
