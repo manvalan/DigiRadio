@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4E7-A772-6355-B56B
+// uses-cert: stamp-file GOLD 89BD-2E9D-3E46-3071
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -244,5 +244,10 @@ constexpr api::ApiRoute kLongRow{"/api/test/long", boot::HttpMethod::Post,
 
 /// Requests of the test that loads the long worker.
 constexpr int kStormRequests = 200;
+
+/// Most bytes of a row of the route table and of the object that serves one
+/// endpoint route, on the 64-bit host; on the target they are smaller.
+constexpr std::size_t kRouteRowMaxBytes = 24;
+constexpr std::size_t kRouteObjectMaxBytes = 200;
 
 }  // namespace net_shell_test

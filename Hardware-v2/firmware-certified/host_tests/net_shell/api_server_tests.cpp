@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2750-3F31-499A-FE4A
+// uses-cert: stamp-file GOLD AF9E-DE04-0243-072B
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -452,6 +452,14 @@ TEST_F(ApiServerTest, NoImageConfirmationRouteExists)
                          .has_value());
     }
 }
+
+// One handler for every route of the boot server and of the tables, and the
+// bytes each route takes, in flash for its row and in RAM for its object.
+static_assert(boot_shell::kBootRouteCount + api::kApiRouteCount
+              == boot_shell::kMaxUriHandlers);
+static_assert(sizeof(api::ApiRoute) <= net_shell_test::kRouteRowMaxBytes);
+static_assert(sizeof(boot_shell::EndpointRoute)
+              <= net_shell_test::kRouteObjectMaxBytes);
 
 // uses-cert: stamp GOLD C62E-6EA7-8CC9-43C1
 TEST(ApiServerSlots, TheServerHasOneSlotForEveryRowOfTheTables)
