@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B489-E6E8-B0B5-C8ED
+// uses-cert: stamp-file GOLD 3F34-3B90-3D4F-1BF8
 /// @file
 /// Writes the members of the battery management.
 
@@ -13,6 +13,7 @@
 #include "api/input_words.hpp"
 #include "power/battery_runtime.hpp"
 #include "power/charge_level.hpp"
+#include "power/die_calibration_constants.hpp"
 #include "power/max17048_registers.hpp"
 
 namespace api {
@@ -142,14 +143,17 @@ void addGaugeManagement(JsonBuilder& body, const power::BatteryLevel& level,
 }
 
 /// The calibration of the die: the word and the offset only when known.
-// uses-cert: stamp GOLD 313F-2F08-F622-85CB
+// uses-cert: stamp GOLD 0C00-2512-52AC-5EC0
 JsonBuilder calibrationObject(const power::DieNote& die)
 {
     JsonBuilder object;
     object.addText(keys::kCalState,
                    wordOf(kCalibrationWords, die.calibration.state));
     if (die.calibration.word.has_value()) {
-        object.addUnsigned(keys::kCalWord, die.calibration.word->bits);
+        // Only the 10 bits of the field: the rest of word 4 of BLK2 is not
+        // the calibration.
+        object.addUnsigned(keys::kCalWord, die.calibration.word->bits &
+                                               power::kTempCalFieldMask);
     }
     if (die.calibration.offset.has_value()) {
         object.addSigned(keys::kCalOffsetDc, die.calibration.offset->value());
