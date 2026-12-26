@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B39-8CAA-E5F1-C6BA
+// uses-cert: stamp-file GOLD 27C5-391B-A92F-5396
 /// @file
 /// Host tests of the touch of the button over the real starter, stopper,
 /// analog control and gate.
@@ -146,22 +146,25 @@ TEST(ButtonTouch, ARadioTheAppHoldsInStandbyWakesAtATouch)
     EXPECT_TRUE(rig.listening());
 }
 
-/// A stop whose cut failed leaves the domain on and the standby held by
-/// the mute: a touch starts and leaves the standby, and the radio plays,
-/// as a start of the app would.
-// uses-cert: stamp GOLD F075-4B24-665E-9A81
-TEST(ButtonTouch, AfterACutThatFailedATouchTakesTheRadioBack)
+/// A stop whose cut failed leaves the domain on and the sound held. The
+/// start of a touch lifts the holds and reopens, as a start of the app
+/// does, before the standby is left: the unmute is never refused.
+// uses-cert: stamp GOLD FAC7-C10F-9023-4A3D
+TEST(ButtonTouch, AfterACutThatFailedTheStartLiftsTheHoldsFirst)
 {
     TouchRig rig;
     rig.control.log = &rig.log;
+    rig.output.gate = &rig.asleep;
     rig.touchItOff();
     rig.control.broken = true;
     rig.runTheStop();
+    ASSERT_TRUE(rig.asleep.held);
 
     EXPECT_EQ(rig.toggle.onTap(kLater), ToggleOutcome::Woke);
-    rig.starter.tick(kLater);
 
-    EXPECT_FALSE(rig.ledger.held());
-    EXPECT_EQ(rig.control.state(kLater).state, power::AnalogState::On);
-    EXPECT_TRUE(rig.listening());
+    EXPECT_FALSE(rig.asleep.held);
+    EXPECT_EQ(rig.log, (std::vector<std::string>{"mute", "off", "unmute",
+                                                 "unmute"}));
 }
+
+

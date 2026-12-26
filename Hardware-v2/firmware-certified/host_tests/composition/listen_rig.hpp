@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93B0-708B-C9F1-724E
+// uses-cert: stamp-file GOLD BD1C-B077-4EE5-51D9
 /// @file
 /// The starter over the real dispatcher, analog control and gate, with the
 /// playback memory and the restore that reads it.
@@ -131,7 +131,7 @@ struct Memory {
 };
 
 /// The standby of the output, noting what it is asked.
-// uses-cert: stamp GOLD CC7B-C68D-8FE3-DF83
+// uses-cert: stamp GOLD 4D2B-D25D-08AD-5341
 class NotedOutput final : public svc::IStandby {
 public:
     /// The calls, in order.
@@ -151,16 +151,22 @@ public:
         return {};
     }
 
-    /// Notes an unmute.
-    // uses-cert: stamp GOLD 82A3-02FA-D559-B7A2
+    /// Notes an unmute; refuses it, as the gate of the chip does, while the
+    /// hold of the standby it is told to watch is taken.
+    // uses-cert: stamp GOLD EB17-7A18-DB10-A8D7
     [[nodiscard]] std::expected<void, svc::SourceError> leave() override
     {
+        if (gate != nullptr && gate->held) {
+            return std::unexpected(svc::SourceError::HeldStandby);
+        }
         log_.emplace_back("unmute");
         return {};
     }
 
     /// Whether the mute fails.
     bool broken{false};
+    /// The hold of the standby the unmute waits for; none by default.
+    const hold_test::FakeSoundHold* gate{nullptr};
 
 private:
     std::vector<std::string>& log_;
