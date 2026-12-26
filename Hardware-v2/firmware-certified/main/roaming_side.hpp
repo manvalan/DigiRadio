@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3099-0F18-E8ED-84C2
+// uses-cert: stamp-file GOLD B03C-053C-F389-A4D1
 /// @file
 /// Roaming between the nodes of the network, with the update state and the
 /// power an update needs.
@@ -8,12 +8,15 @@
 #include "boot/periodic_compose.hpp"
 #include "boot/roaming_service.hpp"
 #include "boot/safe_slot_arbiter.hpp"
+#include "boot/wifi_task_start.hpp"
 #include "boot/wifi_status.hpp"
 #include "boot_shell/esp_wifi_roaming.hpp"
+#include "boot_shell/periodic_task.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "composition/battery_update_power.hpp"
 #include "recovery_shell/claiming_ota_sink.hpp"
 #include "recovery_shell/flash_busy_state.hpp"
+#include "setup_ap/dormant_periodic.hpp"
 
 namespace firmware {
 
@@ -66,6 +69,39 @@ struct Roaming {
     boot::ThrottledPeriodic poll;
     /// What the Wi-Fi task runs: the station, then the throttled service.
     boot::PeriodicPair loop;
+};
+
+/// Starts the Wi-Fi task once, waking the setup access point first when it
+/// is allowed. A task that cannot start is not asked again.
+// uses-cert: stamp GOLD 87D9-3909-0E75-04A0
+class WifiTaskStarter final : public boot::IWifiTaskStart {
+public:
+    /// Uses the gate of the access point and the task, which must outlive it.
+    // uses-cert: stamp GOLD E04F-A7EB-0A2F-5807
+    WifiTaskStarter(setup_ap::DormantPeriodic& gate,
+                    boot_shell::PeriodicTask& task) noexcept
+        : gate_(gate), task_(task)
+    {
+    }
+
+    /// The first call wakes the gate when allowed and starts the task.
+    // uses-cert: stamp GOLD FEE5-F489-28E9-B2DF
+    void start(boot::SetupAccess access) override
+    {
+        if (asked_) {
+            return;
+        }
+        asked_ = true;
+        if (access == boot::SetupAccess::Allowed) {
+            gate_.wake();
+        }
+        static_cast<void>(task_.start());
+    }
+
+private:
+    setup_ap::DormantPeriodic& gate_;
+    boot_shell::PeriodicTask& task_;
+    bool asked_ = false;
 };
 
 }  // namespace firmware

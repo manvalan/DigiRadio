@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4E4-4756-2A0E-A47D
+// uses-cert: stamp-file GOLD 51B4-A61E-6169-DEFE
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -289,7 +289,7 @@ void startDsp(Board& board)
     static_cast<void>(started.task->task.start());
 }
 
-// uses-cert: stamp GOLD 3B66-8F7F-87BE-BA12
+// uses-cert: stamp GOLD AC7F-237F-DE0F-6FAE
 void startAudio(Board& board)
 {
     AudioSide& audio = board.services.audio;
@@ -306,7 +306,8 @@ void startAudio(Board& board)
     static_cast<void>(loadServices(audio.services));
     startDsp(board);
     // No scan for a saved network while the sound is held.
-    board.supervision.wifiWork.saved.quiet.attach(audio.dsp.exchange.gate.hold);
+    board.supervision.wifi.work.saved.quiet.attach(
+        audio.dsp.exchange.gate.hold);
     startBluetooth(board);
     board.web.members.fs.bind(board.services.loop.fs);
     if (const auto& group = audio.services.sections.group) {

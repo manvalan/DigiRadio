@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F57D-1FF3-FCA0-2274
+// uses-cert: stamp-file GOLD 5202-0AC6-BF6D-98AA
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -344,9 +344,21 @@ struct SupervisionParts {
     Maintenance& maintenance;
 };
 
+/// The Wi-Fi task: what it runs, its supervised loop and the port that
+/// starts it.
+// uses-cert: stamp GOLD 868E-4EBF-1521-0D3B
+struct WifiSide {
+    /// Join, station, roaming and setup access point.
+    WifiWork work;
+    /// Supervised Wi-Fi sampling loop: it joins a lost link again.
+    boot_shell::PeriodicTask task;
+    /// Starts the loop once, when the boot allows it.
+    WifiTaskStarter starter{work.setup.gate, task};
+};
+
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 5A20-57BA-F193-9840
+// uses-cert: stamp GOLD D2E4-8BBA-A386-4E8F
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
@@ -357,16 +369,14 @@ struct Supervision {
     boot_shell::IdfBootStateQuery image;
     /// Health of the board, read by the health route and the confirm policy.
     boot_shell::BoardHealthSource health;
-    /// Application that runs the start order and decides on the image.
-    boot::Application app;
     /// Stop condition of the confirm loop: the board never stops it.
     boot_shell::PermanentRun run;
+    /// The Wi-Fi task, built before the application that starts it.
+    WifiSide wifi;
+    /// Application that runs the start order and decides on the image.
+    boot::Application app;
     /// Confirm loop, started as a task of the system.
     boot_shell::ConfirmTask confirm;
-    /// Join, station, roaming and setup access point.
-    WifiWork wifiWork;
-    /// Supervised Wi-Fi sampling loop: it joins a lost link again.
-    boot_shell::PeriodicTask wifiTask;
 };
 
 /// The ESP-IDF seams, built first and kept for the whole boot.

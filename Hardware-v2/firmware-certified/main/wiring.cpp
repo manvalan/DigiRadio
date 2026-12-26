@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C78-F9D3-EFD8-5F01
+// uses-cert: stamp-file GOLD E728-2AE1-0138-673D
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -214,22 +214,24 @@ Diagnostics::Diagnostics(const DiagnosticsParts& parts)
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD C60C-3166-58ED-F85B
+// uses-cert: stamp GOLD 083B-5629-92D0-56FD
 Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation,
                          boot_shell::SharedScan& shared)
     : image(parts.storage.ota),
       health(liveSources(parts),
              recordSources(parts, image)),
-      app(bootServices(parts, health, confirmation)),
       run(),
+      wifi{WifiWork(WifiWorkParts{parts.link, parts.maintenance,
+                                  parts.roaming, parts.persistence,
+                                  parts.storage.nvs, shared}),
+           boot_shell::PeriodicTask(
+               parts.link.tasks,
+               wifiParts(parts.link, wifi.work.all, run), wifiPlan())},
+      app(bootServices(parts, health, confirmation)),
       confirm(parts.link.tasks,
               boot_shell::ConfirmTaskParts{
                   app, parts.link.monitor, parts.link.clock,
-                  parts.link.delay, run}),
-      wifiWork(WifiWorkParts{parts.link, parts.maintenance, parts.roaming,
-                             parts.persistence, parts.storage.nvs, shared}),
-      wifiTask(parts.link.tasks, wifiParts(parts.link, wifiWork.all, run),
-               wifiPlan())
+                  parts.link.delay, run})
 {
     parts.web.bridge.bind(health);
     parts.web.members.identity.source.bind(parts.diagnostics.peripherals);
@@ -442,24 +444,22 @@ void completeBoot(Board& board)
     board.services.loop.button.job.start(board.base.persistence.button);
 }
 
-}  // namespace
-
-/// Starts the Wi-Fi task. In minimal mode the access point stays dormant:
-/// without the API it would have no page to serve.
-// uses-cert: stamp GOLD 5BAA-994A-DC9D-F7E6
-void startWifi(Supervision& supervision, boot::StartOutcome outcome)
+/// Dormant in minimal mode: without the API there is no page to serve.
+// uses-cert: stamp GOLD 5230-A755-0BD7-E029
+boot::SetupAccess accessFor(boot::StartOutcome outcome)
 {
-    if (outcome != boot::StartOutcome::MinimalMode) {
-        supervision.wifiWork.setup.gate.wake();
-    }
-    static_cast<void>(supervision.wifiTask.start());
+    return outcome == boot::StartOutcome::MinimalMode
+               ? boot::SetupAccess::Dormant
+               : boot::SetupAccess::Allowed;
 }
+
+}  // namespace
 
 /// Runs the start order, then reads the slots once, runs the boot checks and
 /// starts the Wi-Fi, BLE, services and confirm tasks. They start only when
 /// the boot stays in this image; in minimal mode there are no checks, no
 /// services, so the charge stays off, and no confirm task.
-// uses-cert: stamp GOLD 68E5-495A-5431-2DD1
+// uses-cert: stamp GOLD 7FE3-318C-23A5-FC3C
 void runBoot(Board& board)
 {
     board.diagnostics.analogGate.onBootSafe(
@@ -472,7 +472,7 @@ void runBoot(Board& board)
     if (!outcome || *outcome == boot::StartOutcome::SafeRequested) {
         return;
     }
-    startWifi(board.supervision, *outcome);
+    board.supervision.wifi.starter.start(accessFor(*outcome));
     static_cast<void>(board.ble.task.start());
     static_cast<void>(board.supervision.health.refreshSlotFacts());
     if (*outcome == boot::StartOutcome::MinimalMode) {

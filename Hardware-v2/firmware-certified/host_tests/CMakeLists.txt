@@ -5302,3 +5302,13 @@ target_include_directories(safe_restart_upload_tests PRIVATE boot_core
 target_link_libraries(safe_restart_upload_tests PRIVATE ble_maint
   recovery_shell GTest::gtest_main)
 add_test(NAME safe_restart_upload_tests COMMAND safe_restart_upload_tests)
+
+# ---- the starter of the Wi-Fi task, as main/ composes it ----
+add_executable(wifi_task_starter_tests
+  main_glue/wifi_task_starter_tests.cpp)
+target_include_directories(wifi_task_starter_tests PRIVATE
+  boot_shell ../main ../components/composition/include
+  ../components/recovery_shell/include)
+target_link_libraries(wifi_task_starter_tests PRIVATE boot_shell_fakes
+  setup_ap_policy GTest::gtest_main)
+add_test(NAME wifi_task_starter_tests COMMAND wifi_task_starter_tests)
