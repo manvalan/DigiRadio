@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 020C-ECFC-88DE-700C
+// uses-cert: stamp-file GOLD 183E-620C-7C53-E342
 /// @file
 /// GET /api/system/battery: the members of the battery management.
 
@@ -73,7 +73,7 @@ TEST(BatteryManagement, GivesTheGaugeServiceAndTheTimeToEmpty)
     EXPECT_TRUE(holds(body, api_test::kToEmptyText));
 }
 
-// uses-cert: stamp GOLD C986-F6BC-7534-67B4
+// uses-cert: stamp GOLD 1969-DA7A-BCA8-0090
 TEST(BatteryManagement, TellsWhyTheKeeperHoldsTheCharge)
 {
     const power::ChargeDecision decision{
@@ -86,7 +86,39 @@ TEST(BatteryManagement, TellsWhyTheKeeperHoldsTheCharge)
         {BatteryFitted::Yes, api_test::batteryOnlyStatus(), decision});
     EXPECT_TRUE(holds(body, R"("charge_enable":"off",)"
                             R"("hold_reason":"temperature","reapplied":3,)"
-                            R"("die_rule":"too_hot","die_c":66})"));
+                            R"("die_rule":"too_hot","die_c":66,)"
+                            R"("die_cal":{"state":"absent"}})"));
+}
+
+// uses-cert: stamp GOLD 3927-6997-94C8-D436
+TEST(BatteryManagement, WritesTheCalibrationOnlyWhenRead)
+{
+    const power::DieNote die{
+        .reading = api_test::kHotDie,
+        .verdict = power::TemperatureVerdict::TooHot,
+        .calibration = power::parseDieCalibration(
+            power::CalibrationWord{api_test::kDieCalTenDegrees}),
+        .corrected = core::Temperature<core::ddegC>{
+            core::TemperatureInterval<core::ddegC>{
+                api_test::kHotDieLessTenDegreesDc}}};
+    const power::ChargeDecision decision{.temperature = die};
+    const std::string body = api::serializeBattery(
+        {BatteryFitted::Yes, api_test::batteryOnlyStatus(), decision});
+    EXPECT_TRUE(holds(body, R"("die_c":66,"die_cal":{"state":"read",)"
+                            R"("word":100,"offset_dc":100,)"
+                            R"("corrected_dc":560}})"));
+}
+
+// uses-cert: stamp GOLD 993A-6F43-9867-216A
+TEST(BatteryManagement, ShowsTheWordOfAnInvalidCalibration)
+{
+    const power::DieNote die{.calibration = power::parseDieCalibration(
+                                 power::CalibrationWord{
+                                     api_test::kDieCalBeyondTheLimit})};
+    const power::ChargeDecision decision{.temperature = die};
+    const std::string body = api::serializeBattery(
+        {BatteryFitted::Yes, api_test::batteryOnlyStatus(), decision});
+    EXPECT_TRUE(holds(body, R"("die_cal":{"state":"invalid","word":511}})"));
 }
 
 }  // namespace

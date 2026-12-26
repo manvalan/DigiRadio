@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7988-3B2D-D402-07F5
+// uses-cert: stamp-file GOLD E478-FA5A-DD59-F8E7
 /// @file
 /// Host tests of the power side that the start completes: nothing runs
 /// before start(), an unsafe start-up keeps the domain off, a safe one lets
@@ -72,8 +72,31 @@ struct PowerChips {
 };
 
 /// The power side over the fake chips and the fake domain.
-// uses-cert: stamp GOLD E8A8-F6A8-8687-9328
+// uses-cert: stamp GOLD F619-2D4E-ABB8-C5E0
 struct SideRig : PowerChips {
+    /// The rig, with no die calibration.
+    SideRig() = default;
+
+    /// The rig, with the die calibration the platform read.
+    // uses-cert: stamp GOLD C0AC-1F0B-B7DB-27ED
+    explicit SideRig(const power::DieCalibration& found)
+        : side{partsWith(found), dispatcher}
+    {
+    }
+
+    /// The parts of the side over the chips and stores of the rig.
+    // uses-cert: stamp GOLD C17A-C9D9-AFF6-1AD4
+    composition::PowerParts partsWith(const power::DieCalibration& found)
+    {
+        return {.charger = charger,
+                .limit = *power::ChargeLimit::make(power::kMaxCharge),
+                .gauge = gauge,
+                .alert = alert,
+                .conditions = {fitment, temperature, fullCharge, found},
+                .gate = domain.gate,
+                .preference = preference};
+    }
+
     /// Puts a MAX17048 at 91 % on the bus.
     // uses-cert: stamp GOLD 8DF2-48EE-43F5-5451
     void addGauge()
@@ -114,17 +137,23 @@ struct SideRig : PowerChips {
     power_test::FakeCoreTemperature temperature;
     power_test::FakeFullChargeStore fullCharge;
     commands::CommandDispatcher dispatcher;
-    composition::PowerSide side{
-        composition::PowerParts{.charger = charger,
-                                .limit = *power::ChargeLimit::make(
-                                    power::kMaxCharge),
-                                .gauge = gauge,
-                                .alert = alert,
-                                .conditions = {fitment, temperature,
-                                               fullCharge},
-                                .gate = domain.gate,
-                                .preference = preference},
-        dispatcher};
+    composition::PowerSide side{partsWith({}), dispatcher};
+};
+
+/// Keeps the charge decision of the last round.
+// uses-cert: stamp GOLD 3CBF-9BBD-60FA-E225
+class RoundRecorder final : public power::IPowerStatusObserver {
+public:
+    /// Keeps the decision; the status is not looked at.
+    // uses-cert: stamp GOLD 1D9F-8CC2-E066-CA95
+    void onRound([[maybe_unused]] const power::PowerStatus& status,
+                 const power::ChargeDecision& charge) override
+    {
+        last = charge;
+    }
+
+    /// The decision of the last round, if any.
+    std::optional<power::ChargeDecision> last;
 };
 
 }  // namespace
@@ -276,4 +305,21 @@ TEST(PowerSide, PreferenceOffNeverPowersOn)
     ASSERT_TRUE(rig.side.markBootComplete(kStart).has_value());
     rig.side.tick(kStart + power::kAnalogAutoDelay);
     EXPECT_FALSE(rig.analogOn());
+}
+
+// uses-cert: stamp GOLD 8AA1-CD8C-453C-2490
+TEST(PowerSide, GivesTheCalibrationOfThePlatformToTheDieWatch)
+{
+    SideRig rig{power::parseDieCalibration(
+        power::CalibrationWord{power_test::kCalPlusOneAndHalf})};
+    RoundRecorder rounds;
+    composition::StartFacts facts = safeStart(rig.cutoff);
+    facts.observers.status = &rounds;
+    rig.temperature.set(power_test::kBelowHotResume);
+    rig.side.start(facts);
+    rig.side.tick(kStart);
+    ASSERT_TRUE(rounds.last.has_value());
+    EXPECT_EQ(rounds.last->temperature.calibration.state,
+              power::CalibrationState::Read);
+    EXPECT_TRUE(rounds.last->temperature.corrected.has_value());
 }

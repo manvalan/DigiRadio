@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7C8-09E6-8355-497A
+// uses-cert: stamp-file GOLD AAF1-52CB-08F3-B7CE
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -231,5 +231,26 @@ constexpr std::string_view kCeilingText =
 constexpr std::uint16_t kSoc91AndHalf = 91 * 256 + 128;
 /// The full charge member of 91.5 %.
 constexpr std::string_view kFullTenthText = R"("full_soc":91.5,)";
+
+/// A calibration word whose field is zero, other bits set.
+constexpr std::uint32_t kCalOnlyOtherBits = 0xFFFFFC00;
+
+/// A field of +1.5 degrees: magnitude 15 tenths, sign clear.
+constexpr std::uint32_t kCalPlusOneAndHalf = 0x00F;
+
+/// A field of -1.5 degrees: magnitude 15 tenths, sign set.
+constexpr std::uint32_t kCalMinusOneAndHalf = 0x20F;
+
+/// +1.5 degrees with the bits above the field set.
+constexpr std::uint32_t kCalPlusOneAndHalfWithOtherBits = 0xABCDE40F;
+
+/// The largest magnitude the field holds: 51.1 degrees.
+constexpr std::uint32_t kCalLargest = 0x1FF;
+
+/// A magnitude of exactly the plausible limit, 10 degrees.
+constexpr std::uint32_t kCalAtTheLimit = 0x064;
+
+/// 1.5 degrees in tenths.
+constexpr std::int32_t kOneAndHalfDegree = 15;
 
 }  // namespace power_test

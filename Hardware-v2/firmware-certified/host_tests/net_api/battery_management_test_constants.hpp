@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBAF-3690-AC69-E2A1
+// uses-cert: stamp-file GOLD 10DE-DC2B-8D45-5DC0
 /// @file
 /// Values of the tests of the battery management members.
 #pragma once
@@ -25,5 +25,14 @@ constexpr core::Temperature<core::degC> kHotDie{
 
 /// An input current limit the reading carries, in milliamperes.
 constexpr std::int32_t kInputCeilingMa = 1450;
+
+/// A calibration word of +10.0 degrees, the plausible limit.
+constexpr std::uint32_t kDieCalTenDegrees = 100;
+
+/// A calibration word of 51.1 degrees, beyond the plausible limit.
+constexpr std::uint32_t kDieCalBeyondTheLimit = 511;
+
+/// kHotDie less ten degrees, in tenths.
+constexpr std::int32_t kHotDieLessTenDegreesDc = 560;
 
 }  // namespace api_test

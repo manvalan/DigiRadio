@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9472-D40A-2D86-AF59
+// uses-cert: stamp-file GOLD 69EE-CAB1-3DAD-F1FF
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -45,10 +45,11 @@ PowerSide::PowerSide(const PowerParts& parts,
 {
 }
 
-// uses-cert: stamp GOLD 28DD-A16C-99EA-85BD
+// uses-cert: stamp GOLD 9F8F-B1E7-A035-9040
 void PowerSide::start(const StartFacts& facts)
 {
     runtime_.emplace(parts_, latches_, facts, dispatcher_);
+    runtime_->die.calibrate(parts_.conditions.calibration);
     late_.attach(runtime_->control);
     full_.mark.begin();
     full_.listener = facts.observers.full;

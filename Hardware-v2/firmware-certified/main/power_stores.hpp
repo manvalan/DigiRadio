@@ -20,7 +20,7 @@ struct ServicesViews;
 
 /// The power stores and the power side: the declared battery, the stored
 /// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD D54C-921C-C997-7316
+// uses-cert: stamp GOLD 9881-4F0C-DEBE-6694
 struct PowerStores {
     /// Builds the stores over the NVS seam and the side over the platform;
     /// the status cell of the views is the one the health section reads.

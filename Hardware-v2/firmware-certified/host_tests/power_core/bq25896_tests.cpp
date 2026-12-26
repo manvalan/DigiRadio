@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F17-58B5-017C-2AF8
+// uses-cert: stamp-file GOLD 4BF4-B833-7F01-D179
 /// @file
 /// Host tests of the safe charge configuration of the BQ25896.
 
@@ -237,6 +237,21 @@ TEST(Bq25896, LimitsTheCurrentBeforeAnythingElse)
     ASSERT_EQ(bus.writes().size(), power_test::kSafeWriteCount);
     EXPECT_EQ(bus.writes().front().reg, power::kRegChargeCurrent);
     EXPECT_EQ(bus.writes().back().reg, power::kRegThermalControl);
+    EXPECT_TRUE(chargeWritesAreSafe(bus));
+}
+
+/// The order the Architect fixed on 26/12 (registri-carica-bq.md, 3.4):
+/// the charge limit, then the charge off, back to back in the same call.
+// uses-cert: stamp GOLD 13B9-4B4B-5123-26C5
+TEST(Bq25896, WritesTheChargeLimitThenTheChargeOffBackToBack)
+{
+    RecordingI2cBus bus;
+    ASSERT_TRUE(configure(bus).has_value());
+    ASSERT_GE(bus.writes().size(), 2U);
+    EXPECT_EQ(bus.writes()[0].reg, power::kRegChargeCurrent);
+    EXPECT_EQ(bus.writes()[1].reg, power::kRegPowerOnConfig);
+    EXPECT_EQ(bus.writes()[1].value & power_test::kExpectedChargeEnableBit,
+              0);
     EXPECT_TRUE(chargeWritesAreSafe(bus));
 }
 

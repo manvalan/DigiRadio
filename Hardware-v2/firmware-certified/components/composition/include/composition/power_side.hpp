@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F15F-9698-2B5A-A988
+// uses-cert: stamp-file GOLD 9300-5437-0BD3-9AD8
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -22,6 +22,7 @@
 #include "power/full_mark.hpp"
 #include "power/i_battery_fitment.hpp"
 #include "power/gauge_keeper.hpp"
+#include "power/die_calibration.hpp"
 #include "power/max17048.hpp"
 #include "power/power_alert.hpp"
 #include "power/power_monitor.hpp"
@@ -29,7 +30,7 @@
 namespace composition {
 
 /// What the charge follows besides the faults. All outlive the power side.
-// uses-cert: stamp GOLD 08B2-74A6-D409-4BAC
+// uses-cert: stamp GOLD 4BD9-B299-A2E4-7B61
 struct ChargeConditions {
     /// The declared battery.
     const power::IBatteryFitment& fitment;
@@ -37,6 +38,8 @@ struct ChargeConditions {
     power::ICoreTemperature& temperature;
     /// The stored full charge.
     power::IFullChargeStore& fullCharge;
+    /// The factory calibration of the die, read once before the start.
+    power::DieCalibration calibration{};
 };
 
 /// The drivers and stores the power side is built over. All outlive it.
@@ -120,7 +123,7 @@ struct PowerRuntime {
 /// each tick of the services task reads the die temperature, polls the
 /// chips, acts on a critical battery and applies the boot preset when the
 /// policy allows it, once.
-// uses-cert: stamp GOLD 1F3D-15B2-A2F5-1206
+// uses-cert: stamp GOLD 6B4A-270E-A05E-7C5B
 class PowerSide final : public core::IPeriodic {
 public:
     /// Takes the parts and the dispatcher; touches nothing.

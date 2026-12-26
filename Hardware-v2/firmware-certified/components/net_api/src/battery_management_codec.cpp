@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DEEA-78C9-264E-531C
+// uses-cert: stamp-file GOLD 9242-91FA-97DF-0F25
 /// @file
 /// Writes the members of the battery management.
 
@@ -39,6 +39,10 @@ constexpr auto kHoldWords = std::to_array<std::string_view>(
 constexpr auto kVerdictWords = std::to_array<std::string_view>(
     {tokens::kDieUnknown, tokens::kDieAllowed, tokens::kDieTooCold,
      tokens::kDieTooHot});
+
+/// Words of CalibrationState, in its order.
+constexpr auto kCalibrationWords = std::to_array<std::string_view>(
+    {tokens::kCalAbsent, tokens::kCalRead, tokens::kCalInvalid});
 
 /// One STATUS flag and its word.
 // uses-cert: stamp GOLD 8458-D824-962D-4D67
@@ -134,7 +138,27 @@ void addGaugeManagement(JsonBuilder& body, const power::BatteryLevel& level,
     addRuntime(body, level, input);
 }
 
-// uses-cert: stamp GOLD B79C-83FB-FEA5-E5A3
+/// The calibration of the die: the word and the offset only when known.
+// uses-cert: stamp GOLD 313F-2F08-F622-85CB
+JsonBuilder calibrationObject(const power::DieNote& die)
+{
+    JsonBuilder object;
+    object.addText(keys::kCalState,
+                   wordOf(kCalibrationWords, die.calibration.state));
+    if (die.calibration.word.has_value()) {
+        object.addUnsigned(keys::kCalWord, die.calibration.word->bits);
+    }
+    if (die.calibration.offset.has_value()) {
+        object.addSigned(keys::kCalOffsetDc, die.calibration.offset->value());
+    }
+    if (die.corrected.has_value()) {
+        object.addSigned(keys::kCalCorrectedDc,
+                         die.corrected->fromOrigin().value());
+    }
+    return object;
+}
+
+// uses-cert: stamp GOLD D154-B061-7D48-8372
 void addKeeperDecision(JsonBuilder& body,
                        const power::ChargeDecision& decision)
 {
@@ -147,6 +171,7 @@ void addKeeperDecision(JsonBuilder& body,
         body.addSigned(keys::kDieC, decision.temperature.reading->fromOrigin()
                                         .value());
     }
+    body.addObject(keys::kDieCal, calibrationObject(decision.temperature));
 }
 
 }  // namespace api
