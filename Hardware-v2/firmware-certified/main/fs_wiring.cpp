@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DD5-9C68-C728-CB59
+// uses-cert: stamp-file GOLD 47E7-E786-FC2F-9584
 /// @file
 /// Composition of the filesystem on U3 (filesystem.md 4-bis, W6) and of
 /// the services loop.
@@ -167,14 +167,15 @@ boot::SectionName FsHealthCard::name() const
     return boot::SectionName::fixed(storage_health::kSectionName);
 }
 
-// uses-cert: stamp GOLD 5236-1DBD-F443-7357
+// uses-cert: stamp GOLD 799C-673B-87C9-E2E5
 std::optional<boot::SectionValue> FsHealthCard::renderValue() const
 {
     if (side_ == nullptr || clock_ == nullptr) {
         return std::nullopt;
     }
     return boot::sectionValueOrNone(storage_health::renderFsMember(
-        side_->snapshot(), clock_->now()));
+        side_->snapshot(), {.now = clock_->now(),
+                            .idReadAt = side_->u3.watch.lastIdAt()}));
 }
 
 std::expected<api::DiagReport, api::PortFailure>

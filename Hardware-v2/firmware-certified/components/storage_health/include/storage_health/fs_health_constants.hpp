@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EC7-EACF-849C-E291
+// uses-cert: stamp-file GOLD 57F1-EC08-A5E6-D17F
 /// @file
 /// Words of the "fs" health member and of the filesystem check. This file
 /// holds values only.
@@ -42,6 +42,8 @@ inline constexpr std::string_view kBlocksField = "total";
 inline constexpr std::string_view kElapsedField = "elapsed_s";
 /// Member with why the last failed format of this boot failed, or null.
 inline constexpr std::string_view kFormatErrorField = "format_error";
+/// Member with the seconds since U3 last answered its ID, or null.
+inline constexpr std::string_view kIdAgeField = "id_age_s";
 
 /// Digits of a byte written in hexadecimal.
 inline constexpr std::string_view kHexDigits = "0123456789abcdef";

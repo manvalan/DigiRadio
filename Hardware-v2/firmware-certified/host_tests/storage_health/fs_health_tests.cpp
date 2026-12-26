@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C5E-93D6-A825-B3B5
+// uses-cert: stamp-file GOLD A499-54CE-561E-715F
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -91,7 +91,7 @@ struct Rig : Fakes {
     storage_health::FsDiagCheck check{service};
 };
 
-// uses-cert: stamp GOLD 08C0-997E-0D68-BDF1
+// uses-cert: stamp GOLD BB5A-966A-3B65-C2C3
 TEST(FsHealth, ShowsAMountedVolume)
 {
     Rig rig;
@@ -102,10 +102,10 @@ TEST(FsHealth, ShowsAMountedVolume)
     EXPECT_EQ(section.renderValue().value().text(),
               R"({"target":"external","state":"mounted","reason":"none",)"
               R"("u3":"c84018","total_bytes":16777216,"used_bytes":8192,)"
-              R"("format":null,"format_error":null})");
+              R"("format":null,"format_error":null,"id_age_s":null})");
 }
 
-// uses-cert: stamp GOLD 98D5-6AF5-61BA-81E8
+// uses-cert: stamp GOLD F258-324B-7C20-DFC3
 TEST(FsHealth, ShowsNullBeforeTheFirstStep)
 {
     const Rig rig;
@@ -114,10 +114,10 @@ TEST(FsHealth, ShowsNullBeforeTheFirstStep)
     EXPECT_EQ(section.renderValue().value().text(),
               R"({"target":"none","state":"starting","reason":"not_run",)"
               R"("u3":null,"total_bytes":null,"used_bytes":null,)"
-              R"("format":null,"format_error":null})");
+              R"("format":null,"format_error":null,"id_age_s":null})");
 }
 
-// uses-cert: stamp GOLD 68F8-C924-4997-B088
+// uses-cert: stamp GOLD 3F30-B93E-2CD0-C25F
 TEST(FsHealth, NamesEveryReasonAndStateWithinTheLimit)
 {
     const std::array reasons{"none", "not_run", "unknown_part", "wrong_part",
@@ -129,7 +129,7 @@ TEST(FsHealth, NamesEveryReasonAndStateWithinTheLimit)
         snapshot.state = FsState::Formatting;
         snapshot.diag.reason = static_cast<FsReason>(i);
         const std::string json =
-            storage_health::renderFsMember(snapshot, kReadAt);
+            storage_health::renderFsMember(snapshot, {.now = kReadAt});
         EXPECT_NE(json.find('"' + std::string{reasons[i]} + '"'),
                   std::string::npos) << json;
         EXPECT_LE(json.size(), boot::kMaxHealthSectionBytes);
@@ -138,33 +138,33 @@ TEST(FsHealth, NamesEveryReasonAndStateWithinTheLimit)
 
 /// A running format shows its blocks and its seconds; before the first
 /// block only the seconds.
-// uses-cert: stamp GOLD F84B-1349-0843-D1E9
+// uses-cert: stamp GOLD 3BFD-D2C4-9004-8575
 TEST(FsHealth, ShowsHowFarAFormatHasGone)
 {
     FsSnapshot snapshot;
     snapshot.state = FsState::Formatting;
     snapshot.format.startedAt = kReadAt;
     const auto later = kReadAt + storage_test::kFormatSeenAfter;
-    EXPECT_NE(storage_health::renderFsMember(snapshot, later).find(
+    EXPECT_NE(storage_health::renderFsMember(snapshot, {.now = later}).find(
                   R"("format":{"done":null,"total":null,"elapsed_s":12})"),
               std::string::npos);
     snapshot.format.progress =
         storage::FormatProgress::make(storage_test::kBlocksSeen,
                                       storage_test::kBlocksInAll)
             .value();
-    EXPECT_NE(storage_health::renderFsMember(snapshot, later).find(
+    EXPECT_NE(storage_health::renderFsMember(snapshot, {.now = later}).find(
                   R"("format":{"done":3,"total":256,"elapsed_s":12})"),
               std::string::npos);
 }
 
 /// A report left over without the Formatting state is not shown.
-// uses-cert: stamp GOLD BD92-E1DD-F708-6319
+// uses-cert: stamp GOLD 8508-2300-DAFB-9737
 TEST(FsHealth, ShowsNoFormatOutsideTheFormatting)
 {
     FsSnapshot snapshot;
     snapshot.state = FsState::Unavailable;
     snapshot.format.startedAt = kReadAt;
-    EXPECT_NE(storage_health::renderFsMember(snapshot, kReadAt)
+    EXPECT_NE(storage_health::renderFsMember(snapshot, {.now = kReadAt})
                   .find(R"("format":null)"),
               std::string::npos);
 }
@@ -192,16 +192,28 @@ TEST(FsDiagCheckTest, PassesOnlyWhenMounted)
 
 /// The error of the last failed format and a task that did not start
 /// are named with their words.
-// uses-cert: stamp GOLD E7ED-0058-EBF0-A5AD
+// uses-cert: stamp GOLD DC37-8C05-88D3-43BC
 TEST(FsHealth, NamesAFailedFormatAndAFailedTask)
 {
     FsSnapshot snapshot;
     snapshot.state = FsState::TaskFailed;
     snapshot.formatError = platform::PlatformError::OtaInProgress;
     const std::string json =
-        storage_health::renderFsMember(snapshot, kReadAt);
+        storage_health::renderFsMember(snapshot, {.now = kReadAt});
     EXPECT_NE(json.find(R"("state":"task_failed")"), std::string::npos);
     EXPECT_NE(json.find(R"("format_error":"ota_in_progress")"),
+              std::string::npos);
+}
+
+/// The age of the last ID is counted in whole seconds up to now.
+// uses-cert: stamp GOLD 04E7-760A-6AD3-CAB1
+TEST(FsHealth, ShowsTheAgeOfTheLastId)
+{
+    const FsSnapshot snapshot;
+    const auto later = kReadAt + storage_test::kFormatSeenAfter;
+    EXPECT_NE(storage_health::renderFsMember(
+                  snapshot, {.now = later, .idReadAt = kReadAt})
+                  .find(R"("id_age_s":12)"),
               std::string::npos);
 }
 

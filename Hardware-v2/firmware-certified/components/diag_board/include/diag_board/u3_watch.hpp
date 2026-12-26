@@ -1,13 +1,16 @@
-// uses-cert: stamp-file GOLD 6193-0A2D-2493-6F78
+// uses-cert: stamp-file GOLD 8BB2-781C-0F31-4477
 /// @file
 /// Keeps the verdict of U3 true after the boot, by reading its ID again.
 /// It is in diag_board because it feeds a check: storage must not depend on
 /// the diagnostic.
 #pragma once
 
+#include <atomic>
+
 #include <optional>
 
 #include "core/monotonic_clock.hpp"
+#include "diag_board/diag_board_constants.hpp"
 #include "diag_board/flash_u3_check.hpp"
 #include "storage/external_flash_identity.hpp"
 #include "storage/fs_service.hpp"
@@ -36,7 +39,7 @@ namespace diag {
 /// task is at most 700 ms after the one before, under half of the
 /// boot::kHeartbeatTimeout of 10000 ms. A static_assert of the host tests
 /// holds it.
-// uses-cert: stamp GOLD AA31-16EA-0483-DBA5
+// uses-cert: stamp GOLD 50EC-F98E-AF2F-4722
 class U3Watch {
 public:
     /// The check it feeds, the service it asks and the chip it reads; all
@@ -74,6 +77,11 @@ public:
     /// last pass ages, and it asks again at the next tick.
     void tick(core::Instant<core::ms> now);
 
+    /// When U3 last answered the ID of the boot; nothing before the first
+    /// time. Any task may ask.
+    [[nodiscard]] std::optional<core::Instant<core::ms>> lastIdAt()
+        const noexcept;
+
 private:
     /// What the filesystem says of U3.
     enum class Health : std::uint8_t {
@@ -108,11 +116,15 @@ private:
     /// Reads the ID again and gives the check what it says.
     void reread(core::Instant<core::ms> at);
 
+    /// Notes when U3 answered the ID of the boot.
+    void noteIdRead(core::Instant<core::ms> at) noexcept;
+
     FlashU3Check& flash_;
     storage::IExternalFlashIdentity& identity_;
     const storage::FsService* files_{nullptr};
     std::optional<storage::U3Look> passed_;
     std::optional<Published> last_;
+    std::atomic<std::int64_t> idReadMs_{kNoIdRead};
 };
 
 }  // namespace diag

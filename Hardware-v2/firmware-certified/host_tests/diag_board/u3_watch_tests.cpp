@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE6E-BD6B-2DEF-D0B8
+// uses-cert: stamp-file GOLD 4594-BF31-BA62-93D4
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -358,6 +358,22 @@ TEST(U3Watch, DoesNotReadWithoutAVolume)
     rig.watch.tick(at(diag_test::kAtRefresh));
     EXPECT_EQ(rig.identity.count.reads, 0);
     expectReading(rig.flash, Outcome::Failed, "volume_unavailable");
+}
+
+/// The watch says when U3 last answered its ID: at the boot, then at each
+/// read that found the same ID.
+// uses-cert: stamp GOLD 4EF1-BC92-4B67-C41B
+TEST(U3Watch, SaysWhenTheIdLastAnswered)
+{
+    Rig rig;
+    EXPECT_FALSE(rig.watch.lastIdAt().has_value());
+    rig.boot(goodLook());
+    EXPECT_EQ(rig.watch.lastIdAt(), at(diag_test::kFirstReadAt));
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    EXPECT_EQ(rig.watch.lastIdAt(), at(diag_test::kAtRefresh));
+    rig.identity.answer = std::unexpected{platform::PlatformError::Driver};
+    rig.watch.tick(at(diag_test::kAtThird));
+    EXPECT_EQ(rig.watch.lastIdAt(), at(diag_test::kAtRefresh));
 }
 
 /// Without the fs task nothing mounts: a declared fault of U3.

@@ -221,7 +221,7 @@ private:
 
 /// The "fs" member of the health card. The web side holds it, so it is bound
 /// to the filesystem once that exists, before any task starts.
-// uses-cert: stamp GOLD 3CE3-06F5-A288-C421
+// uses-cert: stamp GOLD 383A-3104-9B96-4641
 class FsHealthCard final : public boot::IHealthSection {
 public:
     /// Reads the given side and clock, which must outlive the card.
