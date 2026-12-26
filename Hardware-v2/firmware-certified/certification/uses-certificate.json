@@ -28,7 +28,7 @@
       "gold": 4730
     },
     "function": {
-      "gold": 18338
+      "gold": 18341
     }
   },
   "failures": {},
@@ -626386,11 +626386,11 @@
       "language": "cpp",
       "lines": [
         2,
-        122
+        155
       ],
-      "sha256": "0f64c46a246540eefbc1db95301fdab887a6d7d6e423ccc4c17f91d1b3e20e2b",
+      "sha256": "7cb9bb824c29843360af29a141a758dbe108f632e397b33aeef03db650ac3ebf",
       "metrics": {
-        "length_lines": 112,
+        "length_lines": 142,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -626401,7 +626401,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "DD52-A33E-1D31-1FD3",
+      "stamp": "5006-1922-A8BD-928A",
       "children": [
         {
           "kind": "class",
@@ -626642,12 +626642,117 @@
         },
         {
           "kind": "function",
-          "name": "TEST(ListenerPorts,ADabProgrammeIsRecordedWithItsEnsembleAndSource)",
+          "name": "TEST(ListenerPorts,APutWithTheShownSourceRoutesNothing)",
           "path": "host_tests/main_glue/listener_ports_tests.cpp",
           "language": "cpp",
           "lines": [
             88,
-            103
+            95
+          ],
+          "sha256": "bbcd79d2d309a96fc2e3bb4ea62b7c558b35904fdaf3b331217e871e3b930608",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0E49-82AA-0406-6A80",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ListenerPorts,ARefusedSourceStillLeavesTheVolumeApplied)",
+          "path": "host_tests/main_glue/listener_ports_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            98,
+            106
+          ],
+          "sha256": "92d7fad42faf2ef18349df953b2197ddf952f64cea6f0572ca5f8a21e57f5d40",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "941C-08F4-31E2-37D4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ListenerPorts,ARefusedSourceAlreadyShownIsRejected)",
+          "path": "host_tests/main_glue/listener_ports_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            110,
+            118
+          ],
+          "sha256": "a6f7b3db27b140c01900d46e0a81687c102e2b638cb21e25be673a206c32ec68",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "66FC-627B-29B3-A73E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ListenerPorts,ADabProgrammeIsRecordedWithItsEnsembleAndSource)",
+          "path": "host_tests/main_glue/listener_ports_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            121,
+            136
           ],
           "sha256": "2a204388e5dbc8418e5fed9eae7c737e4dce43c12572384e5f2970f9262c4e7a",
           "metrics": {
@@ -626681,8 +626786,8 @@
           "path": "host_tests/main_glue/listener_ports_tests.cpp",
           "language": "cpp",
           "lines": [
-            106,
-            120
+            139,
+            153
           ],
           "sha256": "6f81e46ea2c61b548c7c379f1870de8d906104315c50b4658e8778bc35721449",
           "metrics": {
@@ -867355,5 +867460,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "DF9A-0561-C2BC-F6F6"
+  "certificate_id": "D81F-A95B-E892-6F0B"
 }
