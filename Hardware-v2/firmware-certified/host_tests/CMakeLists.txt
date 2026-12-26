@@ -730,7 +730,8 @@ target_link_libraries(flat_json_tests PRIVATE ble_maint GTest::gtest_main)
 add_test(NAME flat_json_tests COMMAND flat_json_tests)
 
 add_library(ble_shell_logic
-  ../components/ble_shell/src/nvs_password_store.cpp)
+  ../components/ble_shell/src/nvs_password_store.cpp
+  ../components/ble_shell/src/protocomm_link.cpp)
 target_include_directories(ble_shell_logic PUBLIC
   ../components/ble_shell/include)
 target_link_libraries(ble_shell_logic PUBLIC ble_maint boot_shell_logic)
@@ -4459,6 +4460,12 @@ add_executable(soft_access_point_tests
 target_link_libraries(soft_access_point_tests PRIVATE setup_ap_shell_logic
   GTest::gtest_main)
 add_test(NAME soft_access_point_tests COMMAND soft_access_point_tests)
+
+add_executable(protocomm_link_tests ble_shell/protocomm_link_tests.cpp)
+target_include_directories(protocomm_link_tests PRIVATE ble_maint)
+target_link_libraries(protocomm_link_tests PRIVATE ble_shell_logic
+  GTest::gtest_main)
+add_test(NAME protocomm_link_tests COMMAND protocomm_link_tests)
 
 add_executable(ble_endpoint_table_tests
   ble_shell/ble_endpoint_table_tests.cpp)
