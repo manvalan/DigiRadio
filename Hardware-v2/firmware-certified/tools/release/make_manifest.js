@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A3D-243C-C2E1-357B
+// uses-cert: stamp-file GOLD E4F8-A74B-3619-9957
 // Writes manifest.json, next to the .bin, for a release of the firmware:
 //   node tools/release/make_manifest.js <image.bin> <version> <notes> <url>
 //        [--released <who said yes, and when>]
@@ -121,11 +121,11 @@ function recoveryMember(options, folder) {
     : { recovery: checkedRecovery(published.recovery) };
 }
 
-// The text of the manifest, as the radio and the page will read it.
-// uses-cert: stamp GOLD 0964-BB67-7AF3-01C8
-function manifestText(image, { version, notes, url, releasedBy, recovery }) {
+// The members of the manifest of the image, in the order they are written.
+// uses-cert: stamp GOLD 536D-F5CE-0865-7B1A
+function membersOf(image, { version, notes, url, releasedBy, recovery }) {
   const approved = [approvalOf(image, version)];
-  const text = `${JSON.stringify({
+  return {
     schema: 1,
     board: DR.config.board,
     project: DR.config.project,
@@ -137,7 +137,13 @@ function manifestText(image, { version, notes, url, releasedBy, recovery }) {
     approved,
     ...releaseOf(approved, version, releasedBy),
     ...recovery,
-  }, null, 2)}\n`;
+  };
+}
+
+// The text of the manifest, as the radio and the page will read it.
+// uses-cert: stamp GOLD 9EC3-A915-03A8-322E
+function checkedText(members) {
+  const text = `${JSON.stringify(members, null, 2)}\n`;
   const bytes = new TextEncoder().encode(text);
   if (bytes.length > DR.limits.manifestBytes) {
     fail(`Il manifest supera ${DR.limits.manifestBytes} byte.`);
@@ -147,16 +153,17 @@ function manifestText(image, { version, notes, url, releasedBy, recovery }) {
 }
 
 // The values of the flags after the four arguments: each flag at most once,
-// with all its values.
-// uses-cert: stamp GOLD 1996-1AFD-31D1-F60E
+// with all its values; `given` holds the flags seen.
+// uses-cert: stamp GOLD C3DD-0CFA-DC9F-21D4
 function optionsOf(extra) {
-  const options = {};
+  const options = { given: new Set() };
   for (let at = 0; at < extra.length;) {
     const names = flags[extra[at]];
-    if (names === undefined || names[0] in options ||
+    if (names === undefined || options.given.has(extra[at]) ||
         at + names.length >= extra.length) {
       fail(usage);
     }
+    options.given.add(extra[at]);
     // uses-cert: stamp GOLD 9928-2686-0C96-AF6A
     names.forEach((name, index) => {
       options[name] = extra[at + 1 + index];
@@ -166,7 +173,7 @@ function optionsOf(extra) {
   return options;
 }
 
-// uses-cert: stamp GOLD 3755-06A4-7DCE-72DC
+// uses-cert: stamp GOLD 71E8-5232-4F5A-9600
 function write(args) {
   const [binary, version, notes, folder, ...extra] = args;
   if (folder === undefined) {
@@ -178,9 +185,9 @@ function write(args) {
   }
   const image = new Uint8Array(fs.readFileSync(binary));
   const url = folder + path.basename(binary);
-  const text = manifestText(image, { version, notes, url,
+  const text = checkedText(membersOf(image, { version, notes, url,
     releasedBy: options.releasedBy,
-    recovery: recoveryMember(options, folder) });
+    recovery: recoveryMember(options, folder) }));
   fs.writeFileSync(path.join(path.dirname(binary), DR.config.manifestName),
     text);
 }

@@ -28,7 +28,7 @@
       "gold": 4739
     },
     "function": {
-      "gold": 18426
+      "gold": 18427
     }
   },
   "failures": {},
@@ -870385,11 +870385,11 @@
       "language": "javascript",
       "lines": [
         2,
-        193
+        200
       ],
-      "sha256": "9f2886426255cfdabc281ecfc2ffbe02e65f81a3c086785503e7ead73523c590",
+      "sha256": "661098bce008add81ead282ad2089b89510cc58d8dd68a8f8e4bd4863e232d53",
       "metrics": {
-        "length_lines": 181,
+        "length_lines": 187,
         "max_line_width": 78,
         "todo_count": 0
       },
@@ -870397,7 +870397,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7A3D-243C-C2E1-357B",
+      "stamp": "E4F8-A74B-3619-9957",
       "children": [
         {
           "kind": "function",
@@ -870583,19 +870583,19 @@
         },
         {
           "kind": "function",
-          "name": "manifestText",
+          "name": "membersOf",
           "path": "tools/release/make_manifest.js",
           "language": "javascript",
           "lines": [
             126,
-            147
+            141
           ],
-          "sha256": "97240f81bbda1e81844fb8f3486b127c69003057567bcf92ad8066a5ee56914b",
+          "sha256": "358bdaae7d7903f5362a02682f32b7f14666d2de0d31651eaf116bf90e2ba821",
           "metrics": {
-            "cyclomatic_complexity": 2,
+            "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 22,
-            "max_line_width": 77,
+            "length_lines": 16,
+            "max_line_width": 74,
             "generic_name": false,
             "swallowed_errors": 0,
             "duplicate_count": 0
@@ -870604,7 +870604,33 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0964-BB67-7AF3-01C8",
+          "stamp": "536D-F5CE-0865-7B1A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "checkedText",
+          "path": "tools/release/make_manifest.js",
+          "language": "javascript",
+          "lines": [
+            145,
+            153
+          ],
+          "sha256": "b45be016e8b4bdbeed42b010c5f82ec9e7b656de24c790e810b8428386d006d7",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9EC3-A915-03A8-322E",
           "children": []
         },
         {
@@ -870613,8 +870639,8 @@
           "path": "tools/release/make_manifest.js",
           "language": "javascript",
           "lines": [
-            161,
-            163
+            168,
+            170
           ],
           "sha256": "e664b8f51bbacaeaa26a7551dac4b66cbbed2d886efba42952d7ab6a86dec0d5",
           "metrics": {
@@ -870639,15 +870665,15 @@
           "path": "tools/release/make_manifest.js",
           "language": "javascript",
           "lines": [
-            152,
-            167
+            158,
+            174
           ],
-          "sha256": "547b484ef7fb7201a3c2cb67799ce0625c58f6a4f62aff49c903f963ea6c9ed4",
+          "sha256": "78ccbbafd8cfe87921b14a9755f7585105d7100aee4fb8ee71a1bbb662bc22ef",
           "metrics": {
             "cyclomatic_complexity": 5,
             "parameter_count": 1,
-            "length_lines": 15,
-            "max_line_width": 53,
+            "length_lines": 16,
+            "max_line_width": 62,
             "generic_name": false,
             "swallowed_errors": 0,
             "duplicate_count": 0
@@ -870656,7 +870682,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1996-1AFD-31D1-F60E",
+          "stamp": "C3DD-0CFA-DC9F-21D4",
           "children": []
         },
         {
@@ -870665,10 +870691,10 @@
           "path": "tools/release/make_manifest.js",
           "language": "javascript",
           "lines": [
-            170,
-            186
+            177,
+            193
           ],
-          "sha256": "6a2f5ece7f16e7c2d0b2c9717f4689097b6dc451018da22f457a0e65374a4eec",
+          "sha256": "6c6c24b79441ec7ca9f7c369654f2f3577bd001358872ea376f42b57b671f451",
           "metrics": {
             "cyclomatic_complexity": 3,
             "parameter_count": 1,
@@ -870682,7 +870708,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3755-06A4-7DCE-72DC",
+          "stamp": "71E8-5232-4F5A-9600",
           "children": []
         }
       ]
@@ -870827,5 +870853,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "A412-6474-DDC5-0989"
+  "certificate_id": "3410-3A0D-1A0E-8DA9"
 }
