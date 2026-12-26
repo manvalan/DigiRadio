@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3425-FF41-64B1-987B
+// uses-cert: stamp-file GOLD 4EE1-5D97-FB25-996A
 /// @file
 /// Host tests of the trial snapshot: the matured analog-on time and the
 /// pending checks, as the confirm cycle publishes them.
@@ -160,18 +160,29 @@ TEST_F(TrialSnapshotTest, ItIsReadWhileTheChecksArePublished)
     EXPECT_TRUE(snapshotAt(kStart).pending.empty());
 }
 
-/// A short window matured before the stable uptime waits for the boot, and
-/// only then for the site.
-// uses-cert: stamp GOLD 7A08-036E-E442-DED1
-TEST_F(TrialSnapshotTest, AShortWindowWaitsForTheBootThenForTheSite)
+/// Changed by the v0.14.2: a short window matured at five minutes and then
+/// waited for the ten minutes of the guard. Under a Release consent the boot
+/// is stable at five minutes too, so nothing waits for the boot.
+// uses-cert: stamp GOLD 9B61-2E7A-4FB1-7D32
+TEST_F(TrialSnapshotTest, AShortWindowWaitsForTheFiveMinutesThenForTheSite)
 {
     selfTest_.setReport(fixtures::passedReport());
     board_.analog.powerOn();
     stepAt(kStart);
     board_.progress.publishChecks(fixtures::passedReport());
     board_.progress.publishWindow(boot::kReleaseAnalogWindow);
-    EXPECT_EQ(snapshotAt(boot_test::kJustUnderStableMs).waiting,
-              boot::TrialWaiting::Boot);
-    EXPECT_EQ(snapshotAt(boot_test::kStableMs).waiting,
+    EXPECT_EQ(snapshotAt(boot_test::kJustUnderReleaseStableMs).waiting,
+              boot::TrialWaiting::Listening);
+    EXPECT_EQ(snapshotAt(boot_test::kReleaseStableMs).waiting,
               boot::TrialWaiting::Site);
+}
+
+/// The stable uptime of each window.
+// uses-cert: stamp GOLD A784-0A64-149F-521D
+TEST(StableUptime, FiveMinutesForAReleaseTenOtherwise)
+{
+    EXPECT_EQ(boot::stableUptimeFor(boot::kReleaseAnalogWindow),
+              boot::kReleaseStableUptime);
+    EXPECT_EQ(boot::stableUptimeFor(boot::kConfirmAnalogWindow),
+              boot::kGuardStableUptime);
 }

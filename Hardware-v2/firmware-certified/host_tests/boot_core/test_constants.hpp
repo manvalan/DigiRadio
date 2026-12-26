@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 959D-51D6-B18C-EC92
+// uses-cert: stamp-file GOLD 46DE-203D-FCDA-E7EE
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -71,6 +71,10 @@ constexpr core::Delay<core::ms> kRestartedHourMs{6601000};
 constexpr core::Delay<core::ms> kJustUnderStableMs{599999};
 constexpr core::Delay<core::ms> kStableMs{600000};
 constexpr core::Delay<core::ms> kPastStableMs{601000};
+
+/// The same two instants under a Release consent.
+constexpr core::Delay<core::ms> kJustUnderReleaseStableMs{299999};
+constexpr core::Delay<core::ms> kReleaseStableMs{300000};
 
 /// Boots in a row the guard tests run through: twice the abnormal limit.
 constexpr std::size_t kManyBoots = 6;

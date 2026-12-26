@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DC2-2015-1A0D-8587
+// uses-cert: stamp-file GOLD 762F-01B5-7B81-2CDE
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -348,6 +348,58 @@ TEST_F(GuardStabilityTest, TheCountIsClearedAtTheStableUptime)
     EXPECT_EQ(guarding_.history.abnormalCount().value(), 1U);
     static_cast<void>(app.confirmTick(at(boot_test::kStableMs)));
     EXPECT_EQ(guarding_.history.abnormalCount().value(), 0U);
+    EXPECT_EQ(log_.countOf("control.confirm"), 0U);
+}
+
+/// Under a Release consent the count is cleared at five minutes, so that the
+/// image can confirm then.
+// uses-cert: stamp GOLD 96FD-71F1-3AF6-335D
+TEST_F(GuardStabilityTest, AReleaseConsentClearsTheCountAtFiveMinutes)
+{
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    static_cast<void>(
+        conditions_.consent.followSite(boot::ConsentScope::Release));
+    static_cast<void>(
+        app.confirmTick(at(boot_test::kJustUnderReleaseStableMs)));
+    EXPECT_EQ(guarding_.history.abnormalCount().value(), 1U);
+    static_cast<void>(app.confirmTick(at(boot_test::kReleaseStableMs)));
+    EXPECT_EQ(guarding_.history.abnormalCount().value(), 0U);
+}
+
+/// Michele, 26/12: a released image confirms after five minutes with every
+/// check passed, not after the ten of the guard.
+// uses-cert: stamp GOLD 72E1-6BAD-6829-0F55
+TEST_F(GuardStabilityTest, AReleasedImageConfirmsAtFiveMinutes)
+{
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    static_cast<void>(
+        conditions_.consent.followSite(boot::ConsentScope::Release));
+    core::Delay<core::ms> uptime{0};
+    for (; uptime < boot_test::kReleaseStableMs;
+         uptime = uptime + boot::kConfirmPoll) {
+        static_cast<void>(app.confirmTick(at(uptime)));
+    }
+    EXPECT_EQ(log_.countOf("control.confirm"), 0U);
+    static_cast<void>(app.confirmTick(at(uptime)));
+    static_cast<void>(app.confirmTick(at(uptime + boot::kConfirmPoll)));
+    EXPECT_EQ(log_.countOf("control.confirm"), 1U);
+}
+
+/// The trial of Michele keeps its hour: a consent of the Trial scope does
+/// not confirm at five or ten minutes.
+// uses-cert: stamp GOLD 4A1B-F74C-C349-614A
+TEST_F(GuardStabilityTest, AnApprovedImageStillWaitsForTheHour)
+{
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    static_cast<void>(
+        conditions_.consent.followSite(boot::ConsentScope::Trial));
+    for (core::Delay<core::ms> uptime{0}; uptime <= boot_test::kPastStableMs;
+         uptime = uptime + boot::kConfirmPoll) {
+        static_cast<void>(app.confirmTick(at(uptime)));
+    }
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
 }
 

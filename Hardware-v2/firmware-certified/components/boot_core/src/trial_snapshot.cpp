@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C89-0BD3-640E-0C96
+// uses-cert: stamp-file GOLD 91CA-355A-7886-6372
 /// @file
 /// Trial of the running image: the image state first, then the published
 /// window and checks.
@@ -41,10 +41,12 @@ TrialWaiting waitingOf(const TrialSnapshot& trial,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4EB4-3D01-672A-BD0C
-core::Delay<core::s> stableUptimeFor(core::Delay<core::s>) noexcept
+/// A window shorter than the hour is the one of a Release consent.
+// uses-cert: stamp GOLD 8126-437F-FEDA-50EB
+core::Delay<core::s> stableUptimeFor(core::Delay<core::s> required) noexcept
 {
-    return kGuardStableUptime;
+    return required < kConfirmAnalogWindow ? kReleaseStableUptime
+                                           : kGuardStableUptime;
 }
 
 // uses-cert: stamp GOLD EBE0-D031-ED6A-A164
