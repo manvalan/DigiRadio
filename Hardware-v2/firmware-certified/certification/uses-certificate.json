@@ -28,7 +28,7 @@
       "gold": 4730
     },
     "function": {
-      "gold": 18356
+      "gold": 18357
     }
   },
   "failures": {},
@@ -603929,11 +603929,11 @@
       "language": "cpp",
       "lines": [
         2,
-        193
+        206
       ],
-      "sha256": "7e58f90b030001e884188949ed9e1371ef18b888b4ceed5dff3c0e8205608c91",
+      "sha256": "4c32799355c64ef70f45afb26055adcff27372ec58b344f064da8ab321948cb6",
       "metrics": {
-        "length_lines": 177,
+        "length_lines": 189,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -603944,7 +603944,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B205-A3FD-E5BB-38B3",
+      "stamp": "0719-97FD-A659-3F82",
       "children": [
         {
           "kind": "function",
@@ -604220,12 +604220,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST_F(LevelMetersAdapterTest,AFailedDspWithItsAudioReadIsNotWarming)",
+          "path": "host_tests/dsp_ports/level_meters_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            105,
+            113
+          ],
+          "sha256": "263ca6ffa7b01e9087977ee203709e63f3cab2ad3eba6d5e21de6dbacd20f684",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7034-34A4-22B0-F37B",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST_F(LevelMetersAdapterTest,AnOldSweepIsNotShown)",
           "path": "host_tests/dsp_ports/level_meters_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            103,
-            111
+            116,
+            124
           ],
           "sha256": "e2876ad779b6d2d1f4d32b364ca3ffb67f4c9fc510e25f9a120ebff0f3efad30",
           "metrics": {
@@ -604259,8 +604294,8 @@
           "path": "host_tests/dsp_ports/level_meters_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            114,
-            130
+            127,
+            143
           ],
           "sha256": "fd3c3a5bf54b9bd3257a03ca52e23231c6302e46e2de4811faa8ab2e113dddb5",
           "metrics": {
@@ -604294,8 +604329,8 @@
           "path": "host_tests/dsp_ports/level_meters_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            133,
-            142
+            146,
+            155
           ],
           "sha256": "6825d58f6bcf8f3d22d2c8aab48e13b2b79b6d9494a1c05a7cceb1df966abdca",
           "metrics": {
@@ -604329,8 +604364,8 @@
           "path": "host_tests/dsp_ports/level_meters_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            145,
-            157
+            158,
+            170
           ],
           "sha256": "47aa6b73fa0953fdc12015f2178ae512d8ac57f541e580f3483c085baaced4ec",
           "metrics": {
@@ -604364,8 +604399,8 @@
           "path": "host_tests/dsp_ports/level_meters_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            160,
-            165
+            173,
+            178
           ],
           "sha256": "0ab4531eee4f14cdb639127cbb584c7f4c02566b13ff85bb252ecf52b0edb42e",
           "metrics": {
@@ -604399,8 +604434,8 @@
           "path": "host_tests/dsp_ports/level_meters_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            168,
-            172
+            181,
+            185
           ],
           "sha256": "4c202d01faf77b2be348b6f948d501d700c68d7359c92fdaeed9bb32c8a88d81",
           "metrics": {
@@ -604434,8 +604469,8 @@
           "path": "host_tests/dsp_ports/level_meters_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            177,
-            191
+            190,
+            204
           ],
           "sha256": "7c2e44812e16cc939652363ea627799076e864bfc9c8da767f0fa8a1f4da75f6",
           "metrics": {
@@ -867985,5 +868020,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "0080-0650-E12E-B385"
+  "certificate_id": "FEE1-826E-DB4E-5B63"
 }
