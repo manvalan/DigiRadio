@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4164
+      "gold": 4167
     },
     "class": {
-      "gold": 4730
+      "gold": 4733
     },
     "function": {
-      "gold": 18342
+      "gold": 18348
     }
   },
   "failures": {},
@@ -346128,6 +346128,132 @@
     },
     {
       "kind": "module",
+      "name": "components/services/include/svc/source_selectability.hpp",
+      "path": "components/services/include/svc/source_selectability.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        50
+      ],
+      "sha256": "ffec04b4c96044234cae0786a35b7fe376ff8e54645efd30c16fa0b63b4dc486",
+      "metrics": {
+        "length_lines": 46,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6926-95FF-C861-FF28",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::ISourceSelectability",
+          "path": "components/services/include/svc/source_selectability.hpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            30
+          ],
+          "sha256": "b717e7e7e950fa92927baedea8a99a974fa359b283619a0028c25940474b3b2d",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3F44-E197-BA50-24D8",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::RoleSelectability",
+          "path": "components/services/include/svc/source_selectability.hpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            45
+          ],
+          "sha256": "43dd34618c3c3d27ef3771849bed79ab9e8b86fb483335d47755574a081fd80d",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 1,
+            "weighted_complexity": 4
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 1,
+              "threshold": 0,
+              "operator": "==",
+              "line": 34,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1E4D-AA19-5747-30BD",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::RoleSelectability::RoleSelectability",
+              "path": "components/services/include/svc/source_selectability.hpp",
+              "language": "cpp",
+              "lines": [
+                38,
+                39
+              ],
+              "sha256": "2b988cdd46d5df72639bd8498a4aba61b6dfe3e4f1a0a42a651065a06afdc2f5",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "03F1-E10E-2703-569A",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services/include/svc/source_selector.hpp",
       "path": "components/services/include/svc/source_selector.hpp",
       "language": "cpp",
@@ -356234,6 +356360,88 @@
     },
     {
       "kind": "module",
+      "name": "components/services/src/source_selectability.cpp",
+      "path": "components/services/src/source_selectability.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        17
+      ],
+      "sha256": "ef85fa353029cc68de53fed9937efe571db4b7a8523ea7c4b87884cf46b3ee82",
+      "metrics": {
+        "length_lines": 15,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8DD5-5118-E095-430C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::RoleSelectability",
+          "path": "components/services/src/source_selectability.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            15
+          ],
+          "sha256": "daf793a42be4e0330792cba087029843604eaaed03de7a934d017255f41b023b",
+          "metrics": {
+            "length_lines": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "05C5-4CFB-FC90-3D00",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::RoleSelectability::of",
+              "path": "components/services/src/source_selectability.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                15
+              ],
+              "sha256": "e5b48c3d86ba861c94311e70314c002ac62f22d4133f71855107a77794fd0eb0",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2612-CF97-A51C-6116",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services/src/source_selector.cpp",
       "path": "components/services/src/source_selector.cpp",
       "language": "cpp",
@@ -356241,7 +356449,7 @@
         2,
         209
       ],
-      "sha256": "b6b56dd6b33c0b5e04a141d1a13cd743d462cbb57d8114ef8a025b2a1ed6a129",
+      "sha256": "3427103551408d46b98084f07f28f0d977a66e3e54546b13a21dfb035b8c3f3d",
       "metrics": {
         "length_lines": 193,
         "max_line_width": 77,
@@ -356254,7 +356462,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "324B-744D-F63C-16CE",
+      "stamp": "74FC-691C-5759-BA25",
       "children": [
         {
           "kind": "function",
@@ -356262,15 +356470,15 @@
           "path": "components/services/src/source_selector.cpp",
           "language": "cpp",
           "lines": [
-            20,
+            21,
             24
           ],
-          "sha256": "ae12ff16f806bd22ea7d053033f3a7700ed86fa0127683728f00cbb0ccfde779",
+          "sha256": "0694d59b400c155e4d15d9b48669c72d20fc621da733a6e98d83cc07fc54dce4",
           "metrics": {
-            "cyclomatic_complexity": 2,
+            "cyclomatic_complexity": 1,
             "parameter_count": 1,
-            "length_lines": 5,
-            "max_line_width": 49,
+            "length_lines": 4,
+            "max_line_width": 70,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -356288,7 +356496,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0C4D-AC0B-E424-A566",
+          "stamp": "8139-E99C-ABCE-EAEF",
           "children": []
         },
         {
@@ -802318,6 +802526,172 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services/source_selectability_tests.cpp",
+      "path": "host_tests/services/source_selectability_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        50
+      ],
+      "sha256": "86555fb0784aee3190ebb9a28359ecb7d5e7f6663abc6e631a656420bbe3a571",
+      "metrics": {
+        "length_lines": 45,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5867-7B35-2C33-287E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(RoleSelectability,ASendingModuleForbidsBluetooth)",
+          "path": "host_tests/services/source_selectability_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            27
+          ],
+          "sha256": "7a8c86a8c719373cb4d4c1f369318ceec055ff558d67320ee9e01607a3afe455",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "299F-B5CD-1783-3286",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoleSelectability,AReceivingModuleAllowsBluetooth)",
+          "path": "host_tests/services/source_selectability_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            34
+          ],
+          "sha256": "7da0f08431c0cfe1b3e40bed93b421a7076832f20293f2d1d87c0d23e1856e7e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E2F9-944C-65E3-4DAF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoleSelectability,TheRoleTouchesNoOtherSource)",
+          "path": "host_tests/services/source_selectability_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            43
+          ],
+          "sha256": "5db1e7e65a1aaa6f7388e93e0700906856ebbd80928b20771ec69b285dba33b9",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "04DC-1BD0-0900-2C63",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoleSelectability,TheProductRuleIsTheOneOfItsRole)",
+          "path": "host_tests/services/source_selectability_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            50
+          ],
+          "sha256": "b6579f4c4109142ccc3b26cbec3db77eb4af72a311b9d08f9718d269381c18ae",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "85CF-9B8B-ED40-7DF4",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/source_selector_fakes.hpp",
       "path": "host_tests/services/source_selector_fakes.hpp",
       "language": "cpp",
@@ -867495,5 +867869,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "06E5-2878-5DBE-11E2"
+  "certificate_id": "668D-555D-D3B5-2EA9"
 }
