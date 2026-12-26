@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91B9-698D-EE19-1C68
+// uses-cert: stamp-file GOLD D32B-C75B-3AA9-8BE2
 /// @file
 /// Host tests of the filesystem service over a blank part: the format it
 /// starts by itself, what holds it and what a person may still do.
@@ -67,6 +67,31 @@ TEST(FsServiceBlank, AnUpdateThatStartsMeanwhileMakesItWait)
     rig.volume.calls.clear();
     EXPECT_TRUE(rig.turn());
     expectLateFormat(rig);
+}
+
+/// A format cut half way waits, says so, and is held by an update and by the
+/// trial of the image like a blank part, then runs again by itself.
+// uses-cert: stamp GOLD E9DC-40C1-A02B-FA58
+TEST(FsServiceBlank, AnInterruptedFormatWaitsAndResumesByItself)
+{
+    Rig rig;
+    startBlank(rig);
+    rig.volume.look.result = storage::FsContent::PrefixErased;
+    rig.ota.running = true;
+    rig.window.hold = storage::FormatHold::ImageOnTrial;
+    EXPECT_TRUE(rig.turn());
+    EXPECT_TRUE(rig.volume.calls.empty());
+    rig.ota.running = false;
+    EXPECT_TRUE(rig.turn());
+    EXPECT_EQ(rig.service.snapshot().diag.reason,
+              storage::FsReason::FormatInterrupted);
+    rig.volume.calls.clear();
+    EXPECT_TRUE(rig.turn());
+    EXPECT_TRUE(rig.volume.calls.empty());
+    rig.window.hold = storage::FormatHold::None;
+    EXPECT_TRUE(rig.turn());
+    expectLateFormat(rig);
+    EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
 }
 
 // uses-cert: stamp GOLD 9BF2-BE90-688B-EE92

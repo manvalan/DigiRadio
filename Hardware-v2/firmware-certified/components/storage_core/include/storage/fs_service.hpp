@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F08C-51E1-B178-C487
+// uses-cert: stamp-file GOLD 1230-C82F-D721-EB52
 /// @file
 /// The one owner of the filesystem: it mounts on the step of the services,
 /// formats on the fs task, and serves files and state to every task.
@@ -24,7 +24,7 @@
 namespace storage {
 
 /// Serialises mount, format and files.
-// uses-cert: stamp GOLD B5B3-7B66-54E9-7CA2
+// uses-cert: stamp GOLD 3930-9D91-99DB-0D57
 class FsService final : public IFileStore {
 public:
     /// What the service works with. All must outlive it.
@@ -102,8 +102,9 @@ private:
     Parts parts_;
     std::optional<U3Probe> probe_;
     FormatSlot slot_;
-    /// The format a blank part waits for, until it is handed over.
-    std::optional<FsJob> blank_;
+    /// Why the part waits for a format without a person, blank or with a
+    /// format that was cut, until the format is handed over.
+    std::optional<FsReason> blank_;
 };
 
 }  // namespace storage

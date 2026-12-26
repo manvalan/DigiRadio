@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97C6-6F90-180C-58A4
+// uses-cert: stamp-file GOLD 72B3-F3B7-1131-C563
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -43,6 +43,16 @@ using u3_watch_test::FakeIdentity;
 using u3_watch_test::expectPassAt;
 using u3_watch_test::goodLook;
 using u3_watch_test::Rig;
+
+/// A boot that read a good ID, after which the part stayed busy for the
+/// probe of the filesystem: no target is chosen, the volume is unavailable.
+// uses-cert: stamp GOLD B28B-9A31-C535-7DC8
+storage::U3Look busyLook()
+{
+    storage::U3Look look = goodLook();
+    look.probe = storage::U3Probe::busy(diag_test::kGd25q128Id);
+    return look;
+}
 
 // uses-cert: stamp GOLD EE59-25BE-8022-DDF8
 TEST(U3Watch, DoesNothingBeforeTheBoot)
@@ -93,13 +103,11 @@ TEST(U3Watch, DoesNotRefreshBeforeTheVolumeIsKnown)
     expectPassAt(rig, diag_test::kFirstReadMs);
 }
 
-// uses-cert: stamp GOLD F881-1D77-FBA6-5EF6
-TEST(U3Watch, FailsWhenTheVolumeDoesNotMount)
+// uses-cert: stamp GOLD CA22-64C7-D895-9022
+TEST(U3Watch, FailsWhenTheVolumeCannotBeChosen)
 {
     Rig rig;
-    rig.fakes.volume.mountResult =
-        std::unexpected{platform::PlatformError::Driver};
-    rig.boot(goodLook());
+    rig.boot(busyLook());
     rig.watch.tick(at(diag_test::kBeforeRefresh));
     expectReading(rig.flash, Outcome::Failed, "volume_unavailable");
     rig.watch.tick(at(diag_test::kAtRefresh));
@@ -342,13 +350,11 @@ TEST(U3Watch, KeepsAChangedIdentityWhileFormatting)
     expectReading(rig.flash, Outcome::Failed, "identity_changed");
 }
 
-// uses-cert: stamp GOLD 3816-CE88-6438-16EE
+// uses-cert: stamp GOLD 09C5-BFAA-C7EB-BC0A
 TEST(U3Watch, DoesNotReadWithoutAVolume)
 {
     Rig rig;
-    rig.fakes.volume.mountResult =
-        std::unexpected{platform::PlatformError::Driver};
-    rig.boot(goodLook());
+    rig.boot(busyLook());
     rig.watch.tick(at(diag_test::kAtRefresh));
     EXPECT_EQ(rig.identity.count.reads, 0);
     expectReading(rig.flash, Outcome::Failed, "volume_unavailable");
@@ -364,13 +370,11 @@ TEST(U3Watch, DoesNotReadAfterAFailedBootLook)
     expectReading(rig.flash, Outcome::Failed, "spi_error");
 }
 
-// uses-cert: stamp GOLD 3B53-3423-90E7-60F8
+// uses-cert: stamp GOLD 9341-0D73-8448-82F5
 TEST(U3Watch, FollowsAVolumeGivenAfterTheBoot)
 {
     Rig owner;
-    owner.fakes.volume.mountResult =
-        std::unexpected{platform::PlatformError::Driver};
-    owner.boot(goodLook());
+    owner.boot(busyLook());
     diag::FlashU3Check flash;
     diag::U3Watch watch{flash, owner.identity};
     watch.booted(goodLook(), at(diag_test::kFirstReadAt));
@@ -403,6 +407,27 @@ TEST(U3Watch, PassesAKnownBlankPartThatWaitsForItsFormat)
     rig.watch.tick(at(diag_test::kAtRefresh));
     expectPassAt(rig, diag_test::kAtRefreshMs);
     EXPECT_EQ(rig.identity.count.reads, 1);
+}
+
+/// A known part whose volume waits for a format, cut half way or written
+/// but not mounting, does not hold the trial (condition 3): the boot pass
+/// stands and the ID is read again.
+// uses-cert: stamp GOLD 9502-71F5-BCCA-B521
+TEST(U3Watch, PassesAKnownPartWhoseVolumeWaitsForAFormat)
+{
+    for (const storage::FsContent content :
+         {storage::FsContent::PrefixErased, storage::FsContent::Written}) {
+        Rig rig;
+        rig.fakes.window.hold = storage::FormatHold::ImageOnTrial;
+        rig.makeBlank();
+        rig.fakes.volume.look.result = content;
+        rig.boot(goodLook());
+        rig.watch.tick(at(diag_test::kBeforeRefresh));
+        expectPassAt(rig, diag_test::kFirstReadMs);
+        rig.watch.tick(at(diag_test::kAtRefresh));
+        expectPassAt(rig, diag_test::kAtRefreshMs);
+        EXPECT_EQ(rig.identity.count.reads, 1);
+    }
 }
 
 /// While it waits, another ID still fails the part.

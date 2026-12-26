@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 57ED-90CE-1C59-45E4
+// uses-cert: stamp-file GOLD 7E5E-A7AA-9AB6-0723
 /// @file
 /// Host tests of the choice of the filesystem target and of its mount.
 
@@ -321,6 +321,59 @@ TEST(FsBlankFormat, IsNotTriedASecondTime)
     expectNoOwnFormat(rig);
     leaveMissing(rig);
     expectNoOwnFormat(rig);
+}
+
+/// A format cut half way leaves nothing a person could want: it runs again
+/// without one, and says why it waits.
+// uses-cert: stamp GOLD E097-5AE7-7609-5AAB
+TEST(FsBlankFormat, AnInterruptedFormatResumesUnattended)
+{
+    Rig rig;
+    rig.volume.look.result = storage::FsContent::PrefixErased;
+    leaveMissing(rig);
+    EXPECT_EQ(rig.fs.unattendedReason(), FsReason::FormatInterrupted);
+    EXPECT_TRUE(rig.fs.formatUnattended());
+    EXPECT_EQ(rig.volume.calls,
+              (Calls{{FsOp::Format, FsTarget::ExternalFlash},
+                     {FsOp::Mount, FsTarget::ExternalFlash}}));
+}
+
+/// A blank part says it waits as a blank one, not as a cut format.
+// uses-cert: stamp GOLD B90D-F43F-B8E3-63DC
+TEST(FsBlankFormat, ABlankPartWaitsAsBlank)
+{
+    Rig rig;
+    leaveBlank(rig);
+    EXPECT_EQ(rig.fs.unattendedReason(), FsReason::BlankWaiting);
+}
+
+/// A written part that does not mount gives no reason to format alone.
+// uses-cert: stamp GOLD 004F-C084-2971-E60D
+TEST(FsBlankFormat, AWrittenPartGivesNoReasonToFormatAlone)
+{
+    Rig rig;
+    leaveMissing(rig);
+    EXPECT_EQ(rig.fs.unattendedReason(), std::nullopt);
+}
+
+/// Only the reasons of a known part whose volume waits for a format say a
+/// sound chip; an absent, wrong or unread part never does.
+// uses-cert: stamp GOLD 3631-E649-B223-26E2
+TEST(FsReasonWait, OnlyAKnownPartWithoutVolumeWaitsForAFormat)
+{
+    const std::array waiting{FsReason::MountFailed, FsReason::FormatFailed,
+                             FsReason::BlankWaiting,
+                             FsReason::FormatInterrupted};
+    const std::array others{FsReason::None,        FsReason::NotRun,
+                            FsReason::UnknownPart, FsReason::WrongPart,
+                            FsReason::Absent,      FsReason::ReadFailed,
+                            FsReason::Busy};
+    for (const FsReason reason : waiting) {
+        EXPECT_TRUE(storage::waitsForFormat(reason));
+    }
+    for (const FsReason reason : others) {
+        EXPECT_FALSE(storage::waitsForFormat(reason));
+    }
 }
 
 // uses-cert: stamp GOLD 540B-D41A-55CE-3567

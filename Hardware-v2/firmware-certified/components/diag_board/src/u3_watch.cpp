@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F51E-734B-0746-DFF9
+// uses-cert: stamp-file GOLD 9B89-6D23-6E84-6FA0
 /// @file
 /// Read the ID again, or publish the failure of the volume.
 #include "diag_board/u3_watch.hpp"
@@ -61,15 +61,15 @@ U3Watch::Health U3Watch::healthOf(
     return snapshot.usage ? Health::Sound : Health::Io;
 }
 
-// uses-cert: stamp GOLD 16C3-56D4-A2F9-4573
+// uses-cert: stamp GOLD D27C-CC66-8F52-649D
 U3Watch::Health U3Watch::unavailableHealth(
     const storage::FsDiag& diag) noexcept
 {
-    // A blank part that waits for its format is a sound chip; its ID is
-    // still read again.
-    return diag.reason == storage::FsReason::BlankWaiting
-               ? Health::Sound
-               : Health::Unavailable;
+    // A known part whose volume waits for a format is a sound chip: the trial
+    // goes on with the internal copy of the images, and its ID is still read
+    // again, so another ID still fails it.
+    return storage::waitsForFormat(diag.reason) ? Health::Sound
+                                                : Health::Unavailable;
 }
 
 // uses-cert: stamp GOLD D9A8-A21B-9DB8-DCCE

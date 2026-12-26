@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D1BA-4E9C-48A3-AE5B
+// uses-cert: stamp-file GOLD A9D0-8F6D-3059-AF70
 /// @file
 /// Host tests of the volume over fakes of the attach and of the library.
 
@@ -9,6 +9,7 @@
 
 #include "external_flash_test_constants.hpp"
 #include "fake_littlefs_api.hpp"
+#include "storage/fs_blank_constants.hpp"
 #include "storage_core/fake_ota_state.hpp"
 #include "storage_shell/littlefs_volume.hpp"
 
@@ -179,6 +180,24 @@ TEST(LittleFsVolumeFormat, YieldsAfterEveryBlockThenFormats)
     EXPECT_EQ(rig.library.log, formatLog(storage_test::kBlocksOfU3));
     EXPECT_GT(rig.yield.shortest, 0U);
     expectWholeRegion(rig.library.erases.blocks);
+}
+
+/// The erase starts with the block that holds both superblocks and only goes
+/// forward: a format cut anywhere leaves erased superblocks before what is
+/// left, the shape the sample reads as an interrupted format.
+// uses-cert: stamp GOLD E2BF-F1D4-0B5F-3134
+TEST(LittleFsVolumeFormat, EraseGoesOnlyForwardFromTheSuperblocks)
+{
+    Rig rig;
+    EXPECT_TRUE(rig.volume.format(FsTarget::ExternalFlash));
+    const auto& blocks = rig.library.erases.blocks;
+    ASSERT_FALSE(blocks.empty());
+    EXPECT_EQ(blocks.front().start(), storage::kU3FsRegion.start());
+    EXPECT_GE(blocks.front().length().value(),
+              storage::kSecondSuperblockOffset + storage::kBlankSampleBytes);
+    for (std::size_t i = 1; i < blocks.size(); ++i) {
+        EXPECT_EQ(blocks[i].start(), blocks[i - 1].end());
+    }
 }
 
 // uses-cert: stamp GOLD 3D78-0E4F-9BD3-7A85
