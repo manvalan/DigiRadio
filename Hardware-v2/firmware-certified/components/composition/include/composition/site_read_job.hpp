@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8033-BD31-D2C6-6789
+// uses-cert: stamp-file GOLD 3946-6360-7608-994B
 /// @file
 /// The read of the release site, as a job of the long worker.
 #pragma once
@@ -14,10 +14,6 @@
 
 namespace composition {
 
-/// Whether an outcome ends the reads of this boot: the site answered and
-/// there is nothing to ask again.
-[[nodiscard]] bool settles(api::SiteApprovalOutcome found) noexcept;
-
 /// What the cell holds after a read that found this, over what it held. A
 /// site that could not be reached says nothing about the manifest, so the
 /// last answer of the site is kept.
@@ -26,8 +22,9 @@ namespace composition {
 
 /// Reads the manifest once per run and keeps what it found in an atomic
 /// cell. The confirm task and the HTTP server read the cell, and never wait
-/// for the network. Once the outcome settles, a run does nothing.
-// uses-cert: stamp GOLD 997B-F6B1-3552-C6C3
+/// for the network. Every run reads again: a manifest uploaded late gives
+/// the yes, a withdrawn one takes it back.
+// uses-cert: stamp GOLD 1BFE-C1F9-5FE2-6B52
 class SiteReadJob final : public net_shell::IBackgroundJob,
                           public boot::IImageApproval,
                           public api::ISiteApprovalStatus {
@@ -55,7 +52,8 @@ private:
     const boot::IRunningImage& image_;
     /// The digest of the running image, once read; only run() touches it.
     std::optional<core::Sha256Digest> digest_;
-    /// Written once, before Approved is published in the cell.
+    /// Written once, before the first yes is published in the cell, and
+    /// never again: readers look at it only after a yes.
     std::optional<core::Sha256Digest> approved_;
     std::atomic<api::SiteApprovalOutcome> cell_ =
         api::SiteApprovalOutcome::NotChecked;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E7C7-B5D3-10A7-2449
+// uses-cert: stamp-file GOLD 1A29-1EE5-D35E-963B
 /// @file
 /// The read of the release site as a background job: its cell, its schedule
 /// and the periodic work that submits it.
@@ -55,8 +55,11 @@ TEST(SiteReadJob, AListedImageIsApprovedAndOnlyThatOne)
               ApprovalVerdict::Withheld);
 }
 
-// uses-cert: stamp GOLD 4E9B-18BC-D8E2-5B45
-TEST(SiteReadJob, AnImageNotListedIsReadOnce)
+/// Changed by the v0.14.2 (elementi/sito-riletto-in-prova.md): an image
+/// not listed was read once per boot, so a manifest uploaded a few seconds
+/// later was never seen. Every run now reads again.
+// uses-cert: stamp GOLD B8A9-EAEB-4F82-9642
+TEST(SiteReadJob, AnImageNotListedIsReadAgain)
 {
     JobRig rig;
     listIn(rig, api_test::kOtherDigestHex);
@@ -66,11 +69,13 @@ TEST(SiteReadJob, AnImageNotListedIsReadOnce)
 
     EXPECT_EQ(rig.job.outcome(), SiteApprovalOutcome::NotListed);
     EXPECT_EQ(rig.job.approvalOf(listedDigest()), ApprovalVerdict::Withheld);
-    EXPECT_EQ(rig.site.asked.times, 1);
+    EXPECT_EQ(rig.site.asked.times, 2);
 }
 
-// uses-cert: stamp GOLD CAF5-C351-BF63-003B
-TEST(SiteReadJob, ABadManifestIsReadOnce)
+/// Changed by the v0.14.2 for the same reason: a manifest read half
+/// uploaded is read again.
+// uses-cert: stamp GOLD E64B-DB93-D2E2-6A41
+TEST(SiteReadJob, ABadManifestIsReadAgain)
 {
     JobRig rig;
     rig.site.body = "{}";
@@ -79,7 +84,95 @@ TEST(SiteReadJob, ABadManifestIsReadOnce)
     rig.job.run();
 
     EXPECT_EQ(rig.job.outcome(), SiteApprovalOutcome::ManifestInvalid);
-    EXPECT_EQ(rig.site.asked.times, 1);
+    EXPECT_EQ(rig.site.asked.times, 2);
+}
+
+/// The case of board 1 on 26/12: the manifest came after the first read.
+// uses-cert: stamp GOLD 60CA-243A-9335-1D8D
+TEST(SiteReadJob, AManifestUploadedLateGivesTheYes)
+{
+    JobRig rig;
+    listIn(rig, api_test::kOtherDigestHex);
+    rig.job.run();
+    listIn(rig, api_test::kDigestHex);
+
+    rig.job.run();
+
+    EXPECT_EQ(rig.job.outcome(), SiteApprovalOutcome::Approved);
+    EXPECT_EQ(rig.job.approvalOf(listedDigest()), ApprovalVerdict::Approved);
+}
+
+/// The case of board 3 on 26/12: the release came during the trial.
+// uses-cert: stamp GOLD ECB8-FB14-D802-BF5B
+TEST(SiteReadJob, AReleaseDuringTheTrialIsSeen)
+{
+    JobRig rig;
+    listIn(rig, api_test::kDigestHex);
+    rig.job.run();
+    rig.site.body = composition_test::manifestReleasing(api_test::kDigestHex);
+
+    rig.job.run();
+
+    EXPECT_EQ(rig.job.approvalOf(listedDigest()), ApprovalVerdict::Released);
+}
+
+/// A withdrawn image is listed no more: the yes is taken back.
+// uses-cert: stamp GOLD 58A6-C931-1F94-15C7
+TEST(SiteReadJob, AWithdrawnImageLosesTheYes)
+{
+    JobRig rig;
+    rig.site.body = composition_test::manifestReleasing(api_test::kDigestHex);
+    rig.job.run();
+    listIn(rig, api_test::kOtherDigestHex);
+
+    rig.job.run();
+
+    EXPECT_EQ(rig.job.outcome(), SiteApprovalOutcome::NotListed);
+    EXPECT_EQ(rig.job.approvalOf(listedDigest()), ApprovalVerdict::Withheld);
+}
+
+/// A release taken back to approved only.
+// uses-cert: stamp GOLD 0DA3-0F92-CDFA-B47C
+TEST(SiteReadJob, AReleaseTakenBackLeavesTheApproval)
+{
+    JobRig rig;
+    rig.site.body = composition_test::manifestReleasing(api_test::kDigestHex);
+    rig.job.run();
+    listIn(rig, api_test::kDigestHex);
+
+    rig.job.run();
+
+    EXPECT_EQ(rig.job.approvalOf(listedDigest()), ApprovalVerdict::Approved);
+}
+
+/// The network says nothing about the manifest.
+// uses-cert: stamp GOLD 7800-3F91-A615-B9B9
+TEST(SiteReadJob, AnUnreachableSiteKeepsTheLastAnswer)
+{
+    JobRig rig;
+    rig.site.body = composition_test::manifestReleasing(api_test::kDigestHex);
+    rig.job.run();
+    rig.site.failure = api::SiteFetchError::Timeout;
+
+    rig.job.run();
+
+    EXPECT_EQ(rig.job.outcome(), SiteApprovalOutcome::Released);
+    EXPECT_EQ(rig.job.approvalOf(listedDigest()), ApprovalVerdict::Released);
+}
+
+/// A broken manifest is no yes, even after one (Architetto, 26/12 12:25).
+// uses-cert: stamp GOLD 6B1C-8827-8999-E3FD
+TEST(SiteReadJob, ABrokenManifestAfterAYesIsNoYes)
+{
+    JobRig rig;
+    listIn(rig, api_test::kDigestHex);
+    rig.job.run();
+    rig.site.body = "{}";
+
+    rig.job.run();
+
+    EXPECT_EQ(rig.job.outcome(), SiteApprovalOutcome::ManifestInvalid);
+    EXPECT_EQ(rig.job.approvalOf(listedDigest()), ApprovalVerdict::Withheld);
 }
 
 // uses-cert: stamp GOLD 9742-B21C-166F-7421
@@ -142,6 +235,27 @@ TEST(SiteReadJob, ADigestThatCanNotBeReadIsReadAgain)
     EXPECT_EQ(rig.job.outcome(), SiteApprovalOutcome::Approved);
 }
 
+/// The answer changes at every run while another thread reads the cell.
+// uses-cert: stamp GOLD 5ED6-D083-8067-B6ED
+TEST(SiteReadJob, TheCellIsReadWhileTheAnswerChanges)
+{
+    JobRig rig;
+    std::thread reader([&rig] {
+        for (int read = 0; read < composition_test::kCellReads; ++read) {
+            static_cast<void>(rig.job.approvalOf(listedDigest()));
+        }
+    });
+
+    for (int run = 0; run < composition_test::kAnswerChanges; ++run) {
+        listIn(rig, run % 2 == 0 ? api_test::kDigestHex
+                                 : api_test::kOtherDigestHex);
+        rig.job.run();
+    }
+    reader.join();
+
+    EXPECT_EQ(rig.job.outcome(), SiteApprovalOutcome::Approved);
+}
+
 // uses-cert: stamp GOLD A551-E064-5768-6BD6
 TEST(SiteReadJob, TheCellIsReadWhileTheJobRuns)
 {
@@ -159,42 +273,39 @@ TEST(SiteReadJob, TheCellIsReadWhileTheJobRuns)
     EXPECT_EQ(rig.job.approvalOf(listedDigest()), ApprovalVerdict::Approved);
 }
 
-// uses-cert: stamp GOLD EAF5-DEB0-A8A6-F77D
+// uses-cert: stamp GOLD 9420-5CA5-1420-013F
 TEST(SiteReadSchedule, TheFirstTurnSubmits)
 {
     const composition::SiteReadSchedule schedule;
 
-    EXPECT_EQ(schedule.turnAt(kStart, SiteApprovalOutcome::NotChecked),
+    EXPECT_EQ(schedule.turnAt(kStart), SiteReadTurn::Submit);
+}
+
+/// Changed by the v0.14.2: an answer of the site ended the reads of the
+/// boot, so a late manifest or a withdrawal was never seen. Now only the
+/// end of the trial ends them.
+// uses-cert: stamp GOLD 834F-6697-505A-BD43
+TEST(SiteReadSchedule, AnAnswerDoesNotEndTheReads)
+{
+    composition::SiteReadSchedule schedule;
+    schedule.submitted(kStart);
+
+    EXPECT_EQ(schedule.turnAt(kStart + composition_test::kLongAfter),
               SiteReadTurn::Submit);
 }
 
-// uses-cert: stamp GOLD 4C0B-3C1F-B3CE-D833
-TEST(SiteReadSchedule, ADefinitiveOutcomeEndsTheReads)
-{
-    const composition::SiteReadSchedule schedule;
-    const auto later = kStart + composition_test::kLongAfter;
-
-    for (const auto ended : {SiteApprovalOutcome::Approved,
-                             SiteApprovalOutcome::NotListed,
-                             SiteApprovalOutcome::ManifestInvalid}) {
-        EXPECT_EQ(schedule.turnAt(later, ended), SiteReadTurn::Wait);
-    }
-}
-
-// uses-cert: stamp GOLD DC57-5AD6-D9DE-19DE
-TEST(SiteReadSchedule, AnUnreachableSiteWaitsLongerThenEveryQuarter)
+// uses-cert: stamp GOLD F79C-89CD-DEED-2039
+TEST(SiteReadSchedule, TheReadsWaitLongerThenEveryHour)
 {
     composition::SiteReadSchedule schedule;
-    const auto unreachable = SiteApprovalOutcome::SiteUnreachable;
     auto now = kStart;
 
     for (const auto wait : kExpectedWaits) {
         schedule.submitted(now);
         const auto due = now + wait;
-        EXPECT_EQ(schedule.turnAt(due - core::Delay<core::ms>{1},
-                                  unreachable),
+        EXPECT_EQ(schedule.turnAt(due - core::Delay<core::ms>{1}),
                   SiteReadTurn::Wait);
-        EXPECT_EQ(schedule.turnAt(due, unreachable), SiteReadTurn::Submit);
+        EXPECT_EQ(schedule.turnAt(due), SiteReadTurn::Submit);
         now = due;
     }
 }
@@ -241,6 +352,44 @@ TEST_F(SiteReadPeriodicTest, ABusyWorkerIsAskedAgainAtTheNextTurn)
     slot.answer = {};
 
     work.tick(kStart + composition_test::kNextTurn);
+
+    EXPECT_EQ(slot.taken, 1);
+}
+
+/// A busy worker does not move the schedule on.
+// uses-cert: stamp GOLD 7BB9-734C-27BB-8DDD
+TEST_F(SiteReadPeriodicTest, ABusyWorkerKeepsTheWait)
+{
+    work.tick(kStart);
+    slot.answer = std::unexpected(api::PortFailure::Busy);
+    work.tick(kStart + kExpectedWaits.front());
+    slot.answer = {};
+
+    work.tick(kStart + kExpectedWaits.front() + composition_test::kNextTurn);
+
+    EXPECT_EQ(slot.taken, 2);
+}
+
+/// An approved image is still read: its release may come later.
+// uses-cert: stamp GOLD 8F8A-FB63-E147-0679
+TEST_F(SiteReadPeriodicTest, AnApprovedImageIsReadAgain)
+{
+    work.tick(kStart);
+    rig.job.run();
+
+    work.tick(kStart + kExpectedWaits.front());
+
+    EXPECT_EQ(slot.taken, 2);
+}
+
+/// Once confirmed, the image asks nothing more.
+// uses-cert: stamp GOLD 688F-1CC2-65BB-820B
+TEST_F(SiteReadPeriodicTest, TheReadsEndWithTheTrial)
+{
+    work.tick(kStart);
+    image.state = boot::BootImageState::Valid;
+
+    work.tick(kStart + composition_test::kLongAfter);
 
     EXPECT_EQ(slot.taken, 1);
 }

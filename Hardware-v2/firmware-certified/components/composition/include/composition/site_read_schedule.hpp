@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A7B-7BEB-99DC-5EF6
+// uses-cert: stamp-file GOLD 7346-F133-C6D6-62F5
 /// @file
 /// When the release site is read.
 #pragma once
@@ -6,7 +6,6 @@
 #include <cstddef>
 #include <optional>
 
-#include "api/site_approval_status.hpp"
 #include "core/point.hpp"
 #include "core/units.hpp"
 
@@ -15,15 +14,15 @@ namespace composition {
 /// What a turn of the periodic work does about the read.
 enum class SiteReadTurn { Submit, Wait };
 
-/// One definitive read per boot: the first at once, the others after growing
-/// waits while the site is not reached. Pure: the instant is given.
-// uses-cert: stamp GOLD 14D0-0807-5280-8F4F
+/// The reads of a trial: the first at once, the others after growing waits,
+/// whatever the site answered, since the manifest may change during the
+/// trial. Pure: the instant is given.
+// uses-cert: stamp GOLD 0FDC-CA35-ECCE-11DA
 class SiteReadSchedule {
 public:
-    /// Submit when a read is due at this instant, after that outcome.
+    /// Submit when a read is due at this instant.
     [[nodiscard]] SiteReadTurn turnAt(
-        core::Instant<core::ms> now,
-        api::SiteApprovalOutcome found) const noexcept;
+        core::Instant<core::ms> now) const noexcept;
 
     /// Records that the worker took the read at this instant. A refused one
     /// is not recorded, so the next turn asks again.

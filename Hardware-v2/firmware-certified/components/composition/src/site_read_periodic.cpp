@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A593-D5A9-09FB-917E
+// uses-cert: stamp-file GOLD 70F1-2A43-44FA-2925
 /// @file
 /// The turn of the periodic task.
 
@@ -7,11 +7,11 @@
 namespace composition {
 
 /// The schedule is asked first: it reads memory only, while the state of the
-/// image is read from the flash.
-// uses-cert: stamp GOLD 0E9F-6C44-EEB3-CD68
+/// image is read from the flash. The reads end with the trial.
+// uses-cert: stamp GOLD 8466-6B13-440C-8F53
 void SiteReadPeriodic::tick(core::Instant<core::ms> now)
 {
-    if (schedule_.turnAt(now, parts_.job.outcome()) != SiteReadTurn::Submit ||
+    if (schedule_.turnAt(now) != SiteReadTurn::Submit ||
         !canAsk()) {
         return;
     }

@@ -27,7 +27,7 @@ struct SiteReadParts {
 
 /// Submits the read while the image is on trial, the network is up and the
 /// schedule says so. It never blocks: the read runs on the long worker.
-// uses-cert: stamp GOLD 47F3-6E75-18D3-F1BD
+// uses-cert: stamp GOLD BDF1-C858-A9D0-5ED3
 class SiteReadPeriodic final : public core::IPeriodic {
 public:
     /// Binds the work to its collaborators.
