@@ -1,11 +1,10 @@
-// uses-cert: stamp-file GOLD B3E5-9EF6-273D-E0A2
+// uses-cert: stamp-file GOLD 4BA5-57C6-8627-79F5
 /// @file
 /// The one translation of the refusals of /api/alarms to the wire.
 
 #include "api/alarm_table_fault.hpp"
 
-#include <algorithm>
-#include <array>
+#include <variant>
 #include <string_view>
 
 #include "api/alarm_table_constants.hpp"
@@ -20,58 +19,64 @@ using boot::HttpStatus;
 using svc::AlarmError;
 using svc::AlarmTableError;
 
-/// One refusal and what the app reads of it.
-// uses-cert: stamp GOLD D748-AD91-2B7D-6AA7
-struct FaultRow {
-    AlarmTableFault fault;
+/// What the app reads of one refusal.
+// uses-cert: stamp GOLD 51E3-557B-CAC8-6D68
+struct FaultAnswer {
     HttpStatus status;
     std::string_view token;
 };
 
-/// A row the radio does not take: 400 invalid_alarms.
-// uses-cert: stamp GOLD 3A90-E8C6-B405-F5AD
-constexpr FaultRow invalid(AlarmTableFault fault)
+/// A row the radio does not take.
+constexpr FaultAnswer kInvalid{HttpStatus::BadRequest,
+                               alarm_tokens::kInvalidAlarms};
+
+/// Every bad value of an alarm, a missing or untunable station included.
+// uses-cert: stamp GOLD 7CD1-FA24-3684-8250
+FaultAnswer answerOf(AlarmError /*error*/) { return kInvalid; }
+
+/// A preset outside the list is a bad value; a list not loaded is not the
+/// request's fault. No default: a new value must get its answer here.
+// uses-cert: stamp GOLD A5E7-1D4D-A0F9-34A3
+FaultAnswer answerOf(AlarmTableError error)
 {
-    return {fault, HttpStatus::BadRequest, alarm_tokens::kInvalidAlarms};
+    switch (error) {
+    case AlarmTableError::BadPreset:
+    case AlarmTableError::StationGone:
+    case AlarmTableError::WebNotAvailable:
+    case AlarmTableError::TooMany:
+        return kInvalid;
+    case AlarmTableError::ListNotLoaded:
+        return {HttpStatus::ServiceUnavailable,
+                alarm_tokens::kStationsNotLoaded};
+    }
+    return kInvalid;
 }
 
-/// Every refusal of the route. A missing or untunable station and a
-/// preset outside the list are rows like any other bad value.
-const auto kFaultRows = std::to_array<FaultRow>({
-    invalid(AlarmError::BadHour),
-    invalid(AlarmError::BadMinute),
-    invalid(AlarmError::BadDays),
-    invalid(AlarmError::MissingStation),
-    invalid(AlarmError::BadStation),
-    invalid(AlarmError::BadVolume),
-    invalid(AlarmError::BadDuration),
-    invalid(AlarmError::BadFadeIn),
-    invalid(AlarmTableError::BadPreset),
-    invalid(AlarmTableError::StationGone),
-    invalid(AlarmTableError::WebNotAvailable),
-    invalid(AlarmTableError::TooMany),
-    {AlarmTableError::ListNotLoaded, HttpStatus::ServiceUnavailable,
-     alarm_tokens::kStationsNotLoaded},
-    {AlarmRequestFault::EmptyBody, HttpStatus::BadRequest,
-     tokens::kEmptyBody},
-    invalid(AlarmRequestFault::Unreadable),
-    {AlarmRequestFault::Changed, HttpStatus::Conflict,
-     alarm_tokens::kAlarmsChanged},
-    {AlarmRequestFault::PersistFailed, HttpStatus::ServiceUnavailable,
-     tokens::kPersistFailed},
-});
+/// The faults of the request itself. No default, as above.
+// uses-cert: stamp GOLD C020-99CE-AC50-A7B9
+FaultAnswer answerOf(AlarmRequestFault fault)
+{
+    switch (fault) {
+    case AlarmRequestFault::EmptyBody:
+        return {HttpStatus::BadRequest, tokens::kEmptyBody};
+    case AlarmRequestFault::Unreadable:
+        return kInvalid;
+    case AlarmRequestFault::Changed:
+        return {HttpStatus::Conflict, alarm_tokens::kAlarmsChanged};
+    case AlarmRequestFault::PersistFailed:
+        return {HttpStatus::ServiceUnavailable, tokens::kPersistFailed};
+    }
+    return kInvalid;
+}
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4AA5-690D-5778-C676
+// uses-cert: stamp GOLD 49FA-7417-990B-17FD
 boot::HttpResponse alarmFaultResponse(const AlarmTableFault& fault)
 {
-    const auto row = std::ranges::find(kFaultRows, fault,
-                                       &FaultRow::fault);
-    // Every fault has its row; the end only guards a table left short.
-    const FaultRow found = row == kFaultRows.end()
-                                ? invalid(AlarmRequestFault::Unreadable)
-                                : *row;
+    // Every alternative has its own answerOf: a new one does not compile.
+    const FaultAnswer found = std::visit(
+        [](const auto& alternative) { return answerOf(alternative); }, fault);
     return {found.status, legacyErrorAnswer(found.token)};
 }
 

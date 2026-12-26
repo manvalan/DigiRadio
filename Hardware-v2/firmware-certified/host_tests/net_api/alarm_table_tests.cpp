@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E2B-99D2-EBF6-1C76
+// uses-cert: stamp-file GOLD A279-248A-12AC-61E1
 /// @file
 /// GET and PUT /api/alarms: the JSON of the app, its refusals and the
 /// revision of the table.
@@ -256,17 +256,19 @@ TEST(AlarmTableCodec, AnOnRowWithoutPresetHasNoStation)
     EXPECT_FALSE(table->rows[0].preset);
 }
 
-// svc::Alarm::create still refuses a TurnOn without a station
-// (MissingStation), so the beep alarm of the contract cannot be saved yet:
-// this pins today's answer until services allows it.
-// uses-cert: stamp GOLD 29F8-C15F-1A8B-D3C4
-TEST(AlarmTablePut, AnOnRowWithoutPresetIsRefusedWhileAlarmsNeedAStation)
+// An on row without preset is an alarm with no station: it rings the beep,
+// and the GET writes it back without preset (decision of 26/12).
+// uses-cert: stamp GOLD 1F57-492B-D44A-5851
+TEST(AlarmTablePut, AnOnRowWithoutPresetIsSavedAsABeepAlarm)
 {
     Rig rig;
 
-    expectRefused(rig.put(tableOf(R"({"hour":6,"minute":0})")),
-                  HttpStatus::BadRequest, "invalid_alarms");
-    EXPECT_EQ(rig.alarms.writes, 0U);
+    const auto response = rig.put(tableOf(R"({"hour":6,"minute":0})"));
+
+    EXPECT_EQ(response.status, HttpStatus::Ok);
+    EXPECT_EQ(rig.alarms.writes, 1U);
+    EXPECT_NE(response.body.find(R"("source":"preset","url":"",)"),
+              std::string::npos);
 }
 
 // uses-cert: stamp GOLD 7CFB-0C93-9210-A6D5
@@ -456,8 +458,6 @@ INSTANTIATE_TEST_SUITE_P(
         FaultAnswer{svc::AlarmError::BadMinute, HttpStatus::BadRequest,
                     kInvalid},
         FaultAnswer{svc::AlarmError::BadDays, HttpStatus::BadRequest,
-                    kInvalid},
-        FaultAnswer{svc::AlarmError::MissingStation, HttpStatus::BadRequest,
                     kInvalid},
         FaultAnswer{svc::AlarmError::BadStation, HttpStatus::BadRequest,
                     kInvalid},
