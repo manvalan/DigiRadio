@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E902-DCCA-8634-27BC
+// uses-cert: stamp-file GOLD 7EBC-D3C9-98EB-EDFC
 /// @file
 /// Steps, requests and file calls of the filesystem service.
 #include "storage/fs_service.hpp"
@@ -36,13 +36,14 @@ std::unexpected<FsFileError> notMounted() noexcept
     return std::unexpected{FsFileError::NotMounted};
 }
 
-/// Publishes that a format of the volume of the mount runs.
-// uses-cert: stamp GOLD D9BD-0F54-6C8A-C902
-void publishFormatting(SnapshotBox& box, const FsMount& mount)
+/// Publishes that a format runs, with the diagnostic the others see: a
+/// format that resumes keeps the name of its wait.
+// uses-cert: stamp GOLD E75B-99EC-5303-3DD0
+void publishFormatting(SnapshotBox& box, FsDiag diag)
 {
     FsSnapshot running = box.read();
     running.state = FsState::Formatting;
-    running.diag = mount.diag();
+    running.diag = diag;
     box.publish(running);
 }
 
@@ -203,7 +204,7 @@ platform::PlatformStatus FsService::mountProbed()
                        : cleared(parts_.io, parts_.access.box(), mounted);
 }
 
-// uses-cert: stamp GOLD 537E-1D63-9F25-F8A3
+// uses-cert: stamp GOLD 4A68-D147-5CF9-B4CD
 platform::PlatformStatus FsService::handOverNext()
 {
     const std::optional<FsJob> job = nextFormat(slot_, blank_, parts_.guards);
@@ -211,7 +212,8 @@ platform::PlatformStatus FsService::handOverNext()
         return {};
     }
     // Before the push: the fs task publishes the result after it.
-    publishFormatting(parts_.access.box(), parts_.mount);
+    publishFormatting(parts_.access.box(),
+                      published(parts_.mount.diag(), blank_));
     const platform::PlatformStatus pushed = parts_.jobs.push(*job);
     if (!pushed) {
         publish();
