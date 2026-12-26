@@ -2623,6 +2623,13 @@ target_link_libraries(fs_service_tests PRIVATE storage_core
   GTest::gtest_main Threads::Threads)
 add_test(NAME fs_service_tests COMMAND fs_service_tests)
 
+add_executable(fs_service_blank_tests
+  storage_core/fs_service_blank_tests.cpp)
+target_include_directories(fs_service_blank_tests PRIVATE platform_core)
+target_link_libraries(fs_service_blank_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME fs_service_blank_tests COMMAND fs_service_blank_tests)
+
 # File adapter of the filesystem, on a temporary directory.
 add_library(storage_posix_io
   ../components/storage_shell/src/posix_file_io.cpp

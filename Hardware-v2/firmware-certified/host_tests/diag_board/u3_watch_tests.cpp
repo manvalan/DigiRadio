@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D145-962B-A2E3-56E7
+// uses-cert: stamp-file GOLD 97C6-6F90-180C-58A4
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -31,6 +31,7 @@
 #include "storage_shell/storage_shell_constants.hpp"
 #include "svc_shell/services_shell_constants.hpp"
 #include "u3_watch_fakes.hpp"
+#include "u3_watch_rig.hpp"
 
 namespace {
 
@@ -39,105 +40,9 @@ using diag_test::expectReading;
 using u3_watch_test::at;
 using u3_watch_test::badLook;
 using u3_watch_test::FakeIdentity;
+using u3_watch_test::expectPassAt;
 using u3_watch_test::goodLook;
-
-/// What the filesystem service works on.
-// uses-cert: stamp GOLD 5293-7AC7-CEC3-3F38
-struct FakeStorage {
-    storage_test::FakeFsVolume volume;
-    storage_test::FakeFileIo io;
-    storage_test::FakeOtaState ota;
-    storage_test::FakeFormatWindow window;
-    storage_test::FakeFsJobQueue jobs;
-};
-
-/// The watch over a service whose volume is a fake.
-// uses-cert: stamp GOLD 0D67-0B4C-B6A1-9450
-struct Rig {
-    // uses-cert: stamp GOLD 441C-D141-20ED-3558
-    Rig()
-    {
-        fakes.volume.usageResult = storage::FsUsage::make(
-            diag_test::kVolumeTotal, diag_test::kVolumeUsed).value();
-    }
-
-    /// Boots with the look and runs the first step of the service.
-    // uses-cert: stamp GOLD A3A5-A299-BB7E-4C8E
-    void boot(const storage::U3Look& look)
-    {
-        service.start(look.probe);
-        watch.booted(look, at(diag_test::kFirstReadAt));
-        static_cast<void>(service.step());
-    }
-
-    /// Boots a blank part: the first step hands its format over.
-    // uses-cert: stamp GOLD BC21-6339-62C5-6429
-    void bootBlank(const storage::U3Look& look)
-    {
-        makeBlank();
-        boot(look);
-    }
-
-    /// Makes the mount forget its volume and records the probe again over
-    /// a blank one. No path of the service leads from a mounted volume to a
-    /// format: this reaches it, to hold the latch in that state too.
-    // uses-cert: stamp GOLD 50D0-43F9-9A73-1C72
-    void bootAgainBlank(const storage::U3Look& look)
-    {
-        std::destroy_at(&layers.mount);
-        std::construct_at(&layers.mount, fakes.volume);
-        makeBlank();
-        service.start(look.probe);
-        static_cast<void>(service.step());
-    }
-
-    /// The volume does not mount and holds nothing.
-    // uses-cert: stamp GOLD 4B69-2109-F2BB-146B
-    void makeBlank()
-    {
-        fakes.volume.mountResult =
-            std::unexpected{platform::PlatformError::Driver};
-        fakes.volume.look.result = storage::FsContent::Blank;
-    }
-
-    /// Writes a file while the volume fails.
-    // uses-cert: stamp GOLD 21B5-C280-2DE1-338E
-    void failAWrite()
-    {
-        fakes.io.writeResult = std::unexpected{storage::FsFileError::Io};
-        const std::array<std::uint8_t, 1> data{1};
-        const auto name = storage::FileName::make("slide");
-        EXPECT_FALSE(service.replace(*name, data));
-        fakes.io.writeResult = {};
-    }
-
-    /// One round of the fs task.
-    // uses-cert: stamp GOLD F02A-6C3F-E289-32D5
-    void work()
-    {
-        storage::FsWorker{fakes.jobs, service}.tick(
-            core::Instant<core::ms>{core::Delay<core::ms>{0}});
-    }
-
-    FakeStorage fakes;
-    storage_test::ServiceLayers layers{fakes.volume, fakes.io};
-    storage::FsService service{
-        {.mount = layers.mount, .files = layers.files,
-         .volume = fakes.volume, .io = fakes.io,
-         .guards = {.ota = fakes.ota, .window = fakes.window},
-         .jobs = fakes.jobs, .access = layers.access}};
-    diag::FlashU3Check flash;
-    FakeIdentity identity;
-    diag::U3Watch watch{flash, service, identity};
-};
-
-/// Expects the boot pass, taken at the given uptime.
-// uses-cert: stamp GOLD A1E7-C521-FBD5-C1B6
-void expectPassAt(const Rig& rig, std::uint32_t ms)
-{
-    expectReading(rig.flash, Outcome::Passed, "ok C84018");
-    EXPECT_EQ(rig.flash.read().takenAtMs, ms);
-}
+using u3_watch_test::Rig;
 
 // uses-cert: stamp GOLD EE59-25BE-8022-DDF8
 TEST(U3Watch, DoesNothingBeforeTheBoot)
