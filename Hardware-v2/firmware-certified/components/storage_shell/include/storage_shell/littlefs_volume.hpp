@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A924-7AC3-266D-8B9B
+// uses-cert: stamp-file GOLD FEB8-78AB-DE34-0720
 /// @file
 /// The volume of the filesystem over esp_littlefs on U3.
 #pragma once
@@ -8,6 +8,7 @@
 
 #include "storage/external_flash_identity.hpp"
 #include "storage/flash_attach.hpp"
+#include "storage/format_progress.hpp"
 #include "storage/fs_volume.hpp"
 #include "storage/heartbeat.hpp"
 #include "storage/ota_state.hpp"
@@ -18,7 +19,7 @@
 namespace storage_shell {
 
 /// What the volume works with; all must outlive it.
-// uses-cert: stamp GOLD C9E4-225A-41C5-EE02
+// uses-cert: stamp GOLD D27B-DFD9-F1EF-AC0C
 struct LittleFsParts {
     /// Makes U3 a partition.
     storage::IFlashAttach& flash;
@@ -30,11 +31,13 @@ struct LittleFsParts {
     const storage::IOtaState& ota;
     /// Beats for the task that formats, after each erased block.
     storage::IHeartbeat& heart;
+    /// Told how far the format has gone, after each erased block.
+    storage::IFormatProgressSink& progress;
 };
 
 /// IFsVolume on U3. Calls are serialised by the caller (FsService). It
 /// never formats on its own. activity() may be asked by any task.
-// uses-cert: stamp GOLD 1AF4-35E0-5B32-9BE4
+// uses-cert: stamp GOLD 3F4C-59C3-FDD7-07BD
 class LittleFsVolume final : public storage::IFsVolume,
                              public storage::IU3Activity {
 public:
@@ -85,6 +88,8 @@ private:
     [[nodiscard]] platform::PlatformStatus eraseAll(
         const storage::PartitionHandle& partition);
 
+    /// Erases the region block by block, forward from its start, and tells
+    /// the progress after each block.
     [[nodiscard]] platform::PlatformStatus eraseBlocks(
         const storage::PartitionHandle& partition,
         const core::FlashRegion& region);

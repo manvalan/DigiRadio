@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F181-1CF9-2607-4E70
+// uses-cert: stamp-file GOLD 956A-AFA0-9E11-28E4
 /// @file
 /// The HTTP server of the boot path: the boot routes, and the rule for
 /// when the server counts as responding.
@@ -15,6 +15,7 @@
 #include "boot_shell/bt_routes.hpp"
 #include "boot_shell/endpoint_route.hpp"
 #include "boot_shell/esp_http_api.hpp"
+#include "boot_shell/resuming_http_api.hpp"
 #include "boot_shell/upload_route.hpp"
 
 namespace boot_shell {
@@ -45,14 +46,15 @@ struct ServerEndpoints {
 };
 
 /// Serves the boot routes on the boot port.
-// uses-cert: stamp GOLD A442-2330-A027-8CE5
+// uses-cert: stamp GOLD 3F42-3E8E-6D8F-013F
 class HttpServer final : public boot::IHttpListener {
 public:
     /// Serves the endpoints through the HTTP seam, which must outlive the
     /// server.
     HttpServer(IEspHttpApi& http, ServerEndpoints endpoints) noexcept;
 
-    /// Starts listening and registers the routes.
+    /// Starts listening and registers the routes. After a failure a later
+    /// call keeps the listening server and resumes at the refused route.
     [[nodiscard]] std::expected<void, boot::BootError> start() override;
 
     /// True while listening and after at least one request was answered.
@@ -73,7 +75,7 @@ private:
     [[nodiscard]] EspResult<void> registerPost(EndpointRoute& route);
     [[nodiscard]] bool anyRouteServed() const noexcept;
 
-    IEspHttpApi& http_;
+    ResumingHttpApi http_;
     EndpointRoute healthRoute_;
     EndpointRoute recoveryRoute_;
     UploadRoute uploadRoute_;

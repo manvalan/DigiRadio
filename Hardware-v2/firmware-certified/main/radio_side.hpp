@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A313-09A8-756C-9657
+// uses-cert: stamp-file GOLD 77EF-C1F4-3F9D-BCCA
 /// @file
 /// The radio side of the services: its IDF seams, its records, the first
 /// copy of its images to U3 and the stack the start builds.
@@ -10,6 +10,7 @@
 #include "boot/update_power.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
 #include "composition/late_radio_scan.hpp"
+#include "composition/late_signal_meter.hpp"
 #include "composition/late_tuner_control.hpp"
 #include "composition/radio_ports.hpp"
 #include "diag_radio/radio_checks.hpp"
@@ -96,10 +97,22 @@ struct RadioSeamParts {
     RadioStores stores;
 };
 
+/// The ports the routes are built over before the start builds the radio;
+/// each answers Unavailable until the start attaches the stack to it.
+// uses-cert: stamp GOLD 40F3-56C9-436A-D88E
+struct RadioLatePorts {
+    /// The tuner.
+    composition::LateTunerControl tuner;
+    /// The scans.
+    composition::LateRadioScan scan;
+    /// The quality of the signal.
+    composition::LateSignalMeter signal;
+};
+
 /// The radio: its seams, the answers the board gives it, the tuner and scan
 /// ports the routes are built over, and the stack, built by the start once
 /// the NVS and the EEPROM bus are ready.
-// uses-cert: stamp GOLD ACDC-CD7F-E4F4-24FC
+// uses-cert: stamp GOLD ABA8-254E-9CEA-0C68
 struct RadioSide {
     /// Builds the seams and the ports, and gives the first copy of the
     /// images to the fs side as its mounted work; the stack is not built.
@@ -112,10 +125,8 @@ struct RadioSide {
     composition::RadioAnalogState analog;
     /// The use of the radio until the selector is composed.
     composition::RadioUseBeforeSelector use;
-    /// The tuner port of the routes; Unavailable until the stack exists.
-    composition::LateTunerControl tuner;
-    /// The scan port of the routes; Unavailable until the stack exists.
-    composition::LateRadioScan scan;
+    /// The ports of the routes; Unavailable until the stack exists.
+    RadioLatePorts late;
     /// The checks of the radio and of its images; not built until the start
     /// binds the health of the stack.
     diag::RadioChecks diagnosis;

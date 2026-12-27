@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2B8-62C1-FDD1-1258
+// uses-cert: stamp-file GOLD 2F22-DBA3-E771-555F
 /// @file
 /// GET /api/system/electrical: the figures, what is left out and why, and
 /// the pages of the history.
@@ -187,6 +187,14 @@ TEST(Electrical, KeepsAFullPageOfTheLongestRowsInsideTheLimit)
     const std::size_t fixed = battery.get().body.size();
     const std::size_t rows = body.size() - rig.get().body.size();
     EXPECT_LE(fixed + rows, api::kElectricalResponseBytes);
+}
+
+/// The limit of the route is its own: it does not follow the health card.
+// uses-cert: stamp GOLD B91C-9806-9054-4097
+TEST(Electrical, KeepsItsOwnLimitOfTheAnswer)
+{
+    EXPECT_EQ(api::kElectricalResponseBytes,
+              api_test::kPinnedElectricalBytes);
 }
 
 // uses-cert: stamp GOLD 1D21-3976-EE22-F058

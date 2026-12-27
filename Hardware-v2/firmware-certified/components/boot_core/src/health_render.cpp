@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3EE9-7ABF-F062-860D
+// uses-cert: stamp-file GOLD 8504-693D-2566-5423
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -62,6 +62,7 @@ constexpr auto kBleNames = std::to_array<std::string_view>({
     kJsonBleRunning,
     kJsonBleLocked,
     kJsonBleStopped,
+    kJsonBleNoEventLoop,
 });
 
 /// Names of the Wi-Fi states, in the order of WifiState.
@@ -102,10 +103,10 @@ void addIdentity(JsonObjectBuilder& json, const HealthReport& report,
 
 /// The Wi-Fi state of the report. A stack that did not start hides the
 /// missing credentials, which hide the state of the link.
-// uses-cert: stamp GOLD 0101-7B98-78ED-D5AB
+// uses-cert: stamp GOLD 2905-E9A7-458F-23BB
 WifiState wifiStateOf(const HealthReport& report) noexcept
 {
-    if (report.radio.stack == NetworkStackStatus::Failed) {
+    if (report.radio.stack.status != NetworkStackStatus::Started) {
         return WifiState::StackError;
     }
     if (report.radio.credentials == CredentialPresence::Missing) {
@@ -259,8 +260,28 @@ std::string chipsText(const ChipStates& chips)
     return json.str();
 }
 
+/// Writes "network": the state of the stack, its failed starts, the
+/// application server, the event loop and, with the stack down, why the
+/// network checks did not run.
+// uses-cert: stamp GOLD 7E92-7511-0FBE-05B3
+void addNetwork(JsonObjectBuilder& json, const NetworkStackReport& stack)
+{
+    JsonObjectBuilder network;
+    network.addText(kJsonStackField,
+                    nameOf(kNetworkStackStatusNames, stack.status));
+    network.addNumber(kJsonStackAttemptsField, stack.attempts.value());
+    network.addText(kJsonAppServerField,
+                    nameOf(kAppServerStatusNames, stack.appServer));
+    network.addText(kJsonEventLoopField,
+                    nameOf(kEventLoopStatusNames, stack.eventLoop));
+    if (stack.status != NetworkStackStatus::Started) {
+        network.addText(kJsonChecksNotRunField, kJsonStackDown);
+    }
+    json.addLiteral(kJsonNetworkField, network.str());
+}
+
 /// Writes every member of the health card.
-// uses-cert: stamp GOLD 5BC8-91AC-B1F8-B481
+// uses-cert: stamp GOLD E441-F332-5F7D-2553
 void addCard(JsonObjectBuilder& json, const HealthReport& report,
              const BuildInfo& build)
 {
@@ -270,6 +291,7 @@ void addCard(JsonObjectBuilder& json, const HealthReport& report,
     addLink(json, report);
     addRoaming(json, report);
     json.addText(kJsonBleField, nameOf(kBleNames, report.radio.ble));
+    addNetwork(json, report.radio.stack);
 }
 
 /// Writes the members the app requires.

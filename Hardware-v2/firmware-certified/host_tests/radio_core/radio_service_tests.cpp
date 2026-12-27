@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD DFD4-DF96-656A-5864
+// uses-cert: stamp-file GOLD FCB0-7756-5C90-D84E
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
 #include <gtest/gtest.h>
+
+#include "person_tunes.hpp"
 
 #include <algorithm>
 #include <initializer_list>
@@ -14,6 +16,7 @@
 
 namespace {
 
+using radio_test::tuneLastDab;
 using radio_test::ServiceRig;
 using radio_test::StoreSetup;
 
@@ -29,19 +32,11 @@ void expectError(const radio::CommandStatus& status, radio::RadioError error)
 }
 
 /// The FM command of the tests.
-// uses-cert: stamp GOLD 4E47-8720-FBC1-AC1B
+// uses-cert: stamp GOLD 91A8-3D96-B810-740B
 radio::RadioCommand tuneFm()
 {
     return radio::command::TuneFm{
-        *radio_test::fmAt(radio_test::kMidKhz)};
-}
-
-/// The DAB command of the tests.
-// uses-cert: stamp GOLD 1C40-B76E-8731-581B
-radio::RadioCommand tuneDab()
-{
-    return radio::command::TuneDab{
-        *radio::DabChannel::fromIndex(radio_test::kLastIndex)};
+        *radio_test::fmAt(radio_test::kMidKhz), radio::TuneOrigin::Person};
 }
 
 /// The boot of the chip, as opcodes.
@@ -134,11 +129,11 @@ TEST(RadioService, AnalogDroppingInvalidatesTheBoot)
 
 /// A power cycle that no command saw still loses the chip: it is held in
 /// reset and forgotten before the next command runs.
-// uses-cert: stamp GOLD CDB4-78A4-388E-0EC3
+// uses-cert: stamp GOLD D9FA-7EA2-383B-853F
 TEST(RadioService, APowerCycleBetweenCommandsForgetsTheBoot)
 {
     ServiceRig rig;
-    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    ASSERT_TRUE(rig.service.handle(tuneLastDab()).outcome.has_value());
     rig.seams.analog.cycles = rig.seams.analog.cycles.next();
     rig.bench.journal.clear();
     const auto status = rig.service.handle(radio::command::Refresh{});
@@ -150,14 +145,14 @@ TEST(RadioService, APowerCycleBetweenCommandsForgetsTheBoot)
 }
 
 /// The next tune after a power cycle boots again and sends the plan.
-// uses-cert: stamp GOLD B5CB-21C6-0365-EE8A
+// uses-cert: stamp GOLD 3590-EE56-2148-1FD3
 TEST(RadioService, APowerCycleMakesTheNextTuneBootAgain)
 {
     ServiceRig rig;
-    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    ASSERT_TRUE(rig.service.handle(tuneLastDab()).outcome.has_value());
     rig.seams.analog.cycles = rig.seams.analog.cycles.next();
     rig.bench.journal.clear();
-    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    ASSERT_TRUE(rig.service.handle(tuneLastDab()).outcome.has_value());
     EXPECT_EQ(std::ranges::count(rig.opcodes(), radio_test::kSeenPowerUp),
               1);
     EXPECT_EQ(std::ranges::count(rig.opcodes(), radio_test::kSeenFreqList),
@@ -189,36 +184,36 @@ TEST(RadioService, AbsentStoreIsImageMissing)
 }
 
 /// A damaged image blocks its band only, chip and RSTB left alone.
-// uses-cert: stamp GOLD E585-6B4F-F18C-2743
+// uses-cert: stamp GOLD D809-F51E-A0E9-BC23
 TEST(RadioService, ADamagedImageBlocksItsBand)
 {
     ServiceRig rig{StoreSetup::BadDab};
-    const auto status = rig.service.handle(tuneDab());
+    const auto status = rig.service.handle(tuneLastDab());
     expectError(status, radio::RadioError::ImageCorrupt);
     EXPECT_TRUE(rig.bench.journal.empty());
     EXPECT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());
 }
 
 /// An FM image that cannot be loaded leaves DAB working.
-// uses-cert: stamp GOLD D1C0-9541-CB0B-283E
+// uses-cert: stamp GOLD 62FD-7B47-AC2E-0DCA
 TEST(RadioService, ADamagedFmImageLeavesDab)
 {
     for (const auto setup : {StoreSetup::BadFm, StoreSetup::UnalignedFm}) {
         ServiceRig rig{setup};
         const auto status = rig.service.handle(kBootFm);
         expectError(status, radio::RadioError::ImageCorrupt);
-        EXPECT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+        EXPECT_TRUE(rig.service.handle(tuneLastDab()).outcome.has_value());
     }
 }
 
 /// Both bands need the ROM patch.
-// uses-cert: stamp GOLD E8CF-F7D8-9001-D129
+// uses-cert: stamp GOLD B951-5C86-4DF0-BD9B
 TEST(RadioService, ADamagedPatchBlocksBothBands)
 {
     ServiceRig rig{StoreSetup::BadPatch};
     expectError(rig.service.handle(tuneFm()),
                 radio::RadioError::ImageCorrupt);
-    expectError(rig.service.handle(tuneDab()),
+    expectError(rig.service.handle(tuneLastDab()),
                 radio::RadioError::ImageCorrupt);
     EXPECT_TRUE(rig.bench.journal.empty());
 }
@@ -242,14 +237,14 @@ TEST(RadioService, TuneFmFromColdBootsThenTunes)
 }
 
 /// Changing band reboots, and the frequency list goes once per boot.
-// uses-cert: stamp GOLD 737F-BEAC-438C-DA29
+// uses-cert: stamp GOLD C322-2415-1474-AF84
 TEST(RadioService, SwitchingToDabRebootsAndSendsThePlanOnce)
 {
     ServiceRig rig;
     ASSERT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());
     rig.bench.journal.clear();
-    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
-    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    ASSERT_TRUE(rig.service.handle(tuneLastDab()).outcome.has_value());
+    ASSERT_TRUE(rig.service.handle(tuneLastDab()).outcome.has_value());
     const std::initializer_list<std::uint32_t> tune = {
         radio_test::kSeenDigrad, radio_test::kSeenDabTune,
         radio_test::kSeenDigrad};
@@ -260,12 +255,12 @@ TEST(RadioService, SwitchingToDabRebootsAndSendsThePlanOnce)
 }
 
 /// The health follows the band: the FM measure goes, the DAB one comes.
-// uses-cert: stamp GOLD 30FB-836E-D47B-CB8A
+// uses-cert: stamp GOLD 8DCD-B80D-D9F0-E7DA
 TEST(RadioService, DabHealthReplacesTheFmMeasure)
 {
     ServiceRig rig;
     ASSERT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());
-    const auto status = rig.service.handle(tuneDab());
+    const auto status = rig.service.handle(tuneLastDab());
     EXPECT_EQ(status.health.chip.band, radio::Band::Dab);
     EXPECT_FALSE(status.health.fm.has_value());
     ASSERT_TRUE(status.health.dab.has_value());
@@ -273,15 +268,15 @@ TEST(RadioService, DabHealthReplacesTheFmMeasure)
 }
 
 /// After a shutdown the next DAB tune sends the list again.
-// uses-cert: stamp GOLD B57D-2358-53F0-56D6
+// uses-cert: stamp GOLD 392A-58C6-6B78-E83A
 TEST(RadioService, ANewBootSendsThePlanAgain)
 {
     ServiceRig rig;
-    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    ASSERT_TRUE(rig.service.handle(tuneLastDab()).outcome.has_value());
     ASSERT_TRUE(rig.service.handle(radio::command::Shutdown{})
                     .outcome.has_value());
     rig.bench.journal.clear();
-    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    ASSERT_TRUE(rig.service.handle(tuneLastDab()).outcome.has_value());
     EXPECT_EQ(std::ranges::count(rig.opcodes(), radio_test::kSeenFreqList),
               1);
 }

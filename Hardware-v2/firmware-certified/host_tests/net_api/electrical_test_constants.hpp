@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE52-0C56-8057-4774
+// uses-cert: stamp-file GOLD 4262-433C-3998-9D4D
 /// @file
 /// Values of the tests of the electrical route.
 #pragma once
@@ -80,5 +80,9 @@ constexpr std::string_view kEmptyBody =
     R"("unit":"mAh","kind":"nameplate"},"energy":{"value":11100,)"
     R"("unit":"mWh","kind":"nameplate"}},)"
     R"("loads":{"analog":"off","listening":"off"},"notes":[]})";
+
+
+/// The largest answer of the route, whatever the health card grows to.
+constexpr std::size_t kPinnedElectricalBytes = 7920;
 
 }  // namespace api_test

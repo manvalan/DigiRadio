@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3299-39B3-A00B-1784
+// uses-cert: stamp-file GOLD AF7B-1F5C-DD3E-CBE2
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its crossfade policy, the resume of the saved playback
@@ -81,8 +81,9 @@ struct ServicesSideParts {
 /// by a later one, on an ensemble the radio says it is on. A tune still
 /// running is not asked again, which would drop the list of services; past
 /// kResumeTuneWaitCalls it is a failed attempt. NotReady until then, and
-/// while there is no radio.
-// uses-cert: stamp GOLD 71BE-E33E-9EC0-6447
+/// while there is no radio. Busy, asking nothing, while a seek or a scan
+/// holds the radio.
+// uses-cert: stamp GOLD 68A8-007C-47B0-2F5D
 class TunerTarget final : public svc::ITuneTarget {
 public:
     /// The tuner must outlive the target.
@@ -94,6 +95,10 @@ public:
     /// One step; success once the target plays. Blocks as long as one call
     /// of the port.
     [[nodiscard]] std::expected<void, svc::TuneError> tune(
+        const svc::TuneTarget& target) override;
+
+    /// See the port.
+    [[nodiscard]] std::expected<void, svc::TuneError> rejoin(
         const svc::TuneTarget& target) override;
 
 private:
@@ -348,10 +353,11 @@ private:
 };
 
 /// The audio port of the routes: the DSP port takes sound and volume with
-/// its source unchanged, the selector changes the source, and both are
-/// recorded. A profile with another master volume than the one shown is a
-/// volume command: it ends the resume ramp and is recorded.
-// uses-cert: stamp GOLD 3E4A-5D4E-5F02-C204
+/// its source unchanged, the selector changes the source when the profile
+/// asks for another than the one shown, and both are recorded. A profile
+/// with another master volume than the one shown is a volume command: it
+/// ends the resume ramp and is recorded.
+// uses-cert: stamp GOLD 2B86-EEEE-563A-A929
 class RecordingAudio final : public api::IAudioControl {
 public:
     /// Both must outlive the port.
@@ -361,9 +367,11 @@ public:
     [[nodiscard]] std::expected<api::AudioProfileView, api::PortFailure>
     profile() const override;
 
-    /// Applies the profile; a refused one changes and records nothing.
-    [[nodiscard]] std::expected<void, api::PortFailure> apply(
-        const api::AudioProfileView& profile) override;
+    /// Applies the profile; a refused one changes and records nothing. The
+    /// selector moves to `after` once the DSP port has done the rest.
+    [[nodiscard]] std::expected<void, api::PortFailure> applyEndingOn(
+        const api::AudioProfileView& profile,
+        api::SourceAfter after) override;
 
 private:
     api::IAudioControl& audio_;

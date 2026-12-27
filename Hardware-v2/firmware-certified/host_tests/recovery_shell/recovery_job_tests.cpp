@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11A3-CBD1-FF23-FEFA
+// uses-cert: stamp-file GOLD 6D2A-6D15-003A-C5D2
 /// @file
 /// The visits of the installer over the facts, the gate and the claim of
 /// the board, with the flash and the site of recovery_core in memory.
@@ -8,10 +8,14 @@
 #include <set>
 #include <vector>
 
+#include "../boot_shell/fake_esp_wifi_api.hpp"
 #include "../recovery_core/installer_fakes.hpp"
 #include "board_fakes.hpp"
+#include "boot_shell/gated_wifi_api.hpp"
+#include "boot_shell/wifi_station.hpp"
 #include "person_command.hpp"
 #include "recovery_shell/recovery_job.hpp"
+#include "recovery_shell/recovery_periodic.hpp"
 #include "recovery_shell_test_constants.hpp"
 
 namespace {
@@ -194,6 +198,79 @@ struct Rig : RigParts {
 };
 
 }  // namespace
+
+/// Runs what it takes at once.
+// uses-cert: stamp GOLD 5723-BB11-0E43-97A4
+class RunningSlot final : public net_shell::IJobSlot {
+public:
+    /// Runs the job and takes it.
+    // uses-cert: stamp GOLD F52C-2816-EF6E-1C70
+    std::expected<void, api::PortFailure> submitJob(
+        net_shell::IBackgroundJob& job) override
+    {
+        job.run();
+        return {};
+    }
+};
+
+/// The station of the board over its gated seam, whose driver would give an
+/// address.
+// uses-cert: stamp GOLD CAAA-C6E7-F77D-4DB3
+struct GatedRadio {
+    /// The driver.
+    boot_shell_test::FakeEspWifiApi driver;
+    /// The gate over it.
+    boot_shell::GatedWifiApi api{driver};
+    /// The status the gate reads.
+    boot::NetworkStackStatusCell stack;
+    /// The turn of the radio.
+    boot_shell::ScanTurn turn;
+    /// The station of the board.
+    boot_shell::WifiStation station{api, turn};
+
+    /// Gives the address and watches the status.
+    // uses-cert: stamp GOLD D3F7-C52D-F56E-6316
+    GatedRadio()
+    {
+        driver.setAddress("192.168.1.20");
+        api.watch(stack);
+    }
+};
+
+/// The installer that reads the board through that station.
+// uses-cert: stamp GOLD 76B3-C107-ED5E-E34B
+struct StackRig : Rig {
+    /// The station and its seam.
+    GatedRadio radioSide;
+    /// The facts of the board, read from the station.
+    recovery_shell::BoardInstallFacts facts{
+        {board.read.image, radioSide.station, board.read.control,
+         board.read.power, board.domain.gate, board.lock}};
+    /// The long worker.
+    RunningSlot worker;
+    /// The turn that submits the visit.
+    recovery_shell::RecoveryPeriodic periodic{{facts, worker, job}};
+};
+
+/// The chain of the board: with the stack down the station reads down, so
+/// the installer is not submitted and nothing is downloaded.
+// uses-cert: stamp GOLD A5E7-F7D0-37F6-C709
+TEST(RecoveryJob, NoDownloadWithStackDown)
+{
+    StackRig rig;
+    for (const auto down : {boot::NetworkStackStatus::Failed,
+                            boot::NetworkStackStatus::Retrying}) {
+        rig.radioSide.stack.set(down);
+        rig.periodic.tick(core::Instant<core::ms>{kFirstTick});
+    }
+    EXPECT_EQ(rig.radio.source.fetches, 0U);
+    EXPECT_EQ(rig.radioSide.driver.addressAsks, 0U);
+
+    rig.radioSide.stack.set(boot::NetworkStackStatus::Started);
+    rig.periodic.tick(core::Instant<core::ms>{kFirstTick});
+
+    EXPECT_GT(rig.radio.source.fetches, 0U);
+}
 
 /// The first defence alone: the installer does not start on a trial image.
 // uses-cert: stamp GOLD D290-9AAC-AA98-D69C

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 3206-84AF-5F01-1573
+// uses-cert: stamp-file GOLD 9B40-7394-6773-D767
 /// @file
 /// Host tests of the sound section of a device that cannot write it.
 
 #include <gtest/gtest.h>
 
+#include "dsp_ports/dsp_ports_constants.hpp"
 #include "dsp_ports/factory_sound.hpp"
 #include "dsp_ports_test_constants.hpp"
 
@@ -13,13 +14,13 @@ using api::PortFailure;
 
 /// The answer to the factory sound after the change.
 template <typename Change>
-// uses-cert: stamp GOLD CEF3-F01E-8EC1-F196
+// uses-cert: stamp GOLD A4D2-4498-82A7-6DC1
 std::expected<void, PortFailure> appliedAfter(Change change)
 {
     dsp_ports::FactorySound factory;
     dsp_ports::SoundView sound = *factory.current();
     change(sound);
-    return factory.apply(sound);
+    return factory.apply(sound, dsp_ports::kNoConfirmTimeout);
 }
 
 /// True when the changed sound is refused.

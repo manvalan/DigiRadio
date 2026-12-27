@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D195-A2AE-9501-1B14
+// uses-cert: stamp-file GOLD B8E1-A161-BFD3-6AB5
 /// @file
 /// GET /api/bluetooth/status, paired, a2dp-codec and speaker.
 
@@ -191,8 +191,8 @@ TEST(SavedSpeaker, TheSavedOneIsShownWithItsName)
               R"({"configured":true,"mac":"000C8A78AB62","name":"Bose"})");
 }
 
-// uses-cert: stamp GOLD 74E7-DB72-344B-E105
-TEST(BluetoothQueries, EveryFailureHasTheLegacyStatusAndToken)
+// uses-cert: stamp GOLD C9E5-A826-837B-6827
+TEST(BluetoothQueries, NotBootedIsAConflictAndATimeoutStaysAFault)
 {
     Rig rig;
     rig.fakes.state.failure = api::PortFailure::NotBooted;
@@ -200,13 +200,13 @@ TEST(BluetoothQueries, EveryFailureHasTheLegacyStatusAndToken)
     const auto status = rig.status.handle(requestOf(HttpMethod::Get));
     const auto speaker = rig.speaker.handle(requestOf(HttpMethod::Get));
 
-    EXPECT_EQ(status.status, HttpStatus::InternalError);
+    EXPECT_EQ(status.status, HttpStatus::Conflict);
     EXPECT_EQ(status.body, R"({"status":"error","reason":"not_booted"})");
     EXPECT_EQ(speaker.status, HttpStatus::InternalError);
     EXPECT_EQ(speaker.body, R"({"status":"error","reason":"at_timeout"})");
 }
 
-// uses-cert: stamp GOLD 4D60-176F-CBB3-5077
+// uses-cert: stamp GOLD 0C72-93A8-76AE-1904
 TEST(BluetoothQueries, ARejectionIsAtErrorAndAnalogOffIs503)
 {
     Rig rig;
@@ -215,6 +215,7 @@ TEST(BluetoothQueries, ARejectionIsAtErrorAndAnalogOffIs503)
     rig.fakes.state.failure = api::PortFailure::AnalogOff;
     const auto off = rig.codec.handle(requestOf(HttpMethod::Get));
 
+    EXPECT_EQ(rejected.status, HttpStatus::InternalError);
     EXPECT_EQ(rejected.body, R"({"status":"error","reason":"at_error"})");
     EXPECT_EQ(off.status, HttpStatus::ServiceUnavailable);
     EXPECT_EQ(off.body, R"({"status":"error","reason":"analog_off"})");

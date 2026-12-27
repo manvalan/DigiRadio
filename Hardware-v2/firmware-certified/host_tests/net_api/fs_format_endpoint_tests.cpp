@@ -1,15 +1,18 @@
-// uses-cert: stamp-file GOLD 0266-A6F8-631E-0305
+// uses-cert: stamp-file GOLD C96B-E5F4-7B8F-CC49
 /// @file
 /// POST /api/fs/format over a fake port.
 
+#include <array>
 #include <optional>
 #include <string>
 #include <string_view>
+#include <tuple>
 
 #include <gtest/gtest.h>
 
 #include "api/fs_format_endpoint.hpp"
 #include "endpoint_test_support.hpp"
+#include "fake_fs_control.hpp"
 
 namespace {
 
@@ -19,21 +22,7 @@ using boot::HttpStatus;
 
 constexpr std::string_view kConfirmed = R"({"confirm":"erase-filesystem"})";
 
-/// Port that records the command it got.
-// uses-cert: stamp GOLD A353-BA43-E648-9FE1
-class FakeFsControl final : public api::IFsControl {
-public:
-    // uses-cert: stamp GOLD 9CE2-5DF8-B997-A812
-    [[nodiscard]] std::expected<void, api::PortFailure> requestFormat(
-        const platform::ExplicitCommand& command) override
-    {
-        source.emplace(command.source());
-        return answer;
-    }
-
-    std::optional<platform::CommandSource> source;
-    std::expected<void, api::PortFailure> answer{};
-};
+using api_test::FakeFsControl;
 
 // uses-cert: stamp GOLD C824-CA98-7B3E-DE0D
 class FsFormatEndpointTest : public ::testing::Test {
@@ -76,22 +65,35 @@ TEST_F(FsFormatEndpointTest, AMissingOrWrongWordNeverReachesThePort)
     EXPECT_FALSE(port.source.has_value());
 }
 
-// uses-cert: stamp GOLD FB4E-E345-1EAA-CADB
-TEST_F(FsFormatEndpointTest, ARefusalOfThePortIsAConflictOrUnavailable)
-{
-    port.answer = std::unexpected{api::PortFailure::Rejected};
-    EXPECT_EQ(post(kConfirmed).status, HttpStatus::Conflict);
-    port.answer = std::unexpected{api::PortFailure::Unavailable};
-    EXPECT_EQ(post(kConfirmed).status, HttpStatus::ServiceUnavailable);
-}
+/// One refusal of the port and the answer it must get.
+using RefusalRow =
+    std::tuple<api::FsFormatRefusal, HttpStatus, std::string_view>;
 
-// uses-cert: stamp GOLD 0EAD-E2AC-736C-9019
-TEST_F(FsFormatEndpointTest, ALowBatteryIsAConflictWithItsName)
+/// Every refusal, in the order of FsFormatRefusal.
+const std::array<RefusalRow, api::kFsFormatRefusals> kRefusalRows{{
+    {api::FsFormatRefusal::NotAPerson, HttpStatus::Forbidden, "forbidden"},
+    {api::FsFormatRefusal::Unavailable, HttpStatus::ServiceUnavailable,
+     "unavailable"},
+    {api::FsFormatRefusal::VolumeMounted, HttpStatus::Conflict,
+     "volume_mounted"},
+    {api::FsFormatRefusal::AlreadyRunning, HttpStatus::Conflict,
+     "already_running"},
+    {api::FsFormatRefusal::OtaInProgress, HttpStatus::Conflict,
+     "ota_in_progress"},
+    {api::FsFormatRefusal::BatteryLow, HttpStatus::Conflict,
+     "battery_low"}}};
+
+/// Each refusal of the port has its own status and reason, one row each.
+// uses-cert: stamp GOLD BC2C-A7DA-BE51-77D8
+TEST_F(FsFormatEndpointTest, EachRefusalHasItsStatusAndReason)
 {
-    port.answer = std::unexpected{api::PortFailure::BatteryLow};
-    const auto response = post(kConfirmed);
-    EXPECT_EQ(response.status, HttpStatus::Conflict);
-    EXPECT_EQ(response.body, R"({"status":"error","reason":"battery_low"})");
+    for (const auto& [why, status, reason] : kRefusalRows) {
+        port.answer = std::unexpected{why};
+        const auto response = post(kConfirmed);
+        EXPECT_EQ(response.status, status) << reason;
+        EXPECT_EQ(response.body, R"({"status":"error","reason":")" +
+                                     std::string{reason} + R"("})");
+    }
 }
 
 // uses-cert: stamp GOLD 76EB-E8AD-C682-7ADB

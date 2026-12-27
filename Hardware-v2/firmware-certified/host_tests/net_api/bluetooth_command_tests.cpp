@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 141D-43B9-A706-BAD5
+// uses-cert: stamp-file GOLD E652-781F-4B1B-FF5D
 /// @file
 /// POST /api/bluetooth/pair, pair/stop, disconnect, auto-reconnect and
 /// a2dp-codec, and POST and DELETE /api/bluetooth/speaker.
@@ -132,8 +132,8 @@ TEST(BluetoothActions, EachAsksItsCommandAndAnswersItsStatus)
     EXPECT_EQ(rig.fakes.control.calls.disconnects, 1U);
 }
 
-// uses-cert: stamp GOLD 9940-F82F-D286-6A3D
-TEST(BluetoothActions, AFailureIsTheLegacyOne)
+// uses-cert: stamp GOLD 3D1B-438F-4EF6-4B3A
+TEST(BluetoothActions, AModuleNotBootedIsAConflict)
 {
     Rig rig;
     rig.fakes.control.failure = api::PortFailure::NotBooted;
@@ -141,7 +141,7 @@ TEST(BluetoothActions, AFailureIsTheLegacyOne)
     rig.fakes.control.failure = api::PortFailure::AnalogOff;
     const auto off = post(rig.actions.drop);
 
-    EXPECT_EQ(silent.status, HttpStatus::InternalError);
+    EXPECT_EQ(silent.status, HttpStatus::Conflict);
     EXPECT_EQ(silent.body, R"({"status":"error","reason":"not_booted"})");
     EXPECT_EQ(off.status, HttpStatus::ServiceUnavailable);
 }

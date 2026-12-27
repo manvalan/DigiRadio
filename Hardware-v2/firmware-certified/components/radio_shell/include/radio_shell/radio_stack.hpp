@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2690-33A5-CE4B-A046
+// uses-cert: stamp-file GOLD BBFB-EEC6-B4EC-2A23
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -25,7 +25,9 @@
 
 namespace radio_shell {
 
-/// Who calls the tuner port, which sets how long a call waits.
+/// Who calls the tuner port, which sets how long a call waits and who its
+/// tunes say they come from: the routes tune for a person, the background
+/// caller is the resume of the analog side.
 enum class TunerCaller : std::uint8_t { Route, Background };
 
 /// The radio from the chip lines to the tuner port. It is large (service,

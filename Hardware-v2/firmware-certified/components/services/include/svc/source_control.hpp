@@ -1,27 +1,22 @@
-// uses-cert: stamp-file GOLD 59EC-1256-C402-65EB
+// uses-cert: stamp-file GOLD E7AB-1341-5154-BC59
 /// @file
 /// Ports through which the rest of the radio asks for the sound.
 #pragma once
 
 #include <expected>
 
+#include "svc/chosen_source.hpp"
 #include "svc/source_ports.hpp"
 
 namespace svc {
 
 /// Asks for a source and says which one is chosen.
-// uses-cert: stamp GOLD 0923-2CEE-052A-7084
-class ISourceSelect {
+// uses-cert: stamp GOLD 2482-6279-E422-5410
+class ISourceSelect : public IChosenSource {
 public:
-    /// Lets the concrete selection release its resources.
-    virtual ~ISourceSelect() = default;
-
     /// Changes the source.
     [[nodiscard]] virtual std::expected<void, SourceError> select(
         AudioSource source) = 0;
-
-    /// The chosen source.
-    [[nodiscard]] virtual AudioSource current() const noexcept = 0;
 
     /// The radio band last selected, FM before any.
     [[nodiscard]] virtual AudioSource lastRadio() const noexcept = 0;
