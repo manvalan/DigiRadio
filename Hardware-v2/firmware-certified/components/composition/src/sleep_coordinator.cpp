@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51CC-0FC2-7CCC-25DF
+// uses-cert: stamp-file GOLD DB2C-BEBC-1D51-5125
 /// @file
 /// The light sleep asked by the long press.
 #include "composition/sleep_coordinator.hpp"
@@ -108,7 +108,7 @@ void SleepCoordinator::awaitCut(core::Instant<core::ms> now)
 }
 
 /// Up without a restart until the latch of the battery is fresh.
-// uses-cert: stamp GOLD 0CE9-0DB5-47DA-E97F
+// uses-cert: stamp GOLD BBF6-620C-20E8-4161
 void SleepCoordinator::recheck(core::Instant<core::ms> now)
 {
     // The sleep froze the loop: its first round after the wake starts the
@@ -117,13 +117,16 @@ void SleepCoordinator::recheck(core::Instant<core::ms> now)
         since_ = now;
         return;
     }
-    if (lasted(since_, now, power::kSleepRecheckWait)) {
+    if (ports_.analog.state(now).state != power::AnalogState::Off) {
+        // Someone switched the radio on meanwhile: it stays awake.
+        comeBack();
+    } else if (lasted(since_, now, power::kSleepRecheckWait)) {
         sleepIfAllowed(now);
     }
 }
 
 /// The facts are read again: they may have changed since the announce.
-// uses-cert: stamp GOLD 8501-2C34-0FB8-44FD
+// uses-cert: stamp GOLD 9BE4-2271-C764-438C
 void SleepCoordinator::sleepIfAllowed(core::Instant<core::ms> now)
 {
     const power::SleepFacts facts = ports_.facts.read(now);
@@ -133,13 +136,13 @@ void SleepCoordinator::sleepIfAllowed(core::Instant<core::ms> now)
         comeBack();
         return;
     }
-    if (prepared_ == Prepared::No) {
-        prepared_ = Prepared::Yes;
-        if (!ports_.port.prepare()) {
-            lastFailure_ = SleepFailure::PrepareFailed;
-            comeBack();
-            return;
-        }
+    // Every sleep stops what runs again: the loop may have started Wi-Fi
+    // or BLE during a recheck.
+    prepared_ = Prepared::Yes;
+    if (!ports_.port.prepare()) {
+        lastFailure_ = SleepFailure::PrepareFailed;
+        comeBack();
+        return;
     }
     afterWake(ports_.port.sleep({plan->wakeAfter}), facts.supply);
 }

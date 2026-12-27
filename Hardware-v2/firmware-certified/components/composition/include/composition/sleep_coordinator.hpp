@@ -54,7 +54,7 @@ struct SleepPorts {
 
 /// Owns the sleep from the long press to the wake. The services loop runs
 /// it, and the button asks it from the same task.
-// uses-cert: stamp GOLD 467F-5CFC-3040-E1E3
+// uses-cert: stamp GOLD 550A-2831-6E50-3570
 class SleepCoordinator final : public core::IPeriodic {
 public:
     /// Takes the ports; touches nothing.
