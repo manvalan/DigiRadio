@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C20-7736-4E15-5A66
+// uses-cert: stamp-file GOLD 98D2-E9F8-9ABE-E144
 /// @file
 /// Values of the tests of the streams.
 #pragma once
@@ -6,6 +6,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 
 #include "core/quantity.hpp"
 
@@ -61,5 +62,23 @@ constexpr core::Deviation<core::ppm> kWildBackDrift{-40000};
 
 /// A value no enum of the streams holds.
 constexpr std::uint8_t kForeignValue = 200;
+
+/// First bytes of frames of MPEG audio layer III and of ADTS.
+constexpr std::string_view kMp3Frame = "\xff\xfb\x90\x64";
+constexpr std::string_view kMp2v5Frame = "\xff\xe3\x18\xc4";
+constexpr std::string_view kAdtsFrame = "\xff\xf1\x50\x80";
+constexpr std::string_view kAdtsMpeg2Frame = "\xff\xf9\x50\x80";
+
+/// Headers that look like a sync word and are none.
+constexpr std::string_view kLayerOneFrame = "\xff\xff\x90\x64";
+constexpr std::string_view kReservedVersion = "\xff\xeb\x90\x64";
+constexpr std::string_view kBadBitrate = "\xff\xfb\xf0\x64";
+constexpr std::string_view kBadRate = "\xff\xfb\x9c\x64";
+constexpr std::string_view kCutMp3Header = "\xff\xfb";
+constexpr std::string_view kCutAdtsHeader = "\xff";
+constexpr std::string_view kNoSyncWord = "\x7f\xfb\x90\x64";
+
+/// Playlists a station may chain.
+constexpr std::size_t kAllowedHops = 3;
 
 }  // namespace stream_test

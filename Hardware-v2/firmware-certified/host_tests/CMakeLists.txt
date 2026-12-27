@@ -5402,12 +5402,16 @@ add_library(stream_core
   ../components/stream_core/src/stream_url.cpp
   ../components/stream_core/src/stream_title.cpp
   ../components/stream_core/src/stream_values.cpp
-  ../components/stream_core/src/stream_names.cpp)
+  ../components/stream_core/src/stream_names.cpp
+  ../components/stream_core/src/playlist_text.cpp
+  ../components/stream_core/src/content_classifier.cpp
+  ../components/stream_core/src/playlist_resolver.cpp)
 target_include_directories(stream_core PUBLIC
   ../components/stream_core/include)
 target_link_libraries(stream_core PUBLIC core svc_migration)
 
-foreach(stream_test stream_url stream_title stream_values)
+foreach(stream_test stream_url stream_title stream_values
+    content_classifier playlist_resolver)
   add_executable(${stream_test}_tests stream_core/${stream_test}_tests.cpp)
   target_link_libraries(${stream_test}_tests PRIVATE stream_core
     GTest::gtest_main)

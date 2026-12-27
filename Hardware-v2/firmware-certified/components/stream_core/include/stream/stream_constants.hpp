@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E2D-D812-7D28-E6CA
+// uses-cert: stamp-file GOLD 3C07-329C-A3D3-FBFE
 /// @file
 /// Values of the streams, grouped by topic.
 #pragma once
@@ -142,5 +142,79 @@ constexpr std::string_view kDecodeDataLackName = "data_lack";
 constexpr std::string_view kDecodeHeaderName = "header_parse";
 constexpr std::string_view kDecodeNotSupportName = "not_support";
 constexpr std::string_view kDecodeBuffName = "buff_not_enough";
+
+// --- playlists and content types -----------------------------------------
+
+/// Playlists a station may chain before the address counts as a loop.
+constexpr std::size_t kMaxPlaylistHops = 3;
+
+/// Characters that end a line of a playlist.
+constexpr std::string_view kLineEndChars = "\r\n";
+
+/// The byte order mark of a UTF-8 text.
+constexpr std::string_view kUtf8Bom = "\xEF\xBB\xBF";
+
+/// First line of an extended M3U.
+constexpr std::string_view kM3uHeader = "#EXTM3U";
+
+/// Start of the tags only HLS uses.
+constexpr std::string_view kHlsTagPrefix = "#EXT-X-";
+
+/// First line of a PLS.
+constexpr std::string_view kPlsHeader = "[playlist]";
+
+/// Key of an entry of a PLS, before its number.
+constexpr std::string_view kPlsFileKey = "File";
+
+/// Content types of MPEG audio.
+constexpr std::string_view kMimeMpeg = "audio/mpeg";
+
+/// Content types of AAC.
+constexpr std::string_view kMimeAac = "audio/aac";
+constexpr std::string_view kMimeAacPlus = "audio/aacp";
+
+/// Content types of playlists.
+constexpr std::string_view kMimeAudioXMpegUrl = "audio/x-mpegurl";
+constexpr std::string_view kMimeAudioMpegUrl = "audio/mpegurl";
+constexpr std::string_view kMimeAppleMpegUrl = "application/vnd.apple.mpegurl";
+constexpr std::string_view kMimeAppXMpegUrl = "application/x-mpegurl";
+constexpr std::string_view kMimeScpls = "audio/x-scpls";
+
+/// Content types that say nothing: the first bytes decide.
+constexpr std::string_view kMimeOctetStream = "application/octet-stream";
+constexpr std::string_view kMimeTextPlain = "text/plain";
+
+/// The tag an MP3 file may start with.
+constexpr std::string_view kId3Mark = "ID3";
+
+// --- frame headers of MPEG audio and ADTS --------------------------------
+
+/// First byte of the sync word of both.
+constexpr std::uint8_t kSyncByte = 0xFF;
+
+/// Second byte of an MPEG audio header: rest of the sync word.
+constexpr std::uint8_t kMpegSyncMask = 0xE0;
+
+/// Second byte: the version bits, and their reserved value.
+constexpr std::uint8_t kMpegVersionMask = 0x18;
+constexpr std::uint8_t kMpegVersionReserved = 0x08;
+
+/// Second byte: the layer bits, and their value for layer III.
+constexpr std::uint8_t kMpegLayerMask = 0x06;
+constexpr std::uint8_t kMpegLayerThree = 0x02;
+
+/// Third byte: the bitrate and rate fields, all ones when invalid.
+constexpr std::uint8_t kMpegBitrateMask = 0xF0;
+constexpr std::uint8_t kMpegRateMask = 0x0C;
+
+/// Bytes of an MPEG audio header needed to recognise it.
+constexpr std::size_t kMpegHeaderBytes = 3;
+
+/// Second byte of an ADTS header: rest of the sync word and layer 00.
+constexpr std::uint8_t kAdtsMask = 0xF6;
+constexpr std::uint8_t kAdtsValue = 0xF0;
+
+/// Bytes of an ADTS header needed to recognise it.
+constexpr std::size_t kAdtsHeaderBytes = 2;
 
 }  // namespace stream
