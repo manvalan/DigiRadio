@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 9813-26BE-25D5-180D
+// uses-cert: stamp-file GOLD 526D-F0BB-0F5E-86F6
 /// @file
 /// The seek.
 
 #include "radio/seek_job.hpp"
 
+#include "radio/fm_constants.hpp"
 #include "radio/found_fm.hpp"
 
 namespace radio {
@@ -21,60 +22,112 @@ RadioStatus ensureTuned(FmReceiver& tuner)
         *FmFrequency::make(core::Frequency<core::kHz>{kFmBandBottomKhz}));
 }
 
+/// The channel the tuner is on; the bottom of the band when it has none.
+// uses-cert: stamp GOLD A6A4-86C5-B528-F191
+core::Frequency<core::kHz> channelOf(const FmReceiver& tuner) noexcept
+{
+    const auto signal = tuner.signal();
+    return signal ? signal->frequency
+                  : core::Frequency<core::kHz>{kFmBandBottomKhz};
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD EAE4-4ACC-4A42-663F
+// uses-cert: stamp GOLD 61ED-E173-0587-6AEF
 SeekJob::SeekJob(const ScanContext& context,
                  const ScanRequest& request) noexcept
     : context_(context),
       link_(context.radio.fmLink),
       budget_{context.clock.now() + request.budget},
-      way_(request.way)
+      course_(request.way)
 {
 }
 
-// uses-cert: stamp GOLD F752-D44A-03E0-E841
+// uses-cert: stamp GOLD EE35-66F6-1B8F-43F0
 StepStatus SeekJob::step()
 {
-    return phase_ == Phase::Start ? begin() : watch();
+    if (phase_ == Phase::Start) {
+        return begin();
+    }
+    return phase_ == Phase::Ask ? ask() : watch();
 }
 
-// uses-cert: stamp GOLD 6FA2-8127-DEEE-3B83
+// uses-cert: stamp GOLD 7247-200A-767D-FDA4
 void SeekJob::abort() noexcept
 {
     static_cast<void>(link_.cancel());
 }
 
-// uses-cert: stamp GOLD 67AF-7707-0862-0B9E
+// uses-cert: stamp GOLD DE24-EE24-519E-71BE
 ScanTally SeekJob::tally() const noexcept
 {
-    return tally_;
+    return {.steps = match_ ? 1U : 0U,
+            .skipped = skips_.skipped(),
+            .fault = skips_.lastFault(),
+            .match = match_};
 }
 
-// uses-cert: stamp GOLD A503-BD3A-1F6B-4E0E
+// uses-cert: stamp GOLD 5BE6-AD43-7398-9013
 StepStatus SeekJob::begin()
 {
-    const RadioStatus started =
-        ensureTuned(context_.radio.tuners.fm()).and_then(
-            [&] {
-                // The seek leaves the station without a tune.
-                context_.radio.tuners.fm().forgetProgramme();
-                return link_.begin(way_, SeekWrap::Wrap);
-            });
-    phase_ = Phase::Seeking;
-    return started ? ScanStep::Continue : ScanStep::Failed;
+    FmReceiver& tuner = context_.radio.tuners.fm();
+    const RadioStatus tuned = ensureTuned(tuner);
+    if (!tuned) {
+        return skip(kOpFmTuneFreq, tuned.error());
+    }
+    course_.startAt(channelOf(tuner));
+    phase_ = Phase::Ask;
+    return ask();
 }
 
-// uses-cert: stamp GOLD 4E73-C440-A2D4-6AC0
+// uses-cert: stamp GOLD 966A-0BDF-3AA5-061E
+StepStatus SeekJob::ask()
+{
+    // The seek leaves the station without a tune.
+    context_.radio.tuners.fm().forgetProgramme();
+    const RadioStatus begun = link_.begin(course_.way(), SeekWrap::Wrap);
+    if (!begun) {
+        return skip(kOpFmSeekStart, begun.error());
+    }
+    phase_ = Phase::Watch;
+    return ScanStep::Continue;
+}
+
+// uses-cert: stamp GOLD D2B1-CABE-58E8-42FA
 StepStatus SeekJob::watch()
 {
     const auto reading = link_.read();
-    if (!reading || reading->phase == SeekPhase::BandLimit) {
+    if (!reading) {
+        // The next seek starts from where the chip stands.
+        phase_ = Phase::Ask;
+        return skip(kOpFmRsqStatus, reading.error());
+    }
+    if (reading->phase == SeekPhase::BandLimit) {
+        return ScanStep::Failed;
+    }
+    track(reading->signal.frequency);
+    if (course_.isAround()) {
+        abort();
         return ScanStep::Failed;
     }
     if (reading->phase == SeekPhase::Found) {
         return publish(reading->signal);
     }
+    return follow();
+}
+
+// uses-cert: stamp GOLD FC11-8F1B-2CAF-9732
+void SeekJob::track(core::Frequency<core::kHz> channel) noexcept
+{
+    if (channel != course_.at()) {
+        skips_.noteRead();
+    }
+    course_.pass(channel);
+}
+
+// uses-cert: stamp GOLD 62D6-0BCD-45E9-FE6D
+StepStatus SeekJob::follow()
+{
     if (budget_.isSpent(context_.clock.now())) {
         abort();
         return ScanStep::Failed;
@@ -83,7 +136,7 @@ StepStatus SeekJob::watch()
     return ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD 6AA4-2EF6-F61A-A837
+// uses-cert: stamp GOLD B62D-F154-A880-8AD1
 StepStatus SeekJob::publish(const FmSignal& signal)
 {
     const auto station = foundOf(signal);
@@ -91,8 +144,17 @@ StepStatus SeekJob::publish(const FmSignal& signal)
         return ScanStep::Failed;
     }
     context_.box.add(*station);
-    tally_ = {.steps = 1, .match = 0};
+    match_ = 0;
     return ScanStep::Done;
+}
+
+// uses-cert: stamp GOLD 6834-761D-57C5-0081
+StepStatus SeekJob::skip(std::uint8_t command, RadioError error)
+{
+    if (isOutOfReach(error)) {
+        return ScanStep::Failed;
+    }
+    return skips_.noteRefusal({course_.at(), command, error});
 }
 
 }  // namespace radio

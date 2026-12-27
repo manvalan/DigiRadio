@@ -1590,6 +1590,7 @@ add_library(radio_core
   ../components/radio_core/src/radio_operations.cpp
   ../components/radio_core/src/found_fm.cpp
   ../components/radio_core/src/seek_job.cpp
+  ../components/radio_core/src/seek_course.cpp
   ../components/radio_core/src/adjacent_merge.cpp
   ../components/radio_core/src/fm_hit_job.cpp
   ../components/radio_core/src/scan_skips.cpp
@@ -4015,6 +4016,15 @@ add_executable(scan_seek_tests radio_core/scan_seek_tests.cpp)
 target_include_directories(scan_seek_tests PRIVATE radio_core)
 target_link_libraries(scan_seek_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME scan_seek_tests COMMAND scan_seek_tests)
+
+add_executable(scan_seek_skip_tests radio_core/scan_seek_skip_tests.cpp)
+target_include_directories(scan_seek_skip_tests PRIVATE radio_core)
+target_link_libraries(scan_seek_skip_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_seek_skip_tests COMMAND scan_seek_skip_tests)
+
+add_executable(seek_course_tests radio_core/seek_course_tests.cpp)
+target_link_libraries(seek_course_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME seek_course_tests COMMAND seek_course_tests)
 
 add_executable(scan_fm_tests radio_core/scan_fm_tests.cpp)
 target_include_directories(scan_fm_tests PRIVATE radio_core)
