@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7DB3-B691-A62D-5F53
+// uses-cert: stamp-file GOLD 6C55-9B90-1D10-C0AD
 /// @file
 /// Host tests of the MAX17048 setup, alert clearing, rate and of the time
 /// left that the rate gives.
@@ -14,6 +14,7 @@
 #include "power/gauge_keeper.hpp"
 #include "power/max17048.hpp"
 #include "power/max17048_registers.hpp"
+#include "power/power_thresholds_constants.hpp"
 #include "power_core_test_constants.hpp"
 #include "recording_i2c_bus.hpp"
 
@@ -89,6 +90,22 @@ TEST(GaugeSetup, ConfigureWritesTheBoardWords)
     EXPECT_EQ(wordAt(bus, power::kRegHibernate),
               power_test::kExpectedHibernateWord);
     EXPECT_EQ(wordAt(bus, power::kRegGaugeStatus), 0);
+}
+
+// uses-cert: stamp GOLD 022B-BFD6-CB36-6264
+TEST(GaugeSetup, VoltageAlertMinimumIsTheCutVoltage)
+{
+    // The sleep of the long press relies on ALRT for the cut voltage
+    // (tasto-lungo-sonno.md, condition 2): VALRT.MIN on the bus must stay
+    // kCutCell, whatever word the setup is given.
+    RecordingI2cBus bus;
+    addResetGauge(bus);
+    power::Max17048 gauge{bus};
+    ASSERT_TRUE(gauge.configure().has_value());
+    const int minimumSteps =
+        wordAt(bus, power::kRegVoltageAlert) >> power::kGaugeHighByteShift;
+    EXPECT_EQ(minimumSteps * power::kVoltageAlertStepMv,
+              power::kCutCell.value());
 }
 
 // uses-cert: stamp GOLD 744D-3D04-34E5-8F9B

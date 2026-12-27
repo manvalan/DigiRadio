@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BEF-D15A-3E33-4C30
+// uses-cert: stamp-file GOLD 0929-A994-BD4E-6160
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -12,8 +12,10 @@
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
 #include "power/gauge_constants.hpp"
+#include "power/health_text.hpp"
 #include "power/max17048_registers.hpp"
 #include "power/power_health_constants.hpp"
+#include "power/ship_health.hpp"
 
 namespace power {
 
@@ -40,10 +42,6 @@ constexpr auto kGaugeWords =
 constexpr auto kBatteryWords = std::to_array<std::string_view>(
     {"unknown", "normal", "low", "critical"});
 
-/// Words of VbusPresence, in its order.
-constexpr auto kSourceWords =
-    std::to_array<std::string_view>({"none", "usb"});
-
 /// Words of OffCause, in its order.
 constexpr auto kOffCauseWords = std::to_array<std::string_view>(
     {"none", "person", "idle", "battery_critical", "ota", "restart",
@@ -51,25 +49,6 @@ constexpr auto kOffCauseWords = std::to_array<std::string_view>(
 static_assert(kOffCauseWords.size() ==
                   std::to_underlying(power::OffCause::BatteryUnmanaged) + 1,
               "kOffCauseWords needs one word for every OffCause");
-
-/// The word of a value, from the table in the order of its type.
-template <typename Value, std::size_t Size>
-// uses-cert: stamp GOLD 2FD7-6F4B-A4DD-DD6D
-std::string_view wordOf(
-    const std::array<std::string_view, Size>& words, Value value) noexcept
-{
-    return words[static_cast<std::size_t>(value)];
-}
-
-/// The byte as "0x" and two digits.
-// uses-cert: stamp GOLD EB4A-6821-8858-1905
-std::string hexOf(ChargerByte byte)
-{
-    std::string text{kHexPrefix};
-    text += boot::kJsonHexDigits[byte.value() >> kHexDigitBits];
-    text += boot::kJsonHexDigits[byte.value() & kLowDigitMask];
-    return text;
-}
 
 /// The declaration, the charge and why it is held.
 // uses-cert: stamp GOLD C145-28DD-DE58-775F
@@ -198,15 +177,26 @@ void addListeningOf(boot::JsonObjectBuilder& json,
     addListening(json, listening->view(clock->now()));
 }
 
+/// The ship member; null while no trace is bound.
+// uses-cert: stamp GOLD 50F1-2AF8-5C26-1964
+void addShipOf(boot::JsonObjectBuilder& json, const IShutdownTrace* ship)
+{
+    if (ship == nullptr) {
+        json.addLiteral("ship", boot::kJsonNull);
+        return;
+    }
+    json.addLiteral("ship", shipHealthText(ship->last()));
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 45AD-3BD7-254D-37D0
+// uses-cert: stamp GOLD 7E21-4F4D-4AE4-0684
 boot::SectionName PowerHealth::name() const
 {
     return boot::SectionName::fixed(kPowerSectionName);
 }
 
-// uses-cert: stamp GOLD 8DAF-7808-AF72-42D9
+// uses-cert: stamp GOLD B36F-E0C4-732F-3AA8
 std::optional<boot::SectionValue> PowerHealth::renderValue() const
 {
     const auto report = cell_.report();
@@ -222,27 +212,34 @@ std::optional<boot::SectionValue> PowerHealth::renderValue() const
     addCeiling(json, *report);
     addPreference(json, preference_);
     addListeningOf(json, listening_, clock_);
+    addShipOf(json, ship_);
     return boot::sectionValueOrNone(json.str());
 }
 
-// uses-cert: stamp GOLD 2A8B-67E8-315A-1C19
+// uses-cert: stamp GOLD EA22-E3FE-F3F1-8DAB
 PowerStatusCell& PowerHealth::cell() noexcept
 {
     return cell_;
 }
 
-// uses-cert: stamp GOLD 54D3-4075-BD9B-15A7
+// uses-cert: stamp GOLD 67DC-25BF-3667-D722
 void PowerHealth::bindPreference(const IAnalogPreference& preference) noexcept
 {
     preference_ = &preference;
 }
 
-// uses-cert: stamp GOLD 3579-5CCD-140D-797F
+// uses-cert: stamp GOLD CD6E-2C83-9BC8-5DD9
 void PowerHealth::bindListening(const IListeningView& view,
                                 const core::IMonotonicClock& clock) noexcept
 {
     listening_ = &view;
     clock_ = &clock;
+}
+
+// uses-cert: stamp GOLD A200-A411-0B2D-82B0
+void PowerHealth::bindShipTrace(const IShutdownTrace& trace) noexcept
+{
+    ship_ = &trace;
 }
 
 }  // namespace power

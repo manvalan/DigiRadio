@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F08-0531-A745-A0A4
+// uses-cert: stamp-file GOLD 244D-7FFB-2E5C-4BED
 /// @file
 /// Names and values of what the power chapter stores in NVS. Values only.
 #pragma once
@@ -21,6 +21,10 @@ constexpr char kBatteryFittedKey[] = "battery_fitted";
 
 /// Key of the full charge, in the platform namespace.
 constexpr char kFullChargeKey[] = "full_soc";
+
+/// Key of the trace of the last battery shutdown, in the platform
+/// namespace: the eight bytes of encodeTrace.
+constexpr char kShutdownTraceKey[] = "shutdown_trace";
 
 /// Stored value of a fitted battery.
 constexpr std::uint8_t kStoredBatteryFitted = 1;

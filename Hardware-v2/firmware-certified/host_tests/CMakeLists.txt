@@ -1262,6 +1262,9 @@ add_library(power_core
   ../components/power_core/src/die_calibration.cpp
   ../components/power_core/src/gauge_at_start.cpp
   ../components/power_core/src/gauged_battery_fitment.cpp
+  ../components/power_core/src/ship_mode.cpp
+  ../components/power_core/src/ship_mode_entry.cpp
+  ../components/power_core/src/bq25896_ship.cpp
   ../components/power_core/src/bq25896.cpp
   ../components/power_core/src/bq25896_adc.cpp
   ../components/power_core/src/bq25896_io.cpp
@@ -1276,6 +1279,9 @@ add_library(power_core
   ../components/power_core/src/power_monitor.cpp
   ../components/power_core/src/power_status_cell.cpp
   ../components/power_core/src/power_health.cpp
+  ../components/power_core/src/health_text.cpp
+  ../components/power_core/src/ship_health.cpp
+  ../components/power_core/src/remembered_trace.cpp
   ../components/power_core/src/ota_power_guard.cpp
   ../components/power_core/src/power_boot.cpp
   ../components/power_core/src/analog_control.cpp
@@ -1315,6 +1321,23 @@ add_test(NAME die_calibration_tests COMMAND die_calibration_tests)
 add_executable(gauge_at_start_tests power_core/gauge_at_start_tests.cpp)
 target_link_libraries(gauge_at_start_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME gauge_at_start_tests COMMAND gauge_at_start_tests)
+
+add_executable(ship_mode_trace_tests power_core/ship_mode_trace_tests.cpp)
+target_link_libraries(ship_mode_trace_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME ship_mode_trace_tests COMMAND ship_mode_trace_tests)
+
+add_executable(ship_mode_entry_tests power_core/ship_mode_entry_tests.cpp)
+target_include_directories(ship_mode_entry_tests PRIVATE platform_core)
+target_link_libraries(ship_mode_entry_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME ship_mode_entry_tests COMMAND ship_mode_entry_tests)
+
+add_executable(bq25896_ship_tests power_core/bq25896_ship_tests.cpp)
+target_include_directories(bq25896_ship_tests PRIVATE platform_core)
+target_link_libraries(bq25896_ship_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME bq25896_ship_tests COMMAND bq25896_ship_tests)
 
 add_executable(gauged_battery_fitment_tests
   power_core/gauged_battery_fitment_tests.cpp)
@@ -1416,6 +1439,12 @@ target_include_directories(power_health_tests PRIVATE platform_core net_api)
 target_link_libraries(power_health_tests PRIVATE power_core
   GTest::gtest_main)
 add_test(NAME power_health_tests COMMAND power_health_tests)
+
+add_executable(remembered_trace_tests power_core/remembered_trace_tests.cpp)
+target_include_directories(remembered_trace_tests PRIVATE platform_core)
+target_link_libraries(remembered_trace_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME remembered_trace_tests COMMAND remembered_trace_tests)
 
 add_executable(ota_power_guard_tests power_core/ota_power_guard_tests.cpp)
 target_include_directories(ota_power_guard_tests PRIVATE platform_core)
@@ -2992,7 +3021,8 @@ add_test(NAME analog_auto_policy_tests COMMAND analog_auto_policy_tests)
 add_library(power_shell_logic
   ../components/power_shell/src/nvs_analog_preference.cpp
   ../components/power_shell/src/nvs_battery_fitment.cpp
-  ../components/power_shell/src/nvs_full_charge.cpp)
+  ../components/power_shell/src/nvs_full_charge.cpp
+  ../components/power_shell/src/nvs_shutdown_trace.cpp)
 target_include_directories(power_shell_logic PUBLIC
   ../components/power_shell/include)
 target_link_libraries(power_shell_logic PUBLIC power_core boot_shell_logic)
@@ -4866,6 +4896,14 @@ target_link_libraries(nvs_full_charge_tests PRIVATE power_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_full_charge_tests COMMAND nvs_full_charge_tests)
 
+add_executable(nvs_shutdown_trace_tests
+  power_shell/nvs_shutdown_trace_tests.cpp)
+target_include_directories(nvs_shutdown_trace_tests PRIVATE platform_core
+  boot_shell power_core ${CMAKE_CURRENT_SOURCE_DIR}/power_core)
+target_link_libraries(nvs_shutdown_trace_tests PRIVATE power_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_shutdown_trace_tests COMMAND nvs_shutdown_trace_tests)
+
 # ---- the switch-on by a listening command (v0.13.5) ----
 target_sources(composition PRIVATE
   ../components/composition/src/listen_starter.cpp
@@ -4874,7 +4912,9 @@ target_sources(composition PRIVATE
   ../components/composition/src/sleep_off.cpp
   ../components/composition/src/idle_off_keeper.cpp
   ../components/composition/src/supply_of.cpp
-  ../components/composition/src/unmanaged_battery_off.cpp)
+  ../components/composition/src/unmanaged_battery_off.cpp
+  ../components/composition/src/ship_mode_job.cpp
+  ../components/composition/src/boot_state_trial.cpp)
 target_link_libraries(composition PUBLIC compose_lib)
 add_executable(listen_starter_tests composition/listen_starter_tests.cpp
   composition/stop_hold_tests.cpp)
@@ -5168,6 +5208,15 @@ target_include_directories(unmanaged_battery_tests PRIVATE power_core
 target_link_libraries(unmanaged_battery_tests PRIVATE composition compose_lib
   recovery_shell svc_sleep GTest::gtest_main)
 add_test(NAME unmanaged_battery_tests COMMAND unmanaged_battery_tests)
+
+add_executable(ship_mode_job_tests composition/ship_mode_job_tests.cpp)
+target_include_directories(ship_mode_job_tests PRIVATE power_core
+  platform_core ${CMAKE_CURRENT_SOURCE_DIR}/power_core
+  ${CMAKE_CURRENT_SOURCE_DIR}/button_core
+  ${CMAKE_CURRENT_SOURCE_DIR}/net_api)
+target_link_libraries(ship_mode_job_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME ship_mode_job_tests COMMAND ship_mode_job_tests)
 
 add_executable(sleep_off_tests composition/sleep_off_tests.cpp)
 target_include_directories(sleep_off_tests PRIVATE power_core

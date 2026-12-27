@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A982-7FB1-B49D-A1A7
+// uses-cert: stamp-file GOLD A324-3C0D-EFED-9E90
 /// @file
 /// The listening side over its parts.
 #include "listen_side.hpp"
@@ -8,7 +8,7 @@
 
 namespace firmware {
 
-// uses-cert: stamp GOLD 27F3-DD85-17D8-301F
+// uses-cert: stamp GOLD F6A0-2E63-B34D-8254
 ListenSideParts listenPartsOf(
     const core::IMonotonicClock& uptime, AudioSide& audio, PowerStores& power,
     const ServicesViews& views) noexcept
@@ -18,7 +18,7 @@ ListenSideParts listenPartsOf(
             {audio.services.listening.standby, power.status,
              power.side.battery(), views.system.update,
              views.power.speaker, power.fitment.seen},
-            {power.restartPending, audio.dsp.exchange.gate.stopping,
+            {views.power.restartPending, audio.dsp.exchange.gate.stopping,
              audio.dsp.exchange.gate.standby}};
 }
 

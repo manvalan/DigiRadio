@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C0D8-94CD-8353-25FC
+// uses-cert: stamp-file GOLD 5A07-6D06-2930-B63D
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -247,5 +247,18 @@ enum class PartNumber : std::uint8_t {
     /// 000, the BQ25896. Every other code is another part.
     Bq25896 = 0,
 };
+
+// REG09, p.43: the BATFET of the battery shutdown (ship-mode-batteria.md).
+
+/// Address of REG09: FORCE_ICO, TMR2X_EN, BATFET_DIS, JEITA_VSET,
+/// BATFET_DLY, BATFET_RST_EN and PUMPX (p.43).
+constexpr ChargerRegister kRegBatfet{0x09};
+/// BATFET_DIS bit of REG09: the BATFET turns off, cutting the battery
+/// (p.43).
+constexpr ChargerByte kBatfetDisableBit{0x20};
+/// BATFET_DLY bit of REG09: BATFET_DIS acts after tSM_DLY (p.43).
+constexpr ChargerByte kBatfetDelayBit{0x08};
+/// The bits of REG09 the shutdown reads and writes.
+constexpr ChargerByte kShipBitsMask{0x28};
 
 }  // namespace power

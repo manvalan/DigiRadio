@@ -17,7 +17,7 @@ idf_component_register(
         "battery_routes.cpp"
         "electrical_route.cpp"
         "u3_wiring.cpp" "fs_wiring.cpp" "listen_side.cpp" "sleep_side.cpp"
-        "power_stores.cpp"
+        "power_stores.cpp" "ship_side.cpp"
         "system_routes.cpp"
         "station_routes.cpp"
         "station_ports.cpp"

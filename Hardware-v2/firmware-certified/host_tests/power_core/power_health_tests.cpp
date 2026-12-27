@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F1E-861A-26BB-890D
+// uses-cert: stamp-file GOLD 92DB-A868-240A-AD8F
 /// @file
 /// Host tests of the "power" health member.
 
@@ -19,6 +19,10 @@
 #include "power_chapter_test_constants.hpp"
 #include "recording_i2c_bus.hpp"
 #include "power_core_test_constants.hpp"
+#include "ship_fakes.hpp"
+#include "power/remembered_trace.hpp"
+#include "power/ship_health.hpp"
+#include "power/ship_mode.hpp"
 
 namespace {
 
@@ -253,7 +257,7 @@ TEST(PowerHealth, ShowsTheBoundListening)
 }
 
 // The sleep timer that ran out is told apart from a stop of a person.
-// uses-cert: stamp GOLD 58A4-FDFB-B3EE-E9BC
+// uses-cert: stamp GOLD 7670-FE2F-18FB-8A6D
 TEST(PowerHealth, NamesTheSleepTimerAsTheLastSwitchOff)
 {
     power::PowerHealth health;
@@ -263,5 +267,33 @@ TEST(PowerHealth, NamesTheSleepTimerAsTheLastSwitchOff)
                    power::OffCause::Sleep};
     health.bindListening(view, clock);
     health.cell().onRound({}, {});
-    EXPECT_TRUE(textOf(health).ends_with(R"("last_off":"sleep"})"));
+    EXPECT_TRUE(textOf(health).ends_with(
+        R"("last_off":"sleep","ship":null})"));
+}
+
+// uses-cert: stamp GOLD 82D8-C802-E651-BC95
+TEST(PowerHealth, ShowsTheBoundShutdownTrace)
+{
+    power::PowerHealth health;
+    std::vector<std::string> log;
+    power_test::FakeShutdownTrace store{log};
+    health.bindShipTrace(store);
+    health.cell().onRound({}, {});
+    EXPECT_TRUE(textOf(health).ends_with(R"("ship":null})"));
+    store.written.push_back(*power::decodeTrace(power_test::kFullTraceBlob));
+    EXPECT_TRUE(textOf(health).ends_with(power_test::kFullTraceShipText));
+}
+
+// uses-cert: stamp GOLD C76F-5683-01FC-5425
+TEST(PowerHealth, SaysHowTheShutdownOfTheTraceEnded)
+{
+    power::ShutdownTrace trace =
+        *power::decodeTrace(power_test::kFullTraceBlob);
+    trace.state = power::ShipState::Delaying;
+    EXPECT_TRUE(power::shipHealthText(trace).starts_with(
+        R"({"last":"battery_shutdown",)"));
+    trace.state = power::ShipState::Cancelled;
+    EXPECT_TRUE(power::shipHealthText(trace).starts_with(
+        R"({"last":"cancelled",)"));
+    EXPECT_EQ(power::shipHealthText(std::nullopt), "null");
 }

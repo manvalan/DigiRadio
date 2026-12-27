@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2CD2-8445-6ACA-5ECC
+// uses-cert: stamp-file GOLD C357-A95C-EBFF-2489
 /// @file
 /// The "power" member of the health card.
 #pragma once
@@ -10,6 +10,7 @@
 #include "power/i_analog_preference.hpp"
 #include "power/listening_types.hpp"
 #include "power/power_status_cell.hpp"
+#include "power/ship_ports.hpp"
 
 namespace power {
 
@@ -25,11 +26,12 @@ namespace power {
 /// listening, idle or stopping), idle_off_in_s (seconds before the idle
 /// switch-off, null when none is counting) and last_off (none, person,
 /// idle, battery_critical, ota, restart or sleep), all three null until the
-/// listening is bound.
+/// listening is bound, and ship (the trace of the last battery shutdown,
+/// see shipHealthText; null until the trace is bound).
 /// What was not read is null, and so is the whole member before the first
 /// round. It owns the cell the power monitor publishes
 /// into, which the battery reading of the API shares.
-// uses-cert: stamp GOLD C25E-63BE-6DA6-1BF9
+// uses-cert: stamp GOLD B5E2-B228-53DE-4637
 class PowerHealth final : public boot::IHealthSection {
 public:
     /// The name of the member.
@@ -51,11 +53,16 @@ public:
     void bindListening(const IListeningView& view,
                        const core::IMonotonicClock& clock) noexcept;
 
+    /// Reads ship from the trace, which must outlive the section and
+    /// answer from any task.
+    void bindShipTrace(const IShutdownTrace& trace) noexcept;
+
 private:
     PowerStatusCell cell_;
     const IAnalogPreference* preference_ = nullptr;
     const IListeningView* listening_ = nullptr;
     const core::IMonotonicClock* clock_ = nullptr;
+    const IShutdownTrace* ship_ = nullptr;
 };
 
 }  // namespace power

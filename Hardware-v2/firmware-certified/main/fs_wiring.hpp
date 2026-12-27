@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06F9-B2BD-D661-E0C5
+// uses-cert: stamp-file GOLD 1B55-FC01-2327-942C
 /// @file
 /// The filesystem on U3 over the transport by hand, the fs task that is the
 /// only writer of U3, and the services loop that mounts it.
@@ -257,7 +257,7 @@ private:
 };
 
 /// What the services loop is built over. All of it outlives the loop.
-// uses-cert: stamp GOLD 61C5-9442-2871-176D
+// uses-cert: stamp GOLD C39C-4029-CAA6-0BA5
 struct ServicesLoopParts {
     /// Heartbeats, clock and tasks.
     Link& link;
@@ -266,13 +266,15 @@ struct ServicesLoopParts {
     const SystemSources& system;
     /// The power side, the first step, whose battery holds a format.
     composition::PowerSide& power;
-    /// The audio loop, the second step.
+    /// The battery shutdown, right after the power side and its cut-off.
+    core::IPeriodic& ship;
+    /// The audio loop, the step after the shutdown.
     core::IPeriodic& audio;
 };
 
 /// What the services task ticks, with U3, one of its steps, and the
 /// filesystem it builds.
-// uses-cert: stamp GOLD 63BC-FE5A-1932-1669
+// uses-cert: stamp GOLD 570A-8A53-8F8B-2437
 struct ServicesLoop {
     /// Builds the loop; starts nothing. The parts of the listening and of
     /// the sleep must outlive it.

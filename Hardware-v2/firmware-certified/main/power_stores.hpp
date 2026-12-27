@@ -1,9 +1,8 @@
-// uses-cert: stamp-file GOLD 88C2-B14E-202D-8E4F
+// uses-cert: stamp-file GOLD 22B5-4133-333D-0E3C
 /// @file
 /// The power stores and the power side built over them.
 #pragma once
 
-#include "core/restart_pending.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "composition/power_side.hpp"
@@ -15,6 +14,7 @@
 #include "power_shell/nvs_analog_preference.hpp"
 #include "power_shell/nvs_battery_fitment.hpp"
 #include "power_shell/nvs_full_charge.hpp"
+#include "ship_side.hpp"
 
 namespace firmware {
 
@@ -41,8 +41,9 @@ struct DeclaredBattery {
 };
 
 /// The power stores and the power side: the declared battery, the stored
-/// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 3145-9757-DB9C-C6CF
+/// preference, the dispatcher of the preset token, the side itself and
+/// the battery shutdown over it.
+// uses-cert: stamp GOLD 1C9A-4490-9740-71E1
 struct PowerStores {
     /// Builds the stores over the NVS seam and the side over the platform;
     /// the status cell of the views is the one the health section reads.
@@ -59,11 +60,10 @@ struct PowerStores {
     commands::CommandDispatcher dispatcher;
     /// Charge keeper, power monitor and analog control.
     composition::PowerSide side;
+    /// The battery shutdown, over the side.
+    ShipSide ship;
     /// The last report of the monitor, for the battery reading and health.
     power::PowerStatusCell& status;
-    /// Whether the board is about to reboot: what may switch the analog
-    /// domain on asks it first.
-    const core::IRestartPending& restartPending;
 };
 
 }  // namespace firmware
