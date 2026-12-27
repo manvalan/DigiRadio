@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 02B0-8BAE-B765-3CE1
+// uses-cert: stamp-file GOLD 012A-F26B-0806-9F5B
 /// @file
 /// Services of a DAB ensemble, read from GET_DIGITAL_SERVICE_LIST. The
 /// storage is fixed: a longer list is refused, never grown into.
@@ -17,12 +17,20 @@
 
 namespace radio {
 
-/// The byte that says what a service carries. Opaque until its values are
-/// read from the programming guide.
+/// Info1 of a service record (AN649 table 14, p. 421): SrvLinking in bit
+/// 6, the programme type in bits 5 to 1, the P/D flag in bit 0.
 enum class DabServiceType : std::uint8_t {};
 
+/// What a service carries, by its P/D flag.
+enum class DabServiceKind : std::uint8_t {
+    /// A programme: "P/D Flag ... set to 0 for a program (audio) service".
+    Audio,
+    /// Data, such as EPG or SPI: the flag set to 1.
+    Data,
+};
+
 /// One service of the ensemble.
-// uses-cert: stamp GOLD 231B-0E34-C6F2-A949
+// uses-cert: stamp GOLD 5FCE-724E-B4DC-F07F
 struct DabService {
     /// DAB service identifier.
     DabServiceId serviceId{0};
@@ -38,6 +46,9 @@ struct DabService {
 
     /// Label as text, in the character set the ensemble uses.
     [[nodiscard]] std::string_view name() const noexcept;
+
+    /// Programme or data, by the P/D flag of the type byte.
+    [[nodiscard]] DabServiceKind kind() const noexcept;
 };
 
 /// The services of one ensemble, at most kMaxDabServices.

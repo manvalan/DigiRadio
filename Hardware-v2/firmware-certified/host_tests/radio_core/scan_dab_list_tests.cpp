@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF13-3D08-CF35-DEA9
+// uses-cert: stamp-file GOLD FF80-7BAF-E997-8E1D
 /// @file
 /// Host tests of the service list a DAB scan publishes for an ensemble.
 
@@ -53,14 +53,14 @@ TEST(ScanDabList, publishesTheFirstListThatIsNotEmpty)
     EXPECT_EQ(rig.scan(), radio_test::kShortList);
 }
 
-/// R5 today: data services are listed with the programmes.
-// uses-cert: stamp GOLD 866B-4F02-9176-52A5
-TEST(ScanDabList, listsTheDataServicesToo)
+/// R5: the data services of a list are left out, the programmes listed.
+// uses-cert: stamp GOLD FD37-0A26-1AF6-3DA8
+TEST(ScanDabList, listsOnlyTheProgrammes)
 {
     Rig rig({.services = radio_test::kWholeList,
              .data = radio_test::kDataServices});
 
-    EXPECT_EQ(rig.scan(), radio_test::kWholeList);
+    EXPECT_EQ(rig.scan(), radio_test::kWholeList - radio_test::kDataServices);
 }
 
 /// An ensemble whose list never comes is left with nothing listed.

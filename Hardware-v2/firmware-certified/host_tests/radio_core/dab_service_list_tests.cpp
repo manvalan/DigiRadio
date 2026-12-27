@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A315-B068-F597-562F
+// uses-cert: stamp-file GOLD D8C8-CBF9-D264-D5E3
 /// @file
 /// Host tests of the reading of GET_DIGITAL_SERVICE_LIST.
 
@@ -72,6 +72,22 @@ TEST(DabServiceList, readsServicesAndTheirComponents)
     EXPECT_EQ(list->services().back().serviceId,
               radio_test::kSecondServiceId);
     EXPECT_EQ(list->services().back().componentCount, 0);
+}
+
+/// R6: P/D 0 in Info1 is a programme, whatever the programme type.
+// uses-cert: stamp GOLD 9AA0-55AA-BE12-92E6
+TEST(DabServiceList, readsAProgrammeFromTheFlag)
+{
+    const radio::DabService service{.type = radio_test::kProgrammeInfo};
+    EXPECT_EQ(service.kind(), radio::DabServiceKind::Audio);
+}
+
+/// R6: P/D 1 in Info1 is a data service.
+// uses-cert: stamp GOLD 322F-3181-8274-351D
+TEST(DabServiceList, readsADataServiceFromTheFlag)
+{
+    const radio::DabService service{.type = radio_test::kDataInfo};
+    EXPECT_EQ(service.kind(), radio::DabServiceKind::Data);
 }
 
 // uses-cert: stamp GOLD 7808-F9AE-ED7F-D357

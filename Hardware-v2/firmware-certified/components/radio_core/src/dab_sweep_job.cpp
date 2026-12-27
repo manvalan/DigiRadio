@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3447-8922-3FAA-D62F
+// uses-cert: stamp-file GOLD DBB2-A247-B665-30E1
 /// @file
 /// The sweep of the Band III.
 
@@ -34,6 +34,15 @@ std::size_t channelsOf(const ScanRequest& request) noexcept
         return kDabChannelCount;
     }
     return std::min<std::size_t>(request.limit.value(), kDabChannelCount);
+}
+
+/// Whether a service goes in the list: a programme with a component to
+/// play. Data services (EPG, SPI) are left out.
+// uses-cert: stamp GOLD 59A4-A679-D1DF-F9BC
+bool isListed(const DabService& service) noexcept
+{
+    return service.componentCount > 0 &&
+           service.kind() == DabServiceKind::Audio;
 }
 
 /// The entry of the list for a service of an ensemble.
@@ -111,14 +120,14 @@ StepStatus DabSweepJob::await()
     return ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD 7F5D-827C-93BC-C514
+// uses-cert: stamp GOLD 13BD-9938-4DF1-4FCD
 StepStatus DabSweepJob::publish(const ServiceList& list)
 {
     const auto channel = DabChannel::fromIndex(cursor_.channel);
     const DabEnsembleInfo info =
         ensemble_.read().value_or(DabEnsembleInfo{});
     for (const DabService& service : list.services()) {
-        if (service.componentCount == 0) {
+        if (!isListed(service)) {
             continue;
         }
         const StepStatus taken = take(foundIn(*channel, service, info.id));

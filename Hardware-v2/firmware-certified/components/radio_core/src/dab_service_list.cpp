@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBA8-17E9-A200-2A22
+// uses-cert: stamp-file GOLD A9FB-DB1E-FDA8-5956
 /// @file
 /// Reading of the DAB service list.
 
@@ -102,10 +102,18 @@ RadioStatus readServices(Payload rest, std::size_t count,
 
 }  // namespace
 
-// uses-cert: stamp GOLD D36E-780A-D857-9663
+// uses-cert: stamp GOLD 577B-FABE-CE02-DDBA
 std::string_view DabService::name() const noexcept
 {
     return label.data();
+}
+
+// uses-cert: stamp GOLD A182-7ABB-74CF-24E0
+DabServiceKind DabService::kind() const noexcept
+{
+    const auto info = static_cast<std::uint8_t>(type);
+    return (info & kServiceDataFlag) == 0 ? DabServiceKind::Audio
+                                          : DabServiceKind::Data;
 }
 
 // uses-cert: stamp GOLD 624B-CF2D-B6EF-274A
