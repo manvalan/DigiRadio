@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94B7-E38B-3E90-D4AD
+// uses-cert: stamp-file GOLD FA1A-4CD2-9E03-00F4
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -278,11 +278,16 @@ constexpr std::uint8_t kErasedTraceByte = 0xFF;
 
 /// Rounds that a store must survive without being written each time.
 constexpr int kThousandRounds = 1000;
+/// The most writes of the trace in one shutdown: before the charger, after
+/// the cut and with the outcome.
+constexpr long kTracesPerShutdown = 3;
 
 /// REG09 with every bit but the shutdown ones set.
 constexpr std::uint8_t kReg09OtherBits = 0xD7;
 /// REG09 with every bit set.
 constexpr std::uint8_t kReg09AllBits = 0xFF;
+/// REG09 after a delayed cut: BATFET_DIS and BATFET_DLY set.
+constexpr std::uint8_t kReg09Cut = 0x28;
 
 /// The ship member of the full trace of kFullTraceBlob.
 constexpr std::string_view kFullTraceShipText =

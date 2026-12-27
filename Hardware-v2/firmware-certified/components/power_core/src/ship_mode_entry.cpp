@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21CE-2179-14F1-F407
+// uses-cert: stamp-file GOLD E286-4BCD-2268-DB6B
 /// @file
 /// The steps of the battery shutdown.
 
@@ -37,7 +37,7 @@ bool batfetMayBeOff(ShipState state) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2ECC-2160-1F50-560D
+// uses-cert: stamp GOLD BDE4-50AB-C4B3-91D5
 void ShipModeEntry::step(core::Instant<core::ms> now)
 {
     switch (state_) {
@@ -60,7 +60,7 @@ void ShipModeEntry::step(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 0E33-339A-A746-5F05
+// uses-cert: stamp GOLD BE0E-292E-B0C6-1144
 void ShipModeEntry::stepIdle(core::Instant<core::ms> now)
 {
     if (!sensors_.battery.holdsAnalog()) {
@@ -86,7 +86,7 @@ void ShipModeEntry::stepIdle(core::Instant<core::ms> now)
     traceNow(now);
 }
 
-// uses-cert: stamp GOLD 1F1A-3577-6C6E-B46D
+// uses-cert: stamp GOLD 5FC5-BCF0-425A-132B
 bool ShipModeEntry::gatesOpen(core::Instant<core::ms> now) const
 {
     const bool longEnough = times_.critical &&
@@ -96,7 +96,7 @@ bool ShipModeEntry::gatesOpen(core::Instant<core::ms> now) const
     return longEnough && !sensors_.update.inProgress() && !trialStart;
 }
 
-// uses-cert: stamp GOLD F116-FA02-7AA3-6D06
+// uses-cert: stamp GOLD 1907-CD24-2B08-8405
 bool ShipModeEntry::inputGone(core::Instant<core::ms> now)
 {
     const auto input = ports_.charger.readInput();
@@ -111,7 +111,7 @@ bool ShipModeEntry::inputGone(core::Instant<core::ms> now)
     return now - *times_.inputGone >= kShipInputRecheck;
 }
 
-// uses-cert: stamp GOLD A4B0-BD19-E868-5127
+// uses-cert: stamp GOLD CF6F-EEFA-94EF-342B
 bool ShipModeEntry::inputStillGone(core::Instant<core::ms> now)
 {
     const auto input = ports_.charger.readInput();
@@ -130,7 +130,7 @@ bool ShipModeEntry::inputStillGone(core::Instant<core::ms> now)
     return false;
 }
 
-// uses-cert: stamp GOLD B7FB-2266-5369-4F5D
+// uses-cert: stamp GOLD EA41-2A56-F9E6-A4C2
 void ShipModeEntry::stepCharger(core::Instant<core::ms> now)
 {
     if (!inputStillGone(now)) {
@@ -150,15 +150,20 @@ void ShipModeEntry::stepCharger(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD D385-5EDE-1A7A-ADA2
+// uses-cert: stamp GOLD 59F3-4130-AFB0-7D7C
 void ShipModeEntry::cutBatfet(core::Instant<core::ms> now)
 {
-    const bool off = ports_.charger.disableBatfet().has_value();
-    state_ = off ? ShipState::Waiting : ShipState::Retrying;
-    times_.wait = off ? std::optional{now} : std::nullopt;
+    if (!ports_.charger.disableBatfet()) {
+        state_ = ShipState::Retrying;
+        times_.wait.reset();
+        return;
+    }
+    times_.wait = now;
+    // After a cut that ends the board this trace is the only proof of it.
+    note(ShipState::Waiting, ShipStep::Wait, now);
 }
 
-// uses-cert: stamp GOLD 746E-F7D5-7EF7-025A
+// uses-cert: stamp GOLD C255-E466-2769-2699
 void ShipModeEntry::stepRetry(core::Instant<core::ms> now)
 {
     if (!inputStillGone(now)) {
@@ -175,10 +180,15 @@ void ShipModeEntry::stepRetry(core::Instant<core::ms> now)
         ports_.charger.disableBatfet();
     if (!cut) {
         note(ShipState::Refused, ShipStep::Retry, now);
+        return;
+    }
+    // One trace after a cut: the first cut may have written it already.
+    if (trace_.state != ShipState::Waiting) {
+        note(ShipState::Retrying, ShipStep::Retry, now);
     }
 }
 
-// uses-cert: stamp GOLD 07C3-5F28-AE27-03B1
+// uses-cert: stamp GOLD 80DB-146B-9DAD-782E
 void ShipModeEntry::note(
     ShipState state, ShipStep at, core::Instant<core::ms> now)
 {
@@ -189,7 +199,7 @@ void ShipModeEntry::note(
     traceNow(now);
 }
 
-// uses-cert: stamp GOLD 8553-FD6A-D02F-F85C
+// uses-cert: stamp GOLD 3D11-F3DB-806C-D983
 void ShipModeEntry::traceNow(core::Instant<core::ms> now)
 {
     trace_.sinceBoot = core::truncateTo<core::s>(now.fromOrigin());

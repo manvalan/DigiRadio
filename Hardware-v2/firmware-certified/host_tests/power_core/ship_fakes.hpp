@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD71-759B-818B-912E
+// uses-cert: stamp-file GOLD EE35-F3C2-BB6D-1237
 /// @file
 /// Test doubles of the ports of the battery shutdown.
 #pragma once
@@ -13,7 +13,7 @@
 namespace power_test {
 
 /// The shutdown bits of a charger, noting every call in one log.
-// uses-cert: stamp GOLD 296F-0FE8-DD0B-18FC
+// uses-cert: stamp GOLD C8C3-A8D4-D100-E889
 class FakeShipControl final : public power::IShipControl {
 public:
     /// The log every port of the rig writes in.
@@ -29,6 +29,12 @@ public:
     bool broken{false};
     /// Whether the delay is refused.
     bool delayRefused{false};
+    /// How many of the next cuts are refused.
+    int cutsRefused{0};
+    /// Whether REG09 fails to read while the rest answers.
+    bool bitsUnread{false};
+    /// What REG09 reads.
+    power::ShipBits bits{0};
 
     /// Notes the read.
     // uses-cert: stamp GOLD 7E06-5531-D758-13C0
@@ -53,10 +59,14 @@ public:
     }
 
     /// Notes the cut.
-    // uses-cert: stamp GOLD 9F68-2B77-2F74-A511
+    // uses-cert: stamp GOLD 1BE2-3134-FB72-7686
     [[nodiscard]] platform::PlatformStatus disableBatfet() override
     {
         log_.emplace_back("disable");
+        if (cutsRefused > 0) {
+            --cutsRefused;
+            return std::unexpected(platform::PlatformError::Driver);
+        }
         return status();
     }
 
@@ -68,12 +78,15 @@ public:
         return status();
     }
 
-    /// REG09 as zero.
-    // uses-cert: stamp GOLD A570-99DD-C567-33B7
+    /// REG09 as bits, unless unread.
+    // uses-cert: stamp GOLD 0347-06FF-E5DB-BD57
     [[nodiscard]] platform::PlatformResult<power::ShipBits> readShipBits()
         override
     {
-        return answer(power::ShipBits{0});
+        if (bitsUnread) {
+            return std::unexpected(platform::PlatformError::Nack);
+        }
+        return answer(bits);
     }
 
 private:
@@ -102,7 +115,7 @@ private:
 };
 
 /// Keeps the traces it is given, noting each write in the log.
-// uses-cert: stamp GOLD 536C-B9E2-7764-959F
+// uses-cert: stamp GOLD DCBD-A901-2800-0D6B
 class FakeShutdownTrace final : public power::IShutdownTrace {
 public:
     /// The log every port of the rig writes in.
@@ -113,11 +126,14 @@ public:
     }
 
     /// Notes and keeps the trace.
-    // uses-cert: stamp GOLD B478-A538-68B2-3F9E
+    // uses-cert: stamp GOLD 532D-126C-5D67-5DF9
     [[nodiscard]] platform::PlatformStatus record(
         const power::ShutdownTrace& trace) override
     {
         log_.emplace_back("trace");
+        if (refused) {
+            return std::unexpected(platform::PlatformError::Driver);
+        }
         written.push_back(trace);
         return {};
     }
@@ -134,6 +150,8 @@ public:
 
     /// Every trace written, in order.
     std::vector<power::ShutdownTrace> written;
+    /// Whether every write fails.
+    bool refused{false};
 
 private:
     std::vector<std::string>& log_;

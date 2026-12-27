@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF31-15E0-63AC-41E6
+// uses-cert: stamp-file GOLD A8EB-6949-9A94-36A3
 /// @file
 /// The sequence of the battery shutdown, without any input or output of
 /// its own (ship-mode-batteria.md, 7).
@@ -48,10 +48,11 @@ struct ShipTimes {
 /// been critical for kShipAfterCritical with no input, no update and no
 /// image in the first kShipTrialGate of its trial; VBUS is read twice
 /// before and again before every write. The trace is written before the
-/// charger is touched and once more with a final outcome: at most two
-/// writes per shutdown. Refused and Cancelled hold until a restart; VBUS
-/// ends Refused. It runs in one task.
-// uses-cert: stamp GOLD 8EA6-8EAA-8FE5-9D23
+/// charger is touched, once after the first cut that succeeds and once
+/// more with a final outcome: at most three writes per shutdown. Refused
+/// and Cancelled hold until a restart; VBUS ends Refused. It runs in one
+/// task.
+// uses-cert: stamp GOLD B293-F46B-1A23-FFBE
 class ShipModeEntry {
 public:
     /// Takes the ports; touches nothing.
@@ -84,7 +85,8 @@ private:
     /// One step of the writes, by the state.
     void stepCharger(core::Instant<core::ms> now);
 
-    /// Turns the BATFET off and starts the wait, or goes to the retry.
+    /// Turns the BATFET off, traces it and starts the wait, or goes to the
+    /// retry.
     void cutBatfet(core::Instant<core::ms> now);
 
     /// The second try, then the verdict.

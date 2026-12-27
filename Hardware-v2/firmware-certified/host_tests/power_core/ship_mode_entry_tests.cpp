@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 333B-F446-185D-ECC9
+// uses-cert: stamp-file GOLD 0BB2-B205-BF26-8373
 /// @file
 /// Host tests of the sequence of the battery shutdown.
 
@@ -183,8 +183,8 @@ TEST(ShipModeEntry, NeedsTwoAbsentReadingsASecondApart)
     EXPECT_EQ(rig.entry.state(), ShipState::Idle);
 }
 
-// uses-cert: stamp GOLD 485E-9342-A136-5A68
-TEST(ShipModeEntry, WritesTheTraceTwiceOverAThousandRoundsAfterACancel)
+// uses-cert: stamp GOLD DB38-6766-A5D4-225A
+TEST(ShipModeEntry, WritesTheTraceThriceOverAThousandRoundsAfterACancel)
 {
     ShipRig rig;
     const Ms last = rig.untilWaiting();
@@ -192,10 +192,10 @@ TEST(ShipModeEntry, WritesTheTraceTwiceOverAThousandRoundsAfterACancel)
     const Ms end = last + kRound * power_test::kThousandRounds;
     rig.run(last + kRound, end);
     EXPECT_EQ(rig.entry.state(), ShipState::Cancelled);
-    EXPECT_EQ(rig.count("trace"), 2);
+    EXPECT_EQ(rig.count("trace"), power_test::kTracesPerShutdown);
 }
 
-// uses-cert: stamp GOLD B4EB-CA10-32A6-1D7D
+// uses-cert: stamp GOLD ED75-CD85-9C35-D3C7
 TEST(ShipModeEntry, TracesOnceBeforeTheCharger)
 {
     ShipRig rig;
@@ -204,17 +204,17 @@ TEST(ShipModeEntry, TracesOnceBeforeTheCharger)
     const auto delayed = std::ranges::find(rig.log, "delay");
     ASSERT_NE(traced, rig.log.end());
     EXPECT_LT(traced, delayed);
-    EXPECT_EQ(rig.count("trace"), 1);
+    EXPECT_EQ(std::count(rig.log.begin(), delayed, "trace"), 1);
     EXPECT_EQ(rig.trace.written.front().state, ShipState::Delaying);
 }
 
-// uses-cert: stamp GOLD F933-3E0B-6EBF-8071
+// uses-cert: stamp GOLD 654A-A6FC-2815-A2D9
 TEST(ShipModeEntry, RereadsVbusBeforeEachStep)
 {
     ShipRig rig;
     static_cast<void>(rig.untilWaiting());
     const Calls expected{"input", "input", "trace", "input", "delay",
-                         "input", "disable"};
+                         "input", "disable", "trace"};
     EXPECT_EQ(rig.log, expected);
 }
 
@@ -231,7 +231,7 @@ TEST(ShipModeEntry, CancelsAtVbusBeforeTheCut)
     EXPECT_FALSE(wroteTheCharger(rig));
 }
 
-// uses-cert: stamp GOLD F3DE-DEE9-A1D8-197E
+// uses-cert: stamp GOLD 599C-D79A-9897-E934
 TEST(ShipModeEntry, CancelsWithBatfetBackOn)
 {
     ShipRig rig;
@@ -240,7 +240,7 @@ TEST(ShipModeEntry, CancelsWithBatfetBackOn)
     rig.run(last + kRound, last + kRound);
     EXPECT_EQ(rig.entry.state(), ShipState::Cancelled);
     EXPECT_EQ(rig.count("enable"), 1);
-    EXPECT_EQ(rig.count("trace"), 2);
+    EXPECT_EQ(rig.count("trace"), power_test::kTracesPerShutdown);
     EXPECT_EQ(rig.trace.written.back().step, ShipStep::Cancel);
     EXPECT_EQ(rig.trace.written.back().vbus, VbusPresence::Present);
 }
@@ -270,15 +270,15 @@ TEST(ShipModeEntry, IsRefusedWhenTheBoardOutlivesTheRetry)
     EXPECT_EQ(rig.trace.written.back().step, ShipStep::Retry);
 }
 
-// uses-cert: stamp GOLD 0BEA-865C-A626-3D9D
-TEST(ShipModeEntry, WritesTheTraceAtMostTwiceOverAThousandRounds)
+// uses-cert: stamp GOLD 9A6A-1A91-4803-6F9E
+TEST(ShipModeEntry, WritesTheTraceAtMostThriceOverAThousandRounds)
 {
     ShipRig rig;
     const Ms last = rig.untilWaiting();
     const Ms end = last + kRound * power_test::kThousandRounds;
     rig.run(last + kRound, end);
     EXPECT_EQ(rig.entry.state(), ShipState::Refused);
-    EXPECT_EQ(rig.count("trace"), 2);
+    EXPECT_EQ(rig.count("trace"), power_test::kTracesPerShutdown);
 }
 
 // uses-cert: stamp GOLD 9448-4DC6-27B6-14F4
@@ -316,6 +316,69 @@ TEST(ShipModeEntry, ABrokenChargerIsRefusedWithoutWrites)
     rig.run(power::kShipAfterCritical + kRound, kLong);
     EXPECT_EQ(rig.entry.state(), ShipState::Idle);
     EXPECT_FALSE(wroteTheCharger(rig));
+}
+
+/// A cut that ends the board leaves its proof: REG09 read again after it.
+// uses-cert: stamp GOLD 875D-DFB7-ACBB-8443
+TEST(ShipModeEntry, TracesTheCutWithRegisterNineReadAgain)
+{
+    ShipRig rig;
+    rig.charger.bits = power::ShipBits{power_test::kReg09Cut};
+    static_cast<void>(rig.untilWaiting());
+    const auto cut = std::ranges::find(rig.log, "disable");
+    ASSERT_NE(cut, rig.log.end());
+    EXPECT_EQ(std::count(cut, rig.log.end(), "trace"), 1);
+    const auto& last = rig.trace.written.back();
+    EXPECT_EQ(last.state, ShipState::Waiting);
+    EXPECT_EQ(last.step, ShipStep::Wait);
+    EXPECT_EQ(last.after, power::ShipBits{power_test::kReg09Cut});
+}
+
+/// An unread REG09 is never presumed cut.
+// uses-cert: stamp GOLD CC71-6FEA-682D-DE73
+TEST(ShipModeEntry, AnUnreadRegisterNineKeepsTheBitsOfBefore)
+{
+    ShipRig rig;
+    rig.battery.note(power::BatteryState::Critical);
+    rig.run(Ms{0}, power::kShipAfterCritical + kRound);
+    ASSERT_EQ(rig.entry.state(), ShipState::Delaying);
+    rig.charger.bits = power::ShipBits{power_test::kReg09Cut};
+    rig.charger.bitsUnread = true;
+    static_cast<void>(rig.untilWaiting());
+    const auto& last = rig.trace.written.back();
+    EXPECT_EQ(last.state, ShipState::Waiting);
+    EXPECT_EQ(last.after, rig.trace.written.front().before);
+}
+
+/// A store that refuses every write neither delays nor stops the cut and
+/// the retry.
+// uses-cert: stamp GOLD 2B93-6446-5DFB-AF14
+TEST(ShipModeEntry, ARefusedTraceChangesNoTiming)
+{
+    ShipRig writing;
+    ShipRig refusing;
+    refusing.trace.refused = true;
+    const Ms cut = writing.untilWaiting();
+    EXPECT_EQ(refusing.untilWaiting(), cut);
+    const Ms retry = cut + power::kShipWait + kRound;
+    writing.run(cut + kRound, retry);
+    refusing.run(cut + kRound, retry);
+    EXPECT_EQ(refusing.log, writing.log);
+    EXPECT_EQ(refusing.count("immediate"), 1);
+}
+
+/// A first cut refused: the retry that cuts is the one traced.
+// uses-cert: stamp GOLD 6DB1-E7D4-C0A7-F983
+TEST(ShipModeEntry, ARefusedFirstCutTracesTheRetry)
+{
+    ShipRig rig;
+    rig.charger.cutsRefused = 1;
+    rig.battery.note(power::BatteryState::Critical);
+    rig.run(Ms{0}, kLong + kLong);
+    EXPECT_EQ(rig.count("disable"), 2);
+    EXPECT_EQ(rig.count("trace"), power_test::kTracesPerShutdown);
+    EXPECT_EQ(rig.trace.written.at(1).state, ShipState::Retrying);
+    EXPECT_EQ(rig.trace.written.at(1).step, ShipStep::Retry);
 }
 
 }  // namespace
