@@ -1272,6 +1272,7 @@ add_library(power_core
   ../components/power_core/src/power_alert.cpp
   ../components/power_core/src/power_monitor.cpp
   ../components/power_core/src/power_status_cell.cpp
+  ../components/power_core/src/external_power.cpp
   ../components/power_core/src/power_health.cpp
   ../components/power_core/src/ota_power_guard.cpp
   ../components/power_core/src/power_boot.cpp
@@ -1391,6 +1392,11 @@ add_executable(power_status_cell_tests power_core/power_status_cell_tests.cpp)
 target_link_libraries(power_status_cell_tests PRIVATE power_core
   GTest::gtest_main)
 add_test(NAME power_status_cell_tests COMMAND power_status_cell_tests)
+
+add_executable(external_power_tests power_core/external_power_tests.cpp)
+target_link_libraries(external_power_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME external_power_tests COMMAND external_power_tests)
 
 add_executable(power_health_tests power_core/power_health_tests.cpp)
 target_include_directories(power_health_tests PRIVATE platform_core net_api)

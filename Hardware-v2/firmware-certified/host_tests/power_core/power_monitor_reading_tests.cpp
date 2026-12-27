@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C18-6870-9337-721C
+// uses-cert: stamp-file GOLD 6D6E-8F85-C7DC-02A3
 /// @file
 /// Host tests of what the power status says of the ADC of the charger.
 
@@ -7,6 +7,7 @@
 
 #include <gtest/gtest.h>
 
+#include "external_power_test_constants.hpp"
 #include "measurement_test_constants.hpp"
 #include "monitor_rig.hpp"
 #include "power/bq25896_registers.hpp"
@@ -223,4 +224,28 @@ TEST(PowerMonitorReading, SaysWhyTheGaugeWasNotRead)
     rig.gaugeBus.failNext(PlatformError::Timeout);
     EXPECT_FALSE(rig.monitor.poll(at(kStartMs + kExpectedPollMs)));
     EXPECT_EQ(rig.monitor.last().gaugeFault, power::GaugeFault::BusError);
+}
+
+/// The reading says when it was taken, so that the external power can tell
+/// a fresh one; a poll inside the period keeps the reading and its instant.
+// uses-cert: stamp GOLD F656-5458-5D01-01C4
+TEST(PowerMonitorReading, CarriesTheInstantOfItsRound)
+{
+    MonitorRig rig;
+    ASSERT_TRUE(rig.monitor.poll(at(kStartMs)).has_value());
+    ASSERT_TRUE(rig.monitor.last().reading.has_value());
+    EXPECT_EQ(rig.monitor.last().reading->takenAt, at(kStartMs));
+
+    static_cast<void>(rig.monitor.poll(at(kStartMs + 1)));
+    EXPECT_EQ(rig.monitor.last().reading->takenAt, at(kStartMs));
+}
+
+/// The instant is the whole one: past 49 days it does not wrap.
+// uses-cert: stamp GOLD 4213-9771-12D6-6E7F
+TEST(PowerMonitorReading, AnInstantPastTheWrapIsKept)
+{
+    MonitorRig rig;
+    ASSERT_TRUE(rig.monitor.poll(power_test::kPastTheWrap).has_value());
+    ASSERT_TRUE(rig.monitor.last().reading.has_value());
+    EXPECT_EQ(rig.monitor.last().reading->takenAt, power_test::kPastTheWrap);
 }

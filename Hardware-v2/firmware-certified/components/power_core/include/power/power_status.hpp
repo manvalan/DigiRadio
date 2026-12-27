@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 432E-C09C-A751-D1EB
+// uses-cert: stamp-file GOLD 8EF3-F594-08C5-AB68
 /// @file
 /// What is known of the power parts after a round of readings.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "core/point.hpp"
 #include "power/charger_measurements.hpp"
 #include "power/charger_status.hpp"
 #include "power/i_battery_fitment.hpp"
@@ -26,7 +27,7 @@ enum class ChargerHealth : std::uint8_t {
 };
 
 /// What a round read of a charger that answered.
-// uses-cert: stamp GOLD 34BC-2D16-0F16-B5C0
+// uses-cert: stamp GOLD 6F89-ACC1-FC0F-3F55
 struct ChargerReading {
     /// Charge phase, input and faults.
     ChargerStatus status;
@@ -37,6 +38,9 @@ struct ChargerReading {
     std::optional<ChargerMeasurements> measured{};
     /// Thermal regulation and input limits; nothing when not read.
     std::optional<ChargerRegulation> regulation{};
+    /// The instant of the round that read it, so that a reader can tell an
+    /// old reading from a fresh one.
+    core::Instant<core::ms> takenAt{core::Delay<core::ms>{0}};
 };
 
 /// State of the power parts at the last poll. Before the first one,

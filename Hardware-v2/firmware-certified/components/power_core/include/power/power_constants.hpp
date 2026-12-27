@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5329-C301-0BAD-80B8
+// uses-cert: stamp-file GOLD 76BF-D7BE-718C-FBBB
 /// @file
 /// Times of the power chapter. This file holds values only, so that every
 /// number has one name.
@@ -15,6 +15,11 @@ constexpr core::Delay<core::ms> kAlertDebounce{20};
 
 /// Time between two readings of the charger and the gauge.
 constexpr core::Delay<core::ms> kPowerPoll{1000};
+
+/// Age past which a reading of the charger no longer tells whether an
+/// external supply is there: three polls (tasto-lungo-sonno.md, section 3,
+/// point 2).
+constexpr core::Delay<core::ms> kExternalPowerFresh{3000};
 
 /// Time between the end of the boot and the first automatic
 /// power-on of the analog domain.
