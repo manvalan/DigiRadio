@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C07-329C-A3D3-FBFE
+// uses-cert: stamp-file GOLD F2A2-D60A-9B6E-CC13
 /// @file
 /// Values of the streams, grouped by topic.
 #pragma once
@@ -6,6 +6,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <string_view>
 
 namespace stream {
@@ -216,5 +217,20 @@ constexpr std::uint8_t kAdtsValue = 0xF0;
 
 /// Bytes of an ADTS header needed to recognise it.
 constexpr std::size_t kAdtsHeaderBytes = 2;
+
+// --- blocks of ICY metadata ----------------------------------------------
+
+/// Bytes each unit of the length byte stands for.
+constexpr std::size_t kIcyLengthUnit = 16;
+
+/// Largest block of metadata: the largest length byte times the unit.
+constexpr std::size_t kMaxIcyBlockBytes =
+    std::numeric_limits<std::uint8_t>::max() * kIcyLengthUnit;
+
+/// What opens the title in a block of metadata.
+constexpr std::string_view kIcyTitleKey = "StreamTitle='";
+
+/// What closes it.
+constexpr std::string_view kIcyValueEnd = "';";
 
 }  // namespace stream

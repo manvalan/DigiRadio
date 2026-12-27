@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 98D2-E9F8-9ABE-E144
+// uses-cert: stamp-file GOLD 5043-E904-72A3-2068
 /// @file
 /// Values of the tests of the streams.
 #pragma once
@@ -80,5 +80,14 @@ constexpr std::string_view kNoSyncWord = "\x7f\xfb\x90\x64";
 
 /// Playlists a station may chain.
 constexpr std::size_t kAllowedHops = 3;
+
+/// The interval of the ICY streams of the tests, as the header writes it.
+constexpr std::string_view kShortInterval = "16";
+
+/// Bytes each unit of the length byte stands for.
+constexpr std::size_t kLengthUnit = 16;
+
+/// The largest block of metadata.
+constexpr std::size_t kLargestBlock = 4080;
 
 }  // namespace stream_test

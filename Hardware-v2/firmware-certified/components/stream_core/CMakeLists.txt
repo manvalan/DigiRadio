@@ -4,6 +4,6 @@ idf_component_register(
     SRCS "src/ascii_text.cpp" "src/stream_url.cpp" "src/stream_title.cpp"
          "src/stream_values.cpp" "src/stream_names.cpp"
          "src/playlist_text.cpp" "src/content_classifier.cpp"
-         "src/playlist_resolver.cpp"
+         "src/playlist_resolver.cpp" "src/icy_demux.cpp"
     INCLUDE_DIRS "include"
     REQUIRES core services)

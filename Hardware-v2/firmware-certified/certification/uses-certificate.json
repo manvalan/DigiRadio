@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4241
+      "gold": 4244
     },
     "class": {
-      "gold": 4830
+      "gold": 4834
     },
     "function": {
-      "gold": 18858
+      "gold": 18879
     }
   },
   "failures": {},
@@ -399078,6 +399078,96 @@
     },
     {
       "kind": "module",
+      "name": "components/stream_core/include/stream/icy_demux.hpp",
+      "path": "components/stream_core/include/stream/icy_demux.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        60
+      ],
+      "sha256": "b7eff17636cd18a30b572aa030ff8fc0cda70a4deaa76e4e52470ef6e17a69be",
+      "metrics": {
+        "length_lines": 57,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EB65-777C-DD39-1346",
+      "children": [
+        {
+          "kind": "class",
+          "name": "stream::IAudioBytes",
+          "path": "components/stream_core/include/stream/icy_demux.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            25
+          ],
+          "sha256": "bae8e85ac4442bda205c3e10ff280203ef862ce114a53c6276e7ecd9867f8212",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 1,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 1,
+              "threshold": 0,
+              "operator": "==",
+              "line": 19,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C7A3-8F6F-0D37-D34F",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "stream::IcyDemux",
+          "path": "components/stream_core/include/stream/icy_demux.hpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            58
+          ],
+          "sha256": "594a3c6c799e4d39b2e546722e4e1cfc4d6e12c811c76eb33b2f258f233c99ab",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 8,
+            "length_lines": 28,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 17
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A385-C485-C8EA-1E70",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/stream_core/include/stream/playlist_resolver.hpp",
       "path": "components/stream_core/include/stream/playlist_resolver.hpp",
       "language": "cpp",
@@ -399187,11 +399277,11 @@
       "language": "cpp",
       "lines": [
         2,
-        220
+        236
       ],
-      "sha256": "0501d827a3591449c265c1a72520550f0d9ad0b7c515f9f5b5331d2d96fcd6e9",
+      "sha256": "ad7a170061f6c41185f2bcbb7b994db0b4d42b160912857f62737dbe86901df3",
       "metrics": {
-        "length_lines": 217,
+        "length_lines": 233,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -399202,7 +399292,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3C07-329C-A3D3-FBFE",
+      "stamp": "F2A2-D60A-9B6E-CC13",
       "children": [
         {
           "kind": "class",
@@ -399210,8 +399300,8 @@
           "path": "components/stream_core/include/stream/stream_constants.hpp",
           "language": "cpp",
           "lines": [
-            85,
-            90
+            86,
+            91
           ],
           "sha256": "36d5805cf0302e8e57cb07c83c4955dcd2340e86660f5dd759ff490cae2396a1",
           "metrics": {
@@ -399236,8 +399326,8 @@
           "path": "components/stream_core/include/stream/stream_constants.hpp",
           "language": "cpp",
           "lines": [
-            94,
-            99
+            95,
+            100
           ],
           "sha256": "8b9e9342cfa7cf56d686cc02460085db034eed5c60954fdac8073fa2223ec4dd",
           "metrics": {
@@ -400068,6 +400158,368 @@
               "level": "gold",
               "certified": true,
               "stamp": "C470-68CF-6667-B02A",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/stream_core/src/icy_demux.cpp",
+      "path": "components/stream_core/src/icy_demux.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        114
+      ],
+      "sha256": "1d9f897f35f2e4d8ccd0a683a43d097fbf35bbffdd13faacae4c2af81a97a5d2",
+      "metrics": {
+        "length_lines": 104,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4F42-227A-7DBE-EB2E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "stream::titleWritten",
+          "path": "components/stream_core/src/icy_demux.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            29
+          ],
+          "sha256": "bcf473d1ba13be0fff9e8be7e811936779b7083bf3c9750bd0898a84fe46fdbd",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 13,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6202-027B-BE4F-119A",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "stream::IcyDemux",
+          "path": "components/stream_core/src/icy_demux.cpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            112
+          ],
+          "sha256": "9d79f150b52ae21acd928329226ea25abdad21ea1b19cc8d3dd9edc94209ffce",
+          "metrics": {
+            "length_lines": 72
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EC03-6D92-EA79-749F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "stream::IcyDemux::IcyDemux",
+              "path": "components/stream_core/src/icy_demux.cpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                38
+              ],
+              "sha256": "3f4076e5a542a989e21baa982830373ab1e765bf799e35742197bb4d5f2c1e6a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B523-C443-FCBD-ED75",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "stream::IcyDemux::push",
+              "path": "components/stream_core/src/icy_demux.cpp",
+              "language": "cpp",
+              "lines": [
+                41,
+                56
+              ],
+              "sha256": "075ffeb0bad54248f73ecf44e523bccb7cca28474a30e80954c9d7546ce2b4b8",
+              "metrics": {
+                "cyclomatic_complexity": 6,
+                "parameter_count": 2,
+                "length_lines": 16,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "22F6-729F-9715-39E1",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "stream::IcyDemux::title",
+              "path": "components/stream_core/src/icy_demux.cpp",
+              "language": "cpp",
+              "lines": [
+                59,
+                59
+              ],
+              "sha256": "704f2721a3be192146db774cc42443358dc952d4762ced3602a96405c16d434b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C5E6-3500-7E51-F6F2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "stream::IcyDemux::titleChanges",
+              "path": "components/stream_core/src/icy_demux.cpp",
+              "language": "cpp",
+              "lines": [
+                62,
+                62
+              ],
+              "sha256": "74daecbb773e0af0cda8f2aaa6fcac0cdcab71c4b9946f5eae78fc3343f8a501",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "906B-097A-0FC9-6CD6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "stream::IcyDemux::takeAudio",
+              "path": "components/stream_core/src/icy_demux.cpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                71
+              ],
+              "sha256": "efc4b69ebc21fe133f8a92bae7fcae503acddcaf5d3d03b53617da07cf56f884",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3698-A927-27B4-E21F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "stream::IcyDemux::takeLength",
+              "path": "components/stream_core/src/icy_demux.cpp",
+              "language": "cpp",
+              "lines": [
+                74,
+                82
+              ],
+              "sha256": "d23d20633cd13be6dc99661e7b4f0ca63d75154cbe389fac3466abfd8f38452f",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A943-ECE6-F8D5-B7FE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "stream::IcyDemux::takeMetadata",
+              "path": "components/stream_core/src/icy_demux.cpp",
+              "language": "cpp",
+              "lines": [
+                85,
+                96
+              ],
+              "sha256": "5c6c62e8245a7da9f43450f000f622eb1e7513b59f43462c7003bb3ec476ac47",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "386E-BA0F-856C-1A06",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "stream::IcyDemux::readTitle",
+              "path": "components/stream_core/src/icy_demux.cpp",
+              "language": "cpp",
+              "lines": [
+                100,
+                112
+              ],
+              "sha256": "c73b1ecf20c7e03094411fdbcd92a6fb60c44667e291566986f609fe9b91882e",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 13,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EB0D-83E4-2DAB-0837",
               "children": []
             }
           ]
@@ -866940,6 +867392,479 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/stream_core/icy_demux_tests.cpp",
+      "path": "host_tests/stream_core/icy_demux_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        170
+      ],
+      "sha256": "2d53a1472c1a4eb297ee29cfb540976560b71878bd255a7ceb561759a3968b70",
+      "metrics": {
+        "length_lines": 156,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "032A-9951-2BB6-6935",
+      "children": [
+        {
+          "kind": "class",
+          "name": "CollectedAudio",
+          "path": "host_tests/stream_core/icy_demux_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            35
+          ],
+          "sha256": "1d77421da374e90489bc5ea9818f246a38358be433372110513507d27b781376",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 10,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AB84-F558-8983-0E0F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "CollectedAudio::appendAudio",
+              "path": "host_tests/stream_core/icy_demux_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                28,
+                32
+              ],
+              "sha256": "a60e38f40b13ac09fdb4ec101b5329944b867ea329066a524f663f4f406c17e1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9F76-7613-C417-B912",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "add",
+          "path": "host_tests/stream_core/icy_demux_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            41
+          ],
+          "sha256": "51acf43c75962e72c89e2af1144cc6dd080392fab9ae252428b6f11c5e8ca7da",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2A75-B65E-1DCB-5F3C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "addBlock",
+          "path": "host_tests/stream_core/icy_demux_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            45,
+            52
+          ],
+          "sha256": "ca949ee944a894d2e97c60290a27337fd34f1e525ea55551355233259659f4cc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9E7E-18A0-638D-D441",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "demuxEvery",
+          "path": "host_tests/stream_core/icy_demux_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            58
+          ],
+          "sha256": "32759d7c870df6960af3339cbabe34a5266efc32406ffc45142488860746cfae",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "47E6-B05C-722D-C71D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "wholeStream",
+          "path": "host_tests/stream_core/icy_demux_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            62,
+            75
+          ],
+          "sha256": "4bd629d55b0f50e519a7c26b00346b83800c26b83d9b839eacebbc68242a3b8c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 14,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8823-A392-6BE6-4F6E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "expectWholeStream",
+          "path": "host_tests/stream_core/icy_demux_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            81,
+            86
+          ],
+          "sha256": "78674a8cce0d3beb3b63d71e13a0d571b6479d8281db704f188ecc4c556e428f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5F94-2F28-C976-CCA5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(IcyDemux,SeparatesAudioFromTheTitle)",
+          "path": "host_tests/stream_core/icy_demux_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            95
+          ],
+          "sha256": "bc0464a16fa7522ae9997d36677d3cee3c2ad292caa5e688c5bb359ed0d9cb75",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 48,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4D85-CCC0-7356-5215",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(IcyDemux,GivesTheSameWhereverTheStreamIsCutInTwo)",
+          "path": "host_tests/stream_core/icy_demux_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            98,
+            110
+          ],
+          "sha256": "f0d4977ba4abfe150cdd43f8cec6d12f5a68d0b1f02f2cacaa52d481fad24ac8",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AC08-ECD6-3FAD-1682",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(IcyDemux,GivesTheSameOneByteAtATime)",
+          "path": "host_tests/stream_core/icy_demux_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            113,
+            121
+          ],
+          "sha256": "47571bc36be2b8f040500f718c96885b17fe1f07dda98f515fa262fc083a71bf",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8053-3542-EFF8-EE36",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(IcyDemux,PassesEverythingWithoutIcy)",
+          "path": "host_tests/stream_core/icy_demux_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            124,
+            134
+          ],
+          "sha256": "c8fa722996411aea9da17af6bc9919179d36741cbf60d945c3275c2832f0fe9c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "953D-91E5-A1A1-51E2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(IcyDemux,CountsOnlyRealChanges)",
+          "path": "host_tests/stream_core/icy_demux_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            137,
+            152
+          ],
+          "sha256": "095c8bfe042e7bad146f38564cba8920333eccec4ea1f1617ce963d7e6d72a37",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E715-E302-23DE-7199",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(IcyDemux,TakesTheLargestBlock)",
+          "path": "host_tests/stream_core/icy_demux_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            155,
+            168
+          ],
+          "sha256": "0b98b857ebdfe07547c96637d6d62e5554e88486add21136640f604658eaa3f9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 45,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "27D4-EDE2-2DC8-231A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/stream_core/playlist_resolver_tests.cpp",
       "path": "host_tests/stream_core/playlist_resolver_tests.cpp",
       "language": "cpp",
@@ -867321,12 +868246,12 @@
       "language": "cpp",
       "lines": [
         2,
-        84
+        93
       ],
-      "sha256": "1c2c7c08772c90c28a10f454cc8547608023dc722b69d21056cebf553c063743",
+      "sha256": "d4eb1d5374210a1bdb8a144a39d74dba0a13df522ab078be3719293fdc107336",
       "metrics": {
-        "length_lines": 83,
-        "max_line_width": 68,
+        "length_lines": 92,
+        "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -867336,7 +868261,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "98D2-E9F8-9ABE-E144",
+      "stamp": "5043-E904-72A3-2068",
       "children": []
     },
     {
@@ -890221,5 +891146,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "3803-46B5-CE2F-CEDC"
+  "certificate_id": "8D76-7318-D9FB-EE4B"
 }
