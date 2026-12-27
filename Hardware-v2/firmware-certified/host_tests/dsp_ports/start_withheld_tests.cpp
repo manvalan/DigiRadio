@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19C3-1F1C-9E53-0255
+// uses-cert: stamp-file GOLD F22B-2124-B347-B3E1
 /// @file
 /// A stored sound with an input open that may not be used, from its record
 /// through the DSP task on a fake chip and back to the keeper.
@@ -220,14 +220,14 @@ struct PublishedClosed {
 
 /// The record follows the published sound only once nothing of the stored
 /// scene is held back.
-// uses-cert: stamp GOLD F8F2-B079-02CC-7849
+// uses-cert: stamp GOLD 2C31-DB03-8CC5-4B62
 TEST(StartWithheld, TheKeeperKeepsTheStoredSceneThatTheSoundHoldsBack)
 {
     PublishedClosed rig;
     const auto writes = rig.store.state().writes;
     auto playing = PublishedClosed::closed();
     playing.withheld =
-        dsp::WithheldInput{dsp::MixerInput::Bluetooth, rig.stored};
+        dsp::Withheld{dsp::MixerInput::Bluetooth, rig.stored};
 
     EXPECT_EQ(rig.writesAfter(playing), writes);
     playing.withheld.reset();

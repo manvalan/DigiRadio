@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2311-819F-7E57-95A7
+// uses-cert: stamp-file GOLD 1CA6-AD78-2161-4CD2
 /// @file
 /// What the start keeps of a stored scene the inputs do not admit. Pure.
 #pragma once
@@ -8,6 +8,7 @@
 #include "dsp/mix_scene.hpp"
 #include "dsp/mixer_types.hpp"
 #include "dsp/scene_rules.hpp"
+#include "dsp/start_hold.hpp"
 
 namespace dsp::mixer {
 
@@ -15,12 +16,12 @@ namespace dsp::mixer {
 enum class Hearing { SavedSource, Nothing };
 
 /// The stored strips with what may not be used closed.
-// uses-cert: stamp GOLD EFA0-0014-A501-CFEF
+// uses-cert: stamp GOLD EDD0-F01D-EF33-4B69
 struct Admitted {
     /// The strips so far.
     MixScene scene;
-    /// The first input closed, if any.
-    std::optional<MixerInput> withheld{};
+    /// Why something is held back: the first input closed, if any.
+    std::optional<StartHold> withheld{};
     /// After `Nothing` the rules are not asked again.
     Hearing hearing = Hearing::SavedSource;
 };

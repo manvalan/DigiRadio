@@ -14,7 +14,7 @@ namespace dsp_ports {
 /// Tells which stored input the start keeps closed, if any. It reads the
 /// published sound only, never the bus. Empty until bound: the card is
 /// built before the DSP side.
-// uses-cert: stamp GOLD A3A1-0706-0F22-AFE8
+// uses-cert: stamp GOLD A0FA-1AA2-A0F5-1204
 class DspHealthSection final : public boot::IHealthSection {
 public:
     /// The snapshot must outlive the section. Bound once, read from any

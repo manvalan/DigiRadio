@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D405-EEDC-3CC8-E371
+// uses-cert: stamp-file GOLD 5118-567B-8691-6B7F
 /// @file
 /// The commands on the sound that plays.
 
@@ -169,25 +169,25 @@ Admitted admittedOf(
     return result;
 }
 
-/// What the record keeps while an input of the stored sound is closed.
-// uses-cert: stamp GOLD C156-CEB3-931E-6FFE
-std::optional<WithheldInput> withheldOf(
-    std::optional<MixerInput> input, const SoundSeed& sound)
+/// What the record keeps while the stored sound is held back.
+// uses-cert: stamp GOLD D811-3464-2EA0-F1FE
+std::optional<Withheld> withheldOf(
+    const std::optional<StartHold>& hold, const SoundSeed& sound)
 {
-    if (!input) {
+    if (!hold) {
         return std::nullopt;
     }
     const ActiveScene recorded = sound.named
         ? ActiveScene{*sound.named}
         : ActiveScene{CustomScene::of(sound.scene)};
-    return WithheldInput{*input, recorded};
+    return Withheld{*hold, recorded};
 }
 
 /// What the desk starts from.
-// uses-cert: stamp GOLD 44D5-A6ED-CA70-D07C
+// uses-cert: stamp GOLD 6D4B-86E8-8E9A-FF8A
 struct Start {
     MixScene strips;
-    std::optional<WithheldInput> withheld;
+    std::optional<Withheld> withheld;
 };
 
 /// The stored sound as it may start: what may not be used closed, the saved
@@ -266,7 +266,7 @@ Done moveTo(const SceneDeskPorts& ports, scene::ScenePlayback& playback,
 
 }  // namespace
 
-// uses-cert: stamp GOLD D78F-0F51-93CB-71BD
+// uses-cert: stamp GOLD BEFD-FE24-CFAF-FC41
 SceneDesk::SceneDesk(const SceneDeskPorts& ports)
     : ports_(ports),
       playback_(ports.writers),
@@ -277,7 +277,7 @@ SceneDesk::SceneDesk(const SceneDeskPorts& ports)
 {
 }
 
-// uses-cert: stamp GOLD D914-9DE8-259E-85AB
+// uses-cert: stamp GOLD 6CEA-C985-DBEB-C02D
 std::expected<void, DspError> SceneDesk::run(const MixCommand& command)
 {
     return readyOf(ports_, playback_).and_then([this, &command] {
@@ -297,7 +297,7 @@ std::expected<void, DspError> SceneDesk::run(const MixCommand& command)
     });
 }
 
-// uses-cert: stamp GOLD B7C5-FB4F-340C-8E90
+// uses-cert: stamp GOLD DE9A-E567-C374-55E6
 std::expected<void, DspError> SceneDesk::listen(SourceIndex source)
 {
     return playback_.settle().and_then([this, source] {
@@ -312,7 +312,7 @@ std::expected<void, DspError> SceneDesk::listen(SourceIndex source)
     });
 }
 
-// uses-cert: stamp GOLD 1EBC-4B8B-1831-89B2
+// uses-cert: stamp GOLD 6089-84E5-C959-EBED
 PlayingSound SceneDesk::playing() const
 {
     const MixScene strips = ports_.desk.scene();
@@ -326,7 +326,7 @@ PlayingSound SceneDesk::playing() const
             origin_.withheld};
 }
 
-// uses-cert: stamp GOLD AEB9-C632-1310-2495
+// uses-cert: stamp GOLD 2459-9C1E-4D3F-AAF4
 void SceneDesk::seed(const SoundSeed& sound)
 {
     const Start start = startOf(ports_, sound);
@@ -342,7 +342,7 @@ void SceneDesk::seed(const SoundSeed& sound)
     source_ = sound.source;
 }
 
-// uses-cert: stamp GOLD 872A-DE8C-F8F7-DDE5
+// uses-cert: stamp GOLD 08A6-6133-270A-E8F1
 std::expected<void, DspError> SceneDesk::restore()
 {
     const MixScene wanted = ports_.desk.scene();
@@ -363,7 +363,7 @@ std::expected<void, DspError> SceneDesk::restore()
 
 /// The saved source first, so that the radio only ever closes; then the
 /// strips, with the optical output closed.
-// uses-cert: stamp GOLD 269F-C22F-B6B9-3A43
+// uses-cert: stamp GOLD 8994-D81A-1D22-73DC
 std::expected<void, DspError> SceneDesk::write(const MixScene& wanted)
 {
     const Done crossed = source_ == SourceIndex::Radio
@@ -379,7 +379,7 @@ std::expected<void, DspError> SceneDesk::write(const MixScene& wanted)
 
 /// Switches the optical output that waited. One that may not be switched
 /// on stays off and muted.
-// uses-cert: stamp GOLD 37B7-413C-BF64-8026
+// uses-cert: stamp GOLD 7602-7103-54FB-D9D2
 void SceneDesk::relight()
 {
     if (!optical_.waiting) {
@@ -402,7 +402,7 @@ void SceneDesk::relight()
     }
 }
 
-// uses-cert: stamp GOLD 7D71-F5AB-2A31-86AF
+// uses-cert: stamp GOLD 8136-0326-9B6F-C0FC
 void SceneDesk::retryOptical()
 {
     if (optical_.due && optical_.open && readyOf(ports_, playback_)) {
@@ -410,7 +410,7 @@ void SceneDesk::retryOptical()
     }
 }
 
-// uses-cert: stamp GOLD 5A9A-BA0B-110A-BE98
+// uses-cert: stamp GOLD FEC6-CBF2-DDE4-3A55
 std::expected<void, DspError> SceneDesk::apply(const EditScene& wanted)
 {
     const std::span<const scene::SceneChange> changes = wanted.changes;
@@ -433,7 +433,7 @@ std::expected<void, DspError> SceneDesk::apply(const EditScene& wanted)
         });
 }
 
-// uses-cert: stamp GOLD 835F-35C0-1778-EE4F
+// uses-cert: stamp GOLD 9C6E-9642-CCA3-060C
 std::expected<void, DspError> SceneDesk::apply(const RecallScene& wanted)
 {
     const MixScene target =

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31B2-6E92-255D-53EB
+// uses-cert: stamp-file GOLD 8490-588B-C320-3673
 /// @file
 /// What the start does with each refusal of the rules of a scene.
 
@@ -37,26 +37,26 @@ std::size_t openOf(const mixer::MixScene& scene)
 }  // namespace
 
 /// The input a refusal names is closed, the others are left.
-// uses-cert: stamp GOLD 1759-8146-E9CF-80DE
+// uses-cert: stamp GOLD 45F2-6F2E-F3E4-FE89
 TEST(StartAdmission, ClosesTheInputTheRefusalNames)
 {
     const auto next = mixer::afterRefusal(radioAndBluetooth(),
         mixer::scene::InputNotSelectable{dsp::MixerInput::Bluetooth});
 
     EXPECT_EQ(openOf(next.scene), 1U);
-    EXPECT_EQ(next.withheld, dsp::MixerInput::Bluetooth);
+    EXPECT_EQ(next.withheld, dsp::StartHold{dsp::MixerInput::Bluetooth});
     EXPECT_EQ(next.hearing, mixer::Hearing::SavedSource);
 }
 
 /// A refusal that names no input leaves nothing open and ends the asking.
-// uses-cert: stamp GOLD 371E-D358-9D50-9C29
+// uses-cert: stamp GOLD DEF0-00DB-FDC1-B625
 TEST(StartAdmission, ClosesEveryInputOnAnyOtherRefusal)
 {
     const auto next = mixer::afterRefusal(
         radioAndBluetooth(), mixer::scene::OutputAlwaysOn{});
 
     EXPECT_EQ(openOf(next.scene), 0U);
-    EXPECT_EQ(next.withheld, dsp::MixerInput::Radio);
+    EXPECT_EQ(next.withheld, dsp::StartHold{dsp::MixerInput::Radio});
     EXPECT_EQ(next.hearing, mixer::Hearing::Nothing);
 }
 

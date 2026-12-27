@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC1A-04A3-A2AF-AC7D
+// uses-cert: stamp-file GOLD 6BA4-E927-8A7E-E8FE
 /// @file
 /// Tests of the "dsp" member of the health card.
 
@@ -19,7 +19,7 @@ namespace {
 namespace mixer = dsp::mixer;
 
 /// The radio scene playing with that input kept closed.
-// uses-cert: stamp GOLD C962-5805-3794-8307
+// uses-cert: stamp GOLD AAF9-DED5-6B2E-C5BE
 dsp::PlayingSound withholding(dsp::MixerInput input)
 {
     const mixer::SceneId radio{mixer::FactoryScene::Radio};
@@ -29,7 +29,7 @@ dsp::PlayingSound withholding(dsp::MixerInput input)
         dsp::factoryCurve(dsp::FactoryPreset::Neutral),
         dsp::PresetId{dsp::FactoryPreset::Neutral},
         {mixer::OutputPower::Off}};
-    playing.withheld = dsp::WithheldInput{input, dsp::ActiveScene{radio}};
+    playing.withheld = dsp::Withheld{input, dsp::ActiveScene{radio}};
     return playing;
 }
 
