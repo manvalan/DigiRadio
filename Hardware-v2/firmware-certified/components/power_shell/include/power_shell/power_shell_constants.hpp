@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD D818-7273-5F36-145E
+// uses-cert: stamp-file GOLD F796-F540-FE20-027C
 /// @file
 /// Names and values of what the power chapter stores in NVS. Values only.
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 namespace power_shell {
@@ -21,6 +22,14 @@ constexpr char kBatteryFittedKey[] = "battery_fitted";
 
 /// Key of the full charge, in the platform namespace.
 constexpr char kFullChargeKey[] = "full_soc";
+
+/// Key of the reason of the return from a sleep, in the platform namespace.
+constexpr char kSleepReturnKey[] = "sleep_return";
+
+/// Bytes of the reason: the magic in four little-endian bytes, then the
+/// number of the reason.
+constexpr std::size_t kSleepReturnBytes =
+    sizeof(std::uint32_t) + sizeof(std::uint8_t);
 
 /// Stored value of a fitted battery.
 constexpr std::uint8_t kStoredBatteryFitted = 1;

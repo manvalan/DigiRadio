@@ -2999,7 +2999,8 @@ add_test(NAME analog_auto_policy_tests COMMAND analog_auto_policy_tests)
 add_library(power_shell_logic
   ../components/power_shell/src/nvs_analog_preference.cpp
   ../components/power_shell/src/nvs_battery_fitment.cpp
-  ../components/power_shell/src/nvs_full_charge.cpp)
+  ../components/power_shell/src/nvs_full_charge.cpp
+  ../components/power_shell/src/nvs_retained_sleep.cpp)
 target_include_directories(power_shell_logic PUBLIC
   ../components/power_shell/include)
 target_link_libraries(power_shell_logic PUBLIC power_core boot_shell_logic)
@@ -4872,6 +4873,14 @@ target_include_directories(nvs_full_charge_tests PRIVATE platform_core
 target_link_libraries(nvs_full_charge_tests PRIVATE power_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_full_charge_tests COMMAND nvs_full_charge_tests)
+
+add_executable(nvs_retained_sleep_tests
+  power_shell/nvs_retained_sleep_tests.cpp)
+target_include_directories(nvs_retained_sleep_tests PRIVATE platform_core
+  boot_shell power_core)
+target_link_libraries(nvs_retained_sleep_tests PRIVATE power_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_retained_sleep_tests COMMAND nvs_retained_sleep_tests)
 
 # ---- the switch-on by a listening command (v0.13.5) ----
 target_sources(composition PRIVATE
