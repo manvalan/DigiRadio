@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0DD-3E81-1B69-E545
+// uses-cert: stamp-file GOLD 9C9F-80DF-5345-38FE
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -419,6 +419,16 @@ TEST(HealthSectionsTest, LongestCardFitsItsShare)
     const std::string app = longestAppCard();
     EXPECT_LE(card.size(), boot::kMaxHealthCardBytes);
     EXPECT_LE(app.size() - card.size(), boot::kMaxHealthAppBytes);
+}
+
+/// The card and the app members share one budget: moving bytes from one to
+/// the other leaves the limit of the body as it was.
+// uses-cert: stamp GOLD BA90-AAFF-8098-B984
+TEST(HealthSectionsTest, TheSharesAddUpToTheSameBody)
+{
+    EXPECT_EQ(boot::kMaxHealthCardBytes + boot::kMaxHealthAppBytes,
+              boot_test::kCardAndAppBytes);
+    EXPECT_EQ(boot::kMaxHealthBodyBytes, boot_test::kHealthBodyBytes);
 }
 
 /// The worst case of all: every section is written whole, within the limit.

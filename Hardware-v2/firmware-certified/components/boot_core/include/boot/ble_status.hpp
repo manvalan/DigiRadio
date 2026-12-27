@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 342D-E753-4E5D-4772
+// uses-cert: stamp-file GOLD 7FEB-7E7A-61BB-1C65
 /// @file
 /// Where the maintenance BLE is, shared between the BLE service that sets it
 /// and the health card that shows it.
@@ -29,6 +29,8 @@ enum class BleStatus : std::uint8_t {
     Locked,
     /// The service was shut down.
     Stopped,
+    /// The BLE stack needs the default event loop, which does not exist.
+    NoEventLoop,
 };
 
 /// How many attempts in a row to bring up the BLE stack have failed.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAF9-0DA0-BB71-ECE6
+// uses-cert: stamp-file GOLD 506A-22F4-0656-9C06
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -319,6 +319,18 @@ TEST_F(BoardHealthFixture, TheLinkComesFromTheRoamingSeam)
     EXPECT_EQ(report().radio.link->bssid, roam_test::kCurrent);
 }
 
+/// With the stack down the driver is not asked for the joined node.
+// uses-cert: stamp GOLD F3A9-CB9A-FF50-216B
+TEST_F(BoardHealthFixture, TheLinkIsNotReadWithStackDown)
+{
+    roaming_.api.state.link = boot::LinkInfo{
+        roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel};
+    cells_.stack.set(boot::NetworkStackStatus::Retrying);
+    EXPECT_FALSE(report().radio.link.has_value());
+    cells_.stack.set(boot::NetworkStackStatus::Failed);
+    EXPECT_FALSE(report().radio.link.has_value());
+}
+
 /// The failures of the roaming service are in the report.
 // uses-cert: stamp GOLD EF65-390C-852D-145F
 TEST_F(BoardHealthFixture, TheRoamingFailureIsReported)
@@ -361,11 +373,13 @@ TEST_F(BoardHealthFixture, CredentialPresenceComesFromTheCell)
 }
 
 /// The stack status on the card is the one the start published.
-// uses-cert: stamp GOLD 9B28-9D1D-5CFB-A445
+// uses-cert: stamp GOLD 3426-9446-9337-3BCA
 TEST_F(BoardHealthFixture, StackStatusComesFromTheCell)
 {
-    cells_.stack.set(boot::NetworkStackStatus::Failed);
-    EXPECT_EQ(report().radio.stack, boot::NetworkStackStatus::Failed);
+    cells_.stack.set(boot::NetworkStackStatus::Failed,
+                     boot::StackAttempts{1});
+    EXPECT_EQ(report().radio.stack.status, boot::NetworkStackStatus::Failed);
+    EXPECT_EQ(report().radio.stack.attempts, boot::StackAttempts{1});
 }
 
 /// From the first erase on, the card no longer offers the image the boot
