@@ -17,7 +17,7 @@ namespace dsp::mixer {
 
 /// Writes InVol, InMute and MixHeadroom. It reads nothing back: the caller
 /// says which values the chip holds. The first error ends a command.
-// uses-cert: stamp GOLD F4C9-2B83-0BBD-F3C2
+// uses-cert: stamp GOLD 6228-529D-C13D-07D2
 class InputStripWriter {
 public:
     /// Uses both, which must outlive this object.

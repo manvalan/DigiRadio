@@ -1018,6 +1018,7 @@ add_executable(dsp_core_tests
   dsp_core/mix_scene_tests.cpp
   dsp_core/headroom_rule_tests.cpp
   dsp_core/routing_matrix_tests.cpp
+  dsp_core/gain_glide_tests.cpp
   dsp_core/input_strip_writer_tests.cpp
   dsp_core/output_strip_writer_tests.cpp
   dsp_core/bypass_controls_tests.cpp

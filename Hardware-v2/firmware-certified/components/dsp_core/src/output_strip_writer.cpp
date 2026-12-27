@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29CA-F269-725D-C630
+// uses-cert: stamp-file GOLD E544-4739-30D9-2572
 /// @file
 /// Writes the output strips of the v6 mixer.
 
@@ -29,14 +29,14 @@ std::array<std::int32_t, v6::kShippedOutMatrixBluetooth.size()> matrixWords(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 45A3-4C2F-B82E-AD3D
+// uses-cert: stamp GOLD 2943-44FA-F884-7BA7
 std::expected<void, DspError> OutputStripWriter::level(
     MixerOutput output, ChannelGain from, ChannelGain to)
 {
     if (output != MixerOutput::BtSpeaker) {
         std::array lanes{GainLane{
             kOutputVolumeCells[static_cast<std::size_t>(output)], from, to}};
-        return glide_.run(lanes);
+        return glide_.run(lanes).transform_error(causeOf);
     }
     const auto volume = core::VolumeLevel::make(to.value());
     if (!volume) {

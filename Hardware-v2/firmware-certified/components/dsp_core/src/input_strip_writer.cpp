@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0E3-8FDE-7B6C-6C59
+// uses-cert: stamp-file GOLD 9EB3-C23C-9A91-DD49
 /// @file
 /// Writes the input strips of the v6 mixer and the headroom of their sum.
 
@@ -58,11 +58,11 @@ std::expected<void, DspError> InputStripWriter::headroom(Headroom room)
     });
 }
 
-// uses-cert: stamp GOLD 0553-E319-958C-64EF
+// uses-cert: stamp GOLD D64F-C7FE-9167-E501
 std::expected<void, DspError> InputStripWriter::glide(
     std::span<GainLane> lanes)
 {
-    return glide_.run(lanes);
+    return glide_.run(lanes).transform_error(causeOf);
 }
 
 }  // namespace dsp::mixer

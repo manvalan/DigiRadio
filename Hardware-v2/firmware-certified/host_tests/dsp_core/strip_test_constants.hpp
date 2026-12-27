@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA67-E388-6433-45F5
+// uses-cert: stamp-file GOLD 9B08-E522-2B33-6DDB
 /// @file
 /// Levels, words and counts of the tests of the v6 strip writers. Values
 /// only: no function lives here.
@@ -54,6 +54,9 @@ constexpr std::array<std::int32_t, 27> kTenthsRiseFromClosed{-771, -742,
 constexpr std::size_t kTransferRadioFallStepTen = 57;
 constexpr std::size_t kTransferBluetoothRiseStepTen = 219;
 
+/// A step in the middle of a glide between closed and unity.
+constexpr std::size_t kGlideMiddleStep = 10;
+
 /// Words of a mute cell and of a closed gain (-80 dB).
 constexpr std::int32_t kWordMuted = 0;
 constexpr std::int32_t kWordPassing = 0x01000000;
@@ -75,5 +78,8 @@ constexpr const char* kLoggedMuteWait = "delay.wait 20";
 /// Bus writes of a safeload of one cell and of two.
 constexpr std::size_t kBusWritesOneCell = 3;
 constexpr std::size_t kBusWritesTwoCells = 4;
+
+/// Bus writes of one step of a pair whose cells are not neighbours.
+constexpr std::size_t kBusWritesOnePairStep = 2 * kBusWritesOneCell;
 
 }  // namespace dsp::test

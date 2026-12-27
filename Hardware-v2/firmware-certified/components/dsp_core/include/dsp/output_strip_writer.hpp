@@ -29,7 +29,7 @@ struct OutputStripPorts {
 
 /// Writes level, mute and matrix of an output. It reads nothing back. The
 /// first error ends a command.
-// uses-cert: stamp GOLD 2F8E-2307-4D14-5E38
+// uses-cert: stamp GOLD 1B63-1000-E935-D277
 class OutputStripWriter {
 public:
     /// Uses the ports.

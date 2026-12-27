@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2473-CAF2-0E68-C815
+// uses-cert: stamp-file GOLD 217C-F228-C646-7409
 /// @file
 /// Gains of v6 strips that move together in small steps.
 
@@ -46,8 +46,8 @@ ChannelGain nextOf(const GainLane& lane, std::int32_t left)
 }
 
 /// Writes one step of every lane and records it once all are written.
-// uses-cert: stamp GOLD F52E-95F4-EA5A-7B4D
-std::expected<void, DspError> writeStep(SafeloadWriter& writer,
+// uses-cert: stamp GOLD 1023-4FFC-D8BA-E3C8
+std::expected<void, GlideFailure> writeStep(SafeloadWriter& writer,
     std::span<GainLane> lanes, std::int32_t left)
 {
     for (const GainLane& lane : lanes) {
@@ -56,7 +56,8 @@ std::expected<void, DspError> writeStep(SafeloadWriter& writer,
                 return writePair(writer, lane.cells, word);
             });
         if (!done) {
-            return done;
+            return std::unexpected(
+                GlideFailure{done.error(), {lane.held}});
         }
     }
     for (GainLane& lane : lanes) {
@@ -74,8 +75,8 @@ std::expected<ParamWord, DspError> levelWord(core::Level<core::ddB> level)
         .transform([](std::int32_t word) { return ParamWord{word}; });
 }
 
-// uses-cert: stamp GOLD 440A-34FB-A722-E4DF
-std::expected<void, DspError> GainGlide::run(std::span<GainLane> lanes)
+// uses-cert: stamp GOLD B025-A998-A947-70FF
+std::expected<void, GlideFailure> GainGlide::run(std::span<GainLane> lanes)
 {
     for (std::int32_t left = stepsOf(lanes); left > 0; --left) {
         const auto done = writeStep(writer_, lanes, left);
