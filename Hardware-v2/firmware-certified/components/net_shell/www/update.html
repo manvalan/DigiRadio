@@ -73,6 +73,11 @@
 
   DR.limits = Object.freeze({
     manifestBytes: 4096,
+    // The release tool writes no manifest above this: what is left up to
+    // manifestBytes is a margin for a change made by hand.
+    manifestToolBytes: 3584,
+    // The whole notes, in a file of their own next to the image.
+    notesFileBytes: 16 * 1024,
     imageBytes: 4 * 1024 * 1024,
     replyBytes: 64 * 1024,
     approvedEntries: 16,
@@ -396,6 +401,10 @@
     approved: (value) => Array.isArray(value) &&
       value.length <= DR.limits.approvedEntries && value.every(isDigest),
   };
+
+  // The notes file is read only from the firmware folder of the site.
+  DR.isFirmwareUrl = isFirmwareUrl;
+  DR.isDigest = isDigest;
 
   const invalid = () => new DR.UpdateError(
     "Le informazioni sull'aggiornamento sul sito non sono valide.");
@@ -846,9 +855,29 @@
     async manifest() {
       const url = DR.config.siteBase + DR.config.firmwarePath +
         DR.config.manifestName;
-      return DR.parseManifest(await this.bytes({ url,
+      const manifest = DR.parseManifest(await this.bytes({ url,
         limit: DR.limits.manifestBytes,
         timeoutMs: DR.times.siteTimeoutMs }));
+      return { ...manifest, notes: await this.notes(manifest) };
+    }
+
+    // The whole notes when the firmware folder serves them with their sha,
+    // else the summary of the manifest: they only show, and stop nothing.
+    async notes(manifest) {
+      const { notes_url: url, notes_sha256: digest } = manifest;
+      if (!DR.isFirmwareUrl(url) || !DR.isDigest(digest)) {
+        return manifest.notes;
+      }
+      try {
+        const bytes = await this.bytes({ url,
+          limit: DR.limits.notesFileBytes,
+          timeoutMs: DR.times.siteTimeoutMs });
+        return DR.sha256Hex(bytes) === digest.toLowerCase() ?
+          new TextDecoder("utf-8", { fatal: true }).decode(bytes) :
+          manifest.notes;
+      } catch {
+        return manifest.notes;
+      }
     }
 
     // The announced file; onProgress(done, total).
