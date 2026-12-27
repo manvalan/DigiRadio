@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20E8-96BE-87C3-2A75
+// uses-cert: stamp-file GOLD B269-DCDE-A7FB-DB5E
 /// @file
 /// The light sleep asked by the long press: announce, ordered switch-off,
 /// sleep, and what a wake does (tasto-lungo-sonno.md, 4.3 and P6).
@@ -15,6 +15,8 @@
 #include "power/i_analog_control.hpp"
 #include "power/i_sleep_ask.hpp"
 #include "power/i_sleep_facts.hpp"
+#include "power/sleep_record.hpp"
+#include "power/sleep_view.hpp"
 #include "power/sleep_types.hpp"
 
 namespace composition {
@@ -41,7 +43,7 @@ enum class SleepFailure : std::uint8_t {
 };
 
 /// What the coordinator acts through. All of it outlives it.
-// uses-cert: stamp GOLD C4D8-4D88-90BF-EC16
+// uses-cert: stamp GOLD 992D-D7A9-4C40-9425
 struct SleepPorts {
     /// The facts of the decision.
     const power::ISleepFacts& facts;
@@ -51,6 +53,10 @@ struct SleepPorts {
     const power::IAnalogControl& analog;
     /// The light sleep of the chip.
     platform::ISleepPort& port;
+    /// Keeps why the radio comes back, for the next boot.
+    power::ISleepRecord& record;
+    /// Where the health reads the sleep.
+    power::SleepViewCell& shown;
 };
 
 /// Owns the sleep from the long press to the wake. The services loop runs

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 30FC-1AE3-8025-ADCC
+// uses-cert: stamp-file GOLD 7E5C-D0C8-18EA-D432
 /// @file
 /// The facts and the light sleep of the coordinator tests, as the test sets
 /// them.
@@ -10,6 +10,7 @@
 
 #include "platform/sleep_port.hpp"
 #include "power/i_sleep_facts.hpp"
+#include "power/sleep_record.hpp"
 
 namespace sleep_test {
 
@@ -33,6 +34,29 @@ public:
                             .alert = power::AlertState::Idle,
                             .alarmIn = std::nullopt,
                             .supply = power::ExternalPower::Present};
+};
+
+/// A record that notes every reason, in order.
+// uses-cert: stamp GOLD 1896-2393-2AD3-171F
+class FakeSleepRecord final : public power::ISleepRecord {
+public:
+    /// Notes.
+    // uses-cert: stamp GOLD 8BBE-DFC1-32A0-7194
+    void note(power::SleepReturn why) noexcept override
+    {
+        notes.push_back(why);
+    }
+
+    /// None: the tests look at the notes.
+    // uses-cert: stamp GOLD F83A-9091-9473-9DBE
+    [[nodiscard]] std::optional<power::SleepReturn> lastReturn()
+        const noexcept override
+    {
+        return std::nullopt;
+    }
+
+    /// The reasons noted, in order.
+    std::vector<power::SleepReturn> notes;
 };
 
 /// A sleep that notes its calls and wakes as the test queued.

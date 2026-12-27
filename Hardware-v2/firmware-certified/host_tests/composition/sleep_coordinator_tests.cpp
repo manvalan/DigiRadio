@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B0D-F71D-5BFD-3479
+// uses-cert: stamp-file GOLD 47B4-FA51-C9F1-8165
 /// @file
 /// Host tests of the sleep coordinator over the real switch-off of the
 /// radio, a fake light sleep and facts the test writes (tasto-lungo-sonno.md,
@@ -27,14 +27,19 @@ using sleep_test::kLoopStep;
 using Calls = std::vector<std::string>;
 
 /// A playing radio, its sleep and the fakes under it.
-// uses-cert: stamp GOLD 344C-01F5-8F6B-385E
+// uses-cert: stamp GOLD D5DF-C503-958E-3536
 struct SleepRig : button_rig_test::ButtonRig {
     /// The facts of the decision.
     sleep_test::FakeSleepFacts facts;
     /// The light sleep.
     sleep_test::FakeSleepPort port;
+    /// The reason of the return.
+    sleep_test::FakeSleepRecord record;
+    /// What the health reads.
+    power::SleepViewCell shown;
     /// The coordinator under test.
-    composition::SleepCoordinator sleep{{facts, quiet, control, port}};
+    composition::SleepCoordinator sleep{
+        {facts, quiet, control, port, record, shown}};
 
     /// The services loop from one instant to the other, both included.
     // uses-cert: stamp GOLD 71C8-C2EE-1654-A603
@@ -280,4 +285,84 @@ TEST(SleepCoordinator, APauseNeverGrantedOnALowBatteryRestartsOnce)
     EXPECT_EQ(rig.port.log,
               (Calls{"prepare", "sleep", "prepare", "resume", "restart"}));
     EXPECT_EQ(rig.sleep.phase(), SleepPhase::Awake);
+}
+
+/// The reason of the return is written once, on the way back (condition 2
+/// of the Architetto).
+// uses-cert: stamp GOLD 5C74-2807-AFDD-7F62
+TEST(SleepCoordinator, AFailedPrepareKeepsItsReasonOnce)
+{
+    SleepRig rig;
+    rig.port.prepareFails = std::unexpected{platform::PlatformError::Driver};
+    rig.sleepFromPlaying();
+
+    EXPECT_EQ(rig.record.notes,
+              std::vector{power::SleepReturn::PrepareFailed});
+}
+
+// uses-cert: stamp GOLD 45A1-E8AE-E3EE-2277
+TEST(SleepCoordinator, AButtonWakeKeepsSleptOnce)
+{
+    SleepRig rig;
+    rig.sleepFromPlaying();
+
+    EXPECT_EQ(rig.port.log, (Calls{"prepare", "sleep", "restart"}));
+    EXPECT_EQ(rig.record.notes, std::vector{power::SleepReturn::Slept});
+}
+
+// uses-cert: stamp GOLD 4AFC-1B29-1C8A-73EC
+TEST(SleepCoordinator, ACriticalBatteryAfterAWakeKeepsItsReasonOnce)
+{
+    SleepRig rig;
+    rig.facts.facts.supply = power::ExternalPower::Absent;
+    rig.port.wakes = {WakeCause::PowerAlert};
+    rig.sleepFromPlaying();
+    rig.facts.facts.battery = power::BatteryState::Critical;
+
+    rig.run(SleepRig::kAfterCut, kAfterRecheck + kLoopStep);
+
+    EXPECT_EQ(rig.record.notes,
+              std::vector{power::SleepReturn::BatteryCritical});
+}
+
+// uses-cert: stamp GOLD 5203-D219-D505-22D9
+TEST(SleepCoordinator, ACutThatFailsKeepsNoReason)
+{
+    SleepRig rig;
+    rig.control.broken = true;
+    rig.sleepFromPlaying();
+
+    EXPECT_TRUE(rig.record.notes.empty());
+}
+
+/// The health sees the announce, then the switch-off, then nothing.
+// uses-cert: stamp GOLD FA59-5D36-C854-AEA8
+TEST(SleepCoordinator, TheHealthSeesTheAnnounceThenTheSwitchOff)
+{
+    SleepRig rig;
+    rig.playing();
+    ASSERT_TRUE(rig.sleep.ask(kSettled));
+    rig.run(kSettled, kSettled);
+    EXPECT_EQ(rig.shown.sleepView().shown, power::SleepShown::Announced);
+
+    rig.run(kSettled + power::kSleepAnnounce,
+            kSettled + power::kSleepAnnounce);
+    EXPECT_EQ(rig.shown.sleepView().shown, power::SleepShown::Stopping);
+
+    rig.run(kSettled + power::kSleepAnnounce + kLoopStep, SleepRig::kAfterCut);
+    EXPECT_FALSE(rig.shown.sleepView().shown);
+}
+
+// uses-cert: stamp GOLD 135F-A2AE-FB80-E438
+TEST(SleepCoordinator, TheHealthSeesARefusal)
+{
+    SleepRig rig;
+    rig.facts.facts.image = boot::ImageTrust::OnTrial;
+    rig.playing();
+    ASSERT_FALSE(rig.sleep.ask(kSettled));
+
+    rig.run(kSettled, kSettled);
+
+    EXPECT_EQ(rig.shown.sleepView().refused, SleepRefusal::TrialImage);
+    EXPECT_FALSE(rig.shown.sleepView().shown);
 }
