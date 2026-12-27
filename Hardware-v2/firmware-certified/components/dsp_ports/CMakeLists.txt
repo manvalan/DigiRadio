@@ -3,6 +3,7 @@
 idf_component_register(SRCS
     "src/active_sound_store.cpp"
     "src/active_sound_keeper.cpp"
+    "src/dsp_health_section.cpp"
     "src/stored_sound.cpp"
     "src/audio_control_adapter.cpp"
     "src/bridge_health_section.cpp"

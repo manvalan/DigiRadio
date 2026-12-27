@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 533D-0784-960A-15C1
+// uses-cert: stamp-file GOLD 9AA3-05BB-7069-42CF
 /// @file
 /// Keeps the record of the active sound, and tells how it went.
 #pragma once
@@ -14,7 +14,7 @@
 namespace dsp_ports {
 
 /// The work of the services loop on the active sound, and its health part.
-// uses-cert: stamp GOLD 373A-6CFC-1143-92C2
+// uses-cert: stamp GOLD CB96-B817-4641-F7D2
 class ActiveSoundKeeper final : public core::IPeriodic,
                                 public boot::IHealthSection {
 public:
@@ -34,8 +34,8 @@ public:
 
     [[nodiscard]] boot::SectionName name() const override;
 
-    /// How the record was loaded and last written, the worst of the records
-    /// the user wrote and the input the start keeps closed, if any.
+    /// How the record was loaded and last written, and the worst of the
+    /// records the user wrote.
     [[nodiscard]] std::optional<boot::SectionValue> renderValue()
         const override;
 

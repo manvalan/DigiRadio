@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE77-0E88-89C0-DD93
+// uses-cert: stamp-file GOLD B39A-3AD7-2AED-C4EE
 /// @file
 /// A stored sound with an input open that may not be used, from its record
 /// through the DSP task on a fake chip and back to the keeper.
@@ -15,10 +15,12 @@
 #include "dsp/factory_presets.hpp"
 #include "dsp/factory_scenes.hpp"
 #include "dsp_ports/active_sound_keeper.hpp"
+#include "dsp_ports/dsp_health_section.hpp"
 #include "dsp_ports/scene_mixer_adapter.hpp"
 #include "dsp_ports/selectable_inputs.hpp"
 #include "dsp_ports/stored_sound.hpp"
 #include "instant_at.hpp"
+#include "../section_text.hpp"
 #include "dsp_ports/sound_store_constants.hpp"
 #include "services/fake_key_value_store.hpp"
 #include "sound_desk_bench.hpp"
@@ -33,6 +35,13 @@ namespace mixer = dsp::mixer;
 using sound_store_test::kStart;
 using test_time::at;
 
+/// The dsp member of the health card with the Bluetooth input kept closed.
+constexpr std::string_view kBluetoothWithheld =
+    R"({"withheld_input":"bluetooth"})";
+
+/// The same member with nothing kept closed.
+constexpr std::string_view kNothingWithheld = "{}";
+
 /// The strips of the radio with the Bluetooth input open beside it.
 // uses-cert: stamp GOLD CE92-7CFD-7BCD-1AD4
 mixer::MixScene radioAndBluetooth()
@@ -43,7 +52,7 @@ mixer::MixScene radioAndBluetooth()
 }
 
 /// A radio started from a record of that scene, the module sending sound.
-// uses-cert: stamp GOLD E14B-9F1D-E1C6-1440
+// uses-cert: stamp GOLD DE88-B0B0-256B-8350
 struct StartedFromRecord {
     // uses-cert: stamp GOLD 44FE-55AB-C8CE-A970
     explicit StartedFromRecord(const dsp::ActiveScene& scene =
@@ -83,12 +92,13 @@ struct StartedFromRecord {
         }
     }
 
-    /// Whether the health part of the sound holds that text.
-    // uses-cert: stamp GOLD 2DA5-3144-EE11-99E2
-    bool healthSays(const std::string& text) const
+    /// The "dsp" member of the health card as it is now.
+    // uses-cert: stamp GOLD 2B9A-B701-83D3-76CA
+    std::string dspHealth() const
     {
-        const auto value = keeper.renderValue();
-        return value && value->text().find(text) != std::string_view::npos;
+        dsp_ports::DspHealthSection section;
+        section.bind(bench.snapshot);
+        return boot_test::textOf(section.renderValue()).value_or("");
     }
 
     /// The v6 mixer as GET answers it now.
@@ -174,7 +184,7 @@ TEST(StartWithheld, TheUnavailableInputStartsClosedAndTheRestIsApplied)
 
 /// The record is left for the first save of a person, and health says which
 /// input was closed.
-// uses-cert: stamp GOLD A1A9-B28D-68E8-2F83
+// uses-cert: stamp GOLD 4E4F-BCFE-5E4F-AA53
 TEST(StartWithheld, TheRecordIsNotRewrittenAndHealthSaysWhy)
 {
     StartedFromRecord rig;
@@ -183,11 +193,11 @@ TEST(StartWithheld, TheRecordIsNotRewrittenAndHealthSaysWhy)
     rig.later();
 
     EXPECT_EQ(rig.store.state().writes, writes);
-    EXPECT_TRUE(rig.healthSays(R"("withheld_input":"bluetooth")"));
+    EXPECT_EQ(rig.dspHealth(), kBluetoothWithheld);
 }
 
 /// A change of a person replaces the record, and health stops saying it.
-// uses-cert: stamp GOLD D9B3-DB55-02B4-A79D
+// uses-cert: stamp GOLD 3BBD-A0FC-8243-2282
 TEST(StartWithheld, TheFirstChangeOfAPersonIsRecorded)
 {
     StartedFromRecord rig;
@@ -199,11 +209,11 @@ TEST(StartWithheld, TheFirstChangeOfAPersonIsRecorded)
     rig.later();
 
     EXPECT_GT(rig.store.state().writes, writes);
-    EXPECT_FALSE(rig.healthSays("withheld_input"));
+    EXPECT_EQ(rig.dspHealth(), kNothingWithheld);
 }
 
 /// A curve is not a change of the strips: the stored scene is kept.
-// uses-cert: stamp GOLD 84B1-F6C8-A486-F70B
+// uses-cert: stamp GOLD 95ED-5E6B-DA2D-A219
 TEST(StartWithheld, AChangeOfTheCurveKeepsTheStoredScene)
 {
     StartedFromRecord rig;
@@ -215,12 +225,12 @@ TEST(StartWithheld, AChangeOfTheCurveKeepsTheStoredScene)
     rig.later();
 
     EXPECT_EQ(rig.active.state().scene, stored);
-    EXPECT_TRUE(rig.healthSays("withheld_input"));
+    EXPECT_EQ(rig.dspHealth(), kBluetoothWithheld);
 }
 
 /// A scene stored by name keeps its name in the record, while the radio
 /// does not say that it plays it.
-// uses-cert: stamp GOLD 05DE-8AA6-9E89-073A
+// uses-cert: stamp GOLD 0541-DA3D-AD28-CA9C
 TEST(StartWithheld, ANamedSceneKeepsItsNameInTheRecordOnly)
 {
     const dsp::ActiveScene stored{
@@ -233,22 +243,21 @@ TEST(StartWithheld, ANamedSceneKeepsItsNameInTheRecordOnly)
     EXPECT_EQ(rig.store.state().writes, writes);
     EXPECT_EQ(rig.active.state().scene, stored);
     EXPECT_FALSE(rig.bench.snapshot.sound()->named.has_value());
-    EXPECT_TRUE(rig.healthSays(R"("withheld_input":"bluetooth")"));
+    EXPECT_EQ(rig.dspHealth(), kBluetoothWithheld);
 }
 
-/// With no input kept closed health has no such field at all.
-// uses-cert: stamp GOLD 7491-596E-345E-0EF1
+/// With no input kept closed the member is an empty object.
+// uses-cert: stamp GOLD 8D93-CF1B-CD92-9242
 TEST(StartWithheld, HealthHasNoFieldWhenNothingIsWithheld)
 {
     const StartedFromRecord rig{dsp::CustomScene::of(
         mixer::factoryScene(mixer::FactoryScene::Radio))};
 
-    EXPECT_TRUE(rig.healthSays(R"("load":)"));
-    EXPECT_FALSE(rig.healthSays("withheld_input"));
+    EXPECT_EQ(rig.dspHealth(), kNothingWithheld);
 }
 
 /// Nothing of the record is written while nobody touches the strips.
-// uses-cert: stamp GOLD A81C-9C93-1E58-D183
+// uses-cert: stamp GOLD 5EA8-8155-B5BB-F36D
 TEST(StartWithheld, NothingIsWrittenOverManyRounds)
 {
     StartedFromRecord rig;
@@ -257,7 +266,7 @@ TEST(StartWithheld, NothingIsWrittenOverManyRounds)
     rig.quietRounds();
 
     EXPECT_EQ(rig.store.state().writes, writes);
-    EXPECT_TRUE(rig.healthSays("withheld_input"));
+    EXPECT_EQ(rig.dspHealth(), kBluetoothWithheld);
 }
 
 /// One change of a person is one write, however long the radio stays on.

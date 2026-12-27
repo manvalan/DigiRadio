@@ -3099,6 +3099,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/selectable_inputs.cpp
   ../components/dsp_ports/src/sound_desk_call.cpp
   ../components/dsp_ports/src/active_sound_keeper.cpp
+  ../components/dsp_ports/src/dsp_health_section.cpp
   ../components/dsp_ports/src/stored_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/ota_update_activity.cpp
@@ -3124,6 +3125,7 @@ add_executable(dsp_ports_tests
   dsp_ports/crossfade_timing_tests.cpp
   dsp_ports/command_timing_tests.cpp
   dsp_ports/dsp_diag_check_tests.cpp
+  dsp_ports/dsp_health_section_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
   dsp_ports/end_to_end_tests.cpp
   dsp_ports/level_meters_adapter_tests.cpp
