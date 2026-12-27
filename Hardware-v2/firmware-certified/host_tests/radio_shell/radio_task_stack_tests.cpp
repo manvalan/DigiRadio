@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1CF0-17C4-AD7E-DD5C
+// uses-cert: stamp-file GOLD D12B-D6F4-23C3-993F
 /// @file
 /// The stack the radio task needs for a full DAB scan that reads a full
 /// ensemble: the path of the panic of 27/12 (v0.14.1, board 1).
@@ -55,9 +55,12 @@ bool sweepOn(radio_shell_test::PaintedStack& stack, DabTaskRig& rig)
     std::_Exit(ran && free >= kStackMargin ? EXIT_SUCCESS : EXIT_FAILURE);
 }
 
-// uses-cert: stamp GOLD 90EA-4261-ADED-03EC
+// uses-cert: stamp GOLD 56CA-6B10-E688-7872
 TEST(RadioTaskStackDeathTest, AFullDabScanFitsTheTaskWithItsMargin)
 {
+    if (radio_shell_test::kSanitizedFrames) {
+        GTEST_SKIP() << "the stack budget is for the plain host build";
+    }
     GTEST_FLAG_SET(death_test_style, "threadsafe");
     EXPECT_EXIT(scanOnTheTaskStack(), testing::ExitedWithCode(EXIT_SUCCESS),
                 "free");

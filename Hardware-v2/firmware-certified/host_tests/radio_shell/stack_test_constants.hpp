@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A665-FD95-DA5A-BAE0
+// uses-cert: stamp-file GOLD 8A7B-4CAC-8650-02E4
 /// @file
 /// Values of the stack tests of the radio task.
 #pragma once
@@ -27,5 +27,13 @@ constexpr std::size_t kHostRadioStack = 16384;
 
 /// The free stack the sweep must leave, as asked of the board.
 constexpr std::size_t kStackMargin = 4096;
+
+/// Whether a sanitizer grows every frame (TSan: the sweep leaves 3.6 KB of
+/// the 16): the sizes above hold for the plain host build only.
+#if defined(__SANITIZE_THREAD__) || defined(__SANITIZE_ADDRESS__)
+constexpr bool kSanitizedFrames = true;
+#else
+constexpr bool kSanitizedFrames = false;
+#endif
 
 }  // namespace radio_shell_test
