@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4314
+      "gold": 4315
     },
     "class": {
       "gold": 4906
     },
     "function": {
-      "gold": 19382
+      "gold": 19383
     }
   },
   "failures": {},
@@ -802023,6 +802023,234 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_health/longest_scan.hpp",
+      "path": "host_tests/radio_health/longest_scan.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        76
+      ],
+      "sha256": "fa8110849a61d2797015f834048bf9d67c100b59e3008dd6876556cce0f52962",
+      "metrics": {
+        "length_lines": 69,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D51E-302F-1BA1-2514",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_health_test::FixedScanSource",
+          "path": "host_tests/radio_health/longest_scan.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            56
+          ],
+          "sha256": "457a3123fa124e1a694a7cc9bd92a6885f929247704dff217c0ec0c2923ca52f",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 4,
+            "length_lines": 34,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A015-F829-4C16-0C8E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_health_test::FixedScanSource::report",
+              "path": "host_tests/radio_health/longest_scan.hpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                29
+              ],
+              "sha256": "80eccba3288545c35737ecbc499211f23b178dbb16c59494d2f511c3bdea43cb",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "14D1-3A57-0DEF-2F62",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_health_test::FixedScanSource::copyFm",
+              "path": "host_tests/radio_health/longest_scan.hpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                37
+              ],
+              "sha256": "4fa18258b13634ae0d02d1a76bf02d3856ee2e6631a1b412a827d79923514962",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DBB8-7955-522C-71CC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_health_test::FixedScanSource::copyDab",
+              "path": "host_tests/radio_health/longest_scan.hpp",
+              "language": "cpp",
+              "lines": [
+                41,
+                46
+              ],
+              "sha256": "a8c786f63233c29a3a1501d36b57ffe35322152c0a173af1cbee5fb4cf11f420",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 6,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "80C3-E2DC-CD23-B77D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_health_test::FixedScanSource::copyPoints",
+              "path": "host_tests/radio_health/longest_scan.hpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                55
+              ],
+              "sha256": "81a349bcee72525eb7064f831557b9f9f259c055b89fd9ff0aef0ef71a5896ec",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 6,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6F07-B85F-7167-4478",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "radio_health_test::longestScan",
+          "path": "host_tests/radio_health/longest_scan.hpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            74
+          ],
+          "sha256": "6fdb07586dcf38514dd6f6186df950ad1ff5036818d96f70de306327051c28ac",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 14,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "94AC-1A7C-BB1A-593C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_health/radio_health_bridge_tests.cpp",
       "path": "host_tests/radio_health/radio_health_bridge_tests.cpp",
       "language": "cpp",
@@ -802658,11 +802886,11 @@
       "language": "cpp",
       "lines": [
         2,
-        135
+        84
       ],
-      "sha256": "6a13d3a0d6e6e16b55497362db23af1ca31c0a3d4aaa98def5b5aa77e2f7693c",
+      "sha256": "3927b29c5f6f13bc75c3b8ada5a5f90d24a854e93085dcd39ea406232bede302",
       "metrics": {
-        "length_lines": 124,
+        "length_lines": 78,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -802673,7 +802901,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C61E-A335-94C8-8E72",
+      "stamp": "55E0-C5F2-0E6E-DD2E",
       "children": [
         {
           "kind": "class",
@@ -802681,8 +802909,8 @@
           "path": "host_tests/radio_health/scan_health_section_tests.cpp",
           "language": "cpp",
           "lines": [
-            23,
-            27
+            21,
+            25
           ],
           "sha256": "bc5a6344dced63d84bbfa8e4caca68c8d40a1a212194bde166e4424b51b09bb6",
           "metrics": {
@@ -802707,8 +802935,8 @@
           "path": "host_tests/radio_health/scan_health_section_tests.cpp",
           "language": "cpp",
           "lines": [
-            30,
-            37
+            28,
+            35
           ],
           "sha256": "8e08ce3c6cd50ace3bef21d62871b2d448a8ad40ecdcc0d782de0c3cafd72b34",
           "metrics": {
@@ -802742,8 +802970,8 @@
           "path": "host_tests/radio_health/scan_health_section_tests.cpp",
           "language": "cpp",
           "lines": [
-            40,
-            50
+            38,
+            48
           ],
           "sha256": "f1234e6b703f066a1c8579959d4f0102600159af4ad999804b98d55e8a187b7c",
           "metrics": {
@@ -802777,8 +803005,8 @@
           "path": "host_tests/radio_health/scan_health_section_tests.cpp",
           "language": "cpp",
           "lines": [
-            54,
-            68
+            52,
+            66
           ],
           "sha256": "7b10671a58ff49a7ef4baec7eab1bc61f2ba800a149811c8a21f9185793a3ab7",
           "metrics": {
@@ -802807,187 +803035,20 @@
           "children": []
         },
         {
-          "kind": "class",
-          "name": "FixedScanSource",
-          "path": "host_tests/radio_health/scan_health_section_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            72,
-            109
-          ],
-          "sha256": "457a3123fa124e1a694a7cc9bd92a6885f929247704dff217c0ec0c2923ca52f",
-          "metrics": {
-            "field_count": 1,
-            "method_count": 4,
-            "length_lines": 34,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 4
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "1CA1-2710-8E7F-94CF",
-          "children": [
-            {
-              "kind": "function",
-              "name": "FixedScanSource::report",
-              "path": "host_tests/radio_health/scan_health_section_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                79,
-                82
-              ],
-              "sha256": "80eccba3288545c35737ecbc499211f23b178dbb16c59494d2f511c3bdea43cb",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 4,
-                "max_line_width": 59,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "40A9-8635-85CD-40A3",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "FixedScanSource::copyFm",
-              "path": "host_tests/radio_health/scan_health_section_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                86,
-                90
-              ],
-              "sha256": "4fa18258b13634ae0d02d1a76bf02d3856ee2e6631a1b412a827d79923514962",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 2,
-                "length_lines": 5,
-                "max_line_width": 77,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "CDFE-9835-A9F1-4635",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "FixedScanSource::copyDab",
-              "path": "host_tests/radio_health/scan_health_section_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                94,
-                99
-              ],
-              "sha256": "a8c786f63233c29a3a1501d36b57ffe35322152c0a173af1cbee5fb4cf11f420",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 2,
-                "length_lines": 6,
-                "max_line_width": 65,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "D6BA-6E21-4FAF-8DCB",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "FixedScanSource::copyPoints",
-              "path": "host_tests/radio_health/scan_health_section_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                103,
-                108
-              ],
-              "sha256": "81a349bcee72525eb7064f831557b9f9f259c055b89fd9ff0aef0ef71a5896ec",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 2,
-                "length_lines": 6,
-                "max_line_width": 70,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "A712-F4C3-0D97-B14E",
-              "children": []
-            }
-          ]
-        },
-        {
           "kind": "function",
           "name": "TEST(ScanHealthSection,theWorstCaseFitsTheQuotaOfASection)",
           "path": "host_tests/radio_health/scan_health_section_tests.cpp",
           "language": "cpp",
           "lines": [
-            114,
-            133
+            71,
+            82
           ],
-          "sha256": "60c7918f3def592cef68f9859b4bca756cb2cea822e3732b4ddc95ff5e3ecf0b",
+          "sha256": "1f121e04de6738150593ce26f77632a0ddec5dcd3b89bc23ea83f138d7898b35",
           "metrics": {
             "cyclomatic_complexity": 2,
             "parameter_count": 2,
-            "length_lines": 20,
-            "max_line_width": 68,
+            "length_lines": 12,
+            "max_line_width": 65,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -803005,7 +803066,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B98B-E3DF-9CD6-977E",
+          "stamp": "8D7B-AE48-B707-B7F8",
           "children": []
         }
       ]
@@ -912420,5 +912481,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "73FB-DA16-987C-4FCE"
+  "certificate_id": "B68A-0018-70E8-B653"
 }
