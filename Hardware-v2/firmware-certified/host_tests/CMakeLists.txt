@@ -2739,7 +2739,8 @@ add_library(svc_alarms
   ../components/services/src/alarm.cpp
   ../components/services/src/alarm_schedule.cpp
   ../components/services/src/alarm_schedule_codec.cpp
-  ../components/services/src/alarm_ramp.cpp)
+  ../components/services/src/alarm_ramp.cpp
+  ../components/services/src/next_alarm_view.cpp)
 target_include_directories(svc_alarms PUBLIC ../components/services/include)
 target_link_libraries(svc_alarms PUBLIC svc_stations svc_stored_volume)
 
@@ -2751,6 +2752,11 @@ add_executable(alarm_schedule_tests services/alarm_schedule_tests.cpp)
 target_link_libraries(alarm_schedule_tests PRIVATE svc_alarms
   GTest::gtest_main)
 add_test(NAME alarm_schedule_tests COMMAND alarm_schedule_tests)
+
+add_executable(next_alarm_view_tests services/next_alarm_view_tests.cpp)
+target_link_libraries(next_alarm_view_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME next_alarm_view_tests COMMAND next_alarm_view_tests)
 
 add_executable(alarm_schedule_codec_tests
   services/alarm_schedule_codec_tests.cpp)
