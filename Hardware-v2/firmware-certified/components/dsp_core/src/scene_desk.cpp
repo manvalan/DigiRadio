@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F66A-989C-71BF-7AE3
+// uses-cert: stamp-file GOLD D405-EEDC-3CC8-E371
 /// @file
 /// The commands on the sound that plays.
 
@@ -15,6 +15,7 @@
 #include "dsp/scene_apply.hpp"
 #include "dsp/scene_rules.hpp"
 #include "dsp/scene_transition.hpp"
+#include "dsp/start_admission.hpp"
 #include "dsp/strip_writer_constants.hpp"
 
 namespace dsp::mixer {
@@ -135,19 +136,6 @@ MixScene withWaiting(
     return *scene.withOutput(MixerOutput::Toslink, strip);
 }
 
-/// `scene` with every input closed, its mutes kept.
-// uses-cert: stamp GOLD 5ACE-5ED0-B32F-91EE
-MixScene inputsClosed(MixScene scene)
-{
-    for (std::size_t at = 0; at < kMixerStripCount; ++at) {
-        const auto input = static_cast<MixerInput>(at);
-        InputStrip strip = scene.input(input);
-        strip.level = kClosedChannel;
-        scene = scene.withInput(input, strip);
-    }
-    return scene;
-}
-
 /// The stored scene with the saved source heard: as stored when its input
 /// is open in it, else that input alone at the level it was given.
 // uses-cert: stamp GOLD 74B7-111E-0362-182C
@@ -165,29 +153,17 @@ MixScene heardThrough(const ListeningDesk& desk, const SoundSeed& sound)
         input, {*ChannelGain::make(tenths), MuteState::Passing});
 }
 
-/// The strips with what may not be used closed.
-// uses-cert: stamp GOLD 9436-1DD5-A954-8789
-struct Admitted {
-    MixScene scene;
-    std::optional<MixerInput> withheld;
-};
-
 /// `stored` with every input that may not be opened closed: the rule of a
 /// recalled scene, applied to one with no input open.
-// uses-cert: stamp GOLD 24AF-8C72-47CE-DA19
+// uses-cert: stamp GOLD 7AE0-AF0D-D9C7-CFE1
 Admitted admittedOf(
     const MixScene& stored, const IInputAvailability& inputs)
 {
-    Admitted result{stored, std::nullopt};
+    Admitted result{stored};
     const MixScene silent = inputsClosed(stored);
     auto admitted = scene::SceneRules::admits(silent, result.scene, inputs);
-    while (!admitted) {
-        const MixerInput input =
-            std::get<scene::InputNotSelectable>(admitted.error()).input;
-        InputStrip strip = result.scene.input(input);
-        strip.level = kClosedChannel;
-        result.scene = result.scene.withInput(input, strip);
-        result.withheld = result.withheld.value_or(input);
+    while (!admitted && result.hearing == Hearing::SavedSource) {
+        result = afterRefusal(result, admitted.error());
         admitted = scene::SceneRules::admits(silent, result.scene, inputs);
     }
     return result;
@@ -216,7 +192,7 @@ struct Start {
 
 /// The stored sound as it may start: what may not be used closed, the saved
 /// source heard and the optical output as wished.
-// uses-cert: stamp GOLD 4A54-9FB9-2EFD-C906
+// uses-cert: stamp GOLD D157-3F6E-0D6B-CDBA
 Start startOf(const SceneDeskPorts& ports, const SoundSeed& sound)
 {
     // Keeps the level given to each input, also to a closed one.
@@ -224,7 +200,9 @@ Start startOf(const SceneDeskPorts& ports, const SoundSeed& sound)
     const Admitted admitted = admittedOf(sound.scene, ports.inputs);
     SoundSeed usable = sound;
     usable.scene = admitted.scene;
-    return {withOptical(heardThrough(ports.desk, usable), sound.optical),
+    const MixScene strips =
+        startStrips(admitted, heardThrough(ports.desk, usable));
+    return {withOptical(strips, sound.optical),
             withheldOf(admitted.withheld, sound)};
 }
 

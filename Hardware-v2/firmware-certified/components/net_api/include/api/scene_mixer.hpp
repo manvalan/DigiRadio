@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF6B-2423-150D-7834
+// uses-cert: stamp-file GOLD 36CE-3966-DB83-4C6E
 /// @file
 /// Port through which the HTTP layer reaches the v6 mixer and its scenes.
 #pragma once
@@ -26,11 +26,12 @@ using ActiveScene = std::optional<dsp::mixer::SceneId>;
 enum class SlotUse : std::uint8_t { Empty, Used };
 
 /// The v6 mixer as it is now.
-// uses-cert: stamp GOLD D9AB-B596-7F01-5B01
+// uses-cert: stamp GOLD C59D-B106-1266-FD66
 struct SceneMixerView {
     /// Every strip; the level of the speaker is that of the volume.
     dsp::mixer::MixScene scene;
-    /// Where the strips come from.
+    /// Where the strips come from. While a stored input is kept closed it
+    /// names the stored scene, and `available` says which strip differs.
     ActiveScene active;
     /// Room kept ahead of the sum.
     dsp::mixer::Headroom headroom;

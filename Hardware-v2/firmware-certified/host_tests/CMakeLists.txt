@@ -879,6 +879,7 @@ add_library(dsp_core
   ../components/dsp_core/src/scene_transition.cpp
   ../components/dsp_core/src/scene_apply.cpp
   ../components/dsp_core/src/scene_rules.cpp
+  ../components/dsp_core/src/start_admission.cpp
   ../components/dsp_core/src/eq_curve.cpp
   ../components/dsp_core/src/curve_boost.cpp
   ../components/dsp_core/src/eq_designer.cpp
@@ -1034,6 +1035,7 @@ add_executable(dsp_core_tests
   dsp_core/scene_output_tests.cpp
   dsp_core/scene_optical_tests.cpp
   dsp_core/scene_rules_tests.cpp
+  dsp_core/start_admission_tests.cpp
   dsp_core/scene_replay_tests.cpp
   dsp_core/eq_curve_tests.cpp
   dsp_core/curve_boost_tests.cpp
@@ -3138,7 +3140,6 @@ add_executable(dsp_ports_tests
   dsp_ports/active_sound_store_tests.cpp
   dsp_ports/start_withheld_tests.cpp
   dsp_ports/stored_sound_tests.cpp
-  dsp_ports/sound_longest_health_tests.cpp
   dsp_ports/eq_preset_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp

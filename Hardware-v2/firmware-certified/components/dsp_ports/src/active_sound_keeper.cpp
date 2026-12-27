@@ -1,12 +1,10 @@
-// uses-cert: stamp-file GOLD 4E55-7B72-9D78-25C8
+// uses-cert: stamp-file GOLD A533-29D7-0C8E-440D
 /// @file
 /// The active sound into its record.
 
 #include "dsp_ports/active_sound_keeper.hpp"
 
 #include <cstddef>
-#include <cstdint>
-#include <string>
 
 #include "boot/json_writer.hpp"
 #include "dsp/mixer_names.hpp"
@@ -27,32 +25,19 @@ std::string_view recordsWord(StoredCondition worst)
 }
 
 /// Names the input the start keeps closed, if there is one.
-// uses-cert: stamp GOLD 4E3C-AB04-03E7-2E80
-void addClosedInput(boot::JsonObjectBuilder& json,
+// uses-cert: stamp GOLD CD25-CE00-67E2-0CC9
+void addWithheldInput(boot::JsonObjectBuilder& json,
                     const std::optional<dsp::PlayingSound>& playing)
 {
     if (playing && playing->withheld) {
-        json.addText(kSoundClosedInputField,
+        json.addText(kSoundWithheldInputField,
                      dsp::nameOf(playing->withheld->input));
     }
 }
 
-/// The longest time of each kind of command told, as an object.
-// uses-cert: stamp GOLD 6AEB-4E2F-8BDD-110F
-std::string longestObject(const dsp::LongestCommands& longest)
-{
-    boot::JsonObjectBuilder json;
-    for (std::size_t kind = 0; kind < kCommandKindWords.size(); ++kind) {
-        const auto took = longest.of(static_cast<dsp::CommandKind>(kind));
-        json.addNumber(kCommandKindWords[kind],
-                       static_cast<std::uint64_t>(took.value()));
-    }
-    return json.str();
-}
-
 }  // namespace
 
-// uses-cert: stamp GOLD E4BB-B5FD-D444-8768
+// uses-cert: stamp GOLD 6373-10EE-A89B-143A
 void ActiveSoundKeeper::tick(core::Instant<core::ms> now)
 {
     // Asked before the store reads again, so that no failure goes unseen.
@@ -64,7 +49,7 @@ void ActiveSoundKeeper::tick(core::Instant<core::ms> now)
     store_.tick(now);
 }
 
-// uses-cert: stamp GOLD FA9F-99DE-D29E-28F4
+// uses-cert: stamp GOLD CC07-0BF2-D923-231C
 void ActiveSoundKeeper::offer(
     const dsp::ActiveSoundState& state, core::Instant<core::ms> now)
 {
@@ -82,13 +67,13 @@ void ActiveSoundKeeper::offer(
     static_cast<void>(store_.take(state, now));
 }
 
-// uses-cert: stamp GOLD 4267-B4DE-A143-DCFC
+// uses-cert: stamp GOLD 734E-45CE-F84B-2B38
 boot::SectionName ActiveSoundKeeper::name() const
 {
     return boot::SectionName::fixed(kSoundPartName);
 }
 
-// uses-cert: stamp GOLD 087D-0A6C-1C1F-F273
+// uses-cert: stamp GOLD C781-72EB-2AE1-0005
 std::optional<boot::SectionValue> ActiveSoundKeeper::renderValue() const
 {
     const ActiveSoundStatus status = store_.status();
@@ -98,8 +83,7 @@ std::optional<boot::SectionValue> ActiveSoundKeeper::renderValue() const
     json.addText(kSoundWriteField,
         kActiveWriteWords[static_cast<std::size_t>(status.write)]);
     json.addText(kSoundRecordsField, recordsWord(records_.worst()));
-    addClosedInput(json, snapshot_.sound());
-    json.addLiteral(kSoundLongestField, longestObject(snapshot_.longest()));
+    addWithheldInput(json, snapshot_.sound());
     return boot::sectionValueOrNone(json.str());
 }
 
