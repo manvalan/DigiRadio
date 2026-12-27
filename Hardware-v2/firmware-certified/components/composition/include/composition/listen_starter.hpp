@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD7E-B6ED-4660-23F5
+// uses-cert: stamp-file GOLD 3338-FEF0-309F-F5BC
 /// @file
 /// A listening command with the analog domain off switches it on; the
 /// preference to listen is stored once the domain has come up.
@@ -43,7 +43,7 @@ struct ListenPorts {
 /// Starts the listening for the routes. The requested station is only
 /// recorded: the resume of the saved state tunes it when the domain is up.
 /// Routes call it from their task, tick() runs on the services task.
-// uses-cert: stamp GOLD 98C0-E4E6-68A8-1C1F
+// uses-cert: stamp GOLD 8038-0043-88AA-27D9
 class ListenStarter final : public api::IListenStart,
                             public core::IPeriodic {
 public:
@@ -76,10 +76,17 @@ public:
     void tick(core::Instant<core::ms> now) override;
 
 private:
+    /// The refusals of a play: a pending restart, then a critical battery
+    /// that holds the domain off.
+    [[nodiscard]] std::expected<void, platform::PlatformError> admit()
+        const noexcept;
+
     /// Where the domain stands, switching it on when it is off, as POST
-    /// /api/analog/on does, and not again while it settles.
+    /// /api/analog/on does, and not again while it settles. While it is
+    /// starting, the station is kept and the domain awaited.
     [[nodiscard]] std::expected<api::ListenStart, platform::PlatformError>
-    raise(commands::Channel channel, core::Instant<core::ms> now);
+    raise(const std::optional<svc::TuneTarget>& target,
+          commands::Channel channel, core::Instant<core::ms> now);
 
     /// Keeps the station and waits for the domain to come up.
     void expect(const std::optional<svc::TuneTarget>& target,
