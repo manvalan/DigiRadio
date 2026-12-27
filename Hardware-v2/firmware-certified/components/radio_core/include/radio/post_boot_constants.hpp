@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6121-7970-8360-83B0
+// uses-cert: stamp-file GOLD C1FF-BA08-73AB-6DD1
 /// @file
 /// Settings the plan gives the running application. Source: legacy driver
 /// Si4684Driver.cpp, configureAfterBoot (lines 572 to 733). Page numbers are
@@ -21,10 +21,10 @@ constexpr KiloHertz kSeekBottom{kFmBandBottomKhz};
 constexpr KiloHertz kSeekTop{kFmBandTopKhz};
 constexpr KiloHertz kSeekStep{50};
 
-/// Valid station thresholds (legacy lines 101 to 104; chip defaults are
-/// 17 dBuV, AN649 p. 87, and 10 dB, p. 88).
-constexpr DbMicroVolt kValidRssiThreshold{5};
-constexpr Decibel kValidSnrThreshold{3};
+/// Valid station thresholds: the chip defaults (fm_constants.hpp), not
+/// the legacy 5 dBuV and 3 dB (legacy lines 101 to 104).
+constexpr DbMicroVolt kValidRssiThreshold{kFmSeekRssiDbuv};
+constexpr Decibel kValidSnrThreshold{kFmSeekSnrDb};
 
 /// RDS groups before the interrupt (legacy line 672). With
 /// FM_RDS_CONFIG (0x3C02, tolerances of blocks B and C/D at 2) these are

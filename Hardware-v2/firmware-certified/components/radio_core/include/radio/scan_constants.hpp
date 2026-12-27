@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 322A-2FA9-24FD-5D28
+// uses-cert: stamp-file GOLD 3815-E322-9CDD-5D30
 /// @file
 /// Numbers of seek and scan. Nothing else in the scan code holds one.
 #pragma once
@@ -29,10 +29,6 @@ constexpr std::uint8_t kScanLimitMax = 255;
 /// The defaults of that count, as the legacy firmware.
 constexpr std::uint8_t kScanDefaultFmSteps = 45;
 constexpr std::uint8_t kScanDefaultDabSteps = 38;
-
-/// Lowest signal of an FM station in the list (legacy), in dBuV and dB.
-constexpr std::int8_t kScanMinRssiDbuv = 5;
-constexpr std::int8_t kScanMinSnrDb = 10;
 
 /// Lowest quality of the fast information channel of a DAB ensemble.
 constexpr std::int32_t kScanMinFicPercent = 35;

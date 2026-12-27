@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08B5-9E8B-B82B-B829
+// uses-cert: stamp-file GOLD 9C6E-F979-0E75-4F3A
 /// @file
 /// SET_PROPERTY frames of the table "Proprieta dopo il BOOT" of the design,
 /// transcribed from that table, not from the code: opcode, zero, id and
@@ -15,7 +15,8 @@ namespace radio_test {
 using PropertyFrame = std::array<std::uint8_t, 6>;
 
 /// FM: interrupts, FM rows, audio. Unlike the legacy driver, 0x1712 is 0:
-/// the front end switch open, the FM default of the datasheet.
+/// the front end switch open, the FM default of the datasheet; 0x3202 and
+/// 0x3204 are the chip defaults 17 and 10, not the legacy 5 and 3.
 constexpr std::array<PropertyFrame, 20> kFmFrames = {{
     {0x13, 0x00, 0x00, 0x00, 0x01, 0x00},
     {0x13, 0x00, 0x01, 0x00, 0x01, 0x00},
@@ -28,8 +29,8 @@ constexpr std::array<PropertyFrame, 20> kFmFrames = {{
     {0x13, 0x00, 0x02, 0x3C, 0xA1, 0x00},
     {0x13, 0x00, 0x01, 0x3C, 0x01, 0x00},
     {0x13, 0x00, 0x00, 0x39, 0x01, 0x00},
-    {0x13, 0x00, 0x02, 0x32, 0x05, 0x00},
-    {0x13, 0x00, 0x04, 0x32, 0x03, 0x00},
+    {0x13, 0x00, 0x02, 0x32, 0x11, 0x00},
+    {0x13, 0x00, 0x04, 0x32, 0x0A, 0x00},
     {0x13, 0x00, 0x00, 0x02, 0x00, 0x00},
     {0x13, 0x00, 0x02, 0x02, 0x70, 0x18},
     {0x13, 0x00, 0x01, 0x02, 0x80, 0xBB},
@@ -67,11 +68,12 @@ constexpr std::array<PropertyFrame, 23> kDabFrames = {{
 }};
 
 /// FM_VALID_RSSI_THRESHOLD and FM_VALID_SNR_THRESHOLD (AN649 p. 87-88),
-/// and the values the plan gives them.
+/// and the values the plan gives them: the chip defaults, 17 dBuV and
+/// 10 dB.
 constexpr std::uint16_t kValidRssiId = 0x3202;
 constexpr std::uint16_t kValidSnrId = 0x3204;
-constexpr std::uint16_t kSeekRssiDbuv = 5;
-constexpr std::uint16_t kSeekSnrDb = 3;
+constexpr std::uint16_t kSeekRssiDbuv = 17;
+constexpr std::uint16_t kSeekSnrDb = 10;
 
 /// DAB_EVENT_MIN_SVRLIST_PERIOD and _RECONFIG (AN649 p. 236-238), in
 /// units of 100 ms, and the value the plan gives both.

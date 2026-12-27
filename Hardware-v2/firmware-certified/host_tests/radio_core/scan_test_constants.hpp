@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C7A-1551-E3A1-446C
+// uses-cert: stamp-file GOLD A9D2-8A64-AD47-90F9
 /// @file
 /// Values of the scan tests.
 #pragma once
@@ -101,10 +101,10 @@ constexpr std::uint8_t kWeakerSnr = 20;
 constexpr std::uint8_t kTooLowSnr = 5;
 constexpr std::size_t kApartUnits = 20;
 
-/// The weakest station the FM list keeps, and one step below each of its
-/// two thresholds, in dBuV and dB.
-constexpr std::uint8_t kListEdgeRssi = 5;
-constexpr std::uint8_t kBelowEdgeRssi = 4;
+/// The weakest station the FM list keeps, the thresholds of the seek, and
+/// one step below each of them, in dBuV and dB.
+constexpr std::uint8_t kListEdgeRssi = 17;
+constexpr std::uint8_t kBelowEdgeRssi = 16;
 constexpr std::uint8_t kListEdgeSnr = 10;
 constexpr std::uint8_t kBelowEdgeSnr = 9;
 
