@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A08B-246C-6D31-C783
+// uses-cert: stamp-file GOLD 5780-EBCE-3410-FCA7
 /// @file
 /// Host tests of the pausing sleep port: the order of the prepare, the
 /// time each pause may take, and the way back only by a restart on a
@@ -28,28 +28,30 @@ bool called(const Calls& log, const std::string& call)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 021F-869D-EE0C-2921
-TEST(PausingSleepPort, PrepareQuietsTheChipThenPausesBleThenTheNetwork)
+/// The pauses first, the chip last, so that the task stays watched while
+/// it waits (Architetto, 27/12).
+// uses-cert: stamp GOLD 2B39-EC13-E31A-95F1
+TEST(PausingSleepPort, PreparePausesBleThenTheNetworkThenQuietsTheChip)
 {
     PausingRig rig;
 
     EXPECT_TRUE(rig.port.prepare());
 
-    EXPECT_EQ(rig.log, (Calls{"quiet", "ble pause", "net pause"}));
+    EXPECT_EQ(rig.log, (Calls{"ble pause", "net pause", "quiet"}));
     EXPECT_EQ(rig.delay.waited, core::Delay<core::ms>{0});
 }
 
-// uses-cert: stamp GOLD CA74-97CE-2845-514A
-TEST(PausingSleepPort, AQuietThatFailsPausesNothing)
+// uses-cert: stamp GOLD 8151-9BAB-20EC-B593
+TEST(PausingSleepPort, AQuietThatFailsFailsThePrepare)
 {
     PausingRig rig;
     rig.chip.quietFails = std::unexpected{PlatformError::Driver};
 
     EXPECT_EQ(rig.port.prepare(), rig.chip.quietFails);
-    EXPECT_EQ(rig.log, Calls{"quiet"});
+    EXPECT_EQ(rig.log, (Calls{"ble pause", "net pause", "quiet"}));
 }
 
-// uses-cert: stamp GOLD 100D-5309-063E-AE5E
+// uses-cert: stamp GOLD 5615-3865-1FB4-A55C
 TEST(PausingSleepPort, ABlePauseThatNeverComesFailsWithinItsTime)
 {
     PausingRig rig;
@@ -59,7 +61,7 @@ TEST(PausingSleepPort, ABlePauseThatNeverComesFailsWithinItsTime)
 
     ASSERT_FALSE(prepared);
     EXPECT_EQ(prepared.error(), PlatformError::Timeout);
-    EXPECT_EQ(rig.log, (Calls{"quiet", "ble pause"}));
+    EXPECT_EQ(rig.log, Calls{"ble pause"});
     EXPECT_EQ(rig.delay.waited, power::kBlePauseWait);
 }
 
@@ -78,7 +80,7 @@ TEST(PausingSleepPort, ANetworkPauseThatNeverComesFailsWithinItsTime)
 
 /// Condition 3: after a stuck pause of BLE the way back is a restart, and
 /// no stack runs again while the radio is awake.
-// uses-cert: stamp GOLD B159-40FC-EF5E-684F
+// uses-cert: stamp GOLD 7998-B6D2-6052-B6DF
 TEST(PausingSleepPort, AfterAStuckBlePauseTheWayBackOnlyRestarts)
 {
     PausingRig rig;
@@ -87,11 +89,11 @@ TEST(PausingSleepPort, AfterAStuckBlePauseTheWayBackOnlyRestarts)
 
     EXPECT_TRUE(rig.port.resume());
 
-    EXPECT_EQ(rig.log, (Calls{"quiet", "ble pause", "wake", "restart"}));
+    EXPECT_EQ(rig.log, (Calls{"ble pause", "wake", "restart"}));
 }
 
 /// Condition 3, the same for the network.
-// uses-cert: stamp GOLD 9FE9-9DAB-85E3-ABE3
+// uses-cert: stamp GOLD 59BE-DF10-56B5-A07C
 TEST(PausingSleepPort, AfterAStuckNetworkPauseTheWayBackOnlyRestarts)
 {
     PausingRig rig;
@@ -100,8 +102,7 @@ TEST(PausingSleepPort, AfterAStuckNetworkPauseTheWayBackOnlyRestarts)
 
     EXPECT_TRUE(rig.port.resume());
 
-    EXPECT_EQ(rig.log, (Calls{"quiet", "ble pause", "net pause", "wake",
-                              "restart"}));
+    EXPECT_EQ(rig.log, (Calls{"ble pause", "net pause", "wake", "restart"}));
 }
 
 /// Condition 1: the image is read again in resume; one not confirmed is
