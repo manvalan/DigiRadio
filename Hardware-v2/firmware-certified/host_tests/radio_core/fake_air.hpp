@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B8C-DDE8-8DA4-8832
+// uses-cert: stamp-file GOLD 9936-3DAF-898A-D229
 /// @file
 /// The programmed bands a test puts behind the chip.
 #pragma once
@@ -9,11 +9,12 @@
 #include "fake_band.hpp"
 #include "fake_band_rds.hpp"
 #include "fake_dab_band.hpp"
+#include "fake_property_register.hpp"
 
 namespace radio_test {
 
 /// Commands go to every band set; the first that answers a query wins.
-// uses-cert: stamp GOLD 02CA-EB9D-0332-7C31
+// uses-cert: stamp GOLD 21C4-1565-A9D0-7B13
 struct FakeAir {
     /// The FM band, null without one.
     FakeBand* fm = nullptr;
@@ -21,9 +22,11 @@ struct FakeAir {
     FakeDabBand* dab = nullptr;
     /// The RDS of the FM band, null without one.
     FakeBandRds* rds = nullptr;
+    /// The properties the chip holds, null when not kept.
+    FakePropertyRegister* properties = nullptr;
 
     /// Takes the command the chip was written.
-    // uses-cert: stamp GOLD 54AD-FE03-F8A5-3C65
+    // uses-cert: stamp GOLD 7CEC-4C78-97D7-8DFC
     void note(std::span<const std::uint8_t> out) const
     {
         if (fm != nullptr) {
@@ -31,6 +34,9 @@ struct FakeAir {
         }
         if (dab != nullptr) {
             dab->note(out);
+        }
+        if (properties != nullptr) {
+            properties->note(out);
         }
     }
 
