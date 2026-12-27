@@ -28,7 +28,7 @@
       "gold": 4746
     },
     "function": {
-      "gold": 18440
+      "gold": 18442
     }
   },
   "failures": {},
@@ -227577,11 +227577,11 @@
       "language": "javascript",
       "lines": [
         2,
-        188
+        190
       ],
-      "sha256": "6415594f73dec0fd546f01ac4edb163d0310bc2730005cfd595029242a7ca7b8",
+      "sha256": "97afa6fc5a99e00da5d9f0f5f21a70f023d33749650efbfe1bca2584e9956d25",
       "metrics": {
-        "length_lines": 187,
+        "length_lines": 189,
         "max_line_width": 80,
         "todo_count": 0
       },
@@ -227589,7 +227589,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "FE62-149A-5607-F3BD",
+      "stamp": "0C91-2433-83ED-B23D",
       "children": []
     },
     {
@@ -623483,11 +623483,11 @@
       "language": "javascript",
       "lines": [
         2,
-        233
+        247
       ],
-      "sha256": "1c8a2c7d3b57e15ed19fd65631b067fb24afde954847def26f2b3cd77c014a63",
+      "sha256": "8ab58c00ad3a4ac8d2c619fc1f22acec847e1a1617b86a237f03bd915ff41d01",
       "metrics": {
-        "length_lines": 193,
+        "length_lines": 205,
         "max_line_width": 77,
         "todo_count": 0
       },
@@ -623495,7 +623495,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A228-7B0C-A35A-3C06",
+      "stamp": "3CE4-6A79-89E5-4EFA",
       "children": [
         {
           "kind": "function",
@@ -623870,6 +623870,58 @@
             82,
             83
           ],
+          "sha256": "5cf78ed083afe5867944eb43b0b4f64197c4823a4a4fa6488997c0e669ae0104",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 2,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "27A1-2C74-FB71-FA3E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#15",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            79,
+            90
+          ],
+          "sha256": "dc07fafaaa09ccc3657994e91bc74a32f7bb24dd78d5aebdb32b251f71b51313",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 11,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ACC7-7C41-EDE0-A974",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#16",
+          "path": "host_tests/js/radio_api.test.js",
+          "language": "javascript",
+          "lines": [
+            96,
+            97
+          ],
           "sha256": "e777b72f32ce5b446e2a2888b66f083964a7e2cc604da7f389ed2c562d5ec99a",
           "metrics": {
             "cyclomatic_complexity": 1,
@@ -623884,17 +623936,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5802-3556-F1D8-6A7C",
+          "stamp": "4090-FEC1-A36B-B273",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#15",
+          "name": "(anonymous)#17",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            79,
-            88
+            93,
+            102
           ],
           "sha256": "b7a7899226a479e36e51b821392ead4cd8ff8547a56497b42751b508afdb3268",
           "metrics": {
@@ -623910,17 +623962,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CC66-6FEF-C606-0084",
+          "stamp": "802B-D739-415D-584B",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#16",
+          "name": "(anonymous)#18",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            95,
-            95
+            109,
+            109
           ],
           "sha256": "be034aa61eccaee261e33a4a71f0c4e61576777b4cc4d5f073298288ebaf8dbb",
           "metrics": {
@@ -623936,17 +623988,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0B91-1DD1-4622-9D92",
+          "stamp": "E7D8-9FD8-30D5-C8E4",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#17",
+          "name": "(anonymous)#19",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            91,
-            102
+            105,
+            116
           ],
           "sha256": "55b2e95e0f769b8fad126a52ba7163c0056cc4560f41e744aee8cf0935897532",
           "metrics": {
@@ -623962,17 +624014,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4758-6043-175B-6CA0",
+          "stamp": "D9C7-50DC-5B96-9B46",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#18",
+          "name": "(anonymous)#20",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            108,
-            108
+            122,
+            122
           ],
           "sha256": "a26c25ff592298d93eb6de1b20760de06237713559c5d32d03b82563a56d0d4e",
           "metrics": {
@@ -623988,17 +624040,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CA39-D26A-C0F1-3159",
+          "stamp": "56DA-9752-EC99-E2AF",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#19",
+          "name": "(anonymous)#21",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            105,
-            113
+            119,
+            127
           ],
           "sha256": "7388375ba8938ebad46abefb7c89eb2cf3b51daa84dcd07a1b6beaea80b41d5f",
           "metrics": {
@@ -624014,17 +624066,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "92F8-3D41-0FE3-E65D",
+          "stamp": "4D72-EAB8-CB22-26FE",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#20",
+          "name": "(anonymous)#22",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            118,
-            118
+            132,
+            132
           ],
           "sha256": "4ebdc17f3a99b5feabfe7335a7ad8c0ba50bb80b78b7a50ead151fb586cc7c34",
           "metrics": {
@@ -624040,17 +624092,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "36DD-8F53-3640-AA2B",
+          "stamp": "4114-3AA3-B63B-574E",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#21",
+          "name": "(anonymous)#23",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            116,
-            123
+            130,
+            137
           ],
           "sha256": "fd5da8c59c711149648a6563256fbf3039d4227828c69e84ecc1bfe2462cfb26",
           "metrics": {
@@ -624066,17 +624118,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1698-F29C-4AA6-35CF",
+          "stamp": "5C20-3AC4-D1E8-5CE5",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#22",
+          "name": "(anonymous)#24",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            131,
-            131
+            145,
+            145
           ],
           "sha256": "aaa9051943096eb93b3239a73226bc446ad62d7ac9b3f52cbd6e852aaf832feb",
           "metrics": {
@@ -624092,17 +624144,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4624-CD9E-842A-C9DA",
+          "stamp": "41BF-68F9-F1FA-FDC7",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#23",
+          "name": "(anonymous)#25",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            129,
-            132
+            143,
+            146
           ],
           "sha256": "93ccd5cc820ac04136a93a6cc9f0836df11a8999be352adb7227e45194fa6400",
           "metrics": {
@@ -624118,7 +624170,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9A82-B0D6-372B-5DF5",
+          "stamp": "FA0F-66F8-9B6D-B268",
           "children": []
         },
         {
@@ -624127,8 +624179,8 @@
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            129,
-            132
+            143,
+            146
           ],
           "sha256": "93ccd5cc820ac04136a93a6cc9f0836df11a8999be352adb7227e45194fa6400",
           "metrics": {
@@ -624149,12 +624201,12 @@
         },
         {
           "kind": "function",
-          "name": "(anonymous)#24",
+          "name": "(anonymous)#26",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            126,
-            137
+            140,
+            151
           ],
           "sha256": "da345d7a7bc9a631247029c2bdf0b95b0443c45643af7741f9d04055914ed1dd",
           "metrics": {
@@ -624170,7 +624222,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8A99-16F4-0AB2-3B66",
+          "stamp": "C06E-FFDE-CD3F-802A",
           "children": []
         },
         {
@@ -624179,8 +624231,8 @@
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            143,
-            146
+            157,
+            160
           ],
           "sha256": "3cdf2c37b7f4736aa2eac25f1fad90290a7432da1984b961aea222a5c734929c",
           "metrics": {
@@ -624201,12 +624253,12 @@
         },
         {
           "kind": "function",
-          "name": "(anonymous)#25",
+          "name": "(anonymous)#27",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            153,
-            153
+            167,
+            167
           ],
           "sha256": "61efc5aa4976ec231ca017fbb67618c181d549be73ca213f6b89913d1d616e00",
           "metrics": {
@@ -624222,17 +624274,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "07C7-7AA2-AFDB-58B3",
+          "stamp": "E1A4-D8B1-4F05-4C7B",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#26",
+          "name": "(anonymous)#28",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            140,
-            159
+            154,
+            173
           ],
           "sha256": "3b45f13f18bae68ed0501b4393a7ef691a4ac3c0a8f763c1f7b07e6c577447ed",
           "metrics": {
@@ -624248,17 +624300,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9EEF-8A38-DB67-09C1",
+          "stamp": "DD90-ECBA-7AE7-FB6A",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#27",
+          "name": "(anonymous)#29",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            162,
-            170
+            176,
+            184
           ],
           "sha256": "cfb9ec4f1f4c0d787a4e81094e4e1e4a430405b9d7bf3e9e231f9c8b76154dc1",
           "metrics": {
@@ -624274,17 +624326,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "691C-47DB-BCCA-ABFD",
+          "stamp": "3846-69F2-824F-63B4",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#28",
+          "name": "(anonymous)#30",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            179,
-            181
+            193,
+            195
           ],
           "sha256": "aa0b84f6a89625af7ada944ef673bcb314d2aab62b14db7df5740bc7df6143ef",
           "metrics": {
@@ -624300,7 +624352,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6314-6DC6-1561-8215",
+          "stamp": "13BF-4CB2-D529-1B4C",
           "children": []
         },
         {
@@ -624309,8 +624361,8 @@
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            174,
-            183
+            188,
+            197
           ],
           "sha256": "e3211d687b331b94d36913da0b9dc74a308a341017ac89f9f866140a51b99cf5",
           "metrics": {
@@ -624331,12 +624383,12 @@
         },
         {
           "kind": "function",
-          "name": "(anonymous)#29",
+          "name": "(anonymous)#31",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            186,
-            195
+            200,
+            209
           ],
           "sha256": "e361446e72f88c505c937fccb524496a9642fd9a490f25909f40fa001a1e5481",
           "metrics": {
@@ -624352,17 +624404,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BBBD-B28D-C223-A88B",
+          "stamp": "D2BA-9B7A-2959-6A27",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#30",
+          "name": "(anonymous)#32",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            205,
-            207
+            219,
+            221
           ],
           "sha256": "2bea72605825ee0145bc79e1e521cc2e7771e79d19ffffccb8cdfa13d29f33f5",
           "metrics": {
@@ -624378,17 +624430,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "27EB-047E-4AD1-8F88",
+          "stamp": "588D-7F2E-EA51-1875",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#31",
+          "name": "(anonymous)#33",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            205,
-            207
+            219,
+            221
           ],
           "sha256": "2bea72605825ee0145bc79e1e521cc2e7771e79d19ffffccb8cdfa13d29f33f5",
           "metrics": {
@@ -624404,17 +624456,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "131D-D745-959D-D93E",
+          "stamp": "64FA-BB1C-D7AA-0A87",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#32",
+          "name": "(anonymous)#34",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            198,
-            214
+            212,
+            228
           ],
           "sha256": "0df52311fc625cd76c7774ad2e6077e0a8bcccc2993a7eca1ace362a017cc890",
           "metrics": {
@@ -624430,17 +624482,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D03B-7361-AE26-A942",
+          "stamp": "E3FB-6D91-C42B-8470",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#33",
+          "name": "(anonymous)#35",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            223,
-            225
+            237,
+            239
           ],
           "sha256": "f0c6afcad135c5919529c076d8264d3915f3c91afc902ac45e5d31637d03464f",
           "metrics": {
@@ -624456,17 +624508,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6596-AE45-799C-C664",
+          "stamp": "174A-F255-530B-4DBC",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#34",
+          "name": "(anonymous)#36",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            223,
-            225
+            237,
+            239
           ],
           "sha256": "f0c6afcad135c5919529c076d8264d3915f3c91afc902ac45e5d31637d03464f",
           "metrics": {
@@ -624482,17 +624534,17 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9EE8-C199-D185-C4A7",
+          "stamp": "B0AC-486A-EC84-A2A0",
           "children": []
         },
         {
           "kind": "function",
-          "name": "(anonymous)#35",
+          "name": "(anonymous)#37",
           "path": "host_tests/js/radio_api.test.js",
           "language": "javascript",
           "lines": [
-            217,
-            233
+            231,
+            247
           ],
           "sha256": "c66709be41eafdeb525ddf135c650aeadd3b29ca6545aee60f131f810b28c6a2",
           "metrics": {
@@ -624508,7 +624560,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C0E2-A29D-8462-91DF",
+          "stamp": "28E8-51C4-9301-1235",
           "children": []
         }
       ]
@@ -871575,5 +871627,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "3686-D66F-502C-57B2"
+  "certificate_id": "F83C-4CC2-F66D-9C87"
 }
