@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9DB-6B74-1292-8F5C
+// uses-cert: stamp-file GOLD 21CE-2179-14F1-F407
 /// @file
 /// The steps of the battery shutdown.
 
@@ -37,7 +37,7 @@ bool batfetMayBeOff(ShipState state) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD F6A9-5C20-0875-446E
+// uses-cert: stamp GOLD 2ECC-2160-1F50-560D
 void ShipModeEntry::step(core::Instant<core::ms> now)
 {
     switch (state_) {
@@ -60,7 +60,7 @@ void ShipModeEntry::step(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 4AE8-EC9C-6691-12EA
+// uses-cert: stamp GOLD 0E33-339A-A746-5F05
 void ShipModeEntry::stepIdle(core::Instant<core::ms> now)
 {
     if (!sensors_.battery.holdsAnalog()) {
@@ -77,7 +77,7 @@ void ShipModeEntry::stepIdle(core::Instant<core::ms> now)
     trace_ = ShutdownTrace{.before = bits.value_or(ShipBits{0}),
                            .after = bits.value_or(ShipBits{0})};
     if (!bits) {
-        finish(ShipState::Refused, ShipStep::ReadInput, now);
+        note(ShipState::Refused, ShipStep::ReadInput, now);
         return;
     }
     // The trace comes before any write to the charger.
@@ -86,7 +86,7 @@ void ShipModeEntry::stepIdle(core::Instant<core::ms> now)
     traceNow(now);
 }
 
-// uses-cert: stamp GOLD E7B1-06DF-8D72-0B2C
+// uses-cert: stamp GOLD 1F1A-3577-6C6E-B46D
 bool ShipModeEntry::gatesOpen(core::Instant<core::ms> now) const
 {
     const bool longEnough = times_.critical &&
@@ -96,7 +96,7 @@ bool ShipModeEntry::gatesOpen(core::Instant<core::ms> now) const
     return longEnough && !sensors_.update.inProgress() && !trialStart;
 }
 
-// uses-cert: stamp GOLD D5FD-E0D1-C999-6CF6
+// uses-cert: stamp GOLD F116-FA02-7AA3-6D06
 bool ShipModeEntry::inputGone(core::Instant<core::ms> now)
 {
     const auto input = ports_.charger.readInput();
@@ -111,7 +111,7 @@ bool ShipModeEntry::inputGone(core::Instant<core::ms> now)
     return now - *times_.inputGone >= kShipInputRecheck;
 }
 
-// uses-cert: stamp GOLD 5467-D7E3-9A78-BECE
+// uses-cert: stamp GOLD A4B0-BD19-E868-5127
 bool ShipModeEntry::inputStillGone(core::Instant<core::ms> now)
 {
     const auto input = ports_.charger.readInput();
@@ -119,18 +119,18 @@ bool ShipModeEntry::inputStillGone(core::Instant<core::ms> now)
         return true;
     }
     if (!input) {
-        finish(ShipState::Refused, stepOf(state_), now);
+        note(ShipState::Refused, stepOf(state_), now);
         return false;
     }
     trace_.vbus = VbusPresence::Present;
     if (batfetMayBeOff(state_)) {
         static_cast<void>(ports_.charger.enableBatfet());
     }
-    finish(ShipState::Cancelled, ShipStep::Cancel, now);
+    note(ShipState::Cancelled, ShipStep::Cancel, now);
     return false;
 }
 
-// uses-cert: stamp GOLD 9B4C-EB35-D0B4-F3B7
+// uses-cert: stamp GOLD B7FB-2266-5369-4F5D
 void ShipModeEntry::stepCharger(core::Instant<core::ms> now)
 {
     if (!inputStillGone(now)) {
@@ -138,7 +138,7 @@ void ShipModeEntry::stepCharger(core::Instant<core::ms> now)
     }
     if (state_ == ShipState::Delaying) {
         if (!ports_.charger.armDelay(ShipDelay::Delayed)) {
-            finish(ShipState::Refused, ShipStep::Delay, now);
+            note(ShipState::Refused, ShipStep::Delay, now);
             return;
         }
         state_ = ShipState::Armed;
@@ -150,7 +150,7 @@ void ShipModeEntry::stepCharger(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 6F54-D551-9D70-BEC6
+// uses-cert: stamp GOLD D385-5EDE-1A7A-ADA2
 void ShipModeEntry::cutBatfet(core::Instant<core::ms> now)
 {
     const bool off = ports_.charger.disableBatfet().has_value();
@@ -158,7 +158,7 @@ void ShipModeEntry::cutBatfet(core::Instant<core::ms> now)
     times_.wait = off ? std::optional{now} : std::nullopt;
 }
 
-// uses-cert: stamp GOLD BFB5-1001-F8D5-31E1
+// uses-cert: stamp GOLD 746E-F7D5-7EF7-025A
 void ShipModeEntry::stepRetry(core::Instant<core::ms> now)
 {
     if (!inputStillGone(now)) {
@@ -166,7 +166,7 @@ void ShipModeEntry::stepRetry(core::Instant<core::ms> now)
     }
     if (times_.wait) {
         if (now - *times_.wait >= kShipRetryWait) {
-            finish(ShipState::Refused, ShipStep::Retry, now);
+            note(ShipState::Refused, ShipStep::Retry, now);
         }
         return;
     }
@@ -174,22 +174,22 @@ void ShipModeEntry::stepRetry(core::Instant<core::ms> now)
     const bool cut = ports_.charger.armDelay(ShipDelay::Immediate) &&
         ports_.charger.disableBatfet();
     if (!cut) {
-        finish(ShipState::Refused, ShipStep::Retry, now);
+        note(ShipState::Refused, ShipStep::Retry, now);
     }
 }
 
-// uses-cert: stamp GOLD 95A2-B65D-F31C-4454
-void ShipModeEntry::finish(
-    ShipState final, ShipStep at, core::Instant<core::ms> now)
+// uses-cert: stamp GOLD 07C3-5F28-AE27-03B1
+void ShipModeEntry::note(
+    ShipState state, ShipStep at, core::Instant<core::ms> now)
 {
-    state_ = final;
-    trace_.state = final;
+    state_ = state;
+    trace_.state = state;
     trace_.step = at;
     trace_.after = ports_.charger.readShipBits().value_or(trace_.after);
     traceNow(now);
 }
 
-// uses-cert: stamp GOLD 3EC8-FEDC-9AE5-9665
+// uses-cert: stamp GOLD 8553-FD6A-D02F-F85C
 void ShipModeEntry::traceNow(core::Instant<core::ms> now)
 {
     trace_.sinceBoot = core::truncateTo<core::s>(now.fromOrigin());

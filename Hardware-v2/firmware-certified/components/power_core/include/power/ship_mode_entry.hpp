@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C84-2F76-6335-A435
+// uses-cert: stamp-file GOLD DF31-15E0-63AC-41E6
 /// @file
 /// The sequence of the battery shutdown, without any input or output of
 /// its own (ship-mode-batteria.md, 7).
@@ -51,7 +51,7 @@ struct ShipTimes {
 /// charger is touched and once more with a final outcome: at most two
 /// writes per shutdown. Refused and Cancelled hold until a restart; VBUS
 /// ends Refused. It runs in one task.
-// uses-cert: stamp GOLD 3BC5-B184-15C3-45A5
+// uses-cert: stamp GOLD 8EA6-8EAA-8FE5-9D23
 class ShipModeEntry {
 public:
     /// Takes the ports; touches nothing.
@@ -90,8 +90,8 @@ private:
     /// The second try, then the verdict.
     void stepRetry(core::Instant<core::ms> now);
 
-    /// Ends in a final state, with the trace written once more.
-    void finish(ShipState final, ShipStep at, core::Instant<core::ms> now);
+    /// Goes to the state and writes the trace, REG09 read again.
+    void note(ShipState state, ShipStep at, core::Instant<core::ms> now);
 
     /// Writes the trace as it stands now.
     void traceNow(core::Instant<core::ms> now);
