@@ -1,6 +1,15 @@
+# The trial image composes its routes and its writes; a release composes
+# none (see trial_build.cmake).
+if(DIGIRADIO_TRIAL_RADIO)
+    set(digiradio_trial_source "trial_wiring.cpp")
+else()
+    set(digiradio_trial_source "trial_absent.cpp")
+endif()
+
 idf_component_register(
     SRCS
         "app_main.cpp"
+        "${digiradio_trial_source}"
         "wiring.cpp" "health_wiring.cpp"
         "roaming_side.cpp"
         "maintenance_wiring.cpp"

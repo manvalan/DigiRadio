@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E70C-F9BF-4F8D-67CC
+// uses-cert: stamp-file GOLD 5F44-704F-9CDC-6D83
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -308,13 +308,16 @@ struct RadioScanFront {
     radio_api::RadioScanAdapter ports;
 };
 
-/// The ports that only read what the radio left.
-// uses-cert: stamp GOLD 3BB3-7AC2-C968-A376
+/// The ports that only read what the radio left, and the queue for a port
+/// composed outside the stack.
+// uses-cert: stamp GOLD 426B-F1B3-D5FE-58B5
 struct RadioReaders {
     /// The reception and its score.
     radio_api::SignalMeterAdapter signal;
     /// The pictures of the slideshow.
     radio_api::SlideStoreAdapter slides;
+    /// The queue of the radio task, for the port of the trial image.
+    radio_api::IRadioCommandQueue& queue;
 };
 
 /// The ports of the HTTP layer besides the scans.
@@ -344,7 +347,7 @@ struct FrontSeams {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD D971-E12C-4311-4C52
+// uses-cert: stamp GOLD AEFE-F2D9-BCF9-E9C6
 struct RadioFront {
     /// Over the service and the seams of the board.
     RadioFront(radio::RadioService& service, RadioPace& pace,

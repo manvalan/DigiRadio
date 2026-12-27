@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD 8E5A-7A79-0C43-B2C9
+// uses-cert: stamp-file GOLD 32CD-B6CB-664F-EE02
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
+#include "trial_wiring.hpp"
 
 namespace firmware {
 
@@ -34,13 +35,14 @@ RadioSeamParts::RadioSeamParts(boot_shell::IEspNvsApi& nvs,
 /// The radio reads the analog gate through the same view as the confirm,
 /// and its images on U3 through the reader of the fs side, which runs the
 /// first copy once the volume is mounted, before the services task starts.
-// uses-cert: stamp GOLD 933D-430C-2A0C-7603
+// uses-cert: stamp GOLD 6ABA-0340-9DB6-D52E
 RadioSide::RadioSide(const ServicesParts& parts, const ServicesViews& views,
                      FsSide& fs)
     : seams(parts.storage.nvs, parts.platform.memory.eeprom,
             {fs.files.reader, views.power.updatePower}),
       analog(views.analog),
-      diagnosis(parts.link.clock)
+      diagnosis(parts.link.clock),
+      trial(makeTrialSlot())
 {
     fs.hook(seams.images.mirror);
 }
@@ -159,12 +161,13 @@ radio_shell::RadioSystemSeams radioSystemOf(Board& board)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3A28-9F84-48A9-7341
+// uses-cert: stamp GOLD 613B-216D-5930-9832
 void startRadio(Board& board)
 {
     RadioSide& radio = board.services.radio;
     radio.stack.emplace(radioBoardOf(board.services, board.base.platform),
-                        radioSystemOf(board));
+                        radioSystemOf(board), nullptr,
+                        trialWrites(radio.trial));
     static_cast<void>(radio.stack->start());
     radio.late.tuner.attach(radio.stack->tuner());
     radio.late.scan.attach(radio.stack->sweeps());

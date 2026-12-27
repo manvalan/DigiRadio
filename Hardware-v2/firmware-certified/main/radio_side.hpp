@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 77EF-C1F4-3F9D-BCCA
+// uses-cert: stamp-file GOLD 3E31-D320-081D-ABA0
 /// @file
 /// The radio side of the services: its IDF seams, its records, the first
 /// copy of its images to U3 and the stack the start builds.
 #pragma once
 
+#include "trial_wiring.hpp"
 #include <optional>
 
 #include "boot/analog_view.hpp"
@@ -112,7 +113,7 @@ struct RadioLatePorts {
 /// The radio: its seams, the answers the board gives it, the tuner and scan
 /// ports the routes are built over, and the stack, built by the start once
 /// the NVS and the EEPROM bus are ready.
-// uses-cert: stamp GOLD ABA8-254E-9CEA-0C68
+// uses-cert: stamp GOLD 5D49-C682-9268-818B
 struct RadioSide {
     /// Builds the seams and the ports, and gives the first copy of the
     /// images to the fs side as its mounted work; the stack is not built.
@@ -132,6 +133,8 @@ struct RadioSide {
     diag::RadioChecks diagnosis;
     /// The radio, from the start on.
     std::optional<radio_shell::RadioStack> stack;
+    /// The parts of the trial image; empty in a release.
+    TrialSlot trial;
 };
 
 }  // namespace firmware

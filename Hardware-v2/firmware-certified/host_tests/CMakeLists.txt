@@ -4520,6 +4520,22 @@ endforeach()
 set_tests_properties(test_site_release test_site_http
     PROPERTIES WILL_FAIL TRUE)
 
+# The trial image of the Si4684 is refused outside a test build, and its
+# version ends in -prova; the release keeps the version as it is.
+set(trial_build ${CMAKE_CURRENT_SOURCE_DIR}/../main/trial_build.cmake)
+foreach(case "off;OFF;OFF;v0.14.2" "trial;ON;ON;v0.14.2-prova"
+        "release;ON;OFF;v0.14.2-prova" "wrong;ON;ON;v0.14.2")
+    list(GET case 0 name)
+    list(GET case 1 trial)
+    list(GET case 2 build)
+    list(GET case 3 expect)
+    add_test(NAME trial_build_${name}
+        COMMAND ${CMAKE_COMMAND} "-DTRIAL=${trial}" "-DTEST_BUILD=${build}"
+            "-DBASE=v0.14.2" "-DEXPECT=${expect}" -P ${trial_build})
+endforeach()
+set_tests_properties(trial_build_release trial_build_wrong
+    PROPERTIES WILL_FAIL TRUE)
+
 # Setup access point, the logic (AP-N1 to AP-N5). Block of its own: the web
 # part (AP-N8, AP-N9) has another.
 add_library(setup_ap_policy

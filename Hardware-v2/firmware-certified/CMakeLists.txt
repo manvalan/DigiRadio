@@ -24,6 +24,19 @@ endif()
 set(EXTRA_COMPONENT_DIRS "${DIGIRADIO_MDNS}" "${DIGIRADIO_LITTLEFS}")
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+
+# The trial image of the Si4684 settings: see main/trial_build.cmake. Off,
+# the build is the one of the release, version.txt untouched.
+option(DIGIRADIO_TRIAL_RADIO "Trial image of the Si4684, never released" OFF)
+include(main/trial_build.cmake)
+digiradio_check_trial("${DIGIRADIO_TRIAL_RADIO}" "${DIGIRADIO_TEST_BUILD}")
+if(DIGIRADIO_TRIAL_RADIO)
+    file(STRINGS "${CMAKE_SOURCE_DIR}/version.txt" digiradio_base_version
+         LIMIT_COUNT 1)
+    digiradio_trial_version("${digiradio_base_version}" ON PROJECT_VER)
+    idf_build_set_property(COMPILE_DEFINITIONS "DIGIRADIO_TRIAL_RADIO=1"
+                           APPEND)
+endif()
 project(digiradio_certified)
 include(cmake/ToolchainGuard.cmake)
 digiradio_require_idf_version()

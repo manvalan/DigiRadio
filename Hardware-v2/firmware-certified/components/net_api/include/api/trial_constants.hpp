@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15A0-A8FC-01C6-2BED
+// uses-cert: stamp-file GOLD 3B70-9EFC-3C44-116D
 /// @file
 /// Paths, names and limits of the routes of the trial image of the
 /// Si4684. Data only.
@@ -20,6 +20,10 @@ constexpr char kTrialPropertyPath[] = "/api/trial/property";
 constexpr char kTrialTestRssiPath[] = "/api/trial/test-rssi";
 constexpr char kTrialStatePath[] = "/api/trial/state";
 constexpr char kTrialFactoryPath[] = "/api/trial/factory";
+
+/// Handlers of the trial routes: GET and PUT property, test-rssi, state,
+/// factory.
+constexpr std::size_t kTrialRouteSlotsUsed = 5;
 
 /// Names of the query and of the members of the bodies.
 constexpr std::string_view kTrialAddrName = "addr";

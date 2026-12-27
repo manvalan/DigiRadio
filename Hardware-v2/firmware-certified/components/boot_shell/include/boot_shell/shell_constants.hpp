@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F13-4AEF-2677-3905
+// uses-cert: stamp-file GOLD A0F3-9EE5-49CC-F1C1
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -75,10 +75,18 @@ constexpr std::size_t kBootRouteCount = 7;
 /// the boot shell does not depend on the application API.
 constexpr std::size_t kApplicationRouteSlots = 105;
 
+/// Slots of the routes of the trial image of the Si4684 (property GET and
+/// PUT, test-rssi, state, factory); none in a release.
+#ifdef DIGIRADIO_TRIAL_RADIO
+constexpr std::size_t kTrialRouteSlots = 5;
+#else
+constexpr std::size_t kTrialRouteSlots = 0;
+#endif
+
 /// Most URI handlers the HTTP server must hold. The ESP-IDF default of 8 is
 /// too small for the boot routes plus the application ones.
 constexpr std::size_t kMaxUriHandlers =
-    kBootRouteCount + kApplicationRouteSlots;
+    kBootRouteCount + kApplicationRouteSlots + kTrialRouteSlots;
 
 /// Longest request body a route that reads one accepts by default,
 /// in bytes. Longer bodies are refused before any byte is kept.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E3D4-B313-9098-31C0
+// uses-cert: stamp-file GOLD 332B-D652-1F42-32DF
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -105,7 +105,7 @@ RadioScanFront::RadioScanFront(RadioMailbox& mailbox, RadioPace& pace,
 {
 }
 
-// uses-cert: stamp GOLD F07D-AB47-AAEC-5482
+// uses-cert: stamp GOLD 26A8-A152-DBB4-41F6
 RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
                        const FrontSeams& seams)
     : mailbox(seams.system.signals, pace.clock),
@@ -120,7 +120,7 @@ RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
                 seams.board.records.antennas},
             radio_api::AfFollowAdapter{following.box, seams.board.analog},
             {radio_api::SignalMeterAdapter{service, seams.board.analog},
-             radio_api::SlideStoreAdapter{programme.slides.shelf}},
+             radio_api::SlideStoreAdapter{programme.slides.shelf}, mailbox},
             radio_api::TunerControlAdapter{
                 adapterPortsOf(*this, service, pace),
                 seams.board.records.antennas,

@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD FF4A-0E33-8B80-0184
+// uses-cert: stamp-file GOLD 8CBB-17EC-D7E8-3EA0
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
 #include "wiring.hpp"
+#include "trial_wiring.hpp"
 
 #include "composition/idf_running_image.hpp"
 
@@ -434,7 +435,7 @@ void runPlatformSteps(Board& board)
 /// network is up. The guard let the boot continue. U3 is looked at before
 /// that task, which watches it. The alert line is made an input first: R11
 /// pulls it up. A failed rejection gets the mute before confirm starts.
-// uses-cert: stamp GOLD BE84-8283-0C18-C411
+// uses-cert: stamp GOLD 93F0-F1CD-79C1-AC11
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -456,7 +457,7 @@ void startServices(Board& board)
     static_cast<void>(services.task.start());
     static_cast<void>(services.upkeep.longWork.worker.start());
     board.supervision.wifi.starter.serveApp(
-        {services.api.server, board.base.maintenance.start.stackStatus});
+        {appListener(board), board.base.maintenance.start.stackStatus});
 }
 
 /// The confirm task, the end of the boot for the analog preset and, from
