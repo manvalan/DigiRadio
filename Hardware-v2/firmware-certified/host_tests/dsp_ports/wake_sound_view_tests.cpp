@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED22-0AE6-D5AC-08C9
+// uses-cert: stamp-file GOLD 56FD-8FA6-5BC4-16C5
 /// @file
 /// Tests of the sound as the wake sequence of an alarm reads it.
 
@@ -167,6 +167,16 @@ TEST(WakeSoundView, TheVolumeIsTheOneReadWhileTheProgramRuns)
 
     ASSERT_TRUE(rig.view.volume());
     EXPECT_EQ(rig.view.volume()->value(), test::kReadTenths);
+}
+
+// uses-cert: stamp GOLD AC25-CB8F-460B-976E
+TEST(WakeSoundView, TheVolumeIsRoundedToTheNearestTenth)
+{
+    SoundRig rig;
+    rig.publish(dsp::DspState::Running, test::kNearAlarmDb);
+
+    ASSERT_TRUE(rig.view.volume());
+    EXPECT_EQ(rig.view.volume()->value(), test::kNearAlarmTenths);
 }
 
 // uses-cert: stamp GOLD 417E-707F-B814-F9FA

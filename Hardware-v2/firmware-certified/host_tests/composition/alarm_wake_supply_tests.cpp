@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A5AE-AFE6-E529-AEE4
+// uses-cert: stamp-file GOLD AC3B-FA94-8D41-AB12
 /// @file
 /// Tests of the supply of the wake sequence over the real analog control.
 
@@ -219,4 +219,18 @@ TEST(AlarmWakeSupply, ADomainSettlingForAPersonStaysThePersons)
               power::PowerOrigin::Command);
     EXPECT_TRUE(rig.supply.release());
     EXPECT_EQ(rig.supply.state(), WakeSupplyState::Settling);
+}
+
+// uses-cert: stamp GOLD B2BF-2FEF-AAFE-9041
+TEST(AlarmWakeSupply, ASecondAlarmLeavesTheRadioTheFirstHandedOver)
+{
+    // Verifica 3 on PR 338: the next alarm fires while the person still
+    // listens to the radio the first one handed over.
+    SupplyRig rig;
+    ASSERT_TRUE(rig.supply.powerOn(kAsked));
+    rig.supply.handOver();
+    ASSERT_TRUE(rig.supply.powerOn(kSettled));
+
+    EXPECT_TRUE(rig.supply.release());
+    EXPECT_EQ(rig.supply.state(), WakeSupplyState::On);
 }

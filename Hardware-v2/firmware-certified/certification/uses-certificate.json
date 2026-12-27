@@ -28,7 +28,7 @@
       "gold": 4849
     },
     "function": {
-      "gold": 18999
+      "gold": 19001
     }
   },
   "failures": {},
@@ -526070,11 +526070,11 @@
       "language": "cpp",
       "lines": [
         2,
-        222
+        235
       ],
-      "sha256": "4cee626f23615dd71c2109bd3296c6439ab90120f2fb3ecd55e9ea94f1a0aeaf",
+      "sha256": "0bd63bf9dfd352960494363ab8d081b31ac4fe7415a3ad00822a83bb52720e5d",
       "metrics": {
-        "length_lines": 203,
+        "length_lines": 216,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -526085,7 +526085,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A5AE-AFE6-E529-AEE4",
+      "stamp": "AC3B-FA94-8D41-AB12",
       "children": [
         {
           "kind": "class",
@@ -526690,6 +526690,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "ACFF-3D0C-9D03-F186",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeSupply,ASecondAlarmLeavesTheRadioTheFirstHandedOver)",
+          "path": "host_tests/composition/alarm_wake_supply_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            224,
+            235
+          ],
+          "sha256": "c92da3a00685004722e811f23e00f42698ef20791add4b0fc80ceaa2cde22b59",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B2BF-2FEF-AAFE-9041",
           "children": []
         }
       ]
@@ -626994,11 +627029,11 @@
       "language": "cpp",
       "lines": [
         2,
-        16
+        22
       ],
-      "sha256": "e471bdaa61e63cd5a05a1176dda4337215c8ede8e7aa8e5a01da4a3fc7247dcc",
+      "sha256": "648e102777a7948a9a7b0739ccdb62b7670391ca34c5e7d226811f40a975763f",
       "metrics": {
-        "length_lines": 15,
+        "length_lines": 21,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -627009,7 +627044,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2194-760B-9595-A0AA",
+      "stamp": "62BB-31BE-5039-946C",
       "children": []
     },
     {
@@ -627019,11 +627054,11 @@
       "language": "cpp",
       "lines": [
         2,
-        192
+        201
       ],
-      "sha256": "7576fe761ed4de5913e992fe7c59f34fb8d1d21e8f3f1bd9952f5c7f52ef4457",
+      "sha256": "aa4f34596f137b2796f824807086b7639e4dedad2f488c145e41b30c9ac4dcbf",
       "metrics": {
-        "length_lines": 176,
+        "length_lines": 185,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -627034,7 +627069,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "ED22-0AE6-D5AC-08C9",
+      "stamp": "56FD-8FA6-5BC4-16C5",
       "children": [
         {
           "kind": "class",
@@ -627468,12 +627503,47 @@
         },
         {
           "kind": "function",
-          "name": "dsp_ports::TEST(WakeSoundView,AVolumeOutOfTheRangeIsBroughtInside)",
+          "name": "dsp_ports::TEST(WakeSoundView,TheVolumeIsRoundedToTheNearestTenth)",
           "path": "host_tests/dsp_ports/wake_sound_view_tests.cpp",
           "language": "cpp",
           "lines": [
             173,
             180
+          ],
+          "sha256": "8e5c17bac626ca135f30401b42ba1ab7842896cd1afa7e0cee216389e3903e18",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AC25-CB8F-460B-976E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp_ports::TEST(WakeSoundView,AVolumeOutOfTheRangeIsBroughtInside)",
+          "path": "host_tests/dsp_ports/wake_sound_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            182,
+            189
           ],
           "sha256": "f18810276cb039283cb256553d96dc45e05baf8e17fe22a691ef7f0dbbb14cfb",
           "metrics": {
@@ -627507,8 +627577,8 @@
           "path": "host_tests/dsp_ports/wake_sound_view_tests.cpp",
           "language": "cpp",
           "lines": [
-            183,
-            190
+            192,
+            199
           ],
           "sha256": "1e3bab5a462c838838455b6dff4a4ce9cd3cd1688db61c3865f26f48659d338e",
           "metrics": {
@@ -896341,5 +896411,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "4DF8-EC01-DD2F-0F64"
+  "certificate_id": "8639-E8B5-3C67-DDAC"
 }
