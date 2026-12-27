@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6E0-71F6-3B00-6CD7
+// uses-cert: stamp-file GOLD C90B-CCD0-FBBD-774F
 /// @file
 /// Host tests of the sleep members of the health and of the reason kept
 /// through the restart (tasto-lungo-sonno.md, P8 and the conditions of
@@ -41,6 +41,38 @@ public:
     std::optional<SleepReturn> kept;
 };
 
+/// A store in RAM, as the retained words of two boots in a row.
+// uses-cert: stamp GOLD 68AE-54E8-C8EC-BAA7
+class RamStore final : public power::IRetainedSleepStore {
+public:
+    /// What is kept.
+    // uses-cert: stamp GOLD B55D-EFD4-B0E1-4064
+    [[nodiscard]] std::optional<RetainedSleep> load() override
+    {
+        return kept;
+    }
+
+    /// Keeps.
+    // uses-cert: stamp GOLD F453-AC2E-1EAA-C6A1
+    [[nodiscard]] platform::PlatformStatus save(
+        const RetainedSleep& words) override
+    {
+        kept = words;
+        return {};
+    }
+
+    /// Forgets.
+    // uses-cert: stamp GOLD 047A-30D6-0ECD-F270
+    [[nodiscard]] platform::PlatformStatus clear() override
+    {
+        kept.reset();
+        return {};
+    }
+
+    /// The words between two boots.
+    std::optional<RetainedSleep> kept;
+};
+
 /// The members as the health writes them for that view and record.
 // uses-cert: stamp GOLD 5BD8-C3AA-2319-FE9E
 std::string textOf(const power::SleepView& view,
@@ -69,11 +101,13 @@ std::string returnText(SleepReturn why)
     return textOf({}, why);
 }
 
-/// A memory left by a previous run with that magic and number.
-// uses-cert: stamp GOLD D8EC-1809-4C24-3E85
-RetainedSleep keptAs(std::uint32_t magic, std::uint8_t value)
+/// A store left by a previous run with that magic and number.
+// uses-cert: stamp GOLD FF0A-636E-9A6A-F566
+RamStore keptAs(std::uint32_t magic, std::uint8_t value)
 {
-    return RetainedSleep{magic, value};
+    RamStore store;
+    store.kept = RetainedSleep{magic, value};
+    return store;
 }
 
 }  // namespace
@@ -134,10 +168,10 @@ TEST(SleepHealth, NamesEveryReturn)
 }
 
 /// Condition 1: copied at the boot, then cleared, and still readable.
-// uses-cert: stamp GOLD 3AC4-CCB4-265A-6ED6
+// uses-cert: stamp GOLD 3ED2-0E6E-66D3-2FD0
 TEST(RetainedSleepRecord, TheNextBootReadsTheReasonAndKeepsShowingIt)
 {
-    RetainedSleep kept{};
+    RamStore kept;
     RetainedSleepRecord{kept}.note(SleepReturn::PrepareFailed);
 
     const RetainedSleepRecord nextBoot{kept};
@@ -147,10 +181,10 @@ TEST(RetainedSleepRecord, TheNextBootReadsTheReasonAndKeepsShowingIt)
     EXPECT_FALSE(RetainedSleepRecord{kept}.lastReturn());
 }
 
-// uses-cert: stamp GOLD 7E9E-8215-9579-DCB6
+// uses-cert: stamp GOLD E7CE-0A05-7660-C991
 TEST(RetainedSleepRecord, ABootWithNothingNotedLeavesNothing)
 {
-    RetainedSleep kept{};
+    RamStore kept;
     {
         const RetainedSleepRecord firstBoot{kept};
         EXPECT_FALSE(firstBoot.lastReturn());
@@ -159,19 +193,19 @@ TEST(RetainedSleepRecord, ABootWithNothingNotedLeavesNothing)
     EXPECT_FALSE(RetainedSleepRecord{kept}.lastReturn());
 }
 
-// uses-cert: stamp GOLD ABB2-B0C6-DACF-DAA0
+// uses-cert: stamp GOLD 6A14-F039-57E6-97A6
 TEST(RetainedSleepRecord, AWrongMagicIsNoReason)
 {
-    RetainedSleep kept = keptAs(power::kSleepRetainedMagic + 1,
+    RamStore kept = keptAs(power::kSleepRetainedMagic + 1,
                                 static_cast<std::uint8_t>(SleepReturn::Slept));
 
     EXPECT_FALSE(RetainedSleepRecord{kept}.lastReturn());
 }
 
-// uses-cert: stamp GOLD 0CAA-3424-BFCF-29F0
+// uses-cert: stamp GOLD 6142-6BE4-DC0C-B19A
 TEST(RetainedSleepRecord, AValueOutOfTheListIsNoReason)
 {
-    RetainedSleep kept = keptAs(
+    RamStore kept = keptAs(
         power::kSleepRetainedMagic,
         static_cast<std::uint8_t>(
             static_cast<std::uint8_t>(power::kLastSleepReturn) + 1));
@@ -179,10 +213,10 @@ TEST(RetainedSleepRecord, AValueOutOfTheListIsNoReason)
     EXPECT_FALSE(RetainedSleepRecord{kept}.lastReturn());
 }
 
-// uses-cert: stamp GOLD 7AB0-4C6B-8319-C6A1
+// uses-cert: stamp GOLD 3F7E-7894-8922-8D6F
 TEST(RetainedSleepRecord, TheLastValueOfTheListIsAReason)
 {
-    RetainedSleep kept =
+    RamStore kept =
         keptAs(power::kSleepRetainedMagic,
                static_cast<std::uint8_t>(power::kLastSleepReturn));
 

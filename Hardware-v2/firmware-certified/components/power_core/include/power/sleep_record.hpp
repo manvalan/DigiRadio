@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D613-2BB1-87EF-1BBA
+// uses-cert: stamp-file GOLD 3868-DEF1-7223-A4A9
 /// @file
 /// The reason of the return from a sleep, kept through the restart
 /// (tasto-lungo-sonno.md, P8, condition 1 of the Architetto on P8).
@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "platform/platform_error.hpp"
 #include "power/sleep_types.hpp"
 
 namespace power {
@@ -36,17 +37,36 @@ struct RetainedSleep {
     std::uint8_t value;
 };
 
-/// The record over the retained memory, which outlives it. At its
-/// construction, once per boot, it copies the kept reason to RAM and only
-/// then clears the memory: the reason stays readable until the next
-/// restart, and a power-on shows none.
-// uses-cert: stamp GOLD 95AA-5CE5-3C82-5709
+/// Where the words that keep the reason live between two boots.
+// uses-cert: stamp GOLD D9A7-6C3B-6CE9-845F
+class IRetainedSleepStore {
+public:
+    /// Implementations are released through this interface.
+    virtual ~IRetainedSleepStore() = default;
+
+    /// The words kept, if any could be read.
+    [[nodiscard]] virtual std::optional<RetainedSleep> load() = 0;
+
+    /// Keeps the words.
+    [[nodiscard]] virtual platform::PlatformStatus save(
+        const RetainedSleep& kept) = 0;
+
+    /// Forgets the words.
+    [[nodiscard]] virtual platform::PlatformStatus clear() = 0;
+};
+
+/// The record over the store, which outlives it. At its construction, once
+/// per boot, it copies the kept reason to RAM and only then clears the
+/// store: the reason stays readable until the next restart, and a
+/// power-on shows none.
+// uses-cert: stamp GOLD 4282-817E-6574-C704
 class RetainedSleepRecord final : public ISleepRecord {
 public:
-    /// Copies the kept reason, then clears the memory.
-    explicit RetainedSleepRecord(RetainedSleep& kept) noexcept;
+    /// Copies the kept reason, then clears the store.
+    explicit RetainedSleepRecord(IRetainedSleepStore& kept) noexcept;
 
-    /// Writes the reason, marked, into the memory.
+    /// Writes the reason, marked, into the store. A write that fails
+    /// leaves the next boot with no reason: it never stops the restart.
     void note(SleepReturn why) noexcept override;
 
     /// The reason copied at the construction.
@@ -54,7 +74,7 @@ public:
         const noexcept override;
 
 private:
-    RetainedSleep& kept_;
+    IRetainedSleepStore& kept_;
     std::optional<SleepReturn> atBoot_;
 };
 
