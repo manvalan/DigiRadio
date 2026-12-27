@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD D3CA-4E86-AC7B-6250
+// uses-cert: stamp-file GOLD 2BFC-C280-CE95-6434
 /// @file
 /// Fake Wi-Fi station seam of the boot-shell tests. Every call is recorded
 /// in order, and the link events are raised by the test itself.
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -56,11 +57,14 @@ struct WifiState {
 };
 
 /// Wi-Fi station seam backed by a WifiState.
-// uses-cert: stamp GOLD 9BA0-F868-8384-7190
+// uses-cert: stamp GOLD F677-49EE-1DE7-7DE8
 class FakeEspWifiApi final : public boot_shell::IEspWifiApi {
 public:
     /// Everything the tests set and read on this fake.
     WifiState state;
+
+    /// Times the address was asked.
+    mutable std::size_t addressAsks = 0;
 
     /// Starts the network interface; the fault, when set, is returned.
     [[nodiscard]] boot_shell::EspResult<void> startStation() override;
