@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E04A-73C8-EE64-AB4B
+// uses-cert: stamp-file GOLD C852-E521-6F31-CD3E
 /// @file
 /// Values of the stack tests of the radio task.
 #pragma once
@@ -41,6 +41,16 @@ constexpr std::size_t kScanStackCeiling = 10240;
 /// Verifica 3). 8 KB is the round size nearest the middle of the two:
 /// 1 592 B above the play of today, 1 224 B below the copy.
 constexpr std::size_t kPlayStackCeiling = 8192;
+
+/// The stack the tuner adapter may use to play a DAB service when no list
+/// is published, so that it asks the radio task to load one first: the
+/// path of the DAB resume on the services task (8 KB on the board).
+/// Measured as above (27/12): 6 680 B when the adapter asks the box
+/// whether it has services, 9 320 B when it copies the whole published
+/// list to ask it (TunerControlAdapter::ensureList of v0.14.1). 8 KB is
+/// the round size nearest the middle of the two: 1 512 B above the play,
+/// 1 128 B below the copy.
+constexpr std::size_t kAdapterPlayStackCeiling = 8192;
 
 /// Whether a sanitizer grows every frame (TSan: the sweep leaves 3.6 KB of
 /// the 16): the sizes above hold for the plain host build only.

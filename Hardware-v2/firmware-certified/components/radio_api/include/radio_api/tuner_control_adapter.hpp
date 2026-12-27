@@ -41,7 +41,7 @@ struct TunerAdapterPorts {
 /// services() read what is published and ask nothing of the radio. tune()
 /// and play() answer synchronously, each within its budget of those given.
 /// It never powers the analog side.
-// uses-cert: stamp GOLD DEE2-77C1-2698-D693
+// uses-cert: stamp GOLD 9FB9-63F1-5AA5-AD00
 class TunerControlAdapter final : public api::ITunerControl {
 public:
     /// The ports and the store must outlive the adapter.

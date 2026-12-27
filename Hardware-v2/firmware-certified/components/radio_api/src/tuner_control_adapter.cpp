@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 637B-6C05-8ADC-1669
+// uses-cert: stamp-file GOLD 3876-1135-CA29-820C
 /// @file
 /// The tuner port over the queue of the radio task.
 
@@ -75,13 +75,6 @@ std::expected<core::Frequency<core::kHz>, api::PortFailure> reachedBy(
         return std::unexpected(api::PortFailure::TuneFailed);
     }
     return found.front()->frequency.frequency();
-}
-
-/// Whether a list must be read from the ensemble again.
-// uses-cert: stamp GOLD 8A4E-2984-3DBB-EDE7
-bool isMissing(const std::optional<radio::ServiceList>& list) noexcept
-{
-    return !list.has_value() || list->services().empty();
 }
 
 }  // namespace
@@ -183,11 +176,11 @@ std::expected<radio::RadioHealth, api::PortFailure> TunerControlAdapter::run(
     return answer->health;
 }
 
-// uses-cert: stamp GOLD D527-CD6F-43A2-00C8
+// uses-cert: stamp GOLD AE31-9165-44B3-D201
 std::expected<void, api::PortFailure> TunerControlAdapter::ensureList(
     core::Instant<core::ms> deadline)
 {
-    if (!isMissing(ports_.services.catalog())) {
+    if (ports_.services.hasServices()) {
         return {};
     }
     return run(radio::command::LoadServices{}, deadline)
