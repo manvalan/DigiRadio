@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51D0-E777-E0C4-0BA9
+// uses-cert: stamp-file GOLD 8A4D-FFC0-52AD-E1FE
 /// @file
 /// The two tuners of the service, forgotten whenever the chip restarts.
 #pragma once
@@ -18,7 +18,7 @@
 namespace radio {
 
 /// What the tuners reach the chip with. All must outlive the tuners.
-// uses-cert: stamp GOLD 447E-CEAA-21A9-04C2
+// uses-cert: stamp GOLD EE66-8A50-DA80-D82B
 struct TunerPorts {
     /// Commands to the chip.
     SiTransport& transport;
@@ -28,10 +28,12 @@ struct TunerPorts {
     StcWaiter& stc;
     /// Time of the FM measures.
     const core::IMonotonicClock& clock;
+    /// Injection of the DAB tunes; none in the release (Automatic).
+    const ITuneInjection* injection = nullptr;
 };
 
 /// Owner of the FM receiver and the DAB tuner. About 5 KB: keep it static.
-// uses-cert: stamp GOLD 5833-F632-7D63-851C
+// uses-cert: stamp GOLD 2AF9-B594-217D-F4A9
 class RadioTuners {
 public:
     /// The ports must outlive the tuners.

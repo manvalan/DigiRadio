@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 50D6-2142-F64B-B5ED
+// uses-cert: stamp-file GOLD D47A-131A-78C1-7F62
 /// @file
 /// Tunes the DAB band and keeps what the chip says about the ensemble.
 #pragma once
@@ -18,6 +18,7 @@
 #include "radio/si_transport.hpp"
 #include "radio/stc_waiter.hpp"
 #include "radio/tuner_constants.hpp"
+#include "radio/tune_injection.hpp"
 #include "radio/tuner_link.hpp"
 
 namespace radio {
@@ -28,13 +29,15 @@ namespace radio {
 /// never on a task stack. loadServiceList() fills the list where the tuner
 /// keeps it and serviceList() lends it, so no ServiceList (about 3 KB)
 /// crosses the stack of the caller.
-// uses-cert: stamp GOLD 1490-35B3-C49D-EA10
+// uses-cert: stamp GOLD 9257-415E-2786-DEEB
 class DabTuner {
 public:
-    /// The collaborators must outlive the tuner.
+    /// The collaborators must outlive the tuner. Without an injection
+    /// port every tune asks for Automatic, as the release does.
     DabTuner(SiTransport& transport,
              const IBootStatus& boot,
-             StcWaiter& stc) noexcept;
+             StcWaiter& stc,
+             const ITuneInjection* injection = nullptr) noexcept;
 
     /// Gives the chip the Band III plan. Call once after each DAB boot,
     /// before the first tune.
@@ -90,6 +93,7 @@ private:
     DabEventLog events_;
     std::array<std::uint8_t, kListReplyBytes> reply_{};
     bool listPending_{false};
+    const ITuneInjection* injection_;
 };
 
 }  // namespace radio

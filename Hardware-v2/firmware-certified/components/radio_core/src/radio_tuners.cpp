@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EB1-6B32-CDB6-D65C
+// uses-cert: stamp-file GOLD 16DC-BCF5-8383-E1A7
 /// @file
 /// The tuners of the service.
 
@@ -59,11 +59,12 @@ RadioTuners::RadioTuners(const TunerPorts& ports) noexcept
     forget();
 }
 
-// uses-cert: stamp GOLD 2E0C-9322-45D4-9257
+// uses-cert: stamp GOLD C09B-B170-8A1F-BE41
 void RadioTuners::forget() noexcept
 {
     fm_.emplace(ports_.transport, ports_.boot, ports_.stc, ports_.clock);
-    dab_.emplace(ports_.transport, ports_.boot, ports_.stc);
+    dab_.emplace(ports_.transport, ports_.boot, ports_.stc,
+                 ports_.injection);
     playing_.reset();
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71D3-D1DC-FDBC-0E9A
+// uses-cert: stamp-file GOLD 19D5-21E6-9D99-4F92
 /// @file
 /// Bytes of the DAB commands of the Si4684, as the legacy driver sends them.
 #pragma once
@@ -11,13 +11,16 @@
 #include "radio/dab_ids.hpp"
 #include "radio/si_command.hpp"
 #include "radio/stc_ack.hpp"
+#include "radio/tune_injection.hpp"
 
 namespace radio {
 
-/// DAB_TUNE_FREQ: tunes a channel of the installed frequency list.
+/// DAB_TUNE_FREQ: tunes a channel of the installed frequency list, with
+/// the injection in ARG1.
 [[nodiscard]] SiCommand dabTuneFreq(
     DabChannel channel,
-    AntennaCapacitor capacitor = AntennaCapacitor::automatic()) noexcept;
+    AntennaCapacitor capacitor = AntennaCapacitor::automatic(),
+    TuneInjection injection = TuneInjection::Automatic) noexcept;
 
 /// DAB_DIGRAD_STATUS: asks for the signal quality of the tuned channel.
 [[nodiscard]] SiCommand dabDigradStatus(StcAck ack) noexcept;

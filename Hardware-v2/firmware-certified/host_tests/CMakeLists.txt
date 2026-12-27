@@ -1578,6 +1578,8 @@ add_library(radio_core
   ../components/radio_core/src/boot_loader.cpp
   ../components/radio_core/src/power_up_trial.cpp
   ../components/radio_core/src/trial_power_up.cpp
+  ../components/radio_core/src/tune_injection.cpp
+  ../components/radio_core/src/trial_injection.cpp
   ../components/radio_core/src/beating_delay.cpp
   ../components/radio_core/src/service_list_box.cpp
   ../components/radio_core/src/boot_sequence.cpp
@@ -1835,6 +1837,11 @@ add_executable(boot_sequence_tests radio_core/boot_sequence_tests.cpp)
 target_include_directories(boot_sequence_tests PRIVATE radio_core)
 target_link_libraries(boot_sequence_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME boot_sequence_tests COMMAND boot_sequence_tests)
+
+add_executable(trial_injection_tests radio_core/trial_injection_tests.cpp)
+target_include_directories(trial_injection_tests PRIVATE radio_core)
+target_link_libraries(trial_injection_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME trial_injection_tests COMMAND trial_injection_tests)
 
 add_executable(trial_power_up_tests radio_core/trial_power_up_tests.cpp)
 target_include_directories(trial_power_up_tests PRIVATE radio_core)
