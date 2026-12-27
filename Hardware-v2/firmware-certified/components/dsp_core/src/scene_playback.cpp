@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2297-D0A6-ABA3-F084
+// uses-cert: stamp-file GOLD 4BDF-880C-EFE5-D609
 /// @file
 /// A change of scene and, after a failure, its way back.
 
@@ -26,7 +26,7 @@ std::span<const SceneStep> attemptedOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6591-E093-B512-CF42
+// uses-cert: stamp GOLD FFBF-5CBF-0EE7-7E75
 std::expected<void, DspError> ScenePlayback::play(const SceneMove& move)
 {
     return settle().and_then(
@@ -36,19 +36,26 @@ std::expected<void, DspError> ScenePlayback::play(const SceneMove& move)
                 return {};
             }
             undo_.emplace(undoOf(move.from,
-                attemptedOf(move.steps, done.error().step), move.boost));
+                {attemptedOf(move.steps, done.error().step),
+                    done.error().reached},
+                move.boost));
             static_cast<void>(settle());
             return std::unexpected(done.error().cause);
         });
 }
 
-// uses-cert: stamp GOLD DE04-0816-4FA1-1826
+// uses-cert: stamp GOLD 0818-D011-DB12-8027
 std::expected<void, DspError> ScenePlayback::settle()
 {
     if (!undo_) {
         return {};
     }
-    const auto done = player_.play(undo_->from, undo_->steps);
+    const std::span<const SceneStep> again = undo_->again
+        ? std::span<const SceneStep>{&*undo_->again, 1}
+        : std::span<const SceneStep>{};
+    const auto done = player_.play(undo_->from, again).and_then([this] {
+        return player_.play(undo_->from, undo_->steps);
+    });
     if (!done) {
         return std::unexpected(done.error().cause);
     }

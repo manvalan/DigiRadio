@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F22-ED3D-DD33-3B1F
+// uses-cert: stamp-file GOLD 0871-7441-D1B4-0E89
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -34,9 +34,10 @@ constexpr std::chrono::milliseconds kSoundCommandTimeout{180};
 
 /// Longest wait for a change of strips or of scene. Worst case measured on
 /// the host bench (command_timing_tests): every strip from closed and muted
-/// to +12 dB, failing on any transfer and written back, with the switch of
-/// the optical power and the tick that takes the command: 634 ms.
-constexpr std::chrono::milliseconds kSceneCommandTimeout{700};
+/// to +12 dB, failing on any transfer and brought back in the same steps of
+/// 3 dB from the gains reached, with the switch of the optical power and the
+/// tick that takes the command: 1026 ms.
+constexpr std::chrono::milliseconds kSceneCommandTimeout{1100};
 
 /// Longest wait for a change of curve, from the equalizer or from the bands
 /// of the profile (command_timing_tests): ten stages loaded and read back,

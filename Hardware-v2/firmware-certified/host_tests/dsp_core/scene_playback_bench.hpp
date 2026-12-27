@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4275-8BDD-F9B8-283D
+// uses-cert: stamp-file GOLD 1C90-7EFA-CC3D-8A2B
 /// @file
 /// A chip that plays the radio scene, the move to another and the playback
 /// that carries it out.
@@ -12,6 +12,7 @@
 #include "dsp/factory_scenes.hpp"
 #include "dsp/scene_playback.hpp"
 #include "dsp/scene_transition.hpp"
+#include "lost_answer_bus.hpp"
 #include "mix_desk_test_constants.hpp"
 #include "mixing_bench.hpp"
 
@@ -40,7 +41,7 @@ inline MixScene after()
 }
 
 /// A chip playing the radio scene, and the playback over it.
-// uses-cert: stamp GOLD 56EC-E982-7680-7B91
+// uses-cert: stamp GOLD 4EA4-0A7F-34A6-4147
 struct PlaybackBench {
         // uses-cert: stamp GOLD AF0D-FD3D-5B3E-9DB5
         PlaybackBench() { preload(chip.bus, before()); }
@@ -61,12 +62,12 @@ struct PlaybackBench {
         return chip.logged("bus.write") + chip.logged("bus.read");
     }
 
-    StripChip chip;
+    LossyChip chip;
     SilentSpeaker speaker;
     SilentPower power;
-    dsp::mixer::InputStripWriter inputs{chip.safeload, chip.delay};
+    dsp::mixer::InputStripWriter inputs{chip.through, chip.delay};
     dsp::mixer::OutputStripWriter outputs{
-        {chip.safeload, chip.delay, speaker}};
+        {chip.through, chip.delay, speaker}};
     scene::ScenePlayback playback{{inputs, outputs, power}};
     MixScene playing = before();
 };

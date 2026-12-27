@@ -1038,6 +1038,7 @@ add_executable(dsp_core_tests
   dsp_core/after_download_tests.cpp
   dsp_core/scene_step_player_tests.cpp
   dsp_core/scene_playback_tests.cpp
+  dsp_core/scene_way_back_tests.cpp
   dsp_core/speaker_correction_writer_tests.cpp
   dsp_core/scene_desk_tests.cpp
   dsp_core/sound_restore_tests.cpp

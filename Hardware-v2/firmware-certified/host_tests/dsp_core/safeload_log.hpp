@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97B8-6B89-DD9C-5D26
+// uses-cert: stamp-file GOLD C60E-36D3-88CC-623A
 /// @file
 /// Turns the writes seen by the fake bus back into safeloaded cells.
 #pragma once
@@ -46,7 +46,7 @@ inline bool fillsSlot(const fakes::BusWrite& write)
 
 /// Every cell loaded by a safeload of the bus, in order. Other writes are
 /// passed over.
-// uses-cert: stamp GOLD 2FC1-1C80-2954-80A3
+// uses-cert: stamp GOLD 649D-FC8E-826F-BA73
 inline std::vector<Loaded> loadedCells(const fakes::FakeAdauBus& bus)
 {
     std::vector<Loaded> cells;
@@ -54,6 +54,11 @@ inline std::vector<Loaded> loadedCells(const fakes::FakeAdauBus& bus)
     std::uint16_t target = 0;
     for (const fakes::BusWrite& write : bus.writes()) {
         if (fillsSlot(write)) {
+            // A safeload starts at the first slot: what a failed one left
+            // behind is not loaded with the next.
+            if (write.address == kSafeloadDataAddress) {
+                slots.clear();
+            }
             slots.push_back(busWord(write));
         } else if (write.address == kSafeloadTargetAddress) {
             target = static_cast<std::uint16_t>(busWord(write));

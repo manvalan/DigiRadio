@@ -28,7 +28,7 @@ struct SceneMove {
 };
 
 /// The player with its way back. Not for use from two tasks.
-// uses-cert: stamp GOLD C324-6E15-C0B2-9482
+// uses-cert: stamp GOLD 0EAC-ED6C-835A-92D6
 class ScenePlayback {
 public:
     /// Uses the writers, which must outlive this object.

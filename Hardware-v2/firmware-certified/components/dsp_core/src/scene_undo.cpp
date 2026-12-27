@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40F3-2AC2-7F8F-FC03
+// uses-cert: stamp-file GOLD CC44-F0DD-212F-1598
 /// @file
 /// The way back from a change of scene that failed.
 
@@ -21,9 +21,9 @@ bool wasOff(const MixScene& previous, MixerOutput output)
     return previous.output(output).power == OutputPower::Off;
 }
 
-/// Writes one step as the previous scene holds it, and notes the softer
-/// gain the glide back must start from.
-// uses-cert: stamp GOLD 62F8-0363-1153-F538
+/// Writes one step as the previous scene holds it, and notes the gain it
+/// arrived at, which the glide back starts from.
+// uses-cert: stamp GOLD C60B-E02F-0FCE-D808
 struct Undo {
     /// The scene to go back to.
     const MixScene& previous;
@@ -40,11 +40,11 @@ struct Undo {
     }
 
     /// The gain of an input.
-    // uses-cert: stamp GOLD 8347-093A-F8AB-FAA2
+    // uses-cert: stamp GOLD 2801-8F40-0738-B299
     void operator()(const WriteInputLevel& step) const
     {
         InputStrip strip = back.from.input(step.input);
-        strip.level = std::min(strip.level, step.level);
+        strip.level = step.level;
         back.from = back.from.withInput(step.input, strip);
         back.steps.emplace_back(WriteInputLevel{
             step.input, previous.input(step.input).level});
@@ -59,14 +59,19 @@ struct Undo {
     }
 
     /// The gain of an output that was on.
-    // uses-cert: stamp GOLD A4C7-EBA2-F19D-B9A9
+    // uses-cert: stamp GOLD AD63-BBEA-C6DB-4528
     void operator()(const WriteOutputLevel& step) const
     {
         if (wasOff(previous, step.output)) {
             return;
         }
         OutputStrip strip = back.from.output(step.output);
-        strip.level = std::min(strip.level, step.level);
+        // The speaker's owner moves its volume and does not tell how far it
+        // came: for it the softer of the two gains stays, and that owner
+        // glides from where it is, not from here.
+        strip.level = step.output == MixerOutput::BtSpeaker
+            ? std::min(strip.level, step.level)
+            : step.level;
         back.from = *back.from.withOutput(step.output, strip);
         back.steps.emplace_back(WriteOutputLevel{
             step.output, previous.output(step.output).level});
@@ -127,11 +132,11 @@ bool movesRoom(std::span<const SceneStep> attempted)
 }
 
 /// The undo as it begins: with little enough room for both scenes.
-// uses-cert: stamp GOLD 8462-AF04-BA17-A4A4
+// uses-cert: stamp GOLD CFCF-D4B3-405D-BA55
 SceneUndo startOf(const MixScene& previous,
     std::span<const SceneStep> attempted, Headroom before)
 {
-    SceneUndo back{previous, {}};
+    SceneUndo back{previous, std::nullopt, {}};
     if (movesRoom(attempted)) {
         back.steps.emplace_back(
             WriteHeadroom{carefulRoom(before, attempted)});
@@ -139,22 +144,74 @@ SceneUndo startOf(const MixScene& previous,
     return back;
 }
 
+/// Whether the step moves an output the previous scene had off: nothing of
+/// its gain is written back.
+// uses-cert: stamp GOLD FE2B-8A0E-0DBF-4F54
+bool movesAnOffOutput(const MixScene& previous, const SceneStep& step)
+{
+    const auto* write = std::get_if<WriteOutputLevel>(&step);
+    return write != nullptr && wasOff(previous, write->output);
+}
+
+/// The level step with another gain; other steps as they are.
+// uses-cert: stamp GOLD 280A-76B3-910D-2151
+SceneStep atGain(SceneStep step, ChannelGain gain)
+{
+    if (auto* input = std::get_if<WriteInputLevel>(&step)) {
+        input->level = gain;
+    }
+    if (auto* output = std::get_if<WriteOutputLevel>(&step)) {
+        output->level = gain;
+    }
+    return step;
+}
+
+/// Notes in the scene the gain that level step leaves; other steps none.
+// uses-cert: stamp GOLD E5BA-48B2-44B1-036A
+void standAt(MixScene& at, const SceneStep& written)
+{
+    if (const auto* input = std::get_if<WriteInputLevel>(&written)) {
+        InputStrip strip = at.input(input->input);
+        strip.level = input->level;
+        at = at.withInput(input->input, strip);
+    }
+    if (const auto* output = std::get_if<WriteOutputLevel>(&written)) {
+        OutputStrip strip = at.output(output->output);
+        strip.level = output->level;
+        at = *at.withOutput(output->output, strip);
+    }
+}
+
+/// Starts the way back from the gain the glide of that step reached, and
+/// writes it once more first.
+// uses-cert: stamp GOLD 9906-A365-3B63-0CE0
+void startFromReached(
+    SceneUndo& back, const SceneStep& failed, ReachedGain reached)
+{
+    back.again = atGain(failed, reached.lastWritten);
+    standAt(back.from, *back.again);
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 62FB-37DE-9965-91E0
-SceneUndo undoOf(const MixScene& previous,
-    std::span<const SceneStep> attempted, EqBoost boost)
+// uses-cert: stamp GOLD 473D-3F15-1854-8641
+SceneUndo undoOf(
+    const MixScene& previous, const PartPlayed& played, EqBoost boost)
 {
     const Headroom before = headroomFor(previous.openInputs(), boost);
-    SceneUndo back = startOf(previous, attempted, before);
+    SceneUndo back = startOf(previous, played.attempted, before);
     const Undo undo{previous, before, back};
-    for (const SceneStep& step : attempted | std::views::reverse) {
+    for (const SceneStep& step : played.attempted | std::views::reverse) {
         if (!std::holds_alternative<WriteHeadroom>(step)) {
             std::visit(undo, step);
         }
     }
-    if (movesRoom(attempted)) {
+    if (movesRoom(played.attempted)) {
         back.steps.emplace_back(WriteHeadroom{before});
+    }
+    if (played.reached
+        && !movesAnOffOutput(previous, played.attempted.back())) {
+        startFromReached(back, played.attempted.back(), *played.reached);
     }
     return back;
 }
