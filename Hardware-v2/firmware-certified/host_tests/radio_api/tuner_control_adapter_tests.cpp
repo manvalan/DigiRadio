@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CC4-7DBD-CA37-C24C
+// uses-cert: stamp-file GOLD 0500-529F-D76D-9E5D
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -6,54 +6,21 @@
 
 #include <gtest/gtest.h>
 
-#include "../radio_core/fake_antenna_store.hpp"
 #include "api/long_constants.hpp"
-
-#include "radio/metadata_box.hpp"
-
-#include "fake_radio_command_queue.hpp"
-#include "fake_radio_health_source.hpp"
-#include "fake_radio_time.hpp"
-#include "radio/rds_box.hpp"
-#include "radio/rds_decoder.hpp"
 #include "radio_api/reply_budget_constants.hpp"
-#include "radio/scan_box.hpp"
-#include "radio_api/reply_budget_constants.hpp"
-#include "radio_api/tuner_control_adapter.hpp"
 #include "radio_api_samples.hpp"
+#include "tuner_adapter_rig.hpp"
 
 namespace {
 
 using api::PortFailure;
 using radio_api::QueueFailure;
+using radio_api_test::Rig;
 using radio_api_test::Submitted;
 namespace command = radio::command;
 
-/// The adapter over the fakes.
+/// The deadline of a seek.
 constexpr core::Delay<core::ms> kDeadline = api::kSeekDeadline;
-
-/// What the radio publishes and the adapter reads.
-// uses-cert: stamp GOLD 93FE-E055-D036-EEFA
-struct Published {
-    radio::ServiceListBox lists;
-    radio::MetadataBox programme;
-    radio::RdsBox rds;
-    radio_test::FakeAntennaStore antennas;
-};
-
-// uses-cert: stamp GOLD 39C5-0B96-5A21-BBCF
-struct Rig {
-    radio_api_test::FakeRadioCommandQueue queue;
-    radio_test::FakeRadioHealthSource health;
-    radio_test::FakeRadioTime time;
-    Published published;
-    radio::ScanBox box{time};
-    radio_api::ScanCall scans{{queue, box, time, time}};
-    radio_api::TunerControlAdapter adapter{
-        {queue, health, published.lists, time, published.programme,
-         published.rds, scans},
-        published.antennas};
-};
 
 /// A command the radio refused.
 // uses-cert: stamp GOLD 8BB5-7A72-8052-11FB
