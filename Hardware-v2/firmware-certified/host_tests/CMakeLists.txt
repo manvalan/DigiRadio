@@ -908,6 +908,7 @@ add_library(dsp_core
   ../components/dsp_core/src/scene_transition.cpp
   ../components/dsp_core/src/scene_apply.cpp
   ../components/dsp_core/src/scene_rules.cpp
+  ../components/dsp_core/src/start_admission.cpp
   ../components/dsp_core/src/eq_curve.cpp
   ../components/dsp_core/src/curve_boost.cpp
   ../components/dsp_core/src/eq_designer.cpp
@@ -967,6 +968,7 @@ add_library(dsp_core
   ../components/dsp_core/src/cell_override.cpp
   ../components/dsp_core/src/cell_read.cpp
   ../components/dsp_core/src/muted_maintenance.cpp
+  ../components/dsp_core/src/command_clock.cpp
   ../components/dsp_core/src/u14_gate.cpp
   ../components/dsp_core/src/u14_writer_session.cpp
   ../components/dsp_core/src/u14_service.cpp
@@ -1062,6 +1064,7 @@ add_executable(dsp_core_tests
   dsp_core/scene_output_tests.cpp
   dsp_core/scene_optical_tests.cpp
   dsp_core/scene_rules_tests.cpp
+  dsp_core/start_admission_tests.cpp
   dsp_core/scene_replay_tests.cpp
   dsp_core/eq_curve_tests.cpp
   dsp_core/curve_boost_tests.cpp
@@ -1075,6 +1078,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_service_start_tests.cpp
   dsp_core/audio_controls_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
+  dsp_core/command_clock_tests.cpp
   dsp_core/bridge_exchange_tests.cpp
   dsp_core/bridge_session_tests.cpp
   dsp_core/bridge_tick_tests.cpp
@@ -1085,6 +1089,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_maintenance_tests.cpp
   dsp_core/dsp_task_tick_meter_tests.cpp
   dsp_core/dsp_task_tick_sound_tests.cpp
+  dsp_core/dsp_task_tick_timing_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
   dsp_core/optical_return_tests.cpp
   dsp_core/sound_gate_strip_tests.cpp
@@ -2246,11 +2251,13 @@ add_library(svc_source
   ../components/services/src/source_selector.cpp
   ../components/services/src/output_gate.cpp
   ../components/services/src/switch_policy.cpp
-  ../components/services/src/route_keeper.cpp)
+  ../components/services/src/route_keeper.cpp
+  ../components/services/src/source_selectability.cpp)
 target_include_directories(svc_source PUBLIC ../components/services/include)
 target_link_libraries(svc_source PUBLIC core radio_core)
 
 add_executable(source_selector_tests services/source_selector_tests.cpp
+  services/source_selectability_tests.cpp
   services/source_selector_leave_tests.cpp)
 target_link_libraries(source_selector_tests PRIVATE svc_source
   svc_playback GTest::gtest_main)
@@ -2653,6 +2660,19 @@ target_link_libraries(fs_service_tests PRIVATE storage_core
   GTest::gtest_main Threads::Threads)
 add_test(NAME fs_service_tests COMMAND fs_service_tests)
 
+add_executable(fs_service_blank_tests
+  storage_core/fs_service_blank_tests.cpp)
+target_include_directories(fs_service_blank_tests PRIVATE platform_core)
+target_link_libraries(fs_service_blank_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME fs_service_blank_tests COMMAND fs_service_blank_tests)
+
+add_executable(format_progress_tests storage_core/format_progress_tests.cpp)
+target_include_directories(format_progress_tests PRIVATE platform_core)
+target_link_libraries(format_progress_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME format_progress_tests COMMAND format_progress_tests)
+
 # File adapter of the filesystem, on a temporary directory.
 add_library(storage_posix_io
   ../components/storage_shell/src/posix_file_io.cpp
@@ -2717,7 +2737,8 @@ add_test(NAME fs_format_endpoint_tests COMMAND fs_format_endpoint_tests)
 add_library(storage_health
   ../components/storage_health/src/fs_health_section.cpp
   ../components/storage_health/src/fs_diag_check.cpp
-  ../components/storage_health/src/fs_control.cpp)
+  ../components/storage_health/src/fs_control.cpp
+  ../components/storage_health/src/late_fs_control.cpp)
 target_include_directories(storage_health PUBLIC
   ../components/storage_health/include)
 target_link_libraries(storage_health PUBLIC storage_core boot_core net_api)
@@ -3123,8 +3144,10 @@ add_library(dsp_ports
   ../components/dsp_ports/src/equalizer_adapter.cpp
   ../components/dsp_ports/src/outputs_adapter.cpp
   ../components/dsp_ports/src/scene_mixer_adapter.cpp
+  ../components/dsp_ports/src/selectable_inputs.cpp
   ../components/dsp_ports/src/sound_desk_call.cpp
   ../components/dsp_ports/src/active_sound_keeper.cpp
+  ../components/dsp_ports/src/dsp_health_section.cpp
   ../components/dsp_ports/src/stored_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/ota_update_activity.cpp
@@ -3150,6 +3173,8 @@ add_executable(dsp_ports_tests
   dsp_ports/crossfade_timing_tests.cpp
   dsp_ports/command_timing_tests.cpp
   dsp_ports/dsp_diag_check_tests.cpp
+  dsp_ports/dsp_health_section_tests.cpp
+  dsp_ports/dsp_health_times_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
   dsp_ports/end_to_end_tests.cpp
   dsp_ports/level_meters_adapter_tests.cpp
@@ -3159,8 +3184,10 @@ add_executable(dsp_ports_tests
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/mixer_adapter_tests.cpp
   dsp_ports/sound_desk_adapter_tests.cpp
+  dsp_ports/selectable_inputs_tests.cpp
   dsp_ports/mix_scene_store_tests.cpp
   dsp_ports/active_sound_store_tests.cpp
+  dsp_ports/start_withheld_tests.cpp
   dsp_ports/stored_sound_tests.cpp
   dsp_ports/eq_preset_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
@@ -4618,6 +4645,9 @@ add_executable(app_contract_tests
   main_glue/app_meter_contract_tests.cpp
   main_glue/app_mixer_contract_tests.cpp
   main_glue/app_scene_mixer_contract_tests.cpp
+  main_glue/app_profile_wait_tests.cpp
+  main_glue/app_profile_path_tests.cpp
+  main_glue/mailbox_wait_probe.cpp
   main_glue/recording_mixer_tests.cpp
   ../main/services_wiring.cpp
   ../main/listener_wiring.cpp
@@ -4636,6 +4666,15 @@ target_compile_definitions(app_contract_tests PRIVATE
   EEPROM_WRITER_PATH="${DSP_DATA}/eeprom_writer.bin")
 target_link_libraries(app_contract_tests PRIVATE dsp_ports compose_lib
   svc_shell_lib boot_shell_fakes net_api composition GTest::gtest_main)
+# The waits the adapters grant are read on their way into the mailbox
+# (main_glue/mailbox_wait_probe.cpp): the name is AudioMailbox::awaitResult.
+string(CONCAT MAILBOX_AWAIT _ZN3dsp12AudioMailbox11awaitResultENS0_6Ticket
+  ENSt6chrono8durationIlSt5ratioILl1ELl1000EEEE)
+target_link_options(app_contract_tests PRIVATE
+  "LINKER:--wrap=${MAILBOX_AWAIT}")
+set_source_files_properties(main_glue/mailbox_wait_probe.cpp PROPERTIES
+  COMPILE_DEFINITIONS "DIGIRADIO_REAL_AWAIT=__real_${MAILBOX_AWAIT};\
+DIGIRADIO_PROBED_AWAIT=__wrap_${MAILBOX_AWAIT}")
 add_test(NAME app_contract_tests COMMAND app_contract_tests)
 
 add_executable(ramp_unit_tests services/ramp_unit_tests.cpp)
@@ -5300,6 +5339,14 @@ target_include_directories(image_mirror_busy_tests PRIVATE radio_core
 target_link_libraries(image_mirror_busy_tests PRIVATE radio_shell_logic
   recovery_shell GTest::gtest_main)
 add_test(NAME image_mirror_busy_tests COMMAND image_mirror_busy_tests)
+
+# The unattended format of U3 while the installer holds the flash.
+add_executable(fs_format_busy_tests recovery_shell/fs_format_busy_tests.cpp)
+target_include_directories(fs_format_busy_tests PRIVATE platform_core
+  storage_core ../components/storage_health/include)
+target_link_libraries(fs_format_busy_tests PRIVATE storage_core
+  recovery_shell GTest::gtest_main)
+add_test(NAME fs_format_busy_tests COMMAND fs_format_busy_tests)
 
 # ---- the saved networks while offline ----
 add_executable(saved_network_scan_tests

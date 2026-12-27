@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45CC-2C0B-30AA-37D6
+// uses-cert: stamp-file GOLD CD8C-C035-8FC3-D029
 /// @file
 /// The audio control against the real DSP task tick on a fake chip, each in
 /// its own thread. Also run under ThreadSanitizer.
@@ -13,6 +13,7 @@
 #include "dsp_ports/factory_sound.hpp"
 #include "mixer_bench.hpp"
 #include "dsp_ports_test_constants.hpp"
+#include "fixed_source.hpp"
 #include "shown_profile.hpp"
 #include "task_bench.hpp"
 #include "task_thread.hpp"
@@ -54,72 +55,76 @@ const std::vector<dsp::MixerChange> kUnmuteThenLower{
 
 }  // namespace
 
-/// The applied source and volume reach the chip and show in the profile.
-// uses-cert: stamp GOLD E375-8656-7D1F-6E9C
+/// The adapter of the app over the real task on a fake chip.
+// uses-cert: stamp GOLD BBA8-14B6-92BF-3D03
+struct AdapterOverTask : dsp::test::TaskBench {
+    /// Sound of the program.
+    dsp_ports::FactorySound sound;
+    /// The source chosen.
+    dsp_ports::test::FixedSource source;
+    /// The adapter under test.
+    dsp_ports::AudioControlAdapter adapter{
+        mailbox, snapshot, sound, source};
+};
+
+/// The applied source and volume reach the chip; the profile shows the
+/// volume, and the source that is chosen, which the adapter does not set.
+// uses-cert: stamp GOLD 825F-3292-0804-CCAC
 TEST(AudioControlEndToEnd, AppliesAProfileThroughTheTask)
 {
-    dsp::test::TaskBench bench;
+    AdapterOverTask bench;
     bench.task.tick();
-    dsp_ports::FactorySound sound;
-    dsp_ports::AudioControlAdapter adapter{
-        bench.mailbox, bench.snapshot, sound};
     api::AudioProfileView wanted = dsp_ports::test::shownProfile();
     wanted.source = api::AudioSource::Bluetooth;
     wanted.master = {
         dsp_ports::test::kAskedDb, dsp_ports::test::kAskedDb};
     std::jthread dspTask{runTask, std::ref(bench.task)};
-    const auto applied = adapter.apply(wanted);
-    const auto seen = adapter.profile();
+    const auto applied = bench.adapter.apply(wanted);
+    const auto seen = bench.adapter.profile();
     dspTask.request_stop();
     dspTask.join();
     ASSERT_TRUE(applied);
     ASSERT_TRUE(seen);
-    EXPECT_EQ(seen->source, api::AudioSource::Bluetooth);
+    EXPECT_EQ(seen->source, api::AudioSource::Radio);
     EXPECT_EQ(seen->master.leftDb, dsp_ports::test::kAskedDb);
     EXPECT_EQ(bench.controls.settings()->source,
               dsp::SourceIndex::Bluetooth);
 }
 
 /// The body of GET, sent back as PUT, goes through the JSON and is accepted.
-// uses-cert: stamp GOLD A480-E1C7-8359-FE81
+// uses-cert: stamp GOLD D92C-37C2-B75D-7166
 TEST(DspPortsEndToEnd, AcceptsTheBodyItGave)
 {
-    dsp::test::TaskBench bench;
+    AdapterOverTask bench;
     bench.task.tick();
-    dsp_ports::FactorySound sound;
-    dsp_ports::AudioControlAdapter adapter{
-        bench.mailbox, bench.snapshot, sound};
-    const auto seen = adapter.profile();
+    const auto seen = bench.adapter.profile();
     ASSERT_TRUE(seen);
     const auto put =
         api::parseAudioProfile(api::serializeAudioProfile(*seen));
     ASSERT_TRUE(put);
     std::jthread dspTask{runTask, std::ref(bench.task)};
-    const auto applied = adapter.apply(*put);
+    const auto applied = bench.adapter.apply(*put);
     dspTask.request_stop();
     dspTask.join();
     EXPECT_TRUE(applied);
 }
 
 /// The body of GET of a muted chip, sent back as PUT, is accepted.
-// uses-cert: stamp GOLD D4DE-6F3D-09B7-4C7F
+// uses-cert: stamp GOLD 2326-1C3D-BFFE-EDD5
 TEST(DspPortsEndToEnd, AcceptsTheBodyOfASilentChip)
 {
-    dsp::test::TaskBench bench;
+    AdapterOverTask bench;
     bench.preload(dsp::test::kMasterVolLeftCellV6, dsp::test::kSilenceWord);
     bench.preload(dsp::test::kMasterVolRightCellV6, dsp::test::kSilenceWord);
     bench.task.tick();
-    dsp_ports::FactorySound sound;
-    dsp_ports::AudioControlAdapter adapter{
-        bench.mailbox, bench.snapshot, sound};
-    const auto seen = adapter.profile();
+    const auto seen = bench.adapter.profile();
     ASSERT_TRUE(seen);
     EXPECT_EQ(seen->master.leftDb, dsp_ports::test::kShownSilenceDb);
     const auto put =
         api::parseAudioProfile(api::serializeAudioProfile(*seen));
     ASSERT_TRUE(put);
     std::jthread dspTask{runTask, std::ref(bench.task)};
-    const auto applied = adapter.apply(*put);
+    const auto applied = bench.adapter.apply(*put);
     dspTask.request_stop();
     dspTask.join();
     EXPECT_TRUE(applied);
@@ -142,4 +147,24 @@ TEST(DspPortsEndToEnd, AHoldRefusesTheUnmuteAfterTheLowering)
     EXPECT_DOUBLE_EQ(chip->trims.front().decibels(),
                      dsp_ports::test::kLoweredTrimDb);
     EXPECT_EQ(chip->outputMute, dsp::MuteState::Muted);
+}
+
+/// With every input closed the mixer shows the levels read from the chip,
+/// not the stored ones.
+// uses-cert: stamp GOLD 9F90-479C-93AA-F34A
+TEST(DspPortsEndToEnd, ShowsTheChipMixerWithEveryInputClosed)
+{
+    MixerOverTask rig;
+    rig.bench.preload(dsp::test::kInputRadioLeftCell,
+                      dsp::test::kClosedInputWord);
+    ASSERT_TRUE(rig.bench.served(
+        dsp::SetVolumeDb{dsp_ports::test::kWantedVolumeDb}));
+    ASSERT_TRUE(rig.bench.served(dsp::PathCommand{dsp::SetSourceTrim{
+        dsp::TrimInput::Bluetooth,
+        dsp::TrimGain::make(dsp_ports::test::kChipTrimDb).value()}}));
+    const auto view = rig.adapter.view();
+    EXPECT_EQ(view.state.output(dsp::MixerOutput::BtSpeaker).level.value(),
+              dsp_ports::test::kWantedVolume);
+    EXPECT_EQ(view.state.input(dsp::MixerInput::Bluetooth).level.value(),
+              dsp_ports::test::kChipTrim);
 }

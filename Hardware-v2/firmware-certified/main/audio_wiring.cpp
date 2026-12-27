@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 897C-CC03-367E-7F76
+// uses-cert: stamp-file GOLD D9EA-A138-1BB5-0194
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -73,7 +73,7 @@ DspProgram::DspProgram(DspChip& chip, const dsp::IAnalogPower& power)
 }
 
 /// The desk and the equalizer write through the same safeload.
-// uses-cert: stamp GOLD F0C8-A40C-BA81-02F6
+// uses-cert: stamp GOLD 7A28-518F-6A58-7C59
 DspMixParts::DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
                          const dsp::ICoreProbe& probe, DspStripParts& strips)
     : inputs(safeload, chip.delay),
@@ -82,7 +82,8 @@ DspMixParts::DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
       desk({safeload, inputs, banks, probe}),
       corrections({safeload, chip.bus, strips.outputs}),
       scenes({desk, features, banks,
-              {inputs, strips.outputs, strips.toslink}, corrections})
+              {inputs, strips.outputs, strips.toslink}, corrections,
+              selectable})
 {
 }
 
@@ -151,11 +152,10 @@ DspSourcePorts::DspSourcePorts(dsp::AudioMailbox& mailbox) noexcept
 {
 }
 
-/// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD 3905-79C1-B403-F391
+/// The ports read and write only through the mailbox and the snapshot.
+// uses-cert: stamp GOLD F7B4-92CF-5162-C387
 DspExchange::DspExchange(const dsp::IDspClock& clock) noexcept
     : sound(mailbox, snapshot),
-      control(mailbox, snapshot, sound),
       sources(mailbox),
       meters(snapshot, clock)
 {
@@ -197,13 +197,15 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 }
 
 /// The mixer reads what the DSP task publishes and the services chose.
-// uses-cert: stamp GOLD 909B-BC72-E6AF-7A9A
+// uses-cert: stamp GOLD B421-CADD-A3B7-3B0E
 RoutePorts::RoutePorts(RadioAccess& tuner, DspExchange& exchange,
                        ServicesSide& services,
                        const core::IMonotonicClock& clock) noexcept
     : dspMixer({exchange.mailbox, exchange.snapshot,
                 services.listening.selector, services.library.playback}),
-      listener({tuner.routes, exchange.control, services, clock, dspMixer}),
+      control(exchange.mailbox, exchange.snapshot, exchange.sound,
+              services.listening.selector),
+      listener({tuner.routes, control, services, clock, dspMixer}),
       mixing({exchange.mailbox, exchange.snapshot}, listener.mixer,
              services.sound.records)
 {
@@ -289,7 +291,7 @@ void startDsp(Board& board)
     static_cast<void>(started.task->task.start());
 }
 
-// uses-cert: stamp GOLD 45CD-C214-2336-94BC
+// uses-cert: stamp GOLD 5996-7D1B-BD16-7C3A
 void startAudio(Board& board)
 {
     AudioSide& audio = board.services.audio;
@@ -309,7 +311,7 @@ void startAudio(Board& board)
     board.supervision.wifi.work.saved.quiet.attach(
         audio.dsp.exchange.gate.hold);
     startBluetooth(board);
-    board.web.members.fs.bind(board.services.loop.fs);
+    board.web.members.fs.bind(board.services.loop.fs, board.base.link.clock);
     if (const auto& group = audio.services.sections.group) {
         board.web.members.bound.services.bind(*group);
     }

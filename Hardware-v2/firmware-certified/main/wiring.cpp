@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB75-7526-34F5-6273
+// uses-cert: stamp-file GOLD FF4A-0E33-8B80-0184
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -129,6 +129,16 @@ boot::Services bootServices(const SupervisionParts& parts,
         parts.maintenance.stores.password.waysIn};
 }
 
+/// What the API takes of the start: the system views, the long worker,
+/// the filesystem with its format port, and the analog domain.
+// uses-cert: stamp GOLD CE4E-860D-089A-9A6B
+ApiStart apiStartOf(const ServicesViews& views, UpkeepSide& upkeep,
+                    ServicesLoop& loop)
+{
+    return ApiStart{views.system, upkeep.longWork, loop.fs,
+                    loop.fs.files.format, views.analog};
+}
+
 }  // namespace
 
 /// The state is built from the seams it reads and writes through.
@@ -252,7 +262,7 @@ RadioReadPorts readPortsOf(RadioLatePorts& late) noexcept
 }  // namespace
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 6AAE-A389-982B-ABEA
+// uses-cert: stamp GOLD 896A-D508-230B-B658
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
@@ -274,7 +284,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
                     readPortsOf(radio.late), soundPortsOf(audio),
                     stationPortsOf(audio, parts.link.clock),
                     views.bluetooth, loop.listening.controls(loop.sleep.desk)},
-          ApiStart{views.system, upkeep.longWork, loop.fs, views.analog})
+          apiStartOf(views, upkeep, loop))
 {
 }
 
@@ -348,7 +358,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 }  // namespace
 
 /// Builds the groups in dependency order; then binds what the health reads.
-// uses-cert: stamp GOLD FCE2-EF58-4FE6-59B7
+// uses-cert: stamp GOLD 4668-87A1-6AAD-B605
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -368,6 +378,7 @@ Board::Board()
     web.power.bindPreference(services.power.preference);
     web.power.bindListening(services.loop.listening.keeper, base.link.clock);
     web.members.bound.button.bind(services.loop.button.job);
+    web.members.bound.dsp.bind(services.audio.dsp.exchange.snapshot);
 }
 
 /// Initialises the NVS storage. It never erases: a storage that cannot start

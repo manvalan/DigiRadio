@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D69-0479-4B50-D48C
+// uses-cert: stamp-file GOLD F7B0-ADDC-C0E6-28C4
 /// @file
 /// Host tests of the sound written on a new program: it opens no output,
 /// and the radio is never heard unless it is the source listened.
@@ -113,14 +113,14 @@ TEST(SoundRestore, ASceneWithoutTheSavedSourceGivesThatSourceAlone)
     EXPECT_TRUE(bench.radioOnlyClosed());
 }
 
-// uses-cert: stamp GOLD 5811-E1C4-C71B-6813
+// uses-cert: stamp GOLD 4C87-FB2B-A16B-DB0C
 TEST(SoundRestore, TheOpticalOutputWaitsForAListenAndThenARetry)
 {
     RestoreBench bench;
     bench.seed(FactoryScene::Radio, OutputPower::On, SourceIndex::Radio);
     ASSERT_TRUE(bench.mixing.scenes.restore());
     EXPECT_TRUE(bench.mixing.power.asked.empty());
-    EXPECT_EQ(bench.mixing.scenes.playing().optical, OutputPower::On);
+    EXPECT_EQ(bench.mixing.scenes.playing().optical.wanted, OutputPower::On);
     ASSERT_TRUE(bench.mixing.scenes.listen(SourceIndex::Radio));
     EXPECT_TRUE(bench.mixing.power.asked.empty());
     bench.mixing.scenes.retryOptical();
@@ -230,7 +230,7 @@ OutputPower opticalPower(const RestoreBench& bench)
 
 /// Outputs already open: the new program gets the optical output at the
 /// next retry, never within the restore.
-// uses-cert: stamp GOLD 2510-B5A6-6620-1C92
+// uses-cert: stamp GOLD 8525-2738-073D-D7DB
 TEST(SoundRestore, ANewProgramGetsTheWantedOpticalOutputAtTheNextRetry)
 {
     RestoreBench bench;
@@ -242,7 +242,7 @@ TEST(SoundRestore, ANewProgramGetsTheWantedOpticalOutputAtTheNextRetry)
     EXPECT_EQ(std::ranges::count(bench.mixing.power.asked, OutputPower::Off),
               0);
     EXPECT_EQ(opticalPower(bench), OutputPower::On);
-    EXPECT_FALSE(bench.mixing.scenes.playing().opticalRefused);
+    EXPECT_FALSE(bench.mixing.scenes.playing().optical.refused);
 }
 
 // uses-cert: stamp GOLD 30D6-9DB6-5ADB-59AA
@@ -272,7 +272,7 @@ TEST(SoundRestore, ClosedOutputsMakeTheOpticalOutputWaitAgain)
 }
 
 /// A refusal that passes is tried again once it has.
-// uses-cert: stamp GOLD 8221-44FC-415C-6E30
+// uses-cert: stamp GOLD B6E3-7874-E11B-897C
 TEST(SoundRestore, ARefusedOpticalOutputIsReportedAndTriedAgain)
 {
     RestoreBench bench;
@@ -281,16 +281,16 @@ TEST(SoundRestore, ARefusedOpticalOutputIsReportedAndTriedAgain)
     ASSERT_TRUE(bench.mixing.scenes.restore());
     bench.mixing.scenes.retryOptical();
     EXPECT_EQ(opticalPower(bench), OutputPower::Off);
-    EXPECT_TRUE(bench.mixing.scenes.playing().opticalRefused);
+    EXPECT_TRUE(bench.mixing.scenes.playing().optical.refused);
     bench.mixing.power.refusal.reset();
     bench.mixing.scenes.retryOptical();
     EXPECT_EQ(opticalPower(bench), OutputPower::On);
-    EXPECT_FALSE(bench.mixing.scenes.playing().opticalRefused);
+    EXPECT_FALSE(bench.mixing.scenes.playing().optical.refused);
 }
 
 /// A transmitter that does not confirm is not hammered at every tick: the
 /// next source listened asks it again.
-// uses-cert: stamp GOLD EBC2-D33B-B55D-0CA5
+// uses-cert: stamp GOLD 8CD8-D8EF-E58E-2B38
 TEST(SoundRestore, AnOpticalOutputThatFailsWaitsForTheNextSource)
 {
     RestoreBench bench;
@@ -300,7 +300,7 @@ TEST(SoundRestore, AnOpticalOutputThatFailsWaitsForTheNextSource)
     bench.mixing.scenes.retryOptical();
     bench.mixing.scenes.retryOptical();
     EXPECT_EQ(bench.mixing.power.asked.size(), 1);
-    EXPECT_TRUE(bench.mixing.scenes.playing().opticalRefused);
+    EXPECT_TRUE(bench.mixing.scenes.playing().optical.refused);
     ASSERT_TRUE(bench.mixing.scenes.listen(SourceIndex::Radio));
     bench.mixing.scenes.retryOptical();
     EXPECT_EQ(bench.mixing.power.asked.size(), 2);

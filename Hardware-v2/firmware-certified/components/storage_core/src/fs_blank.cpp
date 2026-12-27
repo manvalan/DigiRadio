@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 315D-C6BB-54FD-38FA
+// uses-cert: stamp-file GOLD 49B3-6484-7BED-9006
 /// @file
 /// The sample of U3.
 #include "storage/fs_blank.hpp"
@@ -30,19 +30,47 @@ platform::PlatformResult<FsContent> contentAt(IBlockReader& reader,
     return erased ? FsContent::Blank : FsContent::Written;
 }
 
-}  // namespace
+/// What the two blocks of the superblock pair hold.
+// uses-cert: stamp GOLD D8B3-4104-18B1-2BDB
+platform::PlatformResult<FsContent> superblockContent(IBlockReader& reader)
+{
+    const auto first = contentAt(reader, 0);
+    if (first != FsContent::Blank) {
+        return first;
+    }
+    return contentAt(reader, kSecondSuperblockOffset);
+}
 
-// uses-cert: stamp GOLD D373-B70E-9365-3FB9
-platform::PlatformResult<FsContent> sampledContent(IBlockReader& reader)
+/// What the evenly spaced samples after the first one hold.
+// uses-cert: stamp GOLD D62B-329E-3C5E-96CD
+platform::PlatformResult<FsContent> restContent(IBlockReader& reader)
 {
     const auto end =
         static_cast<std::uint32_t>(kU3FsRegion.length().value());
-    auto found = contentAt(reader, kSecondSuperblockOffset);
-    for (std::uint32_t at = 0; at < end && found == FsContent::Blank;
-         at += kBlankSampleStride) {
+    platform::PlatformResult<FsContent> found = FsContent::Blank;
+    for (std::uint32_t at = kBlankSampleStride;
+         at < end && found == FsContent::Blank; at += kBlankSampleStride) {
         found = contentAt(reader, at);
     }
     return found;
+}
+
+}  // namespace
+
+/// A written superblock is a volume. Erased superblocks before a written
+/// sample are a format cut half way, since the format erases forward.
+// uses-cert: stamp GOLD 2F30-E4A6-6DAF-CFCD
+platform::PlatformResult<FsContent> sampledContent(IBlockReader& reader)
+{
+    const auto head = superblockContent(reader);
+    if (head != FsContent::Blank) {
+        return head;
+    }
+    const auto rest = restContent(reader);
+    if (rest != FsContent::Written) {
+        return rest;
+    }
+    return FsContent::PrefixErased;
 }
 
 }  // namespace storage

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4059-E080-B0F3-E1CC
+// uses-cert: stamp-file GOLD 02B9-C4F9-AA83-167C
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -75,15 +75,14 @@ net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
 
 /// The version, the Wi-Fi routes, the safe image, the battery declaration and
 /// reading, and the pages; standby is not composed in this image.
-// uses-cert: stamp GOLD D5C8-70F0-AEB1-C554
+// uses-cert: stamp GOLD 6AF1-C938-BB5B-BE5F
 net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
     SystemRoutes& system = api.board.system;
     PageRoutes& pages = system.pages;
     return net_shell::SystemApiEndpoints{
-        .wifiProvision = system.wifi.provision,
-        .wifiReset = system.wifi.reset,
+        .wifi = {system.wifi.provision, system.wifi.reset},
         .safe = system.safe,
         .power = none,
         .battery = {api.board.battery.declaration.yes(),
@@ -91,6 +90,7 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
                     api.board.battery.endpoint,
                     api.board.electrical.endpoint},
         .version = system.version.endpoint,
+        .fsFormat = api.board.fsFormat,
         .pages = {pages.root, pages.update, pages.setup}};
 }
 
@@ -167,7 +167,7 @@ DiagRoute::DiagRoute(const ServicesParts& parts,
 }
 
 /// The diagnostics, system and battery routes share the command gate.
-// uses-cert: stamp GOLD 70DB-14D7-C460-4587
+// uses-cert: stamp GOLD 2D19-71CD-C236-023F
 BoardRoutes::BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                          const api::ICommandGate& gate, const BoardPower& power)
     : diag(parts, gate, start.fs), system(parts, start.system, gate),
@@ -176,7 +176,8 @@ BoardRoutes::BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                                            parts.platform.charge.charger,
                                            gate},
               power.stores.status),
-      electrical(power.loads, power.stores.status, gate)
+      electrical(power.loads, power.stores.status, gate),
+      fsFormat(start.fsFormat, gate, power.stores.dispatcher)
 {
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2812-22DE-FC78-07DB
+// uses-cert: stamp-file GOLD 9D10-5A72-17DD-E123
 /// @file
 /// Change of the audio source.
 
@@ -9,18 +9,18 @@
 
 #include "svc/playback_constants.hpp"
 #include "svc/source_constants.hpp"
+#include "svc/source_selectability.hpp"
 #include "svc/switch_policy.hpp"
 
 namespace svc {
 
 namespace {
 
-/// Bluetooth is a source only when the module receives sound.
-// uses-cert: stamp GOLD 0C4D-AC0B-E424-A566
+/// Whether the product lets that source be listened to.
+// uses-cert: stamp GOLD 8139-E99C-ABCE-EAEF
 bool isSelectable(AudioSource source)
 {
-    return source != AudioSource::Bluetooth ||
-           kBluetoothRole == BluetoothRole::Sink;
+    return kRoleSelectability.of(source) == Selectability::Selectable;
 }
 
 /// What a change reports: a refused route matters most, then a mute left

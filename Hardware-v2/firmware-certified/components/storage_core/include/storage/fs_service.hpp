@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F08C-51E1-B178-C487
+// uses-cert: stamp-file GOLD C55F-5811-15D1-81A3
 /// @file
 /// The one owner of the filesystem: it mounts on the step of the services,
 /// formats on the fs task, and serves files and state to every task.
@@ -24,7 +24,7 @@
 namespace storage {
 
 /// Serialises mount, format and files.
-// uses-cert: stamp GOLD 5E7E-7904-10B9-F4FC
+// uses-cert: stamp GOLD 619A-E0E2-D0A1-DDB9
 class FsService final : public IFileStore {
 public:
     /// What the service works with. All must outlive it.
@@ -63,8 +63,10 @@ public:
     [[nodiscard]] platform::PlatformStatus step();
 
     /// Runs a handed format, mounts and publishes the result. Only the fs
-    /// task calls it: it blocks for as long as the format takes.
-    [[nodiscard]] platform::PlatformStatus runFormat(FsJob job);
+    /// task calls it, at the given instant: it blocks for as long as the
+    /// format takes, and the instant is published as its start.
+    [[nodiscard]] platform::PlatformStatus runFormat(
+        FsJob job, core::Instant<core::ms> startedAt);
 
     /// Asks the next step to format a missing volume. It does not block on
     /// a mount or a format.
@@ -102,8 +104,9 @@ private:
     Parts parts_;
     std::optional<U3Probe> probe_;
     FormatSlot slot_;
-    /// The format a blank part waits for, until it is handed over.
-    std::optional<FsJob> blank_;
+    /// Why the part waits for a format without a person, blank or with a
+    /// format that was cut, until the format is handed over.
+    std::optional<FsReason> blank_;
 };
 
 }  // namespace storage

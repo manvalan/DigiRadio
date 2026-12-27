@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD F513-ACBC-7085-351B
+// uses-cert: stamp-file GOLD 62FA-6172-451A-0C40
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
 
 #include <array>
 #include <cstdint>
+#include <limits>
 
 #include "core/quantity.hpp"
 #include "storage/jedec_id.hpp"
@@ -36,6 +37,10 @@ inline constexpr std::array kSafeConfigDetails = {
 
 /// Detail of a chip whose bus was not opened.
 inline constexpr char kBusUnavailableDetail[] = "bus_unavailable";
+
+/// Milliseconds the watch keeps before U3 first answered its ID.
+inline constexpr std::int64_t kNoIdRead =
+    std::numeric_limits<std::int64_t>::min();
 /// Detail of a charger whose part number could not be read: it was not
 /// written, so the charge was not turned off.
 inline constexpr char kUnreadChargerDetail[] =

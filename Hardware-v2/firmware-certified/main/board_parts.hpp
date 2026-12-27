@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20E0-A6C4-A707-1811
+// uses-cert: stamp-file GOLD 15D0-E8B9-5968-AFEF
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -20,6 +20,7 @@
 #include "api/analog_endpoints.hpp"
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/fs_format_endpoint.hpp"
 #include "api/follow_endpoints.hpp"
 #include "api/scan_endpoints.hpp"
 #include "composition/chip_identity_source.hpp"
@@ -295,7 +296,7 @@ struct BoardPower {
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD 3F87-499F-ABBB-CEBA
+// uses-cert: stamp GOLD A9FC-0F54-5CD1-E01D
 struct BoardRoutes {
     /// Builds them over the start, the command gate and the power side.
     BoardRoutes(const ServicesParts& parts, const ApiStart& start,
@@ -309,10 +310,12 @@ struct BoardRoutes {
     BatteryRoute battery;
     /// The history and GET /api/system/electrical.
     ElectricalRoute electrical;
+    /// POST /api/fs/format, over the format port of the filesystem.
+    api::FsFormatEndpoint fsFormat;
 };
 
 /// What the API takes of the start besides the parts of the services.
-// uses-cert: stamp GOLD 5023-2237-7A54-5DD1
+// uses-cert: stamp GOLD 2C59-4281-4D2D-43C3
 struct ApiStart {
     /// What the system routes take.
     const SystemSources& system;
@@ -320,6 +323,8 @@ struct ApiStart {
     LongSide& longWork;
     /// The filesystem, one entry of the diagnostics.
     const FsSide& fs;
+    /// The format port of the filesystem, held from the boot on.
+    api::IFsControl& fsFormat;
     /// The analog domain, one of the loads of the electrical figures.
     const boot::IAnalogView& analog;
 };
