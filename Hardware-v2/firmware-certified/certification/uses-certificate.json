@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4211
+      "gold": 4213
     },
     "class": {
-      "gold": 4784
+      "gold": 4786
     },
     "function": {
-      "gold": 18615
+      "gold": 18628
     }
   },
   "failures": {},
@@ -262821,6 +262821,58 @@
     },
     {
       "kind": "module",
+      "name": "components/power_shell/include/power_shell/idf_chip_sleep.hpp",
+      "path": "components/power_shell/include/power_shell/idf_chip_sleep.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        48
+      ],
+      "sha256": "90f7b6de10e41be251b41eb5ccc92990246395a46ec30b39ab9bb07aaea7e890",
+      "metrics": {
+        "length_lines": 48,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A9BD-43AC-3D06-4EEC",
+      "children": [
+        {
+          "kind": "class",
+          "name": "power_shell::IdfChipSleep",
+          "path": "components/power_shell/include/power_shell/idf_chip_sleep.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            46
+          ],
+          "sha256": "a3b883dcae408299c288a88605aa097c635f57acb57a15b849b2eca579712925",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 7,
+            "length_lines": 32,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 13
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "58EA-24AF-8A5E-47E6",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/power_shell/include/power_shell/idf_core_temperature.hpp",
       "path": "components/power_shell/include/power_shell/idf_core_temperature.hpp",
       "language": "cpp",
@@ -263335,6 +263387,508 @@
       "certified": true,
       "stamp": "D818-7273-5F36-145E",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/power_shell/src/idf_chip_sleep.cpp",
+      "path": "components/power_shell/src/idf_chip_sleep.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        148
+      ],
+      "sha256": "390bb25b2d967caadd7841c9b5b8d39534e90e7527dbcab574594eaa4a10d76d",
+      "metrics": {
+        "length_lines": 148,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0EA1-9FC9-33F4-C82B",
+      "children": [
+        {
+          "kind": "function",
+          "name": "power_shell::pinOf",
+          "path": "components/power_shell/src/idf_chip_sleep.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            23
+          ],
+          "sha256": "355cca3807daa9cd47300bc6310561059f8e210d6e4fc4d169b495dfcd8d207d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 48,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8459-9FEF-9B0C-3FF3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "power_shell::checked",
+          "path": "components/power_shell/src/idf_chip_sleep.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            32
+          ],
+          "sha256": "572633b559669babe75ba253cf428d294d9a87499857d51401f3593b3fe29355",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E1FE-6928-A2A3-2066",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "power_shell::holdAnalogLow",
+          "path": "components/power_shell/src/idf_chip_sleep.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            41
+          ],
+          "sha256": "3333a9f99fed981a33694f6b63af3fb2a9f8fa1da77445334a182705532e85cf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 7,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3EDF-374C-E91B-ABBC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "power_shell::releaseAnalogLow",
+          "path": "components/power_shell/src/idf_chip_sleep.cpp",
+          "language": "cpp",
+          "lines": [
+            45,
+            51
+          ],
+          "sha256": "d7bc8bcecef951d2ec58cd68d96b61dc795f2d1131138230d537f55bd331ae66",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 7,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "75E7-81B7-7E4C-154D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "power_shell::woke",
+          "path": "components/power_shell/src/idf_chip_sleep.cpp",
+          "language": "cpp",
+          "lines": [
+            54,
+            57
+          ],
+          "sha256": "9c8ee361855a6e0610179d24d75aef0f1dfd4d0f2b83c2ba922006380b1c1544",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AA91-0ED6-3A3E-2A80",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "power_shell::causeOf",
+          "path": "components/power_shell/src/idf_chip_sleep.cpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            72
+          ],
+          "sha256": "7e914f47934cf923b009e150cea3c4fc8cf8e226523b1c7725c1bd7532d1992a",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "62CB-FADF-8005-1259",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "power_shell::IdfChipSleep",
+          "path": "components/power_shell/src/idf_chip_sleep.cpp",
+          "language": "cpp",
+          "lines": [
+            76,
+            146
+          ],
+          "sha256": "3508bd9a8b09074f773b76f32dc53d974b5d095146983ad799c746456a9a6e42",
+          "metrics": {
+            "length_lines": 71
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6949-8024-0FC7-4784",
+          "children": [
+            {
+              "kind": "function",
+              "name": "power_shell::IdfChipSleep::quiet",
+              "path": "components/power_shell/src/idf_chip_sleep.cpp",
+              "language": "cpp",
+              "lines": [
+                76,
+                84
+              ],
+              "sha256": "80cbcb79a8bf005b1932e0d9c35ada3f2c1af50f22abeb3f2694db28a5756015",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "30D6-5B5C-8DE2-C187",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power_shell::IdfChipSleep::sleep",
+              "path": "components/power_shell/src/idf_chip_sleep.cpp",
+              "language": "cpp",
+              "lines": [
+                86,
+                99
+              ],
+              "sha256": "a7abc80d207950ed1f1fdceeb4e7489d984a89b4775f8c4ec5712112a0dbb30a",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 14,
+                "max_line_width": 79,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BA3E-1FEA-9F85-9276",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power_shell::IdfChipSleep::wake",
+              "path": "components/power_shell/src/idf_chip_sleep.cpp",
+              "language": "cpp",
+              "lines": [
+                101,
+                110
+              ],
+              "sha256": "d13d84fa202336e22782cb07e81a0b52d45be853f0f4a8bd0530cdb63ac262fc",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 10,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1769-FDA5-F327-8E14",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power_shell::IdfChipSleep::restart",
+              "path": "components/power_shell/src/idf_chip_sleep.cpp",
+              "language": "cpp",
+              "lines": [
+                112,
+                115
+              ],
+              "sha256": "6fffe986bb351a7359bb6b8d608f9f91e35687c389df5a07982fc51000fd0c54",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 28,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "57D4-5C0A-E9C0-7BA2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power_shell::IdfChipSleep::armWakes",
+              "path": "components/power_shell/src/idf_chip_sleep.cpp",
+              "language": "cpp",
+              "lines": [
+                117,
+                126
+              ],
+              "sha256": "4166b1957e954edb3520508df1cde816a9fe9260a3e43d631e726c6e16678e4b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 10,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "40F3-E7B3-F167-67F2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power_shell::IdfChipSleep::disarmWakes",
+              "path": "components/power_shell/src/idf_chip_sleep.cpp",
+              "language": "cpp",
+              "lines": [
+                128,
+                136
+              ],
+              "sha256": "f4c5ea259c4b666edfb034b94188f1d311d591eb7c3ce743ea99afd627f34fe3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F78D-2CB2-3641-CC70",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power_shell::IdfChipSleep::rewatch",
+              "path": "components/power_shell/src/idf_chip_sleep.cpp",
+              "language": "cpp",
+              "lines": [
+                138,
+                146
+              ],
+              "sha256": "dc696c0c991feb712733cf656a160f58769cff6cf2f1875255b4b0e1b741c256",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "67EA-6850-7742-55CE",
+              "children": []
+            }
+          ]
+        }
+      ]
     },
     {
       "kind": "module",
@@ -879688,5 +880242,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "A245-9EA1-7644-2EB1"
+  "certificate_id": "BFBB-0FAD-2AE7-B0AC"
 }
