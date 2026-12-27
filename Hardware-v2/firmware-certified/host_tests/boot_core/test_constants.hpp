@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B6A-0270-48B1-6A4C
+// uses-cert: stamp-file GOLD B053-D58D-FC05-849C
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -275,6 +275,10 @@ constexpr std::size_t kPastTheHourTicks = 3700;
 /// the whole body.
 constexpr std::size_t kCardAndAppBytes = 960;
 constexpr std::size_t kHealthBodyBytes = 8500;
+
+/// The limit of the body when the sections were twelve: the longest body of
+/// thirteen measured by the tests no longer fits it.
+constexpr std::size_t kTwelveSectionsBodyBytes = 7920;
 
 /// A count of failed starts shown by a card.
 constexpr std::uint16_t kShownAttempts = 3;
