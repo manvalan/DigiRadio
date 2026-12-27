@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 287D-B48F-0E4F-354B
+// uses-cert: stamp-file GOLD 8C5F-4093-E3C1-4BEE
 /// @file
 /// The typed crystal values behind the expected POWER_UP bytes.
 #pragma once
@@ -22,5 +22,12 @@ constexpr radio::PowerUpParams kTrialCommandParams{
     radio::PowerUpExtras{radio::CrystalRunBias::fixed(kTrialRunBias),
                          radio::TrSize::fixed(kTrialTrSize),
                          radio::PowerUpArg9::fixed(kTrialArg9)}};
+
+/// The values of the boot tests under a trial that sets all five.
+constexpr radio::PowerUpParams kFullTrialParams{
+    radio::CrystalBias::fixed(kTrialIbias),
+    radio::CrystalFrequency::fixed(core::Frequency<core::Hz>(kXtalHz)),
+    radio::CrystalTrim::fixed(kTrialCtun),
+    kTrialCommandParams.extras};
 
 }  // namespace radio_test

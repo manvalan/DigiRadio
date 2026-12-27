@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D788-83BE-E910-AF8A
+// uses-cert: stamp-file GOLD 73D5-51E0-C708-F738
 /// @file
 /// Host tests of the POWER_UP trial: values in RAM, applied at the next
 /// boot, and one fallback to the factory values.
@@ -8,7 +8,9 @@
 #include <gtest/gtest.h>
 
 #include "boot_fakes.hpp"
+#include "crystal_command_values.hpp"
 #include "crystal_values.hpp"
+#include "full_power_up_trial.hpp"
 #include "radio/boot_loader.hpp"
 #include "radio/post_boot_configurator.hpp"
 #include "radio/trial_power_up.hpp"
@@ -151,4 +153,16 @@ TEST(TrialPowerUp, AdoptForgetsTheFallback)
     EXPECT_FALSE(rig.trial.fallBack(radio::RadioError::Timeout));
     rig.trial.adopt(runBiasTrial());
     EXPECT_FALSE(rig.trial.state().fallback.has_value());
+}
+
+/// Every value of the trial, not IBIAS_RUN alone, reaches POWER_UP.
+// uses-cert: stamp GOLD 646C-8A51-83B0-3F43
+TEST(TrialPowerUp, EveryTrialValueReachesPowerUp)
+{
+    TrialRig rig;
+    rig.trial.adopt(radio_test::fullPowerUpTrial());
+    EXPECT_EQ(rig.trial.powerUp(), radio_test::kFullTrialParams);
+    ASSERT_TRUE(rig.loader.boot(radio::Band::Fm).has_value());
+    EXPECT_TRUE(std::ranges::equal(rig.bench.chip.powerUpSent(),
+                                   radio_test::kFullTrialPowerUpBytes));
 }

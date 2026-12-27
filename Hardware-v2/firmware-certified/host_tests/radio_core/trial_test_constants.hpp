@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9407-4299-5C81-5CA6
+// uses-cert: stamp-file GOLD 5C06-1B80-2E9C-416B
 /// @file
 /// Bytes and values of the tests of the trial image of the Si4684. Data
 /// only.
@@ -24,6 +24,11 @@ constexpr std::uint16_t kOtherWord = 0x0005;
 constexpr std::array<std::uint16_t, 6> kProtected{
     0x0000, 0x0001, 0x0200, 0x0201, 0x0202, 0x0800};
 constexpr std::uint16_t kNextToProtected = 0x0203;
+
+/// SET_PROPERTY of kWord at kFreeAddress: opcode, zero, id and value,
+/// low byte first.
+constexpr std::array<std::uint8_t, 6> kSetFreeWordBytes{0x13, 0x00, 0x00,
+                                                       0x70, 0x34, 0x12};
 
 /// GET_PROPERTY of kFreeAddress: opcode, COUNT 1, id low byte first.
 constexpr std::array<std::uint8_t, 4> kGetPropertyBytes{0x14, 0x01, 0x00,

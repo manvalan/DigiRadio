@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 445C-4D50-9789-8144
+// uses-cert: stamp-file GOLD C0FC-F906-D836-0AAB
 /// @file
 /// Byte values that the radio host tests expect, copied from the datasheet
 /// (AN649) and not from the code under test.
@@ -41,6 +41,16 @@ constexpr std::uint8_t kTrialArg9 = 0x11;
 constexpr std::array<std::uint8_t, 16> kTrialPowerUpBytes = {
     0x01, 0x00, 0x19, 72, 0x00, 0xF8, 0x24, 0x01,
     5,    0x11, 0x00, 0x00, 0x00, 36,   0x00, 0x00};
+
+/// IBIAS and CTUN of a trial, both away from the factory ones above.
+constexpr std::uint8_t kTrialIbias = 80;
+constexpr std::uint8_t kTrialCtun = 6;
+
+/// POWER_UP of a trial that sets all five values: IBIAS 80, CTUN 6 and
+/// the trial extras.
+constexpr std::array<std::uint8_t, 16> kFullTrialPowerUpBytes = {
+    0x01, 0x00, 0x19, 80,   0x00, 0xF8, 0x24, 0x01,
+    6,    0x11, 0x00, 0x00, 0x00, 36,   0x00, 0x00};
 
 /// First values past the top of IBIAS_RUN (0-127) and TR_SIZE (0-15).
 constexpr std::uint8_t kRunBiasTooHigh = 128;

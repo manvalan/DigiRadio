@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19DB-A212-42BA-BAA1
+// uses-cert: stamp-file GOLD 7371-9A27-C736-F190
 /// @file
 /// Values of the stack tests of the radio task.
 #pragma once
@@ -52,5 +52,10 @@ constexpr bool kSanitizedFrames = false;
 
 /// Opcode of DAB_TUNE_FREQ, which a test has the fake chip refuse.
 constexpr std::uint8_t kDabTuneFreqOp = 0xB0;
+
+/// Place of ARG1 in a command, and the ARG1 of DAB_TUNE_FREQ with high
+/// side injection (AN649: bits 1:0 = 2).
+constexpr std::size_t kArg1At = 1;
+constexpr std::uint8_t kHighSideArg1 = 0x02;
 
 }  // namespace radio_shell_test
