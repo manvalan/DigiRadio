@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 80D0-274A-B857-AAC1
+// uses-cert: stamp-file GOLD 20E8-96BE-87C3-2A75
 /// @file
 /// The light sleep asked by the long press: announce, ordered switch-off,
 /// sleep, and what a wake does (tasto-lungo-sonno.md, 4.3 and P6).
@@ -13,6 +13,7 @@
 #include "core/point.hpp"
 #include "platform/sleep_port.hpp"
 #include "power/i_analog_control.hpp"
+#include "power/i_sleep_ask.hpp"
 #include "power/i_sleep_facts.hpp"
 #include "power/sleep_types.hpp"
 
@@ -54,8 +55,9 @@ struct SleepPorts {
 
 /// Owns the sleep from the long press to the wake. The services loop runs
 /// it, and the button asks it from the same task.
-// uses-cert: stamp GOLD 550A-2831-6E50-3570
-class SleepCoordinator final : public core::IPeriodic {
+// uses-cert: stamp GOLD 01A9-79EA-8AB0-10C3
+class SleepCoordinator final : public core::IPeriodic,
+                               public power::ISleepAsk {
 public:
     /// Takes the ports; touches nothing.
     explicit SleepCoordinator(const SleepPorts& ports) noexcept;
@@ -63,7 +65,7 @@ public:
     /// The long press: announces the sleep, or says why not. Nothing is
     /// switched off yet.
     [[nodiscard]] std::expected<void, power::SleepRefusal> ask(
-        core::Instant<core::ms> now);
+        core::Instant<core::ms> now) override;
 
     /// Moves the sleep on: the switch-off after the announce, the sleep
     /// once the supplies are cut, a new decision after a recheck.

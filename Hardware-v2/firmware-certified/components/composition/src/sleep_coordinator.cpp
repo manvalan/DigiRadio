@@ -21,7 +21,7 @@ bool lasted(std::optional<core::Instant<core::ms>> since,
 }  // namespace
 
 /// Takes the ports; touches nothing.
-// uses-cert: stamp GOLD 6728-82E3-6CFD-5ABE
+// uses-cert: stamp GOLD B5A4-0679-6252-8412
 SleepCoordinator::SleepCoordinator(const SleepPorts& ports) noexcept
     : ports_{ports}
 {
@@ -29,7 +29,7 @@ SleepCoordinator::SleepCoordinator(const SleepPorts& ports) noexcept
 
 /// A second ask while a sleep runs, or while a switch-off runs, is
 /// refused: one owner of the switch-off.
-// uses-cert: stamp GOLD CCD2-CDA4-1C03-5279
+// uses-cert: stamp GOLD 0C5D-2B33-275C-BA7D
 std::expected<void, power::SleepRefusal> SleepCoordinator::ask(
     core::Instant<core::ms> now)
 {
@@ -50,7 +50,7 @@ std::expected<void, power::SleepRefusal> SleepCoordinator::ask(
 }
 
 /// One step of the phase under way.
-// uses-cert: stamp GOLD 67C0-B250-A0A0-533A
+// uses-cert: stamp GOLD 3AF2-B4D7-6F3C-EFC8
 void SleepCoordinator::tick(core::Instant<core::ms> now)
 {
     if (phase_ == SleepPhase::Announced) {
@@ -62,27 +62,27 @@ void SleepCoordinator::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD E5EE-B798-B123-FF33
+// uses-cert: stamp GOLD 33A3-67EF-DFBD-891A
 SleepPhase SleepCoordinator::phase() const noexcept
 {
     return phase_;
 }
 
-// uses-cert: stamp GOLD EA85-280C-E685-9D69
+// uses-cert: stamp GOLD B72F-83E6-4499-DB23
 std::optional<power::SleepRefusal> SleepCoordinator::lastRefusal()
     const noexcept
 {
     return lastRefusal_;
 }
 
-// uses-cert: stamp GOLD 3656-4502-D6D0-B5B9
+// uses-cert: stamp GOLD 8542-455E-1857-CB2A
 std::optional<SleepFailure> SleepCoordinator::lastFailure() const noexcept
 {
     return lastFailure_;
 }
 
 /// The switch-off is the one of a person, with the cause Sleep.
-// uses-cert: stamp GOLD 9FEA-F1CD-B2AD-1B3A
+// uses-cert: stamp GOLD 4EFA-D644-7C7F-25A1
 void SleepCoordinator::quietDown(core::Instant<core::ms> now)
 {
     if (!lasted(since_, now, power::kSleepAnnounce)) {
@@ -95,7 +95,7 @@ void SleepCoordinator::quietDown(core::Instant<core::ms> now)
 }
 
 /// Never a sleep with the supplies up: the cut must be seen first.
-// uses-cert: stamp GOLD E0A2-A7BC-EA65-268E
+// uses-cert: stamp GOLD 4453-82DC-EFD1-0FC9
 void SleepCoordinator::awaitCut(core::Instant<core::ms> now)
 {
     if (!ports_.quiet.stopping() &&
@@ -108,7 +108,7 @@ void SleepCoordinator::awaitCut(core::Instant<core::ms> now)
 }
 
 /// Up without a restart until the latch of the battery is fresh.
-// uses-cert: stamp GOLD BBF6-620C-20E8-4161
+// uses-cert: stamp GOLD FA3C-8BEB-97B7-06BA
 void SleepCoordinator::recheck(core::Instant<core::ms> now)
 {
     // The sleep froze the loop: its first round after the wake starts the
@@ -126,7 +126,7 @@ void SleepCoordinator::recheck(core::Instant<core::ms> now)
 }
 
 /// The facts are read again: they may have changed since the announce.
-// uses-cert: stamp GOLD 9BE4-2271-C764-438C
+// uses-cert: stamp GOLD FA65-B310-D188-8E33
 void SleepCoordinator::sleepIfAllowed(core::Instant<core::ms> now)
 {
     const power::SleepFacts facts = ports_.facts.read(now);
@@ -149,7 +149,7 @@ void SleepCoordinator::sleepIfAllowed(core::Instant<core::ms> now)
 
 /// The button and the timer of an alarm restart; PWR_ALERT and the
 /// recheck of the battery keep the radio up to decide again.
-// uses-cert: stamp GOLD 0DAF-1EF8-5948-CC06
+// uses-cert: stamp GOLD 8B3B-D2FB-F11A-2874
 void SleepCoordinator::afterWake(platform::WakeCause cause,
                                  power::ExternalPower supply)
 {
@@ -167,7 +167,7 @@ void SleepCoordinator::afterWake(platform::WakeCause cause,
 }
 
 /// Undoes what the port stopped, and restarts if it cannot.
-// uses-cert: stamp GOLD F369-77AD-D8A0-884F
+// uses-cert: stamp GOLD CD0E-326B-0C49-B4E1
 void SleepCoordinator::comeBack()
 {
     phase_ = SleepPhase::Awake;

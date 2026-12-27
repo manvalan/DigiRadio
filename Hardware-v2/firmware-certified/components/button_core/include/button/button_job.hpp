@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC0C-8982-8DF8-45DE
+// uses-cert: stamp-file GOLD BB52-41B1-AF4E-9BCF
 /// @file
 /// The button after the boot, as one step of the services loop.
 #pragma once
@@ -31,7 +31,7 @@ struct ButtonJobPorts {
 /// over and the button reads released, then turns every touch into the
 /// toggle. After lost edges it waits for a released button with no edge for
 /// a whole round, so it never makes up a gesture.
-// uses-cert: stamp GOLD 42A0-7081-6C9F-1451
+// uses-cert: stamp GOLD 4B5B-2C87-B434-80E4
 class ButtonJob final : public core::IPeriodic, public IButtonReport {
 public:
     /// Takes the ports; touches nothing.
@@ -73,7 +73,8 @@ private:
     /// Takes a batch and acts on the touch it finishes.
     void read(core::Instant<core::ms> now);
 
-    /// Toggles on a touch the edges finish.
+    /// Toggles on a touch the edges finish; asks the sleep on a long press
+    /// that cannot be the recovery hold.
     void act(std::span<const Edge> edges, core::Instant<core::ms> now);
 
     /// Counts a batch with lost edges.
