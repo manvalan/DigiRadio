@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88CE-3401-3EAA-297E
+// uses-cert: stamp-file GOLD EB77-4183-AD4E-07C6
 /// @file
 /// The external supply from the reading of the charger.
 
@@ -8,7 +8,7 @@
 
 namespace power {
 
-// uses-cert: stamp GOLD 5467-1321-ABC8-DA19
+// uses-cert: stamp GOLD FCF9-71BD-98A0-5105
 ExternalPower externalPowerOf(
     const PowerStatus& status, core::Instant<core::ms> now) noexcept
 {
@@ -16,8 +16,12 @@ ExternalPower externalPowerOf(
         now - status.reading->takenAt > kExternalPowerFresh) {
         return ExternalPower::Unknown;
     }
-    const InputSource source = status.reading->status.source;
-    if (source == InputSource::None || source == InputSource::Otg) {
+    const ChargerStatus& charger = status.reading->status;
+    // An input the charger does not call good does not feed the board: the
+    // battery does, so it counts as absent.
+    if (charger.source == InputSource::None ||
+        charger.source == InputSource::Otg ||
+        charger.input != InputPower::Good) {
         return ExternalPower::Absent;
     }
     return ExternalPower::Present;
