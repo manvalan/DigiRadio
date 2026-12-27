@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 53A8-883F-C9D3-6E30
+// uses-cert: stamp-file GOLD 8806-40BA-9322-98C4
 /// @file
 /// A listening command with the analog domain off switches it on; the
 /// preference to listen is stored once the domain has come up.
@@ -44,7 +44,7 @@ struct ListenPorts {
 /// Starts the listening for the routes. The requested station is only
 /// recorded: the resume of the saved state tunes it when the domain is up.
 /// Routes call it from their task, tick() runs on the services task.
-// uses-cert: stamp GOLD 35F5-A57A-98EC-D761
+// uses-cert: stamp GOLD C071-3073-9720-1699
 class ListenStarter final : public api::IListenStart,
                             public svc::IAlarmWake,
                             public core::IPeriodic {
@@ -68,9 +68,9 @@ public:
     /// Step 6 of the wake of an alarm, the road a play takes: the same
     /// refusals as start, in its order, then Stopping while a person's
     /// switch-off is under way, as the last request wins. Otherwise the
-    /// holds are lifted and the station is kept, as a play does. Nothing is
-    /// switched on, the alarm's supply having done it, and no preference is
-    /// written. A refusal lifts nothing and records nothing.
+    /// holds are lifted as a play does. Nothing is switched on, the alarm's
+    /// supply having done it; the station is left to step 7 of the
+    /// sequence; nothing is recorded, neither a station nor a preference.
     [[nodiscard]] std::expected<void, svc::WakeRefusal> wake(
         const std::optional<svc::TuneTarget>& target,
         core::Instant<core::ms> now) override;

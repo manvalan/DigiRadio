@@ -1,8 +1,8 @@
-// uses-cert: stamp-file GOLD CCA8-5224-630E-B849
+// uses-cert: stamp-file GOLD C79D-839F-3ACC-064E
 /// @file
 /// Host tests of step 6 of the wake of an alarm through the starter: the
 /// refusals a play has, the stop of a person that wins, and what is lifted,
-/// kept and never written (sveglie-timer-ora.md, condition 11).
+/// and never written (sveglie-timer-ora.md, condition 11).
 
 #include <gtest/gtest.h>
 
@@ -47,28 +47,20 @@ void expectRefused(ListenRig& rig, WakeRefusal refusal)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E335-1202-C5BB-997E
-TEST(ListenWake, LiftsTheStandbyAndKeepsTheStationOfTheAlarm)
+/// The station of the alarm is tuned by its sequence: the choice saved for
+/// the person stays, with no write at each alarm.
+// uses-cert: stamp GOLD EF1F-C45A-FB0F-8473
+TEST(ListenWake, LiftsTheStandbyAndRecordsNoStation)
 {
     ListenRig rig;
     standingBy(rig);
+    const auto writes = rig.memory.store.state().writes;
 
     ASSERT_TRUE(rig.starter.wake(kAlarm, kSettled));
 
     EXPECT_FALSE(rig.asleep.held);
-    EXPECT_EQ(rig.memory.station(), kAlarm);
-}
-
-// uses-cert: stamp GOLD C664-AAE7-97B3-24EE
-TEST(ListenWake, TheBeepKeepsTheStationOfBefore)
-{
-    ListenRig rig;
-    standingBy(rig);
-
-    ASSERT_TRUE(rig.starter.wake(std::nullopt, kSettled));
-
-    EXPECT_FALSE(rig.asleep.held);
     EXPECT_EQ(rig.memory.station(), kBefore);
+    EXPECT_EQ(rig.memory.store.state().writes, writes);
 }
 
 // uses-cert: stamp GOLD 2767-8C9C-6E09-90A6

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B32F-4777-02B6-E083
+// uses-cert: stamp-file GOLD CBF1-D927-C173-F325
 /// @file
 /// The switch-on asked by a listening command and the preference it leaves.
 
@@ -9,7 +9,7 @@ namespace composition {
 namespace {
 
 /// The refusal of the alarm for a refusal that admit() gives.
-// uses-cert: stamp GOLD A9B7-9974-0E6B-91D3
+// uses-cert: stamp GOLD 4077-CD32-AD09-B5E0
 svc::WakeRefusal refusalOf(platform::PlatformError error) noexcept
 {
     switch (error) {
@@ -18,19 +18,20 @@ svc::WakeRefusal refusalOf(platform::PlatformError error) noexcept
     case platform::PlatformError::BatteryCritical:
         return svc::WakeRefusal::BatteryCritical;
     default:
+        // admit() gives no other refusal today; a new one fails the wake.
         return svc::WakeRefusal::Failed;
     }
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5E8C-8D5B-29AA-770A
+// uses-cert: stamp GOLD 3E7C-2495-B8A8-3C2D
 ListenStarter::ListenStarter(const ListenPorts& ports) noexcept
     : ports_{ports}
 {
 }
 
-// uses-cert: stamp GOLD 4E62-0BBB-BA28-8451
+// uses-cert: stamp GOLD 18CC-46F6-EA8F-1F8F
 std::expected<api::ListenStart, platform::PlatformError> ListenStarter::start(
     const std::optional<svc::TuneTarget>& target, commands::Channel channel,
     core::Instant<core::ms> now)
@@ -43,11 +44,14 @@ std::expected<api::ListenStart, platform::PlatformError> ListenStarter::start(
     return raise(target, channel, now);
 }
 
-// uses-cert: stamp GOLD 36F6-F0DE-AFB5-CCE2
+// uses-cert: stamp GOLD F8B5-630A-7869-0787
 std::expected<void, svc::WakeRefusal> ListenStarter::wake(
     const std::optional<svc::TuneTarget>& target, core::Instant<core::ms> now)
 {
     // No wait and no deadline here: the sequence of the alarm keeps both.
+    // Nor the station: step 7 of the sequence tunes it, and recording it
+    // here would change the choice saved for the person.
+    static_cast<void>(target);
     static_cast<void>(now);
     const std::lock_guard held{mutex_};
     if (const auto admitted = admit(); !admitted) {
@@ -60,15 +64,10 @@ std::expected<void, svc::WakeRefusal> ListenStarter::wake(
         return std::unexpected(svc::WakeRefusal::Stopping);
     }
     ports_.quiet.playAsked();
-    if (target) {
-        // The resume tunes the last station when the domain is up: it must
-        // be the alarm's, or the two would tune against each other.
-        static_cast<void>(ports_.lastStation.remember(*target));
-    }
     return {};
 }
 
-// uses-cert: stamp GOLD 9A46-06CA-491D-BB61
+// uses-cert: stamp GOLD 785B-A955-95A0-480B
 std::expected<void, platform::PlatformError> ListenStarter::admit()
     const noexcept
 {
@@ -82,7 +81,7 @@ std::expected<void, platform::PlatformError> ListenStarter::admit()
     return {};
 }
 
-// uses-cert: stamp GOLD E28C-3D7C-4ADB-2C41
+// uses-cert: stamp GOLD 6D41-0F48-76A9-8121
 std::expected<api::ListenStart, platform::PlatformError> ListenStarter::raise(
     const std::optional<svc::TuneTarget>& target, commands::Channel channel,
     core::Instant<core::ms> now)
@@ -106,14 +105,14 @@ std::expected<api::ListenStart, platform::PlatformError> ListenStarter::raise(
     return api::ListenStart::Starting;
 }
 
-// uses-cert: stamp GOLD E587-037F-F72E-F544
+// uses-cert: stamp GOLD 6AF3-C674-3E87-2460
 void ListenStarter::listened(commands::Channel channel)
 {
     const std::lock_guard held{mutex_};
     preferListening(channel);
 }
 
-// uses-cert: stamp GOLD 2C24-D9EF-DB81-2DFB
+// uses-cert: stamp GOLD 013E-F0FC-D943-7F51
 void ListenStarter::tick(core::Instant<core::ms> now)
 {
     const std::lock_guard held{mutex_};
@@ -131,14 +130,14 @@ void ListenStarter::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 200B-FAD9-8596-F136
+// uses-cert: stamp GOLD 63A3-1F54-6AC3-9018
 void ListenStarter::forget()
 {
     const std::lock_guard held{mutex_};
     asker_.reset();
 }
 
-// uses-cert: stamp GOLD C640-27DA-B7B6-8EF1
+// uses-cert: stamp GOLD 5CF1-D588-C4A4-51C3
 void ListenStarter::expect(const std::optional<svc::TuneTarget>& target,
                            commands::Channel channel)
 {
@@ -150,7 +149,7 @@ void ListenStarter::expect(const std::optional<svc::TuneTarget>& target,
     asker_ = channel;
 }
 
-// uses-cert: stamp GOLD 1B35-DCF8-874D-323B
+// uses-cert: stamp GOLD 71E8-EEBA-F294-83F0
 void ListenStarter::preferListening(commands::Channel channel)
 {
     const auto command =
@@ -164,7 +163,7 @@ void ListenStarter::preferListening(commands::Channel channel)
         ports_.preference.set(*command, power::AutoPreference::On));
 }
 
-// uses-cert: stamp GOLD C708-6BF6-98A3-7B44
+// uses-cert: stamp GOLD 8530-860F-89D5-AF75
 bool ListenStarter::restarting() const noexcept
 {
     return ports_.restart.pending() == core::RestartPending::Yes;
