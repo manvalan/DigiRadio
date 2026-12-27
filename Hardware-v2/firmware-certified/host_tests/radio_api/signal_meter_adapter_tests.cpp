@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FB6-C18C-4EA5-98E4
+// uses-cert: stamp-file GOLD EEAB-A899-D3AE-2459
 /// @file
 /// Host tests of the signal port over the health of the radio.
 
@@ -45,7 +45,7 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD D522-4BBA-D197-E30C
+// uses-cert: stamp GOLD 543E-A5AA-596F-1E82
 TEST(SignalMeterAdapter, ScoresTheEndsOfTheRangesOfFm)
 {
     Rig rig;
@@ -55,12 +55,12 @@ TEST(SignalMeterAdapter, ScoresTheEndsOfTheRangesOfFm)
         const auto view = rig.adapter.quality();
 
         ASSERT_TRUE(view);
-        EXPECT_EQ(view->quality.value(), given.score);
+        EXPECT_EQ(view->score.quality.value(), given.score);
         EXPECT_EQ(view->lock, api::SignalLock::Locked);
     }
 }
 
-// uses-cert: stamp GOLD 1ADE-6A25-809E-6846
+// uses-cert: stamp GOLD 279D-C994-7954-E280
 TEST(SignalMeterAdapter, CapsAnFmStationNotLocked)
 {
     Rig rig;
@@ -70,13 +70,13 @@ TEST(SignalMeterAdapter, CapsAnFmStationNotLocked)
     const auto view = rig.adapter.quality();
 
     ASSERT_TRUE(view);
-    EXPECT_EQ(view->quality.value(), radio_test::kUnlockedScore);
-    EXPECT_EQ(view->grade, api::SignalGrade::Poor);
+    EXPECT_EQ(view->score.quality.value(), radio_test::kUnlockedScore);
+    EXPECT_EQ(view->score.grade, api::SignalGrade::Poor);
     EXPECT_EQ(view->level->value(), radio_test::kCappedRssi);
     EXPECT_EQ(view->snr->value(), radio_test::kCappedSnr);
 }
 
-// uses-cert: stamp GOLD E5D2-1464-6065-9EE4
+// uses-cert: stamp GOLD 6FAB-A2E8-0F6E-EF5D
 TEST(SignalMeterAdapter, GradesDabAtEveryFloor)
 {
     Rig rig;
@@ -86,12 +86,12 @@ TEST(SignalMeterAdapter, GradesDabAtEveryFloor)
         const auto view = rig.adapter.quality();
 
         ASSERT_TRUE(view);
-        EXPECT_EQ(view->quality.value(), given.score);
-        EXPECT_EQ(view->grade, given.grade);
+        EXPECT_EQ(view->score.quality.value(), given.score);
+        EXPECT_EQ(view->score.grade, given.grade);
     }
 }
 
-// uses-cert: stamp GOLD 07B6-651F-6953-8E2D
+// uses-cert: stamp GOLD 4511-7208-43B3-7F80
 TEST(SignalMeterAdapter, ScoresNothingForDabNotAcquired)
 {
     Rig rig;
@@ -103,7 +103,7 @@ TEST(SignalMeterAdapter, ScoresNothingForDabNotAcquired)
     const auto view = rig.adapter.quality();
 
     ASSERT_TRUE(view);
-    EXPECT_EQ(view->quality.value(), 0);
+    EXPECT_EQ(view->score.quality.value(), 0);
     EXPECT_EQ(view->dab.fibErrors, radio_test::kFibErrorCount);
     EXPECT_EQ(view->dab.fic, api::FicState::Unreadable);
 }

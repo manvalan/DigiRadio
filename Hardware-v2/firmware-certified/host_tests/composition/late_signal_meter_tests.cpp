@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6862-8674-DA1D-5711
+// uses-cert: stamp-file GOLD 02C1-9DF3-C1E5-3EE4
 /// @file
 /// LateSignalMeter before and after the radio is attached.
 #include <gtest/gtest.h>
@@ -10,17 +10,17 @@
 namespace {
 
 /// A meter that reads a locked DAB signal of a good score.
-// uses-cert: stamp GOLD CC20-53BA-813B-2063
+// uses-cert: stamp GOLD 3AA4-B9A1-267E-3577
 class FakeMeter final : public api::ISignalMeter {
 public:
     [[nodiscard]] std::expected<api::SignalQualityView, api::PortFailure>
-    // uses-cert: stamp GOLD C136-80F2-7830-2E15
+    // uses-cert: stamp GOLD EF02-CF0B-A805-5586
     quality() const override
     {
         api::SignalQualityView view;
         view.band = api::TunerBand::Dab;
         view.lock = api::SignalLock::Locked;
-        view.grade = api::SignalGrade::Good;
+        view.score.grade = api::SignalGrade::Good;
         return view;
     }
 };
@@ -47,7 +47,7 @@ TEST(LateSignalMeter, ReadingIsUnavailableBeforeTheRadioExists)
     EXPECT_EQ(signal.quality().error(), api::PortFailure::Unavailable);
 }
 
-// uses-cert: stamp GOLD 9519-5DBE-CC35-DC8F
+// uses-cert: stamp GOLD EB14-A14C-E06A-D2D2
 TEST(LateSignalMeter, ReadingComesFromTheAttachedMeter)
 {
     const FakeMeter real;
@@ -58,7 +58,7 @@ TEST(LateSignalMeter, ReadingComesFromTheAttachedMeter)
     ASSERT_TRUE(reading.has_value());
     EXPECT_EQ(reading->band, api::TunerBand::Dab);
     EXPECT_EQ(reading->lock, api::SignalLock::Locked);
-    EXPECT_EQ(reading->grade, api::SignalGrade::Good);
+    EXPECT_EQ(reading->score.grade, api::SignalGrade::Good);
 }
 
 // uses-cert: stamp GOLD 85B7-6474-DC22-18EF

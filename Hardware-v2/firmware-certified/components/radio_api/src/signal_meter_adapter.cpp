@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBCA-7350-4CD7-295B
+// uses-cert: stamp-file GOLD CC51-2CF9-9839-B6C9
 #include "radio_api/signal_meter_adapter.hpp"
 
 #include <algorithm>
@@ -37,12 +37,11 @@ api::SignalGrade gradeOf(int score) noexcept
     return api::SignalGrade::None;
 }
 
-// uses-cert: stamp GOLD 040F-23F0-ED6A-BE94
+// uses-cert: stamp GOLD 4C65-2539-F8EC-4E5F
 api::SignalQualityView scoredView(api::SignalQualityView view,
                                   int score) noexcept
 {
-    view.quality = core::Ratio<core::percent>{score};
-    view.grade = gradeOf(score);
+    view.score = {core::Ratio<core::percent>{score}, gradeOf(score)};
     return view;
 }
 

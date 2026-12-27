@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B5B-2CD7-1112-98B5
+// uses-cert: stamp-file GOLD 96B5-E3CA-3D18-6357
 /// @file
 /// The requests and answers of the following and of the signal.
 
@@ -96,7 +96,7 @@ TEST(FollowCodec, NoChangeYetMeansNoLastFrequencies)
               R"("on_fm_fallback":false,"dab_returns":0})");
 }
 
-// uses-cert: stamp GOLD 8AF0-457F-03EB-7D22
+// uses-cert: stamp GOLD C3D7-75E3-835C-12A7
 TEST(FollowCodec, AnFmSignalIsWrittenWithoutTheDabMeasures)
 {
     const api::SignalQualityView signal{
@@ -105,8 +105,8 @@ TEST(FollowCodec, AnFmSignalIsWrittenWithoutTheDabMeasures)
         core::Level<core::dBuV>{api_test::kStationRssi},
         core::Level<core::dB>{api_test::kStationSnr},
         {},
-        core::Ratio<core::percent>{api_test::kScore},
-        api::SignalGrade::Excellent};
+        {core::Ratio<core::percent>{api_test::kScore},
+         api::SignalGrade::Excellent}};
 
     EXPECT_EQ(api::serializeSignalQuality(signal),
               R"({"band":"fm","locked":true,"level_dbuv":34,"snr_db":21,)"
@@ -126,13 +126,13 @@ TEST(FollowCodec, ADabSignalCarriesItsErrors)
               R"("grade":"none"})");
 }
 
-// uses-cert: stamp GOLD D5D9-AF71-DD44-FC36
+// uses-cert: stamp GOLD F4D5-325D-80FB-CF32
 TEST(FollowCodec, EveryGradeHasItsLegacyWord)
 {
     constexpr std::array words{"none", "poor", "fair", "good", "excellent"};
     for (std::size_t grade = 0; grade < words.size(); ++grade) {
         api::SignalQualityView signal;
-        signal.grade = static_cast<api::SignalGrade>(grade);
+        signal.score.grade = static_cast<api::SignalGrade>(grade);
 
         const std::string body = api::serializeSignalQuality(signal);
 

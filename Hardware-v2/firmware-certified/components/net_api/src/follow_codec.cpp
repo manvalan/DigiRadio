@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88FC-7C25-5C5F-542C
+// uses-cert: stamp-file GOLD A76E-3877-CF5B-FF5F
 /// @file
 /// The following and signal bodies of the app contract.
 
@@ -156,7 +156,7 @@ std::string serializeAfStats(const AfStatsView& stats)
     return body.str();
 }
 
-// uses-cert: stamp GOLD 8D86-DCF5-85EA-E4D9
+// uses-cert: stamp GOLD 614A-0988-B543-7121
 std::string serializeSignalQuality(const SignalQualityView& signal)
 {
     JsonBuilder body;
@@ -165,9 +165,9 @@ std::string serializeSignalQuality(const SignalQualityView& signal)
                  JsonBool{signal.lock == SignalLock::Locked});
     addStrength(body, signal);
     addDab(body, signal.dab);
-    body.addSigned(keys::kQuality, signal.quality.value());
-    body.addText(keys::kGrade,
-                 kGradeWords.at(static_cast<std::size_t>(signal.grade)));
+    body.addSigned(keys::kQuality, signal.score.quality.value());
+    body.addText(keys::kGrade, kGradeWords.at(static_cast<std::size_t>(
+                                   signal.score.grade)));
     return body.str();
 }
 
