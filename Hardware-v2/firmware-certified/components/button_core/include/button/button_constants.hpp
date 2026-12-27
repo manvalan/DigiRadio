@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F614-A389-C356-D94C
+// uses-cert: stamp-file GOLD 0180-ED9F-F7C0-588C
 /// @file
 /// Timing and names of the BOOT button after the boot. Values only.
 #pragma once
@@ -21,8 +21,9 @@ constexpr core::Delay<core::ms> kTapMin{50};
 /// A press this long or longer is no touch any more.
 constexpr core::Delay<core::ms> kTapMax{1000};
 
-/// Shortest long press.
-constexpr core::Delay<core::ms> kLongPress{15000};
+/// Shortest long press: it asks the light sleep (tasto-lungo-sonno.md).
+/// Three seconds until Michele has tried it on the board.
+constexpr core::Delay<core::ms> kLongPress{3000};
 
 static_assert(kTapMin > kButtonStable,
               "a touch must be longer than the bounce it is told from");
