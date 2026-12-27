@@ -33,7 +33,7 @@ struct PausingSleepParts {
 /// within its own time. Comes back by a restart, and only on a confirmed
 /// image read at that moment; on any other image it restarts nothing and
 /// resumes both stacks.
-// uses-cert: stamp GOLD F139-6506-F146-F618
+// uses-cert: stamp GOLD 5B66-879A-E46D-C7B8
 class PausingSleepPort final : public platform::ISleepPort {
 public:
     /// Takes the parts; touches nothing.
