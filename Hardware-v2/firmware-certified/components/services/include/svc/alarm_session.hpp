@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 98FC-E3E0-7D05-DF1A
+// uses-cert: stamp-file GOLD 5EDD-0C90-FBCA-D86C
 /// @file
 /// An alarm that rings: the fade-in and the time it lasts.
 #pragma once
@@ -31,7 +31,7 @@ struct SessionStep {
 /// The ramp and the duration of one ringing alarm, both counted from the
 /// moment the sound starts. A duration of 0 keeps a station on; the beep
 /// then stops after kAlarmBeepMaxDuration.
-// uses-cert: stamp GOLD 6A17-3F59-2844-B68C
+// uses-cert: stamp GOLD 9D68-6DC0-72FD-1E2D
 class AlarmSession final {
 public:
     /// The session of that sound, the sound starting now.
@@ -41,6 +41,9 @@ public:
     /// What is left to do now. Changes nothing.
     [[nodiscard]] SessionStep advance(
         core::Instant<core::ms> now) const noexcept;
+
+    /// Whether the volume of the alarm was set: the ramp is over.
+    [[nodiscard]] bool arrived() const noexcept;
 
     /// The volume was set; until then the same step is proposed again.
     void confirm(core::VolumeLevel level) noexcept;

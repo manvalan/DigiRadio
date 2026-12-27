@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C85-097A-2AE4-49E8
+// uses-cert: stamp-file GOLD ADD1-250F-5EF3-0C70
 /// @file
 /// An alarm that rings.
 
@@ -27,7 +27,7 @@ std::optional<core::Delay<core::ms>> lengthOf(const AlarmDuration& duration,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5C47-109D-8F9F-B2AA
+// uses-cert: stamp GOLD 0E62-0EC8-BD98-35DE
 AlarmSession::AlarmSession(const AlarmSound& sound, AlarmVoice voice,
                            core::Instant<core::ms> startedAt) noexcept
     : target_(sound.volume), fade_(sound.fadeIn), startedAt_(startedAt),
@@ -35,7 +35,7 @@ AlarmSession::AlarmSession(const AlarmSound& sound, AlarmVoice voice,
 {
 }
 
-// uses-cert: stamp GOLD E2A5-797E-69AA-E6F2
+// uses-cert: stamp GOLD 6F73-88D0-3A24-319D
 SessionStep AlarmSession::advance(
     core::Instant<core::ms> now) const noexcept
 {
@@ -50,13 +50,16 @@ SessionStep AlarmSession::advance(
     return {SessionAction::SetVolume, level};
 }
 
-// uses-cert: stamp GOLD DDF7-1281-E216-4BFF
+// uses-cert: stamp GOLD 075D-5930-B024-51A2
 bool AlarmSession::over(core::Instant<core::ms> now) const noexcept
 {
     return length_ && now - startedAt_ >= *length_;
 }
 
-// uses-cert: stamp GOLD 21E1-C14F-2DFC-B4CE
+// uses-cert: stamp GOLD B552-7B76-4007-B6AC
+bool AlarmSession::arrived() const noexcept { return sent_ == target_; }
+
+// uses-cert: stamp GOLD 4555-EC32-DB55-9966
 void AlarmSession::confirm(core::VolumeLevel level) noexcept
 {
     sent_ = level;
