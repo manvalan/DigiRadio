@@ -33,5 +33,6 @@ idf_component_register(SRCS
     "src/stored_profile_adapter.cpp"
     "src/u14_control_adapter.cpp"
     "src/volume_adapter.cpp"
+    "src/wake_sound_view.cpp"
     INCLUDE_DIRS "include"
     REQUIRES core dsp_core services net_api boot_core diag_core)

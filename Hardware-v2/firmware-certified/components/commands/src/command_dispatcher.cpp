@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 995C-F31E-49A1-B032
+// uses-cert: stamp-file GOLD FD53-8A0A-6768-0590
 /// @file
 /// Dispatch of the commands that need a token.
 #include "commands/command_dispatcher.hpp"
@@ -17,7 +17,7 @@ constexpr std::array kSourceOfChannel{platform::CommandSource::Http,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3BA5-D261-A03C-ADC3
+// uses-cert: stamp GOLD FE5F-4029-ACAA-2766
 std::optional<platform::ExplicitCommand> CommandDispatcher::token(
     CommandId id, Channel channel) const noexcept
 {
@@ -29,7 +29,7 @@ std::optional<platform::ExplicitCommand> CommandDispatcher::token(
         kSourceOfChannel[static_cast<std::size_t>(channel)]);
 }
 
-// uses-cert: stamp GOLD 6526-BBD3-771F-D585
+// uses-cert: stamp GOLD E94E-8FC1-4A9B-5487
 platform::PlatformStatus CommandDispatcher::handleAnalog(
     CommandId id, Channel channel, power::IAnalogControl& control,
     core::Instant<core::ms> now) const
@@ -51,7 +51,7 @@ platform::PlatformStatus CommandDispatcher::handleAnalog(
     return off;
 }
 
-// uses-cert: stamp GOLD 5E7F-DB6F-F741-3E68
+// uses-cert: stamp GOLD B170-8309-7C66-0ABC
 void CommandDispatcher::keepOff(
     const platform::ExplicitCommand& command) const
 {
@@ -63,7 +63,7 @@ void CommandDispatcher::keepOff(
     static_cast<void>(preference_->set(command, power::AutoPreference::Off));
 }
 
-// uses-cert: stamp GOLD 2809-63C9-EE4E-5158
+// uses-cert: stamp GOLD 4A5A-207F-ACB4-DA18
 platform::PlatformStatus CommandDispatcher::cutAnalogForBattery(
     power::IAnalogControl& control) const
 {
@@ -72,7 +72,7 @@ platform::PlatformStatus CommandDispatcher::cutAnalogForBattery(
         platform::CommandSource::BatteryGuard));
 }
 
-// uses-cert: stamp GOLD FD03-F67A-2855-D558
+// uses-cert: stamp GOLD EC69-7334-9824-F4A8
 platform::PlatformStatus CommandDispatcher::cutAnalogForIdle(
     power::IAnalogControl& control) const
 {
@@ -80,7 +80,7 @@ platform::PlatformStatus CommandDispatcher::cutAnalogForIdle(
         platform::CommandLayerKey{}, platform::CommandSource::IdleGuard));
 }
 
-// uses-cert: stamp GOLD D1D5-BEA7-6113-0A1A
+// uses-cert: stamp GOLD 4092-9D21-4966-75A8
 platform::PlatformStatus CommandDispatcher::handleAnalogAuto(
     CommandId id, Channel channel,
     power::IAnalogPreference& preference) const
@@ -97,7 +97,7 @@ platform::PlatformStatus CommandDispatcher::handleAnalogAuto(
                                         : power::AutoPreference::Off);
 }
 
-// uses-cert: stamp GOLD 584B-816D-776E-12A9
+// uses-cert: stamp GOLD 5B1F-0E4D-B128-1892
 platform::PlatformStatus CommandDispatcher::handleBatteryFitted(
     CommandId id, Channel channel, power::IBatteryFitment& fitment,
     power::BatteryFitted fitted) const
@@ -112,7 +112,7 @@ platform::PlatformStatus CommandDispatcher::handleBatteryFitted(
     return fitment.set(*command, fitted);
 }
 
-// uses-cert: stamp GOLD FCE8-65FB-20A8-5749
+// uses-cert: stamp GOLD E9A6-EA32-E84D-3075
 std::optional<platform::ExplicitCommand> CommandDispatcher::presetToken(
     const power::IAnalogAutoPolicy& policy, PresetReason reason,
     core::Instant<core::ms> now) const
@@ -128,6 +128,17 @@ std::optional<platform::ExplicitCommand> CommandDispatcher::presetToken(
         : platform::CommandSource::UserPreset;
     return platform::CommandAuthority::fromCommand(
         platform::CommandLayerKey{}, source);
+}
+
+// uses-cert: stamp GOLD 6F27-6C1D-21BB-6E48
+std::optional<platform::ExplicitCommand> CommandDispatcher::alarmPowerToken(
+    const power::IAnalogAutoPolicy& policy, core::Instant<core::ms> now) const
+{
+    if (!policy.mayAlarmPowerOn(now)) {
+        return std::nullopt;
+    }
+    return platform::CommandAuthority::fromCommand(
+        platform::CommandLayerKey{}, platform::CommandSource::Alarm);
 }
 
 }  // namespace commands
