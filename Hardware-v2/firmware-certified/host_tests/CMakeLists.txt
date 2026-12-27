@@ -1585,6 +1585,7 @@ add_library(radio_core
   ../components/radio_core/src/seek_job.cpp
   ../components/radio_core/src/adjacent_merge.cpp
   ../components/radio_core/src/fm_hit_job.cpp
+  ../components/radio_core/src/scan_skips.cpp
   ../components/radio_core/src/name_order.cpp
   ../components/radio_core/src/fm_name_job.cpp
   ../components/radio_core/src/fm_scan_job.cpp
@@ -3998,7 +3999,11 @@ target_include_directories(scan_command_table_tests PRIVATE radio_core)
 target_link_libraries(scan_command_table_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME scan_command_table_tests COMMAND scan_command_table_tests)
 
-# K6 of scansione-completa-correzione.md: red until K7.
+# K6-K7 of scansione-completa-correzione.md.
+add_executable(scan_skips_tests radio_core/scan_skips_tests.cpp)
+target_link_libraries(scan_skips_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_skips_tests COMMAND scan_skips_tests)
+
 add_executable(fm_scan_skip_tests radio_core/fm_scan_skip_tests.cpp)
 target_include_directories(fm_scan_skip_tests PRIVATE radio_core)
 target_link_libraries(fm_scan_skip_tests PRIVATE radio_core GTest::gtest_main)

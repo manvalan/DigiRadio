@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC92-C544-489A-A68A
+// uses-cert: stamp-file GOLD 6842-0B21-5673-2E77
 /// @file
 /// The reading of the names.
 
@@ -34,7 +34,7 @@ NameOrder orderFor(const IScanSource& source, const ScanRequest& request)
 
 }  // namespace
 
-// uses-cert: stamp GOLD EF07-CF66-88B3-4388
+// uses-cert: stamp GOLD 8844-E098-DFCF-5270
 FmNameJob::FmNameJob(const ScanContext& context,
                      const ScanRequest& request) noexcept
     : context_(context),
@@ -43,7 +43,7 @@ FmNameJob::FmNameJob(const ScanContext& context,
 {
 }
 
-// uses-cert: stamp GOLD 00F1-DB59-800B-FD0F
+// uses-cert: stamp GOLD 3165-E9D8-C508-2BE2
 StepStatus FmNameJob::step()
 {
     if (budget_.isSpent(context_.clock.now())) {
@@ -55,35 +55,40 @@ StepStatus FmNameJob::step()
     if (visit_) {
         return listen();
     }
-    return order_->next() ? open() : StepStatus{ScanStep::Done};
+    return order_->next() ? open() : skips_.verdict(ScanStep::Done);
 }
 
-// uses-cert: stamp GOLD CF86-D0C1-E807-81C2
+// uses-cert: stamp GOLD 8AF5-C609-2421-A794
 void FmNameJob::abort() noexcept
 {
     visit_.reset();
 }
 
-// uses-cert: stamp GOLD C2A1-2C1E-5189-D387
+// uses-cert: stamp GOLD F3CD-EE78-560D-8608
 ScanTally FmNameJob::tally() const noexcept
 {
-    return {.steps = order_ ? order_->visited() : 0, .match = match_};
+    return {.steps = order_ ? order_->visited() : 0,
+            .skipped = skips_.skipped(),
+            .match = match_};
 }
 
-// uses-cert: stamp GOLD E6A2-AC58-4375-E43C
+// uses-cert: stamp GOLD 064F-A244-6E03-90A6
 StepStatus FmNameJob::open()
 {
     const std::size_t place = *order_->next();
     std::array<std::optional<FoundFm>, 1> entry{};
-    if (context_.box.copyFm(place, entry) == 0 ||
-        !context_.radio.tuners.fm().tune(entry.front()->frequency)) {
+    if (context_.box.copyFm(place, entry) == 0) {
         return ScanStep::Failed;
     }
+    if (!context_.radio.tuners.fm().tune(entry.front()->frequency)) {
+        return skip();
+    }
+    skips_.noteRead();
     visit_ = Visit{place, context_.clock.now()};
     return ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD 6499-6B61-2B3A-D68A
+// uses-cert: stamp GOLD EC36-85C6-87AA-8275
 StepStatus FmNameJob::listen()
 {
     // A failed read is tried again at the next turn.
@@ -98,7 +103,15 @@ StepStatus FmNameJob::listen()
     return ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD D0E7-EC97-2349-F273
+// uses-cert: stamp GOLD 9349-6358-2D86-FE29
+StepStatus FmNameJob::skip()
+{
+    order_->advance();
+    context_.box.progress(namedShare(order_->visited(), order_->size()));
+    return skips_.noteRefusal();
+}
+
+// uses-cert: stamp GOLD 5B95-FEFC-866D-3535
 StepStatus FmNameJob::leave(const StationText& name)
 {
     const std::size_t place = visit_->place;
@@ -113,7 +126,7 @@ StepStatus FmNameJob::leave(const StationText& name)
     return ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD 6CDA-BC08-B26A-499A
+// uses-cert: stamp GOLD 4357-03B4-F17E-5270
 bool FmNameJob::isOverdue() const
 {
     const bool synced = context_.identity.presence() == RdsPresence::Synced;

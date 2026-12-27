@@ -1,8 +1,8 @@
-// uses-cert: stamp-file GOLD 91C9-8C8A-E0E4-F491
+// uses-cert: stamp-file GOLD 1866-5DDB-DD69-B6F8
 /// @file
-/// K6 of scansione-completa-correzione.md, RED until K7: a channel the chip
-/// refuses is skipped and the full FM scan goes on. Today any refusal ends
-/// the scan as Failed (tune_failed) and its list is lost.
+/// K6-K7 of scansione-completa-correzione.md: a channel the chip refuses
+/// is skipped and the full FM scan goes on; before K7 any refusal ended
+/// the scan as Failed (tune_failed) and its list was lost.
 
 #include <gtest/gtest.h>
 
@@ -76,6 +76,21 @@ TEST(FmScanSkip, theLimitOfRefusalsInARowEndsTheScan)
 
     EXPECT_EQ(rig.report().state, ScanState::Failed);
     EXPECT_EQ(rig.faults.given(), radio::kScanFailuresInARow);
+}
+
+/// The limit fails the scan, and what was listed before stays published.
+// uses-cert: stamp GOLD 669E-BCBF-7B09-C6D9
+TEST(FmScanSkip, theLimitKeepsWhatWasListed)
+{
+    radio_test::ScanServiceRig rig;
+    rig.band.air(radio_test::kBottomStation);
+    radio_test::airRefusingLooks(rig, radio::kScanFailuresInARow);
+
+    radio_test::scanWholeFm(rig);
+
+    EXPECT_EQ(rig.report().state, ScanState::Failed);
+    ASSERT_EQ(rig.listed(), 1U);
+    EXPECT_EQ(rig.khzAt(0), radio_test::kBottomStationKhz);
 }
 
 }  // namespace

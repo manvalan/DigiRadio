@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BAA-793A-E0D5-583A
+// uses-cert: stamp-file GOLD 5D58-052B-F367-DB4E
 /// @file
 /// What a seek or a scan is asked and how it stands.
 #pragma once
@@ -114,10 +114,12 @@ struct ScanBudget {
 };
 
 /// How far a job went.
-// uses-cert: stamp GOLD 32E0-AB2D-5DBD-7E8F
+// uses-cert: stamp GOLD C9D6-FB75-72BC-E058
 struct ScanTally {
     /// Stations or channels examined.
     std::size_t steps{0};
+    /// Channels skipped because the chip refused a command on them.
+    std::size_t skipped{0};
     /// Place in the list of the station a Find stopped on.
     std::optional<std::size_t> match{};
 };

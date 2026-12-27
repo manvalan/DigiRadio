@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EC0-E683-D156-DE6A
+// uses-cert: stamp-file GOLD 309D-F328-3E62-7C2D
 /// @file
 /// The two passes.
 
@@ -29,10 +29,16 @@ void FmScanJob::abort() noexcept
     names_.abort();
 }
 
-// uses-cert: stamp GOLD 4510-F8A2-2099-1AEA
+// uses-cert: stamp GOLD 2DAD-39E8-A641-263F
 ScanTally FmScanJob::tally() const noexcept
 {
-    return pass_ == Pass::Stations ? hits_.tally() : names_.tally();
+    if (pass_ == Pass::Stations) {
+        return hits_.tally();
+    }
+    // The skips of the first pass count in the end of the scan too.
+    ScanTally both = names_.tally();
+    both.skipped += hits_.tally().skipped;
+    return both;
 }
 
 // uses-cert: stamp GOLD 65B6-55AD-78DB-D705
