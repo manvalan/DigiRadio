@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F84-608C-683F-01CF
+// uses-cert: stamp-file GOLD 2B0D-F71D-5BFD-3479
 /// @file
 /// Host tests of the sleep coordinator over the real switch-off of the
 /// radio, a fake light sleep and facts the test writes (tasto-lungo-sonno.md,
@@ -259,5 +259,25 @@ TEST(SleepCoordinator, ACriticalBatteryAfterAWakeIsLeftToTheCutOff)
 
     EXPECT_EQ(rig.port.log, (Calls{"prepare", "sleep", "resume"}));
     EXPECT_EQ(rig.sleep.lastRefusal(), SleepRefusal::BatteryCritical);
+    EXPECT_EQ(rig.sleep.phase(), SleepPhase::Awake);
+}
+
+// uses-cert: stamp GOLD 880D-ADC1-BCA0-9780
+TEST(SleepCoordinator, APauseNeverGrantedOnALowBatteryRestartsOnce)
+{
+    SleepRig rig;
+    rig.facts.facts.supply = power::ExternalPower::Absent;
+    rig.facts.facts.battery = power::BatteryState::Low;
+    rig.port.wakes = {WakeCause::Timer};
+    rig.sleepFromPlaying();
+    rig.port.prepareFails = std::unexpected{platform::PlatformError::Timeout};
+    rig.port.resumeFails = std::unexpected{platform::PlatformError::Driver};
+
+    rig.run(SleepRig::kAfterCut,
+            kAfterRecheck +
+                core::convertTo<core::ms>(power::kSleepBatteryRecheck));
+
+    EXPECT_EQ(rig.port.log,
+              (Calls{"prepare", "sleep", "prepare", "resume", "restart"}));
     EXPECT_EQ(rig.sleep.phase(), SleepPhase::Awake);
 }
