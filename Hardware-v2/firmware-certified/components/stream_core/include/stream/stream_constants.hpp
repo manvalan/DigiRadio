@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F2A2-D60A-9B6E-CC13
+// uses-cert: stamp-file GOLD A694-EC20-1736-2282
 /// @file
 /// Values of the streams, grouped by topic.
 #pragma once
@@ -8,6 +8,8 @@
 #include <cstdint>
 #include <limits>
 #include <string_view>
+
+#include "core/quantity.hpp"
 
 namespace stream {
 
@@ -74,6 +76,19 @@ constexpr std::uint32_t kMaxIcyInterval = 65535;
 
 /// Largest ring of compressed bytes.
 constexpr std::int64_t kMaxRingBytes = 262144;
+
+/// Share of the ring that starts the sound at once, in percent.
+constexpr std::int64_t kStartFillPercent = 25;
+
+/// A whole, in percent.
+constexpr std::int64_t kWholePercent = 100;
+
+/// How long a slow server is waited for before the sound starts anyway.
+constexpr core::Delay<core::ms> kStartTimeout{3000};
+
+/// The least the ring holds for the sound to start after kStartTimeout:
+/// the smallest prefill of the first generation.
+constexpr core::Size<core::bytes> kStartBlockBytes{4096};
 
 // --- audio format --------------------------------------------------------
 

@@ -5419,3 +5419,15 @@ foreach(stream_test stream_url stream_title stream_values
     GTest::gtest_main)
   add_test(NAME ${stream_test}_tests COMMAND ${stream_test}_tests)
 endforeach()
+
+# The ring between the network and the decoder, and when the sound starts.
+target_sources(stream_core PRIVATE
+  ../components/stream_core/src/byte_ring.cpp
+  ../components/stream_core/src/start_gate.cpp)
+find_package(Threads REQUIRED)
+foreach(stream_test byte_ring start_gate)
+  add_executable(${stream_test}_tests stream_core/${stream_test}_tests.cpp)
+  target_link_libraries(${stream_test}_tests PRIVATE stream_core
+    GTest::gtest_main Threads::Threads)
+  add_test(NAME ${stream_test}_tests COMMAND ${stream_test}_tests)
+endforeach()

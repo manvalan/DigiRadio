@@ -1,13 +1,15 @@
-// uses-cert: stamp-file GOLD 5043-E904-72A3-2068
+// uses-cert: stamp-file GOLD 3AFF-6E6C-BFAB-17F1
 /// @file
 /// Values of the tests of the streams.
 #pragma once
 
 #include <array>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
 
+#include "core/point.hpp"
 #include "core/quantity.hpp"
 
 namespace stream_test {
@@ -89,5 +91,40 @@ constexpr std::size_t kLengthUnit = 16;
 
 /// The largest block of metadata.
 constexpr std::size_t kLargestBlock = 4080;
+
+/// A small ring and the pieces written into it.
+constexpr core::Size<core::bytes> kSmallRing{16};
+constexpr std::size_t kSmallRingBytes = 16;
+constexpr std::size_t kPiece = 5;
+constexpr std::size_t kOverflowPiece = 23;
+
+/// Turns around the small ring.
+constexpr std::size_t kWrapTurns = 200;
+
+/// The ring of the two threads and the flow through it.
+constexpr core::Size<core::bytes> kThreadRing{1021};
+constexpr std::size_t kFlowBytes = 1000000;
+constexpr std::size_t kProducerPiece = 379;
+constexpr std::size_t kConsumerPiece = 241;
+
+/// Far more than the flow needs, even under a sanitizer.
+constexpr std::chrono::seconds kFlowTimeLimit{60};
+
+/// The pattern of the flow: a period that divides no capacity.
+constexpr std::size_t kPatternPeriod = 251;
+
+/// The gate: levels around a quarter of the whole ring and around a block.
+constexpr core::Size<core::bytes> kBelowQuarter{65535};
+constexpr core::Size<core::bytes> kQuarter{65536};
+constexpr core::Size<core::bytes> kAboveQuarter{65537};
+constexpr core::Size<core::bytes> kBelowBlock{4095};
+constexpr core::Size<core::bytes> kBlock{4096};
+
+/// The gate: instants around the three seconds.
+constexpr core::Instant<core::ms> kOpened{core::Delay<core::ms>{10000}};
+constexpr core::Delay<core::ms> kBeforeStartTimeout{2999};
+constexpr core::Delay<core::ms> kAtStartTimeout{3000};
+constexpr core::Delay<core::ms> kAfterStartTimeout{3001};
+constexpr core::Delay<core::ms> kNoTime{0};
 
 }  // namespace stream_test

@@ -5,5 +5,6 @@ idf_component_register(
          "src/stream_values.cpp" "src/stream_names.cpp"
          "src/playlist_text.cpp" "src/content_classifier.cpp"
          "src/playlist_resolver.cpp" "src/icy_demux.cpp"
+         "src/byte_ring.cpp" "src/start_gate.cpp"
     INCLUDE_DIRS "include"
     REQUIRES core services)
