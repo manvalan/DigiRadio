@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E0D2-B3DF-26E8-EC03
+// uses-cert: stamp-file GOLD 10F9-AC34-56DC-AC92
 /// @file
 /// Host tests of the writer of the v6 output strips.
 
@@ -33,14 +33,15 @@ TEST_F(OutputStrips, TheSpeakerLevelGoesToItsOwnerAndNotToTheCells)
     EXPECT_TRUE(chip_.bus.writes().empty());
 }
 
-// uses-cert: stamp GOLD 6163-7077-E692-4BC7
+// uses-cert: stamp GOLD 97E1-AB26-37DE-03D7
 TEST_F(OutputStrips, ARefusalOfTheSpeakerOwnerIsPassedOn)
 {
     speaker_.answer = std::unexpected(dsp::DspError::CoreNotRunning);
     const auto done = writer_.level(MixerOutput::BtSpeaker,
         stripGain(kStripUnity), stripGain(kStripMinus6));
     ASSERT_FALSE(done);
-    EXPECT_EQ(done.error(), dsp::DspError::CoreNotRunning);
+    EXPECT_EQ(done.error().cause, dsp::DspError::CoreNotRunning);
+    EXPECT_FALSE(done.error().reached);
 }
 
 // uses-cert: stamp GOLD 5F94-4DD8-16BB-6BF6

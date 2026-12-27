@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EB3-C23C-9A91-DD49
+// uses-cert: stamp-file GOLD 9FB6-63F4-51A7-E825
 /// @file
 /// Writes the input strips of the v6 mixer and the headroom of their sum.
 
@@ -12,37 +12,39 @@
 
 namespace dsp::mixer {
 
-// uses-cert: stamp GOLD 0E15-6C79-077F-CBEF
+// uses-cert: stamp GOLD 9BF1-593F-B882-31E2
 GainLane InputStripWriter::lane(
     MixerInput input, ChannelGain from, ChannelGain to)
 {
     return {kInputVolumeCells[static_cast<std::size_t>(input)], from, to};
 }
 
-// uses-cert: stamp GOLD 3484-C951-9C1F-ED01
+// uses-cert: stamp GOLD 3638-49B4-DE92-FE07
 std::expected<void, DspError> InputStripWriter::write(MixerInput input,
     const InputStrip& held, const InputStrip& wanted)
 {
     if (wanted.mute == MuteState::Muted) {
         return mute(input, wanted.mute).and_then([this, input, &held, &wanted] {
-            return level(input, held.level, wanted.level);
+            return level(input, held.level, wanted.level)
+                .transform_error(causeOf);
         });
     }
     return level(input, held.level, wanted.level)
+        .transform_error(causeOf)
         .and_then([this, input, &wanted] {
             return mute(input, wanted.mute);
         });
 }
 
-// uses-cert: stamp GOLD 5F0D-50FD-E783-059B
-std::expected<void, DspError> InputStripWriter::level(
+// uses-cert: stamp GOLD 18EE-0BBF-BBE3-BC81
+std::expected<void, GlideFailure> InputStripWriter::level(
     MixerInput input, ChannelGain from, ChannelGain to)
 {
     std::array lanes{lane(input, from, to)};
-    return glide(lanes);
+    return glide_.run(lanes);
 }
 
-// uses-cert: stamp GOLD 5E04-AEC8-F1E5-958C
+// uses-cert: stamp GOLD F7AE-BD55-F93D-2E7E
 std::expected<void, DspError> InputStripWriter::mute(
     MixerInput input, MuteState state)
 {
@@ -50,7 +52,7 @@ std::expected<void, DspError> InputStripWriter::mute(
         kInputMuteCells[static_cast<std::size_t>(input)], state);
 }
 
-// uses-cert: stamp GOLD 11A3-D78C-B988-F165
+// uses-cert: stamp GOLD 337B-32E5-1E8D-F3CF
 std::expected<void, DspError> InputStripWriter::headroom(Headroom room)
 {
     return levelWord(room.value()).and_then([this](ParamWord word) {
@@ -58,7 +60,7 @@ std::expected<void, DspError> InputStripWriter::headroom(Headroom room)
     });
 }
 
-// uses-cert: stamp GOLD D64F-C7FE-9167-E501
+// uses-cert: stamp GOLD F6AB-BBCD-20F7-4ABB
 std::expected<void, DspError> InputStripWriter::glide(
     std::span<GainLane> lanes)
 {

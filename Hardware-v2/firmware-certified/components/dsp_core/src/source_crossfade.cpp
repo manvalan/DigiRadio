@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEB6-476A-6C90-2F30
+// uses-cert: stamp-file GOLD BD9A-301B-9AF2-0AAD
 /// @file
 /// Changes the listened input of program v6 by crossing the input volumes.
 
@@ -59,7 +59,7 @@ Done moveRoom(InputStripWriter& writer, const CrossfadeCourse& course,
 }
 
 /// Opens a muted new input, closed.
-// uses-cert: stamp GOLD 40B5-7761-D219-BEBA
+// uses-cert: stamp GOLD 89AB-698C-308D-F33C
 Done openEntering(InputStripWriter& writer, const CrossfadeCourse& course)
 {
     if (course.entering.mute == MuteState::Passing) {
@@ -67,13 +67,14 @@ Done openEntering(InputStripWriter& writer, const CrossfadeCourse& course)
     }
     const MixerInput input = course.change.to;
     return writer.level(input, kClosedChannel, kClosedChannel)
+        .transform_error(causeOf)
         .and_then([&writer, input] {
             return writer.mute(input, MuteState::Passing);
         });
 }
 
 /// Mutes again a new input that was muted, then gives it back its gain.
-// uses-cert: stamp GOLD 2E39-BA08-587E-6D5B
+// uses-cert: stamp GOLD 9B63-329B-D109-42C2
 Done closeEntering(InputStripWriter& writer, const CrossfadeCourse& course)
 {
     if (course.entering.mute == MuteState::Passing) {
@@ -83,7 +84,8 @@ Done closeEntering(InputStripWriter& writer, const CrossfadeCourse& course)
     const ChannelGain held = course.entering.level;
     return writer.mute(input, MuteState::Muted)
         .and_then([&writer, input, held] {
-            return writer.level(input, held, held);
+            return writer.level(input, held, held)
+                .transform_error(causeOf);
         });
 }
 
