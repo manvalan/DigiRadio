@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E55-0AF2-DE80-16D3
+// uses-cert: stamp-file GOLD 052F-6986-C2D7-389B
 /// @file
 /// Periodic service of the BT1058.
 
@@ -15,8 +15,14 @@
 #include "bt1058/bt_session_constants.hpp"
 #include "bt1058/bt_settings_constants.hpp"
 #include "bt1058/bt_version_constants.hpp"
+#include "boot/shown_text_constants.hpp"
 
 namespace bt1058 {
+
+// The cell keeps no less than what is told to it: a longer text told here
+// would be cut a second time, out of sight of this service.
+static_assert(kBtVersionTextMax <= boot::kBtShownFirmwareMax);
+static_assert(kBtProfileValueMax <= boot::kBtShownProfileMax);
 
 namespace {
 

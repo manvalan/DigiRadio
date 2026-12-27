@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 43A5-E61B-1A5E-4101
+// uses-cert: stamp-file GOLD 028E-E08D-D4CE-BB97
 /// @file
 /// The follow desk.
 
@@ -72,10 +72,10 @@ RadioStatus FollowDesk::loadServices()
     return radio_.tuners.dab().loadServiceList();
 }
 
-// uses-cert: stamp GOLD A7AA-63F9-3F9D-DB47
+// uses-cert: stamp GOLD 4096-6905-0354-91BA
 RadioStatus FollowDesk::play(DabServiceId service)
 {
-    const auto list = radio_.tuners.dab().serviceList();
+    const auto& list = radio_.tuners.dab().serviceList();
     if (!list) {
         return std::unexpected(RadioError::NotReady);
     }

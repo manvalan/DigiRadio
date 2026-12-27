@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89BD-2E9D-3E46-3071
+// uses-cert: stamp-file GOLD 30BB-ABF5-BA00-E324
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -14,6 +14,9 @@
 #include "net_shell/mdns_constants.hpp"
 
 namespace net_shell_test {
+
+/// Rows a server takes before it refuses one, in the resume test.
+constexpr std::size_t kRoutesBeforeRefusal = 5;
 
 /// The page the ApiServer tests serve instead of the embedded one.
 constexpr std::string_view kFakePage{"fake gzip page"};
@@ -131,6 +134,9 @@ constexpr std::size_t kBatteryReadingFake = 57;
 /// Position of the electrical reading endpoint among the fakes.
 constexpr std::size_t kElectricalFake = 59;
 
+/// Position of the format endpoint of the filesystem among the fakes.
+constexpr std::size_t kFsFormatFake = 65;
+
 /// Position of the stop of a person among the fakes.
 constexpr std::size_t kListenStopFake = 58;
 
@@ -197,7 +203,7 @@ constexpr std::size_t kFakeCount = api::kEndpointRouteCount - kSharedRows;
 constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
     0, 1, 2,  3,  4,  4,  5,  5,  6,
     7, 8, 9, 10, 11, 12, 13, 14, 58, 15, 16, 17,
-    18, 18, 19, 20, 56, 57, 59, 21, 21, 22, 23, 24, 24,
+    18, 18, 19, 20, 56, 57, 59, 65, 21, 21, 22, 23, 24, 24,
     25, 25, 26, 27, 27, 28, 29, 30, 31, 32,
     33, 34, 35, 35, 36, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,
     59, 59, 55, 55, 47, 48, 49, 50,

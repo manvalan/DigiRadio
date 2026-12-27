@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB3E-53D6-1FFB-2456
+// uses-cert: stamp-file GOLD 4141-70F2-9FBC-0224
 /// @file
 /// Host tests of the mixer over the DSP task.
 
@@ -9,6 +9,7 @@
 #include <variant>
 #include <vector>
 
+#include "dsp_ports_test_constants.hpp"
 #include "mixer_bench.hpp"
 #include "scripted_dsp.hpp"
 
@@ -269,4 +270,28 @@ TEST(MixerAdapter, TellsWhyTheSoundIsHeld)
         EXPECT_EQ(bench.mixer.apply(kTrimChange).error(),
                   told);
     }
+}
+
+/// The mixer gives the mute of the source the wait of a switch, as the mute
+/// of the services does.
+// uses-cert: stamp GOLD F854-B178-C818-FEA1
+TEST(MixerAdapter, AMuteWaitsTheSwitchTime)
+{
+    MixerBench bench;
+    bench.run();
+    const ScriptedDsp chip{bench.mailbox, dsp_ports::test::Outcome(),
+                           dsp_ports::test::kPastSoundWait};
+    EXPECT_TRUE(bench.mixer.apply(std::vector<MixerChange>{
+        mix::SetInputMute{MixerInput::Radio, MuteState::Muted}}));
+}
+
+/// The other commands keep the wait of a change of the sound.
+// uses-cert: stamp GOLD FF98-4A0C-6D68-F5E6
+TEST(MixerAdapter, ATrimWaitsTheSoundTime)
+{
+    MixerBench bench;
+    bench.run();
+    const ScriptedDsp chip{bench.mailbox, dsp_ports::test::Outcome(),
+                           dsp_ports::test::kPastSoundWait};
+    EXPECT_FALSE(bench.mixer.apply(kTrimChange));
 }

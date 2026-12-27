@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D1BA-4E9C-48A3-AE5B
+// uses-cert: stamp-file GOLD C4BF-4B25-D397-4C8D
 /// @file
 /// Host tests of the volume over fakes of the attach and of the library.
 
@@ -9,6 +9,7 @@
 
 #include "external_flash_test_constants.hpp"
 #include "fake_littlefs_api.hpp"
+#include "storage/fs_blank_constants.hpp"
 #include "storage_core/fake_ota_state.hpp"
 #include "storage_shell/littlefs_volume.hpp"
 
@@ -21,18 +22,19 @@ using storage_test::kProbed;
 using Log = std::vector<std::string>;
 
 /// A volume over fakes.
-// uses-cert: stamp GOLD 7EFE-6D1E-CD48-73E4
+// uses-cert: stamp GOLD 0D9E-45F9-5CC5-3C46
 struct Rig {
     storage_test::FakeAttach attach;
     storage_test::FakeLittleFs library;
     storage_test::LoggingYield yield{library.log};
     storage_test::FakeOtaState ota;
     storage_test::LoggingHeartbeat heart{library.log};
+    storage_test::RecordingProgress progress;
     storage_shell::LittleFsVolume volume;
 
-    // uses-cert: stamp GOLD ED0D-997A-905C-7449
+    // uses-cert: stamp GOLD 51D4-9906-2BA5-2871
     explicit Rig(const U3Probe& probe = U3Probe::read(kProbed))
-        : volume{{attach, library, yield, ota, heart}, probe}
+        : volume{{attach, library, yield, ota, heart, progress}, probe}
     {
     }
 };
@@ -179,6 +181,49 @@ TEST(LittleFsVolumeFormat, YieldsAfterEveryBlockThenFormats)
     EXPECT_EQ(rig.library.log, formatLog(storage_test::kBlocksOfU3));
     EXPECT_GT(rig.yield.shortest, 0U);
     expectWholeRegion(rig.library.erases.blocks);
+}
+
+/// The erase starts with the block that holds both superblocks and only goes
+/// forward: a format cut anywhere leaves erased superblocks before what is
+/// left, the shape the sample reads as an interrupted format.
+// uses-cert: stamp GOLD E2BF-F1D4-0B5F-3134
+TEST(LittleFsVolumeFormat, EraseGoesOnlyForwardFromTheSuperblocks)
+{
+    Rig rig;
+    EXPECT_TRUE(rig.volume.format(FsTarget::ExternalFlash));
+    const auto& blocks = rig.library.erases.blocks;
+    ASSERT_FALSE(blocks.empty());
+    EXPECT_EQ(blocks.front().start(), storage::kU3FsRegion.start());
+    EXPECT_GE(blocks.front().length().value(),
+              storage::kSecondSuperblockOffset + storage::kBlankSampleBytes);
+    for (std::size_t i = 1; i < blocks.size(); ++i) {
+        EXPECT_EQ(blocks[i].start(), blocks[i - 1].end());
+    }
+}
+
+/// After each erased block the format tells how far it is, one block more
+/// each time, up to all the blocks of U3.
+// uses-cert: stamp GOLD A31A-EA67-663B-065B
+TEST(LittleFsVolumeFormat, TellsTheProgressAfterEveryBlock)
+{
+    Rig rig;
+    EXPECT_TRUE(rig.volume.format(FsTarget::ExternalFlash));
+    const auto& seen = rig.progress.seen;
+    ASSERT_EQ(seen.size(), storage_test::kBlocksOfU3);
+    for (std::size_t i = 0; i < seen.size(); ++i) {
+        EXPECT_EQ(seen[i].done(), i + 1);
+        EXPECT_EQ(seen[i].total(), storage_test::kBlocksOfU3);
+    }
+}
+
+/// A format whose first erase fails tells no progress.
+// uses-cert: stamp GOLD B420-F2D5-27FB-D434
+TEST(LittleFsVolumeFormat, TellsNoBlockItDidNotErase)
+{
+    Rig rig;
+    rig.library.erases.result = std::unexpected{PlatformError::Driver};
+    EXPECT_FALSE(rig.volume.format(FsTarget::ExternalFlash));
+    EXPECT_TRUE(rig.progress.seen.empty());
 }
 
 // uses-cert: stamp GOLD 3D78-0E4F-9BD3-7A85

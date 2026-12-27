@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FFE-A4DE-A77C-EB91
+// uses-cert: stamp-file GOLD 4296-E07E-8529-F482
 /// @file
 /// Host tests of the ordered switch-off, of the stop of a person, of the
 /// idle switch-off and of the boot preset after them.
@@ -8,83 +8,15 @@
 #include <string>
 #include <vector>
 
-#include "composition/idle_off_keeper.hpp"
 #include "core/unit_ranges.hpp"
-#include "idle_test_constants.hpp"
-#include "listen_rig.hpp"
+#include "idle_rig.hpp"
 #include "power/analog_auto_policy.hpp"
 #include "power/listening_constants.hpp"
 #include "power/power_status_cell.hpp"
-#include "recovery_shell/flash_busy_state.hpp"
-#include "recovery_shell/install_lock.hpp"
-#include "svc/station_constants.hpp"
 
 namespace {
 
-using listen_test::kSettled;
-using listen_test::ListenRig;
-using power::AnalogState;
-using power::OffCause;
-
-using Ms = core::Delay<core::ms>;
-using Calls = std::vector<std::string>;
 using namespace idle_test;
-
-/// The station of these tests.
-const svc::TuneTarget kStation{svc::kFmMin};
-
-/// The listening rig with the idle keeper on top.
-// uses-cert: stamp GOLD B117-51A2-A77A-7B5E
-struct IdleRig : ListenRig {
-    /// The speaker.
-    listen_test::SetSpeaker speaker{};
-    /// The charger readings.
-    power::PowerStatusCell supply{};
-    /// The update state.
-    composition_test::FakeOtaState update{};
-    /// The idle switch-off.
-    composition::IdleOffKeeper keeper{
-        {control, speaker, ledger, supply, domain.battery, update,
-         power::IdleOffRule::Enabled},
-        quiet};
-};
-
-/// Says where the charger is fed from.
-// uses-cert: stamp GOLD 49F9-C3BB-BFD0-94D6
-void feed(IdleRig& rig, power::InputSource source)
-{
-    power::PowerStatus status{};
-    status.reading = power::ChargerReading{.status = {}};
-    status.reading->status.source = source;
-    rig.supply.onRound(status, power::ChargeDecision{});
-}
-
-/// A radio playing, its preference stored, on battery.
-// uses-cert: stamp GOLD 0769-5658-194D-7456
-void playing(IdleRig& rig)
-{
-    rig.control.log = &rig.log;
-    feed(rig, power::InputSource::None);
-    ASSERT_TRUE(rig.play(kStation));
-    rig.starter.tick(kSettled);
-    ASSERT_TRUE(rig.listening());
-}
-
-/// The state of the domain at this time.
-// uses-cert: stamp GOLD AB9A-C874-98E8-47AB
-AnalogState domainAt(IdleRig& rig, core::Instant<core::ms> now)
-{
-    return rig.control.state(now).state;
-}
-
-/// One round of the keeper and of the sequence.
-// uses-cert: stamp GOLD 7C19-4E31-EE9D-E49D
-void round(IdleRig& rig, Ms time)
-{
-    const core::Instant<core::ms> now{time};
-    rig.quiet.tick(now);
-    rig.keeper.tick(now);
-}
 
 /// Rounds kRound apart, both ends included.
 // uses-cert: stamp GOLD EF67-5F21-732F-8A45
@@ -93,13 +25,6 @@ void run(IdleRig& rig, Ms from, Ms to)
     for (Ms time = from; time <= to; time = time + kRound) {
         round(rig, time);
     }
-}
-
-/// Times the calls hold this one.
-// uses-cert: stamp GOLD EC33-17F4-53C1-E661
-int count(const Calls& calls, const std::string& call)
-{
-    return static_cast<int>(std::ranges::count(calls, call));
 }
 
 /// The boot preset over the rig, complete long ago.
@@ -130,29 +55,6 @@ struct Preset {
 
     ListenRig& rig_;
     power::AnalogAutoPolicy policy;
-};
-
-/// The listening rig with the keeper reading the real busy flash.
-// uses-cert: stamp GOLD 488A-73CB-800F-5337
-struct InstallIdleRig : IdleRig {
-    recovery_shell::SlotClaim claim;
-    recovery_shell::InstallLock lock{domain.power.gate, claim};
-    recovery_shell::FlashBusyState busy{update, claim};
-    /// The keeper the board wires, with the rule on.
-    composition::IdleOffKeeper busyKeeper{
-        {control, speaker, ledger, supply, domain.battery, busy,
-         power::IdleOffRule::Enabled},
-        quiet};
-
-    /// Rounds of the busy keeper and of the sequence, both ends included.
-    // uses-cert: stamp GOLD BC76-E4E0-841B-3A76
-    void rounds(Ms from, Ms to)
-    {
-        for (Ms time = from; time <= to; time = time + kRound) {
-            quiet.tick(core::Instant<core::ms>{time});
-            busyKeeper.tick(core::Instant<core::ms>{time});
-        }
-    }
 };
 
 }  // namespace
@@ -283,6 +185,19 @@ TEST(Stop, AStandbyOfSomeoneElseIsNotReopened)
     ASSERT_TRUE(rig.starter.start(kStation, commands::Channel::Http, kStop));
 
     EXPECT_EQ(rig.log, Calls{"mute"});
+}
+
+// Two cuts of the same cause are still two: the count tells them apart.
+// uses-cert: stamp GOLD 921C-2372-A0B7-5954
+TEST(QuietOff, EachNoteCounts)
+{
+    IdleRig rig;
+    EXPECT_EQ(rig.quiet.offs(), composition::OffCount{});
+    rig.quiet.note(OffCause::Person);
+    rig.quiet.note(OffCause::Person);
+
+    EXPECT_EQ(rig.quiet.offs(), composition::OffCount{2});
+    EXPECT_EQ(rig.quiet.lastOff(), OffCause::Person);
 }
 
 // uses-cert: stamp GOLD 3879-F717-96BF-ABE2
@@ -483,40 +398,4 @@ TEST(BootPreset, StayOffNeverResumes)
     Preset preset{rig, power::ResumeRule::StayOff};
 
     EXPECT_FALSE(preset.apply(kLater));
-}
-
-// The keeper does not stop for the busy flash: during the download, when
-// the analog may still be on, the idle switch-off runs as at rest. The
-// round after the cut reads a busy flash and gives the update as cause.
-// uses-cert: stamp GOLD 1A99-D5FD-453F-B73A
-TEST(IdleInstall, TheDownloadDoesNotHoldTheSwitchOffBack)
-{
-    InstallIdleRig rig;
-    playing(rig);
-    rig.lock.announce();
-    rig.rounds(kRound, power::kIdleOffDelay + kFewRounds);
-
-    EXPECT_EQ(rig.log, (Calls{"mute", "off"}));
-    EXPECT_EQ(rig.quiet.lastOff(), OffCause::Ota);
-    EXPECT_TRUE(rig.busy.inProgress());
-}
-
-// While the installer holds the slot the analog cannot come on, so there is
-// nothing to switch off; once it is free the rule acts as before.
-// uses-cert: stamp GOLD 19DC-17FA-B016-2ACB
-TEST(IdleInstall, NothingToSwitchOffUntilTheClaimIsFree)
-{
-    InstallIdleRig rig;
-    rig.control.log = &rig.log;
-    feed(rig, power::InputSource::None);
-    rig.lock.take();
-    EXPECT_FALSE(rig.play(kStation));
-    rig.rounds(kRound, power::kIdleOffDelay + kFewRounds);
-    EXPECT_EQ(count(rig.log, "off"), 0);
-
-    rig.lock.release();
-    playing(rig);
-    const Ms from = power::kIdleOffDelay + kFewRounds + kRound;
-    rig.rounds(from, from + power::kIdleOffDelay + kFewRounds);
-    EXPECT_EQ(count(rig.log, "off"), 1);
 }

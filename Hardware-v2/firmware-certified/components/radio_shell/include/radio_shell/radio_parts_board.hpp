@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E70C-F9BF-4F8D-67CC
+// uses-cert: stamp-file GOLD 81DF-DD6D-55BA-5E65
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -318,9 +318,9 @@ struct RadioReaders {
 };
 
 /// The ports of the HTTP layer besides the scans.
-// uses-cert: stamp GOLD BA61-C964-285F-59E8
+// uses-cert: stamp GOLD 6D1C-00BE-6FE7-05B0
 struct RadioPorts {
-    /// Tuner port.
+    /// Tuner port of the routes: its tunes are those of a person.
     radio_api::TunerControlAdapter tuner;
     /// Calibration port.
     radio_api::CalibrationControlAdapter calibration;
@@ -328,7 +328,8 @@ struct RadioPorts {
     radio_api::AfFollowAdapter follow;
     /// The ports that only read.
     RadioReaders readers;
-    /// Tuner port of a task that must not be held by the radio.
+    /// Tuner port of the resume, on a task that must not be held by the
+    /// radio: its tunes are those of the resume.
     radio_api::TunerControlAdapter background;
 };
 
@@ -344,7 +345,7 @@ struct FrontSeams {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD D971-E12C-4311-4C52
+// uses-cert: stamp GOLD 2688-E1BF-673A-E3AA
 struct RadioFront {
     /// Over the service and the seams of the board.
     RadioFront(radio::RadioService& service, RadioPace& pace,

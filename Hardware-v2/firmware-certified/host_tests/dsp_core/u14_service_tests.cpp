@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA07-C562-ED78-6220
+// uses-cert: stamp-file GOLD B63F-1DCB-5450-6DFE
 /// @file
 /// Host tests of the read-only check of U14 in the DSP task.
 
@@ -47,6 +47,18 @@ struct Running : U14Bench {
         return std::get<U14Refusal>(*u14.report().failure);
     }
 };
+
+/// Expects every command sent to U14 to be one that reads it.
+// uses-cert: stamp GOLD EE50-425A-6FD2-2497
+void expectOnlyReads(const std::vector<dsp::test::Buffer>& commands)
+{
+    constexpr std::array kReads{dsp::kU14OpRead, dsp::kU14OpReadStatus,
+        dsp::kU14OpSignature};
+    EXPECT_FALSE(commands.empty());
+    for (const auto& command : commands) {
+        EXPECT_EQ(std::ranges::count(kReads, command.front()), 1);
+    }
+}
 
 }  // namespace
 
@@ -220,4 +232,28 @@ TEST(U14Service, TheSilenceBeforeTheResetIsNotKept)
     bench.finish();
     bench.task.tick();
     EXPECT_EQ(bench.dsp.controls.muteWish(), dsp::MuteState::Passing);
+}
+
+/// The idle switch-off cuts the rail of U14: the read ends as a failure,
+/// nothing is stored, the DSP is given back and the next read is accepted.
+// uses-cert: stamp GOLD 3846-3E07-69D8-C2B5
+TEST(IdleInstall, ACutDuringTheU14ReadEndsItWithoutWriting)
+{
+    Running bench;
+    bench.startReading();
+    bench.task.tick();
+    bench.task.tick();
+    ASSERT_EQ(bench.u14.activity(), dsp::U14Activity::Busy);
+    bench.dsp.board.power.switchOff();
+    bench.task.tick();
+    ASSERT_TRUE(bench.u14.report().failure);
+    EXPECT_EQ(bench.endedWith(), U14Refusal::AnalogOff);
+    EXPECT_EQ(bench.u14.activity(), dsp::U14Activity::Idle);
+    expectOnlyReads(bench.chip.link.commands);
+
+    bench.dsp.board.power.switchOn();
+    bench.task.tick();
+    ASSERT_TRUE(bench.request());
+    bench.finish();
+    EXPECT_EQ(bench.u14.report().state, U14State::Same);
 }

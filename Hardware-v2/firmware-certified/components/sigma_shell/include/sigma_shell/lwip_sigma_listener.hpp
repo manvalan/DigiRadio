@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3DA-43AA-5D4B-7B26
+// uses-cert: stamp-file GOLD 87E6-5255-77DE-E0D3
 /// @file
 /// The listening TCP socket of the bridge (BSD sockets of lwIP).
 #pragma once
@@ -11,6 +11,10 @@
 namespace sigma_shell {
 
 /// No socket exists until open(), nor after close().
+///
+/// The board does not compose it. If it is ever wired, open() must stay
+/// behind boot::NetworkUpGate: a socket needs lwIP, which asserts before the
+/// netif is initialised, and its events need the default event loop.
 // uses-cert: stamp GOLD D508-3D84-0BA7-6DDD
 class LwipSigmaListener final : public dsp::ISigmaListener {
 public:

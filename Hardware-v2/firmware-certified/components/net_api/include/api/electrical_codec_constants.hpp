@@ -1,11 +1,10 @@
-// uses-cert: stamp-file GOLD 5988-C989-E935-D728
+// uses-cert: stamp-file GOLD 9958-88CD-2494-4E22
 /// @file
 /// Sizes and figures of the codec of GET /api/system/electrical.
 #pragma once
 
 #include <cstddef>
 
-#include "boot/health_section_constants.hpp"
 #include "core/quantity.hpp"
 
 namespace api {
@@ -14,8 +13,10 @@ namespace api {
 constexpr std::size_t kHistoryPageSamples = 60;
 
 /// Largest answer of the route. The HTTP server sets no limit of its own, so
-/// the route keeps to the largest body the server bounds: the health card.
-constexpr std::size_t kElectricalResponseBytes = boot::kMaxHealthBodyBytes;
+/// the route states one: the longest health card when the route was built.
+/// It is a number of its own, so that a section added to that card does not
+/// let this answer grow.
+constexpr std::size_t kElectricalResponseBytes = 7920;
 
 /// Accuracy of VCELL, in millivolts (MAX17048 data sheet).
 constexpr double kGaugeAccuracyMv = 7.5;

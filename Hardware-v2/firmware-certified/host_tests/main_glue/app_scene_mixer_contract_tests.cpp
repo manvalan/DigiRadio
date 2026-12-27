@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 043F-4D07-A8A9-D795
+// uses-cert: stamp-file GOLD A086-9B2C-0AFC-8E32
 /// @file
 /// The mixer route of program v6 over what main/ composes: the route, the v6
 /// adapter, the recording port and the DSP task on a fake chip.
@@ -15,6 +15,7 @@
 
 namespace {
 
+using app_test::appBody;
 using app_test::AppRadio;
 
 /// The composed radio with the mixer route of v6 and the switch-off.
@@ -86,7 +87,7 @@ TEST(AppSceneMixerContract, ARefusedRaiseDoesNotStopTheMuteOfItsRequest)
 
 /// Of the strips what only closes is made, what opens is not, and the lower
 /// speaker level is made and saved.
-// uses-cert: stamp GOLD D218-349D-27B8-5E09
+// uses-cert: stamp GOLD 48F6-2463-7C5B-CBB2
 TEST(AppSceneMixerContract, OfAMixedChangeWhatClosesIsMadeAndSaved)
 {
     glue_test::Board board;
@@ -98,7 +99,7 @@ TEST(AppSceneMixerContract, OfAMixedChangeWhatClosesIsMadeAndSaved)
     const auto now = scened.shown();
     EXPECT_EQ(held.body, heldBody("standby", now));
     EXPECT_TRUE(shows(now, app_test::kRadioShownMuted)) << now;
-    EXPECT_TRUE(shows(now, app_test::kBluetoothShownAsShipped)) << now;
+    EXPECT_TRUE(shows(now, app_test::kEsp32ShownAsShipped)) << now;
     EXPECT_DOUBLE_EQ(app_test::savedDb(scened.radio),
                      app_test::kLoweredVolumeDb);
 }
@@ -133,4 +134,190 @@ TEST(AppSceneMixerContract, TheWakeUpReleasesItsHoldAndThenOpens)
     EXPECT_FALSE(scened.radio.side.listening.standby.held());
     EXPECT_EQ(scened.put(app_test::kRaiseSpeaker).status,
               boot::HttpStatus::Ok);
+}
+
+/// What GET of the profile answers once the strips are that way.
+// uses-cert: stamp GOLD 0A72-8248-4351-2F72
+boot::HttpResponse profileAfter(ScenedRadio& scened, const char* strips)
+{
+    EXPECT_EQ(scened.put(strips).status, boot::HttpStatus::Ok);
+    return scened.radio.get();
+}
+
+/// Whether GET of the profile answered and named that source.
+// uses-cert: stamp GOLD F50D-9933-3734-4632
+bool names(const boot::HttpResponse& got, const std::string& source)
+{
+    return got.status == boot::HttpStatus::Ok
+        && shows(got.body, R"("active_source":")" + source + '"');
+}
+
+/// An input opened behind the selector does not rename the source.
+// uses-cert: stamp GOLD C2CE-44AA-B803-3EB9
+TEST(AppProfileSource, IsTheChosenOneWhateverTheStripsHaveOpen)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    for (const auto routed :
+         {svc::AudioSource::Bluetooth, svc::AudioSource::Beep}) {
+        ASSERT_TRUE(scened.radio.chip.ports.route.route(routed));
+
+        const auto got = scened.radio.get();
+
+        EXPECT_TRUE(names(got, "radio")) << got.body;
+    }
+}
+
+/// A scene that leaves the esp32 input open the widest keeps the profile.
+// uses-cert: stamp GOLD 0A97-B3E5-C990-1F9F
+TEST(AppProfileSource, IsStillShownAfterASceneThatOpensTheEsp32)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+
+    const auto got = profileAfter(scened, app_test::kOnlyEsp32);
+
+    EXPECT_TRUE(names(got, "radio")) << got.body;
+}
+
+/// A new volume sent back after such a scene leaves its strips alone.
+// uses-cert: stamp GOLD 06E6-C823-9852-5016
+TEST(AppProfileSource, TakesAVolumeAfterASceneAndLeavesItsStrips)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    const auto got = profileAfter(scened, app_test::kOnlyEsp32);
+    const auto scene = scened.shown();
+
+    const auto put =
+        scened.radio.put(appBody(got.body, app_test::kSliderMiddle));
+
+    EXPECT_EQ(put.status, boot::HttpStatus::Ok) << put.body;
+    const auto inputs = [](const std::string& body) {
+        return body.substr(0, body.find(R"("outputs")"));
+    };
+    EXPECT_EQ(inputs(scened.shown()), inputs(scene));
+}
+
+/// With every input closed the profile is still answered.
+// uses-cert: stamp GOLD 56AF-EC80-B51D-3B78
+TEST(AppProfileSource, IsAnsweredWithEveryInputClosed)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+
+    const auto got = profileAfter(scened, app_test::kEveryInputClosed);
+
+    EXPECT_TRUE(names(got, "radio")) << got.body;
+}
+
+/// The beep chosen through the profile is the one shown, and the radio again
+/// once it is chosen back.
+// uses-cert: stamp GOLD B40E-D56B-589B-7F2B
+TEST(AppProfileSource, FollowsWhatTheProfileChooses)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    for (const char* source : {"beep", "radio"}) {
+        std::string body = scened.radio.get().body;
+        const std::string key = R"("active_source":")";
+        const auto from = body.find(key) + key.size();
+        body.replace(from, body.find('"', from) - from, source);
+
+        const auto put =
+            scened.radio.put(appBody(body, app_test::kSliderMiddle));
+
+        ASSERT_EQ(put.status, boot::HttpStatus::Ok) << put.body;
+        EXPECT_TRUE(names(scened.radio.get(), source));
+    }
+}
+
+/// The product's module sends sound: Bluetooth is shown and refused as an
+/// input that cannot be used.
+// uses-cert: stamp GOLD 1502-F038-CCA6-B753
+TEST(AppSceneMixerContract, TheBluetoothInputIsUnavailableOnBothRoutes)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    api::SceneShelfEndpoint shelf{scened.sound.mixer, scened.radio.gate};
+
+    const auto now = scened.shown();
+    EXPECT_TRUE(shows(now, app_test::kRadioShownAvailable)) << now;
+    EXPECT_TRUE(shows(now, app_test::kBluetoothShownUnavailable)) << now;
+    EXPECT_TRUE(shows(now, app_test::kEsp32ShownAvailable)) << now;
+    const auto edited = scened.put(app_test::kOpenBluetooth);
+    const auto recalled = shelf.handle({boot::HttpMethod::Post,
+        api::kMixerScenesPath, app_test::kPhoneScene});
+    EXPECT_EQ(edited.body, app_test::kNoBluetoothBody);
+    EXPECT_EQ(recalled.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(recalled.body, app_test::kNoBluetoothBody);
+    EXPECT_EQ(scened.shown(), now);
+}
+
+/// Under a hold, an input cannot be reopened when every input is closed.
+// uses-cert: stamp GOLD 7803-7654-DFAF-8145
+TEST(AppSceneMixerContract, AHeldSoundReopensNoInputWhenAllAreClosed)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    ASSERT_EQ(scened.put(app_test::kEveryInputClosed).status,
+              boot::HttpStatus::Ok);
+    scened.radio.chip.bench.hold.hold(dsp::HoldReason::Standby);
+    const auto closed = scened.shown();
+
+    const auto held = scened.put(app_test::kReopenRadio);
+
+    EXPECT_EQ(held.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(held.body, heldBody("standby", closed));
+    EXPECT_EQ(scened.shown(), closed);
+}
+
+/// With every input closed and no hold the mixer route opens one again.
+// uses-cert: stamp GOLD B6E1-FA6C-68AD-F36A
+TEST(AppSceneMixerContract, AnInputIsReopenedWhenAllAreClosed)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    ASSERT_EQ(scened.put(app_test::kEveryInputClosed).status,
+              boot::HttpStatus::Ok);
+
+    const auto put = scened.put(app_test::kReopenRadio);
+
+    EXPECT_EQ(put.status, boot::HttpStatus::Ok) << put.body;
+    EXPECT_TRUE(shows(scened.shown(), app_test::kRadioShownAvailable))
+        << scened.shown();
+}
+
+/// With every input closed and no hold the mixer route still moves the
+/// speaker level, which asks the chip read of the volume.
+// uses-cert: stamp GOLD F645-44C7-E6F6-48BE
+TEST(AppSceneMixerContract, TheSpeakerIsMovedWhenAllInputsAreClosed)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    ASSERT_EQ(scened.put(app_test::kEveryInputClosed).status,
+              boot::HttpStatus::Ok);
+
+    const auto put = scened.put(app_test::kRaiseSpeaker);
+
+    EXPECT_EQ(put.status, boot::HttpStatus::Ok) << put.body;
+}
+
+/// Under a hold, a request that closes and also opens an input that may not
+/// be used is refused whole: nothing closes, the volume stays.
+// uses-cert: stamp GOLD AC31-D2AF-2937-DE2B
+TEST(AppSceneMixerContract, AHeldMixedChangeWithAnUnavailableInputIsWhole)
+{
+    glue_test::Board board;
+    ScenedRadio scened(board);
+    scened.radio.chip.bench.hold.hold(dsp::HoldReason::Standby);
+    const auto before = scened.shown();
+    const auto saved = app_test::savedDb(scened.radio);
+
+    const auto refused = scened.put(app_test::kMixedWithBluetooth);
+
+    EXPECT_EQ(refused.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(refused.body, app_test::kNoBluetoothBody);
+    EXPECT_EQ(scened.shown(), before);
+    EXPECT_EQ(app_test::savedDb(scened.radio), saved);
 }

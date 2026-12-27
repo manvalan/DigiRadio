@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0956-1A0A-4E59-97E8
+// uses-cert: stamp-file GOLD 81C9-F254-962A-4C24
 /// @file
 /// Composition of the setup access point and of the work of the Wi-Fi task
 /// that it joins.
@@ -44,7 +44,7 @@ struct WifiWorkParts {
 
 /// The setup access point: the driver, the configuration of this board and
 /// the controller that opens and closes it. Dormant until woken.
-// uses-cert: stamp GOLD 2991-172A-91A7-8BD6
+// uses-cert: stamp GOLD E62A-4CB6-01B8-1968
 struct SetupApSide {
     /// Builds it over the station, the secret and the state cell.
     explicit SetupApSide(const WifiWorkParts& parts);
@@ -57,7 +57,10 @@ struct SetupApSide {
     setup_ap::BoardApConfig config;
     /// Opens it without a network and closes it with one.
     setup_ap::AccessPointController controller;
-    /// Holds the controller until the boot allows it.
+    /// Holds the controller until the boot allows it: woken only by
+    /// NetworkUpStarter, which runs with the stack up. Any other wake must
+    /// stay behind boot::NetworkUpGate: the access point needs lwIP and the
+    /// default event loop.
     setup_ap::DormantPeriodic gate{controller};
 };
 

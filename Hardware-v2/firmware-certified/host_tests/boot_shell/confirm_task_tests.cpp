@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE61-E1BC-0177-CC13
+// uses-cert: stamp-file GOLD 5D39-081E-6FDB-7773
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -116,7 +116,7 @@ struct GatedSelfTest {
 
 /// Fixture: a real self-test runner and application over fakes, so that the
 /// confirm task decides from the same checks the board would run.
-// uses-cert: stamp GOLD 28D3-B162-C523-8B63
+// uses-cert: stamp GOLD 2783-A99E-419C-6E87
 class ConfirmTaskFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Parts of the task over the fixture, with the given stop condition.
@@ -188,7 +188,8 @@ protected:
     boot_shell_test::RuntimeRig runtime_;
     boot_shell::HealthProbe probe_{rig_.http};
     GatedSelfTest selfTest_{boot_shell::SelfTestInputs{
-        runtime_.nvs, runtime_.station, probe_, runtime_.monitor,
+        runtime_.nvs, runtime_.station,
+        {probe_, boot::NetworkUpGate{runtime_.network}}, runtime_.monitor,
         runtime_.clock, records_.guard, {table_, records_.install}}};
     boot_shell_test::AppRig app_{
         boot_shell_test::AppWiring{records_, rig_, table_,

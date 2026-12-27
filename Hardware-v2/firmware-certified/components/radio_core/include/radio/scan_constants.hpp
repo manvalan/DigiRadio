@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2282-9055-595D-4A6C
+// uses-cert: stamp-file GOLD 322A-2FA9-24FD-5D28
 /// @file
 /// Numbers of seek and scan. Nothing else in the scan code holds one.
 #pragma once
@@ -58,5 +58,9 @@ constexpr core::Delay<core::ms> kServiceListWait{4000};
 
 /// Pause between two looks at something the chip is working on.
 constexpr core::Delay<core::ms> kScanPollPeriod{50};
+
+/// Channels the chip may refuse one after the other before a scan gives
+/// up: a refused channel is skipped, this many in a row end the scan.
+constexpr std::size_t kScanFailuresInARow = 3;
 
 }  // namespace radio

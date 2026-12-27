@@ -1,19 +1,26 @@
-// uses-cert: stamp-file GOLD 3099-0F18-E8ED-84C2
+// uses-cert: stamp-file GOLD 3A2E-4EFB-B8E8-0A48
 /// @file
 /// Roaming between the nodes of the network, with the update state and the
 /// power an update needs.
 #pragma once
 
+#include <optional>
+
+#include "boot/http_listener.hpp"
+#include "boot/network_stack_status.hpp"
+#include "boot/network_up_start.hpp"
 #include "boot/ota_activity_sink.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot/roaming_service.hpp"
 #include "boot/safe_slot_arbiter.hpp"
 #include "boot/wifi_status.hpp"
 #include "boot_shell/esp_wifi_roaming.hpp"
+#include "boot_shell/periodic_task.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "composition/battery_update_power.hpp"
 #include "recovery_shell/claiming_ota_sink.hpp"
 #include "recovery_shell/flash_busy_state.hpp"
+#include "setup_ap/dormant_periodic.hpp"
 
 namespace firmware {
 
@@ -66,6 +73,77 @@ struct Roaming {
     boot::ThrottledPeriodic poll;
     /// What the Wi-Fi task runs: the station, then the throttled service.
     boot::PeriodicPair loop;
+};
+
+/// The application server and where its start is published.
+// uses-cert: stamp GOLD 76EC-E97A-1836-419E
+struct AppServer {
+    /// Starts the server: registers its routes.
+    boot::IHttpListener& server;
+    /// Where its state is published.
+    boot::NetworkStackStatusCell& status;
+};
+
+/// Starts the Wi-Fi task once, waking the setup access point first when it
+/// is allowed, then the application server. A task that cannot start is not
+/// asked again; a server that cannot start is, at the next call.
+// uses-cert: stamp GOLD B0E8-D7C2-14C7-F00D
+class NetworkUpStarter final : public boot::INetworkUpStart {
+public:
+    /// Uses the gate of the access point and the task, which must outlive it.
+    // uses-cert: stamp GOLD 3ADC-461C-A04B-3BA0
+    NetworkUpStarter(setup_ap::DormantPeriodic& gate,
+                     boot_shell::PeriodicTask& task) noexcept
+        : gate_(gate), task_(task)
+    {
+    }
+
+    /// The first call wakes the gate when allowed and starts the task.
+    // uses-cert: stamp GOLD 45B2-DB1A-2008-EFCC
+    void start(boot::SetupAccess access) override
+    {
+        if (!networkUp_) {
+            networkUp_ = true;
+            startWifi(access);
+        }
+        startApp();
+    }
+
+    /// Takes the application server once the services it routes to exist:
+    /// it starts now if the network is up, else with the network.
+    // uses-cert: stamp GOLD E3D8-FBE5-D92B-7C83
+    void serveApp(AppServer app)
+    {
+        app_.emplace(app);
+        startApp();
+    }
+
+private:
+    // uses-cert: stamp GOLD 30B2-B1DC-0546-B8CC
+    void startWifi(boot::SetupAccess access)
+    {
+        if (access == boot::SetupAccess::Allowed) {
+            gate_.wake();
+        }
+        static_cast<void>(task_.start());
+    }
+
+    // uses-cert: stamp GOLD D012-0730-9C6B-FFC9
+    void startApp()
+    {
+        if (!networkUp_ || !app_ ||
+            app_->status.appServer() == boot::AppServerStatus::Started) {
+            return;
+        }
+        app_->status.setAppServer(app_->server.start()
+                                      ? boot::AppServerStatus::Started
+                                      : boot::AppServerStatus::Failed);
+    }
+
+    setup_ap::DormantPeriodic& gate_;
+    boot_shell::PeriodicTask& task_;
+    std::optional<AppServer> app_{};
+    bool networkUp_ = false;
 };
 
 }  // namespace firmware

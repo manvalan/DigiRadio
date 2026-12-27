@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B46D-9FAB-4D51-9023
+// uses-cert: stamp-file GOLD 7EEB-22EB-407C-4DD5
 /// @file
 /// The stages of the restore and their retries.
 
@@ -13,11 +13,11 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD C15E-D0B6-A6C5-A466
+// uses-cert: stamp GOLD 7BDD-1331-C0CF-33C9
 PlaybackResume::PlaybackResume(ResumePorts ports) : ports_(ports) {}
 
 std::expected<void, ResumeError>
-// uses-cert: stamp GOLD 99A2-29E4-DD1C-D0B0
+// uses-cert: stamp GOLD 438E-9146-961C-205B
 PlaybackResume::step(core::Instant<core::ms> now) {
     if (!ports_.analog.analogOn()) {
         epoch_.reset();
@@ -37,10 +37,10 @@ PlaybackResume::step(core::Instant<core::ms> now) {
     return advanced;
 }
 
-// uses-cert: stamp GOLD 1A9D-DF98-A334-169F
+// uses-cert: stamp GOLD 4F36-9A67-05EA-AF6E
 ResumeStage PlaybackResume::stage() const { return stage_; }
 
-// uses-cert: stamp GOLD B4F8-8C43-4CB5-858D
+// uses-cert: stamp GOLD 92E6-EE1D-FF6F-E83F
 void PlaybackResume::followPowerCycle()
 {
     const core::PowerEpoch epoch = ports_.analog.powerEpoch();
@@ -51,18 +51,17 @@ void PlaybackResume::followPowerCycle()
     ports_.ramp.arm();
     stage_ = ResumeStage::Source;
     failedAt_.reset();
-    refusals_ = 0;
-    tunedAhead_ = false;
+    attempts_ = {};
 }
 
-// uses-cert: stamp GOLD BE38-2D60-253F-2A9D
+// uses-cert: stamp GOLD 1E10-5737-3580-41C7
 bool PlaybackResume::due(core::Instant<core::ms> now) const
 {
     return stage_ != ResumeStage::Done && stage_ != ResumeStage::Failed &&
            (!failedAt_ || now - *failedAt_ >= kResumeRetry);
 }
 
-// uses-cert: stamp GOLD 852E-5C81-1C36-27FA
+// uses-cert: stamp GOLD E519-74EB-BCCF-7A6E
 std::expected<void, ResumeError> PlaybackResume::advance()
 {
     if (stage_ == ResumeStage::Source) {
@@ -81,16 +80,16 @@ std::expected<void, ResumeError> PlaybackResume::advance()
     return tuned;
 }
 
-// uses-cert: stamp GOLD 6C70-782D-6453-05DC
+// uses-cert: stamp GOLD DA04-A8AA-C11C-DF2C
 void PlaybackResume::tuneAhead()
 {
-    if (tunedAhead_) {
+    if (attempts_.tunedAhead) {
         return;
     }
-    tunedAhead_ = ports_.tuner.tune(stationToTune()).has_value();
+    attempts_.tunedAhead = askTuner().has_value();
 }
 
-// uses-cert: stamp GOLD 9B26-F78F-9A90-AEB1
+// uses-cert: stamp GOLD 237E-2E3B-F962-E2FC
 std::expected<void, ResumeError> PlaybackResume::restoreSource()
 {
     const PlaybackState chosen = ports_.view.current();
@@ -104,7 +103,7 @@ std::expected<void, ResumeError> PlaybackResume::restoreSource()
     return {};
 }
 
-// uses-cert: stamp GOLD 0FB0-B91B-B858-84D1
+// uses-cert: stamp GOLD DE19-B42B-1126-D99D
 std::expected<void, SourceResumeError> PlaybackResume::selectSource(
     AudioSource chosen)
 {
@@ -115,10 +114,10 @@ std::expected<void, SourceResumeError> PlaybackResume::selectSource(
     return ports_.source.select(ports_.source.lastRadio());
 }
 
-// uses-cert: stamp GOLD 7F6D-EE70-7141-D936
+// uses-cert: stamp GOLD 6872-3533-ACC2-91AF
 std::expected<void, ResumeError> PlaybackResume::restoreStation()
 {
-    const auto tuned = ports_.tuner.tune(stationToTune());
+    const auto tuned = askTuner();
     if (!tuned) {
         countRefusal(tuned.error());
         return std::unexpected(ResumeError::Tune);
@@ -126,21 +125,34 @@ std::expected<void, ResumeError> PlaybackResume::restoreStation()
     return {};
 }
 
-// uses-cert: stamp GOLD 956A-194E-6721-F9F1
-TuneTarget PlaybackResume::stationToTune() const
+// uses-cert: stamp GOLD 2002-F1D0-22D3-45F8
+std::expected<void, TuneError> PlaybackResume::askTuner()
 {
-    return ports_.view.current().lastStation().value_or(
-        TuneTarget{kFmMin});
+    const TuneTarget station =
+        ports_.view.current().lastStation().value_or(TuneTarget{kFmMin});
+    const auto asked = attempts_.scanWaits == 0
+                           ? ports_.tuner.tune(station)
+                           : ports_.tuner.rejoin(station);
+    if (!asked && asked.error() == TuneError::Busy) {
+        ++attempts_.scanWaits;
+    }
+    return asked;
 }
 
-// uses-cert: stamp GOLD E4D0-7473-D448-B9B7
+// uses-cert: stamp GOLD 3492-B2B1-E184-80CD
 void PlaybackResume::countRefusal(TuneError error) noexcept
 {
     if (error == TuneError::NotReady || error == TuneError::AnalogOff) {
         return;
     }
-    ++refusals_;
-    if (refusals_ >= kResumeTuneAttempts) {
+    if (error == TuneError::Busy) {
+        if (attempts_.scanWaits >= kResumeBusyAttempts) {
+            stage_ = ResumeStage::Failed;
+        }
+        return;
+    }
+    ++attempts_.refusals;
+    if (attempts_.refusals >= kResumeTuneAttempts) {
         stage_ = ResumeStage::Failed;
     }
 }

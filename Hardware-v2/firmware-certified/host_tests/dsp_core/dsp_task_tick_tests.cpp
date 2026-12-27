@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3479-620A-0848-8032
+// uses-cert: stamp-file GOLD 4B09-3CD1-A0B1-457F
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -210,17 +210,18 @@ TEST(DspTaskTick, AnswersWithTheCauseOfAFailedCommand)
     EXPECT_EQ(answerOf(bench, ticket).error(), dsp::DspError::BadArgument);
 }
 
-/// With no input open and no beep the audio is unknown.
-// uses-cert: stamp GOLD A97C-2C2F-28B9-C409
-TEST(DspTaskTick, UnreadableAudioIsNotInvented)
+/// With no input open and no beep the audio is read and names no input.
+// uses-cert: stamp GOLD DB06-4328-CB62-3F11
+TEST(DspTaskTick, ReadsTheAudioWithEveryInputClosed)
 {
     TaskBench bench;
     bench.preload(dsp::test::kInputRadioLeftCell,
                   dsp::test::kClosedInputWord);
     bench.task.tick();
     const auto seen = bench.snapshot.latest();
-    ASSERT_FALSE(seen.audio);
-    EXPECT_EQ(seen.audio.error(), dsp::DspError::Unhealthy);
+    ASSERT_TRUE(seen.audio);
+    EXPECT_EQ(seen.audio->source, std::nullopt);
+    EXPECT_EQ(seen.audio->volumeDb, dsp::test::kStartDb);
 }
 
 /// Losing the supply forgets the audio that was read.

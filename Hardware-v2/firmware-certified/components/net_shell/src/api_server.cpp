@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B4E-75D0-0974-9149
+// uses-cert: stamp-file GOLD 94A7-3535-1388-4B72
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -53,15 +53,15 @@ std::array<boot::IEndpoint*, kCoreRouteCount> coreRows(
 }
 
 /// The endpoints of the Wi-Fi and system rows.
-// uses-cert: stamp GOLD CEB9-765D-BAB7-A7FF
+// uses-cert: stamp GOLD 5BDA-1505-4E54-60A8
 std::array<boot::IEndpoint*, api::kSystemRouteCount> systemRows(
     const SystemApiEndpoints& system)
 {
-    return {&system.wifiProvision, &system.wifiReset, &system.safe,
+    return {&system.wifi.provision, &system.wifi.reset, &system.safe,
             &system.power,         &system.power,
             &system.battery.yes,   &system.battery.no,
             &system.version,       &system.battery.reading,
-            &system.battery.electrical};
+            &system.battery.electrical, &system.fsFormat};
 }
 
 /// The endpoints of the timer and clock rows.
@@ -188,7 +188,7 @@ std::array<LongRoute, api::kLongRouteCount> makeLongRoutes(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4715-F39B-9998-9C33
+// uses-cert: stamp GOLD 7BCF-61F1-D1A7-7CF2
 ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
                      const ApiEndpoints& endpoints,
                      const LongApiParts& parts)
@@ -206,19 +206,20 @@ ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
 {
 }
 
-// uses-cert: stamp GOLD E88F-28C3-353F-02D9
+// uses-cert: stamp GOLD DCED-3D31-8808-7599
 std::expected<void, boot::BootError> ApiServer::start()
 {
-    for (std::size_t row = 0; row < api::kApiRouteTable.size(); ++row) {
-        const api::ApiRoute& route = api::kApiRouteTable[row];
-        if (!http_.registerRoute(route.path, route.method, handlerOf(row))) {
+    for (; registered_ < api::kApiRouteTable.size(); ++registered_) {
+        const api::ApiRoute& route = api::kApiRouteTable[registered_];
+        if (!http_.registerRoute(route.path, route.method,
+                                 handlerOf(registered_))) {
             return std::unexpected(boot::BootError::ListenFailed);
         }
     }
     return {};
 }
 
-// uses-cert: stamp GOLD F9F8-4613-826F-CFB8
+// uses-cert: stamp GOLD 14F1-1F67-7949-1827
 bool ApiServer::isServing() const noexcept
 {
     return slide_.served() ||
@@ -227,7 +228,7 @@ bool ApiServer::isServing() const noexcept
            std::ranges::any_of(longRoutes_, &LongRoute::served);
 }
 
-// uses-cert: stamp GOLD 5ACC-B119-8DAD-8504
+// uses-cert: stamp GOLD 9385-C27B-73F9-CE80
 boot_shell::IEspHttpHandler& ApiServer::handlerOf(std::size_t row)
 {
     if (row < routes_.size()) {

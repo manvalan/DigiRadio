@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8124-92C3-6D3D-5BCF
+// uses-cert: stamp-file GOLD 4EC5-15AE-A6BF-4A5B
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -134,10 +134,15 @@ constexpr std::array<ApiRoute, kElectricalRouteCount> kElectricalRoutes{{
      commands::CommandId::SystemRead},
 }};
 
+/// The format of a missing filesystem: a POST only, never over BLE.
+constexpr std::array<ApiRoute, kFsRouteCount> kFsRoutes{{
+    {kFsFormatPath, boot::HttpMethod::Post, commands::CommandId::FsFormat},
+}};
+
 /// The routes of Wi-Fi and system answered on the server task.
 constexpr std::array<ApiRoute, kSystemRouteCount> kSystemRoutes =
     joinRows(kWifiRoutes, kSystemControlRoutes, kBatteryRoutes,
-             kElectricalRoutes);
+             kElectricalRoutes, kFsRoutes);
 
 /// The routes of the sleep timer: the feature "timer".
 constexpr std::array<ApiRoute, kSleepRouteCount> kSleepRoutes{{

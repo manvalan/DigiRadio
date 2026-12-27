@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9062-A672-DA64-0040
+// uses-cert: stamp-file GOLD DEC5-E596-35D3-9BE3
 /// @file
 /// Host tests of the apply command.
 
@@ -106,24 +106,26 @@ TEST(CrystalApplication, WithTheAnalogSideOffChangesNothing)
     EXPECT_FALSE(rig.seams.store.saved.has_value());
 }
 
-// uses-cert: stamp GOLD 13D3-CD52-CF70-B890
+// uses-cert: stamp GOLD 4CEA-BA9D-0234-D1F6
 TEST(CrystalApplication, GivesTheFmStationBack)
 {
     CalibrationRig rig;
     ASSERT_TRUE(rig.run(radio::command::TuneFm{
-                            radio_test::station(radio_test::kMidKhz)})
+                            radio_test::station(radio_test::kMidKhz),
+                            radio::TuneOrigin::Person})
                     .outcome.has_value());
     const auto status = rig.run(applyBias());
     EXPECT_EQ(reportOf(status).restore, radio::RestoreOutcome::Restored);
     EXPECT_EQ(status.health.chip.run, radio::ChipRun::Booted);
 }
 
-// uses-cert: stamp GOLD 695E-F540-45FD-AF22
+// uses-cert: stamp GOLD 2265-80B5-AF0C-8A26
 TEST(CrystalApplication, GivesTheFmStationBackAfterAFailedBoot)
 {
     CalibrationRig rig;
     ASSERT_TRUE(rig.run(radio::command::TuneFm{
-                            radio_test::station(radio_test::kMidKhz)})
+                            radio_test::station(radio_test::kMidKhz),
+                            radio::TuneOrigin::Person})
                     .outcome.has_value());
     const auto tuned = fmTunes(rig);
     refuseTheNewBias(rig);
