@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E69-93FC-3B00-DE0C
+// uses-cert: stamp-file GOLD DCAF-1BB9-D59F-C65C
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -103,6 +103,18 @@ TEST(TunerControlAdapter, readsTheStatusWithoutTheQueue)
     EXPECT_TRUE(status->booted);
     EXPECT_EQ(status->band, api::TunerBand::Dab);
     EXPECT_TRUE(rig.queue.commands.empty());
+}
+
+/// The status says whether a scan holds the radio, and only while it runs.
+// uses-cert: stamp GOLD FAD5-BFDE-73D1-C98B
+TEST(TunerControlAdapter, saysWhileAScanHoldsTheRadio)
+{
+    Rig rig;
+    EXPECT_FALSE(rig.adapter.status()->scanning);
+    rig.box.begin({});
+    EXPECT_TRUE(rig.adapter.status()->scanning);
+    rig.box.finish({});
+    EXPECT_FALSE(rig.adapter.status()->scanning);
 }
 
 // uses-cert: stamp GOLD 776A-470B-A82B-45FC

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2AA2-A445-ADFD-D1A4
+// uses-cert: stamp-file GOLD 82EB-D353-C354-733A
 /// @file
 /// The radio behind the tuner port of the HTTP layer.
 #pragma once
@@ -42,7 +42,7 @@ struct TunerAdapterPorts {
 /// services() read what is published and ask nothing of the radio. tune()
 /// and play() answer synchronously, each within its budget of those given.
 /// It never powers the analog side.
-// uses-cert: stamp GOLD B368-8F2A-D40A-2A80
+// uses-cert: stamp GOLD F858-1B7C-2F50-22AD
 class TunerControlAdapter final : public api::ITunerControl {
 public:
     /// The ports and the store must outlive the adapter. Its tunes say
@@ -52,7 +52,8 @@ public:
                         const ReplyBudgets& budgets,
                         radio::TuneOrigin origin) noexcept;
 
-    /// The state of the tuner as last published; it never fails.
+    /// The state of the tuner as last published, with whether a seek or a
+    /// scan holds it; it never fails.
     [[nodiscard]] std::expected<api::TunerStatusView, api::PortFailure>
     status() const override;
 
