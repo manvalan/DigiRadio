@@ -14,7 +14,7 @@ namespace power {
 /// (the last refusal, null if none) and sleep_return (sleep,
 /// sleep_prepare_failed or sleep_battery_critical: why the radio came back
 /// before this boot, null after any other start).
-// uses-cert: stamp GOLD 25F9-46D8-2695-DF03
+// uses-cert: stamp GOLD 5683-B35A-D997-9617
 class SleepHealth {
 public:
     /// Reads the view and the record, which must outlive it.

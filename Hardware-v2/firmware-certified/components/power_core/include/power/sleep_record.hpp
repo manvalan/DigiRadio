@@ -40,7 +40,7 @@ struct RetainedSleep {
 /// construction, once per boot, it copies the kept reason to RAM and only
 /// then clears the memory: the reason stays readable until the next
 /// restart, and a power-on shows none.
-// uses-cert: stamp GOLD 6A5E-060F-CC9F-42C2
+// uses-cert: stamp GOLD 95AA-5CE5-3C82-5709
 class RetainedSleepRecord final : public ISleepRecord {
 public:
     /// Copies the kept reason, then clears the memory.
