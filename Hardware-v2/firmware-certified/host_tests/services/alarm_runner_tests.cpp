@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BED-5A6A-B3E3-A9F8
+// uses-cert: stamp-file GOLD 8087-0BF8-2997-0BE1
 /// @file
 /// Host tests of the alarm runner: what fires, the alarm that rings and how
 /// it ends, each outcome written once.
@@ -8,6 +8,7 @@
 #include <algorithm>
 
 #include "alarm_runner_rig.hpp"
+#include "svc/alarm_wake_constants.hpp"
 
 namespace {
 
@@ -392,4 +393,42 @@ TEST(AlarmRunner, WithoutATimeSaysSoAndHasNoNextAlarm)
     rig.tick();
     EXPECT_EQ(rig.runner.status().clock, svc::ClockState::NotSynced);
     EXPECT_FALSE(rig.runner.status().next.has_value());
+}
+
+/// A person takes the sound while the alarm still wakes: it never rang, and
+/// the journal says why, once; the sequence writes no second outcome.
+// uses-cert: stamp GOLD 395B-6480-ED63-EF23
+TEST(AlarmRunner, ATakeOverWhileWakingIsWrittenOnce)
+{
+    RunnerRig rig;
+    rig.sound.running = false;
+    rig.add(Action::TurnOn, kFirstMinute);
+    rig.ticks();
+    rig.runner.userTookOver();
+    rig.ticks();
+    rig.after(svc::kAlarmWakeBudget);
+    EXPECT_EQ(rig.written(),
+              (Written{{kFirstId, Outcome::Triggered},
+                       {kFirstId, Outcome::TakenOver}}));
+    EXPECT_FALSE(rig.runner.underWay());
+}
+
+/// A second alarm fires while the first still wakes: the first is written
+/// Superseded, once, and only the second rings.
+// uses-cert: stamp GOLD 97FA-2BB6-1FA6-4E43
+TEST(AlarmRunner, ASecondAlarmWhileTheFirstWakesWritesTheFirstOnce)
+{
+    RunnerRig rig;
+    rig.sound.running = false;
+    rig.add(Action::TurnOn, kFirstMinute);
+    rig.add(Action::TurnOn, kSecondMinute);
+    rig.ticks();
+    rig.later(kOneMinuteOn);
+    rig.sound.running = true;
+    rig.ticks();
+    EXPECT_EQ(rig.written(),
+              (Written{{kFirstId, Outcome::Triggered},
+                       {kFirstId, Outcome::Superseded},
+                       {kSecondId, Outcome::Triggered},
+                       {kSecondId, Outcome::Started}}));
 }
