@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4408-D195-13FC-2AF2
+// uses-cert: stamp-file GOLD A7F2-781F-492A-9CE9
 /// @file
 /// Properties the running application of each band is given.
 
@@ -52,7 +52,7 @@ constexpr std::array kInterrupts{
 constexpr std::array kFmOnly{
     FrontEndProperties::slope(FrontEndCalibration::fm()),
     FrontEndProperties::intercept(FrontEndCalibration::fm()),
-    FrontEndProperties::enable(),
+    FrontEndProperties::vhfSwitch(FrontEndSwitch::Closed),
     FmProperties::seekBottom(*FmSeekBand::make(kSeekBottom, kSeekTop)),
     FmProperties::seekTop(*FmSeekBand::make(kSeekBottom, kSeekTop)),
     FmProperties::seekSpacing(*FmSeekSpacing::make(kSeekStep)),
@@ -64,8 +64,9 @@ constexpr std::array kFmOnly{
     FmProperties::validSnr({kValidSnrThreshold}),
 };
 
-/// DAB front end, reception settings and interrupts. The front end is
-/// switched on after the reception settings, as the legacy driver does.
+/// DAB front end, reception settings and interrupts. The front end switch
+/// is closed after the reception settings, in the order of the legacy
+/// driver; it acts from the next tune.
 constexpr std::array kDabOnly{
     FrontEndProperties::slope(FrontEndCalibration::dab()),
     FrontEndProperties::intercept(FrontEndCalibration::dab()),
@@ -78,7 +79,7 @@ constexpr std::array kDabOnly{
     DabProperties::setting(DabSetting::DrcOption),
     DabProperties::acf(DabAcf::None),
     DabProperties::xpad(DabXpadSet::LegacySet),
-    FrontEndProperties::enable(),
+    FrontEndProperties::vhfSwitch(FrontEndSwitch::Closed),
     DabProperties::serviceIntSource(DabServiceIntSource::DataReady),
     DabProperties::eventIntSource(DabEventSource::ServiceList),
 };
