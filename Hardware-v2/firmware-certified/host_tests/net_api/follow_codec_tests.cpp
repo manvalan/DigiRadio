@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 96B5-E3CA-3D18-6357
+// uses-cert: stamp-file GOLD D8F1-2E76-555B-6BD0
 /// @file
 /// The requests and answers of the following and of the signal.
 
@@ -96,7 +96,7 @@ TEST(FollowCodec, NoChangeYetMeansNoLastFrequencies)
               R"("on_fm_fallback":false,"dab_returns":0})");
 }
 
-// uses-cert: stamp GOLD C3D7-75E3-835C-12A7
+// uses-cert: stamp GOLD C05E-90DF-D2EC-D487
 TEST(FollowCodec, AnFmSignalIsWrittenWithoutTheDabMeasures)
 {
     const api::SignalQualityView signal{
@@ -110,10 +110,11 @@ TEST(FollowCodec, AnFmSignalIsWrittenWithoutTheDabMeasures)
 
     EXPECT_EQ(api::serializeSignalQuality(signal),
               R"({"band":"fm","locked":true,"level_dbuv":34,"snr_db":21,)"
-              R"("quality":80,"grade":"excellent"})");
+              R"("quality":80,"grade":"excellent",)"
+              R"("antcap":null,"ms_since_tune":null})");
 }
 
-// uses-cert: stamp GOLD 6D29-6F09-11DC-031F
+// uses-cert: stamp GOLD FB7C-D7EF-8D66-4C20
 TEST(FollowCodec, ADabSignalCarriesItsErrors)
 {
     api::SignalQualityView signal{.band = api::TunerBand::Dab};
@@ -123,7 +124,7 @@ TEST(FollowCodec, ADabSignalCarriesItsErrors)
     EXPECT_EQ(api::serializeSignalQuality(signal),
               R"({"band":"dab","locked":false,"fic_quality":80,)"
               R"("fib_errors":6,"fic_errors":true,"quality":0,)"
-              R"("grade":"none"})");
+              R"("grade":"none","antcap":null,"ms_since_tune":null})");
 }
 
 // uses-cert: stamp GOLD F4D5-325D-80FB-CF32
@@ -138,4 +139,29 @@ TEST(FollowCodec, EveryGradeHasItsLegacyWord)
 
         EXPECT_NE(body.find(words[grade]), std::string::npos) << body;
     }
+}
+
+/// R10: the last tune with the capacitor the chip chose, and its age.
+// uses-cert: stamp GOLD 13D8-2537-C360-7FE6
+TEST(FollowCodec, AnAutomaticTuneIsWrittenAsAuto)
+{
+    api::SignalQualityView signal;
+    signal.tune = api::LastTune{
+        .since = core::Delay<core::ms>{api_test::kTuneAgeMs}};
+
+    EXPECT_EQ(api::serializeSignalQuality(signal),
+              R"({"band":"fm","locked":false,"quality":0,"grade":"none",)"
+              R"("antcap":"auto","ms_since_tune":4500})");
+}
+
+/// R10: a forced capacitor is written as its step.
+// uses-cert: stamp GOLD 6D66-E5F5-97EE-A98B
+TEST(FollowCodec, AForcedCapacitorIsWrittenAsItsStep)
+{
+    api::SignalQualityView signal;
+    signal.tune = api::LastTune{.antcap = api_test::kCap};
+
+    EXPECT_EQ(api::serializeSignalQuality(signal),
+              R"({"band":"fm","locked":false,"quality":0,"grade":"none",)"
+              R"("antcap":37,"ms_since_tune":0})");
 }

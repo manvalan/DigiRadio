@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4305
+      "gold": 4311
     },
     "class": {
-      "gold": 4897
+      "gold": 4905
     },
     "function": {
-      "gold": 19347
+      "gold": 19370
     }
   },
   "failures": {},
@@ -178129,12 +178129,12 @@
       "language": "cpp",
       "lines": [
         2,
-        13
+        16
       ],
-      "sha256": "3bca7b2a58904c86ade34668d2b933bbce08d822a763aa630131254b62104ccb",
+      "sha256": "c9ad8912b41906e18bdf88efed18ffef74c377128abc1f437079d9addbe67cb2",
       "metrics": {
-        "length_lines": 12,
-        "max_line_width": 69,
+        "length_lines": 15,
+        "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -178144,7 +178144,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6041-A2CC-BEAC-7F65",
+      "stamp": "8805-DC2A-0B58-6835",
       "children": []
     },
     {
@@ -185016,11 +185016,11 @@
       "language": "cpp",
       "lines": [
         2,
-        137
+        149
       ],
-      "sha256": "f0e9fe78339ed1a29662b1855f19fdc1aae56bbdb2c2c6545ce758137d07857d",
+      "sha256": "46611dba4edc90b9c7dcaadad9f567e4466d5456ec2e599bcdef9ca5a6883d52",
       "metrics": {
-        "length_lines": 128,
+        "length_lines": 138,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -185031,7 +185031,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8073-BB99-3F6A-BDFF",
+      "stamp": "BBE2-DF77-746C-C9CC",
       "children": [
         {
           "kind": "class",
@@ -185221,8 +185221,8 @@
           "path": "components/net_api/include/api/follow_views.hpp",
           "language": "cpp",
           "lines": [
-            112,
-            117
+            113,
+            118
           ],
           "sha256": "0e5c1d79815103dab03270bf52be8e43b440b6ea1cf21e8993f8e45be6c0b7f0",
           "metrics": {
@@ -185243,18 +185243,18 @@
         },
         {
           "kind": "class",
-          "name": "api::SignalQualityView",
+          "name": "api::LastTune",
           "path": "components/net_api/include/api/follow_views.hpp",
           "language": "cpp",
           "lines": [
             122,
-            135
+            127
           ],
-          "sha256": "39485d748308f6a207232f684bd9e84b74a1929811349d6dc2bff0ba6107e6d3",
+          "sha256": "d6aaaa7f37e81cc561ec1ae085d4edb767cf910d7391738cc007a34adb58678b",
           "metrics": {
-            "field_count": 6,
+            "field_count": 2,
             "method_count": 0,
-            "length_lines": 14,
+            "length_lines": 6,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -185264,7 +185264,33 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5CF1-6E43-77C1-6063",
+          "stamp": "D0EF-1A5D-E466-96A7",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "api::SignalQualityView",
+          "path": "components/net_api/include/api/follow_views.hpp",
+          "language": "cpp",
+          "lines": [
+            132,
+            147
+          ],
+          "sha256": "c8383ef2c0692d305fd67559a3b05b1b917febc498b57a985dfa91739ee53d90",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 0,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A48C-081B-4EB9-F98D",
           "children": []
         }
       ]
@@ -193317,6 +193343,31 @@
           "children": []
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/include/api/tune_keys.hpp",
+      "path": "components/net_api/include/api/tune_keys.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        13
+      ],
+      "sha256": "a626dc786184b7e416b15c5e941c1bf0be9b4098c13207b3cd369e61d37079f2",
+      "metrics": {
+        "length_lines": 12,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "746C-6FBB-DCEE-1804",
+      "children": []
     },
     {
       "kind": "module",
@@ -206792,11 +206843,11 @@
       "language": "cpp",
       "lines": [
         2,
-        174
+        194
       ],
-      "sha256": "7becb55cde7b8e36723eea2b8fde325343968ca4fd3c823d6d4ab722d648c689",
+      "sha256": "f733d531ddb1aebe1d53cc37264fa7dd04a39d316143282ff002f421b499597c",
       "metrics": {
-        "length_lines": 162,
+        "length_lines": 182,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -206807,7 +206858,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A76E-3877-CF5B-FF5F",
+      "stamp": "E171-097F-244F-BD54",
       "children": [
         {
           "kind": "function",
@@ -206815,8 +206866,8 @@
           "path": "components/net_api/src/follow_codec.cpp",
           "language": "cpp",
           "lines": [
-            27,
-            39
+            29,
+            41
           ],
           "sha256": "206be1242fa4783331dd107056ce16c1160cea6bd46d085dc46335aa9a6bc33c",
           "metrics": {
@@ -206850,8 +206901,8 @@
           "path": "components/net_api/src/follow_codec.cpp",
           "language": "cpp",
           "lines": [
-            43,
-            48
+            45,
+            50
           ],
           "sha256": "922e23d159341898bbbe0d1a4f353fafb4f81f8a7141f4c99b6cd91b1a6ca734",
           "metrics": {
@@ -206885,8 +206936,8 @@
           "path": "components/net_api/src/follow_codec.cpp",
           "language": "cpp",
           "lines": [
-            52,
-            68
+            54,
+            70
           ],
           "sha256": "f172f01025ba5dfc4e1fc007b8db9f7adf57dfc97853014b6ffb206f62690530",
           "metrics": {
@@ -206920,8 +206971,8 @@
           "path": "components/net_api/src/follow_codec.cpp",
           "language": "cpp",
           "lines": [
-            72,
-            80
+            74,
+            82
           ],
           "sha256": "eb7520c5f74b2aab4f489d025d174ecc954aa456ec5c924219392f25ddf44f04",
           "metrics": {
@@ -206955,8 +207006,8 @@
           "path": "components/net_api/src/follow_codec.cpp",
           "language": "cpp",
           "lines": [
-            84,
-            91
+            86,
+            93
           ],
           "sha256": "87083264cd9cc8b3c87a512ecc76558a99d5667fd075c40dc051deadbde674a4",
           "metrics": {
@@ -206990,8 +207041,8 @@
           "path": "components/net_api/src/follow_codec.cpp",
           "language": "cpp",
           "lines": [
-            95,
-            104
+            97,
+            106
           ],
           "sha256": "a1af4f966f9596fad67bea76b856b2739a62efcbf106c2ce2fef11da4dac8cc7",
           "metrics": {
@@ -207025,8 +207076,8 @@
           "path": "components/net_api/src/follow_codec.cpp",
           "language": "cpp",
           "lines": [
-            108,
-            116
+            110,
+            118
           ],
           "sha256": "45911e274f15f200bd91a1f03beac6e9a51cdeb2a4d29afed3c4f615ee6c716a",
           "metrics": {
@@ -207060,8 +207111,8 @@
           "path": "components/net_api/src/follow_codec.cpp",
           "language": "cpp",
           "lines": [
-            120,
-            132
+            122,
+            134
           ],
           "sha256": "d521905f23d15d7ecba3395c51137c0336e4b624c900e34b18495d7b9e5ab51b",
           "metrics": {
@@ -207091,12 +207142,47 @@
         },
         {
           "kind": "function",
-          "name": "api::parseAfSettings",
+          "name": "api::addTune",
           "path": "components/net_api/src/follow_codec.cpp",
           "language": "cpp",
           "lines": [
             137,
-            144
+            151
+          ],
+          "sha256": "1c47141ba42bb2fe5e890c9487f0c936346f074c6cac703bc1cba4c5be485f52",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EBA2-96DC-7744-583E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::parseAfSettings",
+          "path": "components/net_api/src/follow_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            156,
+            163
           ],
           "sha256": "a3df429434908dc7d059758e9d1b4b2c1aca578962bd76f5d9befb4a2254757c",
           "metrics": {
@@ -207130,8 +207216,8 @@
           "path": "components/net_api/src/follow_codec.cpp",
           "language": "cpp",
           "lines": [
-            147,
-            157
+            166,
+            176
           ],
           "sha256": "5e70c4c85cb580e4cf45fc8b7ba340e99872f9b2d2da79b0ec1469272b613c83",
           "metrics": {
@@ -207165,14 +207251,14 @@
           "path": "components/net_api/src/follow_codec.cpp",
           "language": "cpp",
           "lines": [
-            160,
-            172
+            179,
+            192
           ],
-          "sha256": "9ee2b7426bd132a04a57d87b74ccca79ba33d2fd879944ad3e4438a0c936bafa",
+          "sha256": "f592fb1e0bfbf0d0c6428b9403dedf07db47135f748de81e5cc302e69ce668e0",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 1,
-            "length_lines": 13,
+            "length_lines": 14,
             "max_line_width": 71,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -207191,7 +207277,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "614A-0988-B543-7121",
+          "stamp": "A32E-9918-AB02-260B",
           "children": []
         }
       ]
@@ -270384,12 +270470,12 @@
       "language": "cpp",
       "lines": [
         2,
-        33
+        42
       ],
-      "sha256": "5e39ba0c3763edbb96fd95efc98ba9e010681ec798179fbeee2b23cd0543140f",
+      "sha256": "52b25e13bf19660f6795d57cfb049f295424ef7d53f727bb28656c8618a7e1b8",
       "metrics": {
-        "length_lines": 31,
-        "max_line_width": 74,
+        "length_lines": 40,
+        "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -270399,7 +270485,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B069-65A9-CB23-DE43",
+      "stamp": "C0DE-4FE2-680F-1B24",
       "children": [
         {
           "kind": "class",
@@ -270407,24 +270493,24 @@
           "path": "components/radio_api/include/radio_api/signal_meter_adapter.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            31
+            19,
+            40
           ],
-          "sha256": "9aeb1bfc5e75a55ea1240ef28e9b20d79c643fffee9eba712443fbc2d30c06fd",
+          "sha256": "8ed2863e23dae1cab6805399af51aa87836fbb3d15b2d9cb6cc1f981496eea22",
           "metrics": {
-            "field_count": 2,
-            "method_count": 2,
-            "length_lines": 15,
+            "field_count": 3,
+            "method_count": 3,
+            "length_lines": 22,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 8
+            "weighted_complexity": 10
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9C38-7A31-2C29-3BCA",
+          "stamp": "D2D1-1941-D9BC-76A1",
           "children": []
         }
       ]
@@ -273039,11 +273125,11 @@
       "language": "cpp",
       "lines": [
         2,
-        123
+        147
       ],
-      "sha256": "2eea7a8d10786933f0511c1cc141832515650cd269ddad6f87455630cba19230",
+      "sha256": "eb43563bbf0122553be9cd7149f5b10f3a0f539aac6b7ce32cf1370e68e2bb63",
       "metrics": {
-        "length_lines": 113,
+        "length_lines": 137,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -273054,7 +273140,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CC51-2CF9-9839-B6C9",
+      "stamp": "2B0D-B94F-3DC3-9FA4",
       "children": [
         {
           "kind": "function",
@@ -273302,23 +273388,58 @@
           "children": []
         },
         {
-          "kind": "class",
-          "name": "radio_api::SignalMeterAdapter",
+          "kind": "function",
+          "name": "radio_api::lastTuneOf",
           "path": "components/radio_api/src/signal_meter_adapter.cpp",
           "language": "cpp",
           "lines": [
-            96,
-            121
+            95,
+            103
           ],
-          "sha256": "ba5660653537cf23e4ca9006ccdf2271ef9dcab1eda19bd4dc70b873144c485c",
+          "sha256": "daa417bc6c3862fc13b129556572b0c7d8c7cb27076e9f2d43e7562d62f97e26",
           "metrics": {
-            "length_lines": 25
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B2F1-AFED-283D-16B8",
+          "stamp": "0E43-0B02-2BB9-0F55",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio_api::SignalMeterAdapter",
+          "path": "components/radio_api/src/signal_meter_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            108,
+            145
+          ],
+          "sha256": "7ae7b169f11276b46d9782ddbab3a60aa5d6c758e08f72bb8df46f4d21947e83",
+          "metrics": {
+            "length_lines": 37
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "10B5-8739-4FF5-59E3",
           "children": [
             {
               "kind": "function",
@@ -273326,22 +273447,22 @@
               "path": "components/radio_api/src/signal_meter_adapter.cpp",
               "language": "cpp",
               "lines": [
-                96,
-                101
+                108,
+                114
               ],
-              "sha256": "9016fb2ed98a533e471ae4d92a6f80918217df5c29ac7023347cbab706f2c758",
+              "sha256": "b48916f405cd97c667ca4520dbe3dd4fae5a929a547f5e28b1f0b03d374bd1c8",
               "metrics": {
                 "cyclomatic_complexity": 1,
-                "parameter_count": 2,
-                "length_lines": 6,
-                "max_line_width": 47,
+                "parameter_count": 3,
+                "length_lines": 7,
+                "max_line_width": 53,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 0,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 2,
+                "activated_objects": 3,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -273352,7 +273473,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3A9C-955B-8DFA-446D",
+              "stamp": "1E5F-5FA5-CC08-6F4A",
               "children": []
             },
             {
@@ -273361,10 +273482,45 @@
               "path": "components/radio_api/src/signal_meter_adapter.cpp",
               "language": "cpp",
               "lines": [
-                105,
-                121
+                117,
+                125
               ],
-              "sha256": "70ecc9f1656f1ab2d0a5bd71e9eaf49d637dd3097c0a764bf583770ed1f23654",
+              "sha256": "25d7c338cd577e3e6f16c0a902f828e3655196ec792b978a56fdcc56644ca927",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "257C-8584-A5A8-8977",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_api::SignalMeterAdapter::measured",
+              "path": "components/radio_api/src/signal_meter_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                129,
+                145
+              ],
+              "sha256": "02a88a5dfb6d7c1f36284176bf5e1b6610fc5b0515ab99861828924518bb0590",
               "metrics": {
                 "cyclomatic_complexity": 7,
                 "parameter_count": 0,
@@ -273392,14 +273548,14 @@
                   "value": 5,
                   "threshold": 4,
                   "operator": "<=",
-                  "line": 105,
+                  "line": 129,
                   "suppressed": false
                 }
               ],
               "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "6D4C-C8E4-8EF5-5ED1",
+              "stamp": "CFCC-B967-1141-70B9",
               "children": []
             }
           ]
@@ -292457,6 +292613,162 @@
       "certified": true,
       "stamp": "EA57-1D7F-39D0-81F6",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/include/radio/tune_stamp.hpp",
+      "path": "components/radio_core/include/radio/tune_stamp.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        43
+      ],
+      "sha256": "8dfbf90435343f93f11047f2cefca20856b4d229cff9f5a2a09639ef6b0e6c89",
+      "metrics": {
+        "length_lines": 39,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "35AB-7995-C122-6917",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::TuneStamp",
+          "path": "components/radio_core/include/radio/tune_stamp.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            20
+          ],
+          "sha256": "01de6f7814a830ae413a28c9ec8ab3a615d384713fcbf37cc83f70769b93cfc1",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3FFB-8723-B024-E628",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::TuneAge",
+          "path": "components/radio_core/include/radio/tune_stamp.hpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            29
+          ],
+          "sha256": "58d0daeaa5c9b62afd5aaecaf27e39c372d1c5d2a26e12360c89cdce3b5ab0b9",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C023-E2D7-D0E9-42F4",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::ITuneSource",
+          "path": "components/radio_core/include/radio/tune_stamp.hpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            41
+          ],
+          "sha256": "85e8f382a9db5aaed32fa8b33f5abb63a463048e2147f14fed35ed861d1b3d80",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "604A-DC08-579E-C67D",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/include/radio/tune_stamp_box.hpp",
+      "path": "components/radio_core/include/radio/tune_stamp_box.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        37
+      ],
+      "sha256": "d393316a9d42be8fe0c4167444a91c7a54d836bfe2d571f9c3b07d965251c8f0",
+      "metrics": {
+        "length_lines": 35,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7EA9-628B-3A23-B93F",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::TuneStampBox",
+          "path": "components/radio_core/include/radio/tune_stamp_box.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            35
+          ],
+          "sha256": "5f1adc32470e4275817f848e1801feace9a5a5a93c801d2c8ac2bfcbe0bd5123",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 3,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CEC5-EEF3-0C38-7B92",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -330326,6 +330638,193 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_core/src/tune_stamp_box.cpp",
+      "path": "components/radio_core/src/tune_stamp_box.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        53
+      ],
+      "sha256": "32893ffbbb66814bef1a97220390a75f3071998cf2caea1728a6a98cd56d0494",
+      "metrics": {
+        "length_lines": 53,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "126B-6A9B-742A-67F1",
+      "children": [
+        {
+          "kind": "function",
+          "name": "radio::capacitorOfTune",
+          "path": "components/radio_core/src/tune_stamp_box.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            22
+          ],
+          "sha256": "037310a7e698ae0a2375d327b651702dd3f8fa64bf6e02bb9efca35a87cfdc89",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D180-EAE7-3AA7-0B26",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::TuneStampBox",
+          "path": "components/radio_core/src/tune_stamp_box.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            51
+          ],
+          "sha256": "4a084be9719d94bc762d0af04cf591c99e83fe92bd54e43c2ff7b9284a7e0d3d",
+          "metrics": {
+            "length_lines": 26
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8C0D-98CE-744B-2FEC",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio::TuneStampBox::TuneStampBox",
+              "path": "components/radio_core/src/tune_stamp_box.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                29
+              ],
+              "sha256": "2bd0da6ce72e6cbe7ccc8c0f5d3cfa024b4f9fc501b0a3d4e24ea7614db7bb36",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7766-92B8-D159-95F2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::TuneStampBox::note",
+              "path": "components/radio_core/src/tune_stamp_box.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                41
+              ],
+              "sha256": "2ab9f8052a62785c0512625c72c3f635ee99a43392e288c441a49ef62a968966",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 11,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BABA-7F2B-D041-44F7",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::TuneStampBox::lastTune",
+              "path": "components/radio_core/src/tune_stamp_box.cpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                51
+              ],
+              "sha256": "1778b027e31378532fbe73c8e51bc95411fcac859213e9ede44f2f1150717ddf",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C062-8745-85E9-30FF",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_core/src/tuner_link.cpp",
       "path": "components/radio_core/src/tuner_link.cpp",
       "language": "cpp",
@@ -334232,11 +334731,11 @@
       "language": "cpp",
       "lines": [
         2,
-        370
+        374
       ],
-      "sha256": "066302a254999ccbd07945092a2dbce75c193c4c8119638ca55a554f800c3898",
+      "sha256": "319d0aac1c2b104e4fccc7e58729894063fccee999e202f60a00b1fd54db9458",
       "metrics": {
-        "length_lines": 349,
+        "length_lines": 353,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -334247,7 +334746,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "81DF-DD6D-55BA-5E65",
+      "stamp": "3945-B364-5567-A6C8",
       "children": [
         {
           "kind": "class",
@@ -334255,8 +334754,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            69,
-            74
+            70,
+            75
           ],
           "sha256": "7acf7d4546697ac98f43483ad13a79d71c4d1e6e04acd058596e5a5cc7246144",
           "metrics": {
@@ -334281,8 +334780,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            78,
-            85
+            79,
+            86
           ],
           "sha256": "ef9e297890e83afb0d5c3047963f88c7a6dfbd4322b704036fd597faa9e630cb",
           "metrics": {
@@ -334307,8 +334806,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            90,
-            95
+            91,
+            96
           ],
           "sha256": "980f1c17bb70bf6c53d669ff7faf45657a0f55b2b0358efa61d25639d3d2c9a0",
           "metrics": {
@@ -334333,8 +334832,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            99,
-            104
+            100,
+            105
           ],
           "sha256": "0f5afca3cc9cb2e529f5888605d53154d028aa8b52dbefc1bff228f1eaf9ed5b",
           "metrics": {
@@ -334359,8 +334858,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            110,
-            126
+            111,
+            127
           ],
           "sha256": "1110f992900f378eca5712df7945871de6283f651ef4cedfe74b88bf62726cd7",
           "metrics": {
@@ -334385,8 +334884,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            130,
-            145
+            131,
+            146
           ],
           "sha256": "37226cb2be75212244b8951c623054412db160407c1524d951b401761a45c768",
           "metrics": {
@@ -334411,8 +334910,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            149,
-            161
+            150,
+            162
           ],
           "sha256": "2ff4584210c9876dccf4021337f6e91aa3a04d268b196795cd7d77b614f62079",
           "metrics": {
@@ -334437,8 +334936,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            165,
-            168
+            166,
+            169
           ],
           "sha256": "fb5cadf5a965c55e0d71a633f3a4977b8978ed034480ad441f9d9977327206c3",
           "metrics": {
@@ -334463,14 +334962,14 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            172,
-            186
+            174,
+            190
           ],
-          "sha256": "c45e7633c1c64a8840937a49943c63ba85e40c1ceeee9f659bab4027c0522d3f",
+          "sha256": "2e33b0b3f8f807d678460994541513db33f1cf263bcf0dba9f9d72b4fc65b6ff",
           "metrics": {
-            "field_count": 5,
+            "field_count": 6,
             "method_count": 1,
-            "length_lines": 15,
+            "length_lines": 17,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -334480,7 +334979,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0150-413D-6E7A-1A33",
+          "stamp": "7E9D-A88C-4138-05A4",
           "children": []
         },
         {
@@ -334489,8 +334988,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            190,
-            209
+            194,
+            213
           ],
           "sha256": "ea25411372c2b991a72535c722cb2382c1251bb31d17eb956f6b2b9e6c6034a5",
           "metrics": {
@@ -334515,8 +335014,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            213,
-            228
+            217,
+            232
           ],
           "sha256": "37df3b4b1c9b868b5a40d5dbdcecdbfc77ce69322bbc527ef441914a1b76a7df",
           "metrics": {
@@ -334541,8 +335040,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            232,
-            249
+            236,
+            253
           ],
           "sha256": "8f035ba1d906c58bc42ed816b4dca187ae3d4b159012d3f8f71033a3d4c896e0",
           "metrics": {
@@ -334567,8 +335066,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            253,
-            265
+            257,
+            269
           ],
           "sha256": "fac621b49e114e32734bea7bb593f4da7cc9cb06b6b42f2d2cd65a1a6ae1e488",
           "metrics": {
@@ -334593,8 +335092,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            269,
-            277
+            273,
+            281
           ],
           "sha256": "0cdd19a562cfcec57be0a0b87acc7e8d386b80c19331f9457eb0187cf84b3192",
           "metrics": {
@@ -334619,8 +335118,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            281,
-            296
+            285,
+            300
           ],
           "sha256": "151d9d5958f366b8a88935ac3588235148ab83777d9fa5bcd42e49946aceaba3",
           "metrics": {
@@ -334645,8 +335144,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            300,
-            309
+            304,
+            313
           ],
           "sha256": "c0c0c61c6b5af2f084d395661bcf91d811fc89d29702e8b03faf83a4dfbb5c4d",
           "metrics": {
@@ -334671,8 +335170,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            313,
-            318
+            317,
+            322
           ],
           "sha256": "2a0aa789a4f87cc178692be2acd7dab81151a45896b77b5c18ece3e8af9cde1c",
           "metrics": {
@@ -334697,8 +335196,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            322,
-            334
+            326,
+            338
           ],
           "sha256": "44b6def40c7f1d8199bd1c3759e05796c498bf1a2037216e05c4161a405d2cd3",
           "metrics": {
@@ -334723,8 +335222,8 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            338,
-            345
+            342,
+            349
           ],
           "sha256": "870506308b35802eade378989b49a200fb0d6905ff45c9c9612a6c1663564625",
           "metrics": {
@@ -334749,10 +335248,10 @@
           "path": "components/radio_shell/include/radio_shell/radio_parts_board.hpp",
           "language": "cpp",
           "lines": [
-            349,
-            368
+            353,
+            372
           ],
-          "sha256": "713aec19b8059e49468570b8c12e2f4008cb2dbc01b3f756caf3ab1093a948bb",
+          "sha256": "18ed23dac089c39a19611b3bed3bbbce7ac7485ef4fd6350f5dac31702d7a6d8",
           "metrics": {
             "field_count": 7,
             "method_count": 1,
@@ -334766,7 +335265,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2688-E1BF-673A-E3AA",
+          "stamp": "D3B4-46E4-2DE7-5368",
           "children": []
         }
       ]
@@ -334882,11 +335381,11 @@
       "language": "cpp",
       "lines": [
         2,
-        87
+        91
       ],
-      "sha256": "7794a1f115d658908fcf144c0dbdda8002ed0c9595ac098ecf5333c13f038ea2",
+      "sha256": "c894e9e92c60bf859fa2eefc8d0d332b5d98347b7b038d5d14dbf3ee3a434d7e",
       "metrics": {
-        "length_lines": 84,
+        "length_lines": 88,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -334897,7 +335396,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7C47-25F3-5DDA-4B70",
+      "stamp": "C296-10FB-3F1F-2A8B",
       "children": [
         {
           "kind": "class",
@@ -334905,14 +335404,14 @@
           "path": "components/radio_shell/include/radio_shell/radio_task.hpp",
           "language": "cpp",
           "lines": [
-            21,
-            34
+            22,
+            37
           ],
-          "sha256": "cc47eec9797bbd5be3d690027da092bbbf362a02085c53396458b5ff94da7636",
+          "sha256": "979dc97afbc548537064fe88320762d5b254caeaefa8250ca03e2182f190da67",
           "metrics": {
-            "field_count": 6,
+            "field_count": 7,
             "method_count": 0,
-            "length_lines": 14,
+            "length_lines": 16,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -334922,7 +335421,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "696E-94A3-B93A-392A",
+          "stamp": "3DB8-CB85-A3E3-B763",
           "children": []
         },
         {
@@ -334931,10 +335430,10 @@
           "path": "components/radio_shell/include/radio_shell/radio_task.hpp",
           "language": "cpp",
           "lines": [
-            45,
-            85
+            49,
+            89
           ],
-          "sha256": "9806bd030ebd495c7a28f5d75487a2c622dfe3e1b886639f22bf81a36920031a",
+          "sha256": "0f237390f1ba7e46ecafdc79702efd2277e06325337690e4a74322620358f203",
           "metrics": {
             "field_count": 2,
             "method_count": 10,
@@ -334948,7 +335447,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6C72-B836-5493-5DA1",
+          "stamp": "D0BE-3AE7-5F8C-CBCE",
           "children": []
         }
       ]
@@ -337975,11 +338474,11 @@
       "language": "cpp",
       "lines": [
         2,
-        134
+        146
       ],
-      "sha256": "752041982f21b7e3f86c4a1384ba44abb49053cfef876de6b9933bc6e9f376cb",
+      "sha256": "6136a410aed37a1d36131f51447e728b875e24640ba7f7a9895408c404c62e16",
       "metrics": {
-        "length_lines": 122,
+        "length_lines": 133,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -337990,7 +338489,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "768D-B0B8-0CC8-0E7F",
+      "stamp": "2B12-6966-E450-8A03",
       "children": [
         {
           "kind": "function",
@@ -338028,13 +338527,60 @@
           "children": []
         },
         {
+          "kind": "function",
+          "name": "radio_shell::readersOf",
+          "path": "components/radio_shell/src/radio_parts_board.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            36
+          ],
+          "sha256": "6583267ecba9efd99d0dacc9a5a60068a95c70532f8175ff852ec5b631a5c835",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 4,
+            "length_lines": 8,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-001",
+              "severity": "info",
+              "title": "Preferably at most 3 arguments",
+              "metric": "parameter_count",
+              "value": 4,
+              "threshold": 3,
+              "operator": "<=",
+              "line": 29,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4778-E92B-4991-673C",
+          "children": []
+        },
+        {
           "kind": "class",
           "name": "radio_shell::RadioLines",
           "path": "components/radio_shell/src/radio_parts_board.cpp",
           "language": "cpp",
           "lines": [
-            29,
-            35
+            41,
+            47
           ],
           "sha256": "6c7b82a23abd798cbf028b8d4fc3079cb2464dd24fb30444fdd24df0da9857e3",
           "metrics": {
@@ -338052,8 +338598,8 @@
               "path": "components/radio_shell/src/radio_parts_board.cpp",
               "language": "cpp",
               "lines": [
-                29,
-                35
+                41,
+                47
               ],
               "sha256": "bc97a4fc7ec7b70d67a62f43c54a9b08dd3f937d5658a634b45e724093ad49a4",
               "metrics": {
@@ -338089,18 +338635,18 @@
           "path": "components/radio_shell/src/radio_parts_board.cpp",
           "language": "cpp",
           "lines": [
-            38,
-            45
+            50,
+            58
           ],
-          "sha256": "8d6eddbea81a83da78e8790a8c5a4d5b96060cb24af3aeb5f88b7f101b747282",
+          "sha256": "2e955f0bd2291773848599ea606179db8ba53a459f5cd3e0f9474c07057b9d0b",
           "metrics": {
-            "length_lines": 8
+            "length_lines": 9
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5988-2DEE-C780-931E",
+          "stamp": "53C7-9BAA-2D5C-4A4A",
           "children": [
             {
               "kind": "function",
@@ -338108,14 +338654,14 @@
               "path": "components/radio_shell/src/radio_parts_board.cpp",
               "language": "cpp",
               "lines": [
-                38,
-                45
+                50,
+                58
               ],
-              "sha256": "afebb1a4ef39dc3ea3868b4aef7a5d73949f2ea6dacce5dc0c46c5b2a97bd45e",
+              "sha256": "901b45084aca42773f9f8b1078a93c76b2f622661a0c56b522bdcd0152196087",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
-                "length_lines": 8,
+                "length_lines": 9,
                 "max_line_width": 57,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -338134,7 +338680,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3C01-BCCC-3DBC-2066",
+              "stamp": "0F25-7113-3F08-6917",
               "children": []
             }
           ]
@@ -338145,8 +338691,8 @@
           "path": "components/radio_shell/src/radio_parts_board.cpp",
           "language": "cpp",
           "lines": [
-            48,
-            60
+            61,
+            73
           ],
           "sha256": "189c28889a7425b03d46c735bacdd22007bcc32a5d71feed682fa6e241c475d4",
           "metrics": {
@@ -338164,8 +338710,8 @@
               "path": "components/radio_shell/src/radio_parts_board.cpp",
               "language": "cpp",
               "lines": [
-                48,
-                60
+                61,
+                73
               ],
               "sha256": "269759082c35e35df37f7473af21af70fcd87da65704273e6da7a4dcdbb5bb2a",
               "metrics": {
@@ -338195,7 +338741,7 @@
                   "value": 4,
                   "threshold": 3,
                   "operator": "<=",
-                  "line": 48,
+                  "line": 61,
                   "suppressed": false
                 }
               ],
@@ -338213,8 +338759,8 @@
           "path": "components/radio_shell/src/radio_parts_board.cpp",
           "language": "cpp",
           "lines": [
-            63,
-            70
+            76,
+            83
           ],
           "sha256": "91a2eac7fa2268b31550605ce0dc3498dbe4ded2a4da03dee3dbac93937bb8e6",
           "metrics": {
@@ -338232,8 +338778,8 @@
               "path": "components/radio_shell/src/radio_parts_board.cpp",
               "language": "cpp",
               "lines": [
-                63,
-                70
+                76,
+                83
               ],
               "sha256": "22deb147e639d131709b0b7c8a033e0f912a2691cebf1e8e85d9a2588e222b22",
               "metrics": {
@@ -338269,8 +338815,8 @@
           "path": "components/radio_shell/src/radio_parts_board.cpp",
           "language": "cpp",
           "lines": [
-            73,
-            79
+            86,
+            92
           ],
           "sha256": "19c78af688a6cb7c708f07a5493909f533a2496b177aa75e817a55377d9af129",
           "metrics": {
@@ -338288,8 +338834,8 @@
               "path": "components/radio_shell/src/radio_parts_board.cpp",
               "language": "cpp",
               "lines": [
-                73,
-                79
+                86,
+                92
               ],
               "sha256": "a3931bd50ed850c0f907ae1e4eebf4d86a0c4bd774a184358a22e29e9ce39e8a",
               "metrics": {
@@ -338325,8 +338871,8 @@
           "path": "components/radio_shell/src/radio_parts_board.cpp",
           "language": "cpp",
           "lines": [
-            82,
-            85
+            95,
+            98
           ],
           "sha256": "be4363f15fdc38561662242fc05c50100bf69d931ac80c640cc06dfb5b4f2cf9",
           "metrics": {
@@ -338344,8 +338890,8 @@
               "path": "components/radio_shell/src/radio_parts_board.cpp",
               "language": "cpp",
               "lines": [
-                82,
-                85
+                95,
+                98
               ],
               "sha256": "816f35f3fafabe45849d4a4a66849fd98b88104d316d138883ffc429fc315a83",
               "metrics": {
@@ -338381,8 +338927,8 @@
           "path": "components/radio_shell/src/radio_parts_board.cpp",
           "language": "cpp",
           "lines": [
-            88,
-            88
+            101,
+            101
           ],
           "sha256": "045ad6cde10ea923c2ce40322578a7403c35fb6b3afdec020274d8984eee3f25",
           "metrics": {
@@ -338400,8 +338946,8 @@
               "path": "components/radio_shell/src/radio_parts_board.cpp",
               "language": "cpp",
               "lines": [
-                88,
-                88
+                101,
+                101
               ],
               "sha256": "83e78ccc2ac343fb2ef3cd5a7f5e05218310118d52c4334616441d22a7cd426d",
               "metrics": {
@@ -338437,8 +338983,8 @@
           "path": "components/radio_shell/src/radio_parts_board.cpp",
           "language": "cpp",
           "lines": [
-            91,
-            98
+            104,
+            111
           ],
           "sha256": "992012a41d4362d11c070666fdf6f889918fd0413b86eae3dcfdc7813e5cd8c8",
           "metrics": {
@@ -338456,8 +339002,8 @@
               "path": "components/radio_shell/src/radio_parts_board.cpp",
               "language": "cpp",
               "lines": [
-                91,
-                98
+                104,
+                111
               ],
               "sha256": "f85e79bfa46c75f7d70d3a51b9c86c99a68ad30621ffd3a763cb9a37e2568a89",
               "metrics": {
@@ -338493,8 +339039,8 @@
           "path": "components/radio_shell/src/radio_parts_board.cpp",
           "language": "cpp",
           "lines": [
-            101,
-            106
+            114,
+            119
           ],
           "sha256": "7ae9ccf50a77dbffdf91b177fa4761219fe1da387adf65d45dac19e7bac29383",
           "metrics": {
@@ -338512,8 +339058,8 @@
               "path": "components/radio_shell/src/radio_parts_board.cpp",
               "language": "cpp",
               "lines": [
-                101,
-                106
+                114,
+                119
               ],
               "sha256": "8722689f218b7153e35e3605e4574cac5c7ccf7eb71d06b919a828b8d7663a6e",
               "metrics": {
@@ -338549,18 +339095,18 @@
           "path": "components/radio_shell/src/radio_parts_board.cpp",
           "language": "cpp",
           "lines": [
-            109,
-            132
+            122,
+            144
           ],
-          "sha256": "3099f8d8b495242d045e2fc611771d4680d1fcf89bec7b300ca73183b7dae2f5",
+          "sha256": "a147f416f87141bbda4dc33415c9f513bc694da120d85b5cb5e2969736703b1c",
           "metrics": {
-            "length_lines": 24
+            "length_lines": 23
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C35A-5C35-1589-C3F8",
+          "stamp": "81C9-2295-A7A2-F02D",
           "children": [
             {
               "kind": "function",
@@ -338568,14 +339114,14 @@
               "path": "components/radio_shell/src/radio_parts_board.cpp",
               "language": "cpp",
               "lines": [
-                109,
-                132
+                122,
+                144
               ],
-              "sha256": "5852f2f41d3b149e353d99e26ffb003e12d2a5fb0a5c2c154bae4a02bfd46960",
+              "sha256": "2e7040b595fd52a876e797d9b615a2540de7b5ceaa658eb2742662cc7c4d7915",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 3,
-                "length_lines": 24,
+                "length_lines": 23,
                 "max_line_width": 80,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -338594,7 +339140,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "20B8-0183-9B34-3C7F",
+              "stamp": "5D9E-505E-0177-67E7",
               "children": []
             }
           ]
@@ -339075,11 +339621,11 @@
       "language": "cpp",
       "lines": [
         2,
-        107
+        108
       ],
-      "sha256": "c68b48c8733aa3a67325e7670da956bdf6172203b7e387a3082c374fa16e6a7c",
+      "sha256": "cbac5e4b97b936c4ae0d939b57d03d5a1080dd29a009a6d0e95e5aa58358b321",
       "metrics": {
-        "length_lines": 96,
+        "length_lines": 97,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -339090,7 +339636,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3FD9-DBFA-A9F6-8D95",
+      "stamp": "B8F1-8326-512F-3925",
       "children": [
         {
           "kind": "class",
@@ -339099,17 +339645,17 @@
           "language": "cpp",
           "lines": [
             14,
-            105
+            106
           ],
-          "sha256": "81066e296ddabd21c327764c98309c3c32591ba1a17262084edced4ad9375907",
+          "sha256": "63149a9a48fd1e5caa211df0a2d6db60aaf2edbf6ecbd36092959ab832611c1d",
           "metrics": {
-            "length_lines": 83
+            "length_lines": 84
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "927D-A3B9-BD70-AE4F",
+          "stamp": "783C-F47F-1FDC-D892",
           "children": [
             {
               "kind": "function",
@@ -339433,13 +339979,13 @@
               "language": "cpp",
               "lines": [
                 97,
-                105
+                106
               ],
-              "sha256": "dcd3c617e40c1ae4b24707e16420f5dc6e9bb26175d0855d049cc8d85dbc9971",
+              "sha256": "4f6a2931ec33743fb4be572e5c42ecf65030e09f911576f7e0b72a097fffc10b",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
-                "length_lines": 9,
+                "length_lines": 10,
                 "max_line_width": 75,
                 "generic_name": true,
                 "swallowed_errors": 0,
@@ -339458,7 +340004,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "2732-B7E6-674E-26AC",
+              "stamp": "44AD-5652-5EBF-0996",
               "children": []
             }
           ]
@@ -685407,11 +685953,11 @@
       "language": "cpp",
       "lines": [
         2,
-        141
+        167
       ],
-      "sha256": "90e80a31b1cd4de8167c688acf1d38f57db4052f4c64fe54bb348584c91337b9",
+      "sha256": "d69328a6ceb2b25417dbd56f0f8cfe2a95dd4e2fdbe0e8b4525fd1876cb678d5",
       "metrics": {
-        "length_lines": 131,
+        "length_lines": 155,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -685422,7 +685968,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "96B5-E3CA-3D18-6357",
+      "stamp": "D8F1-2E76-555B-6BD0",
       "children": [
         {
           "kind": "class",
@@ -685632,13 +686178,13 @@
           "language": "cpp",
           "lines": [
             100,
-            114
+            115
           ],
-          "sha256": "1815110ba04c094f6d6c34c3939efc726bc1c8d191bb0c67917f3933c1c52aec",
+          "sha256": "345b59a075c77714514147b930d8893e60e033cf72031d395287bb87549b2c16",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 15,
+            "length_lines": 16,
             "max_line_width": 74,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -685657,7 +686203,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C3D7-75E3-835C-12A7",
+          "stamp": "C05E-90DF-D2EC-D487",
           "children": []
         },
         {
@@ -685666,15 +686212,15 @@
           "path": "host_tests/net_api/follow_codec_tests.cpp",
           "language": "cpp",
           "lines": [
-            117,
-            127
+            118,
+            128
           ],
-          "sha256": "eb33c8592ed31b79230273601563a61feeabb113b80b7db15149acf1a305eece",
+          "sha256": "d73ec11ed345b5451a7899146aea6b90d7882ff7b3c55e12dad21925a9ec9525",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
             "length_lines": 11,
-            "max_line_width": 67,
+            "max_line_width": 71,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -685692,7 +686238,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6D29-6F09-11DC-031F",
+          "stamp": "FB7C-D7EF-8D66-4C20",
           "children": []
         },
         {
@@ -685701,8 +686247,8 @@
           "path": "host_tests/net_api/follow_codec_tests.cpp",
           "language": "cpp",
           "lines": [
-            130,
-            141
+            131,
+            142
           ],
           "sha256": "a9c07959099f6f074772c174abaa82b870137000c18efd12e04b601f2e4fa2bd",
           "metrics": {
@@ -685728,6 +686274,76 @@
           "level": "gold",
           "certified": true,
           "stamp": "F4D5-325D-80FB-CF32",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FollowCodec,AnAutomaticTuneIsWrittenAsAuto)",
+          "path": "host_tests/net_api/follow_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            146,
+            155
+          ],
+          "sha256": "aae3431a96478c7c9fe06ebce89e53f6ab5d98f133efda83a2b7e5836acf5cad",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "13D8-2537-C360-7FE6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FollowCodec,AForcedCapacitorIsWrittenAsItsStep)",
+          "path": "host_tests/net_api/follow_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            159,
+            167
+          ],
+          "sha256": "fa7e0841801d246cd81cc110823b3c76fa2e1d599f469c730c34f6d2e23840ad",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6D66-E5F5-97EE-A98B",
           "children": []
         }
       ]
@@ -692579,11 +693195,11 @@
       "language": "cpp",
       "lines": [
         2,
-        73
+        76
       ],
-      "sha256": "af790059095adbf62b4aba831ff6625279aea34dbd82f3821666bd349546e9a6",
+      "sha256": "41dd81866373557c0b4fe59c722f8f9a0938e57cb8cf695f6aeb01dcec37c76f",
       "metrics": {
-        "length_lines": 72,
+        "length_lines": 75,
         "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -692594,7 +693210,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "482B-7919-2128-33F3",
+      "stamp": "5AE8-30D3-0594-DFB3",
       "children": []
     },
     {
@@ -750173,11 +750789,11 @@
       "language": "cpp",
       "lines": [
         2,
-        130
+        181
       ],
-      "sha256": "aa05ca829d4188c153ef817fcbee4ad0ee2dda953c83f6cac1d6a7318607ff63",
+      "sha256": "df8f89f64951a822ea7693a13e9e9a8866c17124824c73641304837855d6f8c4",
       "metrics": {
-        "length_lines": 119,
+        "length_lines": 167,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -750188,7 +750804,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "EEAB-A899-D3AE-2459",
+      "stamp": "DBF5-E414-C85B-46C0",
       "children": [
         {
           "kind": "class",
@@ -750196,14 +750812,14 @@
           "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            15,
-            46
+            19,
+            52
           ],
-          "sha256": "bc6c8b0f7f6b6e4f04ac6c00834e021515321363742011205817fcfe324d298c",
+          "sha256": "2d27d8be582c593fa064ee42f5d0933bdc552ba96be9cc496928a740fd4f5707",
           "metrics": {
-            "field_count": 3,
+            "field_count": 5,
             "method_count": 3,
-            "length_lines": 29,
+            "length_lines": 31,
             "has_docstring": false,
             "is_public": false,
             "undocumented_public_members": 0,
@@ -750213,7 +750829,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4EF4-9C3F-DBCB-A0D5",
+          "stamp": "B7F7-FFA7-3210-38E1",
           "children": [
             {
               "kind": "function",
@@ -750221,8 +750837,8 @@
               "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
               "language": "cpp",
               "lines": [
-                21,
-                21
+                27,
+                27
               ],
               "sha256": "6bcaa6b6dd50bcab2e0b9e7e8759220cfe2392be7e3868ab78d03fee0a474665",
               "metrics": {
@@ -750256,8 +750872,8 @@
               "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
               "language": "cpp",
               "lines": [
-                25,
-                33
+                31,
+                39
               ],
               "sha256": "cb1e242c298d9d65da66879052bab8ed60157363ac8526fd03228df4c7e43337",
               "metrics": {
@@ -750291,8 +750907,8 @@
               "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
               "language": "cpp",
               "lines": [
-                37,
-                45
+                43,
+                51
               ],
               "sha256": "8172af4e87cdf2db2875550b50f65c9f02a64e1084e49ac2004dcc8d97d51e78",
               "metrics": {
@@ -750328,8 +750944,8 @@
           "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            49,
-            61
+            55,
+            67
           ],
           "sha256": "888b3ca315bc6ed42c39485ece7f3f32f908a3c0f2c2ed9ea3df0b841e986df1",
           "metrics": {
@@ -750363,8 +750979,8 @@
           "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            64,
-            77
+            70,
+            83
           ],
           "sha256": "c80327343a84b34eaf89c8f6940c2aaf6599b192dd032f44d9223706820e062e",
           "metrics": {
@@ -750398,8 +751014,8 @@
           "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            80,
-            92
+            86,
+            98
           ],
           "sha256": "121cbd7f6dcf7b5b8e199a6dc02b3f0628a5527c9edd6d12dec2c493139f6caa",
           "metrics": {
@@ -750433,8 +751049,8 @@
           "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            95,
-            109
+            101,
+            115
           ],
           "sha256": "2f26462dd4052f7ae9bc4cee4fd7dc94329117b2264e4faa7967b1974b607c0b",
           "metrics": {
@@ -750468,8 +751084,8 @@
           "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            112,
-            118
+            118,
+            124
           ],
           "sha256": "5b312f1c580af20d55dae97bf8053d844dad18626b7363b36b544c9ac409ed90",
           "metrics": {
@@ -750503,8 +751119,8 @@
           "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            121,
-            128
+            127,
+            134
           ],
           "sha256": "d5f7f110047d1a69388a0033b871e6757273798fbb5fd50a6d2865fdc45b8794",
           "metrics": {
@@ -750530,6 +751146,111 @@
           "level": "gold",
           "certified": true,
           "stamp": "BD62-BFE5-B7D8-FBD9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SignalMeterAdapter,HasNoTuneBeforeAnyTune)",
+          "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            138,
+            147
+          ],
+          "sha256": "b67bfaf3dadea99825fe279c83d8554c06ef573576ac33f732d2a4487c559d7b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "41E5-717F-8F95-B494",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SignalMeterAdapter,GivesTheAutomaticCapacitorAndTheAgeOfTheTune)",
+          "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            151,
+            163
+          ],
+          "sha256": "4315d2d0fe9b27a58c194ccecc3e67a25652a9882e2137ce854e1686709ae45b",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3719-2BB7-36F4-7488",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SignalMeterAdapter,GivesTheStepOfAForcedCapacitor)",
+          "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            167,
+            179
+          ],
+          "sha256": "e0a8ebb39950534bdfec11dbb91c30ee2882907f951f9e106148b094a0b8af21",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7B9A-5786-2162-5774",
           "children": []
         }
       ]
@@ -799071,6 +799792,365 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_core/tune_commands.hpp",
+      "path": "host_tests/radio_core/tune_commands.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        30
+      ],
+      "sha256": "6ea9d38439c1017bae894f93f4af41abfa3d432050b492eb0d2db45bc01085eb",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B469-89FD-3E7B-C15A",
+      "children": [
+        {
+          "kind": "function",
+          "name": "radio_test::automaticFmTune",
+          "path": "host_tests/radio_core/tune_commands.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            19
+          ],
+          "sha256": "6e885061d26d10d53f68817bb155f95f48f40b64b065c44081d1c640d788c0d2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 6,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "441B-958A-725A-69BD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_test::forcedDabTune",
+          "path": "host_tests/radio_core/tune_commands.hpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            28
+          ],
+          "sha256": "a9278cef2103c0b78a1f5a68e0e695e80ff6c709116f29a156c92014094ffdd7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 6,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8C44-5342-C74A-79A3",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_core/tune_stamp_box_tests.cpp",
+      "path": "host_tests/radio_core/tune_stamp_box_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        95
+      ],
+      "sha256": "5e6579b1ff40eeb70e0ee496614dbb5fc6c054172b0839f2e8e13c229444689e",
+      "metrics": {
+        "length_lines": 87,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CE30-9E96-B32B-DC99",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Rig",
+          "path": "host_tests/radio_core/tune_stamp_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            24
+          ],
+          "sha256": "03abdcd302fac16406f50b83129632a51b6429e02c7fc15be92870a10d66dd83",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2A1A-9CFB-EDA0-154E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Rig::ageMs",
+              "path": "host_tests/radio_core/tune_stamp_box_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                23,
+                23
+              ],
+              "sha256": "83cd74ad8f14b6ccd68d401565c296d9a2d97f63ed304b984d6f3489a5a67bcf",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C84F-E8CB-2096-8A61",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(TuneStampBox,holdsNothingBeforeAnyTune)",
+          "path": "host_tests/radio_core/tune_stamp_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            32
+          ],
+          "sha256": "c7f5c44ec03e43a9677250309b914d07ad7184c296b662ca13ee1f4ba09c5a11",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 49,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A2C9-FF67-33AE-286E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(TuneStampBox,stampsATuneWithItsCapacitorAndAges)",
+          "path": "host_tests/radio_core/tune_stamp_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            48
+          ],
+          "sha256": "14dcb736341f5d54bff0f6068a21b2180628ec7da5a52263ff0fe36425e70d05",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "68D0-6643-519B-2ABC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(TuneStampBox,aNewTuneStartsTheAgeAgain)",
+          "path": "host_tests/radio_core/tune_stamp_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            64
+          ],
+          "sha256": "1dc355a2e791404fc2c86074ad0588af33b96a09f209db30fc9aaf78f6cbf546",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "75E6-461B-456C-0EAB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(TuneStampBox,keepsTheStampOfTheLastTuneThatWorked)",
+          "path": "host_tests/radio_core/tune_stamp_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            82
+          ],
+          "sha256": "c914c760e6ddebc72457ff5c35d5bd409e160afea538621bd046d1b7300637bd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4E02-81E2-D9A0-C7EB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(TuneStampBox,aCommandThatIsNotATuneStampsNothing)",
+          "path": "host_tests/radio_core/tune_stamp_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            86,
+            93
+          ],
+          "sha256": "9d4fa14acc8592115d2d1629cff372d6ded672baef5b97412f1dcdb7e4b0521d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E835-9C37-6A34-0106",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_core/tuner_rig.hpp",
       "path": "host_tests/radio_core/tuner_rig.hpp",
       "language": "cpp",
@@ -808547,7 +809627,7 @@
         2,
         70
       ],
-      "sha256": "08b5fd6d128c43e509e9c2ca4b0e8404ce79045a0c2082e60d000214dbb0c7f2",
+      "sha256": "21373a0d46a51c17d1cb7658f551ebb849c1b04fd05f29deced8c60648f301fd",
       "metrics": {
         "length_lines": 65,
         "max_line_width": 78,
@@ -808560,7 +809640,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "497D-2166-633B-6862",
+      "stamp": "5823-C997-DB0F-7990",
       "children": [
         {
           "kind": "function",
@@ -808571,7 +809651,7 @@
             20,
             31
           ],
-          "sha256": "f3b11291b02284cb8860511d78a84976e5a47b5e125e5e70b6261ea5538c26f6",
+          "sha256": "3a6cded72deea24b9068d83f99f7cbd0f2b7b09b0375651edb8b35418db8f497",
           "metrics": {
             "cyclomatic_complexity": 4,
             "parameter_count": 1,
@@ -808594,7 +809674,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "60EC-F476-1E75-EE5B",
+          "stamp": "17DB-B519-6F04-DC14",
           "children": []
         },
         {
@@ -808676,7 +809756,7 @@
             56,
             68
           ],
-          "sha256": "78c4e9862430d30dd29217258a033be20894ad1bbf58d06633ab7337930e4b54",
+          "sha256": "61333b8974b614c0846f3cd7ef37fbd47af712b059dc0259171f40a26bcefd28",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
@@ -808699,7 +809779,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "68DA-1F35-E9AA-9206",
+          "stamp": "ABA7-9064-D890-2A1F",
           "children": []
         }
       ]
@@ -808711,11 +809791,11 @@
       "language": "cpp",
       "lines": [
         2,
-        120
+        136
       ],
-      "sha256": "636fa8f32a2745966ea39ff1506f79059481953d17ab40e2839ae592801958ed",
+      "sha256": "b4a8449f42e022f9b57a7a8367ba3993e9615542726cc0c6f8ce5c16694f1ce0",
       "metrics": {
-        "length_lines": 105,
+        "length_lines": 119,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -808726,7 +809806,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "85F7-924B-0C82-4E5F",
+      "stamp": "8439-65D8-51C3-F889",
       "children": [
         {
           "kind": "class",
@@ -808734,8 +809814,8 @@
           "path": "host_tests/radio_shell/radio_task_rig.hpp",
           "language": "cpp",
           "lines": [
-            19,
-            56
+            20,
+            57
           ],
           "sha256": "d6a2bdabaee2004babbbdb3560455ba3fec4f65cec7b9cfd7b8c1b5a74f33b5b",
           "metrics": {
@@ -808756,7 +809836,7 @@
               "value": 6,
               "threshold": 0,
               "operator": "==",
-              "line": 19,
+              "line": 20,
               "suppressed": false
             }
           ],
@@ -808771,8 +809851,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                22,
-                25
+                23,
+                26
               ],
               "sha256": "46752212e2addbcc7031d322dd7727f4fcdebb98dd35e3764fd675bbe0e1c3c9",
               "metrics": {
@@ -808802,7 +809882,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 22,
+                  "line": 23,
                   "suppressed": false
                 }
               ],
@@ -808818,8 +809898,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                28,
-                28
+                29,
+                29
               ],
               "sha256": "b1f95f0fa28176a128870eb12c997e1430ee406acc6c91ac385acea8c7e11c71",
               "metrics": {
@@ -808849,7 +809929,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 28,
+                  "line": 29,
                   "suppressed": false
                 }
               ],
@@ -808865,8 +809945,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                31,
-                31
+                32,
+                32
               ],
               "sha256": "7a281050389cc6b0fd784b308367a1c8e98933eaa351d9bd84c7bde9c02b23c8",
               "metrics": {
@@ -808896,7 +809976,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 31,
+                  "line": 32,
                   "suppressed": false
                 }
               ],
@@ -808912,8 +809992,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                34,
-                34
+                35,
+                35
               ],
               "sha256": "106eece892a82e3d29db39812dc41ccdb36184a9dbb02299380c342240192875",
               "metrics": {
@@ -808943,7 +810023,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 34,
+                  "line": 35,
                   "suppressed": false
                 }
               ],
@@ -808959,8 +810039,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                37,
-                40
+                38,
+                41
               ],
               "sha256": "4c649ba7d30b7d22225c08a8ae4f5384aef9e994b23b31a5b5c9c7c5a1fc69f4",
               "metrics": {
@@ -808990,7 +810070,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 37,
+                  "line": 38,
                   "suppressed": false
                 }
               ],
@@ -809006,8 +810086,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                46,
-                53
+                47,
+                54
               ],
               "sha256": "68840b5e7ded78cd4c940c2b59d35960c7a8f74f191ee918559802affd0cd3b1",
               "metrics": {
@@ -809043,8 +810123,8 @@
           "path": "host_tests/radio_shell/radio_task_rig.hpp",
           "language": "cpp",
           "lines": [
-            60,
-            88
+            61,
+            89
           ],
           "sha256": "db22053d80727e057c01ef5f8fd0e7344394f151986bde7293250599b2f817c0",
           "metrics": {
@@ -809065,7 +810145,7 @@
               "value": 7,
               "threshold": 0,
               "operator": "==",
-              "line": 60,
+              "line": 61,
               "suppressed": false
             }
           ],
@@ -809080,8 +810160,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                63,
-                66
+                64,
+                67
               ],
               "sha256": "b50fc8f20140a754b0def360b0144e591eba440485dfc1a5011087e141e4a3c2",
               "metrics": {
@@ -809111,7 +810191,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 63,
+                  "line": 64,
                   "suppressed": false
                 }
               ],
@@ -809127,8 +810207,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                69,
-                69
+                70,
+                70
               ],
               "sha256": "41bda013c1d8c74ac424f539a4cc80d445aebba9770ecac8e51c146b1aceea52",
               "metrics": {
@@ -809158,7 +810238,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 69,
+                  "line": 70,
                   "suppressed": false
                 }
               ],
@@ -809174,8 +810254,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                72,
-                72
+                73,
+                73
               ],
               "sha256": "401e773e029c6fbfa99d3eeac3a61a3b019a8f73977676c183e97c18440c0fb1",
               "metrics": {
@@ -809205,7 +810285,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 72,
+                  "line": 73,
                   "suppressed": false
                 }
               ],
@@ -809221,8 +810301,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                75,
-                80
+                76,
+                81
               ],
               "sha256": "3378ec3265dffded49b4e4e2e11f41fe5b385e40f05202dc2e25a949c157f1d5",
               "metrics": {
@@ -809252,7 +810332,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 75,
+                  "line": 76,
                   "suppressed": false
                 }
               ],
@@ -809266,21 +810346,83 @@
         },
         {
           "kind": "class",
+          "name": "radio_shell_test::TaskBoxes",
+          "path": "host_tests/radio_shell/radio_task_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            93,
+            104
+          ],
+          "sha256": "a8ab083d4946e0d25fde3ab49337b907c673b02354658fed911b6b74548dfb75",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 1,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "20CC-DDDD-C6CA-51E1",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_shell_test::TaskBoxes::TaskBoxes",
+              "path": "host_tests/radio_shell/radio_task_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                96,
+                96
+              ],
+              "sha256": "a1f80d87212a2740438fdcd0e0ea70758288c70b6159ec831aa888e60e6e538c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8B4B-7783-1A2F-7F73",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "radio_shell_test::Rig",
           "path": "host_tests/radio_shell/radio_task_rig.hpp",
           "language": "cpp",
           "lines": [
-            92,
-            118
+            108,
+            134
           ],
-          "sha256": "28d0e84fd06142dedf98647534e36081010fe9ef6b3d486ef045f0ffe95d5ae8",
+          "sha256": "ce400e4bb50ed4cf1e1b0f037f1d8f7f6669cc879ea9b8c09c0126f0e725c03f",
           "metrics": {
-            "field_count": 7,
+            "field_count": 6,
             "method_count": 1,
             "length_lines": 26,
             "has_docstring": true,
             "is_public": true,
-            "undocumented_public_members": 7,
+            "undocumented_public_members": 6,
             "weighted_complexity": 2
           },
           "violations": [
@@ -809289,17 +810431,17 @@
               "severity": "info",
               "title": "Public members of a class are documented",
               "metric": "undocumented_public_members",
-              "value": 7,
+              "value": 6,
               "threshold": 0,
               "operator": "==",
-              "line": 92,
+              "line": 108,
               "suppressed": false
             }
           ],
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "EE48-9097-0C57-F368",
+          "stamp": "4EB5-8277-491F-E165",
           "children": [
             {
               "kind": "function",
@@ -809307,8 +810449,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                105,
-                117
+                121,
+                133
               ],
               "sha256": "4b997af73b81d1bcf0fe573b6d5915403ced0c21755d01b0755a0fa74be7057a",
               "metrics": {
@@ -809812,11 +810954,11 @@
       "language": "cpp",
       "lines": [
         2,
-        214
+        235
       ],
-      "sha256": "6995cb1cba1552cc06325f56a1c686bfeff8118f3135bf79a6bfaeabbb5f67b0",
+      "sha256": "c634d34b4386778a6737116c02469522c6c5cac502d58c77fe721f15859bd986",
       "metrics": {
-        "length_lines": 196,
+        "length_lines": 216,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -809827,7 +810969,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A1F2-6D92-1CDA-DE10",
+      "stamp": "4E67-9180-6FE3-11C1",
       "children": [
         {
           "kind": "class",
@@ -810005,7 +811147,7 @@
             70,
             84
           ],
-          "sha256": "8faaca7867f9772998a311149c55f03415444f96addeb8c4d92e8e7ccd8ce45d",
+          "sha256": "84f6ee4423dbf6bfdb7f93240d0c6d70fa3b0ce32bf70c03d57df6d23c97ddd9",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
@@ -810028,7 +811170,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6B9C-795A-342D-4399",
+          "stamp": "49D7-F2FC-FEEB-7B2C",
           "children": []
         },
         {
@@ -810382,12 +811524,12 @@
             202,
             214
           ],
-          "sha256": "88aab068b0d0801de3d0a1069099029c9177f5cd57f69f265eeaf8df1a208fc5",
+          "sha256": "38b3a713d585a57e3a9272dbc18953889fa1dc9bc722af6cf3126ba5da21f9a2",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
             "length_lines": 13,
-            "max_line_width": 73,
+            "max_line_width": 79,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -810405,7 +811547,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8FE9-9E0C-F31A-AA49",
+          "stamp": "8402-4D67-DE0D-1EEE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RadioTask,StampsTheTunesThatWork)",
+          "path": "host_tests/radio_shell/radio_task_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            219,
+            235
+          ],
+          "sha256": "a478d914c94ff62e1c7c2d8ca9313f7c7dbad52e43af0f7aa6cba82cab56f4f7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 80,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B6DE-3256-5E22-0A75",
           "children": []
         }
       ]
@@ -910718,5 +911895,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "0F3B-573B-20CC-D0FA"
+  "certificate_id": "03D3-B719-285D-8329"
 }

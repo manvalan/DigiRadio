@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC51-2CF9-9839-B6C9
+// uses-cert: stamp-file GOLD 2B0D-B94F-3DC3-9FA4
 #include "radio_api/signal_meter_adapter.hpp"
 
 #include <algorithm>
@@ -90,19 +90,45 @@ api::SignalQualityView dabView(const radio::DabSignal& signal) noexcept
     return scoredView(view, dabScore(signal));
 }
 
+/// The last tune as the HTTP layer sees it: the automatic capacitor has
+/// no step.
+// uses-cert: stamp GOLD 0E43-0B02-2BB9-0F55
+api::LastTune lastTuneOf(const radio::TuneAge& tune) noexcept
+{
+    const std::uint16_t step = tune.capacitor.chipValue();
+    const bool automatic =
+        step == radio::AntennaCapacitor::automatic().chipValue();
+    return {.antcap = automatic ? std::nullopt
+                                : std::optional<std::uint16_t>{step},
+            .since = tune.since};
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 3A9C-955B-8DFA-446D
+// uses-cert: stamp GOLD 1E5F-5FA5-CC08-6F4A
 SignalMeterAdapter::SignalMeterAdapter(
     const radio::IRadioHealthSource& health,
-    const radio::IAnalogState& analog) noexcept
-    : health_(health), analog_(analog)
+    const radio::IAnalogState& analog,
+    const radio::ITuneSource& tunes) noexcept
+    : health_(health), analog_(analog), tunes_(tunes)
 {
 }
 
 std::expected<api::SignalQualityView, api::PortFailure>
-// uses-cert: stamp GOLD 6D4C-C8E4-8EF5-5ED1
+// uses-cert: stamp GOLD 257C-8584-A5A8-8977
 SignalMeterAdapter::quality() const
+{
+    return measured().transform([&](api::SignalQualityView view) {
+        if (const auto tune = tunes_.lastTune()) {
+            view.tune = lastTuneOf(*tune);
+        }
+        return view;
+    });
+}
+
+std::expected<api::SignalQualityView, api::PortFailure>
+// uses-cert: stamp GOLD CFCC-B967-1141-70B9
+SignalMeterAdapter::measured() const
 {
     if (!analog_.analogOn()) {
         return std::unexpected(api::PortFailure::AnalogOff);

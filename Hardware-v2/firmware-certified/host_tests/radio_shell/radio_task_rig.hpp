@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 85F7-924B-0C82-4E5F
+// uses-cert: stamp-file GOLD 8439-65D8-51C3-F889
 /// @file
 /// The radio task over a service on the bench, without FreeRTOS.
 #pragma once
@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "mailbox_test_constants.hpp"
+#include "radio/tune_stamp_box.hpp"
 #include "radio_shell/radio_task.hpp"
 #include "radio_shell/task_period_constants.hpp"
 #include "service_rig.hpp"
@@ -87,17 +88,32 @@ private:
     const core::IMonotonicClock& clock_;
 };
 
+/// What the task publishes after a command.
+// uses-cert: stamp GOLD 20CC-DDDD-C6CA-51E1
+struct TaskBoxes {
+    /// The tunes are stamped with this clock.
+    // uses-cert: stamp GOLD 8B4B-7783-1A2F-7F73
+    explicit TaskBoxes(const core::IMonotonicClock& clock) : tunes(clock) {}
+
+    /// The DAB services.
+    radio::ServiceListBox lists;
+    /// The RDS.
+    radio::RdsBox programmes;
+    /// The last tune that worked.
+    radio::TuneStampBox tunes;
+};
+
 /// The task over a service on the bench.
-// uses-cert: stamp GOLD EE48-9097-0C57-F368
+// uses-cert: stamp GOLD 4EB5-8277-491F-E165
 struct Rig {
     radio_test::ServiceRig radio;
     BenchSignals signals{radio.bench.time};
     radio_shell::RadioMailbox mailbox{signals, radio.bench.time};
-    radio::ServiceListBox lists;
+    TaskBoxes boxes{radio.bench.time};
     FakeActivities activities{radio.bench.time};
-    radio::RdsBox programmes;
-    radio_shell::RadioTask task{{radio.service, mailbox, lists,
-                                 radio.bench.time, activities, programmes}};
+    radio_shell::RadioTask task{{radio.service, mailbox, boxes.lists,
+                                 radio.bench.time, activities,
+                                 boxes.programmes, boxes.tunes}};
 
     /// Submits, with the task stepping while the caller waits: twice at
     /// most, as the first turn may be a refresh.

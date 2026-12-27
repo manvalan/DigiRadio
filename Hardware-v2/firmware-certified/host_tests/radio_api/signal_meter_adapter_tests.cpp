@@ -1,21 +1,27 @@
-// uses-cert: stamp-file GOLD EEAB-A899-D3AE-2459
+// uses-cert: stamp-file GOLD DBF5-E414-C85B-46C0
 /// @file
 /// Host tests of the signal port over the health of the radio.
 
 #include <gtest/gtest.h>
 
 #include "../radio_core/fake_radio_health_source.hpp"
+#include "../radio_core/fake_radio_time.hpp"
+#include "../radio_core/health_test_constants.hpp"
 #include "../radio_core/service_fakes.hpp"
+#include "../radio_core/tune_commands.hpp"
+#include "radio/tune_stamp_box.hpp"
 #include "radio_api/signal_meter_adapter.hpp"
 #include "signal_meter_values.hpp"
 
 namespace {
 
-// uses-cert: stamp GOLD 4EF4-9C3F-DBCB-A0D5
+// uses-cert: stamp GOLD B7F7-FFA7-3210-38E1
 struct Rig {
     radio_test::FakeRadioHealthSource source;
     radio_test::FakeAnalog analog;
-    radio_api::SignalMeterAdapter adapter{source, analog};
+    radio_test::FakeRadioTime time;
+    radio::TuneStampBox tunes{time};
+    radio_api::SignalMeterAdapter adapter{source, analog, tunes};
 
     // uses-cert: stamp GOLD 454F-FAEA-B890-380F
     Rig() { source.value.chip.run = radio::ChipRun::Booted; }
@@ -125,6 +131,51 @@ TEST(SignalMeterAdapter, SaysNotBootedAndNoMeasure)
     EXPECT_EQ(rig.adapter.quality().error(), api::PortFailure::Unavailable);
     rig.source.value.chip.run = radio::ChipRun::NotBooted;
     EXPECT_EQ(rig.adapter.quality().error(), api::PortFailure::NotBooted);
+}
+
+/// R10: before any tune the signal has no tune.
+// uses-cert: stamp GOLD 41E5-717F-8F95-B494
+TEST(SignalMeterAdapter, HasNoTuneBeforeAnyTune)
+{
+    Rig rig;
+    rig.onFm(radio_test::kCappedSnr, radio_test::kCappedRssi);
+
+    const auto view = rig.adapter.quality();
+
+    ASSERT_TRUE(view);
+    EXPECT_FALSE(view->tune.has_value());
+}
+
+/// R10: an FM tune with the automatic capacitor, and its growing age.
+// uses-cert: stamp GOLD 3719-2BB7-36F4-7488
+TEST(SignalMeterAdapter, GivesTheAutomaticCapacitorAndTheAgeOfTheTune)
+{
+    Rig rig;
+    rig.onFm(radio_test::kCappedSnr, radio_test::kCappedRssi);
+    rig.tunes.note(radio_test::automaticFmTune(), {});
+    rig.time.wait(radio_test::kSampleBootTime);
+
+    const auto view = rig.adapter.quality();
+
+    ASSERT_TRUE(view && view->tune.has_value());
+    EXPECT_FALSE(view->tune->antcap.has_value());
+    EXPECT_EQ(view->tune->since, radio_test::kSampleBootTime);
+}
+
+/// R10: a forced capacitor is given as its step.
+// uses-cert: stamp GOLD 7B9A-5786-2162-5774
+TEST(SignalMeterAdapter, GivesTheStepOfAForcedCapacitor)
+{
+    Rig rig;
+    const radio_test::DabScoreCase given = radio_test::kDabScoreCases[0];
+    rig.onDab(given);
+    rig.tunes.note(radio_test::forcedDabTune(), {});
+
+    const auto view = rig.adapter.quality();
+
+    ASSERT_TRUE(view && view->tune.has_value());
+    EXPECT_EQ(view->tune->antcap, radio_test::kDabForcedAntCap);
+    EXPECT_EQ(view->tune->since.value(), 0);
 }
 
 }  // namespace

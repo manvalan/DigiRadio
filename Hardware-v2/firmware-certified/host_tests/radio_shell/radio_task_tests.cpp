@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1F2-6D92-1CDA-DE10
+// uses-cert: stamp-file GOLD 4E67-9180-6FE3-11C1
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -66,7 +66,7 @@ TEST(RadioTask, RefreshesUnderAStreamOfCommands)
     EXPECT_EQ(rig.radio.opcodes(), refresh);
 }
 
-// uses-cert: stamp GOLD 6B9C-795A-342D-4399
+// uses-cert: stamp GOLD 49D7-F2FC-FEEB-7B2C
 TEST(RadioTask, PublishesTheListBeforeTheReplyAndWithdrawsIt)
 {
     Rig rig;
@@ -74,13 +74,13 @@ TEST(RadioTask, PublishesTheListBeforeTheReplyAndWithdrawsIt)
         *radio::DabChannel::fromIndex(radio_test::kLastIndex);
     ASSERT_TRUE(rig.call(command::Boot{radio::Band::Dab}));
     ASSERT_TRUE(rig.call(command::TuneDab{channel, radio::TuneOrigin::Person}));
-    EXPECT_FALSE(rig.lists.catalog().has_value());
+    EXPECT_FALSE(rig.boxes.lists.catalog().has_value());
     rig.radio.chip.replies().announceList();
     rig.radio.bench.time.wait(kRefreshPeriod);
     rig.task.step();
-    ASSERT_TRUE(rig.lists.catalog().has_value());
+    ASSERT_TRUE(rig.boxes.lists.catalog().has_value());
     ASSERT_TRUE(rig.call(command::TuneDab{channel, radio::TuneOrigin::Person}));
-    EXPECT_FALSE(rig.lists.catalog().has_value());
+    EXPECT_FALSE(rig.boxes.lists.catalog().has_value());
 }
 
 // uses-cert: stamp GOLD 8FA3-463F-7529-34B4
@@ -198,7 +198,7 @@ TEST(RadioTaskScan, takesACommandBeforeTheNextTurn)
 }  // namespace
 
 /// The RDS a job read is published again after a command.
-// uses-cert: stamp GOLD 8FE9-9E0C-F31A-AA49
+// uses-cert: stamp GOLD 8402-4D67-DE0D-1EEE
 TEST(RadioTask, PublishesTheRds)
 {
     Rig rig;
@@ -210,5 +210,26 @@ TEST(RadioTask, PublishesTheRds)
     ASSERT_TRUE(rig.radio.service.poll(job));
     ASSERT_TRUE(rig.radio.service.poll(job));
     ASSERT_TRUE(rig.call(command::StopService{}));
-    EXPECT_TRUE(rig.programmes.snapshot().station.programId.has_value());
+    EXPECT_TRUE(rig.boxes.programmes.snapshot().station.programId.has_value());
+}
+
+/// R10: the task stamps a tune that worked, with the capacitor it asked;
+/// a command that is not a tune leaves the stamp.
+// uses-cert: stamp GOLD B6DE-3256-5E22-0A75
+TEST(RadioTask, StampsTheTunesThatWork)
+{
+    Rig rig;
+    const auto channel =
+        *radio::DabChannel::fromIndex(radio_test::kLastIndex);
+    ASSERT_TRUE(rig.call(command::Boot{radio::Band::Dab}));
+    EXPECT_FALSE(rig.boxes.tunes.lastTune().has_value());
+
+    ASSERT_TRUE(rig.call(command::TuneDab{channel, radio::TuneOrigin::Person}));
+    rig.radio.bench.time.wait(kRefreshPeriod);
+    rig.task.step();
+
+    ASSERT_TRUE(rig.boxes.tunes.lastTune().has_value());
+    EXPECT_GE(rig.boxes.tunes.lastTune()->since, kRefreshPeriod);
+    EXPECT_EQ(rig.boxes.tunes.lastTune()->capacitor.chipValue(),
+              radio::AntennaCapacitor::automatic().chipValue());
 }

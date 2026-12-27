@@ -23,6 +23,7 @@ idf_component_register(
          "src/scan_runner.cpp" "src/scan_commands.cpp"
          "src/radio_operations.cpp"
          "src/found_fm.cpp" "src/seek_job.cpp" "src/seek_course.cpp"
+         "src/tune_stamp_box.cpp"
          "src/adjacent_merge.cpp" "src/fm_hit_job.cpp" "src/scan_skips.cpp"
          "src/name_order.cpp" "src/fm_name_job.cpp" "src/fm_scan_job.cpp"
          "src/dab_ensemble_reader.cpp" "src/dab_sweep_job.cpp"
