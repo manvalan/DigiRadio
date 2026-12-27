@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 359C-68E3-6B87-164B
+// uses-cert: stamp-file GOLD E620-AB2A-444B-4098
 /// @file
 /// Host tests of the ordered switch-off, of the stop of a person, of the
 /// idle switch-off and of the boot preset after them.
@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "charger_feed.hpp"
 #include "composition/idle_off_keeper.hpp"
 #include "core/unit_ranges.hpp"
 #include "idle_test_constants.hpp"
@@ -50,13 +51,11 @@ struct IdleRig : ListenRig {
 };
 
 /// Says where the charger is fed from.
-// uses-cert: stamp GOLD 49F9-C3BB-BFD0-94D6
+// uses-cert: stamp GOLD 5E56-6755-AE7B-2F83
 void feed(IdleRig& rig, power::InputSource source)
 {
-    power::PowerStatus status{};
-    status.reading = power::ChargerReading{.status = {}};
-    status.reading->status.source = source;
-    rig.supply.onRound(status, power::ChargeDecision{});
+    rig.supply.onRound(
+        composition_test::fedFrom(source), power::ChargeDecision{});
 }
 
 /// A radio playing, its preference stored, on battery.
@@ -338,6 +337,22 @@ TEST(Idle, UsbNeverSwitchesOff)
     IdleRig rig;
     playing(rig);
     feed(rig, power::InputSource::Adapter);
+    run(rig, kRound, power::kIdleOffDelay * 2);
+
+    EXPECT_EQ(rig.log, Calls{});
+}
+
+/// VBUS_STAT 000 with PG_STAT good is an adapter not named yet: the board
+/// is fed, so the idle switch-off never acts (Verifica 1, PR 327).
+// uses-cert: stamp GOLD 974A-7F90-C9B9-F6AE
+TEST(Idle, PowerGoodWithNoInputNamedNeverSwitchesOff)
+{
+    IdleRig rig;
+    playing(rig);
+    power::PowerStatus status =
+        composition_test::fedFrom(power::InputSource::None);
+    status.reading->status.input = power::InputPower::Good;
+    rig.supply.onRound(status, power::ChargeDecision{});
     run(rig, kRound, power::kIdleOffDelay * 2);
 
     EXPECT_EQ(rig.log, Calls{});

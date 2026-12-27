@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F513-FC7D-93AE-D510
+// uses-cert: stamp-file GOLD 283D-B907-0962-5AAF
 /// @file
 /// The border between the speaker port over the BT1058 and the idle
 /// switch-off that reads it: the real keeper, with the rule enabled only
@@ -11,6 +11,7 @@
 
 #include "bt_api/speaker_listening_adapter.hpp"
 #include "bt_service_rig.hpp"
+#include "charger_feed.hpp"
 #include "composition/idle_off_keeper.hpp"
 #include "idle_test_constants.hpp"
 #include "listen_rig.hpp"
@@ -25,17 +26,15 @@ using Ms = core::Delay<core::ms>;
 using namespace idle_test;
 
 /// The keeper on battery over the radio playing and the speaker port.
-// uses-cert: stamp GOLD AC86-09A9-1EC5-48A7
+// uses-cert: stamp GOLD FA87-DD78-03B7-8C90
 class IdleSpeakerTest : public bt1058_test::ServiceFixture {
 protected:
-    // uses-cert: stamp GOLD 3E8B-DDA5-CDED-E01B
+    // uses-cert: stamp GOLD 9F20-13BB-EB88-862A
     void SetUp() override
     {
         rig_.control.log = &rig_.log;
-        power::PowerStatus battery{};
-        battery.reading = power::ChargerReading{.status = {}};
-        battery.reading->status.source = power::InputSource::None;
-        supply_.onRound(battery, power::ChargeDecision{});
+        supply_.onRound(composition_test::fedFrom(power::InputSource::None),
+                        power::ChargeDecision{});
         ASSERT_TRUE(rig_.play(svc::TuneTarget{svc::kFmMin}));
         rig_.starter.tick(listen_test::kSettled);
     }

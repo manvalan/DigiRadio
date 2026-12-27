@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8859-373A-3932-A5A3
+// uses-cert: stamp-file GOLD 1FBE-8235-1A63-E9D1
 /// @file
 /// Host tests of the switch-off of a board without a gauge on battery,
 /// over the real ordered switch-off.
@@ -6,9 +6,11 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <optional>
 #include <string>
 #include <vector>
 
+#include "charger_feed.hpp"
 #include "composition/unmanaged_battery_off.hpp"
 #include "idle_test_constants.hpp"
 #include "listen_rig.hpp"
@@ -36,7 +38,7 @@ const Instant kWindowOver{power::kGaugeStartWindow};
 const Ms kJustShort = power::kUnmanagedOnBattery - kRound;
 
 /// The listening rig with the unmanaged switch-off on top.
-// uses-cert: stamp GOLD B527-1B80-9C60-B2A1
+// uses-cert: stamp GOLD C154-866A-030D-592D
 struct UnmanagedRig : listen_test::ListenRig {
     /// The charger readings.
     power::PowerStatusCell supply{};
@@ -46,12 +48,16 @@ struct UnmanagedRig : listen_test::ListenRig {
     composition::UnmanagedBatteryOff off{{gauge, supply}, quiet};
 
     /// Says where the charger is fed from.
-    // uses-cert: stamp GOLD A608-8165-92AB-4D10
+    // uses-cert: stamp GOLD 8CF9-3991-F91D-5948
     void feed(power::InputSource source)
     {
-        power::PowerStatus status{};
-        status.reading = power::ChargerReading{.status = {}};
-        status.reading->status.source = source;
+        read(composition_test::fedFrom(source));
+    }
+
+    /// Gives the charger this reading.
+    // uses-cert: stamp GOLD 0EF1-409B-2374-5324
+    void read(const power::PowerStatus& status)
+    {
         supply.onRound(status, power::ChargeDecision{});
     }
 
@@ -169,3 +175,65 @@ TEST(UnmanagedBattery, YieldsToTheStopOfAPerson)
 }
 
 }  // namespace
+
+namespace {
+
+/// No input named by VBUS_STAT, with the other signals as given.
+// uses-cert: stamp GOLD 28F4-E8FA-5193-F165
+power::PowerStatus noInputNamedBut(power::InputPower input,
+                                   std::optional<power::VbusPresence> vbus)
+{
+    power::PowerStatus status =
+        composition_test::fedFrom(power::InputSource::None);
+    status.reading->status.input = input;
+    status.reading->vbus = vbus;
+    return status;
+}
+
+/// Plays on battery for long, the charger then reading this, and tells
+/// whether the domain is still on with no switch-off recorded.
+// uses-cert: stamp GOLD 0D84-B19D-9FF5-16B5
+bool keepsPlayingWhenReading(const power::PowerStatus& status)
+{
+    UnmanagedRig rig;
+    rig.playing(GaugePresence::Absent);
+    rig.read(status);
+    rig.run(Ms{0}, kWellAfter);
+    return rig.domain(kWellAfter) != AnalogState::Off &&
+        rig.quiet.lastOff() == OffCause::None;
+}
+
+}  // namespace
+
+/// The case Verifica 1 saw (PR 327): VBUS_STAT 000 with PG_STAT good, an
+/// adapter the charger has not named yet. The board is fed: no switch-off.
+// uses-cert: stamp GOLD E6D3-6C64-9F31-F123
+TEST(UnmanagedBattery, PowerGoodWithNoInputNamedIsFed)
+{
+    EXPECT_TRUE(keepsPlayingWhenReading(noInputNamedBut(
+        power::InputPower::Good, power::VbusPresence::Absent)));
+}
+
+// uses-cert: stamp GOLD A25E-19EF-726F-A1DF
+TEST(UnmanagedBattery, VbusGoodWithNoInputNamedIsFed)
+{
+    EXPECT_TRUE(keepsPlayingWhenReading(noInputNamedBut(
+        power::InputPower::NotGood, power::VbusPresence::Present)));
+}
+
+/// A VBUS_GD that could not be read is a doubt: no switch-off on a doubt.
+// uses-cert: stamp GOLD CAFB-84E8-7B20-369E
+TEST(UnmanagedBattery, AnUnreadVbusIsADoubtAndSwitchesNothingOff)
+{
+    EXPECT_TRUE(keepsPlayingWhenReading(
+        noInputNamedBut(power::InputPower::NotGood, std::nullopt)));
+}
+
+/// The same reading with every signal clear still switches off: the
+/// helpers above change one signal only.
+// uses-cert: stamp GOLD F336-95E5-744F-3C92
+TEST(UnmanagedBattery, EverySignalClearStillSwitchesOff)
+{
+    EXPECT_FALSE(keepsPlayingWhenReading(noInputNamedBut(
+        power::InputPower::NotGood, power::VbusPresence::Absent)));
+}
