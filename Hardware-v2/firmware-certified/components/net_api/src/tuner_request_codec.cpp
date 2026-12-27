@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 9C6E-B06E-18CF-55E0
+// uses-cert: stamp-file GOLD 2BE1-76AD-7889-7D5B
 /// @file
 /// The tune, play and seek requests, validated as the legacy firmware.
 
 #include "api/tuner_codec.hpp"
 
+#include "api/antcap_tokens.hpp"
 #include "api/api_constants.hpp"
 #include "api/json_keys.hpp"
 #include "api/json_reader.hpp"
@@ -13,38 +14,43 @@ namespace api {
 
 namespace {
 
-/// The antenna override, when the member is a usable one.
-// uses-cert: stamp GOLD 91E8-D761-0D4F-4012
-std::optional<std::uint8_t> antCapOf(const JsonObject &body)
+/// The antenna capacitor the body asks for: "saved", a step, or automatic
+/// when the member is absent or unusable.
+// uses-cert: stamp GOLD 4A7F-A441-142E-ED70
+AntennaChoice antennaOf(const JsonObject &body)
 {
+    const auto word = body.text(keys::kAntcap);
+    if (word && *word == tokens::kAntcapSaved) {
+        return AntennaChoice::saved();
+    }
     const auto number = integerWithin(body, keys::kAntcap, kAntcapRange);
     if (!number) {
-        return std::nullopt;
+        return AntennaChoice::automatic();
     }
-    return static_cast<std::uint8_t>(*number);
+    return AntennaChoice::fixed(static_cast<std::uint8_t>(*number));
 }
 
 /// An FM tune request.
-// uses-cert: stamp GOLD FF25-ABE5-5D71-F606
+// uses-cert: stamp GOLD F7E6-F555-497E-1FA4
 std::expected<TuneRequest, ApiError> fmTune(const JsonObject &body)
 {
     return integerWithin(body, keys::kFrequencyKhz, kFmKhzRange)
         .transform([&body](std::int64_t khz) {
             return TuneRequest{TunerBand::Fm,
                                static_cast<std::uint32_t>(khz), 0,
-                               antCapOf(body)};
+                               antennaOf(body)};
         });
 }
 
 /// A DAB tune request.
-// uses-cert: stamp GOLD 4AA8-A7CD-54A8-0023
+// uses-cert: stamp GOLD 3C58-9A59-DE61-455D
 std::expected<TuneRequest, ApiError> dabTune(const JsonObject &body)
 {
     return integerWithin(body, keys::kFreqIndex, kDabIndexRange)
         .transform([&body](std::int64_t index) {
             return TuneRequest{TunerBand::Dab, 0,
                                static_cast<std::uint8_t>(index),
-                               antCapOf(body)};
+                               antennaOf(body)};
         });
 }
 

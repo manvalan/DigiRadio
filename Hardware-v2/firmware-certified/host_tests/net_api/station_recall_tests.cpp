@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2BB4-A382-255D-0C5D
+// uses-cert: stamp-file GOLD 5021-8678-816C-AA3D
 /// @file
 /// The translation of a saved target into tuner requests.
 
@@ -29,7 +29,7 @@ void expectOnlyTuned(const svc::DabTarget &target)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 500A-B7DD-32D6-7D12
+// uses-cert: stamp GOLD 8BE7-C815-11B4-432E
 TEST(StationRecall, AnFmTargetIsTunedByFrequency)
 {
     const auto recall = api::recallOf(
@@ -37,7 +37,7 @@ TEST(StationRecall, AnFmTargetIsTunedByFrequency)
 
     EXPECT_EQ(recall.tune.band, api::TunerBand::Fm);
     EXPECT_EQ(recall.tune.frequencyKhz, kJazzKhz);
-    EXPECT_FALSE(recall.tune.antCap.has_value());
+    EXPECT_EQ(recall.tune.antenna, api::AntennaChoice::automatic());
     EXPECT_FALSE(recall.play.has_value());
 }
 

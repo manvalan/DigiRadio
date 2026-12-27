@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E406-6A3F-63BA-BFC7
+// uses-cert: stamp-file GOLD 6DE5-F777-D6DF-5CE8
 /// @file
 /// JSON of the tuner endpoints, as the legacy firmware writes and reads it.
 #pragma once
@@ -27,8 +27,10 @@ namespace api {
 [[nodiscard]] std::string serializeSeekResult(
     core::Frequency<core::kHz> reached);
 
-/// Body of POST /api/tuner/tune. InvalidJson also for an unknown band; an
-/// unusable antcap is ignored, as the legacy firmware does.
+/// Body of POST /api/tuner/tune. InvalidJson also for an unknown band.
+/// "antcap" is a step, or "saved" for the capacitor saved for the band;
+/// absent or unusable, the chip chooses (an unusable one is ignored, as
+/// the legacy firmware does).
 [[nodiscard]] std::expected<TuneRequest, ApiError> parseTuneRequest(
     std::string_view body);
 
