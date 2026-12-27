@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C6E-F979-0E75-4F3A
+// uses-cert: stamp-file GOLD E1AF-282C-B64F-2C75
 /// @file
 /// SET_PROPERTY frames of the table "Proprieta dopo il BOOT" of the design,
 /// transcribed from that table, not from the code: opcode, zero, id and
@@ -40,7 +40,8 @@ constexpr std::array<PropertyFrame, 20> kFmFrames = {{
     {0x13, 0x00, 0x00, 0x03, 0x3F, 0x00},
 }};
 
-/// DAB: interrupts, DAB rows, audio.
+/// DAB: interrupts, DAB rows, audio. 0xB301 and 0xB302 are the chip
+/// default 10 (1 s), not the legacy 0.
 constexpr std::array<PropertyFrame, 23> kDabFrames = {{
     {0x13, 0x00, 0x00, 0x00, 0x01, 0x00},
     {0x13, 0x00, 0x01, 0x00, 0x01, 0x00},
@@ -49,8 +50,8 @@ constexpr std::array<PropertyFrame, 23> kDabFrames = {{
     {0x13, 0x00, 0x01, 0x81, 0x64, 0x00},
     {0x13, 0x00, 0x00, 0xB2, 0x00, 0x00},
     {0x13, 0x00, 0x01, 0xB2, 0x80, 0x00},
-    {0x13, 0x00, 0x01, 0xB3, 0x00, 0x00},
-    {0x13, 0x00, 0x02, 0xB3, 0x00, 0x00},
+    {0x13, 0x00, 0x01, 0xB3, 0x0A, 0x00},
+    {0x13, 0x00, 0x02, 0xB3, 0x0A, 0x00},
     {0x13, 0x00, 0x03, 0xB3, 0x00, 0x00},
     {0x13, 0x00, 0x01, 0xB4, 0x02, 0x00},
     {0x13, 0x00, 0x00, 0xB5, 0x00, 0x00},
@@ -76,10 +77,11 @@ constexpr std::uint16_t kSeekRssiDbuv = 17;
 constexpr std::uint16_t kSeekSnrDb = 10;
 
 /// DAB_EVENT_MIN_SVRLIST_PERIOD and _RECONFIG (AN649 p. 236-238), in
-/// units of 100 ms, and the value the plan gives both.
+/// units of 100 ms, and the value the plan gives both: the chip default,
+/// 1 s.
 constexpr std::uint16_t kListPeriodId = 0xB301;
 constexpr std::uint16_t kReconfigPeriodId = 0xB302;
-constexpr std::uint16_t kListPeriod = 0;
+constexpr std::uint16_t kListPeriod = 10;
 
 /// Position of a property in the middle of the FM list.
 constexpr std::size_t kMiddleProperty = 9;
