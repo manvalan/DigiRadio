@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 706D-4CBD-4302-5B9A
+// uses-cert: stamp-file GOLD EC6D-40B6-29E3-4B00
 /// @file
 /// A command carried out by the DSP task shows its time in the "dsp" member
 /// of the health card.
@@ -15,7 +15,7 @@
 namespace dsp_ports {
 namespace {
 
-// uses-cert: stamp GOLD 0126-FBF0-3054-68D0
+// uses-cert: stamp GOLD 5E57-B371-816B-9F8F
 TEST(DspHealthTimes, ShowsTheTimeACommandTookTheTask)
 {
     dsp::test::TimedBench bench;
@@ -26,7 +26,7 @@ TEST(DspHealthTimes, ShowsTheTimeACommandTookTheTask)
 
     ASSERT_GT(writes, 0U);
     const auto text = boot_test::textOf(section.renderValue()).value_or("");
-    const auto entry = R"("sw":)" + std::to_string(writes) + ",";
+    const auto entry = R"("switch":)" + std::to_string(writes) + ",";
     EXPECT_NE(text.find(entry), std::string::npos) << text;
 }
 

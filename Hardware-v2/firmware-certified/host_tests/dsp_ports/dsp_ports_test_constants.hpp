@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0631-79D5-00FB-3C8B
+// uses-cert: stamp-file GOLD 4EA5-9A9A-40C2-1D67
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -150,5 +150,8 @@ constexpr std::chrono::milliseconds kPastCurveWait{900};
 /// of an answer that comes inside it.
 constexpr std::chrono::milliseconds kConfirmPatience{400};
 constexpr std::chrono::milliseconds kPastReplyWait{300};
+
+/// Least room the "dsp" health member leaves in its share at its worst.
+constexpr std::size_t kDspSectionSpareBytes = 30;
 
 }  // namespace dsp_ports::test

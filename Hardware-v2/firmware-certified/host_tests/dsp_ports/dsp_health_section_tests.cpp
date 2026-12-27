@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D29-6FE6-DAEC-0105
+// uses-cert: stamp-file GOLD C2EF-5B4D-5B09-0FDB
 /// @file
 /// Tests of the "dsp" member of the health card.
 
@@ -15,6 +15,7 @@
 #include "dsp/factory_scenes.hpp"
 #include "dsp_ports/dsp_health_constants.hpp"
 #include "dsp_ports/dsp_health_section.hpp"
+#include "dsp_ports_test_constants.hpp"
 
 namespace dsp_ports {
 namespace {
@@ -24,14 +25,14 @@ using Ms = core::Delay<core::ms>;
 
 /// The times of a radio that has carried out no command.
 constexpr std::string_view kNoTimes =
-    R"("longest_ms":{"curve":0,"scene":0,"route":0,"vol":0,)"
-    R"("corr":0,"sw":0,"sound":0,"prof":0})";
+    R"("longest_ms":{"curve":0,"scene":0,"route":0,"volume":0,)"
+    R"("correction":0,"switch":0,"sound":0,"profile":0})";
 
 /// The times when each is at the largest printed.
 constexpr std::string_view kCappedTimes =
     R"("longest_ms":{"curve":65535,"scene":65535,"route":65535,)"
-    R"("vol":65535,"corr":65535,"sw":65535,"sound":65535,)"
-    R"("prof":65535})";
+    R"("volume":65535,"correction":65535,"switch":65535,)"
+    R"("sound":65535,"profile":65535})";
 
 /// The member holding these times and then that, if anything.
 // uses-cert: stamp GOLD C1DD-0A9D-5480-54E9
@@ -100,7 +101,7 @@ TEST(DspHealthSection, ShowsZeroTimesBeforeAnyCommand)
 }
 
 /// A time of its own for each kind tells a key that shows another's.
-// uses-cert: stamp GOLD B5D6-EC38-0309-9B96
+// uses-cert: stamp GOLD 401F-59C0-2AC7-DD89
 TEST(DspHealthSection, ShowsTheTimeOfEachKindUnderItsKey)
 {
     BoundSection bound;
@@ -111,8 +112,8 @@ TEST(DspHealthSection, ShowsTheTimeOfEachKindUnderItsKey)
     }
     bound.snapshot.publishLongest(longest);
     EXPECT_EQ(bound.text(),
-        R"({"longest_ms":{"curve":1,"scene":2,"route":3,"vol":4,)"
-        R"("corr":5,"sw":6,"sound":7,"prof":8}})");
+        R"({"longest_ms":{"curve":1,"scene":2,"route":3,"volume":4,)"
+        R"("correction":5,"switch":6,"sound":7,"profile":8}})");
 }
 
 // uses-cert: stamp GOLD 1818-9AAB-F113-1243
@@ -135,8 +136,8 @@ TEST(DspHealthSection, ReadsTheTimesAnewEveryTime)
 }
 
 /// Every time at the largest printed, with the longer of what the start can
-/// hold back.
-// uses-cert: stamp GOLD E1D2-3C8B-D591-7A5D
+/// hold back, and room left for the next kind.
+// uses-cert: stamp GOLD 78D8-CFB0-6559-F901
 TEST(DspHealthSection, FitsItsShareAtItsWorst)
 {
     BoundSection bound;
@@ -144,7 +145,8 @@ TEST(DspHealthSection, FitsItsShareAtItsWorst)
     bound.snapshot.publishSound(holding(dsp::MixerInput::Bluetooth));
     EXPECT_EQ(bound.text(),
         member(kCappedTimes, R"(,"withheld_input":"bluetooth")"));
-    EXPECT_LE(bound.text().size(), kDspSectionBytes);
+    EXPECT_LE(bound.text().size() + test::kDspSectionSpareBytes,
+        kDspSectionBytes);
 }
 
 /// The longest input name is the longest thing the start holds back.

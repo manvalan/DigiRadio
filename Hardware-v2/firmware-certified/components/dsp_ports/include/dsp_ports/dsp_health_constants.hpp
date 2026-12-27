@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00E3-1BFC-324C-FB1B
+// uses-cert: stamp-file GOLD 0C71-2B4A-E7D0-60B3
 /// @file
 /// Words and share of the "dsp" member of the health card. Values only.
 #pragma once
@@ -26,9 +26,9 @@ constexpr std::string_view kDspSceneRefusedWord = "scene_refused";
 constexpr std::string_view kDspLongestField = "longest_ms";
 
 /// The key of each kind, in the order of dsp::CommandKind; Other has none.
-/// Short, so that the worst case of the member fits its share.
 constexpr auto kDspLongestKeys = std::to_array<std::string_view>(
-    {"curve", "scene", "route", "vol", "corr", "sw", "sound", "prof"});
+    {"curve", "scene", "route", "volume", "correction", "switch", "sound",
+        "profile"});
 static_assert(kDspLongestKeys.size() == dsp::kCommandKinds - 1,
     "every kind of command but Other needs a key");
 
@@ -36,6 +36,6 @@ static_assert(kDspLongestKeys.size() == dsp::kCommandKinds - 1,
 constexpr core::ms::Rep kDspLongestCapMs = 65535;
 
 /// Longest value of the member.
-constexpr std::size_t kDspSectionBytes = 150;
+constexpr std::size_t kDspSectionBytes = 220;
 
 }  // namespace dsp_ports
