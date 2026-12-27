@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B39A-3AD7-2AED-C4EE
+// uses-cert: stamp-file GOLD 19C3-1F1C-9E53-0255
 /// @file
 /// A stored sound with an input open that may not be used, from its record
 /// through the DSP task on a fake chip and back to the keeper.
@@ -14,6 +14,7 @@
 #include "api/scene_mixer_codec.hpp"
 #include "dsp/factory_presets.hpp"
 #include "dsp/factory_scenes.hpp"
+#include "dsp/start_admission.hpp"
 #include "dsp_ports/active_sound_keeper.hpp"
 #include "dsp_ports/dsp_health_section.hpp"
 #include "dsp_ports/scene_mixer_adapter.hpp"
@@ -170,7 +171,68 @@ std::size_t unavailableStrips(const std::string& body)
     return found;
 }
 
+/// A record of the Bluetooth scene, and a published sound of it with every
+/// input closed, fed to the keeper with no DSP side.
+// uses-cert: stamp GOLD A132-0938-34F5-F2E2
+struct PublishedClosed {
+    // uses-cert: stamp GOLD 9F90-78CC-FBB2-9C42
+    PublishedClosed()
+    {
+        active.load();
+        EXPECT_TRUE(active.take(
+            {stored, dsp::FactoryPreset::Neutral, mixer::OutputPower::Off},
+            at(kStart)));
+        active.tick(at(kStart) + dsp_ports::kActiveSoundWriteDelay);
+    }
+
+    /// The writes of the record after the keeper has seen that sound.
+    // uses-cert: stamp GOLD 6AF2-9231-97EA-22AB
+    std::size_t writesAfter(const dsp::PlayingSound& playing)
+    {
+        snapshot.publishSound(playing);
+        keeper.tick(at(kStart));
+        keeper.tick(at(kStart) + dsp_ports::kActiveSoundWriteDelay);
+        return store.state().writes;
+    }
+
+    /// The sound of the radio strips with every input closed.
+    // uses-cert: stamp GOLD A007-8429-29F4-8468
+    static dsp::PlayingSound closed()
+    {
+        return {mixer::inputsClosed(
+                    mixer::factoryScene(mixer::FactoryScene::Radio)),
+                std::nullopt, dsp::MixerInput::Radio,
+                dsp::factoryCurve(dsp::FactoryPreset::Neutral),
+                dsp::PresetId{dsp::FactoryPreset::Neutral},
+                {mixer::OutputPower::Off}};
+    }
+
+    const dsp::ActiveScene stored{
+        mixer::SceneId{mixer::FactoryScene::Bluetooth}};
+    station_test::FakeKeyValueStore store;
+    dsp_ports::ActiveSoundStore active{store};
+    dsp_ports::SoundRecords records{store};
+    dsp::AudioSnapshot snapshot;
+    dsp_ports::ActiveSoundKeeper keeper{snapshot, active, records};
+};
+
 }  // namespace
+
+/// The record follows the published sound only once nothing of the stored
+/// scene is held back.
+// uses-cert: stamp GOLD F8F2-B079-02CC-7849
+TEST(StartWithheld, TheKeeperKeepsTheStoredSceneThatTheSoundHoldsBack)
+{
+    PublishedClosed rig;
+    const auto writes = rig.store.state().writes;
+    auto playing = PublishedClosed::closed();
+    playing.withheld =
+        dsp::WithheldInput{dsp::MixerInput::Bluetooth, rig.stored};
+
+    EXPECT_EQ(rig.writesAfter(playing), writes);
+    playing.withheld.reset();
+    EXPECT_GT(rig.writesAfter(playing), writes);
+}
 
 /// The input that may not be used starts closed; the rest plays as saved.
 // uses-cert: stamp GOLD 8FEB-261F-0E34-0623
