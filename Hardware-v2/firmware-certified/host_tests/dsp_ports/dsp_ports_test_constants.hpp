@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F38B-275B-997F-35E1
+// uses-cert: stamp-file GOLD 71B9-6B6F-70BC-F2B0
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -142,5 +142,24 @@ constexpr std::chrono::milliseconds kSlowRouteAnswer{350};
 constexpr std::chrono::milliseconds kSlowVolumeAnswer{600};
 constexpr std::chrono::milliseconds kPastRouteWait{600};
 constexpr std::chrono::milliseconds kPastVolumeWait{850};
+
+/// An answer past the wait of a sound command (180 ms) and inside the wait
+/// of a switch command (250 ms).
+constexpr std::chrono::milliseconds kPastSoundWait{215};
+
+/// An answer past the first wait of a curve command (700 ms).
+constexpr std::chrono::milliseconds kPastCurveWait{900};
+
+/// An answer past the first wait of a curve command and the longest second
+/// wait of the profile together (1130 ms).
+constexpr std::chrono::milliseconds kPastProfileConfirm{1200};
+
+/// Second wait of a test of a late command, and the delay, past kReplyWait,
+/// of an answer that comes inside it.
+constexpr std::chrono::milliseconds kConfirmPatience{400};
+constexpr std::chrono::milliseconds kPastReplyWait{300};
+
+/// Least room the "dsp" health member leaves in its share at its worst.
+constexpr std::size_t kDspSectionSpareBytes = 30;
 
 }  // namespace dsp_ports::test

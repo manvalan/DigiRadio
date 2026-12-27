@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D4E-5B04-679E-AF92
+// uses-cert: stamp-file GOLD 6FA9-5A4C-1306-D367
 /// @file
 /// Host tests of the routed source read from the published status. Also run
 /// under ThreadSanitizer.
@@ -97,6 +97,16 @@ TEST(RoutedSourceAdapter, TellsWhyTheInputIsNotKnown)
         bench.publish(unknown.state, unknown.why);
         EXPECT_EQ(bench.adapter.routedInput().error(), unknown.told);
     }
+}
+
+/// With every input closed there is no input to name.
+// uses-cert: stamp GOLD B2F3-C913-6A9B-F2B3
+TEST(RoutedSourceAdapter, NamesNoInputWithEveryInputClosed)
+{
+    RoutedBench bench;
+    bench.snapshot.publish({DspState::Running, std::nullopt,
+        dsp::AudioSettings{dsp_ports::test::kOtherDb, false, std::nullopt}});
+    EXPECT_EQ(bench.adapter.routedInput().error(), SourceError::RouteFailed);
 }
 
 /// Asking neither uses the bus nor commands the DSP task.

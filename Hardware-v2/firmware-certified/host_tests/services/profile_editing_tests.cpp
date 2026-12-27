@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE93-B43B-CC5F-0E3C
+// uses-cert: stamp-file GOLD 571D-CC70-57C4-A088
 /// @file
 /// Tests of the changes to the profile of the source in use.
 #include <gtest/gtest.h>
@@ -138,7 +138,7 @@ TEST_F(ProfileEditingFixture, ALockedStageCallsNothing)
     EXPECT_TRUE(sink_.calls.empty());
 }
 
-// uses-cert: stamp GOLD 4B9B-05B6-0E2C-7EAC
+// uses-cert: stamp GOLD 8F74-E979-EF84-D4B6
 TEST_F(ProfileEditingFixture, AFailedSinkRestoresAndRecordsNothing)
 {
     const std::pair<SinkError, ProfileEditError> cases[]{
@@ -146,7 +146,10 @@ TEST_F(ProfileEditingFixture, AFailedSinkRestoresAndRecordsNothing)
         {SinkError::NotReady, ProfileEditError::NotReady},
         {SinkError::Timeout, ProfileEditError::Timeout},
         {SinkError::Failed, ProfileEditError::Failed},
-        {SinkError::Rejected, ProfileEditError::Rejected}};
+        {SinkError::Rejected, ProfileEditError::Rejected},
+        {SinkError::HeldStopping, ProfileEditError::Held},
+        {SinkError::HeldOta, ProfileEditError::Held},
+        {SinkError::HeldStandby, ProfileEditError::Held}};
 
     for (const auto& [sink, edit] : cases) {
         sink_.calls.clear();

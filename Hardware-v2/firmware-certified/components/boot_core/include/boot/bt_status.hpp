@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D2C-A23D-C53A-DB60
+// uses-cert: stamp-file GOLD BEBA-9CCD-562E-9860
 /// @file
 /// Where the Bluetooth module (BT1058) is, shared between the service that
 /// drives it and the health card that shows it.
@@ -52,7 +52,7 @@ enum class BtStatus : std::uint8_t {
 /// The status of the Bluetooth module, written by its task and read by the
 /// HTTP task. The status is a single atomic value, so that neither side waits
 /// for the other; the version text is copied under a short lock.
-// uses-cert: stamp GOLD 0822-47E5-9108-3BF0
+// uses-cert: stamp GOLD CF21-6066-9A8A-C80A
 class BtStatusCell {
 public:
     /// Starts at NotStarted.
@@ -68,7 +68,8 @@ public:
     /// retries that follow it have not reached Ready or lost the supply.
     [[nodiscard]] BtStatus verdict() const noexcept;
 
-    /// Keeps the text of the version the module told.
+    /// Keeps the text of the version the module told, made fit to be shown:
+    /// printable, no quote nor backslash, at most kBtShownFirmwareMax.
     void reportFirmware(std::string_view version);
 
     /// The version last told; empty before the first.
@@ -80,7 +81,9 @@ public:
     /// The value last told; empty before the first.
     [[nodiscard]] std::string profileRead() const;
 
-    /// Keeps the value of PROFILE from before it was written.
+    /// Keeps the value of PROFILE from before it was written, made fit to be
+    /// shown, at most kBtShownProfileMax. The PROFILE read is kept as told:
+    /// it is the value saved and written back.
     void reportProfileBefore(std::string_view value);
 
     /// That value; empty when PROFILE was never replaced.

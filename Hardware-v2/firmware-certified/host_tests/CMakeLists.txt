@@ -128,6 +128,7 @@ add_library(boot_core
   ../components/boot_core/src/ota_activity_sink.cpp
   ../components/boot_core/src/ble_status.cpp
   ../components/boot_core/src/bt_status.cpp
+  ../components/boot_core/src/shown_text.cpp
   ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/health_sections.cpp
@@ -157,6 +158,9 @@ add_library(boot_core
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp
   ../components/boot_core/src/network_stack_status.cpp
+  ../components/boot_core/src/network_start.cpp
+  ../components/boot_core/src/app_server_retry.cpp
+  ../components/boot_core/src/stack_retry_policy.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
   ../components/boot_core/src/install_status.cpp
@@ -365,6 +369,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
   ../components/boot_shell/src/nvs_production_newer_mark.cpp
   ../components/boot_shell/src/wifi_station.cpp
+  ../components/boot_shell/src/gated_wifi_api.cpp
   ../components/boot_shell/src/wifi_config_field.cpp
   ../components/boot_shell/src/esp_wifi_roaming.cpp
   ../components/boot_shell/src/roam_scanner.cpp
@@ -377,6 +382,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/text_body.cpp
   ../components/boot_shell/src/deferred_exchange.cpp
   ../components/boot_shell/src/http_server.cpp
+  ../components/boot_shell/src/resuming_http_api.cpp
   ../components/boot_shell/src/health_probe.cpp
   ../components/boot_shell/src/http_answer.cpp
   ../components/boot_shell/src/http_status_line.cpp
@@ -494,6 +500,13 @@ add_executable(wifi_station_tests boot_shell/wifi_station_tests.cpp)
 target_link_libraries(wifi_station_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME wifi_station_tests COMMAND wifi_station_tests)
+
+add_executable(gated_wifi_api_tests boot_shell/gated_wifi_api_tests.cpp)
+target_compile_definitions(gated_wifi_api_tests PRIVATE
+  DIGIRADIO_MAIN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../main")
+target_link_libraries(gated_wifi_api_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME gated_wifi_api_tests COMMAND gated_wifi_api_tests)
 
 add_executable(station_mode_tests boot_shell/station_mode_tests.cpp)
 target_link_libraries(station_mode_tests PRIVATE boot_shell_logic
@@ -718,7 +731,8 @@ target_link_libraries(flat_json_tests PRIVATE ble_maint GTest::gtest_main)
 add_test(NAME flat_json_tests COMMAND flat_json_tests)
 
 add_library(ble_shell_logic
-  ../components/ble_shell/src/nvs_password_store.cpp)
+  ../components/ble_shell/src/nvs_password_store.cpp
+  ../components/ble_shell/src/protocomm_link.cpp)
 target_include_directories(ble_shell_logic PUBLIC
   ../components/ble_shell/include)
 target_link_libraries(ble_shell_logic PUBLIC ble_maint boot_shell_logic)
@@ -764,6 +778,15 @@ add_executable(command_rules_tests commands/command_rules_tests.cpp)
 target_link_libraries(command_rules_tests PRIVATE commands GTest::gtest_main)
 add_test(NAME command_rules_tests COMMAND command_rules_tests)
 
+add_executable(command_inventory_tests commands/command_inventory_tests.cpp)
+target_compile_definitions(command_inventory_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components"
+  DIGIRADIO_MAIN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../main")
+target_include_directories(command_inventory_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR} ../components/commands/include)
+target_link_libraries(command_inventory_tests PRIVATE GTest::gtest_main)
+add_test(NAME command_inventory_tests COMMAND command_inventory_tests)
+
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files
           ${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv
@@ -776,6 +799,10 @@ add_test(NAME ble_status_tests COMMAND ble_status_tests)
 add_executable(bt_status_tests boot_core/bt_status_tests.cpp)
 target_link_libraries(bt_status_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME bt_status_tests COMMAND bt_status_tests)
+
+add_executable(shown_text_tests boot_core/shown_text_tests.cpp)
+target_link_libraries(shown_text_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME shown_text_tests COMMAND shown_text_tests)
 
 add_executable(roam_policy_tests boot_core/roam_policy_tests.cpp)
 target_include_directories(roam_policy_tests PRIVATE boot_core)
@@ -815,6 +842,8 @@ target_link_libraries(platform_core PUBLIC core)
 add_executable(board_constants_tests platform_core/board_constants_tests.cpp)
 target_link_libraries(board_constants_tests PRIVATE platform_core
   GTest::gtest_main)
+target_include_directories(board_constants_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME board_constants_tests COMMAND board_constants_tests)
 
 add_executable(gpio_pin_tests platform_core/gpio_pin_tests.cpp)
@@ -879,6 +908,7 @@ add_library(dsp_core
   ../components/dsp_core/src/scene_transition.cpp
   ../components/dsp_core/src/scene_apply.cpp
   ../components/dsp_core/src/scene_rules.cpp
+  ../components/dsp_core/src/start_admission.cpp
   ../components/dsp_core/src/eq_curve.cpp
   ../components/dsp_core/src/curve_boost.cpp
   ../components/dsp_core/src/eq_designer.cpp
@@ -938,6 +968,7 @@ add_library(dsp_core
   ../components/dsp_core/src/cell_override.cpp
   ../components/dsp_core/src/cell_read.cpp
   ../components/dsp_core/src/muted_maintenance.cpp
+  ../components/dsp_core/src/command_clock.cpp
   ../components/dsp_core/src/u14_gate.cpp
   ../components/dsp_core/src/u14_writer_session.cpp
   ../components/dsp_core/src/u14_service.cpp
@@ -1033,6 +1064,7 @@ add_executable(dsp_core_tests
   dsp_core/scene_output_tests.cpp
   dsp_core/scene_optical_tests.cpp
   dsp_core/scene_rules_tests.cpp
+  dsp_core/start_admission_tests.cpp
   dsp_core/scene_replay_tests.cpp
   dsp_core/eq_curve_tests.cpp
   dsp_core/curve_boost_tests.cpp
@@ -1046,6 +1078,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_service_start_tests.cpp
   dsp_core/audio_controls_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
+  dsp_core/command_clock_tests.cpp
   dsp_core/bridge_exchange_tests.cpp
   dsp_core/bridge_session_tests.cpp
   dsp_core/bridge_tick_tests.cpp
@@ -1056,6 +1089,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_maintenance_tests.cpp
   dsp_core/dsp_task_tick_meter_tests.cpp
   dsp_core/dsp_task_tick_sound_tests.cpp
+  dsp_core/dsp_task_tick_timing_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
   dsp_core/optical_return_tests.cpp
   dsp_core/sound_gate_strip_tests.cpp
@@ -2217,11 +2251,14 @@ add_library(svc_source
   ../components/services/src/source_selector.cpp
   ../components/services/src/output_gate.cpp
   ../components/services/src/switch_policy.cpp
-  ../components/services/src/route_keeper.cpp)
+  ../components/services/src/route_keeper.cpp
+  ../components/services/src/source_selectability.cpp)
 target_include_directories(svc_source PUBLIC ../components/services/include)
 target_link_libraries(svc_source PUBLIC core radio_core)
 
-add_executable(source_selector_tests services/source_selector_tests.cpp)
+add_executable(source_selector_tests services/source_selector_tests.cpp
+  services/source_selectability_tests.cpp
+  services/source_selector_leave_tests.cpp)
 target_link_libraries(source_selector_tests PRIVATE svc_source
   svc_playback GTest::gtest_main)
 add_test(NAME source_selector_tests COMMAND source_selector_tests)
@@ -3087,13 +3124,16 @@ add_library(dsp_ports
   ../components/dsp_ports/src/dsp_words_reading.cpp
   ../components/dsp_ports/src/eq_preset_store.cpp
   ../components/dsp_ports/src/factory_sound.cpp
+  ../components/dsp_ports/src/held_errors.cpp
   ../components/dsp_ports/src/level_meters_adapter.cpp
   ../components/dsp_ports/src/mixer_adapter.cpp
   ../components/dsp_ports/src/equalizer_adapter.cpp
   ../components/dsp_ports/src/outputs_adapter.cpp
   ../components/dsp_ports/src/scene_mixer_adapter.cpp
+  ../components/dsp_ports/src/selectable_inputs.cpp
   ../components/dsp_ports/src/sound_desk_call.cpp
   ../components/dsp_ports/src/active_sound_keeper.cpp
+  ../components/dsp_ports/src/dsp_health_section.cpp
   ../components/dsp_ports/src/stored_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/ota_update_activity.cpp
@@ -3119,16 +3159,21 @@ add_executable(dsp_ports_tests
   dsp_ports/crossfade_timing_tests.cpp
   dsp_ports/command_timing_tests.cpp
   dsp_ports/dsp_diag_check_tests.cpp
+  dsp_ports/dsp_health_section_tests.cpp
+  dsp_ports/dsp_health_times_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
   dsp_ports/end_to_end_tests.cpp
   dsp_ports/level_meters_adapter_tests.cpp
   dsp_ports/factory_sound_tests.cpp
+  dsp_ports/held_errors_tests.cpp
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/mixer_adapter_tests.cpp
   dsp_ports/sound_desk_adapter_tests.cpp
+  dsp_ports/selectable_inputs_tests.cpp
   dsp_ports/mix_scene_store_tests.cpp
   dsp_ports/active_sound_store_tests.cpp
+  dsp_ports/start_withheld_tests.cpp
   dsp_ports/stored_sound_tests.cpp
   dsp_ports/eq_preset_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
@@ -4321,7 +4366,8 @@ add_test(NAME composed_routes_tests COMMAND composed_routes_tests)
 # The update page (net_shell/www) is JavaScript: node runs its tests. A
 # missing node stops the configuration, so they are never skipped.
 find_program(NODE_EXECUTABLE node REQUIRED)
-foreach(page_test sha256 version manifest image_check flow delivery page)
+foreach(page_test sha256 version manifest image_check flow delivery page
+    notes)
   add_test(NAME update_page_${page_test}_tests COMMAND ${NODE_EXECUTABLE}
     --test ${CMAKE_CURRENT_SOURCE_DIR}/js/${page_test}.test.js)
 endforeach()
@@ -4454,6 +4500,18 @@ target_link_libraries(soft_access_point_tests PRIVATE setup_ap_shell_logic
   GTest::gtest_main)
 add_test(NAME soft_access_point_tests COMMAND soft_access_point_tests)
 
+add_executable(protocomm_link_tests ble_shell/protocomm_link_tests.cpp)
+target_include_directories(protocomm_link_tests PRIVATE ble_maint)
+target_link_libraries(protocomm_link_tests PRIVATE ble_shell_logic
+  GTest::gtest_main)
+add_test(NAME protocomm_link_tests COMMAND protocomm_link_tests)
+
+add_executable(ble_stack_down_tests ble_shell/ble_stack_down_tests.cpp)
+target_include_directories(ble_stack_down_tests PRIVATE ble_maint)
+target_link_libraries(ble_stack_down_tests PRIVATE ble_shell_logic
+  GTest::gtest_main)
+add_test(NAME ble_stack_down_tests COMMAND ble_stack_down_tests)
+
 add_executable(ble_endpoint_table_tests
   ble_shell/ble_endpoint_table_tests.cpp)
 target_link_libraries(ble_endpoint_table_tests PRIVATE ble_shell_logic
@@ -4561,6 +4619,9 @@ add_executable(app_contract_tests
   main_glue/app_meter_contract_tests.cpp
   main_glue/app_mixer_contract_tests.cpp
   main_glue/app_scene_mixer_contract_tests.cpp
+  main_glue/app_profile_wait_tests.cpp
+  main_glue/app_profile_path_tests.cpp
+  main_glue/mailbox_wait_probe.cpp
   main_glue/recording_mixer_tests.cpp
   ../main/services_wiring.cpp
   ../main/listener_wiring.cpp
@@ -4579,6 +4640,15 @@ target_compile_definitions(app_contract_tests PRIVATE
   EEPROM_WRITER_PATH="${DSP_DATA}/eeprom_writer.bin")
 target_link_libraries(app_contract_tests PRIVATE dsp_ports compose_lib
   svc_shell_lib boot_shell_fakes net_api composition GTest::gtest_main)
+# The waits the adapters grant are read on their way into the mailbox
+# (main_glue/mailbox_wait_probe.cpp): the name is AudioMailbox::awaitResult.
+string(CONCAT MAILBOX_AWAIT _ZN3dsp12AudioMailbox11awaitResultENS0_6Ticket
+  ENSt6chrono8durationIlSt5ratioILl1ELl1000EEEE)
+target_link_options(app_contract_tests PRIVATE
+  "LINKER:--wrap=${MAILBOX_AWAIT}")
+set_source_files_properties(main_glue/mailbox_wait_probe.cpp PROPERTIES
+  COMPILE_DEFINITIONS "DIGIRADIO_REAL_AWAIT=__real_${MAILBOX_AWAIT};\
+DIGIRADIO_PROBED_AWAIT=__wrap_${MAILBOX_AWAIT}")
 add_test(NAME app_contract_tests COMMAND app_contract_tests)
 
 add_executable(ramp_unit_tests services/ramp_unit_tests.cpp)
@@ -4712,8 +4782,8 @@ add_test(NAME page_loader_tests COMMAND page_loader_tests)
 
 add_executable(site_read_tests composition/site_read_tests.cpp)
 target_include_directories(site_read_tests PRIVATE net_api)
-target_link_libraries(site_read_tests PRIVATE composition GTest::gtest_main
-  Threads::Threads)
+target_link_libraries(site_read_tests PRIVATE composition boot_shell_fakes
+  GTest::gtest_main Threads::Threads)
 add_test(NAME site_read_tests COMMAND site_read_tests)
 
 # ---- the state of the safe network, as the update page reads it ----
@@ -5018,7 +5088,7 @@ add_executable(recovery_job_tests recovery_shell/recovery_job_tests.cpp)
 target_include_directories(recovery_job_tests PRIVATE platform_core
   power_core)
 target_link_libraries(recovery_job_tests PRIVATE recovery_shell
-  GTest::gtest_main)
+  boot_shell_fakes GTest::gtest_main)
 add_test(NAME recovery_job_tests COMMAND recovery_job_tests)
 
 add_executable(recovery_worker_tests
@@ -5132,7 +5202,8 @@ target_sources(net_api PRIVATE
 target_sources(net_api PRIVATE
   ../components/net_api/src/output_parse_codec.cpp)
 # ---- ordered switch-off and idle switch-off (audio completo) ----
-add_executable(idle_listening_tests composition/idle_listening_tests.cpp)
+add_executable(idle_listening_tests composition/idle_listening_tests.cpp
+  composition/idle_install_tests.cpp)
 target_include_directories(idle_listening_tests PRIVATE power_core
   platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(idle_listening_tests PRIVATE composition compose_lib
@@ -5201,6 +5272,15 @@ target_include_directories(button_resume_tests PRIVATE power_core
 target_link_libraries(button_resume_tests PRIVATE composition compose_lib
   svc_sleep svc_source button_core GTest::gtest_main)
 add_test(NAME button_resume_tests COMMAND button_resume_tests)
+
+# A touch that wakes the standby of the app, over the real gate.
+add_executable(button_wake_tests composition/button_wake_tests.cpp)
+target_include_directories(button_wake_tests PRIVATE power_core
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}/services)
+target_link_libraries(button_wake_tests PRIVATE composition compose_lib
+  svc_sleep svc_source button_core GTest::gtest_main)
+add_test(NAME button_wake_tests COMMAND button_wake_tests)
 
 # The interrupt of the BOOT button over its seam, the test as interrupt.
 target_sources(boot_shell_logic PRIVATE
@@ -5324,3 +5404,32 @@ target_include_directories(safe_restart_upload_tests PRIVATE boot_core
 target_link_libraries(safe_restart_upload_tests PRIVATE ble_maint
   recovery_shell GTest::gtest_main)
 add_test(NAME safe_restart_upload_tests COMMAND safe_restart_upload_tests)
+
+# ---- what starts with the network, as main/ composes it ----
+foreach(up_test network_up_starter application_network_up)
+  add_executable(${up_test}_tests main_glue/${up_test}_tests.cpp)
+  target_include_directories(${up_test}_tests PRIVATE
+    boot_core boot_shell ../main ../components/composition/include
+    ../components/recovery_shell/include)
+  target_link_libraries(${up_test}_tests PRIVATE boot_core boot_shell_fakes
+    setup_ap_policy GTest::gtest_main)
+  add_test(NAME ${up_test}_tests COMMAND ${up_test}_tests)
+endforeach()
+
+# ---- a network that does not start ----
+foreach(stack_test stack_retry_policy application_network
+    application_safe_missing health_event_loop)
+  add_executable(${stack_test}_tests boot_core/${stack_test}_tests.cpp)
+  target_link_libraries(${stack_test}_tests PRIVATE boot_core
+    GTest::gtest_main)
+  add_test(NAME ${stack_test}_tests COMMAND ${stack_test}_tests)
+endforeach()
+
+# ---- every combination of the pieces of the network start that fail ----
+add_executable(stack_down_table_tests main_glue/stack_down_table_tests.cpp)
+target_include_directories(stack_down_table_tests PRIVATE
+  boot_core boot_shell ble_maint ble_shell ../main
+  ../components/composition/include ../components/recovery_shell/include)
+target_link_libraries(stack_down_table_tests PRIVATE boot_core
+  boot_shell_fakes setup_ap_policy ble_shell_logic GTest::gtest_main)
+add_test(NAME stack_down_table_tests COMMAND stack_down_table_tests)

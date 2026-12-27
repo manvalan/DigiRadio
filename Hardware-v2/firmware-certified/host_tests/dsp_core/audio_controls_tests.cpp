@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC9F-CD28-7106-BD74
+// uses-cert: stamp-file GOLD 20FA-AF7B-B495-4FB5
 /// @file
 /// Host tests of the audio controls: volume ramp, mute and source.
 
@@ -397,14 +397,14 @@ TEST(AudioSettingsSource, IsTheBeepWhileItsGateIsOpen)
     EXPECT_EQ(bench.controls.settings()->source, dsp::SourceIndex::Beep);
 }
 
-/// With every input closed no source is invented.
-// uses-cert: stamp GOLD 11A5-2509-CF84-73CA
-TEST(AudioSettingsSource, IsUnknownWithEveryInputClosed)
+/// With every input closed no source is invented, and the rest is read.
+// uses-cert: stamp GOLD 122F-3919-716C-7553
+TEST(AudioSettingsSource, IsNoneWithEveryInputClosed)
 {
     Bench bench;
     holdSources(bench, dsp::test::kClosedInputWord,
                 dsp::test::kClosedInputWord);
     const auto held = bench.controls.settings();
-    ASSERT_FALSE(held);
-    EXPECT_EQ(held.error(), dsp::DspError::Unhealthy);
+    ASSERT_TRUE(held);
+    EXPECT_EQ(held->source, std::nullopt);
 }

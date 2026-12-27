@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24D6-951A-D2CA-E8CC
+// uses-cert: stamp-file GOLD E8F5-E322-1F78-ED62
 /// @file
 /// The curve that plays and the presets of the user.
 
@@ -10,13 +10,14 @@
 
 #include "dsp/curve_boost.hpp"
 #include "dsp/factory_presets.hpp"
+#include "dsp_ports/command_call.hpp"
 #include "dsp_ports/dsp_ports_constants.hpp"
 
 namespace dsp_ports {
 
 namespace {
 
-static_assert(kCurveCommandTimeout
+static_assert(kCurveCommandTimeout + kCurveConfirmTimeout
                   < std::chrono::milliseconds{api::kPortReplyTimeoutMs},
               "a curve must answer within the reply time of the port");
 
@@ -25,6 +26,17 @@ dsp::UserPresetSlot slotAt(std::size_t place)
 {
     return *dsp::UserPresetSlot::make(static_cast<std::uint8_t>(
         place + dsp::UserPresetSlotRange::kMin));
+}
+
+/// Whether a running chip plays that curve as that preset, as last
+/// published.
+// uses-cert: stamp GOLD 456B-BBF7-7918-3930
+bool plays(const DeskLink& link, const dsp::EqCurve& curve,
+           const std::optional<dsp::PresetId>& preset)
+{
+    const auto playing = link.snapshot.sound();
+    return link.snapshot.latest().state == dsp::DspState::Running && playing
+        && playing->curve == curve && playing->preset == preset;
 }
 
 }  // namespace
@@ -106,14 +118,17 @@ std::expected<dsp::EqCurve, api::SoundRefusal> EqualizerAdapter::curveOf(
     return (*held)->curve;
 }
 
-// uses-cert: stamp GOLD 7764-0C31-CB7E-82F5
+// uses-cert: stamp GOLD 0AB4-6266-3DC0-7DC1
 Answer EqualizerAdapter::play(
     const dsp::EqCurve& curve, std::optional<dsp::PresetId> preset)
 {
-    return readyOf(desk_).and_then([this, &curve, preset] {
-        return sendToDesk(desk_,
+    return readyOf(desk_).and_then([this, &curve, &preset] {
+        return carryOutAndConfirm(desk_.mailbox,
             dsp::mixer::MixCommand{dsp::mixer::ShapeEq{curve, preset}},
-            kCurveCommandTimeout);
+            kCurveCommandTimeout,
+            {[this, &curve, &preset] { return plays(desk_, curve, preset); },
+             kCurveConfirmTimeout})
+            .transform_error(soundRefusalFor);
     });
 }
 

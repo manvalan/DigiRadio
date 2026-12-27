@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48FB-3D78-400D-3F14
+// uses-cert: stamp-file GOLD 6447-5A47-BA74-C2D0
 /// @file
 /// The routed input, read from the status the DSP task publishes.
 
@@ -28,7 +28,7 @@ RoutedInput routedOf(dsp::SourceIndex index)
 }  // namespace
 
 std::expected<RoutedInput, svc::SourceError>
-// uses-cert: stamp GOLD C760-A3D1-7963-AE04
+// uses-cert: stamp GOLD 7F21-5096-3247-DB94
 RoutedSourceAdapter::routedInput() const
 {
     const dsp::DspSnapshot status = snapshot_.latest();
@@ -37,7 +37,11 @@ RoutedSourceAdapter::routedInput() const
             ? svc::SourceError::AnalogOff
             : svc::SourceError::RouteFailed);
     }
-    return routedOf(status.audio->source);
+    const auto heard = status.audio->source;
+    if (!heard) {
+        return std::unexpected(svc::SourceError::RouteFailed);
+    }
+    return routedOf(*heard);
 }
 
 }  // namespace dsp_ports
