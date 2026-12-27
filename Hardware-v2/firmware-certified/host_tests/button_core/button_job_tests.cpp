@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FD0-EB98-C378-FA5A
+// uses-cert: stamp-file GOLD 63E5-8271-FF9B-4333
 /// @file
 /// Host tests of the job: when it arms, what it does with a touch and with
 /// lost edges, and the report read from another thread (also under TSan).
@@ -26,6 +26,19 @@ using Calls = std::vector<std::string>;
 
 /// The end of the recovery window, in ms.
 constexpr std::int64_t kWindowMs = boot::kRecoveryWindow.value();
+
+/// The latest a recovery hold can end, from the boot, in ms.
+constexpr std::int64_t kSamplingLimitMs =
+    boot::kRecoverySamplingLimit.value();
+
+/// A long press from that time, and a round once it has settled.
+// uses-cert: stamp GOLD CB37-7CBE-823C-BD02
+void longPressAt(JobRig& rig, std::int64_t ms)
+{
+    rig.edges.edge(ms, ButtonLevel::Pressed);
+    rig.edges.edge(ms + kFirstLongMs, ButtonLevel::Released);
+    rig.tickAt(ms + kFirstLongMs + kSettleMs);
+}
 
 /// A burst of bounces, more than the ring holds, from that time.
 // uses-cert: stamp GOLD 7BDB-8C6F-1C96-4485
@@ -298,4 +311,59 @@ TEST(ButtonJob, APressBegunLateInTheWindowAndHeldIsTheRecoveryOnly)
 
     EXPECT_TRUE(rig.log.empty());
     EXPECT_EQ(rig.job.lastOutcome(), ToggleOutcome::None);
+}
+
+/// A long press asks the light sleep and toggles nothing (P2).
+// uses-cert: stamp GOLD C2D2-8D28-29D8-C79A
+TEST(ButtonJob, ALongPressAsksTheSleep)
+{
+    JobRig rig;
+    rig.run();
+
+    longPressAt(rig, kRunningMs);
+
+    EXPECT_EQ(rig.log, Calls{"sleep"});
+    EXPECT_EQ(rig.job.lastOutcome(), ToggleOutcome::None);
+}
+
+/// A refused sleep is kept by its owner: the touch outcome stays.
+// uses-cert: stamp GOLD 13DA-F674-341F-7157
+TEST(ButtonJob, ARefusedSleepLeavesTheTouchOutcome)
+{
+    JobRig rig;
+    rig.run();
+    rig.touchAt(kRunningMs);
+    rig.sleep.answer = std::unexpected{power::SleepRefusal::TrialImage};
+
+    longPressAt(rig, kRunningMs + kSecondPressAtMs);
+
+    EXPECT_EQ(rig.log, (Calls{"start", "sleep"}));
+    EXPECT_EQ(rig.job.lastOutcome(), ToggleOutcome::TurnedOn);
+}
+
+/// A long press begun before the recovery hold could have ended, from the
+/// boot, never asks the sleep (P2, condition of F).
+// uses-cert: stamp GOLD 0E9A-FB23-1618-DC31
+TEST(ButtonJob, ALongPressBegunBeforeTheSamplingLimitAsksNothing)
+{
+    JobRig rig;
+    rig.job.start(rig.key);
+    rig.tickAt(kWindowMs);
+
+    longPressAt(rig, kSamplingLimitMs - 1);
+
+    EXPECT_TRUE(rig.log.empty());
+}
+
+/// One begun at that limit asks it.
+// uses-cert: stamp GOLD 0F2A-290D-0D50-40F1
+TEST(ButtonJob, ALongPressBegunAtTheSamplingLimitAsksTheSleep)
+{
+    JobRig rig;
+    rig.job.start(rig.key);
+    rig.tickAt(kWindowMs);
+
+    longPressAt(rig, kSamplingLimitMs);
+
+    EXPECT_EQ(rig.log, Calls{"sleep"});
 }

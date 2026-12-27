@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF16-3C73-3DC8-38F6
+// uses-cert: stamp-file GOLD 1BC2-60B7-FDAB-614D
 /// @file
 /// From the edges of the button to its gestures.
 #pragma once
@@ -14,7 +14,7 @@ namespace button {
 /// and measures a press between the two edges it believes. It starts from a
 /// released button: a press already held when the edges begin is never a
 /// gesture.
-// uses-cert: stamp GOLD E2B2-0ACC-A2CC-F4E9
+// uses-cert: stamp GOLD 40EC-5DA0-62D4-6414
 class GestureReader {
 public:
     /// Takes the edges seen since the last call, oldest first, and the time
@@ -24,6 +24,10 @@ public:
 
     /// Forgets the press under way and starts again from released.
     void discard() noexcept;
+
+    /// When the last finished press began, if one finished.
+    [[nodiscard]] std::optional<core::Instant<core::us>> lastPressedAt()
+        const noexcept;
 
 private:
     /// Runs the edges and the time now through the debounce.

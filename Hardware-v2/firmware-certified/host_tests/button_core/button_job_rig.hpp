@@ -1,11 +1,16 @@
-// uses-cert: stamp-file GOLD E7CB-333E-D823-9E7B
+// uses-cert: stamp-file GOLD F63A-A4F2-5617-E9A9
 /// @file
 /// The job over the fake toggle, a key the test holds and a source that is
 /// the real ring with the test as its interrupt.
 #pragma once
 
+#include <functional>
+#include <string>
+#include <vector>
+
 #include "button/button_job.hpp"
 #include "button/edge_ring.hpp"
+#include "power/i_sleep_ask.hpp"
 #include "edges.hpp"
 #include "toggle_fakes.hpp"
 
@@ -68,15 +73,40 @@ private:
     void note() { ++arms; }
 };
 
+/// The owner of the sleep: notes each ask in the log and answers as told.
+// uses-cert: stamp GOLD 7FEE-AA97-3EEC-B5D6
+class FakeSleepAsk final : public power::ISleepAsk {
+public:
+    /// Shares the log of the rig.
+    // uses-cert: stamp GOLD FDAF-2292-286B-3292
+    explicit FakeSleepAsk(std::vector<std::string>& calls) : log{calls} {}
+
+    /// Notes the ask and answers what the test set.
+    // uses-cert: stamp GOLD 2A4E-EBEC-2941-8CD0
+    [[nodiscard]] std::expected<void, power::SleepRefusal> ask(
+        core::Instant<core::ms> /*now*/) override
+    {
+        log.get().emplace_back("sleep");
+        return answer;
+    }
+
+    /// Where the asks are noted.
+    std::reference_wrapper<std::vector<std::string>> log;
+    /// What the next asks answer.
+    std::expected<void, power::SleepRefusal> answer{};
+};
+
 /// The job over its fakes.
-// uses-cert: stamp GOLD 1B90-FA4B-9AAD-64F2
+// uses-cert: stamp GOLD 53BF-A680-5E26-B1CE
 struct JobRig : ToggleRig {
     /// The pin.
     FakeKey key{};
     /// The edges.
     FakeEdges edges{};
+    /// The owner of the sleep.
+    FakeSleepAsk sleep{log};
     /// The job under test.
-    button::ButtonJob job{{edges, toggle}};
+    button::ButtonJob job{{edges, toggle, sleep}};
 
     /// One round of the loop at that time.
     // uses-cert: stamp GOLD 0442-C798-9CDF-C670

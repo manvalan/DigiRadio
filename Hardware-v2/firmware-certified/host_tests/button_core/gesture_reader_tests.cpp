@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AA7-2375-3478-045F
+// uses-cert: stamp-file GOLD 94F8-BA2D-23B7-0ECE
 /// @file
 /// Host tests of the gestures: recorded bounces, the limits of a touch, a
 /// press already held when the edges begin and edges between two rounds.
@@ -153,4 +153,16 @@ TEST(GestureReader, DiscardForgetsThePressUnderWay)
     const auto release = std::to_array<Edge>({up(kPressAtMs + kTapMs)});
     EXPECT_EQ(reader.feed(release, atMs(kSecondPressAtMs)),
               ButtonGesture::None);
+}
+
+/// A long press says when it began; before any press nothing is known.
+// uses-cert: stamp GOLD 5D2E-F22A-ACBD-C575
+TEST(GestureReader, ALongPressSaysWhenItBegan)
+{
+    GestureReader reader;
+    EXPECT_FALSE(reader.lastPressedAt());
+
+    ASSERT_EQ(pressFor(reader, kFirstLongMs), ButtonGesture::Long);
+
+    EXPECT_EQ(reader.lastPressedAt(), atMs(kPressAtMs));
 }

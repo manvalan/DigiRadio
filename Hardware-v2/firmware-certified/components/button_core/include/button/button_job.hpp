@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E713-CA0F-4ED3-55CB
+// uses-cert: stamp-file GOLD BC0C-8982-8DF8-45DE
 /// @file
 /// The button after the boot, as one step of the services loop.
 #pragma once
@@ -12,16 +12,19 @@
 #include "button/gesture_reader.hpp"
 #include "button/power_toggle.hpp"
 #include "core/periodic.hpp"
+#include "power/i_sleep_ask.hpp"
 
 namespace button {
 
 /// What the job acts through. All of it outlives the job.
-// uses-cert: stamp GOLD 39E7-4735-4EA6-C9BF
+// uses-cert: stamp GOLD 392B-F047-2815-C678
 struct ButtonJobPorts {
     /// The edges of the button.
     IEdgeSource& edges;
     /// The on and off of a touch.
     PowerToggle& toggle;
+    /// The light sleep of a long press.
+    power::ISleepAsk& sleep;
 };
 
 /// Arms the edge source once the boot is complete, the recovery window is

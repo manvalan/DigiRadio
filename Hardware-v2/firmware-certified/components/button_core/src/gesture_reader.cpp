@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 232A-1338-5972-252C
+// uses-cert: stamp-file GOLD E171-8AD4-166E-CC82
 /// @file
 /// Debounce and measure of the presses.
 #include "button/gesture_reader.hpp"
@@ -26,7 +26,7 @@ ButtonGesture gestureOf(core::Delay<core::us> held) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD A954-3910-AC36-C7CC
+// uses-cert: stamp GOLD 788F-5571-C804-6A5C
 ButtonGesture GestureReader::feed(std::span<const Edge> edges,
                                   core::Instant<core::us> now) noexcept
 {
@@ -34,7 +34,7 @@ ButtonGesture GestureReader::feed(std::span<const Edge> edges,
     return found_;
 }
 
-// uses-cert: stamp GOLD E663-C420-0A49-B71F
+// uses-cert: stamp GOLD 187A-5D53-F073-0D03
 void GestureReader::absorb(std::span<const Edge> edges,
                            core::Instant<core::us> now) noexcept
 {
@@ -46,7 +46,7 @@ void GestureReader::absorb(std::span<const Edge> edges,
     settle(now);
 }
 
-// uses-cert: stamp GOLD BDF3-3392-A900-2B1A
+// uses-cert: stamp GOLD 28CD-2A6D-1244-6436
 void GestureReader::discard() noexcept
 {
     believed_ = boot::ButtonLevel::Released;
@@ -54,7 +54,7 @@ void GestureReader::discard() noexcept
     pressedAt_.reset();
 }
 
-// uses-cert: stamp GOLD E1D8-D5DD-B9A7-25A0
+// uses-cert: stamp GOLD 5D0A-9B74-5532-3C62
 void GestureReader::settle(core::Instant<core::us> at) noexcept
 {
     if (!waiting_ ||
@@ -71,7 +71,7 @@ void GestureReader::settle(core::Instant<core::us> at) noexcept
     finish(believed.at);
 }
 
-// uses-cert: stamp GOLD 6680-AA8D-565D-1912
+// uses-cert: stamp GOLD D9E6-9BD5-F991-3127
 void GestureReader::finish(core::Instant<core::us> releasedAt) noexcept
 {
     if (!pressedAt_) {
@@ -84,7 +84,7 @@ void GestureReader::finish(core::Instant<core::us> releasedAt) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 686B-1EA6-8E2C-F6A6
+// uses-cert: stamp GOLD 00F9-85A4-0AE4-ECC0
 void GestureReader::note(const Edge& edge) noexcept
 {
     if (edge.level == believed_) {
@@ -94,6 +94,13 @@ void GestureReader::note(const Edge& edge) noexcept
     if (!waiting_) {
         waiting_ = edge;
     }
+}
+
+// uses-cert: stamp GOLD 9F70-BC5F-31D3-3E34
+std::optional<core::Instant<core::us>> GestureReader::lastPressedAt()
+    const noexcept
+{
+    return std::nullopt;
 }
 
 }  // namespace button
