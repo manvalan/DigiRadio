@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18BC-EEE9-1138-0C9E
+// uses-cert: stamp-file GOLD 57E5-CDE1-918A-4765
 /// @file
 /// Q6 of ricezione-v0.14.3.md (R8): a command the chip refuses during a
 /// seek skips its point, as in the full scan, and the seek goes on from
@@ -10,6 +10,7 @@
 #include <cstdint>
 
 #include "fm_fault_band.hpp"
+#include "scan_takeover_rig.hpp"
 #include "radio/fm_constants.hpp"
 
 namespace {
@@ -52,6 +53,40 @@ std::size_t airRefusingSecondLooks(radio_test::ScanServiceRig& rig)
         ++count;
     }
     return count;
+}
+
+/// Three stations and a slow seek up that has started.
+// uses-cert: stamp GOLD B579-8CDE-ED31-F843
+void startSlowSeek(radio_test::ScanServiceRig& rig)
+{
+    airThree(rig);
+    rig.band.slowDown(radio_test::kSlowLooks);
+    ASSERT_TRUE(rig.start(kSeekUp));
+}
+
+/// The seek ended as a failure, with no point skipped.
+// uses-cert: stamp GOLD B8D4-E98E-6C63-6392
+void expectEndedWithNoSkip(const radio_test::ScanServiceRig& rig)
+{
+    EXPECT_EQ(rig.base.service.scanActivity(), radio::ScanActivity::Idle);
+    EXPECT_EQ(rig.report().state, ScanState::Failed);
+    EXPECT_EQ(rig.report().tally.skipped, 0U);
+}
+
+/// One station, at kLowStation, on which the chip lets two FM_RSQ_STATUS
+/// through and refuses the third, as many times as given. The seek over a
+/// band of one station wraps back onto it, so the chip stays on the same
+/// channel: each new seek clears STC there (one FM_RSQ_STATUS), is read
+/// once, then its look is refused.
+// uses-cert: stamp GOLD 8C38-4E3F-10BF-7501
+void airOneRefusingSecondLooks(radio_test::ScanServiceRig& rig,
+                               std::size_t times)
+{
+    rig.band.air(radio_test::kLowStation);
+    for (std::size_t i = 0; i < times; ++i) {
+        rig.faults.refuseAfter(
+            {radio_test::kBandRsqOp, radio_test::kLowStation, 2});
+    }
 }
 
 /// R8: FM_SEEK_START refused where the chip stands: the seek starts again
@@ -110,20 +145,103 @@ TEST(SeekSkip, theLimitOfRefusalsInARowEndsTheSeek)
 }
 
 /// R8: a bus that fails ends the seek at once, with no point skipped.
-// uses-cert: stamp GOLD F442-3438-702E-9412
+// uses-cert: stamp GOLD D842-E06B-20DE-E80D
 TEST(SeekSkip, aLostBusEndsTheSeekAtOnce)
 {
     radio_test::ScanServiceRig rig;
-    airThree(rig);
-    rig.band.slowDown(radio_test::kSlowLooks);
-    ASSERT_TRUE(rig.start(kSeekUp));
+    startSlowSeek(rig);
     rig.base.chip.breakBus();
 
     static_cast<void>(rig.give(radio::command::AdvanceScan{}));
 
-    EXPECT_EQ(rig.base.service.scanActivity(), radio::ScanActivity::Idle);
+    expectEndedWithNoSkip(rig);
+}
+
+/// R8: a chip gone mute (all ones) ends the seek at once, as a lost bus.
+// uses-cert: stamp GOLD 767F-5DAB-892D-0DC1
+TEST(SeekSkip, aMuteChipEndsTheSeekAtOnce)
+{
+    radio_test::ScanServiceRig rig;
+    startSlowSeek(rig);
+    rig.faults.goMute();
+
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+
+    expectEndedWithNoSkip(rig);
+}
+
+/// R8: the tune of the start (FM_TUNE_FREQ) refused: the point is
+/// skipped, the tune is made again and the seek stops on the first
+/// station.
+// uses-cert: stamp GOLD 0A6B-C2F4-FA61-717F
+TEST(SeekSkip, aRefusedStartTuneIsSkippedAndTheSeekGoesOn)
+{
+    radio_test::ScanServiceRig rig;
+    airThree(rig);
+    rig.faults.refuseOnce(radio_test::kBandTuneOp,
+                          radio_test::kBandBottomUnits);
+
+    seekUp(rig);
+
+    EXPECT_EQ(rig.faults.given(), 1U);
+    EXPECT_EQ(rig.report().state, ScanState::Done);
+    ASSERT_EQ(rig.listed(), 1U);
+    EXPECT_EQ(rig.khzAt(0), radio_test::kLowStationKhz);
+    const auto fault = rig.report().tally.fault;
+    ASSERT_TRUE(fault.has_value());
+    EXPECT_EQ(fault->command, radio::kOpFmTuneFreq);
+}
+
+/// R8: a reading of the channel the chip already stood on does not end
+/// the row: refusals that alternate with such readings reach the limit.
+// uses-cert: stamp GOLD AA8A-3D7E-088C-7097
+TEST(SeekSkip, readingsOfTheSameChannelLeaveTheRowOfRefusals)
+{
+    radio_test::ScanServiceRig rig;
+    rig.band.slowDown(radio_test::kSlowLooks);
+    airOneRefusingSecondLooks(rig, radio::kScanFailuresInARow + 1);
+
+    seekUp(rig);
+
     EXPECT_EQ(rig.report().state, ScanState::Failed);
-    EXPECT_EQ(rig.report().tally.skipped, 0U);
+    EXPECT_EQ(rig.faults.given(), radio::kScanFailuresInARow);
+    EXPECT_EQ(rig.report().tally.skipped, radio::kScanFailuresInARow);
+    EXPECT_EQ(rig.listed(), 0U);
+}
+
+/// R8: a seek from the middle of the band counts its round from there:
+/// it passes the top station, goes over the end of the band and stops on
+/// the low station, which lies before the channel it started from.
+// uses-cert: stamp GOLD 56EA-DB24-61AF-20FB
+TEST(SeekSkip, aSeekFromTheMiddleCountsItsRoundFromThere)
+{
+    radio_test::ScanServiceRig rig;
+    airThree(rig);
+    rig.band.slowDown(radio_test::kSlowLooks);
+    ASSERT_TRUE(rig.give(radio_test::personTune()).outcome);
+    rig.faults.refuseAfter(
+        {radio_test::kBandRsqOp, radio_test::kHighStation, 1});
+
+    const std::size_t turns = seekUp(rig);
+
+    EXPECT_LT(turns, radio_test::kMostTurns);
+    EXPECT_EQ(rig.report().state, ScanState::Done);
+    ASSERT_EQ(rig.listed(), 1U);
+    EXPECT_EQ(rig.khzAt(0), radio_test::kLowStationKhz);
+}
+
+/// The end of a round cancels the seek of the chip (STC set at once).
+// uses-cert: stamp GOLD BB03-B0B0-F284-696E
+TEST(SeekSkip, theEndOfARoundCancelsTheSeekOfTheChip)
+{
+    radio_test::ScanServiceRig rig;
+    rig.band.slowDown(radio_test::kSlowLooks);
+    static_cast<void>(airRefusingSecondLooks(rig));
+
+    seekUp(rig);
+
+    EXPECT_EQ(rig.report().state, ScanState::Failed);
+    EXPECT_TRUE(rig.band.reachedStc());
 }
 
 /// Condition 2 of the approval: refusals that alternate with readings
