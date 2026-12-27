@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E960-BE46-6244-3A36
+// uses-cert: stamp-file GOLD CCB2-FA4B-A742-EB74
 /// @file
 /// Offsets of the blank sample tests. Values only.
 #pragma once
@@ -12,6 +12,8 @@ namespace storage_test {
 inline constexpr std::size_t kBlankReads = 65;
 /// Start of the second superblock block.
 inline constexpr std::uint32_t kSecondBlock = 4096;
+/// Last byte of the sample of the second superblock block.
+inline constexpr std::uint32_t kLastSuperblockByte = kSecondBlock + 255;
 /// Start of the second spaced sample.
 inline constexpr std::uint32_t kSecondSample = 262144;
 /// Start of the last spaced sample.
