@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3B5-8E5C-A0AA-B02E
+// uses-cert: stamp-file GOLD 80D0-274A-B857-AAC1
 /// @file
 /// The light sleep asked by the long press: announce, ordered switch-off,
 /// sleep, and what a wake does (tasto-lungo-sonno.md, 4.3 and P6).
@@ -54,7 +54,7 @@ struct SleepPorts {
 
 /// Owns the sleep from the long press to the wake. The services loop runs
 /// it, and the button asks it from the same task.
-// uses-cert: stamp GOLD D34E-82B3-090C-ED5A
+// uses-cert: stamp GOLD 467F-5CFC-3040-E1E3
 class SleepCoordinator final : public core::IPeriodic {
 public:
     /// Takes the ports; touches nothing.
@@ -83,11 +83,30 @@ private:
     /// Whether the port stopped what runs.
     enum class Prepared : std::uint8_t { No, Yes };
 
+    /// Mutes and cuts the supplies once the announce has run.
+    void quietDown(core::Instant<core::ms> now);
+
+    /// Sleeps once the supplies are cut, or gives up after kSleepCutWait.
+    void awaitCut(core::Instant<core::ms> now);
+
+    /// Decides again on fresh facts once the latch of the battery is fresh.
+    void recheck(core::Instant<core::ms> now);
+
+    /// Decides on fresh facts, then sleeps or comes back.
+    void sleepIfAllowed(core::Instant<core::ms> now);
+
+    /// Restarts, or stays up to read the battery again, after a wake from
+    /// a sleep planned with that supply.
+    void afterWake(platform::WakeCause cause, power::ExternalPower supply);
+
+    /// Undoes what the port stopped, and restarts if it cannot: the radio
+    /// never stays up and unreachable.
+    void comeBack();
+
     SleepPorts ports_;
     SleepPhase phase_{SleepPhase::Awake};
     std::optional<core::Instant<core::ms>> since_;
     Prepared prepared_{Prepared::No};
-    power::ExternalPower supply_{power::ExternalPower::Unknown};
     std::optional<power::SleepRefusal> lastRefusal_;
     std::optional<SleepFailure> lastFailure_;
 };

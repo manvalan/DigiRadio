@@ -28,7 +28,7 @@
       "gold": 4762
     },
     "function": {
-      "gold": 18546
+      "gold": 18553
     }
   },
   "failures": {},
@@ -87342,11 +87342,11 @@
       "language": "cpp",
       "lines": [
         2,
-        95
+        114
       ],
-      "sha256": "dd0cdbe1b778d75f1a2ad76cea7132871ab77562057c394d508d1c027080f3e8",
+      "sha256": "c1d6f67bcd947d80563197744390da3c39fdae089a24b3fdcfeab210c51dcc2b",
       "metrics": {
-        "length_lines": 92,
+        "length_lines": 111,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -87357,7 +87357,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D3B5-8E5C-A0AA-B02E",
+      "stamp": "80D0-274A-B857-AAC1",
       "children": [
         {
           "kind": "class",
@@ -87392,23 +87392,23 @@
           "language": "cpp",
           "lines": [
             58,
-            93
+            112
           ],
-          "sha256": "5f34863368d45abbe471cce38c44e8185ae69c444dd454b8985abfdc1b8223ac",
+          "sha256": "1e19aa18c37451f5e6fbf138a4fe03a72c660166b313bd3d05fd342c0d135698",
           "metrics": {
-            "field_count": 7,
-            "method_count": 6,
-            "length_lines": 36,
+            "field_count": 6,
+            "method_count": 12,
+            "length_lines": 55,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 6
+            "weighted_complexity": 32
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D34E-82B3-090C-ED5A",
+          "stamp": "467F-5CFC-3040-E1E3",
           "children": []
         }
       ]
@@ -94304,12 +94304,12 @@
       "language": "cpp",
       "lines": [
         2,
-        43
+        181
       ],
-      "sha256": "c9ee739780a42bfabdddc2811cefc7da52f68500f284ac9adf321dcd769067de",
+      "sha256": "5fb9177bff74d012615c66526b5b3b85562caab945e7ee7cb27335c5432040e3",
       "metrics": {
-        "length_lines": 36,
-        "max_line_width": 74,
+        "length_lines": 167,
+        "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -94319,26 +94319,61 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "83D0-75AB-5CB6-55D1",
+      "stamp": "51CC-0FC2-7CCC-25DF",
       "children": [
+        {
+          "kind": "function",
+          "name": "composition::lasted",
+          "path": "components/composition/src/sleep_coordinator.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            19
+          ],
+          "sha256": "e46e3f95da9e070bf10a8df442375bbdfa9e5b42b1e046ae39064b7949b760eb",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "length_lines": 5,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "036C-C236-6043-30AA",
+          "children": []
+        },
         {
           "kind": "class",
           "name": "composition::SleepCoordinator",
           "path": "components/composition/src/sleep_coordinator.cpp",
           "language": "cpp",
           "lines": [
-            9,
-            41
+            25,
+            178
           ],
-          "sha256": "7d2f7edc02a9a86eefa66af4b798bab3128a1c2024c6824ac493d282aa4f96ff",
+          "sha256": "6c8f452177f9b484834e1887e55c08c3374a9dbab2c349b3ce36af5b2cfdc3a6",
           "metrics": {
-            "length_lines": 28
+            "length_lines": 143
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9773-952E-2DA6-D96E",
+          "stamp": "0E89-DB0F-66FF-7DC2",
           "children": [
             {
               "kind": "function",
@@ -94346,10 +94381,10 @@
               "path": "components/composition/src/sleep_coordinator.cpp",
               "language": "cpp",
               "lines": [
-                9,
-                12
+                25,
+                28
               ],
-              "sha256": "55a9442805b5ead62eb7d3b8fa10ac523ea0dd22e06245d1febebfbaea1a17b7",
+              "sha256": "750afce149b32c4bd9be3168ab9c4bdd74b9c35494fda0b403ad8578d5147d28",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -94364,7 +94399,7 @@
                 "activated_objects": 1,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
-                "has_docstring": false,
+                "has_docstring": true,
                 "is_public": false,
                 "duplicate_count": 0
               },
@@ -94372,7 +94407,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "B7B6-1B01-A61E-A65C",
+              "stamp": "6728-82E3-6CFD-5ABE",
               "children": []
             },
             {
@@ -94381,25 +94416,25 @@
               "path": "components/composition/src/sleep_coordinator.cpp",
               "language": "cpp",
               "lines": [
-                15,
-                19
+                33,
+                50
               ],
-              "sha256": "520b610f0010f5cd966a2e798eee9cebf5bee4a0580d468382b45a5658d8f708",
+              "sha256": "f61ab43d5a9ee04d24e78f2de3c258d90c1d5c04c3922ae75a82432bbdbea3ce",
               "metrics": {
-                "cyclomatic_complexity": 1,
+                "cyclomatic_complexity": 4,
                 "parameter_count": 1,
-                "length_lines": 5,
-                "max_line_width": 63,
+                "length_lines": 18,
+                "max_line_width": 65,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
+                "max_nesting": 1,
+                "return_count": 3,
                 "boolean_parameters": 0,
-                "activated_objects": 0,
+                "activated_objects": 7,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
-                "has_docstring": false,
+                "has_docstring": true,
                 "is_public": false,
                 "duplicate_count": 0
               },
@@ -94407,7 +94442,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "86E8-8890-8786-1C8F",
+              "stamp": "CCD2-CDA4-1C03-5279",
               "children": []
             },
             {
@@ -94416,25 +94451,25 @@
               "path": "components/composition/src/sleep_coordinator.cpp",
               "language": "cpp",
               "lines": [
-                22,
-                22
+                54,
+                63
               ],
-              "sha256": "9b073e440bbf7ef43ebd67a1a9a3414567528dc02e5b1618195a2c8d08693201",
+              "sha256": "bc09796055021305c79382b845683df6f0d0aecf1d25069e2de7294b4a4cafff",
               "metrics": {
-                "cyclomatic_complexity": 1,
+                "cyclomatic_complexity": 4,
                 "parameter_count": 1,
-                "length_lines": 1,
-                "max_line_width": 63,
+                "length_lines": 10,
+                "max_line_width": 56,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
-                "max_nesting": 0,
+                "max_nesting": 1,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 0,
+                "activated_objects": 2,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
-                "has_docstring": false,
+                "has_docstring": true,
                 "is_public": false,
                 "duplicate_count": 0
               },
@@ -94442,7 +94477,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F04A-6A8E-F970-69E1",
+              "stamp": "67C0-B250-A0A0-533A",
               "children": []
             },
             {
@@ -94451,10 +94486,10 @@
               "path": "components/composition/src/sleep_coordinator.cpp",
               "language": "cpp",
               "lines": [
-                25,
-                28
+                66,
+                69
               ],
-              "sha256": "8daa0979ffbd57636fab1c82cd5bd432e3cf73486eb367148ca95e0f53cc0f26",
+              "sha256": "38072b5911e215c93c2402185733f7d3d43d31ac5f394c2bbe9f57499977a5ef",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -94477,7 +94512,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "B823-7A47-B3F0-E5B4",
+              "stamp": "E5EE-B798-B123-FF33",
               "children": []
             },
             {
@@ -94486,10 +94521,10 @@
               "path": "components/composition/src/sleep_coordinator.cpp",
               "language": "cpp",
               "lines": [
-                31,
-                35
+                72,
+                76
               ],
-              "sha256": "3738564d5ce9f9aee52de17ee471970a6ad4cb3c22ffbfd4c802004750504841",
+              "sha256": "09508990abd860d49057c1d085e7c895cbf8865420a178cb0152c99610feb645",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -94512,7 +94547,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "9313-3101-0EF6-6F50",
+              "stamp": "EA85-280C-E685-9D69",
               "children": []
             },
             {
@@ -94521,10 +94556,10 @@
               "path": "components/composition/src/sleep_coordinator.cpp",
               "language": "cpp",
               "lines": [
-                38,
-                41
+                79,
+                82
               ],
-              "sha256": "9a043e844322fee5fe7de5bc4f5587f2b4d8c5a1854162f5b372819e650892e2",
+              "sha256": "807c009761935213b162e48957a523621fe1fe686eeb1669c74c734a79f923c0",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -94547,7 +94582,217 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D7E1-069B-DEAA-F53C",
+              "stamp": "3656-4502-D6D0-B5B9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::SleepCoordinator::quietDown",
+              "path": "components/composition/src/sleep_coordinator.cpp",
+              "language": "cpp",
+              "lines": [
+                86,
+                95
+              ],
+              "sha256": "28e47350d1bb89a4a0ef5000e3f3a549e34f052474ed18f304f0b83c0dec4551",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9FEA-F1CD-B2AD-1B3A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::SleepCoordinator::awaitCut",
+              "path": "components/composition/src/sleep_coordinator.cpp",
+              "language": "cpp",
+              "lines": [
+                99,
+                108
+              ],
+              "sha256": "ebf5d76cea89e90c53d67df9b1aca458c3606e42bd7d7eae6c1f90f30e8f9b70",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E0A2-A7BC-EA65-268E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::SleepCoordinator::recheck",
+              "path": "components/composition/src/sleep_coordinator.cpp",
+              "language": "cpp",
+              "lines": [
+                112,
+                123
+              ],
+              "sha256": "6c1aaa1fb5e0d6649478cc38bd3d620f0724c4a6d2047bb0b56e1f24fb04dabc",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0CE9-0DB5-47DA-E97F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::SleepCoordinator::sleepIfAllowed",
+              "path": "components/composition/src/sleep_coordinator.cpp",
+              "language": "cpp",
+              "lines": [
+                127,
+                145
+              ],
+              "sha256": "854a71bb199093f87f1d1173886c73c041e5e69d843b61765f53de3472cc4ff8",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 19,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8501-2C34-0FB8-44FD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::SleepCoordinator::afterWake",
+              "path": "components/composition/src/sleep_coordinator.cpp",
+              "language": "cpp",
+              "lines": [
+                150,
+                164
+              ],
+              "sha256": "3fd6db571a52d9f589b99e030b78565ad37a30ef5be51e63e864008ff048b242",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 2,
+                "length_lines": 15,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0DAF-1EF8-5948-CC06",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::SleepCoordinator::comeBack",
+              "path": "components/composition/src/sleep_coordinator.cpp",
+              "language": "cpp",
+              "lines": [
+                168,
+                178
+              ],
+              "sha256": "a7835e422bd928282e00377891bab055e985c7c2a357fdd43903609274fd1fbb",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 11,
+                "max_line_width": 36,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F369-77AD-D8A0-884F",
               "children": []
             }
           ]
@@ -876370,5 +876615,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "7ED9-A675-3A17-FFB0"
+  "certificate_id": "03CE-CCFC-CB94-D6B6"
 }
