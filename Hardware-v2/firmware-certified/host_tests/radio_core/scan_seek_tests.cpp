@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47D6-6BC4-228D-F5E3
+// uses-cert: stamp-file GOLD 937C-D920-F137-DD72
 /// @file
 /// Host tests of the seek, from the command to the published data.
 
@@ -156,3 +156,18 @@ TEST(ScanSeek, endsWhenTheChipIsShutDown)
 }
 
 }  // namespace
+
+/// A property command during a scan is Busy and leaves the scan running.
+// uses-cert: stamp GOLD 5A38-D21D-C86D-ABF1
+TEST(ScanSeek, refusesAPropertyCommand)
+{
+    Rig rig;
+    rig.band.slowDown(radio_test::kSlowLooks);
+    ASSERT_TRUE(rig.start(kSeekUp));
+
+    const auto read = rig.give(radio::command::ChipProperty{
+        radio::command::ReadTestRssi{}});
+    EXPECT_EQ(read.outcome.error(), radio::RadioError::Busy);
+    EXPECT_EQ(rig.base.service.scanActivity(),
+              radio::ScanActivity::Running);
+}
