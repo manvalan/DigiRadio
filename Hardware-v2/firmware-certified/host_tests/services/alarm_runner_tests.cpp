@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1A7-9E44-B532-3B8F
+// uses-cert: stamp-file GOLD 9651-E976-1FBC-8F8E
 /// @file
 /// Host tests of the alarm runner: what fires, the alarm that rings and how
 /// it ends, each outcome written once.
@@ -264,7 +264,7 @@ TEST(AlarmRunner, ARefusedStandbyIsWrittenAsAFailure)
                        {kFirstId, Outcome::AudioFailed}}));
 }
 
-// uses-cert: stamp GOLD 8D49-9ACC-B2AB-D245
+// uses-cert: stamp GOLD F283-253A-C64B-C97A
 TEST(AlarmRunner, ASwitchOffClosesTheAlarmThatRings)
 {
     RunnerRig rig;
@@ -278,6 +278,28 @@ TEST(AlarmRunner, ASwitchOffClosesTheAlarmThatRings)
               (Written{{kFirstId, Outcome::Triggered},
                        {kFirstId, Outcome::Started},
                        {kSecondId, Outcome::Triggered},
+                       {kFirstId, Outcome::Superseded},
+                       {kSecondId, Outcome::TurnedOff}}));
+    EXPECT_FALSE(rig.runner.underWay());
+}
+
+/// A switch-off fires while the alarm before still wakes: the one that
+/// never rang is written Superseded, once, like under a new TurnOn.
+// uses-cert: stamp GOLD 7C5B-8478-3D25-0A89
+TEST(AlarmRunner, ASwitchOffWhileAnAlarmWakesWritesItOnce)
+{
+    RunnerRig rig;
+    rig.sound.running = false;
+    rig.add(Action::TurnOn, kFirstMinute);
+    rig.add(Action::TurnOff, kSecondMinute);
+    rig.ticks();
+    rig.later(kOneMinuteOn);
+    rig.sound.running = true;
+    rig.ticks();
+    EXPECT_EQ(rig.written(),
+              (Written{{kFirstId, Outcome::Triggered},
+                       {kSecondId, Outcome::Triggered},
+                       {kFirstId, Outcome::Superseded},
                        {kSecondId, Outcome::TurnedOff}}));
     EXPECT_FALSE(rig.runner.underWay());
 }

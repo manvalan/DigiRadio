@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 25A1-F1E6-6AAF-B72D
+// uses-cert: stamp-file GOLD C585-C721-F5C0-1223
 /// @file
 /// The one alarm that wakes or rings.
 
@@ -55,13 +55,13 @@ void AlarmRinger::ring(const DueAlarm& due, core::Instant<core::ms> now)
     sequence_.begin(due, now);
 }
 
-// uses-cert: stamp GOLD 11CC-DF69-F9D3-EEC9
+// uses-cert: stamp GOLD D748-41E3-92C2-A7B8
 void AlarmRinger::switchOff(const DueAlarm& due,
                             core::Instant<core::ms> now)
 {
     if (due_) {
         sequence_.close(now);
-        forget();
+        supersede();
         note(due, AlarmOutcome::TurnedOff);
         return;
     }

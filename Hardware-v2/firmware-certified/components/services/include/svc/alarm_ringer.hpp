@@ -16,7 +16,7 @@ namespace svc {
 /// Drives the wake sequence and then the session of one alarm, and writes
 /// how it ended, once. A second alarm takes the place of the first. It runs
 /// on one task.
-// uses-cert: stamp GOLD 9C68-3835-72CB-8948
+// uses-cert: stamp GOLD 9821-BC8A-E2F8-4A48
 class AlarmRinger final {
 public:
     /// The ports must outlive this.
