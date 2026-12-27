@@ -43,7 +43,7 @@ std::optional<AlarmOutcome> endingHold(const IWakeSound& sound)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F5DE-C566-EAF3-F562
+// uses-cert: stamp GOLD 7843-BA0D-A1E6-7AE9
 WakeSequence::WakeSequence(const WakePorts& ports) noexcept
     : arrival_(ports.power.supply, ports.power.sound),
       opening_({ports.output.ramp, ports.output.volume, ports.power.sound,
@@ -55,7 +55,7 @@ WakeSequence::WakeSequence(const WakePorts& ports) noexcept
 {
 }
 
-// uses-cert: stamp GOLD DAC8-35C1-779F-DC3F
+// uses-cert: stamp GOLD 9650-7924-0C7F-7FE5
 void WakeSequence::begin(const DueAlarm& due, core::Instant<core::ms> now)
 {
     if (run_.phase == WakePhase::Idle) {
@@ -68,7 +68,7 @@ void WakeSequence::begin(const DueAlarm& due, core::Instant<core::ms> now)
     run_.since = now;
 }
 
-// uses-cert: stamp GOLD 066B-E21D-F5AA-0A96
+// uses-cert: stamp GOLD E7B0-303C-3A7F-5AD7
 WakeProgress WakeSequence::advance(core::Instant<core::ms> now)
 {
     if (run_.phase == WakePhase::Closing) {
@@ -82,7 +82,7 @@ WakeProgress WakeSequence::advance(core::Instant<core::ms> now)
     return progressOf(run_.phase);
 }
 
-// uses-cert: stamp GOLD 9600-FD6C-F600-9E93
+// uses-cert: stamp GOLD 1DA9-8497-EB42-402C
 void WakeSequence::close(core::Instant<core::ms> now)
 {
     const WakeProgress progress = progressOf(run_.phase);
@@ -93,13 +93,13 @@ void WakeSequence::close(core::Instant<core::ms> now)
     shut({true, run_.memo.restoresVolume(), run_.memo.powered}, now);
 }
 
-// uses-cert: stamp GOLD 5E72-D05C-EE92-8C4E
+// uses-cert: stamp GOLD EB89-EA1E-4907-10C0
 void WakeSequence::cancel() noexcept
 {
     run_.phase = WakePhase::Idle;
 }
 
-// uses-cert: stamp GOLD 3EB4-E3AA-D362-D76C
+// uses-cert: stamp GOLD ED2E-796E-31DD-63E9
 void WakeSequence::turn(core::Instant<core::ms> now)
 {
     if (const auto ended = veto(now)) {
@@ -115,7 +115,7 @@ void WakeSequence::turn(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 86C5-7932-87FA-3645
+// uses-cert: stamp GOLD 75DB-3228-17FD-4810
 std::optional<AlarmOutcome> WakeSequence::veto(
     core::Instant<core::ms> now) const
 {
@@ -133,7 +133,7 @@ std::optional<AlarmOutcome> WakeSequence::veto(
                                          : AlarmOutcome::AudioFailed;
 }
 
-// uses-cert: stamp GOLD 6B9B-9C4D-A695-D287
+// uses-cert: stamp GOLD DC26-7C3C-380F-CE4D
 WakeResult WakeSequence::run(const WakeTurn& turn)
 {
     if (run_.phase <= WakePhase::Program) {
@@ -145,7 +145,7 @@ WakeResult WakeSequence::run(const WakeTurn& turn)
     return station_.advance(run_.phase, turn);
 }
 
-// uses-cert: stamp GOLD CDE5-32C0-EA8F-99F6
+// uses-cert: stamp GOLD A9BC-C36F-975A-77A6
 void WakeSequence::move(WakeStep step, core::Instant<core::ms> now)
 {
     run_.memo.note(run_.phase, step);
@@ -156,7 +156,7 @@ void WakeSequence::move(WakeStep step, core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD E706-8486-EE9B-5356
+// uses-cert: stamp GOLD 7E9E-C9E1-0F3C-627A
 void WakeSequence::fail(AlarmOutcome outcome, core::Instant<core::ms> now)
 {
     record(outcome);
@@ -166,14 +166,14 @@ void WakeSequence::fail(AlarmOutcome outcome, core::Instant<core::ms> now)
 }
 
 /// The alarm rings the same when the journal cannot be written.
-// uses-cert: stamp GOLD 8838-2B8D-89C2-F70C
+// uses-cert: stamp GOLD 8D50-74DA-3355-5B01
 void WakeSequence::record(AlarmOutcome outcome)
 {
     static_cast<void>(journal_.record(
         {run_.due->entry.id, run_.due->minute, outcome}));
 }
 
-// uses-cert: stamp GOLD BBBA-9783-21F3-3BB4
+// uses-cert: stamp GOLD C0C6-69D1-7FE3-C18D
 void WakeSequence::shut(const ClosingPlan& plan, core::Instant<core::ms> now)
 {
     closing_.start(plan, now);

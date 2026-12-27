@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8087-0BF8-2997-0BE1
+// uses-cert: stamp-file GOLD D790-3019-35F5-0161
 /// @file
 /// Host tests of the alarm runner: what fires, the alarm that rings and how
 /// it ends, each outcome written once.
@@ -431,4 +431,24 @@ TEST(AlarmRunner, ASecondAlarmWhileTheFirstWakesWritesTheFirstOnce)
                        {kFirstId, Outcome::Superseded},
                        {kSecondId, Outcome::Triggered},
                        {kSecondId, Outcome::Started}}));
+}
+
+/// An alarm that fires while the one before is closing takes over its
+/// power-on: one switch-on and one release for the two.
+// uses-cert: stamp GOLD 5C8B-E506-23BD-75E4
+TEST(AlarmRunner, AnAlarmDuringAClosingPowersAndReleasesOnce)
+{
+    RunnerRig rig;
+    rig.switchedOff();
+    rig.add(Action::TurnOn, kFirstMinute);
+    rig.add(Action::TurnOn, kSecondMinute);
+    rig.ticks();
+    rig.runner.stop();
+    rig.tick();
+    rig.later(kOneMinuteOn);
+    rig.runner.stop();
+    rig.ticks();
+    EXPECT_EQ(std::ranges::count(rig.log, "supply.on"), 1);
+    EXPECT_EQ(std::ranges::count(rig.log, "supply.release"), 1);
+    EXPECT_EQ(rig.log.back(), "supply.release");
 }

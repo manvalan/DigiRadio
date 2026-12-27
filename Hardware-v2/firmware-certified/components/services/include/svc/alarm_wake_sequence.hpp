@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3591-6CA7-9004-A26D
+// uses-cert: stamp-file GOLD 5ABE-69FC-507D-2A81
 /// @file
 /// The wake sequence of an alarm, from standby or from off, and its closing.
 #pragma once
@@ -50,14 +50,16 @@ enum class WakeProgress : std::uint8_t { Idle, Waking, Ringing, Closing };
 /// the closing, one call for each round. Every end of a wake writes one
 /// outcome, once. A wake that ends with no sound gives back the radio the
 /// alarm powered. It runs on one task.
-// uses-cert: stamp GOLD B01F-75AA-121C-53F0
+// uses-cert: stamp GOLD AC5D-0FC2-117F-F31E
 class WakeSequence final {
 public:
     /// The ports must outlive this.
     explicit WakeSequence(const WakePorts& ports) noexcept;
 
     /// Starts the wake of that alarm. What was before is noted only when no
-    /// alarm is under way, so a second one keeps it.
+    /// alarm is under way, so a second one keeps it, with the power-on of
+    /// the first: a closing half done is dropped. Over a ringing alarm the
+    /// volume drops to the start of the ramp and climbs again.
     void begin(const DueAlarm& due, core::Instant<core::ms> now);
 
     /// One round.

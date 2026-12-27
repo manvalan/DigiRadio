@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94A7-5186-C6F3-F3D5
+// uses-cert: stamp-file GOLD E6D1-A097-23EB-0DF6
 /// @file
 /// Host tests of the closing of an alarm, of its failure after the wake and
 /// of a person who takes the sound over.
@@ -32,6 +32,16 @@ void close(WakeRig& rig)
 {
     rig.sequence.close(rig.now);
     rig.rounds(kEnoughRounds);
+}
+
+/// Ends the alarm and stops half way: the standby is written, the rest of
+/// the closing is not.
+// uses-cert: stamp GOLD B97E-B9D4-B621-2294
+void closeHalfWay(WakeRig& rig)
+{
+    rig.sequence.close(rig.now);
+    rig.round();
+    rig.log.clear();
 }
 
 }  // namespace
@@ -186,4 +196,37 @@ TEST(AlarmWakeClosing, ClosingBeforeTheWakeRaisesNothing)
     rig.rounds(2);
     close(rig);
     EXPECT_EQ(rig.log, Calls{"standby.enter"});
+}
+
+/// A second alarm during the closing keeps the power-on of the first: the
+/// radio is not powered again and is given back once.
+// uses-cert: stamp GOLD 3347-5956-554B-456D
+TEST(AlarmWakeClosing, ABeginDuringTheClosingKeepsThePowerOnOfTheFirst)
+{
+    WakeRig rig;
+    rig.switchedOff();
+    ring(rig);
+    closeHalfWay(rig);
+    rig.begin();
+    rig.rounds(kEnoughRounds);
+    EXPECT_EQ(rig.log, (Calls{"ramp.cancel", "wake", "select fm", "tune"}));
+    rig.log.clear();
+    close(rig);
+    EXPECT_EQ(rig.log, (Calls{"standby.enter", "supply.release"}));
+}
+
+/// The radio was playing before the first alarm, whose closing has already
+/// written the standby: a second one that fails does not take it for what
+/// was before.
+// uses-cert: stamp GOLD FC15-DFDF-259A-5432
+TEST(AlarmWakeClosing, ABeginDuringTheClosingKeepsWhatWasBeforeTheFirst)
+{
+    WakeRig rig;
+    ring(rig);
+    closeHalfWay(rig);
+    rig.radio.selectFailure = svc::SourceError::RouteFailed;
+    rig.sequence.begin(alarm_test::dueAlarm(std::nullopt), rig.now);
+    rig.rounds(kEnoughRounds);
+    EXPECT_EQ(rig.log, (Calls{"ramp.cancel", "wake", "select beep",
+                              "volume -20"}));
 }
