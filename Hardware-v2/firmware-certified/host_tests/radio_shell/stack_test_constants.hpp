@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A7B-4CAC-8650-02E4
+// uses-cert: stamp-file GOLD E04A-73C8-EE64-AB4B
 /// @file
 /// Values of the stack tests of the radio task.
 #pragma once
@@ -17,16 +17,30 @@ constexpr std::uint8_t kStackPaint = 0xA5;
 /// of the board: the host tests build at -O0 for x86-64, glibc puts the
 /// thread's own block (TCB and TLS, about 2.5 KB) at the top of a stack it
 /// is given, and no host thread can have less than PTHREAD_STACK_MIN,
-/// 16 KB. So the size comes from what the sweep of one full ensemble
-/// measured on the host (painted stack, 27/12): 19 928 B with the
-/// ServiceList copied by value, the panic of the board, and 9 496 B with
-/// the list lent and filled where it is kept. 16 KB lies between the two:
-/// the copies go past the guard page and die, the fixed path keeps more
-/// than kStackMargin free.
+/// 16 KB. A path deeper than this dies on the guard page below it: the
+/// sweep with every ServiceList copied by value used 19 928 B (painted
+/// stack, 27/12), the panic of the board.
 constexpr std::size_t kHostRadioStack = 16384;
 
-/// The free stack the sweep must leave, as asked of the board.
-constexpr std::size_t kStackMargin = 4096;
+/// The stack a full DAB scan of one ensemble may use on the host thread,
+/// TCB and TLS included. Measured with the plain host build of the CI job
+/// "certificate" (ubuntu 24.04, g++ 13, no build type: -O0): 9 496 B with
+/// the list lent and filled where it is kept. One ServiceList copy put
+/// back alone (mutants of Verifica 3, 27/12) uses 11 192 B (local copy in
+/// readServices), 12 168 B (copy in the await of the sweep, or a local list
+/// copied into the tuner) or 12 328 B (copy of the publications). 10 KB is
+/// the round size nearest the middle of 9 496 and 11 192: 744 B for frames
+/// that change with the code, and 952 B below the smallest copy. Another
+/// compiler or level measures other frames: set it again from a
+/// measurement there.
+constexpr std::size_t kScanStackCeiling = 10240;
+
+/// The stack the desk of the DAB following may use to play a service of a
+/// full ensemble whose list is loaded, measured as above: 6 600 B with the
+/// list lent, 9 416 B with it copied in FollowDesk::play (mutant M2 of
+/// Verifica 3). 8 KB is the round size nearest the middle of the two:
+/// 1 592 B above the play of today, 1 224 B below the copy.
+constexpr std::size_t kPlayStackCeiling = 8192;
 
 /// Whether a sanitizer grows every frame (TSan: the sweep leaves 3.6 KB of
 /// the 16): the sizes above hold for the plain host build only.

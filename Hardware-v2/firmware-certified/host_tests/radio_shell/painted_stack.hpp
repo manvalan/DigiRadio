@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FDF-83E7-95A1-768B
+// uses-cert: stamp-file GOLD 4629-50BA-5824-F5E6
 /// @file
 /// A thread stack of a chosen size over a guard page, painted before the
 /// thread runs, so that the deepest byte the thread wrote can be found.
@@ -20,7 +20,7 @@ namespace radio_shell_test {
 /// One stack for one thread at a time. A thread that goes past its bottom
 /// writes the guard page and the process dies of SIGSEGV, as a FreeRTOS
 /// task dies of its stack guard: run it inside a death test.
-// uses-cert: stamp GOLD EF62-56BF-8145-A5F0
+// uses-cert: stamp GOLD 7B0E-90E9-2F3B-2314
 class PaintedStack {
 public:
     /// Maps the guard page and size bytes above it, and paints them.
@@ -75,6 +75,11 @@ public:
         }
         return clean;
     }
+
+    /// Bytes of the stack some thread wrote, from its top down to the
+    /// deepest byte reached.
+    // uses-cert: stamp GOLD A193-7DD8-A44F-3B68
+    [[nodiscard]] std::size_t used() const { return size_ - untouched(); }
 
 private:
     /// The entry of the thread: the work it was given.

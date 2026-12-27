@@ -1,14 +1,17 @@
-// uses-cert: stamp-file GOLD D12B-D6F4-23C3-993F
+// uses-cert: stamp-file GOLD 83FB-0673-A8E8-5116
 /// @file
-/// The stack the radio task needs for a full DAB scan that reads a full
-/// ensemble: the path of the panic of 27/12 (v0.14.1, board 1).
+/// The stack the radio task needs for the DAB paths that read a full
+/// ensemble: the full DAB scan, the path of the panic of 27/12 (v0.14.1,
+/// board 1), and the play of a service by the following desk.
 ///
-/// A death test, because an overflow is what is tested: the real task code
-/// steps the scan on a thread of kHostRadioStack bytes over a guard page,
-/// and a deeper path dies of SIGSEGV on the guard, as the board's task
-/// died on its stack guard. The thread's stack is painted first, so a path
-/// that fits must also leave kStackMargin free; the child prints what it
-/// measured. Why the host size is not the board's: stack_test_constants.hpp.
+/// Death tests, because an overflow is what is tested: the real code runs
+/// on a thread of kHostRadioStack bytes over a guard page, and a deeper
+/// path dies of SIGSEGV on the guard, as the board's task died on its stack
+/// guard. The thread's stack is painted first, and a path that fits must
+/// also stay under a ceiling set just above what it measures today, so
+/// that one ServiceList copied by value again is enough to fail; the child
+/// prints what it used. Why the sizes are what they are:
+/// stack_test_constants.hpp.
 
 #include <cstdio>
 #include <cstdlib>
@@ -18,17 +21,37 @@
 #include <gtest/gtest.h>
 
 #include "dab_task_rig.hpp"
+#include "follow_rig.hpp"
 #include "painted_stack.hpp"
 
 namespace {
 
 using radio_shell_test::DabTaskRig;
 using radio_shell_test::kHostRadioStack;
-using radio_shell_test::kStackMargin;
+using radio_shell_test::PaintedStack;
+
+/// Ends the child of a death test whose work did not run to its end.
+// uses-cert: stamp GOLD 6F51-39E1-8B5D-F832
+[[noreturn]] void endUnfinished()
+{
+    std::fputs("radio task stack: the work did not end\n", stderr);
+    std::_Exit(EXIT_FAILURE);
+}
+
+/// Ends the child of a death test whose work ran to its end: with success
+/// only when it used no more of the stack than the ceiling.
+// uses-cert: stamp GOLD 1E6A-BBA4-5D8D-AFC4
+[[noreturn]] void endWithin(const PaintedStack& stack, std::size_t ceiling)
+{
+    const std::size_t used = stack.used();
+    std::fprintf(stderr, "radio task stack: %zu B used, ceiling %zu B\n",
+                 used, ceiling);
+    std::_Exit(used <= ceiling ? EXIT_SUCCESS : EXIT_FAILURE);
+}
 
 /// Steps the scan to its end on the painted stack; whether it ran there.
-// uses-cert: stamp GOLD 4A6B-1C15-B42E-69DF
-bool sweepOn(radio_shell_test::PaintedStack& stack, DabTaskRig& rig)
+// uses-cert: stamp GOLD 373B-37E5-FFF7-9933
+bool sweepOn(PaintedStack& stack, DabTaskRig& rig)
 {
     std::function<void()> sweep = [&rig] {
         for (std::size_t turn = 0;
@@ -39,31 +62,101 @@ bool sweepOn(radio_shell_test::PaintedStack& stack, DabTaskRig& rig)
     return stack.host(sweep);
 }
 
-/// The child of the death test: scans on the small stack, then ends the
-/// process with success only when the scan ended and the margin is free.
-// uses-cert: stamp GOLD 7092-89E3-70D4-B718
+/// The child of the scan test: the real radio task scans on the stack.
+// uses-cert: stamp GOLD 396B-6C3D-499A-6146
 [[noreturn]] void scanOnTheTaskStack()
 {
     const auto rig = std::make_unique<DabTaskRig>();
     const bool started = rig->call(
         radio::command::StartScan{radio_shell_test::kFullDabScan});
-    radio_shell_test::PaintedStack stack{kHostRadioStack};
+    PaintedStack stack{kHostRadioStack};
     const bool ran = started && sweepOn(stack, *rig) && !rig->scanning();
-    const std::size_t free = stack.untouched();
-    std::fprintf(stderr, "radio task stack: %zu of %zu B free\n", free,
-                 kHostRadioStack);
-    std::_Exit(ran && free >= kStackMargin ? EXIT_SUCCESS : EXIT_FAILURE);
+    if (!ran) {
+        endUnfinished();
+    }
+    endWithin(stack, radio_shell_test::kScanStackCeiling);
 }
 
-// uses-cert: stamp GOLD 56CA-6B10-E688-7872
-TEST(RadioTaskStackDeathTest, AFullDabScanFitsTheTaskWithItsMargin)
-{
-    if (radio_shell_test::kSanitizedFrames) {
-        GTEST_SKIP() << "the stack budget is for the plain host build";
+/// The following desk over one full ensemble on radio_test::kFirstChannel.
+// uses-cert: stamp GOLD 02A3-0C46-7559-0DA2
+struct DabPlayRig {
+    /// Puts the ensemble on the air of the chip.
+    // uses-cert: stamp GOLD CD67-A63C-9FD0-DCCC
+    DabPlayRig()
+    {
+        chip.dab.air(radio_test::kFirstChannel,
+                     {.services = radio_test::kFullServices});
     }
-    GTEST_FLAG_SET(death_test_style, "threadsafe");
+
+    /// Tunes the ensemble and loads its list, as the hunt of the DAB
+    /// following does before it plays; whether both succeeded.
+    // uses-cert: stamp GOLD F263-45EA-A737-79B6
+    [[nodiscard]] bool tuneAndLoad()
+    {
+        const auto channel =
+            *radio::DabChannel::fromIndex(radio_test::kFirstChannel);
+        return chip.desk.startDab(channel) && chip.desk.pollDab() &&
+               chip.desk.loadServices();
+    }
+
+    /// Plays the last service of the list; whether it plays.
+    // uses-cert: stamp GOLD 78E2-1FDE-7793-D54F
+    [[nodiscard]] bool playLast()
+    {
+        return chip.desk
+            .play(radio::DabServiceId{radio_shell_test::kFirstEnsembleLastId})
+            .has_value();
+    }
+
+    radio_test::FollowRig chip;
+};
+
+/// The child of the play test: the list is loaded on the main thread, so
+/// that the stack measures the play alone, then the desk plays on it.
+// uses-cert: stamp GOLD E0FE-EA30-F1C7-FD01
+[[noreturn]] void playOnTheTaskStack()
+{
+    const auto rig = std::make_unique<DabPlayRig>();
+    bool played = false;
+    std::function<void()> play = [&rig, &played] {
+        played = rig->playLast();
+    };
+    PaintedStack stack{kHostRadioStack};
+    const bool ran = rig->tuneAndLoad() && stack.host(play);
+    if (!ran || !played) {
+        endUnfinished();
+    }
+    endWithin(stack, radio_shell_test::kPlayStackCeiling);
+}
+
+/// The stack budget holds for the plain host build only: a sanitizer grows
+/// every frame (TSan: the sweep leaves 3.6 KB of the 16).
+// uses-cert: stamp GOLD DDB2-065B-FE8F-DC54
+class RadioTaskStackDeathTest : public testing::Test {
+protected:
+    /// Skips under a sanitizer; a death test child runs alone.
+    // uses-cert: stamp GOLD 04D6-98CB-FA5A-5CED
+    void SetUp() override
+    {
+        if (radio_shell_test::kSanitizedFrames) {
+            GTEST_SKIP() << "the stack budget is for the plain host build";
+        }
+        GTEST_FLAG_SET(death_test_style, "threadsafe");
+    }
+};
+
+// uses-cert: stamp GOLD 1FD4-4B6A-4450-6543
+TEST_F(RadioTaskStackDeathTest, AFullDabScanStaysUnderItsCeiling)
+{
     EXPECT_EXIT(scanOnTheTaskStack(), testing::ExitedWithCode(EXIT_SUCCESS),
-                "free");
+                "used");
+}
+
+// uses-cert: stamp GOLD AB8C-7319-C3C0-5A27
+TEST_F(RadioTaskStackDeathTest, PlayingAServiceStaysUnderItsCeiling)
+{
+    EXPECT_EXIT(playOnTheTaskStack(), testing::ExitedWithCode(EXIT_SUCCESS),
+                "used");
 }
 
 }  // namespace
