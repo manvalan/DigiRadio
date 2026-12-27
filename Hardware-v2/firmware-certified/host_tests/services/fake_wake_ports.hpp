@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B108-CB69-D6D5-145B
+// uses-cert: stamp-file GOLD 2EFB-B17C-5D0C-E66F
 /// @file
 /// Fakes of every port of the wake sequence. They note the calls, in order,
 /// in one log.
@@ -32,7 +32,7 @@ inline std::string dbText(core::VolumeLevel level)
 }
 
 /// The supply, scripted by its public members.
-// uses-cert: stamp GOLD DE25-F430-7539-C706
+// uses-cert: stamp GOLD 3103-7215-EDE3-AE35
 class FakeWakeSupply final : public svc::IWakeSupply {
 public:
     /// The log must outlive the supply.
@@ -83,6 +83,10 @@ public:
         power = svc::WakeSupplyState::Off;
         return {};
     }
+
+    /// Noted; the supply stays as it is.
+    // uses-cert: stamp GOLD 9928-F917-BDC5-3F7D
+    void handOver() noexcept override { log_.emplace_back("supply.handOver"); }
 
 private:
     Calls& log_;

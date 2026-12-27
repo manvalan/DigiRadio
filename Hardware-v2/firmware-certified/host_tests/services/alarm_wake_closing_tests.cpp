@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6D1-A097-23EB-0DF6
+// uses-cert: stamp-file GOLD 664F-B1ED-E817-803C
 /// @file
 /// Host tests of the closing of an alarm, of its failure after the wake and
 /// of a person who takes the sound over.
@@ -156,8 +156,8 @@ TEST(AlarmWakeClosing, KeepsPlayingARadioThatWasPlaying)
 }
 
 /// A person takes the sound half way: nothing more is asked, not even to
-/// switch off.
-// uses-cert: stamp GOLD A75B-1092-FEDD-D467
+/// switch off; the power-on of the alarm is handed over.
+// uses-cert: stamp GOLD 056D-B1E0-64AB-383D
 TEST(AlarmWakeClosing, ACancelAsksNothing)
 {
     WakeRig rig;
@@ -167,7 +167,7 @@ TEST(AlarmWakeClosing, ACancelAsksNothing)
     rig.log.clear();
     rig.sequence.cancel();
     rig.rounds(kEnoughRounds);
-    EXPECT_TRUE(rig.log.empty());
+    EXPECT_EQ(rig.log, Calls{"supply.handOver"});
     EXPECT_TRUE(rig.outcomes().empty());
     rig.round();
     EXPECT_EQ(rig.seen, svc::WakeProgress::Idle);
@@ -229,4 +229,34 @@ TEST(AlarmWakeClosing, ABeginDuringTheClosingKeepsWhatWasBeforeTheFirst)
     rig.rounds(kEnoughRounds);
     EXPECT_EQ(rig.log, (Calls{"ramp.cancel", "wake", "select beep",
                               "volume -20"}));
+}
+
+/// Nothing is handed over by an alarm that did not power the radio, nor by
+/// a cancel with no alarm left.
+// uses-cert: stamp GOLD A106-E0E1-51B2-B951
+TEST(AlarmWakeClosing, HandsOverOnlyAPowerOnItStillHolds)
+{
+    WakeRig rig;
+    ring(rig);
+    rig.sequence.cancel();
+    EXPECT_TRUE(rig.log.empty());
+    rig.switchedOff();
+    ring(rig);
+    close(rig);
+    rig.log.clear();
+    rig.sequence.cancel();
+    EXPECT_TRUE(rig.log.empty());
+}
+
+/// A person takes the sound with the release still to come: it never comes.
+// uses-cert: stamp GOLD 267C-F78C-F961-FB00
+TEST(AlarmWakeClosing, ACancelDuringTheClosingHandsTheSupplyOver)
+{
+    WakeRig rig;
+    rig.switchedOff();
+    ring(rig);
+    closeHalfWay(rig);
+    rig.sequence.cancel();
+    rig.rounds(kEnoughRounds);
+    EXPECT_EQ(rig.log, Calls{"supply.handOver"});
 }

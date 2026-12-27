@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D790-3019-35F5-0161
+// uses-cert: stamp-file GOLD 3A6C-6077-E6A5-D924
 /// @file
 /// Host tests of the alarm runner: what fires, the alarm that rings and how
 /// it ends, each outcome written once.
@@ -164,19 +164,52 @@ TEST(AlarmRunner, ATakeOverAsksNothingMore)
     EXPECT_FALSE(rig.runner.underWay());
 }
 
-/// pending decision of A: after a take-over the Alarm token of the supply
-/// stays taken, the alarm never gives it back. This test fixes what the
-/// code does today, not what it should do.
-// uses-cert: stamp GOLD 7666-7EC2-29EA-101B
-TEST(AlarmRunner, ATakeOverKeepsTheAlarmTokenOfTheSupply)
+/// A person takes a radio the alarm powered: the power-on is handed over,
+/// the analog supply stays on.
+// uses-cert: stamp GOLD 2968-1AA3-1522-3F08
+TEST(AlarmRunner, ATakeOverHandsTheSupplyOverAndLeavesItOn)
 {
     RunnerRig rig;
     rig.switchedOff();
     ring(rig);
     rig.runner.userTookOver();
     rig.ticks();
+    EXPECT_EQ(rig.log, Calls{"supply.handOver"});
+    EXPECT_EQ(rig.supply.power, svc::WakeSupplyState::On);
+}
+
+/// After the hand-over neither a stop nor the next alarm and its closing
+/// switch the radio off.
+// uses-cert: stamp GOLD C6A1-C670-63DC-63BE
+TEST(AlarmRunner, NothingAfterATakeOverReleasesTheSupply)
+{
+    RunnerRig rig;
+    rig.switchedOff();
+    rig.add(Action::TurnOn, kFirstMinute);
+    rig.add(Action::TurnOn, kSecondMinute);
+    rig.ticks();
+    rig.runner.userTookOver();
+    rig.ticks();
+    rig.runner.stop();
+    rig.ticks();
+    rig.later(kOneMinuteOn);
+    rig.runner.stop();
+    rig.ticks();
     EXPECT_EQ(std::ranges::count(rig.log, "supply.release"), 0);
     EXPECT_EQ(rig.supply.power, svc::WakeSupplyState::On);
+}
+
+/// The analog supply going off under a ringing alarm that powered it: the
+/// power-on is forgotten, not given back.
+// uses-cert: stamp GOLD E50B-899B-2FD3-B122
+TEST(AlarmRunner, TheAnalogGoingOffForgetsThePowerOn)
+{
+    RunnerRig rig;
+    rig.switchedOff();
+    ring(rig);
+    rig.supply.power = svc::WakeSupplyState::Off;
+    rig.ticks();
+    EXPECT_EQ(rig.log, Calls{"supply.handOver"});
 }
 
 // uses-cert: stamp GOLD A73F-73F5-2644-8795
