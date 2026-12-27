@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8A2-6CFA-50CC-CDDE
+// uses-cert: stamp-file GOLD E09D-CD7B-618F-D14C
 /// @file
 /// Host tests of a change of scene that is never left applied in part.
 
@@ -9,15 +9,6 @@
 namespace {
 
 using namespace dsp::test;
-
-/// The transfers of a move that works.
-// uses-cert: stamp GOLD 2D7F-CF5E-0592-7359
-std::size_t transfersOfAMove()
-{
-    PlaybackBench bench;
-    EXPECT_TRUE(bench.play());
-    return bench.transfers();
-}
 
 }  // namespace
 

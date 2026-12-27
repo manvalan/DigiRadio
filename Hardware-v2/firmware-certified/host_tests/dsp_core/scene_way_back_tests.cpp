@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D55C-6E59-A18E-1AD3
+// uses-cert: stamp-file GOLD 23D9-BF24-D218-1732
 /// @file
 /// Host tests of the words of the way back from a change of scene that failed
 /// half way through a glide.
@@ -159,6 +159,25 @@ void expectArrivedIsCovered(const Lane& lane, std::size_t step)
     EXPECT_EQ(heldLike(bench.chip.bus, before()), cellsOf(before()));
 }
 
+/// Fails the move there and its way back on every later transfer in turn,
+/// then finishes the way back.
+// uses-cert: stamp GOLD 4301-45CE-D27F-A0E3
+void expectNoJumpOnASecondFailure(std::size_t first)
+{
+    for (std::size_t second = first + 1;; ++second) {
+        SCOPED_TRACE(second);
+        PlaybackBench bench;
+        bench.chip.bus.failOnCall(first, second);
+        ASSERT_FALSE(bench.play());
+        if (!bench.playback.pending()) {
+            break;
+        }
+        ASSERT_TRUE(bench.playback.settle());
+        expectNoJump(bench);
+        ASSERT_EQ(heldLike(bench.chip.bus, before()), cellsOf(before()));
+    }
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 8894-9DF1-A001-BFA7
@@ -276,4 +295,27 @@ TEST(ScenePlayback, ARewriteThatFailsLeavesTheWayBackPending)
     ASSERT_TRUE(bench.playback.settle());
     expectNoJump(bench);
     EXPECT_EQ(heldLike(bench.chip.bus, before()), cellsOf(before()));
+}
+
+// uses-cert: stamp GOLD 0EA3-4A2A-D24C-2C48
+TEST(ScenePlayback, ASecondWayBackKeepsTheGainReached)
+{
+    PlaybackBench bench;
+    bench.chip.bus.failOnCall(kTransferRadioFallStepTen,
+        kTransferRadioFallStepTen
+            + kWayBackFailedStep * kBusWritesOnePairStep
+            + kBusWritesOneCell);
+    ASSERT_FALSE(bench.play());
+    ASSERT_TRUE(bench.playback.pending());
+    ASSERT_TRUE(bench.playback.settle());
+    EXPECT_EQ(wordsOf(bench.chip.bus, kRadio.left),
+        wordsAtTenths(kTenthsTwoWaysBack));
+}
+
+// uses-cert: stamp GOLD E1DA-7B02-D75D-D4F6
+TEST(ScenePlayback, NoSecondFailureMakesAVolumeJump)
+{
+    expectNoJumpOnASecondFailure(kTransferRadioFallStepTen);
+    expectNoJumpOnASecondFailure(kTransferBluetoothRiseStepTen);
+    expectNoJumpOnASecondFailure(transfersOfAMove());
 }

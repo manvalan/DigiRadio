@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC44-F0DD-212F-1598
+// uses-cert: stamp-file GOLD B618-90FE-3301-49C1
 /// @file
 /// The way back from a change of scene that failed.
 
@@ -166,33 +166,30 @@ SceneStep atGain(SceneStep step, ChannelGain gain)
     return step;
 }
 
-/// Notes in the scene the gain that level step leaves; other steps none.
-// uses-cert: stamp GOLD E5BA-48B2-44B1-036A
-void standAt(MixScene& at, const SceneStep& written)
+}  // namespace
+
+// uses-cert: stamp GOLD 7100-A686-9CA7-C288
+void noteWritten(SceneUndo& back, const SceneStep& written)
 {
     if (const auto* input = std::get_if<WriteInputLevel>(&written)) {
-        InputStrip strip = at.input(input->input);
+        InputStrip strip = back.from.input(input->input);
         strip.level = input->level;
-        at = at.withInput(input->input, strip);
+        back.from = back.from.withInput(input->input, strip);
     }
     if (const auto* output = std::get_if<WriteOutputLevel>(&written)) {
-        OutputStrip strip = at.output(output->output);
+        OutputStrip strip = back.from.output(output->output);
         strip.level = output->level;
-        at = *at.withOutput(output->output, strip);
+        back.from = *back.from.withOutput(output->output, strip);
     }
 }
 
-/// Starts the way back from the gain the glide of that step reached, and
-/// writes it once more first.
-// uses-cert: stamp GOLD 9906-A365-3B63-0CE0
+// uses-cert: stamp GOLD 9964-D2FA-7411-6E16
 void startFromReached(
     SceneUndo& back, const SceneStep& failed, ReachedGain reached)
 {
     back.again = atGain(failed, reached.lastWritten);
-    standAt(back.from, *back.again);
+    noteWritten(back, *back.again);
 }
-
-}  // namespace
 
 // uses-cert: stamp GOLD 473D-3F15-1854-8641
 SceneUndo undoOf(

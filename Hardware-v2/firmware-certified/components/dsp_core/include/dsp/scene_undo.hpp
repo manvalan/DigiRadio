@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F1FB-EE61-C5AF-7FD8
+// uses-cert: stamp-file GOLD 76A6-7E37-C5F9-2558
 /// @file
 /// How the program goes back to a scene after a change of scene failed part
 /// way. Pure: nothing is written.
@@ -43,5 +43,14 @@ struct PartPlayed {
 /// `previous` had off is muted and switched off.
 [[nodiscard]] SceneUndo undoOf(
     const MixScene& previous, const PartPlayed& played, EqBoost boost);
+
+/// Notes that a step of the way back was written: the gain of a level step
+/// is where that strip now stands. Other steps change nothing.
+void noteWritten(SceneUndo& back, const SceneStep& written);
+
+/// Notes that the glide of a level step failed after that gain: the strip
+/// stands there, and the gain is written once more before anything else.
+void startFromReached(
+    SceneUndo& back, const SceneStep& failed, ReachedGain reached);
 
 }  // namespace dsp::mixer::scene

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C90-7EFA-CC3D-8A2B
+// uses-cert: stamp-file GOLD A1A8-9D27-187E-0F7B
 /// @file
 /// A chip that plays the radio scene, the move to another and the playback
 /// that carries it out.
@@ -7,6 +7,8 @@
 #include <cstdint>
 #include <span>
 #include <vector>
+
+#include <gtest/gtest.h>
 
 #include "chip_scene.hpp"
 #include "dsp/factory_scenes.hpp"
@@ -82,6 +84,15 @@ inline std::vector<std::int32_t> wordsAtTenths(
         words.push_back(wordAt(core::Level<core::ddB>{tenths}));
     }
     return words;
+}
+
+/// The transfers of a move that works; the last one is its last write.
+// uses-cert: stamp GOLD 1B3D-9E6E-F072-E7D4
+inline std::size_t transfersOfAMove()
+{
+    PlaybackBench bench;
+    EXPECT_TRUE(bench.play());
+    return bench.transfers();
 }
 
 }  // namespace dsp::test
