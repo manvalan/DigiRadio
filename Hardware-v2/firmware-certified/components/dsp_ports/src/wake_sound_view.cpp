@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0106-2712-7C93-F076
+// uses-cert: stamp-file GOLD AC60-42D0-E9B5-BE95
 /// @file
 /// The published sound and the reasons that hold it, for the alarm.
 
@@ -43,7 +43,7 @@ bool downloading(dsp::DspState state) noexcept
 
 /// The level in tenths of a dB, inside the range of the volume; none for
 /// a reading that is not a number.
-// uses-cert: stamp GOLD E050-A939-E459-5C3E
+// uses-cert: stamp GOLD F5F6-7DCC-54AC-A301
 std::optional<core::VolumeLevel> levelOf(double decibels)
 {
     using Tenth = core::ddB::Scale;
@@ -52,6 +52,10 @@ std::optional<core::VolumeLevel> levelOf(double decibels)
     }
     const core::Level<core::ddB> read{static_cast<core::ddB::Rep>(
         std::lround(decibels * Tenth::den / Tenth::num))};
+    // Clamped, not refused: below the range is the silence of the chip
+    // (-81 dB), a real reading that means mute. Refusing it would make the
+    // alarm see an unknown volume and stay quiet exactly when the radio was
+    // at zero; clamped to the floor, the comparison with -45 dB holds.
     const auto level = core::VolumeLevel::make(std::clamp(
         read, core::VolumeRange::kMin, core::VolumeRange::kMax));
     return level ? std::optional{*level} : std::nullopt;
