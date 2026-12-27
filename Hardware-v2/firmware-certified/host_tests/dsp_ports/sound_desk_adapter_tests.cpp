@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47DB-FFBE-AA59-DA36
+// uses-cert: stamp-file GOLD 0182-0819-5E35-6F19
 /// @file
 /// Host tests of the ports of the v6 sound over the DSP task.
 
@@ -230,6 +230,23 @@ TEST(EqualizerAdapter, ALateCurveThatDoesNotPlayFails)
 {
     SoundDeskBench bench;
     bench.run();
+    ScriptedDsp chip{bench.side.mailbox,
+        std::unexpected(dsp::DspError::ReadbackMismatch),
+        dsp_ports::test::kPastCurveWait};
+    EXPECT_EQ(bench.equalizer.recall(dsp::FactoryPreset::Voice),
+              std::unexpected(SoundRefusal::WriteFailed));
+}
+
+/// The same curve playing under another name is not the preset asked for.
+// uses-cert: stamp GOLD 1017-E934-17DF-B244
+TEST(EqualizerAdapter, ALateCurveUnderAnotherPresetIsNotConfirmed)
+{
+    SoundDeskBench bench;
+    bench.run();
+    auto playing = playingOf(bench.side.link);
+    playing.curve = dsp::factoryCurve(dsp::FactoryPreset::Voice);
+    playing.preset = dsp::FactoryPreset::Night;
+    bench.side.snapshot.publishSound(playing);
     ScriptedDsp chip{bench.side.mailbox,
         std::unexpected(dsp::DspError::ReadbackMismatch),
         dsp_ports::test::kPastCurveWait};

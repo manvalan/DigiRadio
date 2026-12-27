@@ -158,6 +158,9 @@ add_library(boot_core
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp
   ../components/boot_core/src/network_stack_status.cpp
+  ../components/boot_core/src/network_start.cpp
+  ../components/boot_core/src/app_server_retry.cpp
+  ../components/boot_core/src/stack_retry_policy.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
   ../components/boot_core/src/install_status.cpp
@@ -366,6 +369,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
   ../components/boot_shell/src/nvs_production_newer_mark.cpp
   ../components/boot_shell/src/wifi_station.cpp
+  ../components/boot_shell/src/gated_wifi_api.cpp
   ../components/boot_shell/src/wifi_config_field.cpp
   ../components/boot_shell/src/esp_wifi_roaming.cpp
   ../components/boot_shell/src/roam_scanner.cpp
@@ -378,6 +382,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/text_body.cpp
   ../components/boot_shell/src/deferred_exchange.cpp
   ../components/boot_shell/src/http_server.cpp
+  ../components/boot_shell/src/resuming_http_api.cpp
   ../components/boot_shell/src/health_probe.cpp
   ../components/boot_shell/src/http_answer.cpp
   ../components/boot_shell/src/http_status_line.cpp
@@ -495,6 +500,13 @@ add_executable(wifi_station_tests boot_shell/wifi_station_tests.cpp)
 target_link_libraries(wifi_station_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME wifi_station_tests COMMAND wifi_station_tests)
+
+add_executable(gated_wifi_api_tests boot_shell/gated_wifi_api_tests.cpp)
+target_compile_definitions(gated_wifi_api_tests PRIVATE
+  DIGIRADIO_MAIN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../main")
+target_link_libraries(gated_wifi_api_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME gated_wifi_api_tests COMMAND gated_wifi_api_tests)
 
 add_executable(station_mode_tests boot_shell/station_mode_tests.cpp)
 target_link_libraries(station_mode_tests PRIVATE boot_shell_logic
@@ -719,7 +731,8 @@ target_link_libraries(flat_json_tests PRIVATE ble_maint GTest::gtest_main)
 add_test(NAME flat_json_tests COMMAND flat_json_tests)
 
 add_library(ble_shell_logic
-  ../components/ble_shell/src/nvs_password_store.cpp)
+  ../components/ble_shell/src/nvs_password_store.cpp
+  ../components/ble_shell/src/protocomm_link.cpp)
 target_include_directories(ble_shell_logic PUBLIC
   ../components/ble_shell/include)
 target_link_libraries(ble_shell_logic PUBLIC ble_maint boot_shell_logic)
@@ -764,6 +777,15 @@ add_test(NAME ble_command_filter_tests COMMAND ble_command_filter_tests)
 add_executable(command_rules_tests commands/command_rules_tests.cpp)
 target_link_libraries(command_rules_tests PRIVATE commands GTest::gtest_main)
 add_test(NAME command_rules_tests COMMAND command_rules_tests)
+
+add_executable(command_inventory_tests commands/command_inventory_tests.cpp)
+target_compile_definitions(command_inventory_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components"
+  DIGIRADIO_MAIN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../main")
+target_include_directories(command_inventory_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR} ../components/commands/include)
+target_link_libraries(command_inventory_tests PRIVATE GTest::gtest_main)
+add_test(NAME command_inventory_tests COMMAND command_inventory_tests)
 
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files
@@ -820,6 +842,8 @@ target_link_libraries(platform_core PUBLIC core)
 add_executable(board_constants_tests platform_core/board_constants_tests.cpp)
 target_link_libraries(board_constants_tests PRIVATE platform_core
   GTest::gtest_main)
+target_include_directories(board_constants_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME board_constants_tests COMMAND board_constants_tests)
 
 add_executable(gpio_pin_tests platform_core/gpio_pin_tests.cpp)
@@ -4342,7 +4366,8 @@ add_test(NAME composed_routes_tests COMMAND composed_routes_tests)
 # The update page (net_shell/www) is JavaScript: node runs its tests. A
 # missing node stops the configuration, so they are never skipped.
 find_program(NODE_EXECUTABLE node REQUIRED)
-foreach(page_test sha256 version manifest image_check flow delivery page)
+foreach(page_test sha256 version manifest image_check flow delivery page
+    notes)
   add_test(NAME update_page_${page_test}_tests COMMAND ${NODE_EXECUTABLE}
     --test ${CMAKE_CURRENT_SOURCE_DIR}/js/${page_test}.test.js)
 endforeach()
@@ -4474,6 +4499,18 @@ add_executable(soft_access_point_tests
 target_link_libraries(soft_access_point_tests PRIVATE setup_ap_shell_logic
   GTest::gtest_main)
 add_test(NAME soft_access_point_tests COMMAND soft_access_point_tests)
+
+add_executable(protocomm_link_tests ble_shell/protocomm_link_tests.cpp)
+target_include_directories(protocomm_link_tests PRIVATE ble_maint)
+target_link_libraries(protocomm_link_tests PRIVATE ble_shell_logic
+  GTest::gtest_main)
+add_test(NAME protocomm_link_tests COMMAND protocomm_link_tests)
+
+add_executable(ble_stack_down_tests ble_shell/ble_stack_down_tests.cpp)
+target_include_directories(ble_stack_down_tests PRIVATE ble_maint)
+target_link_libraries(ble_stack_down_tests PRIVATE ble_shell_logic
+  GTest::gtest_main)
+add_test(NAME ble_stack_down_tests COMMAND ble_stack_down_tests)
 
 add_executable(ble_endpoint_table_tests
   ble_shell/ble_endpoint_table_tests.cpp)
@@ -4745,8 +4782,8 @@ add_test(NAME page_loader_tests COMMAND page_loader_tests)
 
 add_executable(site_read_tests composition/site_read_tests.cpp)
 target_include_directories(site_read_tests PRIVATE net_api)
-target_link_libraries(site_read_tests PRIVATE composition GTest::gtest_main
-  Threads::Threads)
+target_link_libraries(site_read_tests PRIVATE composition boot_shell_fakes
+  GTest::gtest_main Threads::Threads)
 add_test(NAME site_read_tests COMMAND site_read_tests)
 
 # ---- the state of the safe network, as the update page reads it ----
@@ -5051,7 +5088,7 @@ add_executable(recovery_job_tests recovery_shell/recovery_job_tests.cpp)
 target_include_directories(recovery_job_tests PRIVATE platform_core
   power_core)
 target_link_libraries(recovery_job_tests PRIVATE recovery_shell
-  GTest::gtest_main)
+  boot_shell_fakes GTest::gtest_main)
 add_test(NAME recovery_job_tests COMMAND recovery_job_tests)
 
 add_executable(recovery_worker_tests
@@ -5165,7 +5202,8 @@ target_sources(net_api PRIVATE
 target_sources(net_api PRIVATE
   ../components/net_api/src/output_parse_codec.cpp)
 # ---- ordered switch-off and idle switch-off (audio completo) ----
-add_executable(idle_listening_tests composition/idle_listening_tests.cpp)
+add_executable(idle_listening_tests composition/idle_listening_tests.cpp
+  composition/idle_install_tests.cpp)
 target_include_directories(idle_listening_tests PRIVATE power_core
   platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(idle_listening_tests PRIVATE composition compose_lib
@@ -5366,3 +5404,32 @@ target_include_directories(safe_restart_upload_tests PRIVATE boot_core
 target_link_libraries(safe_restart_upload_tests PRIVATE ble_maint
   recovery_shell GTest::gtest_main)
 add_test(NAME safe_restart_upload_tests COMMAND safe_restart_upload_tests)
+
+# ---- what starts with the network, as main/ composes it ----
+foreach(up_test network_up_starter application_network_up)
+  add_executable(${up_test}_tests main_glue/${up_test}_tests.cpp)
+  target_include_directories(${up_test}_tests PRIVATE
+    boot_core boot_shell ../main ../components/composition/include
+    ../components/recovery_shell/include)
+  target_link_libraries(${up_test}_tests PRIVATE boot_core boot_shell_fakes
+    setup_ap_policy GTest::gtest_main)
+  add_test(NAME ${up_test}_tests COMMAND ${up_test}_tests)
+endforeach()
+
+# ---- a network that does not start ----
+foreach(stack_test stack_retry_policy application_network
+    application_safe_missing health_event_loop)
+  add_executable(${stack_test}_tests boot_core/${stack_test}_tests.cpp)
+  target_link_libraries(${stack_test}_tests PRIVATE boot_core
+    GTest::gtest_main)
+  add_test(NAME ${stack_test}_tests COMMAND ${stack_test}_tests)
+endforeach()
+
+# ---- every combination of the pieces of the network start that fail ----
+add_executable(stack_down_table_tests main_glue/stack_down_table_tests.cpp)
+target_include_directories(stack_down_table_tests PRIVATE
+  boot_core boot_shell ble_maint ble_shell ../main
+  ../components/composition/include ../components/recovery_shell/include)
+target_link_libraries(stack_down_table_tests PRIVATE boot_core
+  boot_shell_fakes setup_ap_policy ble_shell_logic GTest::gtest_main)
+add_test(NAME stack_down_table_tests COMMAND stack_down_table_tests)

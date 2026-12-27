@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD6A-A4F2-80EA-B4C0
+// uses-cert: stamp-file GOLD 136F-A6A8-5E84-6FF6
 /// @file
 /// Host tests of how long one command waits for its answer.
 
@@ -11,7 +11,9 @@
 #include <thread>
 
 #include "dsp_ports/command_call.hpp"
+#include "dsp_ports/dsp_ports_constants.hpp"
 #include "dsp_ports_test_constants.hpp"
+#include "mixer_adapter_test_constants.hpp"
 #include "timed.hpp"
 
 namespace {
@@ -58,6 +60,20 @@ std::expected<void, dsp::DspError> confirmedLate(const LateAnswer& answer)
 }
 
 }  // namespace
+
+/// A volume from the mixer may ramp as long as any volume, and a mute as
+/// long as any switch: neither has the short wait of the other commands.
+// uses-cert: stamp GOLD D8F9-5259-410E-E1F9
+TEST(CommandCall, AMixerCommandWaitsAsLongAsItsWorkTakes)
+{
+    EXPECT_EQ(dsp_ports::mixerCommandWait(
+                  dsp::SetVolumeDb{values::kWantedVolumeDb}),
+              dsp_ports::kVolumeTimeout);
+    EXPECT_EQ(dsp_ports::mixerCommandWait(dsp::Mute{}),
+              dsp_ports::kSwitchCommandTimeout);
+    EXPECT_EQ(dsp_ports::mixerCommandWait(dsp::Unmute{}),
+              dsp_ports::kSwitchCommandTimeout);
+}
 
 // uses-cert: stamp GOLD 116B-F270-BD1A-0CC7
 TEST(CommandCall, ALateCommandThatTakesEffectSucceeds)

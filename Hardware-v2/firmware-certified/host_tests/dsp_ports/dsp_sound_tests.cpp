@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E4B-7A12-6DF4-301E
+// uses-cert: stamp-file GOLD 0BB4-F3AD-6071-6FE8
 /// @file
 /// Host tests of the writable sound section, against a published status and
 /// against the real DSP task.
@@ -73,11 +73,12 @@ dsp::ProfileBands sentBands(ScriptedDsp& chip)
         std::get<dsp::ChangeFeature>(seen.back()).change);
 }
 
-/// Publishes a running chip that holds the changed band.
-// uses-cert: stamp GOLD 5EF6-FBA8-9E22-10FA
-void publishChanged(dsp::AudioSnapshot& snapshot)
+/// Publishes a chip in that state that holds the changed band.
+// uses-cert: stamp GOLD 66AB-6A77-66A8-B0C1
+void publishChanged(dsp::AudioSnapshot& snapshot,
+                    dsp::DspState state = dsp::DspState::Running)
 {
-    dsp::DspSnapshot status{.state = dsp::DspState::Running};
+    dsp::DspSnapshot status{.state = state};
     status.sound.eq.at(kChangedBand) = *dsp::EqBandSetting::make(
         dsp_ports::test::kShownBands[kChangedBand].centerHz,
         dsp_ports::test::kShownBands[kChangedBand].q,
@@ -267,6 +268,22 @@ TEST(DspSound, ALateCommandWhoseBandsAreInForceSucceeds)
         dsp_ports::test::kPastCurveWait,
         [&bench] { publishChanged(bench.snapshot); }};
     EXPECT_TRUE(bench.apply(asked));
+}
+
+/// Bands still published by a chip that runs no more confirm nothing: the
+/// late answer stays unknown.
+// uses-cert: stamp GOLD 146D-8516-DA19-54D0
+TEST(DspSound, ALateCommandOnAChipThatStoppedTimesOut)
+{
+    SectionBench bench;
+    const auto asked = changed(*bench.sound.current());
+    ScriptedDsp chip{bench.mailbox, dsp_ports::test::Outcome(),
+        dsp_ports::test::kPastCurveWait, [&bench] {
+            publishChanged(bench.snapshot, dsp::DspState::Failed);
+        }};
+    const auto done = bench.apply(asked);
+    ASSERT_FALSE(done);
+    EXPECT_EQ(done.error(), PortFailure::Timeout);
 }
 
 /// A late command that fails leaves the old bands published.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6015-A4E3-BF35-4623
+// uses-cert: stamp-file GOLD DF05-F74F-C367-07C8
 /// @file
 /// Limits of the health sections and the names they cannot take.
 #pragma once
@@ -39,10 +39,10 @@ constexpr std::size_t kMaxHealthFirmwareBytes = 64;
 constexpr std::size_t kMaxHealthImageVersionBytes = 32;
 
 /// Share of the body for the card, with every value at its longest.
-constexpr std::size_t kMaxHealthCardBytes = 640;
+constexpr std::size_t kMaxHealthCardBytes = 672;
 
 /// Share of the body for the members of the app, at their longest.
-constexpr std::size_t kMaxHealthAppBytes = 320;
+constexpr std::size_t kMaxHealthAppBytes = 288;
 
 /// Text around the value of a section counted by the body limit: twice the
 /// longest name, its two quotes, the colon and the comma. No name needs
@@ -85,6 +85,7 @@ constexpr auto kReservedHealthNames = std::to_array<std::string_view>({
     kJsonRoamMovesField,
     kJsonRoamErrorField,
     kJsonBleField,
+    kJsonNetworkField,
     kJsonStatusField,
     kJsonFwField,
     kJsonSerialField,

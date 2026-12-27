@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0DD-3E81-1B69-E545
+// uses-cert: stamp-file GOLD CA31-4138-6E02-F43C
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -421,11 +421,21 @@ TEST(HealthSectionsTest, LongestCardFitsItsShare)
     EXPECT_LE(app.size() - card.size(), boot::kMaxHealthAppBytes);
 }
 
+/// The card and the app members share one budget: moving bytes from one to
+/// the other leaves the limit of the body as it was.
+// uses-cert: stamp GOLD BA90-AAFF-8098-B984
+TEST(HealthSectionsTest, TheSharesAddUpToTheSameBody)
+{
+    EXPECT_EQ(boot::kMaxHealthCardBytes + boot::kMaxHealthAppBytes,
+              boot_test::kCardAndAppBytes);
+    EXPECT_EQ(boot::kMaxHealthBodyBytes, boot_test::kHealthBodyBytes);
+}
+
 /// The worst case of all: every section is written whole, within the limit.
 /// The body is over the limit of api::JsonReader, so its validity is shown
 /// by parts: the card parses, each value parses, and the body is exactly
 /// the card followed by the members.
-// uses-cert: stamp GOLD 326D-9BD2-09E0-3EC6
+// uses-cert: stamp GOLD 73F1-DDC5-F1E6-E15F
 TEST(HealthSectionsTest, LongestBodyKeepsEverySectionWhole)
 {
     const auto sections = longestSections();
@@ -442,7 +452,9 @@ TEST(HealthSectionsTest, LongestBodyKeepsEverySectionWhole)
     EXPECT_TRUE(isJsonValue(longestValue()));
     card.pop_back();
     EXPECT_EQ(body, card + membersOf(sections) + "}");
+    EXPECT_EQ(sections.size(), boot_test::kPinnedHealthSections);
     EXPECT_LE(body.size(), boot::kMaxHealthBodyBytes);
+    EXPECT_GT(body.size(), boot_test::kTwelveSectionsBodyBytes);
 }
 
 /// A section that would pass the limit is null, never cut.
