@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B954-5E86-5A6E-37CC
+// uses-cert: stamp-file GOLD 4463-F449-AF20-E004
 /// @file
 /// Values used by the tests of the composition in main/.
 #pragma once
@@ -38,6 +38,9 @@ constexpr std::uint32_t kComponent = 4;
 
 /// The FM station, in kHz.
 constexpr std::uint32_t kFmKhz = 101500;
+
+/// Another FM station, in kHz.
+constexpr std::uint32_t kOtherFmKhz = 95500;
 
 /// A channel a full FM scan is looking at.
 constexpr std::uint32_t kScanChannelKhz = 87500;

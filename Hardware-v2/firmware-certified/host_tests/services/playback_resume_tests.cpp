@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C006-C432-D524-1482
+// uses-cert: stamp-file GOLD F04D-4055-9174-3784
 /// @file
 /// Tests of the restore at every switch-on of the analog supply.
 
@@ -330,6 +330,105 @@ TEST(PlaybackResume, ANewSwitchOnTriesAGivenUpStationAgain)
     rig.board.script().epoch = rig.board.script().epoch.next();
     rig.board.script().log.clear();
     EXPECT_EQ(tunesAfterManyRounds(rig), svc::kResumeTuneAttempts);
+}
+
+/// The rejoin of the last station, after a wait for a scan.
+// uses-cert: stamp GOLD E5EC-409F-65E8-3D77
+std::string rejoinCall()
+{
+    return "rejoin " + std::to_string(svc_test::kStationKhz.value());
+}
+
+/// The clock of the restore, kResumeRetry a round.
+// uses-cert: stamp GOLD 9E56-54C6-3FE0-BDC1
+struct Rounds {
+    /// The instant of the next round.
+    core::Instant<core::ms> now = svc_test::kBoot;
+
+    /// Steps the restore that many times.
+    // uses-cert: stamp GOLD ACBB-56EB-E080-F188
+    void step(Rig& rig, int rounds)
+    {
+        for (int round = 0; round < rounds; ++round) {
+            static_cast<void>(rig.resume.step(now));
+            now = now + svc::kResumeRetry;
+        }
+    }
+};
+
+/// A scan holds the radio for ever: the restore asks kResumeBusyAttempts
+/// times in all, then gives the station up (condition 2 of the Architect).
+// uses-cert: stamp GOLD 3E5D-C38F-2159-0CBB
+TEST(PlaybackResumeScan, ABusyTunerIsAskedAgainWithinALimit)
+{
+    Rig rig;
+    Rounds rounds;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().tuneFailure = svc::TuneError::Busy;
+    rounds.step(rig, svc_test::kRoundsPastTheScanWait);
+    const Log& log = rig.board.script().log;
+    EXPECT_EQ(std::ranges::count(log, tuneCall()) +
+                  std::ranges::count(log, rejoinCall()),
+              svc::kResumeBusyAttempts);
+    EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Failed);
+}
+
+/// After the scan the station is rejoined, not tuned again: the tuner
+/// leaves a radio that is already on a channel where it is.
+// uses-cert: stamp GOLD 55F0-51FE-B1C1-46B6
+TEST(PlaybackResumeScan, AfterAScanTheStationIsRejoined)
+{
+    Rig rig;
+    Rounds rounds;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().tuneFailure = svc::TuneError::Busy;
+    rounds.step(rig, svc_test::kManyRounds);
+    rig.board.script().tuneFailure.reset();
+    rig.board.script().log.clear();
+    rounds.step(rig, svc_test::kManyRounds);
+    EXPECT_EQ(rig.board.script().log, Log{rejoinCall()});
+    EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Done);
+}
+
+/// A tune ahead refused Busy is enough: the station is rejoined too.
+// uses-cert: stamp GOLD F5BD-DBA4-302B-CDAB
+TEST(PlaybackResumeScan, ABusyTuneAheadMakesTheStationRejoined)
+{
+    Rig rig;
+    Rounds rounds;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().volumeFailure = svc::VolumeError::NotReady;
+    rig.board.script().tuneFailure = svc::TuneError::Busy;
+    rounds.step(rig, svc_test::kManyRounds);
+    rig.board.script().volumeFailure.reset();
+    rig.board.script().tuneFailure.reset();
+    rig.board.script().log.clear();
+    rounds.step(rig, svc_test::kManyRounds);
+    const Log& log = rig.board.script().log;
+    EXPECT_EQ(std::ranges::count(log, tuneCall()), 0);
+    EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Done);
+}
+
+/// The analog side switched off during the wait ends it; at the next
+/// switch-on the station is tuned, not rejoined.
+// uses-cert: stamp GOLD CEDE-5EFF-75C6-1773
+TEST(PlaybackResumeScan, ASwitchOffEndsTheWait)
+{
+    Rig rig;
+    Rounds rounds;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().tuneFailure = svc::TuneError::Busy;
+    rounds.step(rig, svc_test::kManyRounds);
+    rig.board.script().analogOn = false;
+    rig.board.script().log.clear();
+    rounds.step(rig, svc_test::kManyRounds);
+    EXPECT_EQ(rig.board.script().log, Log{});
+    EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::WaitingAnalog);
+    rig.board.script().tuneFailure.reset();
+    rig.board.script().analogOn = true;
+    rig.board.script().epoch = rig.board.script().epoch.next();
+    rounds.step(rig, svc_test::kManyRounds);
+    EXPECT_EQ(rig.board.script().log, restoreAt(svc_test::kQuietVolumeDb));
 }
 
 }  // namespace

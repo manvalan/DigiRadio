@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB5F-1B99-4496-4780
+// uses-cert: stamp-file GOLD 3557-0AB3-F28E-FC32
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its crossfade policy, the resume of the saved playback
@@ -79,8 +79,9 @@ struct ServicesSideParts {
 /// by a later one, on an ensemble the radio says it is on. A tune still
 /// running is not asked again, which would drop the list of services; past
 /// kResumeTuneWaitCalls it is a failed attempt. NotReady until then, and
-/// while there is no radio.
-// uses-cert: stamp GOLD 71BE-E33E-9EC0-6447
+/// while there is no radio. Busy, asking nothing, while a seek or a scan
+/// holds the radio.
+// uses-cert: stamp GOLD 68A8-007C-47B0-2F5D
 class TunerTarget final : public svc::ITuneTarget {
 public:
     /// The tuner must outlive the target.
@@ -92,6 +93,10 @@ public:
     /// One step; success once the target plays. Blocks as long as one call
     /// of the port.
     [[nodiscard]] std::expected<void, svc::TuneError> tune(
+        const svc::TuneTarget& target) override;
+
+    /// See the port.
+    [[nodiscard]] std::expected<void, svc::TuneError> rejoin(
         const svc::TuneTarget& target) override;
 
 private:
