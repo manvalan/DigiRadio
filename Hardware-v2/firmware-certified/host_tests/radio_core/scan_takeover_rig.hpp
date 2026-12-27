@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E75-5774-C474-A9A5
+// uses-cert: stamp-file GOLD 8C13-F4F6-417E-726E
 /// @file
 /// A full FM scan under way, and the commands that may reach the radio
 /// during it (table of the commands in scansione-completa-correzione.md).
@@ -10,29 +10,28 @@
 
 namespace radio_test {
 
-/// An FM tune of this frequency, in kHz.
-// uses-cert: stamp GOLD 328D-020F-DAEB-0C20
-inline radio::RadioCommand fmTuneAt(std::int32_t khz)
+/// An FM tune of this frequency, in kHz, asked by origin.
+// uses-cert: stamp GOLD EAC5-3A5D-60AA-B6E8
+inline radio::RadioCommand fmTuneAt(std::int32_t khz,
+                                    radio::TuneOrigin origin)
 {
     return radio::command::TuneFm{
-        *radio::FmFrequency::make(core::Frequency<core::kHz>{khz})};
+        *radio::FmFrequency::make(core::Frequency<core::kHz>{khz}), origin};
 }
 
 /// The tune a person asks: play, preset or tune of the app.
-// uses-cert: stamp GOLD 5715-FEEE-0831-4BD8
+// uses-cert: stamp GOLD AF87-A035-459B-C01F
 inline radio::RadioCommand personTune()
 {
-    return fmTuneAt(kMidStationKhz);
+    return fmTuneAt(kMidStationKhz, radio::TuneOrigin::Person);
 }
 
 /// The tune PlaybackResume asks by itself at a power-on of the analog
-/// side (tuneAhead, restoreStation), to the saved station. Today it is the
-/// same TuneFm a person sends: the command says nothing of who sends it.
-/// K7 marks it with TuneOrigin::Resume here.
-// uses-cert: stamp GOLD D461-B7E3-BF6A-4285
+/// side (tuneAhead, restoreStation), to the saved station.
+// uses-cert: stamp GOLD 4A0A-2FC2-17BA-A89B
 inline radio::RadioCommand resumeTune()
 {
-    return fmTuneAt(kHighStationKhz);
+    return fmTuneAt(kHighStationKhz, radio::TuneOrigin::Resume);
 }
 
 /// Three stations, and a full FM scan that has taken its first turn.

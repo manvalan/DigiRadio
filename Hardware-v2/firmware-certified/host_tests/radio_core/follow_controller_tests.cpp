@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AD2-E81B-4935-78E2
+// uses-cert: stamp-file GOLD 6716-A996-A9EC-3E56
 /// @file
 /// Host tests of the follow controller.
 
@@ -163,13 +163,13 @@ TEST(FollowController, ACommandGetsTheStationBackFirst)
     EXPECT_EQ(rig.chip.fm.mutes().back(), 0);
 }
 
-// uses-cert: stamp GOLD 5A56-1E3C-4B72-9D51
+// uses-cert: stamp GOLD 9BB5-BEFB-55ED-6285
 TEST(FollowController, ARetuneDropsTheSearchAndOnlyUnmutes)
 {
     Rig rig(radio::AfFollow::Enabled);
     rig.hunt();
     rig.follower.controller.prepareFor(
-        radio::command::TuneFm{fm(kBetterFm)});
+        radio::command::TuneFm{fm(kBetterFm), radio::TuneOrigin::Person});
     rig.turn();
     EXPECT_FALSE(rig.isBusy());
     EXPECT_EQ(rig.chip.fm.mutes().back(), 0);
@@ -255,7 +255,7 @@ TEST(FollowController, ACommandInADabSearchGivesTheEnsembleBack)
     EXPECT_EQ(rig.chip.desk.listening().dab, dabChannel(kHomeChannel));
 }
 
-// uses-cert: stamp GOLD 1B9C-B04D-C63B-CDEE
+// uses-cert: stamp GOLD 67A4-8A76-9DE5-5CF8
 TEST(FollowController, AStationChosenByTheUserEndsTheFallback)
 {
     DabRig rig{kFmOnlyLinking};
@@ -269,7 +269,7 @@ TEST(FollowController, AStationChosenByTheUserEndsTheFallback)
     }
     ASSERT_EQ(rig.box.stats().fallback, onFm);
     rig.follower.controller.prepareFor(
-        radio::command::TuneFm{fm(kOtherFm)});
+        radio::command::TuneFm{fm(kOtherFm), radio::TuneOrigin::Person});
     EXPECT_EQ(rig.box.stats().fallback, radio::FallbackState::OnOrigin);
 }
 

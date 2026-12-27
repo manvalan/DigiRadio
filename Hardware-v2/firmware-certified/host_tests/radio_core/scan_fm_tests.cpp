@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 30F4-F4F5-1777-E9AD
+// uses-cert: stamp-file GOLD 4087-4351-4293-DEC3
 /// @file
 /// Host tests of the full FM scan.
 
@@ -188,7 +188,7 @@ bool hearName(radio_test::ScanServiceRig& rig)
 }
 
 /// A seek leaves the station without a tune: its RDS goes all the same.
-// uses-cert: stamp GOLD 4972-66A3-7B7D-F9B9
+// uses-cert: stamp GOLD C3D6-823A-DFA7-B22C
 TEST(ScanFmRds, aSeekForgetsTheStationItLeaves)
 {
     radio_test::ScanServiceRig rig;
@@ -196,7 +196,9 @@ TEST(ScanFmRds, aSeekForgetsTheStationItLeaves)
     const auto low = radio::FmFrequency::make(
         core::Frequency<core::kHz>{radio_test::kLowStationKhz});
     rig.names.tell(radio_test::kLowStation, radio_test::kMidName);
-    ASSERT_TRUE(rig.give(radio::command::TuneFm{*low}).outcome);
+    ASSERT_TRUE(
+        rig.give(radio::command::TuneFm{*low, radio::TuneOrigin::Person})
+            .outcome);
     ASSERT_TRUE(hearName(rig));
 
     ASSERT_TRUE(rig.start({.kind = radio::ScanKind::Seek}));

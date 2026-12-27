@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CC4-7DBD-CA37-C24C
+// uses-cert: stamp-file GOLD 3E69-93FC-3B00-DE0C
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -41,7 +41,7 @@ struct Published {
     radio_test::FakeAntennaStore antennas;
 };
 
-// uses-cert: stamp GOLD 39C5-0B96-5A21-BBCF
+// uses-cert: stamp GOLD 6B58-FBAF-D787-87E7
 struct Rig {
     radio_api_test::FakeRadioCommandQueue queue;
     radio_test::FakeRadioHealthSource health;
@@ -52,7 +52,8 @@ struct Rig {
     radio_api::TunerControlAdapter adapter{
         {queue, health, published.lists, time, published.programme,
          published.rds, scans},
-        published.antennas};
+        published.antennas, radio_api::kRouteReplyBudgets,
+        radio::TuneOrigin::Person};
 };
 
 /// A command the radio refused.
@@ -240,18 +241,49 @@ TEST(TunerControlAdapter, answersAServiceThatIsNotListed)
 }
 
 /// A caller that must not be held asks for short budgets.
-// uses-cert: stamp GOLD 2CBC-AAAC-5782-EF31
+// uses-cert: stamp GOLD 3F09-9B0A-A671-3782
 TEST(TunerControlAdapter, waitsNoLongerThanTheBudgetsItIsGiven)
 {
     Rig rig;
     radio_api::TunerControlAdapter background{
         {rig.queue, rig.health, rig.published.lists, rig.time,
          rig.published.programme, rig.published.rds, rig.scans},
-        rig.published.antennas, radio_api::kBackgroundReplyBudgets};
+        rig.published.antennas, radio_api::kBackgroundReplyBudgets,
+        radio::TuneOrigin::Resume};
     ASSERT_TRUE(background.tune(dabRequest()).has_value());
     rig.published.lists.publish(radio_api_test::sampleList());
     ASSERT_TRUE(background.play(kPlay).has_value());
     expectDeadlines(rig, 2, radio_api::kBackgroundReplyBudget);
+}
+
+/// The tunes of the routes say they come from a person.
+// uses-cert: stamp GOLD 7D78-7D74-7AAA-4B7A
+TEST(TunerControlAdapter, tunesForAPersonWhenBuiltForTheRoutes)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.adapter.tune(fmRequest()));
+    ASSERT_TRUE(rig.adapter.tune(dabRequest()));
+    const auto& first = std::get<command::TuneFm>(rig.queue.commands.at(0));
+    const auto& second = std::get<command::TuneDab>(rig.queue.commands.at(1));
+    EXPECT_EQ(first.origin, radio::TuneOrigin::Person);
+    EXPECT_EQ(second.origin, radio::TuneOrigin::Person);
+}
+
+/// The tunes of the adapter of the resume say so.
+// uses-cert: stamp GOLD 8FB8-06CC-2725-5CDE
+TEST(TunerControlAdapter, tunesForTheResumeWhenBuiltForIt)
+{
+    Rig rig;
+    radio_api::TunerControlAdapter resume{
+        {rig.queue, rig.health, rig.published.lists, rig.time,
+         rig.published.programme, rig.published.rds, rig.scans},
+        rig.published.antennas, radio_api::kBackgroundReplyBudgets,
+        radio::TuneOrigin::Resume};
+    ASSERT_TRUE(resume.tune(fmRequest()) && resume.tune(dabRequest()));
+    const auto& first = std::get<command::TuneFm>(rig.queue.commands.at(0));
+    const auto& second = std::get<command::TuneDab>(rig.queue.commands.at(1));
+    EXPECT_EQ(first.origin, radio::TuneOrigin::Resume);
+    EXPECT_EQ(second.origin, radio::TuneOrigin::Resume);
 }
 
 // uses-cert: stamp GOLD 41DD-18CA-A9D4-E758

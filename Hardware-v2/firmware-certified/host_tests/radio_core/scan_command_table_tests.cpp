@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4F5-B304-254A-FA68
+// uses-cert: stamp-file GOLD 2542-3F1E-9C1F-FF85
 /// @file
 /// The commands during a full FM scan as they are today
 /// (scansione-completa-correzione.md, table of the commands): what ends
@@ -33,13 +33,14 @@ TEST(ScanCommandTable, aTuneOfThePersonEndsTheScan)
 }
 
 /// So does a DAB tune of a person.
-// uses-cert: stamp GOLD BE32-F7ED-EC64-222A
+// uses-cert: stamp GOLD 34B2-860D-D255-43E5
 TEST(ScanCommandTable, aDabTuneOfThePersonEndsTheScan)
 {
     radio_test::TakeoverRig rig;
 
     EXPECT_TRUE(rig.endsTheScan(radio::command::TuneDab{
-        *radio::DabChannel::fromIndex(radio_test::kFirstChannel)}));
+        *radio::DabChannel::fromIndex(radio_test::kFirstChannel),
+        radio::TuneOrigin::Person}));
 }
 
 /// So does the service a person plays.
