@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9320-1F66-27E9-AF16
+// uses-cert: stamp-file GOLD 0810-BF5D-6B68-E570
 /// @file
 /// What the BOOT button says after the boot: its edges, the gestures read
 /// from them and what a touch did.
@@ -59,6 +59,8 @@ enum class ToggleOutcome : std::uint8_t {
     RefusedRestart,
     /// Refused for any other reason.
     Failed,
+    /// Refused: a critical battery holds the radio off.
+    RefusedBattery,
 };
 
 }  // namespace button

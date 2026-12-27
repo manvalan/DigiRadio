@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 0CA0-0BAB-9A6D-1802
+// uses-cert: stamp-file GOLD A4BF-934B-2CCD-F800
 /// @file
 /// Host tests of the touch of the button over the real starter, stopper,
 /// analog control and gate.
 
 #include <gtest/gtest.h>
+
+#include <algorithm>
 
 #include <string>
 #include <vector>
@@ -11,7 +13,12 @@
 #include "../button_core/toggle_fakes.hpp"
 #include "composition/idle_off_keeper.hpp"
 #include "listen_rig.hpp"
+#include "../power_core/electrical_samples.hpp"
+#include "button/button_words.hpp"
+#include "composition/battery_cutoff.hpp"
 #include "power/listening_constants.hpp"
+#include "power/power_thresholds_constants.hpp"
+#include "svc/sleep_desk.hpp"
 
 using button::ToggleOutcome;
 using listen_test::kAsked;
@@ -116,4 +123,75 @@ TEST(ButtonTouch, DuringTheMuteBeforeARestartTheStopStillRuns)
     rig.runTheStop();
 
     EXPECT_EQ(rig.log, (std::vector<std::string>{"mute", "off"}));
+}
+
+namespace {
+
+/// The touch rig with the real cut-off of a critical battery, over the same
+/// output, hold of the standby, analog control and latch.
+// uses-cert: stamp GOLD 25AE-E821-C5A3-4489
+struct CutRig : TouchRig {
+    /// The mailbox of the sleep timer the cut-off ends.
+    svc::SleepDesk desk{status};
+    /// The cut-off under test with the touch.
+    composition::BatteryCutoff cutoff{
+        {output, update, desk, asleep}, {dispatcher, control},
+        {domain.battery}};
+
+    /// A battery critical long enough, as the power side feeds it: the
+    /// cut-off holds, mutes and sends the off.
+    // uses-cert: stamp GOLD D55E-219C-2389-A3CF
+    void criticalFrom(core::Instant<core::ms> from)
+    {
+        const auto empty = power_test::onBattery(0);
+        cutoff.apply(empty, from);
+        cutoff.apply(empty, from + power::kBatteryHold);
+    }
+};
+
+}  // namespace
+
+/// A critical battery whose cut failed leaves the domain on and the radio
+/// held silent: a touch never lifts the hold nor powers anything, so the
+/// output stays shut (ascolto-a-batteria-critica.md, K2).
+// uses-cert: stamp GOLD 5032-5BAC-D345-73B2
+TEST(ButtonTouch, OnACriticalBatteryAfterAFailedCutATouchKeepsItShut)
+{
+    CutRig rig;
+    rig.control.log = &rig.log;
+    ASSERT_EQ(rig.toggle.onTap(kAsked), ToggleOutcome::TurnedOn);
+    rig.starter.tick(kSettled);
+    rig.control.broken = true;
+    rig.criticalFrom(kSettled);
+    const auto after = kSettled + power::kBatteryHold;
+    ASSERT_EQ(rig.control.state(after).state, power::AnalogState::On);
+    const int ons = rig.control.ons;
+    rig.log.clear();
+
+    EXPECT_NE(rig.toggle.onTap(after), ToggleOutcome::TurnedOn);
+    rig.quiet.tick(after + power::kQuietSettle);
+
+    EXPECT_EQ(std::ranges::count(rig.log, "unmute"), 0);
+    EXPECT_EQ(rig.control.ons, ons);
+    EXPECT_TRUE(rig.asleep.held);
+}
+
+/// Once the cut of a critical battery went through, a touch is refused
+/// with the word of the analog domain, battery_critical, the same as
+/// POST /api/analog/on (K2).
+// uses-cert: stamp GOLD E0BC-E8DA-EFCA-737F
+TEST(ButtonTouch, OnACriticalBatteryATouchSaysBatteryCritical)
+{
+    CutRig rig;
+    ASSERT_EQ(rig.toggle.onTap(kAsked), ToggleOutcome::TurnedOn);
+    rig.starter.tick(kSettled);
+    rig.criticalFrom(kSettled);
+    const auto after = kSettled + power::kBatteryHold;
+    ASSERT_EQ(rig.control.state(after).state, power::AnalogState::Off);
+    const int ons = rig.control.ons;
+
+    const auto outcome = rig.toggle.onTap(after);
+
+    EXPECT_EQ(button::wordOf(outcome), "battery_critical");
+    EXPECT_EQ(rig.control.ons, ons);
 }
