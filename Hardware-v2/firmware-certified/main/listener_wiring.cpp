@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F4C-EFB8-F225-9992
+// uses-cert: stamp-file GOLD 191B-94C5-F839-E8FA
 /// @file
 /// Composition of the ports of the routes: what the listener asks is brought
 /// to the radio and the DSP and recorded.
@@ -98,6 +98,19 @@ double decibelsOf(core::Level<core::ddB> level) noexcept
 bool isRadioBand(svc::AudioSource source) noexcept
 {
     return source == svc::AudioSource::Fm || source == svc::AudioSource::Dab;
+}
+
+/// Asks the selector for a source other than the one in force. That one is
+/// never asked again: a scene can leave the DSP on a source the selector
+/// refuses, and every profile would be refused.
+// uses-cert: stamp GOLD 8FA2-9D33-E0C5-96F1
+std::expected<void, api::PortFailure> askAnother(ListenerDesk& desk,
+    api::AudioSource asked, api::AudioSource inForce)
+{
+    if (asked == inForce) {
+        return {};
+    }
+    return desk.askSource(asked).transform_error(portFailureOf);
 }
 
 }  // namespace
@@ -246,7 +259,7 @@ RecordingAudio::profile() const
     return audio_.profile();
 }
 
-// uses-cert: stamp GOLD 2F06-5D4E-DCFB-0C59
+// uses-cert: stamp GOLD 8DF2-0621-EC4F-98C0
 std::expected<void, api::PortFailure> RecordingAudio::apply(
     const api::AudioProfileView& profile)
 {
@@ -267,7 +280,7 @@ std::expected<void, api::PortFailure> RecordingAudio::apply(
     if (moved) {
         desk_.volumeChosen(profile.master.leftDb);
     }
-    return desk_.askSource(profile.source).transform_error(portFailureOf);
+    return askAnother(desk_, profile.source, now->source);
 }
 
 // uses-cert: stamp GOLD 8BA5-B8A6-3FC6-D86F

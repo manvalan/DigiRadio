@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC0D-7E88-8D3E-11E2
+// uses-cert: stamp-file GOLD 8707-B42A-7BB2-5FDE
 /// @file
 /// Plays a change of scene so that it is never left applied in part.
 #pragma once
@@ -28,7 +28,7 @@ struct SceneMove {
 };
 
 /// The player with its way back. Not for use from two tasks.
-// uses-cert: stamp GOLD C324-6E15-C0B2-9482
+// uses-cert: stamp GOLD 6DC3-034C-67DF-894F
 class ScenePlayback {
 public:
     /// Uses the writers, which must outlive this object.
@@ -54,6 +54,13 @@ public:
     void reset() noexcept { undo_.reset(); }
 
 private:
+    /// Writes the reached gain once more, when one waits for it.
+    [[nodiscard]] std::expected<void, DspError> writeReachedAgain();
+
+    /// Plays the steps of the way back, noting where each gain comes to, so
+    /// that another attempt starts from there.
+    [[nodiscard]] std::expected<void, DspError> goBack();
+
     SceneStepPlayer player_;
     std::optional<SceneUndo> undo_;
 };

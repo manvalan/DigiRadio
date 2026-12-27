@@ -12,6 +12,7 @@ idf_component_register(SRCS
     "src/scene_transition.cpp"
     "src/scene_apply.cpp"
     "src/scene_rules.cpp"
+    "src/start_admission.cpp"
     "src/eq_curve.cpp"
     "src/curve_boost.cpp"
     "src/eq_designer.cpp"

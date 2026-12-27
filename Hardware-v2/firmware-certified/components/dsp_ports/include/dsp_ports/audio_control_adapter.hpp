@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 68C6-D2A4-982A-CC8A
+// uses-cert: stamp-file GOLD E68E-EF7C-DA38-F8D5
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 #pragma once
@@ -12,23 +12,26 @@
 #include "dsp/audio_settings.hpp"
 #include "dsp/audio_snapshot.hpp"
 #include "dsp_ports/sound_section.hpp"
+#include "svc/chosen_source.hpp"
 
 namespace dsp_ports {
 
 /// Reads the published status and commands the DSP task; the equalizer is the
 /// sound section's and the enhancement levels are those read from the chip,
-/// which a profile cannot change yet. It never touches the bus. A change of
-/// source is written with no mute around it and is not told to
-/// svc::SourceSelector.
-// uses-cert: stamp GOLD CB5E-D380-331C-6AF1
+/// which a profile cannot change yet. It never touches the bus. The source
+/// shown is the chosen one, not what the mixer has open. A change of source
+/// is written with no mute around it and is not told to svc::SourceSelector.
+// uses-cert: stamp GOLD ACD5-175D-86E0-0369
 class AudioControlAdapter final : public api::IAudioControl {
 public:
-    /// All three must outlive the adapter.
-    // uses-cert: stamp GOLD 5D50-F8B1-7180-36C4
+    /// All four must outlive the adapter.
+    // uses-cert: stamp GOLD CC12-0105-12FE-9C54
     AudioControlAdapter(dsp::AudioMailbox& mailbox,
                         const dsp::AudioSnapshot& snapshot,
-                        ISoundSection& sound) noexcept
-        : mailbox_(mailbox), snapshot_(snapshot), sound_(sound) {}
+                        ISoundSection& sound,
+                        const svc::IChosenSource& chosen) noexcept
+        : mailbox_(mailbox), snapshot_(snapshot), sound_(sound),
+          chosen_(chosen) {}
 
     /// The status published last: AnalogOff without the supply, NotBooted
     /// while the chip does not run, Unavailable when its audio is unknown.
@@ -57,6 +60,7 @@ private:
     dsp::AudioMailbox& mailbox_;
     const dsp::AudioSnapshot& snapshot_;
     ISoundSection& sound_;
+    const svc::IChosenSource& chosen_;
 };
 
 }  // namespace dsp_ports

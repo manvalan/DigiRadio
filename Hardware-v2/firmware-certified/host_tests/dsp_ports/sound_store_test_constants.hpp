@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 73BB-42F3-4E52-4FB1
+// uses-cert: stamp-file GOLD 3EF5-5FE0-1379-5778
 /// @file
 /// Values used by the tests of the sound stores.
 #pragma once
@@ -27,6 +27,9 @@ inline constexpr std::uint8_t kStrayByte = 90;
 
 /// Rounds of the test with two tasks.
 inline constexpr std::size_t kRounds = 200;
+
+/// Rounds of a radio nobody touches, each a whole write delay long.
+inline constexpr std::size_t kQuietRounds = 20;
 
 /// Instants of the changes and of the ticks, from the boot.
 inline constexpr core::Delay<core::ms> kStart{0};

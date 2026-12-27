@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C73-3200-2BBD-98BF
+// uses-cert: stamp-file GOLD 8DE2-165F-6E06-EDF8
 /// @file
 /// Writes the input strips of the v6 mixer and the headroom of their sum.
 #pragma once
@@ -17,7 +17,7 @@ namespace dsp::mixer {
 
 /// Writes InVol, InMute and MixHeadroom. It reads nothing back: the caller
 /// says which values the chip holds. The first error ends a command.
-// uses-cert: stamp GOLD F4C9-2B83-0BBD-F3C2
+// uses-cert: stamp GOLD 6B35-A5D2-4856-0BCE
 class InputStripWriter {
 public:
     /// Uses both, which must outlive this object.
@@ -34,8 +34,8 @@ public:
     [[nodiscard]] std::expected<void, DspError> write(MixerInput input,
         const InputStrip& held, const InputStrip& wanted);
 
-    /// Steps the gain of the input.
-    [[nodiscard]] std::expected<void, DspError> level(
+    /// Steps the gain of the input; a failure tells how far it came.
+    [[nodiscard]] std::expected<void, GlideFailure> level(
         MixerInput input, ChannelGain from, ChannelGain to);
 
     /// Writes the mute; a mute that closes is waited for.

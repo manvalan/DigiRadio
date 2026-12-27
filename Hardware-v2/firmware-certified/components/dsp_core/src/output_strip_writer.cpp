@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29CA-F269-725D-C630
+// uses-cert: stamp-file GOLD 9572-F740-7881-0A1C
 /// @file
 /// Writes the output strips of the v6 mixer.
 
@@ -27,25 +27,35 @@ std::array<std::int32_t, v6::kShippedOutMatrixBluetooth.size()> matrixWords(
             crossWord(cross.rightToRight).value()};
 }
 
+/// A failure that came no measurable way.
+// uses-cert: stamp GOLD A610-2777-0AF8-9696
+LevelFailure unreached(DspError cause)
+{
+    return {cause, std::nullopt};
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 45A3-4C2F-B82E-AD3D
-std::expected<void, DspError> OutputStripWriter::level(
+// uses-cert: stamp GOLD DB12-E6AA-B425-01EA
+std::expected<void, LevelFailure> OutputStripWriter::level(
     MixerOutput output, ChannelGain from, ChannelGain to)
 {
     if (output != MixerOutput::BtSpeaker) {
         std::array lanes{GainLane{
             kOutputVolumeCells[static_cast<std::size_t>(output)], from, to}};
-        return glide_.run(lanes);
+        return glide_.run(lanes).transform_error(
+            [](const GlideFailure& failure) {
+                return LevelFailure{failure.cause, failure.reached};
+            });
     }
     const auto volume = core::VolumeLevel::make(to.value());
     if (!volume) {
-        return std::unexpected(DspError::BadArgument);
+        return std::unexpected(unreached(DspError::BadArgument));
     }
-    return ports_.speaker.set(*volume);
+    return ports_.speaker.set(*volume).transform_error(unreached);
 }
 
-// uses-cert: stamp GOLD A60C-D02E-755F-71AD
+// uses-cert: stamp GOLD 99D1-CE9F-0E29-A668
 std::expected<void, DspError> OutputStripWriter::mute(
     MixerOutput output, MuteState state)
 {
@@ -53,7 +63,7 @@ std::expected<void, DspError> OutputStripWriter::mute(
         kOutputMuteCellsV6[static_cast<std::size_t>(output)], state);
 }
 
-// uses-cert: stamp GOLD 5B48-54AA-BA9C-B29F
+// uses-cert: stamp GOLD E1B6-C9C6-5BFD-B2CA
 std::expected<void, DspError> OutputStripWriter::routing(
     MixerOutput output, const StereoCross& cross)
 {

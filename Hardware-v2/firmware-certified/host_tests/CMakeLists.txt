@@ -908,6 +908,7 @@ add_library(dsp_core
   ../components/dsp_core/src/scene_transition.cpp
   ../components/dsp_core/src/scene_apply.cpp
   ../components/dsp_core/src/scene_rules.cpp
+  ../components/dsp_core/src/start_admission.cpp
   ../components/dsp_core/src/eq_curve.cpp
   ../components/dsp_core/src/curve_boost.cpp
   ../components/dsp_core/src/eq_designer.cpp
@@ -1041,12 +1042,14 @@ add_executable(dsp_core_tests
   dsp_core/mix_scene_tests.cpp
   dsp_core/headroom_rule_tests.cpp
   dsp_core/routing_matrix_tests.cpp
+  dsp_core/gain_glide_tests.cpp
   dsp_core/input_strip_writer_tests.cpp
   dsp_core/output_strip_writer_tests.cpp
   dsp_core/bypass_controls_tests.cpp
   dsp_core/after_download_tests.cpp
   dsp_core/scene_step_player_tests.cpp
   dsp_core/scene_playback_tests.cpp
+  dsp_core/scene_way_back_tests.cpp
   dsp_core/speaker_correction_writer_tests.cpp
   dsp_core/scene_desk_tests.cpp
   dsp_core/sound_restore_tests.cpp
@@ -1062,6 +1065,7 @@ add_executable(dsp_core_tests
   dsp_core/scene_output_tests.cpp
   dsp_core/scene_optical_tests.cpp
   dsp_core/scene_rules_tests.cpp
+  dsp_core/start_admission_tests.cpp
   dsp_core/scene_replay_tests.cpp
   dsp_core/eq_curve_tests.cpp
   dsp_core/curve_boost_tests.cpp
@@ -2246,11 +2250,13 @@ add_library(svc_source
   ../components/services/src/source_selector.cpp
   ../components/services/src/output_gate.cpp
   ../components/services/src/switch_policy.cpp
-  ../components/services/src/route_keeper.cpp)
+  ../components/services/src/route_keeper.cpp
+  ../components/services/src/source_selectability.cpp)
 target_include_directories(svc_source PUBLIC ../components/services/include)
 target_link_libraries(svc_source PUBLIC core radio_core)
 
 add_executable(source_selector_tests services/source_selector_tests.cpp
+  services/source_selectability_tests.cpp
   services/source_selector_leave_tests.cpp)
 target_link_libraries(source_selector_tests PRIVATE svc_source
   svc_playback GTest::gtest_main)
@@ -3123,8 +3129,10 @@ add_library(dsp_ports
   ../components/dsp_ports/src/equalizer_adapter.cpp
   ../components/dsp_ports/src/outputs_adapter.cpp
   ../components/dsp_ports/src/scene_mixer_adapter.cpp
+  ../components/dsp_ports/src/selectable_inputs.cpp
   ../components/dsp_ports/src/sound_desk_call.cpp
   ../components/dsp_ports/src/active_sound_keeper.cpp
+  ../components/dsp_ports/src/dsp_health_section.cpp
   ../components/dsp_ports/src/stored_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/ota_update_activity.cpp
@@ -3150,6 +3158,7 @@ add_executable(dsp_ports_tests
   dsp_ports/crossfade_timing_tests.cpp
   dsp_ports/command_timing_tests.cpp
   dsp_ports/dsp_diag_check_tests.cpp
+  dsp_ports/dsp_health_section_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
   dsp_ports/end_to_end_tests.cpp
   dsp_ports/level_meters_adapter_tests.cpp
@@ -3159,8 +3168,10 @@ add_executable(dsp_ports_tests
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/mixer_adapter_tests.cpp
   dsp_ports/sound_desk_adapter_tests.cpp
+  dsp_ports/selectable_inputs_tests.cpp
   dsp_ports/mix_scene_store_tests.cpp
   dsp_ports/active_sound_store_tests.cpp
+  dsp_ports/start_withheld_tests.cpp
   dsp_ports/stored_sound_tests.cpp
   dsp_ports/eq_preset_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp

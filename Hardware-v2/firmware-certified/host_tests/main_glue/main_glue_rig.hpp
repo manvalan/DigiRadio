@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C44-32A4-58C4-7F54
+// uses-cert: stamp-file GOLD 0A09-3DED-5D9F-5561
 /// @file
 /// The services as main/ composes them, over a fake board: DSP ports, tuner,
 /// NVS and clock. Every command is written down in one log.
@@ -33,7 +33,7 @@ inline std::string levelText(core::VolumeLevel volume)
 }
 
 /// The source ports of the DSP and the analog supply.
-// uses-cert: stamp GOLD F40B-E27F-7CE8-3FA9
+// uses-cert: stamp GOLD CBC0-B2CB-2711-9110
 class FakeDsp final : public svc::ISourceRoute,
                       public svc::IMute,
                       public svc::IVolume,
@@ -61,11 +61,14 @@ public:
         return {};
     }
 
-    /// Logs the unmute.
-    // uses-cert: stamp GOLD 54A8-4073-BBD2-733D
+    /// Logs the unmute, which fails while the test says so.
+    // uses-cert: stamp GOLD C74D-F4CD-728C-A9B0
     std::expected<void, svc::SourceError> unmute() override
     {
         log_.emplace_back("unmute");
+        if (unmuteFails) {
+            return std::unexpected(svc::SourceError::UnmuteFailed);
+        }
         return {};
     }
 
@@ -95,6 +98,8 @@ public:
 
     /// Whether the supply is on.
     bool on{false};
+    /// Whether an unmute fails.
+    bool unmuteFails{false};
     /// Volume calls still answered NotReady.
     int startingCalls{0};
 

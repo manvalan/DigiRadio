@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE1D-52FD-C1F2-798D
+// uses-cert: stamp-file GOLD 5790-C97C-5FA2-A05A
 /// @file
 /// Host tests of the writer of the v6 input strips.
 
@@ -66,14 +66,14 @@ TEST_F(InputStrips, ClosingAllTheWayNeverStepsMoreThanAllowed)
     EXPECT_TRUE(std::ranges::is_sorted(words, std::greater{}));
 }
 
-// uses-cert: stamp GOLD 1578-DB2C-67E8-E895
+// uses-cert: stamp GOLD 3FFC-A538-2D7A-267B
 TEST_F(InputStrips, TheFirstBusErrorEndsTheCommand)
 {
     chip_.bus.failOnCall(1);
     const auto done = writer_.level(MixerInput::Radio,
         stripGain(kStripUnity), stripGain(kStripClosed));
     ASSERT_FALSE(done);
-    EXPECT_EQ(done.error(), dsp::DspError::Spi);
+    EXPECT_EQ(done.error().cause, dsp::DspError::Spi);
     EXPECT_EQ(chip_.bus.writes().size(), 1);
 }
 

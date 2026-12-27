@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D51A-9BF7-C03F-0527
+// uses-cert: stamp-file GOLD 0FCA-5D75-D63A-3566
 /// @file
 /// Host tests of the translation between app profile and DSP values.
 
@@ -22,41 +22,45 @@ dsp::AudioSettings on(SourceIndex input)
     return {dsp_ports::test::kAskedDb, false, input};
 }
 
-/// The profile seen for this input with the sound of the program.
-// uses-cert: stamp GOLD E63A-BCBA-9652-13FB
-std::expected<api::AudioProfileView, PortFailure> seenOn(SourceIndex input)
+/// The profile seen with this chosen source and the sound of the program.
+// uses-cert: stamp GOLD DC62-5E4E-4462-5A9F
+api::AudioProfileView seenWith(svc::AudioSource chosen)
 {
     dsp_ports::FactorySound factory;
-    return dsp_ports::profileOf(on(input), *factory.current());
+    return dsp_ports::profileOf(on(SourceIndex::Radio), chosen,
+                                *factory.current());
 }
 
 }  // namespace
 
 /// Volume on both channels, source by name, the sound given.
-// uses-cert: stamp GOLD 2CEA-1A99-73FD-F1BC
+// uses-cert: stamp GOLD 2FFB-F445-CDE4-0FC3
 TEST(ProfileMapping, ShowsTheSettingsOfTheChip)
 {
     dsp_ports::SoundView sound;
     sound.eq.back().gainDb = dsp_ports::test::kOtherGainDb;
     sound.enhancements.bassLevel = dsp_ports::test::kSomeLevel;
-    const auto seen =
-        dsp_ports::profileOf(on(SourceIndex::Radio), sound);
-    ASSERT_TRUE(seen);
-    EXPECT_EQ(seen->source, AudioSource::Radio);
-    EXPECT_EQ(seen->master.leftDb, dsp_ports::test::kAskedDb);
-    EXPECT_EQ(seen->master.rightDb, dsp_ports::test::kAskedDb);
-    EXPECT_EQ(seen->eq.back().gainDb, dsp_ports::test::kOtherGainDb);
-    EXPECT_EQ(seen->enhancements.bassLevel, dsp_ports::test::kSomeLevel);
+    const auto seen = dsp_ports::profileOf(
+        on(SourceIndex::Radio), svc::AudioSource::Fm, sound);
+    EXPECT_EQ(seen.source, AudioSource::Radio);
+    EXPECT_EQ(seen.master.leftDb, dsp_ports::test::kAskedDb);
+    EXPECT_EQ(seen.master.rightDb, dsp_ports::test::kAskedDb);
+    EXPECT_EQ(seen.eq.back().gainDb, dsp_ports::test::kOtherGainDb);
+    EXPECT_EQ(seen.enhancements.bassLevel, dsp_ports::test::kSomeLevel);
 }
 
-/// The three inputs with a name, both ways; the ESP32 input has none.
-// uses-cert: stamp GOLD 85BA-B17A-472B-C93D
+/// Every chosen source has its name, and every name its input.
+// uses-cert: stamp GOLD CF87-F25D-C338-C500
 TEST(ProfileMapping, NamesTheInputs)
 {
-    EXPECT_EQ(seenOn(SourceIndex::Bluetooth)->source,
-              AudioSource::Bluetooth);
-    EXPECT_EQ(seenOn(SourceIndex::Beep)->source, AudioSource::Beep);
-    EXPECT_EQ(seenOn(SourceIndex::Esp32).error(), PortFailure::Unavailable);
+    for (const auto& [chosen, shown] :
+         {std::pair{svc::AudioSource::Fm, AudioSource::Radio},
+          std::pair{svc::AudioSource::Dab, AudioSource::Radio},
+          std::pair{svc::AudioSource::Bluetooth, AudioSource::Bluetooth},
+          std::pair{svc::AudioSource::Esp32, AudioSource::Esp32},
+          std::pair{svc::AudioSource::Beep, AudioSource::Beep}}) {
+        EXPECT_EQ(seenWith(chosen).source, shown);
+    }
     EXPECT_EQ(dsp_ports::inputOf(AudioSource::Radio), SourceIndex::Radio);
     EXPECT_EQ(dsp_ports::inputOf(AudioSource::Bluetooth),
               SourceIndex::Bluetooth);
@@ -91,13 +95,13 @@ TEST(ProfileMapping, MapsTheFailures)
 }
 
 /// A silent chip is shown as -96 dB, which the app draws as zero.
-// uses-cert: stamp GOLD FD5C-7153-1FFD-2836
+// uses-cert: stamp GOLD 70E6-E687-16DF-EB73
 TEST(ProfileMapping, ShowsSilenceAsTheBottomOfTheRange)
 {
     using namespace dsp_ports::test;
     const auto seen = dsp_ports::profileOf(
-        {kChipSilenceDb, false, SourceIndex::Radio}, {});
-    ASSERT_TRUE(seen);
-    EXPECT_EQ(seen->master.leftDb, kShownSilenceDb);
-    EXPECT_EQ(seen->master.rightDb, kShownSilenceDb);
+        {kChipSilenceDb, false, SourceIndex::Radio}, svc::AudioSource::Fm,
+        {});
+    EXPECT_EQ(seen.master.leftDb, kShownSilenceDb);
+    EXPECT_EQ(seen.master.rightDb, kShownSilenceDb);
 }

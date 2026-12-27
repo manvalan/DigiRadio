@@ -1,12 +1,14 @@
-// uses-cert: stamp-file GOLD 333E-6171-8BEB-FA03
+// uses-cert: stamp-file GOLD FCBB-8EB4-D22F-C9A2
 /// @file
 /// Carries out on the program the steps of a change of v6 scene.
 #pragma once
 
 #include <expected>
+#include <optional>
 #include <span>
 
 #include "dsp/dsp_error.hpp"
+#include "dsp/gain_glide.hpp"
 #include "dsp/input_strip_writer.hpp"
 #include "dsp/mix_scene.hpp"
 #include "dsp/output_power_port.hpp"
@@ -27,16 +29,19 @@ struct SceneWriters {
 };
 
 /// The step that could not be carried out, and why.
-// uses-cert: stamp GOLD DAE4-1ED7-FD2F-50FD
+// uses-cert: stamp GOLD 53C4-0A5E-41EA-78B3
 struct StepFailure {
     /// The step; those before it were written, those after it were not.
     SceneStep step;
     /// The error.
     DspError cause;
+    /// How far the gain came; only a failed level step has one, and not
+    /// that of the speaker.
+    std::optional<ReachedGain> reached;
 };
 
 /// Plays the steps of scene::transition() in their order.
-// uses-cert: stamp GOLD 3630-15DE-C31B-7268
+// uses-cert: stamp GOLD 463D-62F4-617D-8FE9
 class SceneStepPlayer {
 public:
     /// Uses the writers.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2555-F9CD-7FE1-7F5B
+// uses-cert: stamp-file GOLD 24FC-DB0B-270B-5666
 /// @file
 /// One period of the DSP task.
 
@@ -236,13 +236,13 @@ void DspTaskTick::publish()
 }
 
 /// What the optical output is known to be, a refusal to switch it on first.
-// uses-cert: stamp GOLD E363-E803-7E22-25EE
+// uses-cert: stamp GOLD 5474-C63F-A62D-BD62
 void DspTaskTick::publishOptical(const PlayingSound& playing)
 {
     const mixer::ToslinkPower* optical = ports_.sounds.optical;
     std::optional<mixer::OpticalState> known =
         optical != nullptr ? std::optional{optical->state()} : std::nullopt;
-    if (playing.opticalRefused) {
+    if (playing.optical.refused) {
         known = mixer::OpticalState::Refused;
     }
     ports_.snapshot.publishOptical(known);

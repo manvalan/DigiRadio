@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3EA-E151-F789-76A9
+// uses-cert: stamp-file GOLD D29A-CDD1-9D70-193D
 /// @file
 /// Host tests of the player of the steps of a v6 scene.
 
@@ -136,6 +136,60 @@ TEST_F(ScenePlayer, ABusErrorEndsThePlayAtThatStep)
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error().step, steps.front());
     EXPECT_EQ(chip_.bus.writes().size(), 1);
+}
+
+// uses-cert: stamp GOLD FE89-48CB-4574-3942
+class SceneStepPlayer : public ScenePlayer {
+protected:
+    /// Plays the one level step with a transfer that fails.
+    // uses-cert: stamp GOLD 9FFC-68D5-5E4D-EA71
+    std::optional<dsp::mixer::ReachedGain> reachedBy(
+        const scene::SceneStep& step, std::size_t transfer)
+    {
+        chip_.bus.failOnCall(transfer);
+        const auto done = player_.play(radioScene(), Steps{step});
+        EXPECT_FALSE(done);
+        return done ? std::nullopt : done.error().reached;
+    }
+
+    /// The last word loaded into that cell.
+    // uses-cert: stamp GOLD 2AC4-7933-7E97-8B4C
+    std::int32_t lastOf(std::uint16_t cell) const
+    {
+        return wordsOf(chip_.bus, cell).back();
+    }
+};
+
+// uses-cert: stamp GOLD 2978-9FBF-9761-312D
+TEST_F(SceneStepPlayer, AFailedLevelStepCarriesTheGainReached)
+{
+    const auto input = reachedBy(
+        scene::WriteInputLevel{MixerInput::Radio, stripGain(kStripClosed)},
+        (kGlideMiddleStep - 1) * kBusWritesOnePairStep + 1);
+    ASSERT_TRUE(input);
+    EXPECT_EQ(wordAt(input->lastWritten.value()),
+        lastOf(dsp::addressOf(v6::kCellInVolRadioLeft)));
+}
+
+// uses-cert: stamp GOLD 5F8D-DE23-46F6-0EC3
+TEST_F(SceneStepPlayer, AFailedOutputLevelStepCarriesTheGainReached)
+{
+    const auto output = reachedBy(
+        scene::WriteOutputLevel{MixerOutput::Esp32, stripGain(kStripClosed)},
+        (kGlideMiddleStep - 1) * kBusWritesTwoCells + 1);
+    ASSERT_TRUE(output);
+    EXPECT_EQ(wordAt(output->lastWritten.value()),
+        lastOf(dsp::addressOf(v6::kCellOutVolEsp32Left)));
+}
+
+// uses-cert: stamp GOLD F165-B5D6-7DD1-FCE6
+TEST_F(SceneStepPlayer, AFailedStepThatMovesNoMeasuredGainCarriesNone)
+{
+    EXPECT_FALSE(reachedBy(
+        scene::WriteOutputMute{MixerOutput::Esp32, MuteState::Muted}, 1));
+    speaker_.answer = std::unexpected(dsp::DspError::Busy);
+    EXPECT_FALSE(reachedBy(scene::WriteOutputLevel{
+        MixerOutput::BtSpeaker, stripGain(kStripMinus6)}, 0));
 }
 
 }  // namespace

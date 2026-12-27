@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 5906-81F7-FE2F-EF98
+// uses-cert: stamp-file GOLD 7A7C-322D-E3E2-C6D5
 /// @file
 /// Writes the output strips of the v6 mixer. Their power is not its job.
 #pragma once
 
 #include <expected>
+#include <optional>
 
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_error.hpp"
@@ -27,9 +28,19 @@ struct OutputStripPorts {
     ISpeakerLevel& speaker;
 };
 
+/// Why an output was not taken to a gain.
+// uses-cert: stamp GOLD A23A-25C7-8C9C-C881
+struct LevelFailure {
+    /// The error.
+    DspError cause;
+    /// How far the glide came; none for the speaker, whose owner moves it
+    /// and does not tell, and for what is no gain.
+    std::optional<ReachedGain> reached;
+};
+
 /// Writes level, mute and matrix of an output. It reads nothing back. The
 /// first error ends a command.
-// uses-cert: stamp GOLD 2F8E-2307-4D14-5E38
+// uses-cert: stamp GOLD A209-E1E0-6D47-3B28
 class OutputStripWriter {
 public:
     /// Uses the ports.
@@ -40,7 +51,7 @@ public:
     /// Takes the output to a gain. The speaker goes to its owner, which
     /// knows where it is; a gain outside core::VolumeRange is a bad
     /// argument. The others are stepped from the gain they hold.
-    [[nodiscard]] std::expected<void, DspError> level(
+    [[nodiscard]] std::expected<void, LevelFailure> level(
         MixerOutput output, ChannelGain from, ChannelGain to);
 
     /// Writes the mute; a mute that closes is waited for.
