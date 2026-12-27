@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A251-B363-8F1B-42C5
+// uses-cert: stamp-file GOLD 606E-6278-0378-C7EC
 /// @file
 /// Passes 4 to 6 of the wake sequence.
 
@@ -8,17 +8,17 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 7921-BF80-B4D0-1DCB
-WakeResult WakeOpening::advance(WakePhase phase, const WakeTurn& turn)
+// uses-cert: stamp GOLD F614-4289-C7BE-948F
+WakeResult WakeOpening::advance(WakePhase phase)
 {
     if (phase == WakePhase::Resume) {
         ports_.ramp.cancel();
         return WakeStep::Next;
     }
-    return phase == WakePhase::Volume ? lower() : wake(turn);
+    return phase == WakePhase::Volume ? lower() : wake();
 }
 
-// uses-cert: stamp GOLD 4FDE-9F71-7D0C-B336
+// uses-cert: stamp GOLD 74F3-BD5E-1BDD-B01B
 WakeResult WakeOpening::lower() const
 {
     const auto level = ports_.sound.volume();
@@ -32,10 +32,10 @@ WakeResult WakeOpening::lower() const
                                                     : WakeStep::Again;
 }
 
-// uses-cert: stamp GOLD BE27-7BF5-A20A-F7B3
-WakeResult WakeOpening::wake(const WakeTurn& turn) const
+// uses-cert: stamp GOLD B8D3-3825-19B0-325B
+WakeResult WakeOpening::wake() const
 {
-    if (!ports_.wake.wake(turn.target, turn.now)) {
+    if (!ports_.wake.wake()) {
         return std::unexpected(AlarmOutcome::WakeRefused);
     }
     return WakeStep::Next;
