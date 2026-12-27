@@ -1,9 +1,12 @@
-// uses-cert: stamp-file GOLD 24E3-9355-60F1-E06E
+// uses-cert: stamp-file GOLD 42AE-5AF0-A1CE-ADE5
 /// @file
 /// Host tests of the port of POWER_UP and of the injection over the trial
 /// objects of the radio: adopt, the fallback, choose and clear.
 
 #include <gtest/gtest.h>
+
+#include <array>
+#include <optional>
 
 #include "crystal_values.hpp"
 #include "radio_api/trial_boot_adapter.hpp"
@@ -35,7 +38,63 @@ api::TrialPowerUpValues runBiasOnly(std::uint8_t runBias)
     return values;
 }
 
+/// Each value of a trial alone, with a byte apart from the factory one.
+const std::array<api::TrialPowerUpValues, tc::kValueCount> kEachValue{{
+    {.ibias = tc::kBias},
+    {.ibiasRun = tc::kRunBias},
+    {.ctun = tc::kTrim},
+    {.trSize = tc::kTrSize},
+    {.arg9 = tc::kArg9},
+}};
+
+/// The values of the trial put over the ones of the base.
+// uses-cert: stamp GOLD 3A62-0C7C-DC1F-B30B
+api::TrialPowerUpValues over(const api::TrialPowerUpValues& base,
+                             const api::TrialPowerUpValues& trial)
+{
+    return {trial.ibias.or_else([&] { return base.ibias; }),
+            trial.ibiasRun.or_else([&] { return base.ibiasRun; }),
+            trial.ctun.or_else([&] { return base.ctun; }),
+            trial.trSize.or_else([&] { return base.trSize; }),
+            trial.arg9.or_else([&] { return base.arg9; })};
+}
+
+/// Expects the five values seen to be the ones expected.
+// uses-cert: stamp GOLD 5AB5-55E2-E1AC-DD88
+void expectSameValues(const api::TrialPowerUpValues& seen,
+                      const api::TrialPowerUpValues& expected)
+{
+    EXPECT_EQ(seen.ibias, expected.ibias);
+    EXPECT_EQ(seen.ibiasRun, expected.ibiasRun);
+    EXPECT_EQ(seen.ctun, expected.ctun);
+    EXPECT_EQ(seen.trSize, expected.trSize);
+    EXPECT_EQ(seen.arg9, expected.arg9);
+}
+
+/// Adopting one value changes that value alone, pending and at next boot.
+// uses-cert: stamp GOLD 484C-E247-9B88-BCBB
+void expectOnlyItChanges(const api::TrialPowerUpValues& one)
+{
+    BootAdapterRig rig;
+    const api::TrialPowerUpValues factory = rig.adapter.powerUp().factory;
+    ASSERT_TRUE(rig.adapter.adopt(one));
+    const api::TrialPowerUpView view = rig.adapter.powerUp();
+    expectSameValues(view.pending, one);
+    expectSameValues(view.next, over(factory, one));
+}
+
 }  // namespace
+
+/// Each value adopted alone lands in its own place and in no other.
+// uses-cert: stamp GOLD 59ED-F79E-9EE6-6336
+TEST(TrialBootAdapter, EachValueLandsInItsOwnPlace)
+{
+    for (const api::TrialPowerUpValues& one : kEachValue) {
+        SCOPED_TRACE(testing::PrintToString(one.ibias) +
+                     testing::PrintToString(one.ibiasRun));
+        expectOnlyItChanges(one);
+    }
+}
 
 /// Adopted values reach the next boot and add to the pending ones.
 // uses-cert: stamp GOLD 4080-1086-85C3-A4DC
