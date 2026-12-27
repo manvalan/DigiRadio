@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A42C-FD14-5118-F7C1
+// uses-cert: stamp-file GOLD 497D-2166-633B-6862
 /// @file
 /// Characterization of the DAB list the radio task publishes, while a scan
 /// reads an ensemble and after LoadServices.
@@ -52,14 +52,15 @@ TEST(RadioTaskList, PublishesTheEnsembleTheScanReads)
     EXPECT_EQ(scanned(rig), radio_test::kFullServices);
 }
 
-// uses-cert: stamp GOLD CFF6-F02F-4DF8-A0B0
+// uses-cert: stamp GOLD 68DA-1F35-E9AA-9206
 TEST(RadioTaskList, PublishesTheServicesItLoads)
 {
     DabTaskRig rig;
     const auto channel =
         *radio::DabChannel::fromIndex(radio_test::kFirstChannel);
     ASSERT_TRUE(rig.call(command::Boot{radio::Band::Dab}));
-    ASSERT_TRUE(rig.call(command::TuneDab{channel}));
+    ASSERT_TRUE(rig.call(
+        command::TuneDab{channel, radio::TuneOrigin::Person}));
 
     ASSERT_TRUE(rig.call(command::LoadServices{}));
 

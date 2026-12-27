@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB7C-AF32-7EA1-0F81
+// uses-cert: stamp-file GOLD D9B7-3C33-63A5-0448
 /// @file
 /// Host tests of the front end switch (0x1712) across band changes: every
 /// boot of a band leaves the chip with the value of that band.
@@ -17,15 +17,17 @@
 namespace {
 
 /// The tune of the band, from cold or from the other band.
-// uses-cert: stamp GOLD 2BC2-C9FF-908B-B570
+// uses-cert: stamp GOLD 8BB2-511A-E0A2-B8C4
 radio::RadioCommand tuneTo(radio::Band band)
 {
     if (band == radio::Band::Fm) {
         return radio::command::TuneFm{
-            *radio_test::fmAt(radio_test::kMidKhz)};
+            *radio_test::fmAt(radio_test::kMidKhz),
+            radio::TuneOrigin::Person};
     }
     return radio::command::TuneDab{
-        *radio::DabChannel::fromIndex(radio_test::kLastIndex)};
+        *radio::DabChannel::fromIndex(radio_test::kLastIndex),
+        radio::TuneOrigin::Person};
 }
 
 /// A radio service whose chip keeps the properties written to it.
