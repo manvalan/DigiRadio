@@ -29,7 +29,7 @@ struct SleepFactsPorts {
 };
 
 /// Reads every fact from its owner. Any task may ask; it changes nothing.
-// uses-cert: stamp GOLD 7B1F-5DC6-16E0-849B
+// uses-cert: stamp GOLD 3341-06FB-B1AB-ABA1
 class SleepFactsSource final : public power::ISleepFacts {
 public:
     /// Takes the ports; reads nothing yet.
