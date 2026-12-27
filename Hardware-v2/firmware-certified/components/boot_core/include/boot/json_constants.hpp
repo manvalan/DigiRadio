@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8C3-94D6-B1F8-20C8
+// uses-cert: stamp-file GOLD BC93-3445-550D-17EE
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -52,6 +52,20 @@ constexpr char kJsonWifiStateConnecting[] = "connecting";
 
 /// Wi-Fi state value when there are no credentials to join with.
 constexpr char kJsonWifiStateNoCredentials[] = "no_credentials";
+
+/// Member with the network stack and its failed starts.
+constexpr char kJsonNetworkField[] = "network";
+
+/// Member of "network" with the state of the stack.
+constexpr char kJsonStackField[] = "stack";
+
+/// Member of "network" with the failed starts of this boot.
+constexpr char kJsonStackAttemptsField[] = "stack_attempts";
+
+/// Values of the state of the stack.
+constexpr char kJsonStackStarted[] = "started";
+constexpr char kJsonStackFailed[] = "failed";
+constexpr char kJsonStackRetrying[] = "retrying";
 
 /// Wi-Fi state value when the network stack did not start.
 constexpr char kJsonWifiStateStackError[] = "stack_error";
@@ -304,6 +318,7 @@ constexpr char kJsonBleTransportFailed[] = "transport_failed";
 constexpr char kJsonBleRunning[] = "running";
 constexpr char kJsonBleLocked[] = "locked";
 constexpr char kJsonBleStopped[] = "stopped";
+constexpr char kJsonBleNoEventLoop[] = "no_event_loop";
 
 /// Name of the member with the state of the Bluetooth module.
 constexpr char kJsonBtField[] = "bt";

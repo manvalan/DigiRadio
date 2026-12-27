@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6D3-D49D-C4FC-F62B
+// uses-cert: stamp-file GOLD D7E6-D524-A1D6-D614
 /// @file
 /// Host tests of the sound read at start-up and of the record kept of it.
 
@@ -43,14 +43,14 @@ struct Records {
 };
 
 /// What a factory sound plays.
-// uses-cert: stamp GOLD 2A29-3B44-680E-A787
+// uses-cert: stamp GOLD 5FE5-F8C8-7077-B272
 dsp::PlayingSound factoryPlaying()
 {
     return {dsp::mixer::factoryScene(FactoryScene::Bluetooth),
         dsp::mixer::SceneId{FactoryScene::Bluetooth},
         dsp::MixerInput::Bluetooth,
         dsp::factoryCurve(dsp::FactoryPreset::Rock),
-        dsp::PresetId{dsp::FactoryPreset::Rock}, OutputPower::On};
+        dsp::PresetId{dsp::FactoryPreset::Rock}, {OutputPower::On}};
 }
 
 }  // namespace
@@ -271,7 +271,7 @@ TEST(ActiveSoundKeeper, ASoundPublishedAfterTheRecoveryDoesNotReplaceIt)
     EXPECT_EQ(bench.records.store.state().writes, 0);
 }
 
-// uses-cert: stamp GOLD 2180-FC27-5E46-5C93
+// uses-cert: stamp GOLD 17BE-9EEE-6436-8ED8
 TEST(ActiveSoundKeeper, AChangeAfterTheRecoveryIsSaved)
 {
     UnreadRecord bench;
@@ -279,7 +279,7 @@ TEST(ActiveSoundKeeper, AChangeAfterTheRecoveryIsSaved)
     bench.keeper.tick(at(kStart));
     bench.recover();
     auto changed = factoryPlaying();
-    changed.optical = OutputPower::Off;
+    changed.optical.wanted = OutputPower::Off;
     bench.snapshot.publishSound(changed);
     bench.settle();
     EXPECT_EQ(bench.records.store.state().writes, 1);

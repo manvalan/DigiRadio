@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0810-BF5D-6B68-E570
+// uses-cert: stamp-file GOLD 0C81-FF06-09E9-867F
 /// @file
 /// What the BOOT button says after the boot: its edges, the gestures read
 /// from them and what a touch did.
@@ -61,6 +61,19 @@ enum class ToggleOutcome : std::uint8_t {
     Failed,
     /// Refused: a critical battery holds the radio off.
     RefusedBattery,
+    /// The radio held in standby by the app was asked to play.
+    Woke,
+    /// Refused: the sound is held by a cut that did not finish, so the
+    /// standby stays.
+    RefusedHeld,
+};
+
+/// Why the standby of the app was not left.
+enum class WakeRefusal : std::uint8_t {
+    /// The sound is held for another reason: the radio stays silent.
+    SoundHeld,
+    /// The standby could not be left for any other reason.
+    Failed,
 };
 
 }  // namespace button

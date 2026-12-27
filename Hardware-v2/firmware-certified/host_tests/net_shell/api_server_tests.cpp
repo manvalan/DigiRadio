@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF9E-DE04-0243-072B
+// uses-cert: stamp-file GOLD 0C81-80B7-D2FD-0938
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -327,6 +327,21 @@ TEST_F(ApiServerTest, ARefusedRegistrationIsListenFailed)
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), boot::BootError::ListenFailed);
     EXPECT_TRUE(http_.state.routes.empty());
+}
+
+/// A start that was refused half way resumes at the refused row: a row
+/// already registered is not asked twice, which the server would refuse.
+// uses-cert: stamp GOLD 5BD2-961A-7CF1-CC75
+TEST_F(ApiServerTest, AFailedStartResumesAtTheRefusedRow)
+{
+    http_.state.faults.routeSlots = net_shell_test::kRoutesBeforeRefusal;
+    ASSERT_FALSE(server_.start().has_value());
+    http_.state.faults.routeSlots.reset();
+
+    ASSERT_TRUE(server_.start().has_value());
+    ASSERT_TRUE(server_.start().has_value());
+
+    EXPECT_EQ(http_.state.routes.size(), api::kApiRouteCount);
 }
 
 // uses-cert: stamp GOLD 7A6F-A0DA-B0B8-79AA

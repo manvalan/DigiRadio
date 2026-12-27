@@ -21,4 +21,5 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     INCLUDE_DIRS "include"
     REQUIRES boot_core commands diag_api diag_core net_api net_shell radio_core
         platform_core power_core storage_core services services_compose
+        button_core
     PRIV_REQUIRES esp_app_format esp_hw_support)
