@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E70C-F9BF-4F8D-67CC
+// uses-cert: stamp-file GOLD E98D-E815-84E6-528B
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -38,6 +38,9 @@
 #include "radio/service_list_box.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/slide_collector.hpp"
+#include "radio/slide_health.hpp"
+#include "radio/slide_health_box.hpp"
+#include "radio/slide_health_feed.hpp"
 #include "radio/slide_presenter.hpp"
 #include "radio/slide_shelf.hpp"
 #include "radio/unknown_dab_time.hpp"
@@ -227,8 +230,23 @@ struct RadioFollowing {
     radio::FollowController controller;
 };
 
+/// The health of the slideshow: the box the other tasks read and what the
+/// radio task publishes into it.
+// uses-cert: stamp GOLD 2A6B-A3C8-3A27-7139
+struct RadioSlideHealth {
+    /// Over the counters of the collector, which must outlive it, and where
+    /// the pictures are kept.
+    RadioSlideHealth(const radio::SlideCounters& counters,
+                     radio::SlideMemoryState memory);
+
+    /// The health as last published, readable from any task.
+    radio::SlideHealthBox box;
+    /// What the task publishes into the box.
+    radio::SlideHealthFeed feed;
+};
+
 /// The slideshow: what fills the shelf.
-// uses-cert: stamp GOLD 4B43-46CD-FD7A-1B42
+// uses-cert: stamp GOLD CD2A-0838-1FEB-5639
 struct RadioSlides {
     /// Over the shelf of the composition, which may be none, and the clock
     /// of the pauses.
@@ -246,6 +264,8 @@ struct RadioSlides {
     radio::SlideCounters counters{};
     /// Assembly of the data groups.
     radio::SlideCollector collector;
+    /// The health of the slideshow and what publishes it.
+    RadioSlideHealth health;
 };
 
 /// The data of the DAB service on air.
@@ -309,12 +329,14 @@ struct RadioScanFront {
 };
 
 /// The ports that only read what the radio left.
-// uses-cert: stamp GOLD 3BB3-7AC2-C968-A376
+// uses-cert: stamp GOLD C666-DC2E-7A7E-488E
 struct RadioReaders {
     /// The reception and its score.
     radio_api::SignalMeterAdapter signal;
     /// The pictures of the slideshow.
     radio_api::SlideStoreAdapter slides;
+    /// The health of the slideshow, as the radio task last published it.
+    const radio::ISlideHealthSource& slideHealth;
 };
 
 /// The ports of the HTTP layer besides the scans.
@@ -344,7 +366,7 @@ struct FrontSeams {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD D971-E12C-4311-4C52
+// uses-cert: stamp GOLD CA6A-5BB6-1805-59A3
 struct RadioFront {
     /// Over the service and the seams of the board.
     RadioFront(radio::RadioService& service, RadioPace& pace,

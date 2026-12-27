@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 9200-EF5E-1409-1F7F
+// uses-cert: stamp-file GOLD 37B0-8858-7F54-71FE
 /// @file
-/// The "radio_slides" section.
+/// The "slides" part.
 
 #include "radio_health/slide_health_section.hpp"
 
@@ -11,20 +11,20 @@
 
 namespace radio_health {
 
-// uses-cert: stamp GOLD F2F9-02C8-A49C-3347
+// uses-cert: stamp GOLD 4120-69A2-A5E4-5599
 SlideHealthSection::SlideHealthSection(
     const radio::ISlideHealthSource& slides) noexcept
     : slides_(slides)
 {
 }
 
-// uses-cert: stamp GOLD 08AB-D4EA-5412-F232
+// uses-cert: stamp GOLD 9A39-5F59-9DE0-6D07
 boot::SectionName SlideHealthSection::name() const
 {
-    return boot::SectionName::fixed(kSlidesSectionName);
+    return boot::SectionName::fixed(kSlidesPartName);
 }
 
-// uses-cert: stamp GOLD F5AF-B5F5-1C94-5ADD
+// uses-cert: stamp GOLD 9D0C-CCB5-7315-C61D
 std::optional<boot::SectionValue> SlideHealthSection::renderValue() const
 {
     const radio::SlideHealth health = slides_.slides();

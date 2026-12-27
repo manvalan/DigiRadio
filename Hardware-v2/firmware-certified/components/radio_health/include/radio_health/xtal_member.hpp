@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 11DF-B74B-E335-09F3
+// uses-cert: stamp-file GOLD 416D-2813-7571-04E3
 /// @file
-/// The "xtal" member of the radio object.
+/// The "xtal" part of "radio_extra".
 #pragma once
 
 #include <string>

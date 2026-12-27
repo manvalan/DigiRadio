@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF57-E0B8-9CB8-3472
+// uses-cert: stamp-file GOLD CC59-E4E5-58DF-BF27
 /// @file
 /// Names of the members and values of the "store" object. They are short.
 #pragma once
@@ -11,7 +11,7 @@
 
 namespace radio_health {
 
-/// Member of the radio object that holds the store.
+/// Name of the part of "radio_extra" that holds the store.
 constexpr char kStoreField[] = "store";
 
 /// Member with the state of the store.

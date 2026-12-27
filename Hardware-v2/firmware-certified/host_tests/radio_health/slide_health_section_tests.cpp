@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 46F0-E335-B549-39B7
+// uses-cert: stamp-file GOLD 3085-B867-C7B6-557F
 /// @file
-/// Host tests of the "radio_slides" section of the health card.
+/// Host tests of the "slides" part of the health group "radio_extra".
 
 #include <gtest/gtest.h>
 
@@ -8,9 +8,8 @@
 #include <limits>
 #include <string>
 
-#include "boot/health_render.hpp"
-#include "boot/health_section_constants.hpp"
-#include "boot/health_sections.hpp"
+#include "boot/group_health_section.hpp"
+#include "boot/health_group_constants.hpp"
 #include "radio/slide_health_box.hpp"
 #include "radio_health/slide_health_constants.hpp"
 #include "radio_health/slide_health_section.hpp"
@@ -34,13 +33,13 @@ void publish(radio::SlideHealthBox& box, radio::SlideMemoryState memory,
 
 }  // namespace
 
-/// The section reads as the slides of the radio.
-// uses-cert: stamp GOLD FD5C-7949-2568-C435
-TEST(SlideHealthSection, IsTheRadioSlidesMember)
+/// The part reads as the slides of the radio.
+// uses-cert: stamp GOLD BBB7-ED1F-B2AA-6B6E
+TEST(SlideHealthSection, IsTheSlidesPart)
 {
     const radio::SlideHealthBox box;
     const radio_health::SlideHealthSection section(box);
-    EXPECT_EQ(section.name().text(), "radio_slides");
+    EXPECT_EQ(section.name().text(), "slides");
 }
 
 /// Before the radio publishes: no memory, nothing counted.
@@ -85,8 +84,8 @@ TEST(SlideHealthSection, NamesEveryMemoryState)
               static_cast<std::size_t>(radio::SlideMemoryState::None) + 1);
 }
 
-/// The widest counters keep the object far within the limit of a section.
-// uses-cert: stamp GOLD 2B94-1BEB-54E9-E454
+/// The widest counters keep the member within its share of the group.
+// uses-cert: stamp GOLD 2AC4-95DD-4673-B700
 TEST(SlideHealthSection, FitsTheLimitAtItsLongest)
 {
     radio::SlideHealthBox box;
@@ -95,22 +94,22 @@ TEST(SlideHealthSection, FitsTheLimitAtItsLongest)
     const auto value = radio_health::SlideHealthSection(box).renderValue();
     ASSERT_TRUE(value.has_value());
     EXPECT_EQ(value->text(), kWidestSlides);
-    EXPECT_LE(value->text().size(), boot::kMaxHealthSectionBytes);
+    const std::string member =
+        std::string(R"("slides":)") + std::string(value->text());
+    EXPECT_LE(member.size(), boot::kSlidesPartBytes);
 }
 
-/// The card writes it as its own member.
-// uses-cert: stamp GOLD 2892-D8F4-B703-B097
-TEST(SlideHealthSection, IsWrittenInTheCard)
+/// A group writes it as its part.
+// uses-cert: stamp GOLD 566A-ECDA-F4C5-FEE9
+TEST(SlideHealthSection, IsWrittenInAGroup)
 {
     radio::SlideHealthBox box;
     publish(box, radio::SlideMemoryState::Psram, {});
     const radio_health::SlideHealthSection section(box);
-    const std::array<const boot::IHealthSection*, 1> list{&section};
-    const auto sections = boot::HealthSections::create(list);
-    ASSERT_TRUE(sections.has_value());
-    const std::string card = boot::renderHealth(
-        boot::HealthReport{}, boot::BuildInfo{}, *sections);
-    EXPECT_NE(
-        card.find(R"("radio_slides":{"memory":"psram","shown":0,)"),
-        std::string::npos);
+    const std::array<const boot::IHealthSection*, 1> parts{&section};
+    const auto group = boot::GroupHealthSection::make(
+        boot::SectionName::fixed("radio_extra"), parts);
+    ASSERT_TRUE(group.has_value());
+    EXPECT_EQ(boot_test::textOf(group->renderValue()),
+              R"({"slides":{"memory":"psram","shown":0,"dropped":0}})");
 }

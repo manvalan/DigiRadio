@@ -1,34 +1,18 @@
-// uses-cert: stamp-file GOLD EED8-873C-117F-E8B6
+// uses-cert: stamp-file GOLD 8DEE-2B7C-2A40-D539
 /// @file
 /// Tests of the "xtal" member and of the room it takes in the card.
 
 #include <gtest/gtest.h>
 
+#include <string>
+
 #include "../radio_core/xtal_record_values.hpp"
+#include "boot/health_group_constants.hpp"
 #include "boot/health_section_constants.hpp"
 #include "radio_health/health_member.hpp"
 #include "radio_health/xtal_member.hpp"
+#include "longest_radio_health.hpp"
 #include "xtal_member_values.hpp"
-
-namespace {
-
-/// A powered DAB radio with every value at its longest.
-// uses-cert: stamp GOLD 9261-854C-DD0F-1353
-radio::RadioHealth fullestRadio()
-{
-    radio::RadioHealth health{};
-    health.analog = radio::AnalogSupply::On;
-    health.chip = radio_health_test::kLongestBoot;
-    health.dab = radio::DabSignal{};
-    health.lastError = radio::RadioError::ImageCorrupt;
-    health.images = radio::ImagesReport{radio::SourceChoice::internal(
-        radio::FallbackReason::Priority)};
-    health.images->store.state = radio::StoreState::CrcBad;
-    health.crystal = radio_health_test::kBrokenCrystal;
-    return health;
-}
-
-}  // namespace
 
 // uses-cert: stamp GOLD 1088-77E1-CE94-D551
 TEST(XtalMember, TellsTheValuesTheOriginAndTheRecords)
@@ -38,19 +22,17 @@ TEST(XtalMember, TellsTheValuesTheOriginAndTheRecords)
     EXPECT_EQ(member, radio_health_test::kEepromJson);
 }
 
-// uses-cert: stamp GOLD E374-6CCB-7F53-F29F
-TEST(XtalMember, IsShownWithTheAnalogSideOff)
-{
-    radio::RadioHealth health{};
-    health.crystal = radio_health_test::kEepromCrystal;
-    EXPECT_EQ(radio_health::renderRadioMember(health),
-              std::string(R"({"analog":false,"xtal":)") +
-                  radio_health_test::kEepromJson + "}");
-}
-
-// uses-cert: stamp GOLD 95DE-EA41-D8DA-01CB
+/// The whole radio object at its longest stays within a section now that
+/// the crystal is not in it, and the crystal at its longest stays within
+/// its share of "radio_extra".
+// uses-cert: stamp GOLD E496-FA97-7C33-8537
 TEST(XtalMember, KeepsTheWholeRadioObjectWithinTheCard)
 {
-    const auto member = radio_health::renderRadioMember(fullestRadio());
-    EXPECT_LE(member.size(), boot::kMaxHealthSectionBytes);
+    const auto radio =
+        radio_health::renderRadioMember(radio_health_test::longestRadio());
+    EXPECT_LE(radio.size(), boot::kMaxHealthSectionBytes);
+    const std::string xtal = std::string(R"("xtal":)") +
+                             radio_health::renderXtalMember(
+                                 radio_health_test::longestCrystal());
+    EXPECT_LE(xtal.size(), boot::kXtalPartBytes);
 }

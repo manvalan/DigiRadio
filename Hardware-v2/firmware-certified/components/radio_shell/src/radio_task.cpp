@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FD9-DBFA-A9F6-8D95
+// uses-cert: stamp-file GOLD 7B8C-4F6A-F005-1204
 /// @file
 /// The loop of the radio task.
 
@@ -37,7 +37,7 @@ core::Delay<core::ms> RadioTask::dueIn() const
            parts_.clock.now();
 }
 
-// uses-cert: stamp GOLD 7874-E236-338E-BF13
+// uses-cert: stamp GOLD D524-EFAA-CFBA-DCBD
 void RadioTask::runPeriodic()
 {
     if (parts_.clock.now() >= nextRefresh_) {
@@ -45,6 +45,7 @@ void RadioTask::runPeriodic()
         return;
     }
     parts_.activities.runDue(parts_.service);
+    parts_.slides.publish();
 }
 
 // uses-cert: stamp GOLD E74A-00BA-C234-AFD0
@@ -93,13 +94,14 @@ void RadioTask::refresh()
                                 core::Delay<core::ms>{1});
 }
 
-// uses-cert: stamp GOLD 2732-B7E6-674E-26AC
+// uses-cert: stamp GOLD 379F-B3C6-D456-4F33
 radio::CommandStatus RadioTask::execute(const radio::RadioCommand& command)
 {
     const radio::CommandStatus status = parts_.service.handle(command);
     const radio::RadioPublications read = parts_.service.publications();
     parts_.lists.publish(read.services);
     parts_.programmes.publish(read.programme, read.reception);
+    parts_.slides.publish();
     parts_.activities.afterCommand(parts_.service);
     return status;
 }
