@@ -25,7 +25,7 @@ core::MacAddress bluetoothMac()
 }  // namespace
 
 /// The controller publishes in the cell the pages and the health read.
-// uses-cert: stamp GOLD 90E0-3CEB-D517-7BB7
+// uses-cert: stamp GOLD 779E-5A4D-73C1-0625
 SetupApSide::SetupApSide(const WifiWorkParts& parts)
     : accessPoint(parts.link.station, api),
       config(parts.maintenance.stores.password.apSecret, bluetoothMac()),

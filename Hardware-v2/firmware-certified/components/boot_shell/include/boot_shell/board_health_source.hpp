@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB3F-B976-453A-5C14
+// uses-cert: stamp-file GOLD 6A2F-7056-B11A-DBC3
 /// @file
 /// Health of the running board, gathered from the live sources and from the
 /// boot records. Reading it changes nothing.
@@ -83,7 +83,7 @@ struct ShellSlotFacts {
 /// Reports the health of the board. The live values are read at each report;
 /// the slot facts are refreshed by a command, so that a health read never
 /// scans the flash.
-// uses-cert: stamp GOLD 400B-D3F1-B7B1-0CF7
+// uses-cert: stamp GOLD 735E-DC0B-1F0C-E88A
 class BoardHealthSource final : public boot::IHealthSource {
 public:
     /// Reads the sources it is given, which must outlive the source.
@@ -97,6 +97,7 @@ public:
 
 private:
     [[nodiscard]] boot::HealthSnapshot snapshot() const;
+    [[nodiscard]] std::optional<boot::LinkInfo> linkNow() const;
     [[nodiscard]] boot::HistoryHealth historyHealth() const;
     [[nodiscard]] std::optional<std::uint8_t> abnormalCount() const;
     [[nodiscard]] std::optional<boot::HistoryError> historyError() const;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3ABE-1F3F-C951-C1AC
+// uses-cert: stamp-file GOLD 30BB-ABF5-BA00-E324
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -14,6 +14,9 @@
 #include "net_shell/mdns_constants.hpp"
 
 namespace net_shell_test {
+
+/// Rows a server takes before it refuses one, in the resume test.
+constexpr std::size_t kRoutesBeforeRefusal = 5;
 
 /// The page the ApiServer tests serve instead of the embedded one.
 constexpr std::string_view kFakePage{"fake gzip page"};

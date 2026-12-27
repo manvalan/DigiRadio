@@ -1,30 +1,35 @@
-// uses-cert: stamp-file GOLD 3E24-39D9-C100-EB66
+// uses-cert: stamp-file GOLD A705-5F82-5C2A-9CC9
 /// @file
 /// Changes to the profile of the source in use.
 
 #include "svc/profile_editing.hpp"
 
+#include <array>
+#include <utility>
+
 namespace svc {
 
 namespace {
 
+/// What each sink error that is not a hold is to who asked for the change,
+/// in the order of SinkError.
+constexpr auto kEditErrors = std::to_array<ProfileEditError>({
+    ProfileEditError::AnalogOff, ProfileEditError::NotReady,
+    ProfileEditError::Timeout, ProfileEditError::Failed,
+    ProfileEditError::Rejected});
+
+static_assert(kEditErrors.size()
+                  == std::to_underlying(SinkError::HeldStopping),
+              "every sink error before the holds needs its edit error");
+
 /// What a failure of the sink is to who asked for the change.
-// uses-cert: stamp GOLD 9357-06DF-0893-8FAE
+// uses-cert: stamp GOLD 87E3-0220-A315-E49D
 ProfileEditError editErrorOf(SinkError error)
 {
-    switch (error) {
-    case SinkError::AnalogOff:
-        return ProfileEditError::AnalogOff;
-    case SinkError::NotReady:
-        return ProfileEditError::NotReady;
-    case SinkError::Timeout:
-        return ProfileEditError::Timeout;
-    case SinkError::Rejected:
-        return ProfileEditError::Rejected;
-    case SinkError::Failed:
-        break;
+    if (isHeld(error)) {
+        return ProfileEditError::Held;
     }
-    return ProfileEditError::Failed;
+    return kEditErrors[std::to_underlying(error)];
 }
 
 }  // namespace

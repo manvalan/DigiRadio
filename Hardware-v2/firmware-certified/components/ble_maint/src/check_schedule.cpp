@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B98-96E0-77D8-1C9D
+// uses-cert: stamp-file GOLD FE3A-0295-5EF1-AE87
 /// @file
 /// Times of the checks of the maintenance service.
 
@@ -10,15 +10,16 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD 2604-D57C-D930-D437
+// uses-cert: stamp GOLD 320A-36E8-2F0B-C4BA
 bool CheckSchedule::isDue(boot::BleStatus state,
                           core::Instant<core::ms> now) const noexcept
 {
     if (state == boot::BleStatus::NotStarted) {
         return true;
     }
-    const auto wait = state == boot::BleStatus::TransportFailed ? retryWait_
-                                                                : kBleRecheck;
+    const bool failed = state == boot::BleStatus::TransportFailed ||
+                        state == boot::BleStatus::NoEventLoop;
+    const auto wait = failed ? retryWait_ : kBleRecheck;
     return now - lastCheck_ >= wait;
 }
 

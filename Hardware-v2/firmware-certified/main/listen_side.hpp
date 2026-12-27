@@ -83,7 +83,7 @@ struct ServicesViews;
     const boot::IOtaState& update, svc::ISleepControl& sleep) noexcept;
 
 /// The starter, the stopper and the idle keeper over one quiet sequence.
-// uses-cert: stamp GOLD 5EC5-6358-B19F-E146
+// uses-cert: stamp GOLD 2A3F-2A68-4C65-06B0
 struct ListenSide {
     /// Builds them; touches nothing. The stop ends that sleep.
     ListenSide(const ListenSideParts& parts,
