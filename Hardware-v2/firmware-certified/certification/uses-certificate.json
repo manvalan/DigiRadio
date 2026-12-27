@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4224
+      "gold": 4228
     },
     "class": {
-      "gold": 4809
+      "gold": 4810
     },
     "function": {
-      "gold": 18815
+      "gold": 18822
     }
   },
   "failures": {},
@@ -782283,6 +782283,213 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_shell/dab_task_rig.hpp",
+      "path": "host_tests/radio_shell/dab_task_rig.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        54
+      ],
+      "sha256": "e50efcfb329f7db7911a0b873b33446ca7d2517f38e393caf2089b43c0612a72",
+      "metrics": {
+        "length_lines": 54,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7B7F-3788-EBEB-63CB",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell_test::DabTaskRig",
+          "path": "host_tests/radio_shell/dab_task_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            40
+          ],
+          "sha256": "209f75b2fbcf1a7972b87f092086947821fb16a5762cd98775e4818722edf945",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 1,
+            "weighted_complexity": 2
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 1,
+              "threshold": 0,
+              "operator": "==",
+              "line": 24,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "58BC-1EBB-A452-8234",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_shell_test::DabTaskRig::DabTaskRig",
+              "path": "host_tests/radio_shell/dab_task_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                30
+              ],
+              "sha256": "0386a9ae72f9b0995acfa226e1e6af20e393659af0236a03fe4b2b6dea7b91c6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 25,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BA92-69B6-0D0E-3AD8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell_test::DabTaskRig::scanning",
+              "path": "host_tests/radio_shell/dab_task_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                36
+              ],
+              "sha256": "aa471813084b75d0dc1373e85521ef42b64144c2c833a6e57d0001cafd22328b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6668-ED22-6FE2-B1A8",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "radio_shell_test::expectEnsemble",
+          "path": "host_tests/radio_shell/dab_task_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            52
+          ],
+          "sha256": "029578d3ce04d5c2f205e50a0db3cd2f76f66887384745a850121a2e68a3f602",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "36A1-1B89-7BCA-BCA9",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_shell/dab_task_test_constants.hpp",
+      "path": "host_tests/radio_shell/dab_task_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        19
+      ],
+      "sha256": "8efd9d6c7d1b574836d23d2f1dd3d7b4e96eee3bc492351841aaf062f68f156b",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8C1A-E1C7-E2EC-B982",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_shell/fake_analog_state.hpp",
       "path": "host_tests/radio_shell/fake_analog_state.hpp",
       "language": "cpp",
@@ -788029,16 +788236,182 @@
     },
     {
       "kind": "module",
-      "name": "host_tests/radio_shell/radio_task_tests.cpp",
-      "path": "host_tests/radio_shell/radio_task_tests.cpp",
+      "name": "host_tests/radio_shell/radio_task_list_tests.cpp",
+      "path": "host_tests/radio_shell/radio_task_list_tests.cpp",
       "language": "cpp",
       "lines": [
-        2,
-        321
+        1,
+        64
       ],
-      "sha256": "c18f4f7e8d5239a9c6d7c769fb3a3e972229dcd419ac55a8b5237525b6ea31ff",
+      "sha256": "cd26cb734c50f616cd0ddbc693c828764e785bacc9bafa07d5f774c2cc56ca56",
       "metrics": {
-        "length_lines": 289,
+        "length_lines": 64,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A42C-FD14-5118-F7C1",
+      "children": [
+        {
+          "kind": "function",
+          "name": "firstPublished",
+          "path": "host_tests/radio_shell/radio_task_list_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            29
+          ],
+          "sha256": "f3b11291b02284cb8860511d78a84976e5a47b5e125e5e70b6261ea5538c26f6",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "60EC-F476-1E75-EE5B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "scanned",
+          "path": "host_tests/radio_shell/radio_task_list_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            37
+          ],
+          "sha256": "131ce6572152bb20e22fbf18c534b24cd6e612f84f4a25beb243e1150646b061",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3B1F-9C3B-D050-A5B6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RadioTaskList,PublishesTheEnsembleTheScanReads)",
+          "path": "host_tests/radio_shell/radio_task_list_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            49
+          ],
+          "sha256": "4b6197f8ac48ff04734f7af72650b0a6b8bd03ae3ba6dfd37cc56c79ae2974af",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B736-D980-17D7-6523",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RadioTaskList,PublishesTheServicesItLoads)",
+          "path": "host_tests/radio_shell/radio_task_list_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            62
+          ],
+          "sha256": "2d54f019a280571b5584ba1916c148407efd67c203e5e200e7bd3f8574aa5242",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CFF6-F02F-4DF8-A0B0",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_shell/radio_task_rig.hpp",
+      "path": "host_tests/radio_shell/radio_task_rig.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        119
+      ],
+      "sha256": "636fa8f32a2745966ea39ff1506f79059481953d17ab40e2839ae592801958ed",
+      "metrics": {
+        "length_lines": 105,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -788049,16 +788422,16 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "74F9-55C6-60DA-D5F3",
+      "stamp": "85F7-924B-0C82-4E5F",
       "children": [
         {
           "kind": "class",
-          "name": "BenchSignals",
-          "path": "host_tests/radio_shell/radio_task_tests.cpp",
+          "name": "radio_shell_test::BenchSignals",
+          "path": "host_tests/radio_shell/radio_task_rig.hpp",
           "language": "cpp",
           "lines": [
-            27,
-            64
+            18,
+            55
           ],
           "sha256": "d6a2bdabaee2004babbbdb3560455ba3fec4f65cec7b9cfd7b8c1b5a74f33b5b",
           "metrics": {
@@ -788066,24 +788439,36 @@
             "method_count": 6,
             "length_lines": 32,
             "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
+            "is_public": true,
+            "undocumented_public_members": 6,
             "weighted_complexity": 7
           },
-          "violations": [],
-          "score": 100,
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 6,
+              "threshold": 0,
+              "operator": "==",
+              "line": 18,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "28F7-19DD-CF12-DFEE",
+          "stamp": "9767-E8BB-62B8-7799",
           "children": [
             {
               "kind": "function",
-              "name": "BenchSignals::BenchSignals",
-              "path": "host_tests/radio_shell/radio_task_tests.cpp",
+              "name": "radio_shell_test::BenchSignals::BenchSignals",
+              "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                30,
-                33
+                21,
+                24
               ],
               "sha256": "46752212e2addbcc7031d322dd7727f4fcdebb98dd35e3764fd675bbe0e1c3c9",
               "metrics": {
@@ -788101,24 +788486,36 @@
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
-                "is_public": false,
+                "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [],
-              "score": 100,
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 21,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "84B4-F27E-ADE9-15F3",
+              "stamp": "26FB-2363-2FED-BE85",
               "children": []
             },
             {
               "kind": "function",
-              "name": "BenchSignals::raiseWork",
-              "path": "host_tests/radio_shell/radio_task_tests.cpp",
+              "name": "radio_shell_test::BenchSignals::raiseWork",
+              "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                36,
-                36
+                27,
+                27
               ],
               "sha256": "b1f95f0fa28176a128870eb12c997e1430ee406acc6c91ac385acea8c7e11c71",
               "metrics": {
@@ -788136,24 +788533,36 @@
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
-                "is_public": false,
+                "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [],
-              "score": 100,
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 27,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "C9F1-1335-DBCF-2D58",
+              "stamp": "511D-EFF4-7DD2-34B4",
               "children": []
             },
             {
               "kind": "function",
-              "name": "BenchSignals::waitWork",
-              "path": "host_tests/radio_shell/radio_task_tests.cpp",
+              "name": "radio_shell_test::BenchSignals::waitWork",
+              "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                39,
-                39
+                30,
+                30
               ],
               "sha256": "7a281050389cc6b0fd784b308367a1c8e98933eaa351d9bd84c7bde9c02b23c8",
               "metrics": {
@@ -788171,24 +788580,36 @@
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
-                "is_public": false,
+                "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [],
-              "score": 100,
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 30,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "27EB-B578-6447-FBF2",
+              "stamp": "91DF-FDB6-4DB5-88FE",
               "children": []
             },
             {
               "kind": "function",
-              "name": "BenchSignals::raiseReply",
-              "path": "host_tests/radio_shell/radio_task_tests.cpp",
+              "name": "radio_shell_test::BenchSignals::raiseReply",
+              "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                42,
-                42
+                33,
+                33
               ],
               "sha256": "106eece892a82e3d29db39812dc41ccdb36184a9dbb02299380c342240192875",
               "metrics": {
@@ -788206,24 +788627,36 @@
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
-                "is_public": false,
+                "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [],
-              "score": 100,
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 33,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "2AC7-0D6D-597C-D252",
+              "stamp": "0E5D-3CFE-6238-2E20",
               "children": []
             },
             {
               "kind": "function",
-              "name": "BenchSignals::waitReply",
-              "path": "host_tests/radio_shell/radio_task_tests.cpp",
+              "name": "radio_shell_test::BenchSignals::waitReply",
+              "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                45,
-                48
+                36,
+                39
               ],
               "sha256": "4c649ba7d30b7d22225c08a8ae4f5384aef9e994b23b31a5b5c9c7c5a1fc69f4",
               "metrics": {
@@ -788241,24 +788674,36 @@
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
-                "is_public": false,
+                "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [],
-              "score": 100,
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 36,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "B6AD-0796-D59F-4E65",
+              "stamp": "9359-345F-E686-1D2D",
               "children": []
             },
             {
               "kind": "function",
-              "name": "BenchSignals::pass",
-              "path": "host_tests/radio_shell/radio_task_tests.cpp",
+              "name": "radio_shell_test::BenchSignals::pass",
+              "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                54,
-                61
+                45,
+                52
               ],
               "sha256": "68840b5e7ded78cd4c940c2b59d35960c7a8f74f191ee918559802affd0cd3b1",
               "metrics": {
@@ -788283,44 +788728,56 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3D4F-FAF5-C6AC-DF4E",
+              "stamp": "8D6B-746D-95D9-6133",
               "children": []
             }
           ]
         },
         {
           "kind": "class",
-          "name": "FakeActivities",
-          "path": "host_tests/radio_shell/radio_task_tests.cpp",
+          "name": "radio_shell_test::FakeActivities",
+          "path": "host_tests/radio_shell/radio_task_rig.hpp",
           "language": "cpp",
           "lines": [
-            68,
-            96
+            59,
+            87
           ],
-          "sha256": "c7a3d62c7c13aea8f9f318b898ef6af987bc9706f5dea53310bdca56f64b6cd6",
+          "sha256": "db22053d80727e057c01ef5f8fd0e7344394f151986bde7293250599b2f817c0",
           "metrics": {
             "field_count": 4,
             "method_count": 4,
             "length_lines": 25,
             "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
+            "is_public": true,
+            "undocumented_public_members": 7,
             "weighted_complexity": 5
           },
-          "violations": [],
-          "score": 100,
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 7,
+              "threshold": 0,
+              "operator": "==",
+              "line": 59,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "24AE-5F3C-9EA7-DA74",
+          "stamp": "7BB0-B619-7715-6B5F",
           "children": [
             {
               "kind": "function",
-              "name": "FakeActivities::FakeActivities",
-              "path": "host_tests/radio_shell/radio_task_tests.cpp",
+              "name": "radio_shell_test::FakeActivities::FakeActivities",
+              "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                71,
-                74
+                62,
+                65
               ],
               "sha256": "b50fc8f20140a754b0def360b0144e591eba440485dfc1a5011087e141e4a3c2",
               "metrics": {
@@ -788338,24 +788795,36 @@
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
-                "is_public": false,
+                "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [],
-              "score": 100,
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 62,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "4900-28AB-2CFF-5F96",
+              "stamp": "90BD-C7A8-1AE1-4CA2",
               "children": []
             },
             {
               "kind": "function",
-              "name": "FakeActivities::afterCommand",
-              "path": "host_tests/radio_shell/radio_task_tests.cpp",
+              "name": "radio_shell_test::FakeActivities::afterCommand",
+              "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                77,
-                77
+                68,
+                68
               ],
               "sha256": "41bda013c1d8c74ac424f539a4cc80d445aebba9770ecac8e51c146b1aceea52",
               "metrics": {
@@ -788373,24 +788842,36 @@
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
-                "is_public": false,
+                "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [],
-              "score": 100,
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 68,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "BAD5-9FE0-A11B-AD5C",
+              "stamp": "E109-E2F5-B951-C4C1",
               "children": []
             },
             {
               "kind": "function",
-              "name": "FakeActivities::runDue",
-              "path": "host_tests/radio_shell/radio_task_tests.cpp",
+              "name": "radio_shell_test::FakeActivities::runDue",
+              "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                80,
-                80
+                71,
+                71
               ],
               "sha256": "401e773e029c6fbfa99d3eeac3a61a3b019a8f73977676c183e97c18440c0fb1",
               "metrics": {
@@ -788408,31 +788889,43 @@
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
-                "is_public": false,
+                "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [],
-              "score": 100,
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 71,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "2A7D-161D-3DEA-9E14",
+              "stamp": "D135-8663-B1CB-5136",
               "children": []
             },
             {
               "kind": "function",
-              "name": "FakeActivities::nextDue",
-              "path": "host_tests/radio_shell/radio_task_tests.cpp",
+              "name": "radio_shell_test::FakeActivities::nextDue",
+              "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                83,
-                88
+                74,
+                79
               ],
-              "sha256": "4b608241f7207d9d6a21704b2f1b9e22f4e5c8f1b83c349665fde77bd1e40941",
+              "sha256": "3378ec3265dffded49b4e4e2e11f41fe5b385e40f05202dc2e25a949c157f1d5",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
                 "length_lines": 6,
-                "max_line_width": 66,
+                "max_line_width": 70,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -788443,53 +788936,77 @@
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
-                "is_public": false,
+                "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [],
-              "score": 100,
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 74,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "44ED-9FB2-AA56-970C",
+              "stamp": "7A5C-75B8-A561-751E",
               "children": []
             }
           ]
         },
         {
           "kind": "class",
-          "name": "Rig",
-          "path": "host_tests/radio_shell/radio_task_tests.cpp",
+          "name": "radio_shell_test::Rig",
+          "path": "host_tests/radio_shell/radio_task_rig.hpp",
           "language": "cpp",
           "lines": [
-            100,
-            126
+            91,
+            117
           ],
-          "sha256": "c20bd0ce6649f8d184311361253558ce13c58f95dfa692e9d3a947dd4d32daa7",
+          "sha256": "28d0e84fd06142dedf98647534e36081010fe9ef6b3d486ef045f0ffe95d5ae8",
           "metrics": {
             "field_count": 7,
             "method_count": 1,
             "length_lines": 26,
             "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
+            "is_public": true,
+            "undocumented_public_members": 7,
             "weighted_complexity": 2
           },
-          "violations": [],
-          "score": 100,
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 7,
+              "threshold": 0,
+              "operator": "==",
+              "line": 91,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "CC0F-6B63-1507-D533",
+          "stamp": "EE48-9097-0C57-F368",
           "children": [
             {
               "kind": "function",
-              "name": "Rig::call",
-              "path": "host_tests/radio_shell/radio_task_tests.cpp",
+              "name": "radio_shell_test::Rig::call",
+              "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                113,
-                125
+                104,
+                116
               ],
-              "sha256": "c5accb4f291361b2c6c56d0c69b613e857fd0f506ca2d634a6f796e6c7c53097",
+              "sha256": "4b997af73b81d1bcf0fe573b6d5915403ced0c21755d01b0755a0fa74be7057a",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -788505,26 +789022,52 @@
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
-                "is_public": false,
+                "is_public": true,
                 "duplicate_count": 0
               },
               "violations": [],
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "B2F0-DC7D-132E-54C9",
+              "stamp": "CB48-A6CE-F13D-919C",
               "children": []
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_shell/radio_task_tests.cpp",
+      "path": "host_tests/radio_shell/radio_task_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        214
+      ],
+      "sha256": "18d426d430bd7abeae80418b36254bef5c559c6d50bb63453e73de9664809266",
+      "metrics": {
+        "length_lines": 196,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9B51-D456-8FC4-5071",
+      "children": [
         {
           "kind": "class",
           "name": "Until",
           "path": "host_tests/radio_shell/radio_task_tests.cpp",
           "language": "cpp",
           "lines": [
-            130,
-            148
+            23,
+            41
           ],
           "sha256": "0164a68ef4a2e3ba5903f876b4284643f46cefb1eda1acf7998e131bee9bf275",
           "metrics": {
@@ -788548,8 +789091,8 @@
               "path": "host_tests/radio_shell/radio_task_tests.cpp",
               "language": "cpp",
               "lines": [
-                133,
-                136
+                26,
+                29
               ],
               "sha256": "89c3f623537bb683effcdc48f692c55008ac3d323d6e905a94aa851615befd5a",
               "metrics": {
@@ -788583,8 +789126,8 @@
               "path": "host_tests/radio_shell/radio_task_tests.cpp",
               "language": "cpp",
               "lines": [
-                139,
-                143
+                32,
+                36
               ],
               "sha256": "b3eba29b8100b6e26674785a82df74365ceae60035521e9b3716c69d567724dd",
               "metrics": {
@@ -788620,8 +789163,8 @@
           "path": "host_tests/radio_shell/radio_task_tests.cpp",
           "language": "cpp",
           "lines": [
-            151,
-            161
+            44,
+            54
           ],
           "sha256": "8c32634694f30f8828d74ccd5841dbcaa6c4a2b844005e00eeb04d15d075f1d0",
           "metrics": {
@@ -788655,8 +789198,8 @@
           "path": "host_tests/radio_shell/radio_task_tests.cpp",
           "language": "cpp",
           "lines": [
-            164,
-            174
+            57,
+            67
           ],
           "sha256": "ed7312dd8aa16735c95252a6fb26f913c8be1f1e5cd1f6382c158f0d53088fdb",
           "metrics": {
@@ -788690,8 +789233,8 @@
           "path": "host_tests/radio_shell/radio_task_tests.cpp",
           "language": "cpp",
           "lines": [
-            177,
-            191
+            70,
+            84
           ],
           "sha256": "a10add280d3fb13f376128289b5b763a626b88b9ca1dac766561ad029d2bf997",
           "metrics": {
@@ -788725,8 +789268,8 @@
           "path": "host_tests/radio_shell/radio_task_tests.cpp",
           "language": "cpp",
           "lines": [
-            194,
-            202
+            87,
+            95
           ],
           "sha256": "1d9a49da7d88a38ac9e4269337fa586deca930b38beaeeb61001b1b43b8bc15a",
           "metrics": {
@@ -788760,8 +789303,8 @@
           "path": "host_tests/radio_shell/radio_task_tests.cpp",
           "language": "cpp",
           "lines": [
-            207,
-            222
+            100,
+            115
           ],
           "sha256": "ce9d93828d5ed873b52a030547f519ca5c3abeeac9b09b6aaec72dc7670220af",
           "metrics": {
@@ -788795,8 +789338,8 @@
           "path": "host_tests/radio_shell/radio_task_tests.cpp",
           "language": "cpp",
           "lines": [
-            226,
-            233
+            119,
+            126
           ],
           "sha256": "4b7835ff8cba7e85d273d00adfc95754f1cf27d0498c15b613df816428989cd8",
           "metrics": {
@@ -788830,8 +789373,8 @@
           "path": "host_tests/radio_shell/radio_task_tests.cpp",
           "language": "cpp",
           "lines": [
-            236,
-            243
+            129,
+            136
           ],
           "sha256": "3ec27a851127bccd13899512c2a2f11c3269e43b9e76a03dc42f494b11148f50",
           "metrics": {
@@ -788865,8 +789408,8 @@
           "path": "host_tests/radio_shell/radio_task_tests.cpp",
           "language": "cpp",
           "lines": [
-            247,
-            279
+            140,
+            172
           ],
           "sha256": "9d6aff1ac509e64bb8704c8a2a987b794c7dbe796d41da01065d40b4f8ead4d8",
           "metrics": {
@@ -788890,8 +789433,8 @@
               "path": "host_tests/radio_shell/radio_task_tests.cpp",
               "language": "cpp",
               "lines": [
-                249,
-                258
+                142,
+                151
               ],
               "sha256": "1f099075e35f6ff8017453ba0252252d8ada66ba5f03037ce4340c1143f4b907",
               "metrics": {
@@ -788925,8 +789468,8 @@
               "path": "host_tests/radio_shell/radio_task_tests.cpp",
               "language": "cpp",
               "lines": [
-                262,
-                265
+                155,
+                158
               ],
               "sha256": "aa471813084b75d0dc1373e85521ef42b64144c2c833a6e57d0001cafd22328b",
               "metrics": {
@@ -788960,8 +789503,8 @@
               "path": "host_tests/radio_shell/radio_task_tests.cpp",
               "language": "cpp",
               "lines": [
-                269,
-                275
+                162,
+                168
               ],
               "sha256": "0d458a8fe31c6b331726e5a89a58d981394434d7a9060f7fdb8d5ca3b14544b6",
               "metrics": {
@@ -788997,8 +789540,8 @@
           "path": "host_tests/radio_shell/radio_task_tests.cpp",
           "language": "cpp",
           "lines": [
-            282,
-            292
+            175,
+            185
           ],
           "sha256": "332199131307814ea1888bd2143a8dcb53eb29aea28f3f559a26c12367c2edd0",
           "metrics": {
@@ -789032,8 +789575,8 @@
           "path": "host_tests/radio_shell/radio_task_tests.cpp",
           "language": "cpp",
           "lines": [
-            295,
-            303
+            188,
+            196
           ],
           "sha256": "3375da0fc10af3e3cca363bb354d1d886a7d8ec1c99832765f52b5f6c28aef18",
           "metrics": {
@@ -789067,8 +789610,8 @@
           "path": "host_tests/radio_shell/radio_task_tests.cpp",
           "language": "cpp",
           "lines": [
-            309,
-            321
+            202,
+            214
           ],
           "sha256": "88aab068b0d0801de3d0a1069099029c9177f5cd57f69f265eeaf8df1a208fc5",
           "metrics": {
@@ -887303,5 +887846,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "86AE-F127-BC4D-5DD3"
+  "certificate_id": "DF6D-4AF4-9CED-DC0A"
 }
