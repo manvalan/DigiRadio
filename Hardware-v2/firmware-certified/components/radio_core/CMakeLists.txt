@@ -80,5 +80,6 @@ idf_component_register(
          "src/mot_object.cpp" "src/slide_signature.cpp"
          "src/slide_assembler.cpp"
          "src/slide_presenter.cpp" "src/slide_collector.cpp"
+         "src/slide_health_box.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core core)
