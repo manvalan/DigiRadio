@@ -1,8 +1,8 @@
-// uses-cert: stamp-file GOLD 2542-3F1E-9C1F-FF85
+// uses-cert: stamp-file GOLD D608-575C-F14D-6ACC
 /// @file
-/// The commands during a full FM scan as they are today
-/// (scansione-completa-correzione.md, table of the commands): what ends
-/// the scan, what it survives, what is refused.
+/// The commands during a full FM scan (scansione-completa-correzione.md,
+/// table of the commands): what ends the scan, what it survives, what is
+/// refused. The tune of the resume is in scan_takeover_tests.
 
 #include <gtest/gtest.h>
 
@@ -11,17 +11,6 @@
 #include "scan_takeover_rig.hpp"
 
 namespace {
-
-/// Characterization of today, which K7 replaces with the refusal of
-/// scan_takeover_tests: the tune of the resume ends the scan as Failed,
-/// which the band scan of the app answers as tune_failed.
-// uses-cert: stamp GOLD CE07-82FA-7673-2466
-TEST(ScanCommandTable, todayTheTuneOfTheResumeEndsTheScan)
-{
-    radio_test::TakeoverRig rig;
-
-    EXPECT_TRUE(rig.endsTheScan(radio_test::resumeTune()));
-}
 
 /// The tune of a person still interrupts the scan, after K7 too.
 // uses-cert: stamp GOLD 1DE8-FEBB-5DC8-F0FB
