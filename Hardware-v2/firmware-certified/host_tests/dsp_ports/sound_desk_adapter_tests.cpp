@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD08-5479-0D40-020E
+// uses-cert: stamp-file GOLD 47DB-FFBE-AA59-DA36
 /// @file
 /// Host tests of the ports of the v6 sound over the DSP task.
 
@@ -8,6 +8,7 @@
 
 #include "dsp/factory_presets.hpp"
 #include "dsp/factory_scenes.hpp"
+#include "dsp_ports_test_constants.hpp"
 #include "scripted_dsp.hpp"
 #include "sound_desk_bench.hpp"
 
@@ -60,6 +61,16 @@ api::OutputChange delayOnly()
     return {std::nullopt, std::nullopt,
             *dsp::ToslinkDelay::make(
                 std::chrono::milliseconds{kAskedDelayMs})};
+}
+
+/// Publishes that the preset plays.
+// uses-cert: stamp GOLD E66C-89EC-E377-2324
+void publishPlaying(SoundDeskBench& bench, dsp::FactoryPreset preset)
+{
+    auto playing = playingOf(bench.side.link);
+    playing.curve = dsp::factoryCurve(preset);
+    playing.preset = preset;
+    bench.side.snapshot.publishSound(playing);
 }
 
 }  // namespace
@@ -201,6 +212,43 @@ TEST(EqualizerAdapter, SendsThePresetWithItsName)
     EXPECT_EQ(shape.preset,
               std::optional<dsp::PresetId>{dsp::FactoryPreset::Voice});
     EXPECT_EQ(shape.curve, dsp::factoryCurve(dsp::FactoryPreset::Voice));
+}
+
+// uses-cert: stamp GOLD 6C7A-4EE2-59F5-F446
+TEST(EqualizerAdapter, ALateCurveThatPlaysSucceeds)
+{
+    SoundDeskBench bench;
+    bench.run();
+    ScriptedDsp chip{bench.side.mailbox, dsp_ports::test::Outcome(),
+        dsp_ports::test::kPastCurveWait,
+        [&bench] { publishPlaying(bench, dsp::FactoryPreset::Voice); }};
+    EXPECT_TRUE(bench.equalizer.recall(dsp::FactoryPreset::Voice));
+}
+
+// uses-cert: stamp GOLD 9651-C379-70EE-533C
+TEST(EqualizerAdapter, ALateCurveThatDoesNotPlayFails)
+{
+    SoundDeskBench bench;
+    bench.run();
+    ScriptedDsp chip{bench.side.mailbox,
+        std::unexpected(dsp::DspError::ReadbackMismatch),
+        dsp_ports::test::kPastCurveWait};
+    EXPECT_EQ(bench.equalizer.recall(dsp::FactoryPreset::Voice),
+              std::unexpected(SoundRefusal::WriteFailed));
+}
+
+/// A limit: the published sound has no trace of one command, so a curve
+/// already playing before it cannot tell whether a late command failed.
+// uses-cert: stamp GOLD 6068-46B3-6E4A-B624
+TEST(EqualizerAdapter, ACurveAlreadyPlayingHidesALateFailure)
+{
+    SoundDeskBench bench;
+    bench.run();
+    publishPlaying(bench, dsp::FactoryPreset::Voice);
+    ScriptedDsp chip{bench.side.mailbox,
+        std::unexpected(dsp::DspError::ReadbackMismatch),
+        dsp_ports::test::kPastCurveWait};
+    EXPECT_TRUE(bench.equalizer.recall(dsp::FactoryPreset::Voice));
 }
 
 // uses-cert: stamp GOLD 464D-E6EC-837B-883E

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 0CFF-1D91-81EB-E2F7
+// uses-cert: stamp-file GOLD B3C9-D51A-EEBB-241D
 /// @file
 /// Host tests of how long one command waits for its answer.
 
 #include <gtest/gtest.h>
 
+#include <atomic>
 #include <latch>
 #include <optional>
 #include <stop_token>
@@ -30,7 +31,80 @@ Taken takeQueued(const std::stop_token& stop, dsp::AudioMailbox& mailbox)
     return next;
 }
 
+/// What the task does with the command it takes: it is silent past the wait,
+/// then puts the state in force or not, and answers.
+// uses-cert: stamp GOLD 14BE-6C4D-E99C-065B
+struct LateAnswer {
+    std::expected<void, dsp::DspError> outcome;
+    bool takesEffect;
+};
+
+/// Carries out a command answered late, confirmed by a state the task sets.
+// uses-cert: stamp GOLD 17EB-098D-EA6A-F858
+std::expected<void, dsp::DspError> confirmedLate(const LateAnswer& answer)
+{
+    dsp::AudioMailbox mailbox;
+    std::atomic<bool> inForce{false};
+    const std::jthread chip{[&](const std::stop_token& stop) {
+        if (const Taken next = takeQueued(stop, mailbox)) {
+            std::this_thread::sleep_for(values::kPastReplyWait);
+            inForce = answer.takesEffect;
+            mailbox.complete(next->ticket, answer.outcome);
+        }
+    }};
+    return dsp_ports::carryOutAndConfirm(mailbox, dsp::Mute{},
+        values::kReplyWait,
+        {[&inForce] { return inForce.load(); }, values::kConfirmPatience});
+}
+
 }  // namespace
+
+// uses-cert: stamp GOLD 116B-F270-BD1A-0CC7
+TEST(CommandCall, ALateCommandThatTakesEffectSucceeds)
+{
+    EXPECT_TRUE(confirmedLate({{}, true}));
+}
+
+// uses-cert: stamp GOLD 8396-81F5-DB3A-970D
+TEST(CommandCall, ALateCommandThatFailsIsNotASuccess)
+{
+    std::expected<void, dsp::DspError> done;
+    const auto took = values::timed([&done] {
+        done = confirmedLate(
+            {std::unexpected(dsp::DspError::ReadbackMismatch), false});
+    });
+    EXPECT_EQ(done, std::unexpected(dsp::DspError::OutcomeUnknown));
+    EXPECT_GE(took, values::kReplyWait + values::kConfirmPatience);
+}
+
+/// Withdrawn from the queue it never runs, whatever the state says.
+// uses-cert: stamp GOLD 2954-BA76-CA19-615A
+TEST(CommandCall, ACommandCancelledInTheQueueIsNeverCarriedOut)
+{
+    dsp::AudioMailbox mailbox;
+    const auto done = dsp_ports::carryOutAndConfirm(mailbox, dsp::Mute{},
+        values::kReplyWait,
+        {[] { return true; }, values::kConfirmPatience});
+    EXPECT_EQ(done, std::unexpected(dsp::DspError::Timeout));
+    EXPECT_FALSE(mailbox.takeNext());
+}
+
+/// A failure the task answered in time is not looked into.
+// uses-cert: stamp GOLD 6553-677E-2CD5-9880
+TEST(CommandCall, AFailureInsideTheWaitStandsWhateverTheState)
+{
+    dsp::AudioMailbox mailbox;
+    const std::jthread chip{[&mailbox](const std::stop_token& stop) {
+        if (const Taken next = takeQueued(stop, mailbox)) {
+            mailbox.complete(next->ticket,
+                std::unexpected(dsp::DspError::ReadbackMismatch));
+        }
+    }};
+    const auto done = dsp_ports::carryOutAndConfirm(mailbox, dsp::Mute{},
+        values::kReplyWait,
+        {[] { return true; }, values::kConfirmPatience});
+    EXPECT_EQ(done, std::unexpected(dsp::DspError::ReadbackMismatch));
+}
 
 /// An answer that comes late, but inside the wait, is the outcome.
 // uses-cert: stamp GOLD 5D25-B4D0-8DDF-EE23

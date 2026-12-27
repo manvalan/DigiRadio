@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F22-ED3D-DD33-3B1F
+// uses-cert: stamp-file GOLD 3330-C10C-051B-18AC
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -45,6 +45,20 @@ constexpr std::chrono::milliseconds kSceneCommandTimeout{700};
 /// bench says, by an amount not measured: 700 ms is provisional until the
 /// longest command time is read on a board.
 constexpr std::chrono::milliseconds kCurveCommandTimeout{700};
+
+/// Second wait of a curve of the equalizer, after kCurveCommandTimeout, for
+/// a command the task had already taken: the published sound is looked at
+/// until it holds the curve. A curve can take about 1 s on the board and the
+/// tick up to 50 ms; with the first wait this allows 1200 ms.
+constexpr std::chrono::milliseconds kCurveConfirmTimeout{500};
+
+/// The same second wait for the bands of the profile. It is only what the
+/// route and the volume of that request leave of the reply time of the port:
+/// with the first wait it allows 750 ms, less than the board may take.
+constexpr std::chrono::milliseconds kProfileCurveConfirmTimeout{50};
+
+/// How often the published state is looked at in a second wait.
+constexpr std::chrono::milliseconds kConfirmPoll{10};
 
 /// Longest wait for a correction (command_timing_tests): the mute, eight
 /// stages and, failing, the old correction again, with the tick that takes

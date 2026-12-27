@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F38B-275B-997F-35E1
+// uses-cert: stamp-file GOLD 0631-79D5-00FB-3C8B
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -142,5 +142,13 @@ constexpr std::chrono::milliseconds kSlowRouteAnswer{350};
 constexpr std::chrono::milliseconds kSlowVolumeAnswer{600};
 constexpr std::chrono::milliseconds kPastRouteWait{600};
 constexpr std::chrono::milliseconds kPastVolumeWait{850};
+
+/// An answer past the first wait of a curve command (700 ms).
+constexpr std::chrono::milliseconds kPastCurveWait{900};
+
+/// Second wait of a test of a late command, and the delay, past kReplyWait,
+/// of an answer that comes inside it.
+constexpr std::chrono::milliseconds kConfirmPatience{400};
+constexpr std::chrono::milliseconds kPastReplyWait{300};
 
 }  // namespace dsp_ports::test

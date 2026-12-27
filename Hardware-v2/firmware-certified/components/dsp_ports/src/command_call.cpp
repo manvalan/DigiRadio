@@ -1,10 +1,36 @@
-// uses-cert: stamp-file GOLD 7765-30DC-6072-A9B1
+// uses-cert: stamp-file GOLD BEF2-2AAB-7F90-AF4F
 /// @file
 /// One command for the DSP task, from submit to answer.
 
 #include "dsp_ports/command_call.hpp"
 
+#include <algorithm>
+#include <thread>
+#include <utility>
+
+#include "dsp_ports/dsp_ports_constants.hpp"
+
 namespace dsp_ports {
+
+namespace {
+
+/// Looks until the state is the wanted one or the patience ends.
+// uses-cert: stamp GOLD E910-E8F4-9DF3-7A2B
+bool comesIntoForce(const Confirmation& confirmation)
+{
+    const auto end =
+        std::chrono::steady_clock::now() + confirmation.patience;
+    while (!confirmation.inForce()) {
+        const auto now = std::chrono::steady_clock::now();
+        if (now >= end) {
+            return false;
+        }
+        std::this_thread::sleep_until(std::min(end, now + kConfirmPoll));
+    }
+    return true;
+}
+
+}  // namespace
 
 // uses-cert: stamp GOLD C911-A3A2-16BF-AA22
 std::expected<void, dsp::DspError> carryOut(
@@ -14,6 +40,22 @@ std::expected<void, dsp::DspError> carryOut(
     return mailbox.submit(command).and_then(
         [&mailbox, timeout](dsp::AudioMailbox::Ticket ticket) {
             return mailbox.awaitResult(ticket, timeout);
+        });
+}
+
+// uses-cert: stamp GOLD 91F7-E933-8500-1570
+std::expected<void, dsp::DspError> carryOutAndConfirm(
+    dsp::AudioMailbox& mailbox, dsp::AudioCommand command,
+    std::chrono::milliseconds timeout, const Confirmation& confirmation)
+{
+    return carryOut(mailbox, std::move(command), timeout)
+        .or_else([&confirmation](dsp::DspError cause)
+                     -> std::expected<void, dsp::DspError> {
+            if (cause == dsp::DspError::OutcomeUnknown
+                && comesIntoForce(confirmation)) {
+                return {};
+            }
+            return std::unexpected(cause);
         });
 }
 

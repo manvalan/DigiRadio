@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16FA-68EC-7A10-54CA
+// uses-cert: stamp-file GOLD DA96-5084-CA4D-6E61
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 
@@ -30,7 +30,8 @@ bool keepsLevels(const api::EnhancementsView& asked,
 
 }  // namespace
 
-static_assert(kCurveCommandTimeout + kRouteCommandTimeout + kVolumeTimeout
+static_assert(kCurveCommandTimeout + kProfileCurveConfirmTimeout
+                      + kRouteCommandTimeout + kVolumeTimeout
                   < std::chrono::milliseconds{api::kPortReplyTimeoutMs},
               "apply must answer within the reply time of the port");
 

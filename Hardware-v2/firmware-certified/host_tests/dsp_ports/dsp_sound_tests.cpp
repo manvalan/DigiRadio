@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CC7-9343-D3C1-66E2
+// uses-cert: stamp-file GOLD 5E7E-D8ED-5BDF-9A97
 /// @file
 /// Host tests of the writable sound section, against a published status and
 /// against the real DSP task.
@@ -59,6 +59,18 @@ dsp::ProfileBands sentBands(ScriptedDsp& chip)
     const auto seen = chip.commands();
     return std::get<dsp::ProfileBands>(
         std::get<dsp::ChangeFeature>(seen.back()).change);
+}
+
+/// Publishes a running chip that holds the changed band.
+// uses-cert: stamp GOLD 5EF6-FBA8-9E22-10FA
+void publishChanged(dsp::AudioSnapshot& snapshot)
+{
+    dsp::DspSnapshot status{.state = dsp::DspState::Running};
+    status.sound.eq.at(kChangedBand) = *dsp::EqBandSetting::make(
+        dsp_ports::test::kShownBands[kChangedBand].centerHz,
+        dsp_ports::test::kShownBands[kChangedBand].q,
+        dsp_ports::test::kOtherGainDb);
+    snapshot.publish(status);
 }
 
 /// The adapter over the real task on a fake chip.
@@ -163,6 +175,32 @@ TEST(DspSound, PassesOnTheFailureOfTheCommand)
     const auto done = bench.sound.apply(changed(*bench.sound.current()));
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error(), PortFailure::Rejected);
+}
+
+/// The command was taken and answers after the wait: the published sound
+/// says it is in force.
+// uses-cert: stamp GOLD 6FF1-D9A6-D86E-930B
+TEST(DspSound, ALateCommandWhoseBandsAreInForceSucceeds)
+{
+    SectionBench bench;
+    const auto asked = changed(*bench.sound.current());
+    ScriptedDsp chip{bench.mailbox, dsp_ports::test::Outcome(),
+        dsp_ports::test::kPastCurveWait,
+        [&bench] { publishChanged(bench.snapshot); }};
+    EXPECT_TRUE(bench.sound.apply(asked));
+}
+
+/// A late command that fails leaves the old bands published.
+// uses-cert: stamp GOLD 4547-2F52-D600-6892
+TEST(DspSound, ALateCommandWhoseBandsAreNotInForceTimesOut)
+{
+    SectionBench bench;
+    ScriptedDsp chip{bench.mailbox,
+        std::unexpected(dsp::DspError::ReadbackMismatch),
+        dsp_ports::test::kPastCurveWait};
+    const auto done = bench.sound.apply(changed(*bench.sound.current()));
+    ASSERT_FALSE(done);
+    EXPECT_EQ(done.error(), PortFailure::Timeout);
 }
 
 /// The applied band reaches the chip, shows in the profile and can be taken
