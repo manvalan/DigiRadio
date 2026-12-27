@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37AB-F4B8-8786-B174
+// uses-cert: stamp-file GOLD 7479-CE3F-E465-5D0E
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -155,13 +155,14 @@ TEST(BeatingDelay, WaitsThenBeats)
     EXPECT_EQ(alive.longestMs(), radio_test::kPauseMs);
 }
 
-// uses-cert: stamp GOLD 7C5A-51A1-3328-CD3D
+// uses-cert: stamp GOLD 79F7-390F-F7E6-2BC5
 TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForHalfTheTimeout)
 {
     ColdTune rig;
     rig.chip.replies().withholdStc();
     const auto status = rig.service.handle(radio::command::TuneDab{
-        *radio::DabChannel::fromIndex(radio_test::kLastIndex)});
+        *radio::DabChannel::fromIndex(radio_test::kLastIndex),
+        radio::TuneOrigin::Person});
     ASSERT_FALSE(status.outcome.has_value());
     EXPECT_EQ(status.outcome.error(), radio::RadioError::Timeout);
     EXPECT_GT(rig.bench.time.nowMs(), kSilenceBudgetMs);

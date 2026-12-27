@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 785D-0798-103F-32F1
+// uses-cert: stamp-file GOLD DBC0-905C-3F3E-94A5
 /// @file
 /// Host tests of the sound changes carried out by the DSP task tick.
 
@@ -12,24 +12,14 @@
 #include "dsp_test_constants.hpp"
 #include "eq_test_constants.hpp"
 #include "mailbox_test_constants.hpp"
+#include "one_band_fixture.hpp"
 #include "task_bench.hpp"
 
 namespace {
 
 using dsp::test::kNoWait;
+using dsp::test::oneBand;
 using dsp::test::TaskBench;
-
-/// The reference band in the first stage of the profile.
-// uses-cert: stamp GOLD F7ED-B07B-19F5-B1DF
-dsp::ProfileBands oneBand()
-{
-    dsp::ProfileBands bands;
-    bands.stages.front() = dsp::EqBandSetting::make(dsp::test::kRefCenterHz,
-                                                    dsp::test::kRefQ,
-                                                    dsp::test::kRefGainDb)
-                               .value();
-    return bands;
-}
 
 /// Submits the change of one band and ticks once; gives the ticket.
 // uses-cert: stamp GOLD 3B37-550C-F7DB-96C5

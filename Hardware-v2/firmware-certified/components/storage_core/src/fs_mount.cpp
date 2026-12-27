@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B14-B481-D4A5-3190
+// uses-cert: stamp-file GOLD 0911-0906-695F-B110
 /// @file
 /// Choice of the filesystem target and its mount.
 #include "storage/fs_mount.hpp"
@@ -20,6 +20,20 @@ FsDecision decideFsTarget(FlashPart u3) noexcept
         return {FsTarget::None, FsReason::WrongPart};
     }
     return {FsTarget::None, FsReason::UnknownPart};
+}
+
+// uses-cert: stamp GOLD 8A66-7488-61C5-D109
+bool waitsForFormat(FsReason reason) noexcept
+{
+    switch (reason) {
+    case FsReason::MountFailed:
+    case FsReason::FormatFailed:
+    case FsReason::BlankWaiting:
+    case FsReason::FormatInterrupted:
+        return true;
+    default:
+        return false;
+    }
 }
 
 namespace {
@@ -53,7 +67,7 @@ platform::PlatformError errorFor(FsReason reason) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 53A9-EFCF-3DDB-2E6B
+// uses-cert: stamp GOLD 36C7-CAB7-C95A-E466
 platform::PlatformStatus FsMount::mountFor(const U3Probe& probe)
 {
     if (mounted()) {
@@ -67,7 +81,7 @@ platform::PlatformStatus FsMount::mountFor(const U3Probe& probe)
     return mountDecided();
 }
 
-// uses-cert: stamp GOLD E297-E3DE-23B1-0F7D
+// uses-cert: stamp GOLD 39EE-5FCD-74C1-7105
 platform::PlatformStatus FsMount::formatOnCommand(
     const platform::ExplicitCommand& command)
 {
@@ -80,7 +94,7 @@ platform::PlatformStatus FsMount::formatOnCommand(
     return formatDecided();
 }
 
-// uses-cert: stamp GOLD 9828-92A4-FBDF-CA67
+// uses-cert: stamp GOLD C124-9774-0144-5CB9
 platform::PlatformStatus FsMount::formatDecided()
 {
     const platform::PlatformStatus formatted = volume_.format(state_.target);
@@ -91,39 +105,55 @@ platform::PlatformStatus FsMount::formatDecided()
     return mountDecided();
 }
 
-// uses-cert: stamp GOLD E01F-5B83-A6AE-CE66
-bool FsMount::blankToFormat() const
+// uses-cert: stamp GOLD 8F3F-8C49-C1C5-D1C6
+bool FsMount::unattendedToFormat() const
 {
-    if (blankTried_ || state_.reason != FsReason::MountFailed) {
-        return false;
-    }
-    return volume_.content(state_.target) == FsContent::Blank;
+    return unattendedReason().has_value();
 }
 
-// uses-cert: stamp GOLD 4B50-97C9-D2F0-1EBC
-platform::PlatformStatus FsMount::formatBlank()
+/// Only what holds nothing a person could want: a blank part, or one whose
+/// format was cut. A volume that is written and does not mount waits for a
+/// person.
+// uses-cert: stamp GOLD 058E-5C0F-CF9A-A9E6
+std::optional<FsReason> FsMount::unattendedReason() const
 {
-    if (!blankToFormat()) {
+    if (blankTried_ || state_.reason != FsReason::MountFailed) {
+        return std::nullopt;
+    }
+    const auto content = volume_.content(state_.target);
+    if (content == FsContent::Blank) {
+        return FsReason::BlankWaiting;
+    }
+    if (content == FsContent::PrefixErased) {
+        return FsReason::FormatInterrupted;
+    }
+    return std::nullopt;
+}
+
+// uses-cert: stamp GOLD 0EEE-EB24-D592-EB49
+platform::PlatformStatus FsMount::formatUnattended()
+{
+    if (!unattendedToFormat()) {
         return std::unexpected{platform::PlatformError::BadArgument};
     }
     blankTried_ = true;
     return formatDecided();
 }
 
-// uses-cert: stamp GOLD 4C02-9C74-A41A-8AB7
+// uses-cert: stamp GOLD 1EFE-0A54-09EA-E6D3
 bool FsMount::mounted() const noexcept
 {
     return state_.target != FsTarget::None && state_.reason == FsReason::None;
 }
 
-// uses-cert: stamp GOLD 0E9F-8C0C-F8C4-295A
+// uses-cert: stamp GOLD 4A16-6AE7-4A89-3828
 bool FsMount::volumeMissing() const noexcept
 {
     return state_.reason == FsReason::MountFailed ||
            state_.reason == FsReason::FormatFailed;
 }
 
-// uses-cert: stamp GOLD D2A3-C9C9-AE3A-F1D5
+// uses-cert: stamp GOLD C5FE-33AB-8212-E69D
 FsDiag FsMount::diag() const noexcept
 {
     const Verdict verdict =
@@ -131,7 +161,7 @@ FsDiag FsMount::diag() const noexcept
     return {verdict, state_.reason, state_.target, readId_};
 }
 
-// uses-cert: stamp GOLD E2BF-B83F-EBE5-8D8E
+// uses-cert: stamp GOLD 3AD9-7B5D-0202-6CEB
 platform::PlatformStatus FsMount::mountDecided()
 {
     const platform::PlatformStatus mounted = volume_.mount(state_.target);

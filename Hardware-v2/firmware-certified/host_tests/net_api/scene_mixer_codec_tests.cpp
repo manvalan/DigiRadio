@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 745C-8C9E-EE74-6B72
+// uses-cert: stamp-file GOLD D29F-3D2D-AEED-4514
 /// @file
 /// The contract of /api/audio/mixer on program v6.
 
@@ -22,7 +22,7 @@ namespace mixer = dsp::mixer;
 namespace scene = dsp::mixer::scene;
 
 /// Radio and phone, the outputs moved.
-// uses-cert: stamp GOLD F959-F7CF-9AAA-4A9B
+// uses-cert: stamp GOLD 5190-6A73-A2F2-BD43
 api::SceneMixerView busyView()
 {
     auto playing =
@@ -37,7 +37,10 @@ api::SceneMixerView busyView()
          mixer::OutputPower::On});
     return {playing, std::nullopt,
             *mixer::Headroom::make(api_test::kSummedRoom),
-            dsp::MixerInput::Bluetooth};
+            dsp::MixerInput::Bluetooth,
+            {mixer::InputAvailability::Available,
+             mixer::InputAvailability::Available,
+             mixer::InputAvailability::Unavailable}};
 }
 
 /// The meters of the three inputs.

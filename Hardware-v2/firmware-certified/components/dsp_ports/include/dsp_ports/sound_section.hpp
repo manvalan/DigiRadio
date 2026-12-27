@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD F045-8DA6-1A8D-0D18
+// uses-cert: stamp-file GOLD 7C14-CF50-84AE-0D99
 /// @file
 /// Equalizer and enhancements of the audio profile, as a part of its own.
 #pragma once
 
 #include <array>
+#include <chrono>
 #include <expected>
 
 #include "api/api_constants.hpp"
@@ -23,7 +24,7 @@ struct SoundView {
 };
 
 /// Who owns equalizer and enhancements of the running program.
-// uses-cert: stamp GOLD 4B89-1ECE-B0B7-7D1D
+// uses-cert: stamp GOLD A672-307D-010F-2AA8
 class ISoundSection {
 public:
     /// Sections are not destroyed through this interface's owner.
@@ -34,9 +35,10 @@ public:
     current() const = 0;
 
     /// Makes this the sound in use, or Rejected for one the section cannot
-    /// make. The locked mark is not read.
+    /// make. The locked mark is not read. A section that commands a change
+    /// looks for it that long after a command that answers late.
     [[nodiscard]] virtual std::expected<void, api::PortFailure> apply(
-        const SoundView& sound) = 0;
+        const SoundView& sound, std::chrono::milliseconds patience) = 0;
 };
 
 }  // namespace dsp_ports

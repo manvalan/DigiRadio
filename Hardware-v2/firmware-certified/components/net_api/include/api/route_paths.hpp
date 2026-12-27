@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7980-ECEF-A988-C182
+// uses-cert: stamp-file GOLD 6CEA-EB0F-747E-2812
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -81,6 +81,9 @@ constexpr char kSystemBatteryPath[] = "/api/system/battery";
 
 /// The electrical figures, measured and estimated, and their history.
 constexpr char kSystemElectricalPath[] = "/api/system/electrical";
+
+/// The commanded format of a missing filesystem.
+constexpr char kFsFormatPath[] = "/api/fs/format";
 
 /// Declares that a battery is fitted.
 constexpr char kBatteryYesPath[] = "/api/battery/fitted/yes";
@@ -280,10 +283,13 @@ constexpr std::size_t kBatteryRouteCount = 1;
 /// Rows of the electrical reading.
 constexpr std::size_t kElectricalRouteCount = 1;
 
+/// Rows of the filesystem routes.
+constexpr std::size_t kFsRouteCount = 1;
+
 /// Rows of the Wi-Fi and system routes answered on the server task.
 constexpr std::size_t kSystemRouteCount =
     kWifiRouteCount + kSystemControlRouteCount + kBatteryRouteCount +
-    kElectricalRouteCount;
+    kElectricalRouteCount + kFsRouteCount;
 
 /// Rows of the sleep timer routes.
 constexpr std::size_t kSleepRouteCount = 2;

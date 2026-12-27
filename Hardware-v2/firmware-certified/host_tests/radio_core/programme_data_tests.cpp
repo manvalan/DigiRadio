@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2791-A0A0-0E54-7110
+// uses-cert: stamp-file GOLD 4871-87B8-979B-8F94
 /// @file
 /// Host tests of the programme data and of its periodic read.
 
@@ -158,7 +158,7 @@ TEST(ProgrammeData, IsReadFromAnotherTaskWhileWritten)
 }
 
 /// The whole read over a service that plays.
-// uses-cert: stamp GOLD 061C-D6F1-25A6-CD09
+// uses-cert: stamp GOLD 39C8-BC0D-F09D-5E5D
 struct JobRig {
     // uses-cert: stamp GOLD B801-4AF5-4005-5CDA
     JobRig()
@@ -166,11 +166,13 @@ struct JobRig {
         play();
     }
 
-    // uses-cert: stamp GOLD 2433-F35D-F2E8-4427
+    // uses-cert: stamp GOLD A986-08E2-FAD4-16AF
     void play()
     {
         const auto channel = *radio::DabChannel::fromIndex(kLastIndex);
-        ASSERT_TRUE(radio.service.handle(radio::command::TuneDab{channel})
+        ASSERT_TRUE(radio.service
+                        .handle(radio::command::TuneDab{
+                            channel, radio::TuneOrigin::Person})
                         .outcome);
     }
 

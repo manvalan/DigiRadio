@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1276-EC62-16C1-DD1C
+// uses-cert: stamp-file GOLD B2C4-26A2-8D2B-7FCF
 /// @file
 /// Host tests of the published list of services.
 
@@ -30,6 +30,22 @@ TEST(ServiceListBox, HandsOutTheLastListAndWithdrawsIt)
     box.publish(std::nullopt);
     reader.join();
     EXPECT_FALSE(box.catalog().has_value());
+}
+
+/// Services are there only in a published list that has one.
+// uses-cert: stamp GOLD 5DB7-DE4F-138E-B4FC
+TEST(ServiceListBox, HasServicesOnlyInAPublishedListWithOne)
+{
+    radio::ServiceListBox box;
+    EXPECT_FALSE(box.hasServices());
+    box.publish(radio::ServiceList{});
+    EXPECT_FALSE(box.hasServices());
+    radio::ServiceList list;
+    list.append(radio::DabService{});
+    box.publish(list);
+    EXPECT_TRUE(box.hasServices());
+    box.publish(std::nullopt);
+    EXPECT_FALSE(box.hasServices());
 }
 
 }  // namespace

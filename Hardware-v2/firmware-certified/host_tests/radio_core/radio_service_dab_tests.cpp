@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D87A-6629-54A2-C684
+// uses-cert: stamp-file GOLD 9DF5-8655-20E3-13C7
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
@@ -29,11 +29,12 @@ constexpr radio::DabServiceRef kNoSuchComponent{
     radio_test::kFirstServiceId, radio_test::kComponentId};
 
 /// Tunes DAB and loads the list: the start of every service test.
-// uses-cert: stamp GOLD CD0A-A676-BE87-3478
+// uses-cert: stamp GOLD 565A-3189-D2E2-3D25
 void prepare(ServiceRig& rig)
 {
     const radio::RadioCommand tune = radio::command::TuneDab{
-        *radio::DabChannel::fromIndex(radio_test::kLastIndex)};
+        *radio::DabChannel::fromIndex(radio_test::kLastIndex),
+        radio::TuneOrigin::Person};
     ASSERT_TRUE(rig.service.handle(tune).outcome.has_value());
     ASSERT_TRUE(rig.service.handle(radio::command::LoadServices{})
                     .outcome.has_value());
@@ -169,13 +170,14 @@ TEST(RadioServiceDab, AnalogDroppingDropsTheList)
 }
 
 /// The list is read by the refresh that finds it ready, not before.
-// uses-cert: stamp GOLD BA81-5AC7-93F4-CE89
+// uses-cert: stamp GOLD 82EB-1B97-0469-A560
 TEST(RadioServiceRefresh, ReadsTheListOnceTheChipHasIt)
 {
     ServiceRig rig;
     ASSERT_TRUE(rig.service
                     .handle(radio::command::TuneDab{*radio::DabChannel::
-                        fromIndex(radio_test::kLastIndex)})
+                        fromIndex(radio_test::kLastIndex),
+                        radio::TuneOrigin::Person})
                     .outcome.has_value());
     ASSERT_TRUE(rig.service.handle(radio::command::Refresh{})
                     .outcome.has_value());
@@ -262,7 +264,7 @@ TEST(RadioServiceThreads, HealthIsReadWhileCommandsRun)
 }
 
 /// The capacitor of a command reaches the tune bytes of the chip.
-// uses-cert: stamp GOLD 242A-239C-D379-EAA1
+// uses-cert: stamp GOLD 8399-37C1-8287-5F12
 TEST(RadioServiceDab, ATuneCommandCarriesTheAntennaCapacitor)
 {
     ServiceRig rig;
@@ -271,12 +273,13 @@ TEST(RadioServiceDab, ATuneCommandCarriesTheAntennaCapacitor)
     const auto fm =
         radio::AntennaCapacitor::make(radio_test::kForcedAntCap);
     const radio::RadioCommand tuneDab = radio::command::TuneDab{
-        *radio::DabChannel::fromIndex(radio_test::kLastIndex), *dab};
+        *radio::DabChannel::fromIndex(radio_test::kLastIndex),
+        radio::TuneOrigin::Person, *dab};
     ASSERT_TRUE(rig.service.handle(tuneDab).outcome.has_value());
     EXPECT_TRUE(std::ranges::equal(rig.chip.tune(),
                                    radio_test::kTuneLastForcedBytes));
     const radio::RadioCommand tuneFm = radio::command::TuneFm{
-        *radio_test::fmAt(radio_test::kMidKhz), *fm};
+        *radio_test::fmAt(radio_test::kMidKhz), radio::TuneOrigin::Person, *fm};
     ASSERT_TRUE(rig.service.handle(tuneFm).outcome.has_value());
     EXPECT_TRUE(std::ranges::equal(rig.chip.tune(),
                                    radio_test::kTuneMidForcedBytes));
@@ -284,7 +287,7 @@ TEST(RadioServiceDab, ATuneCommandCarriesTheAntennaCapacitor)
 
 /// Booted on DAB and never asked for the services, a tune still gives the
 /// chip the frequency list before DAB_TUNE_FREQ.
-// uses-cert: stamp GOLD 6B03-B561-DC81-352C
+// uses-cert: stamp GOLD 6E1C-B1D5-FF5A-00F6
 TEST(RadioServiceDab, ATuneAfterABootAloneSendsThePlanFirst)
 {
     ServiceRig rig;
@@ -295,7 +298,8 @@ TEST(RadioServiceDab, ATuneAfterABootAloneSendsThePlanFirst)
     rig.bench.journal.clear();
     ASSERT_TRUE(rig.service
                     .handle(radio::command::TuneDab{
-                        *radio::DabChannel::fromIndex(radio_test::kLastIndex)})
+                        *radio::DabChannel::fromIndex(radio_test::kLastIndex),
+                        radio::TuneOrigin::Person})
                     .outcome.has_value());
     const auto sent = rig.opcodes();
     const auto plan = std::ranges::find(sent, radio_test::kSeenFreqList);

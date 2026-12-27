@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6818-640B-3010-1D5D
+// uses-cert: stamp-file GOLD DA1B-6DFE-E27D-BDF6
 /// @file
 /// Host tests of the translation of a sound profile into the DSP command.
 
@@ -164,4 +164,24 @@ TEST(SourceSoundMapping, MapsEveryCause)
           std::pair{DspError::Busy, SinkError::Failed}}) {
         EXPECT_EQ(dsp_ports::sinkErrorOf(cause), failure);
     }
+}
+
+/// A held sound keeps its reason, in the order of the held causes.
+// uses-cert: stamp GOLD 90DF-F020-A4B8-FBB9
+TEST(SourceSoundMapping, AHeldSoundKeepsItsReason)
+{
+    using dsp::DspError;
+    using svc::SinkError;
+    for (const auto& [cause, failure] :
+         {std::pair{DspError::HeldStopping, SinkError::HeldStopping},
+          std::pair{DspError::HeldSleepFade, SinkError::HeldSleepFade},
+          std::pair{DspError::HeldDspDownload, SinkError::HeldDspDownload},
+          std::pair{DspError::HeldOta, SinkError::HeldOta},
+          std::pair{DspError::HeldRestart, SinkError::HeldRestart},
+          std::pair{DspError::HeldStandby, SinkError::HeldStandby}}) {
+        EXPECT_EQ(dsp_ports::sinkErrorOf(cause), failure);
+        EXPECT_TRUE(svc::isHeld(failure));
+    }
+    EXPECT_FALSE(svc::isHeld(SinkError::Failed));
+    EXPECT_FALSE(svc::isHeld(SinkError::Rejected));
 }

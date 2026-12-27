@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E085-C264-FEF0-56B3
+// uses-cert: stamp-file GOLD CD7E-B6ED-4660-23F5
 /// @file
 /// A listening command with the analog domain off switches it on; the
 /// preference to listen is stored once the domain has come up.
@@ -14,13 +14,14 @@
 #include "composition/quiet_sequence.hpp"
 #include "core/periodic.hpp"
 #include "power/i_analog_control.hpp"
+#include "power/battery_state.hpp"
 #include "power/i_analog_preference.hpp"
 #include "svc/last_station.hpp"
 
 namespace composition {
 
 /// What the starter acts through. All of it outlives the starter.
-// uses-cert: stamp GOLD 3FAD-D916-7E27-2120
+// uses-cert: stamp GOLD F9B1-BF20-4029-23EE
 struct ListenPorts {
     /// Gives the tokens, so the refusals are those of the analog routes.
     const commands::CommandDispatcher& dispatcher;
@@ -34,22 +35,27 @@ struct ListenPorts {
     QuietSequence& quiet;
     /// Whether the board is about to reboot.
     const core::IRestartPending& restart;
+    /// Whether a critical battery holds the domain off, the same latch the
+    /// analog control reads.
+    const power::BatteryLatch& battery;
 };
 
 /// Starts the listening for the routes. The requested station is only
 /// recorded: the resume of the saved state tunes it when the domain is up.
 /// Routes call it from their task, tick() runs on the services task.
-// uses-cert: stamp GOLD 4399-0DA9-25CD-2F2A
+// uses-cert: stamp GOLD 98C0-E4E6-68A8-1C1F
 class ListenStarter final : public api::IListenStart,
                             public core::IPeriodic {
 public:
     /// Takes the ports; touches nothing.
     explicit ListenStarter(const ListenPorts& ports) noexcept;
 
-    /// RestartPending while the board is about to reboot, with nothing
-    /// asked nor recorded and a switch-off still muting left to run.
-    /// Otherwise that switch-off is dropped first: the last request of a
-    /// person wins. AlreadyOn with the domain on. Otherwise only a channel
+    /// RestartPending while the board is about to reboot, and
+    /// BatteryCritical while a critical battery holds the domain off, also
+    /// with the domain still on: nothing is asked nor recorded, and a
+    /// switch-off still muting and the holds of the sound stay. Otherwise
+    /// that switch-off is dropped first: the last request of a person wins.
+    /// AlreadyOn with the domain on. Otherwise only a channel
     /// that may switch on does it (Denied for any other); while it settles
     /// the switch-on is not asked again. A refusal is returned and records
     /// nothing.
