@@ -1871,6 +1871,13 @@ target_include_directories(radio_service_tests PRIVATE radio_core)
 target_link_libraries(radio_service_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME radio_service_tests COMMAND radio_service_tests)
 
+add_executable(front_end_switch_tests
+  radio_core/front_end_switch_tests.cpp)
+target_include_directories(front_end_switch_tests PRIVATE radio_core)
+target_link_libraries(front_end_switch_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME front_end_switch_tests COMMAND front_end_switch_tests)
+
 add_executable(radio_service_dab_tests
   radio_core/radio_service_dab_tests.cpp)
 target_include_directories(radio_service_dab_tests PRIVATE radio_core)
