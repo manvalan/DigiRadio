@@ -264147,8 +264147,8 @@
       "path": "components/power_shell/include/power_shell/nvs_retained_sleep.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        39
+        2,
+        42
       ],
       "sha256": "fd1a053b1c93e53ec895f2c2270a192fbed24d7af8f5ab8f5aea7a2d0bc43be8",
       "metrics": {
@@ -264171,10 +264171,10 @@
           "path": "components/power_shell/include/power_shell/nvs_retained_sleep.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            37
+            19,
+            40
           ],
-          "sha256": "6184a6e2699afb309483f8b20adaad4fc8a9fd60cbd68de0acf32ee43cb10656",
+          "sha256": "be22a77f6e5da1a3048e0a2fc3c481415789c0b9f2b6cb4e92c46211ac250380",
           "metrics": {
             "field_count": 1,
             "method_count": 4,
@@ -264182,13 +264182,13 @@
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 4
+            "weighted_complexity": 15
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9E47-D27B-4045-9C12",
+          "stamp": "79A7-5453-3CD8-811C",
           "children": [
             {
               "kind": "function",
@@ -264196,8 +264196,8 @@
               "path": "components/power_shell/include/power_shell/nvs_retained_sleep.hpp",
               "language": "cpp",
               "lines": [
-                20,
-                23
+                23,
+                26
               ],
               "sha256": "b4283a416ea4927ba15d12ad9e568140690113dffad8056f944aeed2f7692e1f",
               "metrics": {
@@ -265580,13 +265580,13 @@
       "path": "components/power_shell/src/nvs_retained_sleep.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        25
+        2,
+        87
       ],
-      "sha256": "0c66fa218373d42452a8e322edb2e37b2dfe2dd3608d36a01d5640a04b2c6b99",
+      "sha256": "82b8204c2d6ab86525eab4d459cd5817989e376d0f2763c3fbdc9099c86059a8",
       "metrics": {
-        "length_lines": 25,
-        "max_line_width": 75,
+        "length_lines": 83,
+        "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -265596,7 +265596,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B678-2C8F-C675-5150",
+      "stamp": "4D7A-F3F4-9504-DD6F",
       "children": [
         {
           "kind": "class",
@@ -265604,18 +265604,18 @@
           "path": "components/power_shell/src/nvs_retained_sleep.cpp",
           "language": "cpp",
           "lines": [
-            8,
-            23
+            28,
+            85
           ],
-          "sha256": "7ec715d1800f665e4b92780a56b77a4d061c05c4ac91891af34c3417e38bc48a",
+          "sha256": "b2ee1af3a26544fbddb90c99751c4e34ec22f1717e55782761bec31d913b1322",
           "metrics": {
-            "length_lines": 16
+            "length_lines": 56
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "866C-BABC-4372-E5AD",
+          "stamp": "3036-150B-703B-9590",
           "children": [
             {
               "kind": "function",
@@ -265623,22 +265623,22 @@
               "path": "components/power_shell/src/nvs_retained_sleep.cpp",
               "language": "cpp",
               "lines": [
-                8,
-                11
+                28,
+                43
               ],
-              "sha256": "e822e866e1822b5885583365d1cb3763c7910a3ade15f9429120ee55b91e1c43",
+              "sha256": "ba22656db6abde1aa5182ebafd862b9b46974a6f4f7a3c2353ad52bb88951d4d",
               "metrics": {
-                "cyclomatic_complexity": 1,
+                "cyclomatic_complexity": 4,
                 "parameter_count": 0,
-                "length_lines": 4,
-                "max_line_width": 60,
+                "length_lines": 16,
+                "max_line_width": 69,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
+                "max_nesting": 1,
+                "return_count": 3,
                 "boolean_parameters": 0,
-                "activated_objects": 0,
+                "activated_objects": 4,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -265649,7 +265649,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "27C8-CDC6-89E5-97CD",
+              "stamp": "DB7D-AF32-74E8-6588",
               "children": []
             },
             {
@@ -265658,22 +265658,22 @@
               "path": "components/power_shell/src/nvs_retained_sleep.cpp",
               "language": "cpp",
               "lines": [
-                13,
-                18
+                46,
+                65
               ],
-              "sha256": "f89f256e2934f3623fa596c1ab1e7569dd724603e0737074e7449af478a4ac63",
+              "sha256": "339eff1f769d7ee37273bfe3b5a187adf27b63557d2d039f2f5fa4c37b569d40",
               "metrics": {
-                "cyclomatic_complexity": 1,
+                "cyclomatic_complexity": 4,
                 "parameter_count": 1,
-                "length_lines": 6,
-                "max_line_width": 48,
+                "length_lines": 20,
+                "max_line_width": 69,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
+                "max_nesting": 1,
+                "return_count": 3,
                 "boolean_parameters": 0,
-                "activated_objects": 1,
+                "activated_objects": 5,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -265684,7 +265684,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "96DC-CF19-0859-377D",
+              "stamp": "B1C4-B838-0490-CF42",
               "children": []
             },
             {
@@ -265693,22 +265693,22 @@
               "path": "components/power_shell/src/nvs_retained_sleep.cpp",
               "language": "cpp",
               "lines": [
-                20,
-                23
+                68,
+                85
               ],
-              "sha256": "243cf55ac3f2e86638c2509b83024a0fa364795199954df8ed9752278c52e410",
+              "sha256": "1cdca0e1e61c1711b47f718fb1422eac81296145c3193b860d5b6538cd8d2e28",
               "metrics": {
-                "cyclomatic_complexity": 1,
+                "cyclomatic_complexity": 6,
                 "parameter_count": 0,
-                "length_lines": 4,
-                "max_line_width": 50,
+                "length_lines": 18,
+                "max_line_width": 76,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
+                "max_nesting": 1,
+                "return_count": 3,
                 "boolean_parameters": 0,
-                "activated_objects": 0,
+                "activated_objects": 5,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -265719,7 +265719,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D0C5-6D56-2C0F-FC74",
+              "stamp": "5DED-B8FD-9839-6EB7",
               "children": []
             }
           ]
@@ -727621,8 +727621,8 @@
       "path": "host_tests/power_shell/nvs_retained_sleep_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        109
+        2,
+        117
       ],
       "sha256": "6518b502a0f98af54767712cf8149e064b4da52211d485b6508d27ccf462b5c3",
       "metrics": {
@@ -727645,8 +727645,8 @@
           "path": "host_tests/power_shell/nvs_retained_sleep_tests.cpp",
           "language": "cpp",
           "lines": [
-            32,
-            37
+            34,
+            39
           ],
           "sha256": "9fd202d283765df88194162ba6a4a49e809d8c7ecdee701505ec7f01d5cb1b1d",
           "metrics": {
@@ -727671,8 +727671,8 @@
           "path": "host_tests/power_shell/nvs_retained_sleep_tests.cpp",
           "language": "cpp",
           "lines": [
-            40,
-            43
+            43,
+            46
           ],
           "sha256": "760ea0a4d73fe3033a28f2d9a26f0dcc5354e1c5252624b5d49cc323cf078b61",
           "metrics": {
@@ -727706,8 +727706,8 @@
           "path": "host_tests/power_shell/nvs_retained_sleep_tests.cpp",
           "language": "cpp",
           "lines": [
-            47,
-            62
+            51,
+            66
           ],
           "sha256": "3857fdac1163dbec2a86f2301ccb1ff59af9aeb0377123b1024e04dada0269ab",
           "metrics": {
@@ -727741,8 +727741,8 @@
           "path": "host_tests/power_shell/nvs_retained_sleep_tests.cpp",
           "language": "cpp",
           "lines": [
-            64,
-            74
+            69,
+            79
           ],
           "sha256": "c2de04ab3ac8535bf2676961e1a94b23fc026b66b635e361f73ac2a4c3ff0f9d",
           "metrics": {
@@ -727776,8 +727776,8 @@
           "path": "host_tests/power_shell/nvs_retained_sleep_tests.cpp",
           "language": "cpp",
           "lines": [
-            76,
-            88
+            82,
+            94
           ],
           "sha256": "fbac70ee7cb903b9addbb2516cad47a67792f0e3bce7fe1dd8ecf13fe76afd60",
           "metrics": {
@@ -727811,8 +727811,8 @@
           "path": "host_tests/power_shell/nvs_retained_sleep_tests.cpp",
           "language": "cpp",
           "lines": [
-            90,
-            95
+            97,
+            102
           ],
           "sha256": "857be21e14941121458843c48c2d8897a370df282ed03cd3c281a36550b30855",
           "metrics": {
@@ -727846,8 +727846,8 @@
           "path": "host_tests/power_shell/nvs_retained_sleep_tests.cpp",
           "language": "cpp",
           "lines": [
-            97,
-            109
+            105,
+            117
           ],
           "sha256": "6c39acfbb622774a63a9358ca2164994d1e02ee27194d58fa8088fc6f3d6b7b3",
           "metrics": {
@@ -882574,5 +882574,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "7B55-41EA-4BB2-020A"
+  "certificate_id": "B9F3-5C91-ED69-AE8E"
 }

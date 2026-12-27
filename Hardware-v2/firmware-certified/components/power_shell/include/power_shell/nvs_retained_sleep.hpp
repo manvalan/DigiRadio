@@ -15,7 +15,7 @@ namespace power_shell {
 /// The words of the reason in the platform namespace, one key of its own:
 /// the magic in four little-endian bytes and the number of the reason. It
 /// erases only its key, never a namespace and never the partition.
-// uses-cert: stamp GOLD 9E47-D27B-4045-9C12
+// uses-cert: stamp GOLD 79A7-5453-3CD8-811C
 class NvsRetainedSleep final : public power::IRetainedSleepStore {
 public:
     /// Uses the NVS seam without opening it yet.
