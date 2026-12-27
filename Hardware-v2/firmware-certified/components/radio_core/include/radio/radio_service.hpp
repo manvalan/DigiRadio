@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C19-E2CC-C25E-782B
+// uses-cert: stamp-file GOLD 8A84-B732-076C-5709
 /// @file
 /// The radio: one owner of the chip that takes commands and publishes its
 /// health.
@@ -25,7 +25,7 @@
 namespace radio {
 
 /// How a command went, with the health right after it.
-// uses-cert: stamp GOLD 1CF2-B4BB-F1FC-CB5A
+// uses-cert: stamp GOLD 678D-2CB5-33B2-7271
 struct CommandStatus {
     /// Ok, or why the command failed.
     RadioStatus outcome;
@@ -33,13 +33,15 @@ struct CommandStatus {
     RadioHealth health;
     /// What a calibration command answered; empty for the others.
     std::optional<CalibrationOutcome> calibration{};
+    /// What a property command answered; empty for the others.
+    std::optional<ChipAnswer> property{};
 };
 
 /// Single owner of the transport and the tuners: construct it and call
 /// handle() on one task only; health() and brief() may be called from any
 /// task. About 7 KB with the tuners: keep it static. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD 124B-D68F-6DFB-3CEE
+// uses-cert: stamp GOLD EDC2-77FD-64B2-3FC6
 class RadioService final
     : public IRadioHealthSource, public IRadioBriefState {
 public:

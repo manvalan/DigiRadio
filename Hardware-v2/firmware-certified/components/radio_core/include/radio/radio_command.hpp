@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03C3-CA87-1119-58C4
+// uses-cert: stamp-file GOLD 8DE2-3122-0070-BD1B
 /// @file
 /// What the radio task can be asked to do.
 #pragma once
@@ -11,6 +11,7 @@
 #include "radio/dab_channel.hpp"
 #include "radio/dab_command.hpp"
 #include "radio/fm_frequency.hpp"
+#include "radio/property_command.hpp"
 #include "radio/scan_command.hpp"
 
 namespace radio {
@@ -76,6 +77,7 @@ using RadioCommand = std::variant<command::Boot, command::TuneFm,
                                    command::StopService, command::Refresh,
                                    command::Shutdown,
                                    command::Calibration, command::StartScan,
-                                   command::CancelScan, command::AdvanceScan>;
+                                   command::CancelScan, command::AdvanceScan,
+                                   command::ChipProperty>;
 
 }  // namespace radio

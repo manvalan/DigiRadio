@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 047D-B2F2-B6D3-997D
+// uses-cert: stamp-file GOLD 967A-8FD5-3FCA-301E
 /// @file
 /// What a RadioService is given.
 #pragma once
@@ -8,6 +8,7 @@
 #include "radio/boot_loader.hpp"
 #include "radio/crystal_settings.hpp"
 #include "radio/chosen_images.hpp"
+#include "radio/property_writes.hpp"
 #include "radio/scan_box.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/time_seams.hpp"
@@ -38,12 +39,14 @@ struct ScanParts {
 };
 
 /// What the long operations need.
-// uses-cert: stamp GOLD EC9A-57EE-7253-F56F
+// uses-cert: stamp GOLD E98E-2619-C8A3-8CBA
 struct OperationParts {
     /// The calibration.
     CalibrationParts calibration;
     /// The scans.
     ScanParts scan;
+    /// The writes of the trial image; none in the release.
+    IPropertyWrites* writes = nullptr;
 };
 
 /// Collaborators of the service. All must outlive it. Only the task that

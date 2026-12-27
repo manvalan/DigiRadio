@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32B7-3206-5278-5628
+// uses-cert: stamp-file GOLD 7583-B2CE-8E58-1DB2
 /// @file
 /// Opcodes, status bits, sizes and values of the Si4684 command protocol
 /// (Silicon Labs AN649). Nothing else in the radio code holds a number.
@@ -42,6 +42,10 @@ constexpr std::size_t kReplyLeadInBytes = 1;
 
 /// STATUS0 to STATUS3.
 constexpr std::size_t kStatusBytes = 4;
+
+/// Bytes read for a reply of kWordReplyBytes: lead-in, status, payload.
+constexpr std::size_t kWordReplyRawBytes =
+    kReplyLeadInBytes + kStatusBytes + kWordReplyBytes;
 
 /// Largest command except the host load, with its argument bytes.
 constexpr std::size_t kMaxCommandBytes = 16;

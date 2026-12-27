@@ -1514,6 +1514,8 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 add_library(radio_core
   ../components/radio_core/src/property_address.cpp
   ../components/radio_core/src/property_reply.cpp
+  ../components/radio_core/src/property_desk.cpp
+  ../components/radio_core/src/trial_overrides.cpp
   ../components/radio_core/src/msc_group.cpp
   ../components/radio_core/src/mot_header.cpp
   ../components/radio_core/src/slot_book.cpp
@@ -1666,6 +1668,13 @@ target_include_directories(property_address_tests PRIVATE radio_core)
 target_link_libraries(property_address_tests
   PRIVATE radio_core GTest::gtest_main)
 add_test(NAME property_address_tests COMMAND property_address_tests)
+
+# The trial image: property commands on the service and the writes kept.
+add_executable(trial_writes_tests radio_core/trial_writes_tests.cpp)
+target_include_directories(trial_writes_tests PRIVATE radio_core)
+target_link_libraries(trial_writes_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME trial_writes_tests COMMAND trial_writes_tests)
 
 
 

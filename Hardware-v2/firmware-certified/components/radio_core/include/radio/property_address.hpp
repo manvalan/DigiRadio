@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5473-313C-3605-1432
+// uses-cert: stamp-file GOLD AC31-2481-D82F-E6F9
 /// @file
 /// Any property of the Si4684 as the trial image reads and writes it.
 #pragma once
@@ -17,6 +17,10 @@ enum class TrialError : std::uint8_t {
     /// The band already keeps as many writes as it can.
     Full,
 };
+
+/// What a property command answered: the 16 bits read or written, or why
+/// the trial refused the write.
+using ChipAnswer = std::expected<std::uint16_t, TrialError>;
 
 /// The address of a property. Any address can be read; the protected ones
 /// cannot be written.

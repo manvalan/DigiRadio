@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB7C-AF32-7EA1-0F81
+// uses-cert: stamp-file GOLD BCC9-642F-C8B2-3A72
 /// @file
 /// Host tests of the front end switch (0x1712) across band changes: every
 /// boot of a band leaves the chip with the value of that band.
@@ -9,6 +9,7 @@
 #include <optional>
 
 #include "dab_test_constants.hpp"
+#include "band_tune.hpp"
 #include "fake_property_register.hpp"
 #include "fm_test_values.hpp"
 #include "front_end_test_constants.hpp"
@@ -16,20 +17,8 @@
 
 namespace {
 
-/// The tune of the band, from cold or from the other band.
-// uses-cert: stamp GOLD 2BC2-C9FF-908B-B570
-radio::RadioCommand tuneTo(radio::Band band)
-{
-    if (band == radio::Band::Fm) {
-        return radio::command::TuneFm{
-            *radio_test::fmAt(radio_test::kMidKhz)};
-    }
-    return radio::command::TuneDab{
-        *radio::DabChannel::fromIndex(radio_test::kLastIndex)};
-}
-
 /// A radio service whose chip keeps the properties written to it.
-// uses-cert: stamp GOLD B86D-4D28-6028-41D6
+// uses-cert: stamp GOLD D97C-880E-4425-282A
 struct SwitchRig {
     /// Builds the service and hands the register to its chip.
     // uses-cert: stamp GOLD BA32-4C43-4828-6001
@@ -37,12 +26,8 @@ struct SwitchRig {
 
     /// Tunes the band after forgetting the values written so far, so that
     /// the value read afterwards was written by this tune.
-    // uses-cert: stamp GOLD 3D1A-F05F-0829-94B1
-    void tune(radio::Band band)
-    {
-        chip.forget();
-        ASSERT_TRUE(radio.service.handle(tuneTo(band)).outcome.has_value());
-    }
+    // uses-cert: stamp GOLD 7899-6EFD-459E-A674
+    void tune(radio::Band band) { radio_test::tuneAfresh(radio, chip, band); }
 
     /// The value of 0x1712 written since the last tune.
     // uses-cert: stamp GOLD 7907-E703-D91D-F6C1

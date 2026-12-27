@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD04-870D-59EB-B37F
+// uses-cert: stamp-file GOLD 2F3A-AA73-1B7A-3A07
 /// @file
 /// The radio service.
 
@@ -25,11 +25,12 @@ bool isUnreachable(const RadioStatus& outcome)
 }
 
 /// Whether a command leaves the last failure as it is when it works.
-// uses-cert: stamp GOLD 84F7-B19D-F85B-949D
+// uses-cert: stamp GOLD 7BB2-F123-AD42-E4D7
 bool isSideCommand(const RadioCommand& command)
 {
     return std::holds_alternative<command::Refresh>(command) ||
            std::holds_alternative<command::Calibration>(command) ||
+           std::holds_alternative<command::ChipProperty>(command) ||
            std::holds_alternative<command::AdvanceScan>(command);
 }
 
@@ -38,6 +39,17 @@ bool isSideCommand(const RadioCommand& command)
 bool takesOver(const RadioCommand& command)
 {
     return !isScanCommand(command) && !isSideCommand(command);
+}
+
+/// What a property command answered; empty for the other commands.
+// uses-cert: stamp GOLD BE71-FE08-CE41-B374
+std::optional<ChipAnswer> answerOf(const RadioCommand& command,
+                                   const RadioOperations& operations)
+{
+    if (!std::holds_alternative<command::ChipProperty>(command)) {
+        return std::nullopt;
+    }
+    return operations.propertyAnswer();
 }
 
 }  // namespace
@@ -55,7 +67,7 @@ RadioService::RadioService(const RadioParts& parts)
     publish();
 }
 
-// uses-cert: stamp GOLD BF0D-6701-8A44-28BF
+// uses-cert: stamp GOLD BD97-DE2D-D957-084F
 CommandStatus RadioService::handle(const RadioCommand& command)
 {
     // A new power-on leaves a chip that knows nothing.
@@ -74,7 +86,8 @@ CommandStatus RadioService::handle(const RadioCommand& command)
     }
     publish();
     alive_.beat();
-    return {outcome, box_.health(), calibration};
+    return {outcome, box_.health(), calibration,
+            answerOf(command, operations_)};
 }
 
 // uses-cert: stamp GOLD 1F93-0EF0-B212-4C93
@@ -137,7 +150,7 @@ RadioStatus RadioService::gated(
     return std::unexpected(RadioError::AnalogOff);
 }
 
-// uses-cert: stamp GOLD 16E4-2335-C5F3-6C65
+// uses-cert: stamp GOLD F648-1D9D-5619-05EA
 RadioStatus RadioService::execute(
     const RadioCommand& command,
     std::optional<CalibrationOutcome>& calibration)
@@ -147,6 +160,9 @@ RadioStatus RadioService::execute(
     }
     if (const auto* request = std::get_if<command::Calibration>(&command)) {
         return operations_.calibrate(*request, calibration);
+    }
+    if (const auto* request = std::get_if<command::ChipProperty>(&command)) {
+        return operations_.property(*request);
     }
     if (takesOver(command)) {
         operations_.scans().discard();

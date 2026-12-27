@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED0E-4052-4C82-B72E
+// uses-cert: stamp-file GOLD 6B95-8417-8567-8561
 /// @file
 /// Bytes and values of the tests of the trial image of the Si4684. Data
 /// only.
@@ -9,8 +9,9 @@
 
 namespace trial_test {
 
-/// A property anyone may write: FM_VALID_SNR_THRESHOLD.
-constexpr std::uint16_t kFreeAddress = 0x3204;
+/// A free address that neither plan writes, so that the fake chip holds a
+/// value there only when the trial wrote it.
+constexpr std::uint16_t kFreeAddress = 0x7000;
 
 /// Another free one: DAB_VALID_RSSI_TIME.
 constexpr std::uint16_t kOtherAddress = 0xB200;
@@ -25,8 +26,8 @@ constexpr std::array<std::uint16_t, 6> kProtected{
 constexpr std::uint16_t kNextToProtected = 0x0203;
 
 /// GET_PROPERTY of kFreeAddress: opcode, COUNT 1, id low byte first.
-constexpr std::array<std::uint8_t, 4> kGetPropertyBytes{0x14, 0x01, 0x04,
-                                                       0x32};
+constexpr std::array<std::uint8_t, 4> kGetPropertyBytes{0x14, 0x01, 0x00,
+                                                       0x70};
 
 /// TEST_GET_RSSI: opcode and a zero argument.
 constexpr std::array<std::uint8_t, 2> kTestGetRssiBytes{0xE5, 0x00};
@@ -43,5 +44,20 @@ constexpr std::int16_t kNegativeRssiQ8 = -384;
 /// A reply with CTS and one byte of payload: too short.
 constexpr std::array<std::uint8_t, 6> kShortReply{0x00, 0x80, 0x00, 0x00,
                                                   0x00, 0x34};
+
+/// Opcodes the fake chip is told to answer.
+constexpr std::uint8_t kSetPropertyOp = 0x13;
+constexpr std::uint8_t kGetPropertyOp = 0x14;
+
+/// A reply of the chip with CTS and nothing else, lead-in byte first.
+constexpr std::array<std::uint8_t, 5> kAcceptedReply{0x00, 0x80, 0x00,
+                                                     0x00, 0x00};
+
+/// A reply of a chip that refused the command: CTS and ERR_CMD.
+constexpr std::array<std::uint8_t, 5> kRefusedReply{0x00, 0xC0, 0x00,
+                                                    0x00, 0x00};
+
+/// First address of a run of free ones, to fill a band.
+constexpr std::uint16_t kFillFrom = 0x7100;
 
 }  // namespace trial_test

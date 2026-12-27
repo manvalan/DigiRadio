@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD68-5C9D-E5EE-E225
+// uses-cert: stamp-file GOLD 7FF7-8C67-8F89-807D
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -162,15 +162,22 @@ struct ServiceImages {
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD BD11-50DE-6356-481E
+// uses-cert: stamp GOLD 9127-C720-101E-D191
 struct ServiceRig {
     /// A rig with this store, whose copies are tried in this order.
-    // uses-cert: stamp GOLD B16F-0FE0-580F-5A12
+    // uses-cert: stamp GOLD 5377-4DB5-1473-B481
     explicit ServiceRig(
         StoreSetup setup = StoreSetup::Good,
-        radio::SourcePriority priority = radio::SourcePriority::InternalFirst)
-        : seams(setup, bench.time), images(seams, priority)
+        radio::SourcePriority priority = radio::SourcePriority::InternalFirst,
+        radio::IPropertyWrites* writes = nullptr)
+        : seams(setup, bench.time), images(seams, priority),
+          service{{loader, wires.transport, wires.stc, images.chosen,
+                   wires.gates.window, seams.alive,
+                   {{seams.crystal, seams.store, wires.delay},
+                    {seams.scans.box, bench.time},
+                    writes}}}
     {
+        wires.setup.addAfterPlan(writes);
     }
 
     /// Clock, journal and boot chip.
@@ -191,12 +198,7 @@ struct ServiceRig {
          images.synthetic.dab},
         seams.crystal};
     /// The unit under test.
-    radio::RadioService service{{loader, wires.transport, wires.stc,
-                                 images.chosen, wires.gates.window,
-                                 seams.alive,
-                                 {{seams.crystal, seams.store,
-                                   wires.delay},
-                                  {seams.scans.box, bench.time}}}};
+    radio::RadioService service;
 
     /// The opcodes written to the chip, oldest first.
     // uses-cert: stamp GOLD FE32-9B84-FE8B-D2F1

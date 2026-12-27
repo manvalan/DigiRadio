@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C94-68AA-A876-6714
+// uses-cert: stamp-file GOLD 0394-909D-B405-9098
 /// @file
 /// The long operations.
 
@@ -20,28 +20,29 @@ ScanContext contextOf(RadioHardware& radio, const OperationParts& parts)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 576B-7FF1-97A9-9680
+// uses-cert: stamp GOLD C5D1-E8B2-69C4-0CAA
 RadioOperations::RadioOperations(RadioHardware& radio,
                                  const OperationParts& parts) noexcept
     : calibrator_(radio, parts.calibration),
       jobs_(contextOf(radio, parts)),
-      scans_(contextOf(radio, parts), jobs_)
+      scans_(contextOf(radio, parts), jobs_),
+      desk_(radio, parts.writes)
 {
 }
 
-// uses-cert: stamp GOLD C9E3-ACB4-ECA5-A75D
+// uses-cert: stamp GOLD 1409-D48F-F33A-2926
 CrystalCalibrator& RadioOperations::calibration() noexcept
 {
     return calibrator_;
 }
 
-// uses-cert: stamp GOLD F202-B60C-AEF9-7615
+// uses-cert: stamp GOLD 938D-4405-D470-D0A2
 ScanRunner& RadioOperations::scans() noexcept
 {
     return scans_;
 }
 
-// uses-cert: stamp GOLD 09F9-2123-2B57-89FB
+// uses-cert: stamp GOLD 94EB-AE00-4DB8-97D5
 RadioStatus RadioOperations::calibrate(
     const command::Calibration& request,
     std::optional<CalibrationOutcome>& calibration)
@@ -54,10 +55,25 @@ RadioStatus RadioOperations::calibrate(
     return {};
 }
 
-// uses-cert: stamp GOLD 4341-021B-55DB-418A
+// uses-cert: stamp GOLD A3E9-04A1-D79E-0687
 ScanActivity RadioOperations::activity() const noexcept
 {
     return scans_.activity();
+}
+
+// uses-cert: stamp GOLD 3F6F-C428-DB5D-F568
+RadioStatus RadioOperations::property(const command::ChipProperty& request)
+{
+    if (activity() == ScanActivity::Running) {
+        return std::unexpected(RadioError::Busy);
+    }
+    return desk_.run(request);
+}
+
+// uses-cert: stamp GOLD 5534-4B48-3703-19B6
+std::optional<ChipAnswer> RadioOperations::propertyAnswer() const noexcept
+{
+    return desk_.answer();
 }
 
 }  // namespace radio
