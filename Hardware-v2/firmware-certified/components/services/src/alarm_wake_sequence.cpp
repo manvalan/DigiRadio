@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D02-6B3E-ECC8-52DB
+// uses-cert: stamp-file GOLD 353D-ADD6-7906-96F1
 /// @file
 /// The wake sequence of an alarm.
 
@@ -43,7 +43,7 @@ std::optional<AlarmOutcome> endingHold(const IWakeSound& sound)
 
 }  // namespace
 
-// uses-cert: stamp GOLD DA43-E413-56B8-D3B0
+// uses-cert: stamp GOLD F5DE-C566-EAF3-F562
 WakeSequence::WakeSequence(const WakePorts& ports) noexcept
     : arrival_(ports.power.supply, ports.power.sound),
       opening_({ports.output.ramp, ports.output.volume, ports.power.sound,
@@ -55,7 +55,7 @@ WakeSequence::WakeSequence(const WakePorts& ports) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 25D9-2CD9-707F-3A2F
+// uses-cert: stamp GOLD DAC8-35C1-779F-DC3F
 void WakeSequence::begin(const DueAlarm& due, core::Instant<core::ms> now)
 {
     if (run_.phase == WakePhase::Idle) {
@@ -68,7 +68,7 @@ void WakeSequence::begin(const DueAlarm& due, core::Instant<core::ms> now)
     run_.since = now;
 }
 
-// uses-cert: stamp GOLD 9870-9E80-3A0E-E155
+// uses-cert: stamp GOLD 066B-E21D-F5AA-0A96
 WakeProgress WakeSequence::advance(core::Instant<core::ms> now)
 {
     if (run_.phase == WakePhase::Closing) {
@@ -82,7 +82,7 @@ WakeProgress WakeSequence::advance(core::Instant<core::ms> now)
     return progressOf(run_.phase);
 }
 
-// uses-cert: stamp GOLD 09F3-CE33-3CE6-BF1B
+// uses-cert: stamp GOLD 9600-FD6C-F600-9E93
 void WakeSequence::close(core::Instant<core::ms> now)
 {
     const WakeProgress progress = progressOf(run_.phase);
@@ -90,16 +90,16 @@ void WakeSequence::close(core::Instant<core::ms> now)
         || progress == WakeProgress::Closing) {
         return;
     }
-    shut({true, run_.memo.woke, run_.memo.powered}, now);
+    shut({true, run_.memo.restoresVolume(), run_.memo.powered}, now);
 }
 
-// uses-cert: stamp GOLD FED3-4CED-10A8-E898
+// uses-cert: stamp GOLD 5E72-D05C-EE92-8C4E
 void WakeSequence::cancel() noexcept
 {
     run_.phase = WakePhase::Idle;
 }
 
-// uses-cert: stamp GOLD 1A6C-8C9A-50D5-1C03
+// uses-cert: stamp GOLD 3EB4-E3AA-D362-D76C
 void WakeSequence::turn(core::Instant<core::ms> now)
 {
     if (const auto ended = veto(now)) {
@@ -115,7 +115,7 @@ void WakeSequence::turn(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD B7D0-05BC-1F64-AD08
+// uses-cert: stamp GOLD 86C5-7932-87FA-3645
 std::optional<AlarmOutcome> WakeSequence::veto(
     core::Instant<core::ms> now) const
 {
@@ -133,7 +133,7 @@ std::optional<AlarmOutcome> WakeSequence::veto(
                                          : AlarmOutcome::AudioFailed;
 }
 
-// uses-cert: stamp GOLD B9CE-B27A-640D-F6DA
+// uses-cert: stamp GOLD 6B9B-9C4D-A695-D287
 WakeResult WakeSequence::run(const WakeTurn& turn)
 {
     if (run_.phase <= WakePhase::Program) {
@@ -145,7 +145,7 @@ WakeResult WakeSequence::run(const WakeTurn& turn)
     return station_.advance(run_.phase, turn);
 }
 
-// uses-cert: stamp GOLD B4D7-6893-527E-AD46
+// uses-cert: stamp GOLD CDE5-32C0-EA8F-99F6
 void WakeSequence::move(WakeStep step, core::Instant<core::ms> now)
 {
     run_.memo.note(run_.phase, step);
@@ -156,24 +156,24 @@ void WakeSequence::move(WakeStep step, core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 1871-B5CA-00F6-00C4
+// uses-cert: stamp GOLD E706-8486-EE9B-5356
 void WakeSequence::fail(AlarmOutcome outcome, core::Instant<core::ms> now)
 {
     record(outcome);
     const WakeMemo& memo = run_.memo;
     const bool quiet = memo.woke && (memo.powered || memo.wasStandby);
-    shut({quiet, memo.woke, memo.powered}, now);
+    shut({quiet, memo.restoresVolume(), memo.powered}, now);
 }
 
 /// The alarm rings the same when the journal cannot be written.
-// uses-cert: stamp GOLD F67F-CEEC-C861-6513
+// uses-cert: stamp GOLD 8838-2B8D-89C2-F70C
 void WakeSequence::record(AlarmOutcome outcome)
 {
     static_cast<void>(journal_.record(
         {run_.due->entry.id, run_.due->minute, outcome}));
 }
 
-// uses-cert: stamp GOLD 95DE-F404-22C7-2BD0
+// uses-cert: stamp GOLD BBBA-9783-21F3-3BB4
 void WakeSequence::shut(const ClosingPlan& plan, core::Instant<core::ms> now)
 {
     closing_.start(plan, now);

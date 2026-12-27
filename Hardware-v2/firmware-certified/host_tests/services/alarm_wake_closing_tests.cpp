@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 73D2-FB76-EF5B-B07E
+// uses-cert: stamp-file GOLD 94A7-5186-C6F3-F3D5
 /// @file
 /// Host tests of the closing of an alarm, of its failure after the wake and
 /// of a person who takes the sound over.
 
 #include <gtest/gtest.h>
+
+#include <algorithm>
 
 #include "alarm_wake_rig.hpp"
 #include "svc/alarm_wake_constants.hpp"
@@ -34,16 +36,16 @@ void close(WakeRig& rig)
 
 }  // namespace
 
-/// The radio was off: standby, chosen volume, supply off.
-// uses-cert: stamp GOLD FDE2-F769-031E-8748
+/// The radio was off: standby and supply off; the volume of a radio that
+/// goes off is not set back.
+// uses-cert: stamp GOLD 35DB-35A7-12A5-31FB
 TEST(AlarmWakeClosing, GivesBackARadioItPowered)
 {
     WakeRig rig;
     rig.switchedOff();
     ring(rig);
     close(rig);
-    EXPECT_EQ(rig.log, (Calls{"standby.enter", "volume -20",
-                              "supply.release"}));
+    EXPECT_EQ(rig.log, (Calls{"standby.enter", "supply.release"}));
     rig.round();
     EXPECT_EQ(rig.seen, svc::WakeProgress::Idle);
 }
@@ -71,21 +73,32 @@ TEST(AlarmWakeClosing, MakesOneCallEachRound)
     EXPECT_EQ(rig.log.size(), 1U);
 }
 
-/// A volume that cannot be set is tried until the budget ends; the supply
-/// is given back anyway.
-// uses-cert: stamp GOLD 5BE8-1CD6-1001-2A96
-TEST(AlarmWakeClosing, GivesBackTheSupplyWhenTheVolumeNeverGoes)
+/// A radio that goes off is given back at the first round after the
+/// standby, even if no volume could be set.
+// uses-cert: stamp GOLD 2167-9645-0707-763F
+TEST(AlarmWakeClosing, GivesBackTheSupplyRightAfterTheStandby)
 {
     WakeRig rig;
     rig.switchedOff();
     ring(rig);
     rig.output.volumeFailure = svc::VolumeError::Failed;
+    rig.sequence.close(rig.now);
+    rig.rounds(2);
+    EXPECT_EQ(rig.log, (Calls{"standby.enter", "supply.release"}));
+    EXPECT_EQ(rig.seen, svc::WakeProgress::Idle);
+}
+
+/// A radio that stays on has its chosen volume asked until the budget ends.
+// uses-cert: stamp GOLD 54AE-F1C3-0A55-1ED0
+TEST(AlarmWakeClosing, KeepsAskingTheVolumeOfARadioThatStaysOn)
+{
+    WakeRig rig;
+    ring(rig);
+    rig.output.volumeFailure = svc::VolumeError::Failed;
     close(rig);
-    rig.round();
     EXPECT_EQ(rig.seen, svc::WakeProgress::Closing);
+    EXPECT_GT(std::ranges::count(rig.log, "volume -20"), 1);
     rig.after(svc::kAlarmWakeBudget);
-    EXPECT_EQ(rig.log.back(), "supply.release");
-    rig.round();
     EXPECT_EQ(rig.seen, svc::WakeProgress::Idle);
 }
 
