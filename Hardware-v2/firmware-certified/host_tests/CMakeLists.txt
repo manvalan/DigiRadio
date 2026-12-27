@@ -2952,6 +2952,11 @@ target_link_libraries(tuner_control_adapter_tests PRIVATE radio_api
   GTest::gtest_main)
 add_test(NAME tuner_control_adapter_tests
   COMMAND tuner_control_adapter_tests)
+add_executable(tuner_play_stack_tests radio_api/tuner_play_stack_tests.cpp)
+target_include_directories(tuner_play_stack_tests PRIVATE radio_core)
+target_link_libraries(tuner_play_stack_tests PRIVATE radio_api
+  GTest::gtest_main Threads::Threads)
+add_test(NAME tuner_play_stack_tests COMMAND tuner_play_stack_tests)
 
 # 7.B.7: pairing and A2DP of the module, and the Bluetooth commands.
 target_sources(bt1058 PRIVATE

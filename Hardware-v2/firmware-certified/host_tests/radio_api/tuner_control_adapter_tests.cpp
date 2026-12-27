@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0500-529F-D76D-9E5D
+// uses-cert: stamp-file GOLD 848D-A864-54CB-45F0
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -195,6 +195,17 @@ TEST(TunerControlAdapter, loadsTheListBeforePlayingWithinOneDeadline)
     EXPECT_TRUE(std::holds_alternative<command::StartService>(
         rig.queue.commands[1]));
     expectDeadlines(rig, 2, radio_api::kPlayReplyBudget);
+}
+
+/// Nothing published at all: the list is loaded first, as for an empty one.
+// uses-cert: stamp GOLD 6D47-C616-0B50-C6B3
+TEST(TunerControlAdapter, loadsTheListWhenNoneIsPublished)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.adapter.play(kPlay).has_value());
+    ASSERT_EQ(rig.queue.commands.size(), 2);
+    EXPECT_TRUE(std::holds_alternative<command::LoadServices>(
+        rig.queue.commands.front()));
 }
 
 // uses-cert: stamp GOLD 3585-7F07-0F5E-3C94
