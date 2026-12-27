@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1972-0CEE-F10E-3651
+// uses-cert: stamp-file GOLD 6E05-07CE-6102-A1C1
 /// @file
 /// Host tests of the audio control over the DSP task.
 
@@ -11,6 +11,7 @@
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/factory_sound.hpp"
 #include "dsp_ports_test_constants.hpp"
+#include "fixed_source.hpp"
 #include "scripted_dsp.hpp"
 #include "shown_profile.hpp"
 #include "task_bench.hpp"
@@ -31,7 +32,7 @@ dsp::EnhancementLevels levelsAt(int percent)
 }
 
 /// An adapter over a status the test publishes.
-// uses-cert: stamp GOLD B569-D5C2-4B5E-6316
+// uses-cert: stamp GOLD 6F41-9DDF-8187-B79C
 struct AdapterBench {
     /// Publishes a state, with the chip on the radio input if it runs.
     // uses-cert: stamp GOLD 566F-005F-859F-5D21
@@ -49,8 +50,11 @@ struct AdapterBench {
     dsp::AudioSnapshot snapshot;
     /// Sound of the program.
     dsp_ports::FactorySound sound;
+    /// The source chosen.
+    dsp_ports::test::FixedSource source;
     /// The adapter under test.
-    dsp_ports::AudioControlAdapter adapter{mailbox, snapshot, sound};
+    dsp_ports::AudioControlAdapter adapter{
+        mailbox, snapshot, sound, source};
 };
 
 /// A profile the device can apply, from this source.
@@ -145,6 +149,24 @@ TEST(AudioControlAdapter, ShowsThePublishedStatus)
     EXPECT_EQ(seen->master.leftDb, dsp_ports::test::kOtherDb);
 }
 
+/// The source shown is the chosen one, also with the chip on another input,
+/// and a profile that repeats it sends no selector command.
+// uses-cert: stamp GOLD 2A34-3D1A-5568-735E
+TEST(AudioControlAdapter, ShowsTheChosenSourceNotTheInputOfTheChip)
+{
+    AdapterBench bench;
+    bench.publish(DspState::Running);
+    bench.source.chosen = svc::AudioSource::Bluetooth;
+    const auto seen = bench.adapter.profile();
+    ASSERT_TRUE(seen);
+    EXPECT_EQ(seen->source, api::AudioSource::Bluetooth);
+    ScriptedDsp chip{bench.mailbox};
+    EXPECT_TRUE(bench.adapter.apply(asking(api::AudioSource::Bluetooth)));
+    const auto sent = chip.commands();
+    ASSERT_EQ(sent.size(), 1);
+    EXPECT_TRUE(std::holds_alternative<dsp::SetVolumeDb>(sent.front()));
+}
+
 /// The levels shown are those read from the chip, and a profile that
 /// repeats them is accepted.
 // uses-cert: stamp GOLD 5E80-C7B4-0B8E-C3A6
@@ -161,14 +183,15 @@ TEST(AudioControlAdapter, ShowsAndAcceptsTheLevelsReadFromTheChip)
 }
 
 /// Reading the profile reaches neither the bus nor the mailbox.
-// uses-cert: stamp GOLD 59ED-F194-B4F3-0C0C
+// uses-cert: stamp GOLD FA25-536E-CD51-8589
 TEST(AudioControlAdapter, ProfileNeverTouchesTheBus)
 {
     dsp::test::TaskBench bench;
     bench.task.tick();
     dsp_ports::FactorySound sound;
+    dsp_ports::test::FixedSource source;
     dsp_ports::AudioControlAdapter adapter{
-        bench.mailbox, bench.snapshot, sound};
+        bench.mailbox, bench.snapshot, sound, source};
     const auto actions = bench.board.log.size();
     for (std::size_t i = 0; i < dsp_ports::test::kRepeatedReads; ++i) {
         ASSERT_TRUE(adapter.profile());

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAF9-0DA0-BB71-ECE6
+// uses-cert: stamp-file GOLD 2443-3A6D-F5EB-F31E
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -60,7 +60,7 @@ struct StatusCells {
 
 /// Fixture: a board whose sources the tests drive. The slots are the real
 /// slot table over the fake flash, so the slot facts read the flash.
-// uses-cert: stamp GOLD E460-1850-0BDE-358D
+// uses-cert: stamp GOLD D1E3-4E77-76A5-FD73
 class BoardHealthFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Reads the health report of the board.
@@ -103,6 +103,25 @@ protected:
     {
         cells_.install.set({.stage = stage, .last = {}, .slot = slot});
         return report().slot.safeAvailable;
+    }
+
+    /// Reads of the running slot during one refresh of the slot facts, with
+    /// production running and the given image on the other slot.
+    // uses-cert: stamp GOLD 127F-97A1-E4B6-28A4
+    int runningReadsOfARefresh(std::vector<std::uint8_t> other)
+    {
+        const auto running = installSlot(boot_shell_test::kRunningSlotIndex,
+                                         productionImage());
+        installSlot(boot_shell_test::kOtherSlotIndex, std::move(other));
+        int reads = 0;
+        ota_.state.afterRead = [&reads, running](
+                                   boot_shell::PartitionRef read,
+                                   std::size_t /*offset*/) {
+            reads += read == running ? 1 : 0;
+        };
+        refreshSlots();
+        ota_.state.afterRead = nullptr;
+        return reads;
     }
 
     /// Image that holds the safe marker, for the other slot.
@@ -224,6 +243,25 @@ TEST_F(BoardHealthFixture, RefreshSeesASafeSlotOnTheOtherSlot)
     EXPECT_TRUE(report().slot.safeAvailable);
 }
 
+/// A refresh of the slot facts never reads the running slot, and the facts
+/// stay as before: production running, no safe image (Verifica 1, PR 312).
+// uses-cert: stamp GOLD 3CAA-E397-894C-B77D
+TEST_F(BoardHealthFixture, RefreshWithoutSafeNeverReadsTheRunningSlot)
+{
+    EXPECT_EQ(runningReadsOfARefresh(productionImage()), 0);
+    EXPECT_EQ(report().slot.content, SlotContent::Production);
+    EXPECT_FALSE(report().slot.safeAvailable);
+}
+
+/// The same with a safe image on the other slot, which is still found.
+// uses-cert: stamp GOLD D5AC-80E0-82CF-89BC
+TEST_F(BoardHealthFixture, RefreshWithSafeNeverReadsTheRunningSlot)
+{
+    EXPECT_EQ(runningReadsOfARefresh(safeImage()), 0);
+    EXPECT_EQ(report().slot.content, SlotContent::Production);
+    EXPECT_TRUE(report().slot.safeAvailable);
+}
+
 /// Reading the report many times changes no state: the only calls it makes
 /// are the reads of the reset cause, and no write reaches the history.
 // uses-cert: stamp GOLD 5659-53B9-D56A-D33B
@@ -319,6 +357,18 @@ TEST_F(BoardHealthFixture, TheLinkComesFromTheRoamingSeam)
     EXPECT_EQ(report().radio.link->bssid, roam_test::kCurrent);
 }
 
+/// With the stack down the driver is not asked for the joined node.
+// uses-cert: stamp GOLD F3A9-CB9A-FF50-216B
+TEST_F(BoardHealthFixture, TheLinkIsNotReadWithStackDown)
+{
+    roaming_.api.state.link = boot::LinkInfo{
+        roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel};
+    cells_.stack.set(boot::NetworkStackStatus::Retrying);
+    EXPECT_FALSE(report().radio.link.has_value());
+    cells_.stack.set(boot::NetworkStackStatus::Failed);
+    EXPECT_FALSE(report().radio.link.has_value());
+}
+
 /// The failures of the roaming service are in the report.
 // uses-cert: stamp GOLD EF65-390C-852D-145F
 TEST_F(BoardHealthFixture, TheRoamingFailureIsReported)
@@ -361,11 +411,13 @@ TEST_F(BoardHealthFixture, CredentialPresenceComesFromTheCell)
 }
 
 /// The stack status on the card is the one the start published.
-// uses-cert: stamp GOLD 9B28-9D1D-5CFB-A445
+// uses-cert: stamp GOLD 3426-9446-9337-3BCA
 TEST_F(BoardHealthFixture, StackStatusComesFromTheCell)
 {
-    cells_.stack.set(boot::NetworkStackStatus::Failed);
-    EXPECT_EQ(report().radio.stack, boot::NetworkStackStatus::Failed);
+    cells_.stack.set(boot::NetworkStackStatus::Failed,
+                     boot::StackAttempts{1});
+    EXPECT_EQ(report().radio.stack.status, boot::NetworkStackStatus::Failed);
+    EXPECT_EQ(report().radio.stack.attempts, boot::StackAttempts{1});
 }
 
 /// From the first erase on, the card no longer offers the image the boot

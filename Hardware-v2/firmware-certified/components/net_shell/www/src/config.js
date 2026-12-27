@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55B7-E270-1B7C-3195
+// uses-cert: stamp-file GOLD 10F3-F9CD-4198-9D20
 // Every address, limit, time and offset of the update page: no code here.
 "use strict";
 {
@@ -31,6 +31,11 @@
 
   DR.limits = Object.freeze({
     manifestBytes: 4096,
+    // The release tool writes no manifest above this: what is left up to
+    // manifestBytes is a margin for a change made by hand.
+    manifestToolBytes: 3584,
+    // The whole notes, in a file of their own next to the image.
+    notesFileBytes: 16 * 1024,
     imageBytes: 4 * 1024 * 1024,
     replyBytes: 64 * 1024,
     approvedEntries: 16,

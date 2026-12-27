@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16DF-3733-98F4-28BF
+// uses-cert: stamp-file GOLD 39CE-9C40-99EB-3068
 /// @file
 /// Host tests of the compact BLE status: its members, its bound and the
 /// endpoint the BLE status command reaches.
@@ -43,7 +43,7 @@ boot::HealthReport exampleReport()
 }
 
 /// Every member at its longest value.
-// uses-cert: stamp GOLD E88C-B171-3E08-7653
+// uses-cert: stamp GOLD 7D57-7BC9-0366-6E33
 boot::HealthReport worstReport()
 {
     boot::HealthReport report = exampleReport();
@@ -55,6 +55,9 @@ boot::HealthReport worstReport()
     report.confirmed = false;
     report.radio.link->rssi = ble_maint_test::kWorstRssiDbm;
     report.radio.ble = boot::BleStatus::TransportFailed;
+    report.radio.stack = {
+        boot::NetworkStackStatus::Retrying,
+        boot::StackAttempts{ble_maint_test::kLargestAttempts}};
     return report;
 }
 
@@ -133,12 +136,13 @@ static_assert(kBtLetters.size() ==
 }  // namespace
 
 /// The members, in order, with the uptime in seconds.
-// uses-cert: stamp GOLD 28B2-A918-6E71-A007
+// uses-cert: stamp GOLD 24FF-16F1-906E-38AF
 TEST(CompactStatus, RendersTheFixedMembers)
 {
     const std::string expected =
         R"({"fw":"fw-1","up":61,"slot":1,"conf":true,"rst":"panic",)"
         R"("wifi":"on","rssi":-57,"ble":"running",)"
+        R"("stack":"started","stack_attempts":0,)"
         R"("a":"-","d":"-","r":"-","b":"-","c":"-"})";
 
     EXPECT_EQ(renderCompactStatus(exampleReport(), CompactExtras{"fw-1"}),
@@ -160,13 +164,13 @@ TEST(CompactStatus, NoLinkGivesANullSignal)
 }
 
 /// The longest status is whole, fits and is as long as the computed bound.
-// uses-cert: stamp GOLD F674-0593-80C2-2A92
+// uses-cert: stamp GOLD 0CA3-43B9-3138-F6EB
 TEST(CompactStatus, WorstCaseFitsTheLimit)
 {
     const std::string huge(ble_maint_test::kHugeFirmwareChars, 'x');
     const auto text = renderCompactStatus(
         worstReport(),
-        CompactExtras{huge, {}, boot::SafeReturnStatus::MinimalMode});
+        CompactExtras{huge, {}, boot::SafeReturnStatus::SafeMissing});
     RecordProperty("worst_bytes", std::to_string(text.size()));
 
     EXPECT_TRUE(isFlatJsonObject(text)) << text;
@@ -218,6 +222,23 @@ TEST(CompactStatus, UnsafeFirmwareBytesAreReplaced)
         exampleReport(), CompactExtras{"a\"b\\c\nd\xC3"});
 
     EXPECT_TRUE(holds(text, R"("fw":"a?b?c?d?",)")) << text;
+    EXPECT_TRUE(isFlatJsonObject(text));
+}
+
+/// With the stack down the BLE is the only card left: it says the stack is
+/// being retried, and how many starts failed.
+// uses-cert: stamp GOLD BD62-6B4A-7E47-C2B6
+TEST(CompactStatus, StackRetryingIsInTheStatus)
+{
+    boot::HealthReport report = exampleReport();
+    report.radio.stack = {
+        boot::NetworkStackStatus::Retrying,
+        boot::StackAttempts{ble_maint_test::kShownAttempts}};
+
+    const auto text = renderCompactStatus(report, CompactExtras{"fw"});
+
+    EXPECT_TRUE(holds(text, R"("stack":"retrying","stack_attempts":3,)"))
+        << text;
     EXPECT_TRUE(isFlatJsonObject(text));
 }
 
@@ -291,6 +312,17 @@ TEST_F(CompactEndpointFixture, RecoveryIsShownWhenItFailed)
 
     EXPECT_TRUE(holds(failed.body, R"("c":"-","rec":"failed"})"));
     EXPECT_TRUE(holds(minimal.body, R"("c":"-","rec":"minimal"})"));
+}
+
+/// The stack down with no safe image to leave for is told over the BLE, the
+/// only way left to read it.
+// uses-cert: stamp GOLD 9612-C5E9-7B08-9D67
+TEST_F(CompactEndpointFixture, RecoveryIsShownWhenTheSafeImageIsMissing)
+{
+    safeReturn_.set(boot::SafeReturnStatus::SafeMissing);
+    const auto missing = endpoint_.handle({boot::HttpMethod::Get, {}, {}});
+
+    EXPECT_TRUE(holds(missing.body, R"("c":"-","rec":"safe_missing"})"));
 }
 
 /// The status is read-only: a POST is not served.

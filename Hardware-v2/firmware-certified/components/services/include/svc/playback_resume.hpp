@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 555B-60A9-C85F-8A78
+// uses-cert: stamp-file GOLD 5718-0E70-5346-11B8
 /// @file
 /// Brings volume, source and station back at every switch-on of the analog
 /// supply.
@@ -38,7 +38,7 @@ struct ResumePorts {
 /// Applies the start-up volume, then lets the source unmute, starts the
 /// climb back to the saved volume and tunes. While volume or source fail,
 /// the station is still tuned once: the radio does not wait for the DSP.
-// uses-cert: stamp GOLD A6AA-D0D8-8521-B9C9
+// uses-cert: stamp GOLD EB15-C5B7-D6E8-DC7C
 class PlaybackResume final : public IResumeStatus {
 public:
     /// The ports must outlive this.
@@ -47,7 +47,10 @@ public:
     /// Does what is still to do; call it from the services loop. A failed
     /// step is reported and tried again after kResumeRetry. A tuner that is
     /// not ready is waited for without limit; a station refused or
-    /// unanswered kResumeTuneAttempts times is given up (Failed).
+    /// unanswered kResumeTuneAttempts times is given up (Failed). A tuner
+    /// Busy with a scan is asked again kResumeBusyAttempts times in all;
+    /// once it was, the station is rejoined, not tuned: the radio stays
+    /// where the scan or the person left it.
     [[nodiscard]] std::expected<void, ResumeError>
     step(core::Instant<core::ms> now);
 
@@ -55,6 +58,17 @@ public:
     [[nodiscard]] ResumeStage stage() const override;
 
 private:
+    /// What was tried of the station since the switch-on.
+    // uses-cert: stamp GOLD 4E2F-9926-60DA-6331
+    struct StationAttempts {
+        /// Tunes refused or unanswered.
+        std::uint8_t refusals{0};
+        /// Busy answers: a scan held the radio.
+        std::uint16_t scanWaits{0};
+        /// Whether the tune ahead of the source worked.
+        bool tunedAhead{false};
+    };
+
     /// Starts over when the analog supply was switched on again.
     void followPowerCycle();
 
@@ -74,21 +88,22 @@ private:
     /// Tunes the last station once while the DSP part is still failing, so
     /// that the radio starts without the DSP; a refusal here is not counted.
     void tuneAhead();
-    /// The last station; with none, the bottom of FM, so that the radio is
-    /// always started and its check can pass on a radio never tuned.
-    [[nodiscard]] TuneTarget stationToTune() const;
+    /// Asks the tuner for the last station; with none, the bottom of FM,
+    /// so that the radio is always started and its check can pass on a
+    /// radio never tuned. Rejoins it after a Busy answer, and counts those.
+    [[nodiscard]] std::expected<void, TuneError> askTuner();
     /// Tunes the station to tune.
     [[nodiscard]] std::expected<void, ResumeError> restoreStation();
 
-    /// Counts a tune the radio answered badly, and gives up at the limit.
+    /// Counts a tune the radio answered badly, and gives up at the limit
+    /// of its kind.
     void countRefusal(TuneError error) noexcept;
 
     ResumePorts ports_;
     std::optional<core::PowerEpoch> epoch_;
     ResumeStage stage_{ResumeStage::WaitingAnalog};
     std::optional<core::Instant<core::ms>> failedAt_;
-    std::uint8_t refusals_{0};
-    bool tunedAhead_{false};
+    StationAttempts attempts_{};
 };
 
 }  // namespace svc

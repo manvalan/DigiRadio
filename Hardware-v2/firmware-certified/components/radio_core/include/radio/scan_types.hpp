@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BAA-793A-E0D5-583A
+// uses-cert: stamp-file GOLD 2FBA-01B0-46C1-271C
 /// @file
 /// What a seek or a scan is asked and how it stands.
 #pragma once
@@ -10,6 +10,7 @@
 #include "core/bounded.hpp"
 #include "core/point.hpp"
 #include "radio/band.hpp"
+#include "radio/radio_error.hpp"
 #include "radio/scan_constants.hpp"
 #include "radio/seek_types.hpp"
 #include "radio/station_text.hpp"
@@ -113,11 +114,27 @@ struct ScanBudget {
     }
 };
 
+/// A command the chip refused during a scan, which skipped its channel:
+/// the board trials read it from the health to name what fails.
+// uses-cert: stamp GOLD D3DF-6E62-7CB2-EA23
+struct ScanFault {
+    /// The channel: the one tuned, or the one a seek started from.
+    core::Frequency<core::kHz> frequency{0};
+    /// Opcode of the command (AN649).
+    std::uint8_t command{0};
+    /// What the chip answered.
+    RadioError error{RadioError::CommandRejected};
+};
+
 /// How far a job went.
-// uses-cert: stamp GOLD 32E0-AB2D-5DBD-7E8F
+// uses-cert: stamp GOLD 7A80-F0A7-50AF-F13A
 struct ScanTally {
     /// Stations or channels examined.
     std::size_t steps{0};
+    /// Channels skipped because the chip refused a command on them.
+    std::size_t skipped{0};
+    /// The last refusal, when there was one.
+    std::optional<ScanFault> fault{};
     /// Place in the list of the station a Find stopped on.
     std::optional<std::size_t> match{};
 };

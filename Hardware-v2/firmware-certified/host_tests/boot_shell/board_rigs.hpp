@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E62-4451-BEBD-8F8A
+// uses-cert: stamp-file GOLD 7689-EDBA-3775-080D
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -87,7 +87,7 @@ public:
 };
 
 /// Board runtime: the storage, the link, the clock and the heartbeats.
-// uses-cert: stamp GOLD E2B1-D93F-1981-4FBC
+// uses-cert: stamp GOLD C58E-8A70-5547-D136
 class RuntimeRig {
 public:
     /// Builds an empty runtime: no link, no time passed, no task beating.
@@ -97,6 +97,8 @@ public:
     FakeEspNvsApi nvs;
     /// Fake Wi-Fi station, down until the test brings it up.
     FakeStation station;
+    /// Status of the network stack the self-test reads, up from the start.
+    boot::NetworkStackStatusCell network;
     /// Fake clock that moves only when the test or a delay moves it.
     FakeTimeline clock;
     /// Heartbeat monitor of the board, empty until a task registers.
@@ -116,9 +118,18 @@ struct AppWiring {
     boot::ISelfTestSource& selfTest;
 };
 
+/// Where the start publishes, as the health card reads it.
+// uses-cert: stamp GOLD 6C10-E106-961B-F6D0
+struct StartCells {
+    /// Where the start publishes the presence of the credentials.
+    boot::CredentialPresenceCell presence;
+    /// Where the start publishes a stack that did not start.
+    boot::NetworkStackStatusCell stackStatus;
+};
+
 /// Fakes of the network start, writing to the shared call log.
-// uses-cert: stamp GOLD 21CF-06A1-C378-C9E3
-struct NetworkRig {
+// uses-cert: stamp GOLD 73E3-5027-743F-B7CA
+struct NetworkRig : StartCells {
     /// Builds the fakes over the log.
     explicit NetworkRig(fakes::CallLog& log);
 
@@ -130,10 +141,8 @@ struct NetworkRig {
     fakes::FakeWifi wifi;
     /// Fake HTTP listener.
     fakes::FakeHttpListener listener;
-    /// Where the start publishes the presence of the credentials.
-    boot::CredentialPresenceCell presence;
-    /// Where the start publishes a stack that did not start.
-    boot::NetworkStackStatusCell stackStatus;
+    /// What starts with the network.
+    fakes::FakeNetworkUpStart wifiTask;
     /// Stored ways into the board: some, unless a test says otherwise.
     fakes::FakeWaysIn waysIn;
 };
@@ -155,7 +164,7 @@ struct SafeReturnCells {
 
 /// Application over the rigs: the services of the boot path, with fake
 /// button, delay, credentials, station and listener on the shared log.
-// uses-cert: stamp GOLD 960B-89DB-6831-FA1E
+// uses-cert: stamp GOLD 778F-8312-860A-DA6B
 class AppRig {
 public:
     /// Builds the application over the wiring it is given.

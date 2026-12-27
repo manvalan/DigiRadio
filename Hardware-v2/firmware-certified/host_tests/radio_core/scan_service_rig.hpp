@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2314-CDA2-63D1-C74E
+// uses-cert: stamp-file GOLD BF37-AA7E-B84D-0489
 /// @file
 /// A RadioService over a programmed band, and the turns of a scan.
 #pragma once
@@ -6,6 +6,7 @@
 #include <array>
 #include <cstddef>
 #include <optional>
+#include <string>
 
 #include "fake_band.hpp"
 #include "radio/scan_types.hpp"
@@ -14,14 +15,15 @@
 namespace radio_test {
 
 /// The service with its chip on the fake band.
-// uses-cert: stamp GOLD EF03-65DB-65E0-5B25
+// uses-cert: stamp GOLD 2F79-85CB-F160-8D4D
 struct ScanServiceRig {
     /// A rig whose tunes and seeks see the band.
-    // uses-cert: stamp GOLD 9648-C31F-4AB0-7301
+    // uses-cert: stamp GOLD EB1C-8B0C-2E64-CA3D
     ScanServiceRig()
     {
         base.chip.replies().air().fm = &band;
         base.chip.replies().air().rds = &names;
+        base.chip.replies().air().faults = &faults;
     }
 
     /// Fakes and service.
@@ -30,6 +32,8 @@ struct ScanServiceRig {
     FakeBand band;
     /// The names they send.
     FakeBandRds names;
+    /// The commands the chip refuses.
+    FakeBandFaults faults;
 
     /// Hands a command to the service.
     // uses-cert: stamp GOLD 45F8-C5D4-050E-FE08
@@ -76,6 +80,30 @@ struct ScanServiceRig {
         std::array<std::optional<radio::FoundFm>, 1> found{};
         static_cast<void>(base.seams.scans.box.copyFm(place, found));
         return found.front();
+    }
+
+    /// The FM stations of the list.
+    // uses-cert: stamp GOLD 9D50-1EC5-E040-D409
+    [[nodiscard]] std::size_t listed() const
+    {
+        std::array<std::optional<radio::FoundFm>, radio::kScanFmCapacity>
+            out{};
+        return base.seams.scans.box.copyFm(0, out);
+    }
+
+    /// The frequency of a listed station, in kHz.
+    // uses-cert: stamp GOLD 270A-428C-1C15-E0AD
+    [[nodiscard]] std::int32_t khzAt(std::size_t place) const
+    {
+        return station(place)->frequency.frequency().value();
+    }
+
+    /// The name of a listed station.
+    // uses-cert: stamp GOLD FB17-30A7-7FFF-1DB8
+    [[nodiscard]] std::string nameAt(std::size_t place) const
+    {
+        const radio::FoundFm found = *station(place);
+        return std::string(found.name.text());
     }
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37B7-3214-5EAE-65AB
+// uses-cert: stamp-file GOLD 8E1A-CFC9-B142-A2D8
 /// @file
 /// Fake HTTP server seam of the boot-shell tests. Routes are kept in a list;
 /// a request delivered by a test reaches the handler of its route, as the
@@ -120,23 +120,32 @@ public:
 };
 
 /// Failures the fake server returns for each call.
-// uses-cert: stamp GOLD 6E75-7D90-8CC8-8F6E
+// uses-cert: stamp GOLD 3AC4-6D95-CF80-142C
 struct HttpFaults {
     /// Code returned by start.
     boot_shell::EspCode start = boot_shell::kEspOk;
 
     /// Code returned by registerRoute.
     boot_shell::EspCode route = boot_shell::kEspOk;
+
+    /// Routes the server takes before it refuses the next, when set.
+    std::optional<std::size_t> routeSlots{};
 };
 
 /// Everything the tests set and read on the fake HTTP seam.
-// uses-cert: stamp GOLD F0EF-4029-536C-EFC5
+// uses-cert: stamp GOLD C696-D771-6D9E-E60F
 struct HttpState {
     /// Failures of the calls.
     HttpFaults faults;
 
     /// True once start has succeeded.
     bool listening = false;
+
+    /// Loopback requests asked so far.
+    mutable std::size_t loopbacks = 0;
+
+    /// Calls of start so far.
+    std::size_t starts = 0;
 
     /// Port the server listens on, after start.
     std::uint16_t port = 0;
@@ -159,17 +168,19 @@ struct HttpState {
 };
 
 /// HTTP server seam backed by an HttpState.
-// uses-cert: stamp GOLD 7100-0992-1FDF-7FF8
+// uses-cert: stamp GOLD 160E-0927-932F-82CB
 class FakeEspHttpApi final : public boot_shell::IEspHttpApi {
 public:
     /// Everything the tests set and read on this fake.
     HttpState state;
 
-    /// Starts listening; the fault, when set, is returned.
+    /// Starts listening; the fault, when set, is returned. A second start of
+    /// a listening server fails, as the port is taken.
     [[nodiscard]] boot_shell::EspResult<void> start(
         std::uint16_t port) override;
 
-    /// Adds the route; the fault, when set, is returned.
+    /// Adds the route; the fault, when set, is returned. A route the server
+    /// already has is refused.
     [[nodiscard]] boot_shell::EspResult<void> registerRoute(
         std::string_view path, boot::HttpMethod method,
         boot_shell::IEspHttpHandler& handler) override;

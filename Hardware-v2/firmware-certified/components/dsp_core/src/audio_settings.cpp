@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EA6-3176-10A6-A8D9
+// uses-cert: stamp-file GOLD AE33-2ABE-FB09-319A
 /// @file
 /// Volume, mute and source as the chip holds them.
 
@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
+#include <optional>
 
 #include "dsp/audio_constants.hpp"
 #include "dsp/cell_read.hpp"
@@ -36,12 +37,13 @@ std::expected<bool, DspError> readMuted(IAdauBus& bus)
         });
 }
 
-/// The input open the widest, judged by its left cell.
-// uses-cert: stamp GOLD 70F7-3654-4093-7458
-std::expected<SourceIndex, DspError> widestInput(
+/// The input open the widest, judged by its left cell; none when all are
+/// closed.
+// uses-cert: stamp GOLD F70A-2A90-86EF-FF93
+std::expected<std::optional<SourceIndex>, DspError> widestInput(
     IAdauBus& bus, std::int32_t closed)
 {
-    SourceIndex heard = SourceIndex::Radio;
+    std::optional<SourceIndex> heard;
     std::int32_t widest = closed;
     for (std::size_t input = 0; input < kInputSources.size(); ++input) {
         const auto word =
@@ -54,19 +56,17 @@ std::expected<SourceIndex, DspError> widestInput(
             heard = kInputSources.at(input);
         }
     }
-    if (widest == closed) {
-        return std::unexpected(DspError::Unhealthy);
-    }
     return heard;
 }
 
 /// The beep while its gate is open, else the input heard.
-// uses-cert: stamp GOLD 49D7-3ACA-4E2F-9237
-std::expected<SourceIndex, DspError> readSource(IAdauBus& bus)
+// uses-cert: stamp GOLD 698D-C4CD-8EFB-59AF
+std::expected<std::optional<SourceIndex>, DspError> readSource(
+    IAdauBus& bus)
 {
     return readCellWord(bus, v6::kCellBeepPressed)
-        .and_then([&bus](std::int32_t gate)
-                      -> std::expected<SourceIndex, DspError> {
+        .and_then([&bus](std::int32_t gate) -> std::expected<
+                      std::optional<SourceIndex>, DspError> {
             if (gate == kBeepOn) {
                 return SourceIndex::Beep;
             }
@@ -78,11 +78,12 @@ std::expected<SourceIndex, DspError> readSource(IAdauBus& bus)
 }
 
 /// Adds mute and source to the volume already read.
-// uses-cert: stamp GOLD 58B0-92E1-203C-22EF
+// uses-cert: stamp GOLD D414-EA54-14EB-EC91
 std::expected<AudioSettings, DspError> readWith(IAdauBus& bus, double db)
 {
     return readMuted(bus).and_then([&bus, db](bool muted) {
-        return readSource(bus).transform([db, muted](SourceIndex source) {
+        return readSource(bus).transform(
+            [db, muted](std::optional<SourceIndex> source) {
                 return AudioSettings{db, muted, source};
             });
     });

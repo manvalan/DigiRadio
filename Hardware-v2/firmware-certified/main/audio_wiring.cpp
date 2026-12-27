@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 184C-0986-866A-DDBC
+// uses-cert: stamp-file GOLD 7CC4-B70A-3DA9-8AA6
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -73,7 +73,7 @@ DspProgram::DspProgram(DspChip& chip, const dsp::IAnalogPower& power)
 }
 
 /// The desk and the equalizer write through the same safeload.
-// uses-cert: stamp GOLD F0C8-A40C-BA81-02F6
+// uses-cert: stamp GOLD 7A28-518F-6A58-7C59
 DspMixParts::DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
                          const dsp::ICoreProbe& probe, DspStripParts& strips)
     : inputs(safeload, chip.delay),
@@ -82,7 +82,8 @@ DspMixParts::DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
       desk({safeload, inputs, banks, probe}),
       corrections({safeload, chip.bus, strips.outputs}),
       scenes({desk, features, banks,
-              {inputs, strips.outputs, strips.toslink}, corrections})
+              {inputs, strips.outputs, strips.toslink}, corrections,
+              selectable})
 {
 }
 
@@ -151,11 +152,10 @@ DspSourcePorts::DspSourcePorts(dsp::AudioMailbox& mailbox) noexcept
 {
 }
 
-/// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD 3905-79C1-B403-F391
+/// The ports read and write only through the mailbox and the snapshot.
+// uses-cert: stamp GOLD F7B4-92CF-5162-C387
 DspExchange::DspExchange(const dsp::IDspClock& clock) noexcept
     : sound(mailbox, snapshot),
-      control(mailbox, snapshot, sound),
       sources(mailbox),
       meters(snapshot, clock)
 {
@@ -197,13 +197,15 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 }
 
 /// The mixer reads what the DSP task publishes and the services chose.
-// uses-cert: stamp GOLD 909B-BC72-E6AF-7A9A
+// uses-cert: stamp GOLD B421-CADD-A3B7-3B0E
 RoutePorts::RoutePorts(RadioAccess& tuner, DspExchange& exchange,
                        ServicesSide& services,
                        const core::IMonotonicClock& clock) noexcept
     : dspMixer({exchange.mailbox, exchange.snapshot,
                 services.listening.selector, services.library.playback}),
-      listener({tuner.routes, exchange.control, services, clock, dspMixer}),
+      control(exchange.mailbox, exchange.snapshot, exchange.sound,
+              services.listening.selector),
+      listener({tuner.routes, control, services, clock, dspMixer}),
       mixing({exchange.mailbox, exchange.snapshot}, listener.mixer,
              services.sound.records)
 {
@@ -293,12 +295,12 @@ namespace {
 
 /// The health shows the filesystem, the services and their late parts once
 /// the start has built them.
-// uses-cert: stamp GOLD FFE2-06B2-0547-6925
+// uses-cert: stamp GOLD A60E-AA75-402D-B060
 void bindServicesHealth(Board& board)
 {
     ServicesLoop& loop = board.services.loop;
     ServicesSections& sections = board.services.audio.services.sections;
-    board.web.members.fs.bind(loop.fs);
+    board.web.members.fs.bind(loop.fs, board.base.link.clock);
     sections.clock.bind(loop.time.clock.health);
     sections.sleep.bind(loop.time.sleep.health);
     if (const auto& group = sections.group) {
@@ -308,7 +310,7 @@ void bindServicesHealth(Board& board)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6B85-FF98-038A-8430
+// uses-cert: stamp GOLD 4E32-CF64-06BB-7C1B
 void startAudio(Board& board)
 {
     AudioSide& audio = board.services.audio;
@@ -317,7 +319,7 @@ void startAudio(Board& board)
         audio.dsp.exchange.gate.restarting);
     startRadio(board);
     RadioSide& radio = board.services.radio;
-    audio.tuner.routes.attach(radio.tuner);
+    audio.tuner.routes.attach(radio.late.tuner);
     audio.tuner.restore.attach(
         radio.stack->tuner(radio_shell::TunerCaller::Background));
     // Before the DSP, whose first sound follows the saved source. A failed
@@ -325,7 +327,8 @@ void startAudio(Board& board)
     static_cast<void>(loadServices(audio.services));
     startDsp(board);
     // No scan for a saved network while the sound is held.
-    board.supervision.wifiWork.saved.quiet.attach(audio.dsp.exchange.gate.hold);
+    board.supervision.wifi.work.saved.quiet.attach(
+        audio.dsp.exchange.gate.hold);
     startBluetooth(board);
     bindServicesHealth(board);
 }

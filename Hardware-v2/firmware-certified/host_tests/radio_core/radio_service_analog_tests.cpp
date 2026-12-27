@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 345A-B3F7-25E2-AAA7
+// uses-cert: stamp-file GOLD 1B17-DD68-2F7B-744C
 /// @file
 /// Host tests of the radio service when the analog side drops while a
 /// command runs.
@@ -39,11 +39,11 @@ void expectForgotten(const radio::RadioHealth& health)
 }
 
 /// The FM command of the tests.
-// uses-cert: stamp GOLD CC08-261A-9032-2DBB
+// uses-cert: stamp GOLD 0F5D-4D21-2112-F915
 radio::RadioCommand tuneFm()
 {
     return radio::command::TuneFm{
-        *radio_test::fmAt(radio_test::kMidKhz)};
+        *radio_test::fmAt(radio_test::kMidKhz), radio::TuneOrigin::Person};
 }
 
 /// Writes of the reset line that release it.

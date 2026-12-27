@@ -12,7 +12,7 @@ namespace dsp_ports {
 
 /// Routed source over the snapshot. It never touches the bus and sends no
 /// command; it may be asked from any task.
-// uses-cert: stamp GOLD 0009-3E03-1F5C-D951
+// uses-cert: stamp GOLD A3CB-8F7B-FBC0-2258
 class RoutedSourceAdapter final : public IRoutedSource {
 public:
     /// The snapshot of the DSP task must outlive the adapter.

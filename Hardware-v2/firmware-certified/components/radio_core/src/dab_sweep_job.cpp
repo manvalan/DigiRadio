@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2353-C40D-1815-95DE
+// uses-cert: stamp-file GOLD 3447-8922-3FAA-D62F
 /// @file
 /// The sweep of the Band III.
 
@@ -93,14 +93,14 @@ StepStatus DabSweepJob::open()
     return ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD 7582-EF14-6294-18E4
+// uses-cert: stamp GOLD 528C-FF87-A704-000F
 StepStatus DabSweepJob::await()
 {
     DabTuner& tuner = context_.radio.tuners.dab();
     if (isLost(tuner.refreshServiceList())) {
         return ScanStep::Failed;
     }
-    const auto list = tuner.serviceList();
+    const auto& list = tuner.serviceList();
     if (list && !list->services().empty()) {
         return publish(*list);
     }

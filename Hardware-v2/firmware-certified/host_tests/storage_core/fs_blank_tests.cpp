@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3602-C7E9-AEB4-597E
+// uses-cert: stamp-file GOLD 3DA3-B70D-8D7D-6AFC
 /// @file
 /// Host tests of the sample that says whether U3 is blank.
 
@@ -34,14 +34,38 @@ TEST(FsBlank, AnErasedPartIsBlankOnTheWholeSample)
     EXPECT_EQ(std::ranges::max(reader.offsets), storage_test::kLastSample);
 }
 
-// uses-cert: stamp GOLD 1D52-9874-BFD2-F5C7
-TEST(FsBlank, AByteInAnySampledZoneIsContent)
+/// A byte in a superblock is a volume, or what is left of one: Written,
+/// whatever the rest holds.
+// uses-cert: stamp GOLD E775-492B-6DEF-B459
+TEST(FsBlank, AByteInASuperblockIsContent)
 {
     for (const std::uint32_t at :
          {std::uint32_t{0}, storage_test::kSecondBlock,
-          storage_test::kSecondSample, storage_test::kLastSampledByte}) {
+          storage_test::kLastSuperblockByte}) {
         EXPECT_EQ(contentWith(at), FsContent::Written) << at;
     }
+}
+
+/// Erased superblocks before written sectors are what a format that went
+/// forward and was cut leaves: an interrupted format, not a volume.
+// uses-cert: stamp GOLD 1166-E0E8-D08D-580C
+TEST(FsBlank, ErasedSuperblocksBeforeContentAreAnInterruptedFormat)
+{
+    for (const std::uint32_t at :
+         {storage_test::kSecondSample, storage_test::kLastSampledByte}) {
+        EXPECT_EQ(contentWith(at), FsContent::PrefixErased) << at;
+    }
+}
+
+/// A valid volume always has its superblock written, so it is never read as
+/// an interrupted format, even when the rest of the part is erased.
+// uses-cert: stamp GOLD D327-BE02-8F48-5E2D
+TEST(FsBlank, AValidVolumeIsNeverPrefixErased)
+{
+    FakeErasedReader reader;
+    reader.written = {std::uint32_t{0}, storage_test::kSecondBlock,
+                      storage_test::kSecondSample};
+    EXPECT_EQ(storage::sampledContent(reader), FsContent::Written);
 }
 
 // uses-cert: stamp GOLD 01CB-D668-8EB4-03BC

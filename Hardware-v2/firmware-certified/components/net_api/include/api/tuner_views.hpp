@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CF8-E73A-254C-0789
+// uses-cert: stamp-file GOLD C60D-CA4B-B0B8-38F8
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -110,7 +110,7 @@ struct DabPartView {
 };
 
 /// Snapshot of the tuner. Only the part of its band is sent.
-// uses-cert: stamp GOLD 334A-2087-9DC3-0E60
+// uses-cert: stamp GOLD 7691-EBF3-D5F1-5631
 struct TunerStatusView {
     /// The tuner chip has started.
     bool booted = false;
@@ -124,6 +124,10 @@ struct TunerStatusView {
     std::optional<FmPartView> fm;
     /// DAB values, absent while nothing is known.
     std::optional<DabPartView> dab;
+    /// A seek or a scan holds the radio: band and channel are those it is
+    /// looking at. For the resume of the analog side; the status route
+    /// does not send it.
+    bool scanning = false;
 };
 
 /// One programme of the DAB ensemble.

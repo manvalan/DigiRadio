@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA1C-6182-54CB-AE0E
+// uses-cert: stamp-file GOLD 951D-05CE-A0F6-931A
 /// @file
 /// The bodies of the v6 mixer: the contract with the app.
 #pragma once
@@ -18,12 +18,14 @@ namespace api_test {
 constexpr std::string_view kFactoryMixerBody =
     R"({"listening":"radio","sum":true,"inputs":[)"
     R"({"id":"radio","level_db":0.0,"muted":false,"level":"variable",)"
-    R"("mute":"ramped","min_db":-80,"max_db":12,"meter_db":null},)"
+    R"("mute":"ramped","min_db":-80,"max_db":12,"meter_db":null,)"
+    R"("available":true},)"
     R"({"id":"bluetooth","level_db":-80.0,"muted":false,)"
     R"("level":"variable","mute":"ramped","min_db":-80,"max_db":12,)"
-    R"("meter_db":null},)"
+    R"("meter_db":null,"available":true},)"
     R"({"id":"esp32","level_db":-80.0,"muted":false,"level":"variable",)"
-    R"("mute":"ramped","min_db":-80,"max_db":12,"meter_db":null}],)"
+    R"("mute":"ramped","min_db":-80,"max_db":12,"meter_db":null,)"
+    R"("available":true}],)"
     R"("outputs":[{"id":"bt_speaker","level_db":0.0,"muted":false,)"
     R"("level":"variable","mute":"ramped","routing":"stereo",)"
     R"("power":"on"},{"id":"toslink","level_db":0.0,"muted":false,)"
@@ -34,18 +36,19 @@ constexpr std::string_view kFactoryMixerBody =
     R"("scene":{"kind":"factory","id":"radio"}})";
 
 /// GET with radio and phone summed, the speaker lowered and muted, the
-/// optical on in mono, meters read and strips moved since the scene.
+/// optical on in mono, meters read, strips moved since the scene and the
+/// ESP32 input one that may not be opened.
 constexpr std::string_view kBusyMixerBody =
     R"({"listening":"bluetooth","sum":true,"inputs":[)"
     R"({"id":"radio","level_db":0.0,"muted":false,"level":"variable",)"
     R"("mute":"ramped","min_db":-80,"max_db":12,)"
-    R"("meter_db":[-20.0,-21.0]},)"
+    R"("meter_db":[-20.0,-21.0],"available":true},)"
     R"({"id":"bluetooth","level_db":0.0,"muted":false,)"
     R"("level":"variable","mute":"ramped","min_db":-80,"max_db":12,)"
-    R"("meter_db":[-30.0,-31.0]},)"
+    R"("meter_db":[-30.0,-31.0],"available":true},)"
     R"({"id":"esp32","level_db":-80.0,"muted":false,"level":"variable",)"
     R"("mute":"ramped","min_db":-80,"max_db":12,)"
-    R"("meter_db":[-40.0,-41.0]}],)"
+    R"("meter_db":[-40.0,-41.0],"available":false}],)"
     R"("outputs":[{"id":"bt_speaker","level_db":-30.0,"muted":true,)"
     R"("level":"variable","mute":"ramped","routing":"stereo",)"
     R"("power":"on"},{"id":"toslink","level_db":-3.5,"muted":false,)"

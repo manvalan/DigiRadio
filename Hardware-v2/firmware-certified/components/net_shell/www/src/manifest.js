@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 306C-885E-1921-98E8
+// uses-cert: stamp-file GOLD 7875-8250-9CD3-7032
 // The release manifest, with the rules of the radio's own parser: fixed
 // host, https only, under /firmware/v2/, at most 4096 bytes.
 "use strict";
@@ -41,6 +41,10 @@
     approved: (value) => Array.isArray(value) &&
       value.length <= DR.limits.approvedEntries && value.every(isDigest),
   };
+
+  // The notes file is read only from the firmware folder of the site.
+  DR.isFirmwareUrl = isFirmwareUrl;
+  DR.isDigest = isDigest;
 
   // uses-cert: stamp GOLD 0DDC-7A66-93E7-1C25
   const invalid = () => new DR.UpdateError(

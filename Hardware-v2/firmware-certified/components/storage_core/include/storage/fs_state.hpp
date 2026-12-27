@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF79-721E-2B2D-741A
+// uses-cert: stamp-file GOLD 6690-BF7F-467E-DC9F
 /// @file
 /// What the filesystem service publishes and answers.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "storage/format_progress.hpp"
 #include "storage/fs_mount.hpp"
 #include "storage/fs_volume.hpp"
 
@@ -21,6 +22,8 @@ enum class FsState : std::uint8_t {
     Unavailable,
     /// A commanded format runs.
     Formatting,
+    /// The fs task did not start: nothing mounts until the next boot.
+    TaskFailed,
 };
 
 /// Whether a file or room call of this boot failed on the volume.
@@ -32,7 +35,7 @@ enum class VolumeIo : std::uint8_t {
 };
 
 /// The last published state.
-// uses-cert: stamp GOLD 8512-C031-27D3-6202
+// uses-cert: stamp GOLD F34F-5C58-CDBB-7922
 struct FsSnapshot {
     /// The phase.
     FsState state{FsState::Starting};
@@ -42,6 +45,10 @@ struct FsSnapshot {
     std::optional<FsUsage> usage;
     /// Failures of the volume seen since the boot.
     VolumeIo io{VolumeIo::Sound};
+    /// The format that runs, while the state is Formatting.
+    FormatReport format{};
+    /// Why the last format of this boot that failed did; nothing if none.
+    std::optional<platform::PlatformError> formatError;
 };
 
 /// Why a format request is refused.

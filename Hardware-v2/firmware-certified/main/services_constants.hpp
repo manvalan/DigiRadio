@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 6F75-CF52-002F-BE7F
+// uses-cert: stamp-file GOLD F9AB-E773-81DD-C8C3
 /// @file
 /// Identity, size and period of the services task. Values only.
 #pragma once
 
 #include <cstdint>
 
+#include "api/long_constants.hpp"
 #include "boot/boot_constants.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "core/quantity.hpp"
@@ -42,5 +43,12 @@ static_assert(kServicesCallBound.value() <=
 /// time the radio may take, at one call every svc::kResumeRetry or more.
 constexpr int kResumeTuneWaitCalls =
     radio_api::kTuneReplyBudget.value() / svc::kResumeRetry.value();
+
+/// The restore waits for the longest scan before it gives the station up.
+static_assert(svc::kResumeBusyAttempts * svc::kResumeRetry.value() >
+                  api::kBandScanDeadline.value() &&
+              svc::kResumeBusyAttempts * svc::kResumeRetry.value() >
+                  api::kStationScanDeadline.value(),
+              "the resume must outwait a scan");
 
 }  // namespace firmware

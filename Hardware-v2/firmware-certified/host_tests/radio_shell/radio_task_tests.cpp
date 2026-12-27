@@ -1,15 +1,11 @@
-// uses-cert: stamp-file GOLD 74F9-55C6-60DA-D5F3
+// uses-cert: stamp-file GOLD A1F2-6D92-1CDA-DE10
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
-#include <functional>
-#include <utility>
-
 #include <gtest/gtest.h>
 
-#include "mailbox_test_constants.hpp"
 #include "radio/rds_job.hpp"
-#include "radio_shell/radio_task.hpp"
+#include "radio_task_rig.hpp"
 #include "radio_shell/task_period_constants.hpp"
 #include "fake_band.hpp"
 #include "scan_test_constants.hpp"
@@ -20,110 +16,7 @@ namespace {
 
 using radio_shell::kRefreshPeriod;
 namespace command = radio::command;
-
-/// A wait for work lets the time of the bench pass, after running once what
-/// the test hooked in; a wait for a reply runs the hook too.
-// uses-cert: stamp GOLD 28F7-19DD-CF12-DFEE
-class BenchSignals final : public radio_shell::IRadioSignals {
-public:
-    // uses-cert: stamp GOLD 84B4-F27E-ADE9-15F3
-    explicit BenchSignals(radio_test::FakeRadioTime& time) noexcept
-        : time_(time)
-    {
-    }
-
-    // uses-cert: stamp GOLD C9F1-1335-DBCF-2D58
-    void raiseWork() override {}
-
-    // uses-cert: stamp GOLD 27EB-B578-6447-FBF2
-    void waitWork(core::Delay<core::ms> most) override { pass(most); }
-
-    // uses-cert: stamp GOLD 2AC7-0D6D-597C-D252
-    void raiseReply(radio_shell::ReplySlot) override {}
-
-    // uses-cert: stamp GOLD B6AD-0796-D59F-4E65
-    void waitReply(radio_shell::ReplySlot, core::Delay<core::ms> most) override
-    {
-        pass(most);
-    }
-
-    std::function<void()> duringWait;
-
-private:
-    // uses-cert: stamp GOLD 3D4F-FAF5-C6AC-DF4E
-    void pass(core::Delay<core::ms> most)
-    {
-        if (auto hook = std::exchange(duringWait, {})) {
-            hook();
-            return;
-        }
-        time_.wait(most);
-    }
-
-    radio_test::FakeRadioTime& time_;
-};
-
-/// Activities whose job is due when the test says, and only counted.
-// uses-cert: stamp GOLD 24AE-5F3C-9EA7-DA74
-class FakeActivities final : public radio::IRadioActivities {
-public:
-    // uses-cert: stamp GOLD 4900-28AB-2CFF-5F96
-    explicit FakeActivities(const core::IMonotonicClock& clock) noexcept
-        : clock_(clock)
-    {
-    }
-
-    // uses-cert: stamp GOLD BAD5-9FE0-A11B-AD5C
-    void afterCommand(radio::RadioService&) override { ++followed; }
-
-    // uses-cert: stamp GOLD 2A7D-161D-3DEA-9E14
-    void runDue(radio::RadioService&) override { ++runs; }
-
-    // uses-cert: stamp GOLD 44ED-9FB2-AA56-970C
-    [[nodiscard]] core::Instant<core::ms> nextDue() const override
-    {
-        const core::Delay<core::ms> later =
-            kRefreshPeriod + kRefreshPeriod;
-        return alwaysDue ? clock_.now() : clock_.now() + later;
-    }
-
-    bool alwaysDue{false};
-    int runs{0};
-    int followed{0};
-
-private:
-    const core::IMonotonicClock& clock_;
-};
-
-/// The task over a service on the bench.
-// uses-cert: stamp GOLD CC0F-6B63-1507-D533
-struct Rig {
-    radio_test::ServiceRig radio;
-    BenchSignals signals{radio.bench.time};
-    radio_shell::RadioMailbox mailbox{signals, radio.bench.time};
-    radio::ServiceListBox lists;
-    FakeActivities activities{radio.bench.time};
-    radio::RdsBox programmes;
-    radio_shell::RadioTask task{{radio.service, mailbox, lists,
-                                 radio.bench.time, activities, programmes}};
-
-    /// Submits, with the task stepping while the caller waits: twice at
-    /// most, as the first turn may be a refresh.
-    // uses-cert: stamp GOLD B2F0-DC7D-132E-54C9
-    [[nodiscard]] bool call(const radio::RadioCommand& command)
-    {
-        signals.duringWait = [this] {
-            task.step();
-            signals.duringWait = [this] { task.step(); };
-        };
-        const core::Instant<core::ms> deadline =
-            radio.bench.time.now() +
-            core::Delay<core::ms>{radio_shell_test::kLaterMs};
-        const auto reply = mailbox.submit(command, deadline);
-        signals.duringWait = {};
-        return reply.has_value() && reply->outcome.has_value();
-    }
-};
+using radio_shell_test::Rig;
 
 /// Runs while the clock is below the limit.
 // uses-cert: stamp GOLD E59B-6E72-8102-133B
@@ -173,20 +66,20 @@ TEST(RadioTask, RefreshesUnderAStreamOfCommands)
     EXPECT_EQ(rig.radio.opcodes(), refresh);
 }
 
-// uses-cert: stamp GOLD CF45-026A-A05D-8173
+// uses-cert: stamp GOLD 6B9C-795A-342D-4399
 TEST(RadioTask, PublishesTheListBeforeTheReplyAndWithdrawsIt)
 {
     Rig rig;
     const auto channel =
         *radio::DabChannel::fromIndex(radio_test::kLastIndex);
     ASSERT_TRUE(rig.call(command::Boot{radio::Band::Dab}));
-    ASSERT_TRUE(rig.call(command::TuneDab{channel}));
+    ASSERT_TRUE(rig.call(command::TuneDab{channel, radio::TuneOrigin::Person}));
     EXPECT_FALSE(rig.lists.catalog().has_value());
     rig.radio.chip.replies().announceList();
     rig.radio.bench.time.wait(kRefreshPeriod);
     rig.task.step();
     ASSERT_TRUE(rig.lists.catalog().has_value());
-    ASSERT_TRUE(rig.call(command::TuneDab{channel}));
+    ASSERT_TRUE(rig.call(command::TuneDab{channel, radio::TuneOrigin::Person}));
     EXPECT_FALSE(rig.lists.catalog().has_value());
 }
 

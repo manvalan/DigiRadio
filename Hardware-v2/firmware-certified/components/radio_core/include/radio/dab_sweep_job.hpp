@@ -14,7 +14,7 @@ namespace radio {
 /// Tunes the channels of the plan one by one and lists the services of
 /// each ensemble received well. A Find stops on the first service whose
 /// label holds the name asked and plays it. Partial when the budget ends.
-// uses-cert: stamp GOLD C0D4-1BF4-5400-C663
+// uses-cert: stamp GOLD AAD4-F263-3361-EE7D
 class DabSweepJob final : public IScanJob {
 public:
     /// The context must outlive the job.
