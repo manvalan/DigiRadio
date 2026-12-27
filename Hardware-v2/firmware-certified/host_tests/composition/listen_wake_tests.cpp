@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C79D-839F-3ACC-064E
+// uses-cert: stamp-file GOLD 2029-9001-DDCB-665F
 /// @file
 /// Host tests of step 6 of the wake of an alarm through the starter: the
 /// refusals a play has, the stop of a person that wins, and what is lifted,
@@ -11,15 +11,12 @@
 
 namespace {
 
-using listen_test::kAsked;
 using listen_test::kSettled;
 using listen_test::ListenRig;
 using svc::WakeRefusal;
 
 /// The station of the radio before the alarm.
 const svc::TuneTarget kBefore{svc::kFmMin};
-/// The station of the alarm.
-const svc::TuneTarget kAlarm{svc::kFmMax};
 
 /// A radio on and listening, with the play's preference already written,
 /// then held in standby as a finished stop leaves it.
@@ -34,10 +31,10 @@ void standingBy(ListenRig& rig)
 
 /// A refused wake: that refusal, the standby still held, the station of
 /// before kept.
-// uses-cert: stamp GOLD 7D16-7D3A-2137-B791
+// uses-cert: stamp GOLD 028C-0472-D596-3ABA
 void expectRefused(ListenRig& rig, WakeRefusal refusal)
 {
-    const auto woke = rig.starter.wake(kAlarm, kSettled);
+    const auto woke = rig.starter.wake();
 
     ASSERT_FALSE(woke.has_value());
     EXPECT_EQ(woke.error(), refusal);
@@ -49,27 +46,27 @@ void expectRefused(ListenRig& rig, WakeRefusal refusal)
 
 /// The station of the alarm is tuned by its sequence: the choice saved for
 /// the person stays, with no write at each alarm.
-// uses-cert: stamp GOLD EF1F-C45A-FB0F-8473
+// uses-cert: stamp GOLD 4BB0-4C0A-1D9C-2136
 TEST(ListenWake, LiftsTheStandbyAndRecordsNoStation)
 {
     ListenRig rig;
     standingBy(rig);
     const auto writes = rig.memory.store.state().writes;
 
-    ASSERT_TRUE(rig.starter.wake(kAlarm, kSettled));
+    ASSERT_TRUE(rig.starter.wake());
 
     EXPECT_FALSE(rig.asleep.held);
     EXPECT_EQ(rig.memory.station(), kBefore);
     EXPECT_EQ(rig.memory.store.state().writes, writes);
 }
 
-// uses-cert: stamp GOLD 2767-8C9C-6E09-90A6
+// uses-cert: stamp GOLD 8CA8-09C8-6269-46CF
 TEST(ListenWake, WritesNoPreferenceAndSwitchesNothingOn)
 {
     ListenRig rig;
     const int ons = rig.control.ons;
 
-    ASSERT_TRUE(rig.starter.wake(kAlarm, kAsked));
+    ASSERT_TRUE(rig.starter.wake());
     rig.starter.tick(kSettled);
 
     EXPECT_EQ(rig.control.ons, ons);
@@ -113,7 +110,7 @@ TEST(ListenWake, ARestartIsToldBeforeACriticalBattery)
 
 /// The person stopping now made the last request: the alarm stays silent
 /// and the switch-off goes on.
-// uses-cert: stamp GOLD 5BB2-AAC5-601A-F36A
+// uses-cert: stamp GOLD E019-E4B3-4FD2-313A
 TEST(ListenWake, APersonStoppingWins)
 {
     ListenRig rig;
@@ -122,7 +119,7 @@ TEST(ListenWake, APersonStoppingWins)
     ASSERT_EQ(rig.stopper.stop(commands::Channel::Http, kSettled),
               api::ListenStopped::Stopping);
 
-    const auto woke = rig.starter.wake(kAlarm, kSettled);
+    const auto woke = rig.starter.wake();
 
     ASSERT_FALSE(woke.has_value());
     EXPECT_EQ(woke.error(), WakeRefusal::Stopping);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 662B-7309-AC0F-9BF9
+// uses-cert: stamp-file GOLD 501A-19B5-663C-999D
 /// @file
 /// Host tests of the fakes of the ports of the wake sequence: they build
 /// behind the ports and note what was asked.
@@ -14,7 +14,7 @@ using alarm_test::Calls;
 }  // namespace
 
 /// The wake lifts the standby and nothing else; the alarm never does it.
-// uses-cert: stamp GOLD 932B-76F8-C45F-47A6
+// uses-cert: stamp GOLD 4416-6005-2588-9431
 TEST(AlarmWakePorts, TheWakeLiftsTheStandbyOfTheFake)
 {
     Calls log;
@@ -22,7 +22,7 @@ TEST(AlarmWakePorts, TheWakeLiftsTheStandbyOfTheFake)
     alarm_test::FakeWakeOutput output{log, sound};
     sound.held.insert(svc::WakeHold::Standby);
     svc::IAlarmWake& wake = output;
-    ASSERT_TRUE(wake.wake(std::nullopt, alarm_test::kWakeNow));
+    ASSERT_TRUE(wake.wake());
     const svc::IWakeSound& seen = sound;
     EXPECT_FALSE(seen.holds(svc::WakeHold::Standby));
     EXPECT_EQ(log, Calls{"wake"});
