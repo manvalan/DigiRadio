@@ -28,7 +28,7 @@
       "gold": 4754
     },
     "function": {
-      "gold": 18497
+      "gold": 18498
     }
   },
   "failures": {},
@@ -799535,11 +799535,11 @@
       "language": "cpp",
       "lines": [
         2,
-        89
+        99
       ],
-      "sha256": "6fb894e1742c13ff5d84467f5b258f055e6afb477f5c4b2c97764719c1046d80",
+      "sha256": "95318c9baef264a9cf8614654c340cd5dc85bf700e5a31f11c85df7c3b369e4e",
       "metrics": {
-        "length_lines": 81,
+        "length_lines": 91,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -799550,7 +799550,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9C79-28DC-2DE7-7BCE",
+      "stamp": "605C-262A-A0C1-7BAE",
       "children": [
         {
           "kind": "function",
@@ -799694,12 +799694,47 @@
         },
         {
           "kind": "function",
-          "name": "TEST(NextPowerOnIn,AnAlarmThatTurnsTheRadioOffNeverWakesIt)",
+          "name": "TEST(NextPowerOnIn,TheSoonestWinsWhateverItsPlaceInTheTable)",
           "path": "host_tests/services/next_alarm_view_tests.cpp",
           "language": "cpp",
           "lines": [
             62,
             70
+          ],
+          "sha256": "29bf45fffaa410a36584ff9fb11d7b8063c9b2e06ea9622fa6eaf8740faf7f54",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ACE6-DFB1-942C-532F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(NextPowerOnIn,AnAlarmThatTurnsTheRadioOffNeverWakesIt)",
+          "path": "host_tests/services/next_alarm_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            72,
+            80
           ],
           "sha256": "85711b68268a8941dfe0de7f3fa7a201ab0667cf3b1bc044f203660de3f74eb1",
           "metrics": {
@@ -799733,8 +799768,8 @@
           "path": "host_tests/services/next_alarm_view_tests.cpp",
           "language": "cpp",
           "lines": [
-            73,
-            81
+            83,
+            91
           ],
           "sha256": "4790928a3224e5ea5c5e3561130ef03a49b1eb815504256aadadf48b8ceb2637",
           "metrics": {
@@ -799768,8 +799803,8 @@
           "path": "host_tests/services/next_alarm_view_tests.cpp",
           "language": "cpp",
           "lines": [
-            84,
-            89
+            94,
+            99
           ],
           "sha256": "56ddef27c9758ae52455204a0924c463acd823c79a76fc1d5615c28d3c6342e5",
           "metrics": {
@@ -874060,5 +874095,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "0932-DB69-2F74-76D5"
+  "certificate_id": "40A0-A457-55BC-22A6"
 }

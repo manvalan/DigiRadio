@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C79-28DC-2DE7-7BCE
+// uses-cert: stamp-file GOLD 605C-262A-A0C1-7BAE
 /// @file
 /// Tests of the time until the next alarm that powers the radio on.
 #include <gtest/gtest.h>
@@ -53,6 +53,17 @@ TEST(NextPowerOnIn, IsTheSoonestAlarmThatTurnsTheRadioOn)
     AlarmSchedule schedule;
     ASSERT_TRUE(schedule.add(alarmAt(kHour, AlarmAction::TurnOn)));
     ASSERT_TRUE(schedule.add(alarmAt(2, AlarmAction::TurnOn)));
+
+    EXPECT_EQ(svc::nextPowerOnIn(schedule, kMondayMidnight),
+              hoursFromMidnight(2));
+}
+
+// uses-cert: stamp GOLD ACE6-DFB1-942C-532F
+TEST(NextPowerOnIn, TheSoonestWinsWhateverItsPlaceInTheTable)
+{
+    AlarmSchedule schedule;
+    ASSERT_TRUE(schedule.add(alarmAt(2, AlarmAction::TurnOn)));
+    ASSERT_TRUE(schedule.add(alarmAt(kHour, AlarmAction::TurnOn)));
 
     EXPECT_EQ(svc::nextPowerOnIn(schedule, kMondayMidnight),
               hoursFromMidnight(2));
