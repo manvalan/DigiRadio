@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9674-A2DA-9A78-C757
+// uses-cert: stamp-file GOLD AF55-2797-9F9B-72A6
 /// @file
 /// The wake sequence of an alarm.
 
@@ -137,14 +137,14 @@ std::optional<AlarmOutcome> WakeSequence::veto(
                                          : AlarmOutcome::AudioFailed;
 }
 
-// uses-cert: stamp GOLD BB8D-AA38-8735-C5FB
+// uses-cert: stamp GOLD 6FEC-0C65-AEC1-3735
 WakeResult WakeSequence::run(const WakeTurn& turn)
 {
     if (run_.phase <= WakePhase::Program) {
         return arrival_.advance(run_.phase, turn);
     }
     if (run_.phase <= WakePhase::Wake) {
-        return opening_.advance(run_.phase, turn);
+        return opening_.advance(run_.phase);
     }
     return station_.advance(run_.phase, turn);
 }

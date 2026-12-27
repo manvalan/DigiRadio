@@ -50,7 +50,7 @@ enum class WakeProgress : std::uint8_t { Idle, Waking, Ringing, Closing };
 /// the closing, one call for each round. Every end of a wake writes one
 /// outcome, once. A wake that ends with no sound gives back the radio the
 /// alarm powered. It runs on one task.
-// uses-cert: stamp GOLD 364E-8EF1-8CD3-E499
+// uses-cert: stamp GOLD A32E-780F-D7A4-7C5E
 class WakeSequence final {
 public:
     /// The ports must outlive this.
