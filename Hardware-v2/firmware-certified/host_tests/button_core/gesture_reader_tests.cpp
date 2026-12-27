@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D58F-E11D-FB2B-B3BF
+// uses-cert: stamp-file GOLD 9AA7-2375-3478-045F
 /// @file
 /// Host tests of the gestures: recorded bounces, the limits of a touch, a
 /// press already held when the edges begin and edges between two rounds.
@@ -96,6 +96,18 @@ TEST(GestureReader, TheLimitsOfATouch)
     EXPECT_EQ(pressFor(reader, kFirstIgnoredMs), ButtonGesture::Ignored);
     EXPECT_EQ(pressFor(reader, kLastIgnoredMs), ButtonGesture::Ignored);
     EXPECT_EQ(pressFor(reader, kFirstLongMs), ButtonGesture::Long);
+}
+
+/// Three seconds is a long press (Architetto, tasto-lungo-sonno.md): just
+/// under it the press is ignored, and a longer one is still long.
+// uses-cert: stamp GOLD 3A5D-0DDD-AC04-B4E9
+TEST(GestureReader, ThreeSecondsIsALongPress)
+{
+    GestureReader reader;
+
+    EXPECT_EQ(pressFor(reader, kLastIgnoredMs), ButtonGesture::Ignored);
+    EXPECT_EQ(pressFor(reader, kFirstLongMs), ButtonGesture::Long);
+    EXPECT_EQ(pressFor(reader, kOldLongMs), ButtonGesture::Long);
 }
 
 // uses-cert: stamp GOLD 15E1-C4C3-5B2F-19C1

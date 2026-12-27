@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF1A-0DBE-FF55-FA8C
+// uses-cert: stamp-file GOLD D951-10EC-590C-8E37
 /// @file
 /// Numbers of the host tests of the button. Values only.
 #pragma once
@@ -36,9 +36,11 @@ inline constexpr std::int64_t kLongestTapMs = 999;
 /// No touch any more.
 inline constexpr std::int64_t kFirstIgnoredMs = 1000;
 /// The longest press that is ignored.
-inline constexpr std::int64_t kLastIgnoredMs = 14999;
+inline constexpr std::int64_t kLastIgnoredMs = 2999;
 /// The shortest long press.
-inline constexpr std::int64_t kFirstLongMs = 15000;
+inline constexpr std::int64_t kFirstLongMs = 3000;
+/// The long press of before, 15 s: still a long press.
+inline constexpr std::int64_t kOldLongMs = 15000;
 /// Well after any release: the level is believed.
 inline constexpr std::int64_t kSettleMs = 100;
 /// Just before the release is believed.
