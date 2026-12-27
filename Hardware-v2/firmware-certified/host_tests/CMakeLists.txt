@@ -1060,6 +1060,7 @@ add_executable(dsp_core_tests
   dsp_core/optical_return_tests.cpp
   dsp_core/sound_gate_strip_tests.cpp
   dsp_core/sound_gate_tests.cpp
+  dsp_core/sound_hold_tests.cpp
   dsp_core/u14_read_tests.cpp
   dsp_core/u14_service_tests.cpp
   dsp_core/cell_spi_link_tests.cpp

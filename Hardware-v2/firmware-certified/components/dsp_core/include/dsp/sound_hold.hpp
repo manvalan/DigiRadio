@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3955-61F5-4D32-044F
+// uses-cert: stamp-file GOLD 055C-2296-D670-5E49
 /// @file
 /// Why nothing may open or raise the sound just now.
 #pragma once
@@ -28,7 +28,7 @@ enum class HoldReason : std::uint8_t {
 /// The reasons in force. Any task may call it. Each reason is released by
 /// one holder only; Standby is taken by every path into the standby and
 /// released by the one that wakes it.
-// uses-cert: stamp GOLD EB7A-0F49-1434-EF65
+// uses-cert: stamp GOLD 7B12-F71E-68F7-43E4
 class SoundHold {
 public:
     /// Puts a reason in force; holding it again changes nothing.
@@ -39,6 +39,11 @@ public:
 
     /// The first reason in force, nothing when the sound is free.
     [[nodiscard]] std::optional<HoldReason> reason() const noexcept;
+
+    /// Whether this reason is in force now, also behind one told first.
+    /// It only reads: by the time the caller acts the answer may be old, so
+    /// it tells how things were and never decides an opening.
+    [[nodiscard]] bool holds(HoldReason reason) const noexcept;
 
 private:
     std::atomic<std::uint8_t> held_{0};
