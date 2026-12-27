@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1CA6-AD78-2161-4CD2
+// uses-cert: stamp-file GOLD 64FB-C301-9424-B489
 /// @file
 /// What the start keeps of a stored scene the inputs do not admit. Pure.
 #pragma once
@@ -16,11 +16,11 @@ namespace dsp::mixer {
 enum class Hearing { SavedSource, Nothing };
 
 /// The stored strips with what may not be used closed.
-// uses-cert: stamp GOLD EDD0-F01D-EF33-4B69
+// uses-cert: stamp GOLD 588F-FE57-7CD1-C925
 struct Admitted {
     /// The strips so far.
     MixScene scene;
-    /// Why something is held back: the first input closed, if any.
+    /// Why something is held back, if anything is.
     std::optional<StartHold> withheld{};
     /// After `Nothing` the rules are not asked again.
     Hearing hearing = Hearing::SavedSource;
@@ -31,7 +31,7 @@ struct Admitted {
 
 /// `so_far` after that refusal of the rules. The input a rule names is
 /// closed. Any other refusal names nothing to close: every input is closed,
-/// the first that was open counts as kept closed, and nothing is heard.
+/// the scene counts as refused, no input as withheld, and nothing is heard.
 [[nodiscard]] Admitted afterRefusal(
     const Admitted& so_far, const scene::SceneRefusal& refusal);
 

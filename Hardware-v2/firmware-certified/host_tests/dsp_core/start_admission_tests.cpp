@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8490-588B-C320-3673
+// uses-cert: stamp-file GOLD A875-9265-AAE5-0990
 /// @file
 /// What the start does with each refusal of the rules of a scene.
 
@@ -49,15 +49,30 @@ TEST(StartAdmission, ClosesTheInputTheRefusalNames)
 }
 
 /// A refusal that names no input leaves nothing open and ends the asking.
-// uses-cert: stamp GOLD DEF0-00DB-FDC1-B625
+// uses-cert: stamp GOLD A924-C967-217D-B075
 TEST(StartAdmission, ClosesEveryInputOnAnyOtherRefusal)
 {
     const auto next = mixer::afterRefusal(
         radioAndBluetooth(), mixer::scene::OutputAlwaysOn{});
 
     EXPECT_EQ(openOf(next.scene), 0U);
-    EXPECT_EQ(next.withheld, dsp::StartHold{dsp::MixerInput::Radio});
+    EXPECT_EQ(next.withheld, dsp::StartHold{dsp::SceneRefused{}});
     EXPECT_EQ(next.hearing, mixer::Hearing::Nothing);
+}
+
+/// The refusal of the whole scene is what is said, even after an input was
+/// closed: that input is no longer why nothing plays.
+// uses-cert: stamp GOLD C43B-B029-C4E0-C233
+TEST(StartAdmission, SaysTheSceneRefusedAfterAnInputWasClosed)
+{
+    const auto closed = mixer::afterRefusal(radioAndBluetooth(),
+        mixer::scene::InputNotSelectable{dsp::MixerInput::Bluetooth});
+
+    const auto next =
+        mixer::afterRefusal(closed, mixer::scene::OutputAlwaysOn{});
+
+    EXPECT_EQ(openOf(next.scene), 0U);
+    EXPECT_EQ(next.withheld, dsp::StartHold{dsp::SceneRefused{}});
 }
 
 /// Where nothing may be heard the saved source opens no input.
