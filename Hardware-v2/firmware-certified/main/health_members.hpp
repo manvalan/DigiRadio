@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55D0-DCD2-BF64-EB2B
+// uses-cert: stamp-file GOLD EBE7-156E-92CD-FF8C
 /// @file
 /// The members of the health route that the web side owns.
 #pragma once
@@ -8,6 +8,7 @@
 #include "button/button_health.hpp"
 #include "composition/chip_identity_source.hpp"
 #include "dsp_ports/dsp_health_section.hpp"
+#include "composition/late_health_part.hpp"
 #include "radio_health/radio_health_bridge.hpp"
 #include "radio_health/radio_health_section.hpp"
 #include "setup_ap/setup_ap_section.hpp"
@@ -28,10 +29,11 @@ struct RadioHealthMember {
 };
 
 /// The sections of the health route bound while the board starts.
-// uses-cert: stamp GOLD 8E7C-9F0E-59E8-F5E3
+// uses-cert: stamp GOLD B43D-3B33-9762-DD27
 struct BoundSections {
     /// "services", bound once the start loaded the services.
-    ServicesHealthBridge services;
+    composition::LateHealthPart services{
+        boot::SectionName::fixed("services")};
     /// "button", bound with the services loop.
     button::ButtonHealth button;
     /// "dsp", bound once the board is built.
