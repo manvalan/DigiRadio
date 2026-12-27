@@ -5442,3 +5442,15 @@ foreach(stream_test resampler drift_trim)
     GTest::gtest_main)
   add_test(NAME ${stream_test}_tests COMMAND ${stream_test}_tests)
 endforeach()
+
+# The states of the web radio, its retries and the precedence of the phone.
+target_sources(stream_core PRIVATE
+  ../components/stream_core/src/reconnect_schedule.cpp
+  ../components/stream_core/src/stream_state_machine.cpp
+  ../components/stream_core/src/stream_priority.cpp)
+foreach(stream_test reconnect_schedule stream_state_machine stream_priority)
+  add_executable(${stream_test}_tests stream_core/${stream_test}_tests.cpp)
+  target_link_libraries(${stream_test}_tests PRIVATE stream_core
+    GTest::gtest_main)
+  add_test(NAME ${stream_test}_tests COMMAND ${stream_test}_tests)
+endforeach()

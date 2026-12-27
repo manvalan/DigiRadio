@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3047-64BC-838D-3DE0
+// uses-cert: stamp-file GOLD B81E-6B48-43D7-9C8B
 /// @file
 /// Values of the streams, grouped by topic.
 #pragma once
@@ -151,6 +151,24 @@ constexpr core::Delay<core::ms> kDriftPeriod{1000};
 
 /// Largest move of the trim at once, in ppm: slow enough not to be heard.
 constexpr std::int32_t kDriftStepPpm = 10;
+
+// --- reconnection --------------------------------------------------------
+
+/// Waits after one failure and the next ones; the last one repeats.
+constexpr auto kReconnectBackoff = std::to_array<core::Delay<core::ms>>(
+    {core::Delay<core::ms>{1000}, core::Delay<core::ms>{2000},
+     core::Delay<core::ms>{5000}, core::Delay<core::ms>{10000}});
+
+/// Wait after a format that cannot be played: it will not change soon.
+constexpr core::Delay<core::ms> kUnsupportedPause{30000};
+
+/// Sound without a break that makes the backoff start over.
+constexpr core::Delay<core::ms> kSteadySound{60000};
+
+// --- priority of the phone -----------------------------------------------
+
+/// How long the web radio has to let go of the output for the phone.
+constexpr core::Delay<core::ms> kYieldLimit{3000};
 
 // --- names for the health and the JSON -----------------------------------
 

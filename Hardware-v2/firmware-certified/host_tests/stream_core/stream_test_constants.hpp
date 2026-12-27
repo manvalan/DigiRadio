@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8A4-220C-9FBE-0050
+// uses-cert: stamp-file GOLD B5F0-03E7-C631-B140
 /// @file
 /// Values of the tests of the streams.
 #pragma once
@@ -182,5 +182,24 @@ constexpr core::Delay<core::ms> kAfterDriftPeriod{1001};
 
 /// Enough periods to reach any trim.
 constexpr int kManyPeriods = 200;
+
+/// One millisecond, to stand on either side of a time.
+constexpr core::Delay<core::ms> kOneMs{1};
+
+/// The waits of the reconnection.
+constexpr auto kBackoffSteps = std::to_array<core::Delay<core::ms>>(
+    {core::Delay<core::ms>{1000}, core::Delay<core::ms>{2000},
+     core::Delay<core::ms>{5000}, core::Delay<core::ms>{10000},
+     core::Delay<core::ms>{10000}, core::Delay<core::ms>{10000}});
+constexpr core::Delay<core::ms> kFirstWait{1000};
+constexpr core::Delay<core::ms> kSecondWait{2000};
+constexpr core::Delay<core::ms> kFormatPause{30000};
+constexpr core::Delay<core::ms> kSteadyTime{60000};
+
+/// Longer than any wait.
+constexpr core::Delay<core::ms> kLongAfter{3600000};
+
+/// The limit of the web radio to let go of the output.
+constexpr core::Delay<core::ms> kYieldTime{3000};
 
 }  // namespace stream_test
