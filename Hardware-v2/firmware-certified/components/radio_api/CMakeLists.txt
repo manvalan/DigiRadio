@@ -9,5 +9,6 @@ idf_component_register(
          "src/af_follow_adapter.cpp"
          "src/signal_meter_adapter.cpp"
          "src/slide_store_adapter.cpp"
+         "src/trial_control_adapter.cpp"
     INCLUDE_DIRS "include"
     REQUIRES radio_core net_api)

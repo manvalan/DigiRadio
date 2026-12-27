@@ -1,0 +1,59 @@
+// uses-cert: stamp-file GOLD 15A0-A8FC-01C6-2BED
+/// @file
+/// Paths, names and limits of the routes of the trial image of the
+/// Si4684. Data only.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <string_view>
+
+#include "api/api_constants.hpp"
+
+namespace api {
+
+/// Writes shown for each band: as many as the radio keeps.
+constexpr std::size_t kTrialWritesShown = 16;
+
+/// The routes of the trial image; none is in the table of the release.
+constexpr char kTrialPropertyPath[] = "/api/trial/property";
+constexpr char kTrialTestRssiPath[] = "/api/trial/test-rssi";
+constexpr char kTrialStatePath[] = "/api/trial/state";
+constexpr char kTrialFactoryPath[] = "/api/trial/factory";
+
+/// Names of the query and of the members of the bodies.
+constexpr std::string_view kTrialAddrName = "addr";
+constexpr std::string_view kTrialValueName = "value";
+constexpr std::string_view kTrialHexName = "hex";
+constexpr std::string_view kTrialBandName = "band";
+constexpr std::string_view kTrialRssiQ8Name = "rssi_q8";
+constexpr std::string_view kTrialRssiName = "rssi_dbuv";
+constexpr std::string_view kTrialFallbackName = "fallback";
+constexpr std::string_view kTrialFmName = "fm";
+constexpr std::string_view kTrialDabName = "dab";
+constexpr std::string_view kTrialFactoryName = "factory";
+
+/// Errors of the trial routes.
+constexpr std::string_view kTrialProtected = "protected_property";
+constexpr std::string_view kTrialFull = "trial_full";
+constexpr std::string_view kTrialBadAddress = "bad_address";
+
+/// How an address or a value is written: "0x" then hexadecimal, or
+/// decimal.
+constexpr std::string_view kHexPrefix = "0x";
+constexpr int kTrialDecimalBase = 10;
+
+/// Characters of "0x" and four hexadecimal digits.
+constexpr std::size_t kHexTextChars = 6;
+
+/// Largest value of 16 bits.
+constexpr std::int64_t kLargestWord = 0xFFFF;
+
+/// Units of 1/256 dBuV in one dBuV.
+constexpr double kRssiQ8PerDb = 256.0;
+
+/// Separators of a query: between pairs and between name and value.
+constexpr char kTrialPairEnd = '&';
+constexpr char kTrialPairValue = '=';
+
+}  // namespace api

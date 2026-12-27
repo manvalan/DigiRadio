@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B95-8417-8567-8561
+// uses-cert: stamp-file GOLD BB21-C2C8-4CFC-0A8F
 /// @file
 /// Bytes and values of the tests of the trial image of the Si4684. Data
 /// only.
@@ -40,6 +40,7 @@ constexpr std::array<std::uint8_t, 7> kWordReply{0x00, 0x80, 0x00, 0x00,
 constexpr std::array<std::uint8_t, 7> kNegativeRssiReply{
     0x00, 0x80, 0x00, 0x00, 0x00, 0x80, 0xFE};
 constexpr std::int16_t kNegativeRssiQ8 = -384;
+constexpr std::uint16_t kNegativeRssiBits = 0xFE80;
 
 /// A reply with CTS and one byte of payload: too short.
 constexpr std::array<std::uint8_t, 6> kShortReply{0x00, 0x80, 0x00, 0x00,

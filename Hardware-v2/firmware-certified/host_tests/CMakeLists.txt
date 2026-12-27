@@ -1988,6 +1988,8 @@ target_include_directories(bt_line_tests PRIVATE bt1058)
 
 add_library(net_api
   ../components/net_api/src/json_builder.cpp
+  ../components/net_api/src/trial_codec.cpp
+  ../components/net_api/src/trial_endpoints.cpp
   ../components/net_api/src/json_format.cpp
   ../components/net_api/src/json_reader.cpp
   ../components/net_api/src/json_scan.cpp
@@ -2497,6 +2499,13 @@ add_executable(release_routes_tests net_api/release_routes_tests.cpp)
 target_link_libraries(release_routes_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME release_routes_tests COMMAND release_routes_tests)
 
+# The trial image: queries, bodies and answers of its routes.
+add_executable(trial_codec_tests net_api/trial_codec_tests.cpp
+  net_api/trial_endpoints_tests.cpp)
+target_include_directories(trial_codec_tests PRIVATE net_api)
+target_link_libraries(trial_codec_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME trial_codec_tests COMMAND trial_codec_tests)
+
 add_library(net_shell_logic
   ../components/net_shell/src/api_server.cpp
   ../components/net_shell/src/long_route.cpp
@@ -2963,6 +2972,7 @@ add_test(NAME radio_brief_tests COMMAND radio_brief_tests)
 
 add_library(radio_api
   ../components/radio_api/src/port_failure_map.cpp
+  ../components/radio_api/src/trial_control_adapter.cpp
   ../components/radio_api/src/tuner_view_map.cpp
   ../components/radio_api/src/tuner_control_adapter.cpp
   ../components/radio_api/src/scan_call.cpp
@@ -2996,6 +3006,13 @@ target_link_libraries(tuner_control_adapter_tests PRIVATE radio_api
   GTest::gtest_main)
 add_test(NAME tuner_control_adapter_tests
   COMMAND tuner_control_adapter_tests)
+
+# The trial image: the port over the queue of the radio task.
+add_executable(trial_adapter_tests radio_api/trial_adapter_tests.cpp)
+target_include_directories(trial_adapter_tests PRIVATE radio_core radio_api)
+target_link_libraries(trial_adapter_tests PRIVATE radio_api
+  GTest::gtest_main)
+add_test(NAME trial_adapter_tests COMMAND trial_adapter_tests)
 
 # 7.B.7: pairing and A2DP of the module, and the Bluetooth commands.
 target_sources(bt1058 PRIVATE
