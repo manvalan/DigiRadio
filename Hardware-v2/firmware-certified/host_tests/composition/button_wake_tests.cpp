@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E06-5DD3-D99D-1DD5
+// uses-cert: stamp-file GOLD 22C0-8B78-17E1-E079
 /// @file
 /// Host tests of a touch that wakes the radio the app holds in standby,
 /// over the real selector, gate and standby record: a fake kinder than the
@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <expected>
 
+#include "button/button_words.hpp"
 #include "button_rig.hpp"
 
 namespace {
@@ -102,4 +103,21 @@ TEST(ButtonWake, AHeldSoundNeverOpensTheOutput)
 
     EXPECT_EQ(rig.unmutesAsked(), 1);
     EXPECT_TRUE(rig.ledger.held());
+}
+
+/// A critical battery refuses the wake too, with the word of the analog
+/// domain: the standby stays and nothing is unmuted (K2 of A, after the
+/// merge of PR 318).
+// uses-cert: stamp GOLD B660-8859-E4BE-2113
+TEST(ButtonWake, ACriticalBatteryKeepsTheStandbyAndSaysSo)
+{
+    HeldRig rig;
+    rig.standbyOfTheApp();
+    rig.domain.battery.note(power::BatteryState::Critical);
+
+    const auto outcome = rig.toggle.onTap(kCut);
+
+    EXPECT_EQ(button::wordOf(outcome), "battery_critical");
+    EXPECT_TRUE(rig.ledger.held());
+    EXPECT_EQ(rig.unmutesAsked(), 0);
 }

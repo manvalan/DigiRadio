@@ -28,7 +28,7 @@
       "gold": 4751
     },
     "function": {
-      "gold": 18487
+      "gold": 18488
     }
   },
   "failures": {},
@@ -520805,11 +520805,11 @@
       "language": "cpp",
       "lines": [
         2,
-        105
+        122
       ],
-      "sha256": "8d0061ccdcf1f04c5bd3cbd45a41ed4f8ab5d9338cfaa521bddd1fd6164c5061",
+      "sha256": "3657a4d06bb6a3ac9b546ec2aa44dacdfe4a8334f8d81e18cf12d196b35d9cd0",
       "metrics": {
-        "length_lines": 97,
+        "length_lines": 114,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -520820,7 +520820,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7E06-5DD3-D99D-1DD5",
+      "stamp": "22C0-8B78-17E1-E079",
       "children": [
         {
           "kind": "class",
@@ -520828,8 +520828,8 @@
           "path": "host_tests/composition/button_wake_tests.cpp",
           "language": "cpp",
           "lines": [
-            26,
-            50
+            27,
+            51
           ],
           "sha256": "740938abfb13c6c58239d698fcd85ba0bec5b10edaaecb11b878b2a243d25557",
           "metrics": {
@@ -520853,8 +520853,8 @@
               "path": "host_tests/composition/button_wake_tests.cpp",
               "language": "cpp",
               "lines": [
-                29,
-                35
+                30,
+                36
               ],
               "sha256": "e3b5129ec16f2e9e729f584c449984ad94b57d2f07de0daa4b774e3246ddfb06",
               "metrics": {
@@ -520888,8 +520888,8 @@
               "path": "host_tests/composition/button_wake_tests.cpp",
               "language": "cpp",
               "lines": [
-                39,
-                42
+                40,
+                43
               ],
               "sha256": "ef624f7ccb8d85de35ac80ec14a1862f62a4789e0658f1191312556d02eda4c1",
               "metrics": {
@@ -520923,8 +520923,8 @@
               "path": "host_tests/composition/button_wake_tests.cpp",
               "language": "cpp",
               "lines": [
-                46,
-                49
+                47,
+                50
               ],
               "sha256": "1c0ec9afc67ae57552cfb22c49b64d98ffb4f95b5c01ac2d59f0967337ba6871",
               "metrics": {
@@ -520960,8 +520960,8 @@
           "path": "host_tests/composition/button_wake_tests.cpp",
           "language": "cpp",
           "lines": [
-            57,
-            70
+            58,
+            71
           ],
           "sha256": "f6386c541d3d95be952949e1ec598055a0f15041093e186fe35f1ba010dfd520",
           "metrics": {
@@ -520995,8 +520995,8 @@
           "path": "host_tests/composition/button_wake_tests.cpp",
           "language": "cpp",
           "lines": [
-            75,
-            88
+            76,
+            89
           ],
           "sha256": "3c75a67a32dcde21505c966d9d405929c5ff2f6c2d628f692f6c63da0aa1272a",
           "metrics": {
@@ -521030,8 +521030,8 @@
           "path": "host_tests/composition/button_wake_tests.cpp",
           "language": "cpp",
           "lines": [
-            93,
-            105
+            94,
+            106
           ],
           "sha256": "5faa72198d2657c8f8d31dd43887e2d0ad5e80705ce84c0a1ee604065741b471",
           "metrics": {
@@ -521057,6 +521057,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "3098-8B5C-E39D-D5AD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ButtonWake,ACriticalBatteryKeepsTheStandbyAndSaysSo)",
+          "path": "host_tests/composition/button_wake_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            111,
+            122
+          ],
+          "sha256": "3a22715f269f2fb69318a06ec939abce6bd3951f7dc94da962d585cfa6d66efc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B660-8859-E4BE-2113",
           "children": []
         }
       ]
@@ -873559,5 +873594,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "C293-1624-BD74-959C"
+  "certificate_id": "B40A-D439-949E-D9E9"
 }
