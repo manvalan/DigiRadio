@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ECD7-FCB0-A5BF-C6F6
+// uses-cert: stamp-file GOLD 1C85-7A11-F672-6FA1
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values.
@@ -15,24 +15,6 @@ namespace dsp_ports {
 
 namespace {
 
-/// Name the app gives the selector input, if it has one.
-// uses-cert: stamp GOLD 8512-4874-F4C0-45BC
-std::expected<api::AudioSource, api::PortFailure> sourceOf(
-    dsp::SourceIndex input)
-{
-    switch (input) {
-    case dsp::SourceIndex::Radio:
-        return api::AudioSource::Radio;
-    case dsp::SourceIndex::Bluetooth:
-        return api::AudioSource::Bluetooth;
-    case dsp::SourceIndex::Beep:
-        return api::AudioSource::Beep;
-    case dsp::SourceIndex::Esp32:
-        break;
-    }
-    return std::unexpected(api::PortFailure::Unavailable);
-}
-
 /// Volume of the app for the volume of the chip.
 // uses-cert: stamp GOLD 0824-5626-B95B-7F40
 double shownVolume(double chipDb)
@@ -42,19 +24,32 @@ double shownVolume(double chipDb)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2D5F-64DE-09E0-DC71
-std::expected<api::AudioProfileView, api::PortFailure> profileOf(
-    const dsp::AudioSettings& settings, const SoundView& sound)
+// uses-cert: stamp GOLD C0FA-C0A6-7863-3BCA
+api::AudioProfileView profileOf(const dsp::AudioSettings& settings,
+                                svc::AudioSource chosen,
+                                const SoundView& sound)
 {
-    return sourceOf(settings.source)
-        .transform([&settings, &sound](api::AudioSource source) {
-            return api::AudioProfileView{
-                source,
-                {shownVolume(settings.volumeDb),
-                 shownVolume(settings.volumeDb)},
-                sound.eq,
-                sound.enhancements};
-        });
+    return {shownSource(chosen),
+            {shownVolume(settings.volumeDb), shownVolume(settings.volumeDb)},
+            sound.eq,
+            sound.enhancements};
+}
+
+// uses-cert: stamp GOLD CE9A-2652-A571-B57E
+api::AudioSource shownSource(svc::AudioSource chosen)
+{
+    switch (chosen) {
+    case svc::AudioSource::Bluetooth:
+        return api::AudioSource::Bluetooth;
+    case svc::AudioSource::Esp32:
+        return api::AudioSource::Esp32;
+    case svc::AudioSource::Beep:
+        return api::AudioSource::Beep;
+    case svc::AudioSource::Fm:
+    case svc::AudioSource::Dab:
+        break;
+    }
+    return api::AudioSource::Radio;
 }
 
 // uses-cert: stamp GOLD 50CE-1754-DAC1-D986
@@ -105,6 +100,14 @@ api::PortFailure heldOrRejected(dsp::DspError cause)
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD 14C2-81AC-853E-32EA
+std::chrono::milliseconds confirmPatienceFor(
+    const SourceRoute& route, api::SourceAfter after)
+{
+    const bool moves = route.changes() || inputOf(after.source) != route.from;
+    return moves ? kNoConfirmTimeout : kProfileSameSourceConfirmTimeout;
+}
 
 // uses-cert: stamp GOLD 0F0E-5595-E828-1CE6
 api::PortFailure portFailureOf(dsp::DspError cause)

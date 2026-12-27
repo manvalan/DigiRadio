@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94A6-88C2-AE42-2D56
+// uses-cert: stamp-file GOLD 87D4-3724-7237-B67E
 /// @file
 /// The listening side over its parts.
 #include "listen_side.hpp"
@@ -31,7 +31,7 @@ composition::CutoffPorts cutoffPortsOf(AudioSide& audio,
 }
 
 /// The station asked with a switch-on goes to the memory the resume reads.
-// uses-cert: stamp GOLD 3CF3-531E-466F-5DFD
+// uses-cert: stamp GOLD 03DE-B9CB-47C3-03B4
 ListenSide::ListenSide(const ListenSideParts& parts,
                        svc::ISleepControl& sleep) noexcept
     : clock(parts.uptime),
@@ -40,7 +40,8 @@ ListenSide::ListenSide(const ListenSideParts& parts,
              parts.guards.stopping, parts.guards.standby}),
       starter(composition::ListenPorts{parts.dispatcher, parts.control, last,
                                        parts.preference, quiet,
-                                       parts.guards.restart}),
+                                       parts.guards.restart,
+                                       parts.idle.battery}),
       stopper({starter, quiet, parts.dispatcher, parts.control, sleep}),
       keeper({parts.control, parts.idle.speaker, parts.idle.standby,
               parts.idle.power, parts.idle.battery, parts.idle.update},

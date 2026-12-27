@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E36-8FBA-B2FF-B9D3
+// uses-cert: stamp-file GOLD 34B2-A377-5A82-D841
 /// @file
 /// Names of the members and values of the "scan" object.
 #pragma once
@@ -17,6 +17,13 @@ constexpr char kScanStateField[] = "state";
 constexpr char kScanKindField[] = "kind";
 constexpr char kScanMsField[] = "ms";
 constexpr char kScanCompleteField[] = "complete";
+
+/// The last command the chip refused, present only after one: its channel
+/// in kHz, its opcode and the error.
+constexpr char kScanFaultField[] = "fault";
+constexpr char kScanFaultKhzField[] = "khz";
+constexpr char kScanFaultCommandField[] = "cmd";
+constexpr char kScanFaultErrorField[] = "error";
 
 /// Names of ScanState, in order.
 constexpr auto kScanStateNames = std::to_array<std::string_view>(

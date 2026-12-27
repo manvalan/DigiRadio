@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A722-60CB-67CE-8BF3
+// uses-cert: stamp-file GOLD 5873-C5AA-6DD3-AC79
 /// @file
 /// Tests of the health section of the Bluetooth module.
 #include <array>
@@ -14,7 +14,9 @@
 #include "boot/health_render.hpp"
 #include "boot/health_sections.hpp"
 #include "../section_text.hpp"
+#include "boot/health_section_constants.hpp"
 #include "bt_stream_test_constants.hpp"
+#include "shown_text_test_constants.hpp"
 
 namespace {
 
@@ -151,6 +153,30 @@ TEST(BtHealthSectionTest, WritesTheFirmwareOnceTold)
                   R"({"status":"ready","fw":"FSC-BT1058,V2.1.2,1"})"));
 }
 
+
+/// The longest texts of the module, all of characters JSON would escape,
+/// leave the card whole and within its limit.
+// uses-cert: stamp GOLD 15EF-B375-7461-B190
+TEST(BtHealthSectionTest, TheLongestStrangeTextsKeepTheCard)
+{
+    boot::BtStatusCell cell;
+    const FakeSpeaker speaker;
+    const boot::BtHealthSection section{cell, speaker};
+
+    cell.reportFirmware(std::string(boot_test::kLongTold, '\x01'));
+    cell.reportProfileBefore(std::string(boot_test::kLongTold, '\\'));
+    const boot::SampleRate rate{boot_test::kI2sRate};
+    const boot::SampleRate link{boot_test::kA2dpRate};
+    cell.reportStream({{rate, link, boot::A2dpCodec::Aac},
+                       boot::BtEarlyStream::Seen,
+                       boot_test::kDiscardedLines});
+    cell.set(boot::BtStatus::NoAnswer);
+
+    const auto value = boot_test::textOf(section.renderValue());
+    ASSERT_TRUE(value.has_value());
+    EXPECT_LE(value->size(), boot::kMaxHealthSectionBytes) << *value;
+    EXPECT_EQ(value->find("\\u00"), std::string::npos) << *value;
+}
 
 /// The format the module told is written by name and number.
 // uses-cert: stamp GOLD ACDA-6792-CCAF-C31F

@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD 7B13-8D8D-682D-00E8
+// uses-cert: stamp-file GOLD 845A-CCA5-E74C-0972
 /// @file
 /// Properties of the varactor front end.
 #pragma once
+
+#include <utility>
 
 #include "radio/property.hpp"
 
@@ -52,7 +54,7 @@ private:
 };
 
 /// Makes the properties 0x1710 to 0x1712.
-// uses-cert: stamp GOLD 5098-90DB-CB14-5091
+// uses-cert: stamp GOLD 8AEF-E341-1C94-7D16
 class FrontEndProperties {
 public:
     /// Slope of the network.
@@ -73,11 +75,13 @@ public:
                 PropertyValue{calibration.intercept()}};
     }
 
-    /// Switches the front end on.
-    // uses-cert: stamp GOLD BAB0-FF8A-B206-35FE
-    [[nodiscard]] static constexpr Property enable() noexcept
+    /// Opens or closes the front end switch (VHFSW).
+    // uses-cert: stamp GOLD 7499-B96D-E804-D4A3
+    [[nodiscard]] static constexpr Property vhfSwitch(
+        FrontEndSwitch state) noexcept
     {
-        return {PropertyId::FrontEndEnable, PropertyValue{kFrontEndOn}};
+        return {PropertyId::FrontEndConfig,
+                PropertyValue{std::to_underlying(state)}};
     }
 };
 

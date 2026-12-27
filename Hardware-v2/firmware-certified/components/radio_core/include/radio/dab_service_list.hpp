@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C805-6814-FBA7-D5A5
+// uses-cert: stamp-file GOLD 02B0-8BAE-B765-3CE1
 /// @file
 /// Services of a DAB ensemble, read from GET_DIGITAL_SERVICE_LIST. The
 /// storage is fixed: a longer list is refused, never grown into.
@@ -55,10 +55,12 @@ private:
     std::size_t size_ = 0;
 };
 
-/// Reads a GET_DIGITAL_SERVICE_LIST payload (SiReply::payload()). BadReply
-/// when SIZE does not fit the bytes, a service is cut, or the list is
-/// beyond the limits.
-[[nodiscard]] RadioResult<ServiceList> parseServiceList(
-    std::span<const std::uint8_t> payload) noexcept;
+/// Reads a GET_DIGITAL_SERVICE_LIST payload (SiReply::payload()) into
+/// list, which the caller owns and gives empty: the list is filled where
+/// it is, never copied over the stack. BadReply when SIZE does not fit the
+/// bytes, a service is cut, or the list is beyond the limits; the list then
+/// holds what was read before the error, and the caller drops it.
+[[nodiscard]] RadioStatus parseServiceList(
+    std::span<const std::uint8_t> payload, ServiceList& list) noexcept;
 
 }  // namespace radio

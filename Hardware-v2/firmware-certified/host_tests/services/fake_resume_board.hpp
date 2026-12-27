@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F83A-44A0-1D2F-A9B0
+// uses-cert: stamp-file GOLD 2C37-4D8A-9A4A-3ACB
 /// @file
 /// The board the restore drives: it logs every call and fails on request.
 #pragma once
@@ -30,7 +30,7 @@ struct BoardScript {
 };
 
 /// Volume, source, tuner and analog supply in one.
-// uses-cert: stamp GOLD 0403-D0BB-41FD-29EB
+// uses-cert: stamp GOLD E203-A360-FD76-6BEC
 class FakeResumeBoard final : public svc::IVolume,
                               public svc::ISourceResume,
                               public svc::ITuneTarget,
@@ -93,6 +93,20 @@ public:
     {
         script_.log.push_back(
             "tune " + std::to_string(
+            std::get<core::Frequency<core::kHz>>(target).value()));
+        if (script_.tuneFailure) {
+            return std::unexpected(*script_.tuneFailure);
+        }
+        return {};
+    }
+
+    /// Logs the FM frequency; fails as tune() does.
+    // uses-cert: stamp GOLD 3559-B7E5-28BF-5CC6
+    std::expected<void, svc::TuneError> rejoin(
+        const svc::TuneTarget& target) override
+    {
+        script_.log.push_back(
+            "rejoin " + std::to_string(
             std::get<core::Frequency<core::kHz>>(target).value()));
         if (script_.tuneFailure) {
             return std::unexpected(*script_.tuneFailure);

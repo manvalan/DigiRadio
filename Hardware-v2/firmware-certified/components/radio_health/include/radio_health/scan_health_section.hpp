@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B6CD-602C-225A-797A
+// uses-cert: stamp-file GOLD 724D-F11B-C848-C04C
 /// @file
 /// The "scan" section of the health card: the last seek or scan.
 #pragma once
@@ -12,7 +12,7 @@ namespace radio_health {
 
 /// The scan member of /api/health. It reads the published data only, so a
 /// GET reaches neither the bus nor the radio task.
-// uses-cert: stamp GOLD 1AFB-064B-1E16-AD69
+// uses-cert: stamp GOLD 2027-19DC-5E79-652F
 class ScanHealthSection final : public boot::IHealthSection {
 public:
     /// The source must outlive the section.
@@ -21,7 +21,8 @@ public:
     /// Always "scan".
     [[nodiscard]] boot::SectionName name() const override;
 
-    /// State, kind, duration and completeness; it never fails.
+    /// State, kind, duration and completeness, and the last command the
+    /// chip refused when there was one; it never fails.
     [[nodiscard]] std::optional<boot::SectionValue> renderValue()
         const override;
 

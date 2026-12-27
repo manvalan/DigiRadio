@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 324B-744D-F63C-16CE
+// uses-cert: stamp-file GOLD 9D10-5A72-17DD-E123
 /// @file
 /// Change of the audio source.
 
@@ -9,18 +9,18 @@
 
 #include "svc/playback_constants.hpp"
 #include "svc/source_constants.hpp"
+#include "svc/source_selectability.hpp"
 #include "svc/switch_policy.hpp"
 
 namespace svc {
 
 namespace {
 
-/// Bluetooth is a source only when the module receives sound.
-// uses-cert: stamp GOLD 0C4D-AC0B-E424-A566
+/// Whether the product lets that source be listened to.
+// uses-cert: stamp GOLD 8139-E99C-ABCE-EAEF
 bool isSelectable(AudioSource source)
 {
-    return source != AudioSource::Bluetooth ||
-           kBluetoothRole == BluetoothRole::Sink;
+    return kRoleSelectability.of(source) == Selectability::Selectable;
 }
 
 /// What a change reports: a refused route matters most, then a mute left
@@ -55,6 +55,15 @@ std::expected<void, SourceError> applyDueVolume(RouteKeeper& keeper,
     return {};
 }
 
+/// Whether the DSP still waits for its start-up volume or its route: then
+/// it is never only unmuted, it goes through the whole switch.
+// uses-cert: stamp GOLD 3021-224A-3672-0736
+bool owesTheSwitch(const RouteKeeper& keeper) noexcept
+{
+    const RouteState state = keeper.state();
+    return state == RouteState::VolumeDue || state == RouteState::Pending;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD C254-49D1-422A-8DE7
@@ -83,7 +92,7 @@ std::expected<void, SourceError> SourceSelector::select(AudioSource source)
     return switchTo(source);
 }
 
-// uses-cert: stamp GOLD A159-B549-DC61-ED0D
+// uses-cert: stamp GOLD 93CB-46A5-FF2E-B97E
 std::expected<void, SourceError> SourceSelector::sync()
 {
     const std::lock_guard lock(mutex_);
@@ -93,8 +102,7 @@ std::expected<void, SourceError> SourceSelector::sync()
     refreshPower();
     // A pending profile waits for the next selection: sync does not mute an
     // audible radio again and again.
-    const RouteState state = keeper_.state();
-    if (state == RouteState::VolumeDue || state == RouteState::Pending) {
+    if (owesTheSwitch(keeper_)) {
         return switchTo(keeper_.current());
     }
     return gate_.openIfLeftMuted();
@@ -186,24 +194,29 @@ std::expected<void, SourceError> SourceSelector::enter()
     return {};
 }
 
-// uses-cert: stamp GOLD 84F9-AC73-B552-9DE5
+// uses-cert: stamp GOLD 8FAC-38DC-9563-1CB2
 std::expected<void, SourceError> SourceSelector::leave()
 {
     const std::lock_guard lock(mutex_);
     refreshPower();
     if (!gate_.inStandby()) {
-        return {};
+        // A reopening that failed is still owed: it is asked again, not
+        // told as done, and as the sync asks it.
+        return owesTheSwitch(keeper_) ? switchTo(keeper_.current())
+                                      : gate_.openIfLeftMuted();
     }
     if (!ports_.analog.analogOn()) {
         gate_.forgetStandby();
         keeper_.suspend();
         return {};
     }
-    gate_.endStandby();
     if (keeper_.state() != RouteState::Routed) {
+        gate_.endStandby();
         return switchTo(keeper_.current());
     }
-    return gate_.open();
+    // A held sound keeps the standby; any other failed unmute is asked
+    // again by the next leave or by the sync.
+    return gate_.leaveStandby();
 }
 
 }  // namespace svc

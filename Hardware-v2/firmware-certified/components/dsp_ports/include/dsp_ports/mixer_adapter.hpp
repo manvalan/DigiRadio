@@ -33,7 +33,7 @@ struct MixerAdapterPorts {
 /// of the listened input exists, as the mute of the source; the other inputs
 /// have none, and no input has one while the beep plays. It records nothing:
 /// that belongs to the services.
-// uses-cert: stamp GOLD 0B21-43BA-DD2F-202A
+// uses-cert: stamp GOLD E6E3-B5CC-4C82-931E
 class MixerAdapter final : public api::IMixer {
 public:
     /// Every port must outlive the adapter.

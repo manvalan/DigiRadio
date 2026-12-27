@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F22-ED3D-DD33-3B1F
+// uses-cert: stamp-file GOLD 3958-A1FF-E279-B84C
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -46,6 +46,33 @@ constexpr std::chrono::milliseconds kSceneCommandTimeout{700};
 /// longest command time is read on a board.
 constexpr std::chrono::milliseconds kCurveCommandTimeout{700};
 
+/// Second wait of a curve of the equalizer, after kCurveCommandTimeout, for
+/// a command the task had already taken: the published sound is looked at
+/// until it holds the curve. A curve can take about 1 s on the board and the
+/// tick up to 50 ms; with the first wait this allows 1200 ms.
+constexpr std::chrono::milliseconds kCurveConfirmTimeout{500};
+
+/// The same second wait for the bands of the profile, in a request that keeps
+/// the source: it takes the time of the route that request does not send.
+/// With the first wait it allows 1130 ms.
+constexpr std::chrono::milliseconds kProfileSameSourceConfirmTimeout{430};
+
+/// No second wait: a request that changes the source has no time left for
+/// one, so a curve that answers late fails it.
+constexpr std::chrono::milliseconds kNoConfirmTimeout{0};
+
+/// Longest the DSP port may wait in all for a request of the audio profile:
+/// it leaves 70 ms of the reply time of the port. It does not bound what
+/// the source selector adds when the request also changes the source: those
+/// sums are fixed by the tests of the whole path.
+constexpr std::chrono::milliseconds kProfileApplyBound{1930};
+static_assert(kProfileApplyBound
+                  < std::chrono::milliseconds{api::kPortReplyTimeoutMs},
+              "a profile must answer within the reply time of the port");
+
+/// How often the published state is looked at in a second wait.
+constexpr std::chrono::milliseconds kConfirmPoll{10};
+
 /// Longest wait for a correction (command_timing_tests): the mute, eight
 /// stages and, failing, the old correction again, with the tick that takes
 /// the command: 123 ms.
@@ -60,9 +87,12 @@ static_assert(kSceneCommandTimeout
               && kCorrectionCommandTimeout <= kSceneCommandTimeout,
               "a mixer command must leave the heartbeat in time");
 
-/// Most commands of one change of the mixer: a trim for each input, the
-/// source mute, the volume and the output mute.
-constexpr int kMixerCommandsPerRequest = 6;
+/// Most commands of each kind in one change of the mixer: a trim for each
+/// input, the mute of the source, the volume and the output mute.
+constexpr int kMixerTrimCommands = 3;
+constexpr int kMixerSourceMuteCommands = 1;
+constexpr int kMixerVolumeCommands = 1;
+constexpr int kMixerOutputMuteCommands = 1;
 
 /// Time the source selector allows the profile sink: it waits with its own
 /// mutex held.

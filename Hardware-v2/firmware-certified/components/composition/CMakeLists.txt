@@ -7,7 +7,7 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     "src/mdns_periodic.cpp"
     "src/late_i2c_bus.cpp" "src/late_tuner_control.cpp"
     "src/late_radio_scan.cpp" "src/late_health_part.cpp"
-    "src/late_slide_store.cpp"
+    "src/late_slide_store.cpp" "src/late_signal_meter.cpp"
     "src/safe_network_status_adapter.cpp"
     "src/site_read_job.cpp" "src/site_read_periodic.cpp"
     "src/site_read_schedule.cpp"
@@ -22,4 +22,5 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     INCLUDE_DIRS "include"
     REQUIRES boot_core commands diag_api diag_core net_api net_shell radio_core
         platform_core power_core storage_core services services_compose
+        button_core
     PRIV_REQUIRES esp_app_format esp_hw_support)

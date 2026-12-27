@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0ECD-0091-FA18-C0C0
+// uses-cert: stamp-file GOLD DF82-0C1C-2267-66B4
 /// @file
 /// Identifiers and values of the Si4684 properties. The values come from
 /// the legacy driver (Si4684Driver.cpp, function configureAfterBoot).
@@ -34,7 +34,7 @@ enum class PropertyId : std::uint16_t {
     /// end switch. AN851 p. 23; AN649 pp. 83-84 (FM), 228-229 (DAB).
     FrontEndSlope = 0x1710,
     FrontEndIntercept = 0x1711,
-    FrontEndEnable = 0x1712,
+    FrontEndConfig = 0x1712,
     /// FM_SEEK_BAND_BOTTOM and TOP, AN649 p. 85; the spacing is not in
     /// the research notes.
     FmSeekBottom = 0x3100,
@@ -170,8 +170,12 @@ constexpr std::uint16_t kFmFrontEndIntercept = 0x01E3;
 constexpr std::uint16_t kDabFrontEndSlope = 0xF8A9;
 constexpr std::uint16_t kDabFrontEndIntercept = 0x01C6;
 
-/// Value that switches the front end on (property 0x1712).
-constexpr std::uint16_t kFrontEndOn = 0x0001;
+/// Bit 0 VHFSW of FM_TUNE_FE_CFG and DAB_TUNE_FE_CFG (0x1712). In the
+/// words of the datasheet: "VHFSW sets the open or closed state for the
+/// front end switch. 0: Switch Open, 1: Switch Closed". The default is
+/// Open in FM and Closed in DAB; a new value takes effect at the next
+/// TUNE_FREQ. The other bits of the property stay 0.
+enum class FrontEndSwitch : std::uint16_t { Open = 0, Closed = 1 };
 
 /// The only sample rate of the audio bus: the DSP drives it at 48 kHz.
 constexpr std::int32_t kBusSampleRateHz = 48000;

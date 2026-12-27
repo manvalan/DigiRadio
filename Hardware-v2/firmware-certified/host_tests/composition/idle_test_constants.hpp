@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 176E-32D3-DA76-B9C5
+// uses-cert: stamp-file GOLD 3ADF-08D2-1D5A-BEAD
 /// @file
 /// Times of the idle and stop tests. Values only.
 #pragma once
@@ -10,6 +10,8 @@ namespace idle_test {
 
 /// Time between two rounds of the keeper in these tests.
 inline constexpr core::Delay<core::ms> kRound{1000};
+/// Time between two rounds of the services loop of the board.
+inline constexpr core::Delay<core::ms> kBoardRound{100};
 /// A few rounds.
 inline constexpr core::Delay<core::ms> kFewRounds{3000};
 /// When the stop of these tests arrives.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAC0-D0BD-EB4B-A59C
+// uses-cert: stamp-file GOLD ED67-0753-F5E0-7CC9
 /// @file
 /// Host tests of the source route over the DSP task.
 
@@ -6,6 +6,7 @@
 
 #include <variant>
 
+#include "dsp_error_outcomes.hpp"
 #include "dsp_ports/source_route_adapter.hpp"
 #include "scripted_dsp.hpp"
 
@@ -84,4 +85,15 @@ TEST(SourceRouteAdapter, WithoutAnAnswerFails)
     EXPECT_EQ(route.route(Source::Fm).error(),
               svc::SourceError::RouteFailed);
     EXPECT_FALSE(mailbox.takeNext());
+}
+
+/// Every cause of the DSP task has its fixed answer.
+// uses-cert: stamp GOLD 0C19-1CF2-E3C4-37DF
+TEST(SourceRouteAdapter, AnswersEveryCauseOfTheDspTask)
+{
+    std::size_t at = 0;
+    for (const auto& row : dsp_ports::test::outcomes::kCauses) {
+        EXPECT_EQ(std::to_underlying(row.cause), at++);
+        EXPECT_EQ(errorFor(row.cause), row.route) << "cause " << at;
+    }
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FB9-6949-3CED-4212
+// uses-cert: stamp-file GOLD F94F-CB8B-FA63-8779
 /// @file
 /// POST /api/bluetooth/enable, disable, scan, connect and reconnect.
 
@@ -218,14 +218,16 @@ TEST(BluetoothReconnect, TheSavedSpeakerIsAskedWithinTheDeadline)
               api::kBtConnectDeadline);
 }
 
-// uses-cert: stamp GOLD 9709-B253-9F74-8CB3
+// uses-cert: stamp GOLD 4FBE-F63B-AD2E-E593
 TEST(BluetoothLong, TheFailuresKeepTheLegacyTokens)
 {
     Rig rig;
     rig.fakes.discovery.failure = api::PortFailure::Timeout;
     EXPECT_EQ(post(rig.scan).body, errorBody("at_timeout"));
     rig.fakes.discovery.failure = api::PortFailure::NotBooted;
-    EXPECT_EQ(post(rig.reconnect).body, errorBody("not_booted"));
+    const auto silent = post(rig.reconnect);
+    EXPECT_EQ(silent.status, HttpStatus::Conflict);
+    EXPECT_EQ(silent.body, errorBody("not_booted"));
     rig.fakes.discovery.failure = api::PortFailure::Busy;
 
     const auto busy =
