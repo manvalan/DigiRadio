@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28AE-58E5-6DD7-D2C8
+// uses-cert: stamp-file GOLD DF43-9AB2-FE70-3A3A
 /// @file
 /// Ensembles on the air: it answers the DAB commands of a sweep.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio_test {
 
 /// One ensemble of a channel.
-// uses-cert: stamp GOLD 4083-FA04-338D-4312
+// uses-cert: stamp GOLD F70A-CB06-BCE3-BDD4
 struct BandEnsemble {
     /// FIC quality of its signal.
     std::uint8_t fic = kGoodFic;
@@ -28,10 +28,12 @@ struct BandEnsemble {
     std::vector<std::size_t> growth{};
     /// The last services of each list carry data, not a programme.
     std::size_t data = 0;
+    /// The last services of each list have no component.
+    std::size_t bare = 0;
 };
 
 /// The ensembles of a fake Band III, by channel index.
-// uses-cert: stamp GOLD 78ED-EAA9-F57F-9AE9
+// uses-cert: stamp GOLD 8FE6-C55E-3B09-CFA9
 class FakeDabBand {
 public:
     /// Puts an ensemble on a channel.
@@ -115,18 +117,17 @@ private:
     }
 
     /// The service list of the channel.
-    // uses-cert: stamp GOLD F473-83C4-D736-E902
+    // uses-cert: stamp GOLD 107B-2563-DDC4-1DED
     [[nodiscard]] std::vector<std::uint8_t> list() const
     {
         const std::size_t count = countNow();
-        const std::size_t size = kBandListHead + count * kBandServiceBytes;
-        std::vector<std::uint8_t> reply(size, 0);
-        reply[0] = static_cast<std::uint8_t>(size);
-        reply[1] = static_cast<std::uint8_t>(size >> kBandByteBits);
+        std::vector<std::uint8_t> reply(kBandListHead, 0);
         reply[kBandListCountAt] = static_cast<std::uint8_t>(count);
         for (std::size_t each = 0; each < count; ++each) {
             write(reply, each);
         }
+        reply[0] = static_cast<std::uint8_t>(reply.size());
+        reply[1] = static_cast<std::uint8_t>(reply.size() >> kBandByteBits);
         return reply;
     }
 
@@ -149,20 +150,36 @@ private:
         return each + data >= count ? kBandDataService : kBandAudioService;
     }
 
-    /// Writes one service with one component and a lettered label.
-    // uses-cert: stamp GOLD 1B30-34B0-5CEA-9061
+    /// Components of a service: none for the last ones of a list of count.
+    // uses-cert: stamp GOLD 0BBE-FC9A-B6FC-C7C8
+    [[nodiscard]] std::size_t componentsOf(std::size_t each,
+                                           std::size_t count) const
+    {
+        const std::size_t bare = ensembles_.at(channel_).bare;
+        return each + bare >= count ? 0 : 1;
+    }
+
+    /// Appends one service with its components and a lettered label.
+    // uses-cert: stamp GOLD F11E-66FD-08D0-CE1E
     void write(std::vector<std::uint8_t>& reply, std::size_t each) const
     {
-        const std::size_t at = kBandListHead + each * kBandServiceBytes;
+        const std::size_t at = reply.size();
+        const std::size_t count = reply[kBandListCountAt];
+        const std::size_t components = componentsOf(each, count);
+        const std::size_t bytes =
+            kBandServiceFixed + components * kBandComponentBytes;
+        reply.resize(at + bytes);
         reply[at] = static_cast<std::uint8_t>(each + 1);
         reply[at + 1] = channel_;
-        reply[at + kBandServiceInfoAt] =
-            flagOf(each, reply[kBandListCountAt]);
-        reply[at + kBandServiceCountAt] = 1;
+        reply[at + kBandServiceInfoAt] = flagOf(each, count);
+        reply[at + kBandServiceCountAt] =
+            static_cast<std::uint8_t>(components);
         std::ranges::fill_n(reply.begin() + at + kBandServiceLabelAt,
                             kBandLabelBytes,
                             static_cast<std::uint8_t>('A' + channel_));
-        reply[at + kBandServiceFixed] = 1;
+        if (components > 0) {
+            reply[at + kBandServiceFixed] = 1;
+        }
     }
 
     std::map<std::uint8_t, BandEnsemble> ensembles_;

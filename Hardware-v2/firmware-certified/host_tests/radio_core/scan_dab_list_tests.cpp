@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7672-36C0-3E5A-CDC2
+// uses-cert: stamp-file GOLD 2B22-C13F-523E-3379
 /// @file
 /// Host tests of the service list a DAB scan publishes for an ensemble.
 
@@ -87,6 +87,17 @@ TEST(ScanDabList, listsOnlyTheProgrammes)
              .data = radio_test::kDataServices});
 
     EXPECT_EQ(rig.scan(), radio_test::kWholeList - radio_test::kDataServices);
+}
+
+/// R5: a programme without a component cannot be tuned, so it is left
+/// out of the list.
+// uses-cert: stamp GOLD 9D06-AD75-EDB2-A6C2
+TEST(ScanDabList, leavesOutTheServicesWithoutComponents)
+{
+    Rig rig({.services = radio_test::kWholeList,
+             .bare = radio_test::kBareServices});
+
+    EXPECT_EQ(rig.scan(), radio_test::kWholeList - radio_test::kBareServices);
 }
 
 /// R5, choice 4c: a list that never settles is published as it last was,

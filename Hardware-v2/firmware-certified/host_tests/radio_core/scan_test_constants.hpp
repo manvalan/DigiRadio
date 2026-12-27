@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2961-782F-2189-3DFA
+// uses-cert: stamp-file GOLD B829-E415-95B3-3FA5
 /// @file
 /// Values of the scan tests.
 #pragma once
@@ -132,11 +132,11 @@ constexpr std::size_t kBandDigradIndexAt = 12;
 constexpr std::uint8_t kBandAcquired = 0x04;
 constexpr std::size_t kBandListHead = 8;
 constexpr std::size_t kBandListCountAt = 4;
-constexpr std::size_t kBandServiceBytes = 28;
 constexpr std::size_t kBandServiceInfoAt = 4;
 constexpr std::size_t kBandServiceCountAt = 5;
 constexpr std::size_t kBandServiceLabelAt = 8;
 constexpr std::size_t kBandServiceFixed = 24;
+constexpr std::size_t kBandComponentBytes = 4;
 constexpr std::size_t kBandLabelBytes = 16;
 
 /// Info1 of a service record, bit 0 P/D (AN649 p. 421-422): "set to 0
@@ -159,9 +159,13 @@ constexpr std::uint8_t kManyEnsembles = 9;
 constexpr std::size_t kShortList = 2;
 constexpr std::size_t kWholeList = 5;
 constexpr std::size_t kDataServices = 1;
+/// Services of a list without a component.
+constexpr std::size_t kBareServices = 2;
 constexpr std::size_t kNeverReady = 1000;
 /// Looks of a list that changes at each one for longer than the wait.
 constexpr std::size_t kRestlessLooks = 200;
+/// R5: how long a list stays the same before it is taken, as required.
+constexpr core::Delay<core::ms> kRequiredSettle{1000};
 
 /// The label of the services of kSecondChannel starts with its letter.
 constexpr std::string_view kSecondEnsembleName = "UUUU";
