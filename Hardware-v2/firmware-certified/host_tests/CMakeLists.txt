@@ -3984,6 +3984,12 @@ target_include_directories(scan_command_table_tests PRIVATE radio_core)
 target_link_libraries(scan_command_table_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME scan_command_table_tests COMMAND scan_command_table_tests)
 
+# K6 of scansione-completa-correzione.md: red until K7.
+add_executable(fm_scan_skip_tests radio_core/fm_scan_skip_tests.cpp)
+target_include_directories(fm_scan_skip_tests PRIVATE radio_core)
+target_link_libraries(fm_scan_skip_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_scan_skip_tests COMMAND fm_scan_skip_tests)
+
 add_executable(scan_dab_tests radio_core/scan_dab_tests.cpp)
 target_include_directories(scan_dab_tests PRIVATE radio_core)
 target_link_libraries(scan_dab_tests PRIVATE radio_core GTest::gtest_main)

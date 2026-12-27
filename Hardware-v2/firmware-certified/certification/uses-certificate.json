@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4262
+      "gold": 4263
     },
     "class": {
       "gold": 4860
     },
     "function": {
-      "gold": 19102
+      "gold": 19106
     }
   },
   "failures": {},
@@ -766946,6 +766946,172 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_core/fm_scan_skip_tests.cpp",
+      "path": "host_tests/radio_core/fm_scan_skip_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        81
+      ],
+      "sha256": "595cd8bfa376dae59749711f7aa906cce84b33f51a4b0d42c51ab30bfa8631ce",
+      "metrics": {
+        "length_lines": 76,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "91C9-8C8A-E0E4-F491",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(FmScanSkip,aRefusedNameTuneLeavesThatStationWithoutAName)",
+          "path": "host_tests/radio_core/fm_scan_skip_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            32
+          ],
+          "sha256": "f37893263d380ffaa64497228e589b69859718d734a8b86c37f519a7a091549f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DEF5-04DA-6BF9-E596",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FmScanSkip,aRefusedLookSkipsItsChannelAndTheScanGoesOn)",
+          "path": "host_tests/radio_core/fm_scan_skip_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            49
+          ],
+          "sha256": "82d03a231fb13b8a135a10994f8cbf2f86cfd1a5505fe349a8dedd758b5b451e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "86CE-54EE-765A-9FFF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FmScanSkip,refusalsInARowBelowTheLimitAreSkipped)",
+          "path": "host_tests/radio_core/fm_scan_skip_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            53,
+            65
+          ],
+          "sha256": "e5711ea0bfeaf3c0a54e6febd8b5dd4fb574b72834c4070d5a1e21cb3864a351",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "73EC-9729-C146-8F8F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FmScanSkip,theLimitOfRefusalsInARowEndsTheScan)",
+          "path": "host_tests/radio_core/fm_scan_skip_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            70,
+            79
+          ],
+          "sha256": "eb04c3ee0c87ede119fc75415b6ecf58e4382448987180af4d73b1fee181cec8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D424-A28D-ECB4-51F5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_core/fm_signal_tests.cpp",
       "path": "host_tests/radio_core/fm_signal_tests.cpp",
       "language": "cpp",
@@ -899801,5 +899967,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "8AB7-4DAF-8CE3-592D"
+  "certificate_id": "C2DD-CC10-F8D1-8DDA"
 }
