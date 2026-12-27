@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB21-C2C8-4CFC-0A8F
+// uses-cert: stamp-file GOLD 9A84-C3A9-9290-D1FF
 /// @file
 /// Bytes and values of the tests of the trial image of the Si4684. Data
 /// only.
@@ -57,6 +57,9 @@ constexpr std::array<std::uint8_t, 5> kAcceptedReply{0x00, 0x80, 0x00,
 /// A reply of a chip that refused the command: CTS and ERR_CMD.
 constexpr std::array<std::uint8_t, 5> kRefusedReply{0x00, 0xC0, 0x00,
                                                     0x00, 0x00};
+
+/// A FAST_DECT above the threshold of 4.
+constexpr std::uint8_t kFastDetect = 7;
 
 /// First address of a run of free ones, to fill a band.
 constexpr std::uint16_t kFillFrom = 0x7100;

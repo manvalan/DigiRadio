@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A87-C843-CBCF-CAE5
+// uses-cert: stamp-file GOLD 0A0F-2BB9-991D-9C8B
 /// @file
 /// The routes of the trial image of the Si4684.
 
@@ -156,6 +156,26 @@ boot::HttpResponse TrialFactoryEndpoint::handle(
         return faultResponse(done.error());
     }
     return okResponse(serializeTrialState(ports_.trial.state()));
+}
+
+// uses-cert: stamp GOLD 567C-2A61-0A8F-A5E2
+TrialSignalEndpoint::TrialSignalEndpoint(const TrialPorts& ports) noexcept
+    : ports_(ports)
+{
+}
+
+// uses-cert: stamp GOLD 85FB-9214-C7C3-5929
+boot::HttpResponse TrialSignalEndpoint::handle(
+    const boot::HttpRequest& request)
+{
+    if (const auto refusal = refusalOf(request, kReadRoute, ports_.gate)) {
+        return *refusal;
+    }
+    const auto signal = ports_.trial.signal();
+    if (!signal) {
+        return faultResponse(signal.error());
+    }
+    return okResponse(serializeTrialSignal(*signal));
 }
 
 }  // namespace api

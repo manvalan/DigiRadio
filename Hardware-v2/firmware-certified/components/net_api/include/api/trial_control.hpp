@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3371-12A9-C5E7-DF47
+// uses-cert: stamp-file GOLD 686F-D8E4-2554-9CAD
 /// @file
 /// Port of the trial image of the Si4684: single properties, TEST_GET_RSSI
 /// and the return to the factory values. Never composed in a release.
@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <expected>
+#include <optional>
 #include <variant>
 
 #include "api/port_failure.hpp"
@@ -55,8 +56,8 @@ struct TrialBandWrites {
 };
 
 /// What the trial keeps now.
-// uses-cert: stamp GOLD BBD7-10BF-1A33-2D00
-struct TrialState {
+// uses-cert: stamp GOLD 9104-10EC-E56A-988B
+struct PropertyTrialState {
     /// The writes of FM.
     TrialBandWrites fm;
     /// The writes of DAB.
@@ -65,8 +66,76 @@ struct TrialState {
     bool fallback = false;
 };
 
+/// Levels of a signal, in dBuV and dB.
+// uses-cert: stamp GOLD A347-8CD1-5065-2828
+struct TrialLevels {
+    /// RSSI in dBuV.
+    std::int16_t rssi = 0;
+    /// SNR in dB.
+    std::int16_t snr = 0;
+    /// CNR in dB; DAB only.
+    std::int16_t cnr = 0;
+};
+
+/// The Fast Information Channel of DAB.
+// uses-cert: stamp GOLD 7CD8-57AA-81C5-5A97
+struct TrialFic {
+    /// Quality, 0 to 100.
+    std::uint16_t quality = 0;
+    /// FIB_ERROR_COUNT since the tune.
+    std::uint16_t fibErrors = 0;
+    /// FICERR: errors now.
+    bool errors = false;
+};
+
+/// The lock of DAB.
+// uses-cert: stamp GOLD 4272-8800-7BD9-6474
+struct TrialLock {
+    /// ACQ: the ensemble is acquired.
+    bool acquired = false;
+    /// VALID: the FIC is received.
+    bool valid = false;
+    /// FAST_DECT, when the chip gave it.
+    std::optional<std::uint8_t> fastDetect{};
+    /// TUNE_INDEX.
+    std::uint16_t index = 0;
+};
+
+/// DAB_DIGRAD_STATUS as the radio read it last.
+// uses-cert: stamp GOLD EC16-9A0B-0182-CC4D
+struct TrialDabSignal {
+    /// Levels.
+    TrialLevels levels;
+    /// The FIC.
+    TrialFic fic;
+    /// The lock.
+    TrialLock lock;
+};
+
+/// FM_RSQ_STATUS as the radio read it last.
+// uses-cert: stamp GOLD 7AF5-7D5F-DA31-64AE
+struct TrialFmSignal {
+    /// Levels.
+    TrialLevels levels;
+    /// FREQOFF in ppm.
+    std::int32_t freqOffset = 0;
+    /// MULT, when the chip gave it.
+    std::optional<std::uint8_t> multipath{};
+    /// VALID.
+    bool valid = false;
+};
+
+/// The signal of the band that runs.
+// uses-cert: stamp GOLD B2A0-B681-1138-9CF7
+struct TrialSignal {
+    /// DAB, when it runs.
+    std::optional<TrialDabSignal> dab{};
+    /// FM, when it runs.
+    std::optional<TrialFmSignal> fm{};
+};
+
 /// The trial operations over the radio task.
-// uses-cert: stamp GOLD 0114-37C8-E7BA-CD3A
+// uses-cert: stamp GOLD 93C8-C955-2C35-7C04
 class ITrialControl {
 public:
     /// Lets the concrete port release its resources.
@@ -88,7 +157,10 @@ public:
     [[nodiscard]] virtual std::expected<void, TrialFault> factory() = 0;
 
     /// What the trial keeps now.
-    [[nodiscard]] virtual TrialState state() const = 0;
+    [[nodiscard]] virtual PropertyTrialState state() const = 0;
+
+    /// Reads the signal of the running band again, every field of it.
+    [[nodiscard]] virtual std::expected<TrialSignal, TrialFault> signal() = 0;
 };
 
 }  // namespace api

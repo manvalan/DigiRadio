@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 097F-45E9-7F01-D661
+// uses-cert: stamp-file GOLD 3A43-2D05-386F-B514
 /// @file
 /// Values that the DAB host tests expect, written from the legacy driver
 /// and the Band III plan, not from the code under test.
@@ -78,6 +78,13 @@ constexpr std::array<std::uint8_t, 18> kDigradNoSignalReply = {
 constexpr std::array<std::uint8_t, 17> kShortDigradReply = {
     0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x0C, 0xEC, 0xFD,
     90,   25,   0x02, 0x01, 0x60, 0xA6, 0x03, 0x00};
+
+/// The first reply up to FAST_DECT (RESP22): offset, antcap, CU level,
+/// then FAST_DECT 7.
+constexpr std::array<std::uint8_t, 24> kFullDigradReply = {
+    0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x0C, 0xEC, 0xFD, 90, 25, 0x02,
+    0x01, 0x60, 0xA6, 0x03, 0x00, 37,   0x00, 0x00, 0x00, 0x00, 0x00, 7};
+constexpr std::uint8_t kFastDetect = 7;
 
 /// Values written in kDigradReply.
 constexpr std::int8_t kRssi = -20;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 580D-189A-5C05-CA9B
+// uses-cert: stamp-file GOLD 74FA-94D7-5278-F5C5
 /// @file
 /// Queries, bodies and answers of the routes of the trial image.
 #pragma once
@@ -37,6 +37,9 @@ namespace api {
 [[nodiscard]] std::string serializeTrialRssi(std::int16_t q8);
 
 /// {"fallback":b,"fm":[...],"dab":[...]}.
-[[nodiscard]] std::string serializeTrialState(const TrialState& state);
+[[nodiscard]] std::string serializeTrialState(const PropertyTrialState& state);
+
+/// {"dab":{...}} or {"fm":{...}}, every field of the signal.
+[[nodiscard]] std::string serializeTrialSignal(const TrialSignal& signal);
 
 }  // namespace api

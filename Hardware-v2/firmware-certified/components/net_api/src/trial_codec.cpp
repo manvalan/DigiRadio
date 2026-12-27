@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F408-FCBC-278E-A3A2
+// uses-cert: stamp-file GOLD 5F3F-AEDD-D7F0-C571
 /// @file
 /// Queries, bodies and answers of the routes of the trial image.
 
@@ -69,6 +69,55 @@ JsonArrayBuilder writesArray(const TrialBandWrites& writes)
         list.addObject(propertyObject(writes.items[index]));
     }
     return list;
+}
+
+/// Adds the member when there is a value, null when there is none.
+// uses-cert: stamp GOLD 4D8E-8664-0F4C-17C1
+void addOptional(JsonBuilder& object, std::string_view name,
+                 std::optional<std::uint8_t> value)
+{
+    if (value) {
+        object.addUnsigned(name, *value);
+        return;
+    }
+    object.addNull(name);
+}
+
+/// RSSI, SNR and CNR.
+// uses-cert: stamp GOLD 4A53-0D54-29A7-15EF
+JsonBuilder levelsObject(const TrialLevels& levels)
+{
+    JsonBuilder object;
+    object.addSigned(kTrialRssi, levels.rssi);
+    object.addSigned(kTrialSnr, levels.snr);
+    object.addSigned(kTrialCnr, levels.cnr);
+    return object;
+}
+
+/// Every field of DAB_DIGRAD_STATUS the radio reads.
+// uses-cert: stamp GOLD 4DEF-62EE-459F-8EA6
+JsonBuilder dabObject(const TrialDabSignal& dab)
+{
+    JsonBuilder object = levelsObject(dab.levels);
+    object.addUnsigned(kTrialFic, dab.fic.quality);
+    object.addUnsigned(kTrialFibErrors, dab.fic.fibErrors);
+    object.addBool(kTrialFicErrors, JsonBool{dab.fic.errors});
+    object.addBool(kTrialAcq, JsonBool{dab.lock.acquired});
+    object.addBool(kTrialValid, JsonBool{dab.lock.valid});
+    addOptional(object, kTrialFastDetect, dab.lock.fastDetect);
+    object.addUnsigned(kTrialTuneIndex, dab.lock.index);
+    return object;
+}
+
+/// Every field of FM_RSQ_STATUS the radio reads.
+// uses-cert: stamp GOLD 4A3E-5D06-82F6-DE72
+JsonBuilder fmObject(const TrialFmSignal& fm)
+{
+    JsonBuilder object = levelsObject(fm.levels);
+    object.addSigned(kTrialFreqOffset, fm.freqOffset);
+    addOptional(object, kTrialMultipath, fm.multipath);
+    object.addBool(kTrialValid, JsonBool{fm.valid});
+    return object;
 }
 
 }  // namespace
@@ -147,13 +196,26 @@ std::string serializeTrialRssi(std::int16_t q8)
     return object.str();
 }
 
-// uses-cert: stamp GOLD F995-64F2-DC99-4872
-std::string serializeTrialState(const TrialState& state)
+// uses-cert: stamp GOLD 931A-F6F0-E09D-7A84
+std::string serializeTrialState(const PropertyTrialState& state)
 {
     JsonBuilder object;
     object.addBool(kTrialFallbackName, JsonBool{state.fallback});
     object.addArray(kTrialFmName, writesArray(state.fm));
     object.addArray(kTrialDabName, writesArray(state.dab));
+    return object.str();
+}
+
+// uses-cert: stamp GOLD 3BAE-3D66-2531-FBF7
+std::string serializeTrialSignal(const TrialSignal& signal)
+{
+    JsonBuilder object;
+    if (signal.dab) {
+        object.addObject(kTrialDabName, dabObject(*signal.dab));
+    }
+    if (signal.fm) {
+        object.addObject(kTrialFmName, fmObject(*signal.fm));
+    }
     return object.str();
 }
 

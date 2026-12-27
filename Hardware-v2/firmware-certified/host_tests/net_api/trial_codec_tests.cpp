@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC9F-17A4-7D6F-C02B
+// uses-cert: stamp-file GOLD 1EC0-6268-7764-9FC0
 /// @file
 /// Host tests of the queries, bodies and answers of the trial routes.
 
@@ -60,13 +60,24 @@ TEST(TrialCodec, WritesAPropertyWithItsHex)
 }
 
 /// The state lists the writes of each band and the fallback.
-// uses-cert: stamp GOLD DA3B-8ADF-86B8-2968
+// uses-cert: stamp GOLD 75F8-F429-3B59-2117
 TEST(TrialCodec, WritesTheState)
 {
-    api::TrialState state;
+    api::PropertyTrialState state;
     state.dab.items.front() = {trial_api_test::kNumber,
                                trial_api_test::kValue};
     state.dab.count = 1;
     EXPECT_EQ(api::serializeTrialState(state),
               trial_api_test::kStateAnswer);
+}
+
+/// The signal names every field, FAST_DECT among them.
+// uses-cert: stamp GOLD 5FAC-8D70-AC6B-3178
+TEST(TrialCodec, WritesTheSignal)
+{
+    api::TrialSignal signal;
+    signal.dab = api::TrialDabSignal{};
+    signal.dab->lock.fastDetect = trial_api_test::kFastDetect;
+    EXPECT_EQ(api::serializeTrialSignal(signal),
+              trial_api_test::kDabSignalAnswer);
 }

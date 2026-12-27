@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 733C-CD52-F157-A901
+// uses-cert: stamp-file GOLD 63F5-BDAC-EB0E-ACDA
 /// @file
 /// Texts and values of the tests of the trial routes. Data only.
 #pragma once
@@ -34,5 +34,12 @@ constexpr std::string_view kPropertyAnswer =
 constexpr std::string_view kStateAnswer =
     R"({"fallback":false,"fm":[],"dab":[{"addr":5906,"value":1,)"
     R"("hex":"0x0001"}]})";
+
+/// A DAB signal with FAST_DECT 7, and its answer.
+constexpr std::uint8_t kFastDetect = 7;
+constexpr std::string_view kDabSignalAnswer =
+    R"({"dab":{"rssi":0,"snr":0,"cnr":0,"fic":0,"fib_errors":0,)"
+    R"("fic_errors":false,"acq":false,"valid":false,"fast_detect":7,)"
+    R"("tune_index":0}})";
 
 }  // namespace trial_api_test

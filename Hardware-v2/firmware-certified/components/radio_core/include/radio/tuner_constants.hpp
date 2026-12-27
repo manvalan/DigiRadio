@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5039-FAAE-317D-5C56
+// uses-cert: stamp-file GOLD F2F2-583A-0A34-9FC6
 /// @file
 /// Times and sizes of the FM and DAB tuners. Nothing else in the tuners
 /// holds a number.
@@ -34,7 +34,7 @@ constexpr std::size_t kFmRsqReplyBytes =
 
 /// Bytes of a whole DAB_DIGRAD_STATUS reply, up to TUNE_INDEX.
 constexpr std::size_t kDigradReplyBytes =
-    kStcReplyBytes + kDigradPayloadBytes;
+    kStcReplyBytes + kDigradFullPayloadBytes;
 
 /// Bytes read of a DAB_GET_EVENT_STATUS reply.
 constexpr std::size_t kEventReplyBytes =

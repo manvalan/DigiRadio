@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B70-9EFC-3C44-116D
+// uses-cert: stamp-file GOLD 6ACD-0C1C-771D-B8C2
 /// @file
 /// Paths, names and limits of the routes of the trial image of the
 /// Si4684. Data only.
@@ -20,10 +20,11 @@ constexpr char kTrialPropertyPath[] = "/api/trial/property";
 constexpr char kTrialTestRssiPath[] = "/api/trial/test-rssi";
 constexpr char kTrialStatePath[] = "/api/trial/state";
 constexpr char kTrialFactoryPath[] = "/api/trial/factory";
+constexpr char kTrialSignalPath[] = "/api/trial/signal";
 
 /// Handlers of the trial routes: GET and PUT property, test-rssi, state,
-/// factory.
-constexpr std::size_t kTrialRouteSlotsUsed = 5;
+/// factory, signal.
+constexpr std::size_t kTrialRouteSlotsUsed = 6;
 
 /// Names of the query and of the members of the bodies.
 constexpr std::string_view kTrialAddrName = "addr";
@@ -36,6 +37,20 @@ constexpr std::string_view kTrialFallbackName = "fallback";
 constexpr std::string_view kTrialFmName = "fm";
 constexpr std::string_view kTrialDabName = "dab";
 constexpr std::string_view kTrialFactoryName = "factory";
+
+/// Members of the signal.
+constexpr std::string_view kTrialRssi = "rssi";
+constexpr std::string_view kTrialSnr = "snr";
+constexpr std::string_view kTrialCnr = "cnr";
+constexpr std::string_view kTrialFic = "fic";
+constexpr std::string_view kTrialFibErrors = "fib_errors";
+constexpr std::string_view kTrialFicErrors = "fic_errors";
+constexpr std::string_view kTrialAcq = "acq";
+constexpr std::string_view kTrialValid = "valid";
+constexpr std::string_view kTrialFastDetect = "fast_detect";
+constexpr std::string_view kTrialTuneIndex = "tune_index";
+constexpr std::string_view kTrialFreqOffset = "freqoff_ppm";
+constexpr std::string_view kTrialMultipath = "mult";
 
 /// Errors of the trial routes.
 constexpr std::string_view kTrialProtected = "protected_property";

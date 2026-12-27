@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F2E1-C8E8-DDE8-A9F5
+// uses-cert: stamp-file GOLD D4C4-F9AC-3B14-20FE
 /// @file
 /// The trial port of the HTTP layer over the queue of the radio task.
 #pragma once
@@ -13,7 +13,7 @@ namespace radio_api {
 /// Implements api::ITrialControl with the property commands of the radio
 /// task, each within the budget of a tune. It keeps a copy of the writes
 /// the radio answered, for the state, which only the HTTP task reads.
-// uses-cert: stamp GOLD 857A-286F-10CE-2E76
+// uses-cert: stamp GOLD BD4C-D94B-0A49-9E16
 class TrialControlAdapter final : public api::ITrialControl {
 public:
     /// The queue and the clock must outlive the adapter.
@@ -27,12 +27,15 @@ public:
     [[nodiscard]] std::expected<std::int16_t, api::TrialFault>
     testRssi() override;
     [[nodiscard]] std::expected<void, api::TrialFault> factory() override;
-    [[nodiscard]] api::TrialState state() const override;
+    [[nodiscard]] api::PropertyTrialState state() const override;
+    /// Refreshes the signal of the running band, then reads it.
+    [[nodiscard]] std::expected<api::TrialSignal, api::TrialFault>
+    signal() override;
 
 private:
-    /// Runs one property command; the answer of the chip when it worked.
+    /// Runs one command; how it went when it worked.
     [[nodiscard]] std::expected<radio::CommandStatus, api::TrialFault> run(
-        const radio::command::ChipProperty& request);
+        const radio::RadioCommand& request);
 
     /// Writes an address the trial may write.
     [[nodiscard]] std::expected<api::TrialWrite, api::TrialFault> keep(

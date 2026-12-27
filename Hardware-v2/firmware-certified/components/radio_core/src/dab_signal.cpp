@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 776D-6CBF-9AC6-7AC0
+// uses-cert: stamp-file GOLD 579C-0465-36A0-D6A4
 /// @file
 /// Reading of DAB_DIGRAD_STATUS.
 
@@ -30,7 +30,17 @@ DabFic ficOf(Payload payload) noexcept
             (payload[kDigradFlagsAt] & kDigradFicErrorBit) != 0};
 }
 
-// uses-cert: stamp GOLD C27E-2D5B-1281-1C12
+/// FAST_DECT, when the reply is long enough to carry it.
+// uses-cert: stamp GOLD 24C6-9DD4-870A-B85F
+std::optional<std::uint8_t> fastDetectOf(Payload payload) noexcept
+{
+    if (payload.size() <= kDigradFastDetectAt) {
+        return std::nullopt;
+    }
+    return payload[kDigradFastDetectAt];
+}
+
+// uses-cert: stamp GOLD D551-2E8A-CF68-0E7C
 DabLock lockOf(Payload payload) noexcept
 {
     const bool acquired =
@@ -38,7 +48,8 @@ DabLock lockOf(Payload payload) noexcept
     const bool received = payload[kDigradFicQualityAt] > 0;
     return {acquired ? Acquisition::Acquired : Acquisition::Searching,
             received ? SignalValidity::Valid : SignalValidity::Invalid,
-            DabChannelIndex{payload[kDigradTuneIndexAt]}};
+            DabChannelIndex{payload[kDigradTuneIndexAt]},
+            fastDetectOf(payload)};
 }
 
 }  // namespace

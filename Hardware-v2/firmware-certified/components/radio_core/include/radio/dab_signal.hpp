@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 9C35-1427-B4A9-C5B3
+// uses-cert: stamp-file GOLD C700-C6B7-D74C-4529
 /// @file
 /// Reading of the reply of DAB_DIGRAD_STATUS.
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
 #include "core/quantity.hpp"
 #include "radio/dab_channel.hpp"
@@ -36,7 +37,7 @@ struct DabFic {
 };
 
 /// Whether the ensemble is received, and where.
-// uses-cert: stamp GOLD A650-3A81-72A9-6273
+// uses-cert: stamp GOLD EB74-CA19-DE07-B70E
 struct DabLock {
     /// The chip has acquired the ensemble.
     Acquisition acquisition;
@@ -44,6 +45,8 @@ struct DabLock {
     SignalValidity validity;
     /// Index of the tuned channel in the frequency list.
     DabChannelIndex tunedIndex{0};
+    /// FAST_DECT, when the reply carries it: above 4 a DAB signal is there.
+    std::optional<std::uint8_t> fastDetect{};
 };
 
 /// Signal quality of the tuned DAB channel.

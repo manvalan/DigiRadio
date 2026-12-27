@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E573-84A4-1C94-553B
+// uses-cert: stamp-file GOLD CCA7-FD6A-5419-F9B0
 /// @file
 /// The routes of the trial image of the Si4684. Never composed in a
 /// release.
@@ -74,6 +74,21 @@ class TrialFactoryEndpoint final : public boot::IEndpoint {
 public:
     /// The ports must outlive the endpoint.
     explicit TrialFactoryEndpoint(const TrialPorts& ports) noexcept;
+
+    /// Answers one request.
+    [[nodiscard]] boot::HttpResponse handle(
+        const boot::HttpRequest& request) override;
+
+private:
+    TrialPorts ports_;
+};
+
+/// GET /api/trial/signal: reads the signal again, every field.
+// uses-cert: stamp GOLD 27F7-FF15-38F7-2BD4
+class TrialSignalEndpoint final : public boot::IEndpoint {
+public:
+    /// The ports must outlive the endpoint.
+    explicit TrialSignalEndpoint(const TrialPorts& ports) noexcept;
 
     /// Answers one request.
     [[nodiscard]] boot::HttpResponse handle(

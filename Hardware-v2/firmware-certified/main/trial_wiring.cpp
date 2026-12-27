@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6C1-54B0-3D2C-5EE1
+// uses-cert: stamp-file GOLD 31F9-B4FC-2311-2C1B
 /// @file
 /// The trial image of the Si4684: the writes kept in RAM and the
 /// /api/trial/ routes, registered after the routes of the API. Compiled
@@ -20,7 +20,7 @@ namespace firmware {
 namespace {
 
 /// The endpoints of the trial over its port.
-// uses-cert: stamp GOLD E9E4-528A-88B2-F333
+// uses-cert: stamp GOLD 1ACC-B95F-FAB5-0F53
 struct TrialEndpoints {
     /// GET and PUT /api/trial/property.
     api::TrialPropertyEndpoint property;
@@ -30,6 +30,8 @@ struct TrialEndpoints {
     api::TrialStateEndpoint state;
     /// POST /api/trial/factory.
     api::TrialFactoryEndpoint factory;
+    /// GET /api/trial/signal.
+    api::TrialSignalEndpoint signal;
 };
 
 /// The port, its endpoints and their handlers.
@@ -48,7 +50,7 @@ struct TrialParts {
     std::array<boot_shell::EndpointRoute, api::kTrialRouteSlotsUsed> routes;
 };
 
-// uses-cert: stamp GOLD BCB0-0294-B0FC-1B89
+// uses-cert: stamp GOLD CEF3-0D1F-9A80-7F1D
 TrialParts::TrialParts(radio_api::IRadioCommandQueue& queue,
                        const core::IMonotonicClock& clock,
                        const api::ICommandGate& gate)
@@ -56,7 +58,8 @@ TrialParts::TrialParts(radio_api::IRadioCommandQueue& queue,
       endpoints{api::TrialPropertyEndpoint({adapter, gate}),
                 api::TrialTestRssiEndpoint({adapter, gate}),
                 api::TrialStateEndpoint({adapter, gate}),
-                api::TrialFactoryEndpoint({adapter, gate})},
+                api::TrialFactoryEndpoint({adapter, gate}),
+                api::TrialSignalEndpoint({adapter, gate})},
       routes{{{endpoints.property, boot::HttpMethod::Get,
                api::kTrialPropertyPath},
               {endpoints.property, boot::HttpMethod::Put,
@@ -65,14 +68,16 @@ TrialParts::TrialParts(radio_api::IRadioCommandQueue& queue,
                api::kTrialTestRssiPath},
               {endpoints.state, boot::HttpMethod::Get, api::kTrialStatePath},
               {endpoints.factory, boot::HttpMethod::Post,
-               api::kTrialFactoryPath}}}
+               api::kTrialFactoryPath},
+              {endpoints.signal, boot::HttpMethod::Get,
+               api::kTrialSignalPath}}}
 {
 }
 
 /// The methods of the handlers, in their order.
 constexpr std::array<boot::HttpMethod, api::kTrialRouteSlotsUsed> kMethods{
     boot::HttpMethod::Get, boot::HttpMethod::Put, boot::HttpMethod::Get,
-    boot::HttpMethod::Get, boot::HttpMethod::Post};
+    boot::HttpMethod::Get, boot::HttpMethod::Post, boot::HttpMethod::Get};
 
 /// Starts the API, then adds the trial routes once the radio is built.
 // uses-cert: stamp GOLD BAC3-3761-FC8D-AE21

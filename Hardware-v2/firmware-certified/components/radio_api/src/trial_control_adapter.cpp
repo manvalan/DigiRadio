@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2243-5E10-2D70-1421
+// uses-cert: stamp-file GOLD 5236-879B-0E5C-32AA
 /// @file
 /// The trial port of the HTTP layer over the queue of the radio task.
 
@@ -51,16 +51,54 @@ std::expected<std::uint16_t, api::TrialFault> wordOf(
     return **status.property;
 }
 
+/// A level of the radio in whole dB, as the trial shows it.
+// uses-cert: stamp GOLD 2031-0ADA-2892-961B
+std::int16_t dbOf(core::Level<core::dB> level) noexcept
+{
+    return static_cast<std::int16_t>(level.value());
+}
+
+/// Every field of DAB_DIGRAD_STATUS.
+// uses-cert: stamp GOLD 94CF-FDD4-3F63-0447
+api::TrialDabSignal dabOf(const radio::DabSignal& dab)
+{
+    return {{dab.levels.rssi.dbuv, dbOf(dab.levels.snr),
+             dbOf(dab.levels.cnr)},
+            {static_cast<std::uint16_t>(dab.fic.quality.value()),
+             dab.fic.errorCount, dab.fic.errors},
+            {dab.lock.acquisition == radio::Acquisition::Acquired,
+             dab.lock.validity == radio::SignalValidity::Valid,
+             dab.lock.fastDetect, dab.lock.tunedIndex.value()}};
+}
+
+/// Every field of FM_RSQ_STATUS.
+// uses-cert: stamp GOLD 45E1-A43A-510C-8552
+api::TrialFmSignal fmOf(const radio::FmSignal& fm)
+{
+    return {{fm.rssi.dbuv, dbOf(fm.snr), 0},
+            static_cast<std::int32_t>(fm.freqOffset.value()),
+            fm.multipath,
+            fm.validity == radio::SignalValidity::Valid};
+}
+
+/// The signal of the health the radio answered.
+// uses-cert: stamp GOLD DE3A-4632-96BA-7D7D
+api::TrialSignal signalOf(const radio::CommandStatus& status)
+{
+    return {status.health.dab.transform(dabOf),
+            status.health.fm.transform(fmOf)};
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD D200-4E03-C8E3-4E1B
+// uses-cert: stamp GOLD 75F5-89D9-82D7-74AF
 TrialControlAdapter::TrialControlAdapter(
     IRadioCommandQueue& queue, const core::IMonotonicClock& clock) noexcept
     : queue_(queue), clock_(clock)
 {
 }
 
-// uses-cert: stamp GOLD C629-9402-9642-FBF4
+// uses-cert: stamp GOLD 0A99-E9DB-1D5C-2342
 std::expected<api::TrialProperty, api::TrialFault> TrialControlAdapter::read(
     std::uint16_t address)
 {
@@ -72,7 +110,7 @@ std::expected<api::TrialProperty, api::TrialFault> TrialControlAdapter::read(
         });
 }
 
-// uses-cert: stamp GOLD E8F3-7F3F-E87B-0535
+// uses-cert: stamp GOLD 18F9-F18C-DC72-0EA5
 std::expected<api::TrialWrite, api::TrialFault> TrialControlAdapter::write(
     api::TrialProperty property)
 {
@@ -83,7 +121,7 @@ std::expected<api::TrialWrite, api::TrialFault> TrialControlAdapter::write(
     return keep(*address, radio::PropertyWord(property.value));
 }
 
-// uses-cert: stamp GOLD 1E30-B7D7-1CEF-7981
+// uses-cert: stamp GOLD 21D1-D008-B921-4347
 std::expected<std::int16_t, api::TrialFault> TrialControlAdapter::testRssi()
 {
     return run(radio::command::ReadTestRssi{})
@@ -93,23 +131,29 @@ std::expected<std::int16_t, api::TrialFault> TrialControlAdapter::testRssi()
         });
 }
 
-// uses-cert: stamp GOLD 137D-82B6-4618-4CF9
+// uses-cert: stamp GOLD CD6E-B37B-20BF-5F11
 std::expected<void, api::TrialFault> TrialControlAdapter::factory()
 {
     return run(radio::command::ForgetWrites{})
         .transform([this](const radio::CommandStatus&) { copy_.clear(); });
 }
 
-// uses-cert: stamp GOLD 94E4-A782-FF71-11AC
-api::TrialState TrialControlAdapter::state() const
+// uses-cert: stamp GOLD B288-16D7-CDB0-B5A6
+api::PropertyTrialState TrialControlAdapter::state() const
 {
     return {writesOf(copy_, radio::Band::Fm),
             writesOf(copy_, radio::Band::Dab)};
 }
 
+// uses-cert: stamp GOLD 34C7-385B-9180-3820
+std::expected<api::TrialSignal, api::TrialFault> TrialControlAdapter::signal()
+{
+    return run(radio::command::Refresh{}).transform(signalOf);
+}
+
 std::expected<radio::CommandStatus, api::TrialFault>
-// uses-cert: stamp GOLD F6A8-724E-B6EE-906F
-TrialControlAdapter::run(const radio::command::ChipProperty& request)
+// uses-cert: stamp GOLD CCC5-8C69-F1CC-2847
+TrialControlAdapter::run(const radio::RadioCommand& request)
 {
     const auto answer =
         queue_.submit(request, clock_.now() + kTuneReplyBudget);
@@ -125,7 +169,7 @@ TrialControlAdapter::run(const radio::command::ChipProperty& request)
     return *answer;
 }
 
-// uses-cert: stamp GOLD B0B5-39AF-C555-4918
+// uses-cert: stamp GOLD 9CD1-C296-BC9D-B0A3
 std::expected<api::TrialWrite, api::TrialFault> TrialControlAdapter::keep(
     radio::PropertyAddress address, radio::PropertyWord word)
 {

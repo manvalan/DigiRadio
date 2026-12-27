@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3D1-302D-4CDF-B644
+// uses-cert: stamp-file GOLD CDF6-4DD2-B067-034E
 /// @file
 /// Numbers of the DAB side of the Si4684 (AN649) and the Band III plan.
 /// Nothing else in the DAB code holds a number.
@@ -86,6 +86,11 @@ constexpr std::size_t kDigradCnrAt = 5;
 constexpr std::size_t kDigradFibErrorsAt = 6;
 constexpr std::size_t kDigradTuneIndexAt = 12;
 constexpr std::size_t kDigradPayloadBytes = kDigradTuneIndexAt + 1;
+
+/// FAST_DECT (RESP22, AN649 p. 180): above 4 a DAB signal is there, even
+/// when the ensemble is not acquired. A shorter reply has none.
+constexpr std::size_t kDigradFastDetectAt = 18;
+constexpr std::size_t kDigradFullPayloadBytes = kDigradFastDetectAt + 1;
 
 /// Flags of RESP5: ensemble acquired, FIC errors now.
 constexpr std::uint8_t kDigradAcquiredBit = 0x04;

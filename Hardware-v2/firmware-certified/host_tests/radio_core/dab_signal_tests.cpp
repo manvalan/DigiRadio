@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E9B-C5D3-9B40-7748
+// uses-cert: stamp-file GOLD 8AAF-2B16-A88A-7B86
 /// @file
 /// Host tests of the reading of DAB_DIGRAD_STATUS.
 
@@ -56,3 +56,13 @@ TEST(DabSignal, readsTheLock)
 }
 
 }  // namespace
+
+/// FAST_DECT comes from RESP22; a reply that stops at TUNE_INDEX has none.
+// uses-cert: stamp GOLD 9E2C-A51A-CF47-6535
+TEST(DabSignal, readsFastDetectWhenThere)
+{
+    EXPECT_EQ(signalOf(radio_test::kFullDigradReply).lock.fastDetect,
+              radio_test::kFastDetect);
+    EXPECT_EQ(signalOf(radio_test::kDigradReply).lock.fastDetect,
+              std::nullopt);
+}

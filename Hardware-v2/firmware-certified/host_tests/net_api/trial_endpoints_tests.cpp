@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3879-26DE-B254-E0B7
+// uses-cert: stamp-file GOLD 8CB5-B5B8-E6EB-957D
 /// @file
 /// Host tests of the trial routes: refusals of the trial and of the radio.
 
@@ -14,7 +14,7 @@
 namespace {
 
 /// A trial port that fails every operation with the fault it holds.
-// uses-cert: stamp GOLD BF6B-361D-9E3E-F380
+// uses-cert: stamp GOLD 36A8-42C3-42AE-6E9F
 class RefusingTrial final : public api::ITrialControl {
 public:
     /// Fails with this fault.
@@ -47,8 +47,14 @@ public:
         return std::unexpected(fault_);
     }
 
-    // uses-cert: stamp GOLD DE06-43E7-293F-9B16
-    api::TrialState state() const override { return {}; }
+    // uses-cert: stamp GOLD BC80-3A6C-3CD0-4670
+    api::PropertyTrialState state() const override { return {}; }
+
+    // uses-cert: stamp GOLD E61B-2BE8-E958-051C
+    std::expected<api::TrialSignal, api::TrialFault> signal() override
+    {
+        return std::unexpected(fault_);
+    }
 
 private:
     api::TrialFault fault_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E12-BC8C-D09A-7B4E
+// uses-cert: stamp-file GOLD B7E7-62D9-3E63-A63A
 /// @file
 /// Host tests of the trial port over the queue of the radio task.
 
@@ -59,7 +59,7 @@ TEST(TrialAdapter, ProtectedWriteNeverReachesTheRadio)
 }
 
 /// A write the radio took is in the state, with its band.
-// uses-cert: stamp GOLD 764C-0B63-959E-478F
+// uses-cert: stamp GOLD 1FCD-2397-81ED-159A
 TEST(TrialAdapter, WriteIsShownInTheState)
 {
     AdapterRig rig;
@@ -68,7 +68,7 @@ TEST(TrialAdapter, WriteIsShownInTheState)
         rig.adapter.write({trial_test::kFreeAddress, trial_test::kWord});
     ASSERT_TRUE(written.has_value());
     EXPECT_EQ(written->band, api::TunerBand::Fm);
-    const api::TrialState state = rig.adapter.state();
+    const api::PropertyTrialState state = rig.adapter.state();
     ASSERT_EQ(state.fm.count, 1U);
     EXPECT_EQ(state.fm.items.front().address, trial_test::kFreeAddress);
     EXPECT_EQ(state.fm.items.front().value, trial_test::kWord);
@@ -131,4 +131,23 @@ TEST(TrialAdapter, TestRssiIsSigned)
     const auto rssi = rig.adapter.testRssi();
     ASSERT_TRUE(rssi.has_value());
     EXPECT_EQ(*rssi, trial_test::kNegativeRssiQ8);
+}
+
+/// The signal is read again and carries FAST_DECT.
+// uses-cert: stamp GOLD 3C6C-D1BC-03D7-43D6
+TEST(TrialAdapter, SignalCarriesFastDetect)
+{
+    AdapterRig rig;
+    radio::CommandStatus refreshed{{}, {}};
+    radio::DabSignal dab{};
+    dab.lock.fastDetect = trial_test::kFastDetect;
+    refreshed.health.dab = dab;
+    rig.queue.answers.push_back(refreshed);
+    const auto signal = rig.adapter.signal();
+    ASSERT_TRUE(signal.has_value());
+    ASSERT_TRUE(signal->dab.has_value());
+    EXPECT_EQ(signal->dab->lock.fastDetect, trial_test::kFastDetect);
+    EXPECT_FALSE(signal->fm.has_value());
+    EXPECT_TRUE(std::holds_alternative<radio::command::Refresh>(
+        rig.queue.commands.front()));
 }
