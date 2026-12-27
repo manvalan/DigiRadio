@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 191B-94C5-F839-E8FA
+// uses-cert: stamp-file GOLD EAD5-6CDA-0DE1-04ED
 /// @file
 /// Composition of the ports of the routes: what the listener asks is brought
 /// to the radio and the DSP and recorded.
@@ -259,9 +259,9 @@ RecordingAudio::profile() const
     return audio_.profile();
 }
 
-// uses-cert: stamp GOLD 8DF2-0621-EC4F-98C0
-std::expected<void, api::PortFailure> RecordingAudio::apply(
-    const api::AudioProfileView& profile)
+// uses-cert: stamp GOLD 89BE-937C-3951-B5F4
+std::expected<void, api::PortFailure> RecordingAudio::applyEndingOn(
+    const api::AudioProfileView& profile, api::SourceAfter after)
 {
     const auto now = audio_.profile();
     if (!now) {
@@ -273,14 +273,14 @@ std::expected<void, api::PortFailure> RecordingAudio::apply(
     if (moved) {
         desk_.takeVolume();
     }
-    const auto applied = audio_.apply(unrouted);
+    const auto applied = audio_.applyEndingOn(unrouted, after);
     if (!applied) {
         return applied;
     }
     if (moved) {
         desk_.volumeChosen(profile.master.leftDb);
     }
-    return askAnother(desk_, profile.source, now->source);
+    return askAnother(desk_, after.source, now->source);
 }
 
 // uses-cert: stamp GOLD 8BA5-B8A6-3FC6-D86F

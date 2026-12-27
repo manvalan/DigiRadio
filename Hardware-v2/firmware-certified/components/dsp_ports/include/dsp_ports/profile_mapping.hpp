@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB1E-696D-F41D-495D
+// uses-cert: stamp-file GOLD F2FA-4227-BD72-5493
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values. Pure functions: no mailbox, no snapshot, no bus.
@@ -7,6 +7,7 @@
 #include <chrono>
 #include <expected>
 
+#include "api/audio_control.hpp"
 #include "api/audio_views.hpp"
 #include "api/port_failure.hpp"
 #include "dsp/audio_settings.hpp"
@@ -46,9 +47,10 @@ struct SourceRoute {
 };
 
 /// The second wait for the bands of a request: kNoConfirmTimeout when it
-/// changes the source, kProfileSameSourceConfirmTimeout when it does not.
+/// changes the source, by its own selector command or by ending on another
+/// one, kProfileSameSourceConfirmTimeout when it does not.
 [[nodiscard]] std::chrono::milliseconds confirmPatienceFor(
-    const SourceRoute& route);
+    const SourceRoute& route, api::SourceAfter after);
 
 /// What the HTTP layer is told about a failed command.
 [[nodiscard]] api::PortFailure portFailureOf(dsp::DspError cause);

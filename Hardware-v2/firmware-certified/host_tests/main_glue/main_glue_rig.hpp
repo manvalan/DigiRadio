@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A09-3DED-5D9F-5561
+// uses-cert: stamp-file GOLD A3DC-763C-C3C0-F226
 /// @file
 /// The services as main/ composes them, over a fake board: DSP ports, tuner,
 /// NVS and clock. Every command is written down in one log.
@@ -238,7 +238,7 @@ private:
 };
 
 /// The audio port of the HTTP layer over a DSP that accepts everything.
-// uses-cert: stamp GOLD 405C-509E-6990-F096
+// uses-cert: stamp GOLD 0D2B-402B-95F8-5EF8
 class FakeAudio final : public api::IAudioControl {
 public:
     /// The profile last applied.
@@ -250,9 +250,10 @@ public:
     }
 
     /// Keeps it, unless told to refuse.
-    // uses-cert: stamp GOLD D8CE-4DF1-5A3E-5738
-    std::expected<void, api::PortFailure> apply(
-        const api::AudioProfileView& profile) override
+    // uses-cert: stamp GOLD ABCC-57E9-98A0-F6F6
+    std::expected<void, api::PortFailure> applyEndingOn(
+        const api::AudioProfileView& profile,
+        api::SourceAfter /*after*/) override
     {
         if (failure) {
             return std::unexpected(*failure);

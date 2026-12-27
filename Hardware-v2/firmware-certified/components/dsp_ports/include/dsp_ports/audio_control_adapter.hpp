@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A801-402E-11D5-F4A6
+// uses-cert: stamp-file GOLD 6EF1-C751-3A2E-CB85
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 #pragma once
@@ -22,7 +22,7 @@ namespace dsp_ports {
 /// which a profile cannot change yet. It never touches the bus. The source
 /// shown is the chosen one, not what the mixer has open. A change of source
 /// is written with no mute around it and is not told to svc::SourceSelector.
-// uses-cert: stamp GOLD 46EE-B4D3-F8D6-A5A6
+// uses-cert: stamp GOLD F4C0-39A8-5420-1DF7
 class AudioControlAdapter final : public api::IAudioControl {
 public:
     /// All four must outlive the adapter.
@@ -44,10 +44,11 @@ public:
     /// It persists nothing: that belongs to the services. It blocks for up to
     /// three commands, within the reply time of the port; when one fails,
     /// those before it stay applied and those after it are not sent. Curve
-    /// bands that answer late are looked for only when the source is kept
-    /// (confirmPatienceFor).
-    [[nodiscard]] std::expected<void, api::PortFailure> apply(
-        const api::AudioProfileView& profile) override;
+    /// bands that answer late are looked for only when the request keeps
+    /// the source, both here and in what follows (confirmPatienceFor).
+    [[nodiscard]] std::expected<void, api::PortFailure> applyEndingOn(
+        const api::AudioProfileView& profile,
+        api::SourceAfter after) override;
 
 private:
     [[nodiscard]] std::expected<dsp::AudioSettings, api::PortFailure>

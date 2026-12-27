@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AEE-790B-EE72-19A9
+// uses-cert: stamp-file GOLD 1074-E0E9-5115-7B04
 /// @file
 /// Host tests of the translation between app profile and DSP values.
 
@@ -107,14 +107,19 @@ TEST(ProfileMapping, ShowsSilenceAsTheBottomOfTheRange)
     EXPECT_EQ(seen.master.rightDb, kShownSilenceDb);
 }
 
-/// Only a request that keeps the source has a second wait for its bands.
-// uses-cert: stamp GOLD 6D3A-D219-6958-3D74
+/// Only a request that keeps the source has a second wait for its bands:
+/// neither its own selector command nor one that follows it.
+// uses-cert: stamp GOLD E08E-0141-3086-6528
 TEST(ProfileMapping, ConfirmsLateBandsOnlyWithTheSourceKept)
 {
-    EXPECT_EQ(dsp_ports::confirmPatienceFor(
-                  {SourceIndex::Radio, SourceIndex::Radio}),
+    const auto patience = [](SourceIndex to, api::AudioSource after) {
+        return dsp_ports::confirmPatienceFor({SourceIndex::Radio, to},
+                                             {after});
+    };
+    EXPECT_EQ(patience(SourceIndex::Radio, api::AudioSource::Radio),
               dsp_ports::kProfileSameSourceConfirmTimeout);
-    EXPECT_EQ(dsp_ports::confirmPatienceFor(
-                  {SourceIndex::Radio, SourceIndex::Bluetooth}),
+    EXPECT_EQ(patience(SourceIndex::Bluetooth, api::AudioSource::Bluetooth),
+              dsp_ports::kNoConfirmTimeout);
+    EXPECT_EQ(patience(SourceIndex::Radio, api::AudioSource::Bluetooth),
               dsp_ports::kNoConfirmTimeout);
 }

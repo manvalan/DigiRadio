@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 975A-2CDF-2EA2-A2FA
+// uses-cert: stamp-file GOLD 1C85-7A11-F672-6FA1
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values.
@@ -101,11 +101,12 @@ api::PortFailure heldOrRejected(dsp::DspError cause)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 430C-A8E7-9BDA-E4E1
-std::chrono::milliseconds confirmPatienceFor(const SourceRoute& route)
+// uses-cert: stamp GOLD 14C2-81AC-853E-32EA
+std::chrono::milliseconds confirmPatienceFor(
+    const SourceRoute& route, api::SourceAfter after)
 {
-    return route.changes() ? kNoConfirmTimeout
-                           : kProfileSameSourceConfirmTimeout;
+    const bool moves = route.changes() || inputOf(after.source) != route.from;
+    return moves ? kNoConfirmTimeout : kProfileSameSourceConfirmTimeout;
 }
 
 // uses-cert: stamp GOLD 0F0E-5595-E828-1CE6
