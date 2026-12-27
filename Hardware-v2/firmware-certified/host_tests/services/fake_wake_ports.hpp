@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 02FB-EC33-DD72-E5F5
+// uses-cert: stamp-file GOLD FC12-B1CF-5B82-3DDB
 /// @file
 /// Fakes of every port of the wake sequence. They note the calls, in order,
 /// in one log.
@@ -122,7 +122,7 @@ public:
 
 /// The volume, the wake, the standby and the ramp of the resume. It is also
 /// a recorder of choices, so that a test sees that no alarm ever asks it.
-// uses-cert: stamp GOLD ECFB-3B2E-CBA0-3F40
+// uses-cert: stamp GOLD 89A5-C5FE-FB56-ABB3
 class FakeWakeOutput final : public svc::IVolume,
                              public svc::IChosenVolume,
                              public svc::IAlarmWake,
@@ -185,10 +185,8 @@ public:
     }
 
     /// Lifts the standby, unless scripted to refuse.
-    // uses-cert: stamp GOLD 9C72-E4B8-6202-3EC9
-    std::expected<void, svc::WakeRefusal> wake(
-        const std::optional<svc::TuneTarget>&,
-        core::Instant<core::ms>) override
+    // uses-cert: stamp GOLD 6B00-13A4-937B-A3EA
+    std::expected<void, svc::WakeRefusal> wake() override
     {
         log_.emplace_back("wake");
         if (refusal) {

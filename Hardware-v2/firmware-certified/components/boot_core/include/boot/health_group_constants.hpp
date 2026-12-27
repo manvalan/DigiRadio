@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F187-347F-2FA2-B48F
+// uses-cert: stamp-file GOLD 6EE7-21DE-7E36-4A43
 /// @file
 /// Limits of a health section composed of parts, and the share of each part.
 #pragma once
@@ -31,6 +31,9 @@ constexpr std::size_t kPlaybackPartBytes = 80;
 /// Share of the part "source".
 constexpr std::size_t kSourcePartBytes = 70;
 
+/// Share of the part "sound": its longest value is about 68 bytes.
+constexpr std::size_t kSoundPartBytes = 80;
+
 /// Share of the part "sleep".
 constexpr std::size_t kSleepPartBytes = 50;
 
@@ -58,6 +61,7 @@ constexpr auto kHealthPartQuotas = std::to_array<HealthPartQuota>({
     {"stations", kStationsPartBytes},
     {"playback", kPlaybackPartBytes},
     {"source", kSourcePartBytes},
+    {"sound", kSoundPartBytes},
     {"sleep", kSleepPartBytes},
     {"clock", kClockPartBytes},
     {"alarms", kAlarmsPartBytes},
@@ -67,11 +71,12 @@ constexpr auto kHealthPartQuotas = std::to_array<HealthPartQuota>({
     {"phone_audio", kPhoneAudioPartBytes},
 });
 
-// The planned groups must fit in one section: the shares, a comma between
-// two parts and the two braces.
+// The group "services" must fit in one section: the shares of its seven
+// parts, a comma between two parts and the two braces. "profiles" does not
+// fit as an eighth part (plan of the alarms, note on the group).
 static_assert(kStationsPartBytes + kPlaybackPartBytes + kSourcePartBytes +
-                  kSleepPartBytes + kClockPartBytes + kAlarmsPartBytes +
-                  kProfilesPartBytes + kMaxHealthParts - 1 + 2 <=
+                  kSoundPartBytes + kClockPartBytes + kSleepPartBytes +
+                  kAlarmsPartBytes + kMaxHealthParts - 1 + 2 <=
               kMaxHealthSectionBytes);
 static_assert(kI2sPartBytes + kWebRadioPartBytes + kPhoneAudioPartBytes +
                   2 + 2 <=

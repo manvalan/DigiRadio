@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B142-3816-3F54-9BA5
+// uses-cert: stamp-file GOLD 53C2-CFBA-85E0-8909
 /// @file
 /// Passes 4 to 6 of the wake sequence: the radio is woken quietly.
 #pragma once
@@ -27,7 +27,7 @@ struct WakeOpeningPorts {
 
 /// Cancels the climb of the resume, brings the volume down to the start of
 /// the alarm ramp and only then wakes. Each phase can be asked again.
-// uses-cert: stamp GOLD 8895-CFB6-2988-63DE
+// uses-cert: stamp GOLD 3C51-2D23-6664-A875
 class WakeOpening final {
 public:
     /// The ports must outlive this.
@@ -36,14 +36,14 @@ public:
         : ports_(ports) {}
 
     /// One round of Resume, Volume or Wake.
-    [[nodiscard]] WakeResult advance(WakePhase phase, const WakeTurn& turn);
+    [[nodiscard]] WakeResult advance(WakePhase phase);
 
 private:
     /// Pass 5: never raises, and ends the alarm on an unknown volume.
     [[nodiscard]] WakeResult lower() const;
 
     /// Pass 6.
-    [[nodiscard]] WakeResult wake(const WakeTurn& turn) const;
+    [[nodiscard]] WakeResult wake() const;
 
     WakeOpeningPorts ports_;
 };

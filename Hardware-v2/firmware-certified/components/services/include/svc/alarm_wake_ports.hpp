@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDE5-9EAB-0BC2-5406
+// uses-cert: stamp-file GOLD 985C-E3A5-DC9D-BE4A
 /// @file
 /// Ports the wake sequence of an alarm needs beyond the shared ones. The
 /// steps cited are those of the approved sequence of the alarm that starts
@@ -98,16 +98,15 @@ enum class WakeRefusal : std::uint8_t {
 
 /// Step 6: the same road as a play takes. It admits the request and lifts
 /// the standby; the alarm never lifts it by itself.
-// uses-cert: stamp GOLD 8700-CA90-49B6-D13C
+// uses-cert: stamp GOLD 7199-12DB-DF38-3D6F
 class IAlarmWake {
 public:
     /// Lets the concrete starter release its resources.
     virtual ~IAlarmWake() = default;
 
-    /// Wakes the radio for the station, none meaning the beep.
-    [[nodiscard]] virtual std::expected<void, WakeRefusal> wake(
-        const std::optional<TuneTarget>& target,
-        core::Instant<core::ms> now) = 0;
+    /// Wakes the radio. The station is chosen later, by step 7, so the
+    /// wake records no choice of the listener.
+    [[nodiscard]] virtual std::expected<void, WakeRefusal> wake() = 0;
 };
 
 }  // namespace svc

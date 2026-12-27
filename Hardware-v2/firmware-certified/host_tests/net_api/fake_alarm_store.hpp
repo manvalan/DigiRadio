@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1200-4B0D-BDBE-6DE6
+// uses-cert: stamp-file GOLD 3149-2B0F-CC57-D370
 /// @file
 /// Alarm store over a table in memory, whose save can be made to fail.
 #pragma once
@@ -15,7 +15,7 @@
 namespace api_test {
 
 /// Keeps the table in RAM; only replaceAll changes it.
-// uses-cert: stamp GOLD B10E-42D2-93C4-9893
+// uses-cert: stamp GOLD 2C36-8A8D-E3C5-AC1A
 class FakeAlarmStore final : public svc::IAlarmStore {
 public:
     /// The table snapshot() answers.
@@ -27,6 +27,8 @@ public:
     /// Runs once after the next snapshot was copied, as another task
     /// would between two reads of the route.
     mutable std::function<void()> afterSnapshot;
+    /// Runs at the start of every save, as a slow flash would.
+    std::function<void()> duringSave;
 
     /// Nothing to read.
     // uses-cert: stamp GOLD F37B-8885-D931-17C3
@@ -78,10 +80,13 @@ public:
     }
 
     /// Counts the save and, unless it fails, takes the alarms.
-    // uses-cert: stamp GOLD 0B0C-3BE6-C095-996C
+    // uses-cert: stamp GOLD C52A-7787-F3F2-02ED
     [[nodiscard]] std::expected<void, svc::AlarmStoreError> replaceAll(
         std::span<const svc::Alarm> alarms) override
     {
+        if (duringSave) {
+            duringSave();
+        }
         ++writes;
         if (failure) {
             return std::unexpected(*failure);

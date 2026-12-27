@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E7B8-42CD-3077-1740
+// uses-cert: stamp-file GOLD 432F-8510-1010-3CBE
 /// @file
 /// Host tests of the one gate of the sound: the reasons, the rule and what
 /// the DSP task refuses.
@@ -374,4 +374,37 @@ TEST(SoundGate, ASourceChangeIsRefusedWholeWhileHeld)
                   .error(),
         DspError::HeldSleepFade);
     EXPECT_EQ(bench.board.bus.writes().size(), before);
+}
+
+// Condition 11 of the alarms (sveglie-timer-ora.md): an alarm from the
+// standby lowers the volume to -45 dB under the Standby hold, after the
+// download and before it releases the hold. The gate lets a lower volume
+// pass only when it knows the current one: these two tests fix that it
+// does on the first tick the program runs, so VolumeUnknown is not the
+// normal outcome of an alarm.
+// uses-cert: stamp GOLD 254F-7A45-EACE-EE04
+TEST(SoundGate, TheVolumeIsKnownOnTheTickTheProgramStarts)
+{
+    TaskBench bench;
+    bench.hold.hold(HoldReason::Standby);
+    bench.task.tick();
+
+    EXPECT_TRUE(bench.served(dsp::SetVolumeDb{dsp::test::kAlarmStartDb}));
+}
+
+// uses-cert: stamp GOLD 30B7-FB19-8EDA-A6B8
+TEST(SoundGate, TheVolumeIsKnownAgainOnceANewDownloadRuns)
+{
+    TaskBench bench;
+    bench.task.tick();
+    bench.hold.hold(HoldReason::Standby);
+    ASSERT_TRUE(bench.service.beginMaintenance());
+    bench.task.tick();
+    // While the chip is away the alarm has to wait (kAlarmDspWait).
+    EXPECT_EQ(bench.served(dsp::SetVolumeDb{dsp::test::kAlarmStartDb}).error(),
+              DspError::Busy);
+    bench.service.endMaintenance();
+    bench.task.tick();
+
+    EXPECT_TRUE(bench.served(dsp::SetVolumeDb{dsp::test::kAlarmStartDb}));
 }
