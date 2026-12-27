@@ -5395,3 +5395,21 @@ target_include_directories(stack_down_table_tests PRIVATE
 target_link_libraries(stack_down_table_tests PRIVATE boot_core
   boot_shell_fakes setup_ap_policy ble_shell_logic GTest::gtest_main)
 add_test(NAME stack_down_table_tests COMMAND stack_down_table_tests)
+
+# ---- the streams: web radio and audio of the phone --------------------
+add_library(stream_core
+  ../components/stream_core/src/ascii_text.cpp
+  ../components/stream_core/src/stream_url.cpp
+  ../components/stream_core/src/stream_title.cpp
+  ../components/stream_core/src/stream_values.cpp
+  ../components/stream_core/src/stream_names.cpp)
+target_include_directories(stream_core PUBLIC
+  ../components/stream_core/include)
+target_link_libraries(stream_core PUBLIC core svc_migration)
+
+foreach(stream_test stream_url stream_title stream_values)
+  add_executable(${stream_test}_tests stream_core/${stream_test}_tests.cpp)
+  target_link_libraries(${stream_test}_tests PRIVATE stream_core
+    GTest::gtest_main)
+  add_test(NAME ${stream_test}_tests COMMAND ${stream_test}_tests)
+endforeach()

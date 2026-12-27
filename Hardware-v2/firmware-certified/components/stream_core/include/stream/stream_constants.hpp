@@ -1,0 +1,146 @@
+// uses-cert: stamp-file GOLD 0E2D-D812-7D28-E6CA
+/// @file
+/// Values of the streams, grouped by topic.
+#pragma once
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <string_view>
+
+namespace stream {
+
+// --- texts ---------------------------------------------------------------
+
+/// Spaces that may surround a value in a header or in a playlist line.
+constexpr std::string_view kBlankChars = " \t\r\n";
+
+// --- URL of a station ----------------------------------------------------
+
+/// Shortest URL accepted.
+constexpr std::size_t kMinUrlBytes = 8;
+
+/// Longest URL accepted, as in the first generation.
+constexpr std::size_t kMaxUrlBytes = 200;
+
+/// Scheme of a URL in clear.
+constexpr std::string_view kPlainScheme = "http://";
+
+/// Scheme of a URL over TLS.
+constexpr std::string_view kTlsScheme = "https://";
+
+/// First byte a URL may hold: the one after the space.
+constexpr unsigned char kFirstUrlByte = 0x21;
+
+/// Last byte a URL may hold: the one before delete.
+constexpr unsigned char kLastUrlByte = 0x7E;
+
+/// Characters that end the authority of a URL.
+constexpr std::string_view kAuthorityEnds = "/?#";
+
+/// Smallest port of a URL.
+constexpr std::uint32_t kMinPort = 1;
+
+/// Largest port of a URL.
+constexpr std::uint32_t kMaxPort = 65535;
+
+/// Bytes of the two brackets around an IPv6 host.
+constexpr std::size_t kBracketBytes = 2;
+
+// --- title of the song ---------------------------------------------------
+
+/// Longest title kept, in bytes of UTF-8.
+constexpr std::size_t kMaxTitleBytes = 128;
+
+/// Longest UTF-8 sequence.
+constexpr std::size_t kMaxUtf8Bytes = 4;
+
+/// First byte that is not a control character.
+constexpr unsigned char kFirstPrintableByte = 0x20;
+
+/// The delete control character.
+constexpr unsigned char kDeleteByte = 0x7F;
+
+/// What a byte that is no UTF-8 shows as.
+constexpr std::string_view kBadByteText = "?";
+
+// --- ICY -----------------------------------------------------------------
+
+/// Largest number of audio bytes between two blocks of metadata.
+constexpr std::uint32_t kMaxIcyInterval = 65535;
+
+// --- ring ----------------------------------------------------------------
+
+/// Largest ring of compressed bytes.
+constexpr std::int64_t kMaxRingBytes = 262144;
+
+// --- audio format --------------------------------------------------------
+
+/// Sample rates of MPEG audio and AAC, in hertz, ascending.
+constexpr auto kSampleRates = std::to_array<std::int32_t>(
+    {8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000});
+
+/// Channels a stream may carry.
+// uses-cert: stamp GOLD F722-7BF4-F49F-A755
+struct ChannelRange {
+    /// Mono.
+    static constexpr std::uint8_t kMin = 1;
+    /// Stereo.
+    static constexpr std::uint8_t kMax = 2;
+};
+
+/// Bitrates a station may declare, in kbit/s.
+// uses-cert: stamp GOLD 07B2-0FB1-C238-CEBD
+struct BitrateRange {
+    /// Smallest one.
+    static constexpr std::uint16_t kMin = 8;
+    /// Largest one.
+    static constexpr std::uint16_t kMax = 512;
+};
+
+/// Largest correction of the drift, either way, in ppm.
+constexpr std::int32_t kMaxDriftPpm = 500;
+
+// --- names for the health and the JSON -----------------------------------
+
+/// Name of a value that has none.
+constexpr std::string_view kUnknownName = "unknown";
+
+/// Names of the codecs.
+constexpr std::string_view kCodecMp3Name = "mp3";
+constexpr std::string_view kCodecAacName = "aac";
+
+/// Names of the states of the web radio.
+constexpr std::string_view kStateIdleName = "idle";
+constexpr std::string_view kStateConnectingName = "connecting";
+constexpr std::string_view kStateBufferingName = "buffering";
+constexpr std::string_view kStatePlayingName = "playing";
+constexpr std::string_view kStateErrorName = "error";
+constexpr std::string_view kStatePausedUpdateName = "paused_update";
+constexpr std::string_view kStateYieldedName = "yielded";
+constexpr std::string_view kStateUnavailableName = "unavailable";
+
+/// Names of the errors of the stream.
+constexpr std::string_view kErrorInvalidUrlName = "invalid_url";
+constexpr std::string_view kErrorConnectFailedName = "connect_failed";
+constexpr std::string_view kErrorHttpStatusName = "http_status";
+constexpr std::string_view kErrorNotAudioName = "not_audio";
+constexpr std::string_view kErrorUnsupportedName = "unsupported_format";
+constexpr std::string_view kErrorPlaylistLoopName = "playlist_loop";
+constexpr std::string_view kErrorDecoderName = "decoder_failed";
+constexpr std::string_view kErrorUnderrunName = "underrun";
+constexpr std::string_view kErrorMemoryName = "out_of_memory";
+constexpr std::string_view kErrorAudioOutputName = "audio_output";
+constexpr std::string_view kErrorI2sOffName = "esp32_i2s_off";
+constexpr std::string_view kErrorDspName = "dsp_not_running";
+constexpr std::string_view kErrorHeldName = "held";
+
+/// Names of the errors of the decoder.
+constexpr std::string_view kDecodeFailName = "fail";
+constexpr std::string_view kDecodeMemLackName = "mem_lack";
+constexpr std::string_view kDecodeDataLackName = "data_lack";
+constexpr std::string_view kDecodeHeaderName = "header_parse";
+constexpr std::string_view kDecodeNotSupportName = "not_support";
+constexpr std::string_view kDecodeBuffName = "buff_not_enough";
+
+}  // namespace stream
