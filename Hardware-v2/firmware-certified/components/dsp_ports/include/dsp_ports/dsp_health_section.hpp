@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EAF4-1893-129D-40BB
+// uses-cert: stamp-file GOLD CCB9-84CE-E781-297E
 /// @file
 /// Health member of the DSP.
 #pragma once
@@ -11,10 +11,10 @@
 
 namespace dsp_ports {
 
-/// Tells which stored input the start keeps closed, if any. It reads the
-/// published sound only, never the bus. Empty until bound: the card is
-/// built before the DSP side.
-// uses-cert: stamp GOLD A0FA-1AA2-A0F5-1204
+/// Tells what the start holds back, if anything: a stored input, or the
+/// whole scene. It reads the published sound only, never the bus. Empty
+/// until bound: the card is built before the DSP side.
+// uses-cert: stamp GOLD 3F76-234F-15AF-475C
 class DspHealthSection final : public boot::IHealthSection {
 public:
     /// The snapshot must outlive the section. Bound once, read from any
@@ -24,7 +24,8 @@ public:
     /// "dsp".
     [[nodiscard]] boot::SectionName name() const override;
 
-    /// {} or {"withheld_input":name of the input}.
+    /// {}, {"withheld_input":name of the input} or
+    /// {"start":"scene_refused"}.
     [[nodiscard]] std::optional<boot::SectionValue> renderValue()
         const override;
 

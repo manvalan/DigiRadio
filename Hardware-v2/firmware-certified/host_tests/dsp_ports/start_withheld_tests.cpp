@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F22B-2124-B347-B3E1
+// uses-cert: stamp-file GOLD 8C17-87D8-3E76-380C
 /// @file
 /// A stored sound with an input open that may not be used, from its record
 /// through the DSP task on a fake chip and back to the keeper.
@@ -232,6 +232,19 @@ TEST(StartWithheld, TheKeeperKeepsTheStoredSceneThatTheSoundHoldsBack)
     EXPECT_EQ(rig.writesAfter(playing), writes);
     playing.withheld.reset();
     EXPECT_GT(rig.writesAfter(playing), writes);
+}
+
+/// The same when the whole scene was refused, with no input to name.
+// uses-cert: stamp GOLD A916-BB5F-76B2-C205
+TEST(StartWithheld, TheKeeperKeepsTheStoredSceneThatWasRefused)
+{
+    PublishedClosed rig;
+    const auto writes = rig.store.state().writes;
+    auto playing = PublishedClosed::closed();
+    playing.withheld = dsp::Withheld{dsp::SceneRefused{}, rig.stored};
+
+    EXPECT_EQ(rig.writesAfter(playing), writes);
+    EXPECT_EQ(rig.active.state().scene, rig.stored);
 }
 
 /// The input that may not be used starts closed; the rest plays as saved.

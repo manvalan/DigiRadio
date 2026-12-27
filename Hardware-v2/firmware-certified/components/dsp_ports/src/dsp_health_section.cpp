@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 372E-4FF7-4C22-D992
+// uses-cert: stamp-file GOLD 7DD3-4E32-A33A-E74D
 /// @file
 /// Health member of the DSP.
 
@@ -15,29 +15,31 @@ namespace dsp_ports {
 namespace {
 
 /// Says what the start holds back.
-// uses-cert: stamp GOLD 88EB-0282-10D8-E833
+// uses-cert: stamp GOLD 0290-4F94-5ED9-F7E1
 void addHold(boot::JsonObjectBuilder& json, const dsp::StartHold& hold)
 {
     if (const auto* input = std::get_if<dsp::MixerInput>(&hold)) {
         json.addText(kDspWithheldInputField, dsp::nameOf(*input));
+    } else {
+        json.addText(kDspStartField, kDspSceneRefusedWord);
     }
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD F55F-362C-248B-F947
+// uses-cert: stamp GOLD 1843-BFCD-E76F-1356
 void DspHealthSection::bind(const dsp::AudioSnapshot& snapshot) noexcept
 {
     snapshot_.store(&snapshot);
 }
 
-// uses-cert: stamp GOLD 1643-77EC-E666-7391
+// uses-cert: stamp GOLD A947-6678-A576-877C
 boot::SectionName DspHealthSection::name() const
 {
     return boot::SectionName::fixed(kDspSectionName);
 }
 
-// uses-cert: stamp GOLD 4B55-B247-8D32-4EFA
+// uses-cert: stamp GOLD EE2C-4236-AE8F-1577
 std::optional<boot::SectionValue> DspHealthSection::renderValue() const
 {
     boot::JsonObjectBuilder json;
