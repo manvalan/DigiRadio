@@ -12,6 +12,7 @@
 #include "radio/scan_box.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/time_seams.hpp"
+#include "radio/tune_injection.hpp"
 #include "radio/xtal_stores.hpp"
 #include "radio/stc_waiter.hpp"
 
@@ -49,16 +50,23 @@ struct OperationParts {
     IPropertyWrites* writes = nullptr;
 };
 
-/// Collaborators of the service. All must outlive it. Only the task that
-/// runs the service may use the loader, the transport and the waiter.
-// uses-cert: stamp GOLD E4B0-C64B-223D-6BBA
-struct RadioParts {
+/// The ways to the chip. Only the task that runs the service may use them.
+// uses-cert: stamp GOLD EECD-3C12-0ED1-7D5D
+struct ChipParts {
     /// Boot of the chip.
     BootLoader& loader;
     /// Commands to the chip.
     SiTransport& transport;
     /// Wait for the end of a tune.
     StcWaiter& stc;
+};
+
+/// Collaborators of the service. All must outlive it. The chip parts come
+/// first, so that a list of seven references still fills them.
+// uses-cert: stamp GOLD D78C-6C1A-7539-6005
+struct RadioParts {
+    /// Loader, transport and STC waiter.
+    ChipParts chip;
     /// The copies of the images, chosen before every boot.
     ChosenImages& images;
     /// The power-on of the analog section; the loader and the transport
@@ -68,6 +76,8 @@ struct RadioParts {
     IAlive& alive;
     /// The long operations.
     OperationParts operations;
+    /// Injection of the DAB tunes; none in the release (Automatic).
+    const ITuneInjection* injection = nullptr;
 };
 
 }  // namespace radio

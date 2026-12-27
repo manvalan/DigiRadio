@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 016D-18AB-2A9F-CED0
+// uses-cert: stamp-file GOLD 061F-0B90-DCFC-499E
 /// @file
 /// Limits and factory values of the crystal of the Si4684. This file holds
 /// values only.
@@ -16,6 +16,25 @@ constexpr std::uint8_t kCrystalBiasMax = 127;
 
 /// Largest CTUN of POWER_UP (AN649).
 constexpr std::uint8_t kCrystalTrimMax = 63;
+
+/// Largest IBIAS_RUN of POWER_UP (ARG13), in steps of 10 uA; 0 keeps
+/// IBIAS once the oscillator runs (AN649 p.12).
+constexpr std::uint8_t kCrystalRunBiasMax = 127;
+
+/// Largest TR_SIZE of POWER_UP (ARG2 bits 3:0, AN649 p.12).
+constexpr std::uint8_t kTrSizeMax = 15;
+
+/// Largest ARG9 of POWER_UP: AN649 gives no meaning, so any byte.
+constexpr std::uint8_t kPowerUpArg9Max = 0xFF;
+
+/// IBIAS_RUN the board boots with: 240 uA, a third of IBIAS (legacy v2).
+constexpr std::uint8_t kFactoryRunBias = 0x18;
+
+/// TR_SIZE of a 19.2 MHz crystal (AN649 p.438).
+constexpr std::uint8_t kFactoryTrSize = 7;
+
+/// ARG9 every known driver writes (AN649 revision history).
+constexpr std::uint8_t kFactoryArg9 = 0x10;
 
 /// Nominal frequency of the crystal of the board.
 constexpr core::Frequency<core::Hz> kCrystalNominal{19200000};

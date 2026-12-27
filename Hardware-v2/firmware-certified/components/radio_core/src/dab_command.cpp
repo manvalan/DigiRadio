@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 7367-2A4C-1DAD-B5DE
+// uses-cert: stamp-file GOLD F467-CC10-A85E-52AB
 /// @file
 /// Bytes of the DAB commands.
 
 #include "radio/dab_command.hpp"
+
+#include <utility>
 
 #include "command_bytes.hpp"
 
@@ -36,11 +38,13 @@ SiCommand serviceCommand(std::uint8_t opcode,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4B3D-FB2F-C7F2-B6A5
+// uses-cert: stamp GOLD DD92-72E5-ACCB-DCFF
 SiCommand dabTuneFreq(DabChannel channel,
-                      AntennaCapacitor capacitor) noexcept
+                      AntennaCapacitor capacitor,
+                      TuneInjection injection) noexcept
 {
-    SiCommand command = withoutArguments(kOpDabTuneFreq);
+    SiCommand command =
+        withArg1(kOpDabTuneFreq, std::to_underlying(injection));
     command.append(channel.index().value());
     command.append(0);
     appendLe16(command, capacitor.chipValue());

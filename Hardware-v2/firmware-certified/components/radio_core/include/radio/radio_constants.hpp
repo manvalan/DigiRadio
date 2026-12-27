@@ -59,23 +59,18 @@ constexpr std::size_t kMaxHostLoadPayload = 2044;
 /// Value of ARG1 for the commands that have no argument of their own.
 constexpr std::uint8_t kNoArgument = 0;
 
-/// Argument bytes of POWER_UP after ARG1: clock mode (crystal) and trim size.
-constexpr std::uint8_t kPowerUpClockMode = 0x17;
+/// CLK_MODE of POWER_UP ARG2 (bits 5:4 = 1, crystal); TR_SIZE fills the
+/// low bits.
+constexpr std::uint8_t kPowerUpClockModeCrystal = 0x10;
 
-/// POWER_UP argument that the datasheet fixes (bit 4 set).
-constexpr std::uint8_t kPowerUpFixedArg = 0x10;
-
-/// Last non-zero POWER_UP argument, the one the datasheet fixes at 0x18.
-constexpr std::uint8_t kPowerUpTailArg = 0x18;
-
-/// Zero bytes between the fixed argument and the tail argument.
+/// Zero bytes between ARG9 and IBIAS_RUN.
 constexpr std::size_t kPowerUpPadBytes = 3;
 
-/// Zero bytes after the tail argument.
+/// Zero bytes after IBIAS_RUN.
 constexpr std::size_t kPowerUpEndPadBytes = 2;
 
-/// Single-byte fields of POWER_UP: opcode, ARG1, clock mode, bias, trim,
-/// the fixed argument and the tail argument.
+/// Single-byte fields of POWER_UP: opcode, ARG1, clock mode with TR_SIZE,
+/// IBIAS, CTUN, ARG9 and IBIAS_RUN.
 constexpr std::size_t kPowerUpSingleBytes = 7;
 
 /// Bytes of the whole POWER_UP, with the crystal frequency word.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 937B-CC10-0BC1-D127
+// uses-cert: stamp-file GOLD E1E7-BF3B-505D-263E
 /// @file
 /// Test doubles of the boot: a chip that answers by the last command, the
 /// RSTB line, the delay, an image, all writing one journal.
@@ -121,7 +121,7 @@ private:
 };
 
 /// What a test makes the fake chip do.
-// uses-cert: stamp GOLD 078E-418C-2A99-AE27
+// uses-cert: stamp GOLD 3EC8-ECC2-6FA6-226B
 struct ChipScript {
     /// Opcode answered with ERR_CMD.
     std::optional<std::uint8_t> refused;
@@ -135,10 +135,25 @@ struct ChipScript {
     bool mute = false;
     /// Reads only ones once this opcode was written.
     std::optional<std::uint8_t> muteFrom;
+    /// IBIAS_RUN that stops the oscillator: BOOT after a POWER_UP with it
+    /// is answered with ERR_CMD.
+    std::optional<std::uint8_t> stallingRunBias;
+
+    /// True when the chip answers the last command with ERR_CMD.
+    // uses-cert: stamp GOLD DB4F-F117-71F9-41DB
+    [[nodiscard]] bool refuses(
+        std::uint8_t last,
+        const std::vector<std::uint8_t>& powerUp) const noexcept
+    {
+        const bool stalled = last == kSeenBoot &&
+                             powerUp.size() > kPowerUpRunBiasAt &&
+                             powerUp[kPowerUpRunBiasAt] == stallingRunBias;
+        return last == refused || stalled;
+    }
 };
 
 /// Chip that answers according to the last command written to it.
-// uses-cert: stamp GOLD 7985-70D6-FAA2-8A90
+// uses-cert: stamp GOLD 0F34-EADF-D81A-9711
 class BootChip final : public platform::ISpiDevice {
 public:
     /// Both must outlive the chip.
@@ -211,7 +226,7 @@ private:
         time_.waitMs(script_.writeMs);
     }
 
-    // uses-cert: stamp GOLD 5B65-5946-4921-E9C0
+    // uses-cert: stamp GOLD C7D3-2D72-0F3C-377E
     [[nodiscard]] std::uint8_t status() const
     {
         if (script_.mute) {
@@ -220,7 +235,7 @@ private:
         if (time_.nowMs() < readyAt_) {
             return kChipBusy;
         }
-        return last_ == script_.refused ? kChipRefuses : kChipReady;
+        return script_.refuses(last_, powerUp_) ? kChipRefuses : kChipReady;
     }
 
     // uses-cert: stamp GOLD A72A-9C41-909E-5EEB

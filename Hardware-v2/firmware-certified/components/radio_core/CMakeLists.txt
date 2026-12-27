@@ -17,7 +17,7 @@ idf_component_register(
          "src/boot_parts.cpp" "src/boot_loader.cpp"
          "src/boot_sequence.cpp"
          "src/radio_error_name.cpp"
-         "src/dab_tuner.cpp"
+         "src/dab_tuner.cpp" "src/tune_injection.cpp"
          "src/fm_tuner.cpp" "src/fm_seek_link.cpp" "src/station_text.cpp"
          "src/scan_box.cpp" "src/scan_job_slot.cpp"
          "src/scan_runner.cpp" "src/scan_commands.cpp"

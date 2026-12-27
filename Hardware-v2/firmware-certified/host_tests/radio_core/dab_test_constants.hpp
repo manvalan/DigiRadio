@@ -28,6 +28,12 @@ constexpr core::Frequency<core::kHz> kLastKhz{239200};
 constexpr std::array<std::uint8_t, 6> kTuneLastBytes = {
     0xB0, 0x00, 37, 0x00, 0x00, 0x00};
 
+/// The same with low side (ARG1 = 1) and high side (ARG1 = 2) injection.
+constexpr std::array<std::uint8_t, 6> kTuneLastLowBytes = {
+    0xB0, 0x01, 37, 0x00, 0x00, 0x00};
+constexpr std::array<std::uint8_t, 6> kTuneLastHighBytes = {
+    0xB0, 0x02, 37, 0x00, 0x00, 0x00};
+
 /// The same with ANTCAP 100 in its two bytes, low first.
 constexpr std::uint16_t kDabForcedAntCap = 100;
 constexpr std::array<std::uint8_t, 6> kTuneLastForcedBytes = {

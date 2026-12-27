@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7361-0AE7-5861-208C
+// uses-cert: stamp-file GOLD 8A4D-FFC0-52AD-E1FE
 /// @file
 /// The two tuners of the service, forgotten whenever the chip restarts.
 #pragma once
@@ -17,15 +17,27 @@
 
 namespace radio {
 
+/// What the tuners reach the chip with. All must outlive the tuners.
+// uses-cert: stamp GOLD EE66-8A50-DA80-D82B
+struct TunerPorts {
+    /// Commands to the chip.
+    SiTransport& transport;
+    /// Band and boot of the chip.
+    const IBootStatus& boot;
+    /// Wait for the end of a tune.
+    StcWaiter& stc;
+    /// Time of the FM measures.
+    const core::IMonotonicClock& clock;
+    /// Injection of the DAB tunes; none in the release (Automatic).
+    const ITuneInjection* injection = nullptr;
+};
+
 /// Owner of the FM receiver and the DAB tuner. About 5 KB: keep it static.
-// uses-cert: stamp GOLD 660E-D044-F266-8467
+// uses-cert: stamp GOLD 2AF9-B594-217D-F4A9
 class RadioTuners {
 public:
-    /// The references must outlive the tuners.
-    RadioTuners(SiTransport& transport,
-                const IBootStatus& boot,
-                StcWaiter& stc,
-                const core::IMonotonicClock& clock) noexcept;
+    /// The ports must outlive the tuners.
+    explicit RadioTuners(const TunerPorts& ports) noexcept;
 
     /// Drops every measure and list: the chip has lost them.
     void forget() noexcept;
@@ -63,10 +75,7 @@ public:
     void addReadings(RadioHealth& readings) const noexcept;
 
 private:
-    SiTransport& transport_;
-    const IBootStatus& boot_;
-    StcWaiter& stc_;
-    const core::IMonotonicClock& clock_;
+    TunerPorts ports_;
     std::optional<FmReceiver> fm_;
     std::optional<DabTuner> dab_;
     std::optional<DabServiceRef> playing_;

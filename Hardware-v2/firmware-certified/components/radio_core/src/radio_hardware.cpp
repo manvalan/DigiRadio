@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9868-6C4E-C791-C6A8
+// uses-cert: stamp-file GOLD 1262-F982-303B-69F2
 /// @file
 /// The tuners and the band.
 
@@ -6,13 +6,17 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD C7A3-6B47-1AC2-3542
+// uses-cert: stamp GOLD B4E9-EB46-DA30-C9D5
 RadioHardware::RadioHardware(const RadioParts& parts,
                              HealthBox& box) noexcept
-    : tuners(parts.transport, parts.loader, parts.stc, parts.stc.clock()),
-      band(parts.loader, tuners, box, parts.images),
-      fmLink(parts.transport, parts.loader, parts.stc, Band::Fm),
-      dabLink(parts.transport, parts.loader, parts.stc, Band::Dab)
+    : tuners(TunerPorts{parts.chip.transport, parts.chip.loader,
+                        parts.chip.stc, parts.chip.stc.clock(),
+                        parts.injection}),
+      band(parts.chip.loader, tuners, box, parts.images),
+      fmLink(parts.chip.transport, parts.chip.loader, parts.chip.stc,
+             Band::Fm),
+      dabLink(parts.chip.transport, parts.chip.loader, parts.chip.stc,
+              Band::Dab)
 {
 }
 

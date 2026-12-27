@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9EA-0CEC-CFD4-3F68
+// uses-cert: stamp-file GOLD 785D-43F6-602E-E9DD
 /// @file
 /// Host tests of the bytes of the Si4684 commands.
 
@@ -36,6 +36,39 @@ TEST(SiCommand, PowerUpHasTheDatasheetBytes)
 {
     const auto command = radio::powerUp(radio_test::kCommandParams);
     EXPECT_TRUE(holds(command, radio_test::kPowerUpBytes));
+}
+
+/// The factory extras are the bytes the board always sent.
+// uses-cert: stamp GOLD 77BD-A946-03F3-47AD
+TEST(SiCommand, FactoryExtrasAreTheLegacyBytes)
+{
+    EXPECT_EQ(radio::kFactoryExtras.runBias.value(),
+              radio_test::kFactoryRunBias);
+    EXPECT_EQ(radio::kFactoryExtras.trSize.value(),
+              radio_test::kFactoryTrSize);
+    EXPECT_EQ(radio::kFactoryExtras.arg9.value(), radio_test::kFactoryArg9);
+    EXPECT_EQ(radio_test::kCommandParams.extras, radio::kFactoryExtras);
+}
+
+/// Trial extras go to ARG2 (low bits), ARG9 and ARG13.
+// uses-cert: stamp GOLD A9E8-1231-B7D0-A015
+TEST(SiCommand, PowerUpCarriesTheTrialExtras)
+{
+    const auto command = radio::powerUp(radio_test::kTrialCommandParams);
+    EXPECT_TRUE(holds(command, radio_test::kTrialPowerUpBytes));
+}
+
+/// IBIAS_RUN and TR_SIZE past their fields are refused.
+// uses-cert: stamp GOLD 948C-E74F-0A99-8286
+TEST(SiCommand, ExtrasPastTheirFieldsAreRefused)
+{
+    EXPECT_EQ(radio::CrystalRunBias::make(radio_test::kRunBiasTooHigh)
+                  .error(),
+              core::RangeError::AboveMax);
+    EXPECT_EQ(radio::TrSize::make(radio_test::kTrSizeTooHigh).error(),
+              core::RangeError::AboveMax);
+    EXPECT_TRUE(radio::CrystalRunBias::make(radio::kCrystalRunBiasMax));
+    EXPECT_TRUE(radio::TrSize::make(radio::kTrSizeMax));
 }
 
 /// The commands with no argument are the opcode and a zero byte.

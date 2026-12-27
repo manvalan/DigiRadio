@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5393-F282-3C68-440C
+// uses-cert: stamp-file GOLD 445C-4D50-9789-8144
 /// @file
 /// Byte values that the radio host tests expect, copied from the datasheet
 /// (AN649) and not from the code under test.
@@ -25,6 +25,26 @@ constexpr std::uint8_t kCtun = 5;
 constexpr std::array<std::uint8_t, 16> kPowerUpBytes = {
     0x01, 0x00, 0x17, 72, 0x00, 0xF8, 0x24, 0x01,
     5,    0x10, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00};
+
+/// POWER_UP extras of the factory (AN649 and legacy v2): IBIAS_RUN,
+/// TR_SIZE, ARG9.
+constexpr std::uint8_t kFactoryRunBias = 0x18;
+constexpr std::uint8_t kFactoryTrSize = 7;
+constexpr std::uint8_t kFactoryArg9 = 0x10;
+
+/// POWER_UP extras of a trial: half of IBIAS, TR_SIZE 9, ARG9 0x11.
+constexpr std::uint8_t kTrialRunBias = 36;
+constexpr std::uint8_t kTrialTrSize = 9;
+constexpr std::uint8_t kTrialArg9 = 0x11;
+
+/// POWER_UP with the crystal values above and the trial extras.
+constexpr std::array<std::uint8_t, 16> kTrialPowerUpBytes = {
+    0x01, 0x00, 0x19, 72, 0x00, 0xF8, 0x24, 0x01,
+    5,    0x11, 0x00, 0x00, 0x00, 36,   0x00, 0x00};
+
+/// First values past the top of IBIAS_RUN (0-127) and TR_SIZE (0-15).
+constexpr std::uint8_t kRunBiasTooHigh = 128;
+constexpr std::uint8_t kTrSizeTooHigh = 16;
 
 /// SET_PROPERTY of the FM varactor slope (0x1710 = 0xEDB5), every field
 /// little-endian.

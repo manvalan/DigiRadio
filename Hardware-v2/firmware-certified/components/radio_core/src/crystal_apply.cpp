@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB7E-1654-F6F8-5C98
+// uses-cert: stamp-file GOLD BA85-8E0E-6574-7DE9
 /// @file
 /// The application of new values.
 
@@ -9,13 +9,14 @@ namespace radio {
 namespace {
 
 /// The values asked for, the ones in use where the request is empty.
-// uses-cert: stamp GOLD C5AB-0C0A-942E-5397
+// uses-cert: stamp GOLD A9CC-1018-9B33-5602
 PowerUpParams merged(const command::ApplyCrystal& request,
                      const PowerUpParams& current) noexcept
 {
     return {request.bias.value_or(current.bias),
             request.crystal.value_or(current.crystal),
-            request.trim.value_or(current.trim)};
+            request.trim.value_or(current.trim),
+            current.extras};
 }
 
 }  // namespace
