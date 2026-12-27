@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CC6-B5B4-4E7A-2D01
+// uses-cert: stamp-file GOLD 4B8C-2FE2-8F4C-C712
 /// @file
 /// LateSlideStore before and after the radio is attached.
 #include <gtest/gtest.h>
@@ -17,8 +17,9 @@ using api::PortFailure;
 using api::SlideId;
 using Bytes = core::Size<core::bytes>;
 
-/// A slide of two bytes, {1, 2}, that hands them from the offset asked.
-// uses-cert: stamp GOLD 3882-F377-38CA-6649
+/// Slide 1 of two bytes, {1, 2}, handed from the offset asked; any other
+/// slide is not found.
+// uses-cert: stamp GOLD 3CAE-5F6A-383E-8A58
 class TwoByteSlide final : public api::ISlideStore {
 public:
     // uses-cert: stamp GOLD 8B6F-F5B5-120B-809F
@@ -29,11 +30,14 @@ public:
                               Bytes{kBytes.size()}};
     }
 
-    // uses-cert: stamp GOLD 7CB4-7ECF-499D-4877
+    // uses-cert: stamp GOLD A3C4-8E66-983E-2D6B
     [[nodiscard]] std::expected<Bytes, PortFailure> read(
-        SlideId /*slide*/, Bytes offset,
+        SlideId slide, Bytes offset,
         std::span<std::byte> out) const override
     {
+        if (slide != SlideId{1}) {
+            return std::unexpected(PortFailure::NotFound);
+        }
         const auto from = std::span{kBytes}.subspan(offset.value());
         const std::size_t count = std::min(from.size(), out.size());
         std::copy_n(from.begin(), count, out.begin());
@@ -83,6 +87,18 @@ TEST(LateSlideStore, AfterTheRadioTheBytesAreReadInPieces)
     EXPECT_EQ(piece.front(), std::byte{1});
     ASSERT_EQ(store.read(SlideId{1}, Bytes{1}, piece)->value(), 1U);
     EXPECT_EQ(piece.front(), std::byte{2});
+}
+
+// uses-cert: stamp GOLD 9BE4-B7C0-0D60-7954
+TEST(LateSlideStore, TheSlideAskedIsTheOneRead)
+{
+    const TwoByteSlide slide;
+    composition::LateSlideStore store;
+    store.attach(slide);
+    std::array<std::byte, 1> piece{};
+
+    EXPECT_EQ(store.read(SlideId{2}, Bytes{0}, piece).error(),
+              PortFailure::NotFound);
 }
 
 // uses-cert: stamp GOLD 7FA7-C8F9-4734-617E

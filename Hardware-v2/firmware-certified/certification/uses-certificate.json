@@ -28,7 +28,7 @@
       "gold": 4756
     },
     "function": {
-      "gold": 18488
+      "gold": 18489
     }
   },
   "failures": {},
@@ -85546,8 +85546,8 @@
       "path": "components/composition/include/composition/late_slide_store.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        37
+        2,
+        39
       ],
       "sha256": "d0ca7c0947464c894b00abcee1c42c00d9a8aeca2bab6981c2cda91d2105e7eb",
       "metrics": {
@@ -85570,8 +85570,8 @@
           "path": "components/composition/include/composition/late_slide_store.hpp",
           "language": "cpp",
           "lines": [
-            19,
-            35
+            21,
+            37
           ],
           "sha256": "275940bcc876015def08297dde4b07b770da16b8b9194d1afe1b410974e9d6f0",
           "metrics": {
@@ -89968,8 +89968,8 @@
       "path": "components/composition/src/late_slide_store.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        39
+        2,
+        43
       ],
       "sha256": "47fdd903e3243854fbf3ea41d135249664f4cd6ada78ad2621429f74648f8dff",
       "metrics": {
@@ -89992,8 +89992,8 @@
           "path": "components/composition/src/late_slide_store.cpp",
           "language": "cpp",
           "lines": [
-            13,
-            37
+            15,
+            41
           ],
           "sha256": "12c7bb30df89e157e0892110f29029242af0a8fb5d18a281cd35524c4bc5bf80",
           "metrics": {
@@ -90011,8 +90011,8 @@
               "path": "components/composition/src/late_slide_store.cpp",
               "language": "cpp",
               "lines": [
-                13,
-                16
+                15,
+                18
               ],
               "sha256": "be19d49fb41770d697fb14aaf8875b67ee15f0946b0e0874277b14539923abbe",
               "metrics": {
@@ -90046,8 +90046,8 @@
               "path": "components/composition/src/late_slide_store.cpp",
               "language": "cpp",
               "lines": [
-                18,
-                26
+                21,
+                29
               ],
               "sha256": "de422db4dd814573ac63eb285835c11e222f296b639c44c26606df5f931dd0c2",
               "metrics": {
@@ -90081,8 +90081,8 @@
               "path": "components/composition/src/late_slide_store.cpp",
               "language": "cpp",
               "lines": [
-                28,
-                37
+                32,
+                41
               ],
               "sha256": "33dd602ffd0865ee5036f4687a940cd818133c29db18799ce264c17930844dcf",
               "metrics": {
@@ -525222,12 +525222,12 @@
       "path": "host_tests/composition/late_slide_store_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        97
+        2,
+        120
       ],
-      "sha256": "fd80e14ca0b9159793a6d23d627296b53441b06d38cfca04a4248d7fae7fa27c",
+      "sha256": "0b3fc685d411ef94acf883d14dffa4ba2056b641f151ec73c1f22e3e91df3b49",
       "metrics": {
-        "length_lines": 97,
+        "length_lines": 112,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -525238,7 +525238,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7CC6-B5B4-4E7A-2D01",
+      "stamp": "4B8C-2FE2-8F4C-C712",
       "children": [
         {
           "kind": "class",
@@ -525246,24 +525246,24 @@
           "path": "host_tests/composition/late_slide_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            20,
-            41
+            23,
+            49
           ],
-          "sha256": "165647249b2f8c65ab61ae0dd3542675543fc142d5fc305388caa2c717b7b0ef",
+          "sha256": "80132aa0abe9854f27ac691428217b3dff603c6655a9943f369df2f0fc8d5f9c",
           "metrics": {
             "field_count": 0,
             "method_count": 2,
-            "length_lines": 22,
+            "length_lines": 25,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
-            "weighted_complexity": 2
+            "weighted_complexity": 3
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3882-F377-38CA-6649",
+          "stamp": "3CAE-5F6A-383E-8A58",
           "children": [
             {
               "kind": "function",
@@ -525271,8 +525271,8 @@
               "path": "host_tests/composition/late_slide_store_tests.cpp",
               "language": "cpp",
               "lines": [
-                22,
-                27
+                26,
+                31
               ],
               "sha256": "e6eee06777ce9f72122e0ecf8cfc37498ef3bfed108cd776de1f6ac67615b323",
               "metrics": {
@@ -525306,22 +525306,22 @@
               "path": "host_tests/composition/late_slide_store_tests.cpp",
               "language": "cpp",
               "lines": [
-                29,
-                37
+                34,
+                45
               ],
-              "sha256": "e0a5973e2770faa27668bdb1b25d11b5a36b2c25dee6dc9b11eeab9035a9798f",
+              "sha256": "a684e8320afbd0c866207ecef632dbbb1a6492961803fb905d0d279812d50e6d",
               "metrics": {
-                "cyclomatic_complexity": 1,
+                "cyclomatic_complexity": 2,
                 "parameter_count": 3,
-                "length_lines": 9,
+                "length_lines": 12,
                 "max_line_width": 68,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
+                "max_nesting": 1,
+                "return_count": 2,
                 "boolean_parameters": 0,
-                "activated_objects": 4,
+                "activated_objects": 5,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -525332,7 +525332,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "7CB4-7ECF-499D-4877",
+              "stamp": "A3C4-8E66-983E-2D6B",
               "children": []
             }
           ]
@@ -525343,8 +525343,8 @@
           "path": "host_tests/composition/late_slide_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            45,
-            53
+            54,
+            62
           ],
           "sha256": "04df624847eee5a610e2f971e4d1b5717c043c3c65422a62ad71779e767a9f78",
           "metrics": {
@@ -525378,8 +525378,8 @@
           "path": "host_tests/composition/late_slide_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            55,
-            66
+            65,
+            76
           ],
           "sha256": "a3993466783018ba31b64dec59fbc35d6eef18695af8426dc195d103300ee460",
           "metrics": {
@@ -525413,8 +525413,8 @@
           "path": "host_tests/composition/late_slide_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            68,
-            79
+            79,
+            90
           ],
           "sha256": "fbc86a57d8cd117a23cb4f2f2c3140acfd399ce6382917da722a2c6cef233944",
           "metrics": {
@@ -525444,12 +525444,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST(LateSlideStore,TheSlideAskedIsTheOneRead)",
+          "path": "host_tests/composition/late_slide_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            93,
+            102
+          ],
+          "sha256": "554ad083b069141153ac2a8ebffc6ee4d35bf785d127258a2c8d838bb47e08a2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9BE4-B7C0-0D60-7954",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(LateSlideStore,AReaderOnAnotherTaskSeesTheAttach)",
           "path": "host_tests/composition/late_slide_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            81,
-            97
+            104,
+            120
           ],
           "sha256": "e8dce7f9a0a874fabcb477f80049fd5e7c9f0c60669522c6e25ca0a4b22052f7",
           "metrics": {
@@ -873855,5 +873890,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "5BEE-D779-51D5-0E69"
+  "certificate_id": "72F5-31BD-275C-86F9"
 }
