@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DF8-7EB7-E411-CC6E
+// uses-cert: stamp-file GOLD FEBF-A20D-B8D6-7D5C
 /// @file
 /// Composition of the services: the glue adapters and the groups, built in
 /// the order of the approved recipe (composizione-servizi.md, section 10).
@@ -32,7 +32,7 @@ svc::TuneError playErrorOf(api::PortFailure failure) noexcept
 
 /// Why the radio did not tune, as the services say it. A radio that is
 /// there and cannot is refusing, so that the restore gives up in the end.
-// uses-cert: stamp GOLD 35B3-CA3D-99E9-2B01
+// uses-cert: stamp GOLD EAEC-E180-0B04-0913
 svc::TuneError tuneErrorOf(api::PortFailure failure) noexcept
 {
     switch (failure) {
@@ -41,8 +41,9 @@ svc::TuneError tuneErrorOf(api::PortFailure failure) noexcept
     case api::PortFailure::Timeout:
         return svc::TuneError::Timeout;
     case api::PortFailure::NotBooted:
-    case api::PortFailure::Busy:
         return svc::TuneError::NotReady;
+    case api::PortFailure::Busy:
+        return svc::TuneError::Busy;
     default:
         return svc::TuneError::Rejected;
     }
@@ -105,7 +106,7 @@ std::optional<api::PlayRequest> programmeOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 280C-4198-822A-7725
+// uses-cert: stamp GOLD 8836-7E51-EE05-2241
 std::expected<void, svc::TuneError> TunerTarget::tune(
     const svc::TuneTarget& target)
 {
@@ -117,6 +118,11 @@ std::expected<void, svc::TuneError> TunerTarget::tune(
     if (!now) {
         return std::unexpected(svc::TuneError::NotReady);
     }
+    if (now->scanning) {
+        // The wait for the scan replaces a tune noted before it.
+        pending_.reset();
+        return std::unexpected(svc::TuneError::Busy);
+    }
     if (!isOn(*now, *asked)) {
         return reach(target, *asked);
     }
@@ -124,8 +130,21 @@ std::expected<void, svc::TuneError> TunerTarget::tune(
     return playProgramme(target);
 }
 
+/// A radio on a channel, with no tune of this target under way, was put
+/// there by the person or by the scan giving back what played: it stays.
+// uses-cert: stamp GOLD 5CEE-9D0E-9639-56BC
+std::expected<void, svc::TuneError> TunerTarget::rejoin(
+    const svc::TuneTarget& target)
+{
+    const auto now = tuner_.status();
+    if (now && !now->scanning && now->booted && !pending_) {
+        return {};
+    }
+    return tune(target);
+}
+
 /// The programme of a DAB target is played by a later call.
-// uses-cert: stamp GOLD 6D9A-BE36-5C1C-6B72
+// uses-cert: stamp GOLD D911-C139-2616-E336
 std::expected<void, svc::TuneError> TunerTarget::reach(
     const svc::TuneTarget& target, const api::TuneRequest& asked)
 {
@@ -140,7 +159,7 @@ std::expected<void, svc::TuneError> TunerTarget::reach(
     return {};
 }
 
-// uses-cert: stamp GOLD 188F-35FD-D382-7E86
+// uses-cert: stamp GOLD D787-ACEB-A9DF-742D
 std::expected<void, svc::TuneError> TunerTarget::approach(
     const api::TuneRequest& asked)
 {
@@ -160,7 +179,7 @@ std::expected<void, svc::TuneError> TunerTarget::approach(
 
 /// A tune that answered, or is still running, is waited for; a refused one
 /// is asked again by a later call.
-// uses-cert: stamp GOLD 6E33-3A16-2213-B5F8
+// uses-cert: stamp GOLD C09D-40FA-3DFB-2E59
 std::expected<void, svc::TuneError> TunerTarget::submit(
     const api::TuneRequest& asked)
 {
@@ -176,7 +195,7 @@ std::expected<void, svc::TuneError> TunerTarget::submit(
     return std::unexpected(tuneErrorOf(tuned.error()));
 }
 
-// uses-cert: stamp GOLD 3C31-EE08-82BD-7A0F
+// uses-cert: stamp GOLD 3414-2343-CB8F-ADFB
 std::expected<void, svc::TuneError> TunerTarget::playProgramme(
     const svc::TuneTarget& target)
 {

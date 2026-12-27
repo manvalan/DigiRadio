@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D74-D3C2-7256-5FD3
+// uses-cert: stamp-file GOLD C834-97D7-B4A0-9809
 /// @file
 /// ESP-IDF calls of the access point.
 
@@ -47,6 +47,9 @@ void wipePassphrase(wifi_ap_config_t& ap)
 
 }  // namespace
 
+// The access point needs lwIP and the default event loop. Today the Wi-Fi
+// task, the only one that reaches it, starts with the stack up: any other way
+// to it must stay behind boot::NetworkUpGate.
 // uses-cert: stamp GOLD BADC-968D-17BD-D3B2
 boot_shell::EspResult<void> IdfSoftApApi::createInterface()
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A38-2AEE-8D52-7E44
+// uses-cert: stamp-file GOLD 3A64-F8DB-FA31-1B8F
 /// @file
 /// Decides where the board filesystem lives from the identity of U3, and
 /// mounts it there. Only a blank part is formatted without a person's
@@ -40,6 +40,9 @@ enum class FsReason : std::uint8_t {
     /// A known part is blank and waits for its format, which no update, low
     /// battery or trial of the image may let run yet. Not a failed mount.
     BlankWaiting,
+    /// A format was cut half way: the part waits for it to run again, as a
+    /// blank one does. Nothing a person could want is left on it.
+    FormatInterrupted,
 };
 
 /// Target of the filesystem and, when there is none, why.
@@ -67,9 +70,15 @@ struct FsDiag {
 /// Target for the part found where U3 should be.
 [[nodiscard]] FsDecision decideFsTarget(FlashPart u3) noexcept;
 
+/// True when the reason says a known part whose volume waits for a format:
+/// blank, cut half way, not mounting or failed to format. The chip itself is
+/// sound; the other reasons say the part is absent, wrong or not read.
+[[nodiscard]] bool waitsForFormat(FsReason reason) noexcept;
+
 /// Mounts the board filesystem on the target that U3 calls for. The only
-/// format without a person is formatBlank, once for the life of the object.
-// uses-cert: stamp GOLD 9629-D917-D581-A715
+/// format without a person is formatUnattended, once for the life of the
+/// object.
+// uses-cert: stamp GOLD EDAE-1D18-5D51-C877
 class FsMount {
 public:
     /// Works on the given volume, which must outlive this object.
@@ -91,15 +100,20 @@ public:
     [[nodiscard]] platform::PlatformStatus formatOnCommand(
         const platform::ExplicitCommand& command);
 
-    /// Whether formatBlank would act: the volume of a known part did not
+    /// Whether formatUnattended would act: the volume of a known part did not
     /// mount, none was formatted this way yet and the part reads blank. It
     /// reads U3 only in the first two cases.
-    [[nodiscard]] bool blankToFormat() const;
+    [[nodiscard]] bool unattendedToFormat() const;
+
+    /// Why the part waits for a format without a person: BlankWaiting for a
+    /// blank part, FormatInterrupted for a format that was cut. Nothing when
+    /// formatUnattended would not act. It reads U3 like unattendedToFormat.
+    [[nodiscard]] std::optional<FsReason> unattendedReason() const;
 
     /// Formats a blank part, then mounts it. It needs no command, because
-    /// nothing is lost. When blankToFormat is false it fails with
+    /// nothing is lost. When unattendedToFormat is false it fails with
     /// BadArgument and writes nothing.
-    [[nodiscard]] platform::PlatformStatus formatBlank();
+    [[nodiscard]] platform::PlatformStatus formatUnattended();
 
     /// Verdict, reason, target and ID of the last operation.
     [[nodiscard]] FsDiag diag() const noexcept;

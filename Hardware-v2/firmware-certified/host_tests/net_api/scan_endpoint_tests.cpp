@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D0C-B2DE-CA4A-AB23
+// uses-cert: stamp-file GOLD DE12-5553-32B2-3D80
 /// @file
 /// POST /api/tuner/scan and /api/tuner/scan/full.
 
@@ -122,4 +122,21 @@ TEST(ScanEndpoint, ARefusedCommandOrMethodNeverReachesThePort)
     api_test::expectForbidden(post(rig.search, R"({"band":"fm"})"));
     api_test::expectForbidden(post(rig.sweep, "{}"));
     EXPECT_TRUE(rig.port.calls.deadlines.empty());
+}
+
+/// R-SAVE of scansione-completa-correzione.md: the band scan saves nothing.
+/// Its list lives in the ScanBox of the radio, in RAM, until the next scan,
+/// and only goes to the app in this answer: the endpoint and its port have
+/// no way to the saved stations. A partial empty scan is answered as such,
+/// with nothing for the app to mistake for a whole list.
+// uses-cert: stamp GOLD 210B-A02D-3B91-343D
+TEST(ScanEndpoint, APartialEmptyBandScanIsAnsweredAsIncomplete)
+{
+    Rig rig;
+    rig.port.found.completeness = api::ScanCompleteness::Incomplete;
+
+    const auto response = post(rig.sweep, "{}");
+
+    EXPECT_EQ(response.status, HttpStatus::Ok);
+    EXPECT_EQ(response.body, R"({"stations":[],"complete":false})");
 }

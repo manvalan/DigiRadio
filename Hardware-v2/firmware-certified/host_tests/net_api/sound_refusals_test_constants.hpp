@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D3C-7EA3-4D90-6458
+// uses-cert: stamp-file GOLD 7FD2-2E59-D448-1C54
 /// @file
 /// The refusals of the v6 sound routes and the names the app reads.
 #pragma once
@@ -13,7 +13,7 @@ namespace api_test {
 
 using NamedRefusal = std::pair<api::SoundRefusal, std::string_view>;
 
-constexpr std::array<NamedRefusal, 21> kNamedRefusals{{
+constexpr std::array<NamedRefusal, 24> kNamedRefusals{{
     {api::SoundRefusal::FixedLevel, "fixed_level"},
     {api::SoundRefusal::NoMute, "no_mute"},
     {api::SoundRefusal::OutOfRange, "out_of_range"},
@@ -29,6 +29,9 @@ constexpr std::array<NamedRefusal, 21> kNamedRefusals{{
     {api::SoundRefusal::TooManyStages, "too_many_stages"},
     {api::SoundRefusal::WriteFailed, "dsp_failed"},
     {api::SoundRefusal::StoreFailed, "store_failed"},
+    {api::SoundRefusal::RadioUnavailable, "input_unavailable"},
+    {api::SoundRefusal::BluetoothUnavailable, "input_unavailable"},
+    {api::SoundRefusal::Esp32Unavailable, "input_unavailable"},
     {api::SoundRefusal::HeldStopping, "sound_held"},
     {api::SoundRefusal::HeldSleepFade, "sound_held"},
     {api::SoundRefusal::HeldDspDownload, "sound_held"},

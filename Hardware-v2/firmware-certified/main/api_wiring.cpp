@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5841-9F46-73BD-1855
+// uses-cert: stamp-file GOLD 66F7-900C-EECE-BA0C
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -7,9 +7,9 @@
 namespace firmware {
 namespace {
 
-/// The four tuner routes over the radio; the extended radio routes are not
-/// composed in this image.
-// uses-cert: stamp GOLD 3E1B-EA54-D4CF-BB5D
+/// The four tuner routes over the radio and the signal; the other extended
+/// radio routes are not composed in this image.
+// uses-cert: stamp GOLD C38B-1CB3-07C3-C8CD
 net_shell::TunerApiEndpoints tunerRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -19,7 +19,7 @@ net_shell::TunerApiEndpoints tunerRoutesOf(ApiSide& api)
         .tune = api.play.tuner.tune,
         .play = api.play.tuner.play,
         .radio = {.follow = none,
-                  .signal = none,
+                  .signal = api.play.radio.signal,
                   .spectrum = none,
                   .slide = {api.notComposed.slide, api.gate},
                   .antenna = none}};
@@ -75,15 +75,14 @@ net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
 
 /// The version, the Wi-Fi routes, the safe image, the battery declaration and
 /// reading, and the pages; standby is not composed in this image.
-// uses-cert: stamp GOLD D5C8-70F0-AEB1-C554
+// uses-cert: stamp GOLD 6AF1-C938-BB5B-BE5F
 net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
     SystemRoutes& system = api.board.system;
     PageRoutes& pages = system.pages;
     return net_shell::SystemApiEndpoints{
-        .wifiProvision = system.wifi.provision,
-        .wifiReset = system.wifi.reset,
+        .wifi = {system.wifi.provision, system.wifi.reset},
         .safe = system.safe,
         .power = none,
         .battery = {api.board.battery.declaration.yes(),
@@ -91,6 +90,7 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
                     api.board.battery.endpoint,
                     api.board.electrical.endpoint},
         .version = system.version.endpoint,
+        .fsFormat = api.board.fsFormat,
         .pages = {pages.root, pages.update, pages.setup}};
 }
 
@@ -167,7 +167,7 @@ DiagRoute::DiagRoute(const ServicesParts& parts,
 }
 
 /// The diagnostics, system and battery routes share the command gate.
-// uses-cert: stamp GOLD 395A-831F-FB42-B5FB
+// uses-cert: stamp GOLD F446-75D0-CE33-D468
 BoardRoutes::BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                          const api::ICommandGate& gate, const BoardPower& power)
     : diag(parts, gate, start.fs), system(parts, start.system, gate),
@@ -177,7 +177,8 @@ BoardRoutes::BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                                            gate},
               power.stores.status),
       electrical(power.loads, power.stores.status, gate),
-      clock(start.clock.clock, start.clock.clock, parts.link.clock, gate)
+      clock(start.clock.clock, start.clock.clock, parts.link.clock, gate),
+      fsFormat(start.fsFormat, gate, power.stores.dispatcher)
 {
 }
 

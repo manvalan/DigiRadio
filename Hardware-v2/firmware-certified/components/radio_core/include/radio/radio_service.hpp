@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C19-E2CC-C25E-782B
+// uses-cert: stamp-file GOLD F146-2981-CC78-F50F
 /// @file
 /// The radio: one owner of the chip that takes commands and publishes its
 /// health.
@@ -39,7 +39,7 @@ struct CommandStatus {
 /// handle() on one task only; health() and brief() may be called from any
 /// task. About 7 KB with the tuners: keep it static. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD 124B-D68F-6DFB-3CEE
+// uses-cert: stamp GOLD 3020-7662-E471-ABCA
 class RadioService final
     : public IRadioHealthSource, public IRadioBriefState {
 public:
@@ -54,7 +54,9 @@ public:
     /// the last command, and after a command during which it dropped or was
     /// powered again: that command is AnalogOff too, whatever it did. After
     /// ChipMute or Bus a booted chip is held in reset and forgotten, so the
-    /// next command that needs it boots it again.
+    /// next command that needs it boots it again. During a scan a command
+    /// of a person ends it; a tune of the resume is refused Busy without
+    /// touching the chip and the scan goes on.
     [[nodiscard]] CommandStatus handle(const RadioCommand& command);
 
     /// Lends the chip to a periodic job, only for the task that calls

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9F5-40F1-3D37-4597
+// uses-cert: stamp-file GOLD E3E0-C5C1-A927-FAF4
 /// @file
 /// The mute of the audio output.
 
@@ -6,7 +6,21 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD F60A-2BFC-2651-F087
+namespace {
+
+/// What the caller is told of an unmute that did not go: a held sound and
+/// a missing supply keep their name, any other cause is a failed unmute.
+// uses-cert: stamp GOLD 346E-6A55-C7E4-0573
+SourceError refusalOf(SourceError cause) noexcept
+{
+    return isHeld(cause) || cause == SourceError::AnalogOff
+               ? cause
+               : SourceError::UnmuteFailed;
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 4E84-5C70-7F69-8033
 std::expected<void, SourceError> OutputGate::close()
 {
     if (!inStandby()) {
@@ -15,21 +29,39 @@ std::expected<void, SourceError> OutputGate::close()
     return mute_.mute();
 }
 
-// uses-cert: stamp GOLD F749-3FA0-F334-1D13
+// uses-cert: stamp GOLD C0CE-654C-7470-A96E
 std::expected<void, SourceError> OutputGate::open()
 {
     if (inStandby()) {
         return {};
     }
+    return unmuteAndNote();
+}
+
+// uses-cert: stamp GOLD 959E-9B6D-94AD-C1EF
+std::expected<void, SourceError> OutputGate::leaveStandby()
+{
+    const auto opened = unmuteAndNote();
+    // A held sound keeps the standby: nothing reopens behind it. A driver
+    // that failed ends it, and the sync asks the unmute again.
+    if (!opened && !isHeld(opened.error())) {
+        sound_ = OutputSound::MaybeMuted;
+    }
+    return opened;
+}
+
+// uses-cert: stamp GOLD BE9A-4503-4B40-765D
+std::expected<void, SourceError> OutputGate::unmuteAndNote()
+{
     const auto unmuted = mute_.unmute();
     if (!unmuted) {
-        return std::unexpected(SourceError::UnmuteFailed);
+        return std::unexpected(refusalOf(unmuted.error()));
     }
     sound_ = OutputSound::Audible;
     return {};
 }
 
-// uses-cert: stamp GOLD F884-32CE-12B2-7829
+// uses-cert: stamp GOLD A639-E53A-8B86-431D
 std::expected<void, SourceError> OutputGate::openIfLeftMuted()
 {
     if (sound_ != OutputSound::MaybeMuted) {
@@ -38,7 +70,7 @@ std::expected<void, SourceError> OutputGate::openIfLeftMuted()
     return open();
 }
 
-// uses-cert: stamp GOLD 5744-9F4C-7FA9-6F40
+// uses-cert: stamp GOLD E65C-431B-8874-3858
 void OutputGate::forgetStandby() noexcept
 {
     if (inStandby()) {

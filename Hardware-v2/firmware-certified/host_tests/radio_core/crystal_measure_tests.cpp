@@ -1,13 +1,16 @@
-// uses-cert: stamp-file GOLD CF01-F16C-C0DF-B757
+// uses-cert: stamp-file GOLD CD2B-37B1-E09A-912F
 /// @file
 /// Host tests of the measure command.
 
 #include <gtest/gtest.h>
 
+#include "person_tunes.hpp"
+
 #include "calibration_rig.hpp"
 
 namespace {
 
+using radio_test::tuneLastDab;
 using radio::ListeningPolicy;
 using radio_test::CalibrationRig;
 using radio_test::errorOf;
@@ -16,18 +19,11 @@ using radio_test::proposalOf;
 using radio_test::station;
 
 /// The command that tunes FM for the rig to listen.
-// uses-cert: stamp GOLD C23C-6963-77DB-0CAA
+// uses-cert: stamp GOLD F80D-D174-C2B8-AEF4
 radio::RadioCommand listenToFm()
 {
-    return radio::command::TuneFm{station(radio_test::kMidKhz)};
-}
-
-/// The command that tunes DAB.
-// uses-cert: stamp GOLD 7964-D0A8-AAA3-FCA4
-radio::RadioCommand listenToDab()
-{
-    return radio::command::TuneDab{
-        *radio::DabChannel::fromIndex(radio_test::kLastIndex)};
+    return radio::command::TuneFm{station(radio_test::kMidKhz),
+                                  radio::TuneOrigin::Person};
 }
 
 /// A second station with that many steps.
@@ -90,11 +86,11 @@ TEST(CrystalMeasure, GivesTheFmStationBack)
     EXPECT_EQ(status.health.chip.run, radio::ChipRun::Booted);
 }
 
-// uses-cert: stamp GOLD 5986-A5E8-CA2D-D6FB
+// uses-cert: stamp GOLD 0A33-31A9-5331-63A1
 TEST(CrystalMeasure, GivesTheDabServiceBack)
 {
     CalibrationRig rig;
-    ASSERT_TRUE(rig.run(listenToDab()).outcome.has_value());
+    ASSERT_TRUE(rig.run(tuneLastDab()).outcome.has_value());
     ASSERT_TRUE(
         rig.run(radio::command::LoadServices{}).outcome.has_value());
     ASSERT_TRUE(rig.run(radio::command::StartService{

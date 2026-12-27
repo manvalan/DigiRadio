@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE5C-6044-7A3C-7B5E
+// uses-cert: stamp-file GOLD 3051-3096-D16B-0A18
 /// @file
 /// Host tests of the commands on the sound that plays.
 
@@ -141,16 +141,16 @@ TEST(SceneDesk, AnOutputThatIsAlwaysOnCannotBeSwitchedOff)
     EXPECT_EQ(done.error(), dsp::DspError::BadArgument);
 }
 
-// uses-cert: stamp GOLD 08EB-3F1E-8E83-9F93
+// uses-cert: stamp GOLD 3F01-BACF-A64C-64B0
 TEST(SceneDesk, ThePowerAskedOfTheOpticalOutputIsRemembered)
 {
     SceneDeskBench bench;
     ASSERT_TRUE(bench.edit(
         scene::SetOutputPower{MixerOutput::Toslink, OutputPower::On}));
-    EXPECT_EQ(bench.mixing.scenes.playing().optical, OutputPower::On);
+    EXPECT_EQ(bench.mixing.scenes.playing().optical.wanted, OutputPower::On);
     ASSERT_TRUE(bench.recall(FactoryScene::Bluetooth));
     const auto playing = bench.mixing.scenes.playing();
-    EXPECT_EQ(playing.optical, OutputPower::On);
+    EXPECT_EQ(playing.optical.wanted, OutputPower::On);
     EXPECT_EQ(playing.scene.output(MixerOutput::Toslink).power,
               OutputPower::On);
 }
@@ -176,4 +176,29 @@ TEST(SceneDesk, ASourceChangeAfterASceneIsACustomScene)
     ASSERT_TRUE(bench.mixing.scenes.listen(dsp::SourceIndex::Radio));
     EXPECT_EQ(bench.mixing.scenes.playing().named,
               dsp::mixer::SceneId{FactoryScene::Radio});
+}
+
+/// Nothing reaches the chip for a scene that opens a forbidden input.
+// uses-cert: stamp GOLD 1F9E-84FE-FF11-94AB
+TEST(SceneDesk, ASceneThatOpensAForbiddenInputWritesNothing)
+{
+    SceneDeskBench bench;
+    bench.mixing.available.forbidden = MixerInput::Bluetooth;
+    const auto before = bench.chip.bus.writes().size();
+    const auto done = bench.recall(FactoryScene::Bluetooth);
+    ASSERT_FALSE(done);
+    EXPECT_EQ(done.error(), dsp::DspError::BadArgument);
+    EXPECT_EQ(bench.chip.bus.writes().size(), before);
+    EXPECT_EQ(bench.mixing.scenes.playing().scene, bench.radio());
+}
+
+// uses-cert: stamp GOLD F7DE-7433-B1A1-27ED
+TEST(SceneDesk, AnEditThatOpensAForbiddenInputWritesNothing)
+{
+    SceneDeskBench bench;
+    bench.mixing.available.forbidden = MixerInput::Bluetooth;
+    const auto before = bench.chip.bus.writes().size();
+    ASSERT_FALSE(bench.edit(scene::SetInputLevel{
+        MixerInput::Bluetooth, stripGain(kMixLoweredLevel)}));
+    EXPECT_EQ(bench.chip.bus.writes().size(), before);
 }

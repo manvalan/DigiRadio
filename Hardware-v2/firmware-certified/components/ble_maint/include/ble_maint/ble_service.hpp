@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BC6-677F-3AFB-F150
+// uses-cert: stamp-file GOLD 0B8C-EB58-5EAC-93B0
 /// @file
 /// Service of the maintenance BLE: starts the link when a password is stored
 /// and follows the Wi-Fi link with the advertising.
@@ -47,9 +47,12 @@ using BleState = boot::BleStatus;
 /// restarts the transport when the record has changed. The advertising is off
 /// while the session gate makes the clients wait. A stack that fails to start
 /// or to advertise is published as TransportFailed, stopped, and tried again
-/// after a growing wait. The failures in a row are counted in the status cell,
+/// after a growing wait; one without the event loop is published as
+/// NoEventLoop and tried the same way. A stack that cannot be stopped yet is
+/// asked again at the next tick. The failures in a row are counted in the
+/// status cell,
 /// until the stack advertises again.
-// uses-cert: stamp GOLD 06A4-E72A-3C13-7047
+// uses-cert: stamp GOLD DD82-34E3-4FE4-6F57
 class BleService final : public core::IPeriodic {
 public:
     /// Works with the given parts.
@@ -72,7 +75,7 @@ private:
     void followRecord(const std::expected<std::optional<PasswordRecord>,
                                           StoreError>& loaded,
                       core::Instant<core::ms> now);
-    void failStack(core::Instant<core::ms> now);
+    void failStack(TransportError error, core::Instant<core::ms> now);
     void noteMiss(BleState reason);
     void setState(BleState state);
     void refreshAdvertising(core::Instant<core::ms> now);

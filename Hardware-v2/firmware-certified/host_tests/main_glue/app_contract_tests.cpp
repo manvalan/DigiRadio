@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B726-21E7-2175-7E99
+// uses-cert: stamp-file GOLD D972-FB04-5509-8F02
 /// @file
 /// What igiRadio does to change the volume, on the composition of main/.
 /// Also run under ThreadSanitizer.
@@ -136,3 +136,43 @@ TEST(AppContract, BothEnhanceRoutesAnswerNotComposed)
 }
 
 }  // namespace
+
+namespace {
+
+/// A change of source asked by the app while the sound is held.
+// uses-cert: stamp GOLD 66BB-9C10-C065-F544
+boot::HttpResponse sourceWhileHeld(AppRadio& radio, dsp::HoldReason reason,
+                                   const char* source)
+{
+    radio.run(glue_test::kManyRounds);
+    const auto got = radio.get();
+    std::string body = got.body;
+    const std::string key = R"("active_source":"radio")";
+    body.replace(body.find(key), key.size(),
+                 std::string(R"("active_source":")") + source + '"');
+    radio.chip.bench.hold.hold(reason);
+    const auto answer = radio.put(body);
+    radio.chip.bench.hold.release(reason);
+    return answer;
+}
+
+}  // namespace
+
+/// A held sound is told 409 sound_held with its reason, never 503 or 500,
+/// whichever step of the change of source the DSP task refused.
+// uses-cert: stamp GOLD EBCB-DEDB-C56C-B78A
+TEST(AppContract, AChangeOfSourceWhileHeldIsTold409WithItsReason)
+{
+    for (const char* source : {"bluetooth", "beep"}) {
+        Board board;
+        AppRadio radio(board);
+        const auto answer =
+            sourceWhileHeld(radio, dsp::HoldReason::Stopping, source);
+        EXPECT_EQ(answer.status, boot::HttpStatus::Conflict)
+            << source << ": " << answer.body;
+        EXPECT_NE(answer.body.find(
+                      R"({"error":"sound_held","reason":"stopping")"),
+                  std::string::npos)
+            << answer.body;
+    }
+}

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 82E2-E60C-FE8E-7347
+// uses-cert: stamp-file GOLD 29E5-DDCD-DC66-C904
 /// @file
 /// The rules of the changes of a scene.
 
 #include "dsp/scene_rules.hpp"
 
+#include <cstddef>
 #include <variant>
 
 #include "core/unit_ranges.hpp"
@@ -23,14 +24,14 @@ static_assert(ChannelGainRange::kMin >= core::VolumeRange::kMin &&
 using Draft = std::expected<MixScene, SceneRefusal>;
 
 /// The draft with that output strip, unless the scene refuses it.
-// uses-cert: stamp GOLD EA63-EFDF-8BF0-4A4B
+// uses-cert: stamp GOLD B2F8-FEC7-2D16-EE07
 Draft withStrip(const MixScene& draft, MixerOutput output,
                 const OutputStrip& strip)
 {
     // The only rule of a scene is the power of its outputs.
     return draft.withOutput(output, strip)
         .transform_error(
-            [](SceneError) { return SceneRefusal::OutputAlwaysOn; });
+            [](SceneError) { return SceneRefusal{OutputAlwaysOn{}}; });
 }
 
 /// The draft with another input level.
@@ -104,17 +105,49 @@ Draft drafted(const MixScene& scene, std::span<const SceneChange> changes)
     return draft;
 }
 
+/// Whether the input is heard.
+// uses-cert: stamp GOLD E2FD-CFE0-38D8-64F0
+bool isHeard(const InputStrip& strip)
+{
+    return strip.mute == MuteState::Passing && !isClosed(strip.level);
+}
+
+/// Whether `after` lets more of the input through than `before`.
+// uses-cert: stamp GOLD 3A14-0BD2-4CD3-1B91
+bool opens(const InputStrip& before, const InputStrip& after)
+{
+    return isHeard(after) &&
+           (!isHeard(before) || after.level.value() > before.level.value());
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 545D-51CC-BE00-DF98
+// uses-cert: stamp GOLD 9B52-820E-18FD-3865
 std::expected<SceneOutcome, SceneRefusal> SceneRules::apply(
     const MixScene& scene, std::span<const SceneChange> changes,
-    EqBoost boost)
+    EqBoost boost, const IInputAvailability& inputs)
 {
     return drafted(scene, changes)
-        .transform([&scene, boost](const MixScene& next) {
-            return SceneOutcome{next, transition(scene, next, boost)};
+        .and_then([&scene, boost, &inputs](const MixScene& next) {
+            return admits(scene, next, inputs).transform([&] {
+                return SceneOutcome{next, transition(scene, next, boost)};
+            });
         });
+}
+
+// uses-cert: stamp GOLD 7538-C739-2364-E6BB
+std::expected<void, SceneRefusal> SceneRules::admits(
+    const MixScene& scene, const MixScene& next,
+    const IInputAvailability& inputs)
+{
+    for (std::size_t at = 0; at < kMixerStripCount; ++at) {
+        const auto input = static_cast<MixerInput>(at);
+        if (opens(scene.input(input), next.input(input)) &&
+            inputs.of(input) == InputAvailability::Unavailable) {
+            return std::unexpected(InputNotSelectable{input});
+        }
+    }
+    return {};
 }
 
 }  // namespace dsp::mixer::scene

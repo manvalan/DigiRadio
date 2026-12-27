@@ -11,7 +11,7 @@
 namespace radio {
 
 /// Collects the stations, then reads their names.
-// uses-cert: stamp GOLD 533E-9F1A-DA72-4908
+// uses-cert: stamp GOLD 43DF-CF9A-2C9C-19F6
 class FmScanJob final : public IScanJob {
 public:
     /// The context must outlive the job.

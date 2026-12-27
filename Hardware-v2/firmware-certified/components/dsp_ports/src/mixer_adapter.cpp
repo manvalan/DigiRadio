@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E66-1DB2-6B0D-5B26
+// uses-cert: stamp-file GOLD BB1C-D368-1FAF-44F6
 /// @file
 /// The mixer of the HTTP layer over the DSP task.
 
@@ -24,8 +24,10 @@ namespace dsp_ports {
 namespace {
 
 /// A request asks at most one command for each strip and kind.
-static_assert((kMixerCommandsPerRequest - 1) * kSoundCommandTimeout
-                      + kVolumeTimeout
+static_assert((kMixerTrimCommands + kMixerOutputMuteCommands)
+                      * kSoundCommandTimeout
+                      + kMixerSourceMuteCommands * kSwitchCommandTimeout
+                      + kMixerVolumeCommands * kVolumeTimeout
                   < std::chrono::milliseconds{api::kPortReplyTimeoutMs},
               "apply must answer within the reply time of the port");
 
@@ -213,13 +215,12 @@ std::expected<void, dsp::MixerRefusal> MixerAdapter::ready() const
 }
 
 /// Carries out one action.
-// uses-cert: stamp GOLD 5269-AF50-550A-8292
+// uses-cert: stamp GOLD 78A8-FD03-44AB-B11F
 std::expected<void, dsp::MixerRefusal> MixerAdapter::send(
     const dsp::MixerAction& action)
 {
-    const bool ramps = std::holds_alternative<dsp::SetVolumeDb>(action);
-    return carryOut(ports_.mailbox, commandOf(action),
-                    ramps ? kVolumeTimeout : kSoundCommandTimeout)
+    const dsp::AudioCommand command = commandOf(action);
+    return carryOut(ports_.mailbox, command, mixerCommandWait(command))
         .transform_error(refusalOf);
 }
 

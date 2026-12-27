@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1512-569A-4D2C-D9B4
+// uses-cert: stamp-file GOLD 7005-FA4E-93E0-7FEF
 /// @file
 /// Host tests of the DAB service list read through the tuner.
 
@@ -77,7 +77,7 @@ TEST(DabTunerList, ReadsSizeThenTheWholeList)
     EXPECT_EQ(readSizes(rig.chip.spi), reads);
 }
 
-/// serviceList() answers a copy of what was read.
+/// serviceList() lends what was read.
 // uses-cert: stamp GOLD AB7B-8E51-6B59-672A
 TEST(DabTunerList, KeepsTheServices)
 {

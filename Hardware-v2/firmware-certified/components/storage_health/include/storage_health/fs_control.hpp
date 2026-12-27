@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 505D-6495-9714-9793
+// uses-cert: stamp-file GOLD 54F1-02D9-7D8D-09AA
 /// @file
 /// The HTTP format port over the filesystem service.
 #pragma once
@@ -9,7 +9,7 @@
 namespace storage_health {
 
 /// api::IFsControl over FsService.
-// uses-cert: stamp GOLD 0237-45A6-5604-E8C3
+// uses-cert: stamp GOLD 9126-DBE0-6AD8-34A6
 class FsControl final : public api::IFsControl {
 public:
     /// Asks the service, which must outlive this object.
@@ -19,7 +19,7 @@ public:
     {
     }
 
-    [[nodiscard]] std::expected<void, api::PortFailure> requestFormat(
+    [[nodiscard]] std::expected<void, api::FsFormatRefusal> requestFormat(
         const platform::ExplicitCommand& command) override;
 
 private:

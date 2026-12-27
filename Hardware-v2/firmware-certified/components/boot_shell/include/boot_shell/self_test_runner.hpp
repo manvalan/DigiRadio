@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37AB-D955-818A-F1C8
+// uses-cert: stamp-file GOLD E185-4F73-998C-C51B
 /// @file
 /// Self-test of the board: runs each check on the real board and keeps the
 /// outcome for the confirm policy.
@@ -7,6 +7,7 @@
 #include "boot/boot_loop_guard.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "boot/install_status.hpp"
+#include "boot/network_stack_status.hpp"
 #include "boot/self_test_report.hpp"
 #include "boot/self_test_source.hpp"
 #include "boot/slot_table.hpp"
@@ -27,16 +28,26 @@ struct SafeSlotSources {
     const boot::InstallStatusCell& install;
 };
 
+/// What the HTTP check reads: the probe, and whether the network it goes
+/// through is up.
+// uses-cert: stamp GOLD 0128-5494-7689-6621
+struct LoopbackSources {
+    /// Loopback probe of the HTTP server.
+    const HealthProbe& probe;
+    /// Gate the check asks before it probes.
+    boot::NetworkUpGate network;
+};
+
 /// Everything the self-test checks read, as references that must outlive
 /// the runner.
-// uses-cert: stamp GOLD B5D9-E74A-B0D9-E659
+// uses-cert: stamp GOLD 8988-3082-544E-EBF1
 struct SelfTestInputs {
     /// Storage the NVS check opens.
     IEspNvsApi& nvs;
     /// Station the Wi-Fi check reads.
     const boot::IWifi& wifi;
-    /// Loopback probe of the HTTP server.
-    const HealthProbe& probe;
+    /// What the HTTP check reads.
+    LoopbackSources loopback;
     /// Heartbeat monitor the task check reads.
     const boot::HeartbeatMonitor& tasks;
     /// Clock the task check measures the silence with.
@@ -51,7 +62,7 @@ struct SelfTestInputs {
 /// again at each recheck; the live checks run at each recheck too. A check
 /// that cannot pass yet is NotRun, which waits; a check that finds a fault is
 /// Failed, which rejects and stays Failed.
-// uses-cert: stamp GOLD 9CE6-8605-6C9B-9114
+// uses-cert: stamp GOLD DAFF-44E2-CDF7-CCF3
 class SelfTestRunner final : public boot::ISelfTestSource {
 public:
     /// Runs the checks against the given inputs.

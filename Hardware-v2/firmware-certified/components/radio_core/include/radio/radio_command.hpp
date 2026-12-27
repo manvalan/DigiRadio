@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 03C3-CA87-1119-58C4
+// uses-cert: stamp-file GOLD 0DA5-80E2-C98D-FA07
 /// @file
 /// What the radio task can be asked to do.
 #pragma once
 
+#include <cstdint>
 #include <variant>
 
 #include "radio/antenna_capacitor.hpp"
@@ -15,6 +16,16 @@
 
 namespace radio {
 
+/// Who asks for a tune. A scan treats them differently: the tune of a
+/// person takes the radio from it, the tune of the resume of the analog
+/// side waits for its end. Every tune says it: there is no default.
+enum class TuneOrigin : std::uint8_t {
+    /// A person: a tune, play or preset of the app.
+    Person,
+    /// The resume of the saved station at a power-on of the analog side.
+    Resume,
+};
+
 namespace command {
 
 /// Boot the application of a band, unless it already runs.
@@ -25,19 +36,23 @@ struct Boot {
 };
 
 /// Tune an FM channel, booting FM when needed.
-// uses-cert: stamp GOLD 64AA-03CC-1B54-7A4C
+// uses-cert: stamp GOLD 0ECB-ED7B-1AD2-4066
 struct TuneFm {
     /// The channel.
     FmFrequency frequency;
+    /// Who asks.
+    TuneOrigin origin;
     /// The antenna capacitor.
     AntennaCapacitor capacitor = AntennaCapacitor::automatic();
 };
 
 /// Tune a DAB channel, booting DAB and giving it the plan when needed.
-// uses-cert: stamp GOLD 42C3-937C-4179-9DC3
+// uses-cert: stamp GOLD 15FC-F516-0501-E7CE
 struct TuneDab {
     /// The channel.
     DabChannel channel;
+    /// Who asks.
+    TuneOrigin origin;
     /// The antenna capacitor.
     AntennaCapacitor capacitor = AntennaCapacitor::automatic();
 };

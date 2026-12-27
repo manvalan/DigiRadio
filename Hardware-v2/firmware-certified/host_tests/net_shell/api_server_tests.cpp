@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF9E-DE04-0243-072B
+// uses-cert: stamp-file GOLD B24D-1B17-DD14-BBB2
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -329,6 +329,21 @@ TEST_F(ApiServerTest, ARefusedRegistrationIsListenFailed)
     EXPECT_TRUE(http_.state.routes.empty());
 }
 
+/// A start that was refused half way resumes at the refused row: a row
+/// already registered is not asked twice, which the server would refuse.
+// uses-cert: stamp GOLD 5BD2-961A-7CF1-CC75
+TEST_F(ApiServerTest, AFailedStartResumesAtTheRefusedRow)
+{
+    http_.state.faults.routeSlots = net_shell_test::kRoutesBeforeRefusal;
+    ASSERT_FALSE(server_.start().has_value());
+    http_.state.faults.routeSlots.reset();
+
+    ASSERT_TRUE(server_.start().has_value());
+    ASSERT_TRUE(server_.start().has_value());
+
+    EXPECT_EQ(http_.state.routes.size(), api::kApiRouteCount);
+}
+
 // uses-cert: stamp GOLD 7A6F-A0DA-B0B8-79AA
 TEST(ApiServerMapping, EachRowReachesItsOwnEndpoint)
 {
@@ -355,6 +370,24 @@ TEST(ApiServerMapping, EachLongRowReachesItsOwnEndpoint)
             rig.http.deliver(route.method, route.path, exchange));
         EXPECT_EQ(exchange.state.replyBody, route.path);
     }
+}
+
+// uses-cert: stamp GOLD 562A-C504-C9B1-1EBA
+TEST_F(ApiServerTest, TheFormatIsRegisteredForPostOnly)
+{
+    ASSERT_TRUE(server_.start().has_value());
+    const auto& files = endpoints_.extended.system.fs.files;
+
+    FakeHttpExchange post{std::string(R"({"confirm":"erase-filesystem"})")};
+    const auto status =
+        http_.deliver(HttpMethod::Post, api::kFsFormatPath, post);
+    FakeHttpExchange get{std::string()};
+    const auto read = http_.deliver(HttpMethod::Get, api::kFsFormatPath, get);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusAccepted);
+    EXPECT_EQ(files.source, platform::CommandSource::Http);
+    EXPECT_FALSE(read.has_value());
 }
 
 // uses-cert: stamp GOLD 1034-D686-D492-D476

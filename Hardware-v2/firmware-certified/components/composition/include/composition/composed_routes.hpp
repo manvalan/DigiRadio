@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DD4-1C62-120E-56B0
+// uses-cert: stamp-file GOLD B356-3A4A-8687-F8E1
 /// @file
 /// The route groups this image composes, for the version route.
 #pragma once
@@ -31,6 +31,7 @@ constexpr auto kComposedRouteGroups = std::to_array<api::RouteGroup>({
     {api::Feature::Timer, api::kSleepRoutes},
     {api::Feature::Clock, api::kClockRoutes},
     {api::Feature::Electrical, api::kElectricalRoutes},
+    {api::Feature::Fs, api::kFsRoutes},
     {api::Feature::Mixer, api::kMixerRoutes},
     {api::Feature::MixerScenes, api::kSceneRoutes},
     {api::Feature::Eq, api::kEqualizerRoutes},

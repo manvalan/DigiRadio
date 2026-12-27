@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE62-149A-5607-F3BD
+// uses-cert: stamp-file GOLD 0C91-2433-83ED-B23D
 // The words the radio page shows, in Italian: no code here.
 "use strict";
 {
@@ -15,6 +15,8 @@
       "Aspetta che finisca.",
     not_composed: "Non disponibile in questa versione.",
     analog_off: "L'audio è spento.",
+    not_booted: "Il modulo non è ancora pronto: se l'audio è spento " +
+      "accendilo, altrimenti riprova tra poco.",
     battery_critical: "Batteria quasi scarica: l'audio non si accende.",
     restart_pending: "La radio si sta riavviando. Riprova tra poco.",
     busy: "La radio è occupata, per esempio da un aggiornamento del " +
