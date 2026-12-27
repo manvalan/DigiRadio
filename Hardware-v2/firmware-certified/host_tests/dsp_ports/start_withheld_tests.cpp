@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C17-87D8-3E76-380C
+// uses-cert: stamp-file GOLD 5F13-2FE0-F359-6F4F
 /// @file
 /// A stored sound with an input open that may not be used, from its record
 /// through the DSP task on a fake chip and back to the keeper.
@@ -36,12 +36,13 @@ namespace mixer = dsp::mixer;
 using sound_store_test::kStart;
 using test_time::at;
 
-/// The dsp member of the health card with the Bluetooth input kept closed.
+/// What the dsp member of the health card says after its command times with
+/// the Bluetooth input kept closed.
 constexpr std::string_view kBluetoothWithheld =
-    R"({"withheld_input":"bluetooth"})";
+    R"(,"withheld_input":"bluetooth"})";
 
-/// The same member with nothing kept closed.
-constexpr std::string_view kNothingWithheld = "{}";
+/// The same with nothing kept closed.
+constexpr std::string_view kNothingWithheld = "}";
 
 /// The strips of the radio with the Bluetooth input open beside it.
 // uses-cert: stamp GOLD CE92-7CFD-7BCD-1AD4
@@ -53,7 +54,7 @@ mixer::MixScene radioAndBluetooth()
 }
 
 /// A radio started from a record of that scene, the module sending sound.
-// uses-cert: stamp GOLD DE88-B0B0-256B-8350
+// uses-cert: stamp GOLD A08E-68DE-FD01-0554
 struct StartedFromRecord {
     // uses-cert: stamp GOLD 44FE-55AB-C8CE-A970
     explicit StartedFromRecord(const dsp::ActiveScene& scene =
@@ -93,13 +94,17 @@ struct StartedFromRecord {
         }
     }
 
-    /// The "dsp" member of the health card as it is now.
-    // uses-cert: stamp GOLD 2B9A-B701-83D3-76CA
+    /// The "dsp" member of the health card as it is now, after its command
+    /// times.
+    // uses-cert: stamp GOLD 9ABD-3604-326D-C9A1
     std::string dspHealth() const
     {
         dsp_ports::DspHealthSection section;
         section.bind(bench.snapshot);
-        return boot_test::textOf(section.renderValue()).value_or("");
+        const auto text =
+            boot_test::textOf(section.renderValue()).value_or("");
+        const auto times = text.find('}');
+        return times == std::string::npos ? text : text.substr(times + 1);
     }
 
     /// The v6 mixer as GET answers it now.

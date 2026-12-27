@@ -3131,6 +3131,7 @@ add_executable(dsp_ports_tests
   dsp_ports/command_timing_tests.cpp
   dsp_ports/dsp_diag_check_tests.cpp
   dsp_ports/dsp_health_section_tests.cpp
+  dsp_ports/dsp_health_times_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
   dsp_ports/end_to_end_tests.cpp
   dsp_ports/level_meters_adapter_tests.cpp
