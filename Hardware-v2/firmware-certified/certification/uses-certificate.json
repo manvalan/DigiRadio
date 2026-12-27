@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4201
+      "gold": 4204
     },
     "class": {
-      "gold": 4766
+      "gold": 4772
     },
     "function": {
-      "gold": 18564
+      "gold": 18574
     }
   },
   "failures": {},
@@ -87441,6 +87441,84 @@
     },
     {
       "kind": "module",
+      "name": "components/composition/include/composition/sleep_facts_source.hpp",
+      "path": "components/composition/include/composition/sleep_facts_source.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        47
+      ],
+      "sha256": "ea0cb8fc2d0e9f02ddbe381ee73820d8965c25816b4101ac8b7174a636ab6843",
+      "metrics": {
+        "length_lines": 44,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CD32-3C02-1D1E-D042",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::SleepFactsPorts",
+          "path": "components/composition/include/composition/sleep_facts_source.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            29
+          ],
+          "sha256": "e2ef08a950e41ec5aac7c18919707cae4486957f9417c5c43baf24daaaf9505b",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ADC1-9605-DA7C-3627",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "composition::SleepFactsSource",
+          "path": "components/composition/include/composition/sleep_facts_source.hpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            45
+          ],
+          "sha256": "ce325dd90e279b5a05dffdfff5f9d7fd2eed5cc315e085f190003b3c743c86ed",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7B1F-5DC6-16E0-849B",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/composition/include/composition/sleep_off.hpp",
       "path": "components/composition/include/composition/sleep_off.hpp",
       "language": "cpp",
@@ -94819,6 +94897,123 @@
               "level": "gold",
               "certified": true,
               "stamp": "F369-77AD-D8A0-884F",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/composition/src/sleep_facts_source.cpp",
+      "path": "components/composition/src/sleep_facts_source.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        21
+      ],
+      "sha256": "7a0e149c82fa9aa1d3c399546b6408b43b685360eeea31510b90c487bcbad9c9",
+      "metrics": {
+        "length_lines": 18,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C81D-AF49-5166-8D1B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::SleepFactsSource",
+          "path": "components/composition/src/sleep_facts_source.cpp",
+          "language": "cpp",
+          "lines": [
+            9,
+            19
+          ],
+          "sha256": "ad2f80fc8282eb984f679c6a83b8423260e0c0821b35856020f9d1a03fb24b3d",
+          "metrics": {
+            "length_lines": 10
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "105C-7875-2009-32C3",
+          "children": [
+            {
+              "kind": "function",
+              "name": "composition::SleepFactsSource::SleepFactsSource",
+              "path": "components/composition/src/sleep_facts_source.cpp",
+              "language": "cpp",
+              "lines": [
+                9,
+                12
+              ],
+              "sha256": "c4bb52a4a34b2a1cc99889285a3a1095fda28db7653966e87f4a1f390f97bc85",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "72BC-FCB7-BD4F-C695",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "composition::SleepFactsSource::read",
+              "path": "components/composition/src/sleep_facts_source.cpp",
+              "language": "cpp",
+              "lines": [
+                15,
+                19
+              ],
+              "sha256": "90a13aac3b31d32e1403a00aab26b7c72775716ebc5944b4de31a91dca0dd930",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 42,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8571-6C3E-E161-9A98",
               "children": []
             }
           ]
@@ -536846,6 +537041,393 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/composition/sleep_facts_source_tests.cpp",
+      "path": "host_tests/composition/sleep_facts_source_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        153
+      ],
+      "sha256": "58dd8f7279dcba150e23f3ceda0708ce6309a8622b8e2ac02989093f22f77597",
+      "metrics": {
+        "length_lines": 141,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5A37-3900-9D92-18B0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "FakeImage",
+          "path": "host_tests/composition/sleep_facts_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            34
+          ],
+          "sha256": "92ab3b8ecbc1ed13e5f504e878becfaaa61eecf313a2d2d3bd7cb834c7e305e5",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0988-4946-C792-DF68",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FakeImage::runningState",
+              "path": "host_tests/composition/sleep_facts_source_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                30
+              ],
+              "sha256": "566dc08f0665996b0d9db084c87cac5c7a6946f6455018722bf328214b585d3c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5227-167A-9BCE-EC87",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "FakeAlarms",
+          "path": "host_tests/composition/sleep_facts_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            50
+          ],
+          "sha256": "07a5e8f3e92c1ea1fa9d0b6ed58588ea3081d18507a5ae5e4d5f5c809327835a",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9548-819E-2C36-C11A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FakeAlarms::nextIn",
+              "path": "host_tests/composition/sleep_facts_source_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                46
+              ],
+              "sha256": "e12e7e0671f8cc0569e3f0646d08a3937ba5d9a5149824ba67630cd02213fefd",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "97EA-E80A-B4B7-6328",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "FactsRig",
+          "path": "host_tests/composition/sleep_facts_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            54,
+            84
+          ],
+          "sha256": "41bda3787e631fef685328154703d0e11911c38514cd680b0b3907c253fe6579",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 1,
+            "length_lines": 30,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "520F-E0B1-CA68-10D5",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FactsRig::round",
+              "path": "host_tests/composition/sleep_facts_source_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                71,
+                83
+              ],
+              "sha256": "2e47bbf5a73373ac196362ee9850cd3f84c6933f772de30abc7e8a31a0566594",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 13,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "58EE-88EF-9D8F-E167",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepFactsSource,TheImageIsConfirmedOnlyWhenValid)",
+          "path": "host_tests/composition/sleep_facts_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            92,
+            100
+          ],
+          "sha256": "88b4587a77e3611531eadc60953c7fd3d6ff404608f2a10063a3c020a61efc44",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EF6E-AD85-A499-813C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepFactsSource,AnUpdateAndAFormatAreSeen)",
+          "path": "host_tests/composition/sleep_facts_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            103,
+            117
+          ],
+          "sha256": "2fcd36fe53497f0dbd7d5589766e3f8b222a8eecee9d227965375465686b4b28",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C34F-ABF0-E8D6-E46C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepFactsSource,BeforeTheFirstRoundThePowerIsUnknown)",
+          "path": "host_tests/composition/sleep_facts_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            120,
+            128
+          ],
+          "sha256": "af922ac2f345713c334349abb20be0c56b902351e1e1c87593644f3971c671b9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6FC4-3F95-D327-8605",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepFactsSource,ThePowerComesFromTheLastRound)",
+          "path": "host_tests/composition/sleep_facts_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            131,
+            144
+          ],
+          "sha256": "321069f4e47aa632ecfa4d8e9a190c6e78ccc64c308d9fac5521f6b5eee14ca0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "39A7-9505-D2B2-5DB5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepFactsSource,TheAlarmIsTheNextThatTurnsTheRadioOn)",
+          "path": "host_tests/composition/sleep_facts_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            147,
+            153
+          ],
+          "sha256": "25734a9a9c0484c8efc0724161b021abc8828c821ee412692eafaea600f73de7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9255-FBD1-3970-B837",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/composition/sleep_fakes.hpp",
       "path": "host_tests/composition/sleep_fakes.hpp",
       "language": "cpp",
@@ -877177,5 +877759,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "84AE-6AFE-8AE0-B49F"
+  "certificate_id": "F8B6-682E-0053-E051"
 }
