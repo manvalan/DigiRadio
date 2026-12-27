@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 6730-127A-C3CA-C226
+// uses-cert: stamp-file GOLD 9F88-751D-C8A9-0657
 /// @file
 /// Changes of the alarm table and what fires when.
 
 #include "svc/alarm_schedule.hpp"
 
+#include <algorithm>
 #include <cstddef>
 #include <expected>
 #include <optional>
@@ -11,68 +12,125 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 39BA-B4EB-AAD2-2B83
-const std::vector<Alarm>& AlarmSchedule::alarms() const noexcept
+// uses-cert: stamp GOLD 6825-3982-9F1B-E0D9
+std::expected<AlarmSchedule, AlarmScheduleError> AlarmSchedule::restore(
+    std::span<const AlarmEntry> entries, AlarmId nextId)
 {
-    return alarms_;
+    if (entries.size() > kMaxAlarms) {
+        return std::unexpected(AlarmScheduleError::Corrupt);
+    }
+    AlarmSchedule schedule;
+    schedule.nextId_ = nextId;
+    for (const AlarmEntry& entry : entries) {
+        if (entry.id >= nextId || schedule.indexOf(entry.id)) {
+            return std::unexpected(AlarmScheduleError::Corrupt);
+        }
+        schedule.entries_.push_back(entry);
+    }
+    return schedule;
 }
 
-// uses-cert: stamp GOLD 1122-EA69-FC21-8E17
-std::expected<void, AlarmScheduleError> AlarmSchedule::add(const Alarm& alarm)
+// uses-cert: stamp GOLD B72F-7100-ACEB-A2CB
+const std::vector<AlarmEntry>& AlarmSchedule::entries() const noexcept
 {
-    if (alarms_.size() >= kMaxAlarms) {
+    return entries_;
+}
+
+// uses-cert: stamp GOLD 982F-5D49-DC8D-E30F
+AlarmId AlarmSchedule::nextId() const noexcept { return nextId_; }
+
+// uses-cert: stamp GOLD A3E5-2B32-7525-C917
+std::expected<void, AlarmScheduleError> AlarmSchedule::add(
+    const Alarm& alarm)
+{
+    // The last identity is never given: nextId could not be above it.
+    if (entries_.size() >= kMaxAlarms || nextId_.value() == kLastAlarmId) {
         return std::unexpected(AlarmScheduleError::Full);
     }
-    alarms_.push_back(alarm);
+    entries_.push_back({nextId_, alarm});
+    nextId_ = *AlarmId::make(nextId_.value() + 1);
     return {};
 }
 
-// uses-cert: stamp GOLD 0015-7358-E90B-1844
-std::expected<void, AlarmScheduleError> AlarmSchedule::removeAt(
-    AlarmPosition position)
+// uses-cert: stamp GOLD 8BA0-85E1-941B-E596
+std::expected<void, AlarmScheduleError> AlarmSchedule::remove(AlarmId id)
 {
-    if (position.value() >= alarms_.size()) {
+    const auto index = indexOf(id);
+    if (!index) {
         return std::unexpected(AlarmScheduleError::NotFound);
     }
-    alarms_.erase(alarms_.begin() +
-                  static_cast<std::ptrdiff_t>(position.value()));
+    entries_.erase(entries_.begin() + static_cast<std::ptrdiff_t>(*index));
     return {};
 }
 
-// uses-cert: stamp GOLD 1981-C3B9-C5CD-4A46
-std::expected<void, AlarmScheduleError> AlarmSchedule::replaceAt(
-    AlarmPosition position, const Alarm& alarm)
+// uses-cert: stamp GOLD 8C15-EC1A-E60D-5302
+std::expected<void, AlarmScheduleError> AlarmSchedule::replace(
+    AlarmId id, const Alarm& alarm)
 {
-    if (position.value() >= alarms_.size()) {
+    const auto index = indexOf(id);
+    if (!index) {
         return std::unexpected(AlarmScheduleError::NotFound);
     }
-    alarms_[position.value()] = alarm;
+    entries_[*index].alarm = alarm;
     return {};
 }
 
-// uses-cert: stamp GOLD 77E1-A15B-DBFB-8B06
-std::optional<AlarmPosition> AlarmSchedule::due(LocalTime now) const
+// uses-cert: stamp GOLD 03AF-06CE-8F3C-A2DB
+std::expected<AlarmSchedule, AlarmScheduleError> AlarmSchedule::replaceAll(
+    std::span<const Alarm> alarms) const
 {
-    for (std::size_t index = 0; index < alarms_.size(); ++index) {
-        if (alarms_[index].timeUntil(now) == core::Delay<core::s>{0}) {
-            // The table holds at most kMaxAlarms: the position is valid.
-            return *AlarmPosition::make(index);
+    if (alarms.size() > kMaxAlarms) {
+        return std::unexpected(AlarmScheduleError::Full);
+    }
+    AlarmSchedule table;
+    table.nextId_ = nextId_;
+    std::vector<AlarmEntry> unmatched = entries_;
+    for (const Alarm& alarm : alarms) {
+        if (const auto kept = table.keepOrAdd(alarm, unmatched); !kept) {
+            return std::unexpected(kept.error());
         }
     }
-    return std::nullopt;
+    return table;
 }
 
-// uses-cert: stamp GOLD F360-C4FC-8773-6F03
-std::optional<NextAlarm> AlarmSchedule::next(LocalTime now) const
+// uses-cert: stamp GOLD F746-E2B8-D595-E62C
+std::optional<AlarmEntry> AlarmSchedule::next(
+    const LocalStamp& now) const
 {
-    std::optional<NextAlarm> soonest;
-    for (std::size_t index = 0; index < alarms_.size(); ++index) {
-        const auto until = alarms_[index].timeUntil(now);
-        if (until && (!soonest || *until < soonest->fromNow)) {
-            soonest = NextAlarm{*AlarmPosition::make(index), *until};
+    std::optional<AlarmEntry> soonest;
+    core::Delay<core::s> least = core::convertTo<core::s>(kOneWeek);
+    for (const AlarmEntry& entry : entries_) {
+        const auto until = entry.alarm.timeUntil(now.time());
+        if (until && *until < least) {
+            soonest.emplace(entry);
+            least = *until;
         }
     }
     return soonest;
+}
+
+// uses-cert: stamp GOLD B182-840E-7C8F-C94D
+std::expected<void, AlarmScheduleError> AlarmSchedule::keepOrAdd(
+    const Alarm& alarm, std::vector<AlarmEntry>& unmatched)
+{
+    const auto same = std::ranges::find(unmatched, alarm, &AlarmEntry::alarm);
+    if (same == unmatched.end()) {
+        return add(alarm);
+    }
+    entries_.push_back(*same);
+    unmatched.erase(same);
+    return {};
+}
+
+// uses-cert: stamp GOLD C32B-F04F-18B1-5792
+std::optional<std::size_t> AlarmSchedule::indexOf(AlarmId id) const
+{
+    for (std::size_t index = 0; index < entries_.size(); ++index) {
+        if (entries_[index].id == id) {
+            return index;
+        }
+    }
+    return std::nullopt;
 }
 
 }  // namespace svc

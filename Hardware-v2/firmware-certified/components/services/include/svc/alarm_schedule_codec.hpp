@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD 1E03-6D5B-562A-1A54
+// uses-cert: stamp-file GOLD 8441-1218-0889-99CD
 /// @file
-/// Stored form of the alarms: version, count, fixed-length records and
-/// CRC-32.
+/// Stored form of the alarms: version, count, next identity, fixed-length
+/// records and CRC-32.
 #pragma once
 
 #include <cstdint>
@@ -17,7 +17,7 @@ namespace svc {
 enum class AlarmBlobError : std::uint8_t { UnknownVersion, Corrupt };
 
 /// Turns the alarms into the bytes that are stored.
-// uses-cert: stamp GOLD 5472-05F0-4171-B31A
+// uses-cert: stamp GOLD 8B27-9806-8B86-9781
 class AlarmScheduleCodec {
 public:
     /// The bytes of the alarms.

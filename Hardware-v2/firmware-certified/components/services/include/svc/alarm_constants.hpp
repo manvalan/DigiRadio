@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 7037-84D2-AA82-4A24
+// uses-cert: stamp-file GOLD 7981-4829-4480-BB80
 /// @file
 /// Limits of the alarms and of the wake-up fade-in.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 
 #include "core/quantity.hpp"
 #include "core/units.hpp"
@@ -16,6 +17,11 @@ namespace svc {
 
 /// Most alarms the radio keeps.
 inline constexpr std::size_t kMaxAlarms = 8;
+
+/// First identity of an alarm, and the largest number one can be.
+inline constexpr std::uint32_t kFirstAlarmId = 1;
+inline constexpr std::uint32_t kLastAlarmId =
+    std::numeric_limits<std::uint32_t>::max();
 
 /// Weekday mask of every day: bit 0 is Monday, bit 6 is Sunday.
 inline constexpr int kAllWeekdaysMask = 0x7F;
@@ -31,25 +37,35 @@ inline constexpr core::Delay<minute> kMaxAlarmDuration{720};
 inline constexpr core::VolumeLevel kAlarmRampStart =
     core::VolumeLevel::fixed(core::Level<core::ddB>{-450});
 
+/// Longest forward jump of the local time whose alarms still fire: the hour
+/// of summer time and one minute.
+inline constexpr core::Delay<core::s> kAlarmMaxLocalGap{3660};
+
 /// Days of a week, and the length of an hour, a day and a week.
 inline constexpr int kDaysPerWeek = 7;
 inline constexpr core::Delay<minute> kOneHour{60};
 inline constexpr core::Delay<minute> kOneDay{1440};
 inline constexpr core::Delay<minute> kOneWeek{kOneDay * kDaysPerWeek};
 
-/// Version written as the first byte of the stored alarms: the volume is in
-/// tenths of a decibel.
-inline constexpr std::uint8_t kAlarmBlobVersion = 2;
+/// Version written as the first byte of the stored alarms: every record
+/// starts with the identity of the alarm and the header holds the next one.
+inline constexpr std::uint8_t kAlarmBlobVersion = 3;
 
-/// The version before it, with the volume in whole decibels in one byte. It
-/// is read and never written.
+/// The versions before it, without identities. The second has the volume in
+/// tenths of a decibel, the first in whole decibels in one byte. Both are
+/// read and never written.
+inline constexpr std::uint8_t kAlarmSecondBlobVersion = 2;
 inline constexpr std::uint8_t kAlarmFirstBlobVersion = 1;
 
-/// Header of the stored alarms: version and number of records. The CRC-32
-/// of all the bytes before it closes the blob.
+/// Header of the stored alarms: version, number of records and, from the
+/// third version, the next identity. The CRC-32 of all the bytes before it
+/// closes the blob.
 inline constexpr std::size_t kAlarmBlobVersionOffset = 0;
 inline constexpr std::size_t kAlarmBlobCountOffset = 1;
-inline constexpr std::size_t kAlarmBlobHeaderBytes = 2;
+inline constexpr std::size_t kAlarmBlobNextIdOffset = 2;
+inline constexpr std::size_t kAlarmOldHeaderBytes = 2;
+inline constexpr std::size_t kAlarmBlobHeaderBytes =
+    kAlarmBlobNextIdOffset + kWordBytes;
 
 /// Offsets inside one record. The station is a stored tuning target behind
 /// a presence flag; the volume is two bytes (see stored_volume.hpp); the two
@@ -68,6 +84,11 @@ inline constexpr std::size_t kAlarmFadeInOffset =
     kAlarmDurationOffset + kWordBytes;
 inline constexpr std::size_t kAlarmRecordBytes =
     kAlarmFadeInOffset + kWordBytes;
+
+/// Bytes of the identity and of a whole record of the written version.
+inline constexpr std::size_t kAlarmIdBytes = kWordBytes;
+inline constexpr std::size_t kAlarmEntryBytes =
+    kAlarmIdBytes + kAlarmRecordBytes;
 
 /// Bytes of a record of the first version: one volume byte less.
 inline constexpr std::size_t kAlarmFirstRecordBytes = kAlarmRecordBytes - 1;
