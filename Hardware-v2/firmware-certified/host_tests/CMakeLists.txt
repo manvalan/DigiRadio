@@ -3974,6 +3974,16 @@ target_include_directories(scan_fm_tests PRIVATE radio_core)
 target_link_libraries(scan_fm_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME scan_fm_tests COMMAND scan_fm_tests)
 
+add_executable(scan_fm_failure_tests radio_core/scan_fm_failure_tests.cpp)
+target_include_directories(scan_fm_failure_tests PRIVATE radio_core)
+target_link_libraries(scan_fm_failure_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_fm_failure_tests COMMAND scan_fm_failure_tests)
+
+add_executable(scan_command_table_tests radio_core/scan_command_table_tests.cpp)
+target_include_directories(scan_command_table_tests PRIVATE radio_core)
+target_link_libraries(scan_command_table_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_command_table_tests COMMAND scan_command_table_tests)
+
 add_executable(scan_dab_tests radio_core/scan_dab_tests.cpp)
 target_include_directories(scan_dab_tests PRIVATE radio_core)
 target_link_libraries(scan_dab_tests PRIVATE radio_core GTest::gtest_main)
@@ -4597,7 +4607,7 @@ add_test(NAME monitor_heartbeat_tests COMMAND monitor_heartbeat_tests)
 
 # ---- composition in main/: the radio resumes by itself ----
 foreach(glue_test resume_after_power resume_steps listener_ports
-    resume_ramp)
+    resume_ramp resume_during_scan)
   add_executable(${glue_test}_tests
     main_glue/${glue_test}_tests.cpp
     ../main/services_wiring.cpp
