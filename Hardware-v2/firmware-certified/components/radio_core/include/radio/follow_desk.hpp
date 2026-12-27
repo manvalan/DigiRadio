@@ -21,7 +21,7 @@
 namespace radio {
 
 /// The steps of following, on the radio task only.
-// uses-cert: stamp GOLD 31F7-CDBB-8AF7-BF41
+// uses-cert: stamp GOLD 4434-BF11-891A-44A6
 class FollowDesk {
 public:
     /// All must outlive the desk.
