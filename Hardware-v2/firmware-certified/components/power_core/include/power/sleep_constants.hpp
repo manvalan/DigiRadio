@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD BC04-B01E-9B96-9B1E
+// uses-cert: stamp-file GOLD 8022-A457-B6E5-DC9F
 /// @file
 /// Times of the light sleep asked by the long press (tasto-lungo-sonno.md).
 #pragma once
 
 #include "core/quantity.hpp"
 #include "core/units.hpp"
+#include "power/listening_constants.hpp"
+#include "power/power_constants.hpp"
+#include "power/power_thresholds_constants.hpp"
 
 namespace power {
 
@@ -17,6 +20,22 @@ constexpr core::Delay<core::s> kAlarmWakeLead{60};
 /// On the battery the radio wakes this often to read the cell again: the
 /// gauge does not alert at the critical charge (agreement with A).
 constexpr core::Delay<core::s> kSleepBatteryRecheck{1800};
+
+/// How long the health says the radio goes to sleep before Wi-Fi and BLE
+/// stop.
+constexpr core::Delay<core::ms> kSleepAnnounce{2000};
+
+/// How long the ordered switch-off may take before the sleep gives up: the
+/// mute, kQuietSettle and the cut of the supplies.
+constexpr core::Delay<core::ms> kSleepCutWait{3000};
+
+/// After a wake by PWR_ALERT or by the recheck, the radio stays up this
+/// long, so that the latch of the battery holds a fresh state: the hold of
+/// a critical battery and one more round of the power task (A).
+constexpr core::Delay<core::ms> kSleepRecheckWait = kBatteryHold + kPowerPoll;
+
+static_assert(kQuietSettle < kSleepCutWait,
+              "the switch-off has time to cut the supplies");
 
 static_assert(kAlarmWakeLead < kSleepBatteryRecheck,
               "the recheck never comes before the lead of an alarm");
