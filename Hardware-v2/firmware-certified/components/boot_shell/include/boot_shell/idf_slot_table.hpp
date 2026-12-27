@@ -23,7 +23,7 @@ namespace boot_shell {
 ///
 /// Several tasks share one table (start, confirm, HTTP, BLE). The scanner
 /// and the block buffer are shared too, so one describe() runs at a time.
-// uses-cert: stamp GOLD 80F2-CD77-D040-23B7
+// uses-cert: stamp GOLD C709-7E1E-3810-54AB
 class IdfSlotTable final : public boot::ISlotTable {
 public:
     /// Describes the slots through the given OTA seam, which must outlive
