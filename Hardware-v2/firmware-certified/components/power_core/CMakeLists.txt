@@ -5,6 +5,7 @@ idf_component_register(SRCS "src/charge_limit.cpp" "src/bq25896.cpp"
         "src/charger_status.cpp" "src/fault_hold.cpp"
         "src/charger_measurements.cpp" "src/max17048.cpp"
         "src/max17048_register_io.cpp" "src/power_alert.cpp"
+        "src/sleep_plan.cpp"
         "src/power_monitor.cpp" "src/ota_power_guard.cpp"
         "src/power_status_cell.cpp"
         "src/external_power.cpp"
@@ -18,4 +19,4 @@ idf_component_register(SRCS "src/charge_limit.cpp" "src/bq25896.cpp"
         "src/idle_off.cpp" "src/electrical_history.cpp"
         "src/history_cell.cpp" "src/history_sampler.cpp"
         "src/status_fanout.cpp" "src/drain_estimate.cpp" "src/board_loads.cpp"
-    INCLUDE_DIRS "include" REQUIRES platform_core boot_core)
+    INCLUDE_DIRS "include" REQUIRES platform_core boot_core storage_core)

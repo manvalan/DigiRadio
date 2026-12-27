@@ -1273,6 +1273,7 @@ add_library(power_core
   ../components/power_core/src/power_monitor.cpp
   ../components/power_core/src/power_status_cell.cpp
   ../components/power_core/src/external_power.cpp
+  ../components/power_core/src/sleep_plan.cpp
   ../components/power_core/src/power_health.cpp
   ../components/power_core/src/ota_power_guard.cpp
   ../components/power_core/src/power_boot.cpp
@@ -1294,7 +1295,7 @@ add_library(power_core
   ../components/power_core/src/board_loads.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
-target_link_libraries(power_core PUBLIC platform_core boot_core)
+target_link_libraries(power_core PUBLIC platform_core boot_core storage_core)
 
 add_executable(bq25896_registers_tests
   power_core/bq25896_registers_tests.cpp)
@@ -1397,6 +1398,11 @@ add_executable(external_power_tests power_core/external_power_tests.cpp)
 target_link_libraries(external_power_tests PRIVATE power_core
   GTest::gtest_main)
 add_test(NAME external_power_tests COMMAND external_power_tests)
+
+add_executable(sleep_plan_tests power_core/sleep_plan_tests.cpp)
+target_link_libraries(sleep_plan_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME sleep_plan_tests COMMAND sleep_plan_tests)
 
 add_executable(power_health_tests power_core/power_health_tests.cpp)
 target_include_directories(power_health_tests PRIVATE platform_core net_api)
