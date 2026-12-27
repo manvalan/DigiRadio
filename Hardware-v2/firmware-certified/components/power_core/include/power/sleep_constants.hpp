@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 8022-A457-B6E5-DC9F
+// uses-cert: stamp-file GOLD 3623-9F5D-12FA-5CC2
 /// @file
 /// Times of the light sleep asked by the long press (tasto-lungo-sonno.md).
 #pragma once
 
+#include "boot/boot_constants.hpp"
 #include "core/quantity.hpp"
 #include "core/units.hpp"
 #include "power/listening_constants.hpp"
@@ -33,6 +34,26 @@ constexpr core::Delay<core::ms> kSleepCutWait{3000};
 /// long, so that the latch of the battery holds a fresh state: the hold of
 /// a critical battery and one more round of the power task (A).
 constexpr core::Delay<core::ms> kSleepRecheckWait = kBatteryHold + kPowerPoll;
+
+/// How long the owner of BLE may take to stop it: two periods of its task
+/// and the stop of the stack (B; provisional until his plan fixes it).
+constexpr core::Delay<core::ms> kBlePauseWait{2500};
+
+/// How long the owner of the network may take to stop Wi-Fi and the setup
+/// access point (provisional until B's plan fixes it).
+constexpr core::Delay<core::ms> kNetworkPauseWait{1500};
+
+/// How often a requested pause is looked at.
+constexpr core::Delay<core::ms> kPausePoll{100};
+
+/// The declared longest time from the end of the switch-off to the sleep.
+constexpr core::Delay<core::ms> kSleepPrepareLimit{4000};
+
+static_assert(kBlePauseWait + kNetworkPauseWait <= kSleepPrepareLimit,
+              "both pauses fit in the declared time of the prepare");
+
+static_assert(kSleepPrepareLimit < boot::kHeartbeatTimeout,
+              "the prepare never starves the heartbeat of the loop");
 
 static_assert(kQuietSettle < kSleepCutWait,
               "the switch-off has time to cut the supplies");

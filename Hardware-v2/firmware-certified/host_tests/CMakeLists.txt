@@ -4874,7 +4874,8 @@ target_sources(composition PRIVATE
   ../components/composition/src/sleep_off.cpp
   ../components/composition/src/idle_off_keeper.cpp
   ../components/composition/src/sleep_coordinator.cpp
-  ../components/composition/src/sleep_facts_source.cpp)
+  ../components/composition/src/sleep_facts_source.cpp
+  ../components/composition/src/pausing_sleep_port.cpp)
 target_link_libraries(composition PUBLIC compose_lib)
 add_executable(listen_starter_tests composition/listen_starter_tests.cpp
   composition/stop_hold_tests.cpp)
@@ -5249,6 +5250,14 @@ target_include_directories(sleep_facts_source_tests PRIVATE
 target_link_libraries(sleep_facts_source_tests PRIVATE composition
   svc_alarms GTest::gtest_main)
 add_test(NAME sleep_facts_source_tests COMMAND sleep_facts_source_tests)
+
+add_executable(pausing_sleep_port_tests
+  composition/pausing_sleep_port_tests.cpp)
+target_include_directories(pausing_sleep_port_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(pausing_sleep_port_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME pausing_sleep_port_tests COMMAND pausing_sleep_port_tests)
 
 # The interrupt of the BOOT button over its seam, the test as interrupt.
 target_sources(boot_shell_logic PRIVATE
