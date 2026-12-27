@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8881-CF5F-B3DA-A73F
+// uses-cert: stamp-file GOLD 66CC-F44F-18AB-2A6D
 /// @file
 /// The collection of the FM stations of the whole band.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "radio/adjacent_merge.hpp"
+#include "radio/fm_constants.hpp"
 #include "radio/fm_seek_link.hpp"
 #include "radio/scan_job.hpp"
 #include "radio/scan_skips.hpp"
@@ -17,7 +18,7 @@ namespace radio {
 /// what it has, when the budget ends. A command the chip refuses skips its
 /// channel (ScanSkips); the limit of refusals in a row fails the job, with
 /// what it listed kept.
-// uses-cert: stamp GOLD 0228-0B8A-501F-927E
+// uses-cert: stamp GOLD 6AAE-09AB-27E2-1157
 class FmHitJob final : public IScanJob {
 public:
     /// The context must outlive the job.
@@ -49,7 +50,7 @@ private:
     void consider(const FmSignal& signal);
 
     /// Skips the channel of a refused command; ends the job at the limit.
-    [[nodiscard]] StepStatus skip();
+    [[nodiscard]] StepStatus skip(std::uint8_t command, RadioError error);
 
     /// Publishes what is held back and ends with this answer.
     [[nodiscard]] StepStatus end(ScanStep how);
@@ -59,6 +60,8 @@ private:
     ScanBudget budget_;
     AdjacentMerge merge_{};
     ScanSkips skips_{};
+    /// The last channel looked at, where the next seek starts.
+    core::Frequency<core::kHz> at_{kFmBandBottomKhz};
     Phase phase_ = Phase::Bottom;
 };
 

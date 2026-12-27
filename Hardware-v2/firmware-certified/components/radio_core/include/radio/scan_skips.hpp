@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 03CB-9B7E-BBD3-EDDB
+// uses-cert: stamp-file GOLD A448-BBE5-C8B0-3132
 /// @file
 /// The channels a scan job skips because the chip refused a command.
 #pragma once
 
 #include <cstddef>
+#include <optional>
 
 #include "radio/scan_types.hpp"
 
@@ -12,15 +13,16 @@ namespace radio {
 /// Counts the channels skipped and the refusals in a row. A refused
 /// channel is skipped; kScanFailuresInARow refusals with no channel read
 /// between them end the job, and so does a job that read none at all.
-// uses-cert: stamp GOLD C934-2367-12B6-D701
+// uses-cert: stamp GOLD EEBD-89C5-90B7-29AA
 class ScanSkips {
 public:
     /// A channel was read: the refusals in a row start again.
     void noteRead() noexcept;
 
-    /// The chip refused a command on a channel, which is skipped. Failed at
-    /// the limit of refusals in a row, Continue before.
-    [[nodiscard]] StepStatus noteRefusal() noexcept;
+    /// The chip refused a command on a channel, which is skipped; it is
+    /// the last fault. Failed at the limit of refusals in a row, Continue
+    /// before.
+    [[nodiscard]] StepStatus noteRefusal(const ScanFault& fault) noexcept;
 
     /// How the job ends when it would end so: Done turns Failed when
     /// channels were skipped and none was read.
@@ -29,10 +31,14 @@ public:
     /// The channels skipped so far.
     [[nodiscard]] std::size_t skipped() const noexcept;
 
+    /// The last refusal, if any.
+    [[nodiscard]] std::optional<ScanFault> lastFault() const noexcept;
+
 private:
     std::size_t read_ = 0;
     std::size_t skipped_ = 0;
     std::size_t inARow_ = 0;
+    std::optional<ScanFault> last_{};
 };
 
 }  // namespace radio

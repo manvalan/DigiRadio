@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 309D-F328-3E62-7C2D
+// uses-cert: stamp-file GOLD 0B1E-0642-AA5B-F0E2
 /// @file
 /// The two passes.
 
@@ -29,7 +29,7 @@ void FmScanJob::abort() noexcept
     names_.abort();
 }
 
-// uses-cert: stamp GOLD 2DAD-39E8-A641-263F
+// uses-cert: stamp GOLD 71E6-C5FE-34AF-E0DF
 ScanTally FmScanJob::tally() const noexcept
 {
     if (pass_ == Pass::Stations) {
@@ -37,7 +37,11 @@ ScanTally FmScanJob::tally() const noexcept
     }
     // The skips of the first pass count in the end of the scan too.
     ScanTally both = names_.tally();
-    both.skipped += hits_.tally().skipped;
+    const ScanTally first = hits_.tally();
+    both.skipped += first.skipped;
+    if (!both.fault) {
+        both.fault = first.fault;
+    }
     return both;
 }
 
