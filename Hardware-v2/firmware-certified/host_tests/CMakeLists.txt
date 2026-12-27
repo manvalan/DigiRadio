@@ -3990,6 +3990,11 @@ target_include_directories(fm_scan_skip_tests PRIVATE radio_core)
 target_link_libraries(fm_scan_skip_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME fm_scan_skip_tests COMMAND fm_scan_skip_tests)
 
+add_executable(scan_takeover_tests radio_core/scan_takeover_tests.cpp)
+target_include_directories(scan_takeover_tests PRIVATE radio_core)
+target_link_libraries(scan_takeover_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_takeover_tests COMMAND scan_takeover_tests)
+
 add_executable(scan_dab_tests radio_core/scan_dab_tests.cpp)
 target_include_directories(scan_dab_tests PRIVATE radio_core)
 target_link_libraries(scan_dab_tests PRIVATE radio_core GTest::gtest_main)
