@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7E7-62D9-3E63-A63A
+// uses-cert: stamp-file GOLD 7F3E-D6FE-9E73-F9E3
 /// @file
 /// Host tests of the trial port over the queue of the radio task.
 
@@ -41,6 +41,16 @@ radio_api_test::Submitted answerOf(radio::ChipAnswer answer,
 radio_api_test::Submitted answerOf(radio::ChipAnswer answer)
 {
     return answerOf(answer, radio::RadioStatus{});
+}
+
+/// An answer of a command that worked, with this word, chip in DAB.
+// uses-cert: stamp GOLD C269-E2D4-1DA0-755E
+radio_api_test::Submitted dabAnswerOf(std::uint16_t word)
+{
+    radio::CommandStatus status{radio::RadioStatus{}, {}};
+    status.health.chip.band = radio::Band::Dab;
+    status.property = radio::ChipAnswer(word);
+    return status;
 }
 
 }  // namespace
@@ -150,4 +160,80 @@ TEST(TrialAdapter, SignalCarriesFastDetect)
     EXPECT_FALSE(signal->fm.has_value());
     EXPECT_TRUE(std::holds_alternative<radio::command::Refresh>(
         rig.queue.commands.front()));
+}
+
+/// A write while the chip runs DAB is kept for DAB.
+// uses-cert: stamp GOLD ADEB-FB04-D032-F8F0
+TEST(TrialAdapter, DabWriteIsKeptForDab)
+{
+    AdapterRig rig;
+    rig.queue.answers.push_back(dabAnswerOf(trial_test::kWord));
+    const auto written =
+        rig.adapter.write({trial_test::kFreeAddress, trial_test::kWord});
+    ASSERT_TRUE(written.has_value());
+    EXPECT_EQ(written->band, api::TunerBand::Dab);
+    EXPECT_EQ(rig.adapter.state().dab.count, 1U);
+    EXPECT_EQ(rig.adapter.state().fm.count, 0U);
+}
+
+/// A radio that answered no word is Unavailable, never a word of zero.
+// uses-cert: stamp GOLD 43FF-921D-7E33-7B57
+TEST(TrialAdapter, MissingWordIsUnavailable)
+{
+    AdapterRig rig;
+    rig.queue.answers.push_back(radio::CommandStatus{{}, {}});
+    const auto read = rig.adapter.read(trial_test::kFreeAddress);
+    ASSERT_FALSE(read.has_value());
+    EXPECT_EQ(std::get<api::PortFailure>(read.error()),
+              api::PortFailure::Unavailable);
+}
+
+/// SNR and CNR keep their places and a valid DAB lock reads valid.
+// uses-cert: stamp GOLD D021-24BB-693C-6F27
+TEST(TrialAdapter, DabSignalKeepsEveryField)
+{
+    AdapterRig rig;
+    radio::CommandStatus refreshed{{}, {}};
+    radio::DabSignal dab{};
+    dab.levels.snr = core::Level<core::dB>{trial_test::kSignalSnr};
+    dab.levels.cnr = core::Level<core::dB>{trial_test::kSignalCnr};
+    dab.lock.validity = radio::SignalValidity::Valid;
+    refreshed.health.dab = dab;
+    rig.queue.answers.push_back(refreshed);
+    const auto signal = rig.adapter.signal();
+    ASSERT_TRUE(signal.has_value() && signal->dab.has_value());
+    EXPECT_EQ(signal->dab->levels.snr, trial_test::kSignalSnr);
+    EXPECT_EQ(signal->dab->levels.cnr, trial_test::kSignalCnr);
+    EXPECT_TRUE(signal->dab->lock.valid);
+}
+
+/// A DAB lock the chip holds invalid reads invalid.
+// uses-cert: stamp GOLD 2DCA-F19D-14FE-7548
+TEST(TrialAdapter, InvalidDabSignalReadsInvalid)
+{
+    AdapterRig rig;
+    radio::CommandStatus refreshed{{}, {}};
+    radio::DabSignal dab{};
+    dab.lock.validity = radio::SignalValidity::Invalid;
+    refreshed.health.dab = dab;
+    rig.queue.answers.push_back(refreshed);
+    const auto signal = rig.adapter.signal();
+    ASSERT_TRUE(signal.has_value() && signal->dab.has_value());
+    EXPECT_FALSE(signal->dab->lock.valid);
+}
+
+/// The FM signal carries its offset and its validity.
+// uses-cert: stamp GOLD CC15-088B-D981-DF98
+TEST(TrialAdapter, FmSignalKeepsOffsetAndValidity)
+{
+    AdapterRig rig;
+    radio::CommandStatus refreshed{{}, {}};
+    radio::FmSignal fm{};
+    fm.freqOffset = core::Deviation<core::ppm>{trial_test::kFreqOffset};
+    refreshed.health.fm = fm;
+    rig.queue.answers.push_back(refreshed);
+    const auto signal = rig.adapter.signal();
+    ASSERT_TRUE(signal.has_value() && signal->fm.has_value());
+    EXPECT_EQ(signal->fm->freqOffset, trial_test::kFreqOffset);
+    EXPECT_FALSE(signal->fm->valid);
 }

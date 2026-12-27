@@ -1,6 +1,8 @@
-// uses-cert: stamp-file GOLD 8AAF-2B16-A88A-7B86
+// uses-cert: stamp-file GOLD 7E46-7850-FF0C-95DA
 /// @file
 /// Host tests of the reading of DAB_DIGRAD_STATUS.
+
+#include <span>
 
 #include <gtest/gtest.h>
 
@@ -64,5 +66,15 @@ TEST(DabSignal, readsFastDetectWhenThere)
     EXPECT_EQ(signalOf(radio_test::kFullDigradReply).lock.fastDetect,
               radio_test::kFastDetect);
     EXPECT_EQ(signalOf(radio_test::kDigradReply).lock.fastDetect,
+              std::nullopt);
+}
+
+/// A reply that ends just before FAST_DECT has none, even when the byte
+/// after it in memory would read as one.
+// uses-cert: stamp GOLD DCC8-48BD-AE19-F361
+TEST(DabSignal, replyEndingBeforeFastDetectHasNone)
+{
+    const std::span<const std::uint8_t> full{radio_test::kFullDigradReply};
+    EXPECT_EQ(signalOf(full.first(full.size() - 1)).lock.fastDetect,
               std::nullopt);
 }

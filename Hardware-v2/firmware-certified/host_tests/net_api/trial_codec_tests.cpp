@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1EC0-6268-7764-9FC0
+// uses-cert: stamp-file GOLD 1CA9-12F8-5FF1-0D23
 /// @file
 /// Host tests of the queries, bodies and answers of the trial routes.
 
@@ -80,4 +80,17 @@ TEST(TrialCodec, WritesTheSignal)
     signal.dab->lock.fastDetect = trial_api_test::kFastDetect;
     EXPECT_EQ(api::serializeTrialSignal(signal),
               trial_api_test::kDabSignalAnswer);
+}
+
+/// Both bands are written, with the FIB errors and the FM offset.
+// uses-cert: stamp GOLD B204-3F6A-FED8-F15F
+TEST(TrialCodec, WritesBothSignals)
+{
+    api::TrialSignal signal;
+    signal.dab = api::TrialDabSignal{};
+    signal.dab->fic.fibErrors = trial_api_test::kFibErrors;
+    signal.fm = api::TrialFmSignal{};
+    signal.fm->freqOffset = trial_api_test::kFreqOffset;
+    EXPECT_EQ(api::serializeTrialSignal(signal),
+              trial_api_test::kBothSignalsAnswer);
 }

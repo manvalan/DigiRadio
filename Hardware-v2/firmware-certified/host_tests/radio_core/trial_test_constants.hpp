@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A84-C3A9-9290-D1FF
+// uses-cert: stamp-file GOLD 9407-4299-5C81-5CA6
 /// @file
 /// Bytes and values of the tests of the trial image of the Si4684. Data
 /// only.
@@ -49,6 +49,7 @@ constexpr std::array<std::uint8_t, 6> kShortReply{0x00, 0x80, 0x00, 0x00,
 /// Opcodes the fake chip is told to answer.
 constexpr std::uint8_t kSetPropertyOp = 0x13;
 constexpr std::uint8_t kGetPropertyOp = 0x14;
+constexpr std::uint8_t kTestGetRssiOp = 0xE5;
 
 /// A reply of the chip with CTS and nothing else, lead-in byte first.
 constexpr std::array<std::uint8_t, 5> kAcceptedReply{0x00, 0x80, 0x00,
@@ -63,5 +64,12 @@ constexpr std::uint8_t kFastDetect = 7;
 
 /// First address of a run of free ones, to fill a band.
 constexpr std::uint16_t kFillFrom = 0x7100;
+
+/// SNR and CNR told apart, in dB.
+constexpr std::int16_t kSignalSnr = 11;
+constexpr std::int16_t kSignalCnr = 23;
+
+/// A carrier offset of an FM channel, in ppm.
+constexpr std::int32_t kFreqOffset = -9;
 
 }  // namespace trial_test
