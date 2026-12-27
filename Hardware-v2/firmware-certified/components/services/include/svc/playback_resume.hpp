@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D93A-7391-4222-776E
+// uses-cert: stamp-file GOLD EE0A-B9E1-3F6D-F3BC
 /// @file
 /// Brings volume, source and station back at every switch-on of the analog
 /// supply.
@@ -38,7 +38,7 @@ struct ResumePorts {
 /// Applies the start-up volume, then lets the source unmute, starts the
 /// climb back to the saved volume and tunes. While volume or source fail,
 /// the station is still tuned once: the radio does not wait for the DSP.
-// uses-cert: stamp GOLD E78C-91B8-2BE8-6ABF
+// uses-cert: stamp GOLD C212-F876-30C6-3FCE
 class PlaybackResume final : public IResumeStatus {
 public:
     /// The ports must outlive this.
@@ -66,9 +66,6 @@ private:
 
     /// The start-up volume first; only then the source, which unmutes.
     [[nodiscard]] std::expected<void, ResumeError> restoreSource();
-
-    /// Writes the start-up volume alone, after a power-up by an alarm.
-    [[nodiscard]] std::expected<void, ResumeError> restoreStartupVolume();
 
     /// Selects the source, or the last radio when it is unavailable.
     [[nodiscard]] std::expected<void, SourceResumeError> selectSource(

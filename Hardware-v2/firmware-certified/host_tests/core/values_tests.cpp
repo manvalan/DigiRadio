@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 1114-9E4E-883C-9050
+// uses-cert: stamp-file GOLD C588-D23B-7B44-5E20
 /// @file
 /// Host tests of the power epoch, the bounded identifiers and the volumes.
 
 #include <algorithm>
 #include <cstdint>
 #include <type_traits>
+#include <vector>
 
 #include <gtest/gtest.h>
 
@@ -155,4 +156,23 @@ TEST(PowerEpoch, SaysWhetherAnAlarmCausedThePowerUp)
     EXPECT_EQ(byAlarm.next().poweredBy(), core::PoweredBy::Other);
     EXPECT_NE(byAlarm, PowerEpoch::first().next());
     EXPECT_NE(byAlarm, PowerEpoch::first());
+}
+
+/// The cause takes no step from the count: every power-up, whoever caused
+/// it, is a new epoch, and the same count with another cause is another.
+// uses-cert: stamp GOLD E70B-6BF1-C9CC-F85C
+TEST(PowerEpoch, TheCauseTakesNoStepFromTheCount)
+{
+    std::vector<PowerEpoch> seen{PowerEpoch::first()};
+    for (int step = 0; step < core_test::kEpochSteps; ++step) {
+        const auto cause = step % 2 == 0 ? core::PoweredBy::Alarm
+                                         : core::PoweredBy::Other;
+        seen.push_back(seen.back().next(cause));
+        EXPECT_EQ(seen.back().poweredBy(), cause);
+    }
+    for (std::size_t later = 1; later < seen.size(); ++later) {
+        EXPECT_EQ(std::ranges::count(seen, seen[later]), 1);
+    }
+    EXPECT_NE(PowerEpoch::first().next(core::PoweredBy::Alarm),
+              PowerEpoch::first().next(core::PoweredBy::Other));
 }

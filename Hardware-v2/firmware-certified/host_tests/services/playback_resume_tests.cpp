@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB42-3C61-2F9D-E785
+// uses-cert: stamp-file GOLD 9AAE-DE41-6CC0-0048
 /// @file
 /// Tests of the restore at every switch-on of the analog supply.
 
@@ -334,11 +334,12 @@ TEST(PlaybackResume, ANewSwitchOnTriesAGivenUpStationAgain)
 
 }  // namespace
 
-/// A power-up an alarm caused: the alarm plays its own source and station,
-/// so only the start-up volume is written, which the selector waits for
-/// (condition 11 of sveglie-timer-ora.md, addition of 27/12).
-// uses-cert: stamp GOLD 9245-9E6B-864D-4C5F
-TEST(PlaybackResume, AnAlarmPowerUpOnlyTakesTheStartUpVolume)
+/// A power-up an alarm caused: volume, source and station are the alarm's,
+/// so the restore writes nothing, not even the start-up volume, which could
+/// land above the alarm's climb (condition 11 of sveglie-timer-ora.md; D's
+/// R1 on PR 350).
+// uses-cert: stamp GOLD BC23-6523-6686-6B91
+TEST(PlaybackResume, AnAlarmPowerUpWritesNothing)
 {
     Rig rig;
     choose(rig, svc_test::kQuietVolumeDb);
@@ -348,29 +349,27 @@ TEST(PlaybackResume, AnAlarmPowerUpOnlyTakesTheStartUpVolume)
     EXPECT_TRUE(rig.resume.step(svc_test::kBoot));
 
     EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Done);
-    EXPECT_EQ(rig.board.script().log,
-              Log{volumeCall(svc_test::kQuietVolumeDb)});
+    EXPECT_TRUE(rig.board.script().log.empty());
 }
 
-/// A failed start-up volume after an alarm power-up is tried again, and
-/// still nothing else is asked.
-// uses-cert: stamp GOLD F17D-D7EA-27B6-C4F6
-TEST(PlaybackResume, AnAlarmPowerUpRetriesOnlyTheVolume)
+/// With the DSP still busy at the alarm's power-up, no later round writes
+/// the start-up volume either, after the alarm has set its own.
+// uses-cert: stamp GOLD 1B1A-A18F-BF30-A9E7
+TEST(PlaybackResume, AnAlarmPowerUpNeverWritesTheVolumeLater)
 {
     Rig rig;
     choose(rig, svc_test::kQuietVolumeDb);
     rig.board.script().epoch =
         core::PowerEpoch::first().next(core::PoweredBy::Alarm);
     rig.board.script().volumeFailure = svc::VolumeError::Failed;
-    expectFailure(rig, svc_test::kBoot, svc::ResumeError::Volume);
+    EXPECT_TRUE(rig.resume.step(svc_test::kBoot));
     rig.board.script().volumeFailure.reset();
 
     EXPECT_TRUE(rig.resume.step(kRetry));
+    EXPECT_TRUE(rig.resume.step(kRetry + svc::kResumeRetry));
 
     EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Done);
-    EXPECT_EQ(rig.board.script().log,
-              (Log{volumeCall(svc_test::kQuietVolumeDb),
-                   volumeCall(svc_test::kQuietVolumeDb)}));
+    EXPECT_TRUE(rig.board.script().log.empty());
 }
 
 /// A person powering the radio right after an alarm did gets the whole

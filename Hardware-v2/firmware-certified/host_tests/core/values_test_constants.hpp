@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45C9-6DBF-6327-BAC0
+// uses-cert: stamp-file GOLD 4178-3FD3-BB4D-ADE5
 /// @file
 /// Values used only by the tests of the common values and identifiers.
 #pragma once
@@ -7,6 +7,9 @@
 #include <cstdint>
 
 namespace core_test {
+
+/// Power-ups in a row, alternating alarm and person.
+constexpr int kEpochSteps = 64;
 
 /// Last OTA slot and the first number past it.
 constexpr std::uint8_t kLastSlot = 1;

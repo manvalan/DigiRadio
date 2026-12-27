@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF21-8A38-F549-7468
+// uses-cert: stamp-file GOLD 3245-6B1B-A5FA-416B
 /// @file
 /// The alignment of the source, after the restore.
 
@@ -13,12 +13,11 @@ SourceSyncJob::SourceSyncJob(svc::SourceSelector& selector,
 {
 }
 
-// uses-cert: stamp GOLD C781-9473-B8AA-A7AC
+// uses-cert: stamp GOLD 3608-21FC-E0ED-404C
 void SourceSyncJob::tick(core::Instant<core::ms> /*now*/)
 {
     const svc::ResumeStage stage = resume_.stage();
     if (stage == svc::ResumeStage::WaitingAnalog ||
-        stage == svc::ResumeStage::StartupVolume ||
         stage == svc::ResumeStage::Source) {
         route_ = RouteView::Pending;
         return;
