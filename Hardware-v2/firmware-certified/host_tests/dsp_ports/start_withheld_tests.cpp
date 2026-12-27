@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9896-07C2-B769-5FD8
+// uses-cert: stamp-file GOLD FD0D-3738-B2F3-EE79
 /// @file
 /// A stored sound with an input open that may not be used, from its record
 /// through the DSP task on a fake chip and back to the keeper.
@@ -6,6 +6,7 @@
 #include <gtest/gtest.h>
 
 #include <string>
+#include <utility>
 
 #include "api/scene_mixer_codec.hpp"
 #include "dsp/factory_presets.hpp"
@@ -38,7 +39,7 @@ mixer::MixScene radioAndBluetooth()
 }
 
 /// A radio started from a record of that scene, the module sending sound.
-// uses-cert: stamp GOLD 8BEC-7438-4333-D1E4
+// uses-cert: stamp GOLD E14B-9F1D-E1C6-1440
 struct StartedFromRecord {
     // uses-cert: stamp GOLD 44FE-55AB-C8CE-A970
     explicit StartedFromRecord(const dsp::ActiveScene& scene =
@@ -95,6 +96,18 @@ struct StartedFromRecord {
             {{bench.mailbox, bench.snapshot}, speaker, records.scenes,
              inputs}};
         return mixing.view();
+    }
+
+    /// The active scene as GET of the mixer and GET of the scenes answer
+    /// it now, in that order.
+    // uses-cert: stamp GOLD 7359-2DEE-5F48-23E5
+    std::pair<api::ActiveScene, api::ActiveScene> activeOnBothRoutes()
+    {
+        dsp_ports::test::FakeSpeaker speaker;
+        const dsp_ports::SceneMixerAdapter mixing{
+            {{bench.mailbox, bench.snapshot}, speaker, records.scenes,
+             inputs}};
+        return {mixing.view().active, mixing.scenes().active};
     }
 
     station_test::FakeKeyValueStore store;
@@ -257,4 +270,42 @@ TEST(StartWithheld, AStoredSceneWithoutANameIsShownAsCustom)
     StartedFromRecord rig;
 
     EXPECT_EQ(rig.shown().active, std::nullopt);
+}
+
+/// With an input kept closed both routes say the stored scene is active.
+// uses-cert: stamp GOLD 7D29-948B-D1E3-CF8D
+TEST(StartWithheld, BothRoutesNameTheStoredSceneWhileAnInputIsWithheld)
+{
+    const mixer::SceneId named{mixer::FactoryScene::Bluetooth};
+    StartedFromRecord rig{dsp::ActiveScene{named}};
+
+    const auto [mixerActive, shelfActive] = rig.activeOnBothRoutes();
+
+    EXPECT_EQ(mixerActive, named);
+    EXPECT_EQ(shelfActive, mixerActive);
+}
+
+/// With nothing kept closed the two routes say the same too.
+// uses-cert: stamp GOLD 74D4-149F-D95F-466B
+TEST(StartWithheld, BothRoutesNameTheSceneThatPlays)
+{
+    const mixer::SceneId named{mixer::FactoryScene::WebRadio};
+    StartedFromRecord rig{dsp::ActiveScene{named}};
+
+    const auto [mixerActive, shelfActive] = rig.activeOnBothRoutes();
+
+    EXPECT_EQ(mixerActive, named);
+    EXPECT_EQ(shelfActive, mixerActive);
+}
+
+/// A scene stored without a name is custom on both routes.
+// uses-cert: stamp GOLD 49ED-7CB0-07AD-73AB
+TEST(StartWithheld, BothRoutesSayCustomForASceneStoredWithoutAName)
+{
+    StartedFromRecord rig;
+
+    const auto [mixerActive, shelfActive] = rig.activeOnBothRoutes();
+
+    EXPECT_EQ(mixerActive, std::nullopt);
+    EXPECT_EQ(shelfActive, mixerActive);
 }
