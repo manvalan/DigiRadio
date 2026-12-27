@@ -5431,3 +5431,14 @@ foreach(stream_test byte_ring start_gate)
     GTest::gtest_main Threads::Threads)
   add_test(NAME ${stream_test}_tests COMMAND ${stream_test}_tests)
 endforeach()
+
+# The resampler to 48 kHz and the estimate of the drift.
+target_sources(stream_core PRIVATE
+  ../components/stream_core/src/resampler.cpp
+  ../components/stream_core/src/drift_trim.cpp)
+foreach(stream_test resampler drift_trim)
+  add_executable(${stream_test}_tests stream_core/${stream_test}_tests.cpp)
+  target_link_libraries(${stream_test}_tests PRIVATE stream_core
+    GTest::gtest_main)
+  add_test(NAME ${stream_test}_tests COMMAND ${stream_test}_tests)
+endforeach()

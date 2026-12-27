@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AFF-6E6C-BFAB-17F1
+// uses-cert: stamp-file GOLD B8A4-220C-9FBE-0050
 /// @file
 /// Values of the tests of the streams.
 #pragma once
@@ -126,5 +126,61 @@ constexpr core::Delay<core::ms> kBeforeStartTimeout{2999};
 constexpr core::Delay<core::ms> kAtStartTimeout{3000};
 constexpr core::Delay<core::ms> kAfterStartTimeout{3001};
 constexpr core::Delay<core::ms> kNoTime{0};
+
+/// The tone of the resampler tests.
+constexpr double kToneHz = 1000.0;
+constexpr double kToneAmplitude = 30000.0;
+
+/// The largest error allowed on the tone, in steps of 16 bits, about -84 dB
+/// below it: a cubic Hermite errs by 0.008 * w^3 * A (0.7 steps here), and
+/// the rounding of input and output adds less than one step more.
+constexpr int kToneErrorSteps = 2;
+
+/// Output frames skipped at the start, where the past is still silence.
+constexpr std::size_t kSettlingFrames = 4;
+
+/// Rates of the resampler tests.
+constexpr core::Frequency<core::Hz> kCdRate{44100};
+constexpr core::Frequency<core::Hz> kDspRate{48000};
+
+/// Frames of one second of output, and room for the output of the tests.
+constexpr std::size_t kOneSecondFrames = 48000;
+constexpr std::size_t kRoomFrames = 1000;
+
+/// A signal that visits the whole range of 16 bits.
+constexpr std::size_t kScramble = 7919;
+constexpr std::size_t kSignalFrames = 4800;
+
+/// Frames the output is behind the input at the end of a stream.
+constexpr std::size_t kHeldFrames = 2;
+
+/// Uneven pieces of input and output, in frames.
+constexpr auto kInputPieces = std::to_array<std::size_t>({1, 7, 441, 13});
+constexpr auto kOutputPieces = std::to_array<std::size_t>({5, 1, 320});
+
+/// Ten seconds at 48 kHz, and the output a trim of 500 ppm adds or takes.
+constexpr std::size_t kTrimFrames = 480000;
+constexpr std::size_t kTrimmedMore = 480240;
+constexpr std::size_t kTrimmedLess = 479760;
+constexpr std::size_t kCountSlack = 3;
+
+/// Largest step between two output frames of the tone, trim or not: the
+/// slope of the tone, 30000 * 2 * pi * 1000 / 48000, and the rounding.
+constexpr int kLargestToneStep = 3930;
+
+/// The drift: the target of the whole ring and levels around it.
+constexpr core::Size<core::bytes> kTargetLevel{131072};
+constexpr core::Size<core::bytes> kLowLevel{65536};
+constexpr core::Size<core::bytes> kHighLevel{196608};
+constexpr core::Deviation<core::ppm> kNoDrift{0};
+constexpr core::Deviation<core::ppm> kOneStep{10};
+constexpr core::Deviation<core::ppm> kOneStepBack{-10};
+constexpr core::Deviation<core::ppm> kHalfLimit{250};
+constexpr core::Delay<core::ms> kBeforeDriftPeriod{999};
+constexpr core::Delay<core::ms> kAtDriftPeriod{1000};
+constexpr core::Delay<core::ms> kAfterDriftPeriod{1001};
+
+/// Enough periods to reach any trim.
+constexpr int kManyPeriods = 200;
 
 }  // namespace stream_test

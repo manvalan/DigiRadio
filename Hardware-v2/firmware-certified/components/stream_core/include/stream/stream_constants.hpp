@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A694-EC20-1736-2282
+// uses-cert: stamp-file GOLD 3047-64BC-838D-3DE0
 /// @file
 /// Values of the streams, grouped by topic.
 #pragma once
@@ -116,6 +116,41 @@ struct BitrateRange {
 
 /// Largest correction of the drift, either way, in ppm.
 constexpr std::int32_t kMaxDriftPpm = 500;
+
+// --- resampler -----------------------------------------------------------
+
+/// The rate of the output towards the DSP.
+constexpr core::Frequency<core::Hz> kOutputRate{48000};
+
+/// Input frames each output frame is made from: a cubic needs four.
+constexpr std::size_t kInterpolatorTaps = 4;
+
+/// Input frames taken before the first output: the last of them is the one
+/// after the second, which the first cubic ends on.
+constexpr std::uint64_t kPrimingFrames = 3;
+
+/// One input frame on the fixed-point scale of the position.
+constexpr std::uint64_t kPhaseOne = std::uint64_t{1} << 32U;
+
+/// A whole, in parts per million.
+constexpr std::int64_t kPpmWhole = 1000000;
+
+/// Coefficients of the cubic Hermite (Catmull-Rom) interpolator.
+constexpr float kHermiteHalf = 0.5F;
+constexpr float kHermiteThreeHalves = 1.5F;
+constexpr float kHermiteFiveHalves = 2.5F;
+
+// --- drift ---------------------------------------------------------------
+
+/// Level of the ring the trim steers to, in percent: half, as in the first
+/// generation.
+constexpr std::int64_t kDriftTargetPercent = 50;
+
+/// Shortest time between two moves of the trim.
+constexpr core::Delay<core::ms> kDriftPeriod{1000};
+
+/// Largest move of the trim at once, in ppm: slow enough not to be heard.
+constexpr std::int32_t kDriftStepPpm = 10;
 
 // --- names for the health and the JSON -----------------------------------
 
