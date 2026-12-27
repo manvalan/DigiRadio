@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 850F-EC6F-ADC0-9D25
+// uses-cert: stamp-file GOLD DED6-7C95-069F-7468
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -289,7 +289,7 @@ void startDsp(Board& board)
     static_cast<void>(started.task->task.start());
 }
 
-// uses-cert: stamp GOLD 2838-6015-955C-DADE
+// uses-cert: stamp GOLD 5996-7D1B-BD16-7C3A
 void startAudio(Board& board)
 {
     AudioSide& audio = board.services.audio;
@@ -298,7 +298,7 @@ void startAudio(Board& board)
         audio.dsp.exchange.gate.restarting);
     startRadio(board);
     RadioSide& radio = board.services.radio;
-    audio.tuner.routes.attach(radio.tuner);
+    audio.tuner.routes.attach(radio.late.tuner);
     audio.tuner.restore.attach(
         radio.stack->tuner(radio_shell::TunerCaller::Background));
     // Before the DSP, whose first sound follows the saved source. A failed
@@ -306,7 +306,8 @@ void startAudio(Board& board)
     static_cast<void>(loadServices(audio.services));
     startDsp(board);
     // No scan for a saved network while the sound is held.
-    board.supervision.wifiWork.saved.quiet.attach(audio.dsp.exchange.gate.hold);
+    board.supervision.wifi.work.saved.quiet.attach(
+        audio.dsp.exchange.gate.hold);
     startBluetooth(board);
     board.web.members.fs.bind(board.services.loop.fs, board.base.link.clock);
     if (const auto& group = audio.services.sections.group) {

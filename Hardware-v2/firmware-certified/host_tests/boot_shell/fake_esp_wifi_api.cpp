@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B939-22A5-59E6-6211
+// uses-cert: stamp-file GOLD E4DE-C6D7-7BFC-847B
 /// @file
 /// Implementation of the fake Wi-Fi station seam of the boot-shell tests.
 #include "fake_esp_wifi_api.hpp"
@@ -13,14 +13,14 @@
 
 namespace boot_shell_test {
 
-// uses-cert: stamp GOLD 180E-A96E-470B-F70A
+// uses-cert: stamp GOLD 1128-972F-643C-2407
 boot_shell::EspResult<void> FakeEspWifiApi::startStation()
 {
     state.calls.emplace_back("start");
     return boot_shell::statusOf(state.faults.start);
 }
 
-// uses-cert: stamp GOLD 72A3-1A04-FB70-C4B8
+// uses-cert: stamp GOLD E738-A523-4E4C-D430
 boot_shell::EspResult<void> FakeEspWifiApi::setTxPowerQuarterDbm(
     std::int8_t quarterDbm)
 {
@@ -29,7 +29,7 @@ boot_shell::EspResult<void> FakeEspWifiApi::setTxPowerQuarterDbm(
     return boot_shell::statusOf(state.faults.power);
 }
 
-// uses-cert: stamp GOLD 05ED-568D-10AF-7875
+// uses-cert: stamp GOLD 9930-914D-9BF1-A382
 boot_shell::EspResult<void> FakeEspWifiApi::configure(std::string_view ssid,
                                                       std::string_view password)
 {
@@ -39,7 +39,7 @@ boot_shell::EspResult<void> FakeEspWifiApi::configure(std::string_view ssid,
     return boot_shell::statusOf(state.faults.configure);
 }
 
-// uses-cert: stamp GOLD C122-C87B-C40B-762F
+// uses-cert: stamp GOLD E4C8-583B-96F4-8C97
 boot_shell::EspResult<void> FakeEspWifiApi::join()
 {
     state.calls.emplace_back("join");
@@ -47,25 +47,26 @@ boot_shell::EspResult<void> FakeEspWifiApi::join()
     return boot_shell::statusOf(state.faults.join);
 }
 
-// uses-cert: stamp GOLD 3242-F7B0-CA20-3753
+// uses-cert: stamp GOLD 4AAA-8D0A-7355-A53C
 std::string FakeEspWifiApi::ipAddress() const
 {
+    ++addressAsks;
     return state.ip;
 }
 
-// uses-cert: stamp GOLD 3186-1271-D70F-2E1A
+// uses-cert: stamp GOLD E525-F897-10E6-465B
 void FakeEspWifiApi::setAddress(std::string address)
 {
     state.ip = std::move(address);
 }
 
-// uses-cert: stamp GOLD 657B-5BC5-AF9A-DE2C
+// uses-cert: stamp GOLD 4729-4ABB-12AD-D8D8
 void FakeEspWifiApi::clearAddress()
 {
     state.ip.clear();
 }
 
-// uses-cert: stamp GOLD DC3B-D9EC-1011-E18A
+// uses-cert: stamp GOLD 8022-FEB2-B65D-D96A
 boot::JoinFailureCause FakeEspWifiApi::joinFailure() const
 {
     return state.failure;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93B0-708B-C9F1-724E
+// uses-cert: stamp-file GOLD FF4A-3A21-654E-7CEA
 /// @file
 /// The starter over the real dispatcher, analog control and gate, with the
 /// playback memory and the restore that reads it.
@@ -131,7 +131,7 @@ struct Memory {
 };
 
 /// The standby of the output, noting what it is asked.
-// uses-cert: stamp GOLD CC7B-C68D-8FE3-DF83
+// uses-cert: stamp GOLD 4D2B-D25D-08AD-5341
 class NotedOutput final : public svc::IStandby {
 public:
     /// The calls, in order.
@@ -151,16 +151,22 @@ public:
         return {};
     }
 
-    /// Notes an unmute.
-    // uses-cert: stamp GOLD 82A3-02FA-D559-B7A2
+    /// Notes an unmute; refuses it, as the gate of the chip does, while the
+    /// hold of the standby it is told to watch is taken.
+    // uses-cert: stamp GOLD EB17-7A18-DB10-A8D7
     [[nodiscard]] std::expected<void, svc::SourceError> leave() override
     {
+        if (gate != nullptr && gate->held) {
+            return std::unexpected(svc::SourceError::HeldStandby);
+        }
         log_.emplace_back("unmute");
         return {};
     }
 
     /// Whether the mute fails.
     bool broken{false};
+    /// The hold of the standby the unmute waits for; none by default.
+    const hold_test::FakeSoundHold* gate{nullptr};
 
 private:
     std::vector<std::string>& log_;
@@ -288,7 +294,7 @@ struct OutputParts : RadioParts {
 };
 
 /// The starter over its real parts.
-// uses-cert: stamp GOLD 6D07-53D9-4E37-8D34
+// uses-cert: stamp GOLD DA8C-2466-04C9-B513
 struct ListenRig : OutputParts {
     /// A charger start-up that worked, unless told otherwise.
     // uses-cert: stamp GOLD F07B-F592-09DF-FBE2
@@ -306,7 +312,7 @@ struct ListenRig : OutputParts {
     /// The switch-on by listening.
     composition::ListenStarter starter{composition::ListenPorts{
         dispatcher, control, memory.last, preference, quiet,
-        restart}};
+        restart, domain.battery}};
     /// The stop of a person.
     composition::ListenStopper stopper{
         {starter, quiet, dispatcher, control, desk}};

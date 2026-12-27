@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB9D-CFB7-4D39-49AE
+// uses-cert: stamp-file GOLD 4470-7390-EEE6-A243
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -55,6 +55,7 @@
 #include "boot_shell/deferred_restart.hpp"
 #include "boot_shell/delay_adapter.hpp"
 #include "boot_shell/esp_wifi_roaming.hpp"
+#include "boot_shell/gated_wifi_api.hpp"
 #include "boot_shell/health_bridge.hpp"
 #include "boot_shell/health_probe.hpp"
 #include "boot_shell/http_server.hpp"
@@ -118,12 +119,14 @@ struct StorageSeams {
 };
 
 /// ESP-IDF seams of the radio and of the pins: GPIO, Wi-Fi, HTTP server.
-// uses-cert: stamp GOLD 4FED-B328-D6E3-0DCF
+// uses-cert: stamp GOLD 7756-01CE-018F-2712
 struct RadioSeams {
     /// BOOT pin.
     boot_shell::IdfGpioApi gpio;
-    /// Wi-Fi station.
-    boot_shell::IdfWifiApi wifi;
+    /// Driver of the Wi-Fi station.
+    boot_shell::IdfWifiApi wifiDriver;
+    /// Wi-Fi station: the driver behind the gate of the network stack.
+    boot_shell::GatedWifiApi wifi{wifiDriver};
     /// HTTP server.
     boot_shell::IdfHttpApi http;
     /// The radio scan, taken in turn by the roaming and by the page.
@@ -345,9 +348,21 @@ struct SupervisionParts {
     Maintenance& maintenance;
 };
 
+/// The Wi-Fi task: what it runs, its supervised loop and the port that
+/// starts it, then the application server.
+// uses-cert: stamp GOLD AC1A-3EB3-E391-53F3
+struct WifiSide {
+    /// Join, station, roaming and setup access point.
+    WifiWork work;
+    /// Supervised Wi-Fi sampling loop: it joins a lost link again.
+    boot_shell::PeriodicTask task;
+    /// Starts the loop once, when the boot allows it.
+    NetworkUpStarter starter{work.setup.gate, task};
+};
+
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 5A20-57BA-F193-9840
+// uses-cert: stamp GOLD 1D37-B1BB-95DD-3D3C
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
@@ -358,16 +373,14 @@ struct Supervision {
     boot_shell::IdfBootStateQuery image;
     /// Health of the board, read by the health route and the confirm policy.
     boot_shell::BoardHealthSource health;
-    /// Application that runs the start order and decides on the image.
-    boot::Application app;
     /// Stop condition of the confirm loop: the board never stops it.
     boot_shell::PermanentRun run;
+    /// The Wi-Fi task, built before the application that starts it.
+    WifiSide wifi;
+    /// Application that runs the start order and decides on the image.
+    boot::Application app;
     /// Confirm loop, started as a task of the system.
     boot_shell::ConfirmTask confirm;
-    /// Join, station, roaming and setup access point.
-    WifiWork wifiWork;
-    /// Supervised Wi-Fi sampling loop: it joins a lost link again.
-    boot_shell::PeriodicTask wifiTask;
 };
 
 /// The ESP-IDF seams, built first and kept for the whole boot.
@@ -383,7 +396,7 @@ struct Seams {
 
 /// The groups every other group stands on: persistence, link, roaming,
 /// maintenance, Bluetooth, platform and confirmation.
-// uses-cert: stamp GOLD D338-C6C9-BE36-3099
+// uses-cert: stamp GOLD 0BEA-9D31-BB22-9D9D
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);

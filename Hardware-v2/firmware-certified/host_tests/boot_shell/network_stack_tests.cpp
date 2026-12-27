@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D9D-57E8-C1F1-3E49
+// uses-cert: stamp-file GOLD A9D6-F604-F7AF-7D41
 /// @file
 /// Host tests of the network stack start: order, idempotence and failures.
 
@@ -47,29 +47,31 @@ private:
     }
 };
 
-/// The netif comes before the event loop.
-// uses-cert: stamp GOLD C80C-C96C-43F8-395C
-TEST(NetworkStack, StartsNetifThenEventLoop)
+/// The event loop comes first: it does not depend on the netif.
+// uses-cert: stamp GOLD 149D-0029-98AA-AB00
+TEST(NetworkStack, StartsTheEventLoopThenTheNetif)
 {
     FakeNetifApi api;
     boot_shell::NetworkStack stack(api);
+    EXPECT_FALSE(stack.eventLoopReady());
     EXPECT_TRUE(stack.start().has_value());
-    EXPECT_EQ(api.calls, (std::vector<std::string>{"netif", "loop"}));
+    EXPECT_EQ(api.calls, (std::vector<std::string>{"loop", "netif"}));
+    EXPECT_TRUE(stack.eventLoopReady());
 }
 
 /// A second start succeeds and asks the chip for nothing.
-// uses-cert: stamp GOLD 09C6-555C-70A2-C040
+// uses-cert: stamp GOLD 15DB-D3FE-7031-0E5F
 TEST(NetworkStack, SecondStartAsksForNothing)
 {
     FakeNetifApi api;
     boot_shell::NetworkStack stack(api);
     EXPECT_TRUE(stack.start().has_value());
     EXPECT_TRUE(stack.start().has_value());
-    EXPECT_EQ(api.calls, (std::vector<std::string>{"netif", "loop"}));
+    EXPECT_EQ(api.calls, (std::vector<std::string>{"loop", "netif"}));
 }
 
 /// Steps already done by someone else count as done.
-// uses-cert: stamp GOLD 8AE7-B51C-6ACC-205F
+// uses-cert: stamp GOLD 4659-466D-2018-7F42
 TEST(NetworkStack, AlreadyStartedIsSuccess)
 {
     FakeNetifApi api;
@@ -77,12 +79,12 @@ TEST(NetworkStack, AlreadyStartedIsSuccess)
     api.loopCode = boot_shell::kEspErrInvalidState;
     boot_shell::NetworkStack stack(api);
     EXPECT_TRUE(stack.start().has_value());
-    EXPECT_EQ(api.calls, (std::vector<std::string>{"netif", "loop"}));
+    EXPECT_TRUE(stack.eventLoopReady());
 }
 
-/// A netif that fails stops the start and is reported.
-// uses-cert: stamp GOLD B6A0-1117-2041-6FA4
-TEST(NetworkStack, NetifFailureIsReported)
+/// A netif that fails is reported, and the loop exists all the same.
+// uses-cert: stamp GOLD DA9C-4472-6212-C682
+TEST(NetworkStack, NetifFailureStillCreatesTheLoopFirst)
 {
     FakeNetifApi api;
     api.netifCode = boot_shell::kEspFail;
@@ -90,19 +92,39 @@ TEST(NetworkStack, NetifFailureIsReported)
     const auto started = stack.start();
     ASSERT_FALSE(started.has_value());
     EXPECT_EQ(started.error(), boot::BootError::NetworkStackFailed);
+    EXPECT_EQ(api.calls, (std::vector<std::string>{"loop", "netif"}));
+    EXPECT_TRUE(stack.eventLoopReady());
+}
+
+/// The next start asks only for the netif that failed.
+// uses-cert: stamp GOLD BE93-A686-CA8A-07C8
+TEST(NetworkStack, RetryAfterNetifFailureAsksOnlyForTheNetif)
+{
+    FakeNetifApi api;
+    api.netifCode = boot_shell::kEspFail;
+    boot_shell::NetworkStack stack(api);
+    EXPECT_FALSE(stack.start().has_value());
+    api.calls.clear();
+    api.netifCode = boot_shell::kEspOk;
+    EXPECT_TRUE(stack.start().has_value());
     EXPECT_EQ(api.calls, (std::vector<std::string>{"netif"}));
 }
 
-/// An event loop that fails is reported, and the next start tries again.
-// uses-cert: stamp GOLD D43F-1F1F-AD94-1099
-TEST(NetworkStack, LoopFailureIsReportedAndRetried)
+/// A loop that fails does not hold the netif back, and only the loop is
+/// tried again.
+// uses-cert: stamp GOLD ECF6-1818-F46D-5416
+TEST(NetworkStack, LoopFailureIsReportedAndRetriedAlone)
 {
     FakeNetifApi api;
     api.loopCode = boot_shell::kEspFail;
     boot_shell::NetworkStack stack(api);
     EXPECT_FALSE(stack.start().has_value());
+    EXPECT_FALSE(stack.eventLoopReady());
+    EXPECT_EQ(api.calls, (std::vector<std::string>{"loop", "netif"}));
+    api.calls.clear();
     api.loopCode = boot_shell::kEspOk;
     EXPECT_TRUE(stack.start().has_value());
+    EXPECT_EQ(api.calls, (std::vector<std::string>{"loop"}));
 }
 
 }  // namespace

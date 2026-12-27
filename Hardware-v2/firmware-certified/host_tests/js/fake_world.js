@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 119C-2CE9-42C5-91C4
+// uses-cert: stamp-file GOLD 92E6-3221-AAE4-08F9
 // A fake radio, site and phone behind one fetch, on a fake clock. The
 // phone is on one network at a time: "home" or the safe image's "safeAp".
 // The safe image joins the home network on the radio's address unless
@@ -42,11 +42,11 @@ class FakeStorage {
 }
 
 class FakeWorld {
-  // uses-cert: stamp GOLD 4E89-E35F-DC2F-720D
+  // uses-cert: stamp GOLD 2EF2-C9BE-2AAF-E136
   constructor({ image = makeImage(), manifest, running = "v1.2.0" } = {}) {
     Object.assign(this, { image, version: running, mode: "production",
       phone: "home", time: 0, pending: [], log: [], safeAtHome: true,
-      safeBootMs: 10000, storage: new FakeStorage() });
+      safeBootMs: 10000, storage: new FakeStorage(), siteFiles: {} });
     this.manifest = manifest || makeManifest(image);
     // uses-cert: stamp GOLD A1C6-840F-4A2A-ECEA
     this.safeAnswer = () => {
@@ -96,14 +96,24 @@ class FakeWorld {
     }
   }
 
-  // uses-cert: stamp GOLD F7EC-223B-2AB5-ED1C
+  // The manifest, a file put in siteFiles by its url, else the image.
+  // uses-cert: stamp GOLD 97B4-3CA3-2F20-9461
+  atSite(url) {
+    if (url.endsWith("manifest.json")) {
+      return json(this.manifest);
+    }
+    const file = this.siteFiles[url];
+    return file === undefined ? new Response(this.image) :
+      new Response(file);
+  }
+
+  // uses-cert: stamp GOLD E2CC-5C96-9E12-827C
   async fetch(url, options = {}) {
     const method = options.method || "GET";
     this.log.push({ method, url, options, phone: this.phone,
       mode: this.mode });
     if (url.startsWith(site)) {
-      return url.endsWith("manifest.json")
-        ? json(this.manifest) : new Response(this.image);
+      return this.atSite(url);
     }
     return url.startsWith(safeAp)
       ? this.safe(method, url.slice(safeAp.length), options)

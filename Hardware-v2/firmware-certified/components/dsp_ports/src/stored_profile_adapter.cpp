@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 03EF-1CC0-3B1A-0026
+// uses-cert: stamp-file GOLD BE9C-E402-0370-665F
 /// @file
 /// The saved audio profile, applied again over the DSP task.
 
 #include "dsp_ports/stored_profile_adapter.hpp"
 
+#include <array>
 #include <chrono>
+#include <utility>
 
 #include "api/api_constants.hpp"
 #include "api/held_source.hpp"
@@ -48,22 +50,26 @@ api::PortFailure failureOfRoute(svc::SourceError cause)
 }
 
 /// What the HTTP layer is told about a sound that was not written.
-// uses-cert: stamp GOLD A329-CE67-7FC7-9D0B
+/// What the HTTP layer is told about each sink error that is not a hold,
+/// in the order of svc::SinkError.
+constexpr auto kSoundFailures = std::to_array<api::PortFailure>({
+    api::PortFailure::AnalogOff, api::PortFailure::NotBooted,
+    api::PortFailure::Timeout, api::PortFailure::Unavailable,
+    api::PortFailure::Rejected});
+
+static_assert(kSoundFailures.size()
+                  == std::to_underlying(svc::SinkError::HeldStopping),
+              "every sink error before the holds needs its failure");
+
+/// What the HTTP layer is told about a refused profile: a hold keeps its
+/// reason.
+// uses-cert: stamp GOLD 42A9-6408-2B4A-FB14
 api::PortFailure failureOfSound(svc::SinkError cause)
 {
-    switch (cause) {
-    case svc::SinkError::AnalogOff:
-        return api::PortFailure::AnalogOff;
-    case svc::SinkError::NotReady:
-        return api::PortFailure::NotBooted;
-    case svc::SinkError::Timeout:
-        return api::PortFailure::Timeout;
-    case svc::SinkError::Rejected:
-        return api::PortFailure::Rejected;
-    case svc::SinkError::Failed:
-        break;
+    if (const auto held = api::heldFailureOf(cause)) {
+        return *held;
     }
-    return api::PortFailure::Unavailable;
+    return kSoundFailures[std::to_underlying(cause)];
 }
 
 }  // namespace

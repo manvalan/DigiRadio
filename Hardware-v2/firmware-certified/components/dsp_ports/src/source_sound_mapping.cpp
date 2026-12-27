@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D17-32F8-45B8-D3C3
+// uses-cert: stamp-file GOLD A7A4-070B-E8AB-290A
 /// @file
 /// Translation of a sound profile into the command of the DSP task.
 
@@ -11,6 +11,7 @@
 
 #include "dsp/eq_constants.hpp"
 #include "dsp_ports/dsp_ports_constants.hpp"
+#include "dsp_ports/held_errors.hpp"
 
 namespace dsp_ports {
 
@@ -113,6 +114,27 @@ std::expected<dsp::EqBands, svc::SinkError> bandsOf(
         .transform([&bands] { return bands; });
 }
 
+/// A failure of the DSP that is not a held sound, as the sink names it.
+// uses-cert: stamp GOLD 1A41-FA92-F1B0-396F
+svc::SinkError failureOfSink(dsp::DspError cause)
+{
+    if (cause == dsp::DspError::NotPowered) {
+        return svc::SinkError::AnalogOff;
+    }
+    if (cause == dsp::DspError::CoreNotRunning) {
+        return svc::SinkError::NotReady;
+    }
+    if (cause == dsp::DspError::Timeout
+        || cause == dsp::DspError::OutcomeUnknown) {
+        return svc::SinkError::Timeout;
+    }
+    if (cause == dsp::DspError::BadArgument
+        || cause == dsp::DspError::Unstable) {
+        return svc::SinkError::Rejected;
+    }
+    return svc::SinkError::Failed;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 76D5-9419-1CD9-17FA
@@ -153,24 +175,10 @@ std::expected<dsp::ApplySourceSound, svc::SinkError> sourceSoundOf(
     return dsp::ApplySourceSound{*bands, {input, *trim}, {loudness}};
 }
 
-// uses-cert: stamp GOLD 857F-9CC9-467C-855C
+// uses-cert: stamp GOLD 8033-847C-C40E-2624
 svc::SinkError sinkErrorOf(dsp::DspError cause)
 {
-    if (cause == dsp::DspError::NotPowered) {
-        return svc::SinkError::AnalogOff;
-    }
-    if (cause == dsp::DspError::CoreNotRunning) {
-        return svc::SinkError::NotReady;
-    }
-    if (cause == dsp::DspError::Timeout
-        || cause == dsp::DspError::OutcomeUnknown) {
-        return svc::SinkError::Timeout;
-    }
-    if (cause == dsp::DspError::BadArgument
-        || cause == dsp::DspError::Unstable) {
-        return svc::SinkError::Rejected;
-    }
-    return svc::SinkError::Failed;
+    return heldSinkErrorOf(cause).value_or(failureOfSink(cause));
 }
 
 }  // namespace dsp_ports

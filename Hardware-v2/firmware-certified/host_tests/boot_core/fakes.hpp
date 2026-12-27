@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EECD-99FD-6B29-9F57
+// uses-cert: stamp-file GOLD E05F-9BB1-1C00-2F73
 /// @file
 /// In-memory fakes of the boot-path interfaces, shared by the host tests.
 #pragma once
@@ -65,7 +65,7 @@ private:
 };
 
 /// Reset history kept in memory, with switchable write failures.
-// uses-cert: stamp GOLD 3964-0B11-C458-7B0C
+// uses-cert: stamp GOLD A1B3-1F5A-8D0B-DA0C
 class FakeResetHistory : public boot::IResetHistory {
 public:
     /// Binds the history to the shared call log.
@@ -83,6 +83,10 @@ public:
     /// Lets the writes succeed again.
     // uses-cert: stamp GOLD 7457-9123-7788-DD93
     void restoreWrites() noexcept { writesFail_ = false; }
+
+    /// Writes of the counter asked so far.
+    // uses-cert: stamp GOLD F179-AE61-6326-E9BB
+    [[nodiscard]] std::size_t writes() const noexcept { return writes_; }
 
     /// Sets the abnormal-reset counter the boot starts with.
     // uses-cert: stamp GOLD 850D-258C-2487-7196
@@ -112,10 +116,11 @@ public:
     }
 
     /// Stores the counter unless writes were set to fail.
-    // uses-cert: stamp GOLD 6EE2-8B6C-9513-2010
+    // uses-cert: stamp GOLD CE37-5559-359F-1184
     [[nodiscard]] std::expected<void, boot::HistoryError> storeAbnormalCount(
         std::uint8_t count) noexcept override
     {
+        ++writes_;
         if (writesFail_) {
             return std::unexpected(boot::HistoryError::WriteFailed);
         }
@@ -129,6 +134,7 @@ private:
     std::uint8_t count_ = 0;
     bool writesFail_ = false;
     bool readsFail_ = false;
+    std::size_t writes_ = 0;
 };
 
 /// BOOT button that always reads the same level.
