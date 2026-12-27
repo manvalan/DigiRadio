@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B32-F976-8794-DC82
+// uses-cert: stamp-file GOLD 8EE6-5C50-0246-585A
 /// @file
 /// Port through which the HTTP layer reaches the audio processing.
 #pragma once
@@ -12,6 +12,9 @@
 namespace api {
 
 /// The source a request leaves the radio on once it is done.
+/// Today only the composition that records the choices of the listener
+/// names another source than the profile's: it changes the source itself
+/// after the profile, and so asks for no second wait of a late curve.
 // uses-cert: stamp GOLD 17F4-7E9F-2128-7C83
 struct SourceAfter {
     /// As the app names it.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE94-331C-64CD-E97F
+// uses-cert: stamp-file GOLD 3958-A1FF-E279-B84C
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -61,8 +61,10 @@ constexpr std::chrono::milliseconds kProfileSameSourceConfirmTimeout{430};
 /// one, so a curve that answers late fails it.
 constexpr std::chrono::milliseconds kNoConfirmTimeout{0};
 
-/// Longest a request of the audio profile may wait in all, on any path: it
-/// leaves 70 ms of the reply time of the port.
+/// Longest the DSP port may wait in all for a request of the audio profile:
+/// it leaves 70 ms of the reply time of the port. It does not bound what
+/// the source selector adds when the request also changes the source: those
+/// sums are fixed by the tests of the whole path.
 constexpr std::chrono::milliseconds kProfileApplyBound{1930};
 static_assert(kProfileApplyBound
                   < std::chrono::milliseconds{api::kPortReplyTimeoutMs},
