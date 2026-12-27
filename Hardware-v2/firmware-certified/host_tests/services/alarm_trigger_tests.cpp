@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AEDD-DFFC-1D0D-A65F
+// uses-cert: stamp-file GOLD 7624-EAEC-B5EB-8121
 /// @file
 /// Tests of what fires as the local time goes by.
 #include <gtest/gtest.h>
@@ -193,6 +193,17 @@ TEST(AlarmTrigger, FiresAgainWhenMovedToALaterTime)
         svc::AlarmId::fixed(1), *svc::Alarm::create(specAt(kSeven, kFive))));
     EXPECT_EQ(watch.takeAt(kMondaySeven + kFive),
               Fired{kMondaySeven + kFive});
+}
+
+// uses-cert: stamp GOLD AEED-EF1C-C9B8-5735
+TEST(AlarmTrigger, FiresAnAlarmAddedForTheCurrentMinute)
+{
+    Watch watch;
+    EXPECT_EQ(watch.takeAt(kMondaySeven), Fired{});
+    // The person adds, during 07:00, an alarm for 07:00: the next tick
+    // of the same minute must still fire it.
+    watch.add(specAt(kSeven, 0));
+    EXPECT_EQ(watch.takeAt(kMondaySeven), Fired{kMondaySeven});
 }
 
 // uses-cert: stamp GOLD FABB-59B8-6AA1-6D7F
