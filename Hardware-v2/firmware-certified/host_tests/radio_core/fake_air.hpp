@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B8C-DDE8-8DA4-8832
+// uses-cert: stamp-file GOLD A033-D513-F207-1E77
 /// @file
 /// The programmed bands a test puts behind the chip.
 #pragma once
@@ -7,13 +7,14 @@
 #include <span>
 
 #include "fake_band.hpp"
+#include "fake_band_faults.hpp"
 #include "fake_band_rds.hpp"
 #include "fake_dab_band.hpp"
 
 namespace radio_test {
 
 /// Commands go to every band set; the first that answers a query wins.
-// uses-cert: stamp GOLD 02CA-EB9D-0332-7C31
+// uses-cert: stamp GOLD 0E6F-FA99-3B15-E7EB
 struct FakeAir {
     /// The FM band, null without one.
     FakeBand* fm = nullptr;
@@ -21,9 +22,11 @@ struct FakeAir {
     FakeDabBand* dab = nullptr;
     /// The RDS of the FM band, null without one.
     FakeBandRds* rds = nullptr;
+    /// Commands of the FM band refused once, null without them.
+    FakeBandFaults* faults = nullptr;
 
     /// Takes the command the chip was written.
-    // uses-cert: stamp GOLD 54AD-FE03-F8A5-3C65
+    // uses-cert: stamp GOLD 3339-B148-E0A5-4D50
     void note(std::span<const std::uint8_t> out) const
     {
         if (fm != nullptr) {
@@ -32,16 +35,16 @@ struct FakeAir {
         if (dab != nullptr) {
             dab->note(out);
         }
+        if (faults != nullptr && fm != nullptr) {
+            faults->note(out, fm->tuned());
+        }
     }
 
     /// Writes the reply of a query of a band; whether one did.
-    // uses-cert: stamp GOLD D279-459D-B97C-2AFB
+    // uses-cert: stamp GOLD 3ACB-840F-CE69-E967
     bool answer(std::uint8_t last, std::span<std::uint8_t> in) const
     {
-        if (dab != nullptr && dab->answer(last, in)) {
-            return true;
-        }
-        if (hearsRds(last, in)) {
+        if (refuses(in) || hearsDab(last, in) || hearsRds(last, in)) {
             return true;
         }
         if (fm == nullptr || last != kBandRsqOp) {
@@ -52,6 +55,24 @@ struct FakeAir {
     }
 
 private:
+    /// Writes the refusal of a faulty command; whether there is one.
+    // uses-cert: stamp GOLD C5DA-A2DD-72B6-7823
+    bool refuses(std::span<std::uint8_t> in) const
+    {
+        if (faults == nullptr || !faults->isRefusing(in)) {
+            return false;
+        }
+        faults->refuse(in);
+        return true;
+    }
+
+    /// Writes a reply of the DAB band; whether it has one.
+    // uses-cert: stamp GOLD 8C10-C6B3-3808-0AF5
+    bool hearsDab(std::uint8_t last, std::span<std::uint8_t> in) const
+    {
+        return dab != nullptr && dab->answer(last, in);
+    }
+
     /// Writes an RDS reply of the tuned channel; whether it has one.
     // uses-cert: stamp GOLD FF9F-ECFA-14A5-F391
     bool hearsRds(std::uint8_t last, std::span<std::uint8_t> in) const

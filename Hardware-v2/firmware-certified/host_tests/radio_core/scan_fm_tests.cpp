@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2270-8E26-4B93-835E
+// uses-cert: stamp-file GOLD 30F4-F4F5-1777-E9AD
 /// @file
 /// Host tests of the full FM scan.
 
@@ -17,21 +17,6 @@ using radio::ScanState;
 /// A full FM scan.
 constexpr radio::ScanRequest kFull{.kind = radio::ScanKind::Full};
 
-/// The stations of the list.
-// uses-cert: stamp GOLD 4998-1133-31BD-0D42
-std::size_t listed(const radio_test::ScanServiceRig& rig)
-{
-    std::array<std::optional<radio::FoundFm>, radio::kScanFmCapacity> out{};
-    return rig.base.seams.scans.box.copyFm(0, out);
-}
-
-/// The frequency of a listed station, in kHz.
-// uses-cert: stamp GOLD AFF5-85CE-5EF8-9B2A
-std::int32_t khzAt(const radio_test::ScanServiceRig& rig, std::size_t place)
-{
-    return rig.station(place)->frequency.frequency().value();
-}
-
 /// Scans a band with these stations on it.
 template <typename... Units>
 // uses-cert: stamp GOLD 880F-68A5-C44D-3675
@@ -42,7 +27,7 @@ void scan(radio_test::ScanServiceRig& rig, Units... units)
     rig.runToEnd();
 }
 
-// uses-cert: stamp GOLD 68FF-A778-08CB-0578
+// uses-cert: stamp GOLD 2354-5168-5AED-4B74
 TEST(ScanFm, listsEveryStationAndTheBottomChannel)
 {
     radio_test::ScanServiceRig rig;
@@ -51,11 +36,11 @@ TEST(ScanFm, listsEveryStationAndTheBottomChannel)
          radio_test::kHighStation);
 
     EXPECT_EQ(rig.report().state, ScanState::Done);
-    EXPECT_EQ(listed(rig), radio_test::kThreeStations);
-    EXPECT_EQ(khzAt(rig, 0), radio::kFmBandBottomKhz);
+    EXPECT_EQ(rig.listed(), radio_test::kThreeStations);
+    EXPECT_EQ(rig.khzAt(0), radio::kFmBandBottomKhz);
 }
 
-// uses-cert: stamp GOLD 4CCF-7E4D-EE0D-FE7F
+// uses-cert: stamp GOLD 9F7B-46A4-7672-5B60
 TEST(ScanFm, endsOnAnEmptyBand)
 {
     radio_test::ScanServiceRig rig;
@@ -63,10 +48,10 @@ TEST(ScanFm, endsOnAnEmptyBand)
     scan(rig);
 
     EXPECT_EQ(rig.report().state, ScanState::Done);
-    EXPECT_EQ(listed(rig), 0U);
+    EXPECT_EQ(rig.listed(), 0U);
 }
 
-// uses-cert: stamp GOLD 4268-FB03-7173-FEF3
+// uses-cert: stamp GOLD 3A3E-BDE9-4E55-39FF
 TEST(ScanFm, mergesNeighbouringChannelsKeepingTheStrongest)
 {
     radio_test::ScanServiceRig rig;
@@ -77,11 +62,11 @@ TEST(ScanFm, mergesNeighbouringChannelsKeepingTheStrongest)
     ASSERT_TRUE(rig.start(kFull));
     rig.runToEnd();
 
-    ASSERT_EQ(listed(rig), 1U);
-    EXPECT_EQ(khzAt(rig, 0), radio_test::kMidNeighbourKhz);
+    ASSERT_EQ(rig.listed(), 1U);
+    EXPECT_EQ(rig.khzAt(0), radio_test::kMidNeighbourKhz);
 }
 
-// uses-cert: stamp GOLD F253-9248-1CC0-0720
+// uses-cert: stamp GOLD 5094-165B-D263-ED8E
 TEST(ScanFm, leavesOutAWeakChannel)
 {
     radio_test::ScanServiceRig rig;
@@ -91,10 +76,10 @@ TEST(ScanFm, leavesOutAWeakChannel)
     ASSERT_TRUE(rig.start(kFull));
     rig.runToEnd();
 
-    EXPECT_EQ(listed(rig), 0U);
+    EXPECT_EQ(rig.listed(), 0U);
 }
 
-// uses-cert: stamp GOLD 7B26-B659-4D4B-394C
+// uses-cert: stamp GOLD 76CF-12A1-271B-D3ED
 TEST(ScanFm, keepsSixtyFourOfSixtyFiveAndSaysSo)
 {
     radio_test::ScanServiceRig rig;
@@ -106,12 +91,12 @@ TEST(ScanFm, keepsSixtyFourOfSixtyFiveAndSaysSo)
     ASSERT_TRUE(rig.start(kFull));
     rig.runToEnd();
 
-    EXPECT_EQ(listed(rig), radio::kScanFmCapacity);
+    EXPECT_EQ(rig.listed(), radio::kScanFmCapacity);
     EXPECT_EQ(rig.report().completeness,
               radio::ScanCompleteness::Incomplete);
 }
 
-// uses-cert: stamp GOLD F83D-0EF0-464D-050F
+// uses-cert: stamp GOLD 78BC-6C6B-D64D-585C
 TEST(ScanFm, givesThePartialListWhenItsTimeEnds)
 {
     radio_test::ScanServiceRig rig;
@@ -127,16 +112,7 @@ TEST(ScanFm, givesThePartialListWhenItsTimeEnds)
     EXPECT_EQ(rig.report().state, ScanState::Done);
     EXPECT_EQ(rig.report().completeness,
               radio::ScanCompleteness::Incomplete);
-    EXPECT_EQ(listed(rig), 1U);
-}
-
-/// Name of a listed station.
-// uses-cert: stamp GOLD B84B-7074-88E6-AB90
-std::string nameAt(const radio_test::ScanServiceRig& rig,
-                   std::size_t place)
-{
-    const radio::FoundFm station = *rig.station(place);
-    return std::string(station.name.text());
+    EXPECT_EQ(rig.listed(), 1U);
 }
 
 /// A search by a name.
@@ -156,7 +132,7 @@ void airTwo(radio_test::ScanServiceRig& rig)
     rig.names.tell(radio_test::kMidStation, radio_test::kMidName);
 }
 
-// uses-cert: stamp GOLD CA12-539F-4526-4844
+// uses-cert: stamp GOLD F54F-C002-A3CD-FAB3
 TEST(ScanFmNames, namesThoseThatSpeakAndLeavesTheOthers)
 {
     radio_test::ScanServiceRig rig;
@@ -166,11 +142,11 @@ TEST(ScanFmNames, namesThoseThatSpeakAndLeavesTheOthers)
     rig.runToEnd();
 
     EXPECT_EQ(rig.report().state, ScanState::Done);
-    EXPECT_EQ(nameAt(rig, 0), "");
-    EXPECT_EQ(nameAt(rig, 1), radio_test::kMidName);
+    EXPECT_EQ(rig.nameAt(0), "");
+    EXPECT_EQ(rig.nameAt(1), radio_test::kMidName);
 }
 
-// uses-cert: stamp GOLD 5765-BCDB-2DD0-9BD8
+// uses-cert: stamp GOLD 5F04-B05E-86A2-B1F7
 TEST(ScanFmNames, findsAStationByItsNameAndStaysOnIt)
 {
     radio_test::ScanServiceRig rig;
@@ -180,7 +156,7 @@ TEST(ScanFmNames, findsAStationByItsNameAndStaysOnIt)
     rig.runToEnd();
 
     ASSERT_TRUE(rig.report().tally.match.has_value());
-    EXPECT_EQ(khzAt(rig, *rig.report().tally.match),
+    EXPECT_EQ(rig.khzAt(*rig.report().tally.match),
               radio_test::kMidStationKhz);
     EXPECT_EQ(rig.band.tuned(), radio_test::kMidStation);
 }
