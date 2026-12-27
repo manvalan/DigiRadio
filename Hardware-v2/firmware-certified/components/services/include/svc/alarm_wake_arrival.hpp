@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 086A-212A-5A89-1AD0
+// uses-cert: stamp-file GOLD 94D0-B65A-4AA1-2E62
 /// @file
 /// Passes 1 to 3 of the wake sequence: the radio comes on.
 #pragma once
@@ -9,7 +9,7 @@
 namespace svc {
 
 /// Powers the analog supply when it is off and waits for the DSP program.
-// uses-cert: stamp GOLD 6C71-84A4-5C71-D888
+// uses-cert: stamp GOLD E21D-450C-06AF-B106
 class WakeArrival final {
 public:
     /// Both must outlive this.
@@ -24,6 +24,10 @@ public:
     /// Where the supply stands.
     // uses-cert: stamp GOLD 656C-9156-818D-7F57
     [[nodiscard]] WakeSupplyState supply() const { return supply_.state(); }
+
+    /// The power-on of the alarm is no longer its own.
+    // uses-cert: stamp GOLD 207B-CE80-0752-9D76
+    void handOver() noexcept { supply_.handOver(); }
 
 private:
     /// Passes 1 and 2: asks the policy, then switches on.

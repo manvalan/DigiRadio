@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 73D2-FB76-EF5B-B07E
+// uses-cert: stamp-file GOLD 1EDD-94B8-6906-2E08
 /// @file
 /// Host tests of the closing of an alarm, of its failure after the wake and
 /// of a person who takes the sound over.
 
 #include <gtest/gtest.h>
+
+#include <algorithm>
 
 #include "alarm_wake_rig.hpp"
 #include "svc/alarm_wake_constants.hpp"
@@ -32,18 +34,28 @@ void close(WakeRig& rig)
     rig.rounds(kEnoughRounds);
 }
 
+/// Ends the alarm and stops half way: the standby is written, the rest of
+/// the closing is not.
+// uses-cert: stamp GOLD B97E-B9D4-B621-2294
+void closeHalfWay(WakeRig& rig)
+{
+    rig.sequence.close(rig.now);
+    rig.round();
+    rig.log.clear();
+}
+
 }  // namespace
 
-/// The radio was off: standby, chosen volume, supply off.
-// uses-cert: stamp GOLD FDE2-F769-031E-8748
+/// The radio was off: standby and supply off; the volume of a radio that
+/// goes off is not set back.
+// uses-cert: stamp GOLD 35DB-35A7-12A5-31FB
 TEST(AlarmWakeClosing, GivesBackARadioItPowered)
 {
     WakeRig rig;
     rig.switchedOff();
     ring(rig);
     close(rig);
-    EXPECT_EQ(rig.log, (Calls{"standby.enter", "volume -20",
-                              "supply.release"}));
+    EXPECT_EQ(rig.log, (Calls{"standby.enter", "supply.release"}));
     rig.round();
     EXPECT_EQ(rig.seen, svc::WakeProgress::Idle);
 }
@@ -71,21 +83,32 @@ TEST(AlarmWakeClosing, MakesOneCallEachRound)
     EXPECT_EQ(rig.log.size(), 1U);
 }
 
-/// A volume that cannot be set is tried until the budget ends; the supply
-/// is given back anyway.
-// uses-cert: stamp GOLD 5BE8-1CD6-1001-2A96
-TEST(AlarmWakeClosing, GivesBackTheSupplyWhenTheVolumeNeverGoes)
+/// A radio that goes off is given back at the first round after the
+/// standby, even if no volume could be set.
+// uses-cert: stamp GOLD 2167-9645-0707-763F
+TEST(AlarmWakeClosing, GivesBackTheSupplyRightAfterTheStandby)
 {
     WakeRig rig;
     rig.switchedOff();
     ring(rig);
     rig.output.volumeFailure = svc::VolumeError::Failed;
+    rig.sequence.close(rig.now);
+    rig.rounds(2);
+    EXPECT_EQ(rig.log, (Calls{"standby.enter", "supply.release"}));
+    EXPECT_EQ(rig.seen, svc::WakeProgress::Idle);
+}
+
+/// A radio that stays on has its chosen volume asked until the budget ends.
+// uses-cert: stamp GOLD 54AE-F1C3-0A55-1ED0
+TEST(AlarmWakeClosing, KeepsAskingTheVolumeOfARadioThatStaysOn)
+{
+    WakeRig rig;
+    ring(rig);
+    rig.output.volumeFailure = svc::VolumeError::Failed;
     close(rig);
-    rig.round();
     EXPECT_EQ(rig.seen, svc::WakeProgress::Closing);
+    EXPECT_GT(std::ranges::count(rig.log, "volume -20"), 1);
     rig.after(svc::kAlarmWakeBudget);
-    EXPECT_EQ(rig.log.back(), "supply.release");
-    rig.round();
     EXPECT_EQ(rig.seen, svc::WakeProgress::Idle);
 }
 
@@ -133,8 +156,8 @@ TEST(AlarmWakeClosing, KeepsPlayingARadioThatWasPlaying)
 }
 
 /// A person takes the sound half way: nothing more is asked, not even to
-/// switch off.
-// uses-cert: stamp GOLD A75B-1092-FEDD-D467
+/// switch off; the power-on of the alarm is handed over.
+// uses-cert: stamp GOLD 056D-B1E0-64AB-383D
 TEST(AlarmWakeClosing, ACancelAsksNothing)
 {
     WakeRig rig;
@@ -144,7 +167,7 @@ TEST(AlarmWakeClosing, ACancelAsksNothing)
     rig.log.clear();
     rig.sequence.cancel();
     rig.rounds(kEnoughRounds);
-    EXPECT_TRUE(rig.log.empty());
+    EXPECT_EQ(rig.log, Calls{"supply.handOver"});
     EXPECT_TRUE(rig.outcomes().empty());
     rig.round();
     EXPECT_EQ(rig.seen, svc::WakeProgress::Idle);
@@ -173,4 +196,80 @@ TEST(AlarmWakeClosing, ClosingBeforeTheWakeRaisesNothing)
     rig.rounds(2);
     close(rig);
     EXPECT_EQ(rig.log, Calls{"standby.enter"});
+}
+
+/// A second alarm during the closing keeps the power-on of the first: the
+/// radio is not powered again and is given back once.
+// uses-cert: stamp GOLD 3347-5956-554B-456D
+TEST(AlarmWakeClosing, ABeginDuringTheClosingKeepsThePowerOnOfTheFirst)
+{
+    WakeRig rig;
+    rig.switchedOff();
+    ring(rig);
+    closeHalfWay(rig);
+    rig.begin();
+    rig.rounds(kEnoughRounds);
+    EXPECT_EQ(rig.log, (Calls{"ramp.cancel", "wake", "select fm", "tune"}));
+    rig.log.clear();
+    close(rig);
+    EXPECT_EQ(rig.log, (Calls{"standby.enter", "supply.release"}));
+}
+
+/// The radio was playing before the first alarm, whose closing has already
+/// written the standby: a second one that fails does not take it for what
+/// was before.
+// uses-cert: stamp GOLD FC15-DFDF-259A-5432
+TEST(AlarmWakeClosing, ABeginDuringTheClosingKeepsWhatWasBeforeTheFirst)
+{
+    WakeRig rig;
+    ring(rig);
+    closeHalfWay(rig);
+    rig.radio.selectFailure = svc::SourceError::RouteFailed;
+    rig.sequence.begin(alarm_test::dueAlarm(std::nullopt), rig.now);
+    rig.rounds(kEnoughRounds);
+    EXPECT_EQ(rig.log, (Calls{"ramp.cancel", "wake", "select beep",
+                              "volume -20"}));
+}
+
+/// Nothing is handed over by an alarm that did not power the radio, nor by
+/// a cancel with no alarm left.
+// uses-cert: stamp GOLD A106-E0E1-51B2-B951
+TEST(AlarmWakeClosing, HandsOverOnlyAPowerOnItStillHolds)
+{
+    WakeRig rig;
+    ring(rig);
+    rig.sequence.cancel();
+    EXPECT_TRUE(rig.log.empty());
+    rig.switchedOff();
+    ring(rig);
+    close(rig);
+    rig.log.clear();
+    rig.sequence.cancel();
+    EXPECT_TRUE(rig.log.empty());
+}
+
+/// A person takes the sound with the release still to come: it never comes.
+// uses-cert: stamp GOLD 267C-F78C-F961-FB00
+TEST(AlarmWakeClosing, ACancelDuringTheClosingHandsTheSupplyOver)
+{
+    WakeRig rig;
+    rig.switchedOff();
+    ring(rig);
+    closeHalfWay(rig);
+    rig.sequence.cancel();
+    rig.rounds(kEnoughRounds);
+    EXPECT_EQ(rig.log, Calls{"supply.handOver"});
+}
+
+/// A standby that is not taken leaves the radio audible: the chosen volume
+/// is set back all the same, outside the standby the gate takes it.
+// uses-cert: stamp GOLD 1EC7-1A19-4874-B371
+TEST(AlarmWakeClosing, SetsTheChosenVolumeBackWhenTheStandbyFails)
+{
+    WakeRig rig;
+    ring(rig);
+    rig.output.standbyFailure = svc::SourceError::RouteFailed;
+    close(rig);
+    EXPECT_EQ(rig.log, (Calls{"standby.enter", "volume -20"}));
+    EXPECT_EQ(rig.seen, svc::WakeProgress::Idle);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5903-A127-44B5-E4C3
+// uses-cert: stamp-file GOLD 43F7-58A8-305F-5A9D
 /// @file
 /// Host tests of the order of the wake sequence and of how it ends with
 /// sound: the passes 1-7 of the sequence of the alarm from standby.
@@ -210,7 +210,7 @@ TEST(AlarmWakeSequence, SelectsOnlyWithNoHold)
 
 /// A second alarm over the first keeps what was before the first, so the
 /// radio it powered is still given back.
-// uses-cert: stamp GOLD 0D58-088A-FA12-5D45
+// uses-cert: stamp GOLD 49AD-9557-45AE-235C
 TEST(AlarmWakeSequence, ASecondAlarmKeepsWhatWasBeforeTheFirst)
 {
     WakeRig rig;
@@ -222,6 +222,5 @@ TEST(AlarmWakeSequence, ASecondAlarmKeepsWhatWasBeforeTheFirst)
     rig.log.clear();
     rig.sequence.close(rig.now);
     rig.rounds(kEnoughRounds);
-    EXPECT_EQ(rig.log, (Calls{"standby.enter", "volume -20",
-                              "supply.release"}));
+    EXPECT_EQ(rig.log, (Calls{"standby.enter", "supply.release"}));
 }

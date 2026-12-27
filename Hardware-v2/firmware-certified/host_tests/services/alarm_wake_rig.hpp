@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C63-5F7E-2924-D83D
+// uses-cert: stamp-file GOLD 1AE4-A6B5-1D16-FAB3
 /// @file
 /// The wake sequence over the fakes of its ports.
 #pragma once
@@ -15,7 +15,7 @@
 namespace alarm_test {
 
 /// Journal that keeps every write, so that a test can count them.
-// uses-cert: stamp GOLD D9EE-8CCB-B39E-7C5C
+// uses-cert: stamp GOLD 28A5-29C4-39EA-A39C
 class FakeWakeJournal final : public svc::IAlarmJournal {
 public:
     /// Every write, oldest first.
@@ -25,21 +25,22 @@ public:
     // uses-cert: stamp GOLD D415-63EF-4911-12B2
     std::expected<void, svc::AlarmStoreError> load() override { return {}; }
 
-    /// An empty journal.
-    // uses-cert: stamp GOLD B1F6-1AE3-C6D4-015B
-    const svc::AlarmJournal& journal() const override { return empty_; }
+    /// The entries written, as the journal keeps them.
+    // uses-cert: stamp GOLD 5957-0490-B94F-6850
+    const svc::AlarmJournal& journal() const override { return kept_; }
 
     /// Keeps the entry.
-    // uses-cert: stamp GOLD 5D4F-8DF6-04C0-5CBE
+    // uses-cert: stamp GOLD E58D-B54F-DBAB-6A4D
     std::expected<void, svc::AlarmStoreError> record(
         const svc::JournalEntry& entry) override
     {
         written.push_back(entry);
+        kept_.record(entry);
         return {};
     }
 
 private:
-    svc::AlarmJournal empty_;
+    svc::AlarmJournal kept_;
 };
 
 /// The alarm due with that station, none meaning the beep.

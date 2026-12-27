@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 83A1-34B0-B11D-FB8E
+// uses-cert: stamp-file GOLD 137A-4744-C2B0-2A9E
 /// @file
 /// What one round of the wake sequence is given and answers.
 #pragma once
@@ -62,7 +62,7 @@ struct WakeTurn {
 };
 
 /// What an alarm under way remembers to undo itself and to tell its end.
-// uses-cert: stamp GOLD 084D-F53C-DB28-FEC1
+// uses-cert: stamp GOLD CADE-9160-6EF0-74C7
 struct WakeMemo {
     /// The radio was in standby before.
     bool wasStandby{false};
@@ -72,6 +72,14 @@ struct WakeMemo {
     bool woke{false};
     /// What rings.
     AlarmOutcome ring{AlarmOutcome::Started};
+
+    /// Whether closing sets the chosen volume back: only on a radio the
+    /// alarm woke and leaves on. One it switches off is not kept waiting.
+    // uses-cert: stamp GOLD F2A8-8FF0-EDC8-55A2
+    [[nodiscard]] bool restoresVolume() const noexcept
+    {
+        return woke && !powered;
+    }
 
     /// Takes what a phase that is over did.
     // uses-cert: stamp GOLD AEA0-73BD-062D-19C3

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C008-3CBD-080C-F0BA
+// uses-cert: stamp-file GOLD 524C-B657-2CB4-D07B
 /// @file
 /// The closing of an alarm: standby, chosen volume, supply.
 #pragma once
@@ -30,10 +30,11 @@ struct WakeClosingPorts {
     IWakeSupply& supply;
 };
 
-/// Carries out a plan, one call for each round. A standby that is not taken
-/// drops the volume, so that nothing gets louder. After kAlarmWakeBudget a
-/// step that fails is dropped, the supply being tried in any case.
-// uses-cert: stamp GOLD D452-7222-3FE2-E81D
+/// Carries out a plan, one call for each round. The chosen volume is set
+/// back also when the standby is refused, or the radio would stay audible at
+/// the volume of the alarm. After kAlarmWakeBudget a step that fails is
+/// dropped, the supply being tried in any case.
+// uses-cert: stamp GOLD C9DD-6F7D-156A-753B
 class WakeClosing final {
 public:
     /// The ports must outlive this.

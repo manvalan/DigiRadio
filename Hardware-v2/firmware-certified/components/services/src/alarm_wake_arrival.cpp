@@ -8,7 +8,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 3AF1-8454-6005-153B
+// uses-cert: stamp GOLD CC07-0908-B448-8E0E
 WakeResult WakeArrival::advance(WakePhase phase,
                                 const WakeTurn& turn) const
 {
@@ -19,7 +19,7 @@ WakeResult WakeArrival::advance(WakePhase phase,
                                       : program(turn.waited);
 }
 
-// uses-cert: stamp GOLD 8937-206A-F584-9EF4
+// uses-cert: stamp GOLD 5C36-A7F7-6A94-18AD
 WakeResult WakeArrival::powerOn(core::Instant<core::ms> now) const
 {
     if (supply_.state() != WakeSupplyState::Off) {
@@ -37,7 +37,7 @@ WakeResult WakeArrival::powerOn(core::Instant<core::ms> now) const
     return WakeStep::Powered;
 }
 
-// uses-cert: stamp GOLD FCA7-4BC5-9D53-2D40
+// uses-cert: stamp GOLD C475-B2FA-B3CC-DB90
 WakeResult WakeArrival::settle(core::Delay<core::ms> waited) const
 {
     if (supply_.state() == WakeSupplyState::On) {
@@ -49,7 +49,7 @@ WakeResult WakeArrival::settle(core::Delay<core::ms> waited) const
     return WakeStep::Again;
 }
 
-// uses-cert: stamp GOLD E2B4-ADD1-0647-A8D7
+// uses-cert: stamp GOLD D730-3DA3-596A-B02F
 WakeResult WakeArrival::program(core::Delay<core::ms> waited) const
 {
     const bool away = sound_.holds(WakeHold::DspDownload)

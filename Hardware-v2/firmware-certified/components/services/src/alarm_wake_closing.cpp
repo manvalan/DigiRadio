@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C68-C3CE-516A-CE4A
+// uses-cert: stamp-file GOLD BF77-3028-094C-959B
 /// @file
 /// The closing of an alarm.
 
@@ -34,13 +34,12 @@ bool WakeClosing::done() const noexcept
     return !left_.standby && !left_.volume && !left_.supply;
 }
 
-// uses-cert: stamp GOLD 053E-DB40-0134-46CD
+// uses-cert: stamp GOLD F2BC-4949-BDFD-0D69
 void WakeClosing::enterStandby()
 {
+    // Asked once; refused or not, the rest of the plan goes on.
     left_.standby = false;
-    if (!ports_.standby.enter()) {
-        left_.volume = false;
-    }
+    static_cast<void>(ports_.standby.enter());
 }
 
 // uses-cert: stamp GOLD F850-AE9F-BCA7-99A5
