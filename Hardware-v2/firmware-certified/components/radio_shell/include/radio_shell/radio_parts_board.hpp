@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F44-704F-9CDC-6D83
+// uses-cert: stamp-file GOLD B39A-B664-CA19-A2A1
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -11,6 +11,7 @@
 #include "core/monotonic_clock.hpp"
 #include "platform/gpio_pin.hpp"
 #include "platform/spi_device.hpp"
+#include "radio/power_up_wrap.hpp"
 #include "radio/analog_state.hpp"
 #include "radio/analog_window.hpp"
 #include "radio/antenna_store.hpp"
@@ -186,11 +187,11 @@ struct RadioPace {
 };
 
 /// The image store and the boot of the chip.
-// uses-cert: stamp GOLD 6604-4BEF-AFF0-20EA
+// uses-cert: stamp GOLD 90D5-3EA4-4A7B-656C
 struct RadioChip {
     /// Over the gated lines.
     RadioChip(const RadioBoardSeams& board, RadioLines& lines,
-              RadioPace& pace, const radio::CrystalSettings& crystal);
+              RadioPace& pace, const radio::BootSource& source);
 
     /// Image store.
     StoreFlashReader flash;

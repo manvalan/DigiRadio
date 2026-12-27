@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39A0-50D9-E1EC-85BD
+// uses-cert: stamp-file GOLD 7F43-D3A6-F225-EB6C
 /// @file
 /// The release: no trial routes and no writes of single properties.
 
@@ -21,10 +21,10 @@ TrialSlot makeTrialSlot()
     return TrialSlot(nullptr, &keepNothing);
 }
 
-// uses-cert: stamp GOLD 88D8-B0D2-87BD-CA8C
-radio::IPropertyWrites* trialWrites(const TrialSlot&)
+// uses-cert: stamp GOLD C4E2-4C88-5C11-D990
+radio_shell::RadioTrialPorts trialPorts(const TrialSlot&)
 {
-    return nullptr;
+    return {};
 }
 
 // uses-cert: stamp GOLD 20E3-0940-0BA7-661E

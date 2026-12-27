@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32CD-B6CB-664F-EE02
+// uses-cert: stamp-file GOLD 52D1-4B70-4E9B-818F
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -161,13 +161,13 @@ radio_shell::RadioSystemSeams radioSystemOf(Board& board)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 613B-216D-5930-9832
+// uses-cert: stamp GOLD 1C25-7E27-4C5E-3653
 void startRadio(Board& board)
 {
     RadioSide& radio = board.services.radio;
     radio.stack.emplace(radioBoardOf(board.services, board.base.platform),
                         radioSystemOf(board), nullptr,
-                        trialWrites(radio.trial));
+                        trialPorts(radio.trial));
     static_cast<void>(radio.stack->start());
     radio.late.tuner.attach(radio.stack->tuner());
     radio.late.scan.attach(radio.stack->sweeps());

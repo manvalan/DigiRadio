@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC51-2168-A8EE-4026
+// uses-cert: stamp-file GOLD 539A-ED02-6EF4-51D0
 /// @file
 /// The seam between the composition and the trial image of the Si4684:
 /// trial_wiring.cpp in a trial build, trial_absent.cpp in every release.
@@ -7,7 +7,7 @@
 #include <memory>
 
 #include "boot/http_listener.hpp"
-#include "radio/property_writes.hpp"
+#include "radio_shell/radio_stack.hpp"
 
 namespace firmware {
 
@@ -22,9 +22,10 @@ using TrialSlot = std::unique_ptr<TrialSide, void (*)(TrialSide*)>;
 /// The parts of the trial image, or none in a release.
 [[nodiscard]] TrialSlot makeTrialSlot();
 
-/// The writes the radio sends after the plan of their band; none in a
-/// release.
-[[nodiscard]] radio::IPropertyWrites* trialWrites(const TrialSlot& slot);
+/// The writes, the POWER_UP and the injection of the trial image; none in
+/// a release.
+[[nodiscard]] radio_shell::RadioTrialPorts trialPorts(
+    const TrialSlot& slot);
 
 /// What serves the application API: its server, and in the trial image the
 /// trial routes after it.

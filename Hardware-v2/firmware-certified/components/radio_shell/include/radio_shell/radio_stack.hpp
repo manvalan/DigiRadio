@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B10-1503-85AB-38E4
+// uses-cert: stamp-file GOLD 138F-91C8-AF1E-AE0A
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -18,9 +18,11 @@
 #include "radio/fm_time_source.hpp"
 #include "radio/radio_health_source.hpp"
 #include "radio/rds_source.hpp"
+#include "radio/power_up_wrap.hpp"
 #include "radio/property_writes.hpp"
 #include "radio/radio_service.hpp"
 #include "radio/slide_shelf.hpp"
+#include "radio/tune_injection.hpp"
 #include "radio_shell/radio_parts_board.hpp"
 #include "radio_shell/radio_task.hpp"
 
@@ -29,21 +31,33 @@ namespace radio_shell {
 /// Who calls the tuner port, which sets how long a call waits.
 enum class TunerCaller : std::uint8_t { Route, Background };
 
+/// The parts of the trial image the radio is built with; none in a
+/// release.
+// uses-cert: stamp GOLD 33A9-EFD1-B8A7-94A3
+struct RadioTrialPorts {
+    /// Property writes sent after the plan of their band at every boot.
+    radio::IPropertyWrites* writes = nullptr;
+    /// The wrap of the factory source of POWER_UP.
+    radio::IPowerUpWrap* powerUp = nullptr;
+    /// The injection of the DAB tunes.
+    const radio::ITuneInjection* injection = nullptr;
+};
+
 /// The radio from the chip lines to the tuner port. It is large (service,
 /// mailbox): keep it static. Building it reads the image store and the
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD DAE5-BEE8-DFB3-F0C4
+// uses-cert: stamp GOLD E841-7CCC-9741-0227
 class RadioStack final {
 public:
     /// The seams must outlive the stack. The composition owns the shelf of
     /// the slideshow, which the other tasks read; without one there is no
-    /// slideshow. The writes of the trial image, which the release never
-    /// has, are sent after the plan of their band at every boot.
+    /// slideshow. The parts of the trial image, which the release never
+    /// has, must outlive it too.
     RadioStack(const RadioBoardSeams& board, const RadioSystemSeams& system,
                radio::SlideShelf* slides = nullptr,
-               radio::IPropertyWrites* writes = nullptr);
+               const RadioTrialPorts& trial = RadioTrialPorts{});
 
     /// Registers the heartbeat, then creates the radio task.
     /// TaskStartFailed when either step fails.

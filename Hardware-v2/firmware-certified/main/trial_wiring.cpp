@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31F9-B4FC-2311-2C1B
+// uses-cert: stamp-file GOLD B9D8-8082-F129-3FF4
 /// @file
 /// The trial image of the Si4684: the writes kept in RAM and the
 /// /api/trial/ routes, registered after the routes of the API. Compiled
@@ -10,6 +10,8 @@
 #include "api/trial_constants.hpp"
 #include "api/trial_endpoints.hpp"
 #include "boot_shell/endpoint_route.hpp"
+#include "radio/trial_boot.hpp"
+#include "radio/trial_injection.hpp"
 #include "radio/trial_overrides.hpp"
 #include "radio_api/trial_control_adapter.hpp"
 #include "trial_wiring.hpp"
@@ -139,11 +141,16 @@ void dropTrial(TrialSide* side)
 
 }  // namespace
 
-/// The writes in RAM, which a restart forgets, and the listener of the API.
-// uses-cert: stamp GOLD 6771-12D1-D4B3-89EA
+/// The writes, the POWER_UP and the injection in RAM, which a restart
+/// forgets, and the listener of the API.
+// uses-cert: stamp GOLD 2D18-5850-4491-3FED
 struct TrialSide {
     /// The writes of the trial.
     radio::TrialOverrides writes;
+    /// POWER_UP of the next boot, with one fallback to the factory.
+    radio::TrialBoot boot;
+    /// The injection of the DAB tunes.
+    radio::TrialInjection injection;
     /// The API and the trial routes, once the board asks for them.
     std::optional<TrialListener> listener;
 };
@@ -154,10 +161,10 @@ TrialSlot makeTrialSlot()
     return TrialSlot(std::make_unique<TrialSide>().release(), &dropTrial);
 }
 
-// uses-cert: stamp GOLD CF48-1092-6A18-585C
-radio::IPropertyWrites* trialWrites(const TrialSlot& slot)
+// uses-cert: stamp GOLD 2A37-F8EB-05AF-C090
+radio_shell::RadioTrialPorts trialPorts(const TrialSlot& slot)
 {
-    return &slot->writes;
+    return {&slot->writes, &slot->boot, &slot->injection};
 }
 
 // uses-cert: stamp GOLD C501-65EA-69F4-BDC0
