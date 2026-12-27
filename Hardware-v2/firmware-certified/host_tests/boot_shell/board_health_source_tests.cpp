@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 506A-22F4-0656-9C06
+// uses-cert: stamp-file GOLD 2443-3A6D-F5EB-F31E
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
