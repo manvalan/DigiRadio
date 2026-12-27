@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D943-1588-A40E-E7B5
+// uses-cert: stamp-file GOLD DDF7-9924-A7F0-BBD1
 /// @file
 /// Host tests of the scan ports over a fake queue and the real scan data.
 
@@ -91,6 +91,27 @@ TEST(RadioScanAdapter, saysWhenTheListIsPartial)
 
     ASSERT_TRUE(list);
     EXPECT_EQ(list->completeness, api::ScanCompleteness::Incomplete);
+}
+
+/// Choice 4c: the services of a list that never settled say it is partial.
+// uses-cert: stamp GOLD D181-748E-FA6E-0956
+TEST(RadioScanAdapter, marksTheServicesOfAPartialList)
+{
+    Rig rig;
+    const radio::FoundDab whole{*radio::DabChannel::fromIndex(0)};
+    radio::FoundDab partial = whole;
+    partial.list = radio::ListWait::TimedOut;
+    rig.box.begin({.band = radio::Band::Dab});
+    rig.box.add(whole);
+    rig.box.add(partial);
+    rig.box.finish({});
+
+    const auto list = rig.band(TunerBand::Dab);
+
+    ASSERT_TRUE(list);
+    ASSERT_EQ(list->dab.size(), 2U);
+    EXPECT_EQ(list->dab.front().list, api::ScanCompleteness::Complete);
+    EXPECT_EQ(list->dab.back().list, api::ScanCompleteness::Incomplete);
 }
 
 // uses-cert: stamp GOLD 9595-B4E1-5683-D6E7

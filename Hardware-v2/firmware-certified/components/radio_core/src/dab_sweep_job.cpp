@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DBB2-A247-B665-30E1
+// uses-cert: stamp-file GOLD A10F-7158-B80A-97FE
 /// @file
 /// The sweep of the Band III.
 
@@ -45,18 +45,19 @@ bool isListed(const DabService& service) noexcept
            service.kind() == DabServiceKind::Audio;
 }
 
-/// The entry of the list for a service of an ensemble.
-// uses-cert: stamp GOLD 2F9A-9923-EC52-ADC1
-FoundDab foundIn(const DabChannel& channel, const DabService& service,
-                 DabEnsembleId ensemble) noexcept
+/// The entry of a channel completed with one of its services.
+// uses-cert: stamp GOLD 1C1F-8DB8-D5AE-F489
+FoundDab withService(FoundDab entry, const DabService& service) noexcept
 {
-    return {channel, service.serviceId, service.componentIds.front(),
-            StationText::fitted(service.name()), ensemble};
+    entry.serviceId = service.serviceId;
+    entry.componentId = service.componentIds.front();
+    entry.name = StationText::fitted(service.name());
+    return entry;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD DBE0-E872-8D5D-43B1
+// uses-cert: stamp GOLD B726-AFEA-B616-2590
 DabSweepJob::DabSweepJob(const ScanContext& context,
                          const ScanRequest& request) noexcept
     : context_(context),
@@ -66,28 +67,28 @@ DabSweepJob::DabSweepJob(const ScanContext& context,
 {
 }
 
-// uses-cert: stamp GOLD 03FA-6761-42D3-301E
+// uses-cert: stamp GOLD E48A-783C-B819-5726
 StepStatus DabSweepJob::step()
 {
     if (budget_.isSpent(context_.clock.now())) {
         return ScanStep::Partial;
     }
-    return cursor_.since ? await() : open();
+    return cursor_.wait ? await() : open();
 }
 
-// uses-cert: stamp GOLD 008F-2132-07AD-1142
+// uses-cert: stamp GOLD 9B2C-9A71-8862-F070
 void DabSweepJob::abort() noexcept
 {
-    cursor_.since.reset();
+    cursor_.wait.reset();
 }
 
-// uses-cert: stamp GOLD 2A43-34B4-37CA-1441
+// uses-cert: stamp GOLD 87A3-6500-0047-BA9E
 ScanTally DabSweepJob::tally() const noexcept
 {
     return {.steps = cursor_.channel, .match = match_};
 }
 
-// uses-cert: stamp GOLD B163-59EC-15B5-2B76
+// uses-cert: stamp GOLD 21CB-559F-A741-7367
 StepStatus DabSweepJob::open()
 {
     const auto channel = DabChannel::fromIndex(cursor_.channel);
@@ -98,11 +99,11 @@ StepStatus DabSweepJob::open()
     if (!tuned || !isReceived(context_.radio.tuners.dab().signal())) {
         return next();
     }
-    cursor_.since = context_.clock.now();
+    cursor_.wait.emplace(context_.clock.now());
     return ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD 528C-FF87-A704-000F
+// uses-cert: stamp GOLD 8FCB-C923-6766-2DEC
 StepStatus DabSweepJob::await()
 {
     DabTuner& tuner = context_.radio.tuners.dab();
@@ -110,27 +111,28 @@ StepStatus DabSweepJob::await()
         return ScanStep::Failed;
     }
     const auto& list = tuner.serviceList();
-    if (list && !list->services().empty()) {
-        return publish(*list);
+    const core::Instant<core::ms> now = context_.clock.now();
+    cursor_.wait->note(list, now);
+    const ListWait end = cursor_.wait->verdict(now);
+    if (end == ListWait::Waiting) {
+        context_.delay.wait(kScanPollPeriod);
+        return ScanStep::Continue;
     }
-    if (context_.clock.now() >= *cursor_.since + kServiceListWait) {
+    if (!list) {
         return next();
     }
-    context_.delay.wait(kScanPollPeriod);
-    return ScanStep::Continue;
+    return publish(*list, end);
 }
 
-// uses-cert: stamp GOLD 13BD-9938-4DF1-4FCD
-StepStatus DabSweepJob::publish(const ServiceList& list)
+// uses-cert: stamp GOLD E132-DDFE-8281-5ADD
+StepStatus DabSweepJob::publish(const ServiceList& list, ListWait end)
 {
-    const auto channel = DabChannel::fromIndex(cursor_.channel);
-    const DabEnsembleInfo info =
-        ensemble_.read().value_or(DabEnsembleInfo{});
+    const FoundDab entry = channelEntry(end);
     for (const DabService& service : list.services()) {
         if (!isListed(service)) {
             continue;
         }
-        const StepStatus taken = take(foundIn(*channel, service, info.id));
+        const StepStatus taken = take(withService(entry, service));
         if (taken != ScanStep::Continue) {
             return taken;
         }
@@ -138,7 +140,17 @@ StepStatus DabSweepJob::publish(const ServiceList& list)
     return next();
 }
 
-// uses-cert: stamp GOLD 691D-69F0-324B-1244
+// uses-cert: stamp GOLD 2AA8-BD8E-494D-DBC3
+FoundDab DabSweepJob::channelEntry(ListWait end)
+{
+    const DabEnsembleInfo info =
+        ensemble_.read().value_or(DabEnsembleInfo{});
+    return {.channel = *DabChannel::fromIndex(cursor_.channel),
+            .ensemble = info.id,
+            .list = end};
+}
+
+// uses-cert: stamp GOLD 5589-F492-6977-A24F
 StepStatus DabSweepJob::take(const FoundDab& service)
 {
     context_.box.add(service);
@@ -153,10 +165,10 @@ StepStatus DabSweepJob::take(const FoundDab& service)
                                                       : ScanStep::Failed;
 }
 
-// uses-cert: stamp GOLD 1B81-A1F4-37BF-33FF
+// uses-cert: stamp GOLD 3815-C601-EA81-E3F6
 StepStatus DabSweepJob::next()
 {
-    cursor_.since.reset();
+    cursor_.wait.reset();
     ++cursor_.channel;
     context_.box.progress(core::Ratio<core::percent>{static_cast<std::int32_t>(
         cursor_.channel * kScanWholePercent / kDabChannelCount)});

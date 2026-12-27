@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9D2-8A64-AD47-90F9
+// uses-cert: stamp-file GOLD 2961-782F-2189-3DFA
 /// @file
 /// Values of the scan tests.
 #pragma once
@@ -160,6 +160,8 @@ constexpr std::size_t kShortList = 2;
 constexpr std::size_t kWholeList = 5;
 constexpr std::size_t kDataServices = 1;
 constexpr std::size_t kNeverReady = 1000;
+/// Looks of a list that changes at each one for longer than the wait.
+constexpr std::size_t kRestlessLooks = 200;
 
 /// The label of the services of kSecondChannel starts with its letter.
 constexpr std::string_view kSecondEnsembleName = "UUUU";

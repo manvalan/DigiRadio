@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3815-E322-9CDD-5D30
+// uses-cert: stamp-file GOLD 7684-9501-4CFA-137D
 /// @file
 /// Numbers of seek and scan. Nothing else in the scan code holds one.
 #pragma once
@@ -49,8 +49,13 @@ constexpr std::int32_t kScanWholePercent = 100;
 constexpr core::Delay<core::ms> kNameSyncWait{1000};
 constexpr core::Delay<core::ms> kNameWait{4000};
 
-/// Longest wait for the service list of an ensemble.
+/// Longest wait for the service list of an ensemble, from the tune.
 constexpr core::Delay<core::ms> kServiceListWait{4000};
+
+/// How long a service list must stay the same to be taken as whole: the
+/// shortest time between two lists the chip is set to (1 s,
+/// kDabListPeriod).
+constexpr core::Delay<core::ms> kServiceListSettle{1000};
 
 /// Pause between two looks at something the chip is working on.
 constexpr core::Delay<core::ms> kScanPollPeriod{50};

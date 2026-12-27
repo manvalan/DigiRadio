@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E44E-D649-0A2C-9C32
+// uses-cert: stamp-file GOLD 88DE-7B31-3015-CB50
 /// @file
 /// The station search and the band scan as the HTTP layer sees them.
 #pragma once
@@ -152,8 +152,12 @@ struct FmStationHit {
     std::string stationName{};
 };
 
+/// Whether a band scan reached the end of the band, or whether the
+/// service list of an ensemble was whole.
+enum class ScanCompleteness : std::uint8_t { Complete, Incomplete };
+
 /// One DAB service of a band scan.
-// uses-cert: stamp GOLD F1BD-21A2-96D4-FB49
+// uses-cert: stamp GOLD 3418-1FAB-666B-341B
 struct DabStationHit {
     /// Centre frequency of the ensemble.
     core::Frequency<core::kHz> frequency{0};
@@ -163,10 +167,10 @@ struct DabStationHit {
     DabAddress address;
     /// Label of the service; an empty one is not sent.
     std::string stationName{};
+    /// Incomplete when the list of the ensemble still changed at the end
+    /// of its wait: the service list is partial.
+    ScanCompleteness list = ScanCompleteness::Complete;
 };
-
-/// Whether a band scan reached the end of the band.
-enum class ScanCompleteness : std::uint8_t { Complete, Incomplete };
 
 /// What a band scan found; the port fills the list of the band asked.
 // uses-cert: stamp GOLD 12F6-4A07-74D4-1151
