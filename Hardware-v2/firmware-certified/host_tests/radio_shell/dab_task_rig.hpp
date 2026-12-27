@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B7F-3788-EBEB-63CB
+// uses-cert: stamp-file GOLD 7851-759B-B3CA-53E1
 /// @file
 /// The radio task with a full DAB ensemble on the air.
 #pragma once
@@ -22,8 +22,9 @@ constexpr radio::ScanRequest kFullDabScan{
     .budget = radio_test::kAmpleBudget};
 
 /// One ensemble of kFullServices services on radio_test::kFirstChannel.
-// uses-cert: stamp GOLD 58BC-1EBB-A452-8234
+// uses-cert: stamp GOLD BD04-0880-352F-5D42
 struct DabTaskRig : Rig {
+    /// Puts the ensemble on the air of the chip.
     // uses-cert: stamp GOLD BA92-69B6-0D0E-3AD8
     DabTaskRig()
     {

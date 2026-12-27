@@ -3277,6 +3277,12 @@ target_link_libraries(radio_task_list_tests PRIVATE radio_shell_logic
   GTest::gtest_main Threads::Threads)
 add_test(NAME radio_task_list_tests COMMAND radio_task_list_tests)
 
+add_executable(radio_task_stack_tests radio_shell/radio_task_stack_tests.cpp)
+target_include_directories(radio_task_stack_tests PRIVATE radio_core)
+target_link_libraries(radio_task_stack_tests PRIVATE radio_shell_logic
+  GTest::gtest_main Threads::Threads)
+add_test(NAME radio_task_stack_tests COMMAND radio_task_stack_tests)
+
 # ---- legacy station migration (10.8-P1) -------------------------------
 add_library(svc_migration
   ../components/services/src/legacy_text.cpp

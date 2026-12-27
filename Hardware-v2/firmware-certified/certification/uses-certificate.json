@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4228
+      "gold": 4231
     },
     "class": {
-      "gold": 4810
+      "gold": 4811
     },
     "function": {
-      "gold": 18822
+      "gold": 18830
     }
   },
   "failures": {},
@@ -782287,12 +782287,12 @@
       "path": "host_tests/radio_shell/dab_task_rig.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        54
+        2,
+        60
       ],
-      "sha256": "e50efcfb329f7db7911a0b873b33446ca7d2517f38e393caf2089b43c0612a72",
+      "sha256": "e9a210de0ecf6427b76be100eea004936a79f7dea6b0b2911fd5846f57446117",
       "metrics": {
-        "length_lines": 54,
+        "length_lines": 55,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -782303,7 +782303,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7B7F-3788-EBEB-63CB",
+      "stamp": "7851-759B-B3CA-53E1",
       "children": [
         {
           "kind": "class",
@@ -782311,36 +782311,24 @@
           "path": "host_tests/radio_shell/dab_task_rig.hpp",
           "language": "cpp",
           "lines": [
-            24,
-            40
+            26,
+            45
           ],
-          "sha256": "209f75b2fbcf1a7972b87f092086947821fb16a5762cd98775e4818722edf945",
+          "sha256": "1f59317e0e007eec23dd8eeca2bb1ddcb15c624f067d6c46decdd5c27590086a",
           "metrics": {
             "field_count": 1,
             "method_count": 2,
-            "length_lines": 17,
+            "length_lines": 18,
             "has_docstring": true,
             "is_public": true,
-            "undocumented_public_members": 1,
+            "undocumented_public_members": 0,
             "weighted_complexity": 2
           },
-          "violations": [
-            {
-              "rule_id": "CC-015",
-              "severity": "info",
-              "title": "Public members of a class are documented",
-              "metric": "undocumented_public_members",
-              "value": 1,
-              "threshold": 0,
-              "operator": "==",
-              "line": 24,
-              "suppressed": false
-            }
-          ],
-          "score": 98,
+          "violations": [],
+          "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "58BC-1EBB-A452-8234",
+          "stamp": "BD04-0880-352F-5D42",
           "children": [
             {
               "kind": "function",
@@ -782348,8 +782336,8 @@
               "path": "host_tests/radio_shell/dab_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                25,
-                30
+                29,
+                34
               ],
               "sha256": "0386a9ae72f9b0995acfa226e1e6af20e393659af0236a03fe4b2b6dea7b91c6",
               "metrics": {
@@ -782366,24 +782354,12 @@
                 "activated_objects": 1,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
-                "has_docstring": false,
+                "has_docstring": true,
                 "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [
-                {
-                  "rule_id": "CC-003",
-                  "severity": "info",
-                  "title": "Public functions have a docstring",
-                  "metric": "has_docstring",
-                  "value": false,
-                  "threshold": true,
-                  "operator": "==",
-                  "line": 25,
-                  "suppressed": false
-                }
-              ],
-              "score": 98,
+              "violations": [],
+              "score": 100,
               "level": "gold",
               "certified": true,
               "stamp": "BA92-69B6-0D0E-3AD8",
@@ -782395,8 +782371,8 @@
               "path": "host_tests/radio_shell/dab_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                33,
-                36
+                38,
+                41
               ],
               "sha256": "aa471813084b75d0dc1373e85521ef42b64144c2c833a6e57d0001cafd22328b",
               "metrics": {
@@ -782432,8 +782408,8 @@
           "path": "host_tests/radio_shell/dab_task_rig.hpp",
           "language": "cpp",
           "lines": [
-            43,
-            52
+            49,
+            58
           ],
           "sha256": "029578d3ce04d5c2f205e50a0db3cd2f76f66887384745a850121a2e68a3f602",
           "metrics": {
@@ -782469,8 +782445,8 @@
       "path": "host_tests/radio_shell/dab_task_test_constants.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        19
+        2,
+        20
       ],
       "sha256": "8efd9d6c7d1b574836d23d2f1dd3d7b4e96eee3bc492351841aaf062f68f156b",
       "metrics": {
@@ -786177,6 +786153,234 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_shell/painted_stack.hpp",
+      "path": "host_tests/radio_shell/painted_stack.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        86
+      ],
+      "sha256": "1c53777d4190776460d027ec14bf5adf8e73c928fc1e17ca5f763ea8dca60417",
+      "metrics": {
+        "length_lines": 86,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1FDF-83E7-95A1-768B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell_test::PaintedStack",
+          "path": "host_tests/radio_shell/painted_stack.hpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            84
+          ],
+          "sha256": "43245616892566fafc63b1db113c1b37b3e3c10f2f99d172e38d2f442d713de3",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 7,
+            "length_lines": 63,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EF62-56BF-8145-A5F0",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_shell_test::PaintedStack::PaintedStack",
+              "path": "host_tests/radio_shell/painted_stack.hpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                35
+              ],
+              "sha256": "378185fda88bb9211e20a1e9d70bf1b2117559b36392d6011fc5e84e8c7f91f9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FFC2-259D-9D5D-43C3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell_test::PaintedStack::~PaintedStack",
+              "path": "host_tests/radio_shell/painted_stack.hpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                43
+              ],
+              "sha256": "f3a8d22f1f54cbfa4bcae3235a55e851e01193c85164c17fe0b552d466bd3c85",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "96ED-30CC-3972-7461",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell_test::PaintedStack::host",
+              "path": "host_tests/radio_shell/painted_stack.hpp",
+              "language": "cpp",
+              "lines": [
+                47,
+                59
+              ],
+              "sha256": "12ae4b80eb85c264188d11c57cbbeb28390003fdc7df547d4fa2a9b249f62e81",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 13,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D0BD-F9FF-9AF7-21D8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell_test::PaintedStack::untouched",
+              "path": "host_tests/radio_shell/painted_stack.hpp",
+              "language": "cpp",
+              "lines": [
+                62,
+                71
+              ],
+              "sha256": "4e6245712724999e16d78eb1704d3c15a68496d7fff4bfb38c8a993f74940011",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 10,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "04D2-DA3D-9F71-4B18",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell_test::PaintedStack::enter",
+              "path": "host_tests/radio_shell/painted_stack.hpp",
+              "language": "cpp",
+              "lines": [
+                75,
+                79
+              ],
+              "sha256": "3990c219ebf48dd90eccdcd0116f08088439e696cab035d99f35070d22734674",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DBD7-B52A-FD1B-6782",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_shell/radio_delay_tests.cpp",
       "path": "host_tests/radio_shell/radio_delay_tests.cpp",
       "language": "cpp",
@@ -788240,8 +788444,8 @@
       "path": "host_tests/radio_shell/radio_task_list_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        64
+        2,
+        69
       ],
       "sha256": "cd26cb734c50f616cd0ddbc693c828764e785bacc9bafa07d5f774c2cc56ca56",
       "metrics": {
@@ -788264,8 +788468,8 @@
           "path": "host_tests/radio_shell/radio_task_list_tests.cpp",
           "language": "cpp",
           "lines": [
-            18,
-            29
+            20,
+            31
           ],
           "sha256": "f3b11291b02284cb8860511d78a84976e5a47b5e125e5e70b6261ea5538c26f6",
           "metrics": {
@@ -788299,8 +788503,8 @@
           "path": "host_tests/radio_shell/radio_task_list_tests.cpp",
           "language": "cpp",
           "lines": [
-            32,
-            37
+            35,
+            40
           ],
           "sha256": "131ce6572152bb20e22fbf18c534b24cd6e612f84f4a25beb243e1150646b061",
           "metrics": {
@@ -788334,8 +788538,8 @@
           "path": "host_tests/radio_shell/radio_task_list_tests.cpp",
           "language": "cpp",
           "lines": [
-            39,
-            49
+            43,
+            53
           ],
           "sha256": "4b6197f8ac48ff04734f7af72650b0a6b8bd03ae3ba6dfd37cc56c79ae2974af",
           "metrics": {
@@ -788369,8 +788573,8 @@
           "path": "host_tests/radio_shell/radio_task_list_tests.cpp",
           "language": "cpp",
           "lines": [
-            51,
-            62
+            56,
+            67
           ],
           "sha256": "2d54f019a280571b5584ba1916c148407efd67c203e5e200e7bd3f8574aa5242",
           "metrics": {
@@ -788406,8 +788610,8 @@
       "path": "host_tests/radio_shell/radio_task_rig.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        119
+        2,
+        120
       ],
       "sha256": "636fa8f32a2745966ea39ff1506f79059481953d17ab40e2839ae592801958ed",
       "metrics": {
@@ -788430,8 +788634,8 @@
           "path": "host_tests/radio_shell/radio_task_rig.hpp",
           "language": "cpp",
           "lines": [
-            18,
-            55
+            19,
+            56
           ],
           "sha256": "d6a2bdabaee2004babbbdb3560455ba3fec4f65cec7b9cfd7b8c1b5a74f33b5b",
           "metrics": {
@@ -788452,7 +788656,7 @@
               "value": 6,
               "threshold": 0,
               "operator": "==",
-              "line": 18,
+              "line": 19,
               "suppressed": false
             }
           ],
@@ -788467,8 +788671,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                21,
-                24
+                22,
+                25
               ],
               "sha256": "46752212e2addbcc7031d322dd7727f4fcdebb98dd35e3764fd675bbe0e1c3c9",
               "metrics": {
@@ -788498,7 +788702,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 21,
+                  "line": 22,
                   "suppressed": false
                 }
               ],
@@ -788514,8 +788718,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                27,
-                27
+                28,
+                28
               ],
               "sha256": "b1f95f0fa28176a128870eb12c997e1430ee406acc6c91ac385acea8c7e11c71",
               "metrics": {
@@ -788545,7 +788749,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 27,
+                  "line": 28,
                   "suppressed": false
                 }
               ],
@@ -788561,8 +788765,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                30,
-                30
+                31,
+                31
               ],
               "sha256": "7a281050389cc6b0fd784b308367a1c8e98933eaa351d9bd84c7bde9c02b23c8",
               "metrics": {
@@ -788592,7 +788796,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 30,
+                  "line": 31,
                   "suppressed": false
                 }
               ],
@@ -788608,8 +788812,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                33,
-                33
+                34,
+                34
               ],
               "sha256": "106eece892a82e3d29db39812dc41ccdb36184a9dbb02299380c342240192875",
               "metrics": {
@@ -788639,7 +788843,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 33,
+                  "line": 34,
                   "suppressed": false
                 }
               ],
@@ -788655,8 +788859,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                36,
-                39
+                37,
+                40
               ],
               "sha256": "4c649ba7d30b7d22225c08a8ae4f5384aef9e994b23b31a5b5c9c7c5a1fc69f4",
               "metrics": {
@@ -788686,7 +788890,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 36,
+                  "line": 37,
                   "suppressed": false
                 }
               ],
@@ -788702,8 +788906,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                45,
-                52
+                46,
+                53
               ],
               "sha256": "68840b5e7ded78cd4c940c2b59d35960c7a8f74f191ee918559802affd0cd3b1",
               "metrics": {
@@ -788739,8 +788943,8 @@
           "path": "host_tests/radio_shell/radio_task_rig.hpp",
           "language": "cpp",
           "lines": [
-            59,
-            87
+            60,
+            88
           ],
           "sha256": "db22053d80727e057c01ef5f8fd0e7344394f151986bde7293250599b2f817c0",
           "metrics": {
@@ -788761,7 +788965,7 @@
               "value": 7,
               "threshold": 0,
               "operator": "==",
-              "line": 59,
+              "line": 60,
               "suppressed": false
             }
           ],
@@ -788776,8 +788980,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                62,
-                65
+                63,
+                66
               ],
               "sha256": "b50fc8f20140a754b0def360b0144e591eba440485dfc1a5011087e141e4a3c2",
               "metrics": {
@@ -788807,7 +789011,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 62,
+                  "line": 63,
                   "suppressed": false
                 }
               ],
@@ -788823,8 +789027,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                68,
-                68
+                69,
+                69
               ],
               "sha256": "41bda013c1d8c74ac424f539a4cc80d445aebba9770ecac8e51c146b1aceea52",
               "metrics": {
@@ -788854,7 +789058,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 68,
+                  "line": 69,
                   "suppressed": false
                 }
               ],
@@ -788870,8 +789074,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                71,
-                71
+                72,
+                72
               ],
               "sha256": "401e773e029c6fbfa99d3eeac3a61a3b019a8f73977676c183e97c18440c0fb1",
               "metrics": {
@@ -788901,7 +789105,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 71,
+                  "line": 72,
                   "suppressed": false
                 }
               ],
@@ -788917,8 +789121,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                74,
-                79
+                75,
+                80
               ],
               "sha256": "3378ec3265dffded49b4e4e2e11f41fe5b385e40f05202dc2e25a949c157f1d5",
               "metrics": {
@@ -788948,7 +789152,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 74,
+                  "line": 75,
                   "suppressed": false
                 }
               ],
@@ -788966,8 +789170,8 @@
           "path": "host_tests/radio_shell/radio_task_rig.hpp",
           "language": "cpp",
           "lines": [
-            91,
-            117
+            92,
+            118
           ],
           "sha256": "28d0e84fd06142dedf98647534e36081010fe9ef6b3d486ef045f0ffe95d5ae8",
           "metrics": {
@@ -788988,7 +789192,7 @@
               "value": 7,
               "threshold": 0,
               "operator": "==",
-              "line": 91,
+              "line": 92,
               "suppressed": false
             }
           ],
@@ -789003,8 +789207,8 @@
               "path": "host_tests/radio_shell/radio_task_rig.hpp",
               "language": "cpp",
               "lines": [
-                104,
-                116
+                105,
+                117
               ],
               "sha256": "4b997af73b81d1bcf0fe573b6d5915403ced0c21755d01b0755a0fa74be7057a",
               "metrics": {
@@ -789033,6 +789237,137 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_shell/radio_task_stack_tests.cpp",
+      "path": "host_tests/radio_shell/radio_task_stack_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        62
+      ],
+      "sha256": "0935123e55089b7342fc926e38e2a8b95f15d134a19bbbbd582b9d9578d43a4b",
+      "metrics": {
+        "length_lines": 62,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1CF0-17C4-AD7E-DD5C",
+      "children": [
+        {
+          "kind": "function",
+          "name": "sweepOn",
+          "path": "host_tests/radio_shell/radio_task_stack_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            38
+          ],
+          "sha256": "ddf057f8853476395a89a8021c77f2db91a7599211f6c4ae33ed7a18db722e3b",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4A6B-1C15-B42E-69DF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "scanOnTheTaskStack",
+          "path": "host_tests/radio_shell/radio_task_stack_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            53
+          ],
+          "sha256": "460f5ccd6524a4da8fd840c91ea64ebca592765530c71ddf05c0d46e1b56bc65",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 0,
+            "length_lines": 12,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7092-89E3-70D4-B718",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/radio_shell/radio_task_stack_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            60
+          ],
+          "sha256": "260ff19df15ea1022759a95e9fe0fb31625054b2ce549077af8c0d046a288fcc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "90EA-4261-ADED-03EC",
+          "children": []
         }
       ]
     },
@@ -789833,6 +790168,31 @@
           "children": []
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_shell/stack_test_constants.hpp",
+      "path": "host_tests/radio_shell/stack_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        30
+      ],
+      "sha256": "400c06c25a7ebb82d36cceb4a5e17f04358f2b5079722024debc974d480eed5c",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A665-FD95-DA5A-BAE0",
+      "children": []
     },
     {
       "kind": "module",
@@ -887846,5 +888206,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "DF6D-4AF4-9CED-DC0A"
+  "certificate_id": "F717-17A6-9DB4-1E6C"
 }
