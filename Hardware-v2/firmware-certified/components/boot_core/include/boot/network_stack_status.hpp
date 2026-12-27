@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 837C-B759-A769-94CC
+// uses-cert: stamp-file GOLD 8FEF-4A96-4CED-6F9F
 /// @file
 /// Whether the network stack started, shared between the start that asks for
 /// it and the health cards that show it.
@@ -21,8 +21,8 @@ enum class NetworkStackStatus : std::uint8_t {
     Started,
     /// The stack failed to start.
     Failed,
-    /// The network start failed and is being tried again: only with a
-    /// confirmed image.
+    /// The network start failed and is being tried again: with a confirmed
+    /// image, or with no safe image to leave for.
     Retrying,
 };
 

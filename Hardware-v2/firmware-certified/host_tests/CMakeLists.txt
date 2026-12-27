@@ -5357,7 +5357,7 @@ endforeach()
 
 # ---- a network that does not start ----
 foreach(stack_test stack_retry_policy application_network
-    health_event_loop)
+    application_safe_missing health_event_loop)
   add_executable(${stack_test}_tests boot_core/${stack_test}_tests.cpp)
   target_link_libraries(${stack_test}_tests PRIVATE boot_core
     GTest::gtest_main)

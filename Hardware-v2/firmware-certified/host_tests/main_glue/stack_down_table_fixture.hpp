@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD 8F56-B6D9-C4DA-2895
+// uses-cert: stamp-file GOLD CD8A-4B70-8118-7CCC
 /// @file
-/// A confirmed board built over the real network stack, starter, BLE service
-/// and link, with the pieces of a row failing.
+/// A board, confirmed or on trial, built over the real network stack,
+/// starter, BLE service and link, with the pieces of a row failing.
 #pragma once
 
 #include <cstddef>
@@ -29,6 +29,14 @@ namespace table_test {
 /// Whether a piece of the start works.
 enum class Piece { Works, Fails };
 
+/// Who the running image is trusted to be.
+enum class Trust {
+    /// Valid: it never leaves.
+    Confirmed,
+    /// On trial, with the safe slot empty.
+    OnTrialWithoutSafe,
+};
+
 /// The pieces of one row.
 // uses-cert: stamp GOLD 0EA7-BEF4-76B5-543D
 struct Faults {
@@ -43,13 +51,13 @@ struct Faults {
 };
 
 /// The row as the test parameter gives it.
-using Row = std::tuple<Piece, Piece, Piece, Piece>;
+using Row = std::tuple<Piece, Piece, Piece, Piece, Trust>;
 
 /// The pieces of the row.
-// uses-cert: stamp GOLD A7B8-6FDD-4729-1A69
+// uses-cert: stamp GOLD 94FD-6838-D3D7-2005
 inline Faults faultsOf(const Row& row)
 {
-    const auto [netif, loop, http, wifiTask] = row;
+    const auto [netif, loop, http, wifiTask, trust] = row;
     return {netif, loop, http, wifiTask};
 }
 
@@ -113,15 +121,16 @@ struct RowBle {
 };
 
 /// The board of one row.
-// uses-cert: stamp GOLD DDBB-B0D4-9A22-EB6F
+// uses-cert: stamp GOLD 539A-E651-522B-97C3
 class StackDownTableTest : public ApplicationTest,
                            public testing::WithParamInterface<Row> {
 protected:
-    // uses-cert: stamp GOLD 5241-86E7-A804-AF2A
+    // uses-cert: stamp GOLD F38E-B53F-73F7-0164
     StackDownTableTest()
     {
         conditions_.image.setState(boot::BootImageState::Valid);
         arrangeFaults();
+        arrangeTrust();
     }
 
     /// Runs the start order, then hands over the application server.
@@ -184,6 +193,23 @@ private:
         if (faults_.wifiTask == Piece::Fails) {
             up_.fakes.tasks.failWith(boot_shell::kEspFail);
         }
+    }
+
+    /// On trial the safe slot is empty and, the stack being down, the
+    /// network checks of the self-test do not run.
+    // uses-cert: stamp GOLD 9B7A-8119-FDF5-4709
+    void arrangeTrust()
+    {
+        if (std::get<Trust>(GetParam()) == Trust::Confirmed) {
+            return;
+        }
+        conditions_.image.setState(boot::BootImageState::PendingVerify);
+        recovery_.slots.setContent(kSecondSlot, boot::SlotContent::Empty);
+        boot::SelfTestReport report = fixtures::passedReport();
+        report.record(boot::CheckId::Wifi, boot::CheckResult::NotRun);
+        report.record(boot::CheckId::HttpLoopback,
+                      boot::CheckResult::NotRun);
+        selfTest_.setReport(report);
     }
 
     // uses-cert: stamp GOLD 4946-420F-58EE-913E

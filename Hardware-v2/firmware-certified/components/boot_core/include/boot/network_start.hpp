@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8127-F022-08F9-DDFB
+// uses-cert: stamp-file GOLD 2EFC-8BE3-DB0E-843C
 /// @file
 /// The start of the network, step by step: stack, station, server, and the
 /// retries of the step that failed.
@@ -40,9 +40,9 @@ struct NetworkServices {
 };
 
 /// Starts the stack once and connects the station; starts the server. After
-/// a failure of a confirmed image it retries from the failed step, on the
-/// calls of retry().
-// uses-cert: stamp GOLD 6A1F-A1C1-BA6B-94EF
+/// a failure of a confirmed image, or of the stack with no safe image to
+/// leave for, it retries from the failed step, on the calls of retry().
+// uses-cert: stamp GOLD E630-14A8-5092-6EB3
 class NetworkStart {
 public:
     /// Uses the collaborators, which must outlive it.
@@ -58,6 +58,11 @@ public:
     /// Takes a failed bringUp() of an image of the given trust and publishes
     /// it.
     void fail(ImageTrust trust);
+
+    /// Called when a GoToSafe found no safe image. With the stack down, the
+    /// verdict becomes RetryLater and retry() works from then on; with the
+    /// stack up nothing changes.
+    void stayWithoutSafe();
 
     /// What to do about the last bringUp().
     [[nodiscard]] StackVerdict verdict() const noexcept;

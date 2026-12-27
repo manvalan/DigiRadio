@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C8D9-D208-A43D-6C09
+// uses-cert: stamp-file GOLD EBC2-A54F-7CCC-D2A8
 /// @file
 /// A protocomm seam that records the order of the calls, refuses the steps
 /// the test names and says whether the host has synchronised.
@@ -15,7 +15,7 @@
 namespace ble_shell_test {
 
 /// What the fake saw, and what the test makes it answer.
-// uses-cert: stamp GOLD EC5F-6875-6CC2-D654
+// uses-cert: stamp GOLD 0A86-CCB1-5313-7EF2
 struct ProtocommLog {
     /// Every call that changes something, in order.
     std::vector<std::string> calls;
@@ -25,6 +25,8 @@ struct ProtocommLog {
     std::set<std::string> refused;
     /// Whether the host has found its controller.
     bool synced = false;
+    /// Length of the verifier of the last security setting.
+    std::size_t verifierBytes = 0;
 
     /// How many times the call was made.
     // uses-cert: stamp GOLD 7C0C-14B6-5596-37B1
@@ -44,7 +46,7 @@ struct ProtocommLog {
 };
 
 /// Fake of the seam.
-// uses-cert: stamp GOLD 4DB6-DFBF-BD74-B101
+// uses-cert: stamp GOLD 67B5-FC9E-9F8E-B093
 class FakeProtocommApi final : public ble_shell::IProtocommApi {
 public:
     /// Writes what it saw in the log, which must outlive the fake.
@@ -74,10 +76,10 @@ public:
     }
 
     /// Records the call.
-    // uses-cert: stamp GOLD B019-3819-EA92-8FC3
+    // uses-cert: stamp GOLD EC93-E5D6-8AAB-6F37
     ble_shell::StepResult setSecurity(const ble_shell::SrpKeys& keys) override
     {
-        static_cast<void>(keys);
+        log_.verifierBytes = keys.verifier.size();
         return log_.record("setSecurity");
     }
 

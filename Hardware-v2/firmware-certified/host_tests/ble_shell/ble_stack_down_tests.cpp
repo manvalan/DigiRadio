@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65B2-1524-C191-B4F3
+// uses-cert: stamp-file GOLD 9ABE-96EE-EF6A-0A09
 /// @file
 /// The maintenance BLE with the network stack down: the service over the
 /// real link, router and endpoints, up to the answer of wifi-set.
@@ -86,4 +86,28 @@ TEST_F(StackDownFixture, AHalfStartedStackGoesWithTheRecord)
 
     EXPECT_EQ(service_.state(), BleState::NoPassword);
     EXPECT_EQ(seam_.log.countOf("stopBle"), 1);
+}
+
+/// The password changes before the host synchronised: the old stack cannot
+/// be stopped yet, and after the sync it starts with the new record. The
+/// records are told apart by the length of the verifier.
+// uses-cert: stamp GOLD E099-1EEA-D911-AB91
+TEST_F(StackDownFixture, APasswordChangedBeforeTheSyncStartsWithTheNewRecord)
+{
+    tickAt(core::Delay<core::ms>{0});
+    rig_.crypto.math.giveVerifierOfLength(ble_maint::kSrpVerifierMaxBytes);
+    rig_.installPassword("fake-second-password");
+
+    tickAt(ble_maint::kBleRecheck);
+    EXPECT_EQ(service_.state(), BleState::TransportFailed);
+    EXPECT_EQ(seam_.log.countOf("stopBle"), 0);
+    EXPECT_EQ(seam_.log.countOf("setSecurity"), 1);
+
+    seam_.log.synced = true;
+    tickAt(ble_maint::kBleRecheck + ble_maint::kBleRetryBaseWait);
+
+    EXPECT_EQ(service_.state(), BleState::Running);
+    EXPECT_EQ(seam_.log.countOf("stopBle"), 1);
+    EXPECT_EQ(seam_.log.countOf("setSecurity"), 2);
+    EXPECT_EQ(seam_.log.verifierBytes, ble_maint::kSrpVerifierMaxBytes);
 }
