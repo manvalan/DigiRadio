@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E7E-D8ED-5BDF-9A97
+// uses-cert: stamp-file GOLD 6E4B-7A12-6DF4-301E
 /// @file
 /// Host tests of the writable sound section, against a published status and
 /// against the real DSP task.
@@ -8,7 +8,9 @@
 #include <chrono>
 #include <cstddef>
 #include <stop_token>
+#include <functional>
 #include <thread>
+#include <utility>
 #include <variant>
 
 #include "sounding_bank.hpp"
@@ -24,6 +26,8 @@
 #include "sound_test_constants.hpp"
 #include "task_bench.hpp"
 #include "task_thread.hpp"
+#include "timed.hpp"
+#include "dsp_ports/dsp_ports_constants.hpp"
 
 namespace {
 
@@ -33,7 +37,7 @@ using dsp_ports::test::runTask;
 using dsp_ports::test::ScriptedDsp;
 
 /// The section over a status the test publishes.
-// uses-cert: stamp GOLD C199-6506-25E2-F20F
+// uses-cert: stamp GOLD 0B81-D984-0716-0D47
 struct SectionBench {
     /// Commands of the section.
     dsp::AudioMailbox mailbox;
@@ -41,6 +45,14 @@ struct SectionBench {
     dsp::AudioSnapshot snapshot;
     /// The section under test.
     dsp_ports::DspSound sound{mailbox, snapshot};
+
+    /// Applies with the second wait of a request that keeps the source.
+    // uses-cert: stamp GOLD 362A-57D5-79E3-A0F9
+    std::expected<void, PortFailure> apply(const dsp_ports::SoundView& asked)
+    {
+        return sound.apply(asked,
+                           dsp_ports::kProfileSameSourceConfirmTimeout);
+    }
 };
 
 /// The sound of the program with one profile band changed.
@@ -71,6 +83,73 @@ void publishChanged(dsp::AudioSnapshot& snapshot)
         dsp_ports::test::kShownBands[kChangedBand].q,
         dsp_ports::test::kOtherGainDb);
     snapshot.publish(status);
+}
+
+/// The ten stages of the published sound.
+using Stages = decltype(dsp::SoundSettings::eq);
+
+/// Publishes a running chip the adapter can read, with these bands.
+// uses-cert: stamp GOLD 1749-5F56-CB46-06C2
+void publishRunning(dsp::AudioSnapshot& snapshot, const Stages& eq)
+{
+    const auto level =
+        dsp::EnhanceLevel::make(dsp::test::kLevelFull).value();
+    dsp::DspSnapshot status{.state = dsp::DspState::Running,
+        .audio = dsp::AudioSettings{dsp_ports::test::kOtherDb, false,
+                                    dsp::SourceIndex::Radio},
+        .enhancements = dsp::EnhancementLevels{level, level}};
+    status.sound.eq = eq;
+    snapshot.publish(status);
+}
+
+/// The bands of a chip that holds the changed one.
+// uses-cert: stamp GOLD 08DA-BC64-2DC6-E8C0
+Stages changedBands()
+{
+    Stages eq{};
+    eq.at(kChangedBand) = *dsp::EqBandSetting::make(
+        dsp_ports::test::kShownBands[kChangedBand].centerHz,
+        dsp_ports::test::kShownBands[kChangedBand].q,
+        dsp_ports::test::kOtherGainDb);
+    return eq;
+}
+
+/// The adapter over the section, against a status the test publishes.
+// uses-cert: stamp GOLD F0F0-A7E1-6818-144B
+struct PublishedBench : SectionBench {
+    /// Starts on a running chip with the sound of the program.
+    // uses-cert: stamp GOLD 7114-3199-5CFD-F404
+    PublishedBench() { publishRunning(snapshot, {}); }
+
+    /// The profile shown with one band changed, from this source.
+    // uses-cert: stamp GOLD 0ACE-4821-3A2A-2CEC
+    api::AudioProfileView asking(api::AudioSource from) const
+    {
+        api::AudioProfileView profile = adapter.profile().value();
+        profile.eq.at(kChangedBand).gainDb = dsp_ports::test::kOtherGainDb;
+        profile.source = from;
+        return profile;
+    }
+
+    /// The source chosen: the radio.
+    dsp_ports::test::FixedSource source;
+    /// The adapter of the app.
+    dsp_ports::AudioControlAdapter adapter{
+        mailbox, snapshot, sound, source};
+};
+
+/// What the task does as it takes its first command, the bands: it is silent
+/// that long, and then runs after.
+// uses-cert: stamp GOLD 1ED1-4C3C-FD5A-E85B
+std::function<void()> onFirst(std::chrono::milliseconds silent,
+                              std::function<void()> then)
+{
+    return [silent, then, first = true]() mutable {
+        if (std::exchange(first, false)) {
+            std::this_thread::sleep_for(silent);
+            then();
+        }
+    };
 }
 
 /// The adapter over the real task on a fake chip.
@@ -107,24 +186,24 @@ api::AudioProfileView changedProfile(LiveBench& bench)
 
 /// With nothing wanted the app sees the sound of the program, and sending it
 /// back commands nothing.
-// uses-cert: stamp GOLD BF1C-F1B1-C7B2-AF6B
+// uses-cert: stamp GOLD 6C22-00E0-9B2F-8F7A
 TEST(DspSound, TheShippedSoundNeedsNoCommand)
 {
     SectionBench bench;
     const auto shown = bench.sound.current().value();
     EXPECT_EQ(shown.eq.at(kChangedBand).gainDb,
               dsp_ports::test::kShownBands[kChangedBand].gainDb);
-    EXPECT_TRUE(bench.sound.apply(shown));
+    EXPECT_TRUE(bench.apply(shown));
     EXPECT_FALSE(bench.mailbox.takeNext());
 }
 
 /// A changed band is sent as custom, the others as the program's.
-// uses-cert: stamp GOLD AE0B-0303-2E91-1965
+// uses-cert: stamp GOLD 2027-3F5B-2FD5-7BF9
 TEST(DspSound, SendsOnlyTheChangedBandAsCustom)
 {
     SectionBench bench;
     ScriptedDsp chip{bench.mailbox};
-    ASSERT_TRUE(bench.sound.apply(changed(*bench.sound.current())));
+    ASSERT_TRUE(bench.apply(changed(*bench.sound.current())));
     const dsp::ProfileBands bands = sentBands(chip);
     const std::size_t slot = kChangedBand - dsp::kEqFirstProfileStage;
     for (std::size_t i = 0; i < bands.stages.size(); ++i) {
@@ -135,7 +214,7 @@ TEST(DspSound, SendsOnlyTheChangedBandAsCustom)
 
 /// The high pass, the enhancements and a gain out of the EQ's range are
 /// refused before any command.
-// uses-cert: stamp GOLD 3AFE-F1B3-D044-B35F
+// uses-cert: stamp GOLD 2C3B-9016-4820-D6BD
 TEST(DspSound, RefusesWhatCannotBeMade)
 {
     SectionBench bench;
@@ -147,7 +226,7 @@ TEST(DspSound, RefusesWhatCannotBeMade)
     auto tooLoud = own;
     tooLoud.eq.at(kChangedBand).gainDb = dsp_ports::test::kTooLoudDb;
     for (const auto& asked : {highPass, levels, tooLoud}) {
-        const auto done = bench.sound.apply(asked);
+        const auto done = bench.apply(asked);
         ASSERT_FALSE(done);
         EXPECT_EQ(done.error(), PortFailure::Rejected);
     }
@@ -156,30 +235,30 @@ TEST(DspSound, RefusesWhatCannotBeMade)
 
 /// Loading and crossing the bands takes the board longer than the bench
 /// says: an answer after 550 ms is still in time.
-// uses-cert: stamp GOLD 5404-F50C-016D-A72E
+// uses-cert: stamp GOLD D66D-E3CF-CE82-679B
 TEST(DspSound, AProfileWithNewBandsAnswersInTime)
 {
     SectionBench bench;
     ScriptedDsp chip{bench.mailbox, dsp_ports::test::Outcome(),
                      dsp_ports::test::kSlowBandsAnswer};
-    EXPECT_TRUE(bench.sound.apply(changed(*bench.sound.current())));
+    EXPECT_TRUE(bench.apply(changed(*bench.sound.current())));
 }
 
 /// The failure of the command reaches the app.
-// uses-cert: stamp GOLD 18B4-0725-6103-6E95
+// uses-cert: stamp GOLD 21C1-7BAF-164A-CD19
 TEST(DspSound, PassesOnTheFailureOfTheCommand)
 {
     SectionBench bench;
     ScriptedDsp chip{bench.mailbox,
                      std::unexpected(dsp::DspError::ReadbackMismatch)};
-    const auto done = bench.sound.apply(changed(*bench.sound.current()));
+    const auto done = bench.apply(changed(*bench.sound.current()));
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error(), PortFailure::Rejected);
 }
 
 /// The command was taken and answers after the wait: the published sound
 /// says it is in force.
-// uses-cert: stamp GOLD 6FF1-D9A6-D86E-930B
+// uses-cert: stamp GOLD 9420-E603-E647-C611
 TEST(DspSound, ALateCommandWhoseBandsAreInForceSucceeds)
 {
     SectionBench bench;
@@ -187,18 +266,18 @@ TEST(DspSound, ALateCommandWhoseBandsAreInForceSucceeds)
     ScriptedDsp chip{bench.mailbox, dsp_ports::test::Outcome(),
         dsp_ports::test::kPastCurveWait,
         [&bench] { publishChanged(bench.snapshot); }};
-    EXPECT_TRUE(bench.sound.apply(asked));
+    EXPECT_TRUE(bench.apply(asked));
 }
 
 /// A late command that fails leaves the old bands published.
-// uses-cert: stamp GOLD 4547-2F52-D600-6892
+// uses-cert: stamp GOLD 394D-D46F-B542-4A81
 TEST(DspSound, ALateCommandWhoseBandsAreNotInForceTimesOut)
 {
     SectionBench bench;
     ScriptedDsp chip{bench.mailbox,
         std::unexpected(dsp::DspError::ReadbackMismatch),
         dsp_ports::test::kPastCurveWait};
-    const auto done = bench.sound.apply(changed(*bench.sound.current()));
+    const auto done = bench.apply(changed(*bench.sound.current()));
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error(), PortFailure::Timeout);
 }
@@ -275,4 +354,52 @@ TEST(DspSoundEndToEnd, ChangesABandUnderTheLevelsOfTheChip)
     EXPECT_TRUE(bench.sound.features.desired().eq.at(kChangedBand));
     wanted.enhancements.stereoLevel = dsp::test::kLevelFull;
     EXPECT_EQ(bench.adapter.apply(wanted).error(), PortFailure::Rejected);
+}
+
+/// With the source kept, the request has no route to wait for: the bands
+/// are looked for longer, and the volume follows.
+// uses-cert: stamp GOLD 828B-ACA6-B340-71A7
+TEST(AudioProfileConfirm, ALateCurveOfTheSameSourceSucceeds)
+{
+    PublishedBench bench;
+    ScriptedDsp chip{bench.mailbox, dsp_ports::test::Outcome(), {},
+        onFirst(dsp_ports::test::kPastCurveWait, [&bench] {
+            publishRunning(bench.snapshot, changedBands());
+        })};
+    EXPECT_TRUE(bench.adapter.apply(bench.asking(api::AudioSource::Radio)));
+    EXPECT_EQ(chip.commands().size(), 2);
+}
+
+/// Bands never in force time out once both waits have passed, and nothing
+/// more is sent.
+// uses-cert: stamp GOLD E392-A6C6-47FF-9835
+TEST(AudioProfileConfirm, ACurveNeverInForceTimesOutAfterBothWaits)
+{
+    PublishedBench bench;
+    ScriptedDsp chip{bench.mailbox, dsp_ports::test::Outcome(), {},
+        onFirst(dsp_ports::test::kPastProfileConfirm, [] {})};
+    const auto asked = bench.asking(api::AudioSource::Radio);
+    std::expected<void, PortFailure> done;
+    const auto took = dsp_ports::test::timed(
+        [&] { done = bench.adapter.apply(asked); });
+    EXPECT_EQ(done, std::unexpected(PortFailure::Timeout));
+    EXPECT_GE(took, dsp_ports::kCurveCommandTimeout
+                        + dsp_ports::kProfileSameSourceConfirmTimeout);
+    EXPECT_EQ(chip.commands().size(), 1);
+}
+
+/// A declared limit: a request that changes the source has no time for a
+/// second wait, so late bands fail it even when they are already in force.
+// uses-cert: stamp GOLD C6B2-CC79-5951-5227
+TEST(AudioProfileConfirm, ALateCurveWithANewSourceIsNotConfirmed)
+{
+    PublishedBench bench;
+    ScriptedDsp chip{bench.mailbox, dsp_ports::test::Outcome(),
+        dsp_ports::test::kPastCurveWait, [&bench] {
+            publishRunning(bench.snapshot, changedBands());
+        }};
+    const auto done =
+        bench.adapter.apply(bench.asking(api::AudioSource::Bluetooth));
+    EXPECT_EQ(done, std::unexpected(PortFailure::Timeout));
+    EXPECT_EQ(chip.commands().size(), 1);
 }

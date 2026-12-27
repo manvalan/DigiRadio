@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB36-430B-1BA0-54DE
+// uses-cert: stamp-file GOLD 1188-BEBA-7BB5-3481
 /// @file
 /// One command for the DSP task, from submit to answer.
 
@@ -63,7 +63,7 @@ std::expected<void, dsp::DspError> carryOut(
         });
 }
 
-// uses-cert: stamp GOLD 91F7-E933-8500-1570
+// uses-cert: stamp GOLD 1829-218C-3260-ECFD
 std::expected<void, dsp::DspError> carryOutAndConfirm(
     dsp::AudioMailbox& mailbox, dsp::AudioCommand command,
     std::chrono::milliseconds timeout, const Confirmation& confirmation)
@@ -72,6 +72,7 @@ std::expected<void, dsp::DspError> carryOutAndConfirm(
         .or_else([&confirmation](dsp::DspError cause)
                      -> std::expected<void, dsp::DspError> {
             if (cause == dsp::DspError::OutcomeUnknown
+                && confirmation.patience > std::chrono::milliseconds::zero()
                 && comesIntoForce(confirmation)) {
                 return {};
             }

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD C8CF-C21A-1597-BF2F
+// uses-cert: stamp-file GOLD CB1E-696D-F41D-495D
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values. Pure functions: no mailbox, no snapshot, no bus.
 #pragma once
 
+#include <chrono>
 #include <expected>
 
 #include "api/audio_views.hpp"
@@ -30,6 +31,24 @@ namespace dsp_ports {
 
 /// Selector input of a source of the app.
 [[nodiscard]] dsp::SourceIndex inputOf(api::AudioSource source);
+
+/// The selector inputs of a request: the chosen source's and the asked one.
+// uses-cert: stamp GOLD E218-1B9B-C070-7319
+struct SourceRoute {
+    /// Input of the chosen source.
+    dsp::SourceIndex from;
+    /// Input the request asks for.
+    dsp::SourceIndex to;
+
+    /// Whether the request has to set the selector.
+    // uses-cert: stamp GOLD A4A1-8B11-FC87-CAE9
+    [[nodiscard]] bool changes() const { return from != to; }
+};
+
+/// The second wait for the bands of a request: kNoConfirmTimeout when it
+/// changes the source, kProfileSameSourceConfirmTimeout when it does not.
+[[nodiscard]] std::chrono::milliseconds confirmPatienceFor(
+    const SourceRoute& route);
 
 /// What the HTTP layer is told about a failed command.
 [[nodiscard]] api::PortFailure portFailureOf(dsp::DspError cause);

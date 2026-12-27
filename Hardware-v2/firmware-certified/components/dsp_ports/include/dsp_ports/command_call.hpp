@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB3B-369A-0A1C-1647
+// uses-cert: stamp-file GOLD 75DE-3B60-9C7B-A4C4
 /// @file
 /// One command for the DSP task, from submit to answer.
 #pragma once
@@ -28,11 +28,12 @@ namespace dsp_ports {
     const dsp::AudioCommand& command);
 
 /// How a command that answers late is known to have taken effect.
-// uses-cert: stamp GOLD EBDA-BD29-7E43-4DFA
+// uses-cert: stamp GOLD 4697-6963-1E11-FB3B
 struct Confirmation {
     /// Whether the state the DSP task published last is the wanted one.
     std::function<bool()> inForce;
-    /// Longest second wait for it to be.
+    /// Longest second wait for it to be; with zero the state is not looked
+    /// at.
     std::chrono::milliseconds patience;
 };
 

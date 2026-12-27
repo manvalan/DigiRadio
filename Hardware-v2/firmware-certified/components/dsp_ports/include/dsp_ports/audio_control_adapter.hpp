@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E68E-EF7C-DA38-F8D5
+// uses-cert: stamp-file GOLD A801-402E-11D5-F4A6
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 #pragma once
@@ -11,6 +11,7 @@
 #include "dsp/audio_mailbox.hpp"
 #include "dsp/audio_settings.hpp"
 #include "dsp/audio_snapshot.hpp"
+#include "dsp_ports/profile_mapping.hpp"
 #include "dsp_ports/sound_section.hpp"
 #include "svc/chosen_source.hpp"
 
@@ -21,7 +22,7 @@ namespace dsp_ports {
 /// which a profile cannot change yet. It never touches the bus. The source
 /// shown is the chosen one, not what the mixer has open. A change of source
 /// is written with no mute around it and is not told to svc::SourceSelector.
-// uses-cert: stamp GOLD ACD5-175D-86E0-0369
+// uses-cert: stamp GOLD 46EE-B4D3-F8D6-A5A6
 class AudioControlAdapter final : public api::IAudioControl {
 public:
     /// All four must outlive the adapter.
@@ -42,20 +43,22 @@ public:
     /// anything the device cannot do is Rejected before a command is sent.
     /// It persists nothing: that belongs to the services. It blocks for up to
     /// three commands, within the reply time of the port; when one fails,
-    /// those before it stay applied and those after it are not sent.
+    /// those before it stay applied and those after it are not sent. Curve
+    /// bands that answer late are looked for only when the source is kept
+    /// (confirmPatienceFor).
     [[nodiscard]] std::expected<void, api::PortFailure> apply(
         const api::AudioProfileView& profile) override;
 
 private:
     [[nodiscard]] std::expected<dsp::AudioSettings, api::PortFailure>
     current() const;
-    std::expected<void, api::PortFailure> select(
-        dsp::SourceIndex from, dsp::SourceIndex to);
+    std::expected<void, api::PortFailure> select(const SourceRoute& route);
     std::expected<void, api::PortFailure> send(
         dsp::AudioCommand command, std::chrono::milliseconds wait);
     [[nodiscard]] std::expected<SoundView, api::PortFailure> soundNow() const;
     std::expected<void, api::PortFailure> applySound(
-        const api::AudioProfileView& profile);
+        const api::AudioProfileView& profile,
+        std::chrono::milliseconds patience);
 
     dsp::AudioMailbox& mailbox_;
     const dsp::AudioSnapshot& snapshot_;

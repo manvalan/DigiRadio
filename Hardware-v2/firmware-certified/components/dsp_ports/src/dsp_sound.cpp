@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40DB-4FAE-5AF3-634B
+// uses-cert: stamp-file GOLD E8F4-2C7F-5F05-83AF
 /// @file
 /// Equalizer of the audio profile over the DSP task.
 
@@ -53,7 +53,7 @@ bool holds(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1699-F68C-7B00-BC27
+// uses-cert: stamp GOLD 291A-523C-D88A-B724
 std::expected<SoundView, api::PortFailure> DspSound::current() const
 {
     const dsp::SoundSettings wanted = snapshot_.latest().sound;
@@ -69,24 +69,25 @@ std::expected<SoundView, api::PortFailure> DspSound::current() const
     });
 }
 
-// uses-cert: stamp GOLD 2202-AA28-CF43-793B
-std::expected<void, api::PortFailure> DspSound::apply(const SoundView& sound)
+// uses-cert: stamp GOLD 25C4-6534-FE99-5510
+std::expected<void, api::PortFailure> DspSound::apply(
+    const SoundView& sound, std::chrono::milliseconds patience)
 {
     return factory_.current()
         .and_then([this, &sound](SoundView fixed) {
             // What cannot change must be what the program has.
             fixed.eq.front() = sound.eq.front();
             fixed.enhancements = sound.enhancements;
-            return factory_.apply(fixed);
+            return factory_.apply(fixed, kNoConfirmTimeout);
         })
         .and_then([this, &sound] { return bandsOf(sound); })
-        .and_then([this](const dsp::ProfileBands& bands) {
-            return send(bands);
+        .and_then([this, patience](const dsp::ProfileBands& bands) {
+            return send(bands, patience);
         });
 }
 
 /// The settings asked for the bands of the profile.
-// uses-cert: stamp GOLD 5B6D-A85B-A899-1DFB
+// uses-cert: stamp GOLD 5241-FD67-F6F1-1B39
 std::expected<dsp::ProfileBands, api::PortFailure> DspSound::bandsOf(
     const SoundView& sound)
 {
@@ -104,13 +105,13 @@ std::expected<dsp::ProfileBands, api::PortFailure> DspSound::bandsOf(
 }
 
 /// None for a band sent as the program ships it.
-// uses-cert: stamp GOLD A7A3-B810-903E-72F4
+// uses-cert: stamp GOLD 1F33-85BE-346A-C7A1
 std::expected<dsp::EqStageSetting, api::PortFailure> DspSound::settingOf(
     std::size_t band, const api::EqBandView& asked)
 {
     SoundView probe = *factory_.current();
     probe.eq[band] = asked;
-    if (factory_.apply(probe)) {
+    if (factory_.apply(probe, kNoConfirmTimeout)) {
         return dsp::EqStageSetting{};
     }
     return dsp::EqBandSetting::make(asked.centerHz, asked.q, asked.gainDb)
@@ -123,9 +124,9 @@ std::expected<dsp::EqStageSetting, api::PortFailure> DspSound::settingOf(
 }
 
 /// Commands the change, unless it is what is wanted already.
-// uses-cert: stamp GOLD DAB9-013C-1E84-B481
+// uses-cert: stamp GOLD 4852-1503-5E7A-EE60
 std::expected<void, api::PortFailure> DspSound::send(
-    const dsp::ProfileBands& bands)
+    const dsp::ProfileBands& bands, std::chrono::milliseconds patience)
 {
     if (wants(snapshot_.latest().sound, bands)) {
         return {};
@@ -133,7 +134,7 @@ std::expected<void, api::PortFailure> DspSound::send(
     return carryOutAndConfirm(mailbox_, dsp::ChangeFeature{bands},
         kCurveCommandTimeout,
         {[this, &bands] { return holds(snapshot_, bands); },
-         kProfileCurveConfirmTimeout})
+         patience})
         .transform_error(portFailureOf);
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6696-3028-599B-7BF8
+// uses-cert: stamp-file GOLD 71B9-6B6F-70BC-F2B0
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -149,6 +149,10 @@ constexpr std::chrono::milliseconds kPastSoundWait{215};
 
 /// An answer past the first wait of a curve command (700 ms).
 constexpr std::chrono::milliseconds kPastCurveWait{900};
+
+/// An answer past the first wait of a curve command and the longest second
+/// wait of the profile together (1130 ms).
+constexpr std::chrono::milliseconds kPastProfileConfirm{1200};
 
 /// Second wait of a test of a late command, and the delay, past kReplyWait,
 /// of an answer that comes inside it.

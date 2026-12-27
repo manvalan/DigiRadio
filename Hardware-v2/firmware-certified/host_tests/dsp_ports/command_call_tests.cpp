@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3C9-D51A-EEBB-241D
+// uses-cert: stamp-file GOLD BD6A-A4F2-80EA-B4C0
 /// @file
 /// Host tests of how long one command waits for its answer.
 
@@ -156,4 +156,42 @@ TEST(CommandCall, AnAnswerAfterTheWaitIsNotTheOutcome)
     chip.join();
     EXPECT_EQ(done, std::unexpected(dsp::DspError::OutcomeUnknown));
     EXPECT_FALSE(mailbox.takeNext());
+}
+
+/// With no patience the state is not looked at, whatever it holds.
+// uses-cert: stamp GOLD 5F30-3AD3-E2E0-9114
+TEST(CommandCall, NoPatienceLeavesALateCommandUnconfirmed)
+{
+    dsp::AudioMailbox mailbox;
+    const std::jthread chip{[&mailbox](const std::stop_token& stop) {
+        if (const Taken next = takeQueued(stop, mailbox)) {
+            std::this_thread::sleep_for(values::kPastReplyWait);
+            mailbox.complete(next->ticket, {});
+        }
+    }};
+    const auto done = dsp_ports::carryOutAndConfirm(mailbox, dsp::Mute{},
+        values::kReplyWait,
+        {[] { return true; }, std::chrono::milliseconds::zero()});
+    EXPECT_EQ(done, std::unexpected(dsp::DspError::OutcomeUnknown));
+}
+
+/// A declared limit: a later command that changes the curve before ours is
+/// seen leaves ours unconfirmed, though it took effect.
+// uses-cert: stamp GOLD 0260-FC38-C5B8-BC72
+TEST(CommandCall, ACurveReplacedBeforeItIsSeenIsNotConfirmed)
+{
+    dsp::AudioMailbox mailbox;
+    std::atomic<int> curve{0};
+    const std::jthread chip{[&](const std::stop_token& stop) {
+        if (const Taken next = takeQueued(stop, mailbox)) {
+            curve = 1;
+            curve = 2;
+            std::this_thread::sleep_for(values::kPastReplyWait);
+            mailbox.complete(next->ticket, {});
+        }
+    }};
+    const auto done = dsp_ports::carryOutAndConfirm(mailbox, dsp::Mute{},
+        values::kReplyWait,
+        {[&curve] { return curve.load() == 1; }, values::kConfirmPatience});
+    EXPECT_EQ(done, std::unexpected(dsp::DspError::OutcomeUnknown));
 }

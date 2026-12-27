@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F2C4-D7F6-80FD-8151
+// uses-cert: stamp-file GOLD AE94-331C-64CD-E97F
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -52,10 +52,21 @@ constexpr std::chrono::milliseconds kCurveCommandTimeout{700};
 /// tick up to 50 ms; with the first wait this allows 1200 ms.
 constexpr std::chrono::milliseconds kCurveConfirmTimeout{500};
 
-/// The same second wait for the bands of the profile. It is only what the
-/// route and the volume of that request leave of the reply time of the port:
-/// with the first wait it allows 750 ms, less than the board may take.
-constexpr std::chrono::milliseconds kProfileCurveConfirmTimeout{50};
+/// The same second wait for the bands of the profile, in a request that keeps
+/// the source: it takes the time of the route that request does not send.
+/// With the first wait it allows 1130 ms.
+constexpr std::chrono::milliseconds kProfileSameSourceConfirmTimeout{430};
+
+/// No second wait: a request that changes the source has no time left for
+/// one, so a curve that answers late fails it.
+constexpr std::chrono::milliseconds kNoConfirmTimeout{0};
+
+/// Longest a request of the audio profile may wait in all, on any path: it
+/// leaves 70 ms of the reply time of the port.
+constexpr std::chrono::milliseconds kProfileApplyBound{1930};
+static_assert(kProfileApplyBound
+                  < std::chrono::milliseconds{api::kPortReplyTimeoutMs},
+              "a profile must answer within the reply time of the port");
 
 /// How often the published state is looked at in a second wait.
 constexpr std::chrono::milliseconds kConfirmPoll{10};

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 0FCA-5D75-D63A-3566
+// uses-cert: stamp-file GOLD 1AEE-790B-EE72-19A9
 /// @file
 /// Host tests of the translation between app profile and DSP values.
 
 #include <gtest/gtest.h>
 
+#include "dsp_ports/dsp_ports_constants.hpp"
 #include "dsp_ports/factory_sound.hpp"
 #include "dsp_ports/profile_mapping.hpp"
 #include "dsp_ports_test_constants.hpp"
@@ -104,4 +105,16 @@ TEST(ProfileMapping, ShowsSilenceAsTheBottomOfTheRange)
         {});
     EXPECT_EQ(seen.master.leftDb, kShownSilenceDb);
     EXPECT_EQ(seen.master.rightDb, kShownSilenceDb);
+}
+
+/// Only a request that keeps the source has a second wait for its bands.
+// uses-cert: stamp GOLD 6D3A-D219-6958-3D74
+TEST(ProfileMapping, ConfirmsLateBandsOnlyWithTheSourceKept)
+{
+    EXPECT_EQ(dsp_ports::confirmPatienceFor(
+                  {SourceIndex::Radio, SourceIndex::Radio}),
+              dsp_ports::kProfileSameSourceConfirmTimeout);
+    EXPECT_EQ(dsp_ports::confirmPatienceFor(
+                  {SourceIndex::Radio, SourceIndex::Bluetooth}),
+              dsp_ports::kNoConfirmTimeout);
 }
