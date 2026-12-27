@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 190F-6D75-4D54-14F4
+// uses-cert: stamp-file GOLD 94D9-10BC-6905-6233
 /// @file
 /// Stand-ins for the attach, the library and the scheduler, sharing one
 /// log so that the order of erases and yields can be checked.
@@ -8,6 +8,8 @@
 #include <functional>
 #include <string>
 #include <vector>
+
+#include "storage/format_progress.hpp"
 
 #include "littlefs_test_constants.hpp"
 #include "storage/heartbeat.hpp"
@@ -54,6 +56,20 @@ struct Erases {
     std::function<void()> after;
     /// What the erases answer.
     platform::PlatformStatus result{};
+};
+
+/// The progress a format tells, in order.
+// uses-cert: stamp GOLD DE02-1199-B4F7-01AA
+class RecordingProgress final : public storage::IFormatProgressSink {
+public:
+    // uses-cert: stamp GOLD BAF4-C461-60FC-82A5
+    void reached(const storage::FormatProgress& progress) override
+    {
+        seen.push_back(progress);
+    }
+
+    /// Every progress told.
+    std::vector<storage::FormatProgress> seen;
 };
 
 /// Library that logs each call and fails the ones it is told to.

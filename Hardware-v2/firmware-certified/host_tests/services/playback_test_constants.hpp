@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6024-9D83-2505-C31E
+// uses-cert: stamp-file GOLD 49AA-52AD-C11D-F0A6
 /// @file
 /// Values used by the tests of the playback memory.
 #pragma once
@@ -28,6 +28,10 @@ constexpr core::Frequency<core::kHz> kBadStationKhz{101533};
 
 /// Rounds of the restore, many more than it takes to give up.
 constexpr int kManyRounds = 40;
+
+/// Rounds of the restore, more than the Busy answers it waits through
+/// (svc::kResumeBusyAttempts).
+constexpr int kRoundsPastTheScanWait = 300;
 
 /// A format version that was stored by no radio: the first one, which kept
 /// the position of the station in the list.

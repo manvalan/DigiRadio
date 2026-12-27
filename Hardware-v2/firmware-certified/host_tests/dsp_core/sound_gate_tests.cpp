@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 432F-8510-1010-3CBE
+// uses-cert: stamp-file GOLD 9596-13EE-0411-5552
 /// @file
 /// Host tests of the one gate of the sound: the reasons, the rule and what
 /// the DSP task refuses.
@@ -9,6 +9,7 @@
 #include <optional>
 #include <vector>
 
+#include "dsp/cell_read.hpp"
 #include "dsp/sound_gate.hpp"
 #include "eq_test_constants.hpp"
 #include "sound_gate_constants.hpp"
@@ -407,4 +408,66 @@ TEST(SoundGate, TheVolumeIsKnownAgainOnceANewDownloadRuns)
     bench.task.tick();
 
     EXPECT_TRUE(bench.served(dsp::SetVolumeDb{dsp::test::kAlarmStartDb}));
+}
+
+/// With every input closed the task still knows the volume the chip holds,
+/// so under a hold a lower one passes and an equal or higher one does not.
+// uses-cert: stamp GOLD FE90-09D7-DF9D-FBE5
+TEST(SoundGate, KnowsTheVolumeWithEveryInputClosedWhileHeld)
+{
+    TaskBench bench;
+    bench.preload(dsp::test::kInputRadioLeftCell,
+                  dsp::test::kClosedInputWord);
+    bench.task.tick();
+    ASSERT_TRUE(bench.served(dsp::SetVolumeDb{kBelowStart}));
+    bench.hold.hold(HoldReason::Standby);
+    EXPECT_TRUE(bench.served(dsp::SetVolumeDb{kGateLower}));
+    const auto seen = bench.snapshot.latest();
+    ASSERT_TRUE(seen.audio);
+    const double known = seen.audio->volumeDb;
+    EXPECT_EQ(known, bench.controls.settings()->volumeDb);
+    EXPECT_LT(known, kBelowStart);
+    EXPECT_NE(dsp::readCellWord(bench.board.bus,
+                  dsp::test::kMasterVolLeftCellV6).value(),
+              dsp::test::kStartWord);
+    EXPECT_EQ(bench.served(dsp::SetVolumeDb{known}).error(),
+        DspError::HeldStandby);
+    EXPECT_EQ(bench.served(dsp::SetVolumeDb{kBelowStart}).error(),
+        DspError::HeldStandby);
+}
+
+/// With every input closed, a core that stopped answering leaves the volume
+/// unknown: the chip is not read on its word, and under a hold even a lower
+/// volume is refused.
+// uses-cert: stamp GOLD A51C-D527-7411-B8DD
+TEST(SoundGate, ForgetsTheVolumeOfADeadCoreWithEveryInputClosedWhileHeld)
+{
+    TaskBench bench;
+    bench.preload(dsp::test::kInputRadioLeftCell,
+                  dsp::test::kClosedInputWord);
+    bench.task.tick();
+    ASSERT_TRUE(bench.snapshot.latest().audio);
+    bench.hold.hold(HoldReason::Standby);
+    bench.serve(dsp::test::kCoreStatusAddress, 0);
+    static_cast<void>(bench.served(dsp::Mute{}));
+    EXPECT_FALSE(bench.snapshot.latest().audio);
+    const auto before = bench.board.bus.writes().size();
+    EXPECT_EQ(bench.served(dsp::SetVolumeDb{kGateLower}).error(),
+        DspError::HeldStandby);
+    EXPECT_EQ(bench.board.bus.writes().size(), before);
+}
+
+/// A volume the first read could not take is read again by the next tick,
+/// also while the effects were read: an alarm does not find it unknown.
+// uses-cert: stamp GOLD 4494-0EB2-9DB8-9A29
+TEST(SoundGate, AVolumeUnreadAtTheStartIsReadByTheNextTick)
+{
+    TaskBench bench;
+    bench.preload(dsp::test::kMasterVolLeftCellV6, dsp::test::kFloatingWord);
+    bench.task.tick();
+    ASSERT_FALSE(bench.snapshot.latest().audio);
+    bench.preload(dsp::test::kMasterVolLeftCellV6, dsp::test::kStartWord);
+    bench.hold.hold(HoldReason::Standby);
+
+    EXPECT_TRUE(bench.served(dsp::SetVolumeDb{dsp::test::kGateLower}));
 }

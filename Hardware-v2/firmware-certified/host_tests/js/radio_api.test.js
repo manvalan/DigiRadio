@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A228-7B0C-A35A-3C06
+// uses-cert: stamp-file GOLD 3CE4-6A79-89E5-4EFA
 // The radio page's way to the radio: one request at a time, an end for
 // each, the radio's word on failure, and reads only while visible.
 "use strict";
@@ -75,10 +75,24 @@ test("the code in error wins over its detail in reason", async () => {
   assert.strictEqual(DR.reasonOf(held), DR.reasonText.sound_held);
 });
 
-// uses-cert: stamp GOLD CC66-6FEF-C606-0084
+// uses-cert: stamp GOLD ACC7-7C41-EDE0-A974
+test("a Bluetooth module not booted has its own sentence", async () => {
+  const radio = new FakeRadio({
+    // uses-cert: stamp GOLD 27A1-2C74-FB71-FA3E
+    "POST /api/bluetooth/disconnect": () => json({ status: "error",
+      reason: "not_booted" }, 409),
+  });
+  const refused = await apiOf(radio).post("/api/bluetooth/disconnect", {});
+  assert.deepStrictEqual([refused.status, refused.reason],
+    [409, "not_booted"]);
+  assert.strictEqual(DR.reasonOf(refused), DR.reasonText.not_booted);
+  assert.notStrictEqual(DR.reasonOf(refused), DR.unknownReason);
+});
+
+// uses-cert: stamp GOLD 802B-D739-415D-584B
 test("without error the code is in reason", async () => {
   const radio = new FakeRadio({
-    // uses-cert: stamp GOLD 5802-3556-F1D8-6A7C
+    // uses-cert: stamp GOLD 4090-FEC1-A36B-B273
     "POST /api/bt/connect": () => json({ status: "error",
       reason: "at_timeout" }, 504),
   });
@@ -87,11 +101,11 @@ test("without error the code is in reason", async () => {
     [504, "at_timeout"]);
 });
 
-// uses-cert: stamp GOLD 4758-6043-175B-6CA0
+// uses-cert: stamp GOLD D9C7-50DC-5B96-9B46
 test("a body past the reply limit is refused", async () => {
   const big = "x".repeat(DR.radioLimits.replyBytes + 1);
   const radio = new FakeRadio({
-    // uses-cert: stamp GOLD 0B91-1DD1-4622-9D92
+    // uses-cert: stamp GOLD E7D8-9FD8-30D5-C8E4
     "GET /api/health": () => new Response(big, { status: 200 }),
   });
   const answer = await apiOf(radio).get("/api/health");
@@ -101,10 +115,10 @@ test("a body past the reply limit is refused", async () => {
     DR.reasonText.reply_too_large);
 });
 
-// uses-cert: stamp GOLD 92F8-3D41-0FE3-E65D
+// uses-cert: stamp GOLD 4D72-EAB8-CB22-26FE
 test("a body that is not JSON is an invalid reply", async () => {
   const radio = new FakeRadio({
-    // uses-cert: stamp GOLD CA39-D26A-C0F1-3159
+    // uses-cert: stamp GOLD 56DA-9752-EC99-E2AF
     "GET /api/health": () => new Response("<html>", { status: 200 }),
   });
   const answer = await apiOf(radio).get("/api/health");
@@ -112,9 +126,9 @@ test("a body that is not JSON is an invalid reply", async () => {
     [false, "invalid_reply"]);
 });
 
-// uses-cert: stamp GOLD 1698-F29C-4AA6-35CF
+// uses-cert: stamp GOLD 5C20-3AC4-D1E8-5CE5
 test("no answer and an abort are unreachable", async () => {
-  // uses-cert: stamp GOLD 36DD-8F53-3640-AA2B
+  // uses-cert: stamp GOLD 4114-3AA3-B63B-574E
   const api = new DR.RadioApi(() => Promise.reject(new TypeError("net")),
     new DR.RequestQueue());
   const answer = await api.get("/api/health");
@@ -122,12 +136,12 @@ test("no answer and an abort are unreachable", async () => {
     [false, 0, "unreachable"]);
 });
 
-// uses-cert: stamp GOLD 8A99-16F4-0AB2-3B66
+// uses-cert: stamp GOLD C06E-FFDE-CD3F-802A
 test("a request that never ends is aborted after its time", async () => {
   // uses-cert: stamp GOLD 61FB-6908-947B-09B0
-  // uses-cert: stamp GOLD 9A82-B0D6-372B-5DF5
+  // uses-cert: stamp GOLD FA0F-66F8-9B6D-B268
   const hang = (url, options) => new Promise((resolve, reject) => {
-    // uses-cert: stamp GOLD 4624-CD9E-842A-C9DA
+    // uses-cert: stamp GOLD 41BF-68F9-F1FA-FDC7
     options.signal.addEventListener("abort", () => reject(new Error("a")));
   });
   const api = new DR.RadioApi(hang, new DR.RequestQueue());
@@ -136,7 +150,7 @@ test("a request that never ends is aborted after its time", async () => {
   assert.strictEqual(answer.reason, "unreachable");
 });
 
-// uses-cert: stamp GOLD 9EEF-8A38-DB67-09C1
+// uses-cert: stamp GOLD DD90-ECBA-7AE7-FB6A
 test("a read sends no body, a command sends JSON", async () => {
   const options = [];
   // uses-cert: stamp GOLD DA31-A0B4-3CD1-7B66
@@ -149,7 +163,7 @@ test("a read sends no body, a command sends JSON", async () => {
   await api.post("/api/analog/off", {});
   await api.put("/api/audio/profile", { a: 1 });
   await api.remove("/api/bluetooth/speaker");
-  // uses-cert: stamp GOLD 07C7-7AA2-AFDB-58B3
+  // uses-cert: stamp GOLD E1A4-D8B1-4F05-4C7B
   assert.deepStrictEqual(options.map((given) => given.method),
     ["GET", "POST", "PUT", "DELETE"]);
   assert.strictEqual(options[0].body, undefined);
@@ -158,7 +172,7 @@ test("a read sends no body, a command sends JSON", async () => {
   assert.strictEqual(options[3].body, undefined);
 });
 
-// uses-cert: stamp GOLD 691C-47DB-BCCA-ABFD
+// uses-cert: stamp GOLD 3846-69F2-824F-63B4
 test("only declared features show their part", () => {
   const parts = DR.partsOf(DR.featureSet({ features:
     ["tuner", "stations", "speaker", 7] }));
@@ -175,14 +189,14 @@ const counted = () => {
   const clock = new FakeClock();
   const poller = new DR.Poller(clock);
   const count = { reads: 0 };
-  // uses-cert: stamp GOLD 6314-6DC6-1561-8215
+  // uses-cert: stamp GOLD 13BF-4CB2-D529-1B4C
   poller.every(3000, async () => {
     count.reads += 1;
   });
   return { clock, poller, count };
 };
 
-// uses-cert: stamp GOLD BBBD-B28D-C223-A88B
+// uses-cert: stamp GOLD D2BA-9B7A-2959-6A27
 test("reads run now, then at their period; a stop ends them", async () => {
   const { clock, poller, count } = counted();
   poller.start();
@@ -194,14 +208,14 @@ test("reads run now, then at their period; a stop ends them", async () => {
   assert.strictEqual(clock.timers.size, 0);
 });
 
-// uses-cert: stamp GOLD D03B-7361-AE26-A942
+// uses-cert: stamp GOLD E3FB-6D91-C42B-8470
 test("no read runs while a long operation holds them", async () => {
   const { clock, poller, count } = counted();
   poller.start();
   await clock.fireAll();
   let release;
-  // uses-cert: stamp GOLD 131D-D745-959D-D93E
-  // uses-cert: stamp GOLD 27EB-047E-4AD1-8F88
+  // uses-cert: stamp GOLD 64FA-BB1C-D7AA-0A87
+  // uses-cert: stamp GOLD 588D-7F2E-EA51-1875
   const held = poller.during(() => new Promise((resolve) => {
     release = resolve;
   }));
@@ -213,13 +227,13 @@ test("no read runs while a long operation holds them", async () => {
   assert.strictEqual(count.reads, 2);
 });
 
-// uses-cert: stamp GOLD C0E2-A29D-8462-91DF
+// uses-cert: stamp GOLD 28E8-51C4-9301-1235
 test("a read that ends after a restart schedules nothing more", async () => {
   const clock = new FakeClock();
   const poller = new DR.Poller(clock);
   let finish;
-  // uses-cert: stamp GOLD 9EE8-C199-D185-C4A7
-  // uses-cert: stamp GOLD 6596-AE45-799C-C664
+  // uses-cert: stamp GOLD B0AC-486A-EC84-A2A0
+  // uses-cert: stamp GOLD 174A-F255-530B-4DBC
   poller.every(3000, () => new Promise((resolve) => {
     finish = resolve;
   }));

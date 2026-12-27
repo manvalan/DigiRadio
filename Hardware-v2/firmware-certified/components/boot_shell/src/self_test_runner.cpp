@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3904-E7FB-2F61-1831
+// uses-cert: stamp-file GOLD F5B0-1CD3-9772-4CEF
 /// @file
 /// The six self-test checks, each reading one real condition of the board.
 
@@ -110,22 +110,26 @@ boot::CheckResult SelfTestRunner::safeSlotCheck() const
     return boot::CheckResult::Failed;
 }
 
-/// Not yet connected is not a fault: the image waits for the link.
-// uses-cert: stamp GOLD 0073-37A5-B401-1EF0
+/// Not yet connected is not a fault: the image waits for the link. With the
+/// stack down the station is not asked.
+// uses-cert: stamp GOLD 492B-6CC9-932B-9FCE
 boot::CheckResult SelfTestRunner::wifiCheck() const
 {
-    if (inputs_.wifi.isConnected()) {
+    if (inputs_.loopback.network.isOpen() && inputs_.wifi.isConnected()) {
         return boot::CheckResult::Passed;
     }
     return boot::CheckResult::NotRun;
 }
 
 /// The loopback probe passes when the server answers. A server that does not
-/// answer yet is NotRun: it may still be starting.
-// uses-cert: stamp GOLD 7946-FF7A-EB19-3F9B
+/// answer yet is NotRun: it may still be starting. With the stack down the
+/// probe is not asked at all, because lwIP would assert and restart the board.
+// uses-cert: stamp GOLD E385-10D4-4046-B548
 boot::CheckResult SelfTestRunner::httpCheck() const
 {
-    if (inputs_.probe.probe() == boot::CheckResult::Passed) {
+    const LoopbackSources& loopback = inputs_.loopback;
+    if (loopback.network.isOpen()
+        && loopback.probe.probe() == boot::CheckResult::Passed) {
         return boot::CheckResult::Passed;
     }
     return boot::CheckResult::NotRun;

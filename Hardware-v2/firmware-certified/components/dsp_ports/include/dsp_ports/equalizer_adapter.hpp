@@ -10,7 +10,7 @@
 
 namespace dsp_ports {
 
-// uses-cert: stamp GOLD 6D3D-BAE9-A382-2C09
+// uses-cert: stamp GOLD EEA0-2DCF-9344-C1E8
 class EqualizerAdapter final : public api::IEqualizer {
 public:
     /// Both must outlive the adapter.

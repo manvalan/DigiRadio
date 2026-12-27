@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C25-5CE5-B99D-08B5
+// uses-cert: stamp-file GOLD 8CB4-3A0A-6A5C-581F
 /// @file
 /// Limits, member names and letters of the compact BLE status.
 #pragma once
@@ -59,6 +59,13 @@ constexpr char kBleStatusRssiKey[] = "rssi";
 /// Member with the state of the maintenance BLE.
 constexpr char kBleStatusBleKey[] = "ble";
 
+/// Member with the state of the network stack. With the stack down there is
+/// no HTTP card, so this one tells it.
+constexpr char kBleStatusStackKey[] = "stack";
+
+/// Member with the failed starts of the network stack in this boot.
+constexpr char kBleStatusStackAttemptsKey[] = "stack_attempts";
+
 /// Member with the letter of the analog subsystem.
 constexpr char kBleStatusAnalogKey[] = "a";
 
@@ -74,7 +81,8 @@ constexpr char kBleStatusBtKey[] = "b";
 /// Member with the letter of the battery charger.
 constexpr char kBleStatusChargeKey[] = "c";
 
-/// Member that tells a failed return to the safe image; absent otherwise.
+/// Member that tells a return to the safe image that was not possible;
+/// absent otherwise.
 constexpr char kBleStatusRecoveryKey[] = "rec";
 
 /// Recovery value after a failed return to the safe image.
@@ -82,6 +90,9 @@ constexpr char kBleStatusRecoveryFailed[] = "failed";
 
 /// Recovery value while the board is in minimal mode.
 constexpr char kBleStatusRecoveryMinimal[] = "minimal";
+
+/// Recovery value while the stack is down with no safe image to leave for.
+constexpr char kBleStatusRecoveryMissing[] = "safe_missing";
 
 /// Letter of a subsystem that this build does not report.
 constexpr char kBleStatusLetterAbsent[] = "-";

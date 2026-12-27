@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2943-1282-76E1-15AC
+// uses-cert: stamp-file GOLD 7C33-9F47-CBD2-DAC3
 /// @file
 /// Values of the playback memory: stored format, write delay and volume
 /// limits.
@@ -58,6 +58,11 @@ constexpr core::Delay<core::ms> kResumeRetry{500};
 /// gives it up until the next power-on. With kResumeRetry between them a DAB
 /// ensemble has at least five seconds to list its services.
 constexpr std::uint8_t kResumeTuneAttempts = 10;
+
+/// Busy answers of the tuner, one each kResumeRetry or more, after which
+/// the restore gives the station up until the next power-on: a scan holds
+/// the radio for less (static_assert in services_constants.hpp of main).
+constexpr std::uint16_t kResumeBusyAttempts = 240;
 
 /// Ceiling of the volume at start-up, as core knows it.
 constexpr auto kStartupVolumeCeiling =

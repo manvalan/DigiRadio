@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3DC-A44B-C529-869F
+// uses-cert: stamp-file GOLD BCFC-0AE1-5246-325A
 /// @file
 /// The sound section of a device whose equalizer cannot be written yet.
 
@@ -80,15 +80,15 @@ bool sameLevels(const api::EnhancementsView& left,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4429-5756-0DD3-B816
+// uses-cert: stamp GOLD 1AAA-2116-8624-8805
 std::expected<SoundView, api::PortFailure> FactorySound::current() const
 {
     return programSound();
 }
 
-// uses-cert: stamp GOLD A4EF-71C9-17DE-94F7
+// uses-cert: stamp GOLD 882F-CAF6-13EB-4E3E
 std::expected<void, api::PortFailure> FactorySound::apply(
-    const SoundView& sound)
+    const SoundView& sound, std::chrono::milliseconds /*patience*/)
 {
     const SoundView own = programSound();
     const bool factory = std::ranges::equal(sound.eq, own.eq, sameSound)

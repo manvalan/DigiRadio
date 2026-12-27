@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC00-38BB-DC82-25B5
+// uses-cert: stamp-file GOLD E986-3200-8148-058E
 /// @file
 /// Copy of the DSP status for tasks that may not use the bus.
 #pragma once
@@ -9,6 +9,7 @@
 
 #include "dsp/audio_settings.hpp"
 #include "dsp/boot_instant.hpp"
+#include "dsp/command_clock.hpp"
 #include "dsp/core_watch.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_service.hpp"
@@ -44,7 +45,7 @@ struct DspSnapshot {
 };
 
 /// Last published status. The DSP task publishes; any task reads.
-// uses-cert: stamp GOLD 9F36-3D83-D3D6-6F64
+// uses-cert: stamp GOLD FA1B-4719-A48B-0F9C
 class AudioSnapshot {
 public:
     /// Replaces the status.
@@ -75,6 +76,12 @@ public:
     /// The sound published last; none before the first tick that ran.
     [[nodiscard]] std::optional<PlayingSound> sound() const;
 
+    /// Replaces the longest time of each kind of command.
+    void publishLongest(const LongestCommands& longest);
+
+    /// The longest times published last.
+    [[nodiscard]] LongestCommands longest() const;
+
     /// A copy of the status published last.
     [[nodiscard]] DspSnapshot latest() const;
 
@@ -85,6 +92,7 @@ private:
     std::optional<MixerChipState> mixer_{};
     std::optional<mixer::OpticalState> optical_{};
     std::optional<PlayingSound> sound_{};
+    LongestCommands longest_{};
 };
 
 }  // namespace dsp

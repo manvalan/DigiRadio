@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE1D-207D-E698-5440
+// uses-cert: stamp-file GOLD BB2E-72C4-9213-6D8F
 /// @file
 /// Scenes, equalizer and outputs.
 
@@ -10,6 +10,8 @@
 #include "api/endpoint_answers.hpp"
 #include "api/equalizer_codec.hpp"
 #include "api/json_keys.hpp"
+#include "api/sound_v6_keys.hpp"
+#include "dsp/mixer_names.hpp"
 #include "api/output_codec.hpp"
 #include "api/scene_mixer_codec.hpp"
 #include "api/scene_shelf_codec.hpp"
@@ -29,12 +31,25 @@ Route writing(boot::HttpMethod method)
     return {method, commands::CommandId::AudioWrite};
 }
 
+/// The refusal of an input names it too.
+// uses-cert: stamp GOLD 6E28-C1E4-F174-E16D
+boot::HttpResponse inputResponse(SoundRefusal refusal, dsp::MixerInput input)
+{
+    JsonBuilder body;
+    body.addText(keys::kError, nameOf(refusal));
+    body.addText(keys::kInput, dsp::nameOf(input));
+    return {boot::HttpStatus::Conflict, body.str()};
+}
+
 /// A held sound is answered as every route does, the rest by its name.
-// uses-cert: stamp GOLD 8F4D-BEDF-FE85-C5FC
+// uses-cert: stamp GOLD 25AF-C32A-E278-A340
 boot::HttpResponse refusedResponse(SoundRefusal refusal)
 {
     if (const auto held = heldFailureOf(refusal)) {
         return portFailureResponse(PortDomain::Audio, *held);
+    }
+    if (const auto input = unavailableInputOf(refusal)) {
+        return inputResponse(refusal, *input);
     }
     return {boot::HttpStatus::Conflict, legacyErrorAnswer(nameOf(refusal))};
 }
