@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4185
+      "gold": 4188
     },
     "class": {
-      "gold": 4756
+      "gold": 4759
     },
     "function": {
-      "gold": 18489
+      "gold": 18499
     }
   },
   "failures": {},
@@ -344197,6 +344197,84 @@
     },
     {
       "kind": "module",
+      "name": "components/services/include/svc/next_alarm_view.hpp",
+      "path": "components/services/include/svc/next_alarm_view.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        45
+      ],
+      "sha256": "024713f55b7125fd20cccf692bbe3e33bc81132cc15f8fb44218199676ab3092",
+      "metrics": {
+        "length_lines": 42,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EE6D-FAD7-FED6-2EF8",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::INextAlarmView",
+          "path": "components/services/include/svc/next_alarm_view.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            29
+          ],
+          "sha256": "301caed9272868b089efcf8a21ebc8a2325b4aedb4daf0a0c8eaaa48005b4b68",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7A90-BFE4-EDAF-90DA",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::NoAlarmsView",
+          "path": "components/services/include/svc/next_alarm_view.hpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            43
+          ],
+          "sha256": "db310af686338f7d9476d541762f0e44afd82e9cf04c3aa3a05dcdbd26458622",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C1CE-4E3E-576E-F676",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services/include/svc/output_gate.hpp",
       "path": "components/services/include/svc/output_gate.hpp",
       "language": "cpp",
@@ -351312,6 +351390,123 @@
           "certified": true,
           "stamp": "9BC2-17DA-DF40-28A1",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/next_alarm_view.cpp",
+      "path": "components/services/src/next_alarm_view.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        31
+      ],
+      "sha256": "421341565a48130e772e17d23509a3f25b38bb552b1d13e37e1f2f63a102b0af",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "458D-5BA1-B1D3-C824",
+      "children": [
+        {
+          "kind": "function",
+          "name": "svc::nextPowerOnIn",
+          "path": "components/services/src/next_alarm_view.cpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            22
+          ],
+          "sha256": "99f128f5f293796512357043f357278b7d4f1be5f2bbc9aca922c0ce6e354d37",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5519-6280-65B6-3DE4",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::NoAlarmsView",
+          "path": "components/services/src/next_alarm_view.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            29
+          ],
+          "sha256": "c97c089991bbb88670a0b0cdc67550be3470fe0bd9726b36ddad5661f2c2f5f9",
+          "metrics": {
+            "length_lines": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "481A-81C5-D692-416A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::NoAlarmsView::nextIn",
+              "path": "components/services/src/next_alarm_view.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                29
+              ],
+              "sha256": "00d7d3afa2597c56463666a32e927706225dea3eda87492d76bd2c4e4983af72",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2A65-B699-67C7-4515",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -525223,7 +525418,7 @@
       "language": "cpp",
       "lines": [
         2,
-        120
+        121
       ],
       "sha256": "0b3fc685d411ef94acf883d14dffa4ba2056b641f151ec73c1f22e3e91df3b49",
       "metrics": {
@@ -525483,8 +525678,8 @@
           "path": "host_tests/composition/late_slide_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            104,
-            120
+            105,
+            121
           ],
           "sha256": "e8dce7f9a0a874fabcb477f80049fd5e7c9f0c60669522c6e25ca0a4b22052f7",
           "metrics": {
@@ -799315,6 +799510,312 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services/next_alarm_view_tests.cpp",
+      "path": "host_tests/services/next_alarm_view_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        100
+      ],
+      "sha256": "95318c9baef264a9cf8614654c340cd5dc85bf700e5a31f11c85df7c3b369e4e",
+      "metrics": {
+        "length_lines": 91,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "605C-262A-A0C1-7BAE",
+      "children": [
+        {
+          "kind": "function",
+          "name": "alarmAt",
+          "path": "host_tests/services/next_alarm_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            33
+          ],
+          "sha256": "ac0a4c469bb0221522ea275a963c43e4a4ffdcb612d9136e329aa12a2620d39c",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "760E-61E6-4625-6821",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "hoursFromMidnight",
+          "path": "host_tests/services/next_alarm_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            40
+          ],
+          "sha256": "d105db8d295243296187007a1978f25f2a742304de8f0db660eac6f0522b99db",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F7B8-9843-495B-D4B7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(NextPowerOnIn,IsNoneWithoutAlarms)",
+          "path": "host_tests/services/next_alarm_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            45,
+            48
+          ],
+          "sha256": "0ba1ece483aa9f3a9446ac2e0947875efe9e7e4109fa0c44e54f5f8953ce59b3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "949E-6740-BCEB-5E9F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(NextPowerOnIn,IsTheSoonestAlarmThatTurnsTheRadioOn)",
+          "path": "host_tests/services/next_alarm_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            59
+          ],
+          "sha256": "6e635ead226792ec56f3e7f66eeea8bb1e0f8dd4cd6bcd406b2a36a2a62ea124",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3910-7DEB-1C80-C5D9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(NextPowerOnIn,TheSoonestWinsWhateverItsPlaceInTheTable)",
+          "path": "host_tests/services/next_alarm_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            62,
+            70
+          ],
+          "sha256": "29bf45fffaa410a36584ff9fb11d7b8063c9b2e06ea9622fa6eaf8740faf7f54",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ACE6-DFB1-942C-532F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(NextPowerOnIn,AnAlarmThatTurnsTheRadioOffNeverWakesIt)",
+          "path": "host_tests/services/next_alarm_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            73,
+            81
+          ],
+          "sha256": "85711b68268a8941dfe0de7f3fa7a201ab0667cf3b1bc044f203660de3f74eb1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FBE6-50BA-E515-3117",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(NextPowerOnIn,ADisabledAlarmNeverWakesIt)",
+          "path": "host_tests/services/next_alarm_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            84,
+            92
+          ],
+          "sha256": "4790928a3224e5ea5c5e3561130ef03a49b1eb815504256aadadf48b8ceb2637",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2150-B98B-61C6-99F8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(NoAlarmsView,NeverHasANextAlarm)",
+          "path": "host_tests/services/next_alarm_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            95,
+            100
+          ],
+          "sha256": "56ddef27c9758ae52455204a0924c463acd823c79a76fc1d5615c28d3c6342e5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6F14-2CC1-098E-1DD3",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/playback_codec_tests.cpp",
       "path": "host_tests/services/playback_codec_tests.cpp",
       "language": "cpp",
@@ -873890,5 +874391,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "72F5-31BD-275C-86F9"
+  "certificate_id": "6F75-A2E2-9008-EB54"
 }
