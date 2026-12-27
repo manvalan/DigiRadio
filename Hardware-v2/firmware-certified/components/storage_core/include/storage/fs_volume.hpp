@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A356-AA73-A298-883C
+// uses-cert: stamp-file GOLD 64E7-6AF0-4EEF-58DE
 /// @file
 /// Seam to the board filesystem: where it can live and what can be done
 /// with it. The shell over the real filesystem implements it.
@@ -27,6 +27,9 @@ enum class FsContent : std::uint8_t {
     Blank,
     /// Something is stored there.
     Written,
+    /// The superblocks are erased and a later sample is not: what a format
+    /// that erases forward leaves when it is cut. No volume has this shape.
+    PrefixErased,
 };
 
 /// Room of a mounted volume; what is used never exceeds the total.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28A5-E3D7-8169-3E68
+// uses-cert: stamp-file GOLD F7AE-DE24-27E4-9ECE
 /// @file
 /// Composition of the filesystem on U3 (filesystem.md 4-bis, W6) and of
 /// the services loop.
@@ -42,7 +42,7 @@ storage::PartitionHandle handleOf(storage_shell::U3BlockDevice& device)
 }  // namespace
 
 /// The files and the temporary file live in the directory of the slides.
-// uses-cert: stamp GOLD 91EE-8C15-FEA4-FBDB
+// uses-cert: stamp GOLD 7410-513D-9F51-090C
 FsFiles::FsFiles()
     : io(storage_shell::kSlidesPath), temp(storage_shell::kSlidesPath)
 {
@@ -59,11 +59,12 @@ FsBlock::FsBlock(U3Transport& transport, const storage::U3Probe& probe,
 }
 
 /// The volume beats and yields between the erased blocks of a format.
-// uses-cert: stamp GOLD 5CF2-59C8-0175-6985
+// uses-cert: stamp GOLD 04B6-C897-6066-7814
 FsCore::FsCore(FsSide& side, FsBlock& block,
                const storage::U3Probe& probe) noexcept
     : volume({block.attach, block.calls, side.u3.transport.yield,
-              side.conditions.ota, side.u3.transport.heart},
+              side.conditions.ota, side.u3.transport.heart,
+              side.files.access},
              probe),
       mount(volume),
       files(side.files.io, volume),
@@ -98,7 +99,7 @@ FsRunner::FsRunner(FsSide& side, FsCore& core, Link& link,
 }
 
 /// Built in the order the parts depend on each other.
-// uses-cert: stamp GOLD 7949-03AE-C81B-06AC
+// uses-cert: stamp GOLD 5091-98AF-F9AD-7F23
 FsStack::FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
                  const boot::IRunCondition& run) noexcept
     : block(side.u3.transport, probe, side.conditions.ota),
@@ -134,7 +135,7 @@ FsSide::FsSide(const boot::IOtaState& update,
 
 /// Without a look there is no probe, so nothing is built. A task that
 /// cannot start is not retried: its heartbeat stays registered and silent.
-// uses-cert: stamp GOLD 3AC6-83AA-E59E-75E0
+// uses-cert: stamp GOLD B8BA-DD90-4257-003F
 void FsSide::start(Link& link, const boot::IRunCondition& run)
 {
     if (!u3.found) {
@@ -143,9 +144,12 @@ void FsSide::start(Link& link, const boot::IRunCondition& run)
     const storage::U3Probe& probe = u3.found->probe;
     stack.emplace(*this, probe, link, run);
     u3.watch.watchVolume(stack->core.service);
+    files.format.attach(stack->control);
     stack->core.service.start(probe);
     // The fs task mounts at its first round: no other task waits for U3.
-    static_cast<void>(stack->runner.task.start());
+    if (!stack->runner.task.start()) {
+        files.access.markTaskFailed();
+    }
 }
 
 /// Ticked by the fs task. A step that fails is tried again at a later one,
@@ -158,20 +162,21 @@ void FsSide::tick(core::Instant<core::ms> /*now*/)
     }
 }
 
-// uses-cert: stamp GOLD 58A7-D261-CBC2-CDD8
+// uses-cert: stamp GOLD DE07-0C49-0C1A-BC45
 boot::SectionName FsHealthCard::name() const
 {
     return boot::SectionName::fixed(storage_health::kSectionName);
 }
 
-// uses-cert: stamp GOLD 1E71-DF00-966D-DBD4
+// uses-cert: stamp GOLD 799C-673B-87C9-E2E5
 std::optional<boot::SectionValue> FsHealthCard::renderValue() const
 {
-    if (side_ == nullptr) {
+    if (side_ == nullptr || clock_ == nullptr) {
         return std::nullopt;
     }
-    return boot::sectionValueOrNone(
-        storage_health::renderFsMember(side_->snapshot()));
+    return boot::sectionValueOrNone(storage_health::renderFsMember(
+        side_->snapshot(), {.now = clock_->now(),
+                            .idReadAt = side_->u3.watch.lastIdAt()}));
 }
 
 std::expected<api::DiagReport, api::PortFailure>
