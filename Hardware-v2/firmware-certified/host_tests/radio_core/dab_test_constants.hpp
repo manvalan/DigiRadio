@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A43-2D05-386F-B514
+// uses-cert: stamp-file GOLD B734-E875-0C17-C5BD
 /// @file
 /// Values that the DAB host tests expect, written from the legacy driver
 /// and the Band III plan, not from the code under test.

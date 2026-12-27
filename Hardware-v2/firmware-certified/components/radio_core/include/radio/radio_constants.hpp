@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7583-B2CE-8E58-1DB2
+// uses-cert: stamp-file GOLD 5129-7C70-585D-0F3A
 /// @file
 /// Opcodes, status bits, sizes and values of the Si4684 command protocol
 /// (Silicon Labs AN649). Nothing else in the radio code holds a number.

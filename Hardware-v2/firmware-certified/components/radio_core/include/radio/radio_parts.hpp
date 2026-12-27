@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 967A-8FD5-3FCA-301E
+// uses-cert: stamp-file GOLD BEBB-0B6B-3FDE-3965
 /// @file
 /// What a RadioService is given.
 #pragma once
