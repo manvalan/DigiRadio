@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C192-E0EE-8B67-80D3
+// uses-cert: stamp-file GOLD 971C-7F0F-B086-C86A
 /// @file
 /// Host tests of when the gate of the sound knows the volume after the chip
 /// was away (lent, or being loaded). The wake sequence of the alarm lowers
@@ -8,6 +8,7 @@
 
 #include <expected>
 
+#include "dsp/dsp_constants.hpp"
 #include "dsp_test_constants.hpp"
 #include "mailbox_test_constants.hpp"
 #include "task_bench.hpp"
@@ -75,19 +76,19 @@ TEST(DspTaskTickVolumeKnown, FirstRunningTickRefusesARise)
     EXPECT_EQ(publishedVolume(bench), dsp::test::kStartDb);
 }
 
-/// While the chip cannot be read the volume stays unknown, the descent is
+/// While the chip cannot be read (a floating volume cell; all inputs closed
+/// read as no source since v0.14.2) the volume stays unknown, the descent is
 /// refused, and every tick reads again until it works.
-// uses-cert: stamp GOLD 8A2D-8D40-A55C-765E
+// uses-cert: stamp GOLD AA8C-956E-29EA-0FA0
 TEST(DspTaskTickVolumeKnown, AFailedReadRefusesTheDescentAndIsRetried)
 {
     TaskBench bench;
-    bench.preload(dsp::test::kInputRadioLeftCell,
-                  dsp::test::kClosedInputWord);
+    bench.preload(dsp::test::kMasterVolLeftCellV6, dsp::kFloatingCellWord);
     bench.hold.hold(dsp::HoldReason::Standby);
     const auto down = bench.served(dsp::SetVolumeDb{dsp::test::kMidDb});
     EXPECT_EQ(down.error(), dsp::DspError::HeldStandby);
     bench.task.tick();
     EXPECT_FALSE(publishedVolume(bench));
-    bench.preload(dsp::test::kInputRadioLeftCell, dsp::test::kUnityCell);
+    bench.preload(dsp::test::kMasterVolLeftCellV6, dsp::test::kStartWord);
     EXPECT_TRUE(bench.served(dsp::SetVolumeDb{dsp::test::kMidDb}));
 }

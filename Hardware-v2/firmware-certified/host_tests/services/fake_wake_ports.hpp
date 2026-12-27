@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 651C-C2D4-18DE-5393
+// uses-cert: stamp-file GOLD 8334-38CA-FD0E-8BB2
 /// @file
 /// Fakes of every port of the wake sequence. They note the calls, in order,
 /// in one log.
@@ -244,7 +244,7 @@ private:
 };
 
 /// The source selection and the tuner.
-// uses-cert: stamp GOLD 3B69-F51F-AC96-1B45
+// uses-cert: stamp GOLD 03C4-D423-38D9-CC7B
 class FakeWakeRadio final : public svc::ISourceSelect,
                             public svc::ITuneTarget {
 public:
@@ -281,17 +281,32 @@ public:
     }
 
     /// Notes the tuning.
-    // uses-cert: stamp GOLD 6C7A-F306-E469-5C8C
+    // uses-cert: stamp GOLD 0F2E-A943-D1BF-B5A6
     std::expected<void, svc::TuneError> tune(const svc::TuneTarget&) override
     {
-        log_.emplace_back("tune");
+        return noted("tune");
+    }
+
+    /// Notes the rejoin, which the alarm must not ask: it tunes.
+    // uses-cert: stamp GOLD FCFE-CBEE-374E-95A8
+    std::expected<void, svc::TuneError> rejoin(
+        const svc::TuneTarget&) override
+    {
+        return noted("rejoin");
+    }
+
+private:
+    /// Logs the call and fails as scripted.
+    // uses-cert: stamp GOLD 0151-D0A6-8B14-BEDC
+    std::expected<void, svc::TuneError> noted(const char* call)
+    {
+        log_.emplace_back(call);
         if (tuneFailure) {
             return std::unexpected(*tuneFailure);
         }
         return {};
     }
 
-private:
     Calls& log_;
     svc::AudioSource source_{svc::AudioSource::Fm};
 };
