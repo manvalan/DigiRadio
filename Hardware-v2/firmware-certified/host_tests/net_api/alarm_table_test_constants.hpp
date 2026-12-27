@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 1229-E316-4AC4-8268
+// uses-cert: stamp-file GOLD D308-B5C2-E950-00DC
 /// @file
 /// Values of the tests of /api/alarms.
 #pragma once
 
 #include <array>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 
@@ -15,6 +16,10 @@ namespace alarm_api_test {
 /// Monday 2027-01-04 at 05:58 UTC: 06:58 in Rome, two minutes before the
 /// alarm of the example of the contract.
 constexpr std::int64_t kMondayMorningUtc = 1799042280;
+
+/// How long a slow save holds the flash, long enough for a second PUT to
+/// arrive while the first one saves.
+constexpr std::chrono::milliseconds kSlowSave{50};
 
 /// The FM stations of the list, in kHz; the example names the fourth.
 constexpr auto kStationKhz =
