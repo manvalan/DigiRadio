@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7F2-781F-492A-9CE9
+// uses-cert: stamp-file GOLD BF55-1E1E-C863-3749
 /// @file
 /// Properties the running application of each band is given.
 
@@ -52,7 +52,7 @@ constexpr std::array kInterrupts{
 constexpr std::array kFmOnly{
     FrontEndProperties::slope(FrontEndCalibration::fm()),
     FrontEndProperties::intercept(FrontEndCalibration::fm()),
-    FrontEndProperties::vhfSwitch(FrontEndSwitch::Closed),
+    FrontEndProperties::vhfSwitch(FrontEndSwitch::Open),
     FmProperties::seekBottom(*FmSeekBand::make(kSeekBottom, kSeekTop)),
     FmProperties::seekTop(*FmSeekBand::make(kSeekBottom, kSeekTop)),
     FmProperties::seekSpacing(*FmSeekSpacing::make(kSeekStep)),
