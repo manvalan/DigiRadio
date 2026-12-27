@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF7D-F3E5-40A2-5823
+// uses-cert: stamp-file GOLD BDB6-47C5-CF2F-EDDB
 /// @file
 /// The answer of a Bluetooth operation that failed.
 #include "api/bluetooth_answers.hpp"
@@ -13,13 +13,12 @@ namespace api {
 
 namespace {
 
-/// The legacy token of a failure of the module; empty for the others.
-// uses-cert: stamp GOLD 0936-1FFF-E554-91F7
+/// The legacy token of a fault of the module; empty for the others. A
+/// module not booted is a refusal for its state: the common rows answer it
+/// 409 with the same token.
+// uses-cert: stamp GOLD F976-6531-2692-4C42
 std::string_view moduleToken(PortFailure failure)
 {
-    if (failure == PortFailure::NotBooted) {
-        return tokens::kNotBooted;
-    }
     if (failure == PortFailure::Timeout) {
         return tokens::kAtTimeout;
     }
