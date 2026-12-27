@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31BD-72A6-4BC9-43D4
+// uses-cert: stamp-file GOLD 3411-A53F-35EE-4289
 /// @file
 /// Host tests of a change of scene that is never left applied in part.
 
@@ -72,6 +72,17 @@ struct PlaybackBench {
     MixScene playing = before();
 };
 
+/// The words of those gains, given in tenths of a dB, in order.
+// uses-cert: stamp GOLD B1CA-B81A-8007-006A
+std::vector<std::int32_t> wordsAtTenths(std::span<const std::int32_t> gains)
+{
+    std::vector<std::int32_t> words;
+    for (const std::int32_t tenths : gains) {
+        words.push_back(wordAt(core::Level<core::ddB>{tenths}));
+    }
+    return words;
+}
+
 /// The transfers of a move that works.
 // uses-cert: stamp GOLD 2D7F-CF5E-0592-7359
 std::size_t transfersOfAMove()
@@ -116,4 +127,31 @@ TEST(ScenePlayback, AWayBackThatFailsIsFinishedBySettle)
     ASSERT_TRUE(bench.playback.settle());
     EXPECT_FALSE(bench.playback.pending());
     EXPECT_EQ(heldLike(bench.chip.bus, before()), cellsOf(before()));
+}
+
+// uses-cert: stamp GOLD A3B9-2FE1-9FCF-9303
+TEST(ScenePlayback, TodayTheWayBackFromAHalfFallStartsFromClosed)
+{
+    PlaybackBench bench;
+    bench.chip.bus.failOnCall(kTransferRadioFallStepTen);
+    ASSERT_FALSE(bench.play());
+    auto want = wordsAtTenths(kTenthsFallToStepTen);
+    const auto back = wordsAtTenths(kTenthsRiseFromClosed);
+    want.insert(want.end(), back.begin(), back.end());
+    const auto radio = dsp::mixer::kInputVolumeCells.front().left;
+    EXPECT_EQ(wordsOf(bench.chip.bus, radio), want);
+}
+
+// uses-cert: stamp GOLD B8CA-8263-EADD-0B87
+TEST(ScenePlayback, TodayTheWayBackFromAHalfRiseDropsToClosedAtOnce)
+{
+    PlaybackBench bench;
+    bench.chip.bus.failOnCall(kTransferBluetoothRiseStepTen);
+    ASSERT_FALSE(bench.play());
+    const auto rise = wordsAtTenths(kTenthsRiseFromClosed);
+    std::vector<std::int32_t> want(
+        rise.begin(), rise.begin() + kTenthsFallToStepTen.size());
+    want.push_back(wordAt(kStripClosed));
+    const auto phone = dsp::mixer::kInputVolumeCells[1].left;
+    EXPECT_EQ(wordsOf(bench.chip.bus, phone), want);
 }

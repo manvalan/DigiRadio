@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 0000-3B53-88AD-FA30
+// uses-cert: stamp-file GOLD BA67-E388-6433-45F5
 /// @file
 /// Levels, words and counts of the tests of the v6 strip writers. Values
 /// only: no function lives here.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -36,6 +37,22 @@ constexpr std::size_t kStepsClosedToUnity = 27;
 /// The last transfer of the fade between two inputs at unity: four cells a
 /// step, three writes a cell.
 constexpr std::size_t kTransferLastOfUnityFade = 324;
+
+/// The first ten gains, in tenths of a dB, of a glide from unity to closed.
+constexpr std::array<std::int32_t, 10> kTenthsFallToStepTen{
+    -29, -58, -87, -116, -145, -174, -203, -232, -261, -290};
+
+/// Every gain, in tenths of a dB, of a glide from closed back to unity.
+constexpr std::array<std::int32_t, 27> kTenthsRiseFromClosed{-771, -742,
+    -713, -684, -655, -626, -597, -568, -539, -510, -480, -450, -420,
+    -390, -360, -330, -300, -270, -240, -210, -180, -150, -120, -90, -60,
+    -30, 0};
+
+/// The transfers that trigger the tenth step of the left cell of the radio
+/// input, going down, and of the Bluetooth one, going up, in a change from
+/// the radio scene to the Bluetooth one.
+constexpr std::size_t kTransferRadioFallStepTen = 57;
+constexpr std::size_t kTransferBluetoothRiseStepTen = 219;
 
 /// Words of a mute cell and of a closed gain (-80 dB).
 constexpr std::int32_t kWordMuted = 0;
