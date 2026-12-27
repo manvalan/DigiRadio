@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72C7-C125-C771-6D64
+// uses-cert: stamp-file GOLD 6A01-8B8D-467E-9BF5
 /// @file
 /// The parts "store" and "xtal" of the health group "radio_extra".
 #pragma once
@@ -10,6 +10,10 @@
 
 namespace radio_health {
 
+/// Each part reads the published health on its own, so the store and the
+/// crystal of one GET may come from two publications: harmless, because the
+/// two are independent of each other.
+///
 /// The "store" part: the image store and the copy the images come from. It
 /// renders the health the radio last published, so a GET reaches neither
 /// the bus nor the radio task. Before the store is inspected it has no

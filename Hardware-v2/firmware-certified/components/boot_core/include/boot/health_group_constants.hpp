@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB9B-BB33-1A65-99AC
+// uses-cert: stamp-file GOLD 2C40-8827-A34A-4595
 /// @file
 /// Limits of a health section composed of parts, and the share of each part.
 #pragma once
@@ -100,8 +100,8 @@ static_assert(kI2sPartBytes + kWebRadioPartBytes + kPhoneAudioPartBytes +
 
 // The group "radio_extra" must fit in one section: its three parts, the two
 // commas and the two braces. At their longest the three take 440 bytes and
-// leave 72, less than "rds" (80 at its longest) or "scan" (77) takes alone:
-// those two do not fit in this group.
+// leave 72; after their shares (454) 58 are left. Both are less than "rds"
+// (80 at its longest) or "scan" (77) takes alone: those two do not fit.
 static_assert(kStorePartBytes + kXtalPartBytes + kSlidesPartBytes + 2 +
                   2 <=
               kMaxHealthSectionBytes);
