@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EA5-9A9A-40C2-1D67
+// uses-cert: stamp-file GOLD 6696-3028-599B-7BF8
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -142,6 +142,10 @@ constexpr std::chrono::milliseconds kSlowRouteAnswer{350};
 constexpr std::chrono::milliseconds kSlowVolumeAnswer{600};
 constexpr std::chrono::milliseconds kPastRouteWait{600};
 constexpr std::chrono::milliseconds kPastVolumeWait{850};
+
+/// An answer past the wait of a sound command (180 ms) and inside the wait
+/// of a switch command (250 ms).
+constexpr std::chrono::milliseconds kPastSoundWait{215};
 
 /// An answer past the first wait of a curve command (700 ms).
 constexpr std::chrono::milliseconds kPastCurveWait{900};

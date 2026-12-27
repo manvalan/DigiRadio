@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3330-C10C-051B-18AC
+// uses-cert: stamp-file GOLD F2C4-D7F6-80FD-8151
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -74,9 +74,12 @@ static_assert(kSceneCommandTimeout
               && kCorrectionCommandTimeout <= kSceneCommandTimeout,
               "a mixer command must leave the heartbeat in time");
 
-/// Most commands of one change of the mixer: a trim for each input, the
-/// source mute, the volume and the output mute.
-constexpr int kMixerCommandsPerRequest = 6;
+/// Most commands of each kind in one change of the mixer: a trim for each
+/// input, the mute of the source, the volume and the output mute.
+constexpr int kMixerTrimCommands = 3;
+constexpr int kMixerSourceMuteCommands = 1;
+constexpr int kMixerVolumeCommands = 1;
+constexpr int kMixerOutputMuteCommands = 1;
 
 /// Time the source selector allows the profile sink: it waits with its own
 /// mutex held.

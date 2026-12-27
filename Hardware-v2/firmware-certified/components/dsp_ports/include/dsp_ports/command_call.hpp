@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A7B-C34B-C97E-30D3
+// uses-cert: stamp-file GOLD CB3B-369A-0A1C-1647
 /// @file
 /// One command for the DSP task, from submit to answer.
 #pragma once
@@ -19,6 +19,13 @@ namespace dsp_ports {
 [[nodiscard]] std::expected<void, dsp::DspError> carryOut(
     dsp::AudioMailbox& mailbox, dsp::AudioCommand command,
     std::chrono::milliseconds timeout);
+
+/// The wait of a command the mixer or the mute of the services sends, so
+/// that one command is never given two waits: kSwitchCommandTimeout for the
+/// mute of the source, kVolumeTimeout for the volume and
+/// kSoundCommandTimeout for the other commands of the mixer.
+[[nodiscard]] std::chrono::milliseconds mixerCommandWait(
+    const dsp::AudioCommand& command);
 
 /// How a command that answers late is known to have taken effect.
 // uses-cert: stamp GOLD EBDA-BD29-7E43-4DFA
