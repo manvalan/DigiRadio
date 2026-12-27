@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 035F-D3CE-7279-A950
+// uses-cert: stamp-file GOLD 08B5-9E8B-B82B-B829
 /// @file
 /// SET_PROPERTY frames of the table "Proprieta dopo il BOOT" of the design,
 /// transcribed from that table, not from the code: opcode, zero, id and
@@ -65,6 +65,19 @@ constexpr std::array<PropertyFrame, 23> kDabFrames = {{
     {0x13, 0x00, 0x02, 0x03, 0x00, 0x00},
     {0x13, 0x00, 0x00, 0x03, 0x3F, 0x00},
 }};
+
+/// FM_VALID_RSSI_THRESHOLD and FM_VALID_SNR_THRESHOLD (AN649 p. 87-88),
+/// and the values the plan gives them.
+constexpr std::uint16_t kValidRssiId = 0x3202;
+constexpr std::uint16_t kValidSnrId = 0x3204;
+constexpr std::uint16_t kSeekRssiDbuv = 5;
+constexpr std::uint16_t kSeekSnrDb = 3;
+
+/// DAB_EVENT_MIN_SVRLIST_PERIOD and _RECONFIG (AN649 p. 236-238), in
+/// units of 100 ms, and the value the plan gives both.
+constexpr std::uint16_t kListPeriodId = 0xB301;
+constexpr std::uint16_t kReconfigPeriodId = 0xB302;
+constexpr std::uint16_t kListPeriod = 0;
 
 /// Position of a property in the middle of the FM list.
 constexpr std::size_t kMiddleProperty = 9;

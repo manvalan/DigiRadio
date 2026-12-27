@@ -4045,6 +4045,19 @@ target_include_directories(scan_takeover_tests PRIVATE radio_core)
 target_link_libraries(scan_takeover_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME scan_takeover_tests COMMAND scan_takeover_tests)
 
+add_executable(scan_fm_threshold_tests
+  radio_core/scan_fm_threshold_tests.cpp)
+target_include_directories(scan_fm_threshold_tests PRIVATE radio_core)
+target_link_libraries(scan_fm_threshold_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_fm_threshold_tests COMMAND scan_fm_threshold_tests)
+
+add_executable(scan_dab_list_tests radio_core/scan_dab_list_tests.cpp)
+target_include_directories(scan_dab_list_tests PRIVATE radio_core)
+target_link_libraries(scan_dab_list_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME scan_dab_list_tests COMMAND scan_dab_list_tests)
+
 add_executable(scan_dab_tests radio_core/scan_dab_tests.cpp)
 target_include_directories(scan_dab_tests PRIVATE radio_core)
 target_link_libraries(scan_dab_tests PRIVATE radio_core GTest::gtest_main)

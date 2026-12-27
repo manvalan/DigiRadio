@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5522-8F01-B277-C5EC
+// uses-cert: stamp-file GOLD 42F2-49E5-D244-D46D
 /// @file
 /// Sample values of the radio adapter tests. Every value is synthetic.
 #pragma once
@@ -33,6 +33,9 @@ constexpr std::int16_t kFreqOffPpm = -4;
 /// Antenna capacitors of a request: a usable one and one past the chip.
 constexpr std::uint8_t kAntCap = 100;
 constexpr std::uint8_t kBadAntCap = 129;
+
+/// Another usable capacitor, apart from kAntCap.
+constexpr std::uint8_t kOtherAntCap = 60;
 
 /// Attenuator level of a booted chip: the loudest step.
 constexpr std::uint8_t kBootedVolume = 63;

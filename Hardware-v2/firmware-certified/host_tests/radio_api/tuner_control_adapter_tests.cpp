@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF01-CDDF-84F0-5F08
+// uses-cert: stamp-file GOLD 20D9-5E67-7C12-9877
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -141,6 +141,21 @@ TEST(TunerControlAdapter, usesTheKeptCapacitorOfTheBand)
     EXPECT_EQ(first.capacitor.chipValue(),
               radio::AntennaCapacitor::automatic().chipValue());
     EXPECT_EQ(second.capacitor.chipValue(), radio_api_test::kAntCap);
+}
+
+/// A capacitor in the request wins over the one kept for the band.
+// uses-cert: stamp GOLD F89E-E34B-BAA5-63F1
+TEST(TunerControlAdapter, prefersTheRequestedCapacitorToTheKeptOne)
+{
+    Rig rig;
+    const auto kept =
+        radio::AntennaCapacitor::make(radio_api_test::kAntCap).value();
+    ASSERT_TRUE(rig.published.antennas.save(radio::Band::Fm, kept));
+    api::TuneRequest request = fmRequest();
+    request.antCap = radio_api_test::kOtherAntCap;
+    ASSERT_TRUE(rig.adapter.tune(request));
+    const auto& sent = std::get<command::TuneFm>(rig.queue.commands.at(0));
+    EXPECT_EQ(sent.capacitor.chipValue(), radio_api_test::kOtherAntCap);
 }
 
 /// A capacitor past the chip sends nothing.
