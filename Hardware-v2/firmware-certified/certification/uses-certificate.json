@@ -28,7 +28,7 @@
       "gold": 4763
     },
     "function": {
-      "gold": 18553
+      "gold": 18554
     }
   },
   "failures": {},
@@ -81798,7 +81798,7 @@
       "language": "cpp",
       "lines": [
         2,
-        86
+        87
       ],
       "sha256": "572038013b703d5068293cdaadb2969040cb3c9558b380871d87b50e9454d198",
       "metrics": {
@@ -81821,8 +81821,8 @@
           "path": "components/button_core/include/button/button_job.hpp",
           "language": "cpp",
           "lines": [
-            19,
-            24
+            20,
+            25
           ],
           "sha256": "dbbcf90dbcc05b93cfcfc0de206c1336374b05e395b8cf7a95027886bb935872",
           "metrics": {
@@ -81847,8 +81847,8 @@
           "path": "components/button_core/include/button/button_job.hpp",
           "language": "cpp",
           "lines": [
-            31,
-            84
+            32,
+            85
           ],
           "sha256": "561fd18ee891bdabb6023ef68bd2a7804ef3a0167ff5903c590bbb3e67dce7c6",
           "metrics": {
@@ -536043,11 +536043,11 @@
       "language": "cpp",
       "lines": [
         2,
-        244
+        262
       ],
-      "sha256": "a796f7ad992a733c23dd2480872597abbd8d9c1194e66c257630f47a56450e34",
+      "sha256": "0f98268fa82627f8e3aed3691b2d5c411dbeddd340bb23e6433c020073c51d47",
       "metrics": {
-        "length_lines": 227,
+        "length_lines": 245,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -536058,7 +536058,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6591-7C59-5CC8-AFBF",
+      "stamp": "8F84-608C-683F-01CF",
       "children": [
         {
           "kind": "class",
@@ -536516,12 +536516,12 @@
             204,
             215
           ],
-          "sha256": "0761cff5096e87fc62adc323f56968195430653eab5713855257f1f9869541fa",
+          "sha256": "4e22f8c667efe2756f2d3d2d6d16c8b86dad293ca9f125c6bfa66fe478a5e449",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
             "length_lines": 12,
-            "max_line_width": 65,
+            "max_line_width": 74,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -536539,7 +536539,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "60E1-7085-A485-ACC6",
+          "stamp": "BFB4-436A-C5C2-7584",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepCoordinator,ATouchDuringTheRecheckKeepsItAwake)",
+          "path": "host_tests/composition/sleep_coordinator_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            220,
+            233
+          ],
+          "sha256": "1eede1075f1cb16aa934c931ebae371aea2633b5dc26753f6f7df2c835fb9311",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4BD3-63F6-DAE5-DE03",
           "children": []
         },
         {
@@ -536548,8 +536583,8 @@
           "path": "host_tests/composition/sleep_coordinator_tests.cpp",
           "language": "cpp",
           "lines": [
-            218,
-            228
+            236,
+            246
           ],
           "sha256": "00eeec8ec01198a8b2947a11ba8893d2da0a1d280c28af844ae7ac822fb8beab",
           "metrics": {
@@ -536583,8 +536618,8 @@
           "path": "host_tests/composition/sleep_coordinator_tests.cpp",
           "language": "cpp",
           "lines": [
-            231,
-            244
+            249,
+            262
           ],
           "sha256": "b5ca15252a81c068408529696ac8a1831eae54c7968e84c3da1e26d881efedda",
           "metrics": {
@@ -876641,5 +876676,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "9B61-2A36-E82A-D1E4"
+  "certificate_id": "A8BC-F4A7-9562-0720"
 }

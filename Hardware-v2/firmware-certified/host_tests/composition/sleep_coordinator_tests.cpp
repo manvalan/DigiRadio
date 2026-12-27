@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6591-7C59-5CC8-AFBF
+// uses-cert: stamp-file GOLD 8F84-608C-683F-01CF
 /// @file
 /// Host tests of the sleep coordinator over the real switch-off of the
 /// radio, a fake light sleep and facts the test writes (tasto-lungo-sonno.md,
@@ -200,7 +200,7 @@ TEST(SleepCoordinator, WithASupplyTheTimerWakesForTheAlarmAndRestarts)
               power::kSleepBatteryRecheck - power::kAlarmWakeLead);
 }
 
-// uses-cert: stamp GOLD 60E1-7085-A485-ACC6
+// uses-cert: stamp GOLD BFB4-436A-C5C2-7584
 TEST(SleepCoordinator, APowerAlertWakeSleepsAgainWithoutARestart)
 {
     SleepRig rig;
@@ -210,8 +210,27 @@ TEST(SleepCoordinator, APowerAlertWakeSleepsAgainWithoutARestart)
 
     rig.run(SleepRig::kAfterCut, kAfterRecheck + kLoopStep);
 
-    EXPECT_EQ(rig.port.log,
-              (Calls{"prepare", "sleep", "sleep", "restart"}));
+    EXPECT_EQ(rig.port.log, (Calls{"prepare", "sleep", "prepare", "sleep",
+                                   "restart"}));
+}
+
+/// The loop runs during the recheck: Wi-Fi or BLE may come back, so every
+/// sleep stops them again; a person who switched the radio on meanwhile
+/// keeps it awake.
+// uses-cert: stamp GOLD 4BD3-63F6-DAE5-DE03
+TEST(SleepCoordinator, ATouchDuringTheRecheckKeepsItAwake)
+{
+    SleepRig rig;
+    rig.port.wakes = {WakeCause::PowerAlert};
+    rig.sleepFromPlaying();
+    ASSERT_EQ(rig.toggle.onTap(SleepRig::kAfterCut),
+              button::ToggleOutcome::TurnedOn);
+
+    rig.starter.tick(SleepRig::kAfterCut + kLoopStep);
+    rig.run(SleepRig::kAfterCut, kAfterRecheck + kLoopStep);
+
+    EXPECT_EQ(rig.port.log, (Calls{"prepare", "sleep", "resume"}));
+    EXPECT_EQ(rig.sleep.phase(), SleepPhase::Awake);
 }
 
 // uses-cert: stamp GOLD B1CB-50A4-EFB8-16B4
