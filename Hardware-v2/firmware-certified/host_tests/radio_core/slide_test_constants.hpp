@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1521-E4F9-2670-B812
+// uses-cert: stamp-file GOLD 78ED-2557-FECC-D197
 /// @file
 /// Numbers of the host tests of the slideshow.
 #pragma once
@@ -113,5 +113,12 @@ constexpr std::int64_t kNowEpoch = 1677328440;
 constexpr std::int64_t kLaterSeconds = 10;
 constexpr std::int64_t kAlmostMs = 9999;
 constexpr std::uint8_t kTransportType = 5;
+
+/// Counters of a published health of the slideshow.
+constexpr std::uint32_t kShownSlides = 7;
+constexpr std::uint32_t kDroppedGroups = 3;
+
+/// Publishes of the health of the slideshow raced against the reads.
+constexpr std::size_t kSlidePublishes = 1000;
 
 }  // namespace radio_test

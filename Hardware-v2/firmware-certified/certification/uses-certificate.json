@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4182
+      "gold": 4190
     },
     "class": {
-      "gold": 4753
+      "gold": 4759
     },
     "function": {
-      "gold": 18479
+      "gold": 18497
     }
   },
   "failures": {},
@@ -282939,6 +282939,136 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_core/include/radio/slide_health.hpp",
+      "path": "components/radio_core/include/radio/slide_health.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        38
+      ],
+      "sha256": "19b0a1b4e42ca8b9d52ed4900999e9f26a204298f643d9b7df0bfeda2b78b2a5",
+      "metrics": {
+        "length_lines": 38,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C03F-05A2-8EE0-842C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::SlideHealth",
+          "path": "components/radio_core/include/radio/slide_health.hpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            25
+          ],
+          "sha256": "f328c9286841c6ca6904a049f62c91a8c57a00ad03bab9c2841bbc2c7e96f2f5",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5796-7A31-FA7E-27B6",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::ISlideHealthSource",
+          "path": "components/radio_core/include/radio/slide_health.hpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            36
+          ],
+          "sha256": "e4926c72550e8720b5a1bc84454aae2a81a3021e44664376e9bb0ddb3085771e",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7198-3750-8D37-6489",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/include/radio/slide_health_box.hpp",
+      "path": "components/radio_core/include/radio/slide_health_box.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        27
+      ],
+      "sha256": "6ac0358d0f164dff526d11bac8dd7bc7ee822971e5d88773348d900c8d5fbd59",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "291A-F88A-AAA8-9C88",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::SlideHealthBox",
+          "path": "components/radio_core/include/radio/slide_health_box.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            25
+          ],
+          "sha256": "75dce6176499618a9f28a9a6321fe0029300a7028cb6ff5f31ff3458de8206cb",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EF6E-264E-C29F-3A91",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_core/include/radio/slide_intake.hpp",
       "path": "components/radio_core/include/radio/slide_intake.hpp",
       "language": "cpp",
@@ -317699,6 +317829,123 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_core/src/slide_health_box.cpp",
+      "path": "components/radio_core/src/slide_health_box.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        20
+      ],
+      "sha256": "f7dd820fc62a374f42ed39e646b347b662306b30f15bbf3e0e383ae33fdcf46e",
+      "metrics": {
+        "length_lines": 20,
+        "max_line_width": 55,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F2D0-1551-404A-D6F7",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::SlideHealthBox",
+          "path": "components/radio_core/src/slide_health_box.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            18
+          ],
+          "sha256": "8657f4424768827a2cf3ee1cfecc3edbf63a6fb5ff92e99da156c938abe12dac",
+          "metrics": {
+            "length_lines": 11
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B9C1-9D46-68A6-A167",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio::SlideHealthBox::publish",
+              "path": "components/radio_core/src/slide_health_box.cpp",
+              "language": "cpp",
+              "lines": [
+                8,
+                12
+              ],
+              "sha256": "773a0c62a58b5226e78cd7c60164eb4f407617afe2fada2e9ce5160f3ffd1d4d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "70BB-997F-694E-7CB6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideHealthBox::slides",
+              "path": "components/radio_core/src/slide_health_box.cpp",
+              "language": "cpp",
+              "lines": [
+                14,
+                18
+              ],
+              "sha256": "b273549705b287506da6574470d7d0fd833569d3ce0ca5da27669d73b2313ef0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 42,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6F90-6784-7BA9-A4FC",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_core/src/slide_presenter.cpp",
       "path": "components/radio_core/src/slide_presenter.cpp",
       "language": "cpp",
@@ -322372,6 +322619,83 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_health/include/radio_health/slide_health_constants.hpp",
+      "path": "components/radio_health/include/radio_health/slide_health_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        28
+      ],
+      "sha256": "f143ac1eaaf9ebf41c2cf8553c8cd83d0041a5076ae948bbefb1d9462c7c5566",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D2E9-B5F0-4988-F36F",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_health/include/radio_health/slide_health_section.hpp",
+      "path": "components/radio_health/include/radio_health/slide_health_section.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        34
+      ],
+      "sha256": "6ad0d33a6a5d494ce6d4fd6fc9a03c179584ea732bb571541d158e60053fc8b5",
+      "metrics": {
+        "length_lines": 34,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5226-D968-F51E-0925",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_health::SlideHealthSection",
+          "path": "components/radio_health/include/radio_health/slide_health_section.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            32
+          ],
+          "sha256": "6973a0b89d081d5b92c1aa35c6d8133fd1fb3d0b8e8ca8ead2a1ce802ab6ebbe",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3ABF-9094-0290-F131",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_health/include/radio_health/store_member.hpp",
       "path": "components/radio_health/include/radio_health/store_member.hpp",
       "language": "cpp",
@@ -323565,6 +323889,158 @@
               "level": "gold",
               "certified": true,
               "stamp": "59E9-828D-EC9B-216E",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_health/src/slide_health_section.cpp",
+      "path": "components/radio_health/src/slide_health_section.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        37
+      ],
+      "sha256": "936189f8b9e92a9f59efa04e69712b945767dc8da4c5d876daca97e582db2fea",
+      "metrics": {
+        "length_lines": 37,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9200-EF5E-1409-1F7F",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_health::SlideHealthSection",
+          "path": "components/radio_health/src/slide_health_section.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            35
+          ],
+          "sha256": "42402de9a943c68a592f5229897f62d5d9749edbba8f96bfd44beb65575c3a71",
+          "metrics": {
+            "length_lines": 23
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4003-E1D4-C9C7-AC8A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_health::SlideHealthSection::SlideHealthSection",
+              "path": "components/radio_health/src/slide_health_section.cpp",
+              "language": "cpp",
+              "lines": [
+                13,
+                17
+              ],
+              "sha256": "b99d2fb48245ac13f9e13647f1e513c92f92087f7ada8f149081d2200a876836",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F2F9-02C8-A49C-3347",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_health::SlideHealthSection::name",
+              "path": "components/radio_health/src/slide_health_section.cpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                22
+              ],
+              "sha256": "366cdc3bc6238c37d7606c39776fd242b986a92d3e73d8499586d008c9258783",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "08AB-D4EA-5412-F232",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_health::SlideHealthSection::renderValue",
+              "path": "components/radio_health/src/slide_health_section.cpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                35
+              ],
+              "sha256": "3bd91a26510c380914aee7d7d9f75d28a6f93d230a77ea835a57abafdeee3949",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 12,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F5AF-B5F5-1C94-5ADD",
               "children": []
             }
           ]
@@ -763795,6 +764271,207 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_core/slide_health_box_tests.cpp",
+      "path": "host_tests/radio_core/slide_health_box_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        72
+      ],
+      "sha256": "e8c5f1e09a03adf6bc7a9e6745bc3042b8f26d1e194ce0413c8b73717d7887bd",
+      "metrics": {
+        "length_lines": 72,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CD98-FF0F-7635-19EC",
+      "children": [
+        {
+          "kind": "function",
+          "name": "busySlides",
+          "path": "host_tests/radio_core/slide_health_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            20
+          ],
+          "sha256": "1ec32075770859ee99ac9ed6cac42042047417dc86c6de2a410c54121d1fefcf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 7,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C93B-EAD5-C72C-2108",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "isWhole",
+          "path": "host_tests/radio_core/slide_health_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            32
+          ],
+          "sha256": "e68197357bfce3c27522831e70e4b07724d2d7761c748aa7be182c79d7fc3025",
+          "metrics": {
+            "cyclomatic_complexity": 6,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4D03-A0F3-8CD3-6CBB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideHealthBox,IsEmptyBeforeThePublish)",
+          "path": "host_tests/radio_core/slide_health_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            44
+          ],
+          "sha256": "1562486ae56a1bfb6d983736a5f338752092d1bd7bdc0ae43753f919b361ccf3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BE8F-DFF0-518C-C54A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideHealthBox,HoldsThePublished)",
+          "path": "host_tests/radio_core/slide_health_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            55
+          ],
+          "sha256": "a2c335abb05ef976f61128153694d07b32f23f2c08f756cbf3fa82b1f5821c96",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D7D2-A63C-0AF4-8899",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideHealthBox,ReadersSeeWholeCopies)",
+          "path": "host_tests/radio_core/slide_health_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            59,
+            72
+          ],
+          "sha256": "45bd6fee4c158bd53a48d3dee496e6f9402078adb5585ca78d4bb90c857796c6",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3B05-0288-63A8-0CD6",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_core/slide_pictures.hpp",
       "path": "host_tests/radio_core/slide_pictures.hpp",
       "language": "cpp",
@@ -764702,11 +765379,11 @@
       "language": "cpp",
       "lines": [
         2,
-        117
+        124
       ],
-      "sha256": "b348923b0e9dd73310d48e535cd2e6e789eafea048ef870061f65ce5ffba3a76",
+      "sha256": "489096467073bfa6b847b0c0e76c5ec1be5892376bb9a4dc8e6814a4f8f0d484",
       "metrics": {
-        "length_lines": 116,
+        "length_lines": 123,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -764717,7 +765394,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1521-E4F9-2670-B812",
+      "stamp": "78ED-2557-FECC-D197",
       "children": []
     },
     {
@@ -767857,6 +768534,312 @@
           "level": "gold",
           "certified": true,
           "stamp": "E61D-D25B-92FF-B4B4",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_health/slide_health_section_tests.cpp",
+      "path": "host_tests/radio_health/slide_health_section_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        107
+      ],
+      "sha256": "c92cdc0f5ed723f52156e794c8b4de935fa8bbbd07e709a8cdf8c1561d220467",
+      "metrics": {
+        "length_lines": 107,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "46F0-E335-B549-39B7",
+      "children": [
+        {
+          "kind": "function",
+          "name": "publish",
+          "path": "host_tests/radio_health/slide_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            31
+          ],
+          "sha256": "b3db5a729645bbe2c74106073a3772ffc8f06af07489614067197df74bea8c19",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "length_lines": 5,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "550C-6415-09A3-DC56",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideHealthSection,IsTheRadioSlidesMember)",
+          "path": "host_tests/radio_health/slide_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            41
+          ],
+          "sha256": "3bde48413d8f6105afbabe2d26d9782233487f5b070cbc0b792e8cdf9df31e0e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FD5C-7949-2568-C435",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideHealthSection,RendersNoMemoryAndZeros)",
+          "path": "host_tests/radio_health/slide_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            50
+          ],
+          "sha256": "0c1efbc00437e73da4852a472ef188b0b3b8513d25a5789e3e7a60f9d966de9a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F4F1-7D51-54C4-A507",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideHealthSection,RendersThePsramAndTheCounters)",
+          "path": "host_tests/radio_health/slide_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            53,
+            61
+          ],
+          "sha256": "24f3dd13d1e1fba3cf74dc2d4f8d7aa6576f40f8edf820b8ee1ac6ca08c356c5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AA27-EE2B-8271-072A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideHealthSection,RendersAFailedAllocation)",
+          "path": "host_tests/radio_health/slide_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            72
+          ],
+          "sha256": "c8690ec3e30685f6e90a49921c9d1e75e7799506fde8a1b3f0c1803c54f85f25",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3B6A-9B76-A00E-346D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideHealthSection,NamesEveryMemoryState)",
+          "path": "host_tests/radio_health/slide_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            79
+          ],
+          "sha256": "adad24bf0e86dce3f97f3daa1742370d27e2bf9b43ec86d9f02f9480b1a3f167",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CCD1-A890-1A33-D052",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideHealthSection,FitsTheLimitAtItsLongest)",
+          "path": "host_tests/radio_health/slide_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            82,
+            91
+          ],
+          "sha256": "724a550626cfdbf73080148e9e3b0505c60dec5ba4ba80d51861c11dbfc64efd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2B94-1BEB-54E9-E454",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideHealthSection,IsWrittenInTheCard)",
+          "path": "host_tests/radio_health/slide_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            94,
+            107
+          ],
+          "sha256": "ec19cf98b4dd3a09d37053ebfc57dbc87c049edd3cc57b250ff69eb59989086f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2892-D8F4-B703-B097",
           "children": []
         }
       ]
@@ -873388,5 +874371,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "184A-1E2C-2AFA-3C08"
+  "certificate_id": "A611-03A6-1F4A-C897"
 }

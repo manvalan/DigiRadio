@@ -1480,6 +1480,7 @@ add_library(radio_core
   ../components/radio_core/src/slide_assembler.cpp
   ../components/radio_core/src/slide_presenter.cpp
   ../components/radio_core/src/slide_collector.cpp
+  ../components/radio_core/src/slide_health_box.cpp
   ../components/radio_core/src/metadata_box.cpp
   ../components/radio_core/src/programme_data.cpp
   ../components/radio_core/src/service_data_job.cpp
@@ -1730,7 +1731,8 @@ add_library(radio_health
   ../components/radio_health/src/mirrored_health.cpp
   ../components/radio_health/src/radio_health_bridge.cpp
   ../components/radio_health/src/rds_health_section.cpp
-  ../components/radio_health/src/scan_health_section.cpp)
+  ../components/radio_health/src/scan_health_section.cpp
+  ../components/radio_health/src/slide_health_section.cpp)
 target_include_directories(radio_health PUBLIC
   ../components/radio_health/include)
 target_link_libraries(radio_health PUBLIC boot_core radio_core)
@@ -3907,6 +3909,19 @@ add_executable(rds_health_section_tests
 target_link_libraries(rds_health_section_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME rds_health_section_tests COMMAND rds_health_section_tests)
+
+add_executable(slide_health_box_tests radio_core/slide_health_box_tests.cpp)
+target_include_directories(slide_health_box_tests PRIVATE radio_core)
+target_link_libraries(slide_health_box_tests PRIVATE radio_core
+  GTest::gtest_main Threads::Threads)
+add_test(NAME slide_health_box_tests COMMAND slide_health_box_tests)
+
+add_executable(slide_health_section_tests
+  radio_health/slide_health_section_tests.cpp)
+target_include_directories(slide_health_section_tests PRIVATE radio_core)
+target_link_libraries(slide_health_section_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME slide_health_section_tests COMMAND slide_health_section_tests)
 
 add_executable(scan_seek_link_tests radio_core/scan_seek_link_tests.cpp)
 target_include_directories(scan_seek_link_tests PRIVATE radio_core)
