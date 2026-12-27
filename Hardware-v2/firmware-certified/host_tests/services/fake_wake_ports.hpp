@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EFB-B17C-5D0C-E66F
+// uses-cert: stamp-file GOLD 02FB-EC33-DD72-E5F5
 /// @file
 /// Fakes of every port of the wake sequence. They note the calls, in order,
 /// in one log.
@@ -14,6 +14,7 @@
 #include "alarm_wake_test_constants.hpp"
 #include "core/unit_ranges.hpp"
 #include "svc/alarm_wake_ports.hpp"
+#include "svc/listener_choice.hpp"
 #include "svc/resume_ramp.hpp"
 #include "svc/source_control.hpp"
 #include "svc/tune_target_port.hpp"
@@ -119,13 +120,15 @@ public:
     }
 };
 
-/// The volume, the wake, the standby and the ramp of the resume.
-// uses-cert: stamp GOLD A937-FB31-8C5A-019E
+/// The volume, the wake, the standby and the ramp of the resume. It is also
+/// a recorder of choices, so that a test sees that no alarm ever asks it.
+// uses-cert: stamp GOLD ECFB-3B2E-CBA0-3F40
 class FakeWakeOutput final : public svc::IVolume,
                              public svc::IChosenVolume,
                              public svc::IAlarmWake,
                              public svc::IStandby,
-                             public svc::IResumeRamp {
+                             public svc::IResumeRamp,
+                             public svc::IListenerChoice {
 public:
     /// Log and sound must outlive the output.
     // uses-cert: stamp GOLD 01DD-3DCE-AB13-27DA
@@ -153,6 +156,33 @@ public:
     /// The choice of the listener.
     // uses-cert: stamp GOLD 8BF1-00F0-AF11-729D
     core::VolumeLevel volume() const override { return kChosenVolume; }
+
+    /// Noted.
+    // uses-cert: stamp GOLD 74EC-3A4B-9A74-D103
+    std::expected<void, svc::PlaybackError> chooseStation(
+        const svc::TuneTarget&, core::Instant<core::ms>) override
+    {
+        log_.emplace_back("choice.station");
+        return {};
+    }
+
+    /// Noted.
+    // uses-cert: stamp GOLD 192A-115D-7221-CFBE
+    std::expected<void, svc::PlaybackError> chooseVolume(
+        core::VolumeLevel, core::Instant<core::ms>) override
+    {
+        log_.emplace_back("choice.volume");
+        return {};
+    }
+
+    /// Noted.
+    // uses-cert: stamp GOLD 2F07-44DD-51AD-70D9
+    std::expected<void, svc::PlaybackError> chooseSource(
+        svc::AudioSource, core::Instant<core::ms>) override
+    {
+        log_.emplace_back("choice.source");
+        return {};
+    }
 
     /// Lifts the standby, unless scripted to refuse.
     // uses-cert: stamp GOLD 9C72-E4B8-6202-3EC9

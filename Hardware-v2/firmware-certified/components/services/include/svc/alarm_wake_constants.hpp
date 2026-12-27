@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 598C-DF9A-AFAE-36E5
+// uses-cert: stamp-file GOLD 7C42-112B-0723-0479
 /// @file
 /// Times of the wake sequence of an alarm.
 #pragma once
@@ -21,8 +21,12 @@ inline constexpr core::Delay<core::ms> kAlarmDspWait{10000};
 /// Longest wait for a tuner that is not ready before the beep rings.
 inline constexpr core::Delay<core::ms> kAlarmTuneWait{30000};
 
-/// Longest a whole wake, or a whole closing, goes on asking.
+/// Longest a whole wake, or a whole closing, goes on asking. The three
+/// partial waits of a wake (supply, DSP, tuner) fit under it together, so
+/// that each of them can run out and tell its own outcome.
 inline constexpr core::Delay<core::ms> kAlarmWakeBudget{60000};
+static_assert(kAlarmSupplyWait + kAlarmDspWait + kAlarmTuneWait
+              < kAlarmWakeBudget);
 
 /// Longest a beep rings when the alarm has no duration.
 inline constexpr core::Delay<core::ms> kAlarmBeepMaxDuration{600000};

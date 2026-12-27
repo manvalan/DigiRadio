@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A6C-6077-E6A5-D924
+// uses-cert: stamp-file GOLD C1A7-9E44-B532-3B8F
 /// @file
 /// Host tests of the alarm runner: what fires, the alarm that rings and how
 /// it ends, each outcome written once.
@@ -6,6 +6,7 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <concepts>
 
 #include "alarm_runner_rig.hpp"
 #include "svc/alarm_wake_constants.hpp"
@@ -484,4 +485,25 @@ TEST(AlarmRunner, AnAlarmDuringAClosingPowersAndReleasesOnce)
     EXPECT_EQ(std::ranges::count(rig.log, "supply.on"), 1);
     EXPECT_EQ(std::ranges::count(rig.log, "supply.release"), 1);
     EXPECT_EQ(rig.log.back(), "supply.release");
+}
+
+/// No port the alarm writes the volume through can record a choice.
+static_assert(!std::derived_from<svc::IVolume, svc::IListenerChoice>);
+static_assert(!std::derived_from<svc::IChosenVolume, svc::IListenerChoice>);
+
+/// The volume of an alarm never becomes the volume of the listener: through
+/// wake, ramp and closing nothing is chosen.
+// uses-cert: stamp GOLD 6CE1-848B-1505-4735
+TEST(AlarmRunner, NothingIsChosenOnBehalfOfTheListener)
+{
+    RunnerRig rig;
+    rig.add(Action::TurnOn, kFirstMinute);
+    rig.ticks();
+    rig.after(kPastTheFade);
+    rig.runner.stop();
+    rig.ticks();
+    EXPECT_EQ(std::ranges::count(rig.log, "volume -30"), 1);
+    EXPECT_FALSE(std::ranges::any_of(rig.log, [](const std::string& call) {
+        return call.starts_with("choice.");
+    }));
 }

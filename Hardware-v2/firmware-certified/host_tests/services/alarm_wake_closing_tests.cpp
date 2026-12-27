@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 664F-B1ED-E817-803C
+// uses-cert: stamp-file GOLD 1EDD-94B8-6906-2E08
 /// @file
 /// Host tests of the closing of an alarm, of its failure after the wake and
 /// of a person who takes the sound over.
@@ -259,4 +259,17 @@ TEST(AlarmWakeClosing, ACancelDuringTheClosingHandsTheSupplyOver)
     rig.sequence.cancel();
     rig.rounds(kEnoughRounds);
     EXPECT_EQ(rig.log, Calls{"supply.handOver"});
+}
+
+/// A standby that is not taken leaves the radio audible: the chosen volume
+/// is set back all the same, outside the standby the gate takes it.
+// uses-cert: stamp GOLD 1EC7-1A19-4874-B371
+TEST(AlarmWakeClosing, SetsTheChosenVolumeBackWhenTheStandbyFails)
+{
+    WakeRig rig;
+    ring(rig);
+    rig.output.standbyFailure = svc::SourceError::RouteFailed;
+    close(rig);
+    EXPECT_EQ(rig.log, (Calls{"standby.enter", "volume -20"}));
+    EXPECT_EQ(rig.seen, svc::WakeProgress::Idle);
 }
