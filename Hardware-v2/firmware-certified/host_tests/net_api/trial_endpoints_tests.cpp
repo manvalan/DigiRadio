@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E9C2-9451-E19F-CB5F
+// uses-cert: stamp-file GOLD F1EF-5FFC-D85B-454D
 /// @file
 /// Host tests of the trial routes: refusals of the trial and of the radio.
 
@@ -17,12 +17,13 @@ namespace {
 using trial_api_test::RefusingTrial;
 
 /// The status of a PUT of a good body to a port that fails with fault.
-// uses-cert: stamp GOLD 9367-3501-BCD9-94DD
+// uses-cert: stamp GOLD C4D5-198E-86B3-65DB
 boot::HttpStatus putStatus(api::TrialFault fault)
 {
     RefusingTrial trial(fault);
+    trial_api_test::FakeTrialBoot boot;
     const api::HttpCommandGate gate;
-    api::TrialPropertyEndpoint endpoint({trial, gate});
+    api::TrialPropertyEndpoint endpoint({trial, boot, gate});
     return endpoint
         .handle({boot::HttpMethod::Put, trial_api_test::kPropertyPath,
                  std::string(trial_api_test::kWriteBody)})
@@ -52,12 +53,13 @@ TEST(TrialEndpoints, FailureOfTheRadio)
 }
 
 /// A read without an address is 400, before the port.
-// uses-cert: stamp GOLD 2F21-8397-AE25-8CF7
+// uses-cert: stamp GOLD D559-21CE-7977-B832
 TEST(TrialEndpoints, ReadWithoutAddressIsRefused)
 {
     RefusingTrial trial(api::PortFailure::AnalogOff);
+    trial_api_test::FakeTrialBoot boot;
     const api::HttpCommandGate gate;
-    api::TrialPropertyEndpoint endpoint({trial, gate});
+    api::TrialPropertyEndpoint endpoint({trial, boot, gate});
     const boot::HttpResponse answer = endpoint.handle(
         {boot::HttpMethod::Get, trial_api_test::kPropertyPath, {},
          std::string(trial_api_test::kQueryWithout)});

@@ -1,20 +1,23 @@
-// uses-cert: stamp-file GOLD CCA7-FD6A-5419-F9B0
+// uses-cert: stamp-file GOLD B43B-306A-340F-C716
 /// @file
 /// The routes of the trial image of the Si4684. Never composed in a
 /// release.
 #pragma once
 
 #include "api/command_gate.hpp"
+#include "api/trial_boot_control.hpp"
 #include "api/trial_control.hpp"
 #include "boot/endpoint.hpp"
 
 namespace api {
 
 /// The port and the gate every trial route goes through.
-// uses-cert: stamp GOLD 4C67-8A39-7401-7376
+// uses-cert: stamp GOLD 2EC0-DC8E-17CE-7697
 struct TrialPorts {
     /// The trial operations.
     ITrialControl& trial;
+    /// POWER_UP and the injection of the trial.
+    ITrialBoot& boot;
     /// The command gate of the HTTP channel.
     const ICommandGate& gate;
 };
@@ -54,7 +57,7 @@ private:
 };
 
 /// GET /api/trial/state.
-// uses-cert: stamp GOLD 3DF2-4B2F-79CA-1AC8
+// uses-cert: stamp GOLD 1CA1-7CCE-5741-D166
 class TrialStateEndpoint final : public boot::IEndpoint {
 public:
     /// The ports must outlive the endpoint.
@@ -68,8 +71,9 @@ private:
     TrialPorts ports_;
 };
 
-/// POST /api/trial/factory: forgets every write.
-// uses-cert: stamp GOLD F0D8-B9FB-9122-6B0A
+/// POST /api/trial/factory: forgets every write, the trial of POWER_UP
+/// and the chosen injection.
+// uses-cert: stamp GOLD 668F-0DD6-58D9-F3F2
 class TrialFactoryEndpoint final : public boot::IEndpoint {
 public:
     /// The ports must outlive the endpoint.

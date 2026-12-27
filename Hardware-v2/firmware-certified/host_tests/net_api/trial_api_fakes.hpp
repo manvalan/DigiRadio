@@ -1,11 +1,13 @@
-// uses-cert: stamp-file GOLD A699-8072-C9CD-D721
+// uses-cert: stamp-file GOLD 80DF-DE8D-C5AA-34F7
 /// @file
 /// A trial port for the tests of the trial routes.
 #pragma once
 
 #include <cstdint>
 #include <expected>
+#include <optional>
 
+#include "api/trial_boot_control.hpp"
 #include "api/trial_control.hpp"
 
 namespace trial_api_test {
@@ -61,6 +63,49 @@ public:
 
 private:
     api::TrialFault fault_;
+};
+
+/// A trial of POWER_UP and of the injection that keeps what it is told.
+// uses-cert: stamp GOLD 207F-9388-407A-C5D9
+class FakeTrialBoot final : public api::ITrialBoot {
+public:
+    /// What powerUp() answers.
+    api::TrialPowerUpView view{};
+    /// The values adopted last.
+    std::optional<api::TrialPowerUpValues> adopted{};
+    /// The injection chosen.
+    api::TrialInjectionMode mode = api::TrialInjectionMode::Automatic;
+    /// Times clear() ran.
+    int clears = 0;
+    /// What adopt() answers.
+    std::expected<void, api::TrialPowerUpRefusal> adoption{};
+
+    /// The view.
+    // uses-cert: stamp GOLD F810-D093-C5AA-4DC0
+    api::TrialPowerUpView powerUp() const override { return view; }
+
+    /// Keeps the values when adoption says so.
+    // uses-cert: stamp GOLD 7095-C1FC-C3A9-10DC
+    std::expected<void, api::TrialPowerUpRefusal> adopt(
+        const api::TrialPowerUpValues& values) override
+    {
+        if (adoption) {
+            adopted = values;
+        }
+        return adoption;
+    }
+
+    /// The injection chosen.
+    // uses-cert: stamp GOLD B2C8-9562-FA94-5820
+    api::TrialInjectionMode injection() const override { return mode; }
+
+    /// Keeps the injection.
+    // uses-cert: stamp GOLD E325-822A-6991-0B4B
+    void choose(api::TrialInjectionMode chosen) override { mode = chosen; }
+
+    /// Counts.
+    // uses-cert: stamp GOLD 9F21-41C2-154D-9EF7
+    void clear() override { ++clears; }
 };
 
 }  // namespace trial_api_test

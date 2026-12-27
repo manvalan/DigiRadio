@@ -2008,6 +2008,8 @@ add_library(net_api
   ../components/net_api/src/json_builder.cpp
   ../components/net_api/src/trial_codec.cpp
   ../components/net_api/src/trial_endpoints.cpp
+  ../components/net_api/src/trial_boot_codec.cpp
+  ../components/net_api/src/trial_boot_endpoints.cpp
   ../components/net_api/src/json_format.cpp
   ../components/net_api/src/json_reader.cpp
   ../components/net_api/src/json_scan.cpp
@@ -2520,7 +2522,7 @@ add_test(NAME release_routes_tests COMMAND release_routes_tests)
 # The trial image: queries, bodies and answers of its routes.
 add_executable(trial_codec_tests net_api/trial_codec_tests.cpp
   net_api/trial_endpoints_tests.cpp net_api/trial_gate_tests.cpp
-  net_api/trial_answer_tests.cpp)
+  net_api/trial_answer_tests.cpp net_api/trial_boot_tests.cpp)
 target_include_directories(trial_codec_tests PRIVATE net_api)
 target_link_libraries(trial_codec_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME trial_codec_tests COMMAND trial_codec_tests)
@@ -2992,6 +2994,7 @@ add_test(NAME radio_brief_tests COMMAND radio_brief_tests)
 add_library(radio_api
   ../components/radio_api/src/port_failure_map.cpp
   ../components/radio_api/src/trial_control_adapter.cpp
+  ../components/radio_api/src/trial_boot_adapter.cpp
   ../components/radio_api/src/tuner_view_map.cpp
   ../components/radio_api/src/tuner_control_adapter.cpp
   ../components/radio_api/src/scan_call.cpp
@@ -3032,6 +3035,15 @@ target_include_directories(trial_adapter_tests PRIVATE radio_core radio_api)
 target_link_libraries(trial_adapter_tests PRIVATE radio_api
   GTest::gtest_main)
 add_test(NAME trial_adapter_tests COMMAND trial_adapter_tests)
+
+# The trial image: the port of POWER_UP and of the injection.
+add_executable(trial_boot_adapter_tests
+  radio_api/trial_boot_adapter_tests.cpp)
+target_include_directories(trial_boot_adapter_tests PRIVATE radio_core
+  radio_api)
+target_link_libraries(trial_boot_adapter_tests PRIVATE radio_api
+  GTest::gtest_main)
+add_test(NAME trial_boot_adapter_tests COMMAND trial_boot_adapter_tests)
 
 # 7.B.7: pairing and A2DP of the module, and the Bluetooth commands.
 target_sources(bt1058 PRIVATE

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A0F-2BB9-991D-9C8B
+// uses-cert: stamp-file GOLD FD4A-E204-0BAA-FB60
 /// @file
 /// The routes of the trial image of the Si4684.
 
@@ -127,14 +127,16 @@ TrialStateEndpoint::TrialStateEndpoint(const TrialPorts& ports) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 9DF9-44F7-11DE-D9EA
+// uses-cert: stamp GOLD 6386-F018-3B2C-9C39
 boot::HttpResponse TrialStateEndpoint::handle(
     const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kReadRoute, ports_.gate)) {
         return *refusal;
     }
-    return okResponse(serializeTrialState(ports_.trial.state()));
+    PropertyTrialState state = ports_.trial.state();
+    state.fallback = ports_.boot.powerUp().fallback.has_value();
+    return okResponse(serializeTrialState(state));
 }
 
 // uses-cert: stamp GOLD 5265-9FAB-C8D5-CAC9
@@ -143,7 +145,7 @@ TrialFactoryEndpoint::TrialFactoryEndpoint(const TrialPorts& ports) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 85A0-D362-1D96-B9D0
+// uses-cert: stamp GOLD 0ADC-895F-A58C-9C5C
 boot::HttpResponse TrialFactoryEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -151,6 +153,7 @@ boot::HttpResponse TrialFactoryEndpoint::handle(
             refusalOf(request, kFactoryRoute, ports_.gate)) {
         return *refusal;
     }
+    ports_.boot.clear();
     const auto done = ports_.trial.factory();
     if (!done) {
         return faultResponse(done.error());

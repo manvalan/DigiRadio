@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D657-9C48-DCEE-3012
+// uses-cert: stamp-file GOLD 1C48-1689-E7E9-C8FA
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -76,9 +76,10 @@ constexpr std::size_t kBootRouteCount = 7;
 constexpr std::size_t kApplicationRouteSlots = 105;
 
 /// Slots of the routes of the trial image of the Si4684 (property GET and
-/// PUT, test-rssi, state, factory, signal); none in a release.
+/// PUT, test-rssi, state, factory, signal, powerup GET and PUT,
+/// dab-injection GET and PUT); none in a release.
 #ifdef DIGIRADIO_TRIAL_RADIO
-constexpr std::size_t kTrialRouteSlots = 6;
+constexpr std::size_t kTrialRouteSlots = 10;
 #else
 constexpr std::size_t kTrialRouteSlots = 0;
 #endif

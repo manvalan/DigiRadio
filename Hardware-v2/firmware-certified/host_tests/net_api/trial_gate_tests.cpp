@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D695-6A7C-CCD4-6EE4
+// uses-cert: stamp-file GOLD EA75-CDA1-74C1-CDEE
 /// @file
 /// Host tests of the gates of the trial routes: a write and the return to
 /// the factory values need the permission of the antenna calibration,
@@ -14,14 +14,16 @@
 namespace {
 
 /// A gate the test sets and a port whose every operation fails.
-// uses-cert: stamp GOLD 8EC7-04D2-8B0D-510F
+// uses-cert: stamp GOLD 3CCE-795B-C359-DB3B
 struct GateRig {
     /// The gate, which keeps the command asked.
     api_test::FakeCommandGate gate;
     /// A port that fails with a failure of the radio.
     trial_api_test::RefusingTrial trial{api::PortFailure::AnalogOff};
+    /// POWER_UP and the injection.
+    trial_api_test::FakeTrialBoot boot;
     /// What the endpoints use.
-    api::TrialPorts ports{trial, gate};
+    api::TrialPorts ports{trial, boot, gate};
 };
 
 /// The route was refused by the gate, asked about this command.
