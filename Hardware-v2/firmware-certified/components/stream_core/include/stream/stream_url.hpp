@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5D8-17F3-7897-D020
+// uses-cert: stamp-file GOLD E012-EEC7-8DC3-9367
 /// @file
 /// The URL of a station: parsed once, valid ever after.
 #pragma once
@@ -25,6 +25,9 @@ enum class UrlError : std::uint8_t {
     Host,
     /// A port that is not a number from 1 to 65535.
     Port,
+    /// A user or a password before the host: the URL is kept and shown,
+    /// so it must hold no secret.
+    Credentials,
 };
 
 /// How the bytes of a station travel.

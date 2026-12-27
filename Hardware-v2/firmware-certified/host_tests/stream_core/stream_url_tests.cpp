@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B89-336A-E924-753D
+// uses-cert: stamp-file GOLD 4DE0-CCD5-211C-6B1F
 /// @file
 /// A URL of a station is valid by construction.
 
@@ -61,10 +61,12 @@ TEST(StreamUrl, ReadsTheSchemeWhateverItsCase)
     EXPECT_EQ(tls->secure(), UrlSecurity::Tls);
 }
 
-// uses-cert: stamp GOLD 74A5-E2F2-EE6C-686C
-TEST(StreamUrl, KeepsUserAndPasswordOutOfTheHost)
+// uses-cert: stamp GOLD 055C-1A10-01BD-379A
+TEST(StreamUrl, RefusesAUserInTheAuthority)
 {
-    expectHost("http://user:secret@a.example:80/x", "a.example");
+    expectRefused("http://listener@a.example:80/x", UrlError::Credentials);
+    expectRefused("http://listener:x@a.example/x", UrlError::Credentials);
+    expectRefused("http://listener@/x", UrlError::Credentials);
     expectHost("http://a.example/p@q", "a.example");
 }
 
@@ -105,12 +107,11 @@ TEST(StreamUrl, RefusesAnotherScheme)
     expectRefused("a.example/radio", UrlError::Scheme);
 }
 
-// uses-cert: stamp GOLD E8A8-C9E2-ADE5-41BE
+// uses-cert: stamp GOLD 942C-F33F-0908-BEC6
 TEST(StreamUrl, RefusesAUrlWithoutAHost)
 {
     expectRefused("http:///x.mp3", UrlError::Host);
     expectRefused("http://:80/x", UrlError::Host);
-    expectRefused("http://user@/x", UrlError::Host);
     expectRefused("http://[]/x", UrlError::Host);
     expectRefused("http://[::1/x", UrlError::Host);
 }

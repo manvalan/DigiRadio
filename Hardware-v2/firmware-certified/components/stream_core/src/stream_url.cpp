@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBCC-2655-E12C-3908
+// uses-cert: stamp-file GOLD 2E40-83DE-D83E-D99F
 /// @file
 /// Parsing of the URL of a station: scheme, authority, host and port.
 
@@ -50,15 +50,11 @@ std::expected<Scheme, UrlError> schemeOf(std::string_view text) noexcept
     return std::unexpected(UrlError::Scheme);
 }
 
-/// Host and port of the URL, without user and password.
-// uses-cert: stamp GOLD 4CFF-4DED-681B-5CD2
-std::string_view hostAndPort(std::string_view afterScheme) noexcept
+/// The authority of the URL: what comes before the path, query or fragment.
+// uses-cert: stamp GOLD 3A31-8343-5DEF-7615
+std::string_view authorityOf(std::string_view afterScheme) noexcept
 {
-    const std::string_view authority = afterScheme.substr(
-        0, afterScheme.find_first_of(kAuthorityEnds));
-    const std::size_t at = authority.rfind('@');
-    return at == std::string_view::npos ? authority
-                                        : authority.substr(at + 1);
+    return afterScheme.substr(0, afterScheme.find_first_of(kAuthorityEnds));
 }
 
 /// The host alone; empty when the authority names none.
@@ -87,11 +83,14 @@ bool isPortPart(std::string_view rest) noexcept
            *port <= kMaxPort;
 }
 
-// uses-cert: stamp GOLD F622-DA40-3A13-746A
+// uses-cert: stamp GOLD 1086-B72C-53AA-E0E9
 std::expected<std::string_view, UrlError> checkedHost(
     std::string_view afterScheme) noexcept
 {
-    const std::string_view authority = hostAndPort(afterScheme);
+    const std::string_view authority = authorityOf(afterScheme);
+    if (authority.contains('@')) {
+        return std::unexpected(UrlError::Credentials);
+    }
     const std::string_view host = hostIn(authority);
     if (host.empty()) {
         return std::unexpected(UrlError::Host);
