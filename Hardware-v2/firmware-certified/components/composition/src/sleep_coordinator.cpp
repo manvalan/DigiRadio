@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB2C-BEBC-1D51-5125
+// uses-cert: stamp-file GOLD 1FD4-DC49-B82F-77EF
 /// @file
 /// The light sleep asked by the long press.
 #include "composition/sleep_coordinator.hpp"
@@ -18,10 +18,33 @@ bool lasted(std::optional<core::Instant<core::ms>> since,
     return since && now - *since >= wait;
 }
 
+/// What the health shows of the sleep in that phase.
+// uses-cert: stamp GOLD 233D-9336-6131-3144
+power::SleepView viewOf(SleepPhase phase,
+                        std::optional<power::SleepRefusal> refused) noexcept
+{
+    power::SleepView view{std::nullopt, refused};
+    if (phase == SleepPhase::Announced) {
+        view.shown = power::SleepShown::Announced;
+    } else if (phase == SleepPhase::Quieting) {
+        view.shown = power::SleepShown::Stopping;
+    }
+    return view;
+}
+
+/// Why the radio comes back after a recheck refused another sleep.
+// uses-cert: stamp GOLD 1FCF-1D41-D9B3-9D7C
+power::SleepReturn returnAfter(power::SleepRefusal refusal) noexcept
+{
+    return refusal == power::SleepRefusal::BatteryCritical
+               ? power::SleepReturn::BatteryCritical
+               : power::SleepReturn::Slept;
+}
+
 }  // namespace
 
 /// Takes the ports; touches nothing.
-// uses-cert: stamp GOLD B5A4-0679-6252-8412
+// uses-cert: stamp GOLD 2163-F810-DB6E-78F1
 SleepCoordinator::SleepCoordinator(const SleepPorts& ports) noexcept
     : ports_{ports}
 {
@@ -29,7 +52,7 @@ SleepCoordinator::SleepCoordinator(const SleepPorts& ports) noexcept
 
 /// A second ask while a sleep runs, or while a switch-off runs, is
 /// refused: one owner of the switch-off.
-// uses-cert: stamp GOLD 0C5D-2B33-275C-BA7D
+// uses-cert: stamp GOLD 39D4-1EE2-21E0-0844
 std::expected<void, power::SleepRefusal> SleepCoordinator::ask(
     core::Instant<core::ms> now)
 {
@@ -50,7 +73,7 @@ std::expected<void, power::SleepRefusal> SleepCoordinator::ask(
 }
 
 /// One step of the phase under way.
-// uses-cert: stamp GOLD 3AF2-B4D7-6F3C-EFC8
+// uses-cert: stamp GOLD 5B68-91F5-21FB-4F33
 void SleepCoordinator::tick(core::Instant<core::ms> now)
 {
     if (phase_ == SleepPhase::Announced) {
@@ -60,29 +83,30 @@ void SleepCoordinator::tick(core::Instant<core::ms> now)
     } else if (phase_ == SleepPhase::Rechecking) {
         recheck(now);
     }
+    ports_.shown.publish(viewOf(phase_, lastRefusal_));
 }
 
-// uses-cert: stamp GOLD 33A3-67EF-DFBD-891A
+// uses-cert: stamp GOLD 51A7-4817-89F1-842C
 SleepPhase SleepCoordinator::phase() const noexcept
 {
     return phase_;
 }
 
-// uses-cert: stamp GOLD B72F-83E6-4499-DB23
+// uses-cert: stamp GOLD 19E6-B3CD-9513-59A9
 std::optional<power::SleepRefusal> SleepCoordinator::lastRefusal()
     const noexcept
 {
     return lastRefusal_;
 }
 
-// uses-cert: stamp GOLD 8542-455E-1857-CB2A
+// uses-cert: stamp GOLD 90D9-30B0-B8B1-3468
 std::optional<SleepFailure> SleepCoordinator::lastFailure() const noexcept
 {
     return lastFailure_;
 }
 
 /// The switch-off is the one of a person, with the cause Sleep.
-// uses-cert: stamp GOLD 4EFA-D644-7C7F-25A1
+// uses-cert: stamp GOLD DFDB-F9F5-5161-59A9
 void SleepCoordinator::quietDown(core::Instant<core::ms> now)
 {
     if (!lasted(since_, now, power::kSleepAnnounce)) {
@@ -95,7 +119,7 @@ void SleepCoordinator::quietDown(core::Instant<core::ms> now)
 }
 
 /// Never a sleep with the supplies up: the cut must be seen first.
-// uses-cert: stamp GOLD 4453-82DC-EFD1-0FC9
+// uses-cert: stamp GOLD C537-423D-59E5-CC84
 void SleepCoordinator::awaitCut(core::Instant<core::ms> now)
 {
     if (!ports_.quiet.stopping() &&
@@ -108,7 +132,7 @@ void SleepCoordinator::awaitCut(core::Instant<core::ms> now)
 }
 
 /// Up without a restart until the latch of the battery is fresh.
-// uses-cert: stamp GOLD FA3C-8BEB-97B7-06BA
+// uses-cert: stamp GOLD 1F2F-2BF1-7A81-59E5
 void SleepCoordinator::recheck(core::Instant<core::ms> now)
 {
     // The sleep froze the loop: its first round after the wake starts the
@@ -119,21 +143,21 @@ void SleepCoordinator::recheck(core::Instant<core::ms> now)
     }
     if (ports_.analog.state(now).state != power::AnalogState::Off) {
         // Someone switched the radio on meanwhile: it stays awake.
-        comeBack();
+        comeBack(power::SleepReturn::Slept);
     } else if (lasted(since_, now, power::kSleepRecheckWait)) {
         sleepIfAllowed(now);
     }
 }
 
 /// The facts are read again: they may have changed since the announce.
-// uses-cert: stamp GOLD FA65-B310-D188-8E33
+// uses-cert: stamp GOLD EB84-67EB-4F59-214E
 void SleepCoordinator::sleepIfAllowed(core::Instant<core::ms> now)
 {
     const power::SleepFacts facts = ports_.facts.read(now);
     const auto plan = power::planSleep(facts);
     if (!plan) {
         lastRefusal_ = plan.error();
-        comeBack();
+        comeBack(returnAfter(plan.error()));
         return;
     }
     // Every sleep stops what runs again: the loop may have started Wi-Fi
@@ -141,7 +165,7 @@ void SleepCoordinator::sleepIfAllowed(core::Instant<core::ms> now)
     prepared_ = Prepared::Yes;
     if (!ports_.port.prepare()) {
         lastFailure_ = SleepFailure::PrepareFailed;
-        comeBack();
+        comeBack(power::SleepReturn::PrepareFailed);
         return;
     }
     afterWake(ports_.port.sleep({plan->wakeAfter}), facts.supply);
@@ -149,7 +173,7 @@ void SleepCoordinator::sleepIfAllowed(core::Instant<core::ms> now)
 
 /// The button and the timer of an alarm restart; PWR_ALERT and the
 /// recheck of the battery keep the radio up to decide again.
-// uses-cert: stamp GOLD 8B3B-D2FB-F11A-2874
+// uses-cert: stamp GOLD 387C-C63F-CB47-F544
 void SleepCoordinator::afterWake(platform::WakeCause cause,
                                  power::ExternalPower supply)
 {
@@ -163,18 +187,21 @@ void SleepCoordinator::afterWake(platform::WakeCause cause,
     // The touch that woke the radio ends here: the restart consumes it.
     prepared_ = Prepared::No;
     phase_ = SleepPhase::Awake;
+    ports_.record.note(power::SleepReturn::Slept);
     ports_.port.restart();
 }
 
-/// Undoes what the port stopped, and restarts if it cannot.
-// uses-cert: stamp GOLD CD0E-326B-0C49-B4E1
-void SleepCoordinator::comeBack()
+/// Undoes what the port stopped, and restarts if it cannot. The reason is
+/// kept only when the way back goes through the port.
+// uses-cert: stamp GOLD 978F-3272-0124-C93D
+void SleepCoordinator::comeBack(power::SleepReturn why)
 {
     phase_ = SleepPhase::Awake;
     if (prepared_ == Prepared::No) {
         return;
     }
     prepared_ = Prepared::No;
+    ports_.record.note(why);
     if (!ports_.port.resume()) {
         ports_.port.restart();
     }

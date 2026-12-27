@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B269-DCDE-A7FB-DB5E
+// uses-cert: stamp-file GOLD 17D8-8190-A8A6-8989
 /// @file
 /// The light sleep asked by the long press: announce, ordered switch-off,
 /// sleep, and what a wake does (tasto-lungo-sonno.md, 4.3 and P6).
@@ -61,7 +61,7 @@ struct SleepPorts {
 
 /// Owns the sleep from the long press to the wake. The services loop runs
 /// it, and the button asks it from the same task.
-// uses-cert: stamp GOLD 01A9-79EA-8AB0-10C3
+// uses-cert: stamp GOLD 2A00-C7E0-FE9D-BBDF
 class SleepCoordinator final : public core::IPeriodic,
                                public power::ISleepAsk {
 public:
@@ -108,8 +108,8 @@ private:
     void afterWake(platform::WakeCause cause, power::ExternalPower supply);
 
     /// Undoes what the port stopped, and restarts if it cannot: the radio
-    /// never stays up and unreachable.
-    void comeBack();
+    /// never stays up and unreachable. Keeps why for the next boot.
+    void comeBack(power::SleepReturn why);
 
     SleepPorts ports_;
     SleepPhase phase_{SleepPhase::Awake};
