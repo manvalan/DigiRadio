@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 909B-1FE5-2713-F24C
+// uses-cert: stamp-file GOLD 5121-394F-E3A4-2F91
 /// @file
 /// How long the longest command of each kind took the DSP task.
 #pragma once
@@ -16,14 +16,17 @@
 
 namespace dsp {
 
-/// The commands told apart by the time their caller allows them. Other has
-/// every command with no kind of its own; it stays last.
+/// The commands told apart by the time their caller allows them, each named
+/// after that wait. Other has the commands no adapter sends; it stays last.
 enum class CommandKind : std::uint8_t {
     Curve,
     Scene,
     Route,
     Volume,
     Correction,
+    Switch,
+    Sound,
+    Profile,
     Other
 };
 

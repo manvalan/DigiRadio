@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 3169-195B-1C76-2814
+// uses-cert: stamp-file GOLD 279D-50C1-A8EC-47EB
 /// @file
 /// Host tests of the longest time of each kind of command.
 
 #include <gtest/gtest.h>
 
 #include <chrono>
+#include <vector>
 
 #include "command_clock_test_constants.hpp"
 #include "dsp/command_clock.hpp"
@@ -41,35 +42,98 @@ struct Timed {
     }
 };
 
-/// Every mixer command with the kind it must have.
-// uses-cert: stamp GOLD 5100-4CC5-7185-13DD
-void expectMixKinds()
+/// A command and the kind it must have.
+// uses-cert: stamp GOLD 4DA7-5904-79F5-1854
+struct Named {
+    dsp::AudioCommand command;
+    CommandKind kind;
+};
+
+/// The level trim of an input, a change of the paths.
+// uses-cert: stamp GOLD B0E0-054C-CFE1-C736
+dsp::SetSourceTrim someTrim()
+{
+    return {dsp::TrimInput::Radio, dsp::TrimGain::make(0).value()};
+}
+
+/// The delay of the optical output, a change of the paths.
+// uses-cert: stamp GOLD 901A-38D2-7EEA-781F
+dsp::SetToslinkDelay someDelay()
+{
+    return {dsp::ToslinkDelay::make(milliseconds{0}).value()};
+}
+
+/// The commands of the mixer, each under its own wait.
+// uses-cert: stamp GOLD 71A8-B78A-601F-372F
+std::vector<Named> mixNamed()
 {
     using dsp::mixer::MixCommand;
     const auto radio = dsp::mixer::FactoryScene::Radio;
-    EXPECT_EQ(dsp::kindOf(MixCommand{dsp::mixer::EditScene{}}),
-              CommandKind::Scene);
-    EXPECT_EQ(dsp::kindOf(MixCommand{dsp::mixer::RecallScene{
-                  dsp::mixer::SceneId{radio},
-                  dsp::mixer::factoryScene(radio)}}),
-              CommandKind::Scene);
-    EXPECT_EQ(dsp::kindOf(MixCommand{dsp::mixer::ShapeEq{
-                  dsp::factoryCurve(dsp::FactoryPreset::Rock), {}}}),
-              CommandKind::Curve);
-    EXPECT_EQ(dsp::kindOf(MixCommand{dsp::mixer::LoadCorrection{
-                  dsp::SpeakerCorrection::flat(dsp::MixerOutput::Esp32)}}),
-              CommandKind::Correction);
+    return {
+        {MixCommand{dsp::mixer::EditScene{}}, CommandKind::Scene},
+        {MixCommand{dsp::mixer::RecallScene{dsp::mixer::SceneId{radio},
+             dsp::mixer::factoryScene(radio)}},
+         CommandKind::Scene},
+        {MixCommand{dsp::mixer::ShapeEq{
+             dsp::factoryCurve(dsp::FactoryPreset::Rock), {}}},
+         CommandKind::Curve},
+        {MixCommand{dsp::mixer::LoadCorrection{
+             dsp::SpeakerCorrection::flat(dsp::MixerOutput::Esp32)}},
+         CommandKind::Correction}};
+}
+
+/// Every command some adapter sends under a declared wait, but the mixer's.
+// uses-cert: stamp GOLD A1C3-D284-AE52-C89F
+std::vector<Named> waitedNamed()
+{
+    return {{dsp::SetVolumeDb{}, CommandKind::Volume},
+        {dsp::Mute{}, CommandKind::Switch},
+        {dsp::Unmute{}, CommandKind::Switch},
+        {dsp::SetSourceIndex{}, CommandKind::Route},
+        {dsp::PathCommand{dsp::SetOutputMute{}}, CommandKind::Sound},
+        {dsp::PathCommand{someTrim()}, CommandKind::Sound},
+        {dsp::PathCommand{someDelay()}, CommandKind::Sound},
+        {dsp::ChangeFeature{dsp::ProfileBands{}}, CommandKind::Curve},
+        {dsp::ApplySourceSound{{}, someTrim(), {}}, CommandKind::Profile}};
+}
+
+/// The commands no adapter sends: they have no wait to be named after.
+// uses-cert: stamp GOLD 747E-739C-ADBD-BC1E
+std::vector<dsp::AudioCommand> unwaited()
+{
+    const auto level = dsp::EnhanceLevel::make(0).value();
+    const dsp::MatrixSetting matrix{dsp::Balance::make(0).value(),
+        dsp::StereoWidth::make(1).value(), dsp::MonoMode::Off};
+    return {dsp::SoundCommand{dsp::SetLoudness{}},
+        dsp::SoundCommand{dsp::SetBassBoost{level}},
+        dsp::SoundCommand{dsp::SetSpread{level}},
+        dsp::SoundCommand{dsp::SetMatrix{matrix}},
+        dsp::SoundCommand{dsp::LoadCompressor{}},
+        dsp::PathCommand{dsp::SetDucking{
+            dsp::DuckState::Off, dsp::DuckDepth::make(0).value()}},
+        dsp::PathCommand{dsp::SelectTestSignal{}}};
+}
+
+/// Each command of the list has its kind.
+// uses-cert: stamp GOLD E2BD-BDF4-639C-12F0
+void expectKinds(const std::vector<Named>& named)
+{
+    for (std::size_t at = 0; at < named.size(); ++at) {
+        EXPECT_EQ(dsp::kindOf(named[at].command), named[at].kind) << at;
+    }
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 37B0-6B03-21F3-7AA1
+// uses-cert: stamp GOLD 94E9-CC15-9B05-9E2B
 TEST(CommandClock, EveryKindStartsAtZero)
 {
     const Timed timed;
     for (auto kind : {CommandKind::Curve, CommandKind::Scene,
                       CommandKind::Route, CommandKind::Volume,
-                      CommandKind::Correction, CommandKind::Other}) {
+                      CommandKind::Correction, CommandKind::Switch,
+                      CommandKind::Sound, CommandKind::Profile,
+                      CommandKind::Other}) {
         EXPECT_EQ(timed.longest(kind), Ms{0});
     }
 }
@@ -106,14 +170,18 @@ TEST(CommandClock, KindsDoNotMix)
     EXPECT_EQ(timed.longest(CommandKind::Correction), Ms{0});
 }
 
-// uses-cert: stamp GOLD F0D4-2C01-5F71-3DA5
-TEST(CommandClock, EveryCommandTypeHasItsKind)
+// uses-cert: stamp GOLD 8771-2CC2-D074-3720
+TEST(CommandClock, EveryCommandWithAWaitIsNamedAfterIt)
 {
-    EXPECT_EQ(dsp::kindOf(dsp::SetVolumeDb{}), CommandKind::Volume);
-    EXPECT_EQ(dsp::kindOf(dsp::Mute{}), CommandKind::Other);
-    EXPECT_EQ(dsp::kindOf(dsp::Unmute{}), CommandKind::Other);
-    EXPECT_EQ(dsp::kindOf(dsp::SetSourceIndex{}), CommandKind::Route);
-    EXPECT_EQ(dsp::kindOf(dsp::ChangeFeature{dsp::ProfileBands{}}),
-              CommandKind::Curve);
-    expectMixKinds();
+    expectKinds(waitedNamed());
+    expectKinds(mixNamed());
+}
+
+// uses-cert: stamp GOLD B8DD-47F9-7F07-0226
+TEST(CommandClock, OnlyCommandsNoAdapterSendsAreOther)
+{
+    const auto commands = unwaited();
+    for (std::size_t at = 0; at < commands.size(); ++at) {
+        EXPECT_EQ(dsp::kindOf(commands[at]), CommandKind::Other) << at;
+    }
 }

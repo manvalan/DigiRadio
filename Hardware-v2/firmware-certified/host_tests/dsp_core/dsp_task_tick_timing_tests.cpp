@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE0D-2216-DB2F-9097
+// uses-cert: stamp-file GOLD A6FD-9EC4-396B-C4A0
 /// @file
 /// Host tests of the time the DSP task tick takes for each command.
 
@@ -92,10 +92,10 @@ void expectTimed(dsp::AudioCommand command, CommandKind kind)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 789E-98DD-D038-358F
+// uses-cert: stamp GOLD 3E80-2724-44E0-741C
 TEST(DspTaskTick, EveryServedCommandIsTimed)
 {
-    expectTimed(dsp::Mute{}, CommandKind::Other);
+    expectTimed(dsp::Mute{}, CommandKind::Switch);
     expectTimed(dsp::SetVolumeDb{dsp::test::kMidDb},
                 CommandKind::Volume);
     expectTimed(dsp::SetSourceIndex{dsp::SourceIndex::Bluetooth},
@@ -124,20 +124,20 @@ TEST(DspTaskTick, WhatClosesOfARefusedCommandIsTimed)
     EXPECT_EQ(bench.longest(CommandKind::Scene), millisecondsOf(writes));
 }
 
-// uses-cert: stamp GOLD 212F-D4A8-40D1-2F3A
+// uses-cert: stamp GOLD 02F5-4AAE-F152-D2BD
 TEST(DspTaskTick, ACommandRefusedWithoutRunningIsNotTimed)
 {
     TimedBench bench;
     bench.hold.hold(dsp::HoldReason::Stopping);
     EXPECT_EQ(bench.ticked(dsp::Unmute{}), 0U);
-    EXPECT_EQ(bench.longest(CommandKind::Other), Ms{0});
+    EXPECT_EQ(bench.longest(CommandKind::Switch), Ms{0});
 }
 
-// uses-cert: stamp GOLD 38A1-8F0B-F7AB-5129
+// uses-cert: stamp GOLD 368E-7A18-6520-A687
 TEST(DspTaskTick, ACommandRefusedForTheStateIsNotTimed)
 {
     TimedBench bench;
     bench.board.power.switchOff();
     bench.ticked(dsp::Mute{});
-    EXPECT_EQ(bench.longest(CommandKind::Other), Ms{0});
+    EXPECT_EQ(bench.longest(CommandKind::Switch), Ms{0});
 }
