@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C16F-73A9-D1AA-B31A
+// uses-cert: stamp-file GOLD 9438-5089-781D-D90E
 /// @file
 /// The tuner adapter over fakes of the radio task, shared by the tests of
 /// its behaviour and of its stack.
@@ -13,6 +13,7 @@
 #include "radio/rds_box.hpp"
 #include "radio/scan_box.hpp"
 #include "radio/service_list_box.hpp"
+#include "radio_api/reply_budget_constants.hpp"
 #include "radio_api/scan_call.hpp"
 #include "radio_api/tuner_control_adapter.hpp"
 
@@ -32,7 +33,7 @@ struct Published {
 };
 
 /// The adapter over the fakes.
-// uses-cert: stamp GOLD CB15-6AD4-9ABE-9038
+// uses-cert: stamp GOLD 8BBD-BB6A-F7DA-BE34
 struct Rig {
     /// The radio task: what it was asked and what it answers.
     FakeRadioCommandQueue queue;
@@ -50,7 +51,8 @@ struct Rig {
     radio_api::TunerControlAdapter adapter{
         {queue, health, published.lists, time, published.programme,
          published.rds, scans},
-        published.antennas};
+        published.antennas, radio_api::kRouteReplyBudgets,
+        radio::TuneOrigin::Person};
 };
 
 }  // namespace radio_api_test

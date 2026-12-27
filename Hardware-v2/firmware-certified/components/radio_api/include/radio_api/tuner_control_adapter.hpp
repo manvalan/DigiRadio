@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D06-84EE-14D7-C287
+// uses-cert: stamp-file GOLD 82EB-D353-C354-733A
 /// @file
 /// The radio behind the tuner port of the HTTP layer.
 #pragma once
@@ -8,6 +8,7 @@
 #include "api/tuner_control.hpp"
 #include "radio/antenna_store.hpp"
 #include "radio/programme_metadata.hpp"
+#include "radio/radio_command.hpp"
 #include "radio/radio_health_source.hpp"
 #include "radio/rds_source.hpp"
 #include "radio/service_list_box.hpp"
@@ -41,16 +42,18 @@ struct TunerAdapterPorts {
 /// services() read what is published and ask nothing of the radio. tune()
 /// and play() answer synchronously, each within its budget of those given.
 /// It never powers the analog side.
-// uses-cert: stamp GOLD 9FB9-63F1-5AA5-AD00
+// uses-cert: stamp GOLD 623B-D6C0-1108-4E26
 class TunerControlAdapter final : public api::ITunerControl {
 public:
-    /// The ports and the store must outlive the adapter.
-    TunerControlAdapter(
-        const TunerAdapterPorts& ports,
-        const radio::IAntennaCapStore& antennas,
-        const ReplyBudgets& budgets = kRouteReplyBudgets) noexcept;
+    /// The ports and the store must outlive the adapter. Its tunes say
+    /// they come from origin.
+    TunerControlAdapter(const TunerAdapterPorts& ports,
+                        const radio::IAntennaCapStore& antennas,
+                        const ReplyBudgets& budgets,
+                        radio::TuneOrigin origin) noexcept;
 
-    /// The state of the tuner as last published; it never fails.
+    /// The state of the tuner as last published, with whether a seek or a
+    /// scan holds it; it never fails.
     [[nodiscard]] std::expected<api::TunerStatusView, api::PortFailure>
     status() const override;
 
@@ -95,6 +98,7 @@ private:
     TunerAdapterPorts ports_;
     const radio::IAntennaCapStore& antennas_;
     const ReplyBudgets budgets_;
+    const radio::TuneOrigin origin_;
 };
 
 }  // namespace radio_api

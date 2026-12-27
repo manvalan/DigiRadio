@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B51-D456-8FC4-5071
+// uses-cert: stamp-file GOLD A1F2-6D92-1CDA-DE10
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -66,20 +66,20 @@ TEST(RadioTask, RefreshesUnderAStreamOfCommands)
     EXPECT_EQ(rig.radio.opcodes(), refresh);
 }
 
-// uses-cert: stamp GOLD CF45-026A-A05D-8173
+// uses-cert: stamp GOLD 6B9C-795A-342D-4399
 TEST(RadioTask, PublishesTheListBeforeTheReplyAndWithdrawsIt)
 {
     Rig rig;
     const auto channel =
         *radio::DabChannel::fromIndex(radio_test::kLastIndex);
     ASSERT_TRUE(rig.call(command::Boot{radio::Band::Dab}));
-    ASSERT_TRUE(rig.call(command::TuneDab{channel}));
+    ASSERT_TRUE(rig.call(command::TuneDab{channel, radio::TuneOrigin::Person}));
     EXPECT_FALSE(rig.lists.catalog().has_value());
     rig.radio.chip.replies().announceList();
     rig.radio.bench.time.wait(kRefreshPeriod);
     rig.task.step();
     ASSERT_TRUE(rig.lists.catalog().has_value());
-    ASSERT_TRUE(rig.call(command::TuneDab{channel}));
+    ASSERT_TRUE(rig.call(command::TuneDab{channel, radio::TuneOrigin::Person}));
     EXPECT_FALSE(rig.lists.catalog().has_value());
 }
 

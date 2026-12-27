@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C65-22DD-F37F-868B
+// uses-cert: stamp-file GOLD B34A-C245-AE90-7218
 /// @file
 /// The runner of the long operations.
 
@@ -12,12 +12,12 @@ namespace radio {
 namespace {
 
 /// What an ended job publishes.
-// uses-cert: stamp GOLD 8B13-43BE-D26D-B7EE
+// uses-cert: stamp GOLD F2C2-F3E9-0333-E114
 ScanOutcome outcomeOf(ScanStep step, const ScanTally& tally) noexcept
 {
     return {.state = step == ScanStep::Failed ? ScanState::Failed
                                               : ScanState::Done,
-            .completeness = step == ScanStep::Partial
+            .completeness = step == ScanStep::Partial || tally.skipped > 0
                                 ? ScanCompleteness::Incomplete
                                 : ScanCompleteness::Complete,
             .tally = tally};

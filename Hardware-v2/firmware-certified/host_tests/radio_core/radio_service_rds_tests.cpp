@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 882C-60AE-3C7E-AE8B
+// uses-cert: stamp-file GOLD 8657-ABE6-89F3-58C7
 /// @file
 /// Host tests of the RDS in the radio service.
 
 #include <gtest/gtest.h>
+
+#include "person_tunes.hpp"
 
 #include <algorithm>
 
@@ -15,22 +17,15 @@
 
 namespace {
 
+using radio_test::tuneLastDab;
 using radio_test::ServiceRig;
 
 /// The FM command of the tests.
-// uses-cert: stamp GOLD 1140-D4D7-C8A4-4393
+// uses-cert: stamp GOLD 36EE-6574-37AE-11DC
 radio::RadioCommand tuneFm()
 {
     return radio::command::TuneFm{
-        *radio_test::fmAt(radio_test::kMidKhz)};
-}
-
-/// The DAB command of the tests.
-// uses-cert: stamp GOLD 677F-9B24-D777-3A77
-radio::RadioCommand tuneDab()
-{
-    return radio::command::TuneDab{
-        *radio::DabChannel::fromIndex(radio_test::kLastIndex)};
+        *radio_test::fmAt(radio_test::kMidKhz), radio::TuneOrigin::Person};
 }
 
 /// A rig whose chip has one group with this PI in its FIFO.
@@ -109,14 +104,14 @@ TEST(RadioServiceRds, TuneForgetsTheStation)
 }
 
 /// In DAB nothing of the RDS is read or published.
-// uses-cert: stamp GOLD BF19-DA5A-6781-2B1E
+// uses-cert: stamp GOLD FA7A-E9C0-8BED-74F8
 TEST(RadioServiceRds, DabReadsNoRds)
 {
     RdsRig rig;
     ASSERT_TRUE(rig.run(tuneFm()));
     ASSERT_TRUE(rig.poll());
     ASSERT_TRUE(rig.poll());
-    ASSERT_TRUE(rig.run(tuneDab()));
+    ASSERT_TRUE(rig.run(tuneLastDab()));
     ASSERT_TRUE(rig.poll());
     EXPECT_EQ(rig.rdsReads(), 2);
     EXPECT_EQ(rig.pi(), 0);
@@ -148,7 +143,7 @@ TEST(RadioServiceRds, PublishesTheCounters)
 }
 
 /// The job publishes the station, and empties the box once DAB runs.
-// uses-cert: stamp GOLD A8D3-3FD0-A6C3-8172
+// uses-cert: stamp GOLD B6B3-7193-5A09-5127
 TEST(RadioServiceRds, TheJobPublishesAndWithdraws)
 {
     RdsRig rig;
@@ -156,7 +151,7 @@ TEST(RadioServiceRds, TheJobPublishesAndWithdraws)
     ASSERT_TRUE(rig.poll());
     ASSERT_TRUE(rig.poll());
     EXPECT_TRUE(rig.box.snapshot().station.programId.has_value());
-    ASSERT_TRUE(rig.run(tuneDab()));
+    ASSERT_TRUE(rig.run(tuneLastDab()));
     ASSERT_TRUE(rig.poll());
     EXPECT_FALSE(rig.box.snapshot().station.programId.has_value());
 }

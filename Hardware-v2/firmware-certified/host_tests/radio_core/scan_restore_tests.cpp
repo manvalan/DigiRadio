@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 659A-2CAB-9BC7-11F3
+// uses-cert: stamp-file GOLD F5B7-3E8D-9D6B-1FA9
 /// @file
 /// Host tests of the silence of a scan and of what comes back after it.
 
@@ -16,9 +16,9 @@ constexpr radio::ScanRequest kFull{.kind = radio::ScanKind::Full};
 constexpr radio::ScanRequest kSeek{.kind = radio::ScanKind::Seek};
 
 /// A rig that listens to the middle station.
-// uses-cert: stamp GOLD D5DC-22AC-0F43-4313
+// uses-cert: stamp GOLD 2D1A-3300-BB08-D978
 struct Rig : radio_test::ScanServiceRig {
-    // uses-cert: stamp GOLD 71F0-3ABC-DB89-6F78
+    // uses-cert: stamp GOLD 7D0C-3858-2183-1102
     Rig()
     {
         base.chip.replies().air().dab = &dab;
@@ -26,7 +26,8 @@ struct Rig : radio_test::ScanServiceRig {
         band.air(radio_test::kMidStation);
         const auto mid = radio::FmFrequency::make(
             core::Frequency<core::kHz>{radio_test::kMidStationKhz});
-        static_cast<void>(give(radio::command::TuneFm{*mid}));
+        static_cast<void>(give(
+            radio::command::TuneFm{*mid, radio::TuneOrigin::Person}));
         atBoot = band.mutes().size();
     }
 

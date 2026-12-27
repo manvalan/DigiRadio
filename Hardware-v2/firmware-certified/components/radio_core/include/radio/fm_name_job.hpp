@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4AF1-21F9-D7B1-3019
+// uses-cert: stamp-file GOLD 2576-89D9-5ED6-5C98
 /// @file
 /// The names of the listed FM stations, and the search for one.
 #pragma once
@@ -8,14 +8,16 @@
 
 #include "radio/name_order.hpp"
 #include "radio/scan_job.hpp"
+#include "radio/scan_skips.hpp"
 
 namespace radio {
 
 /// Tunes the listed stations, strongest first, and reads their PS: without
 /// RDS synchronism a station is left after kNameSyncWait, otherwise after
 /// kNameWait. A Find stops, tuned, on the first station whose name holds
-/// the one asked. Partial when the budget ends.
-// uses-cert: stamp GOLD 4B8F-F643-7A4F-0504
+/// the one asked. Partial when the budget ends. A station whose tune the
+/// chip refuses keeps no name and is skipped (ScanSkips).
+// uses-cert: stamp GOLD 9506-F67E-DD10-834E
 class FmNameJob final : public IScanJob {
 public:
     /// The context must outlive the job.
@@ -46,6 +48,12 @@ private:
     /// Looks for the name of the station being read.
     [[nodiscard]] StepStatus listen();
 
+    /// Tunes the station at that place of the list and starts reading it.
+    [[nodiscard]] StepStatus visit(std::size_t place, FmFrequency frequency);
+
+    /// Skips the station whose tune was refused; ends the job at the limit.
+    [[nodiscard]] StepStatus skip(const ScanFault& fault);
+
     /// Leaves the station, with the name it gave.
     [[nodiscard]] StepStatus leave(const StationText& name);
 
@@ -58,6 +66,7 @@ private:
     std::optional<NameOrder> order_{};
     std::optional<Visit> visit_{};
     std::optional<std::size_t> match_{};
+    ScanSkips skips_{};
 };
 
 }  // namespace radio
