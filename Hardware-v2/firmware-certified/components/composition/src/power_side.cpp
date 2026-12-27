@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9472-D40A-2D86-AF59
+// uses-cert: stamp-file GOLD 3252-C4F9-E5FE-2399
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -76,15 +76,14 @@ const power::BatteryLatch& PowerSide::battery() const noexcept
     return latches_.battery;
 }
 
-// uses-cert: stamp GOLD 66CC-2822-A8B9-DC85
+// uses-cert: stamp GOLD 5FA1-F245-D2E0-2E2E
 void PowerSide::tick(core::Instant<core::ms> now)
 {
     if (!runtime_) {
         return;
     }
     noteTemperature(now);
-    static_cast<void>(runtime_->monitor.poll(
-        static_cast<std::uint32_t>(now.fromOrigin().value())));
+    static_cast<void>(runtime_->monitor.poll(now));
     noteFullCharge();
     runtime_->cutoff.apply(runtime_->monitor.last(), now);
     applyBootPreset(now);

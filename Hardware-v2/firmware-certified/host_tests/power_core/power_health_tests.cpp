@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F1E-861A-26BB-890D
+// uses-cert: stamp-file GOLD 5F81-D466-F612-8C8B
 /// @file
 /// Host tests of the "power" health member.
 
@@ -16,9 +16,12 @@
 #include "power/charge_keeper.hpp"
 #include "power/power_health.hpp"
 #include "power/power_monitor.hpp"
+#include "poll_instant.hpp"
 #include "power_chapter_test_constants.hpp"
 #include "recording_i2c_bus.hpp"
 #include "power_core_test_constants.hpp"
+
+using power_test::at;
 
 namespace {
 
@@ -80,13 +83,13 @@ struct MonitorRig : FakeBoard {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 65B5-5B9E-8379-8742
+// uses-cert: stamp GOLD EED8-41E3-2613-3480
 TEST(PowerMonitorReport, PublishesTheStatusWithTheDecisionOfTheRound)
 {
     MonitorRig rig;
     power::PowerStatusCell cell;
     rig.monitor.observe({.status = &cell});
-    ASSERT_TRUE(rig.monitor.poll(power_test::kStartMs).has_value());
+    ASSERT_TRUE(rig.monitor.poll(at(power_test::kStartMs)).has_value());
     const auto report = cell.report();
     ASSERT_TRUE(report.has_value());
     EXPECT_EQ(report->charge.state, ChargeState::On);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D1A-11CF-119C-5D1A
+// uses-cert: stamp-file GOLD 2FCE-D19A-8223-E329
 /// @file
 /// A power monitor over a fake charger, gauge and alert line, shared by the
 /// tests of the monitor.
@@ -14,6 +14,7 @@
 #include "platform/board_constants.hpp"
 #include "power/charge_keeper.hpp"
 #include "power/max17048_registers.hpp"
+#include "poll_instant.hpp"
 #include "power/power_monitor.hpp"
 #include "power_chapter_test_constants.hpp"
 #include "power_core_test_constants.hpp"

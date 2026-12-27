@@ -120,7 +120,7 @@ struct PowerRuntime {
 /// each tick of the services task reads the die temperature, polls the
 /// chips, acts on a critical battery and applies the boot preset when the
 /// policy allows it, once.
-// uses-cert: stamp GOLD 1F3D-15B2-A2F5-1206
+// uses-cert: stamp GOLD 2CC6-8B9B-835D-37D4
 class PowerSide final : public core::IPeriodic {
 public:
     /// Takes the parts and the dispatcher; touches nothing.

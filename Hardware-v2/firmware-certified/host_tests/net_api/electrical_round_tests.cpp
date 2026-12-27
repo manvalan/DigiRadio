@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47D2-F2E7-A711-3733
+// uses-cert: stamp-file GOLD C0DD-7164-190F-AD86
 /// @file
 /// A whole round of the power monitor with the history and the electrical
 /// route beside it: the chips see the same bus as without them.
@@ -14,6 +14,8 @@
 #include "measurement_test_constants.hpp"
 #include "monitor_rig.hpp"
 #include "power/status_fanout.hpp"
+
+using power_test::at;
 
 namespace {
 
@@ -50,7 +52,7 @@ Traffic trafficOf(const MonitorRig& rig)
 }
 
 /// Some rounds of a minute and more, with a finished conversion in each.
-// uses-cert: stamp GOLD 0C47-919C-9E2B-50F3
+// uses-cert: stamp GOLD D65C-D40A-CDF3-19D3
 void poll(MonitorRig& rig, api_test::ElectricalRig& electrical)
 {
     rig.addGauge();
@@ -58,7 +60,7 @@ void poll(MonitorRig& rig, api_test::ElectricalRig& electrical)
         rig.bus.setByte(power::kRegAdcControl,
                         power_test::kAdcControlResetByte);
         electrical.samples.clock.ms = round * kExpectedPollMs;
-        ASSERT_TRUE(rig.monitor.poll(kStartMs + round * kExpectedPollMs)
+        ASSERT_TRUE(rig.monitor.poll(at(kStartMs + round * kExpectedPollMs))
                         .has_value());
     }
 }

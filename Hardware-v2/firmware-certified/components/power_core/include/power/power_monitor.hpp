@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5266-2715-02F0-6D6F
+// uses-cert: stamp-file GOLD 79A9-EB85-3C37-E13A
 /// @file
 /// Periodic status of the charger, the gauge and the alert line.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "core/point.hpp"
 #include "platform/platform_error.hpp"
 #include "power/bq25896.hpp"
 #include "power/charge_keeper.hpp"
@@ -20,7 +21,7 @@ namespace power {
 /// Keeps the last PowerStatus. The chips are read at most once per
 /// kPowerPoll; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD CFD7-BA1A-4062-FB86
+// uses-cert: stamp GOLD C09C-1E7A-6652-9F12
 class PowerMonitor {
 public:
     /// Watches the three parts and drives the charge without reading them
@@ -41,7 +42,7 @@ public:
     /// the gauge. Returns the outcome
     /// of that latest round: the charge error before the charger error,
     /// then the gauge error. A gauge that is Absent is not an error.
-    [[nodiscard]] platform::PlatformStatus poll(std::uint32_t nowMs);
+    [[nodiscard]] platform::PlatformStatus poll(core::Instant<core::ms> now);
 
     /// Status as the last poll left it.
     [[nodiscard]] const PowerStatus& last() const noexcept;
@@ -56,10 +57,10 @@ private:
     };
 
     /// When the chips were read last and what that gave.
-    // uses-cert: stamp GOLD 0F56-16EA-AC91-E42B
+    // uses-cert: stamp GOLD F0B0-33D5-0CB2-E21F
     struct Round {
-        /// Clock reading; empty before the first one.
-        std::optional<std::uint32_t> atMs;
+        /// When; empty before the first one.
+        std::optional<core::Instant<core::ms>> at;
         /// Outcome of that reading.
         platform::PlatformStatus outcome;
         /// The ADC conversion it left running.
@@ -67,7 +68,7 @@ private:
     };
 
     /// True before the first reading and once a period has passed.
-    [[nodiscard]] bool due(std::uint32_t nowMs) const noexcept;
+    [[nodiscard]] bool due(core::Instant<core::ms> now) const noexcept;
 
     /// Reads the charger, sets the charge, then reads the gauge, whatever
     /// the steps before did.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3303-A137-1ABE-A63A
+// uses-cert: stamp-file GOLD 1C18-6870-9337-721C
 /// @file
 /// Host tests of what the power status says of the ADC of the charger.
 
@@ -11,6 +11,8 @@
 #include "monitor_rig.hpp"
 #include "power/bq25896_registers.hpp"
 #include "power/charger_measurements.hpp"
+
+using power_test::at;
 
 namespace {
 
@@ -47,12 +49,12 @@ const power::AdcBytes kOnUsb{
     power::ChargerByte{power_test::kUsbChargeCode}};
 
 /// Polls, lets the conversion end with these results and polls again.
-// uses-cert: stamp GOLD 6DB6-E091-0964-7256
+// uses-cert: stamp GOLD 346A-221F-93E2-45E3
 void measure(MonitorRig& rig, const power::AdcBytes& bytes)
 {
-    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    ASSERT_TRUE(rig.monitor.poll(at(kStartMs)).has_value());
     convert(rig, bytes);
-    ASSERT_TRUE(rig.monitor.poll(kStartMs + kExpectedPollMs).has_value());
+    ASSERT_TRUE(rig.monitor.poll(at(kStartMs + kExpectedPollMs)).has_value());
 }
 
 /// Puts a gauge with this VCELL on the bus and measures with the results.
@@ -67,24 +69,24 @@ void measureAtCell(MonitorRig& rig, std::vector<std::uint8_t> vcell,
 
 }  // namespace
 
-// uses-cert: stamp GOLD BBD6-1C99-B517-6B1F
+// uses-cert: stamp GOLD 2167-6681-AFA1-7527
 TEST(PowerMonitorReading, HasNoMeasurementBeforeItsOwnConversion)
 {
     MonitorRig rig;
     convert(rig, kOnUsb);
-    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    ASSERT_TRUE(rig.monitor.poll(at(kStartMs)).has_value());
     ASSERT_TRUE(rig.monitor.last().reading.has_value());
     EXPECT_FALSE(rig.monitor.last().reading->measured.has_value());
     EXPECT_EQ(rig.bus.byteAt(power::kRegAdcControl),
               power_test::kAdcControlStartedByte);
 }
 
-// uses-cert: stamp GOLD 1F98-6AA9-1963-7346
+// uses-cert: stamp GOLD 5350-11D2-154C-19E2
 TEST(PowerMonitorReading, HasNoMeasurementWhileTheConversionRuns)
 {
     MonitorRig rig;
-    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
-    ASSERT_TRUE(rig.monitor.poll(kStartMs + kExpectedPollMs).has_value());
+    ASSERT_TRUE(rig.monitor.poll(at(kStartMs)).has_value());
+    ASSERT_TRUE(rig.monitor.poll(at(kStartMs + kExpectedPollMs)).has_value());
     EXPECT_FALSE(rig.monitor.last().reading->measured.has_value());
 }
 
@@ -118,28 +120,28 @@ TEST(PowerMonitorReading, ReadsAChargeOnUsb)
               power_test::kUsbChargeMa);
 }
 
-// uses-cert: stamp GOLD 9080-637D-C800-4B06
+// uses-cert: stamp GOLD 2E9D-BE1A-946E-B331
 TEST(PowerMonitorReading, KeepsNothingOfAChargerThatDoesNotAnswer)
 {
     MonitorRig rig;
     measure(rig, kOnUsb);
     rig.bus.inject({.refusedRead = power::kRegStatus});
-    EXPECT_FALSE(rig.monitor.poll(power_test::kThirdRoundMs));
+    EXPECT_FALSE(rig.monitor.poll(at(power_test::kThirdRoundMs)));
     EXPECT_FALSE(rig.monitor.last().reading.has_value());
     rig.bus.inject({});
     convert(rig, kOnUsb);
-    ASSERT_TRUE(rig.monitor.poll(power_test::kFourthRoundMs));
+    ASSERT_TRUE(rig.monitor.poll(at(power_test::kFourthRoundMs)));
     EXPECT_FALSE(rig.monitor.last().reading->measured.has_value());
 }
 
-// uses-cert: stamp GOLD 06AA-CDB1-08C0-962A
+// uses-cert: stamp GOLD 8A1C-35F3-833C-36EC
 TEST(PowerMonitorReading, LeavesOutWhatCannotBeRead)
 {
     MonitorRig rig;
-    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    ASSERT_TRUE(rig.monitor.poll(at(kStartMs)).has_value());
     convert(rig, kOnUsb);
     rig.bus.inject({.refusedRead = power::kRegInputAdc});
-    ASSERT_TRUE(rig.monitor.poll(kStartMs + kExpectedPollMs));
+    ASSERT_TRUE(rig.monitor.poll(at(kStartMs + kExpectedPollMs)));
     EXPECT_FALSE(rig.monitor.last().reading->vbus.has_value());
     EXPECT_FALSE(rig.monitor.last().reading->measured.has_value());
 }
@@ -210,15 +212,15 @@ TEST(PowerMonitorReading, KeepsTheChargerWithoutAGauge)
     EXPECT_TRUE(rig.monitor.last().reading->measured.has_value());
 }
 
-// uses-cert: stamp GOLD 5DD8-789F-D37B-8109
+// uses-cert: stamp GOLD 7E61-7F05-88E7-4220
 TEST(PowerMonitorReading, SaysWhyTheGaugeWasNotRead)
 {
     MonitorRig rig;
     rig.addGauge();
     rig.gaugeWord(power::kRegVersion, {0, 0});
-    EXPECT_FALSE(rig.monitor.poll(kStartMs));
+    EXPECT_FALSE(rig.monitor.poll(at(kStartMs)));
     EXPECT_EQ(rig.monitor.last().gaugeFault, power::GaugeFault::NotAGauge);
     rig.gaugeBus.failNext(PlatformError::Timeout);
-    EXPECT_FALSE(rig.monitor.poll(kStartMs + kExpectedPollMs));
+    EXPECT_FALSE(rig.monitor.poll(at(kStartMs + kExpectedPollMs)));
     EXPECT_EQ(rig.monitor.last().gaugeFault, power::GaugeFault::BusError);
 }

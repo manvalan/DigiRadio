@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F370-CB41-D268-65E0
+// uses-cert: stamp-file GOLD 6B4B-3931-660F-1A4F
 /// @file
 /// Host tests of IDPM_LIM of REG13, which the round already reads.
 
@@ -11,6 +11,8 @@
 #include "measurement_test_constants.hpp"
 #include "monitor_rig.hpp"
 #include "power/charger_status.hpp"
+
+using power_test::at;
 
 namespace {
 
@@ -38,12 +40,12 @@ std::vector<std::uint8_t> readsFrom(const MonitorRig& rig, std::size_t first)
 
 /// Two rounds, then a finished conversion, so that the next round is a
 /// whole one.
-// uses-cert: stamp GOLD 3998-90CD-2CF4-3D16
+// uses-cert: stamp GOLD 6CF7-C4BB-9ABB-5F3A
 void settle(MonitorRig& rig)
 {
     rig.addGauge();
-    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
-    ASSERT_TRUE(rig.monitor.poll(kStartMs + kExpectedPollMs).has_value());
+    ASSERT_TRUE(rig.monitor.poll(at(kStartMs)).has_value());
+    ASSERT_TRUE(rig.monitor.poll(at(kStartMs + kExpectedPollMs)).has_value());
     rig.bus.setByte(power::kRegAdcControl, power_test::kAdcControlResetByte);
 }
 
@@ -58,18 +60,18 @@ TEST(InputCurrentLimit, IsTheFieldOfReg13InStepsOfFiftyMilliamperes)
     }
 }
 
-// uses-cert: stamp GOLD 7731-1D32-6574-DCCC
+// uses-cert: stamp GOLD B580-B91F-75B3-0FF0
 TEST(InputCurrentLimit, ReachesTheStatusOfTheRound)
 {
     MonitorRig rig;
     rig.bus.setByte(power::kRegDpmStatus, power_test::kMiddleDpmByte);
-    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    ASSERT_TRUE(rig.monitor.poll(at(kStartMs)).has_value());
     ASSERT_TRUE(rig.monitor.last().reading->regulation.has_value());
     EXPECT_EQ(rig.monitor.last().reading->regulation->limit.value(),
               power_test::kMiddleLimitMa);
 }
 
-// uses-cert: stamp GOLD B4E0-4554-3193-F691
+// uses-cert: stamp GOLD 9213-8571-E665-D040
 TEST(InputCurrentLimit, CostsNoExtraReadAndNoExtraWrite)
 {
     MonitorRig rig;
@@ -79,7 +81,7 @@ TEST(InputCurrentLimit, CostsNoExtraReadAndNoExtraWrite)
     const std::size_t gauge = rig.gaugeBus.calls().size();
 
     ASSERT_TRUE(
-        rig.monitor.poll(kStartMs + 2 * kExpectedPollMs).has_value());
+        rig.monitor.poll(at(kStartMs + 2 * kExpectedPollMs)).has_value());
 
     EXPECT_EQ(readsFrom(rig, reads),
               std::vector<std::uint8_t>(
