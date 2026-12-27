@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5490-4640-0428-62AD
+// uses-cert: stamp-file GOLD 6EDF-8C2C-CD10-7FC5
 /// @file
 /// Host tests of the touch: which way it goes, what it asks, when it is
 /// dropped or refused.
@@ -112,11 +112,20 @@ TEST(PowerToggle, ARefusalForAnUpdateLockIsSaid)
     EXPECT_EQ(rig.toggle.onTap(kTouched), ToggleOutcome::RefusedOta);
 }
 
-// uses-cert: stamp GOLD CD2D-5B88-FCB9-2904
-TEST(PowerToggle, AnyOtherRefusalFails)
+// uses-cert: stamp GOLD CFEB-8873-3901-9DA4
+TEST(PowerToggle, ACriticalBatteryIsSaid)
 {
     ToggleRig rig;
     rig.start.answer = std::unexpected(PlatformError::BatteryCritical);
+
+    EXPECT_EQ(rig.toggle.onTap(kTouched), ToggleOutcome::RefusedBattery);
+}
+
+// uses-cert: stamp GOLD 724D-373C-1511-48F4
+TEST(PowerToggle, AnyOtherRefusalFails)
+{
+    ToggleRig rig;
+    rig.start.answer = std::unexpected(PlatformError::Denied);
     EXPECT_EQ(rig.toggle.onTap(kTouched), ToggleOutcome::Failed);
 
     rig.domain.now = power::AnalogState::On;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8183-EC88-5172-1FE6
+// uses-cert: stamp-file GOLD AE69-8953-3CFD-15B3
 /// @file
 /// The radio as the person at the button finds it: the real starter,
 /// stopper, sleep timer, source selector and resume over fake ports, wired
@@ -98,7 +98,7 @@ struct SoundParts : listen_test::RadioParts {
 };
 
 /// The stop, the start and the sleep timer over the sound.
-// uses-cert: stamp GOLD C60E-B312-9F68-FD90
+// uses-cert: stamp GOLD 98D6-8ADF-03C1-F1D1
 struct SwitchParts : SoundParts {
     /// The hold of the stop.
     hold_test::FakeSoundHold held;
@@ -112,7 +112,7 @@ struct SwitchParts : SoundParts {
     /// The switch-on by listening.
     composition::ListenStarter starter{composition::ListenPorts{
         dispatcher, control, memory.last, preference, quiet,
-        restart}};
+        restart, domain.battery}};
     /// The stop of a person.
     composition::ListenStopper stopper{
         {starter, quiet, dispatcher, control, desk}};

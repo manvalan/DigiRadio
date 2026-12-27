@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69AA-B9FD-83AC-35C5
+// uses-cert: stamp-file GOLD 0C81-FF06-09E9-867F
 /// @file
 /// What the BOOT button says after the boot: its edges, the gestures read
 /// from them and what a touch did.
@@ -59,6 +59,8 @@ enum class ToggleOutcome : std::uint8_t {
     RefusedRestart,
     /// Refused for any other reason.
     Failed,
+    /// Refused: a critical battery holds the radio off.
+    RefusedBattery,
     /// The radio held in standby by the app was asked to play.
     Woke,
     /// Refused: the sound is held by a cut that did not finish, so the

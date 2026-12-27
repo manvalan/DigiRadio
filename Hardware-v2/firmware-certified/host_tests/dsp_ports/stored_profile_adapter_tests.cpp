@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56B2-74D9-7A71-D934
+// uses-cert: stamp-file GOLD 9EFD-9091-AB7D-0172
 /// @file
 /// Host tests of the reapplication of the saved profile, against the real
 /// selector and the real DSP task on a fake chip. Also run under
@@ -287,4 +287,23 @@ TEST(StoredProfile, RunsBesideChangesOfSource)
         }
     }
     EXPECT_EQ(rig.selector.current(), svc::AudioSource::Esp32);
+}
+
+/// A sound held by the DSP task is told with its reason, as the routes
+/// answer 409 sound_held, and not as an unavailable port.
+// uses-cert: stamp GOLD 4BA6-B434-F461-3193
+TEST(StoredProfile, TellsAHeldSoundWithItsReason)
+{
+    for (const auto& [cause, failure] :
+         {std::pair{dsp::DspError::HeldStopping, PortFailure::HeldStopping},
+          std::pair{dsp::DspError::HeldSleepFade, PortFailure::HeldSleepFade},
+          std::pair{dsp::DspError::HeldDspDownload,
+                    PortFailure::HeldDspDownload},
+          std::pair{dsp::DspError::HeldOta, PortFailure::HeldOta},
+          std::pair{dsp::DspError::HeldRestart, PortFailure::HeldRestart},
+          std::pair{dsp::DspError::HeldStandby, PortFailure::HeldStandby}}) {
+        ScriptRig rig{dsp::SourceIndex::Esp32};
+        values::ScriptedDsp chip{rig.dsp.mailbox, std::unexpected(cause)};
+        EXPECT_EQ(rig.adapter.reapply(), std::unexpected(failure));
+    }
 }

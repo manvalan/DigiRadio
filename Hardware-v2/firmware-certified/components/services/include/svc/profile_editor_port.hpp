@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DCB8-9943-0D5B-1B4B
+// uses-cert: stamp-file GOLD 59DC-CBE6-048A-F39F
 /// @file
 /// Port through which the rest of the radio reads and changes the sound of
 /// the source in use.
@@ -35,6 +35,8 @@ enum class ProfileEditError : std::uint8_t {
     Timeout,
     Failed,
     Rejected,
+    /// The sound is held: nothing was written; ask again later.
+    Held,
 };
 
 /// Reads and changes the profile of the source in use.

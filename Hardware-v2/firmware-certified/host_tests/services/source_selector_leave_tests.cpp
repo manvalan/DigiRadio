@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7596-CB9A-736B-6BFC
+// uses-cert: stamp-file GOLD 4F7A-BE24-A17A-D482
 /// @file
 /// Host tests of the source selector leaving the standby: a refused or
 /// failed reopening keeps its cause and is still owed.
@@ -96,6 +96,37 @@ TEST_F(SourceSelectorFixture, ABrokenUnmuteOnLeaveIsAFailedUnmuteStillOwed)
     mute_.unmuteAnswer = std::unexpected(SourceError::MuteFailed);
     EXPECT_EQ(selector_.leave(),
               std::unexpected(SourceError::UnmuteFailed));
+    mute_.unmuteAnswer = Answer{};
+    log_.clear();
+
+    EXPECT_TRUE(selector_.leave().has_value());
+
+    EXPECT_EQ(log_, CallLog{Call::Unmute});
+}
+
+/// With the supply off a leave asks nothing, also while the route is still
+/// owed: the standby is forgotten before the route is looked at.
+// uses-cert: stamp GOLD 8FF7-A168-0AC7-98EB
+TEST_F(SourceSelectorFixture, ALeaveWithTheSupplyOffAsksNoOwedRoute)
+{
+    ASSERT_TRUE(selector_.enter().has_value());
+    analog_.on = false;
+    log_.clear();
+
+    EXPECT_TRUE(selector_.leave().has_value());
+
+    EXPECT_TRUE(log_.empty());
+}
+
+/// An unmute refused because the supply is off keeps that cause, and is
+/// still owed: the next leave asks it again.
+// uses-cert: stamp GOLD 7F4B-F8D2-9C8C-8232
+TEST_F(SourceSelectorFixture, AnUnpoweredUnmuteOnLeaveKeepsItsCause)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    mute_.unmuteAnswer = std::unexpected(SourceError::AnalogOff);
+    EXPECT_EQ(selector_.leave(), std::unexpected(SourceError::AnalogOff));
     mute_.unmuteAnswer = Answer{};
     log_.clear();
 
