@@ -6,7 +6,7 @@ set(srcs)
 list(APPEND srcs "src/station.cpp" "src/station_list.cpp"
      "src/station_blob_codec.cpp"
      "src/station_store.cpp"
-     "src/tune_target_codec.cpp")
+     "src/tune_target_codec.cpp" "src/station_index.cpp")
 
 # Playback memory (10.5-10.6).
 list(APPEND srcs "src/playback_state.cpp"
