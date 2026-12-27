@@ -1,9 +1,21 @@
-// uses-cert: stamp-file GOLD 6E74-0BC1-CC81-A5D8
+// uses-cert: stamp-file GOLD C813-1476-3AA4-B902
 /// @file
 /// Ordering of the analog power switch and the pins wired to the domain.
 #include "platform/analog_gate.hpp"
 
 namespace platform {
+
+namespace {
+
+/// The cause a power-up of that source carries.
+// uses-cert: stamp GOLD 6847-6B5D-419F-B275
+core::PoweredBy causeOf(CommandSource source) noexcept
+{
+    return source == CommandSource::Alarm ? core::PoweredBy::Alarm
+                                          : core::PoweredBy::Other;
+}
+
+}  // namespace
 
 // uses-cert: stamp GOLD CCAC-0E58-B9D7-0690
 PlatformStatus AnalogGate::bootSafe()
@@ -39,7 +51,7 @@ bool AnalogGate::mayUseAnalogPins(
     return !record_.pinsWithdrawn() && rails_.settled(now);
 }
 
-// uses-cert: stamp GOLD C312-3364-618D-4B46
+// uses-cert: stamp GOLD AD47-0E4A-F2AE-54D3
 PlatformResult<PowerChange> AnalogGate::enableAnalog(
     const ExplicitCommand& command, core::Instant<core::ms> now)
 {
@@ -52,7 +64,7 @@ PlatformResult<PowerChange> AnalogGate::enableAnalog(
     }
     const PlatformResult<PowerChange> raised = raise(command, now);
     if (raised.has_value()) {
-        record_.notePoweredOn(*raised);
+        record_.notePoweredOn(*raised, causeOf(command.source()));
     }
     return raised;
 }

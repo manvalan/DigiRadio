@@ -57,7 +57,7 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 /// const queries meanwhile; they do not wait. The grant of mayUseAnalogPins
 /// is withdrawn before the first pin floats, but a task already between
 /// asking and driving a pin is not waited for.
-// uses-cert: stamp GOLD A87D-FB60-0246-5E7A
+// uses-cert: stamp GOLD 884C-B472-C492-683E
 class AnalogGate {
 public:
     /// Takes the power switch, the analog pins and the view of a pending

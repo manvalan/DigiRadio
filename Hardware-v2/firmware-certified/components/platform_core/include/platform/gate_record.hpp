@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAA7-4E4C-CAE1-C663
+// uses-cert: stamp-file GOLD 028C-1500-3354-3BC1
 /// @file
 /// What the analog gate remembers beside the state of the power switch.
 #pragma once
@@ -45,7 +45,7 @@ enum class OtaCut : std::uint8_t {
 
 /// The OTA lock, the grant on the pins and the epoch of the power. Only the
 /// gate writes it; any task may read it meanwhile.
-// uses-cert: stamp GOLD ADAB-EC55-A346-FA14
+// uses-cert: stamp GOLD 90FA-01AD-3CD9-20A8
 class GateRecord {
 public:
     /// Refuses the use of the analog pins until a power-on.
@@ -55,8 +55,9 @@ public:
     [[nodiscard]] bool pinsWithdrawn() const noexcept;
 
     /// Records a power-on command that succeeded: grants the pins again,
-    /// forgets an OTA cut and starts a new epoch on a change from off to on.
-    void notePoweredOn(PowerChange change) noexcept;
+    /// forgets an OTA cut and, on a change from off to on, starts a new
+    /// epoch that carries its cause, in one store.
+    void notePoweredOn(PowerChange change, core::PoweredBy cause) noexcept;
 
     /// Locks for an OTA, remembering whether it found the domain on.
     void lockForOta(const PowerRails& rails) noexcept;
@@ -71,7 +72,7 @@ public:
     /// been followed by a power-on.
     [[nodiscard]] bool heldOffByOta() const noexcept;
 
-    /// The epoch of the latest change from off to on.
+    /// The epoch of the latest change from off to on, with its cause.
     [[nodiscard]] core::PowerEpoch powerEpoch() const noexcept;
 
 private:

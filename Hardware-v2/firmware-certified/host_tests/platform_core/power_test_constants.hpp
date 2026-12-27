@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9D4-3B72-8730-47A7
+// uses-cert: stamp-file GOLD BBCA-9B10-A947-11CA
 /// @file
 /// Values that the power rail tests use. The tests name every number here,
 /// so that no literal other than 0, 1 and 2 appears in a test source.
@@ -30,5 +30,8 @@ constexpr core::Delay<core::ms> kTurnOf32Bits{
 constexpr std::uint32_t kConcurrentPolls = 20000;
 /// Power cycles the concurrent writer makes.
 constexpr std::uint32_t kConcurrentCycles = 500;
+
+/// Power-ups by an alarm then by a person, while another task reads.
+constexpr int kOriginRounds = 200;
 
 }  // namespace platform_test

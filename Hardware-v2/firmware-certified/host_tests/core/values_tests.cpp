@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31AF-0F0E-D167-FEDF
+// uses-cert: stamp-file GOLD 1114-9E4E-883C-9050
 /// @file
 /// Host tests of the power epoch, the bounded identifiers and the volumes.
 
@@ -144,3 +144,15 @@ TEST(PartitionOffset, MovesInsideItsPartition)
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD 1139-7901-A038-D43C
+TEST(PowerEpoch, SaysWhetherAnAlarmCausedThePowerUp)
+{
+    const PowerEpoch byAlarm = PowerEpoch::first().next(core::PoweredBy::Alarm);
+    EXPECT_EQ(PowerEpoch::first().poweredBy(), core::PoweredBy::Other);
+    EXPECT_EQ(PowerEpoch::first().next().poweredBy(), core::PoweredBy::Other);
+    EXPECT_EQ(byAlarm.poweredBy(), core::PoweredBy::Alarm);
+    EXPECT_EQ(byAlarm.next().poweredBy(), core::PoweredBy::Other);
+    EXPECT_NE(byAlarm, PowerEpoch::first().next());
+    EXPECT_NE(byAlarm, PowerEpoch::first());
+}

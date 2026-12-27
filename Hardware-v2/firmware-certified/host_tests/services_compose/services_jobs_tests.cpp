@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10DF-90AB-7CAE-A90D
+// uses-cert: stamp-file GOLD 3EBA-FC4F-E3D8-A349
 /// @file
 /// Tests of the works of the services loop.
 #include <gtest/gtest.h>
@@ -11,6 +11,7 @@
 #include "compose/playback_write_job.hpp"
 #include "compose/resume_job.hpp"
 #include "compose/source_sync_job.hpp"
+#include "svc/playback_constants.hpp"
 #include "instant_at.hpp"
 #include "services_compose/compose_test_constants.hpp"
 #include "services_compose/listening_rig.hpp"
@@ -144,4 +145,28 @@ TEST_F(JobsFixture, StageAndRouteAreReadFromAnotherTask)
     loop.join();
 
     EXPECT_EQ(resumeJob_.stage(), ResumeStage::Done);
+}
+
+/// After a power-up by an alarm the selector waits for the start-up
+/// volume, as after any other, and nothing else is restored.
+// uses-cert: stamp GOLD 8D25-C5B5-68B0-977E
+TEST_F(JobsFixture, AnAlarmPowerUpSyncsAfterTheStartUpVolumeOnly)
+{
+    ASSERT_TRUE(rig_.memory.chooseStation(
+        core::Frequency<core::kHz>{kStationKhz}, at(kAtBoot)));
+    rig_.board.analog_.on = true;
+    rig_.board.analog_.epoch =
+        core::PowerEpoch::first().next(core::PoweredBy::Alarm);
+    rig_.board.volume_.answer =
+        std::unexpected(svc::VolumeError::NotReady);
+
+    round(kChoiceAt);
+    EXPECT_EQ(resumeJob_.stage(), ResumeStage::StartupVolume);
+    EXPECT_EQ(syncJob_.route(), RouteView::Pending);
+    rig_.board.volume_.answer = {};
+    round(kChoiceAt + svc::kResumeRetry);
+
+    EXPECT_EQ(resumeJob_.stage(), ResumeStage::Done);
+    EXPECT_EQ(syncJob_.route(), RouteView::Routed);
+    EXPECT_TRUE(rig_.tuner.script().log.empty());
 }

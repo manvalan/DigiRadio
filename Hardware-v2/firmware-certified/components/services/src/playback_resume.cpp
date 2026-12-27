@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B24-A332-EE48-2DC6
+// uses-cert: stamp-file GOLD 7B69-3313-F875-4E4F
 /// @file
 /// The stages of the restore and their retries.
 
@@ -25,11 +25,11 @@ TuneTarget stationToTune(const PlaybackState& state)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C72D-143C-1F43-8659
+// uses-cert: stamp GOLD B2A8-187B-EA45-0962
 PlaybackResume::PlaybackResume(ResumePorts ports) : ports_(ports) {}
 
 std::expected<void, ResumeError>
-// uses-cert: stamp GOLD 91B7-877F-3318-F61D
+// uses-cert: stamp GOLD 7544-4D08-1294-6793
 PlaybackResume::step(core::Instant<core::ms> now) {
     if (!ports_.analog.analogOn()) {
         epoch_.reset();
@@ -49,10 +49,10 @@ PlaybackResume::step(core::Instant<core::ms> now) {
     return advanced;
 }
 
-// uses-cert: stamp GOLD D266-FBE3-6F8E-0978
+// uses-cert: stamp GOLD 6C39-0C9A-2F7D-6D7E
 ResumeStage PlaybackResume::stage() const { return stage_; }
 
-// uses-cert: stamp GOLD DAC0-65E1-FB08-BCBC
+// uses-cert: stamp GOLD 72FA-3772-C76D-1574
 void PlaybackResume::followPowerCycle()
 {
     const core::PowerEpoch epoch = ports_.analog.powerEpoch();
@@ -61,22 +61,29 @@ void PlaybackResume::followPowerCycle()
     }
     epoch_ = epoch;
     ports_.ramp.arm();
-    stage_ = ResumeStage::Source;
+    // The cause comes with the epoch, in one read: never a new power-up
+    // with the cause of the one before.
+    stage_ = epoch.poweredBy() == core::PoweredBy::Alarm
+                 ? ResumeStage::StartupVolume
+                 : ResumeStage::Source;
     failedAt_.reset();
     refusals_ = 0;
     tunedAhead_ = false;
 }
 
-// uses-cert: stamp GOLD CCB0-9244-FA0E-A883
+// uses-cert: stamp GOLD 4411-415B-5EB4-A7CF
 bool PlaybackResume::due(core::Instant<core::ms> now) const
 {
     return stage_ != ResumeStage::Done && stage_ != ResumeStage::Failed &&
            (!failedAt_ || now - *failedAt_ >= kResumeRetry);
 }
 
-// uses-cert: stamp GOLD 1AB4-2653-5A91-55F9
+// uses-cert: stamp GOLD A9C9-E0E8-42A6-14D5
 std::expected<void, ResumeError> PlaybackResume::advance()
 {
+    if (stage_ == ResumeStage::StartupVolume) {
+        return restoreStartupVolume();
+    }
     if (stage_ == ResumeStage::Source) {
         const auto restored = restoreSource();
         if (!restored) {
@@ -93,7 +100,7 @@ std::expected<void, ResumeError> PlaybackResume::advance()
     return tuned;
 }
 
-// uses-cert: stamp GOLD 76E7-237F-1AE8-6F93
+// uses-cert: stamp GOLD F97F-FA43-3C85-D107
 void PlaybackResume::tuneAhead()
 {
     if (tunedAhead_) {
@@ -103,7 +110,19 @@ void PlaybackResume::tuneAhead()
     tunedAhead_ = ports_.tuner.tune(station).has_value();
 }
 
-// uses-cert: stamp GOLD 69FC-438B-40F9-D687
+// uses-cert: stamp GOLD E1CA-7198-4C0E-5B29
+std::expected<void, ResumeError> PlaybackResume::restoreStartupVolume()
+{
+    const PlaybackState chosen = ports_.view.current();
+    if (!ports_.volume.setVolume(chosen.atStartupVolume().volume())) {
+        return std::unexpected(ResumeError::Volume);
+    }
+    // No ramp: the alarm sets its own volume from here.
+    stage_ = ResumeStage::Done;
+    return {};
+}
+
+// uses-cert: stamp GOLD 0C0F-6DE9-E515-64D9
 std::expected<void, ResumeError> PlaybackResume::restoreSource()
 {
     const PlaybackState chosen = ports_.view.current();
@@ -117,7 +136,7 @@ std::expected<void, ResumeError> PlaybackResume::restoreSource()
     return {};
 }
 
-// uses-cert: stamp GOLD BB6D-0583-A949-3F3F
+// uses-cert: stamp GOLD 7B46-6DFA-0186-302F
 std::expected<void, SourceResumeError> PlaybackResume::selectSource(
     AudioSource chosen)
 {
@@ -128,7 +147,7 @@ std::expected<void, SourceResumeError> PlaybackResume::selectSource(
     return ports_.source.select(ports_.source.lastRadio());
 }
 
-// uses-cert: stamp GOLD DD0A-625E-93A9-042E
+// uses-cert: stamp GOLD 8F22-59FA-0F6A-1367
 std::expected<void, ResumeError> PlaybackResume::restoreStation()
 {
     const auto tuned =
@@ -140,7 +159,7 @@ std::expected<void, ResumeError> PlaybackResume::restoreStation()
     return {};
 }
 
-// uses-cert: stamp GOLD 64FA-0C41-CBF4-92EF
+// uses-cert: stamp GOLD 53AD-46C3-739D-C532
 void PlaybackResume::countRefusal(TuneError error) noexcept
 {
     if (error == TuneError::NotReady || error == TuneError::AnalogOff) {

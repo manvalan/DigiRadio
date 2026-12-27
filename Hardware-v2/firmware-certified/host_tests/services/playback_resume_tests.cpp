@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C006-C432-D524-1482
+// uses-cert: stamp-file GOLD EB42-3C61-2F9D-E785
 /// @file
 /// Tests of the restore at every switch-on of the analog supply.
 
@@ -333,3 +333,61 @@ TEST(PlaybackResume, ANewSwitchOnTriesAGivenUpStationAgain)
 }
 
 }  // namespace
+
+/// A power-up an alarm caused: the alarm plays its own source and station,
+/// so only the start-up volume is written, which the selector waits for
+/// (condition 11 of sveglie-timer-ora.md, addition of 27/12).
+// uses-cert: stamp GOLD 9245-9E6B-864D-4C5F
+TEST(PlaybackResume, AnAlarmPowerUpOnlyTakesTheStartUpVolume)
+{
+    Rig rig;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().epoch =
+        core::PowerEpoch::first().next(core::PoweredBy::Alarm);
+
+    EXPECT_TRUE(rig.resume.step(svc_test::kBoot));
+
+    EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Done);
+    EXPECT_EQ(rig.board.script().log,
+              Log{volumeCall(svc_test::kQuietVolumeDb)});
+}
+
+/// A failed start-up volume after an alarm power-up is tried again, and
+/// still nothing else is asked.
+// uses-cert: stamp GOLD F17D-D7EA-27B6-C4F6
+TEST(PlaybackResume, AnAlarmPowerUpRetriesOnlyTheVolume)
+{
+    Rig rig;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().epoch =
+        core::PowerEpoch::first().next(core::PoweredBy::Alarm);
+    rig.board.script().volumeFailure = svc::VolumeError::Failed;
+    expectFailure(rig, svc_test::kBoot, svc::ResumeError::Volume);
+    rig.board.script().volumeFailure.reset();
+
+    EXPECT_TRUE(rig.resume.step(kRetry));
+
+    EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Done);
+    EXPECT_EQ(rig.board.script().log,
+              (Log{volumeCall(svc_test::kQuietVolumeDb),
+                   volumeCall(svc_test::kQuietVolumeDb)}));
+}
+
+/// A person powering the radio right after an alarm did gets the whole
+/// restore.
+// uses-cert: stamp GOLD E989-A054-D768-087B
+TEST(PlaybackResume, APersonPowerUpRightAfterAnAlarmOneResumes)
+{
+    Rig rig;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().epoch =
+        core::PowerEpoch::first().next(core::PoweredBy::Alarm);
+    EXPECT_TRUE(rig.resume.step(svc_test::kBoot));
+    rig.board.script().log.clear();
+    rig.board.script().epoch = rig.board.script().epoch.next();
+
+    EXPECT_TRUE(rig.resume.step(svc_test::kBoot + svc_test::kOneMs));
+
+    EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Done);
+    EXPECT_EQ(rig.board.script().log, restoreAt(svc_test::kQuietVolumeDb));
+}

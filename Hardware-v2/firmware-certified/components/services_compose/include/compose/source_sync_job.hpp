@@ -17,7 +17,7 @@ enum class RouteView : std::uint8_t { Pending, Routed, Failed };
 
 /// Syncs the selector once the restore has chosen the source, so that the
 /// source the selector was born with is never routed in its place.
-// uses-cert: stamp GOLD D9FF-6B02-C44D-D9E3
+// uses-cert: stamp GOLD F846-2EB4-0CE6-5003
 class SourceSyncJob final : public core::IPeriodic {
 public:
     /// Both must outlive the job.
