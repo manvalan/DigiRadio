@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A5C-4C67-8247-D397
+// uses-cert: stamp-file GOLD 9DB9-1ECB-2753-DDF1
 /// @file
 /// Port to the byte values the services keep across resets. The namespace
 /// is chosen by the adapter, never by the caller, and the port has no
@@ -57,6 +57,8 @@ enum class StoreKey : std::uint8_t {
     OutputSpeaker,
     OutputToslink,
     OutputEsp32,
+    /// When each alarm last fired.
+    AlarmJournal,
 };
 
 /// Byte values under short keys, in the namespace of the services.

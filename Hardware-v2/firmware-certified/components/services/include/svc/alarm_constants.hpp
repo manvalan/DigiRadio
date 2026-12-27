@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7981-4829-4480-BB80
+// uses-cert: stamp-file GOLD 4B48-C0EB-730A-3BF0
 /// @file
 /// Limits of the alarms and of the wake-up fade-in.
 #pragma once
@@ -40,6 +40,9 @@ inline constexpr core::VolumeLevel kAlarmRampStart =
 /// Longest forward jump of the local time whose alarms still fire: the hour
 /// of summer time and one minute.
 inline constexpr core::Delay<core::s> kAlarmMaxLocalGap{3660};
+
+/// Text the caller sends to confirm the reset of unreadable alarms.
+inline constexpr char kAlarmsResetConfirmation[] = "reset-alarms";
 
 /// Days of a week, and the length of an hour, a day and a week.
 inline constexpr int kDaysPerWeek = 7;

@@ -2813,7 +2813,10 @@ add_library(svc_alarms
   ../components/services/src/alarm_ramp.cpp
   ../components/services/src/alarm_local_time.cpp
   ../components/services/src/alarm_journal.cpp
-  ../components/services/src/alarm_trigger.cpp)
+  ../components/services/src/alarm_trigger.cpp
+  ../components/services/src/alarm_journal_codec.cpp
+  ../components/services/src/alarm_journal_store.cpp
+  ../components/services/src/alarm_store.cpp)
 target_include_directories(svc_alarms PUBLIC ../components/services/include)
 target_link_libraries(svc_alarms PUBLIC svc_stations svc_stored_volume)
 
@@ -5539,6 +5542,35 @@ target_link_libraries(safe_restart_upload_tests PRIVATE ble_maint
   recovery_shell GTest::gtest_main)
 add_test(NAME safe_restart_upload_tests COMMAND safe_restart_upload_tests)
 
+add_executable(alarm_journal_codec_tests
+  services/alarm_journal_codec_tests.cpp)
+target_link_libraries(alarm_journal_codec_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_journal_codec_tests COMMAND alarm_journal_codec_tests)
+
+add_executable(alarm_journal_store_tests
+  services/alarm_journal_store_tests.cpp)
+target_link_libraries(alarm_journal_store_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_journal_store_tests COMMAND alarm_journal_store_tests)
+
+add_executable(alarm_store_tests services/alarm_store_tests.cpp)
+target_link_libraries(alarm_store_tests PRIVATE svc_alarms GTest::gtest_main)
+add_test(NAME alarm_store_tests COMMAND alarm_store_tests)
+
+add_executable(alarm_store_replace_all_tests
+  services/alarm_store_replace_all_tests.cpp)
+target_link_libraries(alarm_store_replace_all_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_store_replace_all_tests
+  COMMAND alarm_store_replace_all_tests)
+
+find_package(Threads REQUIRED)
+add_executable(alarm_store_thread_tests
+  services/alarm_store_thread_tests.cpp)
+target_link_libraries(alarm_store_thread_tests PRIVATE svc_alarms
+  GTest::gtest_main Threads::Threads)
+add_test(NAME alarm_store_thread_tests COMMAND alarm_store_thread_tests)
 # ---- what starts with the network, as main/ composes it ----
 foreach(up_test network_up_starter application_network_up)
   add_executable(${up_test}_tests main_glue/${up_test}_tests.cpp)
