@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4266
+      "gold": 4269
     },
     "class": {
-      "gold": 4856
+      "gold": 4858
     },
     "function": {
-      "gold": 19009
+      "gold": 19020
     }
   },
   "failures": {},
@@ -399400,6 +399400,58 @@
     },
     {
       "kind": "module",
+      "name": "components/stream_core/include/stream/phone_pcm_framer.hpp",
+      "path": "components/stream_core/include/stream/phone_pcm_framer.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        34
+      ],
+      "sha256": "dc1def054de022f781035b65be16553a1f332e9124ed349c9acaf5a7cfc77ac4",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7DEC-4CAB-0F68-B918",
+      "children": [
+        {
+          "kind": "class",
+          "name": "stream::PhonePcmFramer",
+          "path": "components/stream_core/include/stream/phone_pcm_framer.hpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            32
+          ],
+          "sha256": "76ecc5f87975eb5f4f54d9c82ebcfb4e73ba7fb3340843f224ca226dbb372e78",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E74F-A66B-87E6-6795",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/stream_core/include/stream/playlist_resolver.hpp",
       "path": "components/stream_core/include/stream/playlist_resolver.hpp",
       "language": "cpp",
@@ -399691,11 +399743,11 @@
       "language": "cpp",
       "lines": [
         2,
-        304
+        309
       ],
-      "sha256": "cf8cd414c3a25fe939d2f9d82e21f0151dd26157e70cd36e82bc2d31074de74f",
+      "sha256": "d6a70f4fc9bb2564a6ce5b17dd6ca7da514fbcc5b1dff6f77ac0210824632d63",
       "metrics": {
-        "length_lines": 301,
+        "length_lines": 306,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -399706,7 +399758,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B81E-6B48-43D7-9C8B",
+      "stamp": "1EB2-7226-33D8-18E8",
       "children": [
         {
           "kind": "class",
@@ -401678,6 +401730,123 @@
               "level": "gold",
               "certified": true,
               "stamp": "EB0D-83E4-2DAB-0837",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/stream_core/src/phone_pcm_framer.cpp",
+      "path": "components/stream_core/src/phone_pcm_framer.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        40
+      ],
+      "sha256": "f2fd8c760208a03ee6e7ed1f7155572a2daada242d4f5cbf98d98c9e6e636ed5",
+      "metrics": {
+        "length_lines": 37,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "368E-F914-3486-DA93",
+      "children": [
+        {
+          "kind": "function",
+          "name": "stream::spelled",
+          "path": "components/stream_core/src/phone_pcm_framer.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            20
+          ],
+          "sha256": "3a573c9ffc377ab7c4f293bd6d34d152ddcf0c9a3e3e02b7da09e468c295aea0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "351E-A0B0-6A02-2C6B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "stream::PhonePcmFramer",
+          "path": "components/stream_core/src/phone_pcm_framer.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            38
+          ],
+          "sha256": "3e7d2ddf756d2f1d44873c36afb0d24ec14aa91af7967f16941ace43933aad8e",
+          "metrics": {
+            "length_lines": 14
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F76F-A3DE-3BBE-0D9F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "stream::PhonePcmFramer::frame",
+              "path": "components/stream_core/src/phone_pcm_framer.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                38
+              ],
+              "sha256": "dea63fb52447d9e6b583de4cd3eb6dc2a24056ce33761795defe944bbdaec8f1",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 2,
+                "length_lines": 14,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E380-38A9-799A-414B",
               "children": []
             }
           ]
@@ -871498,6 +871667,359 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/stream_core/phone_pcm_framer_tests.cpp",
+      "path": "host_tests/stream_core/phone_pcm_framer_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        122
+      ],
+      "sha256": "9e6cf58711b9ec14c401185a4cd6c45caae772be4bd5192663cc13383f923556",
+      "metrics": {
+        "length_lines": 112,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B036-0B73-6D12-8BE6",
+      "children": [
+        {
+          "kind": "function",
+          "name": "wire",
+          "path": "host_tests/stream_core/phone_pcm_framer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            27
+          ],
+          "sha256": "e8ab45767b36bcd8114cc2f543a64825b2f87254eed5bef633e799b38b9de343",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "18DF-4682-2E7D-68F6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "expected",
+          "path": "host_tests/stream_core/phone_pcm_framer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            37
+          ],
+          "sha256": "601f6a3a6508d2403ed2deb470fbbdc6fe55e7a751e54eb58ec775d075aed98d",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 0,
+            "length_lines": 8,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3F90-2296-5426-F98D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "feed",
+          "path": "host_tests/stream_core/phone_pcm_framer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            41,
+            54
+          ],
+          "sha256": "ac64e7ca4b117a8c336378037b394169bee9ec3d30f51134aac7637d61d5109d",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 4,
+            "length_lines": 14,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 7,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-001",
+              "severity": "info",
+              "title": "Preferably at most 3 arguments",
+              "metric": "parameter_count",
+              "value": 4,
+              "threshold": 3,
+              "operator": "<=",
+              "line": 41,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F2B1-A603-10A2-FF63",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PhonePcmFramer,SpellsLittleEndianStereoFrames)",
+          "path": "host_tests/stream_core/phone_pcm_framer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            57,
+            63
+          ],
+          "sha256": "e0c5dd87202f86a24210e8308dcfb7d7f3c3c512f4b5e7f2580d68d579f530fc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D9C0-7CB4-7387-C16D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "cutAt",
+          "path": "host_tests/stream_core/phone_pcm_framer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            67,
+            76
+          ],
+          "sha256": "7f434894f02ac252c4b4939609fabbfce57befc8b4ff7fc38ec5fb06f3389ebc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FF38-1B90-F9AC-6CB8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PhonePcmFramer,GivesTheSameFramesCutAtAnyPosition)",
+          "path": "host_tests/stream_core/phone_pcm_framer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            84
+          ],
+          "sha256": "2f82b3be8ec3b0d5253124f1b1a11e9832bac05741c45b63179c9594c1b2ad5e",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C9B6-FF43-0F9B-BC28",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PhonePcmFramer,KeepsTheStrayBytesOneByteAtATime)",
+          "path": "host_tests/stream_core/phone_pcm_framer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            87,
+            97
+          ],
+          "sha256": "4c65ff507f9c81534ac665d978c4dd00f74e2794f253b2305e46a70fb0a09d62",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B251-E10B-05BC-1553",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PhonePcmFramer,LeavesInTheInputWhatFindsNoRoom)",
+          "path": "host_tests/stream_core/phone_pcm_framer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            106
+          ],
+          "sha256": "0cf3bb53786e8206912986e71ae578b8f15316661c1dc3585809d89fc36e1f1e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "93C2-381F-A395-1E44",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PhonePcmFramer,TakesNothingWithoutRoom)",
+          "path": "host_tests/stream_core/phone_pcm_framer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            109,
+            120
+          ],
+          "sha256": "06bcbcfbd13f0c141e9c3c1478f6c422c0654bd3a9ddf35d7e86bf61ddfc489d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 45,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ED8B-F111-28F1-2E86",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/stream_core/playlist_resolver_tests.cpp",
       "path": "host_tests/stream_core/playlist_resolver_tests.cpp",
       "language": "cpp",
@@ -873937,11 +874459,11 @@
       "language": "cpp",
       "lines": [
         2,
-        205
+        217
       ],
-      "sha256": "7abc30677a80839d7d9d824a1227071a37cdf66a6131933f19eafff2378be307",
+      "sha256": "08d53e29faeaeffc20197baa5b2023bff7f4961857eefb573285b033c98a66fb",
       "metrics": {
-        "length_lines": 204,
+        "length_lines": 216,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -873952,7 +874474,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B5F0-03E7-C631-B140",
+      "stamp": "8AD7-3879-5C8C-894E",
       "children": []
     },
     {
@@ -896837,5 +897359,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "883F-1520-F1B3-91F0"
+  "certificate_id": "EDFC-786A-07A7-E91C"
 }

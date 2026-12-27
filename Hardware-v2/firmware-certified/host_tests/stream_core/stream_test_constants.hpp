@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B5F0-03E7-C631-B140
+// uses-cert: stamp-file GOLD 8AD7-3879-5C8C-894E
 /// @file
 /// Values of the tests of the streams.
 #pragma once
@@ -201,5 +201,17 @@ constexpr core::Delay<core::ms> kLongAfter{3600000};
 
 /// The limit of the web radio to let go of the output.
 constexpr core::Delay<core::ms> kYieldTime{3000};
+
+/// Three frames of the phone as they travel, and one stray byte.
+constexpr std::string_view kPhoneBytes(
+    "\x01\x00\xff\xff\x34\x12\x00\x80\xff\x7f\xcd\xab\x55", 13);
+constexpr std::size_t kPhoneFrames = 3;
+
+/// The samples they spell.
+constexpr auto kPhoneSamples = std::to_array<std::int16_t>(
+    {1, -1, 4660, -32768, 32767, -21555});
+
+/// Room for more frames than the bytes hold.
+constexpr std::size_t kPhoneRoom = 8;
 
 }  // namespace stream_test

@@ -5454,3 +5454,12 @@ foreach(stream_test reconnect_schedule stream_state_machine stream_priority)
     GTest::gtest_main)
   add_test(NAME ${stream_test}_tests COMMAND ${stream_test}_tests)
 endforeach()
+
+# The bytes of the phone into stereo frames.
+target_sources(stream_core PRIVATE
+  ../components/stream_core/src/phone_pcm_framer.cpp)
+add_executable(phone_pcm_framer_tests
+  stream_core/phone_pcm_framer_tests.cpp)
+target_link_libraries(phone_pcm_framer_tests PRIVATE stream_core
+  GTest::gtest_main)
+add_test(NAME phone_pcm_framer_tests COMMAND phone_pcm_framer_tests)

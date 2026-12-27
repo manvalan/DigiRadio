@@ -8,6 +8,6 @@ idf_component_register(
          "src/byte_ring.cpp" "src/start_gate.cpp"
          "src/resampler.cpp" "src/drift_trim.cpp"
          "src/reconnect_schedule.cpp" "src/stream_state_machine.cpp"
-         "src/stream_priority.cpp"
+         "src/stream_priority.cpp" "src/phone_pcm_framer.cpp"
     INCLUDE_DIRS "include"
     REQUIRES core services)

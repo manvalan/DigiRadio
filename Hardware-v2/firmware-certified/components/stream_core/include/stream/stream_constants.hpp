@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B81E-6B48-43D7-9C8B
+// uses-cert: stamp-file GOLD 1EB2-7226-33D8-18E8
 /// @file
 /// Values of the streams, grouped by topic.
 #pragma once
@@ -169,6 +169,11 @@ constexpr core::Delay<core::ms> kSteadySound{60000};
 
 /// How long the web radio has to let go of the output for the phone.
 constexpr core::Delay<core::ms> kYieldLimit{3000};
+
+// --- audio of the phone --------------------------------------------------
+
+/// Bytes of one frame of the phone: two samples of 16 bits, little endian.
+constexpr std::size_t kPhoneFrameBytes = 4;
 
 // --- names for the health and the JSON -----------------------------------
 
