@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B93-2934-E4D6-7CC7
+// uses-cert: stamp-file GOLD F614-A389-C356-D94C
 /// @file
 /// Timing and names of the BOOT button after the boot. Values only.
 #pragma once
@@ -54,6 +54,6 @@ constexpr char kOverflowsField[] = "overflows";
 /// the refusal of the analog domain.
 constexpr auto kToggleWords = std::to_array<std::string_view>(
     {"none", "turned_off", "turned_on", "ota", "restart_pending",
-     "failed", "battery_critical"});
+     "failed", "battery_critical", "woke", "sound_held"});
 
 }  // namespace button

@@ -128,6 +128,7 @@ add_library(boot_core
   ../components/boot_core/src/ota_activity_sink.cpp
   ../components/boot_core/src/ble_status.cpp
   ../components/boot_core/src/bt_status.cpp
+  ../components/boot_core/src/shown_text.cpp
   ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/health_sections.cpp
@@ -789,6 +790,10 @@ add_test(NAME ble_status_tests COMMAND ble_status_tests)
 add_executable(bt_status_tests boot_core/bt_status_tests.cpp)
 target_link_libraries(bt_status_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME bt_status_tests COMMAND bt_status_tests)
+
+add_executable(shown_text_tests boot_core/shown_text_tests.cpp)
+target_link_libraries(shown_text_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME shown_text_tests COMMAND shown_text_tests)
 
 add_executable(roam_policy_tests boot_core/roam_policy_tests.cpp)
 target_include_directories(roam_policy_tests PRIVATE boot_core)
@@ -2234,7 +2239,8 @@ add_library(svc_source
 target_include_directories(svc_source PUBLIC ../components/services/include)
 target_link_libraries(svc_source PUBLIC core radio_core)
 
-add_executable(source_selector_tests services/source_selector_tests.cpp)
+add_executable(source_selector_tests services/source_selector_tests.cpp
+  services/source_selector_leave_tests.cpp)
 target_link_libraries(source_selector_tests PRIVATE svc_source
   svc_playback GTest::gtest_main)
 add_test(NAME source_selector_tests COMMAND source_selector_tests)
@@ -3100,6 +3106,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/dsp_words_reading.cpp
   ../components/dsp_ports/src/eq_preset_store.cpp
   ../components/dsp_ports/src/factory_sound.cpp
+  ../components/dsp_ports/src/held_errors.cpp
   ../components/dsp_ports/src/level_meters_adapter.cpp
   ../components/dsp_ports/src/mixer_adapter.cpp
   ../components/dsp_ports/src/equalizer_adapter.cpp
@@ -3136,6 +3143,7 @@ add_executable(dsp_ports_tests
   dsp_ports/end_to_end_tests.cpp
   dsp_ports/level_meters_adapter_tests.cpp
   dsp_ports/factory_sound_tests.cpp
+  dsp_ports/held_errors_tests.cpp
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/mixer_adapter_tests.cpp
@@ -5226,6 +5234,15 @@ target_include_directories(button_resume_tests PRIVATE power_core
 target_link_libraries(button_resume_tests PRIVATE composition compose_lib
   svc_sleep svc_source button_core GTest::gtest_main)
 add_test(NAME button_resume_tests COMMAND button_resume_tests)
+
+# A touch that wakes the standby of the app, over the real gate.
+add_executable(button_wake_tests composition/button_wake_tests.cpp)
+target_include_directories(button_wake_tests PRIVATE power_core
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}/services)
+target_link_libraries(button_wake_tests PRIVATE composition compose_lib
+  svc_sleep svc_source button_core GTest::gtest_main)
+add_test(NAME button_wake_tests COMMAND button_wake_tests)
 
 # The interrupt of the BOOT button over its seam, the test as interrupt.
 target_sources(boot_shell_logic PRIVATE

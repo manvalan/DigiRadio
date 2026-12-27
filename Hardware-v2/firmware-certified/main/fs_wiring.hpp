@@ -272,7 +272,7 @@ struct ServicesLoopParts {
 
 /// What the services task ticks, with U3, one of its steps, and the
 /// filesystem it builds.
-// uses-cert: stamp GOLD C901-7289-0832-A8AE
+// uses-cert: stamp GOLD AB9F-61B2-58D0-E565
 struct ServicesLoop {
     /// Builds the loop; starts nothing. The parts of the listening and of
     /// the sleep must outlive it.

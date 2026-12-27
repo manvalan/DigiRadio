@@ -1,13 +1,15 @@
-// uses-cert: stamp-file GOLD 6EF8-05DB-96C2-0FAD
+// uses-cert: stamp-file GOLD 3FCE-9D96-2B3D-9554
 /// @file
 /// Port that writes a sound profile into the DSP.
 #pragma once
 
 #include <cstdint>
 #include <expected>
+#include <utility>
 
 #include "core/sound_profile.hpp"
 #include "svc/profiled_source.hpp"
+#include "svc/source_ports.hpp"
 
 namespace svc {
 
@@ -23,7 +25,28 @@ enum class SinkError : std::uint8_t {
     Failed,
     /// The DSP refused the values.
     Rejected,
+    /// The sound is held and the values were not written: nothing moved.
+    /// One value for each reason, last, in the order of SourceError.
+    HeldStopping,
+    HeldSleepFade,
+    HeldDspDownload,
+    HeldOta,
+    HeldRestart,
+    HeldStandby,
 };
+
+static_assert(std::to_underlying(SinkError::HeldStandby)
+                      - std::to_underlying(SinkError::HeldStopping)
+                  == std::to_underlying(SourceError::HeldStandby)
+                      - std::to_underlying(SourceError::HeldStopping),
+              "a held sink names the reasons of a held source");
+
+/// Whether the failure is a held sound.
+// uses-cert: stamp GOLD 37A0-1BE5-A0B6-3DAC
+[[nodiscard]] constexpr bool isHeld(SinkError error) noexcept
+{
+    return error >= SinkError::HeldStopping;
+}
 
 /// Writes a whole profile. It is called with the source mutex held, from the
 /// tasks that change the source or the profile.
