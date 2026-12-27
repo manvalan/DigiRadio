@@ -38,7 +38,8 @@ list(APPEND srcs "src/alarm.cpp"
      "src/alarm_wake_opening.cpp"
      "src/alarm_wake_station.cpp"
      "src/alarm_wake_closing.cpp"
-     "src/alarm_wake_sequence.cpp")
+     "src/alarm_wake_sequence.cpp"
+     "src/alarm_session.cpp")
 
 # Clock and sleep timer (10.10, 10.13).
 list(APPEND srcs "src/rome_time.cpp"

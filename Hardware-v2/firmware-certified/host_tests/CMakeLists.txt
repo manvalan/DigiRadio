@@ -2764,7 +2764,8 @@ add_library(svc_alarms
   ../components/services/src/alarm_wake_opening.cpp
   ../components/services/src/alarm_wake_station.cpp
   ../components/services/src/alarm_wake_closing.cpp
-  ../components/services/src/alarm_wake_sequence.cpp)
+  ../components/services/src/alarm_wake_sequence.cpp
+  ../components/services/src/alarm_session.cpp)
 target_include_directories(svc_alarms PUBLIC ../components/services/include)
 target_link_libraries(svc_alarms PUBLIC svc_stations svc_stored_volume)
 
@@ -5438,3 +5439,8 @@ add_executable(alarm_wake_closing_tests
 target_link_libraries(alarm_wake_closing_tests PRIVATE svc_alarms svc_playback
   GTest::gtest_main)
 add_test(NAME alarm_wake_closing_tests COMMAND alarm_wake_closing_tests)
+
+add_executable(alarm_session_tests services/alarm_session_tests.cpp)
+target_link_libraries(alarm_session_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_session_tests COMMAND alarm_session_tests)

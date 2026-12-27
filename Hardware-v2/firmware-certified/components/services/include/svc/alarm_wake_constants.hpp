@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7124-2E1D-415D-B023
+// uses-cert: stamp-file GOLD 598C-DF9A-AFAE-36E5
 /// @file
 /// Times of the wake sequence of an alarm.
 #pragma once
@@ -23,5 +23,8 @@ inline constexpr core::Delay<core::ms> kAlarmTuneWait{30000};
 
 /// Longest a whole wake, or a whole closing, goes on asking.
 inline constexpr core::Delay<core::ms> kAlarmWakeBudget{60000};
+
+/// Longest a beep rings when the alarm has no duration.
+inline constexpr core::Delay<core::ms> kAlarmBeepMaxDuration{600000};
 
 }  // namespace svc
