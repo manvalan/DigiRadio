@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCFA-3CC9-957D-39D5
+// uses-cert: stamp-file GOLD 9896-07C2-B769-5FD8
 /// @file
 /// A stored sound with an input open that may not be used, from its record
 /// through the DSP task on a fake chip and back to the keeper.
@@ -7,14 +7,17 @@
 
 #include <string>
 
+#include "api/scene_mixer_codec.hpp"
 #include "dsp/factory_presets.hpp"
 #include "dsp/factory_scenes.hpp"
 #include "dsp_ports/active_sound_keeper.hpp"
+#include "dsp_ports/scene_mixer_adapter.hpp"
 #include "dsp_ports/selectable_inputs.hpp"
 #include "dsp_ports/stored_sound.hpp"
 #include "instant_at.hpp"
 #include "dsp_ports/sound_store_constants.hpp"
 #include "services/fake_key_value_store.hpp"
+#include "sound_desk_bench.hpp"
 #include "sound_store_test_constants.hpp"
 #include "svc/source_selectability.hpp"
 #include "task_bench.hpp"
@@ -35,7 +38,7 @@ mixer::MixScene radioAndBluetooth()
 }
 
 /// A radio started from a record of that scene, the module sending sound.
-// uses-cert: stamp GOLD 048C-2EE0-059F-16F4
+// uses-cert: stamp GOLD 8BEC-7438-4333-D1E4
 struct StartedFromRecord {
     // uses-cert: stamp GOLD 44FE-55AB-C8CE-A970
     explicit StartedFromRecord(const dsp::ActiveScene& scene =
@@ -81,6 +84,17 @@ struct StartedFromRecord {
     {
         const auto value = keeper.renderValue();
         return value && value->text().find(text) != std::string_view::npos;
+    }
+
+    /// The v6 mixer as GET answers it now.
+    // uses-cert: stamp GOLD 8672-0E37-E9AD-9223
+    api::SceneMixerView shown()
+    {
+        dsp_ports::test::FakeSpeaker speaker;
+        const dsp_ports::SceneMixerAdapter mixing{
+            {{bench.mailbox, bench.snapshot}, speaker, records.scenes,
+             inputs}};
+        return mixing.view();
     }
 
     station_test::FakeKeyValueStore store;
@@ -213,4 +227,34 @@ TEST(StartWithheld, OneChangeOfAPersonIsOneWrite)
     rig.quietRounds();
 
     EXPECT_EQ(rig.store.state().writes, writes + 1);
+}
+
+/// GET names the stored scene, and says in the same answer that its input
+/// is not available and is closed.
+// uses-cert: stamp GOLD 6ED3-A083-0336-AC2A
+TEST(StartWithheld, TheMixerShowsTheStoredSceneAndTheInputThatIsNotPlaying)
+{
+    StartedFromRecord rig{dsp::ActiveScene{
+        mixer::SceneId{mixer::FactoryScene::Bluetooth}}};
+
+    const auto view = rig.shown();
+    const auto body = api::serializeSceneMixer(view, std::nullopt);
+
+    const auto at = static_cast<std::size_t>(dsp::MixerInput::Bluetooth);
+    EXPECT_EQ(view.active, mixer::SceneId{mixer::FactoryScene::Bluetooth});
+    EXPECT_EQ(view.available[at], mixer::InputAvailability::Unavailable);
+    EXPECT_TRUE(mixer::isClosed(
+        view.scene.input(dsp::MixerInput::Bluetooth).level));
+    EXPECT_NE(body.find(R"("scene":{"kind":"factory","id":"bluetooth"})"),
+              std::string::npos) << body;
+    EXPECT_NE(body.find(R"("available":false)"), std::string::npos) << body;
+}
+
+/// A scene stored without a name is still shown as custom.
+// uses-cert: stamp GOLD 2AC6-0A10-A7C0-08CD
+TEST(StartWithheld, AStoredSceneWithoutANameIsShownAsCustom)
+{
+    StartedFromRecord rig;
+
+    EXPECT_EQ(rig.shown().active, std::nullopt);
 }

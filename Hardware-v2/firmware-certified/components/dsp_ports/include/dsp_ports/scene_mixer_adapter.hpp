@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 919B-53D4-BD07-7E7D
+// uses-cert: stamp-file GOLD AB8D-DA6E-2FB6-4211
 /// @file
 /// The v6 mixer of the HTTP layer over the DSP task and the scene slots.
 #pragma once
@@ -26,7 +26,7 @@ struct SceneMixerPortSet {
     const dsp::mixer::IInputAvailability& inputs;
 };
 
-// uses-cert: stamp GOLD 85EB-CCB4-B047-D37D
+// uses-cert: stamp GOLD 3570-5493-ED27-FC4E
 class SceneMixerAdapter final : public api::IMixerScenes {
 public:
     // uses-cert: stamp GOLD 27AD-2D43-B35E-1E21
@@ -48,7 +48,7 @@ public:
 
 private:
     [[nodiscard]] api::ActiveScene activeOf(
-        const dsp::PlayingSound& playing) const;
+        const api::ActiveScene& named) const;
     [[nodiscard]] std::expected<dsp::mixer::MixScene, api::SoundRefusal>
     sceneOf(const dsp::mixer::SceneId& scene) const;
     [[nodiscard]] core::Level<core::ddB> volume() const;

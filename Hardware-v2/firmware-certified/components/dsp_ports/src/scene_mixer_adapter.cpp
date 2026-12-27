@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9801-5A4F-BB75-DBCE
+// uses-cert: stamp-file GOLD 42F7-9B4C-501C-8C40
 /// @file
 /// Views, scene edits and scene slots.
 
@@ -138,9 +138,22 @@ api::SoundRefusal refusalOfVolume(dsp::MixerRefusal refusal)
         : api::SoundRefusal::Busy;
 }
 
+/// The name the mixer shows: while an input of the stored scene is kept
+/// closed, that of the stored scene, though its strips are not all played.
+// uses-cert: stamp GOLD EC6D-8EBD-C177-46A5
+api::ActiveScene shownName(const dsp::PlayingSound& playing)
+{
+    if (!playing.withheld) {
+        return playing.named;
+    }
+    const auto* id =
+        std::get_if<mixer::SceneId>(&playing.withheld->recorded);
+    return id != nullptr ? api::ActiveScene{*id} : std::nullopt;
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD F44A-714E-F30C-AF71
+// uses-cert: stamp GOLD 5945-294C-EE74-47EE
 api::SceneMixerView SceneMixerAdapter::view() const
 {
     const dsp::PlayingSound playing = playingOf(ports_.desk);
@@ -148,16 +161,16 @@ api::SceneMixerView SceneMixerAdapter::view() const
         playing.scene.output(dsp::MixerOutput::BtSpeaker);
     speaker.level = *mixer::ChannelGain::make(volume());
     return {*playing.scene.withOutput(dsp::MixerOutput::BtSpeaker, speaker),
-            activeOf(playing),
+            activeOf(shownName(playing)),
             mixer::headroomFor(playing.scene.openInputs(),
                                dsp::largestBoost(playing.curve)),
             playing.listening, availabilityOf(ports_.inputs)};
 }
 
-// uses-cert: stamp GOLD 0804-5F57-E89C-503E
+// uses-cert: stamp GOLD D510-EA87-94D1-5A96
 api::SceneShelfView SceneMixerAdapter::scenes() const
 {
-    api::SceneShelfView shelf{activeOf(playingOf(ports_.desk)), {}};
+    api::SceneShelfView shelf{activeOf(playingOf(ports_.desk).named), {}};
     for (std::size_t at = 0; at < shelf.user.size(); ++at) {
         const auto slot = mixer::UserSceneSlot::make(static_cast<
             std::uint8_t>(at + mixer::UserSceneSlotRange::kMin));
@@ -168,7 +181,7 @@ api::SceneShelfView SceneMixerAdapter::scenes() const
     return shelf;
 }
 
-// uses-cert: stamp GOLD D5D3-EC05-AF40-DA63
+// uses-cert: stamp GOLD 9F43-2D0B-31CE-2850
 Answer SceneMixerAdapter::apply(
     std::span<const mixer::scene::SceneChange> changes)
 {
@@ -193,7 +206,7 @@ Answer SceneMixerAdapter::apply(
 
 /// The volume goes back where it was when the strips are refused, except a
 /// lowering made while the sound is held: what closes stays.
-// uses-cert: stamp GOLD C31D-A122-F38B-C2D5
+// uses-cert: stamp GOLD 6342-63ED-B1A8-0367
 Answer SceneMixerAdapter::editStrips(
     const std::vector<mixer::scene::SceneChange>& strips, Level before)
 {
@@ -208,7 +221,7 @@ Answer SceneMixerAdapter::editStrips(
     return done;
 }
 
-// uses-cert: stamp GOLD C403-8F1F-4AD9-0E9B
+// uses-cert: stamp GOLD 4446-3225-3673-61FB
 Answer SceneMixerAdapter::recall(const mixer::SceneId& scene)
 {
     return readyOf(ports_.desk)
@@ -224,7 +237,7 @@ Answer SceneMixerAdapter::recall(const mixer::SceneId& scene)
         });
 }
 
-// uses-cert: stamp GOLD 37ED-76B1-AF26-3FB4
+// uses-cert: stamp GOLD B329-EF05-4EED-AE50
 Answer SceneMixerAdapter::save(mixer::UserSceneSlot slot)
 {
     return readyOf(ports_.desk).and_then([this, slot]() -> Answer {
@@ -237,7 +250,7 @@ Answer SceneMixerAdapter::save(mixer::UserSceneSlot slot)
     });
 }
 
-// uses-cert: stamp GOLD A883-62EF-4AA8-06EB
+// uses-cert: stamp GOLD 007B-41B0-FE1B-31E8
 Answer SceneMixerAdapter::clear(mixer::UserSceneSlot slot)
 {
     return sceneOf(slot).and_then(
@@ -250,20 +263,20 @@ Answer SceneMixerAdapter::clear(mixer::UserSceneSlot slot)
 }
 
 /// A slot emptied since is no longer the name of what plays.
-// uses-cert: stamp GOLD EC1F-CA3D-FB4B-8BC9
+// uses-cert: stamp GOLD BB44-F9D7-45CD-5547
 api::ActiveScene SceneMixerAdapter::activeOf(
-    const dsp::PlayingSound& playing) const
+    const api::ActiveScene& named) const
 {
-    const auto* slot = playing.named
-        ? std::get_if<mixer::UserSceneSlot>(&*playing.named)
+    const auto* slot = named
+        ? std::get_if<mixer::UserSceneSlot>(&*named)
         : nullptr;
     if (slot && ports_.scenes.condition(*slot) == StoredCondition::Empty) {
         return std::nullopt;
     }
-    return playing.named;
+    return named;
 }
 
-// uses-cert: stamp GOLD 9348-0A4B-0FD9-0FF7
+// uses-cert: stamp GOLD C4DD-B569-94B0-1516
 std::expected<mixer::MixScene, api::SoundRefusal> SceneMixerAdapter::sceneOf(
     const mixer::SceneId& scene) const
 {
@@ -281,7 +294,7 @@ std::expected<mixer::MixScene, api::SoundRefusal> SceneMixerAdapter::sceneOf(
     return **held;
 }
 
-// uses-cert: stamp GOLD E0D8-B76F-8504-1169
+// uses-cert: stamp GOLD 1C08-D3CD-22DA-FBC2
 Level SceneMixerAdapter::volume() const
 {
     return ports_.speaker.view()
@@ -290,7 +303,7 @@ Level SceneMixerAdapter::volume() const
 }
 
 /// The same level asked again is no command.
-// uses-cert: stamp GOLD 0DA1-522F-E6ED-8E45
+// uses-cert: stamp GOLD 8F96-C301-80DE-3D9D
 Answer SceneMixerAdapter::moveVolume(Level level)
 {
     if (level == volume()) {
