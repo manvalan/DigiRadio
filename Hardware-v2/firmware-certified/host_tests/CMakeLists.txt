@@ -1274,6 +1274,8 @@ add_library(power_core
   ../components/power_core/src/power_status_cell.cpp
   ../components/power_core/src/external_power.cpp
   ../components/power_core/src/sleep_plan.cpp
+  ../components/power_core/src/sleep_record.cpp
+  ../components/power_core/src/sleep_health.cpp
   ../components/power_core/src/power_health.cpp
   ../components/power_core/src/ota_power_guard.cpp
   ../components/power_core/src/power_boot.cpp
@@ -1403,6 +1405,11 @@ add_executable(sleep_plan_tests power_core/sleep_plan_tests.cpp)
 target_link_libraries(sleep_plan_tests PRIVATE power_core
   GTest::gtest_main)
 add_test(NAME sleep_plan_tests COMMAND sleep_plan_tests)
+
+add_executable(sleep_health_tests power_core/sleep_health_tests.cpp)
+target_link_libraries(sleep_health_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME sleep_health_tests COMMAND sleep_health_tests)
 
 add_executable(power_health_tests power_core/power_health_tests.cpp)
 target_include_directories(power_health_tests PRIVATE platform_core net_api)

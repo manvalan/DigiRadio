@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0310-1314-41D3-03D9
+// uses-cert: stamp-file GOLD 5DC4-5734-6F4F-4A70
 /// @file
 /// What the long press asks the light sleep with, and why it may be
 /// refused (tasto-lungo-sonno.md, 4.2).
@@ -72,6 +72,37 @@ struct SleepFacts {
 struct SleepPlan {
     /// When the timer wakes the radio, if it does.
     std::optional<core::Delay<core::s>> wakeAfter;
+};
+
+/// How the radio came back after its last sleep, kept through the restart
+/// (condition 2 of the Architetto).
+enum class SleepReturn : std::uint8_t {
+    /// A wake that restarts: the button, an alarm, or a recheck that ended.
+    Slept,
+    /// The port could not stop what runs.
+    PrepareFailed,
+    /// The recheck after a wake found the battery critical.
+    BatteryCritical,
+};
+
+/// The last value of SleepReturn, for the check of a kept value.
+inline constexpr SleepReturn kLastSleepReturn = SleepReturn::BatteryCritical;
+
+/// A sleep under way, as the health shows it.
+enum class SleepShown : std::uint8_t {
+    /// Announced: nothing is off yet.
+    Announced,
+    /// The ordered switch-off and the prepare run.
+    Stopping,
+};
+
+/// The sleep as the health shows it.
+// uses-cert: stamp GOLD B577-6328-D48A-F7C1
+struct SleepView {
+    /// The sleep under way; none while awake.
+    std::optional<SleepShown> shown;
+    /// The last refusal, until the next sleep is announced.
+    std::optional<SleepRefusal> refused;
 };
 
 }  // namespace power

@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD 3623-9F5D-12FA-5CC2
+// uses-cert: stamp-file GOLD 0ADE-8157-1EA6-D2D2
 /// @file
 /// Times of the light sleep asked by the long press (tasto-lungo-sonno.md).
 #pragma once
+
+#include <cstdint>
 
 #include "boot/boot_constants.hpp"
 #include "core/quantity.hpp"
@@ -45,6 +47,10 @@ constexpr core::Delay<core::ms> kNetworkPauseWait{1500};
 
 /// How often a requested pause is looked at.
 constexpr core::Delay<core::ms> kPausePoll{100};
+
+/// Marks the kept reason of the return as written by this firmware: any
+/// other word in the retained memory is no reason at all.
+constexpr std::uint32_t kSleepRetainedMagic = 0x534C5052;
 
 /// The declared longest time from the end of the switch-off to the sleep.
 constexpr core::Delay<core::ms> kSleepPrepareLimit{4000};
