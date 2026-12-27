@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC12-B1CF-5B82-3DDB
+// uses-cert: stamp-file GOLD 651C-C2D4-18DE-5393
 /// @file
 /// Fakes of every port of the wake sequence. They note the calls, in order,
 /// in one log.
@@ -33,7 +33,7 @@ inline std::string dbText(core::VolumeLevel level)
 }
 
 /// The supply, scripted by its public members.
-// uses-cert: stamp GOLD 3103-7215-EDE3-AE35
+// uses-cert: stamp GOLD ABA8-58C4-3EC3-41F7
 class FakeWakeSupply final : public svc::IWakeSupply {
 public:
     /// The log must outlive the supply.
@@ -46,6 +46,8 @@ public:
     std::optional<svc::WakeSupplyError> powerFailure;
     /// Where a switch-on leaves the supply.
     svc::WakeSupplyState raised{svc::WakeSupplyState::On};
+    /// How many releases fail before one goes through.
+    int releaseFailures{0};
 
     /// As scripted.
     // uses-cert: stamp GOLD 6C8D-B95C-FDFF-CAD8
@@ -76,11 +78,15 @@ public:
         return {};
     }
 
-    /// Lowers the supply.
-    // uses-cert: stamp GOLD A0BA-B205-8FD0-3F4E
+    /// Lowers the supply, unless scripted to fail.
+    // uses-cert: stamp GOLD E17D-6BEC-68BE-0802
     std::expected<void, svc::WakeSupplyError> release() override
     {
         log_.emplace_back("supply.release");
+        if (releaseFailures > 0) {
+            --releaseFailures;
+            return std::unexpected(svc::WakeSupplyError::Failed);
+        }
         power = svc::WakeSupplyState::Off;
         return {};
     }

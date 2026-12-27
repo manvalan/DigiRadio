@@ -28,7 +28,7 @@
       "gold": 4841
     },
     "function": {
-      "gold": 18972
+      "gold": 18974
     }
   },
   "failures": {},
@@ -814046,11 +814046,11 @@
       "language": "cpp",
       "lines": [
         2,
-        275
+        300
       ],
-      "sha256": "5eee327c91045a013524bfb3d459f1fc5aa7db410d55df13fb3fbf199e6945ad",
+      "sha256": "93a408d3e2823cef9a7dc4b820e393e068a6a49aec74bc90a410371e21a08a2c",
       "metrics": {
-        "length_lines": 255,
+        "length_lines": 280,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -814061,7 +814061,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1EDD-94B8-6906-2E08",
+      "stamp": "10A8-F62C-AD2E-A0B2",
       "children": [
         {
           "kind": "function",
@@ -814310,12 +814310,47 @@
         },
         {
           "kind": "function",
-          "name": "TEST(AlarmWakeClosing,KeepsAskingTheVolumeOfARadioThatStaysOn)",
+          "name": "TEST(AlarmWakeClosing,AFailedReleaseIsAskedAgain)",
           "path": "host_tests/services/alarm_wake_closing_tests.cpp",
           "language": "cpp",
           "lines": [
             103,
-            113
+            112
+          ],
+          "sha256": "781719a0dcea3193a00028a687f8840b43064d52e315921dc91fbc62c9eac2d7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D11B-D01E-1CEA-8954",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmWakeClosing,KeepsAskingTheVolumeOfARadioThatStaysOn)",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            116,
+            126
           ],
           "sha256": "bb11eec077b4cce530aa6c173324b9bc4d51530305b1bc8b5d78216c20023a97",
           "metrics": {
@@ -814349,8 +814384,8 @@
           "path": "host_tests/services/alarm_wake_closing_tests.cpp",
           "language": "cpp",
           "lines": [
-            118,
-            127
+            131,
+            140
           ],
           "sha256": "8ab3b129b43bdd9668bded075e22c775c65f563385da19e8cb7d5941c056165c",
           "metrics": {
@@ -814384,8 +814419,8 @@
           "path": "host_tests/services/alarm_wake_closing_tests.cpp",
           "language": "cpp",
           "lines": [
-            132,
-            144
+            145,
+            157
           ],
           "sha256": "74a6367b20dc8df0d1d0f3a900d4244294e6d63511e26071d6bd7765606bd60e",
           "metrics": {
@@ -814419,8 +814454,8 @@
           "path": "host_tests/services/alarm_wake_closing_tests.cpp",
           "language": "cpp",
           "lines": [
-            148,
-            156
+            161,
+            169
           ],
           "sha256": "2c740ce2188b7dd227417ba8a378636814bd429b6cefa2dfbae0173c4f5a5275",
           "metrics": {
@@ -814454,8 +814489,8 @@
           "path": "host_tests/services/alarm_wake_closing_tests.cpp",
           "language": "cpp",
           "lines": [
-            161,
-            174
+            174,
+            187
           ],
           "sha256": "3157efcd524ab6c3084dbae7604928d264a8a4a7948835e5580b550dc836e25a",
           "metrics": {
@@ -814489,8 +814524,8 @@
           "path": "host_tests/services/alarm_wake_closing_tests.cpp",
           "language": "cpp",
           "lines": [
-            178,
-            187
+            191,
+            200
           ],
           "sha256": "65fc74aed9d38516f7a08a8d04777ec1a4df23647a780387e1448f3c5f882f32",
           "metrics": {
@@ -814524,8 +814559,8 @@
           "path": "host_tests/services/alarm_wake_closing_tests.cpp",
           "language": "cpp",
           "lines": [
-            191,
-            199
+            204,
+            212
           ],
           "sha256": "913b8da3bcd0cf38ce140ce45b4439c80f0d12473d55c6365505ac7dbede138e",
           "metrics": {
@@ -814559,8 +814594,8 @@
           "path": "host_tests/services/alarm_wake_closing_tests.cpp",
           "language": "cpp",
           "lines": [
-            204,
-            216
+            217,
+            229
           ],
           "sha256": "ff1fff76c6c8e09d8a93a453c4640584bdb86b17abc547d888564208a845c059",
           "metrics": {
@@ -814594,8 +814629,8 @@
           "path": "host_tests/services/alarm_wake_closing_tests.cpp",
           "language": "cpp",
           "lines": [
-            222,
-            232
+            235,
+            245
           ],
           "sha256": "bdca63d6e3ff182fe06df383a2076f9f5fa09fdf88038c99756d315bd4cf9e11",
           "metrics": {
@@ -814629,8 +814664,8 @@
           "path": "host_tests/services/alarm_wake_closing_tests.cpp",
           "language": "cpp",
           "lines": [
-            237,
-            249
+            250,
+            262
           ],
           "sha256": "68bf991ea0d7a3a7ce913ab3e2c3dbd23475f0f6ad66f98ddb0ff7c701bcfe58",
           "metrics": {
@@ -814660,12 +814695,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST(AlarmWakeClosing,ACloseDuringTheClosingDoesNotStartItAgain)",
+          "path": "host_tests/services/alarm_wake_closing_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            266,
+            274
+          ],
+          "sha256": "bf0ed667b8e45194dcfa3cc2d1f1d402c062bc2fba8d7d54c093816127843293",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F345-F661-B8B4-5159",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(AlarmWakeClosing,ACancelDuringTheClosingHandsTheSupplyOver)",
           "path": "host_tests/services/alarm_wake_closing_tests.cpp",
           "language": "cpp",
           "lines": [
-            253,
-            262
+            278,
+            287
           ],
           "sha256": "b8f7192ae9ca55c99755078fd07e05c8b99639e3adfafdb37ee0dfe7fa3d2883",
           "metrics": {
@@ -814699,8 +814769,8 @@
           "path": "host_tests/services/alarm_wake_closing_tests.cpp",
           "language": "cpp",
           "lines": [
-            267,
-            275
+            292,
+            300
           ],
           "sha256": "b0a7625fee06705f9cc1bd4b2e8de5404e3065f78a12b03a40965205bdc84cdd",
           "metrics": {
@@ -818435,11 +818505,11 @@
       "language": "cpp",
       "lines": [
         2,
-        293
+        299
       ],
-      "sha256": "1183cb12531fc3954c493f3e5b8c4dacc5d5b4f0b9889707f92ecbe0d1f5dcb0",
+      "sha256": "4d8441474e3c467ffb4cb3625de642fad183db9c1c3ae1a8e7d96c862f01ea29",
       "metrics": {
-        "length_lines": 261,
+        "length_lines": 267,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -818450,7 +818520,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "FC12-B1CF-5B82-3DDB",
+      "stamp": "651C-C2D4-18DE-5393",
       "children": [
         {
           "kind": "function",
@@ -818494,17 +818564,17 @@
           "language": "cpp",
           "lines": [
             37,
-            94
+            100
           ],
-          "sha256": "b336debb0ab71a54542b08deaa9cd57196c601adca6af81cc2943c26710a688e",
+          "sha256": "2bb0e9e663af48635dfe408ccc6811c3b674ded98dbaed96131d7f6f575705ff",
           "metrics": {
-            "field_count": 5,
+            "field_count": 6,
             "method_count": 6,
-            "length_lines": 52,
+            "length_lines": 58,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 2,
-            "weighted_complexity": 8
+            "weighted_complexity": 9
           },
           "violations": [
             {
@@ -818522,7 +818592,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "3103-7215-EDE3-AE35",
+          "stamp": "ABA8-58C4-3EC3-41F7",
           "children": [
             {
               "kind": "function",
@@ -818565,8 +818635,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                52,
-                52
+                54,
+                54
               ],
               "sha256": "4fd966e2135a107d1559fb711571b135c0d1e4572a50a9b7d2f8e15e4e4dbd0c",
               "metrics": {
@@ -818600,8 +818670,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                56,
-                64
+                58,
+                66
               ],
               "sha256": "2748f89ec7a61d391d5dbda7316156cf176dbffb289dc55d57dca3c4b3c9fef5",
               "metrics": {
@@ -818635,8 +818705,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                68,
-                77
+                70,
+                79
               ],
               "sha256": "daf9fca101639a96f30c7ec19539ba3032d975c434dc68fa1a58f7898e30641c",
               "metrics": {
@@ -818670,22 +818740,22 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                81,
-                86
+                83,
+                92
               ],
-              "sha256": "fee9e26e19c7706d3e16e1a59eb63a798057e074c99e5e945a8018546ef1ca70",
+              "sha256": "91569810153ab5fc5ad476dd273405a5e789270b5e35388d11394cefdbb08256",
               "metrics": {
-                "cyclomatic_complexity": 1,
+                "cyclomatic_complexity": 2,
                 "parameter_count": 0,
-                "length_lines": 6,
-                "max_line_width": 64,
+                "length_lines": 10,
+                "max_line_width": 65,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
+                "max_nesting": 1,
+                "return_count": 2,
                 "boolean_parameters": 0,
-                "activated_objects": 2,
+                "activated_objects": 3,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
@@ -818696,7 +818766,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "A0BA-B205-8FD0-3F4E",
+              "stamp": "E17D-6BEC-68BE-0802",
               "children": []
             },
             {
@@ -818705,8 +818775,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                90,
-                90
+                96,
+                96
               ],
               "sha256": "4e17b76ed310417b7e5e5c06f62ce67f4f666783093c99f50877cdf90490b23f",
               "metrics": {
@@ -818742,8 +818812,8 @@
           "path": "host_tests/services/fake_wake_ports.hpp",
           "language": "cpp",
           "lines": [
-            98,
-            121
+            104,
+            127
           ],
           "sha256": "eb6d4635f875e01e266f0c60f18892a79528d0e7e01ada1e19333e9d601390f2",
           "metrics": {
@@ -818764,7 +818834,7 @@
               "value": 3,
               "threshold": 0,
               "operator": "==",
-              "line": 98,
+              "line": 104,
               "suppressed": false
             }
           ],
@@ -818779,8 +818849,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                106,
-                106
+                112,
+                112
               ],
               "sha256": "d81b65e996a68d69fa136ee62be960f395ca676b51a91f39460d290ab6b070c3",
               "metrics": {
@@ -818814,8 +818884,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                110,
-                113
+                116,
+                119
               ],
               "sha256": "3c7836822304788958628fca0a1567127c51ae4bd702c6af04867f8fe0d8f171",
               "metrics": {
@@ -818849,8 +818919,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                117,
-                120
+                123,
+                126
               ],
               "sha256": "b022e56cc28a72d4eea02e9cd8042468e66a4e61b604ba3aba1fd04767b09a5e",
               "metrics": {
@@ -818886,8 +818956,8 @@
           "path": "host_tests/services/fake_wake_ports.hpp",
           "language": "cpp",
           "lines": [
-            126,
-            238
+            132,
+            244
           ],
           "sha256": "26f92b4ae57f467842ae54d1f64459dc9d6f17eec32288d7176c0534a5275bc6",
           "metrics": {
@@ -818908,7 +818978,7 @@
               "value": 2,
               "threshold": 0,
               "operator": "==",
-              "line": 126,
+              "line": 132,
               "suppressed": false
             }
           ],
@@ -818923,8 +818993,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                135,
-                136
+                141,
+                142
               ],
               "sha256": "bb92f83565796bd4f5fbacc5926a3002bdc3a1bb4c954d38521fbaa6eb17e663",
               "metrics": {
@@ -818958,8 +819028,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                145,
-                154
+                151,
+                160
               ],
               "sha256": "8aa021e1e662244c164a9751ae0371964f007d6521e667eb82ccab9157f753a2",
               "metrics": {
@@ -818993,8 +819063,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                158,
-                158
+                164,
+                164
               ],
               "sha256": "fab4e5543303542ead6b61b9ad890326cde4fe19dd44047e23778d57e58060a5",
               "metrics": {
@@ -819028,8 +819098,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                162,
-                167
+                168,
+                173
               ],
               "sha256": "a221bf91abc000b2560ec91c80fdeace5525558961a58d2ff96a49f90771a847",
               "metrics": {
@@ -819063,8 +819133,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                171,
-                176
+                177,
+                182
               ],
               "sha256": "d8572e230d4b22f635585f77dc620de8a1b83ce5be174f496b2c889c6fda277b",
               "metrics": {
@@ -819098,8 +819168,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                180,
-                185
+                186,
+                191
               ],
               "sha256": "d607830b5f3faa733e0abaff2836d1631c45164092841b907fc270624dba2163",
               "metrics": {
@@ -819133,8 +819203,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                189,
-                197
+                195,
+                203
               ],
               "sha256": "c12824e4292e1ada92113005ede3b23c8afa7105b5c134f72626f831ade51d4e",
               "metrics": {
@@ -819168,8 +819238,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                201,
-                209
+                207,
+                215
               ],
               "sha256": "2c574c0863139062f328c165490e3e358d402dc26901ea7eafb2ef440f89a4a4",
               "metrics": {
@@ -819203,8 +819273,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                213,
-                218
+                219,
+                224
               ],
               "sha256": "ab6198e2b4545b0828614d3da2311772e94f47b84f8219fd29a232a5d995130b",
               "metrics": {
@@ -819238,8 +819308,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                222,
-                222
+                228,
+                228
               ],
               "sha256": "ef4f2bfc876e64a12630ba794a1488fb3e4d8108fcebe6ddf8914b2bbf277b5f",
               "metrics": {
@@ -819273,8 +819343,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                226,
-                229
+                232,
+                235
               ],
               "sha256": "82375b920287c8a01383c93c287e82913b9e9e22e5859cd1501368fd98e91447",
               "metrics": {
@@ -819308,8 +819378,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                233,
-                233
+                239,
+                239
               ],
               "sha256": "7a80d2f1af99b93f07d36800d3f44c9636077de3b2b6b8841921582ab663f14f",
               "metrics": {
@@ -819345,8 +819415,8 @@
           "path": "host_tests/services/fake_wake_ports.hpp",
           "language": "cpp",
           "lines": [
-            242,
-            291
+            248,
+            297
           ],
           "sha256": "151f4b896b6c019a8fcdbd432f04b985f701d981ed7bf9eead8fc9277fd0e6dd",
           "metrics": {
@@ -819367,7 +819437,7 @@
               "value": 2,
               "threshold": 0,
               "operator": "==",
-              "line": 242,
+              "line": 248,
               "suppressed": false
             }
           ],
@@ -819382,8 +819452,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                247,
-                247
+                253,
+                253
               ],
               "sha256": "8714dd1893de16a6f147b7c4c2f9e191a77cf97bd2cbbb2285be14756538581e",
               "metrics": {
@@ -819417,8 +819487,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                254,
-                264
+                260,
+                270
               ],
               "sha256": "d95b789d3c4b482bab9926d04690e3aaada4d673018e36c8fa2caef7ecb871fd",
               "metrics": {
@@ -819452,8 +819522,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                268,
-                268
+                274,
+                274
               ],
               "sha256": "7d0048a06e7620691d24c599ea7fd50366f7be3bc6278a3a27f849d7a564fe66",
               "metrics": {
@@ -819487,8 +819557,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                272,
-                275
+                278,
+                281
               ],
               "sha256": "0429882bc9ad6904fe3a1a227111f5a5ad609cdf04ada511de7a2945d6abbc76",
               "metrics": {
@@ -819522,8 +819592,8 @@
               "path": "host_tests/services/fake_wake_ports.hpp",
               "language": "cpp",
               "lines": [
-                279,
-                286
+                285,
+                292
               ],
               "sha256": "f785ba6ea9b3dfe7b17e909ade9a8b4619fc19a61c7f72c052431f3742c0a630",
               "metrics": {
@@ -895114,5 +895184,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "15E9-C8C6-D0BB-88FD"
+  "certificate_id": "7068-EB8B-BA2B-7715"
 }

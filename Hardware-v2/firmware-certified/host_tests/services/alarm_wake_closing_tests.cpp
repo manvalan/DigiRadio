@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1EDD-94B8-6906-2E08
+// uses-cert: stamp-file GOLD 10A8-F62C-AD2E-A0B2
 /// @file
 /// Host tests of the closing of an alarm, of its failure after the wake and
 /// of a person who takes the sound over.
@@ -96,6 +96,20 @@ TEST(AlarmWakeClosing, GivesBackTheSupplyRightAfterTheStandby)
     rig.rounds(2);
     EXPECT_EQ(rig.log, (Calls{"standby.enter", "supply.release"}));
     EXPECT_EQ(rig.seen, svc::WakeProgress::Idle);
+}
+
+/// A switch-off that fails is asked again: the radio the alarm powered
+/// does not stay on.
+// uses-cert: stamp GOLD D11B-D01E-1CEA-8954
+TEST(AlarmWakeClosing, AFailedReleaseIsAskedAgain)
+{
+    WakeRig rig;
+    rig.switchedOff();
+    ring(rig);
+    rig.supply.releaseFailures = 1;
+    close(rig);
+    EXPECT_EQ(std::ranges::count(rig.log, "supply.release"), 2);
+    EXPECT_EQ(rig.supply.power, svc::WakeSupplyState::Off);
 }
 
 /// A radio that stays on has its chosen volume asked until the budget ends.
@@ -246,6 +260,19 @@ TEST(AlarmWakeClosing, HandsOverOnlyAPowerOnItStillHolds)
     rig.log.clear();
     rig.sequence.cancel();
     EXPECT_TRUE(rig.log.empty());
+}
+
+/// A second close during the closing goes on with it: the standby already
+/// written is not asked again.
+// uses-cert: stamp GOLD F345-F661-B8B4-5159
+TEST(AlarmWakeClosing, ACloseDuringTheClosingDoesNotStartItAgain)
+{
+    WakeRig rig;
+    rig.switchedOff();
+    ring(rig);
+    closeHalfWay(rig);
+    close(rig);
+    EXPECT_EQ(rig.log, Calls{"supply.release"});
 }
 
 /// A person takes the sound with the release still to come: it never comes.
