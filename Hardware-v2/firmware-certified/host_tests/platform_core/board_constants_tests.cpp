@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DF7-A428-A548-6833
+// uses-cert: stamp-file GOLD 5621-8408-10E8-263B
 /// @file
 /// Host tests of the board pin and probe constants.
 
@@ -9,8 +9,10 @@
 
 #include <gtest/gtest.h>
 
+#include "platform/analog_pins.hpp"
 #include "platform/board_constants.hpp"
 #include "platform/probe_constants.hpp"
+#include "platform_core/fake_pin_source.hpp"
 
 namespace {
 
@@ -31,6 +33,18 @@ constexpr auto kAllBoardPins = std::array{
     platform::kPinExtFlashMosi,  platform::kPinExtFlashMiso,
     platform::kPinBootButton,
 };
+
+/// Pins that keep their supply at a cut: the flash U3 and the I2C bus.
+constexpr auto kPinsThatStayPowered = std::array{
+    platform::kPinExtFlashCs,   platform::kPinExtFlashSclk,
+    platform::kPinExtFlashMosi, platform::kPinExtFlashMiso,
+    platform::kPinI2cScl,       platform::kPinI2cSda,
+};
+
+static_assert(std::ranges::find_first_of(platform::kAnalogDomainPins,
+                                         kPinsThatStayPowered) ==
+                  platform::kAnalogDomainPins.end(),
+              "a cut of the analog rails must not float U3 or the I2C bus");
 
 }  // namespace
 
@@ -96,4 +110,21 @@ TEST(BoardConstants, AnalogDomainHasNoDuplicates)
     auto pins = platform::kAnalogDomainPins;
     std::ranges::sort(pins);
     EXPECT_EQ(std::ranges::adjacent_find(pins), pins.end());
+}
+
+// The release of the cut floats the pins of the list and no other.
+// uses-cert: stamp GOLD 641A-68D8-3230-7158
+TEST(AnalogDomain, AReleaseTouchesOnlyTheListedPins)
+{
+    platform_test::FakePinSource source;
+    for (const core::GpioNumber pin : kAllBoardPins) {
+        source.add(pin);
+    }
+    ASSERT_TRUE(platform::AnalogPins::fromSource(source).release());
+
+    for (const core::GpioNumber pin : kAllBoardPins) {
+        const bool listed =
+            std::ranges::count(platform::kAnalogDomainPins, pin) > 0;
+        EXPECT_EQ(!source.added(pin).calls().empty(), listed);
+    }
 }

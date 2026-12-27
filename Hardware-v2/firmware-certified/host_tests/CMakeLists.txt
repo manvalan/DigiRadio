@@ -778,6 +778,15 @@ add_executable(command_rules_tests commands/command_rules_tests.cpp)
 target_link_libraries(command_rules_tests PRIVATE commands GTest::gtest_main)
 add_test(NAME command_rules_tests COMMAND command_rules_tests)
 
+add_executable(command_inventory_tests commands/command_inventory_tests.cpp)
+target_compile_definitions(command_inventory_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components"
+  DIGIRADIO_MAIN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../main")
+target_include_directories(command_inventory_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR} ../components/commands/include)
+target_link_libraries(command_inventory_tests PRIVATE GTest::gtest_main)
+add_test(NAME command_inventory_tests COMMAND command_inventory_tests)
+
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files
           ${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv
@@ -833,6 +842,8 @@ target_link_libraries(platform_core PUBLIC core)
 add_executable(board_constants_tests platform_core/board_constants_tests.cpp)
 target_link_libraries(board_constants_tests PRIVATE platform_core
   GTest::gtest_main)
+target_include_directories(board_constants_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME board_constants_tests COMMAND board_constants_tests)
 
 add_executable(gpio_pin_tests platform_core/gpio_pin_tests.cpp)
@@ -4351,7 +4362,8 @@ add_test(NAME composed_routes_tests COMMAND composed_routes_tests)
 # The update page (net_shell/www) is JavaScript: node runs its tests. A
 # missing node stops the configuration, so they are never skipped.
 find_program(NODE_EXECUTABLE node REQUIRED)
-foreach(page_test sha256 version manifest image_check flow delivery page)
+foreach(page_test sha256 version manifest image_check flow delivery page
+    notes)
   add_test(NAME update_page_${page_test}_tests COMMAND ${NODE_EXECUTABLE}
     --test ${CMAKE_CURRENT_SOURCE_DIR}/js/${page_test}.test.js)
 endforeach()
@@ -5174,7 +5186,8 @@ target_sources(net_api PRIVATE
 target_sources(net_api PRIVATE
   ../components/net_api/src/output_parse_codec.cpp)
 # ---- ordered switch-off and idle switch-off (audio completo) ----
-add_executable(idle_listening_tests composition/idle_listening_tests.cpp)
+add_executable(idle_listening_tests composition/idle_listening_tests.cpp
+  composition/idle_install_tests.cpp)
 target_include_directories(idle_listening_tests PRIVATE power_core
   platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(idle_listening_tests PRIVATE composition compose_lib
