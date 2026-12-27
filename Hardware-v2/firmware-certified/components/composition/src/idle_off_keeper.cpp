@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A66-AAD1-42E1-0717
+// uses-cert: stamp-file GOLD DC0D-AEC6-6F13-07D2
 /// @file
 /// The idle switch-off over its readings.
 #include "composition/idle_off_keeper.hpp"
@@ -42,14 +42,14 @@ power::SupplyKind supplyOf(const power::PowerStatus& status) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 43CA-2318-CBC8-A71B
+// uses-cert: stamp GOLD BA1A-9651-2D0B-B199
 IdleOffKeeper::IdleOffKeeper(
     const IdleSensors& sensors, QuietSequence& quiet) noexcept
     : sensors_{sensors}, quiet_{quiet}, policy_{sensors.rule}
 {
 }
 
-// uses-cert: stamp GOLD 58FF-6BAC-818C-3013
+// uses-cert: stamp GOLD CF89-6393-9DB6-410F
 void IdleOffKeeper::tick(core::Instant<core::ms> now)
 {
     const power::ListeningReadings readings = read(now);
@@ -62,7 +62,7 @@ void IdleOffKeeper::tick(core::Instant<core::ms> now)
     judge(readings, now);
 }
 
-// uses-cert: stamp GOLD E902-51D5-5015-8AF3
+// uses-cert: stamp GOLD 0140-8C28-4E88-678C
 power::ListeningView IdleOffKeeper::view(core::Instant<core::ms> now) const
 {
     const std::lock_guard held{mutex_};
@@ -73,7 +73,7 @@ power::ListeningView IdleOffKeeper::view(core::Instant<core::ms> now) const
     return {state_, policy_.remaining(now), quiet_.lastOff()};
 }
 
-// uses-cert: stamp GOLD F90F-12AA-35F1-036F
+// uses-cert: stamp GOLD 9DE1-2A3A-C36C-07BA
 power::ListeningReadings IdleOffKeeper::read(
     core::Instant<core::ms> now) const
 {
@@ -84,23 +84,29 @@ power::ListeningReadings IdleOffKeeper::read(
             supplyOf(sensors_.power.latest())};
 }
 
-// uses-cert: stamp GOLD 7371-2A0A-E7A6-7139
+// uses-cert: stamp GOLD F45F-D5B6-FD63-8F23
 void IdleOffKeeper::noteOtherOff(power::AnalogState analog)
 {
     const bool wentOff = analog == power::AnalogState::Off &&
         state_ != power::ListeningState::Off &&
         state_ != power::ListeningState::Stopping;
-    if (!wentOff) {
-        return;
+    if (wentOff) {
+        nameOff();
     }
+    seenOffs_ = quiet_.offs();
+}
+
+// uses-cert: stamp GOLD E63F-775A-4770-B8AD
+void IdleOffKeeper::nameOff()
+{
     if (sensors_.battery.holdsAnalog()) {
         quiet_.note(power::OffCause::BatteryCritical);
-    } else if (sensors_.update.inProgress()) {
+    } else if (quiet_.offs() == seenOffs_ && sensors_.update.inProgress()) {
         quiet_.note(power::OffCause::Ota);
     }
 }
 
-// uses-cert: stamp GOLD 1574-4DD8-8BFB-2D02
+// uses-cert: stamp GOLD 78C8-FC21-605E-6153
 void IdleOffKeeper::judge(
     const power::ListeningReadings& readings, core::Instant<core::ms> now)
 {
@@ -115,7 +121,7 @@ void IdleOffKeeper::judge(
     }
 }
 
-// uses-cert: stamp GOLD 81DA-81E9-F6DE-0ED2
+// uses-cert: stamp GOLD BE5D-06EA-2644-F30E
 void IdleOffKeeper::restartOnPlay()
 {
     const PlayCount plays = quiet_.plays();
