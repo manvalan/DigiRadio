@@ -128,6 +128,7 @@ add_library(boot_core
   ../components/boot_core/src/ota_activity_sink.cpp
   ../components/boot_core/src/ble_status.cpp
   ../components/boot_core/src/bt_status.cpp
+  ../components/boot_core/src/shown_text.cpp
   ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/health_sections.cpp
@@ -776,6 +777,10 @@ add_test(NAME ble_status_tests COMMAND ble_status_tests)
 add_executable(bt_status_tests boot_core/bt_status_tests.cpp)
 target_link_libraries(bt_status_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME bt_status_tests COMMAND bt_status_tests)
+
+add_executable(shown_text_tests boot_core/shown_text_tests.cpp)
+target_link_libraries(shown_text_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME shown_text_tests COMMAND shown_text_tests)
 
 add_executable(roam_policy_tests boot_core/roam_policy_tests.cpp)
 target_include_directories(roam_policy_tests PRIVATE boot_core)
@@ -5229,6 +5234,15 @@ target_include_directories(button_resume_tests PRIVATE power_core
 target_link_libraries(button_resume_tests PRIVATE composition compose_lib
   svc_sleep svc_source button_core GTest::gtest_main)
 add_test(NAME button_resume_tests COMMAND button_resume_tests)
+
+# A touch that wakes the standby of the app, over the real gate.
+add_executable(button_wake_tests composition/button_wake_tests.cpp)
+target_include_directories(button_wake_tests PRIVATE power_core
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}/services)
+target_link_libraries(button_wake_tests PRIVATE composition compose_lib
+  svc_sleep svc_source button_core GTest::gtest_main)
+add_test(NAME button_wake_tests COMMAND button_wake_tests)
 
 # The interrupt of the BOOT button over its seam, the test as interrupt.
 target_sources(boot_shell_logic PRIVATE

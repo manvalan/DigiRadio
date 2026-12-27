@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F6D-31E8-0E1A-F975
+// uses-cert: stamp-file GOLD 6826-75B8-D627-BB21
 /// @file
 /// The start, the stop, the analog domain and the update as the toggle of
 /// the button sees them, noting every call.
@@ -147,10 +147,19 @@ public:
     bool receiving{false};
 };
 
-/// Where the listening stands, as the test sets it.
-// uses-cert: stamp GOLD 18FD-42BB-23B6-A06E
-class FakeListening final : public power::IListeningView {
+/// Where the listening stands and whether the app holds the standby, as
+/// the test sets them.
+// uses-cert: stamp GOLD C4E6-4E48-A59F-0EE0
+class FakeListening final : public power::IListeningView,
+                            public button::IStandbyWake {
 public:
+    /// Notes the wakes into the log of the rig.
+    // uses-cert: stamp GOLD 6109-68BD-3F78-C8DA
+    explicit FakeListening(std::vector<std::string>& log) noexcept
+        : log_{log}
+    {
+    }
+
     /// What the test set.
     // uses-cert: stamp GOLD 2318-8BEA-A5DD-A208
     [[nodiscard]] power::ListeningView view(
@@ -159,12 +168,31 @@ public:
         return {stands, std::nullopt, power::OffCause::None};
     }
 
+    /// What the test set.
+    // uses-cert: stamp GOLD 198C-181B-D990-A45E
+    [[nodiscard]] bool held() const override { return holding; }
+
+    /// Notes the wake and gives what the test set.
+    // uses-cert: stamp GOLD 70A7-F13F-73C8-8084
+    [[nodiscard]] std::expected<void, button::WakeRefusal> wake() override
+    {
+        log_.emplace_back("wake");
+        return answer;
+    }
+
     /// Where it stands.
     power::ListeningState stands{power::ListeningState::Off};
+    /// Whether the app holds the radio in standby.
+    bool holding{false};
+    /// What wake() says.
+    std::expected<void, button::WakeRefusal> answer{};
+
+private:
+    std::vector<std::string>& log_;
 };
 
 /// The toggle over the fakes.
-// uses-cert: stamp GOLD 98F5-A22B-09F4-E93F
+// uses-cert: stamp GOLD 087D-E909-6426-6729
 struct ToggleRig {
     /// The calls, in order.
     std::vector<std::string> log{};
@@ -177,9 +205,10 @@ struct ToggleRig {
     /// The update.
     FakeUpdate update{};
     /// The listening.
-    FakeListening listening{};
+    FakeListening listening{log};
     /// The toggle under test.
-    button::PowerToggle toggle{{start, stop, domain, update, listening}};
+    button::PowerToggle toggle{
+        {start, stop, domain, update, listening, listening}};
 };
 
 }  // namespace button_test
