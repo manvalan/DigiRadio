@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A169-8770-A9BF-84ED
+// uses-cert: stamp-file GOLD 5180-C4C3-3BB3-5583
 /// @file
 /// Host tests of the property desk and of the writes kept by the trial
 /// image: both bands are forgotten together, each write is read back at its
@@ -81,7 +81,7 @@ TEST(TrialOverrides, AtReadsEachIndex)
 
 /// A boot that failed keeps its band, but the chip does not run: a write
 /// is NotBooted and is not kept.
-// uses-cert: stamp GOLD 1DEF-DDD7-B577-DD98
+// uses-cert: stamp GOLD 2B05-C442-286C-8846
 TEST(TrialDesk, FailedBootRefusesAWrite)
 {
     TrialRig rig;
@@ -91,6 +91,7 @@ TEST(TrialDesk, FailedBootRefusesAWrite)
                      .outcome.has_value());
     rig.radio.bench.chip.script().mute = false;
     const radio::CommandStatus status = rig.write(trial_test::kWord);
+    ASSERT_FALSE(status.outcome.has_value());
     EXPECT_EQ(status.outcome.error(), radio::RadioError::NotBooted);
     EXPECT_EQ(rig.overrides.count(radio::Band::Fm), 0U);
 }
