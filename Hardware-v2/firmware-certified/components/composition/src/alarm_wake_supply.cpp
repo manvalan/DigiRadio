@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5288-7588-B3E7-AB99
+// uses-cert: stamp-file GOLD 328C-8433-566E-D07D
 /// @file
 /// The power-on of an alarm and its giving back.
 
@@ -6,13 +6,13 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD C2FF-D46B-D16A-BE71
+// uses-cert: stamp GOLD 6F34-CB41-765E-7DE7
 AlarmWakeSupply::AlarmWakeSupply(const WakeSupplyParts& parts) noexcept
     : parts_{parts}
 {
 }
 
-// uses-cert: stamp GOLD 2F2F-80E0-B0B5-B90E
+// uses-cert: stamp GOLD CEDE-170C-8480-A65E
 svc::WakeSupplyState AlarmWakeSupply::state() const
 {
     const power::AnalogState domain =
@@ -25,13 +25,16 @@ svc::WakeSupplyState AlarmWakeSupply::state() const
         : svc::WakeSupplyState::Off;
 }
 
-// uses-cert: stamp GOLD D670-7767-B84B-6807
+// uses-cert: stamp GOLD 3DAC-7EEF-42A1-CFCC
 std::expected<void, svc::WakeSupplyRefusal> AlarmWakeSupply::mayPowerOn(
     core::Instant<core::ms> now) const
 {
     if (parts_.policy.mayAlarmPowerOn(now)) {
         return {};
     }
+    // The OTA lock is read from the gate, the source the policy reads. The
+    // sound view's Ota reads the update state instead; should the two ever
+    // disagree, this answer wins, because step 1 comes before the sound.
     // The policy answers only yes or no: the OTA lock is the one reason told
     // apart here. Delay, charge, guard and battery become Forbidden until A
     // gives the policy its reasons (AlarmPowerRefusal, approved 26/12).
@@ -40,7 +43,7 @@ std::expected<void, svc::WakeSupplyRefusal> AlarmWakeSupply::mayPowerOn(
                                : svc::WakeSupplyRefusal::Forbidden);
 }
 
-// uses-cert: stamp GOLD AE07-13C5-9A90-65CF
+// uses-cert: stamp GOLD 9D0B-9370-F007-55AD
 std::expected<void, svc::WakeSupplyError> AlarmWakeSupply::powerOn(
     core::Instant<core::ms> now)
 {
@@ -56,7 +59,7 @@ std::expected<void, svc::WakeSupplyError> AlarmWakeSupply::powerOn(
     return {};
 }
 
-// uses-cert: stamp GOLD 76F0-2D8F-9A3A-F661
+// uses-cert: stamp GOLD 4BA3-D6CD-E53A-4880
 std::expected<void, svc::WakeSupplyError> AlarmWakeSupply::release()
 {
     if (!owned_ || !stillOurs(parts_.clock.now())) {
@@ -72,13 +75,13 @@ std::expected<void, svc::WakeSupplyError> AlarmWakeSupply::release()
     return {};
 }
 
-// uses-cert: stamp GOLD 06E2-F94F-92A6-BC9B
+// uses-cert: stamp GOLD EC12-A305-F4F0-1570
 void AlarmWakeSupply::handOver() noexcept
 {
     owned_.reset();
 }
 
-// uses-cert: stamp GOLD 6056-45C9-8032-B41E
+// uses-cert: stamp GOLD 1EFC-CA3F-F05A-38B9
 bool AlarmWakeSupply::stillOurs(core::Instant<core::ms> now) const
 {
     // The origin changes only when the domain goes from off to on: another

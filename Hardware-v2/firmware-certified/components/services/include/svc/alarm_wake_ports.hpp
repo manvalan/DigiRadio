@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B4F-508E-97C8-141E
+// uses-cert: stamp-file GOLD CDE5-9EAB-0BC2-5406
 /// @file
 /// Ports the wake sequence of an alarm needs beyond the shared ones. The
 /// steps cited are those of the approved sequence of the alarm that starts
@@ -33,8 +33,8 @@ enum class WakeSupplyError : std::uint8_t { Failed };
 
 /// Steps 1 and 2: the analog supply as an alarm drives it, with the token
 /// of the alarm. Who switches it on switches it off: release() gives back
-/// only that power-on.
-// uses-cert: stamp GOLD 5808-D327-FE39-B9AD
+/// only that power-on, unless a person has taken the radio: handOver().
+// uses-cert: stamp GOLD FD21-DFDF-56FC-E403
 class IWakeSupply {
 public:
     /// Lets the concrete supply release its resources.
@@ -53,6 +53,10 @@ public:
 
     /// Gives back the power-on of the alarm: the supply is as before it.
     [[nodiscard]] virtual std::expected<void, WakeSupplyError> release() = 0;
+
+    /// Forgets the power-on of the alarm and does not touch the supply: from
+    /// here on the rules of the person apply.
+    virtual void handOver() noexcept = 0;
 };
 
 /// The reasons that hold the sound, as the sound gate of the DSP has them.

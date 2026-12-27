@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 175A-5EAF-9CE1-9959
+// uses-cert: stamp-file GOLD B7E0-3C80-6185-5491
 /// @file
 /// The analog supply as the wake sequence of an alarm drives it: the policy
 /// of the power-on of an alarm, its token and the control of the domain.
@@ -37,7 +37,7 @@ struct WakeSupplyParts {
 /// same token; a domain already powered, or powered again since by somebody
 /// else, is never switched off. Only the services task calls powerOn and
 /// release; any task may call the queries.
-// uses-cert: stamp GOLD F10A-17EC-3D72-C5AF
+// uses-cert: stamp GOLD 4576-F52A-9A7B-EC23
 class AlarmWakeSupply final : public svc::IWakeSupply {
 public:
     /// Takes the parts; touches nothing.
@@ -66,8 +66,8 @@ public:
 
     /// The radio the alarm woke is now the person's (TookOver): gives the
     /// token back without touching the domain, so no release switches the
-    /// person's radio off. Becomes an override when the port has it (N6).
-    void handOver() noexcept;
+    /// person's radio off.
+    void handOver() noexcept override;
 
 private:
     /// Whether the domain the alarm powered is still powered by it.
