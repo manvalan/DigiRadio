@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB5A-532A-06B2-0B8C
+// uses-cert: stamp-file GOLD BC04-82A6-05E0-3D66
 /// @file
 /// Description of the OTA slots, read in blocks through the OTA seam.
 
@@ -42,12 +42,18 @@ boot::SlotNumber IdfSlotTable::runningIndex() const
     return boot::SlotNumber{slotOfSubtype(ota_.runningSubtype())};
 }
 
-// uses-cert: stamp GOLD FD90-8845-52C4-9ECC
+// uses-cert: stamp GOLD 41DC-732D-B46D-B74C
 std::expected<boot::SlotContent, boot::SlotError> IdfSlotTable::classify(
     std::uint8_t index)
 {
     if (index >= boot::kOtaSlotCount) {
         return std::unexpected(boot::SlotError::IndexOutOfRange);
+    }
+    if (index == runningIndex().value()) {
+        // This firmware is never the safe image, so the slot it runs from
+        // holds production; reading its 4 MB at every question starved the
+        // BLE at start-up (Verifica 1, PR 312, scenario N1).
+        return boot::SlotContent::Production;
     }
     const PartitionRef partition =
         ota_.findOtaPartition(subtypeOfSlot(index));
