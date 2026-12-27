@@ -1,11 +1,14 @@
-// uses-cert: stamp-file GOLD FD0D-3738-B2F3-EE79
+// uses-cert: stamp-file GOLD AE77-0E88-89C0-DD93
 /// @file
 /// A stored sound with an input open that may not be used, from its record
 /// through the DSP task on a fake chip and back to the keeper.
 
 #include <gtest/gtest.h>
 
+#include <functional>
 #include <string>
+#include <string_view>
+#include <thread>
 #include <utility>
 
 #include "api/scene_mixer_codec.hpp"
@@ -22,6 +25,7 @@
 #include "sound_store_test_constants.hpp"
 #include "svc/source_selectability.hpp"
 #include "task_bench.hpp"
+#include "task_thread.hpp"
 
 namespace {
 
@@ -124,6 +128,36 @@ mixer::ChannelGain levelOf(const StartedFromRecord& rig,
                            dsp::MixerInput input)
 {
     return rig.bench.snapshot.sound()->scene.input(input).level;
+}
+
+/// A person's PUT of the mixer, the DSP task running beside it.
+// uses-cert: stamp GOLD 5F42-154A-E390-6E12
+dsp_ports::Answer put(StartedFromRecord& rig, std::string_view body)
+{
+    const auto changes = api::parseSceneChanges(body);
+    if (!changes) {
+        return std::unexpected(api::SoundRefusal::OutOfRange);
+    }
+    dsp_ports::test::FakeSpeaker speaker;
+    dsp_ports::SceneMixerAdapter mixing{
+        {{rig.bench.mailbox, rig.bench.snapshot}, speaker,
+         rig.records.scenes, rig.inputs}};
+    const std::jthread task{
+        dsp_ports::test::runTask, std::ref(rig.bench.task)};
+    return mixing.apply(*changes);
+}
+
+/// How many strips of the body are shown as not available.
+// uses-cert: stamp GOLD E57B-9F15-0C38-EE99
+std::size_t unavailableStrips(const std::string& body)
+{
+    const std::string_view shown = R"("available":false)";
+    std::size_t found = 0;
+    for (auto at = body.find(shown); at != std::string::npos;
+         at = body.find(shown, at + shown.size())) {
+        ++found;
+    }
+    return found;
 }
 
 }  // namespace
@@ -308,4 +342,28 @@ TEST(StartWithheld, BothRoutesSayCustomForASceneStoredWithoutAName)
 
     EXPECT_EQ(mixerActive, std::nullopt);
     EXPECT_EQ(shelfActive, mixerActive);
+}
+
+/// The strip of the input kept closed is the one not available. An input a
+/// person closes stays available, at the closed level.
+// uses-cert: stamp GOLD 991A-6B6B-C651-706A
+TEST(StartWithheld, AnInputClosedByAPersonStaysAvailable)
+{
+    StartedFromRecord rig;
+    const auto radio = static_cast<std::size_t>(dsp::MixerInput::Radio);
+    const auto phone = static_cast<std::size_t>(dsp::MixerInput::Bluetooth);
+    const auto atStart = rig.shown();
+    EXPECT_EQ(atStart.available[phone],
+              mixer::InputAvailability::Unavailable);
+    EXPECT_EQ(unavailableStrips(
+                  api::serializeSceneMixer(atStart, std::nullopt)), 1U);
+
+    ASSERT_TRUE(put(rig, R"({"inputs":[{"id":"radio","level_db":-80}]})"));
+    const auto view = rig.shown();
+    const auto body = api::serializeSceneMixer(view, std::nullopt);
+
+    EXPECT_TRUE(mixer::isClosed(
+        view.scene.input(dsp::MixerInput::Radio).level));
+    EXPECT_EQ(view.available[radio], mixer::InputAvailability::Available);
+    EXPECT_EQ(unavailableStrips(body), 1U) << body;
 }
