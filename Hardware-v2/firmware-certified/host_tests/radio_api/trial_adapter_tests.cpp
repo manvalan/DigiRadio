@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7E7-62D9-3E63-A63A
+// uses-cert: stamp-file GOLD D085-5D27-4EBC-6ACD
 /// @file
 /// Host tests of the trial port over the queue of the radio task.
 
@@ -41,6 +41,16 @@ radio_api_test::Submitted answerOf(radio::ChipAnswer answer,
 radio_api_test::Submitted answerOf(radio::ChipAnswer answer)
 {
     return answerOf(answer, radio::RadioStatus{});
+}
+
+/// An answer of a command that worked, with this word, chip in DAB.
+// uses-cert: stamp GOLD C269-E2D4-1DA0-755E
+radio_api_test::Submitted dabAnswerOf(std::uint16_t word)
+{
+    radio::CommandStatus status{radio::RadioStatus{}, {}};
+    status.health.chip.band = radio::Band::Dab;
+    status.property = radio::ChipAnswer(word);
+    return status;
 }
 
 }  // namespace
@@ -150,4 +160,30 @@ TEST(TrialAdapter, SignalCarriesFastDetect)
     EXPECT_FALSE(signal->fm.has_value());
     EXPECT_TRUE(std::holds_alternative<radio::command::Refresh>(
         rig.queue.commands.front()));
+}
+
+/// A write while the chip runs DAB is kept for DAB.
+// uses-cert: stamp GOLD ADEB-FB04-D032-F8F0
+TEST(TrialAdapter, DabWriteIsKeptForDab)
+{
+    AdapterRig rig;
+    rig.queue.answers.push_back(dabAnswerOf(trial_test::kWord));
+    const auto written =
+        rig.adapter.write({trial_test::kFreeAddress, trial_test::kWord});
+    ASSERT_TRUE(written.has_value());
+    EXPECT_EQ(written->band, api::TunerBand::Dab);
+    EXPECT_EQ(rig.adapter.state().dab.count, 1U);
+    EXPECT_EQ(rig.adapter.state().fm.count, 0U);
+}
+
+/// A radio that answered no word is Unavailable, never a word of zero.
+// uses-cert: stamp GOLD 43FF-921D-7E33-7B57
+TEST(TrialAdapter, MissingWordIsUnavailable)
+{
+    AdapterRig rig;
+    rig.queue.answers.push_back(radio::CommandStatus{{}, {}});
+    const auto read = rig.adapter.read(trial_test::kFreeAddress);
+    ASSERT_FALSE(read.has_value());
+    EXPECT_EQ(std::get<api::PortFailure>(read.error()),
+              api::PortFailure::Unavailable);
 }

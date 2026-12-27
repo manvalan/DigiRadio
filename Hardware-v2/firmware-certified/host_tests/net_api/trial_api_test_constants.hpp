@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 63F5-BDAC-EB0E-ACDA
+// uses-cert: stamp-file GOLD E482-4937-3C70-6F33
 /// @file
 /// Texts and values of the tests of the trial routes. Data only.
 #pragma once
@@ -25,8 +25,25 @@ constexpr std::string_view kWriteBody = R"({"addr":"0x1712","value":1})";
 constexpr std::string_view kNoValueBody = R"({"addr":5906})";
 constexpr std::string_view kNegativeBody = R"({"addr":5906,"value":-1})";
 
-/// The path of the property route.
+/// The paths of the routes.
 constexpr char kPropertyPath[] = "/api/trial/property";
+constexpr char kRssiPath[] = "/api/trial/rssi";
+constexpr char kFactoryPath[] = "/api/trial/factory";
+
+/// Bodies a write refuses: an address past 16 bits, an empty text.
+constexpr std::string_view kTooBigBody = R"({"addr":65536,"value":1})";
+constexpr std::string_view kEmptyTextBody = R"({"addr":"","value":1})";
+
+/// A value with hexadecimal letters, and its property answer.
+constexpr std::uint16_t kLetterValue = 0xBEEF;
+constexpr std::string_view kLetterAnswer =
+    R"({"addr":5906,"value":48879,"hex":"0xBEEF"})";
+
+/// Parts of the answers: a DAB write, a fallback, -1.5 dBuV.
+constexpr std::string_view kDabBand = R"("band":"dab")";
+constexpr std::string_view kFallbackOn = R"("fallback":true)";
+constexpr std::int16_t kNegativeRssiQ8 = -384;
+constexpr std::string_view kNegativeDbuv = "-1.5";
 
 /// Answers.
 constexpr std::string_view kPropertyAnswer =

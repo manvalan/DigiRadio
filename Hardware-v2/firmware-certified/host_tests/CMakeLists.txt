@@ -1670,7 +1670,8 @@ target_link_libraries(property_address_tests
 add_test(NAME property_address_tests COMMAND property_address_tests)
 
 # The trial image: property commands on the service and the writes kept.
-add_executable(trial_writes_tests radio_core/trial_writes_tests.cpp)
+add_executable(trial_writes_tests radio_core/trial_writes_tests.cpp
+  radio_core/trial_desk_tests.cpp)
 target_include_directories(trial_writes_tests PRIVATE radio_core)
 target_link_libraries(trial_writes_tests
   PRIVATE radio_core GTest::gtest_main)
@@ -1844,6 +1845,7 @@ add_test(NAME property_settings_tests COMMAND property_settings_tests)
 add_executable(post_boot_tests
   radio_core/post_boot_plan_tests.cpp
   radio_core/post_boot_configurator_tests.cpp
+  radio_core/post_boot_writes_tests.cpp
   radio_core/boot_configuration_tests.cpp)
 target_include_directories(post_boot_tests PRIVATE radio_core)
 target_link_libraries(post_boot_tests PRIVATE radio_core GTest::gtest_main)
@@ -2501,7 +2503,8 @@ add_test(NAME release_routes_tests COMMAND release_routes_tests)
 
 # The trial image: queries, bodies and answers of its routes.
 add_executable(trial_codec_tests net_api/trial_codec_tests.cpp
-  net_api/trial_endpoints_tests.cpp)
+  net_api/trial_endpoints_tests.cpp net_api/trial_gate_tests.cpp
+  net_api/trial_answer_tests.cpp)
 target_include_directories(trial_codec_tests PRIVATE net_api)
 target_link_libraries(trial_codec_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME trial_codec_tests COMMAND trial_codec_tests)

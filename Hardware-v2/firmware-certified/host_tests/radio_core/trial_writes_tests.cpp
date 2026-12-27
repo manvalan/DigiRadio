@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF13-8E04-1E20-237E
+// uses-cert: stamp-file GOLD ACCE-7A9D-CB6E-04F3
 /// @file
 /// Host tests of the property commands of the trial image on the radio
 /// service: the chip's answer reaches the caller, and the writes it took
@@ -15,57 +15,11 @@
 #include "radio/trial_constants.hpp"
 #include "radio/trial_overrides.hpp"
 #include "service_rig.hpp"
+#include "trial_rig.hpp"
 #include "trial_test_constants.hpp"
 
-namespace {
-
-/// The write of a word to a free address.
-// uses-cert: stamp GOLD 08B8-9C22-E487-6200
-radio::RadioCommand writeOf(std::uint16_t address, std::uint16_t word)
-{
-    return radio::command::ChipProperty{radio::command::WriteProperty{
-        radio::PropertyAddress::writable(address).value(),
-        radio::PropertyWord(word)}};
-}
-
-/// A radio service with the writes of the trial and a chip that keeps the
-/// properties written to it.
-// uses-cert: stamp GOLD 7808-3AC6-CB3B-D66F
-struct TrialRig {
-    /// Builds the service and hands the register to its chip.
-    // uses-cert: stamp GOLD D615-3103-7C35-A114
-    TrialRig() { radio.chip.replies().air().properties = &chip; }
-
-    /// Tunes the band after forgetting the values written so far.
-    // uses-cert: stamp GOLD 24FB-77F9-272F-7960
-    void tune(radio::Band band) { radio_test::tuneAfresh(radio, chip, band); }
-
-    /// Writes the free address with this word.
-    // uses-cert: stamp GOLD C282-003E-410D-1B5A
-    radio::CommandStatus write(std::uint16_t word)
-    {
-        return radio.service.handle(
-            writeOf(trial_test::kFreeAddress, word));
-    }
-
-    /// The value of the free address written since the last tune.
-    // uses-cert: stamp GOLD A194-E974-456E-59BB
-    [[nodiscard]] std::optional<std::uint16_t> written() const
-    {
-        return chip.valueOf(trial_test::kFreeAddress);
-    }
-
-    /// The writes the trial keeps.
-    radio::TrialOverrides overrides;
-    /// The service and its fake chip.
-    radio_test::ServiceRig radio{radio_test::StoreSetup::Good,
-                                 radio::SourcePriority::InternalFirst,
-                                 &overrides};
-    /// What the chip holds.
-    radio_test::FakePropertyRegister chip;
-};
-
-}  // namespace
+using trial_test::TrialRig;
+using trial_test::writeOf;
 
 /// A write in FM is in the chip, and again after FM, DAB and FM.
 // uses-cert: stamp GOLD E885-AF1D-D35A-A8A9
