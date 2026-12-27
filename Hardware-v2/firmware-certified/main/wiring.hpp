@@ -444,7 +444,7 @@ struct BleSide {
 };
 
 /// The whole board; it lives in the frame of the parking entry point.
-// uses-cert: stamp GOLD 62C2-1DBF-C48B-7959
+// uses-cert: stamp GOLD 3AF1-3D0C-7ED1-1F41
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
