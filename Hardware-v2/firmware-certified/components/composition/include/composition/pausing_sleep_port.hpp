@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3EC2-1F1B-A35D-14F1
+// uses-cert: stamp-file GOLD 52BE-9F6C-6BE5-7CFD
 /// @file
 /// The light sleep over the chip and the pauses of the two radio stacks
 /// (tasto-lungo-sonno.md, P7b and conditions 1, 3 and 4 of the Architetto).
@@ -29,18 +29,19 @@ struct PausingSleepParts {
     const boot::IBootStateQuery& image;
 };
 
-/// Quiets the chip, then waits for BLE and for the network to pause, each
-/// within its own time. Comes back by a restart, and only on a confirmed
+/// Waits for BLE and for the network to pause, each within its own time,
+/// then quiets the chip. Comes back by a restart, and only on a confirmed
 /// image read at that moment; on any other image it restarts nothing and
 /// resumes both stacks.
-// uses-cert: stamp GOLD 5B66-879A-E46D-C7B8
+// uses-cert: stamp GOLD 6101-6F74-BB1B-1D1C
 class PausingSleepPort final : public platform::ISleepPort {
 public:
     /// Takes the parts; touches nothing.
     explicit PausingSleepPort(const PausingSleepParts& parts) noexcept;
 
-    /// The chip first, so that the waits never starve the watchdog; then
-    /// BLE, then the network. A pause that does not come is a Timeout.
+    /// BLE, then the network, then the chip: the task stays watched while
+    /// it waits, so a pause that blocks resets the board. A pause that does
+    /// not come is a Timeout.
     [[nodiscard]] platform::PlatformStatus prepare() override;
 
     /// The sleep of the chip.

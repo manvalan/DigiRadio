@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EA1-9FC9-33F4-C82B
+// uses-cert: stamp-file GOLD 78EC-12D9-1A1F-2923
 /// @file
 /// ESP-IDF calls of the light sleep.
 
@@ -80,18 +80,15 @@ platform::WakeCause causeOf(std::uint32_t causes) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 30D6-5B5C-8DE2-C187
+// uses-cert: stamp GOLD B770-BF6C-05C3-B844
 platform::PlatformStatus IdfChipSleep::quiet()
 {
-    watched_ = esp_task_wdt_status(nullptr) == ESP_OK ? Watched::Yes
-                                                      : Watched::No;
-    const platform::PlatformStatus unwatched =
-        watched_ == Watched::Yes ? checked(esp_task_wdt_delete(nullptr))
-                                 : platform::PlatformStatus{};
-    return unwatched.and_then(holdAnalogLow).and_then(armWakes);
+    return holdAnalogLow().and_then(armWakes).and_then([this] {
+        return unwatch();
+    });
 }
 
-// uses-cert: stamp GOLD BA3E-1FEA-9F85-9276
+// uses-cert: stamp GOLD CA45-BB63-6A61-1A29
 platform::WakeCause IdfChipSleep::sleep(const platform::SleepRequest& request)
 {
     // Disabling a timer that was never enabled only says so: ignored.
@@ -107,25 +104,25 @@ platform::WakeCause IdfChipSleep::sleep(const platform::SleepRequest& request)
     return causeOf(esp_sleep_get_wakeup_causes());
 }
 
-// uses-cert: stamp GOLD 1769-FDA5-F327-8E14
+// uses-cert: stamp GOLD 14B8-0453-B43D-73F4
 platform::PlatformStatus IdfChipSleep::wake()
 {
     // Every step is tried even after a failure: a hold left on would keep
     // ENABLE_ANALOG low through the restart.
+    const platform::PlatformStatus watched = rewatch();
     const platform::PlatformStatus disarmed = disarmWakes();
     const platform::PlatformStatus released = releaseAnalogLow();
-    const platform::PlatformStatus watched = rewatch();
-    return disarmed.and_then([&released] { return released; })
-        .and_then([&watched] { return watched; });
+    return watched.and_then([&disarmed] { return disarmed; })
+        .and_then([&released] { return released; });
 }
 
-// uses-cert: stamp GOLD 57D4-5C0A-E9C0-7BA2
+// uses-cert: stamp GOLD D612-2CE6-1DDA-99AB
 void IdfChipSleep::restart()
 {
     esp_restart();
 }
 
-// uses-cert: stamp GOLD 40F3-E7B3-F167-67F2
+// uses-cert: stamp GOLD BB6B-D587-3042-F085
 platform::PlatformStatus IdfChipSleep::armWakes() noexcept
 {
     return checked(gpio_wakeup_enable(pinOf(platform::kPinBootButton),
@@ -137,7 +134,7 @@ platform::PlatformStatus IdfChipSleep::armWakes() noexcept
         .and_then([] { return checked(esp_sleep_enable_gpio_wakeup()); });
 }
 
-// uses-cert: stamp GOLD F78D-2CB2-3641-CC70
+// uses-cert: stamp GOLD B9AD-71A4-BA72-7232
 platform::PlatformStatus IdfChipSleep::disarmWakes() noexcept
 {
     static_cast<void>(esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_GPIO));
@@ -148,7 +145,19 @@ platform::PlatformStatus IdfChipSleep::disarmWakes() noexcept
         });
 }
 
-// uses-cert: stamp GOLD 67EA-6850-7742-55CE
+// uses-cert: stamp GOLD F2DF-9FFA-B6CE-B640
+platform::PlatformStatus IdfChipSleep::unwatch() noexcept
+{
+    // A task that is not subscribed answers NOT_FOUND: nothing to undo.
+    if (esp_task_wdt_status(nullptr) != ESP_OK) {
+        watched_ = Watched::No;
+        return {};
+    }
+    watched_ = Watched::Yes;
+    return checked(esp_task_wdt_delete(nullptr));
+}
+
+// uses-cert: stamp GOLD 6BA9-9A48-C339-ED5C
 platform::PlatformStatus IdfChipSleep::rewatch() noexcept
 {
     const Watched was = watched_;

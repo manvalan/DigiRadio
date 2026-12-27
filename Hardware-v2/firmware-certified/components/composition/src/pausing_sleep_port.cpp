@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D757-E478-C9FA-DA92
+// uses-cert: stamp-file GOLD 028B-66B7-3505-19A8
 /// @file
 /// Order of the prepare and the way back of the light sleep.
 #include "composition/pausing_sleep_port.hpp"
@@ -9,30 +9,30 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD C90A-4FB2-22E4-84C9
+// uses-cert: stamp GOLD 5A80-4F09-A7C3-BE37
 PausingSleepPort::PausingSleepPort(const PausingSleepParts& parts) noexcept
     : parts_{parts}
 {
 }
 
-// uses-cert: stamp GOLD 6AD9-9DAB-D1DD-AD03
+// uses-cert: stamp GOLD 55E0-6370-41A6-4AA8
 platform::PlatformStatus PausingSleepPort::prepare()
 {
-    return parts_.chip.quiet()
-        .and_then([this] { return pause(parts_.ble, power::kBlePauseWait); })
+    return pause(parts_.ble, power::kBlePauseWait)
         .and_then([this] {
             return pause(parts_.network, power::kNetworkPauseWait);
-        });
+        })
+        .and_then([this] { return parts_.chip.quiet(); });
 }
 
-// uses-cert: stamp GOLD 75EE-63AC-8B64-1FA7
+// uses-cert: stamp GOLD 704D-F2CA-A065-B214
 platform::WakeCause PausingSleepPort::sleep(
     const platform::SleepRequest& request)
 {
     return parts_.chip.sleep(request);
 }
 
-// uses-cert: stamp GOLD A190-3197-B305-C27D
+// uses-cert: stamp GOLD 4242-51FD-24A7-4583
 platform::PlatformStatus PausingSleepPort::resume()
 {
     const platform::PlatformStatus woken = parts_.chip.wake();
@@ -40,7 +40,7 @@ platform::PlatformStatus PausingSleepPort::resume()
     return woken;
 }
 
-// uses-cert: stamp GOLD F551-EF2C-B479-AC2D
+// uses-cert: stamp GOLD 7762-7874-BBE0-5BA9
 void PausingSleepPort::restart()
 {
     // The wake decides nothing here: the coordinator restarts anyway.
@@ -48,7 +48,7 @@ void PausingSleepPort::restart()
     comeBack();
 }
 
-// uses-cert: stamp GOLD 6331-6CA6-F7E9-F41B
+// uses-cert: stamp GOLD E759-5F28-8B19-685B
 platform::PlatformStatus PausingSleepPort::pause(
     platform::IRadioPause& stack, core::Delay<core::ms> wait)
 {
@@ -64,7 +64,7 @@ platform::PlatformStatus PausingSleepPort::pause(
     return {};
 }
 
-// uses-cert: stamp GOLD 674A-9A0D-79E4-C464
+// uses-cert: stamp GOLD 58D4-42A5-9516-8132
 void PausingSleepPort::comeBack()
 {
     if (parts_.image.runningState() == boot::BootImageState::Valid) {
