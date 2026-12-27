@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E04-97CD-8EA0-5772
+// uses-cert: stamp-file GOLD 7AF1-7AC3-4DC9-8A6A
 /// @file
 /// The DAB tuner.
 
@@ -52,13 +52,13 @@ RadioResult<DabSignal> measureDab(TunerLink& link, StcAck ack)
         .and_then(parseDigradStatus);
 }
 
-/// Reads the list into buffer and parses it.
-// uses-cert: stamp GOLD 55CD-4FE8-E5F4-5AC2
-RadioResult<ServiceList> readList(TunerLink& link,
-                                  std::span<std::uint8_t> buffer)
+/// Reads the list into buffer and parses it into list.
+// uses-cert: stamp GOLD 2863-BFC0-7DF5-8D9B
+RadioStatus readList(TunerLink& link, std::span<std::uint8_t> buffer,
+                     ServiceList& list)
 {
-    return link.read(buffer).and_then([](const SiReply& reply) {
-        return parseServiceList(reply.payload());
+    return link.read(buffer).and_then([&](const SiReply& reply) {
+        return parseServiceList(reply.payload(), list);
     });
 }
 
@@ -125,20 +125,25 @@ std::optional<DabSignal> DabTuner::signal() const noexcept
     return signal_;
 }
 
-// uses-cert: stamp GOLD EFEF-78B9-F2C5-4BD8
+// uses-cert: stamp GOLD EBF2-320D-D1F7-5792
 RadioStatus DabTuner::loadServiceList()
 {
     list_.reset();
-    return link_.requireBand()
-        .and_then([&] {
-            return listSizeOf(link_,
-                              std::span(reply_).first(kListSizeReplyBytes));
-        })
-        .and_then([&](std::size_t size) {
-            return readList(link_,
-                            std::span(reply_).first(kStcReplyBytes + size));
-        })
-        .transform([&](const ServiceList& read) { list_ = read; });
+    const RadioStatus loaded =
+        link_.requireBand()
+            .and_then([&] {
+                return listSizeOf(
+                    link_, std::span(reply_).first(kListSizeReplyBytes));
+            })
+            .and_then([&](std::size_t size) {
+                return readList(
+                    link_, std::span(reply_).first(kStcReplyBytes + size),
+                    list_.emplace());
+            });
+    if (!loaded) {
+        list_.reset();
+    }
+    return loaded;
 }
 
 // uses-cert: stamp GOLD 5736-7634-1D1D-A1B7

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6766-C723-69A4-A3D3
+// uses-cert: stamp-file GOLD 50D6-2142-F64B-B5ED
 /// @file
 /// Tunes the DAB band and keeps what the chip says about the ensemble.
 #pragma once
@@ -25,10 +25,10 @@ namespace radio {
 /// DAB side of the chip. Needs the DAB application booted: otherwise every
 /// command fails with NotBooted or WrongBand without using the bus.
 /// It holds about 4 KB (reply buffer and service list): keep it static,
-/// never on a task stack. serviceList() lends the list it keeps;
-/// loadServiceList() moves a ServiceList (about 3 KB) over the stack: give
-/// the calling task at least 8 KB.
-// uses-cert: stamp GOLD F22C-7C83-6DA9-1CBF
+/// never on a task stack. loadServiceList() fills the list where the tuner
+/// keeps it and serviceList() lends it, so no ServiceList (about 3 KB)
+/// crosses the stack of the caller.
+// uses-cert: stamp GOLD 1490-35B3-C49D-EA10
 class DabTuner {
 public:
     /// The collaborators must outlive the tuner.
