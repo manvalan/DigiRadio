@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 864E-CD4F-B16D-841E
+// uses-cert: stamp-file GOLD 07CC-336F-07E3-7C5C
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
@@ -129,32 +129,61 @@ struct RigSettings {
     radio_test::FakeAntennaStore antennas;
 };
 
-/// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD 7283-4921-27C1-B2DB
-struct RadioStackRig {
-    /// The board.
-    RigBoard board;
-    /// Time and tasks.
-    RigSystem system;
+/// The records of the crystal.
+// uses-cert: stamp GOLD B33E-0C93-1FC8-3111
+struct RigRecords {
     /// Record of a calibration.
     radio_test::FakeXtalStore store;
     /// Legacy record of the EEPROM.
     radio_test::FakeLegacyXtal legacy;
+};
+
+/// What a test puts in place of the radio of the board.
+// uses-cert: stamp GOLD 802C-9AEB-FF16-3E1D
+struct RigRadio {
+    /// The chip on the bus; the gated device of the board when null.
+    platform::ISpiDevice* chip = nullptr;
+    /// The ports of the trial image; none as in a release.
+    radio_shell::RadioTrialPorts trial{};
+};
+
+/// Every seam of the radio, and the radio over them.
+// uses-cert: stamp GOLD 7646-8951-BBDA-BC10
+struct RadioStackRig {
+    /// The radio of the board, without the trial image.
+    RadioStackRig() = default;
+
+    /// The radio over the chip and the trial ports the test chose.
+    // uses-cert: stamp GOLD 73A5-57D9-6B30-8C79
+    explicit RadioStackRig(const RigRadio& chosen) : radio(chosen) {}
+
+    /// The board.
+    RigBoard board;
+    /// Time and tasks.
+    RigSystem system;
+    /// Records of the crystal.
+    RigRecords records;
     /// Settings kept over a restart.
     RigSettings settings;
     /// What the user listens to.
     radio_test::FakeRadioUse use;
+    /// The chip and the trial ports, as the test chose them.
+    RigRadio radio;
     /// What the stack takes from the board.
-    // uses-cert: stamp GOLD EA9E-B1DB-6845-C472
+    // uses-cert: stamp GOLD EE58-FA14-720E-46A2
     [[nodiscard]] radio_shell::RadioBoardSeams boardSeams()
     {
+        platform::ISpiDevice& chip =
+            radio.chip != nullptr ? *radio.chip : board.spi.device;
         return {board.analog,
                 board.rstb,
                 board.smode,
                 board.intb,
-                board.spi.device,
+                chip,
                 {board.flash, board.u3},
-                {{store, legacy}, settings.following, settings.antennas}};
+                {{records.store, records.legacy},
+                 settings.following,
+                 settings.antennas}};
     }
 
     /// Time and tasks of the stack.
@@ -166,7 +195,8 @@ struct RadioStackRig {
     }
 
     /// The unit under test.
-    radio_shell::RadioStack stack{boardSeams(), systemSeams()};
+    radio_shell::RadioStack stack{boardSeams(), systemSeams(), nullptr,
+                                  radio.trial};
 
     /// Turns the analog side on, as its owner would after a command.
     // uses-cert: stamp GOLD 724B-2CAE-B329-B36B

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 154F-51C1-C9EF-6703
+// uses-cert: stamp-file GOLD 1931-B0B5-B1A6-E41E
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -123,11 +123,12 @@ TEST(RadioStack, TheTaskEntryParksWhenTheLoopEnds)
 }
 
 /// The stack resolves the crystal from the records it is given.
-// uses-cert: stamp GOLD 0838-890E-6AA0-0501
+// uses-cert: stamp GOLD 3C06-4DDF-84F6-3A70
 TEST(RadioStack, StartsFromTheLegacyRecordItIsGiven)
 {
     RadioStackRig rig;
-    rig.legacy.held = radio::RecordRead::valid(radio_test::kRecordParams);
+    rig.records.legacy.held =
+        radio::RecordRead::valid(radio_test::kRecordParams);
     const auto stack = std::make_unique<radio_shell::RadioStack>(
         rig.boardSeams(), rig.systemSeams());
     const auto crystal = stack->health().health().crystal;

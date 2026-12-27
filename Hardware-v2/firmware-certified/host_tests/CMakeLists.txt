@@ -3523,7 +3523,7 @@ target_link_libraries(radio_health_bridge_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME radio_health_bridge_tests COMMAND radio_health_bridge_tests)
 
-foreach(radio_piece radio_stack)
+foreach(radio_piece radio_stack radio_stack_trial)
   add_executable(${radio_piece}_tests radio_shell/${radio_piece}_tests.cpp)
   target_include_directories(${radio_piece}_tests PRIVATE radio_core
     platform_core boot_shell)
