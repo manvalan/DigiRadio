@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E0D-9720-9C7E-38B5
+// uses-cert: stamp-file GOLD 47DD-7EE7-CA8D-2D0C
 // The release tool: the manifest it writes from a .bin.
 "use strict";
 const test = require("node:test");
@@ -373,7 +373,31 @@ test("a manifest above the limit of the tool is refused", () => {
   new RegExp(String(DR.limits.manifestToolBytes)));
 });
 
-// uses-cert: stamp GOLD EC25-4E85-E5E6-4542
+// The notes that make the manifest exactly the given number of bytes.
+// uses-cert: stamp GOLD F5C3-A242-2EBD-B153
+function notesFilling(bytes) {
+  const shortest = release(makeImage(), { notes: "n" });
+  assert.strictEqual(shortest.status, 0, shortest.errors);
+  const length = bytes - Buffer.byteLength(shortest.text) + 1;
+  return "n".repeat(length);
+}
+
+// uses-cert: stamp GOLD EF14-A9DF-14CF-A042
+test("a manifest of exactly the limit of the tool is written", () => {
+  const limit = DR.limits.manifestToolBytes;
+  const run = release(makeImage(), { notes: notesFilling(limit) });
+  assert.strictEqual(run.status, 0, run.errors);
+  assert.strictEqual(Buffer.byteLength(run.text), limit);
+});
+
+// uses-cert: stamp GOLD 3A7E-5B03-744C-97BD
+test("a manifest one byte above the limit of the tool is refused", () => {
+  const limit = DR.limits.manifestToolBytes;
+  refused(release(makeImage(), { notes: notesFilling(limit + 1) }),
+    new RegExp(String(limit)));
+});
+
+// uses-cert: stamp GOLD 663A-E66B-0F3C-FEC9
 test("a trial drops a released digest that leaves approved", () => {
   const previous = otherDigests(DR.limits.approvedEntries);
   const kept = afterPublished(makeImage(), ["--trial"],
@@ -390,7 +414,7 @@ test("a trial drops a released digest that leaves approved", () => {
 const withNotes = (bytes, name = "note-v1.3.0.txt") => release(makeImage(), {
   files: { [name]: bytes }, extra: ["--notes-file", `@${name}`] });
 
-// uses-cert: stamp GOLD 9835-82C2-F7C9-5F9A
+// uses-cert: stamp GOLD C4DB-D252-3972-E78D
 test("--notes-file names the whole notes and their sha", () => {
   const notes = Buffer.from("Tutte le note.\nàèìòù");
   const run = withNotes(notes);
@@ -401,7 +425,7 @@ test("--notes-file names the whole notes and their sha", () => {
   assert.strictEqual(manifest.notes_sha256, sha(notes));
 });
 
-// uses-cert: stamp GOLD ED5E-B2AA-B7A5-26E9
+// uses-cert: stamp GOLD E431-D829-1A34-FDCF
 test("notes too large, not UTF-8 or in another folder are refused", () => {
   refused(withNotes(Buffer.alloc(DR.limits.notesFileBytes + 1, 0x6e)),
     /note/);
@@ -412,7 +436,7 @@ test("notes too large, not UTF-8 or in another folder are refused", () => {
 });
 
 // The limits the tool and the page check are those of the radio's parser.
-// uses-cert: stamp GOLD 8DBB-E646-B46F-422B
+// uses-cert: stamp GOLD 994D-5244-5E51-5227
 test("the limits are those of release_constants.hpp", () => {
   const header = fs.readFileSync(path.join(__dirname,
     "../../components/net_api/include/api/release_constants.hpp"), "utf8");
