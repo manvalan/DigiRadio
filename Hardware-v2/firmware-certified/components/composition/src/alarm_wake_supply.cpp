@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91D9-AC2E-D56D-0D84
+// uses-cert: stamp-file GOLD 5288-7588-B3E7-AB99
 /// @file
 /// The power-on of an alarm and its giving back.
 
@@ -6,13 +6,13 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD D108-8D40-FBA8-87DC
+// uses-cert: stamp GOLD C2FF-D46B-D16A-BE71
 AlarmWakeSupply::AlarmWakeSupply(const WakeSupplyParts& parts) noexcept
     : parts_{parts}
 {
 }
 
-// uses-cert: stamp GOLD C256-4E29-EF31-360E
+// uses-cert: stamp GOLD 2F2F-80E0-B0B5-B90E
 svc::WakeSupplyState AlarmWakeSupply::state() const
 {
     const power::AnalogState domain =
@@ -25,7 +25,7 @@ svc::WakeSupplyState AlarmWakeSupply::state() const
         : svc::WakeSupplyState::Off;
 }
 
-// uses-cert: stamp GOLD 684A-DFF5-5A73-1042
+// uses-cert: stamp GOLD D670-7767-B84B-6807
 std::expected<void, svc::WakeSupplyRefusal> AlarmWakeSupply::mayPowerOn(
     core::Instant<core::ms> now) const
 {
@@ -40,7 +40,7 @@ std::expected<void, svc::WakeSupplyRefusal> AlarmWakeSupply::mayPowerOn(
                                : svc::WakeSupplyRefusal::Forbidden);
 }
 
-// uses-cert: stamp GOLD 1A85-8CD5-8BCA-FBE5
+// uses-cert: stamp GOLD AE07-13C5-9A90-65CF
 std::expected<void, svc::WakeSupplyError> AlarmWakeSupply::powerOn(
     core::Instant<core::ms> now)
 {
@@ -56,21 +56,29 @@ std::expected<void, svc::WakeSupplyError> AlarmWakeSupply::powerOn(
     return {};
 }
 
-// uses-cert: stamp GOLD 25FB-0BD6-50AD-F14B
+// uses-cert: stamp GOLD 76F0-2D8F-9A3A-F661
 std::expected<void, svc::WakeSupplyError> AlarmWakeSupply::release()
 {
-    const std::optional<platform::ExplicitCommand> token = owned_;
-    owned_.reset();
-    if (!token || !stillOurs(parts_.clock.now())) {
+    if (!owned_ || !stillOurs(parts_.clock.now())) {
+        owned_.reset();
         return {};
     }
-    if (!parts_.control.turnOff(*token)) {
+    // The token stays until the domain is off, so that a second release
+    // tries again (condition 11.1: the analog returns as it was).
+    if (!parts_.control.turnOff(*owned_)) {
         return std::unexpected(svc::WakeSupplyError::Failed);
     }
+    owned_.reset();
     return {};
 }
 
-// uses-cert: stamp GOLD 4C05-042E-C221-D8A6
+// uses-cert: stamp GOLD 06E2-F94F-92A6-BC9B
+void AlarmWakeSupply::handOver() noexcept
+{
+    owned_.reset();
+}
+
+// uses-cert: stamp GOLD 6056-45C9-8032-B41E
 bool AlarmWakeSupply::stillOurs(core::Instant<core::ms> now) const
 {
     // The origin changes only when the domain goes from off to on: another

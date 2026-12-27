@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B46-0DF0-52A2-7037
+// uses-cert: stamp-file GOLD 175A-5EAF-9CE1-9959
 /// @file
 /// The analog supply as the wake sequence of an alarm drives it: the policy
 /// of the power-on of an alarm, its token and the control of the domain.
@@ -37,7 +37,7 @@ struct WakeSupplyParts {
 /// same token; a domain already powered, or powered again since by somebody
 /// else, is never switched off. Only the services task calls powerOn and
 /// release; any task may call the queries.
-// uses-cert: stamp GOLD A5EA-66FE-33DD-619D
+// uses-cert: stamp GOLD F10A-17EC-3D72-C5AF
 class AlarmWakeSupply final : public svc::IWakeSupply {
 public:
     /// Takes the parts; touches nothing.
@@ -58,10 +58,16 @@ public:
         core::Instant<core::ms> now) override;
 
     /// Switches off the power-on kept here, if the domain is still the
-    /// one the alarm powered; otherwise touches nothing. The token is given
-    /// back either way. Failed when the control could not switch off.
+    /// one the alarm powered; otherwise touches nothing and gives the token
+    /// back. Failed when the control could not switch off: the token is
+    /// kept, so a later release tries again.
     [[nodiscard]] std::expected<void, svc::WakeSupplyError> release()
         override;
+
+    /// The radio the alarm woke is now the person's (TookOver): gives the
+    /// token back without touching the domain, so no release switches the
+    /// person's radio off. Becomes an override when the port has it (N6).
+    void handOver() noexcept;
 
 private:
     /// Whether the domain the alarm powered is still powered by it.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E0F-1BF3-A371-218E
+// uses-cert: stamp-file GOLD A5AE-AFE6-E529-AEE4
 /// @file
 /// Tests of the supply of the wake sequence over the real analog control.
 
@@ -181,4 +181,42 @@ TEST(AlarmWakeSupply, AFailedSwitchOffIsFailed)
     rig.analog.power.enable.failNext(platform::PlatformError::Driver);
 
     EXPECT_EQ(rig.supply.release().error(), svc::WakeSupplyError::Failed);
+}
+
+// uses-cert: stamp GOLD D54B-D647-6230-7425
+TEST(AlarmWakeSupply, AReleaseAfterAFailedSwitchOffTriesAgain)
+{
+    SupplyRig rig;
+    ASSERT_TRUE(rig.supply.powerOn(kAsked));
+    rig.analog.power.enable.failNext(platform::PlatformError::Driver);
+    ASSERT_FALSE(rig.supply.release());
+
+    EXPECT_TRUE(rig.supply.release());
+    EXPECT_EQ(rig.supply.state(), WakeSupplyState::Off);
+}
+
+// uses-cert: stamp GOLD E3A9-B88F-AD35-E9C1
+TEST(AlarmWakeSupply, AHandOverLeavesThePersonsRadioOn)
+{
+    SupplyRig rig;
+    ASSERT_TRUE(rig.supply.powerOn(kAsked));
+    rig.supply.handOver();
+
+    EXPECT_TRUE(rig.supply.release());
+    EXPECT_EQ(rig.supply.state(), WakeSupplyState::On);
+}
+
+// uses-cert: stamp GOLD ACFF-3D0C-9D03-F186
+TEST(AlarmWakeSupply, ADomainSettlingForAPersonStaysThePersons)
+{
+    SupplyRig rig;
+    rig.personOn();
+    rig.clock.at = kAsked;
+    ASSERT_EQ(rig.supply.state(), WakeSupplyState::Settling);
+
+    ASSERT_TRUE(rig.supply.powerOn(kAsked));
+    EXPECT_EQ(rig.analog.control.state(kAsked).lastOrigin,
+              power::PowerOrigin::Command);
+    EXPECT_TRUE(rig.supply.release());
+    EXPECT_EQ(rig.supply.state(), WakeSupplyState::Settling);
 }
