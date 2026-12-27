@@ -2011,6 +2011,9 @@ add_library(net_api
   ../components/net_api/src/sleep_endpoint.cpp
   ../components/net_api/src/local_minute.cpp
   ../components/net_api/src/alarms_endpoints.cpp
+  ../components/net_api/src/alarm_table_fault.cpp
+  ../components/net_api/src/alarm_table_codec.cpp
+  ../components/net_api/src/alarm_table_endpoint.cpp
   ../components/net_api/src/clock_codec.cpp
   ../components/net_api/src/clock_endpoint.cpp
   ../components/net_api/src/scan_views.cpp
@@ -2065,6 +2068,7 @@ add_library(net_api
   ../components/net_api/src/version_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
+  svc_alarms
   power_core dsp_core bt1058 recovery_core)
 
 add_executable(release_types_tests net_api/release_types_tests.cpp)
@@ -2461,6 +2465,16 @@ add_test(NAME sleep_endpoint_tests COMMAND sleep_endpoint_tests)
 add_executable(alarms_endpoint_tests net_api/alarms_endpoint_tests.cpp)
 target_link_libraries(alarms_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME alarms_endpoint_tests COMMAND alarms_endpoint_tests)
+
+add_executable(alarm_table_tests net_api/alarm_table_tests.cpp)
+target_link_libraries(alarm_table_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME alarm_table_tests COMMAND alarm_table_tests)
+add_executable(alarm_table_race_tests net_api/alarm_table_race_tests.cpp)
+target_link_libraries(alarm_table_race_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME alarm_table_race_tests COMMAND alarm_table_race_tests)
+add_executable(alarm_table_fault_tests net_api/alarm_table_fault_tests.cpp)
+target_link_libraries(alarm_table_fault_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME alarm_table_fault_tests COMMAND alarm_table_fault_tests)
 
 add_executable(clock_endpoint_tests net_api/clock_endpoint_tests.cpp)
 target_link_libraries(clock_endpoint_tests PRIVATE net_api GTest::gtest_main)
