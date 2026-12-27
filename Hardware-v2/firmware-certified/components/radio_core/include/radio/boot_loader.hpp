@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE25-0DC9-47FB-A05C
+// uses-cert: stamp-file GOLD 2182-6965-76B3-A72B
 /// @file
 /// Boot of the Si4684: reset, patch, application image and its
 /// configuration.
@@ -24,7 +24,7 @@ class RunningApplication;
 
 /// Brings the chip to the running application of one band. Any failure
 /// after the chip was touched leaves it held in reset.
-// uses-cert: stamp GOLD 18F4-7FA0-61AC-96BB
+// uses-cert: stamp GOLD 34ED-8C83-7637-93DE
 class BootLoader : public IBootStatus {
 public:
     /// The collaborators must outlive the loader. The source is asked for
@@ -39,6 +39,8 @@ public:
     /// chip that runs stays booted. Any later failure drives RSTB low and
     /// leaves the state Failed: ChipMute, CommandRejected, Timeout, Gpio,
     /// Bus, BadReply, NotBooted (bootloader still running) or WrongBand.
+    /// A failed run is run once more when the fallback of the ports says
+    /// the values of POWER_UP changed.
     [[nodiscard]] RadioStatus boot(Band band);
 
     /// Holds the chip in reset and forgets the boot: state Off. Uses no

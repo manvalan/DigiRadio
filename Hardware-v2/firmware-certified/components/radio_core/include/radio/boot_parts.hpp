@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2DB-4B34-5A74-39E0
+// uses-cert: stamp-file GOLD 8DC4-F64F-60CD-6A1B
 /// @file
 /// What a BootLoader is given and what it learns.
 #pragma once
@@ -10,6 +10,7 @@
 #include "platform/gpio_pin.hpp"
 #include "radio/band.hpp"
 #include "radio/image_source.hpp"
+#include "radio/power_up_fallback.hpp"
 #include "radio/post_boot_setup.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/time_seams.hpp"
@@ -17,7 +18,7 @@
 namespace radio {
 
 /// Lines and time the boot uses. All must outlive the loader.
-// uses-cert: stamp GOLD 715F-0BCA-24C9-10DA
+// uses-cert: stamp GOLD E222-7F7E-393B-7BF1
 struct BootPorts {
     /// Commands to the chip.
     SiTransport& transport;
@@ -29,6 +30,9 @@ struct BootPorts {
     const core::IMonotonicClock& clock;
     /// Configuration of the application that BOOT started.
     IPostBootSetup& setup;
+    /// Asked once when a boot fails. The release has none: a failed boot
+    /// is never run again.
+    IPowerUpFallback* fallback = nullptr;
 };
 
 /// Images the boot loads. All must outlive the loader.

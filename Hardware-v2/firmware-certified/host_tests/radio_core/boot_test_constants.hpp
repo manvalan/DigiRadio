@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5182-18DB-68EA-4A38
+// uses-cert: stamp-file GOLD ED27-65EB-CE90-B696
 /// @file
 /// Values that the boot host tests expect. Every image byte is synthetic.
 #pragma once
@@ -17,6 +17,9 @@ constexpr std::uint8_t kSeenBoot = 0x07;
 constexpr std::uint8_t kSeenPartInfo = 0x08;
 constexpr std::uint8_t kSeenSysState = 0x09;
 constexpr std::uint8_t kSeenSetProperty = 0x13;
+
+/// Place of IBIAS_RUN (ARG13) in the bytes of POWER_UP.
+constexpr std::size_t kPowerUpRunBiasAt = 13;
 
 /// Properties the plan sends for FM and for DAB.
 constexpr std::size_t kFmProperties = 20;
