@@ -28,7 +28,7 @@
       "gold": 4768
     },
     "function": {
-      "gold": 18574
+      "gold": 18575
     }
   },
   "failures": {},
@@ -799536,11 +799536,11 @@
       "language": "cpp",
       "lines": [
         2,
-        208
+        218
       ],
-      "sha256": "198a55e18a392832024eb571ba68d883d93c68c6c000682852f66f2067100665",
+      "sha256": "8c98693eb6e981e8bc4764c839154d2f2f3a88de69b631bc3a7a36315395cacc",
       "metrics": {
-        "length_lines": 188,
+        "length_lines": 198,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -799551,7 +799551,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "AEDD-DFFC-1D0D-A65F",
+      "stamp": "7624-EAEC-B5EB-8121",
       "children": [
         {
           "kind": "function",
@@ -800177,12 +800177,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST(AlarmTrigger,FiresAnAlarmAddedForTheCurrentMinute)",
+          "path": "host_tests/services/alarm_trigger_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            198,
+            206
+          ],
+          "sha256": "401f7226c87d35cedc84f28bf848d16bb0d65688009d1c077e21235a6f87242c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AEED-EF1C-C9B8-5735",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(AlarmTrigger,TellsAllTheAlarmsOfAJumpWithTheirMinutes)",
           "path": "host_tests/services/alarm_trigger_tests.cpp",
           "language": "cpp",
           "lines": [
-            199,
-            206
+            209,
+            216
           ],
           "sha256": "9320a7ac419be613c3fe5b37f5bddb8465008512ac8821cb4334a12ebef420df",
           "metrics": {
@@ -877510,5 +877545,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "9004-E533-0C32-FF69"
+  "certificate_id": "23B2-BE4B-6519-0063"
 }
