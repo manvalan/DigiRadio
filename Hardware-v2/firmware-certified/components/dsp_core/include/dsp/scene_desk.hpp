@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A215-7662-5E96-D834
+// uses-cert: stamp-file GOLD 86D6-64BA-53A6-C736
 /// @file
 /// Carries out the mixer, equalizer and output commands on the sound that
 /// plays. It is the one owner of that sound.
@@ -41,7 +41,7 @@ struct SceneDeskPorts {
 };
 
 /// Belongs to the task that owns the bus.
-// uses-cert: stamp GOLD E5C2-EDC1-FF51-3280
+// uses-cert: stamp GOLD E950-4028-F136-FE1D
 class SceneDesk {
 public:
     /// The factory sound: the radio scene, no correction, optical off.
@@ -108,12 +108,12 @@ private:
     };
 
     /// Where the strips come from.
-    // uses-cert: stamp GOLD B514-267D-82EA-CA3A
+    // uses-cert: stamp GOLD 6682-F39F-E14F-4228
     struct Origin {
         /// The scene last applied by name.
         std::optional<Named> named;
         /// What the start kept closed.
-        std::optional<WithheldInput> withheld;
+        std::optional<Withheld> withheld;
     };
 
     std::expected<void, DspError> apply(const EditScene& wanted);

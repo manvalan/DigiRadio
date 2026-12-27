@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CB9-51A6-B667-B2BB
+// uses-cert: stamp-file GOLD FE60-C3CF-A1D3-2E31
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -342,7 +342,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 }  // namespace
 
 /// Builds the groups in dependency order; then binds what the health reads.
-// uses-cert: stamp GOLD FCE2-EF58-4FE6-59B7
+// uses-cert: stamp GOLD 4668-87A1-6AAD-B605
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -362,6 +362,7 @@ Board::Board()
     web.power.bindPreference(services.power.preference);
     web.power.bindListening(services.loop.listening.keeper, base.link.clock);
     web.members.bound.button.bind(services.loop.button.job);
+    web.members.bound.dsp.bind(services.audio.dsp.exchange.snapshot);
 }
 
 /// Initialises the NVS storage. It never erases: a storage that cannot start

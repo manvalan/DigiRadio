@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31B2-6E92-255D-53EB
+// uses-cert: stamp-file GOLD A875-9265-AAE5-0990
 /// @file
 /// What the start does with each refusal of the rules of a scene.
 
@@ -37,27 +37,42 @@ std::size_t openOf(const mixer::MixScene& scene)
 }  // namespace
 
 /// The input a refusal names is closed, the others are left.
-// uses-cert: stamp GOLD 1759-8146-E9CF-80DE
+// uses-cert: stamp GOLD 45F2-6F2E-F3E4-FE89
 TEST(StartAdmission, ClosesTheInputTheRefusalNames)
 {
     const auto next = mixer::afterRefusal(radioAndBluetooth(),
         mixer::scene::InputNotSelectable{dsp::MixerInput::Bluetooth});
 
     EXPECT_EQ(openOf(next.scene), 1U);
-    EXPECT_EQ(next.withheld, dsp::MixerInput::Bluetooth);
+    EXPECT_EQ(next.withheld, dsp::StartHold{dsp::MixerInput::Bluetooth});
     EXPECT_EQ(next.hearing, mixer::Hearing::SavedSource);
 }
 
 /// A refusal that names no input leaves nothing open and ends the asking.
-// uses-cert: stamp GOLD 371E-D358-9D50-9C29
+// uses-cert: stamp GOLD A924-C967-217D-B075
 TEST(StartAdmission, ClosesEveryInputOnAnyOtherRefusal)
 {
     const auto next = mixer::afterRefusal(
         radioAndBluetooth(), mixer::scene::OutputAlwaysOn{});
 
     EXPECT_EQ(openOf(next.scene), 0U);
-    EXPECT_EQ(next.withheld, dsp::MixerInput::Radio);
+    EXPECT_EQ(next.withheld, dsp::StartHold{dsp::SceneRefused{}});
     EXPECT_EQ(next.hearing, mixer::Hearing::Nothing);
+}
+
+/// The refusal of the whole scene is what is said, even after an input was
+/// closed: that input is no longer why nothing plays.
+// uses-cert: stamp GOLD C43B-B029-C4E0-C233
+TEST(StartAdmission, SaysTheSceneRefusedAfterAnInputWasClosed)
+{
+    const auto closed = mixer::afterRefusal(radioAndBluetooth(),
+        mixer::scene::InputNotSelectable{dsp::MixerInput::Bluetooth});
+
+    const auto next =
+        mixer::afterRefusal(closed, mixer::scene::OutputAlwaysOn{});
+
+    EXPECT_EQ(openOf(next.scene), 0U);
+    EXPECT_EQ(next.withheld, dsp::StartHold{dsp::SceneRefused{}});
 }
 
 /// Where nothing may be heard the saved source opens no input.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7616-9E08-5CB0-B63B
+// uses-cert: stamp-file GOLD F0DD-3E81-1B69-E545
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -342,6 +342,14 @@ TEST(HealthSectionsTest, RefusesTooManySections)
     EXPECT_EQ(refusal(pointersTo(full)), std::nullopt);
     const auto over = numberedSections(boot::kMaxHealthSections + 1);
     EXPECT_EQ(refusal(pointersTo(over)), boot::HealthSectionError::TooMany);
+}
+
+/// Thirteen sections, and the body limit that comes with them.
+// uses-cert: stamp GOLD CEA2-05FA-5260-9950
+TEST(HealthSectionsTest, TakesThirteenSections)
+{
+    EXPECT_EQ(boot::kMaxHealthSections, boot_test::kPinnedHealthSections);
+    EXPECT_EQ(boot::kMaxHealthBodyBytes, boot_test::kPinnedHealthBodyBytes);
 }
 
 /// Two sections of the same name would make a duplicate member.
