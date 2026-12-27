@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4679-472C-293A-204C
+// uses-cert: stamp-file GOLD BBA8-17E9-A200-2A22
 /// @file
 /// Reading of the DAB service list.
 
@@ -81,15 +81,14 @@ DabService serviceOf(Payload record) noexcept
     return service;
 }
 
-/// Reads count records from rest.
-// uses-cert: stamp GOLD 3A60-D924-17BE-475A
-RadioResult<ServiceList> readServices(Payload rest,
-                                      std::size_t count) noexcept
+/// Appends count records of rest to list.
+// uses-cert: stamp GOLD F6E5-2C7D-9A0A-A4DE
+RadioStatus readServices(Payload rest, std::size_t count,
+                         ServiceList& list) noexcept
 {
     if (count > kMaxDabServices) {
         return std::unexpected(RadioError::BadReply);
     }
-    ServiceList list;
     for (std::size_t index = 0; index < count; ++index) {
         const auto record = nextRecord(rest);
         if (!record) {
@@ -98,7 +97,7 @@ RadioResult<ServiceList> readServices(Payload rest,
         list.append(serviceOf(*record));
         rest = rest.subspan(record->size());
     }
-    return list;
+    return {};
 }
 
 }  // namespace
@@ -124,16 +123,16 @@ void ServiceList::append(const DabService& service) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 56B6-F7AF-669D-8E26
-RadioResult<ServiceList> parseServiceList(
-    std::span<const std::uint8_t> payload) noexcept
+// uses-cert: stamp GOLD 07CE-8CC9-D7A1-029A
+RadioStatus parseServiceList(std::span<const std::uint8_t> payload,
+                             ServiceList& list) noexcept
 {
     const auto bytes = listBytes(payload);
     if (!bytes) {
         return std::unexpected(bytes.error());
     }
     return readServices(bytes->subspan(kListHeaderBytes),
-                        (*bytes)[kListCountAt]);
+                        (*bytes)[kListCountAt], list);
 }
 
 }  // namespace radio
