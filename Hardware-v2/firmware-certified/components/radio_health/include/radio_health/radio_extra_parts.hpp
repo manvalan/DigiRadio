@@ -1,0 +1,35 @@
+// uses-cert: stamp-file GOLD 1630-A7A4-6048-EE8D
+/// @file
+/// The part "store" of the health group "radio_extra".
+#pragma once
+
+#include <optional>
+
+#include "boot/health_section.hpp"
+#include "radio/radio_health_source.hpp"
+
+namespace radio_health {
+
+/// The "store" part: the image store and the copy the images come from. It
+/// renders the health the radio last published, so a GET reaches neither
+/// the bus nor the radio task. Before the store is inspected it has no
+/// value, which the group writes as null.
+// uses-cert: stamp GOLD 6FF2-A684-8870-2DFF
+class StoreHealthSection final : public boot::IHealthSection {
+public:
+    /// Reads the source it is given, which must outlive the part.
+    explicit StoreHealthSection(
+        const radio::IRadioHealthSource& radio) noexcept;
+
+    /// Always "store".
+    [[nodiscard]] boot::SectionName name() const override;
+
+    /// The store object, nullopt while the store was not inspected.
+    [[nodiscard]] std::optional<boot::SectionValue> renderValue()
+        const override;
+
+private:
+    const radio::IRadioHealthSource& radio_;
+};
+
+}  // namespace radio_health

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EED8-873C-117F-E8B6
+// uses-cert: stamp-file GOLD 629F-2718-7AE1-3363
 /// @file
 /// Tests of the "xtal" member and of the room it takes in the card.
 
@@ -8,27 +8,8 @@
 #include "boot/health_section_constants.hpp"
 #include "radio_health/health_member.hpp"
 #include "radio_health/xtal_member.hpp"
+#include "longest_radio_health.hpp"
 #include "xtal_member_values.hpp"
-
-namespace {
-
-/// A powered DAB radio with every value at its longest.
-// uses-cert: stamp GOLD 9261-854C-DD0F-1353
-radio::RadioHealth fullestRadio()
-{
-    radio::RadioHealth health{};
-    health.analog = radio::AnalogSupply::On;
-    health.chip = radio_health_test::kLongestBoot;
-    health.dab = radio::DabSignal{};
-    health.lastError = radio::RadioError::ImageCorrupt;
-    health.images = radio::ImagesReport{radio::SourceChoice::internal(
-        radio::FallbackReason::Priority)};
-    health.images->store.state = radio::StoreState::CrcBad;
-    health.crystal = radio_health_test::kBrokenCrystal;
-    return health;
-}
-
-}  // namespace
 
 // uses-cert: stamp GOLD 1088-77E1-CE94-D551
 TEST(XtalMember, TellsTheValuesTheOriginAndTheRecords)
@@ -48,9 +29,12 @@ TEST(XtalMember, IsShownWithTheAnalogSideOff)
                   radio_health_test::kEepromJson + "}");
 }
 
-// uses-cert: stamp GOLD 95DE-EA41-D8DA-01CB
+/// The whole radio object at its longest, the crystal and a DAB error
+/// included, stays within a section now that the store is not in it.
+// uses-cert: stamp GOLD B987-B65A-94EB-7381
 TEST(XtalMember, KeepsTheWholeRadioObjectWithinTheCard)
 {
-    const auto member = radio_health::renderRadioMember(fullestRadio());
+    const auto member =
+        radio_health::renderRadioMember(radio_health_test::longestRadio());
     EXPECT_LE(member.size(), boot::kMaxHealthSectionBytes);
 }

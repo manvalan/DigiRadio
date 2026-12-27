@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F187-347F-2FA2-B48F
+// uses-cert: stamp-file GOLD 40E4-C454-67E5-C05F
 /// @file
 /// Limits of a health section composed of parts, and the share of each part.
 #pragma once
@@ -52,6 +52,16 @@ constexpr std::size_t kWebRadioPartBytes = 180;
 /// Share of the part "phone_audio".
 constexpr std::size_t kPhoneAudioPartBytes = 140;
 
+/// Share of the part "store" of "radio_extra": its longest member, a store
+/// with a bad CRC, the internal copy with its reason, the outcome of the
+/// copy and three images of the largest size, is 265 bytes.
+constexpr std::size_t kStorePartBytes = 270;
+
+/// Share of the part "scan" of "radio_extra": its longest member, every
+/// number at the most digits and a fault with the longest error, is 160
+/// bytes.
+constexpr std::size_t kScanPartBytes = 170;
+
 /// Shares of the planned parts. A part with another name gets an equal
 /// share of its group.
 constexpr auto kHealthPartQuotas = std::to_array<HealthPartQuota>({
@@ -65,6 +75,8 @@ constexpr auto kHealthPartQuotas = std::to_array<HealthPartQuota>({
     {"i2s", kI2sPartBytes},
     {"web_radio", kWebRadioPartBytes},
     {"phone_audio", kPhoneAudioPartBytes},
+    {"store", kStorePartBytes},
+    {"scan", kScanPartBytes},
 });
 
 // The planned groups must fit in one section: the shares, a comma between
@@ -75,6 +87,12 @@ static_assert(kStationsPartBytes + kPlaybackPartBytes + kSourcePartBytes +
               kMaxHealthSectionBytes);
 static_assert(kI2sPartBytes + kWebRadioPartBytes + kPhoneAudioPartBytes +
                   2 + 2 <=
+              kMaxHealthSectionBytes);
+
+// The group "radio_extra" must fit in one section: its two parts, the
+// comma and the two braces. The crystal (104 bytes at its longest) stays in
+// the radio object: with it the three parts would take 533 bytes.
+static_assert(kStorePartBytes + kScanPartBytes + 1 + 2 <=
               kMaxHealthSectionBytes);
 
 }  // namespace boot

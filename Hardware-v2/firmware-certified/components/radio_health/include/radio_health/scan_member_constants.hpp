@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34B2-A377-5A82-D841
+// uses-cert: stamp-file GOLD 60BA-D0D6-E902-0B38
 /// @file
 /// Names of the members and values of the "scan" object.
 #pragma once
@@ -8,7 +8,7 @@
 
 namespace radio_health {
 
-/// Name of the section, the member of the health card.
+/// Name of the part of "radio_extra" that holds the last scan.
 constexpr char kScanSectionName[] = "scan";
 
 /// Members: the state, what ran, how long it took and whether the lists

@@ -1775,7 +1775,8 @@ add_library(radio_health
   ../components/radio_health/src/mirrored_health.cpp
   ../components/radio_health/src/radio_health_bridge.cpp
   ../components/radio_health/src/rds_health_section.cpp
-  ../components/radio_health/src/scan_health_section.cpp)
+  ../components/radio_health/src/scan_health_section.cpp
+  ../components/radio_health/src/radio_extra_parts.cpp)
 target_include_directories(radio_health PUBLIC
   ../components/radio_health/include)
 target_link_libraries(radio_health PUBLIC boot_core radio_core)
@@ -1803,6 +1804,25 @@ target_include_directories(radio_health_section_tests PRIVATE radio_core)
 target_link_libraries(radio_health_section_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME radio_health_section_tests COMMAND radio_health_section_tests)
+
+add_executable(radio_extra_parts_tests
+  radio_health/radio_extra_parts_tests.cpp)
+target_include_directories(radio_extra_parts_tests PRIVATE radio_core)
+target_link_libraries(radio_extra_parts_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME radio_extra_parts_tests COMMAND radio_extra_parts_tests)
+
+# The health group "radio_extra" that main/ builds.
+add_executable(radio_extra_group_tests
+  main_glue/radio_extra_group_tests.cpp
+  ../main/radio_extra_member.cpp
+  ../components/composition/src/late_health_part.cpp)
+target_include_directories(radio_extra_group_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/radio_core ../main
+  ../components/composition/include)
+target_link_libraries(radio_extra_group_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME radio_extra_group_tests COMMAND radio_extra_group_tests)
 
 add_executable(boot_state_tests radio_core/boot_state_tests.cpp)
 target_link_libraries(boot_state_tests PRIVATE radio_core GTest::gtest_main)

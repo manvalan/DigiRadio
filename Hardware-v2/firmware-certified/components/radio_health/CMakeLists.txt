@@ -6,5 +6,6 @@ idf_component_register(
          "src/mirrored_health.cpp"
          "src/radio_health_bridge.cpp"
          "src/rds_health_section.cpp" "src/scan_health_section.cpp"
+         "src/radio_extra_parts.cpp"
     INCLUDE_DIRS "include"
     REQUIRES boot_core radio_core)

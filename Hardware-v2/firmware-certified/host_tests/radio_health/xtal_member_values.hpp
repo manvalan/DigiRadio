@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BDB-57F1-AEC1-6DCE
+// uses-cert: stamp-file GOLD 4BA4-CA7A-4D77-A4E5
 /// @file
 /// Values of the tests of the "xtal" member.
 #pragma once
@@ -22,10 +22,5 @@ constexpr char kEepromJson[] =
 constexpr radio::ResolvedCrystal kBrokenCrystal{
     radio::kDefaultPowerUp, radio::CrystalOrigin::Default,
     radio::RecordState::Unreadable, radio::RecordState::Unreadable};
-
-/// A booted DAB chip that took long to boot.
-constexpr radio::RadioBoot kLongestBoot{radio::Band::Dab,
-                                        radio::ChipRun::NotBooted,
-                                        core::Delay<core::ms>{UINT32_MAX}};
 
 }  // namespace radio_health_test

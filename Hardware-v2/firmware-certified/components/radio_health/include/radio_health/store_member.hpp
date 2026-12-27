@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 977E-632C-AFDE-B2A3
+// uses-cert: stamp-file GOLD F345-541D-036D-60F9
 /// @file
-/// The "store" member of the radio object, written from the store report.
+/// The "store" part of "radio_extra", written from the store report.
 #pragma once
 
 #include <string>
