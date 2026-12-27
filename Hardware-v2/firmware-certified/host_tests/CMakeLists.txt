@@ -1651,6 +1651,13 @@ target_include_directories(si_command_tests PRIVATE radio_core)
 target_link_libraries(si_command_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_command_tests COMMAND si_command_tests)
 
+# The bytes of the release, before and after the trial image code.
+add_executable(release_bytes_tests radio_core/release_bytes_tests.cpp)
+target_include_directories(release_bytes_tests PRIVATE radio_core)
+target_link_libraries(release_bytes_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME release_bytes_tests COMMAND release_bytes_tests)
+
 
 
 
@@ -2466,6 +2473,11 @@ add_test(NAME route_table_tests COMMAND route_table_tests)
 add_executable(route_inventory_tests net_api/route_inventory_tests.cpp)
 target_link_libraries(route_inventory_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME route_inventory_tests COMMAND route_inventory_tests)
+
+# The release composes no route of the trial image.
+add_executable(release_routes_tests net_api/release_routes_tests.cpp)
+target_link_libraries(release_routes_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME release_routes_tests COMMAND release_routes_tests)
 
 add_library(net_shell_logic
   ../components/net_shell/src/api_server.cpp
