@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8119-B1FE-9588-A228
+// uses-cert: stamp-file GOLD E713-CA0F-4ED3-55CB
 /// @file
 /// The button after the boot, as one step of the services loop.
 #pragma once
@@ -15,15 +15,24 @@
 
 namespace button {
 
+/// What the job acts through. All of it outlives the job.
+// uses-cert: stamp GOLD 39E7-4735-4EA6-C9BF
+struct ButtonJobPorts {
+    /// The edges of the button.
+    IEdgeSource& edges;
+    /// The on and off of a touch.
+    PowerToggle& toggle;
+};
+
 /// Arms the edge source once the boot is complete, the recovery window is
 /// over and the button reads released, then turns every touch into the
 /// toggle. After lost edges it waits for a released button with no edge for
 /// a whole round, so it never makes up a gesture.
-// uses-cert: stamp GOLD 96DC-84A6-70A4-00FB
+// uses-cert: stamp GOLD 42A0-7081-6C9F-1451
 class ButtonJob final : public core::IPeriodic, public IButtonReport {
 public:
-    /// Both must outlive the job.
-    ButtonJob(IEdgeSource& edges, PowerToggle& toggle) noexcept;
+    /// Takes the ports; touches nothing.
+    explicit ButtonJob(const ButtonJobPorts& ports) noexcept;
 
     /// The boot is complete: from now the job may arm over the key, which
     /// must outlive it.
@@ -67,8 +76,7 @@ private:
     /// Counts a batch with lost edges.
     void count(Overflow overflow) noexcept;
 
-    IEdgeSource& edges_;
-    PowerToggle& toggle_;
+    ButtonJobPorts ports_;
     std::atomic<const boot::IButton*> key_{nullptr};
     GestureReader reader_;
     std::atomic<Phase> phase_{Phase::Unarmed};

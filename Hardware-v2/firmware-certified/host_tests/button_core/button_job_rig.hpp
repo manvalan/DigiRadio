@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 96E6-C177-38FC-9204
+// uses-cert: stamp-file GOLD E7CB-333E-D823-9E7B
 /// @file
 /// The job over the fake toggle, a key the test holds and a source that is
 /// the real ring with the test as its interrupt.
@@ -69,14 +69,14 @@ private:
 };
 
 /// The job over its fakes.
-// uses-cert: stamp GOLD 770E-01F6-3700-68AC
+// uses-cert: stamp GOLD 1B90-FA4B-9AAD-64F2
 struct JobRig : ToggleRig {
     /// The pin.
     FakeKey key{};
     /// The edges.
     FakeEdges edges{};
     /// The job under test.
-    button::ButtonJob job{edges, toggle};
+    button::ButtonJob job{{edges, toggle}};
 
     /// One round of the loop at that time.
     // uses-cert: stamp GOLD 0442-C798-9CDF-C670

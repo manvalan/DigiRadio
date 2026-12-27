@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 556B-D6EA-01D3-0E04
+// uses-cert: stamp-file GOLD A605-D901-0E70-820D
 /// @file
 /// The BOOT button after the boot: its interrupt, the toggle and the step of
 /// the services loop.
@@ -31,7 +31,7 @@ struct ButtonSources {
 
 /// The button over the stop and the start of a person. Building it touches
 /// nothing; the job arms only after ButtonJob::start.
-// uses-cert: stamp GOLD F7E8-BE60-CBDC-EF25
+// uses-cert: stamp GOLD 19D2-4D0B-DE87-9DB3
 struct ButtonSide {
     /// Builds it over what a touch acts through, which must outlive it.
     // uses-cert: stamp GOLD 1E38-8CAC-75E2-ABC2
@@ -51,7 +51,7 @@ struct ButtonSide {
     /// What a touch does.
     button::PowerToggle toggle;
     /// The step of the loop.
-    button::ButtonJob job{edges, toggle};
+    button::ButtonJob job{{edges, toggle}};
 };
 
 }  // namespace firmware
