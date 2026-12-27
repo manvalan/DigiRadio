@@ -19,16 +19,18 @@
     "silver",
     "bronze"
   ],
-  "level": "gold",
+  "level": "none",
   "summary": {
     "module": {
-      "gold": 4186
+      "gold": 4185,
+      "none": 1
     },
     "class": {
       "gold": 4756
     },
     "function": {
-      "gold": 18497
+      "gold": 18496,
+      "none": 1
     }
   },
   "failures": {},
@@ -595486,11 +595488,11 @@
       "language": "cpp",
       "lines": [
         2,
-        118
+        123
       ],
-      "sha256": "64117499f2b4433cff73250a35c9b08725673c1ae1141e5be1e9d98cf2736b52",
+      "sha256": "b882bfb745872dfc288b9c3b4cf9f09f2e6da2bc956f7fa72730e72d814c663e",
       "metrics": {
-        "length_lines": 110,
+        "length_lines": 115,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -595499,9 +595501,9 @@
       },
       "violations": [],
       "score": 100,
-      "level": "gold",
-      "certified": true,
-      "stamp": "1365-0BAF-CF8C-0535",
+      "level": "none",
+      "certified": false,
+      "stamp": "5649-6B0C-9E35-CCB2",
       "children": [
         {
           "kind": "function",
@@ -595720,13 +595722,13 @@
           "language": "cpp",
           "lines": [
             98,
-            118
+            123
           ],
-          "sha256": "53cd149894046b9875e19d4e4c515b4e0a1b5cb994c04618c845063dddb96c87",
+          "sha256": "2310ef296c6ffe58e30f8682ff25452f65afbe59ebae0066663f0e2cd813734f",
           "metrics": {
-            "cyclomatic_complexity": 4,
+            "cyclomatic_complexity": 5,
             "parameter_count": 2,
-            "length_lines": 21,
+            "length_lines": 26,
             "max_line_width": 74,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -595734,18 +595736,30 @@
             "max_nesting": 1,
             "return_count": 0,
             "boolean_parameters": 0,
-            "activated_objects": 5,
+            "activated_objects": 6,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": true,
             "is_public": false,
             "duplicate_count": 0
           },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "78F3-32B2-598F-F3A4",
+          "violations": [
+            {
+              "rule_id": "CTF-003",
+              "severity": "error",
+              "title": "Method of at most 24 lines (80/24 rule)",
+              "metric": "length_lines",
+              "value": 26,
+              "threshold": 24,
+              "operator": "<=",
+              "line": 98,
+              "suppressed": false
+            }
+          ],
+          "score": 80,
+          "level": "none",
+          "certified": false,
+          "stamp": "00BE-6FEA-EC74-C1A9",
           "children": []
         }
       ]
@@ -874196,5 +874210,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "665A-1E09-757E-BA23"
+  "certificate_id": "F251-A50A-DF21-4EB5"
 }

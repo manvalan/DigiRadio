@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1365-0BAF-CF8C-0535
+// uses-cert: stamp-file NONE 5649-6B0C-9E35-CCB2
 /// @file
 /// Host tests of the question "does this reason hold the sound now": one
 /// reason is seen also behind another that is told first.
@@ -94,18 +94,23 @@ TEST(SoundHoldHolds, AskingChangesNothing)
 
 /// Another task may ask while one takes and lifts another reason: the
 /// reason that stays is always seen.
-// uses-cert: stamp GOLD 78F3-32B2-598F-F3A4
+// uses-cert: stamp NONE 00BE-6FEA-EC74-C1A9
 TEST(SoundHoldHolds, IsAskedWhileAnotherTaskTakesAndLifts)
 {
     dsp::SoundHold hold;
     hold.hold(HoldReason::Standby);
     std::atomic<bool> done{false};
-    std::thread other([&hold, &done] {
+    std::atomic<bool> started{false};
+    std::thread other([&hold, &done, &started] {
         while (!done.load()) {
             hold.hold(HoldReason::SleepFade);
             hold.release(HoldReason::SleepFade);
+            started.store(true);
         }
     });
+    while (!started.load()) {
+        std::this_thread::yield();
+    }
     bool always = true;
     for (std::size_t round = 0; round < kReasons.size() * kReasons.size();
          ++round) {
