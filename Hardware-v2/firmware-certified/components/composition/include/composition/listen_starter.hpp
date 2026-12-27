@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3338-FEF0-309F-F5BC
+// uses-cert: stamp-file GOLD 53A8-883F-C9D3-6E30
 /// @file
 /// A listening command with the analog domain off switches it on; the
 /// preference to listen is stored once the domain has come up.
@@ -16,6 +16,7 @@
 #include "power/i_analog_control.hpp"
 #include "power/battery_state.hpp"
 #include "power/i_analog_preference.hpp"
+#include "svc/alarm_wake_ports.hpp"
 #include "svc/last_station.hpp"
 
 namespace composition {
@@ -43,8 +44,9 @@ struct ListenPorts {
 /// Starts the listening for the routes. The requested station is only
 /// recorded: the resume of the saved state tunes it when the domain is up.
 /// Routes call it from their task, tick() runs on the services task.
-// uses-cert: stamp GOLD 8038-0043-88AA-27D9
+// uses-cert: stamp GOLD 35F5-A57A-98EC-D761
 class ListenStarter final : public api::IListenStart,
+                            public svc::IAlarmWake,
                             public core::IPeriodic {
 public:
     /// Takes the ports; touches nothing.
@@ -63,6 +65,16 @@ public:
     start(const std::optional<svc::TuneTarget>& target,
           commands::Channel channel, core::Instant<core::ms> now) override;
 
+    /// Step 6 of the wake of an alarm, the road a play takes: the same
+    /// refusals as start, in its order, then Stopping while a person's
+    /// switch-off is under way, as the last request wins. Otherwise the
+    /// holds are lifted and the station is kept, as a play does. Nothing is
+    /// switched on, the alarm's supply having done it, and no preference is
+    /// written. A refusal lifts nothing and records nothing.
+    [[nodiscard]] std::expected<void, svc::WakeRefusal> wake(
+        const std::optional<svc::TuneTarget>& target,
+        core::Instant<core::ms> now) override;
+
     /// From a channel that may switch on, stores the preference On, unless
     /// it is already stored.
     void listened(commands::Channel channel) override;
@@ -76,8 +88,8 @@ public:
     void tick(core::Instant<core::ms> now) override;
 
 private:
-    /// The refusals of a play: a pending restart, then a critical battery
-    /// that holds the domain off.
+    /// The refusals a play and an alarm share: a pending restart, then a
+    /// critical battery that holds the domain off.
     [[nodiscard]] std::expected<void, platform::PlatformError> admit()
         const noexcept;
 

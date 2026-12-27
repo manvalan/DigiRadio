@@ -4915,7 +4915,7 @@ target_sources(composition PRIVATE
   ../components/composition/src/idle_off_keeper.cpp)
 target_link_libraries(composition PUBLIC compose_lib)
 add_executable(listen_starter_tests composition/listen_starter_tests.cpp
-  composition/stop_hold_tests.cpp)
+  composition/stop_hold_tests.cpp composition/listen_wake_tests.cpp)
 target_include_directories(listen_starter_tests PRIVATE power_core
   platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(listen_starter_tests PRIVATE composition compose_lib
