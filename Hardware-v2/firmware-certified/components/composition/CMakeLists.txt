@@ -15,6 +15,7 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     "src/not_composed_endpoint.cpp" "src/peripheral_diagnostics.cpp"
     "src/platform_steps.cpp" "src/power_side.cpp" "src/step_check.cpp"
     "src/battery_cutoff.cpp" "src/listen_starter.cpp"
+    "src/alarm_wake_supply.cpp"
     "src/quiet_sequence.cpp" "src/listen_stopper.cpp"
     "src/idle_off_keeper.cpp" "src/sleep_off.cpp" "src/page_loader.cpp"
     "src/page_first_fill.cpp" "src/page_files_hook.cpp"

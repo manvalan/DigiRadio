@@ -3001,7 +3001,8 @@ target_link_options(analog_control_lock_tests PRIVATE
   -Wl,--wrap=pthread_mutex_lock)
 add_test(NAME analog_control_lock_tests COMMAND analog_control_lock_tests)
 
-add_executable(command_dispatcher_tests commands/command_dispatcher_tests.cpp)
+add_executable(command_dispatcher_tests commands/command_dispatcher_tests.cpp
+  commands/alarm_power_token_tests.cpp)
 target_include_directories(command_dispatcher_tests PRIVATE platform_core
   power_core)
 target_link_libraries(command_dispatcher_tests PRIVATE commands
@@ -3152,7 +3153,8 @@ add_library(dsp_ports
   ../components/dsp_ports/src/source_sound_mapping.cpp
   ../components/dsp_ports/src/stored_profile_adapter.cpp
   ../components/dsp_ports/src/u14_control_adapter.cpp
-  ../components/dsp_ports/src/volume_adapter.cpp)
+  ../components/dsp_ports/src/volume_adapter.cpp
+  ../components/dsp_ports/src/wake_sound_view.cpp)
 target_include_directories(dsp_ports PUBLIC ../components/dsp_ports/include)
 target_link_libraries(dsp_ports PUBLIC core dsp_core svc_source
   svc_profiles svc_playback net_api diag_core)
@@ -3186,7 +3188,8 @@ add_executable(dsp_ports_tests
   dsp_ports/stored_profile_adapter_tests.cpp
   dsp_ports/u14_control_adapter_tests.cpp
   dsp_ports/volume_adapter_tests.cpp
-  dsp_ports/volume_end_to_end_tests.cpp)
+  dsp_ports/volume_end_to_end_tests.cpp
+  dsp_ports/wake_sound_view_tests.cpp)
 target_include_directories(dsp_ports_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}
   ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
@@ -4921,6 +4924,17 @@ target_include_directories(listen_starter_tests PRIVATE power_core
 target_link_libraries(listen_starter_tests PRIVATE composition compose_lib
   svc_sleep GTest::gtest_main)
 add_test(NAME listen_starter_tests COMMAND listen_starter_tests)
+
+# ---- the adapters of the wake sequence of an alarm (V8) ----
+target_sources(composition PRIVATE
+  ../components/composition/src/alarm_wake_supply.cpp)
+add_executable(alarm_wake_supply_tests
+  composition/alarm_wake_supply_tests.cpp)
+target_include_directories(alarm_wake_supply_tests PRIVATE power_core
+  platform_core)
+target_link_libraries(alarm_wake_supply_tests PRIVATE composition commands
+  GTest::gtest_main)
+add_test(NAME alarm_wake_supply_tests COMMAND alarm_wake_supply_tests)
 
 # ---- installer of the recovery image (immagine-di-recupero.md, 5) ----
 add_library(recovery_core

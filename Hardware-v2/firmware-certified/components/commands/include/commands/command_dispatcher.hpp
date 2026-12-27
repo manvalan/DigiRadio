@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB2C-F60D-D303-8B4A
+// uses-cert: stamp-file GOLD F335-F79C-43D4-A65C
 /// @file
 /// Turns a person's command or stored preference into command tokens.
 #pragma once
@@ -29,7 +29,7 @@ enum class PresetReason : std::uint8_t {
 /// and BLE front ends ask for a person's commands; the composition and the
 /// alarms ask for the stored preference, which the policy must allow. It
 /// keeps no state of its own.
-// uses-cert: stamp GOLD 52A4-AFA5-37EB-4686
+// uses-cert: stamp GOLD 8006-7CD7-8720-98DE
 class CommandDispatcher {
 public:
     /// A dispatcher that stores nothing when a person switches off.
@@ -86,6 +86,14 @@ public:
     /// after the reason, and nothing unless the policy allows it now.
     [[nodiscard]] std::optional<platform::ExplicitCommand> presetToken(
         const power::IAnalogAutoPolicy& policy, PresetReason reason,
+        core::Instant<core::ms> now) const;
+
+    /// The token of an active alarm, the preset of the user, that powers
+    /// the domain on whatever the stored preference: from Alarm, and nothing
+    /// unless the policy allows the power-on of an alarm now. The same token
+    /// switches that power-on off again.
+    [[nodiscard]] std::optional<platform::ExplicitCommand> alarmPowerToken(
+        const power::IAnalogAutoPolicy& policy,
         core::Instant<core::ms> now) const;
 
 private:
