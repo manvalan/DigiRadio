@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD68-961B-D113-6442
+// uses-cert: stamp-file GOLD 70A4-340D-02EC-5904
 /// @file
 /// Late curve bands of a profile on the composition of main/: they are
 /// looked for again only when the request keeps the source.
@@ -12,50 +12,16 @@
 
 #include "dsp_ports/dsp_ports_test_constants.hpp"
 #include "dsp_ports/scripted_dsp.hpp"
-#include "main_glue/app_contract_rig.hpp"
+#include "main_glue/stopped_radio.hpp"
 
 namespace {
 
-using app_test::AppRadio;
-using glue_test::Board;
-
-/// The radio past its start, whose DSP task then takes the bands, is silent
-/// past their first wait and publishes them as in force.
-// uses-cert: stamp GOLD 8A0E-4AB8-6307-02C3
-struct LateBands {
-    // uses-cert: stamp GOLD BBE9-49C6-D950-F567
-    LateBands()
-    {
-        radio.run(glue_test::kManyRounds);
-        radio.chip.thread.request_stop();
-        radio.chip.thread.join();
-    }
-
-    /// The profile shown with one band changed, ending on this source.
-    // uses-cert: stamp GOLD 7CBD-917E-8B46-632B
-    api::AudioProfileView asking(api::AudioSource source)
-    {
-        api::AudioProfileView profile = radio.ports.audio.profile().value();
-        profile.eq.at(dsp_ports::test::kChangedBand).gainDb =
-            dsp_ports::test::kOtherGainDb;
-        profile.source = source;
-        return profile;
-    }
-
-    /// Publishes, after the silence, the band of the profile as the chip's.
-    // uses-cert: stamp GOLD 0A34-A76B-51D6-1124
-    void comeIntoForce(const api::AudioProfileView& profile)
-    {
-        std::this_thread::sleep_for(dsp_ports::test::kPastCurveWait);
-        const auto& band = profile.eq.at(dsp_ports::test::kChangedBand);
-        dsp::DspSnapshot status = radio.chip.bench.snapshot.latest();
-        status.sound.eq.at(dsp_ports::test::kChangedBand) =
-            *dsp::EqBandSetting::make(band.centerHz, band.q, band.gainDb);
-        radio.chip.bench.snapshot.publish(status);
-    }
-
+/// The stopped radio whose DSP task then takes the bands, is silent past
+/// their first wait and publishes them as in force.
+// uses-cert: stamp GOLD C968-E7E7-8D7C-9E4C
+struct LateBands : app_test::StoppedRadio {
     /// PUT of that profile through the port of the routes.
-    // uses-cert: stamp GOLD E566-768C-1869-E328
+    // uses-cert: stamp GOLD F598-3CC6-798B-C8D0
     std::expected<void, api::PortFailure> put(api::AudioSource source)
     {
         const auto profile = asking(source);
@@ -64,14 +30,13 @@ struct LateBands {
             std::chrono::milliseconds::zero(),
             [this, profile, first = true]() mutable {
                 if (std::exchange(first, false)) {
+                    std::this_thread::sleep_for(
+                        dsp_ports::test::kPastCurveWait);
                     comeIntoForce(profile);
                 }
             }};
         return radio.ports.audio.apply(profile);
     }
-
-    Board board;
-    AppRadio radio{board};
 };
 
 }  // namespace

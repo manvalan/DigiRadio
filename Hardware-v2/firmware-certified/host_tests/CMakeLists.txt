@@ -4578,6 +4578,8 @@ add_executable(app_contract_tests
   main_glue/app_mixer_contract_tests.cpp
   main_glue/app_scene_mixer_contract_tests.cpp
   main_glue/app_profile_wait_tests.cpp
+  main_glue/app_profile_path_tests.cpp
+  main_glue/mailbox_wait_probe.cpp
   main_glue/recording_mixer_tests.cpp
   ../main/services_wiring.cpp
   ../main/listener_wiring.cpp
@@ -4596,6 +4598,15 @@ target_compile_definitions(app_contract_tests PRIVATE
   EEPROM_WRITER_PATH="${DSP_DATA}/eeprom_writer.bin")
 target_link_libraries(app_contract_tests PRIVATE dsp_ports compose_lib
   svc_shell_lib boot_shell_fakes net_api composition GTest::gtest_main)
+# The waits the adapters grant are read on their way into the mailbox
+# (main_glue/mailbox_wait_probe.cpp): the name is AudioMailbox::awaitResult.
+string(CONCAT MAILBOX_AWAIT _ZN3dsp12AudioMailbox11awaitResultENS0_6Ticket
+  ENSt6chrono8durationIlSt5ratioILl1ELl1000EEEE)
+target_link_options(app_contract_tests PRIVATE
+  "LINKER:--wrap=${MAILBOX_AWAIT}")
+set_source_files_properties(main_glue/mailbox_wait_probe.cpp PROPERTIES
+  COMPILE_DEFINITIONS "DIGIRADIO_REAL_AWAIT=__real_${MAILBOX_AWAIT};\
+DIGIRADIO_PROBED_AWAIT=__wrap_${MAILBOX_AWAIT}")
 add_test(NAME app_contract_tests COMMAND app_contract_tests)
 
 add_executable(ramp_unit_tests services/ramp_unit_tests.cpp)

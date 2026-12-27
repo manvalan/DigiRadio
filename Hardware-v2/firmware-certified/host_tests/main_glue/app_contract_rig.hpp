@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA41-44FF-8B06-2FF8
+// uses-cert: stamp-file GOLD CACB-4976-F666-74F5
 /// @file
 /// The volume flow of the app over what main/ composes: the audio profile
 /// route, the recording port, the DSP ports and the DSP task on a fake chip.
@@ -27,19 +27,19 @@
 namespace app_test {
 
 /// The supply, on since the first power-on.
-// uses-cert: stamp GOLD C143-3AF6-2EC6-E30A
+// uses-cert: stamp GOLD 6B54-5FFC-E5A5-74C3
 class SupplyOn final : public svc::IAnalogStatus {
 public:
     /// Always on.
     // uses-cert: stamp GOLD F5CD-00E7-9E88-7B44
     bool analogOn() const override { return true; }
 
-    /// The first power-on.
-    // uses-cert: stamp GOLD 5484-8141-063B-66A8
-    core::PowerEpoch powerEpoch() const override
-    {
-        return core::PowerEpoch::first().next();
-    }
+    /// The first power-on, until a test cycles the supply.
+    // uses-cert: stamp GOLD DE60-217C-6184-A038
+    core::PowerEpoch powerEpoch() const override { return epoch; }
+
+    /// The power cycle the supply is in.
+    core::PowerEpoch epoch{core::PowerEpoch::first().next()};
 };
 
 /// The mute of the DSP, counted.
