@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C163-EB87-57F6-0AA5
+// uses-cert: stamp-file GOLD EF71-32A5-F09C-6BA8
 /// @file
 /// Values used only by the tests of the health sections.
 #pragma once
@@ -60,5 +60,10 @@ constexpr std::uint8_t kCardDepthLimit = 8;
 
 /// Members the recogniser of a whole card accepts.
 constexpr std::uint16_t kCardMemberLimit = 64;
+
+
+/// Sections the card accepts, and the longest body that allows.
+constexpr std::size_t kPinnedHealthSections = 13;
+constexpr std::size_t kPinnedHealthBodyBytes = 8500;
 
 }  // namespace boot_test
