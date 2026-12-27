@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C0B-E6DA-807C-CC49
+// uses-cert: stamp-file GOLD 80C3-6BCE-6A53-5FE0
 /// @file
 /// The calculations of the calibration.
 
@@ -116,7 +116,7 @@ OffsetResult combineStations(core::Deviation<core::ppm> first,
         static_cast<std::int32_t>(roundedQuotient(sum, 2)));
 }
 
-// uses-cert: stamp GOLD D60E-6D03-3167-CAC2
+// uses-cert: stamp GOLD 42E5-D721-9AB3-1E14
 std::expected<PowerUpParams, XtalError> proposeCrystal(
     const PowerUpParams& current,
     core::Deviation<core::ppm> measured) noexcept
@@ -134,7 +134,8 @@ std::expected<PowerUpParams, XtalError> proposeCrystal(
     if (!next) {
         return std::unexpected(XtalError::OutOfLimits);
     }
-    return PowerUpParams{current.bias, *next, current.trim};
+    return PowerUpParams{current.bias, *next, current.trim,
+                         current.extras};
 }
 
 }  // namespace radio

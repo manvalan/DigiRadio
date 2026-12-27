@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE6C-5FD5-CCAE-0D1C
+// uses-cert: stamp-file GOLD 4C8C-3E62-8417-D2CB
 /// @file
 /// Bytes of the Si4684 commands.
 
@@ -25,19 +25,20 @@ void SiCommand::append(std::uint8_t value) noexcept
     }
 }
 
-// uses-cert: stamp GOLD FED8-E5FF-E4C4-5C6C
+// uses-cert: stamp GOLD DB14-9618-14E5-2742
 SiCommand powerUp(const PowerUpParams& params) noexcept
 {
     SiCommand command = withoutArguments(kOpPowerUp);
-    command.append(kPowerUpClockMode);
+    command.append(static_cast<std::uint8_t>(
+        kPowerUpClockModeCrystal | params.extras.trSize.value()));
     command.append(params.bias.value());
     appendLe32(
         command,
         static_cast<std::uint32_t>(params.crystal.value().value()));
     command.append(params.trim.value());
-    command.append(kPowerUpFixedArg);
+    command.append(params.extras.arg9.value());
     appendZeros(command, kPowerUpPadBytes);
-    command.append(kPowerUpTailArg);
+    command.append(params.extras.runBias.value());
     appendZeros(command, kPowerUpEndPadBytes);
     return command;
 }
