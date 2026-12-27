@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10DF-90AB-7CAE-A90D
+// uses-cert: stamp-file GOLD 713E-5CF6-88C8-B92D
 /// @file
 /// Tests of the works of the services loop.
 #include <gtest/gtest.h>
@@ -144,4 +144,22 @@ TEST_F(JobsFixture, StageAndRouteAreReadFromAnotherTask)
     loop.join();
 
     EXPECT_EQ(resumeJob_.stage(), ResumeStage::Done);
+}
+
+/// After a power-up by an alarm the restore writes nothing and the
+/// selector is synced at once, to the source the alarm asks for.
+// uses-cert: stamp GOLD 539C-2B6C-CBF3-2ADA
+TEST_F(JobsFixture, AnAlarmPowerUpRestoresNothing)
+{
+    ASSERT_TRUE(rig_.memory.chooseStation(
+        core::Frequency<core::kHz>{kStationKhz}, at(kAtBoot)));
+    rig_.board.analog_.on = true;
+    rig_.board.analog_.epoch =
+        core::PowerEpoch::first().next(core::PoweredBy::Alarm);
+
+    round(kChoiceAt);
+
+    EXPECT_EQ(resumeJob_.stage(), ResumeStage::Done);
+    EXPECT_EQ(syncJob_.route(), RouteView::Routed);
+    EXPECT_TRUE(rig_.tuner.script().log.empty());
 }

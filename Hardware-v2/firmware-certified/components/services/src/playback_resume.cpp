@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B46D-9FAB-4D51-9023
+// uses-cert: stamp-file GOLD DF22-489A-A79E-6E2E
 /// @file
 /// The stages of the restore and their retries.
 
@@ -13,11 +13,23 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD C15E-D0B6-A6C5-A466
+namespace {
+
+/// The last station; with none, the bottom of FM, so that the radio is
+/// always started and its check can pass on a radio never tuned.
+// uses-cert: stamp GOLD 9446-7B10-F402-E4A3
+TuneTarget stationToTune(const PlaybackState& state)
+{
+    return state.lastStation().value_or(TuneTarget{kFmMin});
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD C72D-143C-1F43-8659
 PlaybackResume::PlaybackResume(ResumePorts ports) : ports_(ports) {}
 
 std::expected<void, ResumeError>
-// uses-cert: stamp GOLD 99A2-29E4-DD1C-D0B0
+// uses-cert: stamp GOLD 91B7-877F-3318-F61D
 PlaybackResume::step(core::Instant<core::ms> now) {
     if (!ports_.analog.analogOn()) {
         epoch_.reset();
@@ -37,10 +49,10 @@ PlaybackResume::step(core::Instant<core::ms> now) {
     return advanced;
 }
 
-// uses-cert: stamp GOLD 1A9D-DF98-A334-169F
+// uses-cert: stamp GOLD D266-FBE3-6F8E-0978
 ResumeStage PlaybackResume::stage() const { return stage_; }
 
-// uses-cert: stamp GOLD B4F8-8C43-4CB5-858D
+// uses-cert: stamp GOLD C776-D81D-090F-670E
 void PlaybackResume::followPowerCycle()
 {
     const core::PowerEpoch epoch = ports_.analog.powerEpoch();
@@ -48,21 +60,29 @@ void PlaybackResume::followPowerCycle()
         return;
     }
     epoch_ = epoch;
+    // Arming moves nothing: the ramp climbs only on start(), which an
+    // alarm's power-up never reaches, and the alarm cancels it anyway.
     ports_.ramp.arm();
-    stage_ = ResumeStage::Source;
+    // The cause comes with the epoch, in one read: never a new power-up
+    // with the cause of the one before. After an alarm's the volume, the
+    // source and the station are the alarm's: a write here could raise the
+    // volume above the alarm's climb (D's R1 on PR 350).
+    stage_ = epoch.poweredBy() == core::PoweredBy::Alarm
+                 ? ResumeStage::Done
+                 : ResumeStage::Source;
     failedAt_.reset();
     refusals_ = 0;
     tunedAhead_ = false;
 }
 
-// uses-cert: stamp GOLD BE38-2D60-253F-2A9D
+// uses-cert: stamp GOLD CCB0-9244-FA0E-A883
 bool PlaybackResume::due(core::Instant<core::ms> now) const
 {
     return stage_ != ResumeStage::Done && stage_ != ResumeStage::Failed &&
            (!failedAt_ || now - *failedAt_ >= kResumeRetry);
 }
 
-// uses-cert: stamp GOLD 852E-5C81-1C36-27FA
+// uses-cert: stamp GOLD 1AB4-2653-5A91-55F9
 std::expected<void, ResumeError> PlaybackResume::advance()
 {
     if (stage_ == ResumeStage::Source) {
@@ -81,16 +101,17 @@ std::expected<void, ResumeError> PlaybackResume::advance()
     return tuned;
 }
 
-// uses-cert: stamp GOLD 6C70-782D-6453-05DC
+// uses-cert: stamp GOLD 76E7-237F-1AE8-6F93
 void PlaybackResume::tuneAhead()
 {
     if (tunedAhead_) {
         return;
     }
-    tunedAhead_ = ports_.tuner.tune(stationToTune()).has_value();
+    const TuneTarget station = stationToTune(ports_.view.current());
+    tunedAhead_ = ports_.tuner.tune(station).has_value();
 }
 
-// uses-cert: stamp GOLD 9B26-F78F-9A90-AEB1
+// uses-cert: stamp GOLD 69FC-438B-40F9-D687
 std::expected<void, ResumeError> PlaybackResume::restoreSource()
 {
     const PlaybackState chosen = ports_.view.current();
@@ -104,7 +125,7 @@ std::expected<void, ResumeError> PlaybackResume::restoreSource()
     return {};
 }
 
-// uses-cert: stamp GOLD 0FB0-B91B-B858-84D1
+// uses-cert: stamp GOLD BB6D-0583-A949-3F3F
 std::expected<void, SourceResumeError> PlaybackResume::selectSource(
     AudioSource chosen)
 {
@@ -115,10 +136,11 @@ std::expected<void, SourceResumeError> PlaybackResume::selectSource(
     return ports_.source.select(ports_.source.lastRadio());
 }
 
-// uses-cert: stamp GOLD 7F6D-EE70-7141-D936
+// uses-cert: stamp GOLD DD0A-625E-93A9-042E
 std::expected<void, ResumeError> PlaybackResume::restoreStation()
 {
-    const auto tuned = ports_.tuner.tune(stationToTune());
+    const auto tuned =
+        ports_.tuner.tune(stationToTune(ports_.view.current()));
     if (!tuned) {
         countRefusal(tuned.error());
         return std::unexpected(ResumeError::Tune);
@@ -126,14 +148,7 @@ std::expected<void, ResumeError> PlaybackResume::restoreStation()
     return {};
 }
 
-// uses-cert: stamp GOLD 956A-194E-6721-F9F1
-TuneTarget PlaybackResume::stationToTune() const
-{
-    return ports_.view.current().lastStation().value_or(
-        TuneTarget{kFmMin});
-}
-
-// uses-cert: stamp GOLD E4D0-7473-D448-B9B7
+// uses-cert: stamp GOLD 64FA-0C41-CBF4-92EF
 void PlaybackResume::countRefusal(TuneError error) noexcept
 {
     if (error == TuneError::NotReady || error == TuneError::AnalogOff) {

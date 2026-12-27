@@ -5217,7 +5217,8 @@ add_test(NAME idle_off_tests COMMAND idle_off_tests)
 
 # ---- the analog gate while a restart is pending (job 8c) ----
 add_executable(analog_gate_restart_tests
-  platform_core/analog_gate_restart_tests.cpp)
+  platform_core/analog_gate_restart_tests.cpp
+  platform_core/analog_gate_origin_tests.cpp)
 target_include_directories(analog_gate_restart_tests PRIVATE platform_core
   ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(analog_gate_restart_tests PRIVATE platform_core
