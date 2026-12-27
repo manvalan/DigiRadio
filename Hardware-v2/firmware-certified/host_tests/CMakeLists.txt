@@ -1512,6 +1512,8 @@ target_link_libraries(bt_at_line_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 
 add_library(radio_core
+  ../components/radio_core/src/property_address.cpp
+  ../components/radio_core/src/property_reply.cpp
   ../components/radio_core/src/msc_group.cpp
   ../components/radio_core/src/mot_header.cpp
   ../components/radio_core/src/slot_book.cpp
@@ -1657,6 +1659,13 @@ target_include_directories(release_bytes_tests PRIVATE radio_core)
 target_link_libraries(release_bytes_tests
   PRIVATE radio_core GTest::gtest_main)
 add_test(NAME release_bytes_tests COMMAND release_bytes_tests)
+
+# The trial image: addresses, words, GET_PROPERTY and TEST_GET_RSSI.
+add_executable(property_address_tests radio_core/property_address_tests.cpp)
+target_include_directories(property_address_tests PRIVATE radio_core)
+target_link_libraries(property_address_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME property_address_tests COMMAND property_address_tests)
 
 
 

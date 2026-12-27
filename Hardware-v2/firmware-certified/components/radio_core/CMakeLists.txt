@@ -1,5 +1,5 @@
 idf_component_register(
-    SRCS "src/si_command.cpp" "src/xtal_record.cpp" "src/crystal_resolver.cpp"
+    SRCS "src/si_command.cpp" "src/property_address.cpp" "src/property_reply.cpp" "src/xtal_record.cpp" "src/crystal_resolver.cpp"
          "src/crystal_settings.cpp" "src/crystal_math.cpp" "src/si_reply.cpp" "src/si_read.cpp"
          "src/cts_waiter.cpp" "src/si_transport.cpp"
          "src/image_verifier.cpp" "src/store_image_source.cpp"

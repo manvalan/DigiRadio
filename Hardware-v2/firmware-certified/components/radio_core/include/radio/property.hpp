@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBD4-8C1F-000C-394D
+// uses-cert: stamp-file GOLD AC26-9D81-CC77-22C1
 /// @file
 /// A setting of the running firmware of the Si4684: identifier and value.
 #pragma once
@@ -16,10 +16,11 @@ class DigitalAudioProperties;
 class FrontEndProperties;
 class FmProperties;
 class DabProperties;
+class RawProperties;
 
 /// The 16-bit code of a property, readable only as the two bytes that go
 /// on the bus. Only the property factories can make one.
-// uses-cert: stamp GOLD 82E2-E097-BCD4-980A
+// uses-cert: stamp GOLD CB9F-3566-D99E-8EF3
 class PropertyValue {
 public:
     /// Low byte, sent first.
@@ -42,6 +43,7 @@ private:
     friend class FrontEndProperties;
     friend class FmProperties;
     friend class DabProperties;
+    friend class RawProperties;
 
     // uses-cert: stamp GOLD 93FF-9AC9-D40B-91BB
     constexpr explicit PropertyValue(std::uint16_t bits) noexcept
@@ -53,7 +55,7 @@ private:
 };
 
 /// Identifier and value that belong together.
-// uses-cert: stamp GOLD CFD8-6501-F7FB-9F1C
+// uses-cert: stamp GOLD 87CE-777F-8BE3-91E0
 class Property {
 public:
     /// Which property is set.
@@ -73,6 +75,7 @@ private:
     friend class FrontEndProperties;
     friend class FmProperties;
     friend class DabProperties;
+    friend class RawProperties;
 
     // uses-cert: stamp GOLD EF53-7D7B-D4C3-0E6A
     constexpr Property(PropertyId id, PropertyValue value) noexcept
