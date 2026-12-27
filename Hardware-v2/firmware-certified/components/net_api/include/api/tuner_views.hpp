@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C60D-CA4B-B0B8-38F8
+// uses-cert: stamp-file GOLD 0DA2-5859-EDCE-E994
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "api/antenna_choice.hpp"
 #include "api/ui_text.hpp"
 #include "core/quantity.hpp"
 #include "radio/af_list.hpp"
@@ -142,7 +143,7 @@ struct DabServiceView {
 };
 
 /// Body of a tune request; only the field of its band is meaningful.
-// uses-cert: stamp GOLD E828-ADDD-458C-0EAE
+// uses-cert: stamp GOLD 39A8-106F-57A9-17CA
 struct TuneRequest {
     /// Band to tune.
     TunerBand band = TunerBand::Fm;
@@ -150,8 +151,8 @@ struct TuneRequest {
     std::uint32_t frequencyKhz = 0;
     /// DAB ensemble index.
     std::uint8_t freqIndex = 0;
-    /// Antenna capacitor override; absent lets the chip choose.
-    std::optional<std::uint8_t> antCap{};
+    /// Where the antenna capacitor comes from.
+    AntennaChoice antenna = AntennaChoice::automatic();
 };
 
 /// Body of a play request.

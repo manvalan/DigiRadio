@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD FF01-CDDF-84F0-5F08
+// uses-cert: stamp-file GOLD 79ED-5A98-220D-7A30
 /// @file
 /// Host tests of the radio behind the tuner port.
 
+#include <utility>
 #include <variant>
 
 #include <gtest/gtest.h>
@@ -112,13 +113,14 @@ TEST(TunerControlAdapter, tunesDab)
 }
 
 /// The capacitor of the request reaches the command of both bands.
-// uses-cert: stamp GOLD 1818-84E1-5813-3CE3
+// uses-cert: stamp GOLD F459-BF71-9E8B-6589
 TEST(TunerControlAdapter, carriesTheAntennaCapacitor)
 {
     Rig rig;
     api::TuneRequest fm = fmRequest();
     api::TuneRequest dab = dabRequest();
-    fm.antCap = dab.antCap = radio_api_test::kAntCap;
+    fm.antenna = dab.antenna =
+        api::AntennaChoice::fixed(radio_api_test::kAntCap);
     ASSERT_TRUE(rig.adapter.tune(fm) && rig.adapter.tune(dab));
     const auto& first = std::get<command::TuneFm>(rig.queue.commands.at(0));
     const auto& second = std::get<command::TuneDab>(rig.queue.commands.at(1));
@@ -126,30 +128,87 @@ TEST(TunerControlAdapter, carriesTheAntennaCapacitor)
     EXPECT_EQ(second.capacitor.chipValue(), radio_api_test::kAntCap);
 }
 
-/// Without one in the request the capacitor kept for the band is used.
-// uses-cert: stamp GOLD C241-258C-4F3D-66A8
-TEST(TunerControlAdapter, usesTheKeptCapacitorOfTheBand)
+/// Keeps kAntCap for both bands, as calibrate-antenna would.
+// uses-cert: stamp GOLD B58A-918A-A83E-CDF0
+void keepTheCapacitor(Rig& rig)
+{
+    const auto kept =
+        radio::AntennaCapacitor::make(radio_api_test::kAntCap).value();
+    ASSERT_TRUE(rig.published.antennas.save(radio::Band::Fm, kept));
+    ASSERT_TRUE(rig.published.antennas.save(radio::Band::Dab, kept));
+}
+
+/// The capacitors of the first FM tune and of the DAB tune after it.
+// uses-cert: stamp GOLD 8F83-8E38-672C-AB11
+std::pair<std::uint16_t, std::uint16_t> capacitorsSent(const Rig& rig)
+{
+    const auto& first = std::get<command::TuneFm>(rig.queue.commands.at(0));
+    const auto& second = std::get<command::TuneDab>(rig.queue.commands.at(1));
+    return {first.capacitor.chipValue(), second.capacitor.chipValue()};
+}
+
+/// R1: without one in the request the chip chooses, as in seek and scan,
+/// even when a capacitor is kept for the band.
+// uses-cert: stamp GOLD 4E26-1EA7-5BBE-8B79
+TEST(TunerControlAdapter, tunesAutomaticallyDespiteAKeptCapacitor)
+{
+    Rig rig;
+    keepTheCapacitor(rig);
+    ASSERT_TRUE(rig.adapter.tune(fmRequest()));
+    ASSERT_TRUE(rig.adapter.tune(dabRequest()));
+    const auto automatic = radio::AntennaCapacitor::automatic().chipValue();
+    EXPECT_EQ(capacitorsSent(rig), std::pair(automatic, automatic));
+}
+
+/// R1: "saved" sends the capacitor kept for the band.
+// uses-cert: stamp GOLD 83FE-8EC4-0052-407B
+TEST(TunerControlAdapter, usesTheKeptCapacitorWhenAskedFor)
+{
+    Rig rig;
+    keepTheCapacitor(rig);
+    api::TuneRequest fm = fmRequest();
+    api::TuneRequest dab = dabRequest();
+    fm.antenna = dab.antenna = api::AntennaChoice::saved();
+    ASSERT_TRUE(rig.adapter.tune(fm) && rig.adapter.tune(dab));
+    const std::uint16_t kept = radio_api_test::kAntCap;
+    EXPECT_EQ(capacitorsSent(rig), std::pair(kept, kept));
+}
+
+/// R1: "saved" with nothing kept lets the chip choose.
+// uses-cert: stamp GOLD 3C07-B545-9717-1DF2
+TEST(TunerControlAdapter, tunesAutomaticallyWhenNothingSavedIsKept)
+{
+    Rig rig;
+    api::TuneRequest request = fmRequest();
+    request.antenna = api::AntennaChoice::saved();
+    ASSERT_TRUE(rig.adapter.tune(request));
+    const auto& sent = std::get<command::TuneFm>(rig.queue.commands.at(0));
+    EXPECT_EQ(sent.capacitor.chipValue(),
+              radio::AntennaCapacitor::automatic().chipValue());
+}
+
+/// A capacitor in the request wins over the one kept for the band.
+// uses-cert: stamp GOLD 0592-C38D-4A15-E0FE
+TEST(TunerControlAdapter, prefersTheRequestedCapacitorToTheKeptOne)
 {
     Rig rig;
     const auto kept =
         radio::AntennaCapacitor::make(radio_api_test::kAntCap).value();
-    ASSERT_TRUE(rig.published.antennas.save(radio::Band::Dab, kept));
-    ASSERT_TRUE(rig.adapter.tune(fmRequest()));
-    ASSERT_TRUE(rig.adapter.tune(dabRequest()));
-    const auto& first = std::get<command::TuneFm>(rig.queue.commands.at(0));
-    const auto& second = std::get<command::TuneDab>(rig.queue.commands.at(1));
-    EXPECT_EQ(first.capacitor.chipValue(),
-              radio::AntennaCapacitor::automatic().chipValue());
-    EXPECT_EQ(second.capacitor.chipValue(), radio_api_test::kAntCap);
+    ASSERT_TRUE(rig.published.antennas.save(radio::Band::Fm, kept));
+    api::TuneRequest request = fmRequest();
+    request.antenna = api::AntennaChoice::fixed(radio_api_test::kOtherAntCap);
+    ASSERT_TRUE(rig.adapter.tune(request));
+    const auto& sent = std::get<command::TuneFm>(rig.queue.commands.at(0));
+    EXPECT_EQ(sent.capacitor.chipValue(), radio_api_test::kOtherAntCap);
 }
 
 /// A capacitor past the chip sends nothing.
-// uses-cert: stamp GOLD 6BE6-2C26-5398-0219
+// uses-cert: stamp GOLD 5F9C-354A-AD48-6095
 TEST(TunerControlAdapter, rejectsACapacitorPastTheChip)
 {
     Rig rig;
     api::TuneRequest request = fmRequest();
-    request.antCap = radio_api_test::kBadAntCap;
+    request.antenna = api::AntennaChoice::fixed(radio_api_test::kBadAntCap);
     EXPECT_EQ(rig.adapter.tune(request).error(), PortFailure::Rejected);
     EXPECT_TRUE(rig.queue.commands.empty());
 }

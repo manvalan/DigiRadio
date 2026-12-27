@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 097F-45E9-7F01-D661
+// uses-cert: stamp-file GOLD 8178-0564-7DAE-A270
 /// @file
 /// Values that the DAB host tests expect, written from the legacy driver
 /// and the Band III plan, not from the code under test.
@@ -141,6 +141,11 @@ constexpr std::array<std::uint8_t, 36> kCutComponents = {
 constexpr radio::DabServiceId kFirstServiceId{0xD2201234};
 constexpr radio::DabServiceId kSecondServiceId{0x00005678};
 constexpr radio::DabServiceType kFirstServiceType{1};
+
+/// Info1 bytes with programme type 5 in bits 5:1: P/D 0, a programme, and
+/// P/D 1, data (AN649 p. 421-422).
+constexpr radio::DabServiceType kProgrammeInfo{0x0A};
+constexpr radio::DabServiceType kDataInfo{0x0B};
 constexpr std::string_view kFirstLabel = "Radio Uno";
 constexpr std::string_view kSecondLabel = "Sixteen chars ok";
 constexpr std::array<radio::DabComponentId, 2> kFirstComponents = {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDFF-3B93-1F38-F356
+// uses-cert: stamp-file GOLD 7E74-3B5A-1FA5-CDF9
 /// @file
 /// What a scan finds.
 #pragma once
@@ -10,6 +10,7 @@
 #include "radio/dab_channel.hpp"
 #include "radio/dab_ids.hpp"
 #include "radio/fm_frequency.hpp"
+#include "radio/list_wait.hpp"
 #include "radio/rds_values.hpp"
 #include "radio/signal_types.hpp"
 #include "radio/station_text.hpp"
@@ -32,7 +33,7 @@ struct FoundFm {
 };
 
 /// One DAB audio service of the list.
-// uses-cert: stamp GOLD ED43-EAA4-AC2D-2629
+// uses-cert: stamp GOLD 28CA-D7A9-9A54-DFA2
 struct FoundDab {
     /// Its channel.
     DabChannel channel;
@@ -44,6 +45,9 @@ struct FoundDab {
     StationText name{};
     /// Its ensemble.
     DabEnsembleId ensemble{0};
+    /// How the list of its ensemble ended: Settled, or TimedOut when it
+    /// still changed at the end of the wait (a partial list).
+    ListWait list = ListWait::Settled;
 };
 
 /// Identity of a DAB ensemble.

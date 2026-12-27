@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E52B-24E4-A92B-9517
+// uses-cert: stamp-file GOLD A567-5EAE-FB5A-70D6
 /// @file
 /// Host tests of the exact SET_PROPERTY bytes of each band.
 
@@ -30,9 +30,10 @@ void expectFrames(radio::Band band, const Frames& frames)
     }
 }
 
-/// The value of 0x1712 that the band leaves in the chip.
-// uses-cert: stamp GOLD DE43-3040-8E37-F425
-std::optional<std::uint16_t> frontEndSwitchOf(radio::Band band)
+/// The value of a property that the band leaves in the chip.
+// uses-cert: stamp GOLD C124-D32A-5DD5-6F29
+std::optional<std::uint16_t> propertyAfter(radio::Band band,
+                                           std::uint16_t id)
 {
     radio_test::ConfiguratorRig rig;
     rig.spi.addReply(radio_test::kReadyReply);
@@ -41,7 +42,7 @@ std::optional<std::uint16_t> frontEndSwitchOf(radio::Band band)
     for (const auto& each : rig.writes()) {
         chip.note(each);
     }
-    return chip.valueOf(radio_test::kFrontEndConfigId);
+    return chip.valueOf(id);
 }
 
 }  // namespace
@@ -61,16 +62,37 @@ TEST(PostBootPlan, DabIsTheLegacySequence)
 }
 
 /// R-VHF1: FM opens the front end switch, as the datasheet default.
-// uses-cert: stamp GOLD 6EE3-AEB7-C3C5-F890
+// uses-cert: stamp GOLD A2D7-4EEB-F17C-8E06
 TEST(PostBootPlan, FmOpensTheFrontEndSwitch)
 {
-    EXPECT_EQ(frontEndSwitchOf(radio::Band::Fm), radio_test::kSwitchOpen);
+    EXPECT_EQ(propertyAfter(radio::Band::Fm, radio_test::kFrontEndConfigId),
+              radio_test::kSwitchOpen);
 }
 
 /// R-VHF2: DAB keeps the front end switch closed.
-// uses-cert: stamp GOLD D2D6-E83C-135F-B7A3
+// uses-cert: stamp GOLD DBCC-8487-291F-1D2A
 TEST(PostBootPlan, DabClosesTheFrontEndSwitch)
 {
-    EXPECT_EQ(frontEndSwitchOf(radio::Band::Dab),
+    EXPECT_EQ(propertyAfter(radio::Band::Dab, radio_test::kFrontEndConfigId),
               radio_test::kSwitchClosed);
+}
+
+/// R2: the thresholds of a valid FM station that the seek obeys.
+// uses-cert: stamp GOLD B463-18E4-F950-0A7D
+TEST(PostBootPlan, FmSetsTheThresholdsOfTheSeek)
+{
+    EXPECT_EQ(propertyAfter(radio::Band::Fm, radio_test::kValidRssiId),
+              radio_test::kSeekRssiDbuv);
+    EXPECT_EQ(propertyAfter(radio::Band::Fm, radio_test::kValidSnrId),
+              radio_test::kSeekSnrDb);
+}
+
+/// R4: the shortest periods between two service lists.
+// uses-cert: stamp GOLD 3FF1-F7EC-3CB3-BA77
+TEST(PostBootPlan, DabSetsThePeriodsOfTheServiceList)
+{
+    EXPECT_EQ(propertyAfter(radio::Band::Dab, radio_test::kListPeriodId),
+              radio_test::kListPeriod);
+    EXPECT_EQ(propertyAfter(radio::Band::Dab, radio_test::kReconfigPeriodId),
+              radio_test::kListPeriod);
 }

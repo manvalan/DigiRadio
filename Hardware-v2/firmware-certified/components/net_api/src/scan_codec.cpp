@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE1F-43DE-3185-C1CC
+// uses-cert: stamp-file GOLD A9A9-D56B-89E6-2E97
 /// @file
 /// The scan requests, validated as the legacy firmware, and their answers.
 
@@ -11,6 +11,7 @@
 #include "api/json_builder.hpp"
 #include "api/json_keys.hpp"
 #include "api/json_reader.hpp"
+#include "api/scan_keys.hpp"
 #include "band_tokens.hpp"
 #include "json_optional.hpp"
 
@@ -151,7 +152,7 @@ JsonBuilder fmStation(const FmStationHit& hit)
 }
 
 /// One DAB service of the list.
-// uses-cert: stamp GOLD B1BF-81C3-C85D-EC07
+// uses-cert: stamp GOLD 6C54-563F-584C-DAF9
 JsonBuilder dabStation(const DabStationHit& hit)
 {
     JsonBuilder object;
@@ -159,6 +160,9 @@ JsonBuilder dabStation(const DabStationHit& hit)
     object.addText(keys::kChannel, hit.channel);
     addAddress(object, hit.address);
     addFilled(object, keys::kStationName, hit.stationName);
+    if (hit.list == ScanCompleteness::Incomplete) {
+        object.addBool(keys::kPartial, JsonBool{true});
+    }
     return object;
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB49-7985-06C8-0601
+// uses-cert: stamp-file GOLD B829-E415-95B3-3FA5
 /// @file
 /// Values of the scan tests.
 #pragma once
@@ -101,6 +101,13 @@ constexpr std::uint8_t kWeakerSnr = 20;
 constexpr std::uint8_t kTooLowSnr = 5;
 constexpr std::size_t kApartUnits = 20;
 
+/// The weakest station the FM list keeps, the thresholds of the seek, and
+/// one step below each of them, in dBuV and dB.
+constexpr std::uint8_t kListEdgeRssi = 17;
+constexpr std::uint8_t kBelowEdgeRssi = 16;
+constexpr std::uint8_t kListEdgeSnr = 10;
+constexpr std::uint8_t kBelowEdgeSnr = 9;
+
 /// A seek that needs more looks than its short budget allows.
 constexpr std::size_t kSlowLooks = 100;
 constexpr core::Delay<core::ms> kShortBudget{200};
@@ -125,11 +132,17 @@ constexpr std::size_t kBandDigradIndexAt = 12;
 constexpr std::uint8_t kBandAcquired = 0x04;
 constexpr std::size_t kBandListHead = 8;
 constexpr std::size_t kBandListCountAt = 4;
-constexpr std::size_t kBandServiceBytes = 28;
+constexpr std::size_t kBandServiceInfoAt = 4;
 constexpr std::size_t kBandServiceCountAt = 5;
 constexpr std::size_t kBandServiceLabelAt = 8;
 constexpr std::size_t kBandServiceFixed = 24;
+constexpr std::size_t kBandComponentBytes = 4;
 constexpr std::size_t kBandLabelBytes = 16;
+
+/// Info1 of a service record, bit 0 P/D (AN649 p. 421-422): "set to 0
+/// for a program (audio) service and 1 for a data service".
+constexpr std::uint8_t kBandAudioService = 0x00;
+constexpr std::uint8_t kBandDataService = 0x01;
 
 /// EId 0x5001 and a label of blanks.
 constexpr std::array<std::uint8_t, 18> kBandEnsembleId = {0x01, 0x50};
@@ -140,6 +153,19 @@ constexpr std::uint8_t kFirstChannel = 3;
 constexpr std::uint8_t kSecondChannel = 20;
 constexpr std::size_t kLateList = 5;
 constexpr std::uint8_t kManyEnsembles = 9;
+
+/// Lists of the list tests: a first short one and the whole one, data
+/// services among them, and looks for a list that never comes.
+constexpr std::size_t kShortList = 2;
+constexpr std::size_t kWholeList = 5;
+constexpr std::size_t kDataServices = 1;
+/// Services of a list without a component.
+constexpr std::size_t kBareServices = 2;
+constexpr std::size_t kNeverReady = 1000;
+/// Looks of a list that changes at each one for longer than the wait.
+constexpr std::size_t kRestlessLooks = 200;
+/// R5: how long a list stays the same before it is taken, as required.
+constexpr core::Delay<core::ms> kRequiredSettle{1000};
 
 /// The label of the services of kSecondChannel starts with its letter.
 constexpr std::string_view kSecondEnsembleName = "UUUU";

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0C1-5DFF-21C5-3D18
+// uses-cert: stamp-file GOLD B6AD-F07A-46A8-63B6
 /// @file
 /// The requests and the answers of the scans.
 
@@ -164,6 +164,23 @@ TEST(ScanCodec, AnFmBandScanListsItsStationsAndSaysItIsComplete)
         R"({"stations":[{"frequency_khz":98400,"rssi_dbuv":34,)"
         R"("snr_db":21,"station_name":"RAI"},{"frequency_khz":98400,)"
         R"("rssi_dbuv":34,"snr_db":21}],"complete":true})");
+}
+
+/// Choice 4c: a service of a partial list carries "partial":true, the
+/// others nothing new.
+// uses-cert: stamp GOLD 11B3-BFE4-65F8-E675
+TEST(ScanCodec, ADabServiceOfAPartialListSaysSo)
+{
+    api::DabStationHit hit{Frequency<kHz>{api_test::kEnsembleKhz}, "12A",
+                           addressOf(), "Radio"};
+    hit.list = api::ScanCompleteness::Incomplete;
+    const api::BandScanView scan{
+        {}, {hit}, api::ScanCompleteness::Complete};
+
+    EXPECT_EQ(api::serializeBandScan(scan),
+              R"({"stations":[{"frequency_khz":223936,"channel":"12A",)"
+              R"("freq_index":25,"service_id":1234,"component_id":5,)"
+              R"("station_name":"Radio","partial":true}],"complete":true})");
 }
 
 // uses-cert: stamp GOLD 6A91-D0A0-684E-624B

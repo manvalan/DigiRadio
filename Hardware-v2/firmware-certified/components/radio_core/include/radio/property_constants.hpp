@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF82-0C1C-2267-66B4
+// uses-cert: stamp-file GOLD CF2D-709B-6DB2-324D
 /// @file
 /// Identifiers and values of the Si4684 properties. The values come from
 /// the legacy driver (Si4684Driver.cpp, function configureAfterBoot).
@@ -160,9 +160,16 @@ constexpr std::array<PropertyId, 7> kDabSettingIds = {
     PropertyId::DabMinFreqInfoPeriod,
     PropertyId::DabDrcOption};
 
-/// Legacy value of each DabSetting, in its order.
+/// Shortest time between two service lists, plain and after a
+/// reconfiguration (DAB_EVENT_MIN_SVRLIST_PERIOD and _RECONFIG), in units
+/// of 100 ms: the chip default of 1 s (AN649 p. 236-238). The legacy 0
+/// let the partial lists out first.
+constexpr std::uint16_t kDabListPeriod = 10;
+
+/// Value of each DabSetting, in its order: the legacy ones, but the two
+/// list periods.
 constexpr std::array<std::uint16_t, 7> kDabSettingValues = {
-    0x0064, 0x0000, 0x0080, 0x0000, 0x0000, 0x0000, 0x0002};
+    0x0064, 0x0000, 0x0080, kDabListPeriod, kDabListPeriod, 0x0000, 0x0002};
 
 /// Varactor network codes of AN851, FM row and DAB row.
 constexpr std::uint16_t kFmFrontEndSlope = 0xEDB5;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC43-B259-6F2A-39F6
+// uses-cert: stamp-file GOLD 19AA-5D7B-0CCC-532D
 /// @file
 /// Contract tests of the tune, play and seek requests.
 
@@ -29,7 +29,7 @@ ApiError playError(const char *body)
     return request.error_or(ApiError::TooLarge);
 }
 
-// uses-cert: stamp GOLD FE31-5EA7-2F74-BD1C
+// uses-cert: stamp GOLD 6DD7-ADD2-F7B6-6036
 TEST(TuneRequestCodec, ReadsTheLegacyDabBody)
 {
     const auto request =
@@ -37,7 +37,7 @@ TEST(TuneRequestCodec, ReadsTheLegacyDabBody)
     ASSERT_TRUE(request.has_value());
     EXPECT_EQ(request->band, api::TunerBand::Dab);
     EXPECT_EQ(request->freqIndex, api_test::kDabIndex);
-    EXPECT_FALSE(request->antCap.has_value());
+    EXPECT_EQ(request->antenna, api::AntennaChoice::automatic());
 }
 
 // uses-cert: stamp GOLD 29CE-C106-2F75-1E84
@@ -50,14 +50,15 @@ TEST(TuneRequestCodec, ReadsTheLegacyFmBody)
     EXPECT_EQ(request->frequencyKhz, api_test::kFmKhz);
 }
 
-// uses-cert: stamp GOLD B357-9EBE-181A-05D3
+// uses-cert: stamp GOLD 6D36-60D8-FD5E-16AC
 TEST(TuneRequestCodec, AcceptsTheEndsOfTheRanges)
 {
     const auto low = api::parseTuneRequest(
         R"({"band":"fm","frequency_khz":64000,"antcap":128})");
     ASSERT_TRUE(low.has_value());
     EXPECT_EQ(low->frequencyKhz, api_test::kLowestFmKhz);
-    EXPECT_EQ(low->antCap, api_test::kHighestAntcap);
+    EXPECT_EQ(low->antenna,
+              api::AntennaChoice::fixed(api_test::kHighestAntcap));
     const auto high =
         api::parseTuneRequest(R"({"band":"fm","frequency_khz":108000})");
     ASSERT_TRUE(high.has_value());
@@ -68,7 +69,7 @@ TEST(TuneRequestCodec, AcceptsTheEndsOfTheRanges)
     EXPECT_EQ(dab->freqIndex, api_test::kHighestDabIndex);
 }
 
-// uses-cert: stamp GOLD 4D93-BFDB-BCD6-6D1B
+// uses-cert: stamp GOLD 0D32-502B-D2D8-3FF1
 TEST(TuneRequestCodec, IgnoresAnUnusableAntcap)
 {
     for (const char *body :
@@ -77,8 +78,19 @@ TEST(TuneRequestCodec, IgnoresAnUnusableAntcap)
           R"({"band":"dab","freq_index":1,"antcap":"1"})"}) {
         const auto request = api::parseTuneRequest(body);
         ASSERT_TRUE(request.has_value()) << body;
-        EXPECT_FALSE(request->antCap.has_value()) << body;
+        EXPECT_EQ(request->antenna, api::AntennaChoice::automatic())
+            << body;
     }
+}
+
+/// R1: "saved" asks for the capacitor saved for the band.
+// uses-cert: stamp GOLD DEFF-2B5E-D3EA-D204
+TEST(TuneRequestCodec, ReadsTheSavedAntcap)
+{
+    const auto request = api::parseTuneRequest(
+        R"({"band":"fm","frequency_khz":101500,"antcap":"saved"})");
+    ASSERT_TRUE(request.has_value());
+    EXPECT_EQ(request->antenna, api::AntennaChoice::saved());
 }
 
 // uses-cert: stamp GOLD 71E4-B822-791E-FD7C

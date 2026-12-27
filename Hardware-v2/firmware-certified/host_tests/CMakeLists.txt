@@ -1598,6 +1598,7 @@ add_library(radio_core
   ../components/radio_core/src/fm_scan_job.cpp
   ../components/radio_core/src/dab_ensemble_reader.cpp
   ../components/radio_core/src/dab_sweep_job.cpp
+  ../components/radio_core/src/service_list_settle.cpp
   ../components/radio_core/src/spectrum_jobs.cpp
   ../components/radio_core/src/tuner_link.cpp
   ../components/radio_core/src/stc_waiter.cpp
@@ -4044,6 +4045,26 @@ add_executable(scan_takeover_tests radio_core/scan_takeover_tests.cpp)
 target_include_directories(scan_takeover_tests PRIVATE radio_core)
 target_link_libraries(scan_takeover_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME scan_takeover_tests COMMAND scan_takeover_tests)
+
+add_executable(scan_fm_threshold_tests
+  radio_core/scan_fm_threshold_tests.cpp)
+target_include_directories(scan_fm_threshold_tests PRIVATE radio_core)
+target_link_libraries(scan_fm_threshold_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_fm_threshold_tests COMMAND scan_fm_threshold_tests)
+
+add_executable(service_list_settle_tests
+  radio_core/service_list_settle_tests.cpp)
+target_include_directories(service_list_settle_tests PRIVATE radio_core)
+target_link_libraries(service_list_settle_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME service_list_settle_tests COMMAND service_list_settle_tests)
+
+add_executable(scan_dab_list_tests radio_core/scan_dab_list_tests.cpp)
+target_include_directories(scan_dab_list_tests PRIVATE radio_core)
+target_link_libraries(scan_dab_list_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME scan_dab_list_tests COMMAND scan_dab_list_tests)
 
 add_executable(scan_dab_tests radio_core/scan_dab_tests.cpp)
 target_include_directories(scan_dab_tests PRIVATE radio_core)

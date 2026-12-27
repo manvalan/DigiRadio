@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3D1-302D-4CDF-B644
+// uses-cert: stamp-file GOLD FB2E-03B2-01B8-FCFE
 /// @file
 /// Numbers of the DAB side of the Si4684 (AN649) and the Band III plan.
 /// Nothing else in the DAB code holds a number.
@@ -108,6 +108,11 @@ constexpr std::size_t kServiceLabelAt = 8;
 constexpr std::size_t kDabLabelBytes = 16;
 constexpr std::size_t kServiceFixedBytes = kServiceLabelAt + kDabLabelBytes;
 constexpr std::size_t kComponentBytes = 4;
+
+/// P/D, bit 0 of Info1 (the type byte), AN649 p. 422: "P/D Flag - This
+/// bit is set to 0 for a program (audio) service and 1 for a data
+/// service."
+constexpr std::uint8_t kServiceDataFlag = 0x01;
 
 /// The component count is the low four bits of its byte.
 constexpr std::uint8_t kComponentCountMask = 0x0F;

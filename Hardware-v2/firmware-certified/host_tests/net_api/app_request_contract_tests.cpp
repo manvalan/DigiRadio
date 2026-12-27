@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DD8-318D-6926-5B27
+// uses-cert: stamp-file GOLD 0B48-5AE4-8C7B-6C72
 /// @file
 /// The request bodies the iOS app sends, through the endpoints that read
 /// them.
@@ -57,32 +57,33 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD 1026-AEF7-B82C-9CF8
+// uses-cert: stamp GOLD 4448-0A08-AF4C-1DCE
 TEST_F(AppTunerRequestTest, FmTuneWithoutAntcap)
 {
     const auto request = tuned(api_test::kAppTuneFm);
 
     EXPECT_EQ(request.band, api::TunerBand::Fm);
     EXPECT_EQ(request.frequencyKhz, api_test::kFmKhz);
-    EXPECT_FALSE(request.antCap.has_value());
+    EXPECT_EQ(request.antenna, api::AntennaChoice::automatic());
 }
 
-// uses-cert: stamp GOLD DE75-23E4-4CEF-DD23
+// uses-cert: stamp GOLD 4ACF-421E-0B03-9C18
 TEST_F(AppTunerRequestTest, FmTuneWithAntcap)
 {
     const auto request = tuned(api_test::kAppTuneFmAntcap);
 
-    EXPECT_EQ(request.antCap, api_test::kHighestAntcap);
+    EXPECT_EQ(request.antenna,
+              api::AntennaChoice::fixed(api_test::kHighestAntcap));
 }
 
-// uses-cert: stamp GOLD D197-F6BC-B255-8DA9
+// uses-cert: stamp GOLD BB39-4251-04A5-56DB
 TEST_F(AppTunerRequestTest, DabTune)
 {
     const auto request = tuned(api_test::kAppTuneDab);
 
     EXPECT_EQ(request.band, api::TunerBand::Dab);
     EXPECT_EQ(request.freqIndex, api_test::kDabIndex);
-    EXPECT_FALSE(request.antCap.has_value());
+    EXPECT_EQ(request.antenna, api::AntennaChoice::automatic());
 }
 
 // uses-cert: stamp GOLD 5216-37A8-9F36-DDA5

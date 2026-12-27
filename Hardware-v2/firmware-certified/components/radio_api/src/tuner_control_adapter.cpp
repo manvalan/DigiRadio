@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D469-3943-11D1-7CC4
+// uses-cert: stamp-file GOLD 684E-5CB7-A613-C440
 /// @file
 /// The tuner port over the queue of the radio task.
 
@@ -13,22 +13,31 @@ namespace radio_api {
 
 namespace {
 
-/// The capacitor a request asks for, automatic when it asks for none;
-/// Rejected past the range of the chip.
-// uses-cert: stamp GOLD 533B-2613-3DA0-6222
+/// The band of the chip a request tunes.
+// uses-cert: stamp GOLD F043-D4CF-EF4E-1D4A
+radio::Band bandOf(const api::TuneRequest& request) noexcept
+{
+    return request.band == api::TunerBand::Dab ? radio::Band::Dab
+                                               : radio::Band::Fm;
+}
+
+/// The capacitor a request asks for: its step, the one saved for the band
+/// when it asks for that, automatic otherwise (as seek and scan, R1) and
+/// when nothing is saved. Rejected past the range of the chip.
+// uses-cert: stamp GOLD 4E77-4845-A7FD-85A4
 std::expected<radio::AntennaCapacitor, api::PortFailure> capacitorOf(
     const api::TuneRequest& request, const radio::IAntennaCapStore& antennas)
 {
-    if (!request.antCap) {
-        const radio::Band band = request.band == api::TunerBand::Dab
-                                     ? radio::Band::Dab
-                                     : radio::Band::Fm;
-        return antennas.load(band).value_or(
-            radio::AntennaCapacitor::automatic());
-    }
-    return radio::AntennaCapacitor::make(*request.antCap)
-        .transform_error(
+    const std::optional<std::uint8_t> step = request.antenna.step();
+    if (step) {
+        return radio::AntennaCapacitor::make(*step).transform_error(
             [](radio::RadioError) { return api::PortFailure::Rejected; });
+    }
+    if (request.antenna.source() == api::AntennaSource::Saved) {
+        return antennas.load(bandOf(request))
+            .value_or(radio::AntennaCapacitor::automatic());
+    }
+    return radio::AntennaCapacitor::automatic();
 }
 
 /// The command of a tune; Rejected outside the plan of its band.

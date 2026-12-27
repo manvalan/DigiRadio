@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF8B-5B46-D193-7D2C
+// uses-cert: stamp-file GOLD 7AF9-F244-37B2-A64F
 /// @file
 /// From the published scan data to the views.
 
@@ -33,14 +33,24 @@ api::DabAddress addressOf(const radio::FoundDab& service)
             api::DabComponentNumber{service.componentId.value()}};
 }
 
+/// Whether the list a service came from was whole.
+// uses-cert: stamp GOLD B986-D9A0-7FB9-0D9E
+api::ScanCompleteness listOf(const radio::FoundDab& service) noexcept
+{
+    return service.list == radio::ListWait::TimedOut
+               ? api::ScanCompleteness::Incomplete
+               : api::ScanCompleteness::Complete;
+}
+
 /// A published DAB service as the port answers it.
-// uses-cert: stamp GOLD BFCA-3AC9-7B2D-4297
+// uses-cert: stamp GOLD 2D24-879F-91B4-14CA
 api::DabStationHit dabHitOf(const radio::FoundDab& service)
 {
     return {.frequency = service.channel.frequency(),
             .channel = std::string(service.channel.name()),
             .address = addressOf(service),
-            .stationName = std::string(service.name.text())};
+            .stationName = std::string(service.name.text()),
+            .list = listOf(service)};
 }
 
 /// A point of the spectrum as the port answers it.
