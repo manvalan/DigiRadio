@@ -1,38 +1,20 @@
-// uses-cert: stamp-file GOLD EE68-1BFB-DD65-A497
+// uses-cert: stamp-file GOLD DC09-68B1-5BBF-4472
 /// @file
-/// ESP-IDF implementation of the BLE transport: protocomm over NimBLE, with
-/// the SRP secure session (security version 2). Compiled for the target only.
+/// ESP-IDF implementation of the BLE transport. Compiled for the target only.
 #pragma once
 
-#include <array>
-#include <cstdint>
 #include <expected>
-#include <vector>
 
 #include "ble_maint/ble_command_router.hpp"
 #include "ble_maint/ble_transport.hpp"
 #include "ble_maint/session_gate.hpp"
-#include "ble_shell/ble_transport_constants.hpp"
-#include "protocomm.h"
-#include "protocomm_ble.h"
+#include "ble_shell/idf_protocomm_api.hpp"
+#include "ble_shell/protocomm_link.hpp"
 
 namespace ble_shell {
 
-/// What a command endpoint needs when protocomm calls it back: the router
-/// and the command it stands for.
-// uses-cert: stamp GOLD E8C3-1D48-39D4-94B5
-struct EndpointBinding {
-    /// Router that runs the command.
-    ble_maint::BleCommandRouter* router;
-    /// Command the endpoint stands for.
-    commands::CommandId command;
-};
-
-/// Runs the maintenance link on protocomm. Advertising is switched on by
-/// starting the stack and off by stopping it, which also ends any session;
-/// protocomm does not let the interval be chosen (it is 160 ms), so the
-/// interval of the policy is not applied.
-// uses-cert: stamp GOLD A382-2ED5-4AC7-8A35
+/// The protocomm link over the adapter of ESP-IDF, which it owns.
+// uses-cert: stamp GOLD 55D2-5724-938C-9C21
 class IdfBleTransport final : public ble_maint::IBleTransport {
 public:
     /// Runs commands through the router and reports sessions to the gate;
@@ -57,18 +39,8 @@ public:
     [[nodiscard]] bool stoppedCleanly() const noexcept;
 
 private:
-    void startStack();
-    [[nodiscard]] bool configureStack();
-    [[nodiscard]] bool addCommandEndpoints();
-    void stopStack();
-
-    ble_maint::SessionGate& gate_;
-    std::array<EndpointBinding, kBleCommandCount> bindings_;
-    std::vector<std::uint8_t> salt_;
-    std::vector<std::uint8_t> verifier_;
-    std::array<protocomm_ble_name_uuid_t, kBleEndpointCount> names_;
-    protocomm_t* pc_ = nullptr;
-    bool lastStopClean_ = true;
+    IdfProtocommApi api_;
+    ProtocommLink link_;
 };
 
 }  // namespace ble_shell

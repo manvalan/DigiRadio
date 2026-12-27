@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 380A-C01D-2338-5822
+// uses-cert: stamp-file GOLD 802C-9598-076B-5750
 /// @file
 /// Host tests of the safe-slot check while the installer rewrites the slot:
 /// what was read before its last step does not count, and a trial image with
@@ -114,7 +114,7 @@ struct Trial {
 
 /// Fixture: the real runner on a board with a safe image on the other slot,
 /// every check passed, and the status the installer publishes.
-// uses-cert: stamp GOLD B066-D8D9-9C1B-60B4
+// uses-cert: stamp GOLD C7E0-23BF-770D-F827
 class SafeSlotWhileInstalling : public boot_shell_test::OtaFixture {
 protected:
     // uses-cert: stamp GOLD AA39-749F-9ED0-73B3
@@ -148,7 +148,8 @@ protected:
     boot_shell_test::RuntimeRig runtime_;
     boot_shell::HealthProbe probe_{rig_.http};
     boot_shell::SelfTestRunner runner_{boot_shell::SelfTestInputs{
-        runtime_.nvs, runtime_.station, probe_, runtime_.monitor,
+        runtime_.nvs, runtime_.station,
+        {probe_, boot::NetworkUpGate{runtime_.network}}, runtime_.monitor,
         runtime_.clock, records_.guard, {table_, records_.install}}};
 };
 

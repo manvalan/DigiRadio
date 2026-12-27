@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD E532-794D-0907-B352
+// uses-cert: stamp-file GOLD 2A39-B40C-2C33-EA10
 /// @file
-/// Network stack: the netif first, then the event loop.
+/// Network stack: the event loop first, then the netif, each on its own.
 
 #include "boot_shell/network_stack.hpp"
 
@@ -23,18 +23,28 @@ std::expected<void, boot::BootError> stepOutcome(EspResult<void> step) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD D665-FA3B-F699-7BA1
+// uses-cert: stamp GOLD E323-ABBC-CF10-5AAB
 NetworkStack::NetworkStack(IEspNetifApi& api) noexcept : api_(api) {}
 
-// uses-cert: stamp GOLD E5DF-91FD-EDB0-2F04
+// uses-cert: stamp GOLD 97AF-A9AC-BD88-3243
 std::expected<void, boot::BootError> NetworkStack::start()
 {
-    if (started_) {
+    if (!loopReady_) {
+        loopReady_ = stepOutcome(api_.createEventLoop()).has_value();
+    }
+    if (!netifReady_) {
+        netifReady_ = stepOutcome(api_.initNetif()).has_value();
+    }
+    if (loopReady_ && netifReady_) {
         return {};
     }
-    return stepOutcome(api_.initNetif())
-        .and_then([this] { return stepOutcome(api_.createEventLoop()); })
-        .transform([this] { started_ = true; });
+    return std::unexpected(boot::BootError::NetworkStackFailed);
+}
+
+// uses-cert: stamp GOLD 1F4E-B26F-C992-AC64
+bool NetworkStack::eventLoopReady() const noexcept
+{
+    return loopReady_;
 }
 
 }  // namespace boot_shell

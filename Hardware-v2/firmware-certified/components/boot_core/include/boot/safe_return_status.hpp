@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8972-8266-78EE-0DE6
+// uses-cert: stamp-file GOLD 6A3E-6148-8871-5F7F
 /// @file
 /// Whether a return to the safe image failed, shared between the start that
 /// asks for it and the health card that shows it.
@@ -18,11 +18,14 @@ enum class SafeReturnStatus : std::uint8_t {
     /// The guard or a failed boot needs the safe image and it cannot be had:
     /// the board stays up, confirms nothing and never restarts by itself.
     MinimalMode,
+    /// The stack is down and there is no safe image to leave for: the board
+    /// stays and retries the stack.
+    SafeMissing,
 };
 
 /// The status, written by the main and confirm tasks and read by the HTTP
 /// task.
-// uses-cert: stamp GOLD 75E0-7B3F-7ACE-CB00
+// uses-cert: stamp GOLD 9216-BAF4-D090-62BB
 class SafeReturnStatusCell {
 public:
     /// Starts at NotFailed: nothing has been asked yet.
@@ -30,6 +33,10 @@ public:
 
     /// Publishes what a request gave.
     void set(SafeReturnStatus status) noexcept;
+
+    /// Takes SafeMissing back to NotFailed, once the stack is up; any other
+    /// status stays.
+    void clearSafeMissing() noexcept;
 
     /// The status last published.
     [[nodiscard]] SafeReturnStatus get() const noexcept;
