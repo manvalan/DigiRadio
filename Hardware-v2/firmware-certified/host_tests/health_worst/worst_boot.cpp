@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29EA-BC38-56D0-F8DD
+// uses-cert: stamp-file GOLD B141-6632-3C96-8CD5
 /// @file
 /// Worst cases of the sections of boot_core: "bt", "confirm", "recovery"
 /// and "safe_copy".
@@ -46,12 +46,15 @@ public:
     }
 };
 
-/// Texts the module told, each character a quote the card escapes.
-// uses-cert: stamp GOLD CD71-E09F-8F19-2CA2
+/// Texts the module told, each character a control character the card
+/// writes as \u00XX: the module is outside the firmware, so this is what
+/// it can send. Red until the reader cleans and cuts the text on entry
+/// (Architect, 27/12: owners B and E).
+// uses-cert: stamp GOLD BBC3-6C8E-11F7-3C50
 void tellLongestTexts(boot::BtStatusCell& cell)
 {
-    cell.reportFirmware(std::string(bt1058::kBtVersionTextMax, '"'));
-    cell.reportProfileBefore(std::string(bt1058::kBtProfileValueMax, '"'));
+    cell.reportFirmware(std::string(bt1058::kBtVersionTextMax, '\x01'));
+    cell.reportProfileBefore(std::string(bt1058::kBtProfileValueMax, '\x01'));
 }
 
 /// The stream with the widest numbers.
