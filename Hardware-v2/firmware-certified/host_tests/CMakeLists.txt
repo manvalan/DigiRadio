@@ -4066,10 +4066,12 @@ add_test(NAME mdns_periodic_tests COMMAND mdns_periodic_tests)
 target_sources(composition PRIVATE
   ../components/composition/src/late_tuner_control.cpp
   ../components/composition/src/late_radio_scan.cpp
+  ../components/composition/src/late_signal_meter.cpp
   ../components/composition/src/radio_ports.cpp)
 target_link_libraries(composition PUBLIC radio_core)
 
-foreach(radio_port late_tuner_control late_radio_scan radio_ports)
+foreach(radio_port late_tuner_control late_radio_scan late_signal_meter
+    radio_ports)
   add_executable(${radio_port}_tests composition/${radio_port}_tests.cpp)
   target_link_libraries(${radio_port}_tests PRIVATE composition
     GTest::gtest_main)
@@ -4379,6 +4381,10 @@ target_link_libraries(site_consent_hook_tests
 target_include_directories(site_consent_hook_tests PRIVATE
   ../components/boot_shell/include)
 add_test(NAME site_consent_hook_tests COMMAND site_consent_hook_tests)
+add_executable(site_consent_follow_tests boot_core/site_consent_follow_tests.cpp)
+target_link_libraries(site_consent_follow_tests
+  PRIVATE boot_core GTest::gtest_main Threads::Threads)
+add_test(NAME site_consent_follow_tests COMMAND site_consent_follow_tests)
 
 # The test site of the emulator is refused outside a test build.
 set(test_site ${CMAKE_CURRENT_SOURCE_DIR}/../main/test_site.cmake)

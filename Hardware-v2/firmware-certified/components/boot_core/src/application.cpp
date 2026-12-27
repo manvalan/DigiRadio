@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ABFC-9C2C-F734-35C8
+// uses-cert: stamp-file GOLD 5E50-6E74-7938-2B3D
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -6,6 +6,7 @@
 
 #include "boot/boot_constants.hpp"
 #include "boot/safe_slot.hpp"
+#include "boot/trial_snapshot.hpp"
 
 namespace boot {
 
@@ -158,13 +159,14 @@ std::expected<void, BootError> Application::confirmTick(
 /// The guard measures that the boot holds, not that the image is good: the
 /// count is cleared whatever the confirmation does. A write that fails is
 /// tried again at every tick.
-// uses-cert: stamp GOLD F448-459D-8630-E5F2
+// uses-cert: stamp GOLD 06D0-52B5-8262-3B8C
 void Application::markStability(core::Instant<core::ms> now)
 {
     StabilityRecord& stability = services_.conditions.stability;
     if (stability.write() == StableWrite::Recorded
         || now.fromOrigin()
-               < core::convertTo<core::ms>(kGuardStableUptime)) {
+               < core::convertTo<core::ms>(stableUptimeFor(
+                   services_.conditions.progress.scope()))) {
         return;
     }
     const auto cleared = services_.guard.onStable();

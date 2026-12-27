@@ -72,7 +72,7 @@ struct Services {
 /// the guard, start the stack, connect, serve, start the Wi-Fi task.
 /// Confirmation and the retries of the network run later, through
 /// confirmTick().
-// uses-cert: stamp GOLD BB0B-6AD5-1050-62DF
+// uses-cert: stamp GOLD AF80-AF3A-9346-6DAE
 class Application {
 public:
     /// Wires the application to its services.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E96-9126-2ADB-3A51
+// uses-cert: stamp-file GOLD 7769-BCE6-CD3C-F040
 /// @file
 /// Fakes of the tests of the read of the release site: the digest of the
 /// image, its state, the station, the slot and a clock moved by hand.
@@ -41,6 +41,17 @@ namespace composition_test {
     api_test::Members members = api_test::goodMembers();
     members["sha256"] = api_test::jsonText(api_test::kOtherDigestHex);
     members["approved"] = "[" + api_test::jsonText(hex) + "]";
+    return api_test::bodyOf(members);
+}
+
+/// A good manifest that lists the given digest as approved and released.
+// uses-cert: stamp GOLD C41A-1F44-1415-7982
+[[nodiscard]] inline std::string manifestReleasing(std::string_view hex)
+{
+    api_test::Members members = api_test::goodMembers();
+    members["sha256"] = api_test::jsonText(api_test::kOtherDigestHex);
+    members["approved"] = "[" + api_test::jsonText(hex) + "]";
+    members["released"] = members["approved"];
     return api_test::bodyOf(members);
 }
 
