@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B961-ED46-A347-07C3
+// uses-cert: stamp-file GOLD DF22-489A-A79E-6E2E
 /// @file
 /// The stages of the restore and their retries.
 
@@ -52,7 +52,7 @@ PlaybackResume::step(core::Instant<core::ms> now) {
 // uses-cert: stamp GOLD D266-FBE3-6F8E-0978
 ResumeStage PlaybackResume::stage() const { return stage_; }
 
-// uses-cert: stamp GOLD B121-0B67-4F4E-CE60
+// uses-cert: stamp GOLD C776-D81D-090F-670E
 void PlaybackResume::followPowerCycle()
 {
     const core::PowerEpoch epoch = ports_.analog.powerEpoch();
@@ -60,6 +60,8 @@ void PlaybackResume::followPowerCycle()
         return;
     }
     epoch_ = epoch;
+    // Arming moves nothing: the ramp climbs only on start(), which an
+    // alarm's power-up never reaches, and the alarm cancels it anyway.
     ports_.ramp.arm();
     // The cause comes with the epoch, in one read: never a new power-up
     // with the cause of the one before. After an alarm's the volume, the
