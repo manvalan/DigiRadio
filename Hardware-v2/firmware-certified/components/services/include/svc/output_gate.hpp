@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 965B-5A6E-535A-C8FB
+// uses-cert: stamp-file GOLD BA4E-70D3-CEF1-31F3
 /// @file
 /// The mute of the audio output, and what can be heard because of it.
 #pragma once
@@ -17,7 +17,7 @@ enum class OutputSound : std::uint8_t { Audible, MaybeMuted, Standby };
 /// The one owner of the mute port: a change and standby share the mute. It
 /// remembers whether the output may be muted, so that a failed unmute is
 /// never forgotten, and never opens in standby.
-// uses-cert: stamp GOLD 25C7-CDFA-60D0-E997
+// uses-cert: stamp GOLD 14EE-F7D2-4260-DDD8
 class OutputGate {
 public:
     /// Starts audible. The mute must outlive this.
@@ -27,8 +27,15 @@ public:
     /// Mutes; from here on the output may be muted, whatever the answer.
     [[nodiscard]] std::expected<void, SourceError> close();
 
-    /// Unmutes, unless in standby.
+    /// Unmutes, unless in standby. A held sound and a missing supply are
+    /// told with their own error, any other failure as UnmuteFailed.
     [[nodiscard]] std::expected<void, SourceError> open();
+
+    /// Unmutes out of standby. While the sound is held the standby stays
+    /// and nothing reopens behind it; after any other failure the standby
+    /// is over and the output may be muted, for openIfLeftMuted to retry.
+    /// Errors as open().
+    [[nodiscard]] std::expected<void, SourceError> leaveStandby();
 
     /// Unmutes only an output that may have been left muted.
     [[nodiscard]] std::expected<void, SourceError> openIfLeftMuted();
@@ -52,6 +59,9 @@ public:
     }
 
 private:
+    /// Unmutes and, only if it went, notes the output audible.
+    [[nodiscard]] std::expected<void, SourceError> unmuteAndNote();
+
     IMute& mute_;
     OutputSound sound_{OutputSound::Audible};
 };

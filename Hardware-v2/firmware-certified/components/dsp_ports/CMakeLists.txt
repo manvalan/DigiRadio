@@ -18,6 +18,7 @@ idf_component_register(SRCS
     "src/selectable_inputs.cpp"
     "src/sound_desk_call.cpp"
     "src/factory_sound.cpp"
+    "src/held_errors.cpp"
     "src/level_meters_adapter.cpp"
     "src/mixer_adapter.cpp"
     "src/mute_adapter.cpp"
