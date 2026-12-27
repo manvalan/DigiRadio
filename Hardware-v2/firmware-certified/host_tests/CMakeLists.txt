@@ -2667,6 +2667,19 @@ target_link_libraries(fs_service_tests PRIVATE storage_core
   GTest::gtest_main Threads::Threads)
 add_test(NAME fs_service_tests COMMAND fs_service_tests)
 
+add_executable(fs_service_blank_tests
+  storage_core/fs_service_blank_tests.cpp)
+target_include_directories(fs_service_blank_tests PRIVATE platform_core)
+target_link_libraries(fs_service_blank_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME fs_service_blank_tests COMMAND fs_service_blank_tests)
+
+add_executable(format_progress_tests storage_core/format_progress_tests.cpp)
+target_include_directories(format_progress_tests PRIVATE platform_core)
+target_link_libraries(format_progress_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME format_progress_tests COMMAND format_progress_tests)
+
 # File adapter of the filesystem, on a temporary directory.
 add_library(storage_posix_io
   ../components/storage_shell/src/posix_file_io.cpp
@@ -2731,7 +2744,8 @@ add_test(NAME fs_format_endpoint_tests COMMAND fs_format_endpoint_tests)
 add_library(storage_health
   ../components/storage_health/src/fs_health_section.cpp
   ../components/storage_health/src/fs_diag_check.cpp
-  ../components/storage_health/src/fs_control.cpp)
+  ../components/storage_health/src/fs_control.cpp
+  ../components/storage_health/src/late_fs_control.cpp)
 target_include_directories(storage_health PUBLIC
   ../components/storage_health/include)
 target_link_libraries(storage_health PUBLIC storage_core boot_core net_api)
@@ -5320,6 +5334,14 @@ target_include_directories(image_mirror_busy_tests PRIVATE radio_core
 target_link_libraries(image_mirror_busy_tests PRIVATE radio_shell_logic
   recovery_shell GTest::gtest_main)
 add_test(NAME image_mirror_busy_tests COMMAND image_mirror_busy_tests)
+
+# The unattended format of U3 while the installer holds the flash.
+add_executable(fs_format_busy_tests recovery_shell/fs_format_busy_tests.cpp)
+target_include_directories(fs_format_busy_tests PRIVATE platform_core
+  storage_core ../components/storage_health/include)
+target_link_libraries(fs_format_busy_tests PRIVATE storage_core
+  recovery_shell GTest::gtest_main)
+add_test(NAME fs_format_busy_tests COMMAND fs_format_busy_tests)
 
 # ---- the saved networks while offline ----
 add_executable(saved_network_scan_tests

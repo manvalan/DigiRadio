@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C2F-4FD5-C598-D52F
+// uses-cert: stamp-file GOLD FF4A-0E33-8B80-0184
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -129,6 +129,16 @@ boot::Services bootServices(const SupervisionParts& parts,
         parts.maintenance.stores.password.waysIn};
 }
 
+/// What the API takes of the start: the system views, the long worker,
+/// the filesystem with its format port, and the analog domain.
+// uses-cert: stamp GOLD CE4E-860D-089A-9A6B
+ApiStart apiStartOf(const ServicesViews& views, UpkeepSide& upkeep,
+                    ServicesLoop& loop)
+{
+    return ApiStart{views.system, upkeep.longWork, loop.fs,
+                    loop.fs.files.format, views.analog};
+}
+
 }  // namespace
 
 /// The state is built from the seams it reads and writes through.
@@ -252,7 +262,7 @@ RadioReadPorts readPortsOf(RadioLatePorts& late) noexcept
 }  // namespace
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 6AAE-A389-982B-ABEA
+// uses-cert: stamp GOLD 896A-D508-230B-B658
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
@@ -274,7 +284,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
                     readPortsOf(radio.late), soundPortsOf(audio),
                     stationPortsOf(audio, parts.link.clock),
                     views.bluetooth, loop.listening.controls(loop.sleep.desk)},
-          ApiStart{views.system, upkeep.longWork, loop.fs, views.analog})
+          apiStartOf(views, upkeep, loop))
 {
 }
 

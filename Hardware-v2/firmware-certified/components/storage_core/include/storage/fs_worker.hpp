@@ -11,7 +11,7 @@ namespace storage {
 
 /// The work of the persistent fs task. The periodic task around it beats
 /// before each round; during a format the volume beats between the blocks.
-// uses-cert: stamp GOLD 8DF7-D44F-F802-A84A
+// uses-cert: stamp GOLD 071F-196C-3F7E-693F
 class FsWorker final : public core::IPeriodic {
 public:
     /// The queue and the service must outlive the worker.
