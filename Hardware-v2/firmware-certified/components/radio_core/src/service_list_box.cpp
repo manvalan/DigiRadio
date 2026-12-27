@@ -6,14 +6,14 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 870A-666F-8C73-A5A5
+// uses-cert: stamp GOLD 07D2-ADF0-BCD9-4428
 void ServiceListBox::publish(const std::optional<ServiceList>& list)
 {
     const std::lock_guard lock(mutex_);
     list_ = list;
 }
 
-// uses-cert: stamp GOLD 5190-8B45-1C05-1301
+// uses-cert: stamp GOLD 806F-C1D6-7670-B0C2
 std::optional<ServiceList> ServiceListBox::catalog() const
 {
     const std::lock_guard lock(mutex_);

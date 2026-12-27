@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDCD-7CCA-D7FF-95A0
+// uses-cert: stamp-file GOLD 50D6-2142-F64B-B5ED
 /// @file
 /// Tunes the DAB band and keeps what the chip says about the ensemble.
 #pragma once
@@ -25,10 +25,10 @@ namespace radio {
 /// DAB side of the chip. Needs the DAB application booted: otherwise every
 /// command fails with NotBooted or WrongBand without using the bus.
 /// It holds about 4 KB (reply buffer and service list): keep it static,
-/// never on a task stack. loadServiceList() and serviceList() move a
-/// ServiceList (about 2 KB) over the stack: give the calling task at least
-/// 8 KB.
-// uses-cert: stamp GOLD 9429-594A-C825-72C2
+/// never on a task stack. loadServiceList() fills the list where the tuner
+/// keeps it and serviceList() lends it, so no ServiceList (about 3 KB)
+/// crosses the stack of the caller.
+// uses-cert: stamp GOLD 1490-35B3-C49D-EA10
 class DabTuner {
 public:
     /// The collaborators must outlive the tuner.
@@ -75,8 +75,10 @@ public:
     /// The events read from the chip and not yet taken.
     [[nodiscard]] DabEventLog& events() noexcept;
 
-    /// A copy of the services read since the last tune.
-    [[nodiscard]] std::optional<ServiceList> serviceList() const noexcept;
+    /// The services read since the last tune, lent: they change at the next
+    /// tune or load, so copy them to keep them.
+    [[nodiscard]] const std::optional<ServiceList>& serviceList()
+        const noexcept;
 
     /// Sends START_DIGITAL_SERVICE or STOP_DIGITAL_SERVICE.
     [[nodiscard]] RadioStatus sendService(const SiCommand& command);
