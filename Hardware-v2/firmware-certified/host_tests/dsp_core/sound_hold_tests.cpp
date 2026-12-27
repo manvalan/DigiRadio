@@ -1,4 +1,4 @@
-// uses-cert: stamp-file NONE 5649-6B0C-9E35-CCB2
+// uses-cert: stamp-file GOLD AC3C-13E8-2DA1-D94C
 /// @file
 /// Host tests of the question "does this reason hold the sound now": one
 /// reason is seen also behind another that is told first.
@@ -31,6 +31,49 @@ int inForce(const dsp::SoundHold& hold)
     }
     return count;
 }
+
+/// A second task that takes and lifts the sleep fade until it is destroyed.
+/// It is built only once that task has made a first round.
+// uses-cert: stamp GOLD E9BB-C44F-75B1-74D6
+class OtherTask {
+public:
+    /// The hold must outlive this.
+    // uses-cert: stamp GOLD 759A-B4F6-3BF4-977A
+    explicit OtherTask(dsp::SoundHold& hold)
+        : task_([this, &hold] { run(hold); })
+    {
+        while (!started_.load()) {
+            std::this_thread::yield();
+        }
+    }
+
+    /// Stops the task and waits for it.
+    // uses-cert: stamp GOLD DE45-E59C-CFE9-2F39
+    ~OtherTask()
+    {
+        done_.store(true);
+        task_.join();
+    }
+
+    OtherTask(const OtherTask&) = delete;
+    OtherTask& operator=(const OtherTask&) = delete;
+
+private:
+    /// Takes and lifts until told to stop.
+    // uses-cert: stamp GOLD 80F1-7498-576C-E55C
+    void run(dsp::SoundHold& hold)
+    {
+        while (!done_.load()) {
+            hold.hold(HoldReason::SleepFade);
+            hold.release(HoldReason::SleepFade);
+            started_.store(true);
+        }
+    }
+
+    std::atomic<bool> done_{false};
+    std::atomic<bool> started_{false};
+    std::thread task_;
+};
 
 }  // namespace
 
@@ -94,30 +137,19 @@ TEST(SoundHoldHolds, AskingChangesNothing)
 
 /// Another task may ask while one takes and lifts another reason: the
 /// reason that stays is always seen.
-// uses-cert: stamp NONE 00BE-6FEA-EC74-C1A9
+// uses-cert: stamp GOLD E926-086E-D3CF-1C13
 TEST(SoundHoldHolds, IsAskedWhileAnotherTaskTakesAndLifts)
 {
     dsp::SoundHold hold;
     hold.hold(HoldReason::Standby);
-    std::atomic<bool> done{false};
-    std::atomic<bool> started{false};
-    std::thread other([&hold, &done, &started] {
-        while (!done.load()) {
-            hold.hold(HoldReason::SleepFade);
-            hold.release(HoldReason::SleepFade);
-            started.store(true);
-        }
-    });
-    while (!started.load()) {
-        std::this_thread::yield();
-    }
     bool always = true;
-    for (std::size_t round = 0; round < kReasons.size() * kReasons.size();
-         ++round) {
-        always = always && hold.holds(HoldReason::Standby);
+    {
+        const OtherTask busy{hold};
+        for (std::size_t round = 0;
+             round < kReasons.size() * kReasons.size(); ++round) {
+            always = always && hold.holds(HoldReason::Standby);
+        }
     }
-    done.store(true);
-    other.join();
 
     EXPECT_TRUE(always);
 }
