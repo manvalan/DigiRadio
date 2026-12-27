@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6EB1-A33F-2417-F2A8
+// uses-cert: stamp-file GOLD BA69-F3CE-BE05-2807
 /// @file
 /// The members of the health route that the web side owns.
 #pragma once
@@ -10,6 +10,7 @@
 #include "composition/late_health_part.hpp"
 #include "radio_health/radio_health_bridge.hpp"
 #include "radio_health/radio_health_section.hpp"
+#include "radio_extra_member.hpp"
 #include "setup_ap/setup_ap_section.hpp"
 #include "fs_wiring.hpp"
 #include "services_wiring.hpp"
@@ -18,13 +19,16 @@ namespace firmware {
 
 struct Foundations;
 
-/// The radio health as the health route reads it.
-// uses-cert: stamp GOLD D236-7FD2-D1E1-CF95
+/// The radio health as the health route reads it: the "radio" object and
+/// the group "radio_extra".
+// uses-cert: stamp GOLD 7C91-2491-9288-CBCD
 struct RadioHealthMember {
     /// The radio health, bound once the start builds the radio.
     radio_health::RadioHealthBridge bridge;
     /// "radio" section of the health route, over the bridge.
     radio_health::RadioHealthSection section{bridge};
+    /// "radio_extra" section: store, crystal and slideshow, over the bridge.
+    RadioExtraMember extra{bridge};
 };
 
 /// The sections of the health route bound while the board starts.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74F9-55C6-60DA-D5F3
+// uses-cert: stamp-file GOLD 457E-A9E4-50C0-0E5A
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -95,17 +95,35 @@ private:
     const core::IMonotonicClock& clock_;
 };
 
+/// The counters of a slideshow in the PSRAM and the box they are
+/// published into.
+// uses-cert: stamp GOLD 8F5B-96DE-ABBE-EF58
+struct SlideRig {
+    radio::SlideCounters counters;
+    radio::SlideHealthBox box;
+    radio::SlideHealthFeed feed{counters, radio::SlideMemoryState::Psram,
+                                box};
+};
+
+/// Where the task publishes.
+// uses-cert: stamp GOLD E292-C425-4BBF-27FE
+struct Published {
+    radio::ServiceListBox lists;
+    radio::RdsBox programmes;
+    SlideRig slides;
+};
+
 /// The task over a service on the bench.
-// uses-cert: stamp GOLD CC0F-6B63-1507-D533
+// uses-cert: stamp GOLD 003A-B010-DA9C-8CA9
 struct Rig {
     radio_test::ServiceRig radio;
     BenchSignals signals{radio.bench.time};
     radio_shell::RadioMailbox mailbox{signals, radio.bench.time};
-    radio::ServiceListBox lists;
     FakeActivities activities{radio.bench.time};
-    radio::RdsBox programmes;
-    radio_shell::RadioTask task{{radio.service, mailbox, lists,
-                                 radio.bench.time, activities, programmes}};
+    Published out;
+    radio_shell::RadioTask task{{radio.service, mailbox, out.lists,
+                                 radio.bench.time, activities,
+                                 out.programmes, out.slides.feed}};
 
     /// Submits, with the task stepping while the caller waits: twice at
     /// most, as the first turn may be a refresh.
@@ -173,7 +191,7 @@ TEST(RadioTask, RefreshesUnderAStreamOfCommands)
     EXPECT_EQ(rig.radio.opcodes(), refresh);
 }
 
-// uses-cert: stamp GOLD CF45-026A-A05D-8173
+// uses-cert: stamp GOLD EDE3-B88B-5318-AAFB
 TEST(RadioTask, PublishesTheListBeforeTheReplyAndWithdrawsIt)
 {
     Rig rig;
@@ -181,13 +199,13 @@ TEST(RadioTask, PublishesTheListBeforeTheReplyAndWithdrawsIt)
         *radio::DabChannel::fromIndex(radio_test::kLastIndex);
     ASSERT_TRUE(rig.call(command::Boot{radio::Band::Dab}));
     ASSERT_TRUE(rig.call(command::TuneDab{channel}));
-    EXPECT_FALSE(rig.lists.catalog().has_value());
+    EXPECT_FALSE(rig.out.lists.catalog().has_value());
     rig.radio.chip.replies().announceList();
     rig.radio.bench.time.wait(kRefreshPeriod);
     rig.task.step();
-    ASSERT_TRUE(rig.lists.catalog().has_value());
+    ASSERT_TRUE(rig.out.lists.catalog().has_value());
     ASSERT_TRUE(rig.call(command::TuneDab{channel}));
-    EXPECT_FALSE(rig.lists.catalog().has_value());
+    EXPECT_FALSE(rig.out.lists.catalog().has_value());
 }
 
 // uses-cert: stamp GOLD 8FA3-463F-7529-34B4
@@ -305,7 +323,7 @@ TEST(RadioTaskScan, takesACommandBeforeTheNextTurn)
 }  // namespace
 
 /// The RDS a job read is published again after a command.
-// uses-cert: stamp GOLD 8FE9-9E0C-F31A-AA49
+// uses-cert: stamp GOLD BD0A-6031-54EE-61F2
 TEST(RadioTask, PublishesTheRds)
 {
     Rig rig;
@@ -317,5 +335,31 @@ TEST(RadioTask, PublishesTheRds)
     ASSERT_TRUE(rig.radio.service.poll(job));
     ASSERT_TRUE(rig.radio.service.poll(job));
     ASSERT_TRUE(rig.call(command::StopService{}));
-    EXPECT_TRUE(rig.programmes.snapshot().station.programId.has_value());
+    EXPECT_TRUE(rig.out.programmes.snapshot().station.programId.has_value());
+}
+
+/// The counters of the slideshow reach the box after a command.
+// uses-cert: stamp GOLD B047-27F9-FC4C-11E2
+TEST(RadioTask, PublishesTheSlidesAfterACommand)
+{
+    Rig rig;
+    rig.out.slides.counters.completed = radio_shell_test::kShownSlides;
+    ASSERT_TRUE(rig.call(command::Boot{radio::Band::Fm}));
+    const radio::SlideHealth published = rig.out.slides.box.slides();
+    EXPECT_EQ(published.memory, radio::SlideMemoryState::Psram);
+    EXPECT_EQ(published.counters.completed, radio_shell_test::kShownSlides);
+}
+
+/// A periodic job fills the counters: they reach the box after it.
+// uses-cert: stamp GOLD 3FA4-1362-6027-413B
+TEST(RadioTask, PublishesTheSlidesAfterAJob)
+{
+    Rig rig;
+    rig.task.step();
+    rig.out.slides.counters.discarded = radio_shell_test::kDroppedGroups;
+    rig.activities.alwaysDue = true;
+    rig.task.step();
+    ASSERT_GT(rig.activities.runs, 0);
+    EXPECT_EQ(rig.out.slides.box.slides().counters.discarded,
+              radio_shell_test::kDroppedGroups);
 }

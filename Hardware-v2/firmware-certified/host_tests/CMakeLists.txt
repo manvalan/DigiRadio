@@ -1481,6 +1481,7 @@ add_library(radio_core
   ../components/radio_core/src/slide_presenter.cpp
   ../components/radio_core/src/slide_collector.cpp
   ../components/radio_core/src/slide_health_box.cpp
+  ../components/radio_core/src/slide_health_feed.cpp
   ../components/radio_core/src/metadata_box.cpp
   ../components/radio_core/src/programme_data.cpp
   ../components/radio_core/src/service_data_job.cpp
@@ -1732,7 +1733,8 @@ add_library(radio_health
   ../components/radio_health/src/radio_health_bridge.cpp
   ../components/radio_health/src/rds_health_section.cpp
   ../components/radio_health/src/scan_health_section.cpp
-  ../components/radio_health/src/slide_health_section.cpp)
+  ../components/radio_health/src/slide_health_section.cpp
+  ../components/radio_health/src/radio_extra_parts.cpp)
 target_include_directories(radio_health PUBLIC
   ../components/radio_health/include)
 target_link_libraries(radio_health PUBLIC boot_core radio_core)
@@ -3923,6 +3925,13 @@ target_link_libraries(slide_health_section_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME slide_health_section_tests COMMAND slide_health_section_tests)
 
+add_executable(radio_extra_parts_tests
+  radio_health/radio_extra_parts_tests.cpp)
+target_include_directories(radio_extra_parts_tests PRIVATE radio_core)
+target_link_libraries(radio_extra_parts_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME radio_extra_parts_tests COMMAND radio_extra_parts_tests)
+
 add_executable(scan_seek_link_tests radio_core/scan_seek_link_tests.cpp)
 target_include_directories(scan_seek_link_tests PRIVATE radio_core)
 target_link_libraries(scan_seek_link_tests PRIVATE radio_core
@@ -4590,6 +4599,40 @@ foreach(glue_test resume_after_power resume_steps listener_ports
     boot_shell_fakes net_api dsp_ports GTest::gtest_main)
   add_test(NAME ${glue_test}_tests COMMAND ${glue_test}_tests)
 endforeach()
+
+# The health group "radio_extra" that main/ builds.
+add_executable(radio_extra_group_tests
+  main_glue/radio_extra_group_tests.cpp
+  ../main/radio_extra_member.cpp
+  ../components/composition/src/late_health_part.cpp)
+target_include_directories(radio_extra_group_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/radio_core ../main
+  ../components/composition/include)
+target_link_libraries(radio_extra_group_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME radio_extra_group_tests COMMAND radio_extra_group_tests)
+
+# Every member of the health card that main/ composes, at its declared
+# worst case: none is null.
+add_executable(health_worst_tests
+  health_worst/health_worst_tests.cpp
+  health_worst/worst_boot.cpp
+  health_worst/worst_members.cpp
+  health_worst/worst_power.cpp
+  health_worst/worst_radio.cpp
+  health_worst/worst_services.cpp
+  health_worst/worst_sections_of_main.cpp
+  ../main/radio_extra_member.cpp
+  ../components/composition/src/late_health_part.cpp)
+target_include_directories(health_worst_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/radio_core ../main
+  ../components/composition/include ../components/bt1058/include
+  ../components/recovery_shell/include ../components/setup_ap/include
+  ../components/services_compose/include ../components/dsp_ports/include
+  ../components/services/include ../components/services_shell/include)
+target_link_libraries(health_worst_tests PRIVATE radio_health power_core
+  storage_health ble_maint button_core GTest::gtest_main)
+add_test(NAME health_worst_tests COMMAND health_worst_tests)
 
 # The volume flow of the app over the composition of main/.
 add_executable(app_contract_tests

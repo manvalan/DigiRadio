@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0227-9D64-E5B2-CFB6
+// uses-cert: stamp-file GOLD 16E7-993D-32F9-F0A2
 /// @file
 /// Names of the members and values of the "xtal" object. They are short.
 #pragma once
@@ -8,7 +8,7 @@
 
 namespace radio_health {
 
-/// Member of the radio object that holds the crystal.
+/// Name of the part of "radio_extra" that holds the crystal.
 constexpr char kXtalField[] = "xtal";
 
 /// Member with the frequency in use, in hertz.

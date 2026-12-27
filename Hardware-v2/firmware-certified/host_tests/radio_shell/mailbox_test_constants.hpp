@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D5F-1EF6-78CD-F450
+// uses-cert: stamp-file GOLD D357-985A-BEE6-175D
 /// @file
 /// Values of the mailbox tests. Every value is synthetic.
 #pragma once
@@ -23,5 +23,9 @@ constexpr std::uint32_t kLongPatienceMs = 20;
 constexpr std::uint32_t kTakeWaitMs = 5;
 constexpr std::uint32_t kSlowCommandMs = 2;
 constexpr std::size_t kSlowEvery = 16;
+
+/// Counters of the slideshow the task publishes.
+constexpr std::uint32_t kShownSlides = 7;
+constexpr std::uint32_t kDroppedGroups = 3;
 
 }  // namespace radio_shell_test

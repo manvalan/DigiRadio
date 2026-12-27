@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1CC2-0EBA-E7D7-4776
+// uses-cert: stamp-file GOLD B01D-448A-A5B5-D824
 /// @file
 /// Exact text of the "radio" member of the health card.
 
@@ -135,33 +135,23 @@ TEST(RadioMember, addsTheErrorAlsoWithoutAMeasure)
               R"("error":"image_missing"})");
 }
 
-/// The store is in the ESP32 flash: it shows with the analog side off.
-// uses-cert: stamp GOLD 2078-ED30-0BEE-A7F9
-TEST(RadioMember, showsTheStoreAlsoWithTheAnalogSideOff)
+/// The store and the crystal are parts of "radio_extra": the radio object
+/// leaves them out, with the analog side off and on.
+// uses-cert: stamp GOLD FAF0-9765-A10C-BBA0
+TEST(RadioMember, leavesTheStoreAndTheCrystalOut)
 {
     radio::RadioHealth health{};
     health.images = radio::ImagesReport{radio::SourceChoice::internal(
         radio::FallbackReason::Priority)};
-    EXPECT_EQ(renderRadioMember(health),
-              R"({"analog":false,"store":{"state":"absent",)"
-              R"("source":"internal",)"
-              R"("reason":"priority"}})");
-}
-
-/// With a powered radio the store closes the object.
-// uses-cert: stamp GOLD 8367-D45B-E3F0-B8E4
-TEST(RadioMember, addsTheStoreLastForAPoweredRadio)
-{
-    radio::RadioHealth health{};
+    health.crystal = radio::ResolvedCrystal{
+        radio::kDefaultPowerUp, radio::CrystalOrigin::Default,
+        radio::RecordState::Absent, radio::RecordState::Absent};
+    EXPECT_EQ(renderRadioMember(health), R"({"analog":false})");
     health.analog = radio::AnalogSupply::On;
     health.lastError = radio::RadioError::ImageMissing;
-    health.images = radio::ImagesReport{radio::SourceChoice::internal(
-        radio::FallbackReason::Priority)};
     EXPECT_EQ(renderRadioMember(health),
               R"({"analog":true,"band":"none","booted":false,"boot_ms":0,)"
-              R"("error":"image_missing","store":{"state":"absent",)"
-              R"("source":"internal",)"
-              R"("reason":"priority"}})");
+              R"("error":"image_missing"})");
 }
 
 }  // namespace

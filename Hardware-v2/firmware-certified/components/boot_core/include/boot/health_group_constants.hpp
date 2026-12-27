@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6EE7-21DE-7E36-4A43
+// uses-cert: stamp-file GOLD DB9B-BB33-1A65-99AC
 /// @file
 /// Limits of a health section composed of parts, and the share of each part.
 #pragma once
@@ -55,6 +55,19 @@ constexpr std::size_t kWebRadioPartBytes = 180;
 /// Share of the part "phone_audio".
 constexpr std::size_t kPhoneAudioPartBytes = 140;
 
+/// Share of the part "store" of "radio_extra": its longest member, a store
+/// with a bad CRC, the internal copy with its reason, the outcome of the
+/// copy and three images of the largest size, is 265 bytes.
+constexpr std::size_t kStorePartBytes = 270;
+
+/// Share of the part "xtal" of "radio_extra": its longest member is 104
+/// bytes.
+constexpr std::size_t kXtalPartBytes = 110;
+
+/// Share of the part "slides" of "radio_extra": its longest member is 67
+/// bytes.
+constexpr std::size_t kSlidesPartBytes = 70;
+
 /// Shares of the planned parts. A part with another name gets an equal
 /// share of its group.
 constexpr auto kHealthPartQuotas = std::to_array<HealthPartQuota>({
@@ -69,6 +82,9 @@ constexpr auto kHealthPartQuotas = std::to_array<HealthPartQuota>({
     {"i2s", kI2sPartBytes},
     {"web_radio", kWebRadioPartBytes},
     {"phone_audio", kPhoneAudioPartBytes},
+    {"store", kStorePartBytes},
+    {"xtal", kXtalPartBytes},
+    {"slides", kSlidesPartBytes},
 });
 
 // The group "services" must fit in one section: the shares of its seven
@@ -80,6 +96,14 @@ static_assert(kStationsPartBytes + kPlaybackPartBytes + kSourcePartBytes +
               kMaxHealthSectionBytes);
 static_assert(kI2sPartBytes + kWebRadioPartBytes + kPhoneAudioPartBytes +
                   2 + 2 <=
+              kMaxHealthSectionBytes);
+
+// The group "radio_extra" must fit in one section: its three parts, the two
+// commas and the two braces. At their longest the three take 440 bytes and
+// leave 72, less than "rds" (80 at its longest) or "scan" (77) takes alone:
+// those two do not fit in this group.
+static_assert(kStorePartBytes + kXtalPartBytes + kSlidesPartBytes + 2 +
+                  2 <=
               kMaxHealthSectionBytes);
 
 }  // namespace boot
