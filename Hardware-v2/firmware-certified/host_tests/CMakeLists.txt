@@ -1845,6 +1845,7 @@ add_test(NAME property_settings_tests COMMAND property_settings_tests)
 
 add_executable(post_boot_tests
   radio_core/post_boot_plan_tests.cpp
+  radio_core/post_boot_varactor_tests.cpp
   radio_core/post_boot_configurator_tests.cpp
   radio_core/boot_configuration_tests.cpp)
 target_include_directories(post_boot_tests PRIVATE radio_core)

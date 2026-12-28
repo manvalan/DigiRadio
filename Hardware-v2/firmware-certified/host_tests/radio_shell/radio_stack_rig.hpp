@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EFD-027E-BD7E-D82B
+// uses-cert: stamp-file GOLD D5E2-3E63-AE03-84AB
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
@@ -7,6 +7,7 @@
 #include "../platform_core/fake_gpio_pin.hpp"
 #include "../platform_core/fake_spi_host_api.hpp"
 #include "../radio_core/fake_antenna_store.hpp"
+#include "../radio_core/fake_varactor_store.hpp"
 #include "fake_analog_state.hpp"
 #include "fake_radio_signals.hpp"
 #include "fake_rtos_tick_api.hpp"
@@ -121,14 +122,16 @@ struct RigSystem {
 };
 
 /// Fakes of the settings the radio keeps.
-// uses-cert: stamp GOLD 1432-764C-34D9-B02F
+// uses-cert: stamp GOLD 6E9D-2DF4-4CF9-099B
 struct RigSettings {
     /// Settings of following.
     radio_test::FakeAfStore following;
     /// Antenna capacitors.
     radio_test::FakeAntennaStore antennas;
-    /// The DAB varactor line: the factory row.
-    radio::ConstantVaractor varactor{radio::VaractorLine::factory()};
+    /// Record of the DAB varactor line.
+    radio_test::FakeVaractorStore dabLine;
+    /// The DAB varactor line, as on the board.
+    radio::VaractorResolver varactor{dabLine};
 };
 
 /// Every seam of the radio, and the radio over them.
