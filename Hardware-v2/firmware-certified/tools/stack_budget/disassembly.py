@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 3C55-6D55-D3F1-14E0
+# uses-cert: stamp-file GOLD C813-F389-3E43-3F0E
 """Reads the text of objdump -d -C into functions: where each one starts
 and ends, the frame its prologue reserves and the branches that leave
 it. Nothing here knows about tasks or tables."""
@@ -31,7 +31,7 @@ class Function(NamedTuple):
     branches: tuple
 
 
-# uses-cert: stamp GOLD CE8A-CD7C-2375-DD39
+# uses-cert: stamp GOLD 75BE-F066-22CF-8654
 def _reserved(op, args, constants):
     """Bytes the instruction takes from the stack: 0 when it takes none,
     None when it takes an amount that is not known here."""
@@ -41,32 +41,49 @@ def _reserved(op, args, constants):
     if op in const.PUSH_OPS:
         found = re.match(const.FRAME_PUSH, args)
         return int(found.group(1)) if found else None
-    if op == const.OP_SUB:
-        found = re.match(const.FRAME_SUB, args)
-        return constants.get(found.group(1)) if found else 0
+    if op in const.ADD_OPS | const.SUB_OPS:
+        return _moved(op, args, constants)
     return 0
 
 
-# uses-cert: stamp GOLD E2D3-F6F6-3C9E-154F
+# uses-cert: stamp GOLD F3AA-1123-C1F1-79AE
+def _moved(op, args, constants):
+    """Bytes an add or sub of a register takes from the stack: 0 when it
+    gives bytes back or writes another register, None when the register
+    holds no known constant."""
+    if _written(args) != const.STACK_POINTER:
+        return 0
+    found = re.match(const.FRAME_REGISTER, args)
+    amount = constants.get(found.group(1)) if found else None
+    if amount is None:
+        return None
+    taken = amount if op in const.SUB_OPS else -amount
+    return max(taken, 0)
+
+
+# uses-cert: stamp GOLD 3032-E940-491E-7215
 def _upper(args):
-    """The register and value that a lui loads, or None."""
+    """The register and value that a lui loads, or None. The value is
+    signed, as the 32-bit register holds it."""
     found = re.match(const.LOAD_UPPER, args)
     if not found:
         return None
     value = int(found.group(2), 0) << const.LUI_SHIFT
-    return found.group(1), value
+    word = 1 << const.REGISTER_BITS
+    signed = value - word if value >= word >> 1 else value
+    return found.group(1), signed
 
 
-# uses-cert: stamp GOLD D90F-70F4-08BD-C640
+# uses-cert: stamp GOLD 7891-4B9A-5EF3-AEB9
 def _loaded(op, args, constants):
     """The register and the constant the instruction leaves in it, or
     None when it leaves no known constant."""
-    if op == const.OP_LUI:
+    if op in const.UPPER_OPS:
         return _upper(args)
-    if op == const.OP_LI:
+    if op in const.IMMEDIATE_OPS:
         found = re.match(const.LOAD_IMMEDIATE, args)
         return (found.group(1), int(found.group(2))) if found else None
-    if op == const.OP_ADDI:
+    if op in const.ADD_IMMEDIATE_OPS:
         found = re.match(const.ADD_IMMEDIATE, args)
         if found and found.group("base") in constants:
             base = constants[found.group("base")]
@@ -80,7 +97,7 @@ def _written(args):
     return re.split(const.REGISTER_SEPARATORS, args)[0]
 
 
-# uses-cert: stamp GOLD E940-FA23-6B67-AD58
+# uses-cert: stamp GOLD 9F82-A85F-37BD-AC4C
 class _Body:
     """Collects the instructions of the function being read."""
 
@@ -94,12 +111,13 @@ class _Body:
         self._branches = []
         self._constants = {}
 
-    # uses-cert: stamp GOLD 40F3-5021-7AC7-E946
+    # uses-cert: stamp GOLD 8A07-8775-F517-B9A5
     def add(self, address, op, args):
         """Takes one instruction into the function."""
         self._last = address
-        self._take_frame(op, args)
-        self._keep_constant(op, args)
+        operands = re.sub(const.COMMENT, "", args)
+        self._take_frame(op, operands)
+        self._keep_constant(op, operands)
         if op in const.CALL_OPS | const.JUMP_OPS | const.RETURN_OPS:
             self._branches.append(Branch(op, args))
 
@@ -112,10 +130,12 @@ class _Body:
         else:
             self._frame += reserved
 
-    # uses-cert: stamp GOLD 0615-0F20-0483-36D2
+    # uses-cert: stamp GOLD F06A-A2C3-3DD3-052E
     def _keep_constant(self, op, args):
         """Remembers a constant loaded in a register, forgets one that an
-        instruction overwrites."""
+        instruction overwrites. A call may overwrite any of them."""
+        if op in const.CALL_OPS:
+            self._constants.clear()
         loaded = _loaded(op, args, self._constants)
         if loaded is None:
             self._constants.pop(_written(args), None)

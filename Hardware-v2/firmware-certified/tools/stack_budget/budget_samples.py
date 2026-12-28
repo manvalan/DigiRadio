@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 8DD0-8C7C-DA7E-2C76
+# uses-cert: stamp-file GOLD F58D-86DA-2DB0-FDD7
 """A synthetic objdump -d -C text for the stack budget tests, and the
 ways it is damaged. Values only, no function."""
 
@@ -78,3 +78,80 @@ tasks:
     stack: {file: sample_constants.hpp, constant: kSampleStackBytes}
 """
 STACK_VALUE_MARGIN = 1536
+
+# Frames past the 12-bit immediate of addi, as objdump -d -C of the
+# riscv32-esp-elf toolchain prints them. The first function is cut from
+# the firmware ELF (8 KB of locals below the 304 B of the addi); its
+# epilogue gives the 8 KB back with a positive add.
+LARGE_ADD = """\
+400aee50 <radio_api::TunerControlAdapter::services() const>:
+400aee50:\t7169                \taddi\tsp,sp,-304
+400aee52:\t12112623          \tsw\tra,300(sp)
+400aee62:\t72f9                \tlui\tt0,0xffffe
+400aee64:\t9116                \tadd\tsp,sp,t0
+400aef50:\t6289                \tlui\tt0,0x2
+400aef52:\t9116                \tadd\tsp,sp,t0
+400aef64:\t6155                \taddi\tsp,sp,304
+400aef66:\t8082                \tret
+"""
+LARGE_ADD_NAME = "radio_api::TunerControlAdapter::services() const"
+LARGE_ADD_FRAME = 8496
+
+# The same frame from lui and addi, then add; li and add; lui and sub.
+LARGE_FORMS = """\
+0000000c <big_addi>:
+   c:\t72f9                \tlui\tt0,0xffffe
+   e:\ted028293          \taddi\tt0,t0,-304 # ffffded0 <push+0xffffdea0>
+  12:\t9116                \tadd\tsp,sp,t0
+  14:\t8082                \tret
+
+00000016 <big_li>:
+  16:\t80000293          \tli\tt0,-2048
+  1a:\t9116                \tadd\tsp,sp,t0
+  1c:\t8082                \tret
+
+0000001e <big_sub>:
+  1e:\t6289                \tlui\tt0,0x2
+  20:\t40510133          \tsub\tsp,sp,t0
+  24:\t8082                \tret
+"""
+# The compressed forms, as objdump -M no-aliases prints them.
+COMPRESSED_FORMS = """\
+00000000 <big_add>:
+   2:\t72f9                \tc.lui\tt0,0xffffe
+   4:\t9116                \tc.add\tsp,t0
+   6:\t6289                \tc.lui\tt0,0x2
+   8:\t9116                \tc.add\tsp,t0
+   a:\t8082                \tc.jr\tra
+
+00000010 <small_li>:
+  10:\t52c1                \tc.li\tt0,-16
+  12:\t9116                \tc.add\tsp,t0
+  14:\t8082                \tc.jr\tra
+"""
+LARGE_FRAMES = {"big_addi": 8496, "big_li": 2048, "big_sub": 8192,
+                "big_add": 8192, "small_li": 16}
+
+# The leaf moves the stack by a register whose value is not known.
+LEAF_FRAME_LINE = "40000020:\t7139                \taddi\tsp,sp,-48\n"
+UNKNOWN_ADD_LINE = "40000020:\t913e                \tadd\tsp,sp,a5\n"
+UNKNOWN_SUB_LINE = "40000020:\t40f10133          \tsub\tsp,sp,a5\n"
+LEAF = "leaf"
+
+# A call may overwrite the temporaries: the lui before it says nothing of
+# t0 after it, and the add moves the stack by an unknown amount.
+CLOBBERED = """\
+00000000 <work>:
+   0:\t8082                \tret
+
+00000002 <clobbered>:
+   2:\t72f9                \tlui\tt0,0xffffe
+   4:\tffdff0ef          \tjal\t0 <work>
+   8:\t9116                \tadd\tsp,sp,t0
+   a:\t8082                \tret
+"""
+CLOBBERED_NAME = "clobbered"
+
+# An add that writes another register, as the firmware ELF has it, takes
+# nothing from the stack.
+OTHER_ADD_LINE = "40000021:\t97aa                \tadd\ta5,a5,a0\n"

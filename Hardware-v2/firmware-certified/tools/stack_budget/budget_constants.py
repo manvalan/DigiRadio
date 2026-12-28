@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD A513-7AE5-F049-E54B
+# uses-cert: stamp-file GOLD 1E48-81A6-1291-FD93
 """Values of the stack budget check (K5): the shapes of the objdump lines,
 the instructions that move the stack pointer or leave the function, and
 the texts of the report. Values only, no function."""
@@ -12,20 +12,30 @@ TARGET = r"([0-9a-f]+) <(.*)>\s*$"
 HEX_BASE = 16
 
 # The prologue reserves the frame: "addi sp,sp,-N", "cm.push {...},-N" or,
-# for frames past the 12-bit immediate, "sub sp,sp,REG" with REG loaded by
-# li or lui (+ addi) just before.
+# for frames past the 12-bit immediate, "add sp,sp,REG" (c.add sp,REG)
+# with a negative REG or "sub sp,sp,REG" with a positive one, REG loaded
+# by li or lui (+ addi) just before. A register of unknown value moves the
+# stack by an unknown amount (alloca or VLA).
 FRAME_ADDI = r"^sp,sp,-(\d+)$"
 FRAME_PUSH = r"^\{[^}]*\},\s*-(\d+)$"
-FRAME_SUB = r"^sp,sp,(\w+)$"
+FRAME_REGISTER = r"^sp,(?:sp,)?(\w+)$"
 LOAD_IMMEDIATE = r"^(\w+),(-?\d+)$"
 LOAD_UPPER = r"^(\w+),(0x[0-9a-f]+|\d+)$"
 ADD_IMMEDIATE = r"^(?P<target>\w+),(?P<base>\w+),(?P<offset>-?\d+)$"
+# What objdump writes after "#" (the value or symbol of an immediate) is
+# not an operand.
+COMMENT = r"\s*#.*$"
 LUI_SHIFT = 12
+# Registers are 32 bits: lui 0xffffe is -8192, not 4294959104.
+REGISTER_BITS = 32
+STACK_POINTER = "sp"
 OP_ADDI = "addi"
-OP_SUB = "sub"
-OP_LI = "li"
-OP_LUI = "lui"
 PUSH_OPS = frozenset({"cm.push"})
+ADD_OPS = frozenset({"add", "c.add"})
+SUB_OPS = frozenset({"sub"})
+UPPER_OPS = frozenset({"lui", "c.lui"})
+IMMEDIATE_OPS = frozenset({"li", "c.li"})
+ADD_IMMEDIATE_OPS = frozenset({"addi", "addiw"})
 
 # Branches that leave the function: calls keep the return address, jumps
 # do not (a jump to another function is a tail call).

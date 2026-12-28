@@ -25,10 +25,10 @@
       "gold": 4310
     },
     "class": {
-      "gold": 4922
+      "gold": 4923
     },
     "function": {
-      "gold": 19424
+      "gold": 19432
     }
   },
   "failures": {},
@@ -910281,11 +910281,11 @@
       "language": "python",
       "lines": [
         2,
-        92
+        102
       ],
-      "sha256": "6743f49dd7afff0625953ebea87d844be219069aa75f5b57ae7b6313017e98ce",
+      "sha256": "21a902c312c2a1ed26f964a2db223809b54e8645997ef85e165f50eba4d5bcb6",
       "metrics": {
-        "length_lines": 91,
+        "length_lines": 101,
         "max_line_width": 75,
         "todo_count": 0,
         "has_docstring": true,
@@ -910296,7 +910296,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A513-7AE5-F049-E54B",
+      "stamp": "1E48-81A6-1291-FD93",
       "children": []
     },
     {
@@ -910306,12 +910306,12 @@
       "language": "python",
       "lines": [
         2,
-        80
+        157
       ],
-      "sha256": "9b3ae9ddb8c8d746d6b67bed93ac0266ea18139928c7d1ba04b875fcef1fe8dc",
+      "sha256": "4900ad42e4a419fe4e85318824b5fba52d91d8044e56acd0a73fbe81e29b3401",
       "metrics": {
-        "length_lines": 79,
-        "max_line_width": 72,
+        "length_lines": 156,
+        "max_line_width": 73,
         "todo_count": 0,
         "has_docstring": true,
         "commented_code_lines": 0,
@@ -910321,7 +910321,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8DD0-8C7C-DA7E-2C76",
+      "stamp": "F58D-86DA-2DB0-FDD7",
       "children": []
     },
     {
@@ -912042,11 +912042,11 @@
       "language": "python",
       "lines": [
         2,
-        161
+        181
       ],
-      "sha256": "345a5ccbdaa44292b8a8efa9065003b6399f7560e61427588fea5e9fbc6b174b",
+      "sha256": "997fd1f3a255e374556b828f9359dd6adec2d944db4b7ccc5f481470f74030ed",
       "metrics": {
-        "length_lines": 146,
+        "length_lines": 165,
         "max_line_width": 75,
         "todo_count": 0,
         "has_docstring": true,
@@ -912057,7 +912057,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3C55-6D55-D3F1-14E0",
+      "stamp": "C813-F389-3E43-3F0E",
       "children": [
         {
           "kind": "class",
@@ -912114,11 +912114,11 @@
           "language": "python",
           "lines": [
             35,
-            47
+            46
           ],
-          "sha256": "c460fa0455f9cae7e05d1ee0f8b2711d0a535867d77cc84f137416e353377fd7",
+          "sha256": "b7a86dd9c55060b15afa6842df8f1c3340b2d97addae1732220db2034d84e8a7",
           "metrics": {
-            "cyclomatic_complexity": 7,
+            "cyclomatic_complexity": 6,
             "parameter_count": 3,
             "boolean_parameters": 0,
             "max_nesting": 1,
@@ -912130,7 +912130,7 @@
             "swallowed_errors": 0,
             "global_statements": 0,
             "mixes_command_and_query": false,
-            "length_lines": 13,
+            "length_lines": 12,
             "max_line_width": 72,
             "magic_numbers": 0,
             "duplicate_count": 0
@@ -912139,7 +912139,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CE8A-CD7C-2375-DD39",
+          "stamp": "75BE-F066-22CF-8654",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_moved",
+          "path": "tools/stack_budget/disassembly.py",
+          "language": "python",
+          "lines": [
+            50,
+            61
+          ],
+          "sha256": "8268be68e7ff27e0db9cbe80cb7ccf1afb22c55be5b092efa8a4ffa077e7cc7a",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 6,
+            "return_count": 3,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 12,
+            "max_line_width": 72,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F3AA-1123-C1F1-79AE",
           "children": []
         },
         {
@@ -912148,16 +912183,16 @@
           "path": "tools/stack_budget/disassembly.py",
           "language": "python",
           "lines": [
-            51,
-            57
+            65,
+            74
           ],
-          "sha256": "75f03973ed8fa9fe53e152fa1db7eba643a927257f4e425c560ae2e2c384883e",
+          "sha256": "526683142bceff6153fb3319a351f90798f9bce870c71383e550acd6cb7baefb",
           "metrics": {
-            "cyclomatic_complexity": 2,
+            "cyclomatic_complexity": 3,
             "parameter_count": 1,
             "boolean_parameters": 0,
             "max_nesting": 1,
-            "activated_objects": 3,
+            "activated_objects": 5,
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
@@ -912165,8 +912200,8 @@
             "swallowed_errors": 0,
             "global_statements": 0,
             "mixes_command_and_query": false,
-            "length_lines": 7,
-            "max_line_width": 59,
+            "length_lines": 10,
+            "max_line_width": 69,
             "magic_numbers": 0,
             "duplicate_count": 0
           },
@@ -912174,7 +912209,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E2D3-F6F6-3C9E-154F",
+          "stamp": "3032-E940-491E-7215",
           "children": []
         },
         {
@@ -912183,10 +912218,10 @@
           "path": "tools/stack_budget/disassembly.py",
           "language": "python",
           "lines": [
-            61,
-            74
+            78,
+            91
           ],
-          "sha256": "e505164813c08f8ab0d7db0ab57325c339f46f6647d8a1baa7c0a58a0aa10b8c",
+          "sha256": "8f7234c4f36d74e3591b7f236021ac9131c492f873126d935a9ee709d47d4856",
           "metrics": {
             "cyclomatic_complexity": 7,
             "parameter_count": 3,
@@ -912209,7 +912244,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D90F-70F4-08BD-C640",
+          "stamp": "7891-4B9A-5EF3-AEB9",
           "children": []
         },
         {
@@ -912218,8 +912253,8 @@
           "path": "tools/stack_budget/disassembly.py",
           "language": "python",
           "lines": [
-            78,
-            80
+            95,
+            97
           ],
           "sha256": "e19bbaf1a6ba8432d589d3d6b8a3678d6f79b4900b45b053a2e4220ed0ab2821",
           "metrics": {
@@ -912253,14 +912288,14 @@
           "path": "tools/stack_budget/disassembly.py",
           "language": "python",
           "lines": [
-            84,
-            130
+            101,
+            150
           ],
-          "sha256": "c3fb0b3c9a35ddf3b6c7188c11bf5de07ba4f0a4f4952f4ef06471a36b1c1098",
+          "sha256": "fbfb0d71474443c053436165e92907fbda88f81ccd906cc4fed8026633cb8e75",
           "metrics": {
-            "length_lines": 42,
+            "length_lines": 45,
             "method_count": 5,
-            "weighted_complexity": 8,
+            "weighted_complexity": 9,
             "field_count": 6,
             "has_docstring": true
           },
@@ -912268,7 +912303,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E940-FA23-6B67-AD58",
+          "stamp": "9F82-A85F-37BD-AC4C",
           "children": [
             {
               "kind": "function",
@@ -912276,8 +912311,8 @@
               "path": "tools/stack_budget/disassembly.py",
               "language": "python",
               "lines": [
-                88,
-                95
+                105,
+                112
               ],
               "sha256": "b669c6508f5fe0795c83936b0149c72868aa1c9ceb25adb84fd16840604fec09",
               "metrics": {
@@ -912311,16 +912346,16 @@
               "path": "tools/stack_budget/disassembly.py",
               "language": "python",
               "lines": [
-                98,
-                104
+                115,
+                122
               ],
-              "sha256": "e048103d4e523e54d1d76cdb462b68f1dd8909ea7199941f21440accaadc95e1",
+              "sha256": "113f196b76fce2a97497290545d44de247aeafda4a1b928a15f1eb67291dae10",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 3,
                 "boolean_parameters": 0,
                 "max_nesting": 1,
-                "activated_objects": 5,
+                "activated_objects": 6,
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": true,
@@ -912328,7 +912363,7 @@
                 "swallowed_errors": 0,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
-                "length_lines": 7,
+                "length_lines": 8,
                 "max_line_width": 68,
                 "magic_numbers": 0,
                 "duplicate_count": 0
@@ -912337,7 +912372,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "40F3-5021-7AC7-E946",
+              "stamp": "8A07-8775-F517-B9A5",
               "children": []
             },
             {
@@ -912346,8 +912381,8 @@
               "path": "tools/stack_budget/disassembly.py",
               "language": "python",
               "lines": [
-                107,
-                113
+                125,
+                131
               ],
               "sha256": "2d8a8bcfb44a8963798b4a748e09371a0e40a6c6749d6f132fcb4cbd098fc012",
               "metrics": {
@@ -912381,12 +912416,12 @@
               "path": "tools/stack_budget/disassembly.py",
               "language": "python",
               "lines": [
-                116,
-                123
+                134,
+                143
               ],
-              "sha256": "7d5dac480a5e10af11a8b7fb342149c9c4e142c1eedc9ae34b36ff433fbc2f3e",
+              "sha256": "d5e8c43471c49810e4f224427f92ebba8d00daa66fc91a2228f52934abd23b22",
               "metrics": {
-                "cyclomatic_complexity": 2,
+                "cyclomatic_complexity": 3,
                 "parameter_count": 2,
                 "boolean_parameters": 0,
                 "max_nesting": 1,
@@ -912398,7 +912433,7 @@
                 "swallowed_errors": 0,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
-                "length_lines": 8,
+                "length_lines": 10,
                 "max_line_width": 73,
                 "magic_numbers": 0,
                 "duplicate_count": 0
@@ -912407,7 +912442,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0615-0F20-0483-36D2",
+              "stamp": "F06A-A2C3-3DD3-052E",
               "children": []
             },
             {
@@ -912416,8 +912451,8 @@
               "path": "tools/stack_budget/disassembly.py",
               "language": "python",
               "lines": [
-                126,
-                130
+                146,
+                150
               ],
               "sha256": "f57d4713d435d0cf77043074f3c8df7e74ce99ec707352edb93a1a97ade34411",
               "metrics": {
@@ -912453,8 +912488,8 @@
           "path": "tools/stack_budget/disassembly.py",
           "language": "python",
           "lines": [
-            134,
-            140
+            154,
+            160
           ],
           "sha256": "b6a3d2826aca20bc4279c70e8f06bd38473aa61ba8709089d7f17645190631f3",
           "metrics": {
@@ -912488,8 +912523,8 @@
           "path": "tools/stack_budget/disassembly.py",
           "language": "python",
           "lines": [
-            144,
-            161
+            164,
+            181
           ],
           "sha256": "13f9fd0a2e1ad76d926293f03f55b286a12df331342605c1970d96250a0256c8",
           "metrics": {
@@ -912998,11 +913033,11 @@
       "language": "python",
       "lines": [
         2,
-        266
+        267
       ],
-      "sha256": "0f248e39544e08418f40370da5c55612e81bbab46ba06c88ba4730c9525a1c58",
+      "sha256": "58aadefc7bf6b2c1c9e3b17a2285c12cbfc6f74ac75a0df8f9eeeba2aaef1aa4",
       "metrics": {
-        "length_lines": 243,
+        "length_lines": 244,
         "max_line_width": 75,
         "todo_count": 0,
         "has_docstring": true,
@@ -913013,7 +913048,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A90A-D3C1-8083-042D",
+      "stamp": "23B6-D346-DC4F-5846",
       "children": [
         {
           "kind": "class",
@@ -913021,8 +913056,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            39,
-            60
+            40,
+            61
           ],
           "sha256": "acbb58093e565a43b99b6f675c576b0761710eb97cd446ca47fdd48dccd50a43",
           "metrics": {
@@ -913044,8 +913079,8 @@
               "path": "tools/stack_budget/stack_budget.py",
               "language": "python",
               "lines": [
-                50,
-                52
+                51,
+                53
               ],
               "sha256": "0107381efa85cd8fd0b18de4af134f62ae9f337f5c97fe78e928f92f36a927ed",
               "metrics": {
@@ -913079,8 +913114,8 @@
               "path": "tools/stack_budget/stack_budget.py",
               "language": "python",
               "lines": [
-                55,
-                60
+                56,
+                61
               ],
               "sha256": "b843beaba440f751fd4155d90f69dd1b26ac0a996965715ef2226ea15b3020b4",
               "metrics": {
@@ -913116,8 +913151,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            64,
-            86
+            65,
+            87
           ],
           "sha256": "918216b39615889f17f66d0783c3aa804fb06545d240a221fc07096d83ac3ebb",
           "metrics": {
@@ -913139,8 +913174,8 @@
               "path": "tools/stack_budget/stack_budget.py",
               "language": "python",
               "lines": [
-                69,
-                73
+                70,
+                74
               ],
               "sha256": "bd2ee136803364c5651dc8069ca18ca78e7a7766b17a79c6ebe2811a5c8857e2",
               "metrics": {
@@ -913174,8 +913209,8 @@
               "path": "tools/stack_budget/stack_budget.py",
               "language": "python",
               "lines": [
-                76,
-                86
+                77,
+                87
               ],
               "sha256": "a59f07287b7e78cb09c1e3fe5d37c52e60f86ad1b8bd7afe4ce092120759ec0b",
               "metrics": {
@@ -913211,8 +913246,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            90,
-            94
+            91,
+            95
           ],
           "sha256": "8d9093dc1d115486f8c2f51f1b5f91cca923440336a5a17b6b717e3fc36e9356",
           "metrics": {
@@ -913235,8 +913270,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            98,
-            104
+            99,
+            105
           ],
           "sha256": "45d367ffc7bea5e2032ce25397cd03e618993b1f50190d5e200b6516749f1be2",
           "metrics": {
@@ -913259,8 +913294,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            108,
-            115
+            109,
+            116
           ],
           "sha256": "05c71fa59f2484ee3bd8fe6f08918966996d5a4473d0d3d8cb8b3035ce27142a",
           "metrics": {
@@ -913294,8 +913329,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            119,
-            125
+            120,
+            126
           ],
           "sha256": "50ca4f53344264da2d3ecf3ff8a1e39abb560ed2b5fc11752f0ee4c08ff48e08",
           "metrics": {
@@ -913329,8 +913364,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            129,
-            134
+            130,
+            135
           ],
           "sha256": "e7a6afd30cf9b842af93565abecbe738864e550f16c36e0aebf5068a4d07c7fe",
           "metrics": {
@@ -913364,8 +913399,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            138,
-            149
+            139,
+            150
           ],
           "sha256": "64e5bedb1c24228082bb73d71dd6f69c0d2a64522ba917a095a38d7e6b3725ea",
           "metrics": {
@@ -913387,8 +913422,8 @@
               "path": "tools/stack_budget/stack_budget.py",
               "language": "python",
               "lines": [
-                146,
-                149
+                147,
+                150
               ],
               "sha256": "f9f236a9a0623fa344ba907a252597d22ebe8809afeba11f3497f48e40642423",
               "metrics": {
@@ -913424,8 +913459,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            153,
-            159
+            154,
+            160
           ],
           "sha256": "0abe66ece0f3cccf9247d8226889179fed2dab5e52a0d8084011706c960ee48b",
           "metrics": {
@@ -913459,8 +913494,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            163,
-            169
+            164,
+            170
           ],
           "sha256": "0b133de68a5028b3a2a1e027d09aca1b4b34b5628403d9f4c5922b304a5e0aee",
           "metrics": {
@@ -913494,8 +913529,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            173,
-            177
+            174,
+            178
           ],
           "sha256": "94e55dc5c9a2d80fef6612aeec08da86c339cca770d3fd64df8c9d5eb8c141fd",
           "metrics": {
@@ -913529,8 +913564,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            181,
-            191
+            182,
+            192
           ],
           "sha256": "f2ed0c84f078e9757e3e002221857caa9667d2b90dd71de5ae70b62d5aeb5920",
           "metrics": {
@@ -913564,8 +913599,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            195,
-            207
+            196,
+            208
           ],
           "sha256": "67f6053552e4983b5a43d330b0a4d4c25dd786a55ce007e029445e6fbad421bc",
           "metrics": {
@@ -913599,8 +913634,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            211,
-            217
+            212,
+            218
           ],
           "sha256": "b4189e29fd30c6a6f3583adc881e24f7a12ca5c75aee6d78c65b8f2b230578f7",
           "metrics": {
@@ -913634,8 +913669,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            221,
-            233
+            222,
+            234
           ],
           "sha256": "5a8cefb58a984b62362bd20758a23cb8db00fb3b08b9a1e06a1631cf0f121766",
           "metrics": {
@@ -913669,8 +913704,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            237,
-            244
+            238,
+            245
           ],
           "sha256": "141ad7d69c5d8f2a2d468c699edd2121733b2f679a855546a922bbaf7c9d3691",
           "metrics": {
@@ -913704,8 +913739,8 @@
           "path": "tools/stack_budget/stack_budget.py",
           "language": "python",
           "lines": [
-            248,
-            262
+            249,
+            263
           ],
           "sha256": "81bc081191a9ec50da5b646f34ff0c16a28c30949335f5c7076a7cabe3d20535",
           "metrics": {
@@ -913742,11 +913777,11 @@
       "language": "python",
       "lines": [
         2,
-        111
+        170
       ],
-      "sha256": "e3ae672932fe77857a3ed4888e2d47429d0a3ac87ec49ad19d077ec86f5b49ca",
+      "sha256": "dadd0e268d23c77e0a2f6eded407123c907f20bf0eb7b48ff8f972a55e8d1a69",
       "metrics": {
-        "length_lines": 99,
+        "length_lines": 152,
         "max_line_width": 75,
         "todo_count": 0,
         "has_docstring": true,
@@ -913757,7 +913792,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4626-5003-509F-FB3E",
+      "stamp": "EDD4-48FC-2411-3ADD",
       "children": [
         {
           "kind": "function",
@@ -913765,8 +913800,8 @@
           "path": "tools/stack_budget/test_stack_budget.py",
           "language": "python",
           "lines": [
-            19,
-            25
+            20,
+            26
           ],
           "sha256": "58fb5098bfc1cae6633ba07d81b5a89016bf2947dbaf066e1bea3f366b83e6d0",
           "metrics": {
@@ -913800,8 +913835,8 @@
           "path": "tools/stack_budget/test_stack_budget.py",
           "language": "python",
           "lines": [
-            29,
-            31
+            30,
+            32
           ],
           "sha256": "87c72e638a908204f94e1cec41017ee6ecf4656e74a1e8ad6139ea321c8dc16f",
           "metrics": {
@@ -913830,13 +913865,283 @@
           "children": []
         },
         {
+          "kind": "function",
+          "name": "_frames",
+          "path": "tools/stack_budget/test_stack_budget.py",
+          "language": "python",
+          "lines": [
+            36,
+            39
+          ],
+          "sha256": "82018ed19ef1225108bdaf0373e11b42fc99d189da321f83b7973f44740167e0",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 2,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 4,
+            "max_line_width": 68,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1BF7-3C1D-86CC-2C9D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_dynamic",
+          "path": "tools/stack_budget/test_stack_budget.py",
+          "language": "python",
+          "lines": [
+            43,
+            47
+          ],
+          "sha256": "2b2c82a53ace2618403b30d3f1e087b728fc0cfae51d34a80b73b5f017fd8176",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 4,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 5,
+            "max_line_width": 72,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BD02-C3B8-0507-725C",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "FrameTest",
+          "path": "tools/stack_budget/test_stack_budget.py",
+          "language": "python",
+          "lines": [
+            51,
+            90
+          ],
+          "sha256": "d34d360a1161535df557fb94e96470a194d590a6fb92b4334ecc5353ae86205b",
+          "metrics": {
+            "length_lines": 37,
+            "method_count": 5,
+            "weighted_complexity": 5,
+            "field_count": 0,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C847-9E99-DA32-A3CB",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FrameTest.test_large_frame_of_add_counts",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                55,
+                60
+              ],
+              "sha256": "10e15c425c83488bac48a1b8ab4a3f0557c350048a18cb01301bdb4a65c11f3d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 1,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 70,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2A6B-AA18-3932-6581",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FrameTest.test_large_frame_forms_count",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                63,
+                66
+              ],
+              "sha256": "6f51bfe8012bef5c8f18af24735e0cbe0f08382b3c8b48852dc3fa91c5ea3b64",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 1,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 4,
+                "max_line_width": 72,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "39E2-FF9C-9A04-1F14",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FrameTest.test_add_of_unknown_register_is_dynamic",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                69,
+                77
+              ],
+              "sha256": "e09f7d5e358bb28a3eb337c84e70b4cf1b736ba09bbdafa4072ed0878f84fc25",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 2,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 9,
+                "max_line_width": 72,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4721-006D-5DD6-0A4C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FrameTest.test_call_forgets_the_constants",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                79,
+                82
+              ],
+              "sha256": "fa7cf64158fc645df832db1e195012e8f27840e76ef3eaafbf673372a0b2bbad",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 0,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 4,
+                "max_line_width": 66,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0F48-EF09-3149-B2BB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FrameTest.test_add_of_another_register_takes_nothing",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                84,
+                90
+              ],
+              "sha256": "c111cf549c65ee47405e9758ccb29e3a498aa9bfb2e6acca30e893915f3a650e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 1,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 7,
+                "max_line_width": 69,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EC7D-2F36-05DA-6ED3",
+              "children": []
+            }
+          ]
+        },
+        {
           "kind": "class",
           "name": "StackBudgetTest",
           "path": "tools/stack_budget/test_stack_budget.py",
           "language": "python",
           "lines": [
-            35,
-            107
+            94,
+            166
           ],
           "sha256": "6d0fe256e4e6c7dd5c4fc3ae81d0c01963670b09e85f9238c3164586cf515e43",
           "metrics": {
@@ -913858,8 +914163,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                39,
-                43
+                98,
+                102
               ],
               "sha256": "0e5c3d1a33eee1563da664cf9a0f8b6c1e8417e6f5afe98845035e9625237708",
               "metrics": {
@@ -913893,8 +914198,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                46,
-                52
+                105,
+                111
               ],
               "sha256": "756448ac53ecf816fc0d69a238c05a86f4bd694312a837f9fa89ec30005b9788",
               "metrics": {
@@ -913928,8 +914233,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                55,
-                59
+                114,
+                118
               ],
               "sha256": "ac86040e34bdd89b700e091e03c439c45bd48173d2a2f0eae04aff69a1e52142",
               "metrics": {
@@ -913963,8 +914268,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                62,
-                68
+                121,
+                127
               ],
               "sha256": "30247a6a2037f01da69b2a593f00a4fb5922f8acd2f5a0101e8abcae144c8fd9",
               "metrics": {
@@ -913998,8 +914303,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                71,
-                77
+                130,
+                136
               ],
               "sha256": "e9989a9182b0331f724551fe759657b6d2aa8f8c4121c88224060613af6ef874",
               "metrics": {
@@ -914033,8 +914338,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                80,
-                86
+                139,
+                145
               ],
               "sha256": "77643314451e24a8a94fc81acb631d6c146d75ec75cc35165dee5b0f6c9e6557",
               "metrics": {
@@ -914068,8 +914373,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                89,
-                95
+                148,
+                154
               ],
               "sha256": "d303f08000eac1eeaf1d26b89ac7dd687a9a2d7b82b42d94748e1d309ad1f5ba",
               "metrics": {
@@ -914103,8 +914408,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                98,
-                107
+                157,
+                166
               ],
               "sha256": "3cc1901ec462a72305d973fdf487354e5de219cab85ce71b2ad70817129242ec",
               "metrics": {
@@ -914153,5 +914458,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "1094-CFC0-D0CB-7953"
+  "certificate_id": "57BF-CE15-BD2A-0E24"
 }

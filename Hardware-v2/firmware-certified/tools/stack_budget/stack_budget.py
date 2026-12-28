@@ -1,9 +1,10 @@
-# uses-cert: stamp-file GOLD A90A-D3C1-8083-042D
+# uses-cert: stamp-file GOLD 23B6-D346-DC4F-5846
 """Stack budget of the firmware tasks (K5), read from the release ELF.
 
 For every task of stack_budget.yaml the check follows the calls from the
 task's entry functions, takes each function's frame from its prologue
-(addi sp,sp,-N or cm.push), resolves the indirect calls with the
+(addi sp,sp,-N, cm.push, or add/sub of sp by a register loaded with a
+constant for frames past 2 KB), resolves the indirect calls with the
 hand-written table stack_budget_indirect.yaml and adds the frames of the
 deepest chain. The task passes when that chain fits in its stack minus
 the margin, a declared share of that stack. An indirect call without an

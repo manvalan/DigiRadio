@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 4626-5003-509F-FB3E
+# uses-cert: stamp-file GOLD EDD4-48FC-2411-3ADD
 """Tests of the stack budget check on a synthetic disassembly."""
 
 import sys
@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import budget_config  # noqa: E402
 import budget_constants as const  # noqa: E402
 import budget_samples as samples  # noqa: E402
+import disassembly  # noqa: E402
 import stack_budget  # noqa: E402
 
 
@@ -29,6 +30,66 @@ def _outcome(text, loaded, stack=samples.STACK):
 def _kinds(outcome):
     """The kinds of the problems of an outcome."""
     return {problem.kind for problem in outcome.problems}
+
+
+# uses-cert: stamp GOLD 1BF7-3C1D-86CC-2C9D
+def _frames(text):
+    """{name: frame} of the functions of a disassembly."""
+    functions = disassembly.read_functions(text.splitlines())
+    return {function.name: function.frame for function in functions}
+
+
+# uses-cert: stamp GOLD BD02-C3B8-0507-725C
+def _dynamic(text, name):
+    """Times the named function moves the stack by an unknown amount."""
+    functions = disassembly.read_functions(text.splitlines())
+    (function,) = [found for found in functions if found.name == name]
+    return function.dynamic
+
+
+# uses-cert: stamp GOLD C847-9E99-DA32-A3CB
+class FrameTest(unittest.TestCase):
+    """The frame of a function is read from its prologue."""
+
+    # uses-cert: stamp GOLD 2A6B-AA18-3932-6581
+    def test_large_frame_of_add_counts(self):
+        """lui and add sp,sp,t0 reserve 8 KB past the addi; the add of
+        the epilogue gives it back and takes nothing."""
+        frames = _frames(samples.LARGE_ADD)
+        self.assertEqual(frames[samples.LARGE_ADD_NAME],
+                         samples.LARGE_ADD_FRAME)
+
+    # uses-cert: stamp GOLD 39E2-FF9C-9A04-1F14
+    def test_large_frame_forms_count(self):
+        """lui and addi, li, or a positive sub reserve the frame too."""
+        frames = _frames(samples.LARGE_FORMS + samples.COMPRESSED_FORMS)
+        self.assertEqual(frames, samples.LARGE_FRAMES)
+
+    # uses-cert: stamp GOLD 4721-006D-5DD6-0A4C
+    def test_add_of_unknown_register_is_dynamic(self):
+        """add sp,sp,REG with no known REG moves the stack by an unknown
+        amount, and the task fails."""
+        text = samples.DISASSEMBLY.replace(samples.LEAF_FRAME_LINE,
+                                           samples.UNKNOWN_ADD_LINE)
+        self.assertEqual(_dynamic(text, samples.LEAF), 1)
+        outcome = _outcome(text, samples.INDIRECT)
+        self.assertFalse(outcome.passed())
+        self.assertIn(const.DYNAMIC, _kinds(outcome))
+
+    # uses-cert: stamp GOLD 0F48-EF09-3149-B2BB
+    def test_call_forgets_the_constants(self):
+        """A constant loaded before a call is unknown after it."""
+        self.assertEqual(_dynamic(samples.CLOBBERED,
+                                  samples.CLOBBERED_NAME), 1)
+
+    # uses-cert: stamp GOLD EC7D-2F36-05DA-6ED3
+    def test_add_of_another_register_takes_nothing(self):
+        """add a5,a5,a0 does not move the stack."""
+        text = samples.DISASSEMBLY.replace(
+            samples.LEAF_FRAME_LINE,
+            samples.LEAF_FRAME_LINE + samples.OTHER_ADD_LINE)
+        self.assertEqual(_dynamic(text, samples.LEAF), 0)
+        self.assertEqual(_frames(text), _frames(samples.DISASSEMBLY))
 
 
 # uses-cert: stamp GOLD 4304-88BA-02A2-1CC5
