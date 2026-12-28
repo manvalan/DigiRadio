@@ -10,5 +10,7 @@ idf_component_register(
          "src/signal_meter_adapter.cpp"
          "src/slide_store_adapter.cpp"
          "src/curve_view_map.cpp" "src/antenna_curve_adapter.cpp"
+         "src/crystal_job_view_map.cpp" "src/crystal_job_proposal.cpp"
+         "src/crystal_job_adapter.cpp"
     INCLUDE_DIRS "include"
     REQUIRES radio_core net_api)

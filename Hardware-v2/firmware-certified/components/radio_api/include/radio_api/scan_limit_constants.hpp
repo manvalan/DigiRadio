@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDBF-8D32-59DB-10DE
+// uses-cert: stamp-file GOLD 3431-01A6-CD23-129B
 /// @file
 /// How long each scan route may wait, and the time its job may take.
 #pragma once
@@ -41,6 +41,13 @@ constexpr ScanLimits kSpectrumLimits{core::Delay<core::ms>{1000},
 /// a minute; the rest is room for a slow chip.
 constexpr ScanLimits kCurveLimits{core::Delay<core::ms>{1000},
                                   core::Delay<core::ms>{180000}};
+
+/// POST /api/tuner/xtal-job: the reply to the start, and the job. Sixteen
+/// CTUN trials of about 7.5 s each (a boot, a tune, 1 s of settling and
+/// 20 readings 300 ms apart) and two stations take about 140 s; the rest is
+/// room for a slow chip. The factory waits as long as a start.
+constexpr ScanLimits kCrystalJobLimits{core::Delay<core::ms>{1000},
+                                       core::Delay<core::ms>{240000}};
 
 /// Entries copied from the scan data at a time.
 constexpr std::size_t kScanCopyChunk = 8;

@@ -2992,7 +2992,10 @@ add_library(radio_api
   ../components/radio_api/src/signal_meter_adapter.cpp
   ../components/radio_api/src/slide_store_adapter.cpp
   ../components/radio_api/src/curve_view_map.cpp
-  ../components/radio_api/src/antenna_curve_adapter.cpp)
+  ../components/radio_api/src/antenna_curve_adapter.cpp
+  ../components/radio_api/src/crystal_job_view_map.cpp
+  ../components/radio_api/src/crystal_job_proposal.cpp
+  ../components/radio_api/src/crystal_job_adapter.cpp)
 target_include_directories(radio_api PUBLIC
   ../components/radio_api/include)
 target_link_libraries(radio_api PUBLIC radio_core net_api)
@@ -4199,6 +4202,15 @@ target_link_libraries(antenna_curve_adapter_tests
   PRIVATE radio_api GTest::gtest_main)
 add_test(NAME antenna_curve_adapter_tests
   COMMAND antenna_curve_adapter_tests)
+
+add_executable(crystal_job_adapter_tests
+  radio_api/crystal_job_adapter_tests.cpp)
+target_include_directories(crystal_job_adapter_tests
+  PRIVATE radio_api radio_core)
+target_link_libraries(crystal_job_adapter_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME crystal_job_adapter_tests
+  COMMAND crystal_job_adapter_tests)
 
 add_executable(scan_health_tests radio_health/scan_health_section_tests.cpp)
 target_include_directories(scan_health_tests PRIVATE radio_core)

@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4415
+      "gold": 4425
     },
     "class": {
-      "gold": 5009
+      "gold": 5018
     },
     "function": {
-      "gold": 19810
+      "gold": 19852
     }
   },
   "failures": {},
@@ -273637,6 +273637,310 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_api/include/radio_api/crystal_job_adapter.hpp",
+      "path": "components/radio_api/include/radio_api/crystal_job_adapter.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        66
+      ],
+      "sha256": "3bc3fd35004257ec3e0a6b91e868aed3031df81078813a7ed2390614df3b5ea7",
+      "metrics": {
+        "length_lines": 62,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4774-2383-6711-86D9",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_api::CrystalJobPorts",
+          "path": "components/radio_api/include/radio_api/crystal_job_adapter.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            31
+          ],
+          "sha256": "f70063c0da90fa12f67dfc149e409a966004e98dd99d48e90a552331b77d7a00",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 0,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C6C8-FC0F-5754-CB66",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio_api::CrystalJobAdapter",
+          "path": "components/radio_api/include/radio_api/crystal_job_adapter.hpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            64
+          ],
+          "sha256": "79d7daff0d1349ac037fd2b7c5c93a4ff7ccfc6e0c8961445231116b69975fea",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 5,
+            "length_lines": 26,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8980-7F79-D865-DBDD",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_api::CrystalJobAdapter::CrystalJobAdapter",
+              "path": "components/radio_api/include/radio_api/crystal_job_adapter.hpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                45
+              ],
+              "sha256": "c7a2cfe13ac43648c0629a5ad8d67e90cafe0a5f542635e6e1e5e978e7011b5c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E0A3-5D7A-9F32-E923",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_api/include/radio_api/crystal_job_map_constants.hpp",
+      "path": "components/radio_api/include/radio_api/crystal_job_map_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        33
+      ],
+      "sha256": "a711dab100729eb0cc34ddad412b8fa496fe3d77e67d5fde5273cd05d284aaab",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6EA3-7271-4B0F-4427",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_api/include/radio_api/crystal_job_proposal.hpp",
+      "path": "components/radio_api/include/radio_api/crystal_job_proposal.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        57
+      ],
+      "sha256": "6e7a3d5b11342f8224f0869fee16e3762d706aaad42ef007e116745effef6477",
+      "metrics": {
+        "length_lines": 52,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E17F-4D13-03FD-B6AB",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_api::ICrystalJobProposal",
+          "path": "components/radio_api/include/radio_api/crystal_job_proposal.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            24
+          ],
+          "sha256": "17b6d4a34cd767d7b55592546364582e62b00b0fcde8fc1c4d4c1f9ebe295d23",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F423-8F7B-92BD-F8F1",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio_api::CrystalJobSources",
+          "path": "components/radio_api/include/radio_api/crystal_job_proposal.hpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            35
+          ],
+          "sha256": "7e9b65a9d95507c5a4a6fd9fe85656aee225051760f36ead3ab28479bc921af7",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A763-5417-64D3-07F5",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio_api::CrystalJobProposal",
+          "path": "components/radio_api/include/radio_api/crystal_job_proposal.hpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            55
+          ],
+          "sha256": "9a364ff7822f7f9fa7ba3b3cf214ce57e7e7187bfb772afeed2da47b5d903e3c",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F334-9F30-26E4-CFC3",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_api::CrystalJobProposal::CrystalJobProposal",
+              "path": "components/radio_api/include/radio_api/crystal_job_proposal.hpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                47
+              ],
+              "sha256": "a0b5208b42122ed543e8220ae9e49964185789d70bd527bddff5f2dab34ef4d8",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FB9D-956C-3F56-1B86",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_api/include/radio_api/crystal_job_view_map.hpp",
+      "path": "components/radio_api/include/radio_api/crystal_job_view_map.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        45
+      ],
+      "sha256": "f09181c0f6a3e399cb7fc4d0eccae54314b1901fbf53264fd262ccdb40bdaff5",
+      "metrics": {
+        "length_lines": 44,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "90E7-A82B-3950-681A",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/radio_api/include/radio_api/crystal_proposal_memory.hpp",
       "path": "components/radio_api/include/radio_api/crystal_proposal_memory.hpp",
       "language": "cpp",
@@ -274029,11 +274333,11 @@
       "language": "cpp",
       "lines": [
         2,
-        48
+        55
       ],
-      "sha256": "6b48d775693224c809189934aef9cc404f21a0974acda9d6e03114270edb985c",
+      "sha256": "07b9976fa2dda7d3328132553855c702f00e1d6dc4a2555aa5a26ca8c6d66f7b",
       "metrics": {
-        "length_lines": 46,
+        "length_lines": 53,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -274044,7 +274348,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "DDBF-8D32-59DB-10DE",
+      "stamp": "3431-01A6-CD23-129B",
       "children": [
         {
           "kind": "class",
@@ -275317,7 +275621,7 @@
       "language": "cpp",
       "lines": [
         2,
-        131
+        132
       ],
       "sha256": "f46ed1a3650a66daa6c3b5c5ed2421de9d99951f5d4a24a4f80cba01791a2fa3",
       "metrics": {
@@ -275410,8 +275714,8 @@
           "path": "components/radio_api/src/calibration_map.cpp",
           "language": "cpp",
           "lines": [
-            52,
-            61
+            53,
+            62
           ],
           "sha256": "8364fcbc583fb0b0a73cbf1bec49cb7a2d3fd70318b98f502033ab90518b0180",
           "metrics": {
@@ -275445,8 +275749,8 @@
           "path": "components/radio_api/src/calibration_map.cpp",
           "language": "cpp",
           "lines": [
-            65,
-            84
+            66,
+            85
           ],
           "sha256": "e03a61cd4787d6a338ee634ff5223e9098bdcb456ea0d3245c7ccaa25819d542",
           "metrics": {
@@ -275480,8 +275784,8 @@
           "path": "components/radio_api/src/calibration_map.cpp",
           "language": "cpp",
           "lines": [
-            88,
-            98
+            89,
+            99
           ],
           "sha256": "6d8fa66f1e39b9768486d9dc00a0d67aadc43c05ccd7e78612481c64edf10f1c",
           "metrics": {
@@ -275515,8 +275819,8 @@
           "path": "components/radio_api/src/calibration_map.cpp",
           "language": "cpp",
           "lines": [
-            101,
-            105
+            102,
+            106
           ],
           "sha256": "481633dbe659524278325ca464f9e0cf0c9f641ef35c2fa8c52a7aa50ea3cf40",
           "metrics": {
@@ -275550,8 +275854,8 @@
           "path": "components/radio_api/src/calibration_map.cpp",
           "language": "cpp",
           "lines": [
-            108,
-            120
+            109,
+            121
           ],
           "sha256": "f6e63b7e3f7194c3921eeff2efe7db6eaf5b480d9ae4d6e9a0d64bf147133909",
           "metrics": {
@@ -275585,8 +275889,8 @@
           "path": "components/radio_api/src/calibration_map.cpp",
           "language": "cpp",
           "lines": [
-            123,
-            129
+            124,
+            130
           ],
           "sha256": "492c7f9cb2f2bcf42d4006f4713e0092d7144a32be086e049b111b043b41b0c3",
           "metrics": {
@@ -275612,6 +275916,768 @@
           "level": "gold",
           "certified": true,
           "stamp": "000F-CC57-9AA6-13B9",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_api/src/crystal_job_adapter.cpp",
+      "path": "components/radio_api/src/crystal_job_adapter.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        106
+      ],
+      "sha256": "727fddc011f8d0b072271f74431d48f8325e82c2f60c56086ef9109d656d25d7",
+      "metrics": {
+        "length_lines": 98,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B2BB-A5B5-BC1D-E815",
+      "children": [
+        {
+          "kind": "function",
+          "name": "radio_api::crystalRuns",
+          "path": "components/radio_api/src/crystal_job_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            23
+          ],
+          "sha256": "a2a33bfea8aae44e196e073e7c364f65a540a58473f35344d109f00309634406",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0726-0A4E-8E5B-3822",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::forgetFailureOf",
+          "path": "components/radio_api/src/crystal_job_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            35
+          ],
+          "sha256": "a8101aa767ff64b6f5294471da84311327d3cd5d4b03dffbb2d903e0ec1adbfc",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7536-05D8-2E5D-C0EA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::queueFailureOf",
+          "path": "components/radio_api/src/crystal_job_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            43
+          ],
+          "sha256": "0feb4ac9c6d0b3b17e2089049a1ad400c43a3d925c0258b06a7fcee0e3441790",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2D00-A163-71BF-5CC9",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio_api::CrystalJobAdapter",
+          "path": "components/radio_api/src/crystal_job_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            104
+          ],
+          "sha256": "3de86632b9d2c5668db7db2a7759db927c4c1bcf852fd5d79838d55e832822df",
+          "metrics": {
+            "length_lines": 53
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7B92-E360-280D-D005",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_api::CrystalJobAdapter::snapshot",
+              "path": "components/radio_api/src/crystal_job_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                49,
+                54
+              ],
+              "sha256": "1e454f8cabecc38a248c6c01056fcb3b029a7ea151d84a50418b7da039c7de7e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E427-5FC4-73FF-7D7C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_api::CrystalJobAdapter::start",
+              "path": "components/radio_api/src/crystal_job_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                73
+              ],
+              "sha256": "ba23b6108c0ea6418b6e292fffc3813c202eafda05b18a6497c44a421fa65fb4",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 17,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AB64-E8F3-085E-3BE0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_api::CrystalJobAdapter::cancel",
+              "path": "components/radio_api/src/crystal_job_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                76,
+                83
+              ],
+              "sha256": "c6564f547fcf0dae01b3be8ee1329bdaae839ebed51e3360b8ac94d50fbc1f9e",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E6B9-DCA6-87BC-757E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_api::CrystalJobAdapter::factory",
+              "path": "components/radio_api/src/crystal_job_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                87,
+                104
+              ],
+              "sha256": "a38da2d149851dde42636f84d584d11226a3f60aed4aaaca952fb6d6ee17617c",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 18,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0385-3393-0152-7300",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_api/src/crystal_job_proposal.cpp",
+      "path": "components/radio_api/src/crystal_job_proposal.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        23
+      ],
+      "sha256": "6a0c61947d5c3d3e05b1e5e3477aff1f5244cc44805b69464049120f7f1ced71",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 63,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9F82-93D2-B763-6BC8",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_api::CrystalJobProposal",
+          "path": "components/radio_api/src/crystal_job_proposal.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            21
+          ],
+          "sha256": "28397b5bec6d2cda164245fe5256c4d9c5b5d9cef4587ef36fe3decf7a5bba6d",
+          "metrics": {
+            "length_lines": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E342-1C5C-DCE7-0062",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_api::CrystalJobProposal::confirms",
+              "path": "components/radio_api/src/crystal_job_proposal.cpp",
+              "language": "cpp",
+              "lines": [
+                13,
+                21
+              ],
+              "sha256": "b0732dfe442c25129f72e563e42754c6376aea68222a570a310b9d6ce4b5625c",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B37D-1965-6063-698B",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_api/src/crystal_job_view_map.cpp",
+      "path": "components/radio_api/src/crystal_job_view_map.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        164
+      ],
+      "sha256": "1c00f1cebb066ef41e1087451a5a550c36acffb66606fd54fd179988fba22906",
+      "metrics": {
+        "length_lines": 153,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4E40-F233-47E1-2223",
+      "children": [
+        {
+          "kind": "function",
+          "name": "radio_api::fmOf",
+          "path": "components/radio_api/src/crystal_job_view_map.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            31
+          ],
+          "sha256": "a204f1aab70d831728b10d8842bf8d7d680922fc3840d7a875366fa19b37b5b4",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "72E0-DC16-AA0F-F531",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::failedStateOf",
+          "path": "components/radio_api/src/crystal_job_view_map.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            41
+          ],
+          "sha256": "96da88dfe82a9b0cd546b4287f05c67a7245500a9c70d103a1bbabbb16bae97f",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A8AD-A5EF-FE9A-1614",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::jobStateOf",
+          "path": "components/radio_api/src/crystal_job_view_map.cpp",
+          "language": "cpp",
+          "lines": [
+            45,
+            61
+          ],
+          "sha256": "a250860220b04159a8e52761845c8be85059e5bdbf71e87af092abd523ba83eb",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 5,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-006",
+              "severity": "info",
+              "title": "At most 4 returns per function",
+              "metric": "return_count",
+              "value": 5,
+              "threshold": 4,
+              "operator": "<=",
+              "line": 45,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7730-FA6A-CBAA-F956",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::stopOf",
+          "path": "components/radio_api/src/crystal_job_view_map.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            75
+          ],
+          "sha256": "041ef6dff873ef5bacbd62da38c6600179d6f76eb45c1f33efc023f842d403f8",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "437B-326C-EC90-BEE6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::trimViewOf",
+          "path": "components/radio_api/src/crystal_job_view_map.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            82
+          ],
+          "sha256": "1fa728f45337f69533bb4aed454c3aa86c33d342c6dc708ae08e3b44b3a17c31",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5B65-0FA2-50CA-34E4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::crystalRequestOf",
+          "path": "components/radio_api/src/crystal_job_view_map.cpp",
+          "language": "cpp",
+          "lines": [
+            87,
+            106
+          ],
+          "sha256": "39b721528b12ec4cdeb32e5d659b7bb7f8ae6b107d418a8ca95c9cc525f3a1f7",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 20,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B76B-93AE-5C94-F40C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::endedProposalOf",
+          "path": "components/radio_api/src/crystal_job_view_map.cpp",
+          "language": "cpp",
+          "lines": [
+            109,
+            117
+          ],
+          "sha256": "2846585987a0f6320d3f7ba5ed87706fa740f96f34a51eafbde5c83ff2677325",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F0BA-27F6-43BC-279A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::completeProposalOf",
+          "path": "components/radio_api/src/crystal_job_view_map.cpp",
+          "language": "cpp",
+          "lines": [
+            120,
+            128
+          ],
+          "sha256": "94c4f6bda6e117f79e0e0a92b1bf9072b063d2ef6ef920e29a40de0565e99f92",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "length_lines": 9,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AB8B-3D59-56E7-97F0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::crystalJobViewOf",
+          "path": "components/radio_api/src/crystal_job_view_map.cpp",
+          "language": "cpp",
+          "lines": [
+            131,
+            154
+          ],
+          "sha256": "dbd9cc4c42f0b9129c46097b901614be38bf68c5495f7f3e001c8fcee8fa762d",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 3,
+            "length_lines": 24,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 6,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BB5A-5642-A7AC-BBF0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::crystalInUseOf",
+          "path": "components/radio_api/src/crystal_job_view_map.cpp",
+          "language": "cpp",
+          "lines": [
+            157,
+            162
+          ],
+          "sha256": "689878bc776ff33062ab5b9caf2ff0b6e1c5de399865797a226469d4f6f36b77",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3624-69E4-AA52-17D2",
           "children": []
         }
       ]
@@ -763884,6 +764950,930 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_api/crystal_job_adapter_test_constants.hpp",
+      "path": "host_tests/radio_api/crystal_job_adapter_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        29
+      ],
+      "sha256": "0cb814d99988a811a39427c506b60ea13ae612933fb91eeb7ad55b2e32aa007e",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 63,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8F49-C117-0EC6-D398",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+      "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        287
+      ],
+      "sha256": "99bcbbd1fc39838422ef8f5d98c871e4f167a8c277e258c3c66d6ac57cf1466f",
+      "metrics": {
+        "length_lines": 270,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EE92-8E2D-0A9F-1B88",
+      "children": [
+        {
+          "kind": "function",
+          "name": "twoStations",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            27
+          ],
+          "sha256": "4da9129239343ea9c1733dd9adb06ab830bb8a768033df33aea10e2f07ce7aed",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 8,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4E8D-44FB-C849-804D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "forgotten",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            34
+          ],
+          "sha256": "913be54a8eb3b9b62f2c6d8a6fdb38f9129fc8a5c2af51e2328df79871c378a6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0638-5736-3ED0-95AA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobAdapter,StartsAnFmJobWithTheStationsAndTheBudget)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            63
+          ],
+          "sha256": "15346755a27c0fa48b6f3b8cdf9f751607caefdff3a557a2ee3bd076467fe9ba",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 21,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EAB1-8917-B165-C6C0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobAdapter,WithoutPolicyTheJobSearchesOnOneStation)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            66,
+            78
+          ],
+          "sha256": "c54ff755737096f986cc7d6b5943b01b6fb0c9ff49f3c0440ba58b567522fc2e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B0DF-C32F-8355-7C7F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobAdapter,AStationOffTheBandOrTheAnalogOffStartsNothing)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            81,
+            93
+          ],
+          "sha256": "8fd8f757770711fb0fafea73ad5491b0ec479605a553d384604942a61bc0adb0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "93E0-4CD9-741A-57E9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobAdapter,ARadioWithAnotherJobIsBusy)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            96,
+            103
+          ],
+          "sha256": "8cadc4a1682f6ebc90c656d7eca3678fa843859de382ff276ad7bdcfb6f9f0ae",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C506-D4E1-0A11-2B4D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobAdapter,AReadTellsAnotherJobAsIdleWithTheValuesInUse)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            107,
+            121
+          ],
+          "sha256": "0e1a5e8e9d0d82e5a215fd088fc3acad29661fa17b7e0c410d7ad295bee7bbf3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2850-EA8F-86F5-3A59",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobAdapter,AJobUnderWayShowsItsTrials)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            124,
+            142
+          ],
+          "sha256": "6165e8f25e1af25bcf47fe6fcb9bae96aba5a19a7b5a99891cd807701919ce96",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 19,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "689F-4987-B86B-BDCB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobAdapter,ACompleteJobShowsItsProposal)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            145,
+            160
+          ],
+          "sha256": "1ea6246b837fd799240c3afe413f2ffcaea1a4e0cad2d8823f78d7d5c29613d6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0244-21BF-04DC-F54B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobAdapter,AJobOutOfTimeIsIncomplete)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            163,
+            175
+          ],
+          "sha256": "2a77b7773e4ea13c5859bb466bb480d248f4c1171a283e6ce9727ceb32846df7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DFB4-25E5-16B4-0021",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobAdapter,AStoppedJobSaysWhy)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            178,
+            198
+          ],
+          "sha256": "29216be4b4a986ccaf57f896c244dbb7913f2c3a806e6565c0d7dd9056adbed6",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 21,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D780-DE8F-82E9-031D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobAdapter,OnlyACrystalJobUnderWayIsCancelled)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            201,
+            214
+          ],
+          "sha256": "d9c47c4e4e9c9949ce63f7b59ffc2b7ec491cd7c7e2d2048c92b1a10d98e6fba",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7C6F-ED53-44C3-A19C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobAdapter,TheFactoryGoesThroughTheRadioTask)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            217,
+            232
+          ],
+          "sha256": "72106353c37f5e2abaa0f7f66cd135ad1937bd07310a3d861140b4a98cb71a2c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 79,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F9E0-0CB9-35D5-DB96",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobAdapter,TheRefusalsOfTheFactoryHaveTheirFailures)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            235,
+            248
+          ],
+          "sha256": "b3112bb21f7d8682da5037b075fb61901f07289748f44613d5407f50bee93418",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "522B-2002-E29D-9931",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobProposal,ConfirmsTheValuesOfACompleteJob)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            251,
+            264
+          ],
+          "sha256": "209b7b243741715bac7b5b1851de8e42061f712498b33146e40530945d6381d5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0731-6F94-BD2E-1D99",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobProposal,NeverConfirmsAnIncompleteOrStaleProposal)",
+          "path": "host_tests/radio_api/crystal_job_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            268,
+            287
+          ],
+          "sha256": "9ec3c7279fc62abf437309a420c0bc5def3ce1f3ed0e3357573acc5c144cf289",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 20,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6BCE-3A67-B91E-6089",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_api/crystal_job_rigs.hpp",
+      "path": "host_tests/radio_api/crystal_job_rigs.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        105
+      ],
+      "sha256": "1c40bc3959b9cbfea15c0b5be40ed332c749cc410966027d1e9be833c304cee3",
+      "metrics": {
+        "length_lines": 96,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9B2A-9604-08DB-CED9",
+      "children": [
+        {
+          "kind": "function",
+          "name": "radio_api_test::crystalRequest",
+          "path": "host_tests/radio_api/crystal_job_rigs.hpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            30
+          ],
+          "sha256": "57c611008b87531fd5c290b903ab4d1f2666f71a23ca7b455087077a53a465f7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0C40-C4F7-48DD-9562",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api_test::jobProposal",
+          "path": "host_tests/radio_api/crystal_job_rigs.hpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            41
+          ],
+          "sha256": "2f4a6e02cdadcbeb3fc0b163e99224c364ba3648f47fa57f729bd0e73c87ac92",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 8,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "60C7-99C5-932D-60EF",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio_api_test::CrystalJobRadio",
+          "path": "host_tests/radio_api/crystal_job_rigs.hpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            52
+          ],
+          "sha256": "f14116e0c8f40f7175cdb1cf48162b04a5d7abfa0c21a098350bd6d7b78a6247",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 5,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 5,
+              "threshold": 0,
+              "operator": "==",
+              "line": 46,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1B37-10C2-BA35-8787",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio_api_test::CrystalJobRig",
+          "path": "host_tests/radio_api/crystal_job_rigs.hpp",
+          "language": "cpp",
+          "lines": [
+            57,
+            103
+          ],
+          "sha256": "efd80e4d121c3fde173fdc16dab6cb08f90368ff6bec36e22fb18528117366b7",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 4,
+            "length_lines": 43,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 5,
+            "weighted_complexity": 4
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 5,
+              "threshold": 0,
+              "operator": "==",
+              "line": 57,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7A0A-5540-86B9-F633",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_api_test::CrystalJobRig::tried",
+              "path": "host_tests/radio_api/crystal_job_rigs.hpp",
+              "language": "cpp",
+              "lines": [
+                68,
+                76
+              ],
+              "sha256": "206c0e573bf92ed6a407e26895d279aa7804ccacca200e4cceb562c449a770c7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B5E8-3BB1-744F-ABB5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_api_test::CrystalJobRig::proposed",
+              "path": "host_tests/radio_api/crystal_job_rigs.hpp",
+              "language": "cpp",
+              "lines": [
+                80,
+                85
+              ],
+              "sha256": "9116ace909d4f626d08e3f3142a78fda4e3db8084b72c4f2c32d46ce50a683a3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5A5E-3036-5543-D60E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_api_test::CrystalJobRig::failed",
+              "path": "host_tests/radio_api/crystal_job_rigs.hpp",
+              "language": "cpp",
+              "lines": [
+                89,
+                94
+              ],
+              "sha256": "6e9cf4ec5af405e541212fec850dc843d1578634224dc4014a71a188df3a3a01",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6EF3-8CFE-4002-A381",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_api_test::CrystalJobRig::applyOf",
+              "path": "host_tests/radio_api/crystal_job_rigs.hpp",
+              "language": "cpp",
+              "lines": [
+                98,
+                102
+              ],
+              "sha256": "c346fee92ad11edf4f342b59daf261ecf764be1e6db66d66c3b2c5aebd595b2b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C53E-5A86-D4CA-F4C6",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_api/curve_adapter_test_constants.hpp",
       "path": "host_tests/radio_api/curve_adapter_test_constants.hpp",
       "language": "cpp",
@@ -932671,5 +934661,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "E883-F786-8317-AE05"
+  "certificate_id": "FC93-B577-539D-B259"
 }
