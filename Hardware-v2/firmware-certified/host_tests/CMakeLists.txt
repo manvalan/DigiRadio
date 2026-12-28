@@ -1602,6 +1602,7 @@ add_library(radio_core
   ../components/radio_core/src/dab_sweep_job.cpp
   ../components/radio_core/src/service_list_settle.cpp
   ../components/radio_core/src/spectrum_jobs.cpp
+  ../components/radio_core/src/test_rssi.cpp
   ../components/radio_core/src/tuner_link.cpp
   ../components/radio_core/src/stc_waiter.cpp
   ../components/radio_core/src/boot_status.cpp
@@ -4112,6 +4113,11 @@ target_include_directories(scan_restore_tests PRIVATE radio_core)
 target_link_libraries(scan_restore_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME scan_restore_tests COMMAND scan_restore_tests)
+
+add_executable(test_rssi_tests radio_core/test_rssi_tests.cpp)
+target_include_directories(test_rssi_tests PRIVATE radio_core)
+target_link_libraries(test_rssi_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME test_rssi_tests COMMAND test_rssi_tests)
 
 add_executable(scan_spectrum_tests radio_core/scan_spectrum_tests.cpp)
 target_include_directories(scan_spectrum_tests PRIVATE radio_core)

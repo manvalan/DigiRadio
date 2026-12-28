@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AF9-29E3-6FAF-E270
+// uses-cert: stamp-file GOLD C631-7246-0570-42A5
 /// @file
 /// Opcodes, status bits, sizes and values of the Si4684 command protocol
 /// (Silicon Labs AN649). Nothing else in the radio code holds a number.
@@ -17,6 +17,11 @@ constexpr std::uint8_t kOpBoot = 0x07;
 constexpr std::uint8_t kOpGetPartInfo = 0x08;
 constexpr std::uint8_t kOpGetSysState = 0x09;
 constexpr std::uint8_t kOpSetProperty = 0x13;
+constexpr std::uint8_t kOpTestGetRssi = 0xE5;
+
+/// Payload of a TEST_GET_RSSI reply: RESP4-5, signed 8.8 dBuV (AN649
+/// pp. 63 and 212).
+constexpr std::size_t kTestRssiPayloadBytes = 2;
 
 /// STATUS0 bit that says the chip is ready for the next command.
 constexpr std::uint8_t kStatusCts = 0x80;
