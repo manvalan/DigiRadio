@@ -25,10 +25,10 @@
       "gold": 4310
     },
     "class": {
-      "gold": 4923
+      "gold": 4924
     },
     "function": {
-      "gold": 19432
+      "gold": 19441
     }
   },
   "failures": {},
@@ -910306,11 +910306,11 @@
       "language": "python",
       "lines": [
         2,
-        157
+        187
       ],
-      "sha256": "4900ad42e4a419fe4e85318824b5fba52d91d8044e56acd0a73fbe81e29b3401",
+      "sha256": "ac6b42f1f89435b360b5e9aeaf37ee9884082f0f0b57778838faf661dd3dfcfd",
       "metrics": {
-        "length_lines": 156,
+        "length_lines": 186,
         "max_line_width": 73,
         "todo_count": 0,
         "has_docstring": true,
@@ -910321,7 +910321,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F58D-86DA-2DB0-FDD7",
+      "stamp": "B0EF-7F67-AFC2-8737",
       "children": []
     },
     {
@@ -913777,12 +913777,12 @@
       "language": "python",
       "lines": [
         2,
-        170
+        243
       ],
-      "sha256": "dadd0e268d23c77e0a2f6eded407123c907f20bf0eb7b48ff8f972a55e8d1a69",
+      "sha256": "f0d875fe82a9e61ed9bf6c99d13b70a392019289b90365673f2447bbbf68601f",
       "metrics": {
-        "length_lines": 152,
-        "max_line_width": 75,
+        "length_lines": 223,
+        "max_line_width": 76,
         "todo_count": 0,
         "has_docstring": true,
         "commented_code_lines": 0,
@@ -913792,7 +913792,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "EDD4-48FC-2411-3ADD",
+      "stamp": "7A2F-5034-E456-B847",
       "children": [
         {
           "kind": "function",
@@ -913801,15 +913801,15 @@
           "language": "python",
           "lines": [
             20,
-            26
+            23
           ],
-          "sha256": "58fb5098bfc1cae6633ba07d81b5a89016bf2947dbaf066e1bea3f366b83e6d0",
+          "sha256": "68c8f8a0f39d264b02e5a1c91e0349c2a298c245c429f87bbe32dba2c7313e28",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 3,
             "boolean_parameters": 0,
             "max_nesting": 0,
-            "activated_objects": 7,
+            "activated_objects": 4,
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
@@ -913817,7 +913817,7 @@
             "swallowed_errors": 0,
             "global_statements": 0,
             "mixes_command_and_query": false,
-            "length_lines": 7,
+            "length_lines": 4,
             "max_line_width": 73,
             "magic_numbers": 0,
             "duplicate_count": 0
@@ -913826,7 +913826,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9F7F-2661-D471-AB8F",
+          "stamp": "1780-610F-1016-4EE2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_task_outcome",
+          "path": "tools/stack_budget/test_stack_budget.py",
+          "language": "python",
+          "lines": [
+            26,
+            31
+          ],
+          "sha256": "6c58acac2da0405f1a250533fae9a0e752070f067003fb553a790b35f23953bd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 6,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 69,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "304B-E033-EAC5-9379",
           "children": []
         },
         {
@@ -913835,8 +913870,8 @@
           "path": "tools/stack_budget/test_stack_budget.py",
           "language": "python",
           "lines": [
-            30,
-            32
+            35,
+            37
           ],
           "sha256": "87c72e638a908204f94e1cec41017ee6ecf4656e74a1e8ad6139ea321c8dc16f",
           "metrics": {
@@ -913870,8 +913905,8 @@
           "path": "tools/stack_budget/test_stack_budget.py",
           "language": "python",
           "lines": [
-            36,
-            39
+            41,
+            44
           ],
           "sha256": "82018ed19ef1225108bdaf0373e11b42fc99d189da321f83b7973f44740167e0",
           "metrics": {
@@ -913905,8 +913940,8 @@
           "path": "tools/stack_budget/test_stack_budget.py",
           "language": "python",
           "lines": [
-            43,
-            47
+            48,
+            52
           ],
           "sha256": "2b2c82a53ace2618403b30d3f1e087b728fc0cfae51d34a80b73b5f017fd8176",
           "metrics": {
@@ -913940,14 +913975,14 @@
           "path": "tools/stack_budget/test_stack_budget.py",
           "language": "python",
           "lines": [
-            51,
-            90
+            56,
+            119
           ],
-          "sha256": "d34d360a1161535df557fb94e96470a194d590a6fb92b4334ecc5353ae86205b",
+          "sha256": "6f28b454842941aa7f67063d29a594606b363b8e6dc5fa4377e3364b04d0be37",
           "metrics": {
-            "length_lines": 37,
-            "method_count": 5,
-            "weighted_complexity": 5,
+            "length_lines": 59,
+            "method_count": 8,
+            "weighted_complexity": 8,
             "field_count": 0,
             "has_docstring": true
           },
@@ -913955,7 +913990,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C847-9E99-DA32-A3CB",
+          "stamp": "6349-A3D2-BCF9-F611",
           "children": [
             {
               "kind": "function",
@@ -913963,8 +913998,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                55,
-                60
+                60,
+                65
               ],
               "sha256": "10e15c425c83488bac48a1b8ab4a3f0557c350048a18cb01301bdb4a65c11f3d",
               "metrics": {
@@ -913998,8 +914033,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                63,
-                66
+                68,
+                71
               ],
               "sha256": "6f51bfe8012bef5c8f18af24735e0cbe0f08382b3c8b48852dc3fa91c5ea3b64",
               "metrics": {
@@ -914033,8 +914068,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                69,
-                77
+                74,
+                82
               ],
               "sha256": "e09f7d5e358bb28a3eb337c84e70b4cf1b736ba09bbdafa4072ed0878f84fc25",
               "metrics": {
@@ -914068,8 +914103,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                79,
-                82
+                85,
+                88
               ],
               "sha256": "fa7cf64158fc645df832db1e195012e8f27840e76ef3eaafbf673372a0b2bbad",
               "metrics": {
@@ -914103,8 +914138,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                84,
-                90
+                91,
+                97
               ],
               "sha256": "c111cf549c65ee47405e9758ccb29e3a498aa9bfb2e6acca30e893915f3a650e",
               "metrics": {
@@ -914131,6 +914166,111 @@
               "certified": true,
               "stamp": "EC7D-2F36-05DA-6ED3",
               "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FrameTest.test_sub_of_unknown_register_is_dynamic",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                99,
+                106
+              ],
+              "sha256": "da9d0f62629ed35950d51a8484109a9b196bc24422ebb1a347070003f057de20",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 2,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 8,
+                "max_line_width": 70,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D54C-9CFB-9190-BF21",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FrameTest.test_declared_dynamic_part_counts",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                108,
+                115
+              ],
+              "sha256": "88a2dd625e2af4863ffc3170112cef6f7d2be50ea2389802f75e0b606f40a0c6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 2,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 8,
+                "max_line_width": 71,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "15BD-B392-E540-7318",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FrameTest.test_push_frame_counts",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                117,
+                119
+              ],
+              "sha256": "45d1f260c79fb9f395046fc351e95c848d2e46bbbce0fca623d262b97e0406a4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 0,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 3,
+                "max_line_width": 68,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "98EF-5EAF-1576-F2B9",
+              "children": []
             }
           ]
         },
@@ -914140,8 +914280,8 @@
           "path": "tools/stack_budget/test_stack_budget.py",
           "language": "python",
           "lines": [
-            94,
-            166
+            123,
+            195
           ],
           "sha256": "6d0fe256e4e6c7dd5c4fc3ae81d0c01963670b09e85f9238c3164586cf515e43",
           "metrics": {
@@ -914163,8 +914303,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                98,
-                102
+                127,
+                131
               ],
               "sha256": "0e5c3d1a33eee1563da664cf9a0f8b6c1e8417e6f5afe98845035e9625237708",
               "metrics": {
@@ -914198,8 +914338,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                105,
-                111
+                134,
+                140
               ],
               "sha256": "756448ac53ecf816fc0d69a238c05a86f4bd694312a837f9fa89ec30005b9788",
               "metrics": {
@@ -914233,8 +914373,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                114,
-                118
+                143,
+                147
               ],
               "sha256": "ac86040e34bdd89b700e091e03c439c45bd48173d2a2f0eae04aff69a1e52142",
               "metrics": {
@@ -914268,8 +914408,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                121,
-                127
+                150,
+                156
               ],
               "sha256": "30247a6a2037f01da69b2a593f00a4fb5922f8acd2f5a0101e8abcae144c8fd9",
               "metrics": {
@@ -914303,8 +914443,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                130,
-                136
+                159,
+                165
               ],
               "sha256": "e9989a9182b0331f724551fe759657b6d2aa8f8c4121c88224060613af6ef874",
               "metrics": {
@@ -914338,8 +914478,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                139,
-                145
+                168,
+                174
               ],
               "sha256": "77643314451e24a8a94fc81acb631d6c146d75ec75cc35165dee5b0f6c9e6557",
               "metrics": {
@@ -914373,8 +914513,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                148,
-                154
+                177,
+                183
               ],
               "sha256": "d303f08000eac1eeaf1d26b89ac7dd687a9a2d7b82b42d94748e1d309ad1f5ba",
               "metrics": {
@@ -914408,8 +914548,8 @@
               "path": "tools/stack_budget/test_stack_budget.py",
               "language": "python",
               "lines": [
-                157,
-                166
+                186,
+                195
               ],
               "sha256": "3cc1901ec462a72305d973fdf487354e5de219cab85ce71b2ad70817129242ec",
               "metrics": {
@@ -914438,6 +914578,206 @@
               "children": []
             }
           ]
+        },
+        {
+          "kind": "class",
+          "name": "BudgetEdgeTest",
+          "path": "tools/stack_budget/test_stack_budget.py",
+          "language": "python",
+          "lines": [
+            198,
+            239
+          ],
+          "sha256": "b415922765acf03c55b9fc71c8b7d8cbb5078f42e67fe7f95079b7e86b968af4",
+          "metrics": {
+            "length_lines": 42,
+            "method_count": 5,
+            "weighted_complexity": 5,
+            "field_count": 0,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A811-B2A9-FCB0-9314",
+          "children": [
+            {
+              "kind": "function",
+              "name": "BudgetEdgeTest.test_exactly_zero_spare_passes",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                202,
+                207
+              ],
+              "sha256": "2629ebce890ba10c7556c638470f2ac7518e2a3ca766a43e1c99db16998f20a8",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 1,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 65,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9FCF-9014-93FA-8BEE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "BudgetEdgeTest.test_one_byte_over_fails",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                209,
+                214
+              ],
+              "sha256": "a32b4138cdd26062b5734f3abbe514f7c6cde8461b10f38577c1c9ee3e4ce053",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 1,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 68,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2B48-5174-CD26-98C8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "BudgetEdgeTest.test_outside_symbol_without_size_fails",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                216,
+                223
+              ],
+              "sha256": "5b9b5a44b84241ea62914882e333921abd6032e41d0fae3be637b3314060f29e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 2,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 8,
+                "max_line_width": 70,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AD72-D18F-17E7-98D1",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "BudgetEdgeTest.test_outside_symbol_with_size_passes",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                225,
+                232
+              ],
+              "sha256": "d5aee4aa9fd9daea13b5361951a35f47a93041c95bedfe5bcbca497ec5d3816d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 2,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 8,
+                "max_line_width": 75,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "011B-66C5-EB06-74F0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "BudgetEdgeTest.test_deepest_of_several_roots",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                234,
+                239
+              ],
+              "sha256": "8463c3450039aea422ab5845fd72908775251a33b225b20115b185a51932c95d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 2,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 76,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2F50-292A-803A-EAD1",
+              "children": []
+            }
+          ]
         }
       ]
     }
@@ -914458,5 +914798,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "57BF-CE15-BD2A-0E24"
+  "certificate_id": "1B42-525D-05E8-1868"
 }

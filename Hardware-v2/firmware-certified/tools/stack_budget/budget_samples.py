@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD F58D-86DA-2DB0-FDD7
+# uses-cert: stamp-file GOLD B0EF-7F67-AFC2-8737
 """A synthetic objdump -d -C text for the stack budget tests, and the
 ways it is damaged. Values only, no function."""
 
@@ -155,3 +155,33 @@ CLOBBERED_NAME = "clobbered"
 # An add that writes another register, as the firmware ELF has it, takes
 # nothing from the stack.
 OTHER_ADD_LINE = "40000021:\t97aa                \tadd\ta5,a5,a0\n"
+
+# The leaf grows its frame at run time by at most this many bytes, as the
+# table declares; the deepest chain then goes through the leaf.
+DYNAMIC_BOUND = {"dynamic": [{"function": "leaf", "bytes": 200}]}
+DEEPEST_DYNAMIC = 248
+
+# A stack whose budget (stack less a quarter) is exactly the deepest
+# chain of the good text: 149 - 37 = 112.
+EXACT_STACK = 149
+
+# The leaf calls a ROM function, a symbol outside the disassembly (a real
+# line of the firmware ELF), and the size the table may declare for it.
+LEAF_EPILOGUE_LINE = "40000022:\t6145                \taddi\tsp,sp,48\n"
+ROM_CALL_LINE = ("40000022:\t872080e7          \tjalr\t-1934(ra)"
+                 " # 2f0184ec <multi_heap_in_rom_init>\n")
+ROM_BOUND = {"bounded": [{"function": "multi_heap_in_rom_init",
+                          "bytes": 32}]}
+# Entry, worker, leaf and the ROM function: 16 + 32 + 48 + 32.
+DEEPEST_ROM = 128
+
+# cm.push of Zcmp reserves the frame and saves the registers.
+PUSH = """\
+00000030 <push>:
+  30:\tb866                \tcm.push\t{ra,s0-s1},-32
+  32:\t8082                \tret
+"""
+PUSH_FRAMES = {"push": 32}
+
+# Two roots: the leaf alone, and the entry whose chain is deeper.
+TWO_ROOTS = ("leaf", "task_entry")
