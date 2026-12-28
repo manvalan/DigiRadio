@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA68-CE70-6549-5C4F
+// uses-cert: stamp-file GOLD 6BC0-E7BB-F491-FD58
 /// @file
 /// Host tests of the silence of a scan and of what comes back after it.
 
@@ -112,6 +112,26 @@ TEST(ScanRestore, staysOnTheStationOfASeek)
     rig.runToEnd();
 
     EXPECT_EQ(rig.band.tuned(), radio_test::kLowStation);
+}
+
+/// Z08: a Find that finds its station stays on it, as a seek does, and
+/// the radio tuned it by itself (R10): it does not go back to the station
+/// of before.
+// uses-cert: stamp GOLD E6E5-3395-0EB2-3FBC
+TEST(ScanRestore, staysOnTheStationAFindFinds)
+{
+    Rig rig;
+    rig.band.air(radio_test::kHighStation);
+    rig.names.tell(radio_test::kHighStation, radio_test::kHighName);
+    ASSERT_TRUE(rig.start(
+        {.kind = radio::ScanKind::Find,
+         .name = radio::StationText::fitted(radio_test::kHighName)}));
+
+    rig.runToEnd();
+
+    ASSERT_TRUE(rig.report().tally.match.has_value());
+    EXPECT_EQ(rig.band.tuned(), radio_test::kHighStation);
+    EXPECT_EQ(rig.base.service.publications().selfTunes, 1U);
 }
 
 }  // namespace
