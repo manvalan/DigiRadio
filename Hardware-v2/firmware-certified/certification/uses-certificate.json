@@ -28,7 +28,7 @@
       "gold": 4975
     },
     "function": {
-      "gold": 19656
+      "gold": 19657
     }
   },
   "failures": {},
@@ -800902,12 +800902,12 @@
       "language": "cpp",
       "lines": [
         2,
-        114
+        134
       ],
-      "sha256": "05c38b204f426d931f01bf672c6496a9474d83432f10b6514574a2902c9a4c8e",
+      "sha256": "496c5e8f9822ea3a9b4def0c36eaf63b00f4e75bc78275765d0c71dc5e169997",
       "metrics": {
-        "length_lines": 105,
-        "max_line_width": 73,
+        "length_lines": 124,
+        "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -800917,7 +800917,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B171-DC09-660F-9C5F",
+      "stamp": "B2AB-CABD-9E4F-0C68",
       "children": [
         {
           "kind": "class",
@@ -801189,6 +801189,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "A7AD-2624-E6C2-DD2E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ScanRestore,staysOnTheStationAFindFinds)",
+          "path": "host_tests/radio_core/scan_restore_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            118,
+            132
+          ],
+          "sha256": "26b67d14b20d4ffa30cd5ce7500a11a007ed3d3dd9b373fb5bd38cc895789327",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E6E5-3395-0EB2-3FBC",
           "children": []
         }
       ]
@@ -925549,5 +925584,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "18A9-76D2-3C79-02D4"
+  "certificate_id": "6DB2-4ECE-58B2-54F9"
 }
