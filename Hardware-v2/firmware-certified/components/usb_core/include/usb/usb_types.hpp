@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E555-4338-FF54-3BBF
+// uses-cert: stamp-file GOLD B16A-443A-FFD5-3ECA
 /// @file
 /// The states and decisions of the USB on OTG, as the pure logic sees
 /// them.
@@ -83,6 +83,30 @@ struct LineState {
     /// The same two lines.
     [[nodiscard]] constexpr bool operator==(
         const LineState&) const noexcept = default;
+};
+
+/// Revision of the chip, as the eFuses give it.
+// uses-cert: stamp GOLD 0B8A-058F-35EB-1286
+struct ChipRevision {
+    /// Major revision.
+    std::uint8_t major;
+    /// Minor revision.
+    std::uint8_t minor;
+};
+
+/// What the health card says of the USB.
+// uses-cert: stamp GOLD CCD5-4CB2-02FD-2C1B
+struct UsbHealthView {
+    /// The cable as last read.
+    CableState cable;
+    /// The link as the USB side left it.
+    LinkState link;
+    /// Speed of the device.
+    UsbSpeed speed;
+    /// Revision of the chip.
+    ChipRevision chip;
+    /// What the last request of the ROM download gave.
+    DownloadOutcome lastDownload;
 };
 
 }  // namespace usb
