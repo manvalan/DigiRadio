@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8488-EAF6-A61D-F083
+// uses-cert: stamp-file GOLD 781A-0466-3875-5322
 /// @file
 /// Limits and words of the USB on OTG. This file holds values only, so
 /// that every number has one name.
@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <string_view>
 
+#include "boot/health_section_constants.hpp"
 #include "core/quantity.hpp"
 #include "usb/usb_types.hpp"
 
@@ -53,5 +54,53 @@ constexpr auto kClassicResetSteps = std::to_array<LineState>({
 /// at the longest wait of esptool, plus the USB and the scheduling of
 /// the host. A person toggling the lines from a terminal is slower.
 constexpr core::Delay<core::ms> kResetSequenceLimit{1500};
+
+/// Name of the section of the health card.
+constexpr char kUsbSectionName[] = "usb";
+
+/// Member of the section: the cable.
+constexpr char kCableField[] = "cable";
+
+/// Member of the section: the link.
+constexpr char kLinkField[] = "link";
+
+/// Member of the section: the speed.
+constexpr char kSpeedField[] = "speed";
+
+/// Member of the section: the revision of the chip.
+constexpr char kChipField[] = "chip";
+
+/// Member of the section: the last request of the ROM download.
+constexpr char kDownloadField[] = "download";
+
+/// Before the revision of the chip: "v0.1".
+constexpr std::string_view kChipPrefix = "v";
+
+/// Between the major and the minor revision.
+constexpr std::string_view kChipSeparator = ".";
+
+/// Words of CableState, in its order.
+constexpr auto kCableWords = std::to_array<std::string_view>(
+    {"unknown", "absent", "present"});
+
+/// Words of LinkState, in its order.
+constexpr auto kLinkWords = std::to_array<std::string_view>(
+    {"off", "installed", "connected", "mounted"});
+
+/// Words of UsbSpeed, in its order.
+constexpr auto kSpeedWords = std::to_array<std::string_view>(
+    {"full", "high"});
+
+/// Words of DownloadOutcome, in its order; a refusal says "busy", as the
+/// serial port answers it.
+constexpr auto kDownloadWords = std::to_array<std::string_view>(
+    {"none", "entered", "busy"});
+
+/// Share of the section "usb": its longest value, every word at its
+/// longest and the chip v255.255, is 92 bytes.
+constexpr std::size_t kUsbSectionBytes = 96;
+
+static_assert(kUsbSectionBytes <= boot::kMaxHealthSectionBytes,
+              "the section usb fits the limit of every section");
 
 }  // namespace usb

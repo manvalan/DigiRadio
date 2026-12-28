@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4466
+      "gold": 4471
     },
     "class": {
-      "gold": 5073
+      "gold": 5077
     },
     "function": {
-      "gold": 20086
+      "gold": 20103
     }
   },
   "failures": {},
@@ -418963,11 +418963,11 @@
       "language": "cpp",
       "lines": [
         2,
-        57
+        106
       ],
-      "sha256": "50b585d1b3a8769e59c0e70a42d6eaabce69969e908005d9cece5198dbf67464",
+      "sha256": "fb956651912a0971e7ca1449d20a08668eaa498ef05ea97bc280f20c91e8b37c",
       "metrics": {
-        "length_lines": 56,
+        "length_lines": 105,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -418978,8 +418978,60 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8488-EAF6-A61D-F083",
+      "stamp": "781A-0466-3875-5322",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/usb_core/include/usb/usb_health.hpp",
+      "path": "components/usb_core/include/usb/usb_health.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        36
+      ],
+      "sha256": "584eb1cf543334cd4503e24a3919f082f73413cd4d761586a7ad7adc491665ff",
+      "metrics": {
+        "length_lines": 34,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "19E5-BA0E-4D36-DB74",
+      "children": [
+        {
+          "kind": "class",
+          "name": "usb::UsbHealth",
+          "path": "components/usb_core/include/usb/usb_health.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            34
+          ],
+          "sha256": "ec6ec009baa7be491f469bc0c5da7ee34b42646fa6139c88e02790b0d72dff24",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3071-1486-E8AF-CED3",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -418988,11 +419040,11 @@
       "language": "cpp",
       "lines": [
         2,
-        88
+        112
       ],
-      "sha256": "1ce7a85c606962648e3811b105f5378d457fa07b4d47c5ca873d8651558201e8",
+      "sha256": "f34eca4dfd6ece063cfe95e7c554cdc29496254db00b5e67cc2d3b47d397eddc",
       "metrics": {
-        "length_lines": 86,
+        "length_lines": 108,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -419003,7 +419055,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E555-4338-FF54-3BBF",
+      "stamp": "B16A-443A-FFD5-3ECA",
       "children": [
         {
           "kind": "class",
@@ -419030,8 +419082,85 @@
           "certified": true,
           "stamp": "FD26-721F-FD77-7CEA",
           "children": []
+        },
+        {
+          "kind": "class",
+          "name": "usb::ChipRevision",
+          "path": "components/usb_core/include/usb/usb_types.hpp",
+          "language": "cpp",
+          "lines": [
+            90,
+            95
+          ],
+          "sha256": "b1d72ea2b23bc959882fe367522f1730365e4bc389daadee809866a1e7f5574b",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0B8A-058F-35EB-1286",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "usb::UsbHealthView",
+          "path": "components/usb_core/include/usb/usb_types.hpp",
+          "language": "cpp",
+          "lines": [
+            99,
+            110
+          ],
+          "sha256": "8dc9a635f440f5c31e9803a464270f73518923a1a1cb00c75ae454146f6b7c78",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CCD5-4CB2-02FD-2C1B",
+          "children": []
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "components/usb_core/include/usb/usb_words.hpp",
+      "path": "components/usb_core/include/usb/usb_words.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        28
+      ],
+      "sha256": "8d0b6811c4c031749c470bb8edc442b84ce319436410737992d940f77555619d",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "06EB-6C1D-BEBB-B7E9",
+      "children": []
     },
     {
       "kind": "module",
@@ -419253,7 +419382,7 @@
       "language": "cpp",
       "lines": [
         2,
-        55
+        59
       ],
       "sha256": "9d49d2229936773449d0bbc433839b67c5ce912d79ea4551905aea858cac8a1c",
       "metrics": {
@@ -419277,7 +419406,7 @@
           "language": "cpp",
           "lines": [
             9,
-            53
+            57
           ],
           "sha256": "47d468b326f225c8c8391f48f6247a932358580194c8dce111af061a8f5fc6e2",
           "metrics": {
@@ -419365,8 +419494,8 @@
               "path": "components/usb_core/src/download_request.cpp",
               "language": "cpp",
               "lines": [
-                24,
-                32
+                25,
+                33
               ],
               "sha256": "37b20f733adad64e152dd5bfe735560b2a66ffbece0989cea2b1226353e83ed4",
               "metrics": {
@@ -419400,8 +419529,8 @@
               "path": "components/usb_core/src/download_request.cpp",
               "language": "cpp",
               "lines": [
-                34,
-                37
+                36,
+                39
               ],
               "sha256": "e40388ad18d5ddfb4ea391e55774b02b59b94a00e4d727a6baa79045409440a8",
               "metrics": {
@@ -419435,8 +419564,8 @@
               "path": "components/usb_core/src/download_request.cpp",
               "language": "cpp",
               "lines": [
-                39,
-                42
+                42,
+                45
               ],
               "sha256": "b1db87387a39f8e0aea75590c2576dff733d3a82f899b273dffdfa0d9c3e4fb8",
               "metrics": {
@@ -419470,8 +419599,8 @@
               "path": "components/usb_core/src/download_request.cpp",
               "language": "cpp",
               "lines": [
-                44,
-                53
+                48,
+                57
               ],
               "sha256": "1d1f61bd8f0f61930faeb0e69e50dfc9dfcd7c3bf954c661c029a01e85c94852",
               "metrics": {
@@ -419510,7 +419639,7 @@
       "language": "cpp",
       "lines": [
         2,
-        57
+        59
       ],
       "sha256": "b53ded4bafd78810a0be85a2cb85f57ef0333e798f4f4756eb746d222e0ab18a",
       "metrics": {
@@ -419569,7 +419698,7 @@
           "language": "cpp",
           "lines": [
             28,
-            55
+            57
           ],
           "sha256": "f2fea1b2ecfb5be0dab463d0a750b60133965f134faf27b491005efe2f8dd2b8",
           "metrics": {
@@ -419622,8 +419751,8 @@
               "path": "components/usb_core/src/line_reader.cpp",
               "language": "cpp",
               "lines": [
-                43,
-                46
+                44,
+                47
               ],
               "sha256": "8f7ae2cdcd10a1e066027d6564c6bfc0ec9becbf7a4576ea56d437956619326e",
               "metrics": {
@@ -419657,8 +419786,8 @@
               "path": "components/usb_core/src/line_reader.cpp",
               "language": "cpp",
               "lines": [
-                48,
-                55
+                50,
+                57
               ],
               "sha256": "f3ac895be29cb8f8a6d2c3314d6cb8b6211290af62c54866f656d45536b39cf8",
               "metrics": {
@@ -419697,7 +419826,7 @@
       "language": "cpp",
       "lines": [
         2,
-        49
+        52
       ],
       "sha256": "6c7e0b04d00681bbc34860090bbbd46a4741f3bfac6817986b9b497d74e778dd",
       "metrics": {
@@ -419721,7 +419850,7 @@
           "language": "cpp",
           "lines": [
             11,
-            47
+            50
           ],
           "sha256": "ef6162a1c7c28ec146a5163ee698e1d0763f28abf730f0446c0c6f3f518c97c7",
           "metrics": {
@@ -419774,8 +419903,8 @@
               "path": "components/usb_core/src/reset_signals.cpp",
               "language": "cpp",
               "lines": [
-                21,
-                24
+                22,
+                25
               ],
               "sha256": "00ff1e6383f1c61c5fa20920f563d7686014c4b7a3748dd8ac9505e113b247a3",
               "metrics": {
@@ -419809,8 +419938,8 @@
               "path": "components/usb_core/src/reset_signals.cpp",
               "language": "cpp",
               "lines": [
-                26,
-                38
+                28,
+                40
               ],
               "sha256": "b376d2d8ce55940987bd81502adc07524fdb499afc09bde74d28af5ebad079b1",
               "metrics": {
@@ -419844,8 +419973,8 @@
               "path": "components/usb_core/src/reset_signals.cpp",
               "language": "cpp",
               "lines": [
-                40,
-                47
+                43,
+                50
               ],
               "sha256": "f5e7f9a5c3dd772f4b7c2a472460325dcfe62933cde09173f014f94f575442c4",
               "metrics": {
@@ -419874,6 +420003,394 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/usb_core/src/usb_health.cpp",
+      "path": "components/usb_core/src/usb_health.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        53
+      ],
+      "sha256": "7f8d9a681e83c53ff86a4993032c9df877cec44f6910ed67e9227cdc61c203a3",
+      "metrics": {
+        "length_lines": 53,
+        "max_line_width": 64,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B76F-FFB2-B36B-1374",
+      "children": [
+        {
+          "kind": "function",
+          "name": "usb::jsonOf",
+          "path": "components/usb_core/src/usb_health.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            25
+          ],
+          "sha256": "966035d6c7d6ad2417568f997af1c1d6ad09dbdf10996ecf6b71fede3256b53e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4245-09A4-9CC5-7AED",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "usb::UsbHealth",
+          "path": "components/usb_core/src/usb_health.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            51
+          ],
+          "sha256": "124e438410f8bd8e041ffeffcadd4f073f09a9029ec9d20593f6ec601a3a74ac",
+          "metrics": {
+            "length_lines": 23
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A227-F2D2-80C2-308F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "usb::UsbHealth::publish",
+              "path": "components/usb_core/src/usb_health.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                33
+              ],
+              "sha256": "3c03fa966c9956975f25f00bac974af509631186163e4e7c017ff62c62449242",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "68FE-A921-6753-36C5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "usb::UsbHealth::name",
+              "path": "components/usb_core/src/usb_health.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                38
+              ],
+              "sha256": "c8ab44766acb4acc1f7bd8f39f4a854aff6f2a9a4186b2bbf29320dc6d2693c5",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F240-4543-0C40-7E0E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "usb::UsbHealth::renderValue",
+              "path": "components/usb_core/src/usb_health.cpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                51
+              ],
+              "sha256": "8fc8a2591d3f94a21313bcb3893d824287c65fab8d52cc596c95c680f826b5a4",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 12,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6EDD-A1F6-2D72-687F",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/usb_core/src/usb_words.cpp",
+      "path": "components/usb_core/src/usb_words.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        40
+      ],
+      "sha256": "3fee49cbf3a36b66c6f89cd65896622674a7b585a4a992149ec8cb2dafca873e",
+      "metrics": {
+        "length_lines": 40,
+        "max_line_width": 61,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "51D0-59D0-C138-DF82",
+      "children": [
+        {
+          "kind": "function",
+          "name": "usb::wordOf(CableState)",
+          "path": "components/usb_core/src/usb_words.cpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            14
+          ],
+          "sha256": "4089c53470f16e213d87ea1c301a946974ab0f92b4820585ccae2fdad65b2759",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C8E4-07A6-37BB-058F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "usb::wordOf(LinkState)",
+          "path": "components/usb_core/src/usb_words.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            19
+          ],
+          "sha256": "2e812032d5236a01b99563f9b081d680152707b8ffe9ce0226b5cd5dcaa2c111",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8CA0-007B-3015-FDD1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "usb::wordOf(UsbSpeed)",
+          "path": "components/usb_core/src/usb_words.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            24
+          ],
+          "sha256": "b0e4e9ff0013b24d9945560eca0efb87ed9561ff8d738d7647e4da19e8c0c6e5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8E23-4AB3-F41B-BD43",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "usb::wordOf(DownloadOutcome)",
+          "path": "components/usb_core/src/usb_words.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            29
+          ],
+          "sha256": "a4aa11194081fb0a02f9baad2b0d7b99103b9d048fcf984497f85ee1798f56d9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3686-A9D9-C81C-7B84",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "usb::textOf",
+          "path": "components/usb_core/src/usb_words.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            38
+          ],
+          "sha256": "43b97a37746303493ebb9799d19c3566360c10a59fb8cbdb8ee4dff63b98b021",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 39,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "29BD-5726-9BC8-48F4",
+          "children": []
         }
       ]
     },
@@ -916278,7 +916795,7 @@
       "language": "cpp",
       "lines": [
         2,
-        145
+        146
       ],
       "sha256": "ea5534a2d6d9645f50a057f5674f62a7dc21e73f50aaa74f2e843d472efb93a8",
       "metrics": {
@@ -916591,8 +917108,8 @@
           "path": "host_tests/usb_core/download_request_tests.cpp",
           "language": "cpp",
           "lines": [
-            103,
-            112
+            104,
+            113
           ],
           "sha256": "cd4e5479747dd9f8034370d7dee0a8065fe9e0126f2b64c87c8d66d4bc90948b",
           "metrics": {
@@ -916626,8 +917143,8 @@
           "path": "host_tests/usb_core/download_request_tests.cpp",
           "language": "cpp",
           "lines": [
-            117,
-            132
+            118,
+            133
           ],
           "sha256": "5f1dffcd12997372aaa9f39023ed38c81871f44707152e05243392f256430d4a",
           "metrics": {
@@ -916661,8 +917178,8 @@
           "path": "host_tests/usb_core/download_request_tests.cpp",
           "language": "cpp",
           "lines": [
-            136,
-            145
+            137,
+            146
           ],
           "sha256": "16e1852abd944f157dd9aa9415d000363240b04d785850d30153136132194ebf",
           "metrics": {
@@ -917075,7 +917592,7 @@
       "language": "cpp",
       "lines": [
         2,
-        216
+        217
       ],
       "sha256": "01f40c4b56b7bf0e35bbc69c8eb0225ecf7c27a7cb4fbc6a1449e49316b10ad5",
       "metrics": {
@@ -917544,8 +918061,8 @@
           "path": "host_tests/usb_core/reset_signals_tests.cpp",
           "language": "cpp",
           "lines": [
-            174,
-            180
+            175,
+            181
           ],
           "sha256": "22423733d3450726a573d9e3b54abdf322274999b1be859592239ed8fae63dd3",
           "metrics": {
@@ -917579,8 +918096,8 @@
           "path": "host_tests/usb_core/reset_signals_tests.cpp",
           "language": "cpp",
           "lines": [
-            185,
-            192
+            186,
+            193
           ],
           "sha256": "a0e3f2e8733eda7e4dbb5bb9610a147f0f276fbb827a408030403bc49ac64e80",
           "metrics": {
@@ -917614,8 +918131,8 @@
           "path": "host_tests/usb_core/reset_signals_tests.cpp",
           "language": "cpp",
           "lines": [
-            197,
-            202
+            198,
+            203
           ],
           "sha256": "01006b756fd30ce3f54475d44d6a4bfb2c2a60561a77a21d64f71713a4cfe1d5",
           "metrics": {
@@ -917649,8 +918166,8 @@
           "path": "host_tests/usb_core/reset_signals_tests.cpp",
           "language": "cpp",
           "lines": [
-            207,
-            216
+            208,
+            217
           ],
           "sha256": "a749a6af9403943734a68fffa0843c5e7132b488fe533298ae9af1675f34f757",
           "metrics": {
@@ -917883,16 +918400,16 @@
     },
     {
       "kind": "module",
-      "name": "host_tests/usb_core/usb_test_constants.hpp",
-      "path": "host_tests/usb_core/usb_test_constants.hpp",
+      "name": "host_tests/usb_core/usb_health_tests.cpp",
+      "path": "host_tests/usb_core/usb_health_tests.cpp",
       "language": "cpp",
       "lines": [
         2,
-        39
+        127
       ],
-      "sha256": "8716708af88edfd0582fe53bf9391ce043e835292d166af952e57ace6cc7cbc6",
+      "sha256": "86cb681f81ec04cc0ba9a2d1ef777405b22200c1838cb2321b48a5bb9d0ed636",
       "metrics": {
-        "length_lines": 38,
+        "length_lines": 118,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -917903,7 +918420,313 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "138E-9DEC-686E-9F2A",
+      "stamp": "7000-BC12-1523-A166",
+      "children": [
+        {
+          "kind": "function",
+          "name": "longestIn",
+          "path": "host_tests/usb_core/usb_health_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            43
+          ],
+          "sha256": "af3b6e1ae62e0551d7ee81e6277c8fcdda486e6ffe5451c14d17abfd2c444151",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "75AA-4BD3-5679-5E79",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "longestView",
+          "path": "host_tests/usb_core/usb_health_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            55
+          ],
+          "sha256": "f6e1b39ade176c0582276dc5d403dc2c8714eadc50a8829b59a3f58a934d1768",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 9,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6920-81B8-2924-A776",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "renderedAfter",
+          "path": "host_tests/usb_core/usb_health_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            59,
+            65
+          ],
+          "sha256": "f338ce9bcef8ef3e1488b56be4934b32862fc6d4ca1ff34b08179d439cfa84cd",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F061-5551-1ADA-3C65",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(UsbHealth,IsNamedUsbAndSaysNothingBeforeThePublication)",
+          "path": "host_tests/usb_core/usb_health_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            71,
+            76
+          ],
+          "sha256": "0e0909387b3fa4ef514d3299c81bc8a4973ab71db71e1a54f56f9e81535d225e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "54B3-5CCC-5021-77C8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(UsbHealth,WritesTheView)",
+          "path": "host_tests/usb_core/usb_health_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            80,
+            85
+          ],
+          "sha256": "511788c5187d98ccc2ecd563a9d8be0b90062b6a9e9f5a55318882c2ec6d3ff7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8ABC-65EE-8E99-A3A7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(UsbHealth,WritesTheOtherWords)",
+          "path": "host_tests/usb_core/usb_health_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            102
+          ],
+          "sha256": "ba70a41e296ed0687e7400f69d821c9ad0890689b5981fd77cfab57fc37cc841",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E76A-F7AC-84A3-CE9F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(UsbHealth,ShowsTheLastPublication)",
+          "path": "host_tests/usb_core/usb_health_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            106,
+            115
+          ],
+          "sha256": "818f5d5c177ca12c6ae489b2c579849bfae596f764758a5e692c20fdf032875b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C42B-026D-2985-D3AA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(UsbHealth,LongestValueFitsItsShare)",
+          "path": "host_tests/usb_core/usb_health_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            121,
+            127
+          ],
+          "sha256": "413af9b000201237dd87668a718916ebab2c6725a5ceed3849d4f9e382ac6b28",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6732-FCC0-84FD-E69A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/usb_core/usb_test_constants.hpp",
+      "path": "host_tests/usb_core/usb_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        43
+      ],
+      "sha256": "633030e0109b4a6858b1d672c794fe7e364e2c62fdac2eecfc7bc6b50c5a974a",
+      "metrics": {
+        "length_lines": 42,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EF34-0E1B-99A3-9D31",
       "children": []
     },
     {
@@ -945301,5 +946124,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "81BE-D8A3-93D8-30FE"
+  "certificate_id": "FCA3-0232-A656-ED72"
 }

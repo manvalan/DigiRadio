@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 138E-9DEC-686E-9F2A
+// uses-cert: stamp-file GOLD EF34-0E1B-99A3-9D31
 /// @file
 /// Numbers of the host tests of the USB. Values only.
 #pragma once
@@ -35,5 +35,9 @@ inline constexpr char kJunkByte = 'x';
 /// Bytes that end no line and hold no command: the bytes a terminal sends
 /// for an arrow key.
 inline constexpr char kArrowUp[] = "\x1b[A";
+
+/// The longest value of the section "usb", measured: every word at its
+/// longest and the chip v255.255.
+inline constexpr std::size_t kLongestUsbValueBytes = 92;
 
 }  // namespace usb_test
