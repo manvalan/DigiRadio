@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5EA-6E11-8E56-9797
+// uses-cert: stamp-file GOLD B967-EFA0-C60A-2F50
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -344,9 +344,9 @@ TEST(HealthSectionsTest, RefusesTooManySections)
     EXPECT_EQ(refusal(pointersTo(over)), boot::HealthSectionError::TooMany);
 }
 
-/// Fourteen sections, and the body limit that comes with them.
-// uses-cert: stamp GOLD CFB2-EBE9-849A-B53D
-TEST(HealthSectionsTest, TakesFourteenSections)
+/// Fifteen sections, and the body limit that comes with them.
+// uses-cert: stamp GOLD D5AC-E81B-9102-C260
+TEST(HealthSectionsTest, TakesFifteenSections)
 {
     EXPECT_EQ(boot::kMaxHealthSections, boot_test::kPinnedHealthSections);
     EXPECT_EQ(boot::kMaxHealthBodyBytes, boot_test::kPinnedHealthBodyBytes);
@@ -435,7 +435,7 @@ TEST(HealthSectionsTest, TheSharesAddUpToTheSameBody)
 /// The body is over the limit of api::JsonReader, so its validity is shown
 /// by parts: the card parses, each value parses, and the body is exactly
 /// the card followed by the members.
-// uses-cert: stamp GOLD 8480-F5EE-8EDF-08AF
+// uses-cert: stamp GOLD B1C2-7E99-4B2A-E327
 TEST(HealthSectionsTest, LongestBodyKeepsEverySectionWhole)
 {
     const auto sections = longestSections();
@@ -454,7 +454,7 @@ TEST(HealthSectionsTest, LongestBodyKeepsEverySectionWhole)
     EXPECT_EQ(body, card + membersOf(sections) + "}");
     EXPECT_EQ(sections.size(), boot_test::kPinnedHealthSections);
     EXPECT_LE(body.size(), boot::kMaxHealthBodyBytes);
-    EXPECT_GT(body.size(), boot_test::kThirteenSectionsBodyBytes);
+    EXPECT_GT(body.size(), boot_test::kFourteenSectionsBodyBytes);
 }
 
 /// A section that would pass the limit is null, never cut.
