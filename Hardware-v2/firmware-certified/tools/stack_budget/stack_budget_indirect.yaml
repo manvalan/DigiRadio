@@ -5989,9 +5989,9 @@ bounded:
 - bytes: 128
   function: __ctzsi2
   note: 'libgcc arithmetic in ROM: leaf routine, size declared'
-- bytes: 128
+- bytes: 144
   function: __divdc3
-  note: 'libgcc arithmetic in ROM: leaf routine, size declared'
+  note: 'libgcc arithmetic in ROM, measured on esp32s31_rev0_rom.elf (esp-rom-elfs 20260528) by Verifica 3: frame 96 B + __muldf3 48 B; not a leaf'
 - bytes: 128
   function: __divdf3
   note: 'libgcc arithmetic in ROM: leaf routine, size declared'
@@ -6034,9 +6034,9 @@ bounded:
 - bytes: 128
   function: __moddi3
   note: 'libgcc arithmetic in ROM: leaf routine, size declared'
-- bytes: 128
+- bytes: 192
   function: __muldc3
-  note: 'libgcc arithmetic in ROM: leaf routine, size declared'
+  note: 'libgcc arithmetic in ROM, measured on esp32s31_rev0_rom.elf (esp-rom-elfs 20260528) by Verifica 3: frame 144 B + __muldf3 48 B; not a leaf'
 - bytes: 128
   function: __muldf3
   note: 'libgcc arithmetic in ROM: leaf routine, size declared'
@@ -6045,7 +6045,7 @@ bounded:
   note: 'libgcc arithmetic in ROM: leaf routine, size declared'
 - bytes: 128
   function: __popcountdi2
-  note: 'PR 367 (Q11, DabChannelSet::count): libgcc arithmetic in ROM (esp32s31.rom.libgcc.ld), the 64-bit twin of __popcountsi2: leaf routine, size declared as for the other libgcc routines; reviewed by hand'
+  note: 'PR 367 (Q11, DabChannelSet::count): libgcc arithmetic in ROM (esp32s31.rom.libgcc.ld), the 64-bit twin of __popcountsi2: a leaf with no frame on esp32s31_rev0_rom.elf (Verifica 3), 128 B kept as the declared bound; reviewed by hand'
 - bytes: 128
   function: __popcountsi2
   note: 'libgcc arithmetic in ROM: leaf routine, size declared'
