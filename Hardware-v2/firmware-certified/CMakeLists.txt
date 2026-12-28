@@ -21,7 +21,13 @@ if(NOT EXISTS "${DIGIRADIO_LITTLEFS}/src/littlefs/lfs.c")
     message(FATAL_ERROR "esp_littlefs missing: run 'git submodule update "
         "--init --recursive Hardware-v2/third_party/esp_littlefs'")
 endif()
-set(EXTRA_COMPONENT_DIRS "${DIGIRADIO_MDNS}" "${DIGIRADIO_LITTLEFS}")
+set(DIGIRADIO_TINYUSB "${DIGIRADIO_THIRD_PARTY}/tinyusb_build")
+if(NOT EXISTS "${DIGIRADIO_THIRD_PARTY}/tinyusb/src/tusb.c")
+    message(FATAL_ERROR "tinyusb missing: run "
+        "'git submodule update --init Hardware-v2/third_party/tinyusb'")
+endif()
+set(EXTRA_COMPONENT_DIRS "${DIGIRADIO_MDNS}" "${DIGIRADIO_LITTLEFS}"
+    "${DIGIRADIO_TINYUSB}")
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(digiradio_certified)

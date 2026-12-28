@@ -22,7 +22,7 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4444
+      "gold": 4446
     },
     "class": {
       "gold": 5057
@@ -418618,6 +418618,56 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "components/usb_stack/include/tusb_config.h",
+      "path": "components/usb_stack/include/tusb_config.h",
+      "language": "cpp",
+      "lines": [
+        1,
+        33
+      ],
+      "sha256": "eae507ecb275174c1b230c0800ed415b3208f9132a83ecb1b00b8a95a897adc7",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "82E9-EBD3-A51C-82E7",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/usb_stack/include/usb_stack_constants.h",
+      "path": "components/usb_stack/include/usb_stack_constants.h",
+      "language": "cpp",
+      "lines": [
+        1,
+        28
+      ],
+      "sha256": "39f372d3c2dc10bb37cb5d0768d9152227035810c1a2df35b8a6314f4c275f4e",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8961-7490-65BB-A13A",
+      "children": []
     },
     {
       "kind": "module",
@@ -942201,5 +942251,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "87E3-7450-5CD4-1E3D"
+  "certificate_id": "12F9-6BC1-9C6A-7441"
 }
