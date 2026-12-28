@@ -19,11 +19,10 @@
     "silver",
     "bronze"
   ],
-  "level": "silver",
+  "level": "gold",
   "summary": {
     "module": {
-      "gold": 4401,
-      "silver": 1
+      "gold": 4402
     },
     "class": {
       "gold": 4996
@@ -280526,7 +280525,7 @@
       "language": "cpp",
       "lines": [
         2,
-        58
+        59
       ],
       "sha256": "a05c9270938f48910e6955ce42a27b0ebc937e1eee2a268cd663c301bf7803f2",
       "metrics": {
@@ -280601,8 +280600,8 @@
           "path": "components/radio_core/include/radio/calibration_command.hpp",
           "language": "cpp",
           "lines": [
-            52,
-            52
+            53,
+            53
           ],
           "sha256": "b0dc5d60ef710563b529bd56f7727031a823c1003d801f44d0c4be61f9d5fdc5",
           "metrics": {
@@ -281171,8 +281170,8 @@
       "path": "components/radio_core/include/radio/crystal_factory.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        33
+        2,
+        35
       ],
       "sha256": "38a20c1eb8d148430d7f3d3b8bc5a1de4ba6a3bd273292ef2bc4da8df1403290",
       "metrics": {
@@ -281195,8 +281194,8 @@
           "path": "components/radio_core/include/radio/crystal_factory.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            31
+            19,
+            33
           ],
           "sha256": "44bf018fbe3c4b92e8654670491895d4fed50c256b8c2026206afd58878f9a56",
           "metrics": {
@@ -303483,8 +303482,8 @@
       "path": "components/radio_core/src/crystal_factory.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        24
+        2,
+        27
       ],
       "sha256": "d8bf8d0c648bb6273c9d1d55df4a8cc31fe136c6ef588e200a9998d3d6b08e7b",
       "metrics": {
@@ -303507,8 +303506,8 @@
           "path": "components/radio_core/src/crystal_factory.cpp",
           "language": "cpp",
           "lines": [
-            8,
-            22
+            10,
+            25
           ],
           "sha256": "87ba44b9ccefb6d89a05b1b1b815f3e5997a93a8bbf26ddb6a2aa232568c3ced",
           "metrics": {
@@ -303526,8 +303525,8 @@
               "path": "components/radio_core/src/crystal_factory.cpp",
               "language": "cpp",
               "lines": [
-                8,
-                12
+                10,
+                14
               ],
               "sha256": "f132a122d8a9578212f40af8bc543a6c9582b61f7e1ab977fce8fa3f323055cf",
               "metrics": {
@@ -303561,8 +303560,8 @@
               "path": "components/radio_core/src/crystal_factory.cpp",
               "language": "cpp",
               "lines": [
-                14,
-                22
+                17,
+                25
               ],
               "sha256": "253355446994a3e7dfb9a3f20bc683c07d84714f1c84c642b3403e6560b84e5f",
               "metrics": {
@@ -346908,7 +346907,7 @@
       "language": "cpp",
       "lines": [
         2,
-        55
+        56
       ],
       "sha256": "9c933eef4a0241bfd9b2647abe84ffa702a6a942ea6240da5ec2bcb1f6d3599e",
       "metrics": {
@@ -346932,7 +346931,7 @@
           "language": "cpp",
           "lines": [
             17,
-            53
+            54
           ],
           "sha256": "7199ba1c2ec961275768e6abb654226876ea563584ce8f3d151eb3ea8ce22129",
           "metrics": {
@@ -347055,8 +347054,8 @@
               "path": "components/radio_shell/src/nvs_xtal_store.cpp",
               "language": "cpp",
               "lines": [
-                47,
-                53
+                48,
+                54
               ],
               "sha256": "a90c465c65396bcad42e6eed7af99ca0622038d16fe818bd46c716bf2a038b8c",
               "metrics": {
@@ -765781,34 +765780,22 @@
       "language": "cpp",
       "lines": [
         2,
-        189
+        190
       ],
-      "sha256": "7f4f4f4d77f3466810510c8ffacc1834a55f5edc54bde476cd9b833486cb261a",
+      "sha256": "fa2db617f711876e534cd104f0b0b810382d063c7585fae9b93a3ff2b943bb0a",
       "metrics": {
-        "length_lines": 173,
-        "max_line_width": 85,
+        "length_lines": 174,
+        "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
         "commented_code_lines": 0
       },
-      "violations": [
-        {
-          "rule_id": "CTF-005",
-          "severity": "warning",
-          "title": "Source lines at most 80 characters wide (80/24 rule)",
-          "metric": "max_line_width",
-          "value": 85,
-          "threshold": 80,
-          "operator": "<=",
-          "line": 2,
-          "suppressed": false
-        }
-      ],
-      "score": 93,
-      "level": "silver",
+      "violations": [],
+      "score": 100,
+      "level": "gold",
       "certified": true,
-      "stamp": "8868-E030-63BC-377F",
+      "stamp": "09CE-E217-9E34-D8C5",
       "children": [
         {
           "kind": "class",
@@ -766170,13 +766157,13 @@
           "language": "cpp",
           "lines": [
             127,
-            147
+            148
           ],
-          "sha256": "9438f0eac48e90c2f6c503d68c5236f41186fd0073d0ac81c4412331b4e29309",
+          "sha256": "851cff6fca2c801d999a235d015e70a4740e8e451237538faab32c0e03f96804",
           "metrics": {
             "field_count": 7,
             "method_count": 0,
-            "length_lines": 21,
+            "length_lines": 22,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
@@ -766186,7 +766173,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5676-E48C-2871-279A",
+          "stamp": "BBBA-8D16-72AC-CC99",
           "children": []
         },
         {
@@ -766195,8 +766182,8 @@
           "path": "host_tests/radio_core/beating_delay_tests.cpp",
           "language": "cpp",
           "lines": [
-            150,
-            158
+            151,
+            159
           ],
           "sha256": "6ca7189310b01351898a121187763ae8988fc0fe967f4e9dd293e707767c714d",
           "metrics": {
@@ -766230,8 +766217,8 @@
           "path": "host_tests/radio_core/beating_delay_tests.cpp",
           "language": "cpp",
           "lines": [
-            161,
-            172
+            162,
+            173
           ],
           "sha256": "12229c6e0f8ed8831bda61fa58c9dadde6ba31fd4d35349d50cdb7d6cb3f3450",
           "metrics": {
@@ -766265,8 +766252,8 @@
           "path": "host_tests/radio_core/beating_delay_tests.cpp",
           "language": "cpp",
           "lines": [
-            175,
-            187
+            176,
+            188
           ],
           "sha256": "0f08f8269546e404e324d3a5f661c090b3e53496f145b87ab0dec6ca64c80819",
           "metrics": {
@@ -771139,8 +771126,8 @@
       "path": "host_tests/radio_core/crystal_factory_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        84
+        2,
+        92
       ],
       "sha256": "8fe06517facdf6d0c19a306d827d7390a66cfd28174a521ab8ee7550c41676e7",
       "metrics": {
@@ -771163,8 +771150,8 @@
           "path": "host_tests/radio_core/crystal_factory_tests.cpp",
           "language": "cpp",
           "lines": [
-            18,
-            21
+            20,
+            23
           ],
           "sha256": "645732ff293e060bfac8c9053f2b44d2384c44057b5a839cdb44afdc17caabf9",
           "metrics": {
@@ -771198,8 +771185,8 @@
           "path": "host_tests/radio_core/crystal_factory_tests.cpp",
           "language": "cpp",
           "lines": [
-            24,
-            27
+            27,
+            30
           ],
           "sha256": "ce7fd1ed214f9ed98f5415c501a7edb12a12361be1aded2164c68dde75c3d70e",
           "metrics": {
@@ -771233,8 +771220,8 @@
           "path": "host_tests/radio_core/crystal_factory_tests.cpp",
           "language": "cpp",
           "lines": [
-            30,
-            35
+            34,
+            39
           ],
           "sha256": "4cc22ed9e4711f8add64b06af9b36a18e874913c7c9b52afd7cdefecaaef7a00",
           "metrics": {
@@ -771268,8 +771255,8 @@
           "path": "host_tests/radio_core/crystal_factory_tests.cpp",
           "language": "cpp",
           "lines": [
-            38,
-            43
+            43,
+            48
           ],
           "sha256": "589e062ac937584272dc2170f4a9bd0b9ce13c2d13d8eacfda621653ea702e52",
           "metrics": {
@@ -771303,8 +771290,8 @@
           "path": "host_tests/radio_core/crystal_factory_tests.cpp",
           "language": "cpp",
           "lines": [
-            49,
-            61
+            55,
+            67
           ],
           "sha256": "c5fa49648372ee863af96426f294bd624ee9f80c495f090ef51dca19384462b8",
           "metrics": {
@@ -771338,8 +771325,8 @@
           "path": "host_tests/radio_core/crystal_factory_tests.cpp",
           "language": "cpp",
           "lines": [
-            64,
-            73
+            71,
+            80
           ],
           "sha256": "1500133a5474e3836335babde12cc9fdccf969a2a70c9111f17981a685eddefe",
           "metrics": {
@@ -771373,8 +771360,8 @@
           "path": "host_tests/radio_core/crystal_factory_tests.cpp",
           "language": "cpp",
           "lines": [
-            76,
-            84
+            84,
+            92
           ],
           "sha256": "62522084e26ae00e53e0621c902ede5b69aed4f5dba05cb00204c9f133c290ca",
           "metrics": {
@@ -786595,7 +786582,7 @@
       "language": "cpp",
       "lines": [
         2,
-        75
+        76
       ],
       "sha256": "4f893f256b60dc3258ea7618b9a8ebfd712b8acfa13dabc959ed8a8c487857eb",
       "metrics": {
@@ -786619,7 +786606,7 @@
           "language": "cpp",
           "lines": [
             14,
-            57
+            58
           ],
           "sha256": "d716b03f1bd6d1c3793317af5dfb323a268b1a8aa32012b5880ee3fcd6126f0b",
           "metrics": {
@@ -786713,8 +786700,8 @@
               "path": "host_tests/radio_core/fake_xtal_stores.hpp",
               "language": "cpp",
               "lines": [
-                47,
-                56
+                48,
+                57
               ],
               "sha256": "2e51c979b8080fa19697cab71418e14f95815d1524e177d38094c995f8700dc1",
               "metrics": {
@@ -786750,8 +786737,8 @@
           "path": "host_tests/radio_core/fake_xtal_stores.hpp",
           "language": "cpp",
           "lines": [
-            61,
-            73
+            62,
+            74
           ],
           "sha256": "195b77a6189f907e474c3ccf6e8cd8287b2f6bf97b8429191a5298417e042676",
           "metrics": {
@@ -786775,8 +786762,8 @@
               "path": "host_tests/radio_core/fake_xtal_stores.hpp",
               "language": "cpp",
               "lines": [
-                69,
-                72
+                70,
+                73
               ],
               "sha256": "acdb7c7959157fa63b623c0029c235edaca81169d75d4f5616b967759a8b8f96",
               "metrics": {
@@ -820883,7 +820870,7 @@
       "language": "cpp",
       "lines": [
         2,
-        196
+        199
       ],
       "sha256": "d87e6caaa206571ed6c50b3c82ee1bf19bda43ed103f50da9480a5912bd204b2",
       "metrics": {
@@ -821441,8 +821428,8 @@
           "path": "host_tests/radio_shell/crystal_adapters_tests.cpp",
           "language": "cpp",
           "lines": [
-            161,
-            168
+            162,
+            169
           ],
           "sha256": "5d7cdd0f72cf2c53596bd6c9d01fc0f3db4bb1448997bb743da00a8b9a60daf5",
           "metrics": {
@@ -821476,8 +821463,8 @@
           "path": "host_tests/radio_shell/crystal_adapters_tests.cpp",
           "language": "cpp",
           "lines": [
-            171,
-            176
+            173,
+            178
           ],
           "sha256": "cffd6510232c2abf90d83a149ab6b1fca2696ca1922fe9febb57d8cdbd09cad8",
           "metrics": {
@@ -821511,8 +821498,8 @@
           "path": "host_tests/radio_shell/crystal_adapters_tests.cpp",
           "language": "cpp",
           "lines": [
-            180,
-            196
+            183,
+            199
           ],
           "sha256": "c5e649cd878cdf8d0d4f18f8e05cda93914416ad02127b9d94e7bdcefdc7b445",
           "metrics": {
@@ -930360,5 +930347,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "49EC-19E1-8524-9BE2"
+  "certificate_id": "7923-F71E-6689-37C9"
 }
