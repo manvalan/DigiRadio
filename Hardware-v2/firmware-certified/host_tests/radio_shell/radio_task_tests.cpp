@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E67-9180-6FE3-11C1
+// uses-cert: stamp-file GOLD 9998-2372-7B09-2606
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -11,6 +11,7 @@
 #include "scan_test_constants.hpp"
 #include "service_rig.hpp"
 #include "service_test_constants.hpp"
+#include "tune_commands.hpp"
 
 namespace {
 
@@ -182,6 +183,42 @@ TEST(RadioTaskScan, givesTheScanItsTurnsUntilItEnds)
     EXPECT_FALSE(rig.scanning());
     EXPECT_EQ(rig.radio.seams.scans.box.report().state,
               radio::ScanState::Done);
+}
+
+/// R10: the station the seek stays on is stamped, with the automatic
+/// capacitor of the seek, when the seek ends.
+// uses-cert: stamp GOLD 335B-CBB4-5BD1-8997
+TEST(RadioTaskScan, stampsTheStationTheSeekStaysOn)
+{
+    SeekingTask rig;
+    ASSERT_TRUE(rig.started);
+    EXPECT_FALSE(rig.boxes.tunes.lastTune().has_value());
+
+    rig.stepToEnd();
+
+    ASSERT_TRUE(rig.boxes.tunes.lastTune().has_value());
+    EXPECT_EQ(rig.boxes.tunes.lastTune()->since.value(), 0);
+    EXPECT_EQ(rig.boxes.tunes.lastTune()->capacitor.chipValue(),
+              radio::AntennaCapacitor::automatic().chipValue());
+}
+
+/// R10: the return to the station at the end of a scan is stamped with
+/// the automatic capacitor, in place of the forced one of the tune.
+// uses-cert: stamp GOLD 342E-8B60-089C-33A4
+TEST(RadioTaskScan, stampsTheReturnAfterAScan)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.call(command::Boot{radio::Band::Dab}));
+    ASSERT_TRUE(rig.call(radio_test::forcedDabTune()));
+    ASSERT_TRUE(rig.call(command::StartScan{
+        {.kind = radio::ScanKind::Seek,
+         .budget = radio_test::kAmpleBudget}}));
+
+    EXPECT_TRUE(rig.call(command::CancelScan{}));
+
+    ASSERT_TRUE(rig.boxes.tunes.lastTune().has_value());
+    EXPECT_EQ(rig.boxes.tunes.lastTune()->capacitor.chipValue(),
+              radio::AntennaCapacitor::automatic().chipValue());
 }
 
 // uses-cert: stamp GOLD 9DBC-E103-0C8D-0480

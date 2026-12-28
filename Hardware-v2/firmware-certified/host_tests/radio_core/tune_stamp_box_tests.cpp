@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE30-9E96-B32B-DC99
+// uses-cert: stamp-file GOLD AEC0-EA0E-74AC-8999
 /// @file
 /// Q8 of ricezione-v0.14.3.md (R10): the stamp of the last tune that
 /// worked, with its capacitor, and its age on the clock of the radio.
@@ -76,6 +76,42 @@ TEST(TuneStampBox, keepsTheStampOfTheLastTuneThatWorked)
     rig.box.note(radio::command::Refresh{}, {});
 
     ASSERT_TRUE(rig.box.lastTune().has_value());
+    EXPECT_EQ(rig.ageMs(), radio_test::kSampleBootTime.value());
+    EXPECT_EQ(rig.box.lastTune()->capacitor.chipValue(),
+              radio_test::kDabForcedAntCap);
+}
+
+/// R10: a tune the radio made by itself (a seek that stays, the return
+/// after a scan) is stamped when their count grows, with the automatic
+/// capacitor of those tunes.
+// uses-cert: stamp GOLD 1651-C989-7918-E219
+TEST(TuneStampBox, aTuneOfTheRadioIsStampedAutomatic)
+{
+    Rig rig;
+    rig.box.note(radio_test::forcedDabTune(), {});
+    rig.time.wait(radio_test::kSampleBootTime);
+
+    rig.box.noteSelfTunes(1);
+
+    ASSERT_TRUE(rig.box.lastTune().has_value());
+    EXPECT_EQ(rig.ageMs(), 0);
+    EXPECT_EQ(rig.box.lastTune()->capacitor.chipValue(),
+              radio::AntennaCapacitor::automatic().chipValue());
+}
+
+/// A count of the tunes of the radio already seen stamps nothing.
+// uses-cert: stamp GOLD 3AC1-CAFC-FCF7-48C1
+TEST(TuneStampBox, aCountAlreadySeenStampsNothing)
+{
+    Rig rig;
+    rig.box.noteSelfTunes(0);
+    EXPECT_FALSE(rig.box.lastTune().has_value());
+    rig.box.noteSelfTunes(1);
+    rig.box.note(radio_test::forcedDabTune(), {});
+    rig.time.wait(radio_test::kSampleBootTime);
+
+    rig.box.noteSelfTunes(1);
+
     EXPECT_EQ(rig.ageMs(), radio_test::kSampleBootTime.value());
     EXPECT_EQ(rig.box.lastTune()->capacitor.chipValue(),
               radio_test::kDabForcedAntCap);

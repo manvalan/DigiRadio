@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47D6-6BC4-228D-F5E3
+// uses-cert: stamp-file GOLD C6A3-FCE6-F57B-41E0
 /// @file
 /// Host tests of the seek, from the command to the published data.
 
@@ -44,6 +44,32 @@ TEST(ScanSeek, stopsOnTheNextStation)
 
     EXPECT_EQ(rig.report().state, ScanState::Done);
     EXPECT_EQ(rig.reached(), radio_test::kLowStationKhz);
+}
+
+/// R10: the station the seek stays on is a tune the radio made by itself.
+// uses-cert: stamp GOLD 9985-60CB-6B49-64A6
+TEST(ScanSeek, theStationItStaysOnIsATuneOfTheRadio)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.start(kSeekUp));
+
+    rig.runToEnd();
+
+    EXPECT_EQ(rig.base.service.publications().selfTunes, 1U);
+}
+
+/// R10: a seek that finds nothing from a chip that played nothing tunes
+/// nothing back.
+// uses-cert: stamp GOLD 7D3F-FF8C-AC7E-89FB
+TEST(ScanSeek, aFailedSeekWithNothingBeforeTunesNothing)
+{
+    radio_test::ScanServiceRig rig;
+    ASSERT_TRUE(rig.start(kSeekUp));
+
+    rig.runToEnd();
+
+    EXPECT_EQ(rig.report().state, ScanState::Failed);
+    EXPECT_EQ(rig.base.service.publications().selfTunes, 0U);
 }
 
 // uses-cert: stamp GOLD 178B-1533-C296-7B42
@@ -98,7 +124,7 @@ TEST(ScanSeek, startsFmFromDab)
     EXPECT_EQ(rig.base.service.health().chip.band, radio::Band::Fm);
 }
 
-// uses-cert: stamp GOLD F140-11F7-EB30-0D6B
+// uses-cert: stamp GOLD 1740-7506-7B81-B20F
 TEST(ScanSeek, givesWayToATuneOfTheUser)
 {
     Rig rig;
@@ -110,6 +136,8 @@ TEST(ScanSeek, givesWayToATuneOfTheUser)
     EXPECT_TRUE(tuned.outcome);
     EXPECT_EQ(rig.base.service.scanActivity(), radio::ScanActivity::Idle);
     EXPECT_EQ(rig.report().state, ScanState::Failed);
+    // The user took the radio: it tuned nothing back by itself.
+    EXPECT_EQ(rig.base.service.publications().selfTunes, 0U);
 }
 
 // uses-cert: stamp GOLD 4012-882F-3198-1B12
