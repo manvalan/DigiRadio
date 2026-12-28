@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 482B-7919-2128-33F3
+// uses-cert: stamp-file GOLD 5AE8-30D3-0594-DFB3
 /// @file
 /// Numbers of the tests of the radio routes.
 #pragma once
@@ -55,6 +55,9 @@ constexpr std::int32_t kAlternateKhz = 101500;
 /// Score of a signal and blocks with a wrong check.
 constexpr std::int32_t kScore = 80;
 constexpr std::uint32_t kFibErrors = 6;
+
+/// Milliseconds since the last tune.
+constexpr std::int64_t kTuneAgeMs = 4500;
 
 /// Part of a sweep done and a carrier to noise ratio.
 constexpr std::int32_t kProgress = 40;

@@ -1,17 +1,20 @@
-// uses-cert: stamp-file GOLD 0125-A92A-54D3-4FF4
+// uses-cert: stamp-file GOLD 91F9-23F9-BD39-627A
 /// @file
 /// Host tests of the "radio" section of the health card.
 
 #include <gtest/gtest.h>
 
 #include <array>
-#include <limits>
+#include <string_view>
 
 #include "boot/health_render.hpp"
 #include "boot/health_sections.hpp"
 #include "fake_radio_health_source.hpp"
 #include "health_test_constants.hpp"
+#include "longest_radio_health.hpp"
 #include "radio_health/radio_health_section.hpp"
+#include "radio_health/store_member_constants.hpp"
+#include "radio_health/xtal_member_constants.hpp"
 #include "../section_text.hpp"
 
 namespace {
@@ -25,23 +28,6 @@ radio::RadioHealth bootedFmRadio()
     health.chip = radio::RadioBoot{radio::Band::Fm, radio::ChipRun::Booted,
                                    radio_test::kSampleBootTime};
     return health;
-}
-
-/// A DAB measure with every number at the widest text it can have.
-// uses-cert: stamp GOLD 5E6E-3DFE-F991-E71D
-radio::DabSignal widestDab()
-{
-    using Level = std::numeric_limits<std::int8_t>;
-    using Byte = std::numeric_limits<std::uint8_t>;
-    using Count = std::numeric_limits<std::uint16_t>;
-    return radio::DabSignal{
-        .levels = {Level::min(),
-                   core::Level<core::dB>{Level::min()},
-                   core::Level<core::dB>{Byte::max()}},
-        .fic = {core::Ratio<core::percent>{Byte::max()}, Count::max(),
-                true},
-        .lock = {radio::Acquisition::Acquired,
-                 radio::SignalValidity::Valid, radio_test::kSampleDabIndex}};
 }
 
 // uses-cert: stamp GOLD A8C7-4275-5930-2AA8
@@ -99,20 +85,22 @@ TEST(RadioHealthSection, isWrittenInTheCard)
     EXPECT_NE(card.find(R"("radio":{"analog":false})"), std::string::npos);
 }
 
-// uses-cert: stamp GOLD 4C2A-D2DE-F38C-ABFB
+/// The whole radio object, with every value that stays in it at its
+/// longest (a DAB error, the crystal), is a value of the section: over the
+/// limit it would be null. The store, at its longest too, is not in it.
+// uses-cert: stamp GOLD A391-8C80-649D-3ACE
 TEST(RadioHealthSection, fitsTheLimitAtItsLongest)
 {
     radio_test::FakeRadioHealthSource radio;
-    radio.value = bootedFmRadio();
-    radio.value.chip.band = radio::Band::Dab;
-    radio.value.chip.duration = core::Delay<core::ms>{
-        std::numeric_limits<std::uint32_t>::max()};
-    radio.value.dab = widestDab();
-    radio.value.lastError = radio::RadioError::CommandRejected;
+    radio.value = radio_health_test::longestRadio();
     const radio_health::RadioHealthSection section(radio);
     const auto value = section.renderValue();
     ASSERT_TRUE(value.has_value());
     EXPECT_LE(value->text().size(), boot::kMaxHealthSectionBytes);
+    EXPECT_EQ(value->text().find(radio_health::kStoreField),
+              std::string_view::npos);
+    EXPECT_NE(value->text().find(radio_health::kXtalField),
+              std::string_view::npos);
 }
 
 }  // namespace

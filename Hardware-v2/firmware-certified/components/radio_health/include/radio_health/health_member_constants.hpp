@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ECC7-93F4-871F-2FB9
+// uses-cert: stamp-file GOLD BB10-3F60-4F7A-45AF
 /// @file
 /// Names of the members and values of the "radio" object.
 #pragma once
@@ -10,6 +10,10 @@ namespace radio_health {
 
 /// Name of the section, the member of the health card.
 constexpr char kRadioSectionName[] = "radio";
+
+/// Name of the group of the radio health that the radio object has no room
+/// for: the parts "store" and "scan".
+constexpr char kRadioExtraGroupName[] = "radio_extra";
 
 /// Member that tells whether the analog side is powered.
 constexpr char kAnalogField[] = "analog";

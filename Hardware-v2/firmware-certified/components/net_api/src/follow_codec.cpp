@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88FC-7C25-5C5F-542C
+// uses-cert: stamp-file GOLD E171-097F-244F-BD54
 /// @file
 /// The following and signal bodies of the app contract.
 
@@ -7,9 +7,11 @@
 #include <array>
 #include <cstddef>
 
+#include "api/antcap_tokens.hpp"
 #include "api/json_builder.hpp"
 #include "api/json_keys.hpp"
 #include "api/json_reader.hpp"
+#include "api/tune_keys.hpp"
 #include "band_tokens.hpp"
 #include "json_optional.hpp"
 
@@ -131,6 +133,24 @@ void addDab(JsonBuilder& body, const DabReception& dab)
     }
 }
 
+/// Adds the capacitor and the age of the last tune, null before any.
+// uses-cert: stamp GOLD EBA2-96DC-7744-583E
+void addTune(JsonBuilder& body, const std::optional<LastTune>& tune)
+{
+    if (!tune) {
+        body.addNull(keys::kAntcap);
+        body.addNull(keys::kMsSinceTune);
+        return;
+    }
+    if (tune->antcap) {
+        body.addUnsigned(keys::kAntcap, *tune->antcap);
+    } else {
+        body.addText(keys::kAntcap, tokens::kAntcapAuto);
+    }
+    body.addUnsigned(keys::kMsSinceTune,
+                     static_cast<std::uint64_t>(tune->since.value()));
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD E08E-485E-DC38-98A1
@@ -156,7 +176,7 @@ std::string serializeAfStats(const AfStatsView& stats)
     return body.str();
 }
 
-// uses-cert: stamp GOLD 8D86-DCF5-85EA-E4D9
+// uses-cert: stamp GOLD A32E-9918-AB02-260B
 std::string serializeSignalQuality(const SignalQualityView& signal)
 {
     JsonBuilder body;
@@ -165,9 +185,10 @@ std::string serializeSignalQuality(const SignalQualityView& signal)
                  JsonBool{signal.lock == SignalLock::Locked});
     addStrength(body, signal);
     addDab(body, signal.dab);
-    body.addSigned(keys::kQuality, signal.quality.value());
-    body.addText(keys::kGrade,
-                 kGradeWords.at(static_cast<std::size_t>(signal.grade)));
+    body.addSigned(keys::kQuality, signal.score.quality.value());
+    body.addText(keys::kGrade, kGradeWords.at(static_cast<std::size_t>(
+                                   signal.score.grade)));
+    addTune(body, signal.tune);
     return body.str();
 }
 

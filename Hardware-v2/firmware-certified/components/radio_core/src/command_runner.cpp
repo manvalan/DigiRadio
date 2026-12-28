@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6882-9260-0F36-C58C
+// uses-cert: stamp-file GOLD EAC3-AC74-D897-AD45
 /// @file
 /// The radio commands.
 
@@ -32,10 +32,12 @@ RadioStatus CommandRunner::run(const RadioCommand& command)
         command);
 }
 
-// uses-cert: stamp GOLD 0B0A-AEA3-0A1A-6F0D
+// uses-cert: stamp GOLD F124-9FA6-9A61-B187
 RadioPublications CommandRunner::publications() const noexcept
 {
-    return radio_.tuners.publications();
+    RadioPublications read = radio_.tuners.publications();
+    read.selfTunes = radio_.selfTunes.count();
+    return read;
 }
 
 // uses-cert: stamp GOLD 262D-663F-95D8-B80F

@@ -1596,6 +1596,8 @@ add_library(radio_core
   ../components/radio_core/src/radio_operations.cpp
   ../components/radio_core/src/found_fm.cpp
   ../components/radio_core/src/seek_job.cpp
+  ../components/radio_core/src/seek_course.cpp
+  ../components/radio_core/src/tune_stamp_box.cpp
   ../components/radio_core/src/adjacent_merge.cpp
   ../components/radio_core/src/fm_hit_job.cpp
   ../components/radio_core/src/scan_skips.cpp
@@ -1779,7 +1781,8 @@ add_library(radio_health
   ../components/radio_health/src/mirrored_health.cpp
   ../components/radio_health/src/radio_health_bridge.cpp
   ../components/radio_health/src/rds_health_section.cpp
-  ../components/radio_health/src/scan_health_section.cpp)
+  ../components/radio_health/src/scan_health_section.cpp
+  ../components/radio_health/src/radio_extra_parts.cpp)
 target_include_directories(radio_health PUBLIC
   ../components/radio_health/include)
 target_link_libraries(radio_health PUBLIC boot_core radio_core)
@@ -1807,6 +1810,25 @@ target_include_directories(radio_health_section_tests PRIVATE radio_core)
 target_link_libraries(radio_health_section_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME radio_health_section_tests COMMAND radio_health_section_tests)
+
+add_executable(radio_extra_parts_tests
+  radio_health/radio_extra_parts_tests.cpp)
+target_include_directories(radio_extra_parts_tests PRIVATE radio_core)
+target_link_libraries(radio_extra_parts_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME radio_extra_parts_tests COMMAND radio_extra_parts_tests)
+
+# The health group "radio_extra" that main/ builds.
+add_executable(radio_extra_group_tests
+  main_glue/radio_extra_group_tests.cpp
+  ../main/radio_extra_member.cpp
+  ../components/composition/src/late_health_part.cpp)
+target_include_directories(radio_extra_group_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/radio_core ../main
+  ../components/composition/include)
+target_link_libraries(radio_extra_group_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME radio_extra_group_tests COMMAND radio_extra_group_tests)
 
 add_executable(boot_state_tests radio_core/boot_state_tests.cpp)
 target_link_libraries(boot_state_tests PRIVATE radio_core GTest::gtest_main)
@@ -4022,6 +4044,20 @@ target_include_directories(scan_seek_tests PRIVATE radio_core)
 target_link_libraries(scan_seek_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME scan_seek_tests COMMAND scan_seek_tests)
 
+add_executable(scan_seek_skip_tests radio_core/scan_seek_skip_tests.cpp)
+target_include_directories(scan_seek_skip_tests PRIVATE radio_core)
+target_link_libraries(scan_seek_skip_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_seek_skip_tests COMMAND scan_seek_skip_tests)
+
+add_executable(seek_course_tests radio_core/seek_course_tests.cpp)
+target_link_libraries(seek_course_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME seek_course_tests COMMAND seek_course_tests)
+
+add_executable(tune_stamp_box_tests radio_core/tune_stamp_box_tests.cpp)
+target_include_directories(tune_stamp_box_tests PRIVATE radio_core)
+target_link_libraries(tune_stamp_box_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME tune_stamp_box_tests COMMAND tune_stamp_box_tests)
+
 add_executable(scan_fm_tests radio_core/scan_fm_tests.cpp)
 target_include_directories(scan_fm_tests PRIVATE radio_core)
 target_link_libraries(scan_fm_tests PRIVATE radio_core GTest::gtest_main)
@@ -4207,6 +4243,14 @@ foreach(radio_port late_tuner_control late_radio_scan late_signal_meter
     GTest::gtest_main)
   add_test(NAME ${radio_port}_tests COMMAND ${radio_port}_tests)
 endforeach()
+
+# ---- health part bound after its group ----
+target_sources(composition PRIVATE
+  ../components/composition/src/late_health_part.cpp)
+add_executable(late_health_part_tests composition/late_health_part_tests.cpp)
+target_link_libraries(late_health_part_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME late_health_part_tests COMMAND late_health_part_tests)
 
 # ---- dsp_shell: the DSP task on the board (5.11n) ----
 add_library(dsp_shell_logic
@@ -4705,7 +4749,8 @@ foreach(glue_test resume_after_power resume_steps listener_ports
     ${CMAKE_CURRENT_SOURCE_DIR} ../main ../components/radio_api/include
     ../components/composition/include)
   target_sources(${glue_test}_tests PRIVATE
-    ../components/composition/src/late_tuner_control.cpp)
+    ../components/composition/src/late_tuner_control.cpp
+    ../components/composition/src/late_health_part.cpp)
   target_link_libraries(${glue_test}_tests PRIVATE compose_lib svc_shell_lib
     boot_shell_fakes net_api dsp_ports GTest::gtest_main)
   add_test(NAME ${glue_test}_tests COMMAND ${glue_test}_tests)
@@ -4724,7 +4769,8 @@ add_executable(app_contract_tests
   ../main/services_wiring.cpp
   ../main/listener_wiring.cpp
   ../components/services_shell/src/locked_station_store.cpp
-  ../components/composition/src/late_tuner_control.cpp)
+  ../components/composition/src/late_tuner_control.cpp
+  ../components/composition/src/late_health_part.cpp)
 target_include_directories(app_contract_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
   ${CMAKE_CURRENT_SOURCE_DIR}/net_api

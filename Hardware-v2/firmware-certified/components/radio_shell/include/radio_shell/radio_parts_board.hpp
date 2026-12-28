@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81DF-DD6D-55BA-5E65
+// uses-cert: stamp-file GOLD 3945-B364-5567-A6C8
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -43,6 +43,7 @@
 #include "radio/unknown_dab_time.hpp"
 #include "radio/smode_reset_pin.hpp"
 #include "radio/stc_waiter.hpp"
+#include "radio/tune_stamp_box.hpp"
 #include "radio/store_images.hpp"
 #include "radio/u3_store.hpp"
 #include "radio/xtal_stores.hpp"
@@ -167,8 +168,9 @@ struct RadioScans {
     radio::ScanBox box;
 };
 
-/// Clock, pauses and sign of life of the radio, and its scan data.
-// uses-cert: stamp GOLD 0150-413D-6E7A-1A33
+/// Clock, pauses and sign of life of the radio, its scan data and the
+/// stamp of its last tune.
+// uses-cert: stamp GOLD 7E9D-A88C-4138-05A4
 struct RadioPace {
     /// Over the timer and the ticks.
     explicit RadioPace(const RadioSystemSeams& system);
@@ -183,6 +185,8 @@ struct RadioPace {
     radio::BeatingDelay beating;
     /// Scan data, stamped with the clock.
     RadioScans scans;
+    /// The last tune that worked, stamped with the clock.
+    radio::TuneStampBox tunes;
 };
 
 /// The image store and the boot of the chip.
@@ -345,7 +349,7 @@ struct FrontSeams {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD 2688-E1BF-673A-E3AA
+// uses-cert: stamp GOLD D3B4-46E4-2DE7-5368
 struct RadioFront {
     /// Over the service and the seams of the board.
     RadioFront(radio::RadioService& service, RadioPace& pace,

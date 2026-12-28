@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 768D-B0B8-0CC8-0E7F
+// uses-cert: stamp-file GOLD 2B12-6966-E450-8A03
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -23,6 +23,18 @@ radio_api::TunerAdapterPorts adapterPortsOf(RadioFront& front,
             front.scan.call};
 }
 
+/// The ports that only read what the radio left. The programme of the
+/// front must be built.
+// uses-cert: stamp GOLD 4778-E92B-4991-673C
+RadioReaders readersOf(const RadioFront& front,
+                       const radio::RadioService& service,
+                       const RadioPace& pace, const FrontSeams& seams)
+{
+    return {radio_api::SignalMeterAdapter{service, seams.board.analog,
+                                          pace.tunes},
+            radio_api::SlideStoreAdapter{front.programme.slides.shelf}};
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 44DE-68FD-9E94-86CF
@@ -34,13 +46,14 @@ RadioLines::RadioLines(const RadioBoardSeams& board)
 {
 }
 
-// uses-cert: stamp GOLD 3C01-BCCC-3DBC-2066
+// uses-cert: stamp GOLD 0F25-7113-3F08-6917
 RadioPace::RadioPace(const RadioSystemSeams& system)
     : clock(system.timer),
       delay(system.ticks),
       alive(system.monitor, kRadioTaskId, system.uptime),
       beating(delay, alive),
-      scans{radio::ScanBox{clock}}
+      scans{radio::ScanBox{clock}},
+      tunes(clock)
 {
 }
 
@@ -105,7 +118,7 @@ RadioScanFront::RadioScanFront(RadioMailbox& mailbox, RadioPace& pace,
 {
 }
 
-// uses-cert: stamp GOLD 20B8-0183-9B34-3C7F
+// uses-cert: stamp GOLD 5D9E-505E-0177-67E7
 RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
                        const FrontSeams& seams)
     : mailbox(seams.system.signals, pace.clock),
@@ -120,14 +133,13 @@ RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
                 mailbox, pace.clock, seams.board.analog,
                 seams.board.records.antennas},
             radio_api::AfFollowAdapter{following.box, seams.board.analog},
-            {radio_api::SignalMeterAdapter{service, seams.board.analog},
-             radio_api::SlideStoreAdapter{programme.slides.shelf}},
+            readersOf(*this, service, pace, seams),
             radio_api::TunerControlAdapter{
                 adapterPortsOf(*this, service, pace),
                 seams.board.records.antennas,
                 radio_api::kBackgroundReplyBudgets, radio::TuneOrigin::Resume}},
       task({service, mailbox, lists, pace.clock, programme.activities,
-            programme.fm.box})
+            programme.fm.box, pace.tunes})
 {
 }
 

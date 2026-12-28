@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 497D-2166-633B-6862
+// uses-cert: stamp-file GOLD 5823-C997-DB0F-7990
 /// @file
 /// Characterization of the DAB list the radio task publishes, while a scan
 /// reads an ensemble and after LoadServices.
@@ -16,7 +16,7 @@ namespace command = radio::command;
 using radio_shell_test::DabTaskRig;
 
 /// Steps the scan to its end; the first list published on the way.
-// uses-cert: stamp GOLD 60EC-F476-1E75-EE5B
+// uses-cert: stamp GOLD 17DB-B519-6F04-DC14
 std::optional<radio::ServiceList> firstPublished(DabTaskRig& rig)
 {
     std::optional<radio::ServiceList> seen;
@@ -24,7 +24,7 @@ std::optional<radio::ServiceList> firstPublished(DabTaskRig& rig)
          turn < radio_test::kMostTurns && rig.scanning(); ++turn) {
         rig.task.step();
         if (!seen) {
-            seen = rig.lists.catalog();
+            seen = rig.boxes.lists.catalog();
         }
     }
     return seen;
@@ -52,7 +52,7 @@ TEST(RadioTaskList, PublishesTheEnsembleTheScanReads)
     EXPECT_EQ(scanned(rig), radio_test::kFullServices);
 }
 
-// uses-cert: stamp GOLD 68DA-1F35-E9AA-9206
+// uses-cert: stamp GOLD ABA7-9064-D890-2A1F
 TEST(RadioTaskList, PublishesTheServicesItLoads)
 {
     DabTaskRig rig;
@@ -64,7 +64,7 @@ TEST(RadioTaskList, PublishesTheServicesItLoads)
 
     ASSERT_TRUE(rig.call(command::LoadServices{}));
 
-    radio_shell_test::expectEnsemble(rig.lists.catalog());
+    radio_shell_test::expectEnsemble(rig.boxes.lists.catalog());
 }
 
 }  // namespace

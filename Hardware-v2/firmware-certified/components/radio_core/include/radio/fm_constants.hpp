@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6015-F0A8-5C50-FBFF
+// uses-cert: stamp-file GOLD CAD1-0458-578A-E4B7
 /// @file
 /// Numbers of the FM side of the Si4684 (Silicon Labs AN649).
 #pragma once
@@ -15,6 +15,11 @@ constexpr std::int32_t kFmBandTopKhz = 108000;
 /// Spacing of the channels, in kHz: 50, because Italian stations sit on
 /// half channels such as 101.55 MHz. Both band limits are on this grid.
 constexpr std::int32_t kFmStepKhz = 50;
+
+/// Width of one round of a seek that wraps, in kHz: from a channel back to
+/// it, the top and the bottom of the band one step apart.
+constexpr std::int32_t kFmBandRoundKhz =
+    kFmBandTopKhz - kFmBandBottomKhz + kFmStepKhz;
 
 /// The weakest valid station, in dBuV and dB: the chip defaults of
 /// FM_VALID_RSSI_THRESHOLD (17 dBuV, AN649 p. 87) and
