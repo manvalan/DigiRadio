@@ -12,7 +12,7 @@
 namespace api {
 
 /// GET and POST /api/tuner/xtal-job over the port of the crystal job.
-// uses-cert: stamp GOLD 7A96-6C40-7BB3-6BBA
+// uses-cert: stamp GOLD 1B3B-AD53-EC95-B60C
 class CrystalJobRoute final : public ICalibrationJob {
 public:
     /// Over the port, which must outlive the route.

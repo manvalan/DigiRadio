@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B600-470A-00B5-9132
+// uses-cert: stamp-file GOLD 9804-B428-7A08-D1C8
 /// @file
 /// The routes of the crystal job: the bodies, the gates and the answers.
 
@@ -7,6 +7,7 @@
 #include <array>
 #include <iostream>
 #include <string>
+#include <utility>
 
 #include "api/crystal_job_codec.hpp"
 #include "api/crystal_job_constants.hpp"
@@ -213,17 +214,41 @@ TEST(CrystalJobEndpoint, APostStartsTheJobAndAnswersAccepted)
     EXPECT_EQ(rig.port.started[0].trim, api::TrimPolicy::Search);
 }
 
-// uses-cert: stamp GOLD 66C1-379F-CC6B-9B68
-TEST(CrystalJobEndpoint, ABodyItCannotReadStartsNothing)
+namespace {
+
+/// Verifica 1 on PR 368: a body that is not JSON is invalid_json, a
+/// station that is missing missing_field, a value of another type or out
+/// of its range invalid_input.
+constexpr auto kBodyRefusals =
+    std::to_array<std::pair<const char*, const char*>>(
+        {{"", "invalid_json"},
+         {"{", "invalid_json"},
+         {"{}", "missing_field"},
+         {R"({"second":98100})", "missing_field"},
+         {R"({"station":"98100"})", "invalid_input"},
+         {R"({"station":50000})", "invalid_input"},
+         {R"({"station":98100,"second":120000})", "invalid_input"},
+         {R"({"station":98100,"trim":"zz"})", "invalid_input"},
+         {R"({"station":98100,"trim":1})", "invalid_input"}});
+
+}  // namespace
+
+/// Each body refused has its reason, all 400, and nothing starts.
+// uses-cert: stamp GOLD F194-8787-3F1B-D557
+TEST(CrystalJobEndpoint, EachBodyItRefusesHasItsReason)
 {
-    Rig rig;
+    for (const auto& [body, reason] : kBodyRefusals) {
+        Rig rig;
 
-    const auto response = rig.ask(R"({"station":98100,"trim":"fast"})");
+        const auto response = rig.ask(body);
 
-    EXPECT_EQ(response.status, HttpStatus::BadRequest);
-    EXPECT_EQ(response.body,
-              R"({"status":"error","reason":"invalid_json"})");
-    EXPECT_FALSE(rig.port.written());
+        EXPECT_EQ(response.status, HttpStatus::BadRequest) << body;
+        EXPECT_EQ(response.body,
+                  std::string(R"({"status":"error","reason":")") + reason +
+                      R"("})")
+            << body;
+        EXPECT_FALSE(rig.port.written()) << body;
+    }
 }
 
 // uses-cert: stamp GOLD 9C9B-8F9A-417A-B4E4

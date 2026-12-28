@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F257-64C0-B773-83F2
+// uses-cert: stamp-file GOLD 087F-46B8-23C7-4D6B
 /// @file
 /// The status and the reason of each failure of a job route.
 
@@ -36,10 +36,12 @@ constexpr auto kJobRows = std::to_array<JobRow>({
     {HttpStatus::BadRequest, tokens::kUnknownChannel},
     {HttpStatus::Conflict, tokens::kNotMeasured},
     {HttpStatus::InternalError, tokens::kStoreFailed},
+    {HttpStatus::BadRequest, tokens::kMissingField},
+    {HttpStatus::BadRequest, tokens::kInvalidInput},
 });
 
 static_assert(kJobRows.size() ==
-                  static_cast<std::size_t>(JobFailure::StoreFailed) + 1,
+                  static_cast<std::size_t>(JobFailure::InvalidValue) + 1,
               "every job failure needs its row");
 
 }  // namespace
@@ -49,6 +51,20 @@ boot::HttpResponse jobFailureResponse(JobFailure failure)
 {
     const JobRow& row = kJobRows.at(static_cast<std::size_t>(failure));
     return {row.status, errorAnswer(row.reason)};
+}
+
+// uses-cert: stamp GOLD E8D5-2F73-0B9B-6DF7
+JobFailure bodyFailureOf(ApiError error) noexcept
+{
+    switch (error) {
+        case ApiError::InvalidJson:
+        case ApiError::TooLarge:
+            return JobFailure::InvalidBody;
+        case ApiError::MissingField:
+            return JobFailure::MissingField;
+        default:
+            return JobFailure::InvalidValue;
+    }
 }
 
 }  // namespace api

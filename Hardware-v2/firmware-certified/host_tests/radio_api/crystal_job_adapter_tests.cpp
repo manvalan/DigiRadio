@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A01-A419-D264-D882
+// uses-cert: stamp-file GOLD 20F9-0026-2414-22D5
 /// @file
 /// The crystal job port and its check over a fake queue and the real data.
 
@@ -77,7 +77,7 @@ TEST(CrystalJobAdapter, WithoutPolicyTheJobSearchesOnOneStation)
     EXPECT_EQ(asked.trim, radio::TrimChoice::Search);
 }
 
-// uses-cert: stamp GOLD 93E0-4CD9-741A-57E9
+// uses-cert: stamp GOLD 1181-4BB3-077E-1822
 TEST(CrystalJobAdapter, AStationOffTheBandOrTheAnalogOffStartsNothing)
 {
     CrystalJobRig rig;
@@ -85,7 +85,8 @@ TEST(CrystalJobAdapter, AStationOffTheBandOrTheAnalogOffStartsNothing)
     outside.second =
         core::Frequency<core::kHz>{radio_api_test::kOutsideFmKhz};
 
-    EXPECT_EQ(rig.adapter.start(outside).error(), JobFailure::InvalidBody);
+    // A value off the band, not a body it cannot read (Verifica 1, 368).
+    EXPECT_EQ(rig.adapter.start(outside).error(), JobFailure::InvalidValue);
     rig.radio.analog.on = false;
     EXPECT_EQ(rig.adapter.start(twoStations()).error(),
               JobFailure::AnalogOff);

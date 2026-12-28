@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90E7-A82B-3950-681A
+// uses-cert: stamp-file GOLD E750-FF19-574B-2BB0
 /// @file
 /// The crystal job of the radio as the HTTP port answers it.
 #pragma once
@@ -16,7 +16,7 @@
 
 namespace radio_api {
 
-/// The radio request of a job; InvalidBody for a station outside the FM
+/// The radio request of a job; InvalidValue for a station outside the FM
 /// band.
 [[nodiscard]] std::expected<radio::CrystalJobRequest, api::JobFailure>
 crystalRequestOf(const api::CrystalJobRequest& request);

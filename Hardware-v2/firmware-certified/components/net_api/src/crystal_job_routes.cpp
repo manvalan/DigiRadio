@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2912-0E6D-6EF9-73D2
+// uses-cert: stamp-file GOLD 712B-B40A-EF81-DE38
 /// @file
 /// The crystal job as a calibration job: bodies over the port.
 
@@ -16,12 +16,12 @@ std::expected<std::string, JobFailure> CrystalJobRoute::read() const
     return port_.snapshot().transform(serializeCrystalJob);
 }
 
-// uses-cert: stamp GOLD 7E52-372D-E5F4-BB53
+// uses-cert: stamp GOLD DCA2-0B29-9228-4F70
 std::expected<void, JobFailure> CrystalJobRoute::start(std::string_view body)
 {
     const auto request = parseCrystalJobRequest(body);
     if (!request) {
-        return std::unexpected(JobFailure::InvalidBody);
+        return std::unexpected(bodyFailureOf(request.error()));
     }
     return port_.start(*request);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E40-F233-47E1-2223
+// uses-cert: stamp-file GOLD BAB0-DF35-965E-4BF8
 /// @file
 /// The crystal job of the scan data and of its box as the port answers it.
 
@@ -18,14 +18,14 @@ static_assert(std::to_underlying(api::CrystalOriginView::Factory) ==
                   std::to_underlying(radio::CrystalOrigin::Default),
               "the origins of the port follow those of the resolver");
 
-/// The FM station of a value in kHz; InvalidBody outside the band.
-// uses-cert: stamp GOLD 72E0-DC16-AA0F-F531
+/// The FM station of a value in kHz; InvalidValue outside the band.
+// uses-cert: stamp GOLD 7EBA-3B99-1456-8E25
 std::expected<radio::FmFrequency, api::JobFailure> fmOf(
     core::Frequency<core::kHz> khz)
 {
     const auto station = radio::FmFrequency::make(khz);
     if (!station) {
-        return std::unexpected(api::JobFailure::InvalidBody);
+        return std::unexpected(api::JobFailure::InvalidValue);
     }
     return *station;
 }

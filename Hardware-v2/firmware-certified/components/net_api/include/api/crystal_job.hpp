@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F956-DF5F-1080-C579
+// uses-cert: stamp-file GOLD BE1C-3A03-43C0-72A9
 /// @file
 /// Port to the crystal job, given by the owner of the radio.
 #pragma once
@@ -14,7 +14,7 @@ namespace api {
 /// start: no method waits for it. Its proposal is applied by the route of
 /// the crystal calibration. Only the NVS namespace dr_radio is written; the
 /// EEPROM record is never written.
-// uses-cert: stamp GOLD 1A70-0472-EA2C-3DF2
+// uses-cert: stamp GOLD 5F66-860E-714D-238C
 class ICrystalJob {
 public:
     /// Lets the concrete port release its resources.
@@ -25,7 +25,7 @@ public:
     [[nodiscard]] virtual std::expected<CrystalJobView, JobFailure>
     snapshot() const = 0;
 
-    /// Queues a job. AnalogOff, Busy while another job runs, InvalidBody
+    /// Queues a job. AnalogOff, Busy while another job runs, InvalidValue
     /// for a station outside the FM band. It never powers the analog side.
     [[nodiscard]] virtual std::expected<void, JobFailure> start(
         const CrystalJobRequest& request) = 0;
