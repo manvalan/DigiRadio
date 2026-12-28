@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E18B-8F1C-7682-1200
+// uses-cert: stamp-file GOLD DDBF-8D32-59DB-10DE
 /// @file
 /// How long each scan route may wait, and the time its job may take.
 #pragma once
@@ -35,6 +35,12 @@ constexpr core::Delay<core::ms> kFullScanMargin{10000};
 /// POST /api/tuner/spectrum: the reply to the start, and the sweep.
 constexpr ScanLimits kSpectrumLimits{core::Delay<core::ms>{1000},
                                      core::Delay<core::ms>{120000}};
+
+/// POST /api/tuner/antenna-curve: the reply to the start, and the curve. Six
+/// channels of 32 points, each a DAB tune and three readings, take about
+/// a minute; the rest is room for a slow chip.
+constexpr ScanLimits kCurveLimits{core::Delay<core::ms>{1000},
+                                  core::Delay<core::ms>{180000}};
 
 /// Entries copied from the scan data at a time.
 constexpr std::size_t kScanCopyChunk = 8;

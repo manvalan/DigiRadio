@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0617-2758-BF10-04D5
+// uses-cert: stamp-file GOLD E438-775B-1A1F-97CE
 /// @file
 /// A set of channels of the Band III plan.
 
@@ -41,6 +41,18 @@ std::optional<DabChannel> DabChannelSet::at(std::size_t place) const noexcept
         }
         if (seen++ == place) {
             return *DabChannel::fromIndex(index);
+        }
+    }
+    return std::nullopt;
+}
+
+// uses-cert: stamp GOLD 5131-2392-24D3-11AC
+std::optional<DabChannel> dabChannelNamed(std::string_view name) noexcept
+{
+    for (std::size_t index = 0; index < kDabChannelCount; ++index) {
+        const DabChannel channel = *DabChannel::fromIndex(index);
+        if (channel.name() == name) {
+            return channel;
         }
     }
     return std::nullopt;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 545D-E642-0E88-07C5
+// uses-cert: stamp-file GOLD 1192-58C9-4C68-5048
 /// @file
 /// Host tests of the curve of the DAB antenna on the chip of the rig.
 
@@ -12,6 +12,7 @@
 #include "fake_curve_air.hpp"
 #include "fake_dab_band.hpp"
 #include "radio/curve_math.hpp"
+#include "radio/dab_channel_set.hpp"
 #include "scan_service_rig.hpp"
 
 namespace {
@@ -196,7 +197,7 @@ TEST(ScanCurve, ARefusedReadingSkipsItsPoint)
 }
 
 /// A chip that stops answering ends the curve.
-// uses-cert: stamp GOLD 9563-B7A5-EF42-09D7
+// uses-cert: stamp GOLD 4A31-C0CE-339B-BC40
 TEST(ScanCurve, AChipOutOfReachEndsIt)
 {
     Rig rig;
@@ -206,6 +207,31 @@ TEST(ScanCurve, AChipOutOfReachEndsIt)
     rig.runToEnd();
     EXPECT_EQ(rig.base.service.scanActivity(), radio::ScanActivity::Idle);
     EXPECT_EQ(rig.report().state, ScanState::Failed);
+    // The fault tells a failed chip from a cancel.
+    EXPECT_TRUE(rig.report().tally.fault.has_value());
+}
+
+/// A cancel leaves no fault: the reader tells it from a failed chip.
+// uses-cert: stamp GOLD 3CEC-521C-6A0A-5F83
+TEST(ScanCurve, ACancelLeavesNoFault)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.start(Rig::curveRequest()));
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+    static_cast<void>(rig.give(radio::command::CancelScan{}));
+    EXPECT_EQ(rig.report().state, ScanState::Failed);
+    EXPECT_FALSE(rig.report().tally.fault.has_value());
+}
+
+/// The channels are found by their names, and only those of the plan.
+// uses-cert: stamp GOLD 6127-5DB9-B7DF-78FB
+TEST(DabChannelNamed, FindsTheChannelsOfThePlanOnly)
+{
+    const auto channel = radio::dabChannelNamed("12A");
+    ASSERT_TRUE(channel.has_value());
+    EXPECT_EQ(channel->name(), "12A");
+    EXPECT_FALSE(radio::dabChannelNamed("12Z").has_value());
+    EXPECT_FALSE(radio::dabChannelNamed("").has_value());
 }
 
 /// The analog side going off (update, standby, switch-off) drops the curve,

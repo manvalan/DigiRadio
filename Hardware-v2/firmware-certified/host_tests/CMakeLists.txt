@@ -2055,6 +2055,10 @@ add_library(net_api
   ../components/net_api/src/calibration_codec.cpp
   ../components/net_api/src/calibration_endpoints.cpp
   ../components/net_api/src/calibration_failure.cpp
+  ../components/net_api/src/job_failure.cpp
+  ../components/net_api/src/calibration_job_endpoints.cpp
+  ../components/net_api/src/curve_codec.cpp
+  ../components/net_api/src/antenna_curve_routes.cpp
   ../components/net_api/src/enhancement_codec.cpp
   ../components/net_api/src/enhancement_endpoints.cpp
   ../components/net_api/src/dsp_answers.cpp
@@ -2977,7 +2981,9 @@ add_library(radio_api
   ../components/radio_api/src/crystal_proposal_memory.cpp
   ../components/radio_api/src/af_follow_adapter.cpp
   ../components/radio_api/src/signal_meter_adapter.cpp
-  ../components/radio_api/src/slide_store_adapter.cpp)
+  ../components/radio_api/src/slide_store_adapter.cpp
+  ../components/radio_api/src/curve_view_map.cpp
+  ../components/radio_api/src/antenna_curve_adapter.cpp)
 target_include_directories(radio_api PUBLIC
   ../components/radio_api/include)
 target_link_libraries(radio_api PUBLIC radio_core net_api)
@@ -4160,6 +4166,15 @@ target_include_directories(scan_adapter_tests PRIVATE radio_api radio_core)
 target_link_libraries(scan_adapter_tests PRIVATE radio_api GTest::gtest_main)
 add_test(NAME scan_adapter_tests COMMAND scan_adapter_tests)
 
+add_executable(antenna_curve_adapter_tests
+  radio_api/antenna_curve_adapter_tests.cpp)
+target_include_directories(antenna_curve_adapter_tests
+  PRIVATE radio_api radio_core)
+target_link_libraries(antenna_curve_adapter_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME antenna_curve_adapter_tests
+  COMMAND antenna_curve_adapter_tests)
+
 add_executable(scan_health_tests radio_health/scan_health_section_tests.cpp)
 target_include_directories(scan_health_tests PRIVATE radio_core)
 target_link_libraries(scan_health_tests PRIVATE radio_health
@@ -4213,6 +4228,13 @@ add_executable(antenna_calibration_tests
 target_link_libraries(antenna_calibration_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME antenna_calibration_tests COMMAND antenna_calibration_tests)
+
+add_executable(antenna_curve_endpoint_tests net_api/antenna_curve_tests.cpp)
+target_include_directories(antenna_curve_endpoint_tests PRIVATE boot_core)
+target_link_libraries(antenna_curve_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME antenna_curve_endpoint_tests
+  COMMAND antenna_curve_endpoint_tests)
 
 add_executable(crystal_endpoint_measure_tests net_api/crystal_measure_tests.cpp)
 target_link_libraries(crystal_endpoint_measure_tests PRIVATE net_api GTest::gtest_main)

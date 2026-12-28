@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC66-7309-883D-614F
+// uses-cert: stamp-file GOLD 2A57-6C7D-FF43-CF7C
 /// @file
 /// A set of channels of the Band III plan.
 #pragma once
@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <limits>
 #include <optional>
+#include <string_view>
 
 #include "radio/dab_channel.hpp"
 
@@ -34,6 +35,11 @@ public:
 private:
     std::uint64_t bits_ = 0;
 };
+
+/// The channel of the plan with that name, such as "12A"; empty for a
+/// name the plan does not have.
+[[nodiscard]] std::optional<DabChannel> dabChannelNamed(
+    std::string_view name) noexcept;
 
 static_assert(kDabChannelCount <= std::numeric_limits<std::uint64_t>::digits,
               "one bit for each channel of the plan");

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 269E-9AB6-07A1-9941
+// uses-cert: stamp-file GOLD 7369-1801-A415-B6B6
 /// @file
 /// The curve of the DAB antenna.
 
@@ -96,10 +96,12 @@ RadioResult<FineRssi> AntennaCurveJob::meanRssi()
         sum / static_cast<std::int32_t>(kCurveReads))};
 }
 
-// uses-cert: stamp GOLD 4D83-EDFA-17DC-76B5
+// uses-cert: stamp GOLD 651F-9EED-72D4-8825
 StepStatus AntennaCurveJob::refused(const ScanFault& fault)
 {
     if (isOutOfReach(fault.error)) {
+        // Noted all the same: the fault tells a failed chip from a cancel.
+        static_cast<void>(skips_.noteRefusal(fault));
         return ScanStep::Failed;
     }
     return skips_.noteRefusal(fault);
