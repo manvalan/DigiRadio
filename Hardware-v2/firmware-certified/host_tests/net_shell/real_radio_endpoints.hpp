@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 1C51-7F96-88B4-DF6F
+// uses-cert: stamp-file GOLD 648B-6D2A-2FB8-3DB1
 /// @file
 /// The real radio endpoints of net_api over their fake ports.
 #pragma once
 
 #include "real_endpoint_ports.hpp"
 #include "api/antenna_curve_routes.hpp"
+#include "api/crystal_job_routes.hpp"
 #include "api/calibration_endpoints.hpp"
 #include "api/follow_endpoints.hpp"
 #include "api/scan_endpoints.hpp"
@@ -15,6 +16,7 @@
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
 #include "fake_antenna_curve.hpp"
+#include "fake_crystal_job.hpp"
 #include "fake_follow_ports.hpp"
 #include "fake_radio_calibration.hpp"
 #include "fake_radio_scan.hpp"
@@ -99,14 +101,30 @@ struct MeterSide {
     api::SpectrumEndpoint spectrum;
 };
 
+/// The real endpoints of the calibration jobs over their fake ports.
+// uses-cert: stamp GOLD 24E8-E1D5-91D1-E974
+struct JobSide {
+    /// Over the gate of the ports and the update state of the routes.
+    // uses-cert: stamp GOLD 6997-D8A3-B315-271A
+    JobSide(Ports& ports, const boot::IOtaState& update)
+        : curve(curvePort, {ports.gate, update}),
+          crystal(crystalPort, {ports.gate, update})
+    {
+    }
+
+    api_test::FakeAntennaCurve curvePort;
+    api::AntennaCurveEndpoints curve;
+    api_test::FakeCrystalJob crystalPort;
+    api::CrystalJobEndpoints crystal;
+};
+
 /// The real calibration endpoints over their fake port.
-// uses-cert: stamp GOLD E41E-58C7-3EC5-EEDF
+// uses-cert: stamp GOLD F0FD-CDCC-CAEC-CC4F
 struct CalibrationSide {
-    // uses-cert: stamp GOLD 2EE0-347A-FB8F-123E
+    // uses-cert: stamp GOLD EF96-825C-26AF-74D2
     explicit CalibrationSide(Ports& ports)
         : antenna(port, ports.gate), measure(port, ports.gate),
-          apply(port, ports.gate, update),
-          curve(curvePort, {ports.gate, update})
+          apply(port, ports.gate, update), jobs(ports, update)
     {
     }
 
@@ -115,8 +133,7 @@ struct CalibrationSide {
     api::CrystalMeasureEndpoint measure;
     roam_test::FakeOta update;
     api::CrystalCalibrationEndpoint apply;
-    api_test::FakeAntennaCurve curvePort;
-    api::AntennaCurveEndpoints curve;
+    JobSide jobs;
 };
 
 }  // namespace net_shell_test

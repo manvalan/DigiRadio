@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BD1-8318-B070-9A2A
+// uses-cert: stamp-file GOLD D090-8B6A-8C53-372D
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -51,6 +51,8 @@
 #include "radio_api/af_follow_adapter.hpp"
 #include "radio_api/antenna_curve_adapter.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
+#include "radio_api/crystal_job_adapter.hpp"
+#include "radio_api/crystal_job_proposal.hpp"
 #include "radio_api/radio_scan_adapter.hpp"
 #include "radio_api/signal_meter_adapter.hpp"
 #include "radio_api/slide_store_adapter.hpp"
@@ -308,11 +310,13 @@ struct RadioProgramme {
 };
 
 /// The scans as the HTTP layer reaches them.
-// uses-cert: stamp GOLD C591-6684-04F7-EB18
+// uses-cert: stamp GOLD 7ACA-08A0-4B88-1FF7
 struct RadioScanFront {
-    /// Over the command queue, the scan data and the board.
+    /// Over the command queue, the scan data, the board and the crystal
+    /// values in use.
     RadioScanFront(RadioMailbox& mailbox, RadioPace& pace,
-                   const RadioBoardSeams& board);
+                   const RadioBoardSeams& board,
+                   const radio::CrystalSettings& crystal);
 
     /// Scans run and awaited.
     radio_api::ScanCall call;
@@ -320,6 +324,10 @@ struct RadioScanFront {
     radio_api::RadioScanAdapter ports;
     /// Curve of the DAB antenna.
     radio_api::AntennaCurveAdapter curve;
+    /// The check of the values a crystal job proposed.
+    radio_api::CrystalJobProposal proposal;
+    /// The crystal job.
+    radio_api::CrystalJobAdapter crystal;
 };
 
 /// The ports that only read what the radio left.
@@ -348,7 +356,7 @@ struct RadioPorts {
 };
 
 /// What the front takes from the composition.
-// uses-cert: stamp GOLD 8732-2398-8FA0-D8D0
+// uses-cert: stamp GOLD 9F6F-161B-030D-730D
 struct FrontSeams {
     /// The board.
     const RadioBoardSeams& board;
@@ -356,10 +364,12 @@ struct FrontSeams {
     const RadioSystemSeams& system;
     /// Shelf of the slideshow, none without one.
     radio::SlideShelf* slides;
+    /// The crystal values in use.
+    const radio::CrystalSettings& crystal;
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD 4734-684B-B608-420B
+// uses-cert: stamp GOLD 3B03-AAB1-D07C-1235
 struct RadioFront {
     /// Over the service and the seams of the board.
     RadioFront(radio::RadioService& service, RadioPace& pace,

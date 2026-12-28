@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CDD-6EC9-75BE-7959
+// uses-cert: stamp-file GOLD 4FBE-4366-0464-F936
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -56,8 +56,19 @@ struct CurveApiEndpoints {
     boot::IEndpoint& factory;
 };
 
+/// The endpoints of the crystal job.
+// uses-cert: stamp GOLD DFB9-3ECC-94CA-5AA5
+struct CrystalJobApiEndpoints {
+    /// GET and POST of the job.
+    boot::IEndpoint& job;
+    /// POST the cancel.
+    boot::IEndpoint& cancel;
+    /// POST the erase of the NVS record.
+    boot::IEndpoint& factory;
+};
+
 /// The endpoints of the extended radio rows.
-// uses-cert: stamp GOLD 0BF6-19FA-51B6-8DC0
+// uses-cert: stamp GOLD F0AB-4FDC-EE39-E2D1
 struct RadioApiEndpoints {
     /// GET and POST of the alternate frequency following.
     boot::IEndpoint& follow;
@@ -71,6 +82,8 @@ struct RadioApiEndpoints {
     boot::IEndpoint& antenna;
     /// The curve of the DAB antenna.
     CurveApiEndpoints curve;
+    /// The crystal job.
+    CrystalJobApiEndpoints crystal;
 };
 
 /// The endpoints of the tuner.

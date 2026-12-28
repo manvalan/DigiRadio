@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8D5-209E-65F4-B579
+// uses-cert: stamp-file GOLD 9D55-FA2B-617D-BDFF
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -136,6 +136,12 @@ constexpr char kTunerCurvePath[] = "/api/tuner/antenna-curve";
 constexpr char kTunerCurveCancelPath[] = "/api/tuner/antenna-curve/cancel";
 constexpr char kTunerCurveApplyPath[] = "/api/tuner/antenna-curve/apply";
 constexpr char kTunerCurveFactoryPath[] = "/api/tuner/antenna-curve/factory";
+
+/// Crystal job: started and read, then cancelled, or the NVS record erased.
+/// Its proposal is applied by kTunerXtalCalibratePath.
+constexpr char kTunerXtalJobPath[] = "/api/tuner/xtal-job";
+constexpr char kTunerXtalJobCancelPath[] = "/api/tuner/xtal-job/cancel";
+constexpr char kTunerXtalJobFactoryPath[] = "/api/tuner/xtal-job/factory";
 
 /// Measures the crystal against stations.
 constexpr char kTunerXtalMeasurePath[] = "/api/tuner/xtal-measure";
@@ -316,7 +322,7 @@ constexpr std::size_t kTimerRouteCount =
     kSleepAlarmRouteCount + kClockRouteCount;
 
 /// Rows of the extended radio routes answered on the server task.
-constexpr std::size_t kRadioRouteCount = 11;
+constexpr std::size_t kRadioRouteCount = 15;
 
 /// Rows of the audio and DSP routes.
 constexpr std::size_t kDspRouteCount = 22;

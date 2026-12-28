@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A44-F815-8B37-3596
+// uses-cert: stamp-file GOLD 3868-2BAB-8C6B-5FB4
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -253,12 +253,12 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation,
 namespace {
 
 /// The radio ports the playing routes read, over the late ports and the
-/// update state that refuses the writes of the curve.
-// uses-cert: stamp GOLD B3DC-4624-0210-FE1C
+/// update state that refuses the writes of the jobs.
+// uses-cert: stamp GOLD F65A-A3FF-8ECF-89B3
 RadioReadPorts readPortsOf(RadioLatePorts& late,
                            const ServicesViews& views) noexcept
 {
-    return RadioReadPorts{late.scan, late.signal, late.curve,
+    return RadioReadPorts{late.scan, late.signal, late.curve, late.crystal,
                           views.system.update};
 }
 

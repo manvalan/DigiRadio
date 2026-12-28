@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74CE-1150-E43F-6504
+// uses-cert: stamp-file GOLD C5EB-BACC-69DE-AAE5
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -7,9 +7,10 @@
 namespace firmware {
 namespace {
 
-/// The four tuner routes over the radio, the signal and the antenna curve;
-/// the other extended radio routes are not composed in this image.
-// uses-cert: stamp GOLD B37C-0636-57F7-2FF2
+/// The four tuner routes over the radio, the signal, the antenna curve and
+/// the crystal job; the other extended radio routes are not composed in
+/// this image.
+// uses-cert: stamp GOLD 23ED-A816-10C3-AD8D
 net_shell::TunerApiEndpoints tunerRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -26,7 +27,10 @@ net_shell::TunerApiEndpoints tunerRoutesOf(ApiSide& api)
                   .curve = {api.play.radio.curve.job,
                             api.play.radio.curve.cancel,
                             api.play.radio.curve.apply,
-                            api.play.radio.curve.factory}}};
+                            api.play.radio.curve.factory},
+                  .crystal = {api.play.radio.crystal.job,
+                              api.play.radio.crystal.cancel,
+                              api.play.radio.crystal.factory}}};
 }
 
 /// The DSP routes: the reads of the meters; the others are not composed in

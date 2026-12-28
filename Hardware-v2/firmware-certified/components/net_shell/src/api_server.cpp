@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4252-E66A-CDF3-909F
+// uses-cert: stamp-file GOLD C55E-EA2A-25B6-A0E8
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -74,15 +74,17 @@ std::array<boot::IEndpoint*, api::kTimerRouteCount> timerRows(
 }
 
 /// The endpoints of the extended radio rows.
-// uses-cert: stamp GOLD D1EB-C585-1855-3AFB
+// uses-cert: stamp GOLD FDC2-4D40-A468-FCA6
 std::array<boot::IEndpoint*, api::kRadioRouteCount> radioRows(
     const RadioApiEndpoints& radio)
 {
     const CurveApiEndpoints& curve = radio.curve;
-    return {&radio.follow,  &radio.follow,   &radio.signal,
+    const CrystalJobApiEndpoints& crystal = radio.crystal;
+    return {&radio.follow,   &radio.follow,   &radio.signal,
             &radio.spectrum, &radio.spectrum, &radio.antenna,
             &curve.job,      &curve.job,      &curve.cancel,
-            &curve.apply,    &curve.factory};
+            &curve.apply,    &curve.factory,  &crystal.job,
+            &crystal.job,    &crystal.cancel, &crystal.factory};
 }
 
 /// The endpoints of the sound and DSP rows.

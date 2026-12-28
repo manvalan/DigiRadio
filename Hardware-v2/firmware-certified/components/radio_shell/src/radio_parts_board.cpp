@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D13B-12C6-136D-A952
+// uses-cert: stamp-file GOLD 4AD1-8C62-135E-C41F
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -110,29 +110,33 @@ RadioProgramme::RadioProgramme(radio::SlideShelf* shelf,
 {
 }
 
-// uses-cert: stamp GOLD FD38-C46E-48E3-D42B
+// uses-cert: stamp GOLD 29D3-D358-70DE-D09F
 RadioScanFront::RadioScanFront(RadioMailbox& mailbox, RadioPace& pace,
-                               const RadioBoardSeams& board)
+                               const RadioBoardSeams& board,
+                               const radio::CrystalSettings& crystal)
     : call({mailbox, pace.scans.box, pace.clock, pace.delay}),
       ports(call, board.analog),
-      curve({call, board.analog, board.records.dabLine})
+      curve({call, board.analog, board.records.dabLine}),
+      proposal({pace.scans.box, crystal, pace.scans.crystal}),
+      crystal({call, board.analog, crystal, pace.scans.crystal, mailbox,
+               pace.clock})
 {
 }
 
-// uses-cert: stamp GOLD 9757-DFBE-8404-7747
+// uses-cert: stamp GOLD 23C0-E98C-7D0E-330D
 RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
                        const FrontSeams& seams)
     : mailbox(seams.system.signals, pace.clock),
       following(seams.board.records.following, seams.system.use, pace),
       programme(seams.slides, pace.clock, following.controller),
-      scan(mailbox, pace, seams.board),
+      scan(mailbox, pace, seams.board, seams.crystal),
       ports{radio_api::TunerControlAdapter{
                 adapterPortsOf(*this, service, pace),
                 seams.board.records.antennas, radio_api::kRouteReplyBudgets,
                 radio::TuneOrigin::Person},
             radio_api::CalibrationControlAdapter{
                 {mailbox, pace.clock, seams.board.analog,
-                 seams.board.records.antennas}},
+                 seams.board.records.antennas, scan.proposal}},
             radio_api::AfFollowAdapter{following.box, seams.board.analog},
             readersOf(*this, service, pace, seams),
             radio_api::TunerControlAdapter{

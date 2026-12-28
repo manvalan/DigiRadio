@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BCB-1C54-C23B-1FB9
+// uses-cert: stamp-file GOLD 7529-339C-60EA-ECC4
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "../boot_shell/fake_timing_apis.hpp"
+#include "../radio_core/scan_test_constants.hpp"
 #include "../radio_core/xtal_record_values.hpp"
 #include "radio_stack_rig.hpp"
 
@@ -64,6 +65,32 @@ TEST(RadioStack, ServesTheCurveOverTheRecordOfTheBoard)
     EXPECT_EQ(curve.start({}).error(), api::JobFailure::AnalogOff);
     ASSERT_TRUE(curve.factory().has_value());
     EXPECT_FALSE(rig.settings.dabLine.held.line.has_value());
+    EXPECT_TRUE(rig.board.spi.host.frames.empty());
+}
+
+/// The crystal job port reads the scan data and the values the stack
+/// resolved from the records: idle, with the EEPROM record in use, and it
+/// starts nothing with the analog side off.
+// uses-cert: stamp GOLD E7AC-9484-B20F-A760
+TEST(RadioStack, ServesTheCrystalJobOverTheValuesInUse)
+{
+    RadioStackRig rig;
+    rig.legacy.held = radio::RecordRead::valid(radio_test::kRecordParams);
+    const auto stack = std::make_unique<radio_shell::RadioStack>(
+        rig.boardSeams(), rig.systemSeams());
+    api::ICrystalJob& job = stack->sweeps().crystal;
+
+    const auto view = job.snapshot();
+
+    ASSERT_TRUE(view.has_value());
+    EXPECT_EQ(view->state, api::CrystalJobState::Idle);
+    EXPECT_EQ(view->inUse.origin, api::CrystalOriginView::Eeprom);
+    EXPECT_EQ(view->inUse.values.trim.value().value(),
+              radio_test::kRecordParams.trim.value());
+    EXPECT_EQ(job.start({.station = core::Frequency<core::kHz>{
+                             radio_test::kLowStationKhz}})
+                  .error(),
+              api::JobFailure::AnalogOff);
     EXPECT_TRUE(rig.board.spi.host.frames.empty());
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A80-967D-E528-A41D
+// uses-cert: stamp-file GOLD C73C-1D73-8B34-1D1B
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -19,6 +19,7 @@
 #include "commands/command_dispatcher.hpp"
 #include "api/analog_endpoints.hpp"
 #include "api/antenna_curve_routes.hpp"
+#include "api/crystal_job_routes.hpp"
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
 #include "api/fs_format_endpoint.hpp"
@@ -168,7 +169,7 @@ struct TunerRoutes {
 };
 
 /// The radio ports of the routes besides the tuner.
-// uses-cert: stamp GOLD 35B9-51CC-2672-92CF
+// uses-cert: stamp GOLD 5947-9B81-1EAB-CE6D
 struct RadioReadPorts {
     /// The scans.
     api::IRadioScan& scan;
@@ -176,7 +177,9 @@ struct RadioReadPorts {
     const api::ISignalMeter& signal;
     /// The curve of the DAB antenna.
     api::IAntennaCurve& curve;
-    /// An update under way, which refuses the writes of the curve.
+    /// The crystal job.
+    api::ICrystalJob& crystal;
+    /// An update under way, which refuses the writes of the jobs.
     const boot::IOtaState& update;
 };
 
@@ -206,8 +209,9 @@ struct PlayPorts {
     AudioSide& audio, const core::IMonotonicClock& clock) noexcept;
 
 /// The radio routes besides the four of the tuner that are composed: seek,
-/// station search, band scan, signal and the antenna curve.
-// uses-cert: stamp GOLD 131A-B9C0-F40A-17A9
+/// station search, band scan, signal, the antenna curve and the crystal
+/// job.
+// uses-cert: stamp GOLD 2E1B-D398-9B66-3F5D
 struct RadioRoutes {
     /// Builds the routes over the ports and the command gate.
     RadioRoutes(const PlayPorts& ports,
@@ -223,6 +227,8 @@ struct RadioRoutes {
     api::SignalEndpoint signal;
     /// The routes of the antenna curve.
     api::AntennaCurveEndpoints curve;
+    /// The routes of the crystal job.
+    api::CrystalJobEndpoints crystal;
 };
 
 /// What plays: the tuner routes, the long radio routes, the audio profile

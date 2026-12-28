@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 442F-A111-9358-3976
+// uses-cert: stamp-file GOLD 477E-1B86-29C9-8B7E
 /// @file
 /// Host tests of the calibration port over a fake radio queue.
 
@@ -10,6 +10,7 @@
 #include "../radio_core/fake_antenna_store.hpp"
 #include "../radio_core/service_fakes.hpp"
 #include "calibration_adapter_values.hpp"
+#include "fake_crystal_job_proposal.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
 
 namespace {
@@ -75,14 +76,15 @@ api::CrystalChange accepted()
 }
 
 /// The adapter over the fakes.
-// uses-cert: stamp GOLD B99D-B10F-073B-55F5
+// uses-cert: stamp GOLD DF1B-1F3F-B9EB-EC78
 struct Rig {
     ScriptedQueue queue;
     StillClock clock;
     radio_test::FakeAnalog analog;
     radio_test::FakeAntennaStore antennas;
+    radio_api_test::FakeCrystalJobProposal job;
     radio_api::CalibrationControlAdapter adapter{
-        {queue, clock, analog, antennas}};
+        {queue, clock, analog, antennas, job}};
 
     /// A measure of one station in band.
     // uses-cert: stamp GOLD A7BB-74F6-5AB0-EE84
@@ -222,4 +224,32 @@ TEST(CalibrationAdapter, TellsThatTheCapacitorWasNotStored)
     const api::AntennaCalibration calibration{};
     EXPECT_EQ(rig.adapter.saveAntennaCap(calibration).error(),
               api::PortFailure::StoreFailed);
+}
+
+/// Condition 3 of the plan: the values of a complete crystal job of this
+/// boot are applied without a measure.
+// uses-cert: stamp GOLD 3860-98AA-1C8A-33F5
+TEST(CalibrationAdapter, AppliesTheValuesOfACompleteCrystalJob)
+{
+    Rig rig;
+    rig.job.confirmed = true;
+    rig.queue.answer = radio_api_test::kReport;
+
+    ASSERT_TRUE(rig.apply().has_value());
+
+    ASSERT_TRUE(rig.queue.got.has_value());
+    EXPECT_TRUE(std::holds_alternative<radio::command::ApplyCrystal>(
+        std::get<radio::command::Calibration>(*rig.queue.got)));
+}
+
+/// Without a measure and without a job nothing reaches the radio.
+// uses-cert: stamp GOLD 4D30-1A0B-9CA6-D1BE
+TEST(CalibrationAdapter, WithoutMeasureOrJobNothingIsApplied)
+{
+    Rig rig;
+
+    EXPECT_EQ(rig.apply().error(), Failure::NotMeasured);
+
+    EXPECT_EQ(rig.job.checks(), 1U);
+    EXPECT_FALSE(rig.queue.got.has_value());
 }

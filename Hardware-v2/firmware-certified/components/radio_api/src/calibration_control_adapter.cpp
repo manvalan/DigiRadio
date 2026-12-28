@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A0C-1417-0B15-02D8
+// uses-cert: stamp-file GOLD CEE5-AEF5-5484-63DE
 /// @file
 /// The calibration port over the queue of the radio task.
 
@@ -27,7 +27,7 @@ api::CalibrationFailure refusalOf(const radio::RadioStatus& outcome) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD B322-27C3-1E51-F3C6
+// uses-cert: stamp GOLD B1A9-4638-B113-07FE
 CalibrationControlAdapter::CalibrationControlAdapter(
     const CalibrationAdapterPorts& ports) noexcept
     : ports_(ports)
@@ -35,7 +35,7 @@ CalibrationControlAdapter::CalibrationControlAdapter(
 }
 
 std::expected<void, api::PortFailure>
-// uses-cert: stamp GOLD 571F-59BA-E0D8-AE35
+// uses-cert: stamp GOLD 6001-06FD-9F9E-735D
 CalibrationControlAdapter::saveAntennaCap(
     const api::AntennaCalibration& calibration)
 {
@@ -54,7 +54,7 @@ CalibrationControlAdapter::saveAntennaCap(
 }
 
 std::expected<api::CrystalProposalView, api::CalibrationFailure>
-// uses-cert: stamp GOLD F766-251B-1FA9-7C15
+// uses-cert: stamp GOLD 7F8E-B56D-F353-363F
 CalibrationControlAdapter::measureCrystal(
     const api::CrystalMeasureRequest& request, core::Delay<core::ms> within)
 {
@@ -73,7 +73,7 @@ CalibrationControlAdapter::measureCrystal(
 }
 
 std::expected<api::CrystalAppliedView, api::CalibrationFailure>
-// uses-cert: stamp GOLD 7F37-9EE0-6F48-9026
+// uses-cert: stamp GOLD 3FC1-E7FC-FAA3-7574
 CalibrationControlAdapter::applyCrystal(const api::CrystalChange& change,
                                         core::Delay<core::ms> within)
 {
@@ -91,14 +91,15 @@ CalibrationControlAdapter::applyCrystal(const api::CrystalChange& change,
 }
 
 std::expected<radio::command::ApplyCrystal, api::CalibrationFailure>
-// uses-cert: stamp GOLD 1D38-5C73-3D61-C8B9
+// uses-cert: stamp GOLD 1246-5A74-E059-668B
 CalibrationControlAdapter::confirmed(
     const radio::command::ApplyCrystal& command) const
 {
     if (!ports_.analog.analogOn()) {
         return std::unexpected(api::CalibrationFailure::AnalogOff);
     }
-    if (!memory_.confirms(command, ports_.analog.powerCycles())) {
+    if (!memory_.confirms(command, ports_.analog.powerCycles()) &&
+        !ports_.job.confirms(command)) {
         return std::unexpected(api::CalibrationFailure::NotMeasured);
     }
     return command;
@@ -106,7 +107,7 @@ CalibrationControlAdapter::confirmed(
 
 std::expected<radio::CalibrationOutcome::value_type,
               api::CalibrationFailure>
-// uses-cert: stamp GOLD F3C3-1FD2-3AC3-ECAB
+// uses-cert: stamp GOLD 1CE1-DB04-342C-25A0
 CalibrationControlAdapter::run(const radio::command::Calibration& request,
                                core::Delay<core::ms> budget)
 {
