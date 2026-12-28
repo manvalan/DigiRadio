@@ -1,21 +1,9 @@
-// uses-cert: stamp-file GOLD 3382-DB4B-9A9B-017F
+// uses-cert: stamp-file GOLD 5C6B-0BC3-8C7D-0382
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
 
 namespace firmware {
-
-/// The records read and write the production NVS and the EEPROM U1.
-// uses-cert: stamp GOLD 93C8-25A8-360A-7563
-RadioStores::RadioStores(boot_shell::IEspNvsApi& nvs,
-                         storage::Eeprom24& eeprom)
-    : crystal(nvs),
-      legacy(eeprom),
-      following(nvs),
-      antennas(nvs),
-      dabLine(nvs)
-{
-}
 
 /// The copy reads the battery as an update does, and writes only through
 /// the files of the fs side.

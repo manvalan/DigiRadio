@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9789-BFF4-C835-7177
+// uses-cert: stamp-file GOLD 22A4-A845-4584-38BA
 /// @file
 /// The curve port over a fake queue, the real scan data and a fake record.
 
@@ -254,6 +254,48 @@ TEST(AntennaCurveAdapter, ApplyTakesNothingButACompleteCurve)
     for (const auto& refused : {nothing, partial, cancelled, running}) {
         EXPECT_EQ(refused.error(), JobFailure::NotMeasured);
     }
+    EXPECT_FALSE(rig.store.saved);
+}
+
+/// A channel the job dropped gives no best, points or not: the line comes
+/// from the others (Architetto, 28/12 02:55).
+// uses-cert: stamp GOLD DE9F-2411-3FA4-B50F
+TEST(AntennaCurveAdapter, ADroppedChannelLeavesTheLineOfTheOthers)
+{
+    Rig rig;
+    rig.box.begin(curveRequest());
+    rig.measure("6D", radio_test::kPeakCurve);
+    rig.measure("10C", radio_test::kFlatTopCurve);
+    rig.measure("12A", radio_test::kHighPeakCurve);
+    radio::ScanOutcome outcome{};
+    outcome.tally.dropped = setOf({"10C"});
+    rig.box.finish(outcome);
+
+    const auto view = rig.adapter.snapshot();
+
+    ASSERT_TRUE(view);
+    ASSERT_TRUE(view->proposal);
+    EXPECT_EQ(view->proposal->codes.varm, radio_api_test::kPeaksSlope);
+    EXPECT_EQ(view->proposal->codes.varb, radio_api_test::kPeaksIntercept);
+    EXPECT_EQ(view->proposal->best.size(), radio_test::kWideBestCount);
+    EXPECT_TRUE(rig.adapter.apply());
+}
+
+/// A drop that leaves one channel leaves no line, and nothing to apply.
+// uses-cert: stamp GOLD E0A5-FEA3-088C-D502
+TEST(AntennaCurveAdapter, ADropThatLeavesOneChannelGivesNoLine)
+{
+    Rig rig;
+    radio::ScanOutcome outcome{};
+    outcome.tally.dropped = setOf({"12A"});
+    rig.endedCurve(outcome);
+
+    const auto view = rig.adapter.snapshot();
+
+    ASSERT_TRUE(view);
+    EXPECT_FALSE(view->proposal);
+    EXPECT_EQ(view->error, api::CurveError::TooFewChannels);
+    EXPECT_EQ(rig.adapter.apply().error(), JobFailure::NotMeasured);
     EXPECT_FALSE(rig.store.saved);
 }
 

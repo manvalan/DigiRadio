@@ -1836,6 +1836,16 @@ target_link_libraries(radio_extra_group_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME radio_extra_group_tests COMMAND radio_extra_group_tests)
 
+# The records of the radio as main/ composes them (fe_dab, Q11e).
+add_executable(radio_stores_tests
+  main_glue/radio_stores_tests.cpp
+  ../main/radio_stores.cpp)
+target_include_directories(radio_stores_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR} ../main)
+target_link_libraries(radio_stores_tests PRIVATE radio_shell_logic
+  boot_shell_fakes storage_core GTest::gtest_main)
+add_test(NAME radio_stores_tests COMMAND radio_stores_tests)
+
 add_executable(boot_state_tests radio_core/boot_state_tests.cpp)
 target_link_libraries(boot_state_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME boot_state_tests COMMAND boot_state_tests)

@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 37D6-E645-0B5B-0008
+// uses-cert: stamp-file GOLD 814F-16CB-1ED2-9D6C
 /// @file
 /// The curve of the scan data as the HTTP port answers it.
 
 #include "radio_api/curve_view_map.hpp"
 
+#include <algorithm>
 #include <array>
+#include <iterator>
 #include <optional>
 #include <string>
 #include <utility>
@@ -133,7 +135,7 @@ std::vector<radio::CurvePoint> curvePointsOf(const radio::IScanSource& source)
     return points;
 }
 
-// uses-cert: stamp GOLD E07E-F81F-4CE8-CB04
+// uses-cert: stamp GOLD D1A2-C86F-F8E9-0D67
 std::expected<radio::CurveFit, api::CurveError> fitOf(
     const radio::ScanReport& report,
     std::span<const radio::CurvePoint> points)
@@ -142,7 +144,14 @@ std::expected<radio::CurveFit, api::CurveError> fitOf(
         report.completeness != radio::ScanCompleteness::Complete) {
         return std::unexpected(api::CurveError::Incomplete);
     }
-    return radio::proposeLine(points).transform_error(errorOf);
+    // A dropped channel gives no best, whatever points it left.
+    std::vector<radio::CurvePoint> kept;
+    std::ranges::copy_if(points, std::back_inserter(kept),
+                         [&](const radio::CurvePoint& point) {
+                             return !report.tally.dropped.contains(
+                                 point.channel);
+                         });
+    return radio::proposeLine(kept).transform_error(errorOf);
 }
 
 // uses-cert: stamp GOLD 389C-37E9-F244-967B

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D85D-6A3B-B0EA-DB19
+// uses-cert: stamp-file GOLD 2B67-EEA0-7DAC-DB2A
 /// @file
 /// The radio side of the services: its IDF seams, its records, the first
 /// copy of its images to U3 and the stack the start builds.
@@ -17,45 +17,20 @@
 #include "composition/radio_ports.hpp"
 #include "diag_radio/radio_checks.hpp"
 #include "radio_health/mirrored_health.hpp"
-#include "radio_shell/eeprom_xtal_record.hpp"
 #include "radio_shell/idf_flash_chip_api.hpp"
 #include "radio_shell/idf_radio_signals.hpp"
 #include "radio_shell/idf_rtos_tick_api.hpp"
 #include "radio_shell/image_mirror.hpp"
-#include "radio_shell/nvs_af_settings_store.hpp"
-#include "radio_shell/nvs_antenna_store.hpp"
-#include "radio_shell/nvs_varactor_store.hpp"
-#include "radio_shell/nvs_xtal_store.hpp"
 #include "radio_shell/radio_stack.hpp"
 #include "radio_shell/store_flash_reader.hpp"
 #include "radio_shell/u3_image_file.hpp"
 #include "fs_wiring.hpp"
+#include "radio_stores.hpp"
 
 namespace firmware {
 
 struct ServicesParts;
 struct ServicesViews;
-
-/// The records the radio keeps across restarts.
-// uses-cert: stamp GOLD B90D-4D0A-DBB9-3BB5
-struct RadioStores {
-    /// Builds the records over the NVS seam and the EEPROM U1.
-    RadioStores(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
-
-    /// Record of a crystal calibration.
-    radio_shell::NvsXtalStore crystal;
-    /// Legacy crystal record of the EEPROM U1, read once.
-    radio_shell::EepromXtalRecord legacy;
-    /// Settings of the service following.
-    radio_shell::NvsAfSettingsStore following;
-    /// Antenna capacitors of the stations.
-    radio_shell::NvsAntennaCapStore antennas;
-    /// Record of the DAB varactor line (fe_dab).
-    radio_shell::NvsVaractorStore dabLine;
-    /// The DAB varactor line of every boot: the record, else the factory
-    /// row.
-    radio::VaractorResolver varactor{dabLine};
-};
 
 /// What the files of U3 and the power give the images of the radio.
 // uses-cert: stamp GOLD A3F2-B053-647F-4C41

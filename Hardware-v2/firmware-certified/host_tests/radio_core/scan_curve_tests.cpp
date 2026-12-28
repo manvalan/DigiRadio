@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0863-1A07-3749-A1E1
+// uses-cert: stamp-file GOLD 2B31-1480-CD59-1E83
 /// @file
 /// Host tests of the curve of the DAB antenna on the chip of the rig.
 
@@ -182,18 +182,46 @@ TEST(ScanCurve, APersonsTuneStopsIt)
     EXPECT_EQ(rig.band.tuned(), radio_test::kLowStation);
 }
 
-/// A reading the chip refuses skips its point and the curve goes on.
-// uses-cert: stamp GOLD 9C8A-25CA-5944-9D85
-TEST(ScanCurve, ARefusedReadingSkipsItsPoint)
+/// A reading the chip refuses is tried again on the next turn: the point
+/// is read and the curve stays whole (Architetto, 28/12 02:55).
+// uses-cert: stamp GOLD DA78-3855-D6CE-5E30
+TEST(ScanCurve, ARefusedPointIsTriedAgain)
 {
     Rig rig;
     rig.antenna.refuse = radio_test::kRefusedReading;
     ASSERT_TRUE(rig.start(Rig::curveRequest()));
     rig.runToEnd();
     EXPECT_EQ(rig.report().state, ScanState::Done);
-    EXPECT_EQ(rig.report().tally.skipped, 1U);
-    EXPECT_EQ(rig.report().completeness, radio::ScanCompleteness::Incomplete);
-    EXPECT_EQ(rig.points().size(), 2 * radio_test::kCurveStepsPerChannel - 1);
+    EXPECT_EQ(rig.report().tally.skipped, 0U);
+    EXPECT_EQ(rig.report().completeness, radio::ScanCompleteness::Complete);
+    EXPECT_EQ(rig.points().size(), 2 * radio_test::kCurveStepsPerChannel);
+    const auto& tunes = rig.antenna.tunes;
+    ASSERT_EQ(tunes.size(), 2 * radio_test::kCurveStepsPerChannel + 1);
+    // The second point of 6D was refused: it is tuned twice.
+    EXPECT_EQ(tunes[1], tunes[2]);
+}
+
+/// A point refused twice drops its channel, not the curve: the next
+/// channel is measured whole and the job ends at its last point.
+// uses-cert: stamp GOLD 935E-7D68-C8D7-4DBC
+TEST(ScanCurve, APointRefusedTwiceDropsItsChannelOnly)
+{
+    Rig rig;
+    rig.antenna.deaf = static_cast<std::uint8_t>(radio_test::kChannel6D);
+    ASSERT_TRUE(rig.start(Rig::curveRequest()));
+    rig.runToEnd();
+    EXPECT_EQ(rig.report().state, ScanState::Done);
+    EXPECT_EQ(rig.report().completeness, radio::ScanCompleteness::Complete);
+    EXPECT_EQ(rig.report().progress.value(), radio::kScanWholePercent);
+    const radio::DabChannelSet& dropped = rig.report().tally.dropped;
+    ASSERT_EQ(dropped.count(), 1U);
+    EXPECT_EQ(dropped.at(0)->index().value(), radio_test::kChannel6D);
+    const auto points = rig.points();
+    ASSERT_EQ(points.size(), radio_test::kCurveStepsPerChannel);
+    EXPECT_EQ(points.front().channel->index().value(),
+              radio_test::kChannel12A);
+    EXPECT_EQ(rig.antenna.tunes.size(),
+              2 + radio_test::kCurveStepsPerChannel);
 }
 
 /// A chip that stops answering ends the curve.
