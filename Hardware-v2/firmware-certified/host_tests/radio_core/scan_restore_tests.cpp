@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA68-CE70-6549-5C4F
+// uses-cert: stamp-file GOLD B171-DC09-660F-9C5F
 /// @file
 /// Host tests of the silence of a scan and of what comes back after it.
 
@@ -16,7 +16,7 @@ constexpr radio::ScanRequest kFull{.kind = radio::ScanKind::Full};
 constexpr radio::ScanRequest kSeek{.kind = radio::ScanKind::Seek};
 
 /// A rig that listens to the middle station.
-// uses-cert: stamp GOLD 2D1A-3300-BB08-D978
+// uses-cert: stamp GOLD 86E3-763B-5499-B9F2
 struct Rig : radio_test::ScanServiceRig {
     // uses-cert: stamp GOLD 7D0C-3858-2183-1102
     Rig()
@@ -32,13 +32,10 @@ struct Rig : radio_test::ScanServiceRig {
     }
 
     /// Whether AUDIO_MUTE was set, then cleared, since the boot.
-    // uses-cert: stamp GOLD B845-0EB6-B352-CFB9
+    // uses-cert: stamp GOLD 9C9C-6A81-3DE7-1B3D
     bool silencedAndGaveBack() const
     {
-        const auto& written = band.mutes();
-        return written.size() >= atBoot + 2 &&
-               std::ranges::equal(std::span(written).last(2),
-                                  radio_test::kMutedThenUnmuted);
+        return radio_test::mutedThenUnmuted(band, atBoot);
     }
 
     /// Values written by the boot.

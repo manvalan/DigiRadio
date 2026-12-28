@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD A743-544F-066C-D27A
+// uses-cert: stamp-file GOLD F661-7F3C-B5BC-EC89
 /// @file
 /// The storage of the one job that runs.
 #pragma once
 
 #include <variant>
 
+#include "radio/antenna_curve_job.hpp"
 #include "radio/dab_sweep_job.hpp"
 #include "radio/fm_scan_job.hpp"
 #include "radio/scan_job.hpp"
@@ -14,7 +15,7 @@
 namespace radio {
 
 /// Builds the job of a request in place: no allocation.
-// uses-cert: stamp GOLD 0E2D-B2F4-4A86-9278
+// uses-cert: stamp GOLD DCEF-195B-F141-212C
 class ScanJobSlot final : public IScanJobFactory {
 public:
     /// The context must outlive the slot.
@@ -25,8 +26,12 @@ public:
 
 private:
     /// Every job: one lives at a time.
-    using Jobs = std::variant<std::monostate, SeekJob, FmScanJob,
-                              DabSweepJob, FmSpectrumJob, DabSpectrumJob>;
+    using Jobs =
+        std::variant<std::monostate, SeekJob, FmScanJob, DabSweepJob,
+                     FmSpectrumJob, DabSpectrumJob, AntennaCurveJob>;
+
+    /// Builds in place the curve of the antenna, which is DAB only.
+    [[nodiscard]] IScanJob* curve(const ScanRequest& request);
 
     /// Builds in place the job of a band.
     template <typename Fm, typename Dab>

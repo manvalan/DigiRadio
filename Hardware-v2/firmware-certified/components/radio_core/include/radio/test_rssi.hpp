@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2ADB-2E4A-DC24-0BEF
+// uses-cert: stamp-file GOLD 4622-0AC1-EAFA-C658
 /// @file
 /// TEST_GET_RSSI: the fine RSSI of the tuned frequency, for the curve of the
 /// antenna (from the trial image of PR 362: the command and its reading
@@ -10,20 +10,10 @@
 #include "radio/radio_error.hpp"
 #include "radio/si_command.hpp"
 #include "radio/si_reply.hpp"
+#include "radio/signal_types.hpp"
 #include "radio/tuner_link.hpp"
 
 namespace radio {
-
-/// RSSI of TEST_GET_RSSI: signed 8.8, in 1/256 dBuV.
-// uses-cert: stamp GOLD A4C6-ED82-3220-8F7F
-struct FineRssi {
-    /// The value, 256 to one dBuV.
-    std::int16_t q8;
-
-    /// Same value.
-    [[nodiscard]] constexpr bool operator==(const FineRssi&) const noexcept =
-        default;
-};
 
 /// TEST_GET_RSSI of the tuned frequency (AN649 pp. 63 and 212): the opcode
 /// and a zero ARG1.

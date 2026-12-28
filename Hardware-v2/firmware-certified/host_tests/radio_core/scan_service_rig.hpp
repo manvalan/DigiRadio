@@ -1,11 +1,13 @@
-// uses-cert: stamp-file GOLD BF37-AA7E-B84D-0489
+// uses-cert: stamp-file GOLD 009D-DBC3-6C4E-DAF9
 /// @file
 /// A RadioService over a programmed band, and the turns of a scan.
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <optional>
+#include <span>
 #include <string>
 
 #include "fake_band.hpp"
@@ -13,6 +15,26 @@
 #include "service_rig.hpp"
 
 namespace radio_test {
+
+/// Whether AUDIO_MUTE was set, then cleared, after the first writes.
+// uses-cert: stamp GOLD F0E3-F4FC-469E-92B5
+inline bool mutedThenUnmuted(const FakeBand& band, std::size_t atBoot)
+{
+    const auto& written = band.mutes();
+    return written.size() >= atBoot + 2 &&
+           std::ranges::equal(std::span(written).last(2), kMutedThenUnmuted);
+}
+
+/// Whether AUDIO_MUTE was set after the first writes and is clear at the
+/// end: a scan that ends on the other band is unmuted by its boot too.
+// uses-cert: stamp GOLD B3E0-CE45-A44F-8693
+inline bool silencedThenSounding(const FakeBand& band, std::size_t atBoot)
+{
+    const auto& written = band.mutes();
+    const auto after = std::span(written).subspan(atBoot);
+    return std::ranges::contains(after, kMutedThenUnmuted.front()) &&
+           !after.empty() && after.back() == kMutedThenUnmuted.back();
+}
 
 /// The service with its chip on the fake band.
 // uses-cert: stamp GOLD 2F79-85CB-F160-8D4D

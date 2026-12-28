@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD BB7A-FC61-1A2F-C674
+// uses-cert: stamp-file GOLD EC7D-D69D-5396-756D
 /// @file
 /// The two spectra.
 
 #include "radio/spectrum_jobs.hpp"
 
 #include "radio/fm_constants.hpp"
+#include "radio/scan_share.hpp"
 
 namespace radio {
 
@@ -16,14 +17,6 @@ constexpr std::size_t kFmPoints =
 
 static_assert(kFmPoints == kScanPointCapacity,
               "the list holds exactly the FM spectrum");
-
-/// Share done of a number of points out of all.
-// uses-cert: stamp GOLD B59E-9287-FEDF-4320
-core::Ratio<core::percent> shareOf(std::size_t done, std::size_t all) noexcept
-{
-    return core::Ratio<core::percent>{static_cast<std::int32_t>(
-        done * kScanWholePercent / all)};
-}
 
 /// The point of a FM measure at the frequency asked.
 // uses-cert: stamp GOLD 982C-660A-18AB-1C18

@@ -1,0 +1,252 @@
+// uses-cert: stamp-file GOLD 545D-E642-0E88-07C5
+/// @file
+/// Host tests of the curve of the DAB antenna on the chip of the rig.
+
+#include <array>
+#include <cstdlib>
+#include <optional>
+
+#include <gtest/gtest.h>
+
+#include "curve_test_constants.hpp"
+#include "fake_curve_air.hpp"
+#include "fake_dab_band.hpp"
+#include "radio/curve_math.hpp"
+#include "scan_service_rig.hpp"
+
+namespace {
+
+using radio::ScanState;
+
+/// A rig that listens to the middle FM station, with the antenna on air.
+// uses-cert: stamp GOLD 91AA-2CE9-D2AF-7659
+struct Rig : radio_test::ScanServiceRig {
+    // uses-cert: stamp GOLD 4F3B-986A-CB46-FF17
+    Rig()
+    {
+        base.chip.replies().air().dab = &dab;
+        base.chip.replies().air().curve = &antenna;
+        antenna.rssi = peaks;
+        band.air(radio_test::kLowStation);
+        band.air(radio_test::kMidStation);
+        static_cast<void>(give(radio::command::TuneFm{
+            *radio::FmFrequency::make(
+                core::Frequency<core::kHz>{radio_test::kMidStationKhz}),
+            radio::TuneOrigin::Person}));
+        atBoot = band.mutes().size();
+    }
+
+    /// The curve of 6D and 12A.
+    // uses-cert: stamp GOLD 9806-8E49-7C8D-BAB1
+    static radio::ScanRequest curveRequest()
+    {
+        radio::ScanRequest request{.kind = radio::ScanKind::AntennaCurve,
+                                   .band = radio::Band::Dab};
+        request.channels.add(
+            *radio::DabChannel::fromIndex(radio_test::kChannel6D));
+        request.channels.add(
+            *radio::DabChannel::fromIndex(radio_test::kChannel12A));
+        return request;
+    }
+
+    /// The test curve: a peak on each channel, 1 dB less every 4 steps.
+    // uses-cert: stamp GOLD EB1A-0780-816A-55AD
+    static std::int16_t peaks(std::uint8_t channel, std::uint16_t capacitor)
+    {
+        const std::int32_t peak = channel == radio_test::kChannel6D
+                                      ? radio_test::kPeakOn6D
+                                      : radio_test::kPeakOn12A;
+        const std::int32_t away = std::abs(capacitor - peak);
+        return static_cast<std::int16_t>(
+            radio_test::kCurvePeakQ8 - away * radio_test::kCurveSlopeQ8);
+    }
+
+    /// Every published point.
+    // uses-cert: stamp GOLD 07F9-602E-20DF-730A
+    [[nodiscard]] std::vector<radio::SpectrumPoint> points() const
+    {
+        std::array<std::optional<radio::SpectrumPoint>,
+                   radio::kScanPointCapacity>
+            out{};
+        const std::size_t count =
+            base.seams.scans.box.copyPoints(0, out);
+        std::vector<radio::SpectrumPoint> found;
+        for (std::size_t place = 0; place < count; ++place) {
+            found.push_back(*out[place]);
+        }
+        return found;
+    }
+
+    radio_test::FakeDabBand dab;
+    radio_test::FakeCurveAir antenna;
+    std::size_t atBoot = 0;
+};
+
+/// The capacitor of the n-th tune of a channel.
+// uses-cert: stamp GOLD 0C53-5F33-C32F-80C4
+std::uint16_t capacitorOfStep(std::size_t step)
+{
+    return static_cast<std::uint16_t>(radio_test::kCurveFirstCap +
+                                      step * radio_test::kCurveCapStride);
+}
+
+}  // namespace
+
+/// Each channel is tuned with every capacitor of the step, each point read
+/// kCurveReads times.
+// uses-cert: stamp GOLD C03B-5C60-516F-85B0
+TEST(ScanCurve, TunesEveryCapacitorAndReadsEachPoint)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.start(Rig::curveRequest()));
+    rig.runToEnd();
+    const auto& tunes = rig.antenna.tunes;
+    const std::size_t all = 2 * radio_test::kCurveStepsPerChannel;
+    ASSERT_GE(tunes.size(), all);
+    for (std::size_t step = 0; step < all; ++step) {
+        const std::size_t onChannel =
+            step % radio_test::kCurveStepsPerChannel;
+        EXPECT_EQ(tunes[step].second, capacitorOfStep(onChannel));
+    }
+    EXPECT_EQ(tunes.front().first, radio_test::kChannel6D);
+    EXPECT_EQ(tunes[all - 1].first, radio_test::kChannel12A);
+    EXPECT_EQ(rig.antenna.readings, all * radio_test::kCurveReadsPerPoint);
+}
+
+/// Every point is published with its capacitor and its RSSI, and the
+/// points give the line through the two peaks.
+// uses-cert: stamp GOLD A898-F33C-E140-54F1
+TEST(ScanCurve, PublishesThePointsOfALine)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.start(Rig::curveRequest()));
+    rig.runToEnd();
+    EXPECT_EQ(rig.report().state, ScanState::Done);
+    EXPECT_EQ(rig.report().kind, radio::ScanKind::AntennaCurve);
+    EXPECT_EQ(rig.report().progress.value(), radio::kScanWholePercent);
+    const auto points = rig.points();
+    ASSERT_EQ(points.size(), 2 * radio_test::kCurveStepsPerChannel);
+    std::vector<radio::CurvePoint> curve;
+    for (const radio::SpectrumPoint& point : points) {
+        ASSERT_TRUE(point.curve.has_value());
+        curve.push_back({*point.channel, point.curve->capacitor,
+                         point.curve->rssi});
+    }
+    EXPECT_EQ(curve.front().rssi.q8,
+              Rig::peaks(radio_test::kChannel6D, radio_test::kCurveFirstCap));
+    const auto fit = radio::proposeLine(curve);
+    ASSERT_TRUE(fit.has_value());
+    EXPECT_EQ(fit->best.at(0).capacitor.chipValue(), radio_test::kPeakOn6D);
+    EXPECT_EQ(fit->best.at(1).capacitor.chipValue(), radio_test::kPeakOn12A);
+}
+
+/// At the end the radio is silent no more and plays the station of before.
+// uses-cert: stamp GOLD 50F0-7A31-F651-178E
+TEST(ScanCurve, GivesBackTheStationAndTheSound)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.start(Rig::curveRequest()));
+    rig.runToEnd();
+    EXPECT_EQ(rig.base.service.health().chip.band, radio::Band::Fm);
+    EXPECT_EQ(rig.band.tuned(), radio_test::kMidStation);
+    EXPECT_TRUE(radio_test::silencedThenSounding(rig.band, rig.atBoot));
+}
+
+/// A cancel ends it and gives the station of before back.
+// uses-cert: stamp GOLD 0C2B-E358-E44B-6B2F
+TEST(ScanCurve, ACancelGivesTheStationBack)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.start(Rig::curveRequest()));
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+    static_cast<void>(rig.give(radio::command::CancelScan{}));
+    EXPECT_EQ(rig.report().state, ScanState::Failed);
+    EXPECT_EQ(rig.band.tuned(), radio_test::kMidStation);
+    EXPECT_TRUE(radio_test::silencedThenSounding(rig.band, rig.atBoot));
+}
+
+/// A tune of a person stops it at once.
+// uses-cert: stamp GOLD 70B1-F5A9-EF2E-79C6
+TEST(ScanCurve, APersonsTuneStopsIt)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.start(Rig::curveRequest()));
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+    static_cast<void>(rig.give(radio::command::TuneFm{
+        *radio::FmFrequency::make(
+            core::Frequency<core::kHz>{radio_test::kLowStationKhz}),
+        radio::TuneOrigin::Person}));
+    EXPECT_EQ(rig.base.service.scanActivity(), radio::ScanActivity::Idle);
+    EXPECT_EQ(rig.report().state, ScanState::Failed);
+    EXPECT_EQ(rig.band.tuned(), radio_test::kLowStation);
+}
+
+/// A reading the chip refuses skips its point and the curve goes on.
+// uses-cert: stamp GOLD 9C8A-25CA-5944-9D85
+TEST(ScanCurve, ARefusedReadingSkipsItsPoint)
+{
+    Rig rig;
+    rig.antenna.refuse = radio_test::kRefusedReading;
+    ASSERT_TRUE(rig.start(Rig::curveRequest()));
+    rig.runToEnd();
+    EXPECT_EQ(rig.report().state, ScanState::Done);
+    EXPECT_EQ(rig.report().tally.skipped, 1U);
+    EXPECT_EQ(rig.report().completeness, radio::ScanCompleteness::Incomplete);
+    EXPECT_EQ(rig.points().size(), 2 * radio_test::kCurveStepsPerChannel - 1);
+}
+
+/// A chip that stops answering ends the curve.
+// uses-cert: stamp GOLD 9563-B7A5-EF42-09D7
+TEST(ScanCurve, AChipOutOfReachEndsIt)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.start(Rig::curveRequest()));
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+    rig.base.chip.breakBus();
+    rig.runToEnd();
+    EXPECT_EQ(rig.base.service.scanActivity(), radio::ScanActivity::Idle);
+    EXPECT_EQ(rig.report().state, ScanState::Failed);
+}
+
+/// The analog side going off (update, standby, switch-off) drops the curve,
+/// and nothing takes it up again when the side is back.
+// uses-cert: stamp GOLD D8C2-D38D-63E8-05B9
+TEST(ScanCurve, ThePowerGoingOffDropsItForGood)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.start(Rig::curveRequest()));
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+    rig.base.seams.analog.on = false;
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+    EXPECT_EQ(rig.base.service.scanActivity(), radio::ScanActivity::Idle);
+    EXPECT_EQ(rig.report().state, ScanState::Failed);
+    rig.base.seams.analog.on = true;
+    rig.base.seams.analog.cycles = rig.base.seams.analog.cycles.next();
+    const std::size_t before = rig.antenna.tunes.size();
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+    EXPECT_EQ(rig.base.service.scanActivity(), radio::ScanActivity::Idle);
+    EXPECT_EQ(rig.antenna.tunes.size(), before);
+}
+
+/// A curve runs out of time as any job: partial.
+// uses-cert: stamp GOLD A92C-1D19-A917-A0F4
+TEST(ScanCurve, IsPartialWhenItsTimeEnds)
+{
+    Rig rig;
+    auto request = Rig::curveRequest();
+    request.budget = radio_test::kCurveShortBudget;
+    ASSERT_TRUE(rig.start(request));
+    rig.runToEnd();
+    EXPECT_EQ(rig.report().state, ScanState::Done);
+    EXPECT_EQ(rig.report().completeness, radio::ScanCompleteness::Incomplete);
+}
+
+/// FM has no curve.
+// uses-cert: stamp GOLD C66B-F977-8C86-6D11
+TEST(ScanCurve, IsRefusedOnFm)
+{
+    Rig rig;
+    auto request = Rig::curveRequest();
+    request.band = radio::Band::Fm;
+    EXPECT_EQ(rig.start(request).error(), radio::RadioError::BadArgument);
+}

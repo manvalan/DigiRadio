@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 399B-57A2-8A16-FD5F
+// uses-cert: stamp-file GOLD 0DA8-9F86-E576-C46C
 /// @file
 /// Numbers of the curve of the DAB antenna (plan tarature-v0.14.3, Q11).
 /// Nothing else in the curve code holds one.
@@ -44,10 +44,12 @@ constexpr double kKhzPerMhz = 1000.0;
 constexpr std::size_t kCurveMaxChannels = 6;
 
 /// The capacitors measured on each channel: from the first one up to
-/// kAntCapMax, every kCurveCapStep, each read kCurveReads times.
+/// kAntCapMax, every kCurveCapStep, each read kCurveReads times with
+/// kCurveReadPause before each reading.
 constexpr std::uint16_t kCurveCapFirst = 1;
 constexpr std::uint16_t kCurveCapStep = 4;
 constexpr std::size_t kCurveReads = 3;
+constexpr core::Delay<core::ms> kCurveReadPause{20};
 constexpr std::size_t kCurvePointsPerChannel =
     (kAntCapMax - kCurveCapFirst) / kCurveCapStep + 1;
 

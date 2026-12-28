@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60BA-D0D6-E902-0B38
+// uses-cert: stamp-file GOLD 3499-F4B8-63CA-E520
 /// @file
 /// Names of the members and values of the "scan" object.
 #pragma once
@@ -31,6 +31,6 @@ constexpr auto kScanStateNames = std::to_array<std::string_view>(
 
 /// Names of ScanKind, in order.
 constexpr auto kScanKindNames = std::to_array<std::string_view>(
-    {"seek", "find", "full", "spectrum"});
+    {"seek", "find", "full", "spectrum", "curve"});
 
 }  // namespace radio_health

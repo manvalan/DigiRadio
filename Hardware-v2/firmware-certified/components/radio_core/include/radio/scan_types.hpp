@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FBA-01B0-46C1-271C
+// uses-cert: stamp-file GOLD EBD7-EBBB-5E06-FCB9
 /// @file
 /// What a seek or a scan is asked and how it stands.
 #pragma once
@@ -10,6 +10,7 @@
 #include "core/bounded.hpp"
 #include "core/point.hpp"
 #include "radio/band.hpp"
+#include "radio/dab_channel_set.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/scan_constants.hpp"
 #include "radio/seek_types.hpp"
@@ -27,6 +28,8 @@ enum class ScanKind : std::uint8_t {
     Full,
     /// The whole band, as measured points.
     Spectrum,
+    /// The RSSI of DAB channels against the antenna capacitor.
+    AntennaCurve,
 };
 
 /// What one turn of a job did.
@@ -84,7 +87,7 @@ struct ScanLimitRange {
 using ScanStepLimit = core::Bounded<std::uint8_t, ScanLimitRange>;
 
 /// A valid request.
-// uses-cert: stamp GOLD 46E3-ADA1-2269-47A8
+// uses-cert: stamp GOLD 57E0-3D63-B02C-C123
 struct ScanRequest {
     /// What to do.
     ScanKind kind{ScanKind::Full};
@@ -98,6 +101,8 @@ struct ScanRequest {
     ScanStepLimit limit{ScanStepLimit::fixed(kScanDefaultFmSteps)};
     /// Time the job may take.
     core::Delay<core::ms> budget{0};
+    /// The channels of an AntennaCurve.
+    DabChannelSet channels{};
 };
 
 /// The end of the time of a job.

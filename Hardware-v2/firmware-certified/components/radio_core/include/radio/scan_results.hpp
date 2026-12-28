@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E74-3B5A-1FA5-CDF9
+// uses-cert: stamp-file GOLD E922-893E-3735-491D
 /// @file
 /// What a scan finds.
 #pragma once
@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "core/quantity.hpp"
+#include "radio/antenna_capacitor.hpp"
 #include "radio/dab_channel.hpp"
 #include "radio/dab_ids.hpp"
 #include "radio/fm_frequency.hpp"
@@ -68,8 +69,18 @@ struct DabPointLevels {
     core::Ratio<core::percent> ficQuality{0};
 };
 
-/// One measured point of a spectrum.
-// uses-cert: stamp GOLD B497-7A42-CFF1-64DA
+/// What a point of the curve of the antenna adds: the forced capacitor of
+/// the tune and the mean TEST_GET_RSSI.
+// uses-cert: stamp GOLD 3CD3-B190-CD8D-1A29
+struct CurveReading {
+    /// The capacitor of the tune.
+    AntennaCapacitor capacitor;
+    /// The mean of the readings.
+    FineRssi rssi;
+};
+
+/// One measured point of a spectrum or of the curve of the antenna.
+// uses-cert: stamp GOLD 2242-8F31-ECC1-D76C
 struct SpectrumPoint {
     /// Its frequency.
     core::Frequency<core::kHz> frequency{0};
@@ -79,8 +90,10 @@ struct SpectrumPoint {
     SignalStrength rssi{};
     /// Signal to noise ratio.
     core::Level<core::dB> snr{0};
-    /// The DAB measures; absent on FM.
+    /// The DAB measures; absent on FM and on the curve.
     std::optional<DabPointLevels> dab{};
+    /// The reading of the curve of the antenna; absent on a spectrum.
+    std::optional<CurveReading> curve{};
 };
 
 }  // namespace radio
