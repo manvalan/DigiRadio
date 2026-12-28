@@ -14,7 +14,7 @@
 namespace radio {
 
 /// Measures and proposes. It stores nothing.
-// uses-cert: stamp GOLD F18C-A23C-A1A9-A758
+// uses-cert: stamp GOLD A33F-98DD-C155-EC60
 class CrystalMeasurement {
 public:
     /// All must outlive the measurement.

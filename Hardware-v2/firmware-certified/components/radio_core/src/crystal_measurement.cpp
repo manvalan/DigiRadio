@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F53F-1C11-5D45-58D8
+// uses-cert: stamp-file GOLD 4AAA-F170-907C-D442
 /// @file
 /// The measure.
 
@@ -16,7 +16,7 @@ CrystalMeasurement::CrystalMeasurement(RadioDesk& desk,
 {
 }
 
-// uses-cert: stamp GOLD 5B4D-F1E6-490F-F2D3
+// uses-cert: stamp GOLD 4F73-E9E6-5D0A-9976
 std::expected<CrystalProposal, XtalError> CrystalMeasurement::run(
     const command::MeasureCrystal& request)
 {
@@ -29,15 +29,12 @@ std::expected<CrystalProposal, XtalError> CrystalMeasurement::run(
     if (!measured) {
         return std::unexpected(measured.error());
     }
-    const PowerUpParams current = settings_.powerUp();
-    return proposeCrystal(current, *measured)
-        .transform([&](const PowerUpParams& proposed) {
-            return CrystalProposal{
-                proposed, *measured,
-                proposed == current ? ProposalKind::Unchanged
-                                    : ProposalKind::Changes,
-                request.second ? StationCount::Two : StationCount::One,
-                restore};
+    return proposalOf(settings_.powerUp(), *measured,
+                      request.second ? StationCount::Two
+                                     : StationCount::One)
+        .transform([&](CrystalProposal proposal) {
+            proposal.restore = restore;
+            return proposal;
         });
 }
 

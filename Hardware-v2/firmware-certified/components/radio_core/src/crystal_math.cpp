@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C0B-E6DA-807C-CC49
+// uses-cert: stamp-file GOLD 37C7-4CAF-7F92-CE52
 /// @file
 /// The calculations of the calibration.
 
@@ -135,6 +135,21 @@ std::expected<PowerUpParams, XtalError> proposeCrystal(
         return std::unexpected(XtalError::OutOfLimits);
     }
     return PowerUpParams{current.bias, *next, current.trim};
+}
+
+// uses-cert: stamp GOLD 725D-0FE8-7342-A274
+std::expected<CrystalProposal, XtalError> proposalOf(
+    const PowerUpParams& current, core::Deviation<core::ppm> measured,
+    StationCount stations) noexcept
+{
+    return proposeCrystal(current, measured)
+        .transform([&](const PowerUpParams& proposed) {
+            return CrystalProposal{
+                proposed, measured,
+                proposed == current ? ProposalKind::Unchanged
+                                    : ProposalKind::Changes,
+                stations, RestoreOutcome::NothingToRestore};
+        });
 }
 
 }  // namespace radio
