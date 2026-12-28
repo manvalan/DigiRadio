@@ -520,7 +520,8 @@ sites:
   - api::TunerSeekEndpoint::complete(boot::HttpRequest const&)
   - api::WifiScanEndpoint::complete(boot::HttpRequest const&)
   - composition::NotComposedLongEndpoint::complete(boot::HttpRequest const&)
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  - api::CrystalCalibrationEndpoint::complete(boot::HttpRequest const&)
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 368 (Q12, xtal-calibrate): main/api_wiring.cpp now composes CrystalCalibrationEndpoint among the long routes; reviewed by hand'
 - caller: net_shell::LongWorkerTask::run()
   targets:
   - boot_shell::PermanentRun::keepRunning() const
@@ -738,11 +739,11 @@ sites:
   - radio::BeatingDelay::wait(core::Quantity<core::ms>)
   - radio_shell::RadioDelay::wait(core::Quantity<core::ms>)
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: radio::RadioService::handle(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
+- caller: radio::RadioService::handle(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
   targets:
   - radio::HealthBox::health() const
   - radio_shell::HeartbeatAlive::beat()
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 368 (Q12c, ForgetCrystal): names follow the command variant that gained ForgetCrystal; the indirect calls are the same as on the ELF of 369; reviewed by hand'
 - caller: radio::RadioTuners::listening() const
   targets:
   - radio::BootLoader::state() const
@@ -768,7 +769,9 @@ sites:
   - radio::FmScanJob::step()
   - radio::FmSpectrumJob::step()
   - radio::SeekJob::step()
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  - radio::AntennaCurveJob::step()
+  - radio::CrystalJob::step()
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 367/368 (Q11 AntennaCurveJob, Q12 CrystalJob): ScanJobSlot now builds these two IScanJob too; reviewed by hand'
 - caller: radio::ScanRunner::cancel()
   targets:
   - radio::DabSpectrumJob::abort()
@@ -778,7 +781,9 @@ sites:
   - radio::FmScanJob::abort()
   - radio::FmSpectrumJob::abort()
   - radio::SeekJob::abort()
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  - radio::AntennaCurveJob::abort()
+  - radio::CrystalJob::abort()
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 367/368 (Q11 AntennaCurveJob, Q12 CrystalJob): ScanJobSlot now builds these two IScanJob too; reviewed by hand'
 - caller: radio::ScanRunner::conclude(radio::ScanStep)
   targets:
   - radio::DabSpectrumJob::tally() const
@@ -788,7 +793,9 @@ sites:
   - radio::FmScanJob::tally() const
   - radio::FmSpectrumJob::tally() const
   - radio::SeekJob::tally() const
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  - radio::AntennaCurveJob::tally() const
+  - radio::CrystalJob::tally() const
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 367/368 (Q11 AntennaCurveJob, Q12 CrystalJob): ScanJobSlot now builds these two IScanJob too; reviewed by hand'
 - caller: radio::ScanRunner::discard()
   targets:
   - radio::DabSpectrumJob::abort()
@@ -798,7 +805,9 @@ sites:
   - radio::FmScanJob::abort()
   - radio::FmSpectrumJob::abort()
   - radio::SeekJob::abort()
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  - radio::AntennaCurveJob::abort()
+  - radio::CrystalJob::abort()
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 367/368 (Q11 AntennaCurveJob, Q12 CrystalJob): ScanJobSlot now builds these two IScanJob too; reviewed by hand'
 - caller: radio::ScanRunner::start(radio::ScanRequest const&)::{lambda()#1}::operator()() const
   targets:
   - radio::ScanJobSlot::make(radio::ScanRequest const&)
@@ -832,10 +841,10 @@ sites:
   targets:
   - boot_shell::ClockAdapter::now() const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: radio_api::TunerControlAdapter::run(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&, core::Point<core::ms, core::BootOrigin>)
+- caller: radio_api::TunerControlAdapter::run(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&, core::Point<core::ms, core::BootOrigin>)
   targets:
-  - radio_shell::RadioMailbox::submit(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&, core::Point<core::ms, core::BootOrigin>)
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  - radio_shell::RadioMailbox::submit(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&, core::Point<core::ms, core::BootOrigin>)
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 368 (Q12c, ForgetCrystal): names follow the command variant that gained ForgetCrystal; the indirect calls are the same as on the ELF of 369; reviewed by hand'
 - caller: radio_api::TunerControlAdapter::viewOf(radio::RadioHealth const&) const
   targets:
   - non-virtual thunk to radio::ScanBox::report() const
@@ -866,18 +875,18 @@ sites:
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: radio_shell::RadioTask::answer(radio_shell::TakenCommand const&)
   targets:
-  - radio::IRadioActivities::beforeCommand(radio::RadioService&, std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
-  - radio::RadioActivities::beforeCommand(radio::RadioService&, std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  - radio::IRadioActivities::beforeCommand(radio::RadioService&, std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
+  - radio::RadioActivities::beforeCommand(radio::RadioService&, std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 368 (Q12c, ForgetCrystal): names follow the command variant that gained ForgetCrystal; the indirect calls are the same as on the ELF of 369; reviewed by hand'
 - caller: radio_shell::RadioTask::dueIn() const
   targets:
   - boot_shell::ClockAdapter::now() const
   - radio::RadioActivities::nextDue() const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: radio_shell::RadioTask::execute(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
+- caller: radio_shell::RadioTask::execute(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
   targets:
   - radio::RadioActivities::afterCommand(radio::RadioService&)
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 368 (Q12c, ForgetCrystal): names follow the command variant that gained ForgetCrystal; the indirect calls are the same as on the ELF of 369; reviewed by hand'
 - caller: radio_shell::RadioTask::refresh()
   targets:
   - boot_shell::ClockAdapter::now() const
@@ -1631,13 +1640,13 @@ sites:
   targets:
   - non-virtual thunk to radio::ScanBox::copyFm(unsigned int, std::span<std::optional<radio::FoundFm>, 4294967295u>) const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: radio::RadioActivities::beforeCommand(radio::RadioService&, std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
+- caller: radio::RadioActivities::beforeCommand(radio::RadioService&, std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
   targets:
   - radio::FollowController::isBusy() const
-  - radio::FollowController::prepareFor(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
+  - radio::FollowController::prepareFor(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
   - radio::IFollowingWork::isBusy() const
-  - radio::IFollowingWork::prepareFor(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  - radio::IFollowingWork::prepareFor(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&)
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 368 (Q12c, ForgetCrystal): names follow the command variant that gained ForgetCrystal; the indirect calls are the same as on the ELF of 369; reviewed by hand'
 - caller: radio::RadioActivities::run(radio::RadioService&, radio::IFollowingWork&)
   targets:
   - radio::FollowController::follow(radio::Listening const&)
@@ -1757,10 +1766,10 @@ sites:
   targets:
   - radio_shell::IdfRadioSignals::waitReply(radio_shell::ReplySlot, core::Quantity<core::ms>)
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: radio_shell::RadioMailbox::submit(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&, core::Point<core::ms, core::BootOrigin>)
+- caller: radio_shell::RadioMailbox::submit(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&, core::Point<core::ms, core::BootOrigin>)
   targets:
   - radio_shell::IdfRadioSignals::raiseWork()
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 368 (Q12c, ForgetCrystal): names follow the command variant that gained ForgetCrystal; the indirect calls are the same as on the ELF of 369; reviewed by hand'
 - caller: radio_shell::U3ImageFile::read(core::Point<core::bytes, radio::StoreOrigin>, std::span<unsigned char, 4294967295u>) const
   targets:
   - storage::FsFileReader::readAt(storage::FileName const&, core::Quantity<core::bytes>, std::span<unsigned char, 4294967295u>) const
@@ -2374,10 +2383,10 @@ sites:
   targets:
   - non-virtual thunk to radio::ScanBox::report() const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: radio_api::ScanCall::send(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&, core::Point<core::ms, core::BootOrigin>)
+- caller: radio_api::ScanCall::send(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&, core::Point<core::ms, core::BootOrigin>)
   targets:
-  - radio_shell::RadioMailbox::submit(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&, core::Point<core::ms, core::BootOrigin>)
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  - radio_shell::RadioMailbox::submit(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&, core::Point<core::ms, core::BootOrigin>)
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 368 (Q12c, ForgetCrystal): names follow the command variant that gained ForgetCrystal; the indirect calls are the same as on the ELF of 369; reviewed by hand'
 - caller: radio_health::MirroredHealth::health() const
   targets:
   - non-virtual thunk to radio_shell::ImageMirror::outcome() const
@@ -2704,7 +2713,8 @@ sites:
   - api::TunerSeekEndpoint::refusal(boot::HttpRequest const&) const
   - api::WifiScanEndpoint::refusal(boot::HttpRequest const&) const
   - composition::NotComposedLongEndpoint::refusal(boot::HttpRequest const&) const
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  - api::CrystalCalibrationEndpoint::refusal(boot::HttpRequest const&) const
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 368 (Q12, xtal-calibrate): main/api_wiring.cpp now composes CrystalCalibrationEndpoint among the long routes; reviewed by hand'
 - caller: net_shell::SlideRoute::onRequest(boot_shell::IEspHttpExchange&)
   targets:
   - api::HttpCommandGate::verdict(commands::CommandId) const
@@ -2887,7 +2897,9 @@ sites:
   - bt1058::BtPairEndpoint::handle(boot::HttpRequest const&)
   - bt1058::BtStatusEndpoint::handle(boot::HttpRequest const&)
   - composition::NotComposedEndpoint::handle(boot::HttpRequest const&)
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  - api::CalibrationJobEndpoint::handle(boot::HttpRequest const&)
+  - api::JobCommandEndpoint::handle(boot::HttpRequest const&)
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 367/368 (Q11 curve, Q12 crystal job routes): the two new boot::IEndpoint implementations added to keep the list of every implementation complete; reviewed by hand'
 - caller: api::LevelsEndpoint::handle(boot::HttpRequest const&)
   targets:
   - dsp_ports::LevelMetersAdapter::levels() const
@@ -5463,6 +5475,263 @@ sites:
   - cfree
   - wifi_malloc
   note: g_osi_funcs_p entries, read from g_wifi_osi_funcs in the ELF at offsets 360, 176
+- caller: radio::PostBootConfigurator::apply(radio::RunningApplication const&, radio::BootDeadline const&)
+  targets:
+  - radio::VaractorResolver::dabLine() const
+  note: 'PR 367 (Q11d, varactor line): dab_ is an IVaractorSource; of its two implementations only VaractorResolver (main/radio_stores.hpp) is linked, ConstantVaractor is used by the host tests only; reviewed by hand'
+- caller: radio::AntennaCurveJob::AntennaCurveJob(radio::ScanContext const&, radio::ScanRequest const&)
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  note: 'PR 367 (Q11f, AntennaCurveJob): context.clock is a core::IMonotonicClock, whose only implementation is boot_shell::ClockAdapter; reviewed by hand'
+- caller: radio::CrystalJob::CrystalJob(radio::ScanContext const&, radio::CrystalJobParts const&, radio::ScanRequest const&)
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  note: 'PR 368 (Q12a, CrystalJob): context.clock is a core::IMonotonicClock, whose only implementation is boot_shell::ClockAdapter; reviewed by hand'
+- caller: radio::CrystalFactory::run()
+  targets:
+  - radio_shell::NvsXtalStore::erase()
+  note: 'PR 368 (Q12c, ForgetCrystal): store_ is a radio::IXtalStore, whose only implementation is radio_shell::NvsXtalStore; reviewed by hand'
+- caller: radio::StationTurns::turn()
+  targets:
+  - radio::BeatingDelay::wait(core::Quantity<core::ms>)
+  - radio_shell::RadioDelay::wait(core::Quantity<core::ms>)
+  note: 'PR 368 (Q12a, StationTurns): delay_ is a radio::IDelay, whose implementations are BeatingDelay (the one the scan context passes) and RadioDelay; reviewed by hand'
+- caller: radio::StationTurns::read()
+  targets:
+  - radio::BeatingDelay::wait(core::Quantity<core::ms>)
+  - radio_shell::RadioDelay::wait(core::Quantity<core::ms>)
+  note: 'PR 368 (Q12a, StationTurns): delay_ is a radio::IDelay, whose implementations are BeatingDelay (the one the scan context passes) and RadioDelay; desk_ is a concrete RadioDesk; reviewed by hand'
+- caller: radio::VaractorResolver::resolve() const
+  targets:
+  - radio_shell::NvsVaractorStore::read() const
+  note: 'PR 367 (Q11d, varactor line): store_ is a radio::IVaractorStore, whose only implementation is radio_shell::NvsVaractorStore; reviewed by hand'
+- caller: radio::AntennaCurveJob::step()
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  note: 'PR 367 (Q11f, AntennaCurveJob): the only indirect call is context_.clock.now(), and the only core::IMonotonicClock is boot_shell::ClockAdapter; reviewed by hand'
+- caller: radio::AntennaCurveJob::meanRssi()
+  targets:
+  - radio::BeatingDelay::wait(core::Quantity<core::ms>)
+  - radio_shell::RadioDelay::wait(core::Quantity<core::ms>)
+  note: 'PR 367 (Q11f, AntennaCurveJob): context_.delay is a radio::IDelay, whose implementations are BeatingDelay (the one the scan context passes) and RadioDelay; reviewed by hand'
+- caller: radio::CrystalJob::step()
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  note: 'PR 368 (Q12a, CrystalJob): the only indirect call is context_.clock.now(), and the only core::IMonotonicClock is boot_shell::ClockAdapter; reviewed by hand'
+- caller: api::CalibrationJobEndpoint::read(boot::HttpRequest const&) const
+  targets:
+  - api::AntennaCurveJob::read[abi:cxx11]() const
+  - api::CrystalJobRoute::read[abi:cxx11]() const
+  note: 'PR 367/368 (Q11 curve, Q12 crystal job routes): job_ is an api::ICalibrationJob, whose only implementations are api::AntennaCurveJob and api::CrystalJobRoute; reviewed by hand'
+- caller: api::CalibrationJobEndpoint::start(boot::HttpRequest const&)
+  targets:
+  - api::AntennaCurveJob::start(std::basic_string_view<char, std::char_traits<char> >)
+  - api::CrystalJobRoute::start(std::basic_string_view<char, std::char_traits<char> >)
+  note: 'PR 367/368 (Q11 curve, Q12 crystal job routes): job_ is an api::ICalibrationJob, whose only implementations are api::AntennaCurveJob and api::CrystalJobRoute; reviewed by hand'
+- caller: api::JobCommandEndpoint::handle(boot::HttpRequest const&)
+  targets:
+  - api::CurveCommand::run[abi:cxx11]()
+  - api::CrystalCommand::run[abi:cxx11]()
+  note: 'PR 367/368 (Q11 curve, Q12 crystal job routes): command_ is an api::IJobCommand, whose only implementations are api::CurveCommand and api::CrystalCommand; reviewed by hand'
+- caller: api::(anonymous namespace)::writeRefusal(boot::HttpRequest const&, api::JobRouteParts const&)
+  targets:
+  - non-virtual thunk to boot::OtaActivitySink::inProgress() const
+  - recovery_shell::FlashBusyState::inProgress() const
+  note: 'PR 367/368 (Q11 curve, Q12 crystal job routes): parts.update is a boot::IOtaState, whose implementations are OtaActivitySink (through its thunk) and FlashBusyState; reviewed by hand'
+- caller: api::CrystalCommand::run[abi:cxx11]()
+  targets:
+  - composition::LateCrystalJob::cancel()
+  - composition::LateCrystalJob::factory()
+  - radio_api::CrystalJobAdapter::cancel()
+  - radio_api::CrystalJobAdapter::factory()
+  note: 'PR 368 (Q12, crystal job routes): the calls are port_.cancel() and port_.factory(); port_ is an api::ICrystalJob, whose implementations are composition::LateCrystalJob (the one wired) and radio_api::CrystalJobAdapter (the one it forwards to); reviewed by hand'
+- caller: api::CurveCommand::run[abi:cxx11]()
+  targets:
+  - composition::LateAntennaCurve::cancel()
+  - composition::LateAntennaCurve::apply()
+  - composition::LateAntennaCurve::factory()
+  - radio_api::AntennaCurveAdapter::cancel()
+  - radio_api::AntennaCurveAdapter::apply()
+  - radio_api::AntennaCurveAdapter::factory()
+  note: 'PR 367 (Q11, curve routes): the calls are port_.cancel(), apply() and factory(); port_ is an api::IAntennaCurve, whose implementations are composition::LateAntennaCurve (the one wired) and radio_api::AntennaCurveAdapter (the one it forwards to); reviewed by hand'
+- caller: api::CrystalJobRoute::start(std::basic_string_view<char, std::char_traits<char> >)
+  targets:
+  - composition::LateCrystalJob::start(api::CrystalJobRequest const&)
+  - radio_api::CrystalJobAdapter::start(api::CrystalJobRequest const&)
+  note: 'PR 368 (Q12, crystal job routes): port_ is an api::ICrystalJob, whose implementations are composition::LateCrystalJob (the one wired) and radio_api::CrystalJobAdapter (the one it forwards to); reviewed by hand'
+- caller: api::AntennaCurveJob::start(std::basic_string_view<char, std::char_traits<char> >)
+  targets:
+  - composition::LateAntennaCurve::start(api::CurveChannels const&)
+  - radio_api::AntennaCurveAdapter::start(api::CurveChannels const&)
+  note: 'PR 367 (Q11, curve routes): port_ is an api::IAntennaCurve, whose implementations are composition::LateAntennaCurve (the one wired) and radio_api::AntennaCurveAdapter (the one it forwards to); reviewed by hand'
+- caller: api::CrystalJobRoute::read[abi:cxx11]() const
+  targets:
+  - composition::LateCrystalJob::snapshot() const
+  - radio_api::CrystalJobAdapter::snapshot() const
+  note: 'PR 368 (Q12, crystal job routes): port_ is an api::ICrystalJob, whose implementations are composition::LateCrystalJob (the one wired) and radio_api::CrystalJobAdapter (the one it forwards to); reviewed by hand'
+- caller: api::AntennaCurveJob::read[abi:cxx11]() const
+  targets:
+  - composition::LateAntennaCurve::snapshot() const
+  - radio_api::AntennaCurveAdapter::snapshot() const
+  note: 'PR 367 (Q11, curve routes): port_ is an api::IAntennaCurve, whose implementations are composition::LateAntennaCurve (the one wired) and radio_api::AntennaCurveAdapter (the one it forwards to); reviewed by hand'
+- caller: auto std::expected<api::CrystalJobView, api::JobFailure>::transform<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (&)(api::CrystalJobView const&)>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (&)(api::CrystalJobView const&)) &&
+  targets:
+  - api::serializeCrystalJob[abi:cxx11](api::CrystalJobView const&)
+  note: 'PR 368 (Q12, crystal job routes): the function given to transform; the only call with this type is CrystalJobRoute::read, which passes serializeCrystalJob; reviewed by hand'
+- caller: auto std::expected<api::CrystalInUseView, api::JobFailure>::transform<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (&)(api::CrystalInUseView const&)>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (&)(api::CrystalInUseView const&)) &&
+  targets:
+  - api::serializeCrystalInUse[abi:cxx11](api::CrystalInUseView const&)
+  note: 'PR 368 (Q12, crystal job routes): the function given to transform; the only call with this type is CrystalCommand::run, which passes serializeCrystalInUse; reviewed by hand'
+- caller: auto std::expected<api::CurveJobView, api::JobFailure>::transform<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (&)(api::CurveJobView const&)>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (&)(api::CurveJobView const&)) &&
+  targets:
+  - api::serializeCurve[abi:cxx11](api::CurveJobView const&)
+  note: 'PR 367 (Q11, curve routes): the function given to transform; the only call with this type is api::AntennaCurveJob::read, which passes serializeCurve; reviewed by hand'
+- caller: auto std::expected<api::VaractorInUseView, api::JobFailure>::transform<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (&)(api::VaractorInUseView const&)>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (&)(api::VaractorInUseView const&)) &&
+  targets:
+  - api::serializeInUse[abi:cxx11](api::VaractorInUseView const&)
+  note: 'PR 367 (Q11, curve routes): the function given to transform; the only calls with this type are the apply and factory of CurveCommand::run, which both pass serializeInUse; reviewed by hand'
+- caller: radio_api::CrystalJobAdapter::factory()
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  - radio_shell::RadioMailbox::submit(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&, core::Point<core::ms, core::BootOrigin>)
+  note: 'PR 368 (Q12, crystal job adapter): ports_.clock is a core::IMonotonicClock (only boot_shell::ClockAdapter) and ports_.queue an IRadioCommandQueue (only radio_shell::RadioMailbox), which takes the ForgetCrystal; reviewed by hand'
+- caller: auto std::expected<std::variant<radio::CrystalProposal, radio::ApplyReport, radio::ResolvedCrystal>, radio::XtalError>::transform_error<api::JobFailure (&)(radio::XtalError) noexcept>(api::JobFailure (&)(radio::XtalError) noexcept) const &
+  targets:
+  - radio_api::(anonymous namespace)::forgetFailureOf(radio::XtalError)
+  note: 'PR 368 (Q12, crystal job adapter): the function given to transform_error; the only call with this type is CrystalJobAdapter::factory, which passes forgetFailureOf (CalibrationControlAdapter maps to CalibrationFailure, another type); reviewed by hand'
+- caller: radio_api::CrystalJobAdapter::cancel()
+  targets:
+  - non-virtual thunk to radio::ScanBox::report() const
+  note: 'PR 368 (Q12, crystal job adapter): scans.source() is the radio::IScanSource of the ScanCall, whose only implementation is radio::ScanBox (second base, through its thunk); ScanCall::cancel is a direct call; reviewed by hand'
+- caller: radio_api::CrystalJobAdapter::start(api::CrystalJobRequest const&)
+  targets:
+  - composition::RadioAnalogState::analogOn() const
+  note: 'PR 368 (Q12, crystal job adapter): ports_.analog is a radio::IAnalogState, whose only implementation is composition::RadioAnalogState; reviewed by hand'
+- caller: radio_api::CrystalJobAdapter::snapshot() const
+  targets:
+  - non-virtual thunk to radio::ScanBox::report() const
+  note: 'PR 368 (Q12, crystal job adapter): scans.source() is the radio::IScanSource of the ScanCall, whose only implementation is radio::ScanBox (second base, through its thunk); the findings and the settings are concrete classes; reviewed by hand'
+- caller: auto std::expected<void, api::PortFailure>::transform_error<api::JobFailure (&)(api::PortFailure) noexcept>(api::JobFailure (&)(api::PortFailure) noexcept) &&
+  targets:
+  - radio_api::jobFailureOf(api::PortFailure)
+  note: 'PR 367/368 (Q11 curve, Q12 crystal adapters): the function given to transform_error; the four calls with this type (start and cancel of AntennaCurveAdapter and CrystalJobAdapter) all pass radio_api::jobFailureOf; reviewed by hand'
+- caller: radio_api::ScanCall::cancel(core::Quantity<core::ms>)
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  note: 'PR 367 (Q11, ScanCall::cancel): ports_.clock is a core::IMonotonicClock, whose only implementation is boot_shell::ClockAdapter; send is a direct call; reviewed by hand'
+- caller: radio_api::ScanCall::launch(radio::ScanRequest const&, core::Quantity<core::ms>)
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  note: 'PR 367 (Q11, ScanCall::launch): ports_.clock is a core::IMonotonicClock, whose only implementation is boot_shell::ClockAdapter; send is a direct call; reviewed by hand'
+- caller: radio_api::AntennaCurveAdapter::factory()
+  targets:
+  - radio_shell::NvsVaractorStore::erase()
+  note: 'PR 367 (Q11, curve adapter): store_ is a radio::IVaractorStore, whose only implementation is radio_shell::NvsVaractorStore; the resolver is a concrete member; reviewed by hand'
+- caller: radio_api::AntennaCurveAdapter::apply()
+  targets:
+  - non-virtual thunk to radio::ScanBox::report() const
+  - radio_shell::NvsVaractorStore::save(radio::VaractorLine const&)
+  note: 'PR 367 (Q11, curve adapter): source.report() on the radio::IScanSource (only radio::ScanBox, through its thunk) and store_.save() on the radio::IVaractorStore (only radio_shell::NvsVaractorStore); reviewed by hand'
+- caller: auto std::expected<radio::CurveFit, radio::CurveError>::transform_error<api::CurveError (&)(radio::CurveError) noexcept>(api::CurveError (&)(radio::CurveError) noexcept) &&
+  targets:
+  - radio_api::(anonymous namespace)::errorOf(radio::CurveError)
+  note: 'PR 367 (Q11, curve adapter): the function given to transform_error; the only call with this type is in curve_view_map.cpp, which passes errorOf; reviewed by hand'
+- caller: radio_api::curvePointsOf(radio::IScanSource const&)
+  targets:
+  - non-virtual thunk to radio::ScanBox::copyPoints(unsigned int, std::span<std::optional<radio::SpectrumPoint>, 4294967295u>) const
+  note: 'PR 367 (Q11, curve adapter): source.copyPoints() on the radio::IScanSource, whose only implementation is radio::ScanBox (second base, through its thunk); reviewed by hand'
+- caller: radio_api::AntennaCurveAdapter::cancel()
+  targets:
+  - non-virtual thunk to radio::ScanBox::report() const
+  note: 'PR 367 (Q11, curve adapter): scans.source() is the radio::IScanSource of the ScanCall, whose only implementation is radio::ScanBox (second base, through its thunk); ScanCall::cancel is a direct call; reviewed by hand'
+- caller: radio_api::AntennaCurveAdapter::start(api::CurveChannels const&)
+  targets:
+  - composition::RadioAnalogState::analogOn() const
+  note: 'PR 367 (Q11, curve adapter): analog_ is a radio::IAnalogState, whose only implementation is composition::RadioAnalogState; reviewed by hand'
+- caller: radio_api::AntennaCurveAdapter::snapshot() const
+  targets:
+  - non-virtual thunk to radio::ScanBox::report() const
+  note: 'PR 367 (Q11, curve adapter): scans.source() is the radio::IScanSource of the ScanCall, whose only implementation is radio::ScanBox (second base, through its thunk); the resolver is a concrete member; reviewed by hand'
+- caller: composition::LateCrystalJob::cancel()
+  targets:
+  - composition::LateCrystalJob::cancel()
+  - radio_api::CrystalJobAdapter::cancel()
+  note: 'PR 368 (Q12, crystal job adapter): job_ is an api::ICrystalJob, whose implementations are LateCrystalJob and radio_api::CrystalJobAdapter; reviewed by hand'
+- caller: composition::LateCrystalJob::factory()
+  targets:
+  - composition::LateCrystalJob::factory()
+  - radio_api::CrystalJobAdapter::factory()
+  note: 'PR 368 (Q12, crystal job adapter): job_ is an api::ICrystalJob, whose implementations are LateCrystalJob and radio_api::CrystalJobAdapter; reviewed by hand'
+- caller: composition::LateCrystalJob::snapshot() const
+  targets:
+  - composition::LateCrystalJob::snapshot() const
+  - radio_api::CrystalJobAdapter::snapshot() const
+  note: 'PR 368 (Q12, crystal job adapter): job_ is an api::ICrystalJob, whose implementations are LateCrystalJob and radio_api::CrystalJobAdapter; reviewed by hand'
+- caller: composition::LateCrystalJob::start(api::CrystalJobRequest const&)
+  targets:
+  - composition::LateCrystalJob::start(api::CrystalJobRequest const&)
+  - radio_api::CrystalJobAdapter::start(api::CrystalJobRequest const&)
+  note: 'PR 368 (Q12, crystal job adapter): job_ is an api::ICrystalJob, whose implementations are LateCrystalJob and radio_api::CrystalJobAdapter; reviewed by hand'
+- caller: composition::LateAntennaCurve::apply()
+  targets:
+  - composition::LateAntennaCurve::apply()
+  - radio_api::AntennaCurveAdapter::apply()
+  note: 'PR 367 (Q11, curve adapter): curve_ is an api::IAntennaCurve, whose implementations are LateAntennaCurve and radio_api::AntennaCurveAdapter; reviewed by hand'
+- caller: composition::LateAntennaCurve::cancel()
+  targets:
+  - composition::LateAntennaCurve::cancel()
+  - radio_api::AntennaCurveAdapter::cancel()
+  note: 'PR 367 (Q11, curve adapter): curve_ is an api::IAntennaCurve, whose implementations are LateAntennaCurve and radio_api::AntennaCurveAdapter; reviewed by hand'
+- caller: composition::LateAntennaCurve::factory()
+  targets:
+  - composition::LateAntennaCurve::factory()
+  - radio_api::AntennaCurveAdapter::factory()
+  note: 'PR 367 (Q11, curve adapter): curve_ is an api::IAntennaCurve, whose implementations are LateAntennaCurve and radio_api::AntennaCurveAdapter; reviewed by hand'
+- caller: composition::LateAntennaCurve::snapshot() const
+  targets:
+  - composition::LateAntennaCurve::snapshot() const
+  - radio_api::AntennaCurveAdapter::snapshot() const
+  note: 'PR 367 (Q11, curve adapter): curve_ is an api::IAntennaCurve, whose implementations are LateAntennaCurve and radio_api::AntennaCurveAdapter; reviewed by hand'
+- caller: composition::LateAntennaCurve::start(api::CurveChannels const&)
+  targets:
+  - composition::LateAntennaCurve::start(api::CurveChannels const&)
+  - radio_api::AntennaCurveAdapter::start(api::CurveChannels const&)
+  note: 'PR 367 (Q11, curve adapter): curve_ is an api::IAntennaCurve, whose implementations are LateAntennaCurve and radio_api::AntennaCurveAdapter; reviewed by hand'
+- caller: api::CrystalCalibrationEndpoint::changeOf(boot::HttpRequest const&) const
+  targets:
+  - non-virtual thunk to boot::OtaActivitySink::inProgress() const
+  - recovery_shell::FlashBusyState::inProgress() const
+  note: 'PR 368 (Q12, xtal-calibrate): update_ is a boot::IOtaState, whose implementations are OtaActivitySink (through its thunk) and FlashBusyState; refusalOf and parseCrystalChange are direct calls; reviewed by hand'
+- caller: api::CrystalCalibrationEndpoint::complete(boot::HttpRequest const&)
+  targets:
+  - composition::LateRadioCalibration::applyCrystal(api::CrystalChange const&, core::Quantity<core::ms>)
+  - radio_api::CalibrationControlAdapter::applyCrystal(api::CrystalChange const&, core::Quantity<core::ms>)
+  note: 'PR 368 (Q12, xtal-calibrate): port_ is an api::IRadioCalibration, whose implementations are composition::LateRadioCalibration (the one wired) and radio_api::CalibrationControlAdapter; reviewed by hand'
+- caller: radio_api::CalibrationControlAdapter::run(std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal> const&, core::Quantity<core::ms>)
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  - radio_shell::RadioMailbox::submit(std::variant<radio::command::Boot, radio::command::TuneFm, radio::command::TuneDab, radio::command::LoadServices, radio::command::StartService, radio::command::StopService, radio::command::Refresh, radio::command::Shutdown, std::variant<radio::command::MeasureCrystal, radio::command::ApplyCrystal, radio::command::ForgetCrystal>, radio::command::StartScan, radio::command::CancelScan, radio::command::AdvanceScan> const&, core::Point<core::ms, core::BootOrigin>)
+  note: 'PR 368 (Q12, xtal-calibrate): ports_.clock is a core::IMonotonicClock (only boot_shell::ClockAdapter) and ports_.queue an IRadioCommandQueue (only radio_shell::RadioMailbox); reviewed by hand'
+- caller: radio_api::CalibrationControlAdapter::confirmed(radio::command::ApplyCrystal const&) const
+  targets:
+  - composition::RadioAnalogState::analogOn() const
+  - composition::RadioAnalogState::powerCycles() const
+  - non-virtual thunk to radio::ScanBox::report() const
+  - radio_api::CrystalJobProposal::confirms(radio::command::ApplyCrystal const&) const
+  note: 'PR 368 (Q12, xtal-calibrate): ports_.analog is a radio::IAnalogState (only composition::RadioAnalogState), ports_.scans a radio::IScanSource (only radio::ScanBox, through its thunk), ports_.job an ICrystalJobProposal (only radio_api::CrystalJobProposal); memory_ is a concrete member; reviewed by hand'
+- caller: auto std::expected<std::variant<radio::CrystalProposal, radio::ApplyReport, radio::ResolvedCrystal>, radio::XtalError>::transform_error<api::CalibrationFailure (&)(radio::XtalError) noexcept>(api::CalibrationFailure (&)(radio::XtalError) noexcept) const &
+  targets:
+  - radio_api::calibrationFailureOf(radio::XtalError)
+  note: 'PR 368 (Q12, xtal-calibrate): the function given to transform_error; the only call with this type is CalibrationControlAdapter::run, which passes calibrationFailureOf; reviewed by hand'
+- caller: composition::LateRadioCalibration::applyCrystal(api::CrystalChange const&, core::Quantity<core::ms>)
+  targets:
+  - composition::LateRadioCalibration::applyCrystal(api::CrystalChange const&, core::Quantity<core::ms>)
+  - radio_api::CalibrationControlAdapter::applyCrystal(api::CrystalChange const&, core::Quantity<core::ms>)
+  note: 'PR 368 (Q12, xtal-calibrate): port_ is an api::IRadioCalibration, whose implementations are LateRadioCalibration and radio_api::CalibrationControlAdapter; reviewed by hand'
+- caller: radio_api::CrystalJobProposal::confirms(radio::command::ApplyCrystal const&) const
+  targets:
+  - non-virtual thunk to radio::ScanBox::report() const
+  note: 'PR 368 (Q12, CrystalJobProposal): sources_.scans is a radio::IScanSource, whose only implementation is radio::ScanBox (through its thunk); the findings and the settings are concrete classes; reviewed by hand'
 task_sites:
   console_log:
   - caller: _write_r
@@ -5774,6 +6043,9 @@ bounded:
 - bytes: 128
   function: __nedf2
   note: 'libgcc arithmetic in ROM: leaf routine, size declared'
+- bytes: 128
+  function: __popcountdi2
+  note: 'PR 367 (Q11, DabChannelSet::count): libgcc arithmetic in ROM (esp32s31.rom.libgcc.ld), the 64-bit twin of __popcountsi2: leaf routine, size declared as for the other libgcc routines; reviewed by hand'
 - bytes: 128
   function: __popcountsi2
   note: 'libgcc arithmetic in ROM: leaf routine, size declared'
@@ -6369,6 +6641,36 @@ recursion:
 - depth: 16
   function: void std::__stable_sort_adaptive_resize<__gnu_cxx::__normal_iterator<unsigned char*, std::span<unsigned char, 4294967295u>::__iter_tag>, unsigned char*, int, __gnu_cxx::__ops::_Iter_comp_iter<std::ranges::__detail::__make_comp_proj<radio::NameOrder::plan(radio::IScanSource const&)::{lambda(unsigned char, unsigned char)#1}, std::identity>(radio::NameOrder::plan(radio::IScanSource const&)::{lambda(unsigned char, unsigned char)#1}&, std::identity&)::{lambda(auto:1&&, auto:2&&)#1}> >(__gnu_cxx::__normal_iterator<unsigned char*, std::span<unsigned char, 4294967295u>::__iter_tag>, __gnu_cxx::__normal_iterator<unsigned char*, std::span<unsigned char, 4294967295u>::__iter_tag>, unsigned char*, int, __gnu_cxx::__ops::_Iter_comp_iter<std::ranges::__detail::__make_comp_proj<radio::NameOrder::plan(radio::IScanSource const&)::{lambda(unsigned char, unsigned char)#1}, std::identity>(radio::NameOrder::plan(radio::IScanSource const&)::{lambda(unsigned char, unsigned char)#1}&, std::identity&)::{lambda(auto:1&&, auto:2&&)#1}>)
   note: 'std::stable_sort: merge depth log2(n), n < 65536'
+- depth: 2
+  function: composition::LateCrystalJob::cancel()
+  note: 'PR 368 (Q12, LateCrystalJob): the late port forwards only to the port given to attach(), which main/radio_wiring.cpp sets to radio_api::CrystalJobAdapter, never to a late port: the cycle is there only because the table lists every implementation, and it nests once; reviewed by hand'
+- depth: 2
+  function: composition::LateCrystalJob::factory()
+  note: 'PR 368 (Q12, LateCrystalJob): the late port forwards only to the port given to attach(), which main/radio_wiring.cpp sets to radio_api::CrystalJobAdapter, never to a late port: the cycle is there only because the table lists every implementation, and it nests once; reviewed by hand'
+- depth: 2
+  function: composition::LateCrystalJob::snapshot() const
+  note: 'PR 368 (Q12, LateCrystalJob): the late port forwards only to the port given to attach(), which main/radio_wiring.cpp sets to radio_api::CrystalJobAdapter, never to a late port: the cycle is there only because the table lists every implementation, and it nests once; reviewed by hand'
+- depth: 2
+  function: composition::LateCrystalJob::start(api::CrystalJobRequest const&)
+  note: 'PR 368 (Q12, LateCrystalJob): the late port forwards only to the port given to attach(), which main/radio_wiring.cpp sets to radio_api::CrystalJobAdapter, never to a late port: the cycle is there only because the table lists every implementation, and it nests once; reviewed by hand'
+- depth: 2
+  function: composition::LateAntennaCurve::apply()
+  note: 'PR 367 (Q11, LateAntennaCurve): the late port forwards only to the port given to attach(), which main/radio_wiring.cpp sets to radio_api::AntennaCurveAdapter, never to a late port: the cycle is there only because the table lists every implementation, and it nests once; reviewed by hand'
+- depth: 2
+  function: composition::LateAntennaCurve::cancel()
+  note: 'PR 367 (Q11, LateAntennaCurve): the late port forwards only to the port given to attach(), which main/radio_wiring.cpp sets to radio_api::AntennaCurveAdapter, never to a late port: the cycle is there only because the table lists every implementation, and it nests once; reviewed by hand'
+- depth: 2
+  function: composition::LateAntennaCurve::factory()
+  note: 'PR 367 (Q11, LateAntennaCurve): the late port forwards only to the port given to attach(), which main/radio_wiring.cpp sets to radio_api::AntennaCurveAdapter, never to a late port: the cycle is there only because the table lists every implementation, and it nests once; reviewed by hand'
+- depth: 2
+  function: composition::LateAntennaCurve::snapshot() const
+  note: 'PR 367 (Q11, LateAntennaCurve): the late port forwards only to the port given to attach(), which main/radio_wiring.cpp sets to radio_api::AntennaCurveAdapter, never to a late port: the cycle is there only because the table lists every implementation, and it nests once; reviewed by hand'
+- depth: 2
+  function: composition::LateAntennaCurve::start(api::CurveChannels const&)
+  note: 'PR 367 (Q11, LateAntennaCurve): the late port forwards only to the port given to attach(), which main/radio_wiring.cpp sets to radio_api::AntennaCurveAdapter, never to a late port: the cycle is there only because the table lists every implementation, and it nests once; reviewed by hand'
+- depth: 2
+  function: composition::LateRadioCalibration::applyCrystal(api::CrystalChange const&, core::Quantity<core::ms>)
+  note: 'PR 368 (Q12, LateRadioCalibration): the late port forwards only to the port given to attach(), which main/radio_wiring.cpp sets to radio_api::CalibrationControlAdapter (RadioStack::calibration()), never to a late port: the cycle is there only because the table lists every implementation, and it nests once; reviewed by hand'
 dynamic:
 - bytes: 32
   function: s_i2c_start_end_command
