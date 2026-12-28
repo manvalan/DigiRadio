@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBD7-EBBB-5E06-FCB9
+// uses-cert: stamp-file GOLD 7342-B1C1-D490-C1F8
 /// @file
 /// What a seek or a scan is asked and how it stands.
 #pragma once
@@ -86,8 +86,15 @@ struct ScanLimitRange {
 /// Most entries or channels a search examines.
 using ScanStepLimit = core::Bounded<std::uint8_t, ScanLimitRange>;
 
+/// What a calibration job works on.
+// uses-cert: stamp GOLD 8EFD-41A5-01E0-8DE5
+struct JobTargets {
+    /// The channels of an AntennaCurve.
+    DabChannelSet channels{};
+};
+
 /// A valid request.
-// uses-cert: stamp GOLD 57E0-3D63-B02C-C123
+// uses-cert: stamp GOLD 252B-6454-61CE-8EEE
 struct ScanRequest {
     /// What to do.
     ScanKind kind{ScanKind::Full};
@@ -101,8 +108,8 @@ struct ScanRequest {
     ScanStepLimit limit{ScanStepLimit::fixed(kScanDefaultFmSteps)};
     /// Time the job may take.
     core::Delay<core::ms> budget{0};
-    /// The channels of an AntennaCurve.
-    DabChannelSet channels{};
+    /// What a calibration job works on.
+    JobTargets targets{};
 };
 
 /// The end of the time of a job.

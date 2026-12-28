@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8D9-36E9-BF9B-E346
+// uses-cert: stamp-file GOLD 9789-BFF4-C835-7177
 /// @file
 /// The curve port over a fake queue, the real scan data and a fake record.
 
@@ -95,7 +95,7 @@ constexpr radio::ScanOutcome kRadioFailure{
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7272-FEAD-153B-5D6A
+// uses-cert: stamp GOLD FE79-35E5-2BF1-5391
 TEST(AntennaCurveAdapter, StartsTheDefaultChannelsWithTheBudgetOfACurve)
 {
     Rig rig;
@@ -106,17 +106,17 @@ TEST(AntennaCurveAdapter, StartsTheDefaultChannelsWithTheBudgetOfACurve)
     EXPECT_EQ(request.kind, ScanKind::AntennaCurve);
     EXPECT_EQ(request.band, radio::Band::Dab);
     EXPECT_EQ(request.budget, radio_api::kCurveLimits.budget);
-    EXPECT_EQ(request.channels, setOf({"6D", "10C", "10D", "12A"}));
+    EXPECT_EQ(request.targets.channels, setOf({"6D", "10C", "10D", "12A"}));
 }
 
-// uses-cert: stamp GOLD 942F-37CF-B685-18C6
+// uses-cert: stamp GOLD CC33-13D2-CE5D-5720
 TEST(AntennaCurveAdapter, StartsTheChannelsNamed)
 {
     Rig rig;
 
     ASSERT_TRUE(rig.adapter.start({{"12A", "5A"}}));
 
-    EXPECT_EQ(rig.started().channels, setOf({"5A", "12A"}));
+    EXPECT_EQ(rig.started().targets.channels, setOf({"5A", "12A"}));
 }
 
 // uses-cert: stamp GOLD 505D-1414-1235-7193

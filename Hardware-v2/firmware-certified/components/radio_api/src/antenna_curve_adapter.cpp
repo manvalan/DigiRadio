@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18FB-C580-02A7-AFAE
+// uses-cert: stamp-file GOLD 0EBF-5BF5-7A41-BFD0
 /// @file
 /// The curve port over the queue of the radio task.
 
@@ -45,7 +45,7 @@ AntennaCurveAdapter::snapshot() const
                        resolver_.resolve());
 }
 
-// uses-cert: stamp GOLD 75F0-D405-C0DA-29A8
+// uses-cert: stamp GOLD 5E28-1920-3BA6-EF3C
 std::expected<void, api::JobFailure> AntennaCurveAdapter::start(
     const api::CurveChannels& channels)
 {
@@ -58,7 +58,7 @@ std::expected<void, api::JobFailure> AntennaCurveAdapter::start(
                 .launch({.kind = radio::ScanKind::AntennaCurve,
                          .band = radio::Band::Dab,
                          .budget = kCurveLimits.budget,
-                         .channels = set},
+                         .targets = {.channels = set}},
                         kCurveLimits.route)
                 .transform_error(jobFailureOf);
         });

@@ -24,7 +24,7 @@ struct CurveAdapterPorts {
 /// Implements the curve port over the scan slot of the radio task. Reads
 /// come from the published data only; a proposal lives in that data, so
 /// only one of this boot is ever applied. It never powers the analog side.
-// uses-cert: stamp GOLD 47FE-436B-5961-0BB3
+// uses-cert: stamp GOLD D297-C9F2-6B2B-DFD1
 class AntennaCurveAdapter final : public api::IAntennaCurve {
 public:
     /// Over the ports.

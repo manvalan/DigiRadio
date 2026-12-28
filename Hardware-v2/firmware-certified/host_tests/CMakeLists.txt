@@ -1617,6 +1617,7 @@ add_library(radio_core
   ../components/radio_core/src/band_switch.cpp
   ../components/radio_core/src/radio_hardware.cpp
   ../components/radio_core/src/radio_desk.cpp
+  ../components/radio_core/src/station_turns.cpp
   ../components/radio_core/src/offset_sampler.cpp
   ../components/radio_core/src/crystal_measurement.cpp
   ../components/radio_core/src/crystal_apply.cpp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1192-58C9-4C68-5048
+// uses-cert: stamp-file GOLD 0863-1A07-3749-A1E1
 /// @file
 /// Host tests of the curve of the DAB antenna on the chip of the rig.
 
@@ -20,7 +20,7 @@ namespace {
 using radio::ScanState;
 
 /// A rig that listens to the middle FM station, with the antenna on air.
-// uses-cert: stamp GOLD 91AA-2CE9-D2AF-7659
+// uses-cert: stamp GOLD 984F-EED6-84F6-F82F
 struct Rig : radio_test::ScanServiceRig {
     // uses-cert: stamp GOLD 4F3B-986A-CB46-FF17
     Rig()
@@ -38,14 +38,14 @@ struct Rig : radio_test::ScanServiceRig {
     }
 
     /// The curve of 6D and 12A.
-    // uses-cert: stamp GOLD 9806-8E49-7C8D-BAB1
+    // uses-cert: stamp GOLD 930D-5C4D-E222-F2D7
     static radio::ScanRequest curveRequest()
     {
         radio::ScanRequest request{.kind = radio::ScanKind::AntennaCurve,
                                    .band = radio::Band::Dab};
-        request.channels.add(
+        request.targets.channels.add(
             *radio::DabChannel::fromIndex(radio_test::kChannel6D));
-        request.channels.add(
+        request.targets.channels.add(
             *radio::DabChannel::fromIndex(radio_test::kChannel12A));
         return request;
     }

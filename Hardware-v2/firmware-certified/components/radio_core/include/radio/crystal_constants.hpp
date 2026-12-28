@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 016D-18AB-2A9F-CED0
+// uses-cert: stamp-file GOLD B2DA-4F92-1557-0981
 /// @file
 /// Limits and factory values of the crystal of the Si4684. This file holds
 /// values only.
@@ -67,6 +67,13 @@ constexpr core::Delay<core::ms> kSamplePeriod{300};
 
 /// Time the chip is left to settle after the tune (legacy v1 script).
 constexpr core::Delay<core::ms> kSettleTime{1000};
+
+/// The settle waited in slices, one a turn, so that a job on the radio task
+/// lets the commands in: a cancel waits at most a slice.
+constexpr std::int32_t kSettleSlices = 4;
+constexpr core::Delay<core::ms> kSettleSlice{250};
+static_assert(kSettleSlice * kSettleSlices == kSettleTime,
+              "the slices add up to the settle time");
 
 /// Good readings needed, and how many are dropped at each end.
 constexpr std::size_t kMinGoodSamples = 16;

@@ -29,7 +29,7 @@ struct CurveCursor {
 /// published as a point. One point a turn. A refused command skips its
 /// point (ScanSkips); a chip out of reach ends the job. The runner mutes
 /// the radio and gives back what played; the job changes no property.
-// uses-cert: stamp GOLD D7F3-AF79-B27C-B6F8
+// uses-cert: stamp GOLD 0ACB-888B-E751-D148
 class AntennaCurveJob final : public IScanJob {
 public:
     /// The context must outlive the job.

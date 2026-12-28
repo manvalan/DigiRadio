@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7369-1801-A415-B6B6
+// uses-cert: stamp-file GOLD C67C-0D36-E21F-83FC
 /// @file
 /// The curve of the DAB antenna.
 
@@ -29,13 +29,14 @@ SpectrumPoint curvePoint(DabChannel channel, AntennaCapacitor capacitor,
 
 }  // namespace
 
-// uses-cert: stamp GOLD D4D5-23FD-5F79-BC8B
+// uses-cert: stamp GOLD 97E0-AE72-D4E1-E8F5
 AntennaCurveJob::AntennaCurveJob(const ScanContext& context,
                                  const ScanRequest& request) noexcept
     : context_(context),
       budget_{context.clock.now() + request.budget},
-      channels_(request.channels),
-      channelCount_(std::min(request.channels.count(), kCurveMaxChannels))
+      channels_(request.targets.channels),
+      channelCount_(
+          std::min(request.targets.channels.count(), kCurveMaxChannels))
 {
 }
 
