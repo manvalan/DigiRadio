@@ -34,6 +34,23 @@ SOURCES = [('U5_sw', 'L4', 'Net-(U5-L1)'), ('U11_sw', 'L6', 'Net-(U11-L1)'),
            ('SPDIF', 'U13', '/AudioDomain/SPDIFOUT')]
 
 
+# bus sources (one run covers them all by reciprocity): name, driver-side
+# ref whose pad on the net locates the port, net
+# Adjacent bus traces (0.2 mm) cannot be resolved on the 0.5 mm grid, so
+# nets that run side by side go in different runs (groups 1 and 2).
+BUS_SOURCES = {
+    '1': [('USB_Dp', 'U2', 'USB_D+'), ('SPI_SCLK', 'R49', 'SPI_SCLK'),
+          ('I2C_SCL', 'U2', 'I2C_SCL'),
+          ('I2S_BT_BCLK', 'R37', 'I2S_BT_BCLK'),
+          ('I2S_ESP_BCLK', 'R41', 'I2S_ESP32_BCLK'),
+          ('I2S_RADIO_BCLK', 'R42', 'I2S_RADIO_IN_BCLK')],
+    '2': [('USB_Dm', 'U2', 'USB_D-'), ('SPI_MOSI', 'R45', 'SPI_MOSI'),
+          ('FLASH_SCLK', 'R55', '/Esp32-S31/M_SPI_SCLK'),
+          ('I2C_SDA', 'U2', 'I2C_SDA'),
+          ('I2S_BT_LRCLK', 'R36', 'I2S_BT_LRCLK')]}
+SPDIF_NETS = {'/AudioDomain/SPDIFOUT', 'Net-(J5-VIN)'}
+
+
 def snap(v):
     return round(v / G) * G
 
@@ -198,9 +215,16 @@ def add_split_cable(CSX, FDTD, metal, ports, usb):
 
 
 def build(path, outdir, steps, dry, extra_lines=None, usb=None,
-          post_only=False):
+          post_only=False, buses=None):
     bd = read_board(path)
     nets = closure_nets(bd)
+    sources = list(SOURCES)
+    if buses:
+        nets |= {n for _, _, n in BUS_SOURCES[buses]}
+        sources += BUS_SOURCES[buses]
+        if buses == '2':
+            nets -= SPDIF_NETS
+            sources = [q for q in sources if q[0] != 'SPDIF']
     CSX = ContinuousStructure()
     FDTD = openEMS(NrTS=steps, EndCriteria=1e-3)
     f0, fc = 165e6, 165e6
@@ -346,7 +370,7 @@ def build(path, outdir, steps, dry, extra_lines=None, usb=None,
         add_split_cable(CSX, FDTD, metal, ports, usb)
     # source ports: pad of the noisy net to the In1 GND plane below
     n = 3
-    for name, ref, net in SOURCES:
+    for name, ref, net in sources:
         cand = [p for p in bd['fps'].get(ref, {'pads': []})['pads']
                 if p['net'] == net]
         if not cand:
@@ -420,6 +444,8 @@ if __name__ == '__main__':
     ap.add_argument('out')
     ap.add_argument('--steps', type=int, default=400000)
     ap.add_argument('--dry', action='store_true')
+    ap.add_argument('--buses', choices=['1', '2'], default=None,
+                    help='add USB/SPI/I2C/I2S bus ports, group 1 or 2')
     ap.add_argument('--post', action='store_true',
                     help='only post-process existing probe files')
     ap.add_argument('--usb', default=None,
@@ -427,4 +453,5 @@ if __name__ == '__main__':
     a = ap.parse_args()
     a.out = os.path.abspath(a.out)
     build(a.pcb, a.out, a.steps, a.dry,
-          usb=a.usb.split(',') if a.usb else None, post_only=a.post)
+          usb=a.usb.split(',') if a.usb else None, post_only=a.post,
+          buses=a.buses)

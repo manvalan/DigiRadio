@@ -11,3 +11,8 @@ Esempio (filtro USB v2.1: ACP3225-102 su VBUS/GND, BLM18HE152 sullo schermo):
 
 `--dry` costruisce solo il modello. Serve openEMS con i moduli Python, numpy, shapely, matplotlib.
 Risultati e resoconti: cartella di progetto emissioni/simulazione.
+
+Bus (USB, SPI, I2C, I2S): due gruppi, perché le piste affiancate a 0,2 mm non si
+separano sulla griglia di 0,5 mm. `--buses 1` (D+, SPI_SCLK, I2C_SCL, BCLK di BT, ESP32
+e radio, con S/PDIF) e `--buses 2` (D-, SPI_MOSI, SCLK della flash, I2C_SDA, LRCLK BT,
+senza S/PDIF). `check_bus.py <pcb> <gruppo>` elenca le reti troppo vicine.
