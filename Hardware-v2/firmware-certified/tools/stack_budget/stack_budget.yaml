@@ -1,12 +1,16 @@
 # Stack budget of the firmware tasks (K5), checked by stack_budget.py on
 # the release ELF of every PR.
 #
-# margin_bytes: kept free on every stack for what the call graph of the
-# ELF cannot see: the context the interrupts and the scheduler save on the
-# task stack, the inline assembly of FreeRTOS and the frames of the ROM
-# routines declared by hand in stack_budget_indirect.yaml. 4 KB is the
-# margin of the R-DAB proof (scansione-completa-correzione.md, K5).
-margin_bytes: 4096
+# margin_percent: the share of every task's stack kept free for what the
+# call graph of the ELF cannot see: the context the interrupts and the
+# scheduler save on the task stack, the inline assembly of FreeRTOS and the
+# frames of the ROM routines declared by hand in
+# stack_budget_indirect.yaml. The margin is a share of the stack, not a
+# fixed number of bytes: the fixed 4096 B of the R-DAB proof
+# (scansione-completa-correzione.md) took half or more of the smaller
+# stacks. 25% keeps 2 KB of an 8 KB stack and 4 KB of a 16 KB one.
+# Decision of the Architetto (K5, 28/12).
+margin_percent: 25
 
 # Every task: its name, its entry functions in the ELF (demangled, "*"
 # stands for any text) and the source constant that gives its stack to

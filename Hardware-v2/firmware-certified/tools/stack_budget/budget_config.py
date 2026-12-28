@@ -1,8 +1,8 @@
-# uses-cert: stamp-file GOLD DB72-F34B-E101-F236
+# uses-cert: stamp-file GOLD 5C55-8133-5E79-9AB1
 """The two hand-written files of the check: the tasks with their roots and
-the margin (stack_budget.yaml), and the table of the indirect calls,
-the functions of a declared size and the bounded recursions
-(stack_budget_indirect.yaml). The stack of each task is read from the
+the share of each stack kept as margin (stack_budget.yaml), and the table
+of the indirect calls, the functions of a declared size and the bounded
+recursions (stack_budget_indirect.yaml). The stack of each task is read from the
 constant that the firmware passes to the system, never copied here."""
 
 import re
@@ -30,14 +30,22 @@ class TaskBudget(NamedTuple):
     stack: int
 
 
-# uses-cert: stamp GOLD E794-D952-965A-C6A3
+# uses-cert: stamp GOLD CF8F-AA4A-CBD8-99E4
 class Budget(NamedTuple):
-    """The margin kept free on every stack, the tasks and the summaries,
-    measured first."""
+    """The share of every stack kept free (in percent), the tasks and the
+    summaries, measured first."""
 
-    margin: int
+    margin_percent: int
     tasks: tuple
     summaries: tuple = ()
+
+    # uses-cert: stamp GOLD 9C29-CE39-6425-EF96
+    def margin(self, task):
+        """Bytes kept free on the task's stack: the declared share of it.
+        A summary has no stack of its own and keeps nothing."""
+        if task.stack is None:
+            return 0
+        return task.stack * self.margin_percent // const.PERCENT
 
 
 # uses-cert: stamp GOLD 16FC-F1C7-8F9A-56AB

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 5A15-C9C7-89BB-0F4F
+# uses-cert: stamp-file GOLD 4626-5003-509F-FB3E
 """Tests of the stack budget check on a synthetic disassembly."""
 
 import sys
@@ -15,12 +15,11 @@ import budget_samples as samples  # noqa: E402
 import stack_budget  # noqa: E402
 
 
-# uses-cert: stamp GOLD 633E-1284-BAC8-40AB
-def _outcome(text, loaded):
+# uses-cert: stamp GOLD 9F7F-2661-D471-AB8F
+def _outcome(text, loaded, stack=samples.STACK):
     """The outcome of the sample task on a disassembly and a table."""
-    task = budget_config.TaskBudget(samples.TASK, (samples.ROOT,),
-                                    samples.STACK)
-    budget = budget_config.Budget(samples.MARGIN, (task,))
+    task = budget_config.TaskBudget(samples.TASK, (samples.ROOT,), stack)
+    budget = budget_config.Budget(samples.MARGIN_PERCENT, (task,))
     table = budget_config.indirect_table(loaded)
     (outcome,) = stack_budget.check(text.splitlines(), budget, table)
     return outcome
@@ -32,7 +31,7 @@ def _kinds(outcome):
     return {problem.kind for problem in outcome.problems}
 
 
-# uses-cert: stamp GOLD 85A8-9C06-055F-2896
+# uses-cert: stamp GOLD 4304-88BA-02A2-1CC5
 class StackBudgetTest(unittest.TestCase):
     """The check passes the good text and fails each damage."""
 
@@ -85,6 +84,27 @@ class StackBudgetTest(unittest.TestCase):
             source.write_text(samples.STACK_SOURCE, encoding="utf-8")
             found = budget_config.stack_bytes(folder, samples.STACK_ENTRY)
         self.assertEqual(found, samples.STACK_VALUE)
+
+    # uses-cert: stamp GOLD 8146-A32B-8CB4-054E
+    def test_margin_is_a_share_of_the_stack(self):
+        """An 8 KB stack keeps a quarter of it free, not a fixed 4 KB."""
+        outcome = _outcome(samples.DISASSEMBLY, samples.INDIRECT,
+                           samples.LARGE_STACK)
+        self.assertEqual(outcome.margin, samples.LARGE_MARGIN)
+        self.assertEqual(outcome.spare(), samples.LARGE_STACK
+                         - samples.LARGE_MARGIN - samples.DEEPEST)
+
+    # uses-cert: stamp GOLD DF15-48C8-FF07-E34B
+    def test_budget_file_declares_the_share(self):
+        """The budget file gives the margin as a share of each stack."""
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, samples.STACK_FILE).write_text(
+                samples.STACK_SOURCE, encoding="utf-8")
+            budget_file = Path(folder, samples.BUDGET_FILE)
+            budget_file.write_text(samples.BUDGET_TEXT, encoding="utf-8")
+            budget = budget_config.load_budget(budget_file, folder)
+        (task,) = budget.tasks
+        self.assertEqual(budget.margin(task), samples.STACK_VALUE_MARGIN)
 
 
 if __name__ == "__main__":

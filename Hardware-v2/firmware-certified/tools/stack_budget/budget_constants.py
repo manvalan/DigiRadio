@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 41EC-CD7A-9653-522C
+# uses-cert: stamp-file GOLD A513-7AE5-F049-E54B
 """Values of the stack budget check (K5): the shapes of the objdump lines,
 the instructions that move the stack pointer or leave the function, and
 the texts of the report. Values only, no function."""
@@ -48,7 +48,9 @@ PROJECT_FROM_TOOLS = "../.."
 STACK_CONSTANT = r"\b{name}\b[^;=]*?(?:=\s*|\{{)\s*(\d+)"
 
 # Keys of the two YAML files.
-KEY_MARGIN = "margin_bytes"
+KEY_MARGIN = "margin_percent"
+# The margin is declared in hundredths of each stack.
+PERCENT = 100
 KEY_TASKS = "tasks"
 KEY_NAME = "name"
 KEY_ROOTS = "roots"

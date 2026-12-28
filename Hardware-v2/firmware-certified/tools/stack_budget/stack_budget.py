@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 60FC-7A3E-D6BA-2D93
+# uses-cert: stamp-file GOLD A90A-D3C1-8083-042D
 """Stack budget of the firmware tasks (K5), read from the release ELF.
 
 For every task of stack_budget.yaml the check follows the calls from the
@@ -6,9 +6,9 @@ task's entry functions, takes each function's frame from its prologue
 (addi sp,sp,-N or cm.push), resolves the indirect calls with the
 hand-written table stack_budget_indirect.yaml and adds the frames of the
 deepest chain. The task passes when that chain fits in its stack minus
-the declared margin. An indirect call without an entry, a frame of
-unknown size, a ROM symbol without a declared size or a recursion
-without a declared depth fails the task.
+the margin, a declared share of that stack. An indirect call without an
+entry, a frame of unknown size, a ROM symbol without a declared size or a
+recursion without a declared depth fails the task.
 
 Usage: stack_budget.py --elf FILE [--objdump TOOL]
        stack_budget.py --disassembly FILE   (text of objdump -d -C)
@@ -134,18 +134,18 @@ def measure(program, table, task):
     return _measured(graph, _Times(resolver, graph), roots)
 
 
-# uses-cert: stamp GOLD 51E1-B19C-7C96-E9C8
+# uses-cert: stamp GOLD 7EFB-FEFB-0AF4-075C
 class _Run(NamedTuple):
     """What every task of one check is measured against."""
 
     program: object
     table: object
-    margin: int
+    budget: object
 
-    # uses-cert: stamp GOLD BFA2-032E-2C30-80C5
+    # uses-cert: stamp GOLD 7CB1-3CA3-90B2-93C9
     def outcome(self, task):
         """The outcome of one task."""
-        return Outcome(task, self.margin,
+        return Outcome(task, self.budget.margin(task),
                        *measure(self.program, self.table, task))
 
 
@@ -159,11 +159,11 @@ def _summarized(table, summaries):
     return table._replace(bounded=bounded)
 
 
-# uses-cert: stamp GOLD 2F9D-96EC-7540-4D72
+# uses-cert: stamp GOLD 6AD6-9F1B-0537-9044
 def check(lines, budget, table):
     """Measures the summaries, then every task of the budget, on the
     disassembly lines."""
-    run = _Run(Program(read_functions(lines)), table, budget.margin)
+    run = _Run(Program(read_functions(lines)), table, budget)
     summaries = tuple(run.outcome(task) for task in budget.summaries)
     run = run._replace(table=_summarized(table, summaries))
     return summaries + tuple(run.outcome(task) for task in budget.tasks)

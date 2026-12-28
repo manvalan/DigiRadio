@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 3BC8-6462-1ACF-D481
+# uses-cert: stamp-file GOLD 8DD0-8C7C-DA7E-2C76
 """A synthetic objdump -d -C text for the stack budget tests, and the
 ways it is damaged. Values only, no function."""
 
@@ -39,11 +39,15 @@ HANDLER_CALLS_BACK = (
     "40000034:\t2039                \tjal\t40000010 <worker>\n"
     "40000036:\t8082                \tret\n")
 
-# The task, its stack and the margin kept free on it.
+# The task, its stack and the share of it kept free as the margin.
 TASK = "sample_task"
 ROOT = "task_entry"
 STACK = 1024
-MARGIN = 256
+MARGIN_PERCENT = 25
+
+# A stack of 8 KB keeps a quarter free: 2 KB, not the old fixed 4 KB.
+LARGE_STACK = 8192
+LARGE_MARGIN = 2048
 
 # Deepest chain of the good text: entry, worker and handler.
 DEEPEST = 112
@@ -62,3 +66,15 @@ STACK_SOURCE = "constexpr std::uint32_t kSampleStackBytes = 6144;\n"
 STACK_FILE = "sample_constants.hpp"
 STACK_ENTRY = {"file": STACK_FILE, "constant": "kSampleStackBytes"}
 STACK_VALUE = 6144
+
+# A budget file that keeps a quarter of the sample stack free, and the
+# margin it gives on that stack.
+BUDGET_FILE = "sample_budget.yaml"
+BUDGET_TEXT = """\
+margin_percent: 25
+tasks:
+  - name: sample_task
+    roots: ["task_entry"]
+    stack: {file: sample_constants.hpp, constant: kSampleStackBytes}
+"""
+STACK_VALUE_MARGIN = 1536
