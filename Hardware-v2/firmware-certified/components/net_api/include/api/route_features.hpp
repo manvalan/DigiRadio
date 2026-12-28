@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD2D-C65C-F2BA-BCAF
+// uses-cert: stamp-file GOLD 7D87-F522-6F11-5FB1
 /// @file
 /// The feature each route table stands for, and the features the composition
 /// registered, so that a client learns what the radio serves.
@@ -42,7 +42,8 @@ enum class Feature : std::uint8_t {
     MixerScenes,
     Eq,
     Outputs,
-    Fs
+    Fs,
+    Calibration
 };
 
 /// The name of each feature, indexed by its value.
@@ -50,7 +51,7 @@ constexpr auto kFeatureNames = std::to_array<std::string_view>(
     {"tuner", "stations", "audio", "diag", "analog", "wifi", "system",
      "timer", "clock", "radio_tools", "dsp", "bluetooth", "speaker",
      "page", "update", "battery", "alarms", "electrical", "mixer",
-     "mixer_scenes", "eq", "outputs", "fs"});
+     "mixer_scenes", "eq", "outputs", "fs", "calibration"});
 
 /// Same path and method.
 // uses-cert: stamp GOLD 31B4-EE96-7FF2-1822
@@ -145,6 +146,45 @@ constexpr auto kMixerRoutes =
 constexpr auto kOtherDspRoutes =
     rowsBut<kDspRoutes.size() - kMixerRowCount>(kDspRoutes, isMixerRow);
 
+/// The paths of the calibration guided by the app (Architetto 28/12, F3):
+/// the antenna curve, the crystal job and xtal-calibrate, which applies the
+/// proposal of the job. xtal-measure, which the job replaces, is not one.
+constexpr auto kCalibrationPaths = std::to_array<std::string_view>(
+    {kTunerCurvePath, kTunerCurveCancelPath, kTunerCurveApplyPath,
+     kTunerCurveFactoryPath, kTunerXtalJobPath, kTunerXtalJobCancelPath,
+     kTunerXtalJobFactoryPath, kTunerXtalCalibratePath});
+
+/// True for a row of the calibration guided by the app.
+// uses-cert: stamp GOLD 8268-37AF-3609-65E7
+[[nodiscard]] constexpr bool isCalibrationRow(const ApiRoute& route)
+{
+    return std::ranges::any_of(
+        kCalibrationPaths,
+        [&route](std::string_view path) { return path == route.path; });
+}
+
+/// How many rows of the extended radio table and of the long tuner table
+/// are calibration's.
+constexpr auto kShortCalibrationRowCount =
+    countRows(kRadioRoutes, isCalibrationRow);
+constexpr auto kLongCalibrationRowCount =
+    countRows(kTunerLongRoutes, isCalibrationRow);
+
+/// The routes of the feature "calibration", short ones first.
+constexpr auto kCalibrationRoutes =
+    rowsWhere<kShortCalibrationRowCount + kLongCalibrationRowCount>(
+        joinRows(kRadioRoutes, kTunerLongRoutes), isCalibrationRow);
+
+/// The extended radio routes of the feature "radio_tools".
+constexpr auto kOtherRadioRoutes =
+    rowsBut<kRadioRoutes.size() - kShortCalibrationRowCount>(
+        kRadioRoutes, isCalibrationRow);
+
+/// The long tuner routes of the feature "tuner".
+constexpr auto kOtherTunerLongRoutes =
+    rowsBut<kTunerLongRoutes.size() - kLongCalibrationRowCount>(
+        kTunerLongRoutes, isCalibrationRow);
+
 /// One route table and its feature.
 // uses-cert: stamp GOLD 3C76-51E3-2B70-8D31
 struct RouteGroup {
@@ -154,10 +194,11 @@ struct RouteGroup {
     std::span<const ApiRoute> routes;
 };
 
-/// Every route table; those of Bluetooth and of the DSP are split by
-/// feature.
+/// Every route table; those of Bluetooth, of the DSP, of the extended
+/// radio and of the long tuner routes are split by feature.
 constexpr auto kRouteGroups = std::to_array<RouteGroup>({
     {Feature::Tuner, kTunerRoutes},
+    {Feature::Calibration, kCalibrationRoutes},
     {Feature::Audio, kAudioRoutes},
     {Feature::Stations, kStationRoutes},
     {Feature::Diag, kDiagRoutes},
@@ -170,7 +211,7 @@ constexpr auto kRouteGroups = std::to_array<RouteGroup>({
     {Feature::Electrical, kElectricalRoutes},
     {Feature::Fs, kFsRoutes},
     {Feature::Clock, kClockRoutes},
-    {Feature::RadioTools, kRadioRoutes},
+    {Feature::RadioTools, kOtherRadioRoutes},
     {Feature::Dsp, kOtherDspRoutes},
     {Feature::Mixer, kMixerRoutes},
     {Feature::MixerScenes, kSceneRoutes},
@@ -184,7 +225,7 @@ constexpr auto kRouteGroups = std::to_array<RouteGroup>({
     {Feature::Update, kUpdatePageRoutes},
     {Feature::Wifi, kSetupPageRoutes},
     {Feature::Wifi, kWifiLongRoutes},
-    {Feature::Tuner, kTunerLongRoutes},
+    {Feature::Tuner, kOtherTunerLongRoutes},
 });
 
 /// How many rows of the groups are this one.

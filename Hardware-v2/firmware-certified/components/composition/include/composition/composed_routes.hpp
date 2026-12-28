@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6039-3EB8-BB13-36F5
+// uses-cert: stamp-file GOLD 72FD-659A-D866-516C
 /// @file
 /// The route groups this image composes, for the version route.
 #pragma once
@@ -15,8 +15,11 @@ namespace composition {
 /// battery, safe and version routes are composed: standby is not, and the
 /// app takes a declared group as complete. For the same reason the sleep
 /// timer is "timer" and the alarms, not composed, are a group of their own.
+/// "calibration" is here because all its routes are composed: the antenna
+/// curve, the crystal job and xtal-calibrate (Architetto 28/12, F3).
 constexpr auto kComposedRouteGroups = std::to_array<api::RouteGroup>({
     {api::Feature::Tuner, api::kTunerRoutes},
+    {api::Feature::Calibration, api::kCalibrationRoutes},
     {api::Feature::Stations, api::kStationRoutes},
     {api::Feature::Audio, api::kAudioRoutes},
     {api::Feature::Diag, api::kDiagRoutes},

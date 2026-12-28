@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7392-E4DB-30EF-8332
+// uses-cert: stamp-file GOLD F49E-C210-B385-4D71
 /// @file
 /// The features of the route tables.
 #include <gtest/gtest.h>
@@ -35,6 +35,21 @@ constexpr auto kContract =
          {boot::HttpMethod::Post, "/api/bluetooth/reconnect"},
          {boot::HttpMethod::Post, "/api/bluetooth/disconnect"},
          {boot::HttpMethod::Delete, "/api/bluetooth/speaker"}});
+
+/// The routes of the calibration guided by the app (Architetto 28/12, F3):
+/// the antenna curve, the crystal job and xtal-calibrate.
+constexpr auto kCalibration =
+    std::to_array<std::pair<boot::HttpMethod, std::string_view>>(
+        {{boot::HttpMethod::Get, "/api/tuner/antenna-curve"},
+         {boot::HttpMethod::Post, "/api/tuner/antenna-curve"},
+         {boot::HttpMethod::Post, "/api/tuner/antenna-curve/cancel"},
+         {boot::HttpMethod::Post, "/api/tuner/antenna-curve/apply"},
+         {boot::HttpMethod::Post, "/api/tuner/antenna-curve/factory"},
+         {boot::HttpMethod::Get, "/api/tuner/xtal-job"},
+         {boot::HttpMethod::Post, "/api/tuner/xtal-job"},
+         {boot::HttpMethod::Post, "/api/tuner/xtal-job/cancel"},
+         {boot::HttpMethod::Post, "/api/tuner/xtal-job/factory"},
+         {boot::HttpMethod::Post, "/api/tuner/xtal-calibrate"}});
 
 /// The feature of every group that has this route.
 // uses-cert: stamp GOLD C32A-35FD-9635-3EAE
@@ -83,7 +98,7 @@ TEST(RouteFeatures, AMissingARepeatedOrAForeignRowIsFound)
     EXPECT_FALSE(api::groupsCoverTable(foreign, api::kClockRoutes));
 }
 
-// uses-cert: stamp GOLD CDAA-F4FF-3CCF-F469
+// uses-cert: stamp GOLD 84FA-BDC0-9EEC-1609
 TEST(RouteFeatures, AreListedOnceEachInTheOrderOfTheContract)
 {
     const Names expected{"tuner",  "stations",  "audio",       "diag",
@@ -91,7 +106,8 @@ TEST(RouteFeatures, AreListedOnceEachInTheOrderOfTheContract)
                          "clock",  "radio_tools", "dsp",       "bluetooth",
                          "speaker", "page", "update", "battery",
                          "alarms", "electrical", "mixer",
-                         "mixer_scenes", "eq", "outputs", "fs"};
+                         "mixer_scenes", "eq", "outputs", "fs",
+                         "calibration"};
 
     EXPECT_EQ(featuresOf(api::kRouteGroups), expected);
 }
@@ -204,4 +220,30 @@ TEST(RouteFeatures, NoOtherRouteIsListedAsMixer)
                 << route.path;
         }
     }
+}
+
+// uses-cert: stamp GOLD 8D07-C6F4-FB4E-0888
+TEST(RouteFeatures, TheCalibrationRoutesBelongToCalibrationAlone)
+{
+    EXPECT_EQ(api::kCalibrationRoutes.size(), kCalibration.size());
+    for (const auto& [method, path] : kCalibration) {
+        EXPECT_EQ(featuresServing(method, path),
+                  (std::vector{Feature::Calibration}))
+            << path;
+    }
+}
+
+/// xtal-measure, which the crystal job replaces, stays a tuner route.
+// uses-cert: stamp GOLD C870-1597-3084-73D1
+TEST(RouteFeatures, NoOtherRouteIsListedAsCalibration)
+{
+    std::size_t rows = 0;
+    for (const RouteGroup& group : api::kRouteGroups) {
+        rows += group.feature == Feature::Calibration ? group.routes.size()
+                                                      : 0;
+    }
+    EXPECT_EQ(rows, kCalibration.size());
+    EXPECT_EQ(featuresServing(boot::HttpMethod::Post,
+                              "/api/tuner/xtal-measure"),
+              (std::vector{Feature::Tuner}));
 }
