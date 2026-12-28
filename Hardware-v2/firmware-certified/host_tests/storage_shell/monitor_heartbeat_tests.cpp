@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7EB3-4B38-18A5-4586
+// uses-cert: stamp-file GOLD 83E5-F8EA-6CC0-F1F9
 /// @file
 /// Host tests of the fs task in the heartbeat monitor, also through a whole
 /// format of U3 with every block at its worst.
@@ -71,7 +71,7 @@ TEST(MonitorHeartbeat, KeepsTheFsTaskAliveThroughAWholeSlowFormat)
     EXPECT_GT(rig.library.erases.blocks.size(), 2U);
 }
 
-// uses-cert: stamp GOLD 4E98-91E2-3D28-8022
+// uses-cert: stamp GOLD BB98-E0DE-A7FC-DF1D
 TEST(FsTaskPlan, IsTheIdlePriorityTaskNineThatTheMonitorWatches)
 {
     const boot_shell::PeriodicPlan plan = storage_shell::fsTaskPlan();
@@ -79,7 +79,7 @@ TEST(FsTaskPlan, IsTheIdlePriorityTaskNineThatTheMonitorWatches)
     EXPECT_STREQ(plan.name, "fs");
     EXPECT_EQ(plan.priority, 0U);
     EXPECT_EQ(plan.period, storage::kFsRoundPause);
-    EXPECT_GT(plan.stackWords, 0U);
+    EXPECT_EQ(plan.stackWords, storage_test::kExpectedFsStackBytes);
 }
 
 // uses-cert: stamp GOLD CF32-1EC5-70B4-49F2

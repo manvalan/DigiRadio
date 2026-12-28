@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B085-2BD8-EB3F-7039
+// uses-cert: stamp-file GOLD 150A-E009-8A43-EBB9
 /// @file
 /// IDs, clocks and labels of the U3 hand-over tests. Values only.
 #pragma once
@@ -29,5 +29,8 @@ inline constexpr std::size_t kRawFlashBytes = 4096;
 inline constexpr core::Delay<core::ms> kExpectedFsQueueWait{100};
 /// The longest silence of the fs task: block, yield, wait and pause.
 inline constexpr std::uint32_t kExpectedFsSilenceMs = 4220;
+/// The stack of the fs task, in bytes: its deepest chain with a quarter of
+/// the stack kept free (stack budget K5, decision of 28/12).
+inline constexpr std::uint32_t kExpectedFsStackBytes = 8192;
 
 }  // namespace storage_test

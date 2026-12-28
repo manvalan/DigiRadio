@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E9B-5FB1-A842-2A01
+// uses-cert: stamp-file GOLD CB2C-7980-C2B3-3C5E
 /// @file
 /// Unit conversions of the storage adapters.
 #pragma once
@@ -40,8 +40,9 @@ inline constexpr std::uint32_t kSectorEraseWorstMs = 600;
 /// Name of the fs task in the logs.
 inline constexpr char kFsTaskName[] = "fs";
 /// Stack of the fs task, in bytes in ESP-IDF: the format and the mount of
-/// the library run on it.
-inline constexpr std::uint32_t kFsTaskStackBytes = 6144;
+/// the library run on it. Its deepest chain in the ELF (about 5.1 KB) fits
+/// with a quarter of it kept free (stack budget K5, 28/12).
+inline constexpr std::uint32_t kFsTaskStackBytes = 8192;
 /// Priority of the fs task: the idle one (filesystem.md).
 inline constexpr std::uint32_t kFsTaskPriority = 0;
 /// Jobs the queue of the fs task holds: one format at a time.

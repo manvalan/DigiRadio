@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A465-86AF-2C65-DB70
+// uses-cert: stamp-file GOLD CA80-B83F-3E8C-3FAD
 /// @file
 /// Numbers of the DSP task and of its waits. Values only: no function lives
 /// here.
@@ -18,8 +18,10 @@ constexpr core::Delay<core::ms> kBusyWaitBelow{2};
 /// Name of the DSP task in the logs.
 constexpr char kDspTaskName[] = "dsp_task";
 
-/// Stack of the DSP task; the large blocks are on the heap.
-constexpr core::Size<core::bytes> kDspTaskStack{6144};
+/// Stack of the DSP task; the large blocks are on the heap. Its deepest
+/// chain in the ELF (about 5.2 KB) fits with a quarter of it kept free
+/// (stack budget K5, 28/12).
+constexpr core::Size<core::bytes> kDspTaskStack{8192};
 
 /// Priority of the DSP task: above the confirm and Wi-Fi tasks and BLE, below
 /// the Wi-Fi tasks of the system.

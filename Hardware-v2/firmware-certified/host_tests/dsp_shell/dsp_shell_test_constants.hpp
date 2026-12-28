@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 499F-F834-D06E-2A7F
+// uses-cert: stamp-file GOLD B73C-5167-5206-C4F4
 /// @file
 /// Values the DSP shell tests use.
 #pragma once
@@ -37,7 +37,7 @@ constexpr std::int64_t kLongUptimeMs = 5'000'000'000;
 
 /// The DSP task as the specification gives it.
 constexpr std::string_view kTaskName = "dsp_task";
-constexpr std::uint32_t kTaskStackBytes = 6144;
+constexpr std::uint32_t kTaskStackBytes = 8192;
 constexpr std::uint32_t kTaskPriority = 6;
 constexpr std::uint8_t kTaskCore = 1;
 constexpr std::int64_t kTaskPeriodMs = 50;
