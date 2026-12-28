@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 584E-9A75-C115-E178
+// uses-cert: stamp-file GOLD 8064-1A18-5CB9-216C
 /// @file
 /// The curve bodies.
 
@@ -64,7 +64,7 @@ JsonBuilder pointOf(const CurvePointView& point)
 }
 
 /// The proposal and the bests it was made from.
-// uses-cert: stamp GOLD 1284-755D-2D80-AA97
+// uses-cert: stamp GOLD 469A-505A-11A9-BAA3
 JsonBuilder proposalOf(const CurveProposalView& proposal)
 {
     JsonArrayBuilder bests;
@@ -75,6 +75,8 @@ JsonBuilder proposalOf(const CurveProposalView& proposal)
         bests.addObject(object);
     }
     JsonBuilder object = lineOf(proposal.codes);
+    object.addText(keys::kProposalKind,
+                   wordOf(tokens::kCurveKindWords, proposal.kind));
     object.addArray(keys::kBest, bests);
     return object;
 }

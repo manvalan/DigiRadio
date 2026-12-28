@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BF5-1635-1B28-EBF6
+// uses-cert: stamp-file GOLD C390-0167-9CB0-BA1F
 /// @file
 /// The members and words of the bodies of the antenna curve.
 #pragma once
@@ -16,6 +16,8 @@ inline constexpr std::string_view kRssi = "rssi";
 inline constexpr std::string_view kProposal = "proposal";
 inline constexpr std::string_view kInUse = "in_use";
 inline constexpr std::string_view kBest = "best";
+/// Member of the proposal: "line" or "offset".
+inline constexpr std::string_view kProposalKind = "kind";
 /// Members of a line.
 inline constexpr std::string_view kVarm = "varm";
 inline constexpr std::string_view kVarb = "varb";
@@ -32,6 +34,10 @@ inline constexpr auto kCurveStateWords = std::to_array<std::string_view>(
 inline constexpr auto kCurveErrorWords = std::to_array<std::string_view>(
     {"too_few_channels", "narrow_span", "flat_curve", "out_of_limits",
      "cancelled", "radio", "incomplete"});
+
+/// The words of the kinds of a proposal, in the order of CurveKindView.
+inline constexpr auto kCurveKindWords =
+    std::to_array<std::string_view>({"line", "offset"});
 
 /// The words of the origins, in the order of VaractorOriginView.
 inline constexpr auto kVaractorOriginWords =

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD64-43CB-78DE-4DE2
+// uses-cert: stamp-file GOLD A4BB-8DA1-2B44-C74D
 /// @file
 /// The routes of the antenna curve: the bodies, the gates and the answers.
 
@@ -87,19 +87,20 @@ api::VaractorInUseView factoryInUse()
 }
 
 /// A curve that ended with a proposal.
-// uses-cert: stamp GOLD C301-770B-AA8E-D7FE
+// uses-cert: stamp GOLD 67AC-89CD-B3F3-E951
 api::CurveJobView doneCurve()
 {
     return {.state = api::CurveJobState::Done,
             .progress = core::Ratio<core::percent>{api_test::kAllDone},
             .points = {{"6D", api_test::kPointCap, api_test::kPointRssi}},
             .proposal = api::CurveProposalView{api_test::kSavedLine,
-                                               {{"6D", api_test::kBestCap}}},
+                                               {{"6D", api_test::kBestCap}},
+                                               api::CurveKindView::Line},
             .inUse = factoryInUse()};
 }
 
 /// The widest answer a curve can give.
-// uses-cert: stamp GOLD FA33-3167-C446-BA66
+// uses-cert: stamp GOLD AB25-64E2-9D15-E1EF
 api::CurveJobView worstCurve()
 {
     api::CurveJobView curve{.state = api::CurveJobState::Cancelled,
@@ -107,7 +108,7 @@ api::CurveJobView worstCurve()
                                 api_test::kAllDone}};
     const api::VaractorCodesView widest{api_test::kWidestCode,
                                         api_test::kWidestCode};
-    api::CurveProposalView proposal{widest, {}};
+    api::CurveProposalView proposal{widest, {}, api::CurveKindView::Offset};
     for (std::size_t each = 0; each < api_test::kWorstChannels; ++each) {
         proposal.best.push_back({"10D", api_test::kWidestCap});
         for (std::size_t point = 0;
@@ -167,15 +168,27 @@ TEST(CurveCodec, AnIdleCurveStillTellsTheLineInUse)
               R"("in_use":{"varm":-1879,"varb":454,"origin":"factory"}})");
 }
 
-// uses-cert: stamp GOLD 08AC-B9E8-E38C-6C4C
+// uses-cert: stamp GOLD 935A-8486-BA4D-E6CF
 TEST(CurveCodec, AnEndedCurveCarriesItsProposal)
 {
     EXPECT_EQ(api::serializeCurve(doneCurve()),
               R"({"state":"done","progress":100,"points":[)"
               R"({"channel":"6D","antcap":13,"rssi":41.5}],)"
-              R"("proposal":{"varm":-1500,"varb":380,)"
+              R"("proposal":{"varm":-1500,"varb":380,"kind":"line",)"
               R"("best":[{"channel":"6D","antcap":12}]},)"
               R"("in_use":{"varm":-1879,"varb":454,"origin":"factory"}})");
+}
+
+/// Q11i: channels too close for a slope propose an offset, and say so.
+// uses-cert: stamp GOLD 9AAD-92E5-0ACD-6D23
+TEST(CurveCodec, AnOffsetSaysItsKind)
+{
+    api::CurveJobView curve = doneCurve();
+    curve.proposal->kind = api::CurveKindView::Offset;
+
+    EXPECT_NE(api::serializeCurve(curve).find(
+                  R"("varm":-1500,"varb":380,"kind":"offset","best":)"),
+              std::string::npos);
 }
 
 // uses-cert: stamp GOLD A5B9-0E64-A252-0D5E
