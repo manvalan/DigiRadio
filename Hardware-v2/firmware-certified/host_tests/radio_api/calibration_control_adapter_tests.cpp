@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C62-3948-A0E6-AF77
+// uses-cert: stamp-file GOLD 442F-A111-9358-3976
 /// @file
 /// Host tests of the calibration port over a fake radio queue.
 
@@ -75,14 +75,14 @@ api::CrystalChange accepted()
 }
 
 /// The adapter over the fakes.
-// uses-cert: stamp GOLD 2A3F-6224-DE86-84BD
+// uses-cert: stamp GOLD B99D-B10F-073B-55F5
 struct Rig {
     ScriptedQueue queue;
     StillClock clock;
     radio_test::FakeAnalog analog;
     radio_test::FakeAntennaStore antennas;
-    radio_api::CalibrationControlAdapter adapter{queue, clock, analog,
-                                                 antennas};
+    radio_api::CalibrationControlAdapter adapter{
+        {queue, clock, analog, antennas}};
 
     /// A measure of one station in band.
     // uses-cert: stamp GOLD A7BB-74F6-5AB0-EE84

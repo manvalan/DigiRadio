@@ -359,7 +359,7 @@ struct FrontSeams {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD 342C-F1A3-218C-2A76
+// uses-cert: stamp GOLD 4734-684B-B608-420B
 struct RadioFront {
     /// Over the service and the seams of the board.
     RadioFront(radio::RadioService& service, RadioPace& pace,

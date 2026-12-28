@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D72-5119-7543-C929
+// uses-cert: stamp-file GOLD 8A2D-4731-B842-4E11
 /// @file
 /// The radio behind the calibration port of the HTTP layer.
 #pragma once
@@ -16,19 +16,30 @@
 
 namespace radio_api {
 
+/// What the calibration port is built over. All must outlive it.
+// uses-cert: stamp GOLD AD5A-6D1E-3243-A36C
+struct CalibrationAdapterPorts {
+    /// The way to the radio task.
+    IRadioCommandQueue& queue;
+    /// The clock the budgets are told on.
+    const core::IMonotonicClock& clock;
+    /// Whether the analog side is on, and its power-ons.
+    const radio::IAnalogState& analog;
+    /// The default antenna capacitor of each band.
+    radio::IAntennaCapStore& antennas;
+};
+
 /// Implements api::IRadioCalibration over the radio task: it answers
 /// synchronously within the budget of the command. A command still queued at
 /// its deadline is never carried out. It remembers what the last measure
 /// proposed: a failed measure, a new power-on of the analog side or a stored
 /// application forget it.
-// uses-cert: stamp GOLD 450B-98CF-96BB-FEEF
+// uses-cert: stamp GOLD DCE1-6C80-FB8D-19C4
 class CalibrationControlAdapter final : public api::IRadioCalibration {
 public:
-    /// All must outlive the adapter.
-    CalibrationControlAdapter(IRadioCommandQueue& queue,
-                              const core::IMonotonicClock& clock,
-                              const radio::IAnalogState& analog,
-                              radio::IAntennaCapStore& antennas) noexcept;
+    /// Over the ports.
+    explicit CalibrationControlAdapter(
+        const CalibrationAdapterPorts& ports) noexcept;
 
     /// See the interface.
     [[nodiscard]] std::expected<void, api::PortFailure> saveAntennaCap(
@@ -59,11 +70,8 @@ private:
     run(const radio::command::Calibration& request,
         core::Delay<core::ms> budget);
 
-    IRadioCommandQueue& queue_;
-    const core::IMonotonicClock& clock_;
-    const radio::IAnalogState& analog_;
+    CalibrationAdapterPorts ports_;
     CrystalProposalMemory memory_;
-    radio::IAntennaCapStore& antennas_;
 };
 
 }  // namespace radio_api

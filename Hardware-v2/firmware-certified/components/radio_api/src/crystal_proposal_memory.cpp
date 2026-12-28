@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F883-CE8F-5B91-090D
+// uses-cert: stamp-file GOLD 0B82-F328-B14B-9369
 /// @file
 /// The kept proposal.
 
@@ -21,15 +21,21 @@ void CrystalProposalMemory::forget()
     kept_.reset();
 }
 
-// uses-cert: stamp GOLD 9B71-C3CA-0B7C-306A
+// uses-cert: stamp GOLD EEC8-798E-FBEB-CD01
 bool CrystalProposalMemory::confirms(
     const radio::command::ApplyCrystal& asked, core::PowerEpoch now) const
 {
     const std::lock_guard lock(mutex_);
     return kept_ && kept_->measured == now &&
-           asked.bias == kept_->values.bias &&
-           asked.crystal == kept_->values.crystal &&
-           asked.trim == kept_->values.trim;
+           asksExactly(asked, kept_->values);
+}
+
+// uses-cert: stamp GOLD 412B-7967-F215-1379
+bool asksExactly(const radio::command::ApplyCrystal& asked,
+                 const radio::PowerUpParams& values) noexcept
+{
+    return asked.bias == values.bias && asked.crystal == values.crystal &&
+           asked.trim == values.trim;
 }
 
 }  // namespace radio_api

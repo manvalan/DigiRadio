@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1CE7-4F02-C674-F4A1
+// uses-cert: stamp-file GOLD 8EAC-284F-E852-AADC
 /// @file
 /// The values the last measure proposed, the only ones that may be stored.
 #pragma once
@@ -12,9 +12,13 @@
 
 namespace radio_api {
 
+/// Whether the request gives all three values and they are these.
+[[nodiscard]] bool asksExactly(const radio::command::ApplyCrystal& asked,
+                               const radio::PowerUpParams& values) noexcept;
+
 /// Keeps one proposal with the power-on it was measured in. Safe from any
 /// task. It lives in RAM, so a restart of the board forgets it.
-// uses-cert: stamp GOLD 9779-A267-BF45-5364
+// uses-cert: stamp GOLD C5E8-C4F9-1DE6-9202
 class CrystalProposalMemory {
 public:
     /// Keeps the values measured during this power-on.
