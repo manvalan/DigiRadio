@@ -345,8 +345,13 @@ def build(path, outdir, steps, dry, extra_lines=None, usb=None,
         nle += 1
     report['lumped'] = nle
 
+    # antenna position from the J2 centre pad (J2 moves between revisions)
+    j2 = [p for p in bd['fps']['J2']['pads'] if p['num'] == '1'][0]
+    ay = snap(j2['y'])
+    report['antenna_y'] = ay
     # ground tabs + vias at J2 (antenna) and J1 (USB shell)
-    for (x0, y0, x1, y1) in [(23, 116.5, 27, 122.5), (41.5, 99.5, 50.5, 103)]:
+    for (x0, y0, x1, y1) in [(23, ay - 3, 27, ay + 3),
+                             (41.5, 99.5, 50.5, 103)]:
         metal.AddBox([x0, y0, ZF], [x1, y1, ZF], priority=10)
         metal.AddBox([x0, y0, 0], [x1, y1, 0], priority=10)
         for vx in (x0 + 0.5, x1 - 0.5):
@@ -355,7 +360,7 @@ def build(path, outdir, steps, dry, extra_lines=None, usb=None,
 
     ports = []
     # port 1 = antenna (excited)
-    ax, ay = 23.5, 119.5
+    ax = 23.5
     ports.append(('ANT', FDTD.AddLumpedPort(1, 50, [ax, ay, ZF],
                                             [ax, ay, ZF + 2], 'z', 1.0,
                                             priority=50)))
