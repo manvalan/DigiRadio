@@ -45,7 +45,7 @@ struct RadioTaskParts {
 /// activities follow, before the caller of a command has its reply. The
 /// composition registers the heartbeat and starts run() on a task of its
 /// own, with at least 8 KB of stack.
-// uses-cert: stamp GOLD D0BE-3AE7-5F8C-CBCE
+// uses-cert: stamp GOLD 8ADA-7E4A-550C-F948
 class RadioTask {
 public:
     /// The first step refreshes.

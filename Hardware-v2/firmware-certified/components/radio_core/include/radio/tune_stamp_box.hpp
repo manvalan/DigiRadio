@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 7EA9-628B-3A23-B93F
+// uses-cert: stamp-file GOLD B24B-DC6C-7433-81D5
 /// @file
 /// The last tune as the radio task records it, safe to read from any task.
 #pragma once
 
+#include <cstddef>
 #include <mutex>
 #include <optional>
 
@@ -13,9 +14,11 @@
 
 namespace radio {
 
-/// Keeps the stamp of the last tune that worked (TuneFm, TuneDab). Only the
-/// radio task writes, after each command; any task may read lastTune().
-// uses-cert: stamp GOLD CEC5-EEF3-0C38-7B92
+/// Keeps the stamp of the last tune that worked: a TuneFm or TuneDab, or a
+/// tune the radio made by itself at the end of a scan (SelfTunes). Only
+/// the radio task writes, after each command; any task may read
+/// lastTune().
+// uses-cert: stamp GOLD C523-870F-6B16-E8BA
 class TuneStampBox final : public ITuneSource {
 public:
     /// The clock of the stamps and of their age; it must outlive the box.
@@ -25,13 +28,23 @@ public:
     /// its outcome is a success; leaves the last stamp otherwise.
     void note(const RadioCommand& command, const RadioStatus& outcome);
 
+    /// Stamps a tune of the radio, with the automatic capacitor and the
+    /// instant of now, when their count (RadioPublications::selfTunes) is
+    /// not the one seen last; leaves the last stamp otherwise.
+    void noteSelfTunes(std::size_t count);
+
     /// See the interface.
     [[nodiscard]] std::optional<TuneAge> lastTune() const override;
 
 private:
+    /// Stamps now with this capacitor.
+    void stamp(AntennaCapacitor capacitor);
+
     const core::IMonotonicClock& clock_;
     mutable std::mutex mutex_;
     std::optional<TuneStamp> stamp_{};
+    // Only the radio task reads and writes it.
+    std::size_t selfTunes_ = 0;
 };
 
 }  // namespace radio

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5B7-3E8D-9D6B-1FA9
+// uses-cert: stamp-file GOLD CA68-CE70-6549-5C4F
 /// @file
 /// Host tests of the silence of a scan and of what comes back after it.
 
@@ -46,7 +46,7 @@ struct Rig : radio_test::ScanServiceRig {
     radio_test::FakeDabBand dab;
 };
 
-// uses-cert: stamp GOLD D4DD-F25B-90CB-3F3C
+// uses-cert: stamp GOLD 5B0B-BB7E-F360-1482
 TEST(ScanRestore, mutesAScanAndTunesTheStationBack)
 {
     Rig rig;
@@ -56,6 +56,8 @@ TEST(ScanRestore, mutesAScanAndTunesTheStationBack)
 
     EXPECT_EQ(rig.band.tuned(), radio_test::kMidStation);
     EXPECT_TRUE(rig.silencedAndGaveBack());
+    // R10: the return to the station is a tune the radio made by itself.
+    EXPECT_EQ(rig.base.service.publications().selfTunes, 1U);
 }
 
 // uses-cert: stamp GOLD 7636-D4A1-2DFF-E509
