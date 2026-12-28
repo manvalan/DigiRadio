@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0342-AB92-9045-5BF0
+// uses-cert: stamp-file GOLD 3427-6B77-86B8-C45A
 /// @file
 /// Lines and records of the varactor tests, written by hand from AN851
 /// (Fig. 18, p. 17) and not taken from the code under test.
@@ -34,6 +34,11 @@ constexpr std::int16_t kSteepIntercept = 567;
 /// A sound record of that line: right version and CRC.
 constexpr std::array<std::uint8_t, 9> kSteepRecord{
     0x01, 0x77, 0xF6, 0x37, 0x02, 0xF2, 0x88, 0xEA, 0xC2};
+
+/// The line of board 1 in a record of version 2, with its right CRC-32
+/// (IEEE) of the five bytes, low byte first.
+constexpr std::array<std::uint8_t, 9> kOtherVersionRecord{
+    0x02, 0x5D, 0xFF, 0x2A, 0x00, 0xC7, 0x8B, 0x76, 0x54};
 
 /// Places in the record of the version and of the CRC.
 constexpr std::size_t kRecordVersionAt = 0;

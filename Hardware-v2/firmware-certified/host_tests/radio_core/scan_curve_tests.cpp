@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B31-1480-CD59-1E83
+// uses-cert: stamp-file GOLD A733-C0A1-F27B-18C6
 /// @file
 /// Host tests of the curve of the DAB antenna on the chip of the rig.
 
@@ -89,6 +89,21 @@ std::uint16_t capacitorOfStep(std::size_t step)
 {
     return static_cast<std::uint16_t>(radio_test::kCurveFirstCap +
                                       step * radio_test::kCurveCapStride);
+}
+
+/// Three channels that never answer, then 6D.
+// uses-cert: stamp GOLD 8937-4B67-9AC1-B337
+radio::ScanRequest deafRequest()
+{
+    radio::ScanRequest request{.kind = radio::ScanKind::AntennaCurve,
+                               .band = radio::Band::Dab};
+    const std::array<std::size_t, radio_test::kDeafRequestChannels> channels{
+        radio_test::kDeafChannelA, radio_test::kDeafChannelB,
+        radio_test::kDeafChannelC, radio_test::kChannel6D};
+    for (const std::size_t channel : channels) {
+        request.targets.channels.add(*radio::DabChannel::fromIndex(channel));
+    }
+    return request;
 }
 
 }  // namespace
@@ -184,11 +199,11 @@ TEST(ScanCurve, APersonsTuneStopsIt)
 
 /// A reading the chip refuses is tried again on the next turn: the point
 /// is read and the curve stays whole (Architetto, 28/12 02:55).
-// uses-cert: stamp GOLD DA78-3855-D6CE-5E30
+// uses-cert: stamp GOLD 78DE-E2E9-373B-1C4A
 TEST(ScanCurve, ARefusedPointIsTriedAgain)
 {
     Rig rig;
-    rig.antenna.refuse = radio_test::kRefusedReading;
+    rig.antenna.refuse = {radio_test::kRefusedReading};
     ASSERT_TRUE(rig.start(Rig::curveRequest()));
     rig.runToEnd();
     EXPECT_EQ(rig.report().state, ScanState::Done);
@@ -203,11 +218,11 @@ TEST(ScanCurve, ARefusedPointIsTriedAgain)
 
 /// A point refused twice drops its channel, not the curve: the next
 /// channel is measured whole and the job ends at its last point.
-// uses-cert: stamp GOLD 935E-7D68-C8D7-4DBC
+// uses-cert: stamp GOLD F3CE-85FE-167A-E37E
 TEST(ScanCurve, APointRefusedTwiceDropsItsChannelOnly)
 {
     Rig rig;
-    rig.antenna.deaf = static_cast<std::uint8_t>(radio_test::kChannel6D);
+    rig.antenna.deaf = {static_cast<std::uint8_t>(radio_test::kChannel6D)};
     ASSERT_TRUE(rig.start(Rig::curveRequest()));
     rig.runToEnd();
     EXPECT_EQ(rig.report().state, ScanState::Done);
@@ -222,6 +237,40 @@ TEST(ScanCurve, APointRefusedTwiceDropsItsChannelOnly)
               radio_test::kChannel12A);
     EXPECT_EQ(rig.antenna.tunes.size(),
               2 + radio_test::kCurveStepsPerChannel);
+}
+
+/// The retry is one for each point, not for each channel: a point read
+/// again gives the next refused point of the channel its retry too.
+// uses-cert: stamp GOLD 7D06-878E-700D-7D0A
+TEST(ScanCurve, EachRefusedPointHasItsOwnRetry)
+{
+    Rig rig;
+    rig.antenna.refuse = {radio_test::kRefusedReading,
+                          radio_test::kSecondRefusedReading};
+    ASSERT_TRUE(rig.start(Rig::curveRequest()));
+    rig.runToEnd();
+    EXPECT_EQ(rig.report().state, ScanState::Done);
+    EXPECT_EQ(rig.report().tally.dropped.count(), 0U);
+    EXPECT_EQ(rig.points().size(), 2 * radio_test::kCurveStepsPerChannel);
+    EXPECT_EQ(rig.antenna.tunes.size(),
+              2 * radio_test::kCurveStepsPerChannel + 2);
+}
+
+/// Three channels dropped in a row end the curve: the fourth, which
+/// answers, is never tuned.
+// uses-cert: stamp GOLD 4EE9-173E-4561-F805
+TEST(ScanCurve, ThreeChannelsDroppedInARowEndIt)
+{
+    Rig rig;
+    rig.antenna.deaf = {static_cast<std::uint8_t>(radio_test::kDeafChannelA),
+                        static_cast<std::uint8_t>(radio_test::kDeafChannelB),
+                        static_cast<std::uint8_t>(radio_test::kDeafChannelC)};
+    ASSERT_TRUE(rig.start(deafRequest()));
+    rig.runToEnd();
+    EXPECT_EQ(rig.report().state, ScanState::Failed);
+    EXPECT_EQ(rig.report().tally.dropped.count(), radio_test::kDropsInARow);
+    EXPECT_TRUE(rig.points().empty());
+    EXPECT_EQ(rig.antenna.tunes.size(), 2 * radio_test::kDropsInARow);
 }
 
 /// A chip that stops answering ends the curve.
