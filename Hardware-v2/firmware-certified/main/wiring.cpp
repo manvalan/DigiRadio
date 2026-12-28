@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3868-2BAB-8C6B-5FB4
+// uses-cert: stamp-file GOLD 26B9-D75C-35B3-C02C
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -254,12 +254,12 @@ namespace {
 
 /// The radio ports the playing routes read, over the late ports and the
 /// update state that refuses the writes of the jobs.
-// uses-cert: stamp GOLD F65A-A3FF-8ECF-89B3
+// uses-cert: stamp GOLD 69F9-031E-C849-26E8
 RadioReadPorts readPortsOf(RadioLatePorts& late,
                            const ServicesViews& views) noexcept
 {
-    return RadioReadPorts{late.scan, late.signal, late.curve, late.crystal,
-                          views.system.update};
+    return RadioReadPorts{late.scan,    late.signal,      late.curve,
+                          late.crystal, late.calibration, views.system.update};
 }
 
 }  // namespace

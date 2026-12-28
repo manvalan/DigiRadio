@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C6B-0BC3-8C7D-0382
+// uses-cert: stamp-file GOLD 6DA4-3847-197B-8A90
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -50,7 +50,7 @@ TunerRoutes::TunerRoutes(api::ITunerControl& tuner,
 }
 
 /// The radio routes go through the command gate of the HTTP channel.
-// uses-cert: stamp GOLD 4E99-78A4-B2E6-6401
+// uses-cert: stamp GOLD 34AB-B14A-3BAD-1048
 RadioRoutes::RadioRoutes(const PlayPorts& ports,
                          const api::ICommandGate& gate) noexcept
     : seek(ports.tuner, gate),
@@ -58,7 +58,8 @@ RadioRoutes::RadioRoutes(const PlayPorts& ports,
       bandScan(ports.radio.scan, gate),
       signal(ports.radio.signal, gate),
       curve(ports.radio.curve, {gate, ports.radio.update}),
-      crystal(ports.radio.crystal, {gate, ports.radio.update})
+      crystal(ports.radio.crystal, {gate, ports.radio.update}),
+      xtalCalibrate(ports.radio.calibration, gate, ports.radio.update)
 {
 }
 
@@ -155,7 +156,7 @@ radio_shell::RadioSystemSeams radioSystemOf(Board& board)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6AF0-EFCC-E5DA-9979
+// uses-cert: stamp GOLD 4584-8D99-E926-4BB2
 void startRadio(Board& board)
 {
     RadioSide& radio = board.services.radio;
@@ -167,6 +168,7 @@ void startRadio(Board& board)
     radio.late.signal.attach(radio.stack->readers().signal);
     radio.late.curve.attach(radio.stack->sweeps().curve);
     radio.late.crystal.attach(radio.stack->sweeps().crystal);
+    radio.late.calibration.attach(radio.stack->calibration());
     radio.seams.images.health.bind(radio.stack->health());
     board.web.members.radio.bridge.bind(radio.seams.images.health);
     board.web.members.radio.extra.bindScan(radio.stack->scans());

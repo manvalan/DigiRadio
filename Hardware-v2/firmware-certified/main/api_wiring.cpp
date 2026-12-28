@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5EB-BACC-69DE-AAE5
+// uses-cert: stamp-file GOLD EDF3-1D1C-83F8-131A
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -122,9 +122,10 @@ net_shell::ApiEndpoints routesOf(ApiSide& api)
         .timer = {api.play.sleep, none, none, none}};
 }
 
-/// The long routes: the Wi-Fi scan, the seek, the station search and the
-/// Bluetooth ones are composed, the others are refused as not composed.
-// uses-cert: stamp GOLD 67C2-7CA7-6C4A-E7B2
+/// The long routes: the Wi-Fi scan, the seek, the station search, the band
+/// scan, xtal-calibrate and the Bluetooth ones are composed; xtal-measure,
+/// which the crystal job replaces, is refused as not composed.
+// uses-cert: stamp GOLD 51C8-3C5A-6634-F62D
 net_shell::LongApiParts longPartsOf(ApiSide& api)
 {
     api::ILongEndpoint& none = api.notComposed.longRoute;
@@ -134,7 +135,8 @@ net_shell::LongApiParts longPartsOf(ApiSide& api)
         .deferring = api.longWork.deferring,
         .wifiScan = api.board.system.wifi.scan,
         .radio = {api.play.radio.seek, api.play.radio.stationScan,
-                  api.play.radio.bandScan, none, none},
+                  api.play.radio.bandScan, none,
+                  api.play.radio.xtalCalibrate},
         .bluetooth = {bt.enable, bt.disable, bt.scan, bt.connect,
                       bt.reconnect}};
 }

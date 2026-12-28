@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C73C-1D73-8B34-1D1B
+// uses-cert: stamp-file GOLD 91E2-0908-873B-E8FF
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -19,6 +19,7 @@
 #include "commands/command_dispatcher.hpp"
 #include "api/analog_endpoints.hpp"
 #include "api/antenna_curve_routes.hpp"
+#include "api/calibration_endpoints.hpp"
 #include "api/crystal_job_routes.hpp"
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
@@ -169,7 +170,7 @@ struct TunerRoutes {
 };
 
 /// The radio ports of the routes besides the tuner.
-// uses-cert: stamp GOLD 5947-9B81-1EAB-CE6D
+// uses-cert: stamp GOLD 3411-D6D2-48DD-272F
 struct RadioReadPorts {
     /// The scans.
     api::IRadioScan& scan;
@@ -179,6 +180,8 @@ struct RadioReadPorts {
     api::IAntennaCurve& curve;
     /// The crystal job.
     api::ICrystalJob& crystal;
+    /// The calibrations: xtal-calibrate applies the proposal of the job.
+    api::IRadioCalibration& calibration;
     /// An update under way, which refuses the writes of the jobs.
     const boot::IOtaState& update;
 };
@@ -209,9 +212,9 @@ struct PlayPorts {
     AudioSide& audio, const core::IMonotonicClock& clock) noexcept;
 
 /// The radio routes besides the four of the tuner that are composed: seek,
-/// station search, band scan, signal, the antenna curve and the crystal
-/// job.
-// uses-cert: stamp GOLD 2E1B-D398-9B66-3F5D
+/// station search, band scan, signal, the antenna curve, the crystal job
+/// and xtal-calibrate, which applies its proposal.
+// uses-cert: stamp GOLD 98A4-8D46-2140-C9DF
 struct RadioRoutes {
     /// Builds the routes over the ports and the command gate.
     RadioRoutes(const PlayPorts& ports,
@@ -229,6 +232,8 @@ struct RadioRoutes {
     api::AntennaCurveEndpoints curve;
     /// The routes of the crystal job.
     api::CrystalJobEndpoints crystal;
+    /// POST /api/tuner/xtal-calibrate (Architetto, 28/12 05:45).
+    api::CrystalCalibrationEndpoint xtalCalibrate;
 };
 
 /// What plays: the tuner routes, the long radio routes, the audio profile

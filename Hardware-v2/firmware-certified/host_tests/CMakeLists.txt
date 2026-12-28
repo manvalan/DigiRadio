@@ -4341,6 +4341,7 @@ target_sources(composition PRIVATE
   ../components/composition/src/late_signal_meter.cpp
   ../components/composition/src/late_antenna_curve.cpp
   ../components/composition/src/late_crystal_job.cpp
+  ../components/composition/src/late_radio_calibration.cpp
   ../components/composition/src/radio_ports.cpp)
 target_link_libraries(composition PUBLIC radio_core)
 
@@ -4365,6 +4366,14 @@ target_include_directories(late_crystal_job_tests PRIVATE net_api)
 target_link_libraries(late_crystal_job_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME late_crystal_job_tests COMMAND late_crystal_job_tests)
+
+add_executable(late_radio_calibration_tests
+  composition/late_radio_calibration_tests.cpp)
+target_include_directories(late_radio_calibration_tests PRIVATE net_api)
+target_link_libraries(late_radio_calibration_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME late_radio_calibration_tests
+  COMMAND late_radio_calibration_tests)
 
 # ---- health part bound after its group ----
 target_sources(composition PRIVATE

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B67-EEA0-7DAC-DB2A
+// uses-cert: stamp-file GOLD 6744-2B53-169A-E2A4
 /// @file
 /// The radio side of the services: its IDF seams, its records, the first
 /// copy of its images to U3 and the stack the start builds.
@@ -11,6 +11,7 @@
 #include "boot_shell/idf_nvs_api.hpp"
 #include "composition/late_antenna_curve.hpp"
 #include "composition/late_crystal_job.hpp"
+#include "composition/late_radio_calibration.hpp"
 #include "composition/late_radio_scan.hpp"
 #include "composition/late_signal_meter.hpp"
 #include "composition/late_tuner_control.hpp"
@@ -82,7 +83,7 @@ struct RadioSeamParts {
 
 /// The ports the routes are built over before the start builds the radio;
 /// each answers Unavailable until the start attaches the stack to it.
-// uses-cert: stamp GOLD 59D7-409D-DA10-10C9
+// uses-cert: stamp GOLD F511-6B9F-C6E9-2E5D
 struct RadioLatePorts {
     /// The tuner.
     composition::LateTunerControl tuner;
@@ -94,6 +95,8 @@ struct RadioLatePorts {
     composition::LateAntennaCurve curve;
     /// The crystal job.
     composition::LateCrystalJob crystal;
+    /// The calibrations, for xtal-calibrate.
+    composition::LateRadioCalibration calibration;
 };
 
 /// The radio: its seams, the answers the board gives it, the tuner and scan

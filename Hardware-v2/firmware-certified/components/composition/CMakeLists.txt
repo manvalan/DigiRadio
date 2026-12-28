@@ -8,6 +8,7 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     "src/late_i2c_bus.cpp" "src/late_tuner_control.cpp"
     "src/late_radio_scan.cpp" "src/late_signal_meter.cpp"
     "src/late_antenna_curve.cpp" "src/late_crystal_job.cpp"
+    "src/late_radio_calibration.cpp"
     "src/late_health_part.cpp"
     "src/safe_network_status_adapter.cpp"
     "src/site_read_job.cpp" "src/site_read_periodic.cpp"
