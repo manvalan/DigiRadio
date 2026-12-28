@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D70-A5BD-3ACB-5CBD
+// uses-cert: stamp-file GOLD E5BD-4F5E-45DD-24D9
 /// @file
 /// The calibration bodies of the app contract.
 
@@ -134,8 +134,9 @@ auto settingOf(const JsonObject& body, std::string_view name)
         });
 }
 
-/// The three values of a body that must hold them all.
-// uses-cert: stamp GOLD 377A-6A67-8DB9-B3E4
+/// The three values of a body that must hold them all; the error of the
+/// first that is missing or wrong (MissingField, WrongType, OutOfRange).
+// uses-cert: stamp GOLD DAC7-49B6-3A7E-47C8
 std::expected<CrystalChange, ApiError> changeOf(const JsonObject& body)
 {
     const auto frequency =
@@ -143,8 +144,14 @@ std::expected<CrystalChange, ApiError> changeOf(const JsonObject& body)
     const auto bias =
         settingOf<CrystalBiasSettingRange>(body, keys::kIbias);
     const auto trim = settingOf<CrystalTrimSettingRange>(body, keys::kCtun);
-    if (!frequency || !bias || !trim) {
-        return std::unexpected(ApiError::OutOfRange);
+    if (!frequency) {
+        return std::unexpected(frequency.error());
+    }
+    if (!bias) {
+        return std::unexpected(bias.error());
+    }
+    if (!trim) {
+        return std::unexpected(trim.error());
     }
     return CrystalChange{*frequency, *bias, *trim};
 }

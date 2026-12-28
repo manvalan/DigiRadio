@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB68-2197-D7A8-C5E3
+// uses-cert: stamp-file GOLD E1A1-8C1A-BE36-E35F
 /// @file
 /// POST /api/tuner/xtal-measure and the failures of the calibration.
 
@@ -36,8 +36,7 @@ struct Answer {
 constexpr auto kAnswers = std::to_array<Answer>({
     {CalibrationFailure::Unavailable, HttpStatus::ServiceUnavailable,
      "unavailable"},
-    {CalibrationFailure::AnalogOff, HttpStatus::ServiceUnavailable,
-     "analog_off"},
+    {CalibrationFailure::AnalogOff, HttpStatus::Conflict, "analog_off"},
     {CalibrationFailure::Busy, HttpStatus::Conflict, "busy"},
     {CalibrationFailure::Timeout, HttpStatus::Conflict, "timeout"},
     {CalibrationFailure::Rejected, HttpStatus::Conflict, "rejected"},

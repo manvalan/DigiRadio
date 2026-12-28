@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7DB3-A025-E347-3E36
+// uses-cert: stamp-file GOLD 5EF5-3C3C-CCF3-D8F8
 /// @file
 /// The radio behind the calibration port of the HTTP layer.
 #pragma once
@@ -10,6 +10,7 @@
 #include "radio/antenna_store.hpp"
 #include "radio/calibration_command.hpp"
 #include "radio/calibration_outcome.hpp"
+#include "radio/scan_ports.hpp"
 #include "core/monotonic_clock.hpp"
 #include "radio_api/crystal_job_proposal.hpp"
 #include "radio_api/crystal_proposal_memory.hpp"
@@ -18,7 +19,7 @@
 namespace radio_api {
 
 /// What the calibration port is built over. All must outlive it.
-// uses-cert: stamp GOLD 110A-050B-B3BB-87AE
+// uses-cert: stamp GOLD BAA7-DDAA-75BA-2177
 struct CalibrationAdapterPorts {
     /// The way to the radio task.
     IRadioCommandQueue& queue;
@@ -31,6 +32,8 @@ struct CalibrationAdapterPorts {
     /// The proposal of the last crystal job, the other one that may be
     /// applied.
     const ICrystalJobProposal& job;
+    /// The published scan data: a job under way holds the radio.
+    const radio::IScanSource& scans;
 };
 
 /// Implements api::IRadioCalibration over the radio task: it answers
@@ -39,7 +42,7 @@ struct CalibrationAdapterPorts {
 /// proposed: a failed measure, a new power-on of the analog side or a stored
 /// application forget it. The values of a complete crystal job of this boot
 /// are applied too.
-// uses-cert: stamp GOLD 5A7E-C30A-927B-20DD
+// uses-cert: stamp GOLD C564-3BAB-88F9-C756
 class CalibrationControlAdapter final : public api::IRadioCalibration {
 public:
     /// Over the ports.
@@ -63,8 +66,9 @@ public:
                  core::Delay<core::ms> within) override;
 
 private:
-    /// The command, unless the analog side is off or it asks for values
-    /// neither the last measure nor the last crystal job proposed.
+    /// The command, unless the analog side is off (AnalogOff), a job is
+    /// under way (Busy) or it asks for values neither the last measure nor
+    /// the last crystal job proposed (NotMeasured).
     [[nodiscard]] std::expected<radio::command::ApplyCrystal,
                                 api::CalibrationFailure>
     confirmed(const radio::command::ApplyCrystal& command) const;

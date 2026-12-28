@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 338B-98CC-724B-3C06
+// uses-cert: stamp-file GOLD 1F16-FC2B-B15D-AE16
 /// @file
 /// The calibration routes: gate, body, one call of the port, answer.
 
@@ -6,6 +6,7 @@
 
 #include "api/calibration_codec.hpp"
 #include "api/endpoint_answers.hpp"
+#include "api/job_failure.hpp"
 #include "api/long_constants.hpp"
 #include "long_refusal.hpp"
 
@@ -77,20 +78,20 @@ boot::HttpResponse CrystalMeasureEndpoint::complete(
 }
 
 std::expected<CrystalChange, boot::HttpResponse>
-// uses-cert: stamp GOLD D963-4FE9-6103-17C6
+// uses-cert: stamp GOLD BE54-2634-33C8-5EFB
 CrystalCalibrationEndpoint::changeOf(const boot::HttpRequest& request) const
 {
     if (const auto refusal = refusalOf(request, kCalibrateRoute, gate_)) {
         return std::unexpected(*refusal);
     }
     if (update_.inProgress()) {
-        return std::unexpected(
-            calibrationFailureResponse(CalibrationFailure::Busy));
+        // As every write of the crystal job.
+        return std::unexpected(forbiddenResponse());
     }
     const auto parsed = parseCrystalChange(request.body);
     if (!parsed) {
-        return std::unexpected(requestErrorResponse(
-            BodyRule::AlwaysInvalidJson, parsed.error()));
+        return std::unexpected(
+            jobFailureResponse(bodyFailureOf(parsed.error())));
     }
     return *parsed;
 }

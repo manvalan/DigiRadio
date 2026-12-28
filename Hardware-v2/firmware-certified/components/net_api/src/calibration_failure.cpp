@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 563C-040B-B29D-CA68
+// uses-cert: stamp-file GOLD EB16-3372-19E5-6864
 /// @file
 /// The status and the reason of each calibration failure.
 
@@ -27,7 +27,8 @@ struct Row {
 /// The rows, in the order of CalibrationFailure.
 constexpr auto kRows = std::to_array<Row>({
     {HttpStatus::ServiceUnavailable, tokens::kUnavailable},
-    {HttpStatus::ServiceUnavailable, tokens::kAnalogOff},
+    // 409 as the job routes: the person switches the audio on.
+    {HttpStatus::Conflict, tokens::kAnalogOff},
     {HttpStatus::Conflict, tokens::kBusy},
     {HttpStatus::Conflict, tokens::kTimeout},
     {HttpStatus::Conflict, tokens::kRejected},

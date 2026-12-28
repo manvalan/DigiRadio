@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 477E-1B86-29C9-8B7E
+// uses-cert: stamp-file GOLD BE13-C2A1-75D0-1F9C
 /// @file
 /// Host tests of the calibration port over a fake radio queue.
 
@@ -11,6 +11,7 @@
 #include "../radio_core/service_fakes.hpp"
 #include "calibration_adapter_values.hpp"
 #include "fake_crystal_job_proposal.hpp"
+#include "radio/scan_box.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
 
 namespace {
@@ -76,15 +77,16 @@ api::CrystalChange accepted()
 }
 
 /// The adapter over the fakes.
-// uses-cert: stamp GOLD DF1B-1F3F-B9EB-EC78
+// uses-cert: stamp GOLD 8CBB-7B01-5DF5-A3A4
 struct Rig {
     ScriptedQueue queue;
     StillClock clock;
     radio_test::FakeAnalog analog;
     radio_test::FakeAntennaStore antennas;
     radio_api_test::FakeCrystalJobProposal job;
+    radio::ScanBox scans{clock};
     radio_api::CalibrationControlAdapter adapter{
-        {queue, clock, analog, antennas, job}};
+        {queue, clock, analog, antennas, job, scans}};
 
     /// A measure of one station in band.
     // uses-cert: stamp GOLD A7BB-74F6-5AB0-EE84
@@ -191,6 +193,22 @@ TEST(CalibrationAdapter, TellsThatAScanHoldsTheRadio)
     Rig rig;
     rig.queue.outcome = std::unexpected(radio::RadioError::Busy);
     EXPECT_EQ(rig.measure().error(), Failure::Busy);
+}
+
+/// A job under way holds the radio (Architetto, 28/12 05:45): Busy, and
+/// neither the proposal nor the radio task is asked.
+// uses-cert: stamp GOLD 2CA4-B2C7-389B-A152
+TEST(CalibrationAdapter, AJobUnderWayIsBusyAndAsksNothing)
+{
+    Rig rig;
+    rig.propose();
+    rig.job.confirmed = true;
+    rig.scans.begin({.kind = radio::ScanKind::Crystal});
+    rig.queue.got.reset();
+
+    EXPECT_EQ(rig.apply().error(), Failure::Busy);
+    EXPECT_FALSE(rig.queue.got.has_value());
+    EXPECT_EQ(rig.job.checks(), 0U);
 }
 
 // uses-cert: stamp GOLD F870-5943-3548-1D50

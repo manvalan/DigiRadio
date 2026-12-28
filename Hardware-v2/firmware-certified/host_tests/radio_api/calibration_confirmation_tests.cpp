@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14F4-67BC-1077-FC63
+// uses-cert: stamp-file GOLD 738C-2BF8-E19C-C9E0
 /// @file
 /// Only the values of the last measure are stored: the port over a real radio
 /// service and a fake record.
@@ -11,6 +11,7 @@
 #include "calibration_adapter_values.hpp"
 #include "calibration_rig.hpp"
 #include "fake_crystal_job_proposal.hpp"
+#include "radio/scan_box.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
 
 namespace {
@@ -50,15 +51,16 @@ public:
 };
 
 /// The port over a radio that hears one station off.
-// uses-cert: stamp GOLD 13FA-54A4-EF9D-E231
+// uses-cert: stamp GOLD 29A0-9CB3-6F62-0F0F
 struct Rig {
     radio_test::CalibrationRig radio;
     ServiceQueue queue{radio.service};
     StillClock clock;
     radio_test::FakeAntennaStore antennas;
     radio_api_test::FakeCrystalJobProposal job;
+    radio::ScanBox scans{clock};
     radio_api::CalibrationControlAdapter adapter{
-        {queue, clock, radio.seams.analog, antennas, job}};
+        {queue, clock, radio.seams.analog, antennas, job, scans}};
 
     // uses-cert: stamp GOLD F740-50F4-0C24-59C7
     [[nodiscard]] std::expected<api::CrystalProposalView, Failure> measure()

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CEE5-AEF5-5484-63DE
+// uses-cert: stamp-file GOLD 6A15-EA72-4CF8-B773
 /// @file
 /// The calibration port over the queue of the radio task.
 
@@ -27,7 +27,7 @@ api::CalibrationFailure refusalOf(const radio::RadioStatus& outcome) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD B1A9-4638-B113-07FE
+// uses-cert: stamp GOLD AD5D-AB3B-A716-6423
 CalibrationControlAdapter::CalibrationControlAdapter(
     const CalibrationAdapterPorts& ports) noexcept
     : ports_(ports)
@@ -35,7 +35,7 @@ CalibrationControlAdapter::CalibrationControlAdapter(
 }
 
 std::expected<void, api::PortFailure>
-// uses-cert: stamp GOLD 6001-06FD-9F9E-735D
+// uses-cert: stamp GOLD 220A-79C9-A4AE-11F2
 CalibrationControlAdapter::saveAntennaCap(
     const api::AntennaCalibration& calibration)
 {
@@ -54,7 +54,7 @@ CalibrationControlAdapter::saveAntennaCap(
 }
 
 std::expected<api::CrystalProposalView, api::CalibrationFailure>
-// uses-cert: stamp GOLD 7F8E-B56D-F353-363F
+// uses-cert: stamp GOLD 9542-A210-8137-F1AF
 CalibrationControlAdapter::measureCrystal(
     const api::CrystalMeasureRequest& request, core::Delay<core::ms> within)
 {
@@ -73,7 +73,7 @@ CalibrationControlAdapter::measureCrystal(
 }
 
 std::expected<api::CrystalAppliedView, api::CalibrationFailure>
-// uses-cert: stamp GOLD 3FC1-E7FC-FAA3-7574
+// uses-cert: stamp GOLD BD7D-2327-4BDA-FBF0
 CalibrationControlAdapter::applyCrystal(const api::CrystalChange& change,
                                         core::Delay<core::ms> within)
 {
@@ -91,12 +91,16 @@ CalibrationControlAdapter::applyCrystal(const api::CrystalChange& change,
 }
 
 std::expected<radio::command::ApplyCrystal, api::CalibrationFailure>
-// uses-cert: stamp GOLD 1246-5A74-E059-668B
+// uses-cert: stamp GOLD 968F-3C99-A292-99CD
 CalibrationControlAdapter::confirmed(
     const radio::command::ApplyCrystal& command) const
 {
     if (!ports_.analog.analogOn()) {
         return std::unexpected(api::CalibrationFailure::AnalogOff);
+    }
+    if (ports_.scans.report().state == radio::ScanState::Running) {
+        // Before the proposal: a job under way leaves none to confirm.
+        return std::unexpected(api::CalibrationFailure::Busy);
     }
     if (!memory_.confirms(command, ports_.analog.powerCycles()) &&
         !ports_.job.confirms(command)) {
@@ -107,7 +111,7 @@ CalibrationControlAdapter::confirmed(
 
 std::expected<radio::CalibrationOutcome::value_type,
               api::CalibrationFailure>
-// uses-cert: stamp GOLD 1CE1-DB04-342C-25A0
+// uses-cert: stamp GOLD 0F7B-B3A3-8911-2992
 CalibrationControlAdapter::run(const radio::command::Calibration& request,
                                core::Delay<core::ms> budget)
 {

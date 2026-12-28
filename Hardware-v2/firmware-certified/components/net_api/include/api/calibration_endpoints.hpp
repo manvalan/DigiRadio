@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44B7-DA35-5BB4-0966
+// uses-cert: stamp-file GOLD 02A6-3B28-8F8F-9871
 /// @file
 /// The calibration routes of the tuner.
 #pragma once
@@ -61,8 +61,10 @@ private:
 };
 
 /// POST /api/tuner/xtal-calibrate, completed by the long worker. It is
-/// refused with "busy" while a firmware update is being received.
-// uses-cert: stamp GOLD 7D7C-E483-1A00-D203
+/// refused as the writes of the crystal job are: 403 forbidden while a
+/// firmware update is being received, a body refused with the reasons of
+/// bodyFailureOf.
+// uses-cert: stamp GOLD 3E5B-BB38-1BE6-56F5
 class CrystalCalibrationEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port; all three must outlive the endpoint.

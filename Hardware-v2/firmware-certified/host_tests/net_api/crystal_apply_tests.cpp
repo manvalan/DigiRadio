@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 8B14-FFF5-694F-B8E7
+// uses-cert: stamp-file GOLD 35C5-7895-289A-DD57
 /// @file
 /// POST /api/tuner/xtal-calibrate.
 
 #include <gtest/gtest.h>
 
+#include <array>
 #include <string>
+#include <utility>
 
 #include "api/calibration_codec.hpp"
 #include "api/calibration_endpoints.hpp"
@@ -52,24 +54,35 @@ TEST(CrystalApply, TheThreeValuesAreRead)
     EXPECT_EQ(read->trim.value().value(), api_test::kTrim);
 }
 
-// uses-cert: stamp GOLD 20FF-3194-E900-4D02
+/// The refusals of a body, as those of the crystal job (Verifica 1 on
+/// PR 368): not JSON, a value missing, a value out of its limits.
+constexpr auto kBodyRefusals =
+    std::to_array<std::pair<const char*, const char*>>({
+        {"", "invalid_json"},
+        {"{}", "missing_field"},
+        {R"({"ibias":72,"ctun":5})", "missing_field"},
+        {R"({"xtal_freq_hz":19199750,"ctun":5})", "missing_field"},
+        {R"({"xtal_freq_hz":19199750,"ibias":72})", "missing_field"},
+        {R"({"xtal_freq_hz":19199039,"ibias":72,"ctun":5})", "invalid_input"},
+        {R"({"xtal_freq_hz":19200961,"ibias":72,"ctun":5})", "invalid_input"},
+        {R"({"xtal_freq_hz":19199750,"ibias":128,"ctun":5})", "invalid_input"},
+        {R"({"xtal_freq_hz":19199750,"ibias":72,"ctun":64})", "invalid_input"},
+        {R"({"xtal_freq_hz":19199750,"ibias":-1,"ctun":5})", "invalid_input"},
+    });
+
+/// A partial or out of range body writes nothing and says why.
+// uses-cert: stamp GOLD 5EF6-C71E-AC55-FFE6
 TEST(CrystalApply, APartialOrOutOfRangeBodyWritesNothing)
 {
     Rig rig;
-    for (const char* body :
-         {"", "{}", R"({"ibias":72,"ctun":5})",
-          R"({"xtal_freq_hz":19199750,"ctun":5})",
-          R"({"xtal_freq_hz":19199750,"ibias":72})",
-          R"({"xtal_freq_hz":19199039,"ibias":72,"ctun":5})",
-          R"({"xtal_freq_hz":19200961,"ibias":72,"ctun":5})",
-          R"({"xtal_freq_hz":19199750,"ibias":128,"ctun":5})",
-          R"({"xtal_freq_hz":19199750,"ibias":72,"ctun":64})",
-          R"({"xtal_freq_hz":19199750,"ibias":-1,"ctun":5})"}) {
+    for (const auto& [body, reason] : kBodyRefusals) {
         const auto response = rig.post(body);
 
         EXPECT_EQ(response.status, HttpStatus::BadRequest) << body;
         EXPECT_EQ(response.body,
-                  R"({"status":"error","reason":"invalid_json"})") << body;
+                  std::string(R"({"status":"error","reason":")") + reason +
+                      R"("})")
+            << body;
     }
     EXPECT_TRUE(rig.calibration.applies.changes.empty());
 }
@@ -116,29 +129,40 @@ TEST(CrystalApply, AValueNeverMeasuredIsAConflict)
               R"({"status":"error","reason":"not_measured"})");
 }
 
-// uses-cert: stamp GOLD 2BCC-8D46-AAE1-28CD
-TEST(CrystalApply, WithTheAnalogSectionOffTheAnswerIs503)
+/// The refusals of the crystal job (Architetto, 28/12 05:45): the audio
+/// off is 409 analog_off, a job under way 409 busy.
+// uses-cert: stamp GOLD 8720-AD21-6ED7-EDAD
+TEST(CrystalApply, TheAudioOffOrAJobUnderWayIsAConflict)
 {
-    Rig rig;
-    rig.calibration.crystalFailure = api::CalibrationFailure::AnalogOff;
+    for (const auto& [failure, reason] :
+         std::to_array<std::pair<api::CalibrationFailure, const char*>>(
+             {{api::CalibrationFailure::AnalogOff, "analog_off"},
+              {api::CalibrationFailure::Busy, "busy"}})) {
+        Rig rig;
+        rig.calibration.crystalFailure = failure;
 
-    EXPECT_EQ(rig.post(kBody).status, HttpStatus::ServiceUnavailable);
+        const auto response = rig.post(kBody);
+
+        EXPECT_EQ(response.status, HttpStatus::Conflict) << reason;
+        EXPECT_EQ(response.body,
+                  std::string(R"({"status":"error","reason":")") + reason +
+                      R"("})");
+    }
 }
 
-// uses-cert: stamp GOLD C2A8-EEBC-9E40-FA4A
-TEST(CrystalApply, DuringAnUpdateItIsBusyAndWritesNothing)
+/// During an update it is forbidden, as every write of the job, and
+/// writes nothing.
+// uses-cert: stamp GOLD D2AB-2B95-2692-7B89
+TEST(CrystalApply, DuringAnUpdateItIsForbiddenAndWritesNothing)
 {
     Rig rig;
     rig.update.startUpdate();
 
-    const auto response = rig.post(kBody);
-
-    EXPECT_EQ(response.status, HttpStatus::Conflict);
-    EXPECT_EQ(response.body, R"({"status":"error","reason":"busy"})");
+    api_test::expectForbidden(rig.post(kBody));
     EXPECT_TRUE(rig.calibration.applies.changes.empty());
 }
 
-// uses-cert: stamp GOLD DE94-92D2-D1C7-7D0C
+// uses-cert: stamp GOLD 3AC5-D605-12A3-4F32
 TEST(CrystalApply, AnUpdateThatStartsWhileTheRequestWaitsStopsIt)
 {
     Rig rig;
@@ -148,7 +172,7 @@ TEST(CrystalApply, AnUpdateThatStartsWhileTheRequestWaitsStopsIt)
 
     const auto response = rig.endpoint.complete(request);
 
-    EXPECT_EQ(response.status, HttpStatus::Conflict);
+    api_test::expectForbidden(response);
     EXPECT_TRUE(rig.calibration.applies.changes.empty());
 }
 
