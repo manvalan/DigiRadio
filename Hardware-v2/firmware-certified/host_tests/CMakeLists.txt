@@ -2066,6 +2066,8 @@ add_library(net_api
   ../components/net_api/src/calibration_job_endpoints.cpp
   ../components/net_api/src/curve_codec.cpp
   ../components/net_api/src/antenna_curve_routes.cpp
+  ../components/net_api/src/crystal_job_codec.cpp
+  ../components/net_api/src/crystal_job_routes.cpp
   ../components/net_api/src/enhancement_codec.cpp
   ../components/net_api/src/enhancement_endpoints.cpp
   ../components/net_api/src/dsp_answers.cpp
@@ -4258,6 +4260,13 @@ target_link_libraries(antenna_curve_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME antenna_curve_endpoint_tests
   COMMAND antenna_curve_endpoint_tests)
+
+add_executable(crystal_job_endpoint_tests net_api/crystal_job_tests.cpp)
+target_include_directories(crystal_job_endpoint_tests PRIVATE boot_core)
+target_link_libraries(crystal_job_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME crystal_job_endpoint_tests
+  COMMAND crystal_job_endpoint_tests)
 
 add_executable(crystal_endpoint_measure_tests net_api/crystal_measure_tests.cpp)
 target_link_libraries(crystal_endpoint_measure_tests PRIVATE net_api GTest::gtest_main)

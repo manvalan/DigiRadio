@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4404
+      "gold": 4415
     },
     "class": {
-      "gold": 4996
+      "gold": 5009
     },
     "function": {
-      "gold": 19763
+      "gold": 19810
     }
   },
   "failures": {},
@@ -182621,6 +182621,537 @@
     },
     {
       "kind": "module",
+      "name": "components/net_api/include/api/crystal_job.hpp",
+      "path": "components/net_api/include/api/crystal_job.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        44
+      ],
+      "sha256": "aac6c25f32e9dd4d2651b8576ad577be79815bb953e0fb2a927d8def2385c1a2",
+      "metrics": {
+        "length_lines": 42,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E2F9-F756-FE60-CECB",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api::ICrystalJob",
+          "path": "components/net_api/include/api/crystal_job.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            42
+          ],
+          "sha256": "c8f479888d3a6b87334b58fd85fcf306c4d503d26b40d438ec45c9bade80ab0a",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 5,
+            "length_lines": 25,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6B8C-4432-B290-F26D",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/include/api/crystal_job_codec.hpp",
+      "path": "components/net_api/include/api/crystal_job_codec.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        28
+      ],
+      "sha256": "da4b62c3bba06c720c54b26d8c6fe12c07c7b0a724e75331efafd76f0812332f",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F5AC-EEA1-6C46-7950",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/include/api/crystal_job_constants.hpp",
+      "path": "components/net_api/include/api/crystal_job_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        15
+      ],
+      "sha256": "26b2d48979d4c5c34841e732c5345cc39b0dd4671fc75c84846ee81a2cf0ceb6",
+      "metrics": {
+        "length_lines": 14,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2BC6-7E47-5FE5-9A95",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/include/api/crystal_job_keys.hpp",
+      "path": "components/net_api/include/api/crystal_job_keys.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        40
+      ],
+      "sha256": "ce43ab231ea26ee7d2155f1cd05ff0e232f873d822e5a125a38f18a54efd48ee",
+      "metrics": {
+        "length_lines": 39,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3B1C-BB83-4B40-93D4",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/include/api/crystal_job_routes.hpp",
+      "path": "components/net_api/include/api/crystal_job_routes.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        107
+      ],
+      "sha256": "912186438bd56b9b96586737a0d39badb803b8887a74be39cce353426f9c0855",
+      "metrics": {
+        "length_lines": 98,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CA1F-D746-BCA2-C5A3",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api::CrystalJobRoute",
+          "path": "components/net_api/include/api/crystal_job_routes.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            32
+          ],
+          "sha256": "48d59ad0681982997d44802da542739b3cf3f07d3ece5e942503c84514a5369b",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7A96-6C40-7BB3-6BBA",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::CrystalJobRoute::CrystalJobRoute",
+              "path": "components/net_api/include/api/crystal_job_routes.hpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                20
+              ],
+              "sha256": "7e071a8a7c87cdbcda93b0dba9f2320fc7f85a622f72823b25cff082d38a3cbc",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2075-5E80-FD1D-DCDB",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "api::CrystalCommand",
+          "path": "components/net_api/include/api/crystal_job_routes.hpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            60
+          ],
+          "sha256": "a11bab353346c046429d47ec4ee8eec3d0bf716bc251c18a75eb1725c8f3aa30",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "096E-300C-4EB2-9C17",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::CrystalCommand::CrystalCommand",
+              "path": "components/net_api/include/api/crystal_job_routes.hpp",
+              "language": "cpp",
+              "lines": [
+                48,
+                51
+              ],
+              "sha256": "18d220fb1cef6578993508da9bc358900b58888ded529bf0f2a93b80de62c853",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D5B8-4D90-3A40-BA5A",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "api::CrystalJobs",
+          "path": "components/net_api/include/api/crystal_job_routes.hpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            80
+          ],
+          "sha256": "a5b6f2bb7c097078faf247ae343acaa1f0939581a09e7fb77ffffeec811a4dd9",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 1,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7C0E-B60F-1AF9-61E5",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::CrystalJobs::CrystalJobs",
+              "path": "components/net_api/include/api/crystal_job_routes.hpp",
+              "language": "cpp",
+              "lines": [
+                67,
+                72
+              ],
+              "sha256": "380da3f5e4c973bcb57b4d973c76df30ac93f5a641cc4088322171d47db854a5",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0A5F-F68E-66F9-523F",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "api::CrystalJobEndpoints",
+          "path": "components/net_api/include/api/crystal_job_routes.hpp",
+          "language": "cpp",
+          "lines": [
+            84,
+            105
+          ],
+          "sha256": "e5f4e401f8d387e21ba3eb4208fd9e933e8259d8368141a300bd8d9914c7a114",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5409-2C82-3A10-B798",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::CrystalJobEndpoints::CrystalJobEndpoints",
+              "path": "components/net_api/include/api/crystal_job_routes.hpp",
+              "language": "cpp",
+              "lines": [
+                88,
+                95
+              ],
+              "sha256": "2e4e5db5d15add28023003f3fec2b058b9bbbf9adc1368cfd6785dcd8047f521",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CB0A-32B3-86A1-0BE7",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/include/api/crystal_job_views.hpp",
+      "path": "components/net_api/include/api/crystal_job_views.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        90
+      ],
+      "sha256": "35465b5a2aafa7bee4f50fcafb6f7bb4566162666b2477459a7bb023b964617d",
+      "metrics": {
+        "length_lines": 85,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "18E1-DC02-74BD-3A4E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api::CrystalJobRequest",
+          "path": "components/net_api/include/api/crystal_job_views.hpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            53
+          ],
+          "sha256": "2f670ae53dda646784c2c6c515900233ec892cd79fa708d67311eebf09a2205f",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B29C-5C74-7DAC-705B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "api::TrimPointView",
+          "path": "components/net_api/include/api/crystal_job_views.hpp",
+          "language": "cpp",
+          "lines": [
+            57,
+            62
+          ],
+          "sha256": "3a4aa061f00756366f44a2474c204f8519c6a5be72b84999d9f5555a9f865189",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D3CB-A38D-3450-D76D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "api::CrystalInUseView",
+          "path": "components/net_api/include/api/crystal_job_views.hpp",
+          "language": "cpp",
+          "lines": [
+            66,
+            71
+          ],
+          "sha256": "9754078f8e9b4e694ad78e8f86fe5e058ce0d6481432b0cfada073ae91c8305d",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8F48-82CD-F60E-C9F8",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "api::CrystalJobView",
+          "path": "components/net_api/include/api/crystal_job_views.hpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            88
+          ],
+          "sha256": "88ecb0199a52abefe69e863dbb797703883acd265f64f9fab6d7ded0e148d16a",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 0,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9F01-101D-06CD-3CB2",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/net_api/include/api/crystal_views.hpp",
       "path": "components/net_api/include/api/crystal_views.hpp",
       "language": "cpp",
@@ -202771,12 +203302,596 @@
     },
     {
       "kind": "module",
+      "name": "components/net_api/src/crystal_job_codec.cpp",
+      "path": "components/net_api/src/crystal_job_codec.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        160
+      ],
+      "sha256": "54459b5eb3d720d1b4b8f2fedc9b60033a5293e269ef9ea76bd9d159d7767102",
+      "metrics": {
+        "length_lines": 148,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A522-672E-5876-5086",
+      "children": [
+        {
+          "kind": "function",
+          "name": "api::tokenIn",
+          "path": "components/net_api/src/crystal_job_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            27
+          ],
+          "sha256": "58450f8ab97f5601cda403f5630c16271c2bc9f8758e8a1c605d2660628e8936",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3E11-4B44-711E-DE5A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::policyOf",
+          "path": "components/net_api/src/crystal_job_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            40
+          ],
+          "sha256": "0a108693398e51d76eb4bc06be01ea284b4cffd800265c0600306148348a4c11",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7138-E069-183E-280B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::withSecondStation",
+          "path": "components/net_api/src/crystal_job_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            53
+          ],
+          "sha256": "1415ed24ab05099cbff499312d34ffbe8f6ae80a61a85d8c6db8ca466311503b",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2CE4-2249-4BCF-D480",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::withTrim",
+          "path": "components/net_api/src/crystal_job_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            57,
+            70
+          ],
+          "sha256": "4c0209795e5c5db5683fa30b36d41649483e26e0607d22460ab68f2dac181ec8",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8D12-5C28-F7B7-9F0D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::jobRequestOf",
+          "path": "components/net_api/src/crystal_job_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            85
+          ],
+          "sha256": "b082ca9febb9a192f4435503ea34aa9cd5a6d9dbaf15db6aec4903685516a12f",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3D43-7D91-027E-2A2A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::trimPointOf",
+          "path": "components/net_api/src/crystal_job_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            95
+          ],
+          "sha256": "beda8173a5af2eac8d2be8666c9f8eee34e3288ba291fb90c0c73c5a0645879d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "35B9-688C-55BF-8543",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::jobProposalOf",
+          "path": "components/net_api/src/crystal_job_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            99,
+            109
+          ],
+          "sha256": "5dc50eb8db0629a56cb73ad04db7d6b5ae14ee0b95fff93b680bbbfa280d7b74",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 11,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "612B-AE63-18F3-3325",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::crystalInUseOf",
+          "path": "components/net_api/src/crystal_job_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            113,
+            120
+          ],
+          "sha256": "dcc3edb65fe3f51eb4f85af28dc1c14d23aa5975418ab12ac2cc7fe8049dafec",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C29E-790A-31D4-0DEB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::parseCrystalJobRequest",
+          "path": "components/net_api/src/crystal_job_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            125,
+            129
+          ],
+          "sha256": "2a7ef13c8c8b17874995321634e9c7c0b3b9a335039eff16b2c9150dace01a5d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0BDB-8E33-90BE-59BB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::serializeCrystalJob",
+          "path": "components/net_api/src/crystal_job_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            132,
+            152
+          ],
+          "sha256": "99f2434b5455e0efc2541384e25105eb872461dbe456b9789e1a001ae88fce97",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 21,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "466F-F79D-CE58-E995",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::serializeCrystalInUse",
+          "path": "components/net_api/src/crystal_job_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            155,
+            158
+          ],
+          "sha256": "220e4e709b3d9e0518c836b10bc46070f6cdfe85d6d56aeb2fd0eec25d94d307",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D584-8D92-B430-711A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/src/crystal_job_routes.cpp",
+      "path": "components/net_api/src/crystal_job_routes.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        39
+      ],
+      "sha256": "6242069c3d89fb4903bfe780287d036e155b796be236c87865786ceecf1ce536",
+      "metrics": {
+        "length_lines": 35,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2912-0E6D-6EF9-73D2",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api::CrystalJobRoute",
+          "path": "components/net_api/src/crystal_job_routes.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            27
+          ],
+          "sha256": "46c4a1e07f9a4c73cf1c0d30828ad19cf1019f5c3409f0701a51157de380b0d7",
+          "metrics": {
+            "length_lines": 13
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6F8D-C8EB-ABC8-9014",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::CrystalJobRoute::read",
+              "path": "components/net_api/src/crystal_job_routes.cpp",
+              "language": "cpp",
+              "lines": [
+                14,
+                17
+              ],
+              "sha256": "b59f12f57f070bc51bdc425fced840901618ad40095015dd9d082af50d20fbb9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1B31-6701-2846-1B84",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::CrystalJobRoute::start",
+              "path": "components/net_api/src/crystal_job_routes.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                27
+              ],
+              "sha256": "91aeaa9660b72da3d20a86331a856bab11e683695544294933fe8b2970f98a5c",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7E52-372D-E5F4-BB53",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "api::CrystalCommand",
+          "path": "components/net_api/src/crystal_job_routes.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            37
+          ],
+          "sha256": "8f7d82c9a78eb934c89c92a1bb2d75c2961f155888bfab72a078ed1354d945ed",
+          "metrics": {
+            "length_lines": 8
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FD01-AB02-190A-487C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::CrystalCommand::run",
+              "path": "components/net_api/src/crystal_job_routes.cpp",
+              "language": "cpp",
+              "lines": [
+                30,
+                37
+              ],
+              "sha256": "539e536d036cd6dd7108b2eb4fa6dcf4d92547b57b6dd9d26e9bb61f30bdc562",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 61,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "46BB-2E64-EC3F-9420",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/net_api/src/crystal_json.cpp",
       "path": "components/net_api/src/crystal_json.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        28
+        2,
+        31
       ],
       "sha256": "1e93bdcdea49bc0e40975465dc5036f9a09d07e90106b8ec62bb45e9b0b581c9",
       "metrics": {
@@ -202799,8 +203914,8 @@
           "path": "components/net_api/src/crystal_json.cpp",
           "language": "cpp",
           "lines": [
-            11,
-            19
+            13,
+            21
           ],
           "sha256": "b77b3840b21fec89a780d2368d3d0aef6724e7d34f44645cf173e2cfc54f35b0",
           "metrics": {
@@ -202834,8 +203949,8 @@
           "path": "components/net_api/src/crystal_json.cpp",
           "language": "cpp",
           "lines": [
-            21,
-            26
+            24,
+            29
           ],
           "sha256": "5f737d876303a201770f9c6a6ccda574a5ed728efbe557ba0c8a0466e181d7c5",
           "metrics": {
@@ -202871,8 +203986,8 @@
       "path": "components/net_api/src/crystal_json.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        22
+        2,
+        23
       ],
       "sha256": "3e4f607d12049da7f168d97700091164902d312f924ed342148fa7d8cb00b9ae",
       "metrics": {
@@ -683257,6 +684372,784 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/net_api/crystal_job_test_constants.hpp",
+      "path": "host_tests/net_api/crystal_job_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        29
+      ],
+      "sha256": "c5fb1b603d602cd7e0b4866ada9d2bb6f86afb127033829c1c962f5d86f65857",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "AB79-0647-366B-9127",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/net_api/crystal_job_tests.cpp",
+      "path": "host_tests/net_api/crystal_job_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        300
+      ],
+      "sha256": "1bf1b9550f6f07304d0d847155e0759db93d5cc01f83b4d7db9147ca1b8174a5",
+      "metrics": {
+        "length_lines": 278,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B600-470A-00B5-9132",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Rig",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            54
+          ],
+          "sha256": "f386a5cba016649982dae5cb0a7091558d3fe8763cfc1e19c64671ec6e692469",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 3,
+            "length_lines": 24,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5D3B-EB7C-30FE-50CA",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Rig::read",
+              "path": "host_tests/net_api/crystal_job_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                36,
+                39
+              ],
+              "sha256": "44704aa661c3848fabba72a1e7d3227a4194e567e5edac6bf81026a857de80e3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D446-CE08-BDDE-6C8C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Rig::ask",
+              "path": "host_tests/net_api/crystal_job_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                46
+              ],
+              "sha256": "d14a8df3b6a3bca95e4114989b39547285bce592f9479a60be0227fb0a584980",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0055-D1D8-2351-2ACF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Rig::command",
+              "path": "host_tests/net_api/crystal_job_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                53
+              ],
+              "sha256": "2b1d81afa03b2b2c3b45c11f22718cf92309f468eb756b5375c36d7ef7ce3516",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B4E2-1C1A-5294-C481",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "doneJob",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            58,
+            71
+          ],
+          "sha256": "5ca484dd3ba7ec902d78a39076e16f72aec5f6d7f0388746ec0d7363e824fcd3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 14,
+            "max_line_width": 79,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4F99-7B0F-60D3-250D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "worstJob",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            87
+          ],
+          "sha256": "568d6cb8aa3376e01d9af978b90ebb6706a550e806db7c663adc8b3538bdbc70",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 0,
+            "length_lines": 13,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9BE2-7BB5-B527-3924",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobCodec,TheRequestNamesTheStationsAndThePolicy)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            92,
+            102
+          ],
+          "sha256": "525d3f0a6137538a8cc40b7edfa1d35352994f3dc8757d235d925c729cc7de9f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8854-D2D6-C658-FED9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobCodec,WithoutPolicyTheJobSearchesOnOneStation)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            105,
+            116
+          ],
+          "sha256": "a3d25b23bac92beb12f8fa8b8651f8626604f137735e177bbdb8c5a5312fb85c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F953-7570-B1C9-4662",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobCodec,ABodyItCannotReadIsRefused)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            119,
+            128
+          ],
+          "sha256": "0deb2a0e8842638e5fe6ebad39e77683af62ee59cd847daf47c0a05cc8f9386b",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "357F-71CC-2F8A-6F95",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobCodec,AnIdleJobStillTellsTheValuesInUse)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            131,
+            139
+          ],
+          "sha256": "b8ca746975b44e5a16371d0d73ca447621363d9af6c4da8443277f5f821243c1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "329F-8C11-511F-31DF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobCodec,AnEndedJobCarriesItsPointsAndProposal)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            142,
+            151
+          ],
+          "sha256": "185779d56954d0cd75d77f3330484e55a3c9872785b6d05f7c3b7c3eb42d757d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AD28-4C29-5DBB-DC23",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobCodec,AStoppedJobCarriesItsReason)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            154,
+            174
+          ],
+          "sha256": "9e195d73692cf152b9bf5308f9193ff48d7e356b88685735e676a39378da9a97",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 21,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7E41-BBBA-DB40-234E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobCodec,TheWorstAnswerFitsItsBudget)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            178,
+            185
+          ],
+          "sha256": "61bb819af3e00e521295ddd35432ca1fec1f5f4e00d1e1971d54d94329b44de6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6840-F3C4-88A1-7FA2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobEndpoint,AGetReadsTheJobWithTheReadGate)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            188,
+            199
+          ],
+          "sha256": "67d3ba39e3c2498c25acbd05e8328bcd2a3d55fb706920c873afded7c1b5fa27",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5C31-699F-ECC6-1172",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobEndpoint,APostStartsTheJobAndAnswersAccepted)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            202,
+            214
+          ],
+          "sha256": "881cbb33d9ef0a834524cb06edb67d204b3657568c794fc67e859754b5dd8992",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E918-CDAB-4222-5F70",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobEndpoint,ABodyItCannotReadStartsNothing)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            217,
+            227
+          ],
+          "sha256": "9f7978b389d9b73bf7c5c214651fddc8cd441dd5e6d8ea9ae1e05cc4df9655dc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "66C1-379F-CC6B-9B68",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobEndpoint,TheRefusalsOfThePortHaveTheirAnswers)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            230,
+            246
+          ],
+          "sha256": "71c100663a7663f904274ecfa7e85327a835511f6b946cd2813c15ea0ec3045d",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9C9B-8F9A-417A-B4E4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobEndpoint,DuringAnUpdateEveryWriteIsForbidden)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            249,
+            260
+          ],
+          "sha256": "0ad2a8b70b6a9ff2de09776e13e797ffef7d6a50921b18c0d084a05edcd339e1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7079-8140-12D3-6F0B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobCommand,ACancelAnswersCancelled)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            263,
+            273
+          ],
+          "sha256": "31701190f5a50489667dcba3287e6064db859d0771729f7c74287bf255c70a0f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B171-F2E7-482A-8B26",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobCommand,TheFactoryAnswersTheValuesInUse)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            276,
+            288
+          ],
+          "sha256": "26ef18b8267592d4d2fdff4083ad77b176bb3bb708b9a28afc8d34701c08ccb6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1936-6D30-EC49-2D55",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalJobCommand,AFactoryDuringAJobIsAConflict)",
+          "path": "host_tests/net_api/crystal_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            291,
+            300
+          ],
+          "sha256": "2844e8f374233c6c76b0e860b78107ef52af541e8db89f48f530270342b9e9aa",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9FD9-0844-73AC-BB02",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/net_api/crystal_measure_tests.cpp",
       "path": "host_tests/net_api/crystal_measure_tests.cpp",
       "language": "cpp",
@@ -691258,6 +693151,386 @@
           "certified": true,
           "stamp": "BFD0-941A-A2DE-410C",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/net_api/fake_crystal_job.hpp",
+      "path": "host_tests/net_api/fake_crystal_job.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        100
+      ],
+      "sha256": "4383ad05b447e9909c5843752cee379ad52b8b23c3e905fe82b5f6d252a7c08f",
+      "metrics": {
+        "length_lines": 90,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "095C-924F-EE39-9D6C",
+      "children": [
+        {
+          "kind": "function",
+          "name": "api_test::eepromInUse",
+          "path": "host_tests/net_api/fake_crystal_job.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            22
+          ],
+          "sha256": "c7f9a9b4fe1869e1873bf09c6fbb9aed838137a0b185c3e1a6fe677eafc75508",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B9EA-1482-B61A-4B6A",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "api_test::FakeCrystalJob",
+          "path": "host_tests/net_api/fake_crystal_job.hpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            98
+          ],
+          "sha256": "6da9c00d43e424afff219151a6281d67378e5db6701cf31a1990cfc7d8a4ed98",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 8,
+            "length_lines": 62,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "691B-73E4-15B2-2BD4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api_test::FakeCrystalJob::snapshot",
+              "path": "host_tests/net_api/fake_crystal_job.hpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                45
+              ],
+              "sha256": "f662ae03a3e797e22068b26d4c4b1d96573062ae0309a0835ddcf9be3d99bfee",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 31,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A731-D443-D5DA-BB72",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api_test::FakeCrystalJob::start",
+              "path": "host_tests/net_api/fake_crystal_job.hpp",
+              "language": "cpp",
+              "lines": [
+                49,
+                55
+              ],
+              "sha256": "6f44d193a4ad813b73a9c3ec3f64f080e60f426c72bf985b82d83b516522e76c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "151C-B388-E691-BECF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api_test::FakeCrystalJob::cancel",
+              "path": "host_tests/net_api/fake_crystal_job.hpp",
+              "language": "cpp",
+              "lines": [
+                59,
+                63
+              ],
+              "sha256": "ce26f3a7d1fa2f4bb02682e24ec69655109889848b8e084ac98cb0ecd03d8bc6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2477-4831-95D1-0D95",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api_test::FakeCrystalJob::factory",
+              "path": "host_tests/net_api/fake_crystal_job.hpp",
+              "language": "cpp",
+              "lines": [
+                68,
+                72
+              ],
+              "sha256": "5593382dd9d3c60f23ff0e44229c42d6b6a4946bc733d77bf4088aeb09399b25",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 37,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C15B-B1F5-2A63-379E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api_test::FakeCrystalJob::written",
+              "path": "host_tests/net_api/fake_crystal_job.hpp",
+              "language": "cpp",
+              "lines": [
+                76,
+                76
+              ],
+              "sha256": "013dca5a03ce3d5ba9a8e26c2587723199505e0f6101dbdc980d21829b6db3f3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D016-1B53-A024-D315",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api_test::FakeCrystalJob::count",
+              "path": "host_tests/net_api/fake_crystal_job.hpp",
+              "language": "cpp",
+              "lines": [
+                79,
+                82
+              ],
+              "sha256": "143935565e3e9d0b7ada32f5004ecb83fbd83d07f13371b14d2017fd206f97d3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A4E7-6C09-20BD-D5F8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api_test::FakeCrystalJob::orFailure",
+              "path": "host_tests/net_api/fake_crystal_job.hpp",
+              "language": "cpp",
+              "lines": [
+                87,
+                92
+              ],
+              "sha256": "88e775d14aa485d8dc873a365d428fe96e80da4b2daa530197169a435a854544",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 87,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0363-C4B2-8830-894D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api_test::FakeCrystalJob::note",
+              "path": "host_tests/net_api/fake_crystal_job.hpp",
+              "language": "cpp",
+              "lines": [
+                95,
+                95
+              ],
+              "sha256": "d07297be29b1242aa593ead300d92c3001b709f75ae9e529731a4f1ca426792e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0F77-C396-B2C1-F570",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -930398,5 +932671,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "6EE1-D101-EBA4-4B15"
+  "certificate_id": "7F92-29F1-EE34-24AA"
 }
