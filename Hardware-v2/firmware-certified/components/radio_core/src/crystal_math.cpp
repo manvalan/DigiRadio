@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37C7-4CAF-7F92-CE52
+// uses-cert: stamp-file GOLD AD5E-D00F-64F3-CCB7
 /// @file
 /// The calculations of the calibration.
 
@@ -89,7 +89,79 @@ std::int64_t correctedHertz(CrystalFrequency current,
     return hertz - change;
 }
 
+/// The absolute error of a point.
+// uses-cert: stamp GOLD 4B54-4EA4-B146-2D12
+std::int32_t sizeOf(const TrimPoint& point) noexcept
+{
+    return std::abs(point.offset.value());
+}
+
+/// Whether the error of the last point is zero or crossed zero.
+// uses-cert: stamp GOLD 8DE5-3B17-9D57-5DB0
+bool crossesZero(std::span<const TrimPoint> points) noexcept
+{
+    const std::int32_t last = points.back().offset.value();
+    if (last == 0 || points.size() < 2) {
+        return last == 0;
+    }
+    const std::int32_t before = points[points.size() - 2].offset.value();
+    return (last < 0) != (before < 0);
+}
+
+/// Whether the absolute error grew in each of the last kTrimGrowths steps.
+// uses-cert: stamp GOLD E035-7132-ED64-DF4D
+bool keepsGrowing(std::span<const TrimPoint> points) noexcept
+{
+    if (points.size() <= kTrimGrowths) {
+        return false;
+    }
+    const auto last = points.last(kTrimGrowths + 1);
+    for (std::size_t step = 1; step < last.size(); ++step) {
+        if (sizeOf(last[step]) <= sizeOf(last[step - 1])) {
+            return false;
+        }
+    }
+    return true;
+}
+
 }  // namespace
+
+// uses-cert: stamp GOLD 1A5D-A866-C6E1-0E6A
+ProposalKind kindOf(const PowerUpParams& proposed,
+                    const PowerUpParams& inUse) noexcept
+{
+    return proposed == inUse ? ProposalKind::Unchanged
+                             : ProposalKind::Changes;
+}
+
+// uses-cert: stamp GOLD EA73-D105-6C2D-551C
+std::optional<CrystalTrim> nextTrim(CrystalTrim trim) noexcept
+{
+    const auto next = CrystalTrim::make(
+        static_cast<std::uint8_t>(trim.value() + kCtunStep));
+    if (!next) {
+        return std::nullopt;
+    }
+    return *next;
+}
+
+// uses-cert: stamp GOLD 5554-EA1D-632A-7965
+bool trimSearchEnds(std::span<const TrimPoint> points) noexcept
+{
+    return !points.empty() && (crossesZero(points) || keepsGrowing(points));
+}
+
+// uses-cert: stamp GOLD 3016-3A57-4161-48C7
+std::expected<CrystalTrim, XtalError> bestTrim(
+    std::span<const TrimPoint> points) noexcept
+{
+    const auto best = std::ranges::min_element(
+        points, {}, [](const TrimPoint& point) { return sizeOf(point); });
+    if (best == points.end() || sizeOf(*best) > kTrimSearchLimit.value()) {
+        return std::unexpected(XtalError::OutOfLimits);
+    }
+    return best->trim;
+}
 
 // uses-cert: stamp GOLD E3EB-3FEF-3BF2-BAE0
 OffsetResult estimateOffset(std::span<const FmSignal> readings) noexcept
@@ -137,7 +209,7 @@ std::expected<PowerUpParams, XtalError> proposeCrystal(
     return PowerUpParams{current.bias, *next, current.trim};
 }
 
-// uses-cert: stamp GOLD 725D-0FE8-7342-A274
+// uses-cert: stamp GOLD 6877-5ED7-8F39-011D
 std::expected<CrystalProposal, XtalError> proposalOf(
     const PowerUpParams& current, core::Deviation<core::ppm> measured,
     StationCount stations) noexcept
@@ -146,9 +218,8 @@ std::expected<CrystalProposal, XtalError> proposalOf(
         .transform([&](const PowerUpParams& proposed) {
             return CrystalProposal{
                 proposed, measured,
-                proposed == current ? ProposalKind::Unchanged
-                                    : ProposalKind::Changes,
-                stations, RestoreOutcome::NothingToRestore};
+                kindOf(proposed, current), stations,
+                RestoreOutcome::NothingToRestore};
         });
 }
 

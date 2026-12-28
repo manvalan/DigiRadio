@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF3B-B1A7-86EC-4661
+// uses-cert: stamp-file GOLD E3E2-9634-BB21-2B9B
 /// @file
 /// A crystal job on the service of a calibration rig, given turn by turn.
 #pragma once
@@ -14,9 +14,9 @@
 
 namespace radio_test {
 
-/// The request of a crystal job on the first station, and the second when
-/// given.
-// uses-cert: stamp GOLD D7C7-BDEC-4854-F2D0
+/// The request of a crystal job without the search, as the measure of
+/// today, on the first station, and the second when given.
+// uses-cert: stamp GOLD D5B3-D833-25DD-4F4B
 inline radio::ScanRequest crystalJob(
     std::optional<radio::FmFrequency> second = std::nullopt)
 {
@@ -24,7 +24,17 @@ inline radio::ScanRequest crystalJob(
             .band = radio::Band::Fm,
             .budget = kCrystalJobBudget,
             .targets = {.crystal = radio::CrystalJobRequest{
-                            station(kFirstStationKhz), second}}};
+                            station(kFirstStationKhz), second,
+                            radio::TrimChoice::Keep}}};
+}
+
+/// The request of a crystal job with the search, on the first station.
+// uses-cert: stamp GOLD EFCA-35B5-0F06-180F
+inline radio::ScanRequest searchJob()
+{
+    radio::ScanRequest request = crystalJob();
+    request.targets.crystal->trim = radio::TrimChoice::Search;
+    return request;
 }
 
 /// A calibration rig that starts jobs and gives them turns.

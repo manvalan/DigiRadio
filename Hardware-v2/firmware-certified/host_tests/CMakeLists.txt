@@ -1619,6 +1619,7 @@ add_library(radio_core
   ../components/radio_core/src/radio_desk.cpp
   ../components/radio_core/src/station_turns.cpp
   ../components/radio_core/src/crystal_box.cpp
+  ../components/radio_core/src/trim_search.cpp
   ../components/radio_core/src/crystal_job.cpp
   ../components/radio_core/src/chip_mute.cpp
   ../components/radio_core/src/offset_sampler.cpp
@@ -3562,6 +3563,14 @@ add_executable(crystal_job_tests radio_core/crystal_job_tests.cpp)
 target_include_directories(crystal_job_tests PRIVATE radio_core)
 target_link_libraries(crystal_job_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME crystal_job_tests COMMAND crystal_job_tests)
+add_executable(crystal_trim_tests radio_core/crystal_trim_tests.cpp)
+target_include_directories(crystal_trim_tests PRIVATE radio_core)
+target_link_libraries(crystal_trim_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME crystal_trim_tests COMMAND crystal_trim_tests)
+add_executable(crystal_search_tests radio_core/crystal_search_tests.cpp)
+target_include_directories(crystal_search_tests PRIVATE radio_core)
+target_link_libraries(crystal_search_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME crystal_search_tests COMMAND crystal_search_tests)
 add_executable(crystal_apply_tests radio_core/crystal_apply_tests.cpp)
 target_include_directories(crystal_apply_tests PRIVATE radio_core)
 target_link_libraries(crystal_apply_tests PRIVATE radio_core GTest::gtest_main)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2DA-4F92-1557-0981
+// uses-cert: stamp-file GOLD 68C9-D4E3-7031-267F
 /// @file
 /// Limits and factory values of the crystal of the Si4684. This file holds
 /// values only.
@@ -31,6 +31,22 @@ constexpr std::uint8_t kDefaultCrystalBias = 72;
 /// Trim of a board that was not calibrated (legacy v2
 /// hardware_bootstrap.cpp).
 constexpr std::uint8_t kDefaultCrystalTrim = 0;
+
+/// The CTUN search: from 0 up every kCtunStep, at most to kCrystalTrimMax
+/// (Architect, 28/12), so at most kTrimCandidates trials.
+constexpr std::uint8_t kCtunStep = 4;
+constexpr std::size_t kTrimCandidates = kCrystalTrimMax / kCtunStep + 1;
+
+/// The search stops when the error grows in absolute value this many times
+/// in a row.
+constexpr std::size_t kTrimGrowths = 2;
+
+/// Largest error a winning CTUN may leave: kCrystalSpread over
+/// kCrystalNominal, 50 ppm.
+constexpr core::Deviation<core::ppm> kTrimSearchLimit{
+    static_cast<std::int32_t>(std::int64_t{kCrystalSpread.value()} *
+                              core::ppm::Scale::den /
+                              kCrystalNominal.value())};
 
 /// Version of the crystal record kept in NVS.
 constexpr std::uint8_t kXtalRecordVersion = 1;
