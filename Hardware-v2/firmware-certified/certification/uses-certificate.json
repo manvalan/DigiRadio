@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4446
+      "gold": 4453
     },
     "class": {
-      "gold": 5057
+      "gold": 5060
     },
     "function": {
-      "gold": 20025
+      "gold": 20037
     }
   },
   "failures": {},
@@ -418621,12 +418621,327 @@
     },
     {
       "kind": "module",
+      "name": "components/usb_core/include/usb/attach_policy.hpp",
+      "path": "components/usb_core/include/usb/attach_policy.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        20
+      ],
+      "sha256": "106cdac9902413efa21b080a212cfd5da312d64dc43a45e70cbf955bdbe0c69b",
+      "metrics": {
+        "length_lines": 20,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "85DF-E887-1C6D-2CE0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "usb::AttachPolicy",
+          "path": "components/usb_core/include/usb/attach_policy.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            18
+          ],
+          "sha256": "fecac3b8aeb592e1af8e685d9c325387cc64d24158f3a2d049c47d8ae88c2741",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E3EC-798E-8E8D-0B15",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/usb_core/include/usb/cable.hpp",
+      "path": "components/usb_core/include/usb/cable.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        14
+      ],
+      "sha256": "8dcfd4ea9de45501a144614047310e351f408c70b2070d5d031f131b85c8d166",
+      "metrics": {
+        "length_lines": 14,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0482-6144-719A-D7F0",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/usb_core/include/usb/usb_types.hpp",
+      "path": "components/usb_core/include/usb/usb_types.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        53
+      ],
+      "sha256": "0d5337f3ea5386388a26f18752867a5fb95471b19586fe77cc7ee6cfe7db2b78",
+      "metrics": {
+        "length_lines": 53,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F614-C8EF-14D0-3737",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/usb_core/src/attach_policy.cpp",
+      "path": "components/usb_core/src/attach_policy.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        49
+      ],
+      "sha256": "3fc345366f82a38f124b93e84e79ec436407a456a5d45e0cd8768e54f34f8c44",
+      "metrics": {
+        "length_lines": 49,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1EE7-6AAF-590F-23C1",
+      "children": [
+        {
+          "kind": "function",
+          "name": "usb::withCable",
+          "path": "components/usb_core/src/attach_policy.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            22
+          ],
+          "sha256": "3aff1288fc2bd5bc94b627b53c6434da7ed338819868b307859d38e9ae2698b4",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 1,
+            "length_lines": 13,
+            "max_line_width": 47,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "16D1-472A-0488-FD73",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "usb::withoutCable",
+          "path": "components/usb_core/src/attach_policy.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            31
+          ],
+          "sha256": "9fc0370817f7e0445a9a09f6032c6555c35e05a1cf07d5614168217025c2e91c",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "53DC-8EE9-011F-7AC9",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "usb::AttachPolicy",
+          "path": "components/usb_core/src/attach_policy.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            47
+          ],
+          "sha256": "7d59f4dcc1e0f01e0eea31dd0a6152120a23ba6c435a8198ed44111f1d2375e2",
+          "metrics": {
+            "length_lines": 13
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "89BF-9EAA-FC4D-0D12",
+          "children": [
+            {
+              "kind": "function",
+              "name": "usb::AttachPolicy::next",
+              "path": "components/usb_core/src/attach_policy.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                47
+              ],
+              "sha256": "722e5a38e8d251bcd9c78666b5e9649822bda184796e64518ea7f12bce871dca",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 2,
+                "length_lines": 13,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4BF3-037D-72B1-D7C8",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/usb_core/src/cable.cpp",
+      "path": "components/usb_core/src/cable.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        17
+      ],
+      "sha256": "cecbd8099990b5344484172910625afc6dd3d6d5105b52d91f03a1ec73191db7",
+      "metrics": {
+        "length_lines": 17,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "AA33-F455-1F3F-CA96",
+      "children": [
+        {
+          "kind": "function",
+          "name": "usb::cableOf",
+          "path": "components/usb_core/src/cable.cpp",
+          "language": "cpp",
+          "lines": [
+            7,
+            15
+          ],
+          "sha256": "e3bb6b590ced7904de36ad5c50852a9b995cfa7e41b674a632ee174647577766",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "235A-4563-96E2-FBCF",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/usb_stack/include/tusb_config.h",
       "path": "components/usb_stack/include/tusb_config.h",
       "language": "cpp",
       "lines": [
-        1,
-        33
+        2,
+        34
       ],
       "sha256": "eae507ecb275174c1b230c0800ed415b3208f9132a83ecb1b00b8a95a897adc7",
       "metrics": {
@@ -418650,8 +418965,8 @@
       "path": "components/usb_stack/include/usb_stack_constants.h",
       "language": "cpp",
       "lines": [
-        1,
-        28
+        2,
+        29
       ],
       "sha256": "39f372d3c2dc10bb37cb5d0768d9152227035810c1a2df35b8a6314f4c275f4e",
       "metrics": {
@@ -914858,6 +915173,364 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/usb_core/attach_policy_tests.cpp",
+      "path": "host_tests/usb_core/attach_policy_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        75
+      ],
+      "sha256": "af1e33d938895fad01b0024c5975c6c38fccacdeb0be3e520928cc208354a5e4",
+      "metrics": {
+        "length_lines": 75,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F836-FD2B-BDFA-A1E3",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Transition",
+          "path": "host_tests/usb_core/attach_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            22
+          ],
+          "sha256": "02389b2a79bebd2ce93215f854a6ab7f99b76baf27d33a82159eb29c5db8918c",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "816B-3F1B-ECD8-2F94",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AttachPolicy,FollowsTheWholeTable)",
+          "path": "host_tests/usb_core/attach_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            51
+          ],
+          "sha256": "30f7c6ff27df6a57b12d2300d59a084d6d71ed6a98194b6e97f27c09c78c9005",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4D2E-32EE-1D4A-EE62",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AttachPolicy,FirstCableInstallsThenConnects)",
+          "path": "host_tests/usb_core/attach_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            64
+          ],
+          "sha256": "326f31945ecb70ed0a9a28a8bde1123c691cfce2ca0c5e7be6984b24ada8225a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E688-73B0-906C-B425",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AttachPolicy,UnknownCableKeepsTheLink)",
+          "path": "host_tests/usb_core/attach_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            75
+          ],
+          "sha256": "f354e50cf428c1808a816dc2e72e556c4ced1492529be5bfaf85695df2f08b10",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "058D-1B9B-7C70-C015",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/usb_core/usb_cable_tests.cpp",
+      "path": "host_tests/usb_core/usb_cable_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        48
+      ],
+      "sha256": "1785544c19f1842c0e6113434cf1959f1a4b8610797bae08aec600d8b265996d",
+      "metrics": {
+        "length_lines": 48,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6290-A012-0527-8C90",
+      "children": [
+        {
+          "kind": "function",
+          "name": "readStatus",
+          "path": "host_tests/usb_core/usb_cable_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            19
+          ],
+          "sha256": "abbbf72b0233ce21d771890ac6f38f53da4c9326ad5adb77d1a7f4baaa28079c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2A82-89D8-3C2A-6AF1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(UsbCable,IsUnknownBeforeTheFirstRound)",
+          "path": "host_tests/usb_core/usb_cable_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            27
+          ],
+          "sha256": "d9014ce22ee7ab768c740d61605a4cecee732c882ec7bcd367696f5096afb70b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D68B-BFF6-01F6-6652",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(UsbCable,IsUnknownWhenVbusWasNotRead)",
+          "path": "host_tests/usb_core/usb_cable_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            34
+          ],
+          "sha256": "9980ddb6cd92d707b51b4be26b1443eb6e8700153bc40cbfd6f222ea70787edb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "21E9-F563-0180-F193",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(UsbCable,IsPresentWithVbus)",
+          "path": "host_tests/usb_core/usb_cable_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            41
+          ],
+          "sha256": "d99aa485ee46a7d1770bb1486f450e8acb84aaaffbd32d18a68f5f91a2377442",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "536C-085F-39C3-BF70",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(UsbCable,IsAbsentWithoutVbus)",
+          "path": "host_tests/usb_core/usb_cable_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            48
+          ],
+          "sha256": "ba4cc0c495a7e44ad92b49f49033b58385ed975e972e556ea684300a0819e672",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2734-0A7F-4367-EBA3",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "main/api_wiring.cpp",
       "path": "main/api_wiring.cpp",
       "language": "cpp",
@@ -942251,5 +942924,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "12F9-6BC1-9C6A-7441"
+  "certificate_id": "D3AA-6775-640A-FAB2"
 }
