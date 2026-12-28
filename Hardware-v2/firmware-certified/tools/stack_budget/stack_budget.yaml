@@ -1,0 +1,63 @@
+# Stack budget of the firmware tasks (K5), checked by stack_budget.py on
+# the release ELF of every PR.
+#
+# margin_bytes: kept free on every stack for what the call graph of the
+# ELF cannot see: the context the interrupts and the scheduler save on the
+# task stack, the inline assembly of FreeRTOS and the frames of the ROM
+# routines declared by hand in stack_budget_indirect.yaml. 4 KB is the
+# margin of the R-DAB proof (scansione-completa-correzione.md, K5).
+margin_bytes: 4096
+
+# Every task: its name, its entry functions in the ELF (demangled, "*"
+# stands for any text) and the source constant that gives its stack to
+# the system. The task seam of ESP-IDF takes the stack in bytes, also
+# where the constant is called "Words".
+tasks:
+  - name: radio_task
+    roots:
+      - "radio_shell::RadioStack::start()::{lambda(void*)#1}::_FUN(void*)"
+    stack:
+      file: components/radio_shell/include/radio_shell/radio_task_constants.hpp
+      constant: kRadioTaskStackBytes
+  - name: httpd
+    roots:
+      - "httpd_thread"
+    stack:
+      file: components/boot_shell/include/boot_shell/shell_constants.hpp
+      constant: kHttpServerStackBytes
+  - name: long_task
+    roots:
+      - "net_shell::LongWorkerTask::entry(void*)"
+    stack:
+      file: components/net_shell/include/net_shell/long_task_constants.hpp
+      constant: kLongTaskStackBytes
+  # The periodic tasks share PeriodicTask::entry: what each one runs is
+  # told by its own entries under task_sites in the indirect table.
+  - name: services
+    roots:
+      - "boot_shell::PeriodicTask::entry(void*)"
+    stack:
+      file: main/services_constants.hpp
+      constant: kServicesTaskStackWords
+  - name: fs
+    roots:
+      - "boot_shell::PeriodicTask::entry(void*)"
+    stack:
+      file: components/storage_shell/include/storage_shell/storage_shell_constants.hpp
+      constant: kFsTaskStackBytes
+  - name: dsp
+    roots:
+      - "boot_shell::PeriodicTask::entry(void*)"
+    stack:
+      file: components/dsp_shell/include/dsp_shell/dsp_task_constants.hpp
+      constant: kDspTaskStack
+
+# Summaries are measured first, each with its own entries under
+# task_sites, and their depth becomes the declared size of their root for
+# the tasks. console_log: a log line goes to stdout, a bufio over the
+# console, UART or USB-serial-JTAG descriptor, never to a littlefs file;
+# without the summary every log would seem to recurse through littlefs.
+summaries:
+  - name: console_log
+    roots:
+      - "vprintf"

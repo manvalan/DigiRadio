@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4301
+      "gold": 4310
     },
     "class": {
-      "gold": 4894
+      "gold": 4922
     },
     "function": {
-      "gold": 19326
+      "gold": 19421
     }
   },
   "failures": {},
@@ -909776,6 +909776,4259 @@
       "certified": true,
       "stamp": "11E3-64D5-0A41-3BDA",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "tools/stack_budget/budget_config.py",
+      "path": "tools/stack_budget/budget_config.py",
+      "language": "python",
+      "lines": [
+        1,
+        129
+      ],
+      "sha256": "3011b7427cf810e9dade7688196dfeb7725e0df7e8b0f5eec1de47eb83d0572c",
+      "metrics": {
+        "length_lines": 129,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DB72-F34B-E101-F236",
+      "children": [
+        {
+          "kind": "class",
+          "name": "BudgetError",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            16,
+            17
+          ],
+          "sha256": "029080345a32e9cd1edd100e3b92cc5ee322225daacaa87ee36c8c0789dd30d7",
+          "metrics": {
+            "length_lines": 2,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 0,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1DFF-0FE7-AEB9-4471",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "TaskBudget",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            20,
+            27
+          ],
+          "sha256": "042a779a8b92f27476db4223a6d9cfdee0cc9de476a168ba809b3bfbf74c873e",
+          "metrics": {
+            "length_lines": 8,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 3,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ED81-CF93-ACE2-1AE6",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Budget",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            30,
+            36
+          ],
+          "sha256": "325e0d7ef09ddacffefb929f503c6104b2107ffa25b2cf80f9cc28c5447fbc60",
+          "metrics": {
+            "length_lines": 7,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 3,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E794-D952-965A-C6A3",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Site",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            39,
+            43
+          ],
+          "sha256": "06e90a4256ae5f5b73a575d17f9d921d4885bc0c816704eae08c5c7eb0ec5ff4",
+          "metrics": {
+            "length_lines": 5,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 2,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "16FC-F1C7-8F9A-56AB",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "IndirectTable",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            46,
+            57
+          ],
+          "sha256": "4704bc880a30de53af76d45011ea71a2bd1919f179d1fab71c6de95e7b5227fa",
+          "metrics": {
+            "length_lines": 12,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 6,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B62F-2356-71EB-011C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_yaml",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            60,
+            66
+          ],
+          "sha256": "65ee0a7087b5d1fb5d9105a3f0b2021b920d56d1c06b356162bc427902a187be",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 51,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "77F3-C574-D2DF-3784",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "stack_bytes",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            69,
+            77
+          ],
+          "sha256": "13aaebbfca1b5a0b69657fe2f01199754a4ea462615928cc96f7671f6b8e51df",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 5,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 9,
+            "max_line_width": 78,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DA92-F5FC-02C0-0C5A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_task",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            80,
+            83
+          ],
+          "sha256": "132140102ac45690c19b76eee27532b15ad80aaf49fc6d1c23989bc421a29145",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 2,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 4,
+            "max_line_width": 75,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F719-68BC-CA2D-B8B0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "load_budget",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            86,
+            93
+          ],
+          "sha256": "37fdc8844a086f4f454391215d504f170a58c84046aefadc636113a6cd16efd0",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 5,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 8,
+            "max_line_width": 78,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DF7C-F815-BA63-E656",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_sites",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            96,
+            100
+          ],
+          "sha256": "aad301b9b42386c53bb19e1ba8fc1e5190521f1bada73799defe752b18e25f8d",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 5,
+            "max_line_width": 64,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9F24-0BF6-CD4E-29D9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_numbers",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            103,
+            106
+          ],
+          "sha256": "d32571e42b63ba5fe060abe931782d5562ab4d4eadb82ac42e6af0872bd1b5e4",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 2,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 4,
+            "max_line_width": 54,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B9D1-731D-EBFA-BBA7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_cuts",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            109,
+            112
+          ],
+          "sha256": "e619b1628eedeecd4373652987c8c912ae6beed226a976058c1fb8ed2316da67",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 4,
+            "max_line_width": 74,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EB07-D96B-92D1-D1E3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "indirect_table",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            115,
+            124
+          ],
+          "sha256": "e9ae7fb22c2f43900d7d85a5ead7a0fc06af8a488a9da0c3a4e62627f25edc24",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 2,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 10,
+            "max_line_width": 70,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "868D-CA92-956D-4243",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "load_indirect",
+          "path": "tools/stack_budget/budget_config.py",
+          "language": "python",
+          "lines": [
+            127,
+            129
+          ],
+          "sha256": "91d72deae776dd3b5a4b247305c6381d74bce65d90cb28172e5bc4c587f11804",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 3,
+            "max_line_width": 56,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DF71-FA10-2109-7CAE",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "tools/stack_budget/budget_constants.py",
+      "path": "tools/stack_budget/budget_constants.py",
+      "language": "python",
+      "lines": [
+        1,
+        89
+      ],
+      "sha256": "68b3dd7c5f77571ef0212c76b538a23c0d6a7128f685dd97b14cdc01911f01e2",
+      "metrics": {
+        "length_lines": 89,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "41EC-CD7A-9653-522C",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "tools/stack_budget/budget_samples.py",
+      "path": "tools/stack_budget/budget_samples.py",
+      "language": "python",
+      "lines": [
+        1,
+        63
+      ],
+      "sha256": "f17f287b2cd0ada52795d94dd8a774b10780d820bf4af241c02de611ab639306",
+      "metrics": {
+        "length_lines": 63,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3BC8-6462-1ACF-D481",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "tools/stack_budget/call_graph.py",
+      "path": "tools/stack_budget/call_graph.py",
+      "language": "python",
+      "lines": [
+        1,
+        226
+      ],
+      "sha256": "3226de9940f0d46acaafd54ab7bf0a2b5349c87849fb9f487fed2495e7d53c28",
+      "metrics": {
+        "length_lines": 226,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "80B4-2B51-82F1-72E3",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Problem",
+          "path": "tools/stack_budget/call_graph.py",
+          "language": "python",
+          "lines": [
+            13,
+            17
+          ],
+          "sha256": "c08854ee5477f3e36fa673afce4e96c240471ff093dc806ac734e5770ae7bb7d",
+          "metrics": {
+            "length_lines": 5,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 2,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3733-219E-012E-3DE7",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Graph",
+          "path": "tools/stack_budget/call_graph.py",
+          "language": "python",
+          "lines": [
+            20,
+            26
+          ],
+          "sha256": "ce5fce54cf79c9a9e4a34758748d8eea5882013a600a9bf437315fcfc8bb5ffb",
+          "metrics": {
+            "length_lines": 7,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 4,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "55A9-A36B-321F-230C",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Lookup",
+          "path": "tools/stack_budget/call_graph.py",
+          "language": "python",
+          "lines": [
+            29,
+            48
+          ],
+          "sha256": "a51937d3e24c6a7123d42f378ded2ea2308b07aeb42b6ecd5af4d40e677ee9ef",
+          "metrics": {
+            "length_lines": 20,
+            "method_count": 2,
+            "weighted_complexity": 6,
+            "field_count": 2,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F44E-78AE-B2AA-D2AF",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Lookup.__init__",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                32,
+                41
+              ],
+              "sha256": "c16e2efbf2c3ee8e1ed65d448a5f80099f33f357e4eb553f78d31d69b250c1a7",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 2,
+                "activated_objects": 5,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 10,
+                "max_line_width": 77,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2D81-FE50-8DDE-B4E3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Lookup.values",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                43,
+                48
+              ],
+              "sha256": "d39ede8a01ca29480450569e5eb4a4b6b68a2ca688e2b9aa1900565402c5e16d",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 4,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 71,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D95C-EA99-4000-BC89",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "Routes",
+          "path": "tools/stack_budget/call_graph.py",
+          "language": "python",
+          "lines": [
+            51,
+            57
+          ],
+          "sha256": "8dfc1b7c59b8a02f5e3089c5f93fadab190711e3286487073bf397e421120034",
+          "metrics": {
+            "length_lines": 7,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 3,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9CE0-C1AB-B882-C4DC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_site_lookup",
+          "path": "tools/stack_budget/call_graph.py",
+          "language": "python",
+          "lines": [
+            60,
+            62
+          ],
+          "sha256": "bed1d2db52dd533bf028b14de4b01d92fe6ec23a171f9b37609559684ccedf87",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 3,
+            "max_line_width": 64,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B000-7F20-9AA0-406F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "task_routes",
+          "path": "tools/stack_budget/call_graph.py",
+          "language": "python",
+          "lines": [
+            65,
+            70
+          ],
+          "sha256": "766739e5144e34d15cb7ceed61dacba08643777274c5a6c19d333464b96a6d8a",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 72,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "029B-5517-0B7C-608F",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Declared",
+          "path": "tools/stack_budget/call_graph.py",
+          "language": "python",
+          "lines": [
+            73,
+            98
+          ],
+          "sha256": "fce31d40f99c9818faef487414266f323bc2c9f6efce3ae01e709eddb8188dcc",
+          "metrics": {
+            "length_lines": 26,
+            "method_count": 4,
+            "weighted_complexity": 7,
+            "field_count": 3,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B438-17FF-5CDB-B6CA",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Declared.__init__",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                77,
+                81
+              ],
+              "sha256": "c770826eba03853e7e351ddd45fc9a07fc3a0a9fd26dcb89bad4f78b7bc2e943",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 4,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 58,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7C00-4363-677D-FDC7",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Declared.bounded",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                83,
+                87
+              ],
+              "sha256": "67438ef404c863889ce34aae2dd378f99f5bc71859c75681dab51bc6b6735d5e",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 3,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 68,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4555-A2CA-985A-D380",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Declared.variable",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                89,
+                93
+              ],
+              "sha256": "920b8899355b336052367012bcae8ef1de8ae2cbe42a4671161cfe138bd8b6d5",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 3,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 72,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9605-4B4C-8754-8F55",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Declared.depth",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                95,
+                98
+              ],
+              "sha256": "af489c499998d0f679669a7ef62536de68b9ba34131e1e2f5449ed63ee271bf3",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 3,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 4,
+                "max_line_width": 73,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9D05-784B-C263-1C84",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "Resolver",
+          "path": "tools/stack_budget/call_graph.py",
+          "language": "python",
+          "lines": [
+            101,
+            137
+          ],
+          "sha256": "376182e366c4893713b84db4b7bb5beb2de7b58fd66b6e38f6f96dc57d02838f",
+          "metrics": {
+            "length_lines": 37,
+            "method_count": 5,
+            "weighted_complexity": 14,
+            "field_count": 4,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C8C9-28DB-94F8-EEDD",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Resolver.__init__",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                105,
+                110
+              ],
+              "sha256": "1b91a981efa741d67758997ad5ba7d1be856c469cc8fb440aa9884e4b60455c9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 7,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 59,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7044-3712-C0D0-DF7E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Resolver.targets",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                112,
+                120
+              ],
+              "sha256": "c4e9d6e1312558f546ddafbddee93a45b7523a25c5359be933fe37db021553bf",
+              "metrics": {
+                "cyclomatic_complexity": 6,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 3,
+                "return_count": 2,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 9,
+                "max_line_width": 72,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8BDE-61A0-2815-71E4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Resolver._addresses",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                122,
+                127
+              ],
+              "sha256": "f9fda26ecc4213d5cfae5c474981a6cf065737dc89a6306a073f3c7d46b8be45",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 4,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 71,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "175F-5BCC-AD08-9111",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Resolver.kept",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                129,
+                133
+              ],
+              "sha256": "943022d86b20fcdafc98c4b5ee973651c8e2991be65a83c3ff0f287f31bbd889",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 2,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 4,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 74,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "592D-CFC8-1BBF-7B1B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Resolver.missing",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                135,
+                137
+              ],
+              "sha256": "c0a73f870f441167608d331836a49629479a02cf0e0be09b255f3a733b10870d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 1,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 3,
+                "max_line_width": 68,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1BEE-CB5D-F069-0245",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "_Walk",
+          "path": "tools/stack_budget/call_graph.py",
+          "language": "python",
+          "lines": [
+            140,
+            219
+          ],
+          "sha256": "92261f9917b02ccd497d49aa0757626b8478294faa3da772aa94a74b9a0e1ce7",
+          "metrics": {
+            "length_lines": 80,
+            "method_count": 8,
+            "weighted_complexity": 22,
+            "field_count": 4,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "982C-E20C-4A9E-287F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "_Walk.__init__",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                143,
+                148
+              ],
+              "sha256": "ab37738d7ea42d76205299ee43a8ea963e8fe3d9eb4ac19967d03b6f7bb7fb77",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 6,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 42,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BB67-C3BF-887A-73F6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Walk.follow",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                150,
+                157
+              ],
+              "sha256": "74994bf68bd44ce384a2916132d90327e43084b15ca42ea2714fcb1715ca890f",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 2,
+                "activated_objects": 4,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 8,
+                "max_line_width": 58,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "260A-C414-BEA5-75D8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Walk._successors",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                159,
+                170
+              ],
+              "sha256": "8b4b00a8c1a92e0e7faf35d2e3bbab7de181a3af3ec5a5f8fb5d7a1433cb4014",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 6,
+                "return_count": 3,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 12,
+                "max_line_width": 70,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E6C7-1B5F-8A91-70F9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Walk._callees",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                172,
+                182
+              ],
+              "sha256": "1eb7871390d13442d4d60c99a8f0bd21a30e05ed30760ec890ce8778b427244b",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 6,
+                "return_count": 2,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 11,
+                "max_line_width": 75,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F7E2-05AF-C2A9-59E3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Walk.graph",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                184,
+                191
+              ],
+              "sha256": "6f2ee9cdbfb1b2b62b90932a9baa1766ea9497ebb412671b1ef4deec902a5cff",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 7,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 8,
+                "max_line_width": 66,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "50EE-7820-0BFA-F0E2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Walk._label",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                193,
+                197
+              ],
+              "sha256": "03b63df0b966ca1ed8a989b56fa5149af6ac77c4fbf1ab7d4b88ec061f6d48de",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 2,
+                "return_count": 2,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 48,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D3FB-E4A0-997C-B3F2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Walk._frame",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                199,
+                207
+              ],
+              "sha256": "1560539daad5d9c564af5f9317567a93881a5b5a0bfdb187461a28e4ef4169e4",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 6,
+                "return_count": 3,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 9,
+                "max_line_width": 70,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "664E-02BC-84A8-6969",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Walk._own_frame",
+              "path": "tools/stack_budget/call_graph.py",
+              "language": "python",
+              "lines": [
+                209,
+                219
+              ],
+              "sha256": "ee0e48a3ae3a7d71c10c4c422e33ed16df5595de1bddd1caeadefe90cbee1b63",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 4,
+                "return_count": 2,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 11,
+                "max_line_width": 72,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BC9A-B41F-30D1-A557",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "task_graph",
+          "path": "tools/stack_budget/call_graph.py",
+          "language": "python",
+          "lines": [
+            222,
+            226
+          ],
+          "sha256": "e4f100daa9393d22fc2baab6becb4bfbaafa7e60f89497501f3f0d8e7212882b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 4,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 5,
+            "max_line_width": 61,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1897-7184-2381-22FB",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "tools/stack_budget/deepest_path.py",
+      "path": "tools/stack_budget/deepest_path.py",
+      "language": "python",
+      "lines": [
+        1,
+        167
+      ],
+      "sha256": "4ab9ee18e69bd014d161aa0ebe5634c93647b0937d8b1eb251dc89e93f10cfd1",
+      "metrics": {
+        "length_lines": 167,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "60D1-07B5-FEC2-92C6",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Chain",
+          "path": "tools/stack_budget/deepest_path.py",
+          "language": "python",
+          "lines": [
+            8,
+            12
+          ],
+          "sha256": "139f12079197e95dd81a95081572bc003e5d24ff97ff3ccafaa059391f0e2553",
+          "metrics": {
+            "length_lines": 5,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 2,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B243-6D51-C053-EBEC",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Group",
+          "path": "tools/stack_budget/deepest_path.py",
+          "language": "python",
+          "lines": [
+            15,
+            20
+          ],
+          "sha256": "66fead8058d0745b9b989aeedf4300088fde8e8c25d6ec2960ea21971dd31818",
+          "metrics": {
+            "length_lines": 6,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 2,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "153B-0C22-F072-3BE8",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "_Components",
+          "path": "tools/stack_budget/deepest_path.py",
+          "language": "python",
+          "lines": [
+            23,
+            87
+          ],
+          "sha256": "4c78cfa7b59ab332b14c27029cee5b2fde4d577b7b2058c2ec9e8ca9482cc530",
+          "metrics": {
+            "length_lines": 65,
+            "method_count": 8,
+            "weighted_complexity": 15,
+            "field_count": 6,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AE78-4D7D-A39D-5FC1",
+          "children": [
+            {
+              "kind": "function",
+              "name": "_Components.__init__",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                28,
+                35
+              ],
+              "sha256": "2923e9e1be65248f025344479ff0de4656fef86ec9ef027842f843161dcf3a99",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 7,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 8,
+                "max_line_width": 49,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D29B-F5E8-750A-0ACE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Components.search",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                37,
+                44
+              ],
+              "sha256": "eb47fbed9f61b75dfd91740fd2e5eefc87c496db9e25b1af624bb29c3de8d16e",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 3,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 8,
+                "max_line_width": 55,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E108-08CC-C98C-7EF7",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Components._number",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                46,
+                50
+              ],
+              "sha256": "bdd365642731386ea6c5a336ff9b9eb34b4b87bd1e4b1e67d7cd9b6b05c6631c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 5,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 62,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "28A3-C708-41DC-9CDE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Components._item",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                52,
+                54
+              ],
+              "sha256": "55c86e2d3b70d4247c720cfce80c03bbfd521ea7f2d095704458777e45d40164",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 2,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 3,
+                "max_line_width": 73,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8F95-825D-B734-DE31",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Components._step",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                56,
+                67
+              ],
+              "sha256": "15579fe56fa27be335efd5400b78131a24158856047799884f04aef39dfdb210",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 7,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 12,
+                "max_line_width": 70,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AE89-F45A-AF31-90B6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Components._close",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                69,
+                75
+              ],
+              "sha256": "d53f5040d5cd5991a37b33456b6eed89c67127f720508ad3233dae426929114e",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 5,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 7,
+                "max_line_width": 71,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2A8A-ADF7-D5FE-9E6D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Components._emit",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                77,
+                83
+              ],
+              "sha256": "278a325af002069c5365488f077645fe53a15c4e22292968c9b9de1cfd1030f6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 6,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 7,
+                "max_line_width": 68,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E526-FAB7-1753-75B3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Components.groups",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                85,
+                87
+              ],
+              "sha256": "59e9e525e0081ec0a44e0c5dde6843b92f83554410fd3cca89e8208305f1054e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 1,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 3,
+                "max_line_width": 55,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9BBB-FE15-1AA5-F373",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "components",
+          "path": "tools/stack_budget/deepest_path.py",
+          "language": "python",
+          "lines": [
+            90,
+            96
+          ],
+          "sha256": "6f14bad13783dfa0f03e8f8a2d2c79da18335a4ae0346d2df0a67b539f2a98f3",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 4,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 66,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E24E-DE8F-FEED-AD18",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "is_recursive",
+          "path": "tools/stack_budget/deepest_path.py",
+          "language": "python",
+          "lines": [
+            99,
+            103
+          ],
+          "sha256": "503eba5aed3031e912c0b81d10e196bb5646eb06f87eb241f8144b585f578581",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 5,
+            "max_line_width": 70,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BD86-5C90-E86B-5A68",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Weights",
+          "path": "tools/stack_budget/deepest_path.py",
+          "language": "python",
+          "lines": [
+            106,
+            112
+          ],
+          "sha256": "f2ff4445d09113fe866d06caba4ec6690b317977f7ec77e1e2d3f504da448578",
+          "metrics": {
+            "length_lines": 7,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 3,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8256-7D23-D414-C5E9",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "_Longest",
+          "path": "tools/stack_budget/deepest_path.py",
+          "language": "python",
+          "lines": [
+            115,
+            158
+          ],
+          "sha256": "a35bd23de553737ad9c79313acb72df8bbbd7e6527fe403162d8ce0e18134759",
+          "metrics": {
+            "length_lines": 44,
+            "method_count": 6,
+            "weighted_complexity": 12,
+            "field_count": 4,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F473-2337-1645-F5CA",
+          "children": [
+            {
+              "kind": "function",
+              "name": "_Longest.__init__",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                118,
+                123
+              ],
+              "sha256": "884768b616e7387726e242a2926a108096e0d7c8ffac6c89ef17e0c0ba0e90a7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 5,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 44,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F110-67F9-0C2C-870E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Longest.add",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                125,
+                132
+              ],
+              "sha256": "8727f5ca39c11af3a5e9d81b702eb8160ff3ec4c3e9af74cf49eaf48f64f7d9e",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 7,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 8,
+                "max_line_width": 66,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CE67-4A07-B0CD-115F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Longest._deepest_callee",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                134,
+                139
+              ],
+              "sha256": "1edd65c34955ff575f710df17565ddc7243747b0732154b00364d12ff4161498",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 6,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 71,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C4C9-8036-F855-5867",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Longest._cost",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                141,
+                145
+              ],
+              "sha256": "5da0c88f899b6ec8a84460b118a99dbdfd3af2d47015919c60e6024776ab9aad",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 3,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 63,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "28F9-F06F-1B6E-C4E3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Longest.chain",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                147,
+                150
+              ],
+              "sha256": "bee8fe96e5e6e0a575f3bd553c0dcf143ba567c036594d57dabd4bfdb132308d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 4,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 4,
+                "max_line_width": 65,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5734-D37B-8308-F733",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Longest._groups_from",
+              "path": "tools/stack_budget/deepest_path.py",
+              "language": "python",
+              "lines": [
+                152,
+                158
+              ],
+              "sha256": "1dd061676f01b9f9d269ec376ca573d898a7fd4a7ecf8652a933def802220360",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 4,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 7,
+                "max_line_width": 71,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B7FF-1F8B-A74A-ACF6",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "deepest_chain",
+          "path": "tools/stack_budget/deepest_path.py",
+          "language": "python",
+          "lines": [
+            161,
+            167
+          ],
+          "sha256": "d1d5bf8833b3857f339f1c376d82f6cb6f7972c105ff8baa2bcd8f88f97d26ab",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 5,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 60,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "080F-179A-1962-CC46",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "tools/stack_budget/disassembly.py",
+      "path": "tools/stack_budget/disassembly.py",
+      "language": "python",
+      "lines": [
+        1,
+        146
+      ],
+      "sha256": "345a5ccbdaa44292b8a8efa9065003b6399f7560e61427588fea5e9fbc6b174b",
+      "metrics": {
+        "length_lines": 146,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3C55-6D55-D3F1-14E0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Branch",
+          "path": "tools/stack_budget/disassembly.py",
+          "language": "python",
+          "lines": [
+            11,
+            15
+          ],
+          "sha256": "fa4b9422af8d23261c8905edb8f3d0fdc3937c6bc6bd817b89285b5bba0d438c",
+          "metrics": {
+            "length_lines": 5,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 2,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "39FE-E024-E991-81E3",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Function",
+          "path": "tools/stack_budget/disassembly.py",
+          "language": "python",
+          "lines": [
+            18,
+            28
+          ],
+          "sha256": "d31d53ce3c86f8e13edeeea408ae776259e815907f8e42a2f8f6cee3750d9d8e",
+          "metrics": {
+            "length_lines": 11,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 6,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6086-00C8-9EF1-BA73",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_reserved",
+          "path": "tools/stack_budget/disassembly.py",
+          "language": "python",
+          "lines": [
+            31,
+            43
+          ],
+          "sha256": "c460fa0455f9cae7e05d1ee0f8b2711d0a535867d77cc84f137416e353377fd7",
+          "metrics": {
+            "cyclomatic_complexity": 7,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 4,
+            "return_count": 4,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 13,
+            "max_line_width": 72,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CE8A-CD7C-2375-DD39",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_upper",
+          "path": "tools/stack_budget/disassembly.py",
+          "language": "python",
+          "lines": [
+            46,
+            52
+          ],
+          "sha256": "75f03973ed8fa9fe53e152fa1db7eba643a927257f4e425c560ae2e2c384883e",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 3,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 59,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E2D3-F6F6-3C9E-154F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_loaded",
+          "path": "tools/stack_budget/disassembly.py",
+          "language": "python",
+          "lines": [
+            55,
+            68
+          ],
+          "sha256": "e505164813c08f8ab0d7db0ab57325c339f46f6647d8a1baa7c0a58a0aa10b8c",
+          "metrics": {
+            "cyclomatic_complexity": 7,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 2,
+            "activated_objects": 5,
+            "return_count": 4,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 14,
+            "max_line_width": 75,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D90F-70F4-08BD-C640",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_written",
+          "path": "tools/stack_budget/disassembly.py",
+          "language": "python",
+          "lines": [
+            71,
+            73
+          ],
+          "sha256": "e19bbaf1a6ba8432d589d3d6b8a3678d6f79b4900b45b053a2e4220ed0ab2821",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 3,
+            "max_line_width": 70,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BF4D-FA56-1F72-AACF",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "_Body",
+          "path": "tools/stack_budget/disassembly.py",
+          "language": "python",
+          "lines": [
+            76,
+            117
+          ],
+          "sha256": "c3fb0b3c9a35ddf3b6c7188c11bf5de07ba4f0a4f4952f4ef06471a36b1c1098",
+          "metrics": {
+            "length_lines": 42,
+            "method_count": 5,
+            "weighted_complexity": 8,
+            "field_count": 6,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E940-FA23-6B67-AD58",
+          "children": [
+            {
+              "kind": "function",
+              "name": "_Body.__init__",
+              "path": "tools/stack_budget/disassembly.py",
+              "language": "python",
+              "lines": [
+                79,
+                86
+              ],
+              "sha256": "b669c6508f5fe0795c83936b0149c72868aa1c9ceb25adb84fd16840604fec09",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 7,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 8,
+                "max_line_width": 68,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5A90-0F51-410A-2C42",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Body.add",
+              "path": "tools/stack_budget/disassembly.py",
+              "language": "python",
+              "lines": [
+                88,
+                94
+              ],
+              "sha256": "e048103d4e523e54d1d76cdb462b68f1dd8909ea7199941f21440accaadc95e1",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 3,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 5,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 7,
+                "max_line_width": 68,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "40F3-5021-7AC7-E946",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Body._take_frame",
+              "path": "tools/stack_budget/disassembly.py",
+              "language": "python",
+              "lines": [
+                96,
+                102
+              ],
+              "sha256": "2d8a8bcfb44a8963798b4a748e09371a0e40a6c6749d6f132fcb4cbd098fc012",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 6,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 7,
+                "max_line_width": 67,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "341A-0060-9203-537C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Body._keep_constant",
+              "path": "tools/stack_budget/disassembly.py",
+              "language": "python",
+              "lines": [
+                104,
+                111
+              ],
+              "sha256": "7d5dac480a5e10af11a8b7fb342149c9c4e142c1eedc9ae34b36ff433fbc2f3e",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 4,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 8,
+                "max_line_width": 73,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0615-0F20-0483-36D2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Body.finish",
+              "path": "tools/stack_budget/disassembly.py",
+              "language": "python",
+              "lines": [
+                113,
+                117
+              ],
+              "sha256": "f57d4713d435d0cf77043074f3c8df7e74ce99ec707352edb93a1a97ade34411",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 7,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 63,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7811-83E8-CD9F-04C9",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "_instruction",
+          "path": "tools/stack_budget/disassembly.py",
+          "language": "python",
+          "lines": [
+            120,
+            126
+          ],
+          "sha256": "b6a3d2826aca20bc4279c70e8f06bd38473aa61ba8709089d7f17645190631f3",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 3,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 66,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E065-9D65-0461-D38E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "read_functions",
+          "path": "tools/stack_budget/disassembly.py",
+          "language": "python",
+          "lines": [
+            129,
+            146
+          ],
+          "sha256": "13f9fd0a2e1ad76d926293f03f55b286a12df331342605c1970d96250a0256c8",
+          "metrics": {
+            "cyclomatic_complexity": 7,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 3,
+            "activated_objects": 7,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 18,
+            "max_line_width": 70,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4646-6324-5773-F856",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "tools/stack_budget/program.py",
+      "path": "tools/stack_budget/program.py",
+      "language": "python",
+      "lines": [
+        1,
+        115
+      ],
+      "sha256": "61497b2604771a52b7f4ccb265e4df16f4c0e7df67c02a98aee8f67aed1f2da8",
+      "metrics": {
+        "length_lines": 115,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5FE3-3442-9BB5-72A4",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Exits",
+          "path": "tools/stack_budget/program.py",
+          "language": "python",
+          "lines": [
+            14,
+            20
+          ],
+          "sha256": "a248653ef43888f62cc743c2d57293ef0a29391cc9d9d6b791d64231d7517f75",
+          "metrics": {
+            "length_lines": 7,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 3,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A212-D7E9-BC3A-4A5C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "name_pattern",
+          "path": "tools/stack_budget/program.py",
+          "language": "python",
+          "lines": [
+            23,
+            27
+          ],
+          "sha256": "f01b86fbd7eca4f023477e094b417a76b750bcc9cc748b2f8d4322bd810d9246",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 2,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 5,
+            "max_line_width": 72,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "838A-FC86-6871-D421",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_target",
+          "path": "tools/stack_budget/program.py",
+          "language": "python",
+          "lines": [
+            30,
+            35
+          ],
+          "sha256": "311b8ad893a5c012b74cd45f3abaa3c8fc48847958902330cdb474b147e1fced",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 2,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 70,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A3AE-C094-7567-C540",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_is_return",
+          "path": "tools/stack_budget/program.py",
+          "language": "python",
+          "lines": [
+            38,
+            43
+          ],
+          "sha256": "49a8c3a7f188e67cfb3022817c6d037a8830ac2a88d0888465ae411f60a2211f",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 2,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 76,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C065-46D0-90AA-19A4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_by_name",
+          "path": "tools/stack_budget/program.py",
+          "language": "python",
+          "lines": [
+            46,
+            51
+          ],
+          "sha256": "82681c30195bde55085fb26b0b84b785f629e7329e54b32a79c41ddca9431442",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 68,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5240-7402-79CE-614A",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Program",
+          "path": "tools/stack_budget/program.py",
+          "language": "python",
+          "lines": [
+            54,
+            115
+          ],
+          "sha256": "49d1674df5e2ae0d0b11b296583d84cc26a148164f006472f0ef415f650216ca",
+          "metrics": {
+            "length_lines": 62,
+            "method_count": 7,
+            "weighted_complexity": 21,
+            "field_count": 3,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C73E-BDBB-E245-0BEB",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Program.__init__",
+              "path": "tools/stack_budget/program.py",
+              "language": "python",
+              "lines": [
+                57,
+                62
+              ],
+              "sha256": "7af157dd0a819694444938293a949df17cb69f34018e1426b65388bb67d9bc21",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 5,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 74,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E6FF-1761-E3AF-1577",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Program.function",
+              "path": "tools/stack_budget/program.py",
+              "language": "python",
+              "lines": [
+                64,
+                67
+              ],
+              "sha256": "0a691cef97c64d8e2dbdad2c612e3a62b36b9518edf28f64c18cb6c7e05f9589",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 4,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 4,
+                "max_line_width": 57,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0531-3EF2-2937-9C6E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Program.owner",
+              "path": "tools/stack_budget/program.py",
+              "language": "python",
+              "lines": [
+                69,
+                74
+              ],
+              "sha256": "beb09e318fd2fac89cdf0276cdf11af58589958237231d8ba3ef4cfc84cedaf0",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 4,
+                "return_count": 2,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 62,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9BFB-A8AA-72DD-64BE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Program.find",
+              "path": "tools/stack_budget/program.py",
+              "language": "python",
+              "lines": [
+                76,
+                80
+              ],
+              "sha256": "41bc93f0c997eb9620d8753f436db963c6b50fd3794c70f6c9b19e370018c47b",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 2,
+                "return_count": 2,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 75,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "20FC-31AB-9D5A-7259",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Program._matching",
+              "path": "tools/stack_budget/program.py",
+              "language": "python",
+              "lines": [
+                82,
+                88
+              ],
+              "sha256": "526dd682ef0fbb0e50a4c67a1cc496f1e02d5e318ec5f8b2bb7a8edecea2b590",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 3,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 71,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3977-4B24-C0AE-DD6C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Program.exits",
+              "path": "tools/stack_budget/program.py",
+              "language": "python",
+              "lines": [
+                90,
+                107
+              ],
+              "sha256": "a51b3474ba19a3f19a53e42588be7fbbbeeb7fa1bd076e31972da300f797abe2",
+              "metrics": {
+                "cyclomatic_complexity": 7,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 2,
+                "activated_objects": 7,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 18,
+                "max_line_width": 68,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B524-CA80-C1D2-91AA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Program._leaves",
+              "path": "tools/stack_budget/program.py",
+              "language": "python",
+              "lines": [
+                109,
+                115
+              ],
+              "sha256": "d923ddfc1d094842df96b82b24025fa8a688c3233c4474a0b85128da563b960e",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 4,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 4,
+                "return_count": 2,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 71,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-001",
+                  "severity": "info",
+                  "title": "Preferably at most 3 arguments",
+                  "metric": "parameter_count",
+                  "value": 4,
+                  "threshold": 3,
+                  "operator": "<=",
+                  "line": 110,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8A35-6C63-CBBF-C1C8",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "tools/stack_budget/stack_budget.py",
+      "path": "tools/stack_budget/stack_budget.py",
+      "language": "python",
+      "lines": [
+        1,
+        243
+      ],
+      "sha256": "2c710395e1d72137142652ef2185378d2d3d278bf4be5bc0abf364ef036f0b46",
+      "metrics": {
+        "length_lines": 243,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "60FC-7A3E-D6BA-2D93",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Outcome",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            37,
+            56
+          ],
+          "sha256": "acbb58093e565a43b99b6f675c576b0761710eb97cd446ca47fdd48dccd50a43",
+          "metrics": {
+            "length_lines": 20,
+            "method_count": 2,
+            "weighted_complexity": 5,
+            "field_count": 5,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FB0B-7C4D-F2AF-49F4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Outcome.spare",
+              "path": "tools/stack_budget/stack_budget.py",
+              "language": "python",
+              "lines": [
+                47,
+                49
+              ],
+              "sha256": "0107381efa85cd8fd0b18de4af134f62ae9f337f5c97fe78e928f92f36a927ed",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 3,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 3,
+                "max_line_width": 66,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4F2C-633D-CF2A-5788",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Outcome.passed",
+              "path": "tools/stack_budget/stack_budget.py",
+              "language": "python",
+              "lines": [
+                51,
+                56
+              ],
+              "sha256": "b843beaba440f751fd4155d90f69dd1b26ac0a996965715ef2226ea15b3020b4",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 3,
+                "return_count": 2,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 6,
+                "max_line_width": 70,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0610-72AA-4CAB-B577",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "_Times",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            59,
+            79
+          ],
+          "sha256": "918216b39615889f17f66d0783c3aa804fb06545d240a221fc07096d83ac3ebb",
+          "metrics": {
+            "length_lines": 21,
+            "method_count": 2,
+            "weighted_complexity": 7,
+            "field_count": 3,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A74F-9E61-C80E-BE68",
+          "children": [
+            {
+              "kind": "function",
+              "name": "_Times.__init__",
+              "path": "tools/stack_budget/stack_budget.py",
+              "language": "python",
+              "lines": [
+                63,
+                67
+              ],
+              "sha256": "bd2ee136803364c5651dc8069ca18ca78e7a7766b17a79c6ebe2811a5c8857e2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 5,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 55,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1009-37BD-0AF7-EC2B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "_Times.__call__",
+              "path": "tools/stack_budget/stack_budget.py",
+              "language": "python",
+              "lines": [
+                69,
+                79
+              ],
+              "sha256": "a59f07287b7e78cb09c1e3fe5d37c52e60f86ad1b8bd7afe4ce092120759ec0b",
+              "metrics": {
+                "cyclomatic_complexity": 6,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 6,
+                "return_count": 3,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 11,
+                "max_line_width": 75,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B806-E676-CD75-CC67",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "_Roots",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            82,
+            86
+          ],
+          "sha256": "8d9093dc1d115486f8c2f51f1b5f91cca923440336a5a17b6b717e3fc36e9356",
+          "metrics": {
+            "length_lines": 5,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 2,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BD55-01A1-07CF-F9A8",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Measured",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            89,
+            95
+          ],
+          "sha256": "45d367ffc7bea5e2032ce25397cd03e618993b1f50190d5e200b6516749f1be2",
+          "metrics": {
+            "length_lines": 7,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 3,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "23C8-544D-24AD-F322",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_roots",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            98,
+            105
+          ],
+          "sha256": "05c71fa59f2484ee3bd8fe6f08918966996d5a4473d0d3d8cb8b3035ce27142a",
+          "metrics": {
+            "cyclomatic_complexity": 6,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 5,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 8,
+            "max_line_width": 72,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B81E-2C88-ACEF-3085",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_measured",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            108,
+            114
+          ],
+          "sha256": "50ca4f53344264da2d3ecf3ff8a1e39abb560ed2b5fc11752f0ee4c08ff48e08",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 6,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 65,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3DA3-18B4-AC14-4ED1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "measure",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            117,
+            122
+          ],
+          "sha256": "e7a6afd30cf9b842af93565abecbe738864e550f16c36e0aebf5068a4d07c7fe",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 6,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 59,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1A53-BEF2-172C-85DF",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "_Run",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            125,
+            135
+          ],
+          "sha256": "b4af2941bd83fa358cb32f3c95d46fcca22a92f4f09e388cfdf51f49ccdb49f4",
+          "metrics": {
+            "length_lines": 11,
+            "method_count": 1,
+            "weighted_complexity": 1,
+            "field_count": 3,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "51E1-B19C-7C96-E9C8",
+          "children": [
+            {
+              "kind": "function",
+              "name": "_Run.outcome",
+              "path": "tools/stack_budget/stack_budget.py",
+              "language": "python",
+              "lines": [
+                132,
+                135
+              ],
+              "sha256": "ee85cb63648cd3af08658db7b63f7f403f4078ae8bc31b6174f13e967eddc0e4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 4,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 4,
+                "max_line_width": 64,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BFA2-032E-2C30-80C5",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "_summarized",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            138,
+            144
+          ],
+          "sha256": "0abe66ece0f3cccf9247d8226889179fed2dab5e52a0d8084011706c960ee48b",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 5,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 69,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DC7F-E7D6-61AB-6CC9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "check",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            147,
+            153
+          ],
+          "sha256": "33768d2660e7f62734f60814b40986d81d0e8427f842b212560bddac735d1688",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 5,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 72,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2F9D-96EC-7540-4D72",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_short",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            156,
+            160
+          ],
+          "sha256": "94e55dc5c9a2d80fef6612aeec08da86c339cca770d3fd64df8c9d5eb8c141fd",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 1,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 5,
+            "max_line_width": 51,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0DD8-1B3E-C313-1568",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_chain_lines",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            163,
+            173
+          ],
+          "sha256": "f2ed0c84f078e9757e3e002221857caa9667d2b90dd71de5ae70b62d5aeb5920",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 2,
+            "activated_objects": 5,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 11,
+            "max_line_width": 64,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7BA4-92AB-93E9-1C6B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_headline",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            176,
+            188
+          ],
+          "sha256": "67f6053552e4983b5a43d330b0a4d4c25dd786a55ce007e029445e6fbad421bc",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 4,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 13,
+            "max_line_width": 67,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CCEA-3328-7F4E-44E4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "report",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            191,
+            197
+          ],
+          "sha256": "b4189e29fd30c6a6f3583adc881e24f7a12ca5c75aee6d78c65b8f2b230578f7",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 2,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 67,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3D7E-8648-C452-F088",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_arguments",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            200,
+            212
+          ],
+          "sha256": "5a8cefb58a984b62362bd20758a23cb8db00fb3b08b9a1e06a1631cf0f121766",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 13,
+            "max_line_width": 74,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "561E-7AB8-A398-752D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_lines",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            215,
+            222
+          ],
+          "sha256": "141ad7d69c5d8f2a2d468c699edd2121733b2f679a855546a922bbaf7c9d3691",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 2,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 8,
+            "max_line_width": 70,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B1E6-9909-713B-CE6B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "main",
+          "path": "tools/stack_budget/stack_budget.py",
+          "language": "python",
+          "lines": [
+            225,
+            239
+          ],
+          "sha256": "81bc081191a9ec50da5b646f34ff0c16a28c30949335f5c7076a7cabe3d20535",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 6,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 15,
+            "max_line_width": 68,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9545-BFE3-D55D-A3E1",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "tools/stack_budget/test_stack_budget.py",
+      "path": "tools/stack_budget/test_stack_budget.py",
+      "language": "python",
+      "lines": [
+        1,
+        81
+      ],
+      "sha256": "41f859ca09e23059cf84038ac06c9b21cae44ff6139ef4fac066caf794598a9f",
+      "metrics": {
+        "length_lines": 81,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5A15-C9C7-89BB-0F4F",
+      "children": [
+        {
+          "kind": "function",
+          "name": "_outcome",
+          "path": "tools/stack_budget/test_stack_budget.py",
+          "language": "python",
+          "lines": [
+            17,
+            24
+          ],
+          "sha256": "c9097260aecfebd7fa76aa7ddaa0ddead5d518fe454278f1750f78798327cfd0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 6,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 8,
+            "max_line_width": 70,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "633E-1284-BAC8-40AB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_kinds",
+          "path": "tools/stack_budget/test_stack_budget.py",
+          "language": "python",
+          "lines": [
+            27,
+            29
+          ],
+          "sha256": "87c72e638a908204f94e1cec41017ee6ecf4656e74a1e8ad6139ea321c8dc16f",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 3,
+            "max_line_width": 57,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7116-6C85-EA0B-75CD",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "StackBudgetTest",
+          "path": "tools/stack_budget/test_stack_budget.py",
+          "language": "python",
+          "lines": [
+            32,
+            77
+          ],
+          "sha256": "a17e0d7d9952e00c76e1f6da997b1d294af0ccd0010eb1cc4420ef96e375875d",
+          "metrics": {
+            "length_lines": 46,
+            "method_count": 6,
+            "weighted_complexity": 6,
+            "field_count": 0,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "85A8-9C06-055F-2896",
+          "children": [
+            {
+              "kind": "function",
+              "name": "StackBudgetTest.test_good_text_passes",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                35,
+                39
+              ],
+              "sha256": "0e5c3d1a33eee1563da664cf9a0f8b6c1e8417e6f5afe98845035e9625237708",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 1,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 65,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C919-1462-B976-F78F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "StackBudgetTest.test_inflated_frame_fails",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                41,
+                47
+              ],
+              "sha256": "756448ac53ecf816fc0d69a238c05a86f4bd694312a837f9fa89ec30005b9788",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 2,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 7,
+                "max_line_width": 71,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "17CA-86F8-3479-0417",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "StackBudgetTest.test_missing_indirect_entry_fails",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                49,
+                53
+              ],
+              "sha256": "ac86040e34bdd89b700e091e03c439c45bd48173d2a2f0eae04aff69a1e52142",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 1,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 69,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "24DA-B95B-639E-2B05",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "StackBudgetTest.test_recursion_without_depth_fails",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                55,
+                61
+              ],
+              "sha256": "30247a6a2037f01da69b2a593f00a4fb5922f8acd2f5a0101e8abcae144c8fd9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 2,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 7,
+                "max_line_width": 70,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "92D5-648C-F8F3-4CFF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "StackBudgetTest.test_recursion_with_depth_counts_twice",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                63,
+                69
+              ],
+              "sha256": "e9989a9182b0331f724551fe759657b6d2aa8f8c4121c88224060613af6ef874",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 2,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 7,
+                "max_line_width": 75,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E5E0-7382-ED42-D6AD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "StackBudgetTest.test_stack_read_from_source",
+              "path": "tools/stack_budget/test_stack_budget.py",
+              "language": "python",
+              "lines": [
+                71,
+                77
+              ],
+              "sha256": "77643314451e24a8a94fc81acb631d6c146d75ec75cc35165dee5b0f6c9e6557",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 3,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 7,
+                "max_line_width": 74,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "60F4-60F4-F13B-93EE",
+              "children": []
+            }
+          ]
+        }
+      ]
     }
   ],
   "external_signatures": [
@@ -909794,5 +914047,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "2FBB-FCB4-29DF-5B7D"
+  "certificate_id": "F75A-72C0-E4A1-3450"
 }

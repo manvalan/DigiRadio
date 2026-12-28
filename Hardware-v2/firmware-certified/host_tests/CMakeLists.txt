@@ -1255,6 +1255,12 @@ add_test(NAME dsp_cell_map_converter_tests
 add_test(NAME dsp_group_map_tests
   COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_group_maps.py)
 
+# The stack budget check (K5), over a synthetic disassembly. The check of
+# the release ELF itself runs in the firmware-image job of the workflow.
+add_test(NAME stack_budget_tests
+  COMMAND ${Python3_EXECUTABLE} -I
+          ${CMAKE_CURRENT_SOURCE_DIR}/../tools/stack_budget/test_stack_budget.py)
+
 # And the headers of program v6, main map and groups.
 set(DSP_V6_MAPS ${CMAKE_CURRENT_BINARY_DIR}/v6_maps)
 file(MAKE_DIRECTORY ${DSP_V6_MAPS})

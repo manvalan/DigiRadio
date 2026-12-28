@@ -93,3 +93,35 @@ jobs:
           ctest --test-dir "$RUNNER_TEMP/asan-build" --output-on-failure
         env:
           ASAN_OPTIONS: detect_stack_use_after_return=1:strict_init_order=1
+  stack-budget:
+    # K5: builds the firmware ELF and checks the stack of every task with
+    # tools/stack_budget (frames from the disassembly, indirect calls from
+    # stack_budget_indirect.yaml). A task over its stack minus the margin,
+    # or an indirect call, frame or recursion the table does not cover,
+    # fails the job.
+    runs-on: ubuntu-24.04
+    container: espressif/idf:v6.1  # IDF_VERSION 6.1.0, preview target esp32s31
+    defaults:
+      run:
+        shell: bash
+        working-directory: Hardware-v2/firmware-certified
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Build the firmware ELF
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          . "$IDF_PATH/export.sh"
+          pip install "git+https://github.com/manvalan/uses-certifier@f23ede6b3a9fdbbaa5fe67dc768fdd72edb64720"  # 0.9.0
+          build="$RUNNER_TEMP/firmware-build"
+          idf.py --preview -B "$build" -D SDKCONFIG="$build/sdkconfig" \
+            set-target esp32s31
+          idf.py --preview -B "$build" -D SDKCONFIG="$build/sdkconfig" build
+        env:
+          IDF_COMPONENT_MANAGER: "0"
+      - name: Stack budget (K5)
+        run: |
+          . "$IDF_PATH/export.sh"
+          python3 -I tools/stack_budget/stack_budget.py \
+            --elf "$RUNNER_TEMP/firmware-build/digiradio_certified.elf"
