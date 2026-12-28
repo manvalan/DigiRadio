@@ -5722,3 +5722,16 @@ target_include_directories(stack_down_table_tests PRIVATE
 target_link_libraries(stack_down_table_tests PRIVATE boot_core
   boot_shell_fakes setup_ap_policy ble_shell_logic GTest::gtest_main)
 add_test(NAME stack_down_table_tests COMMAND stack_down_table_tests)
+
+# ---- USB on OTG: the pure logic (elementi/usb-otg.md, U1-U3) ----
+add_library(usb_core
+  ../components/usb_core/src/cable.cpp
+  ../components/usb_core/src/attach_policy.cpp)
+target_include_directories(usb_core PUBLIC ../components/usb_core/include)
+target_link_libraries(usb_core PUBLIC core boot_core power_core)
+
+foreach(usb_test usb_cable attach_policy)
+  add_executable(${usb_test}_tests usb_core/${usb_test}_tests.cpp)
+  target_link_libraries(${usb_test}_tests PRIVATE usb_core GTest::gtest_main)
+  add_test(NAME ${usb_test}_tests COMMAND ${usb_test}_tests)
+endforeach()
