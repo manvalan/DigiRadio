@@ -129,7 +129,10 @@ jobs:
           IDF_COMPONENT_MANAGER: "0"
           USES_RULES_CACHE: ${{ github.workspace }}/Hardware-v2/firmware-certified/.uses-rules
       - name: Tests of the stack budget tool
-        run: python3 -I -m unittest discover -s tools/stack_budget -p "test_*.py"
+        run: |
+          . "$IDF_PATH/export.sh"
+          python3 -I -m unittest discover -s tools/stack_budget \
+            -p "test_*.py"
       - name: Stack budget (K5)
         run: |
           . "$IDF_PATH/export.sh"
