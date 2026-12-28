@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3908-971E-3E4F-9459
+// uses-cert: stamp-file GOLD 091D-4F91-989E-CA58
 /// @file
 /// The calibration views and commands.
 
@@ -35,19 +35,6 @@ std::expected<radio::FmFrequency, api::CalibrationFailure> stationOf(
     return *station;
 }
 
-/// The values in use, as the port writes them: the ranges agree.
-// uses-cert: stamp GOLD A3EB-2E7E-D7E6-2E43
-api::CrystalChange changeViewOf(const radio::PowerUpParams& values)
-{
-    return {api::CrystalFrequencySetting::make(values.crystal.value()).value(),
-            api::CrystalBiasSetting::make(
-                core::Id<api::CrystalBiasTag>{values.bias.value()})
-                .value(),
-            api::CrystalTrimSetting::make(
-                core::Id<api::CrystalTrimTag>{values.trim.value()})
-                .value()};
-}
-
 /// What happened to the listening.
 // uses-cert: stamp GOLD BCE8-321D-4D39-210D
 api::RestoreOutcome restoreViewOf(radio::RestoreOutcome restore) noexcept
@@ -61,6 +48,18 @@ api::RestoreOutcome restoreViewOf(radio::RestoreOutcome restore) noexcept
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD A3EB-2E7E-D7E6-2E43
+api::CrystalChange changeViewOf(const radio::PowerUpParams& values)
+{
+    return {api::CrystalFrequencySetting::make(values.crystal.value()).value(),
+            api::CrystalBiasSetting::make(
+                core::Id<api::CrystalBiasTag>{values.bias.value()})
+                .value(),
+            api::CrystalTrimSetting::make(
+                core::Id<api::CrystalTrimTag>{values.trim.value()})
+                .value()};
+}
 
 std::expected<radio::command::MeasureCrystal, api::CalibrationFailure>
 // uses-cert: stamp GOLD 4F57-FABD-3C52-AA2C

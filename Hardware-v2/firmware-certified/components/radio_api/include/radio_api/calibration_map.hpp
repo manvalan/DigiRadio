@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE66-D02D-8938-2867
+// uses-cert: stamp-file GOLD 6AA3-E188-BCBC-058F
 /// @file
 /// Between the calibration views of the HTTP layer and the radio values.
 #pragma once
@@ -23,6 +23,10 @@ measureCommandOf(const api::CrystalMeasureRequest& request);
 [[nodiscard]] std::expected<radio::command::ApplyCrystal,
                             api::CalibrationFailure>
 applyCommandOf(const api::CrystalChange& change);
+
+/// The values as the port writes them: the ranges agree.
+[[nodiscard]] api::CrystalChange changeViewOf(
+    const radio::PowerUpParams& values);
 
 /// The port failure of a calibration error.
 [[nodiscard]] api::CalibrationFailure calibrationFailureOf(
