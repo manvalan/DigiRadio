@@ -1665,7 +1665,7 @@ sites:
   targets:
   - boot_shell::ClockAdapter::now() const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: radio::SeekJob::watch()
+- caller: radio::SeekJob::follow()
   targets:
   - boot_shell::ClockAdapter::now() const
   - boot_shell::DelayAdapter::wait(core::Quantity<core::ms>)
@@ -3119,10 +3119,12 @@ sites:
   - compose::StationsHealth::name() const
   - dsp_ports::DspHealthSection::name() const
   - firmware::FsHealthCard::name() const
-  - firmware::ServicesHealthBridge::name() const
+  - composition::LateHealthPart::name() const
   - non-virtual thunk to dsp_ports::ActiveSoundKeeper::name() const
   - power::PowerHealth::name() const
   - radio_health::RadioHealthSection::name() const
+  - radio_health::ScanHealthSection::name() const
+  - radio_health::StoreHealthSection::name() const
   - setup_ap::SetupApSection::name() const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: boot::ConfirmProgress::stage() const
@@ -3214,10 +3216,12 @@ sites:
   - compose::StationsHealth::renderValue() const
   - dsp_ports::DspHealthSection::renderValue() const
   - firmware::FsHealthCard::renderValue() const
-  - firmware::ServicesHealthBridge::renderValue() const
+  - composition::LateHealthPart::renderValue() const
   - non-virtual thunk to dsp_ports::ActiveSoundKeeper::renderValue() const
   - power::PowerHealth::renderValue() const
   - radio_health::RadioHealthSection::renderValue() const
+  - radio_health::ScanHealthSection::renderValue() const
+  - radio_health::StoreHealthSection::renderValue() const
   - setup_ap::SetupApSection::renderValue() const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: boot_shell::ExchangeBodyReader::contentLength() const
@@ -3345,10 +3349,12 @@ sites:
   - compose::StationsHealth::name() const
   - dsp_ports::DspHealthSection::name() const
   - firmware::FsHealthCard::name() const
-  - firmware::ServicesHealthBridge::name() const
+  - composition::LateHealthPart::name() const
   - non-virtual thunk to dsp_ports::ActiveSoundKeeper::name() const
   - power::PowerHealth::name() const
   - radio_health::RadioHealthSection::name() const
+  - radio_health::ScanHealthSection::name() const
+  - radio_health::StoreHealthSection::name() const
   - setup_ap::SetupApSection::name() const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: boot::(anonymous namespace)::addRestartPending(boot::JsonObjectBuilder&, core::IRestartPending const&)
@@ -3610,7 +3616,7 @@ sites:
   - firmware::RecordingTuner::services() const
   - radio_api::TunerControlAdapter::services() const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: firmware::ServicesHealthBridge::renderValue() const
+- caller: composition::LateHealthPart::renderValue() const
   targets:
   - ble_maint::AccessHealthSection::renderValue() const
   - ble_maint::RecordHealthSection::renderValue() const
@@ -3625,10 +3631,12 @@ sites:
   - compose::StationsHealth::renderValue() const
   - dsp_ports::DspHealthSection::renderValue() const
   - firmware::FsHealthCard::renderValue() const
-  - firmware::ServicesHealthBridge::renderValue() const
+  - composition::LateHealthPart::renderValue() const
   - non-virtual thunk to dsp_ports::ActiveSoundKeeper::renderValue() const
   - power::PowerHealth::renderValue() const
   - radio_health::RadioHealthSection::renderValue() const
+  - radio_health::StoreHealthSection::renderValue() const
+  - radio_health::ScanHealthSection::renderValue() const
   - setup_ap::SetupApSection::renderValue() const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: power::(anonymous namespace)::addListeningOf(boot::JsonObjectBuilder&, power::IListeningView const*, core::IMonotonicClock const*)
@@ -3655,7 +3663,19 @@ sites:
   - boot_shell::IdfNvsApi::commit(unsigned long)
   - boot_shell::IdfNvsApi::setU8(unsigned long, char const*, unsigned char)
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: radio_api::SignalMeterAdapter::quality() const
+- caller: radio::TuneStampBox::lastTune() const
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  note: 'PR 365 (Q8): the only IMonotonicClock is boot_shell::ClockAdapter; reviewed by hand'
+- caller: radio::TuneStampBox::stamp(radio::AntennaCapacitor)
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  note: 'PR 365 (Q8): the only ITuneSource is radio::TuneStampBox, the only IMonotonicClock is boot_shell::ClockAdapter; reviewed by hand'
+- caller: radio_api::SignalMeterAdapter::quality() const::{lambda(api::SignalQualityView)#1}::operator()(api::SignalQualityView) const
+  targets:
+  - radio::TuneStampBox::lastTune() const
+  note: 'PR 365 (Q8): the only ITuneSource is radio::TuneStampBox, the only IMonotonicClock is boot_shell::ClockAdapter; reviewed by hand'
+- caller: radio_api::SignalMeterAdapter::measured() const
   targets:
   - composition::RadioAnalogState::analogOn() const
   - radio::HealthBox::health() const
@@ -3674,6 +3694,17 @@ sites:
   - radio_health::MirroredHealth::health() const
   - radio_health::RadioHealthBridge::health() const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+- caller: radio_health::ScanHealthSection::renderValue() const
+  targets:
+  - radio::ScanBox::report() const
+  note: 'PR 366 (Q7): the only IScanSource is radio::ScanBox; reviewed by hand'
+- caller: radio_health::StoreHealthSection::renderValue() const
+  targets:
+  - radio::HealthBox::health() const
+  - radio::RadioService::health() const
+  - radio_health::MirroredHealth::health() const
+  - radio_health::RadioHealthBridge::health() const
+  note: 'PR 366 (Q7): the store part reads the same IRadioHealthSource as RadioHealthSection; reviewed by hand'
 - caller: setup_ap::WifiSetupAdapter::store(boot::WifiCredentials const&)
   targets:
   - boot::AnnouncingCredentialSink::save(boot::WifiCredentials const&)
@@ -6075,7 +6106,7 @@ recursion:
   function: firmware::RecordingTuner::tune(api::TuneRequest const&)
   note: 'a wrapper over another implementation of the same interface (decorator), or an IDF call that re-enters once: seen as recursion only because the table lists every implementation'
 - depth: 2
-  function: firmware::ServicesHealthBridge::renderValue() const
+  function: composition::LateHealthPart::renderValue() const
   note: 'a wrapper over another implementation of the same interface (decorator), or an IDF call that re-enters once: seen as recursion only because the table lists every implementation'
 - depth: 2
   function: flash_end_flush_cache
