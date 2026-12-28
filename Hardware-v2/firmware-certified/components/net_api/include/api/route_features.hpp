@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F700-9C87-B461-A5FF
+// uses-cert: stamp-file GOLD CD2D-C65C-F2BA-BCAF
 /// @file
 /// The feature each route table stands for, and the features the composition
 /// registered, so that a client learns what the radio serves.
@@ -82,37 +82,50 @@ constexpr auto kSpeakerContract = std::to_array<ApiRoute>({
     });
 }
 
+/// How many rows of the table pass the test.
+template <std::size_t Size, typename Test>
+// uses-cert: stamp GOLD BB2F-5E0D-AEAF-0065
+[[nodiscard]] constexpr std::size_t countRows(
+    const std::array<ApiRoute, Size>& table, Test test)
+{
+    return static_cast<std::size_t>(std::ranges::count_if(table, test));
+}
+
+/// The Count rows of the table that pass the test, in its order.
+template <std::size_t Count, std::size_t Size, typename Test>
+// uses-cert: stamp GOLD BF3A-0E5B-4A7F-E404
+[[nodiscard]] constexpr std::array<ApiRoute, Count> rowsWhere(
+    const std::array<ApiRoute, Size>& table, Test test)
+{
+    std::array<ApiRoute, Count> rows{};
+    std::ranges::copy_if(table, rows.begin(), test);
+    return rows;
+}
+
+/// The Count rows of the table that fail the test, in its order.
+template <std::size_t Count, std::size_t Size, typename Test>
+// uses-cert: stamp GOLD 9051-11AA-309F-09A5
+[[nodiscard]] constexpr std::array<ApiRoute, Count> rowsBut(
+    const std::array<ApiRoute, Size>& table, Test test)
+{
+    std::array<ApiRoute, Count> rows{};
+    std::ranges::remove_copy_if(table, rows.begin(), test);
+    return rows;
+}
+
 /// Every Bluetooth row, the short and the long ones.
 constexpr auto kAllBluetoothRoutes =
     joinRows(kBluetoothRoutes, kBluetoothLongRoutes);
 
-/// The Bluetooth rows of the speaker screen.
-// uses-cert: stamp GOLD 69BD-D5D8-04CB-5DEE
-[[nodiscard]] constexpr auto speakerRows()
-{
-    std::array<ApiRoute, kSpeakerContract.size()> rows{};
-    std::ranges::copy_if(kAllBluetoothRoutes, rows.begin(),
-                         inSpeakerContract);
-    return rows;
-}
-
-/// The Bluetooth rows the speaker screen does not call.
-// uses-cert: stamp GOLD 0499-62C9-A372-E794
-[[nodiscard]] constexpr auto otherBluetoothRows()
-{
-    std::array<ApiRoute,
-               kAllBluetoothRoutes.size() - kSpeakerContract.size()>
-        rows{};
-    std::ranges::remove_copy_if(kAllBluetoothRoutes, rows.begin(),
-                                inSpeakerContract);
-    return rows;
-}
-
 /// The routes of the speaker screen: the feature "speaker".
-constexpr auto kSpeakerRoutes = speakerRows();
+constexpr auto kSpeakerRoutes = rowsWhere<kSpeakerContract.size()>(
+    kAllBluetoothRoutes, inSpeakerContract);
 
-/// The routes of the feature "bluetooth".
-constexpr auto kOtherBluetoothRoutes = otherBluetoothRows();
+/// The routes of the feature "bluetooth": the Bluetooth rows the speaker
+/// screen does not call.
+constexpr auto kOtherBluetoothRoutes =
+    rowsBut<kAllBluetoothRoutes.size() - kSpeakerContract.size()>(
+        kAllBluetoothRoutes, inSpeakerContract);
 
 /// True for a row of the mixer screen of the app.
 // uses-cert: stamp GOLD F5DE-8CE8-8BC0-1831
@@ -122,32 +135,15 @@ constexpr auto kOtherBluetoothRoutes = otherBluetoothRows();
 }
 
 /// How many rows of the DSP table are the mixer's.
-constexpr auto kMixerRowCount = static_cast<std::size_t>(
-    std::ranges::count_if(kDspRoutes, isMixerRow));
-
-/// The mixer rows of the DSP table.
-// uses-cert: stamp GOLD A108-518E-ED09-FD4E
-[[nodiscard]] constexpr auto mixerRows()
-{
-    std::array<ApiRoute, kMixerRowCount> rows{};
-    std::ranges::copy_if(kDspRoutes, rows.begin(), isMixerRow);
-    return rows;
-}
-
-/// The rows of the DSP table that are not the mixer's.
-// uses-cert: stamp GOLD EB77-953B-5F5D-D77B
-[[nodiscard]] constexpr auto otherDspRows()
-{
-    std::array<ApiRoute, kDspRoutes.size() - kMixerRowCount> rows{};
-    std::ranges::remove_copy_if(kDspRoutes, rows.begin(), isMixerRow);
-    return rows;
-}
+constexpr auto kMixerRowCount = countRows(kDspRoutes, isMixerRow);
 
 /// The routes of the mixer screen: the feature "mixer".
-constexpr auto kMixerRoutes = mixerRows();
+constexpr auto kMixerRoutes =
+    rowsWhere<kMixerRowCount>(kDspRoutes, isMixerRow);
 
 /// The routes of the DSP table that belong to the feature "dsp".
-constexpr auto kOtherDspRoutes = otherDspRows();
+constexpr auto kOtherDspRoutes =
+    rowsBut<kDspRoutes.size() - kMixerRowCount>(kDspRoutes, isMixerRow);
 
 /// One route table and its feature.
 // uses-cert: stamp GOLD 3C76-51E3-2B70-8D31

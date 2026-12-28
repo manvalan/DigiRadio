@@ -28,7 +28,7 @@
       "gold": 5027
     },
     "function": {
-      "gold": 19900
+      "gold": 19899
     }
   },
   "failures": {},
@@ -191586,11 +191586,11 @@
       "language": "cpp",
       "lines": [
         2,
-        255
+        248
       ],
-      "sha256": "98b57bdea924244bdf1e1d1ad4aa45ce8a4f5fabd1e514c13af71a82712c62e9",
+      "sha256": "49f5f8b20dc76539bbbe6d2b31c861fe9881f8737630a225b9ef2bd10e84392d",
       "metrics": {
-        "length_lines": 242,
+        "length_lines": 239,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -191601,7 +191601,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F700-9C87-B461-A5FF",
+      "stamp": "CD2D-C65C-F2BA-BCAF",
       "children": [
         {
           "kind": "function",
@@ -191675,26 +191675,26 @@
         },
         {
           "kind": "function",
-          "name": "api::speakerRows",
+          "name": "api::countRows",
           "path": "components/net_api/include/api/route_features.hpp",
           "language": "cpp",
           "lines": [
-            91,
-            97
+            87,
+            91
           ],
-          "sha256": "39c9b05bfea3489613f247c501349a5b1763cdc898069b89d4ef0c3c9c9f5baa",
+          "sha256": "613a0c605a8d69f8b5bcce94ab239caa8123be94eda44142c2ccdfe886b98079",
           "metrics": {
             "cyclomatic_complexity": 1,
-            "parameter_count": 0,
-            "length_lines": 7,
-            "max_line_width": 59,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 72,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 0,
             "return_count": 1,
             "boolean_parameters": 0,
-            "activated_objects": 1,
+            "activated_objects": 2,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": true,
@@ -191705,31 +191705,31 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "69BD-D5D8-04CB-5DEE",
+          "stamp": "BB2F-5E0D-AEAF-0065",
           "children": []
         },
         {
           "kind": "function",
-          "name": "api::otherBluetoothRows",
+          "name": "api::rowsWhere",
           "path": "components/net_api/include/api/route_features.hpp",
           "language": "cpp",
           "lines": [
-            101,
-            109
+            95,
+            101
           ],
-          "sha256": "dad6fa9ee0633616d7e2af6a94acecbd41a421584c5ac3b9c21d1ad1287a949b",
+          "sha256": "65742a257d78c8c35cc9eaf27b6395bf62da793028376c90452f56b2f0cf7639",
           "metrics": {
             "cyclomatic_complexity": 1,
-            "parameter_count": 0,
-            "length_lines": 9,
-            "max_line_width": 68,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 62,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 0,
             "return_count": 1,
             "boolean_parameters": 0,
-            "activated_objects": 1,
+            "activated_objects": 3,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": true,
@@ -191740,7 +191740,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0499-62C9-A372-E794",
+          "stamp": "BF3A-0E5B-4A7F-E404",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::rowsBut",
+          "path": "components/net_api/include/api/route_features.hpp",
+          "language": "cpp",
+          "lines": [
+            105,
+            111
+          ],
+          "sha256": "e8d27f738c318b31dd28ff1c71fec42adfadb5d08946c2d10ec6a65c6ec3e072",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9051-11AA-309F-09A5",
           "children": []
         },
         {
@@ -191749,8 +191784,8 @@
           "path": "components/net_api/include/api/route_features.hpp",
           "language": "cpp",
           "lines": [
-            119,
-            122
+            129,
+            132
           ],
           "sha256": "e88f291377a6df6f103fa16dd9785c227733108caac2aefcdcf9114ff3d484c9",
           "metrics": {
@@ -191779,83 +191814,13 @@
           "children": []
         },
         {
-          "kind": "function",
-          "name": "api::mixerRows",
-          "path": "components/net_api/include/api/route_features.hpp",
-          "language": "cpp",
-          "lines": [
-            130,
-            135
-          ],
-          "sha256": "5aacf954d5db8ac968de7aa56407c5a0761d036bdfd4bfb021c147b865d466f6",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 0,
-            "length_lines": 6,
-            "max_line_width": 63,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 1,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": true,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "A108-518E-ED09-FD4E",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "api::otherDspRows",
-          "path": "components/net_api/include/api/route_features.hpp",
-          "language": "cpp",
-          "lines": [
-            139,
-            144
-          ],
-          "sha256": "ab1ea15084bfb691c3fd9e138ed5391923d8693131b025b29726f920769e44dc",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 0,
-            "length_lines": 6,
-            "max_line_width": 70,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 1,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": true,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "EB77-953B-5F5D-D77B",
-          "children": []
-        },
-        {
           "kind": "class",
           "name": "api::RouteGroup",
           "path": "components/net_api/include/api/route_features.hpp",
           "language": "cpp",
           "lines": [
-            154,
-            159
+            147,
+            152
           ],
           "sha256": "2dc214bb4d7012741f96c76bd75cd9f4ae4c90adae0c8ee926d80f7360ce5ef6",
           "metrics": {
@@ -191880,8 +191845,8 @@
           "path": "components/net_api/include/api/route_features.hpp",
           "language": "cpp",
           "lines": [
-            196,
-            207
+            189,
+            200
           ],
           "sha256": "2e9cbb23c536daeddec1b74a1e72ce933d5fe9c23c3fc1bf897d071b15c30f26",
           "metrics": {
@@ -191915,8 +191880,8 @@
           "path": "components/net_api/include/api/route_features.hpp",
           "language": "cpp",
           "lines": [
-            212,
-            223
+            205,
+            216
           ],
           "sha256": "3a60ffbc3cfba2e54ae98fda424b5a34fe6d3abc0884ae2d9404f660c8f1b1c9",
           "metrics": {
@@ -191950,8 +191915,8 @@
           "path": "components/net_api/include/api/route_features.hpp",
           "language": "cpp",
           "lines": [
-            232,
-            253
+            225,
+            246
           ],
           "sha256": "a352a66e30fe010adf645b004e4e6051a0724646799e9b2ce6d5c24b906d79e0",
           "metrics": {
@@ -191975,8 +191940,8 @@
               "path": "components/net_api/include/api/route_features.hpp",
               "language": "cpp",
               "lines": [
-                239,
-                242
+                232,
+                235
               ],
               "sha256": "c7456ccc5a20f29235a04b5f9a295ce4d9544493d6f4a3d0e212119bca5a5f8a",
               "metrics": {
@@ -936847,5 +936812,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "88C7-9FB0-B095-AAC1"
+  "certificate_id": "F871-9610-DDD7-8292"
 }
