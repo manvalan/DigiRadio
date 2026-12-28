@@ -19,3 +19,14 @@
 (rule "FinePitch_pads_power_ICs"
   (constraint clearance (min 0.15mm))
   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.insideCourtyard('U4') || A.Type == 'Pad' && B.Type == 'Pad' && A.insideCourtyard('U5') || A.Type == 'Pad' && B.Type == 'Pad' && A.insideCourtyard('U9') || A.Type == 'Pad' && B.Type == 'Pad' && A.insideCourtyard('U10') || A.Type == 'Pad' && B.Type == 'Pad' && A.insideCourtyard('U11') || A.Type == 'Pad' && B.Type == 'Pad' && A.insideCourtyard('J1')"))
+
+# connettore mid-mount, pad schermo sul bordo per progetto
+(rule "J1_shield_pads_edge"
+  (constraint edge_clearance (min 0.2mm))
+  (condition "A.Type == 'Pad' && A.memberOfFootprint('J1')"))
+
+# via EP U8 nel keepout RF, collegati a In1/In4
+(rule "U8_EP_vias_RF_keepout"
+  (layer "F.Cu")
+  (constraint min_resolved_spokes 1)
+  (condition "A.memberOfFootprint('U8') && A.NetName == 'GND'"))

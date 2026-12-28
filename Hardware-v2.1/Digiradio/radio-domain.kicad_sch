@@ -2409,6 +2409,245 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "MIKILAB_TMP1075NDRLR:TMP1075NDRLR"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TMP1075NDRLR"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "MIKILAB_TMP1075NDRLR:SOT-563_L1.6-W1.2-P0.50-LS1.6-BR"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/C3663690.pdf"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "TI(德州仪器)"
+				(at 0 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "TMP1075NDRLR"
+				(at 0 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC Part" "C3663690"
+				(at 0 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Temperature Sensors"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TMP1075NDRLR_0_1"
+				(rectangle
+					(start -8.89 5.08)
+					(end 8.89 -5.08)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(circle
+					(center -7.62 3.81)
+					(radius 0.38)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TMP1075NDRLR_1_1"
+				(pin input line
+					(at -11.43 2.54 0)
+					(length 2.54)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -11.43 0 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -11.43 -2.54 0)
+					(length 2.54)
+					(name "ALERT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 -2.54 180)
+					(length 2.54)
+					(name "A0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 11.43 0 180)
+					(length 2.54)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 11.43 2.54 180)
+					(length 2.54)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "MIKILAB_power:+3.3V"
 			(power global)
 			(pin_numbers
@@ -3045,10 +3284,22 @@
 		(uuid "ac6348b7-4f93-4beb-9e2b-aef0ac74ddb1")
 	)
 	(junction
+		(at 207.01 139.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ba8f7c9b-fc3c-4321-95e6-6cca1ac04a12")
+	)
+	(junction
 		(at 90.17 41.91)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "baffe075-bfdd-479d-a2e5-3cf88fce47ce")
+	)
+	(junction
+		(at 212.09 139.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c05eba59-47b9-40db-b0f1-53ed53bc6d6f")
 	)
 	(junction
 		(at 175.26 44.45)
@@ -3111,6 +3362,16 @@
 	(no_connect
 		(at 179.07 64.77)
 		(uuid "d1e2a82c-3207-43e2-a774-7c9c43500c38")
+	)
+	(wire
+		(pts
+			(xy 210.82 137.16) (xy 204.47 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02661be9-e1be-41d2-83a2-13f9526d6b10")
 	)
 	(wire
 		(pts
@@ -3294,6 +3555,16 @@
 	)
 	(wire
 		(pts
+			(xy 168.91 137.16) (xy 181.61 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31bed305-c22f-43a4-aa4f-0b1694365262")
+	)
+	(wire
+		(pts
 			(xy 44.45 80.01) (xy 36.83 80.01)
 		)
 		(stroke
@@ -3351,6 +3622,16 @@
 			(type default)
 		)
 		(uuid "4f8f97cf-a522-4bd7-9acc-de887426132d")
+	)
+	(wire
+		(pts
+			(xy 207.01 139.7) (xy 204.47 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "500ffe30-f75b-455e-ab1b-501e0328afee")
 	)
 	(wire
 		(pts
@@ -3434,6 +3715,16 @@
 	)
 	(wire
 		(pts
+			(xy 220.98 139.7) (xy 212.09 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67e1749b-d5a8-4fde-820a-867c20b17888")
+	)
+	(wire
+		(pts
 			(xy 52.07 80.01) (xy 58.42 80.01)
 		)
 		(stroke
@@ -3481,6 +3772,16 @@
 			(type default)
 		)
 		(uuid "6eb44863-fac9-4b57-98f6-02f23a5feef1")
+	)
+	(wire
+		(pts
+			(xy 181.61 142.24) (xy 168.91 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f9f66da-51f8-4667-b731-33b8f836bac9")
 	)
 	(wire
 		(pts
@@ -3654,6 +3955,16 @@
 	)
 	(wire
 		(pts
+			(xy 207.01 139.7) (xy 207.01 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2066ef3-72d2-417d-8da4-18820480d626")
+	)
+	(wire
+		(pts
 			(xy 101.6 44.45) (xy 109.22 44.45)
 		)
 		(stroke
@@ -3704,6 +4015,16 @@
 	)
 	(wire
 		(pts
+			(xy 212.09 139.7) (xy 207.01 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b033d293-a388-4922-b7ac-fbae05f82143")
+	)
+	(wire
+		(pts
 			(xy 90.17 41.91) (xy 101.6 41.91)
 		)
 		(stroke
@@ -3731,6 +4052,16 @@
 			(type default)
 		)
 		(uuid "b86f7826-445e-4251-982e-6f35214c2035")
+	)
+	(wire
+		(pts
+			(xy 204.47 142.24) (xy 207.01 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba89db69-3d16-4323-9096-ef54311b2e43")
 	)
 	(wire
 		(pts
@@ -3921,6 +4252,16 @@
 			(type default)
 		)
 		(uuid "f018adc2-ed73-4e7e-8730-1e74e3a9d9b8")
+	)
+	(wire
+		(pts
+			(xy 181.61 139.7) (xy 177.8 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0c33e88-4bbc-4ce6-baed-3391b0ae937f")
 	)
 	(wire
 		(pts
@@ -4192,6 +4533,17 @@
 		)
 		(uuid "1b416a19-12cc-48cc-8ed0-8b860168d231")
 	)
+	(hierarchical_label "POWER_ALERT#"
+		(shape input)
+		(at 168.91 142.24 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3cf9d22c-ef3c-41bb-bef0-670ac91b4d93")
+	)
 	(hierarchical_label "SPI_MISO"
 		(shape input)
 		(at 229.87 74.93 0)
@@ -4202,6 +4554,17 @@
 			(justify left)
 		)
 		(uuid "a9d48513-4bc3-4828-8e4a-fb9b4bf0c3ab")
+	)
+	(hierarchical_label "I2C_SDA"
+		(shape input)
+		(at 210.82 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "af06662b-85b7-48aa-903c-5a8383f45942")
 	)
 	(hierarchical_label "I2S_LRCLK"
 		(shape input)
@@ -4224,6 +4587,17 @@
 			(justify left)
 		)
 		(uuid "d4379419-a0a1-4c1f-b478-06b097bd25c4")
+	)
+	(hierarchical_label "I2C_SCL"
+		(shape input)
+		(at 168.91 137.16 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e6892749-34f9-4192-a0fe-e52d39a93d99")
 	)
 	(hierarchical_label "SPI_CS_RADIO"
 		(shape input)
@@ -6657,6 +7031,131 @@
 		)
 	)
 	(symbol
+		(lib_id "MIKILAB_TMP1075NDRLR:TMP1075NDRLR")
+		(at 193.04 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4102d87c-a64f-4b25-a169-7b983fcc0258")
+		(property "Reference" "U19"
+			(at 193.04 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TMP1075NDRLR"
+			(at 193.04 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MIKILAB_TMP1075NDRLR:SOT-563_L1.6-W1.2-P0.50-LS1.6-BR"
+			(at 193.04 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C3663690.pdf"
+			(at 193.04 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 193.04 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TI(德州仪器)"
+			(at 193.04 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TMP1075NDRLR"
+			(at 193.04 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C3663690"
+			(at 193.04 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "c22b99cb-4d0d-451f-a296-5a0e6efa1574")
+		)
+		(pin "3"
+			(uuid "389e9604-49f2-4b05-9034-3248f09aab3d")
+		)
+		(pin "5"
+			(uuid "059533b1-b5cc-45ea-901d-6c2213c7c8b2")
+		)
+		(pin "1"
+			(uuid "f103295d-bd38-4fe1-9e8a-31cb6654dd88")
+		)
+		(pin "6"
+			(uuid "b7995ae4-fb0a-4678-aa49-5a72f68da542")
+		)
+		(pin "2"
+			(uuid "73553960-359c-474b-9b2d-8c6adde00b47")
+		)
+		(instances
+			(project "Digiradio"
+				(path "/b433c945-2781-4d63-86b0-19b6ee138fd9/7ddb67d3-0aa1-4a89-be57-b49ce8dbef79"
+					(reference "U19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 78.74 38.1 0)
 		(unit 1)
@@ -8238,6 +8737,83 @@
 			(project "Digiradio"
 				(path "/b433c945-2781-4d63-86b0-19b6ee138fd9/7ddb67d3-0aa1-4a89-be57-b49ce8dbef79"
 					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VD")
+		(at 220.98 139.7 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7fc4db06-964d-4473-84ca-3dfa557b4152")
+		(property "Reference" "#PWR0145"
+			(at 217.17 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3_DIGITAL"
+			(at 224.79 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 220.98 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VD\""
+			(at 220.98 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4bdfae69-a5f5-4327-98fd-dc920d172892")
+		)
+		(instances
+			(project "Digiradio"
+				(path "/b433c945-2781-4d63-86b0-19b6ee138fd9/7ddb67d3-0aa1-4a89-be57-b49ce8dbef79"
+					(reference "#PWR0145")
 					(unit 1)
 				)
 			)
@@ -9917,6 +10493,84 @@
 		)
 	)
 	(symbol
+		(lib_id "MIKILAB_power:GND")
+		(at 212.09 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d0b2fd48-f487-4264-b5a7-48ef740b9260")
+		(property "Reference" "#PWR053"
+			(at 212.09 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 212.09 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 212.09 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 212.09 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 212.09 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8d9c1877-0646-4ee8-871b-1e4b624d17d4")
+		)
+		(instances
+			(project "Digiradio"
+				(path "/b433c945-2781-4d63-86b0-19b6ee138fd9/7ddb67d3-0aa1-4a89-be57-b49ce8dbef79"
+					(reference "#PWR053")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 166.37 69.85 90)
 		(unit 1)
@@ -10080,6 +10734,176 @@
 			(project "Digiradio"
 				(path "/b433c945-2781-4d63-86b0-19b6ee138fd9/7ddb67d3-0aa1-4a89-be57-b49ce8dbef79"
 					(reference "C36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 212.09 143.51 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d1b2b06a-00b4-439d-bc25-9a328f46bbe9")
+		(property "Reference" "C71"
+			(at 215.9 142.2399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 215.9 144.7799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 213.0552 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 212.09 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "CAP CER 100nF 50V ±10% X7R 0603"
+			(at 212.09 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PNM" "CC0603KRX7R9BB104"
+			(at 212.09 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DIGIKEY-PURCHASE-URL" ""
+			(at 212.09 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFANUFACTURER" ""
+			(at 212.09 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MOUSER-PURCHASE-URL" ""
+			(at 212.09 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "TEXAS_INSTRUMENTS-PURCHASE-URL" ""
+			(at 212.09 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KLC_S3.3" ""
+			(at 212.09 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KLC_S4.1" ""
+			(at 212.09 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SNAPEDA_PN" ""
+			(at 212.09 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "12354f9d-90ad-4ad1-842b-f1bbdf4c32a0")
+		)
+		(pin "1"
+			(uuid "47633544-9f6a-4796-b736-fd0f54d90d94")
+		)
+		(instances
+			(project "Digiradio"
+				(path "/b433c945-2781-4d63-86b0-19b6ee138fd9/7ddb67d3-0aa1-4a89-be57-b49ce8dbef79"
+					(reference "C71")
 					(unit 1)
 				)
 			)
@@ -10485,6 +11309,84 @@
 			(project "Digiradio"
 				(path "/b433c945-2781-4d63-86b0-19b6ee138fd9/7ddb67d3-0aa1-4a89-be57-b49ce8dbef79"
 					(reference "#PWR0147")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 177.8 139.7 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e4d7320d-649b-4aa3-828a-cae4bfe0991d")
+		(property "Reference" "#PWR097"
+			(at 171.45 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 172.72 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 177.8 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "be3b571f-a1ba-494e-89a2-b7811b221df1")
+		)
+		(instances
+			(project "Digiradio"
+				(path "/b433c945-2781-4d63-86b0-19b6ee138fd9/7ddb67d3-0aa1-4a89-be57-b49ce8dbef79"
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)

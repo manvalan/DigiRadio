@@ -60,7 +60,7 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.2,
+          "min_clearance": 0.0,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
           "pad_connection": 1,
@@ -289,7 +289,16 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "pin_not_driven|1651000|635000|06d5376f-6769-4ae9-aed6-cd38f7eda2c2|00000000-0000-0000-0000-000000000000|/b433c945-2781-4d63-86b0-19b6ee138fd9/4f345fa0-eb76-424e-8a2c-b720f33ee09f|/b433c945-2781-4d63-86b0-19b6ee138fd9/4f345fa0-eb76-424e-8a2c-b720f33ee09f|",
+        ""
+      ],
+      [
+        "pin_not_driven|1651000|812800|6adb66e6-fbbd-45d6-b502-5c7ea2dade2e|00000000-0000-0000-0000-000000000000|/b433c945-2781-4d63-86b0-19b6ee138fd9/4f345fa0-eb76-424e-8a2c-b720f33ee09f|/b433c945-2781-4d63-86b0-19b6ee138fd9/4f345fa0-eb76-424e-8a2c-b720f33ee09f|",
+        ""
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -810,12 +819,6 @@
         },
         {
           "group_by": false,
-          "label": "MANUFACTURER",
-          "name": "MANUFACTURER",
-          "show": false
-        },
-        {
-          "group_by": false,
           "label": "SnapEDA_Link",
           "name": "SnapEDA_Link",
           "show": false
@@ -879,6 +882,12 @@
           "label": "LCSC Part",
           "name": "LCSC Part",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "MANUFACTURER",
+          "name": "Manufacturer",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -929,7 +938,7 @@
         "uuid": "b433c945-2781-4d63-86b0-19b6ee138fd9"
       }
     ],
-    "used_designators": "J1-6,RESET1,TP1-12,Y1-3,D1-6,#PWR1-172,#PWR194,#PWR202-203,#PWR207,#PWR216,#PWR225,#PWR236,#PWR245-247,#PWR250-252,#PWR298-302,#PWR315-328,#PWR341-343,C1-86,C100-101,C103-119,C125-126,C129,C132-142,C189,C195-211,U1-17,U27,U38,U40,FB1-5,J_POWER1,Q1,BOOT1,NT1,R1-59,R75-76,R95,R97-98,R100,H1-7,L1-8,L12-15,L19,L25,J_BAT2,#FLG1-10,#FLG21,#FLG26",
+    "used_designators": "J1-6,RESET1,TP1-12,TP22-23,Y1-3,D1-6,#PWR1-172,#PWR194,#PWR202-203,#PWR207,#PWR216,#PWR225,#PWR236,#PWR245-247,#PWR250-252,#PWR298-302,#PWR315-328,#PWR341-343,C1-86,C100-101,C103-119,C125-126,C129,C132-142,C189,C195-211,U1-20,U27,U38,U40,FB1-5,J_POWER1,Q1,BOOT1,NT1,R1-59,R75-76,R95,R97-98,R100,H1-7,L1-10,L12-15,L19,L25,J_BAT2,#FLG1-12,#FLG21,#FLG26",
     "variants": []
   },
   "sheets": [

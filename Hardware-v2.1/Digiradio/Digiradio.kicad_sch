@@ -5,10 +5,6 @@
 	(uuid "b433c945-2781-4d63-86b0-19b6ee138fd9")
 	(paper "A4")
 	(lib_symbols)
-	(no_connect
-		(at 252.73 27.94)
-		(uuid "abcba53d-ac20-4bcf-96c9-a3f38e1058fe")
-	)
 	(wire
 		(pts
 			(xy 199.39 83.82) (xy 210.82 83.82)
@@ -68,6 +64,16 @@
 			(type default)
 		)
 		(uuid "05043c42-5ff3-4cf0-a9a4-5fad04256dd8")
+	)
+	(wire
+		(pts
+			(xy 91.44 179.07) (xy 81.28 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05b1bc5e-a68a-4da7-905c-632a98df02dd")
 	)
 	(wire
 		(pts
@@ -148,6 +154,16 @@
 			(type default)
 		)
 		(uuid "156b4694-14c9-42f1-ab82-f9eb01e9921e")
+	)
+	(wire
+		(pts
+			(xy 91.44 173.99) (xy 81.28 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1829798c-73f3-4615-8717-d6a3f5f8c180")
 	)
 	(wire
 		(pts
@@ -381,16 +397,6 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 27.94) (xy 252.73 27.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "485a1431-982e-49e6-ac7c-19ef62b3f12a")
-	)
-	(wire
-		(pts
 			(xy 90.17 40.64) (xy 83.82 40.64)
 		)
 		(stroke
@@ -411,13 +417,33 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 26.67) (xy 83.82 26.67)
+			(xy 91.44 176.53) (xy 81.28 176.53)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5f4d1194-99a1-4708-b814-34d0583ebbd1")
+		(uuid "6031070c-68ed-42ee-9598-ebce5aab6cc0")
+	)
+	(wire
+		(pts
+			(xy 198.12 133.35) (xy 210.82 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6505e9ee-a907-405c-97df-70e345c05b68")
+	)
+	(wire
+		(pts
+			(xy 198.12 130.81) (xy 210.82 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "799abc33-708b-4c10-afce-fc10535dcfa8")
 	)
 	(wire
 		(pts
@@ -448,6 +474,16 @@
 			(type default)
 		)
 		(uuid "7e5188b3-f834-41fe-9a7a-a45918f0d672")
+	)
+	(wire
+		(pts
+			(xy 198.12 135.89) (xy 210.82 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81665697-6527-4af9-a2dd-978d4ae04338")
 	)
 	(wire
 		(pts
@@ -671,16 +707,6 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 25.4) (xy 193.04 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fbf22f11-9d08-4145-a08e-62e02ba64259")
-	)
-	(wire
-		(pts
 			(xy 90.17 93.98) (xy 83.82 93.98)
 		)
 		(stroke
@@ -760,6 +786,30 @@
 		(uuid "0f31bdc1-4f18-4c0e-9de0-7e684fee1bf2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 105.7342 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "I2C_SDA"
+		(shape input)
+		(at 91.44 176.53 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "10100930-70be-442b-a9d1-736323d3b374")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 102.0452 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -891,6 +941,30 @@
 			)
 		)
 	)
+	(global_label "PWR_ALERT"
+		(shape input)
+		(at 91.44 179.07 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2779628b-ffb8-40ce-ba06-f7ba0dec1dbb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 104.8875 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "ENABLE_ANALOG"
 		(shape input)
 		(at 90.17 24.13 0)
@@ -912,6 +986,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "I2C_SCL"
+		(shape input)
+		(at 198.12 130.81 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2a3a3d2a-c8de-4146-95e6-5a9b05467ab7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 187.5753 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -984,6 +1082,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "PWR_ALERT"
+		(shape input)
+		(at 198.12 135.89 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "41ecaf73-7357-4d29-821d-f806f120fd00")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 184.6725 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -1120,6 +1242,30 @@
 		(uuid "50f588cc-cefc-4451-aedf-115f0606cf57")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 107.7902 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "I2C_SCL"
+		(shape input)
+		(at 91.44 173.99 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "54815304-dc99-4b2a-a6b2-8c6de9f8f3fa")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.9847 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1611,30 +1757,6 @@
 			)
 		)
 	)
-	(global_label "PWR_SRC_INFO"
-		(shape input)
-		(at 189.23 25.4 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "92334b22-ec13-410b-bcea-70d6d802bb50")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 172.2143 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "ENABLE_ANALOG"
 		(shape input)
 		(at 189.23 22.86 180)
@@ -1720,30 +1842,6 @@
 		(uuid "9e7904dc-7e63-4868-954c-143c89989241")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 103.0733 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "PWR_SRC_INFO"
-		(shape input)
-		(at 90.17 26.67 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a1005f8e-2233-4938-9bce-140b275305f7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 107.1857 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2104,6 +2202,30 @@
 		(uuid "d694782a-a900-4779-93e0-198329cd41c5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 187.5753 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "I2C_SDA"
+		(shape input)
+		(at 198.12 133.35 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d7adf190-8454-4cb3-9869-3a2ba2b66e8e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 187.5148 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2549,6 +2671,36 @@
 				(justify left)
 			)
 		)
+		(pin "I2C_SCL" input
+			(at 210.82 130.81 180)
+			(uuid "78759fde-5551-4208-a3f6-1ff163e591c8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_SDA" input
+			(at 210.82 133.35 180)
+			(uuid "bffa88b8-c67e-455d-8659-4092052c2002")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "POWER_ALERT#" input
+			(at 210.82 135.89 180)
+			(uuid "86a065be-5aa9-4f93-ae68-6c50323dc9d3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "Digiradio"
 				(path "/b433c945-2781-4d63-86b0-19b6ee138fd9"
@@ -2785,16 +2937,6 @@
 				(justify right)
 			)
 		)
-		(pin "POWER_SOURCE_INFO" input
-			(at 83.82 26.67 0)
-			(uuid "043682e7-d51a-4efe-a873-d514f8fb8517")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "ADAU_RESET" input
 			(at 83.82 43.18 0)
 			(uuid "c7e5e7c6-1a1f-4b6d-b95f-dfde139560da")
@@ -2992,7 +3134,7 @@
 	)
 	(sheet
 		(at 25.4 137.16)
-		(size 55.88 33.02)
+		(size 55.88 43.18)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -3018,7 +3160,7 @@
 			)
 		)
 		(property "Sheetfile" "radio-domain.kicad_sch"
-			(at 25.4 170.7646 0)
+			(at 25.4 180.9246 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3128,6 +3270,36 @@
 				(justify right)
 			)
 		)
+		(pin "I2C_SCL" input
+			(at 81.28 173.99 0)
+			(uuid "139e265d-5c9b-4b9d-aae6-dd89ab4befad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C_SDA" input
+			(at 81.28 176.53 0)
+			(uuid "e58f95e8-9468-455d-a92a-cb62029f6f40")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "POWER_ALERT#" input
+			(at 81.28 179.07 0)
+			(uuid "d6bc83bb-8d0c-4245-b445-d1bb204f90c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "Digiradio"
 				(path "/b433c945-2781-4d63-86b0-19b6ee138fd9"
@@ -3182,26 +3354,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-		(pin "POWER_SOURCE_INFO" input
-			(at 193.04 25.4 180)
-			(uuid "ec739ef6-1a5a-4361-94ef-c69f182679d8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "V_CHARG_IN" input
-			(at 250.19 27.94 0)
-			(uuid "734ff979-129e-4392-a4ca-80bccc953c2e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 		(pin "V_USB_IN" input
