@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18C6-42C8-D079-88BC
+// uses-cert: stamp-file GOLD 00BC-50A1-506E-CD26
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -12,8 +12,6 @@
 #include "radio/dab_channel.hpp"
 #include "radio/radio_error_name.hpp"
 #include "radio_health/health_member_constants.hpp"
-#include "radio_health/store_member.hpp"
-#include "radio_health/store_member_constants.hpp"
 #include "radio_health/xtal_member.hpp"
 #include "radio_health/xtal_member_constants.hpp"
 
@@ -99,15 +97,6 @@ void addError(boot::JsonObjectBuilder& json, const radio::RadioHealth& health)
     }
 }
 
-/// Writes the store, when it was inspected.
-// uses-cert: stamp GOLD 49BD-0EBB-80C6-0948
-void addStore(boot::JsonObjectBuilder& json, const radio::RadioHealth& health)
-{
-    if (health.images.has_value()) {
-        json.addLiteral(kStoreField, renderStoreMember(*health.images));
-    }
-}
-
 /// Writes the crystal, when it is known.
 // uses-cert: stamp GOLD C37D-D00E-7D32-4602
 void addCrystal(boot::JsonObjectBuilder& json,
@@ -120,7 +109,7 @@ void addCrystal(boot::JsonObjectBuilder& json,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7276-02EA-766B-A914
+// uses-cert: stamp GOLD 9CA1-09F5-1AC3-F35B
 std::string renderRadioMember(const radio::RadioHealth& health)
 {
     boot::JsonObjectBuilder json;
@@ -133,7 +122,6 @@ std::string renderRadioMember(const radio::RadioHealth& health)
         addMeasure(json, health);
         addError(json, health);
     }
-    addStore(json, health);
     addCrystal(json, health);
     return json.str();
 }

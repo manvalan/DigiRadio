@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 724D-F11B-C848-C04C
+// uses-cert: stamp-file GOLD 81F3-0C92-78FB-C0EB
 /// @file
-/// The "scan" section of the health card: the last seek or scan.
+/// The "scan" part of "radio_extra": the last seek or scan.
 #pragma once
 
 #include <optional>
@@ -10,8 +10,9 @@
 
 namespace radio_health {
 
-/// The scan member of /api/health. It reads the published data only, so a
-/// GET reaches neither the bus nor the radio task.
+/// The scan part of the group "radio_extra" of /api/health. It reads the
+/// published data only, so a GET reaches neither the bus nor the radio
+/// task.
 // uses-cert: stamp GOLD 2027-19DC-5E79-652F
 class ScanHealthSection final : public boot::IHealthSection {
 public:
