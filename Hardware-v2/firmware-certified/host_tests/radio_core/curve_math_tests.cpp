@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 602C-FFD3-C5C9-CE0D
+// uses-cert: stamp-file GOLD 286A-CD82-4C76-942E
 /// @file
 /// Host tests of the curve of the antenna: the best capacitor of a
 /// channel, the line of the channels and its limits.
@@ -105,6 +105,27 @@ TEST(BestCapacitor, TakesTheCentreOfAFlatTop)
     EXPECT_EQ(best->chipValue(), radio_test::kFlatTopCentre);
 }
 
+/// A maximum right of points still on the top: the top reaches left of
+/// the first maximum too.
+// uses-cert: stamp GOLD 02A7-DF6B-3124-9090
+TEST(BestCapacitor, TakesTheTopOnBothSidesOfTheMaximum)
+{
+    const auto points =
+        pointsOf(radio_test::kChannel10C, radio_test::kLeftTopCurve);
+    EXPECT_EQ(radio::bestCapacitor(points)->chipValue(),
+              radio_test::kLeftTopCentre);
+}
+
+/// A point exactly kCurvePlateau below the maximum is on the top.
+// uses-cert: stamp GOLD 4FD6-372B-B51B-1E26
+TEST(BestCapacitor, KeepsAPointAtTheEdgeOfTheTop)
+{
+    const auto points =
+        pointsOf(radio_test::kChannel10C, radio_test::kEdgeTopCurve);
+    EXPECT_EQ(radio::bestCapacitor(points)->chipValue(),
+              radio_test::kEdgeTopCentre);
+}
+
 /// One clear peak gives the peak.
 // uses-cert: stamp GOLD 2982-6BC6-DA3E-A7BD
 TEST(BestCapacitor, TakesASinglePeak)
@@ -174,6 +195,19 @@ TEST(CheckLine, RefusesALineOutOfTheCapacitor)
     EXPECT_FALSE(radio::fitsTheBand(*codes));
     EXPECT_EQ(radio::checkLine(*codes, bests).error(),
               CurveError::OutOfLimits);
+}
+
+/// A line inside 1-128 at 5A that leaves it at 13F does not fit the band.
+// uses-cert: stamp GOLD 608A-5457-EB2B-6285
+TEST(CheckLine, RefusesALineOutAtTheTopOfTheBand)
+{
+    const radio::VaractorCodes codes{radio_test::kHighOutSlope,
+                                     radio_test::kHighOutIntercept};
+    EXPECT_EQ(readBack(codes, radio_test::kChannel5A),
+              radio_test::kHighOutAt5A);
+    EXPECT_EQ(readBack(codes, radio_test::kChannel13F),
+              radio_test::kHighOutAt13F);
+    EXPECT_FALSE(radio::fitsTheBand(codes));
 }
 
 /// A channel far from the line of the others is refused.

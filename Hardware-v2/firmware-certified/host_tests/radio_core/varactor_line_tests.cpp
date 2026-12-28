@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71AC-3924-17F0-724F
+// uses-cert: stamp-file GOLD 3B2C-EF44-1A94-275B
 /// @file
 /// Host tests of the DAB varactor line, its record and its choice.
 
@@ -81,6 +81,15 @@ TEST(VaractorRecord, RefusesASpoiltRecord)
                   std::span(whole).first(radio_test::kRecordCrcAt))
                   .state,
               RecordState::Corrupt);
+}
+
+/// A record of another version is Corrupt even when its CRC is right.
+// uses-cert: stamp GOLD 4DA2-BCCA-CFC5-9AB8
+TEST(VaractorRecord, RefusesAnotherVersionWithItsCrc)
+{
+    EXPECT_EQ(
+        radio::decodeVaractorRecord(radio_test::kOtherVersionRecord).state,
+        RecordState::Corrupt);
 }
 
 /// A sound record of a line out of the band is Corrupt.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AEE4-9E2C-492A-7130
+// uses-cert: stamp-file GOLD 89B7-8BC1-CEEE-F712
 /// @file
 /// The antenna on the air: TEST_GET_RSSI answers the RSSI the test gives
 /// to the channel and the capacitor of the last DAB tune.
@@ -8,7 +8,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
-#include <optional>
 #include <span>
 #include <utility>
 #include <vector>
@@ -21,16 +20,16 @@ namespace radio_test {
 using CurveTune = std::pair<std::uint8_t, std::uint16_t>;
 
 /// Answers TEST_GET_RSSI and keeps the DAB tunes.
-// uses-cert: stamp GOLD 537D-408B-395D-9959
+// uses-cert: stamp GOLD 4334-B614-9A7E-6773
 class FakeCurveAir {
 public:
     /// RSSI in 1/256 dBuV of a channel tuned with a capacitor.
     std::function<std::int16_t(std::uint8_t, std::uint16_t)> rssi =
         [](std::uint8_t, std::uint16_t) { return std::int16_t{0}; };
-    /// The reading refused, counted from 1; none when 0.
-    std::size_t refuse = 0;
-    /// The channel whose every reading is refused, if any.
-    std::optional<std::uint8_t> deaf;
+    /// The readings refused, counted from 1.
+    std::vector<std::size_t> refuse;
+    /// The channels whose every reading is refused.
+    std::vector<std::uint8_t> deaf;
     /// The DAB tunes seen, in order.
     std::vector<CurveTune> tunes;
     /// The readings asked.
@@ -73,10 +72,11 @@ public:
 
 private:
     /// Whether the reading under way is refused.
-    // uses-cert: stamp GOLD ADFC-1E7C-647F-4913
+    // uses-cert: stamp GOLD 7022-A391-A9EB-2C8E
     [[nodiscard]] bool refusesNow() const
     {
-        return readings == refuse || deaf == tuned_.first;
+        return std::ranges::find(refuse, readings) != refuse.end() ||
+               std::ranges::find(deaf, tuned_.first) != deaf.end();
     }
 
     CurveTune tuned_{};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1226-F4A8-B5C8-504E
+// uses-cert: stamp-file GOLD EC5F-45DD-C784-9591
 /// @file
 /// The commands and replies of the curve tests (AN649 pp. 63, 166 and
 /// 212), written by hand and not taken from the code under test.
@@ -45,6 +45,19 @@ constexpr std::uint16_t kPeakOn12A = 5;
 
 /// The reading refused in the refusal test, counted from 1.
 constexpr std::size_t kRefusedReading = 4;
+
+/// Two readings refused on 6D, counted from 1: the first of its second
+/// point (4) and, after that point is read again (5 to 7), the first of
+/// its third point (10).
+constexpr std::size_t kSecondRefusedReading = 10;
+
+/// Channels of the test of three channels dropped in a row (5A, 5B, 5C),
+/// then one that answers (6D), and the channels of that request.
+constexpr std::size_t kDeafChannelA = 0;
+constexpr std::size_t kDeafChannelB = 1;
+constexpr std::size_t kDeafChannelC = 2;
+constexpr std::size_t kDropsInARow = 3;
+constexpr std::size_t kDeafRequestChannels = 4;
 
 /// A budget that a curve outlasts.
 constexpr core::Delay<core::ms> kCurveShortBudget{50};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BA0-85E4-D6FF-DE08
+// uses-cert: stamp-file GOLD FA72-A141-CE8B-234E
 /// @file
 /// Curves of the antenna tests, worked out by hand from AN851 p. 17
 /// (varactor = VARM / 1000 x f[MHz] + VARB) and not taken from the code
@@ -31,6 +31,18 @@ constexpr std::array<CurveStep, 8> kFlatTopCurve{{
     {21, 10650}, {65, 9216}, {125, 8243}}};
 constexpr std::uint16_t kFlatTopCentre = 9;
 
+/// The maximum (40 dBuV at 9) is right of 1 and 5, still within 0.5 dB
+/// of it: the top is 1 to 9, its centre 5, the first maximum 9.
+constexpr std::array<CurveStep, 5> kLeftTopCurve{{
+    {1, 10190}, {5, 10140}, {9, 10240}, {13, 9216}, {17, 7168}}};
+constexpr std::uint16_t kLeftTopCentre = 5;
+
+/// 9 is exactly 0.5 dB (128) below the maximum at 5: it is on the top,
+/// 5 to 9, whose centre is 7.
+constexpr std::array<CurveStep, 5> kEdgeTopCurve{{
+    {1, 9216}, {5, 10240}, {9, 10112}, {13, 9216}, {17, 7168}}};
+constexpr std::uint16_t kEdgeTopCentre = 7;
+
 /// One clear peak at 40, every neighbour 1 dB or more below it.
 constexpr std::array<CurveStep, 5> kPeakCurve{{
     {32, 9472}, {36, 9984}, {40, 10240}, {44, 9984}, {48, 9472}}};
@@ -58,6 +70,16 @@ constexpr std::int32_t kReadBackTolerance = 1;
 /// line gives 140, past the capacitor.
 constexpr std::uint16_t kSteep6D = 110;
 constexpr std::uint16_t kSteep12A = 20;
+
+/// VARM 1000 and VARB -100: 1 step per MHz, 75 at 5A (174.928 MHz) but
+/// 139 at 13F (239.200 MHz), past the capacitor at the top of the band
+/// only.
+constexpr std::int16_t kHighOutSlope = 1000;
+constexpr std::int16_t kHighOutIntercept = -100;
+constexpr std::int32_t kHighOutAt5A = 75;
+constexpr std::int32_t kHighOutAt13F = 139;
+constexpr std::size_t kChannel5A = 0;
+constexpr std::size_t kChannel13F = 37;
 
 /// A third channel far from the others: with 10C (213.360 MHz) at 30 the
 /// line of the three is about flat at 16 (VARM -1, VARB 16), 14 steps
