@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 944B-7A9C-C681-1ABE
+// uses-cert: stamp-file GOLD 71AC-3924-17F0-724F
 /// @file
 /// Host tests of the DAB varactor line, its record and its choice.
 
@@ -114,4 +114,21 @@ TEST(VaractorResolver, FallsBackOnTheFactoryLine)
     EXPECT_EQ(resolved.line, radio::VaractorLine::factory());
     EXPECT_EQ(resolved.origin, VaractorOrigin::Factory);
     EXPECT_EQ(resolved.nvs, RecordState::Corrupt);
+}
+
+/// An offset (VARM 0) is a line like the others: kept, read back and used
+/// from the record.
+// uses-cert: stamp GOLD C63C-017D-A4B9-8EC3
+TEST(VaractorRecord, KeepsAnOffset)
+{
+    const auto offset =
+        radio::VaractorLine::make({0, radio_test::kOffsetIntercept});
+    ASSERT_TRUE(offset.has_value());
+    radio_test::FakeVaractorStore store;
+    store.held = radio::decodeVaractorRecord(
+        radio::encodeVaractorRecord(*offset));
+    const auto resolved = radio::VaractorResolver(store).resolve();
+    EXPECT_EQ(resolved.nvs, RecordState::Valid);
+    EXPECT_EQ(resolved.line, *offset);
+    EXPECT_EQ(resolved.origin, VaractorOrigin::Nvs);
 }
