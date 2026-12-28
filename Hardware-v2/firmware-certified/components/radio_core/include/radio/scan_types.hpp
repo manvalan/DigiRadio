@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7342-B1C1-D490-C1F8
+// uses-cert: stamp-file GOLD 9542-598A-C244-3069
 /// @file
 /// What a seek or a scan is asked and how it stands.
 #pragma once
@@ -10,6 +10,7 @@
 #include "core/bounded.hpp"
 #include "core/point.hpp"
 #include "radio/band.hpp"
+#include "radio/crystal_job_types.hpp"
 #include "radio/dab_channel_set.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/scan_constants.hpp"
@@ -30,6 +31,8 @@ enum class ScanKind : std::uint8_t {
     Spectrum,
     /// The RSSI of DAB channels against the antenna capacitor.
     AntennaCurve,
+    /// The error of the crystal on FM stations.
+    Crystal,
 };
 
 /// What one turn of a job did.
@@ -87,10 +90,12 @@ struct ScanLimitRange {
 using ScanStepLimit = core::Bounded<std::uint8_t, ScanLimitRange>;
 
 /// What a calibration job works on.
-// uses-cert: stamp GOLD 8EFD-41A5-01E0-8DE5
+// uses-cert: stamp GOLD 6616-D125-1BFF-C952
 struct JobTargets {
     /// The channels of an AntennaCurve.
     DabChannelSet channels{};
+    /// The stations of a Crystal job.
+    std::optional<CrystalJobRequest> crystal{};
 };
 
 /// A valid request.

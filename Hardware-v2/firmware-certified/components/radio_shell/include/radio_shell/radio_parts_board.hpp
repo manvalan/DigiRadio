@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16D0-67D6-02EA-F816
+// uses-cert: stamp-file GOLD 4BD1-8318-B070-9A2A
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -168,10 +168,12 @@ struct RadioLines {
 };
 
 /// What the scans publish.
-// uses-cert: stamp GOLD F138-880A-C219-7B4C
+// uses-cert: stamp GOLD 7907-88CF-BE85-8E51
 struct RadioScans {
     /// Published scan data.
     radio::ScanBox box;
+    /// What the crystal job found.
+    radio::CrystalBox crystal{};
 };
 
 /// Clock, pauses and sign of life of the radio, its scan data and the

@@ -12,7 +12,7 @@
 namespace radio {
 
 /// Calibration and scans, over one chip.
-// uses-cert: stamp GOLD D60C-FE75-9CDF-D138
+// uses-cert: stamp GOLD F42A-CA45-349A-8206
 class RadioOperations {
 public:
     /// Both must outlive the operations.

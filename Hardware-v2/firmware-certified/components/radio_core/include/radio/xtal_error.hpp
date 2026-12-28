@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C79F-BE79-0AD4-C082
+// uses-cert: stamp-file GOLD A27E-DF15-ACB8-3560
 /// @file
 /// Why the crystal cannot be calibrated.
 #pragma once
@@ -29,6 +29,8 @@ enum class XtalError : std::uint8_t {
     SaveFailed,
     /// The radio failed otherwise.
     Radio,
+    /// The job was cancelled: by a person, an update or the standby.
+    Cancelled,
 };
 
 }  // namespace radio

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB3D-550C-23BA-045F
+// uses-cert: stamp-file GOLD 331B-CC8F-CC50-4050
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -34,10 +34,12 @@ enum class StoreSetup : std::uint8_t {
 };
 
 /// The published scan data, and the RDS the job tests program.
-// uses-cert: stamp GOLD 463F-78BE-B452-C6BE
+// uses-cert: stamp GOLD 607B-121D-6578-5D67
 struct ScanSeams {
     /// Published data.
     radio::ScanBox box;
+    /// What the crystal job found.
+    radio::CrystalBox crystal{};
     /// Silent unless a test programs it; a service asks its FM receiver.
     FakeIdentity identity{};
 };
@@ -163,7 +165,7 @@ struct ServiceImages {
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD BD11-50DE-6356-481E
+// uses-cert: stamp GOLD 9A53-EF94-0F72-5E6B
 struct ServiceRig {
     /// A rig with this store, whose copies are tried in this order.
     // uses-cert: stamp GOLD B16F-0FE0-580F-5A12
@@ -197,7 +199,8 @@ struct ServiceRig {
                                  seams.alive,
                                  {{seams.crystal, seams.store,
                                    wires.delay},
-                                  {seams.scans.box, bench.time}}}};
+                                  {seams.scans.box, bench.time,
+                                   seams.scans.crystal}}}};
 
     /// The opcodes written to the chip, oldest first.
     // uses-cert: stamp GOLD FE32-9B84-FE8B-D2F1

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 047D-B2F2-B6D3-997D
+// uses-cert: stamp-file GOLD 3B3E-3737-A6AF-B547
 /// @file
 /// What a RadioService is given.
 #pragma once
@@ -6,6 +6,7 @@
 #include "radio/alive.hpp"
 #include "radio/analog_window.hpp"
 #include "radio/boot_loader.hpp"
+#include "radio/crystal_box.hpp"
 #include "radio/crystal_settings.hpp"
 #include "radio/chosen_images.hpp"
 #include "radio/scan_box.hpp"
@@ -29,12 +30,14 @@ struct CalibrationParts {
 };
 
 /// What the scans need. All must outlive the service.
-// uses-cert: stamp GOLD 2369-94C1-FAB5-DFC8
+// uses-cert: stamp GOLD 6D98-00AF-555A-27C6
 struct ScanParts {
     /// The published scan data.
     ScanBox& box;
     /// Time of the job budgets.
     const core::IMonotonicClock& clock;
+    /// What the crystal job found.
+    CrystalBox& crystal;
 };
 
 /// What the long operations need.

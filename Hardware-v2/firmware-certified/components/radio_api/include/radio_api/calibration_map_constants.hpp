@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46AB-F60A-F73B-D85A
+// uses-cert: stamp-file GOLD 7440-7D04-D663-7AF0
 /// @file
 /// The port failure of each calibration error.
 #pragma once
@@ -24,10 +24,11 @@ constexpr auto kCalibrationFailures =
         api::CalibrationFailure::OutOfLimits,       // OutOfLimits
         api::CalibrationFailure::Unavailable,       // SaveFailed
         api::CalibrationFailure::Unavailable,       // Radio
+        api::CalibrationFailure::Unavailable,       // Cancelled
     });
 
 static_assert(kCalibrationFailures.size() ==
-                  std::to_underlying(radio::XtalError::Radio) + 1,
+                  std::to_underlying(radio::XtalError::Cancelled) + 1,
               "every XtalError needs exactly one failure");
 
 }  // namespace radio_api

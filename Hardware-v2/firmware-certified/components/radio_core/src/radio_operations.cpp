@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C94-68AA-A876-6714
+// uses-cert: stamp-file GOLD 44EF-F846-1EE5-13AB
 /// @file
 /// The long operations.
 
@@ -20,11 +20,12 @@ ScanContext contextOf(RadioHardware& radio, const OperationParts& parts)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 576B-7FF1-97A9-9680
+// uses-cert: stamp GOLD F6E5-D805-7F44-BFB1
 RadioOperations::RadioOperations(RadioHardware& radio,
                                  const OperationParts& parts) noexcept
     : calibrator_(radio, parts.calibration),
-      jobs_(contextOf(radio, parts)),
+      jobs_(contextOf(radio, parts),
+            {parts.calibration.settings, parts.scan.crystal}),
       scans_(contextOf(radio, parts), jobs_)
 {
 }
