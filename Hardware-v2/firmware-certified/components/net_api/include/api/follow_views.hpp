@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F139-6A05-F0D1-6F06
+// uses-cert: stamp-file GOLD BBE2-DF77-746C-C9CC
 /// @file
 /// The alternate frequency following and the signal quality as the HTTP
 /// layer sees them.
@@ -108,9 +108,27 @@ struct DabReception {
     std::optional<FicState> fic{};
 };
 
+/// The score of a signal and its judgement.
+// uses-cert: stamp GOLD 8E3A-21C7-CECA-1DF6
+struct SignalScore {
+    /// Score of the signal.
+    core::Ratio<core::percent> quality{0};
+    /// Judgement of the score.
+    SignalGrade grade = SignalGrade::None;
+};
+
+/// The last tune that worked and how long ago it ended.
+// uses-cert: stamp GOLD D0EF-1A5D-E466-96A7
+struct LastTune {
+    /// The capacitor step of its command; empty when the chip chose it.
+    std::optional<std::uint16_t> antcap{};
+    /// The time since it ended.
+    core::Delay<core::ms> since{0};
+};
+
 /// The quality of the signal last measured. The app requires the level and
 /// the signal to noise ratio: a port gives them whenever it knows them.
-// uses-cert: stamp GOLD 56CC-2BCA-3482-BC59
+// uses-cert: stamp GOLD A48C-081B-4EB9-F98D
 struct SignalQualityView {
     /// Band measured.
     TunerBand band = TunerBand::Fm;
@@ -122,10 +140,10 @@ struct SignalQualityView {
     std::optional<core::Level<core::dB>> snr{};
     /// The DAB measures.
     DabReception dab{};
-    /// Score of the signal.
-    core::Ratio<core::percent> quality{0};
-    /// Judgement of the score.
-    SignalGrade grade = SignalGrade::None;
+    /// Score of the signal and its judgement.
+    SignalScore score{};
+    /// The last tune; empty before any.
+    std::optional<LastTune> tune{};
 };
 
 }  // namespace api

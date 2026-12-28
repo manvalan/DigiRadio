@@ -6,7 +6,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD C7A3-6B47-1AC2-3542
+// uses-cert: stamp GOLD 3119-143F-B862-F5B4
 RadioHardware::RadioHardware(const RadioParts& parts,
                              HealthBox& box) noexcept
     : tuners(parts.transport, parts.loader, parts.stc, parts.stc.clock()),

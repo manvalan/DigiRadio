@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A448-BBE5-C8B0-3132
+// uses-cert: stamp-file GOLD 2581-1BEA-C7DB-B882
 /// @file
 /// The channels a scan job skips because the chip refused a command.
 #pragma once
@@ -9,6 +9,10 @@
 #include "radio/scan_types.hpp"
 
 namespace radio {
+
+/// Whether the error leaves the chip out of reach (ChipMute, Bus): no
+/// channel is skipped after it, the job ends at once.
+[[nodiscard]] bool isOutOfReach(RadioError error) noexcept;
 
 /// Counts the channels skipped and the refusals in a row. A refused
 /// channel is skipped; kScanFailuresInARow refusals with no channel read

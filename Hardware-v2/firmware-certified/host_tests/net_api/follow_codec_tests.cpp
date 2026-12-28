@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B5B-2CD7-1112-98B5
+// uses-cert: stamp-file GOLD D8F1-2E76-555B-6BD0
 /// @file
 /// The requests and answers of the following and of the signal.
 
@@ -96,7 +96,7 @@ TEST(FollowCodec, NoChangeYetMeansNoLastFrequencies)
               R"("on_fm_fallback":false,"dab_returns":0})");
 }
 
-// uses-cert: stamp GOLD 8AF0-457F-03EB-7D22
+// uses-cert: stamp GOLD C05E-90DF-D2EC-D487
 TEST(FollowCodec, AnFmSignalIsWrittenWithoutTheDabMeasures)
 {
     const api::SignalQualityView signal{
@@ -105,15 +105,16 @@ TEST(FollowCodec, AnFmSignalIsWrittenWithoutTheDabMeasures)
         core::Level<core::dBuV>{api_test::kStationRssi},
         core::Level<core::dB>{api_test::kStationSnr},
         {},
-        core::Ratio<core::percent>{api_test::kScore},
-        api::SignalGrade::Excellent};
+        {core::Ratio<core::percent>{api_test::kScore},
+         api::SignalGrade::Excellent}};
 
     EXPECT_EQ(api::serializeSignalQuality(signal),
               R"({"band":"fm","locked":true,"level_dbuv":34,"snr_db":21,)"
-              R"("quality":80,"grade":"excellent"})");
+              R"("quality":80,"grade":"excellent",)"
+              R"("antcap":null,"ms_since_tune":null})");
 }
 
-// uses-cert: stamp GOLD 6D29-6F09-11DC-031F
+// uses-cert: stamp GOLD FB7C-D7EF-8D66-4C20
 TEST(FollowCodec, ADabSignalCarriesItsErrors)
 {
     api::SignalQualityView signal{.band = api::TunerBand::Dab};
@@ -123,19 +124,44 @@ TEST(FollowCodec, ADabSignalCarriesItsErrors)
     EXPECT_EQ(api::serializeSignalQuality(signal),
               R"({"band":"dab","locked":false,"fic_quality":80,)"
               R"("fib_errors":6,"fic_errors":true,"quality":0,)"
-              R"("grade":"none"})");
+              R"("grade":"none","antcap":null,"ms_since_tune":null})");
 }
 
-// uses-cert: stamp GOLD D5D9-AF71-DD44-FC36
+// uses-cert: stamp GOLD F4D5-325D-80FB-CF32
 TEST(FollowCodec, EveryGradeHasItsLegacyWord)
 {
     constexpr std::array words{"none", "poor", "fair", "good", "excellent"};
     for (std::size_t grade = 0; grade < words.size(); ++grade) {
         api::SignalQualityView signal;
-        signal.grade = static_cast<api::SignalGrade>(grade);
+        signal.score.grade = static_cast<api::SignalGrade>(grade);
 
         const std::string body = api::serializeSignalQuality(signal);
 
         EXPECT_NE(body.find(words[grade]), std::string::npos) << body;
     }
+}
+
+/// R10: the last tune with the capacitor the chip chose, and its age.
+// uses-cert: stamp GOLD 13D8-2537-C360-7FE6
+TEST(FollowCodec, AnAutomaticTuneIsWrittenAsAuto)
+{
+    api::SignalQualityView signal;
+    signal.tune = api::LastTune{
+        .since = core::Delay<core::ms>{api_test::kTuneAgeMs}};
+
+    EXPECT_EQ(api::serializeSignalQuality(signal),
+              R"({"band":"fm","locked":false,"quality":0,"grade":"none",)"
+              R"("antcap":"auto","ms_since_tune":4500})");
+}
+
+/// R10: a forced capacitor is written as its step.
+// uses-cert: stamp GOLD 6D66-E5F5-97EE-A98B
+TEST(FollowCodec, AForcedCapacitorIsWrittenAsItsStep)
+{
+    api::SignalQualityView signal;
+    signal.tune = api::LastTune{.antcap = api_test::kCap};
+
+    EXPECT_EQ(api::serializeSignalQuality(signal),
+              R"({"band":"fm","locked":false,"quality":0,"grade":"none",)"
+              R"("antcap":37,"ms_since_tune":0})");
 }

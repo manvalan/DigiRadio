@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 514E-15FA-749E-FB33
+// uses-cert: stamp-file GOLD D119-761B-BE66-2BD3
 /// @file
 /// The count of the skipped channels.
 
@@ -7,6 +7,12 @@
 #include "radio/scan_constants.hpp"
 
 namespace radio {
+
+// uses-cert: stamp GOLD 924C-7CE8-0A84-F6A7
+bool isOutOfReach(RadioError error) noexcept
+{
+    return error == RadioError::ChipMute || error == RadioError::Bus;
+}
 
 // uses-cert: stamp GOLD 063A-FF3C-965F-F1CE
 void ScanSkips::noteRead() noexcept
