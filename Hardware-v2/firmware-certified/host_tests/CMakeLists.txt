@@ -1604,6 +1604,7 @@ add_library(radio_core
   ../components/radio_core/src/spectrum_jobs.cpp
   ../components/radio_core/src/test_rssi.cpp
   ../components/radio_core/src/curve_math.cpp
+  ../components/radio_core/src/varactor_line.cpp
   ../components/radio_core/src/tuner_link.cpp
   ../components/radio_core/src/stc_waiter.cpp
   ../components/radio_core/src/boot_status.cpp
@@ -1958,6 +1959,8 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/nvs_af_settings_store.cpp
   ../components/radio_shell/src/nvs_antenna_store.cpp
   ../components/radio_shell/src/nvs_xtal_store.cpp
+  ../components/radio_shell/src/nvs_varactor_store.cpp
+  ../components/radio_shell/src/record_state_of.cpp
   ../components/radio_shell/src/eeprom_xtal_record.cpp
   ../components/radio_shell/src/slide_memory_psram.cpp)
 target_include_directories(radio_shell_logic PUBLIC
@@ -3502,6 +3505,13 @@ target_link_libraries(nvs_af_settings_store_tests
   PRIVATE radio_shell_logic boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_af_settings_store_tests
   COMMAND nvs_af_settings_store_tests)
+add_executable(nvs_varactor_store_tests
+  radio_shell/nvs_varactor_store_tests.cpp)
+target_include_directories(nvs_varactor_store_tests PRIVATE radio_core
+  boot_shell platform_core)
+target_link_libraries(nvs_varactor_store_tests
+  PRIVATE radio_shell_logic boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_varactor_store_tests COMMAND nvs_varactor_store_tests)
 add_executable(nvs_antenna_store_tests
   radio_shell/nvs_antenna_store_tests.cpp)
 target_include_directories(nvs_antenna_store_tests PRIVATE radio_core
@@ -4114,6 +4124,11 @@ target_include_directories(scan_restore_tests PRIVATE radio_core)
 target_link_libraries(scan_restore_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME scan_restore_tests COMMAND scan_restore_tests)
+
+add_executable(varactor_line_tests radio_core/varactor_line_tests.cpp)
+target_include_directories(varactor_line_tests PRIVATE radio_core)
+target_link_libraries(varactor_line_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME varactor_line_tests COMMAND varactor_line_tests)
 
 add_executable(curve_math_tests radio_core/curve_math_tests.cpp)
 target_include_directories(curve_math_tests PRIVATE radio_core)

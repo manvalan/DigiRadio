@@ -13,7 +13,7 @@ namespace radio_shell {
 
 /// Record "xtal" of the namespace dr_radio. A missing key reads Absent, a
 /// record that does not decode Corrupt and a failed access Unreadable.
-// uses-cert: stamp GOLD 9540-18F9-E44C-7583
+// uses-cert: stamp GOLD 3CEB-4A31-56B9-A769
 class NvsXtalStore final : public radio::IXtalStore {
 public:
     /// The seam must outlive the store.
