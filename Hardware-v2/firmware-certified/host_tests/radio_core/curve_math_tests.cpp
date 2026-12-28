@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E79-AED8-98E6-CD32
+// uses-cert: stamp-file GOLD 602C-FFD3-C5C9-CE0D
 /// @file
 /// Host tests of the curve of the antenna: the best capacitor of a
 /// channel, the line of the channels and its limits.
@@ -54,6 +54,34 @@ radio::CurveBests wideBests()
         {radio_test::kChannel6D, radio_test::kBest6D},
         {radio_test::kChannel12A, radio_test::kBest12A}}};
     return bestsOf(picks);
+}
+
+/// The bests of board 1 at Massa: 10C, 10D and 12A, all near.
+// uses-cert: stamp GOLD CFCE-58AD-AB3F-D7E9
+radio::CurveBests nearBests()
+{
+    const std::array<std::pair<std::size_t, std::uint16_t>,
+                     radio_test::kThreeChannels>
+        picks{{
+        {radio_test::kChannel10C, radio_test::kNear10C},
+        {radio_test::kChannel10D, radio_test::kNear10D},
+        {radio_test::kChannel12A, radio_test::kNear12A}}};
+    return bestsOf(picks);
+}
+
+/// The points of the channels, each with the same curve.
+template <std::size_t N>
+// uses-cert: stamp GOLD 6A54-529B-774D-6100
+std::vector<radio::CurvePoint> pointsOfAll(
+    std::span<const std::size_t> channels,
+    const std::array<radio_test::CurveStep, N>& steps)
+{
+    std::vector<radio::CurvePoint> points;
+    for (const std::size_t channel : channels) {
+        const auto more = pointsOf(channel, steps);
+        points.insert(points.end(), more.begin(), more.end());
+    }
+    return points;
 }
 
 /// The capacitor the line gives on a channel, rounded.
@@ -167,7 +195,7 @@ TEST(CheckLine, RefusesAPointFarFromTheLine)
 }
 
 /// The whole proposal from the points of two channels.
-// uses-cert: stamp GOLD 5C3D-9B7D-344F-B24D
+// uses-cert: stamp GOLD 97EB-41CF-0CDA-24E6
 TEST(ProposeLine, GivesTheLineOfTheBestsOfTheCurves)
 {
     auto points = pointsOf(radio_test::kChannel6D, radio_test::kPeakCurve);
@@ -181,6 +209,7 @@ TEST(ProposeLine, GivesTheLineOfTheBestsOfTheCurves)
               radio_test::kPeakCapacitor);
     EXPECT_EQ(fit->best.at(1).capacitor.chipValue(),
               radio_test::kHighPeakCapacitor);
+    EXPECT_EQ(fit->kind, radio::CurveKind::Line);
 }
 
 /// Channels that are all noise give FlatCurve, nothing at all too few.
@@ -191,4 +220,77 @@ TEST(ProposeLine, TellsNoiseFromNothing)
         pointsOf(radio_test::kChannel6D, radio_test::kFlatCurve);
     EXPECT_EQ(radio::proposeLine(noise).error(), CurveError::FlatCurve);
     EXPECT_EQ(radio::proposeLine({}).error(), CurveError::TooFewChannels);
+}
+
+/// Q11i: channels too close for a slope give VARM 0 and the mean of their
+/// bests.
+// uses-cert: stamp GOLD 3F1F-4BDE-7ED5-25F5
+TEST(FitOffset, TakesTheMeanOfTheBests)
+{
+    const auto codes = radio::fitOffset(nearBests());
+    ASSERT_TRUE(codes.has_value());
+    EXPECT_EQ(*codes, (radio::VaractorCodes{0, radio_test::kNearIntercept}));
+    EXPECT_TRUE(radio::checkLine(*codes, nearBests()).has_value());
+}
+
+/// A mean half way between two steps goes to the upper one.
+// uses-cert: stamp GOLD 7AE1-DF82-A805-2185
+TEST(FitOffset, RoundsAHalfUp)
+{
+    const std::array<std::pair<std::size_t, std::uint16_t>, 2> picks{{
+        {radio_test::kChannel10C, radio_test::kNear10C},
+        {radio_test::kChannel10D, radio_test::kHalf10D}}};
+    EXPECT_EQ(radio::fitOffset(bestsOf(picks))->intercept,
+              radio_test::kHalfIntercept);
+}
+
+/// One channel gives no offset either.
+// uses-cert: stamp GOLD 95C1-D4E8-5259-FD3F
+TEST(FitOffset, RefusesASingleChannel)
+{
+    const std::array<std::pair<std::size_t, std::uint16_t>, 1> picks{{
+        {radio_test::kChannel10C, radio_test::kNear10C}}};
+    EXPECT_EQ(radio::fitOffset(bestsOf(picks)).error(),
+              CurveError::TooFewChannels);
+}
+
+/// Three near channels on the flat top of board 1 give the offset.
+// uses-cert: stamp GOLD B04D-8DE6-2CA7-4B1F
+TEST(ProposeLine, GivesAnOffsetForNearChannels)
+{
+    const std::array<std::size_t, radio_test::kThreeChannels> channels{
+        radio_test::kChannel10C, radio_test::kChannel10D,
+        radio_test::kChannel12A};
+    const auto fit = radio::proposeLine(
+        pointsOfAll(channels, radio_test::kFlatTopCurve));
+    ASSERT_TRUE(fit.has_value());
+    EXPECT_EQ(fit->kind, radio::CurveKind::Offset);
+    EXPECT_EQ(fit->codes,
+              (radio::VaractorCodes{0, radio_test::kFlatTopIntercept}));
+    EXPECT_EQ(fit->best.size(), radio_test::kThreeChannels);
+}
+
+/// 10C best at 40 and 12A at 60: VARB 50 is 10 steps from each, past the
+/// residual of 8.
+// uses-cert: stamp GOLD 120F-FA53-4AF9-13B7
+TEST(ProposeLine, RefusesAnOffsetFarFromAChannel)
+{
+    auto points = pointsOf(radio_test::kChannel10C, radio_test::kPeakCurve);
+    const auto second =
+        pointsOf(radio_test::kChannel12A, radio_test::kHighPeakCurve);
+    points.insert(points.end(), second.begin(), second.end());
+    EXPECT_EQ(radio::proposeLine(points).error(), CurveError::OutOfLimits);
+}
+
+/// One channel above the noise and one of noise give no offset.
+// uses-cert: stamp GOLD 42A8-660F-16D8-E120
+TEST(ProposeLine, GivesNoOffsetForASingleValidChannel)
+{
+    auto points =
+        pointsOf(radio_test::kChannel10C, radio_test::kFlatTopCurve);
+    const auto noise =
+        pointsOf(radio_test::kChannel10D, radio_test::kFlatCurve);
+    points.insert(points.end(), noise.begin(), noise.end());
+    EXPECT_EQ(radio::proposeLine(points).error(),
+              CurveError::TooFewChannels);
 }

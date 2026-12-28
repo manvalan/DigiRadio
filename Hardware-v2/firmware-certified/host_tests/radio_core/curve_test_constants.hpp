@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91BF-67C3-D47D-1C7C
+// uses-cert: stamp-file GOLD 1BA0-85E4-D6FF-DE08
 /// @file
 /// Curves of the antenna tests, worked out by hand from AN851 p. 17
 /// (varactor = VARM / 1000 x f[MHz] + VARB) and not taken from the code
@@ -67,5 +67,20 @@ constexpr std::size_t kThreeChannels = 3;
 
 /// Channels a proposal of two curves keeps.
 constexpr std::size_t kWideBestCount = 2;
+
+/// Massa (Q11i): 10C (213.360 MHz), 10D (215.072) and 12A (223.936) are
+/// 10.576 MHz apart, under the 20 of a slope. Bests 9, 5 and 13: VARM 0,
+/// VARB (9 + 5 + 13) / 3 = 9, and each best is within 4 of it.
+constexpr std::uint16_t kNear10C = 9;
+constexpr std::uint16_t kNear10D = 5;
+constexpr std::uint16_t kNear12A = 13;
+constexpr std::int16_t kNearIntercept = 9;
+
+/// Bests 9 and 6: the mean 7.5 is rounded up to 8.
+constexpr std::uint16_t kHalf10D = 6;
+constexpr std::int16_t kHalfIntercept = 8;
+
+/// Every near channel on the flat top of board 1: VARB 9.
+constexpr std::int16_t kFlatTopIntercept = 9;
 
 }  // namespace radio_test

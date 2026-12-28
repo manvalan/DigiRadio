@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6D2-AE4C-FB6C-235F
+// uses-cert: stamp-file GOLD 0342-AB92-9045-5BF0
 /// @file
 /// Lines and records of the varactor tests, written by hand from AN851
 /// (Fig. 18, p. 17) and not taken from the code under test.
@@ -22,6 +22,10 @@ constexpr std::int16_t kBoardIntercept = 42;
 /// first, then the CRC-32 (IEEE) of those five bytes, low byte first.
 constexpr std::array<std::uint8_t, 9> kBoardRecord{
     0x01, 0x5D, 0xFF, 0x2A, 0x00, 0x17, 0xF1, 0xD6, 0x13};
+
+/// The offset of board 1 at Massa (Q11i): VARM 0, VARB 9, so 9 on the
+/// whole band.
+constexpr std::int16_t kOffsetIntercept = 9;
 
 /// A line that gives 140 at 5A.
 constexpr std::int16_t kSteepSlope = -2441;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEE3-D11C-129F-1E9E
+// uses-cert: stamp-file GOLD 86A7-FAC4-60D0-3331
 /// @file
 /// What the curve of the DAB antenna measures and what it gives.
 #pragma once
@@ -17,7 +17,8 @@ namespace radio {
 enum class CurveError : std::uint8_t {
     /// Fewer than kCurveMinChannels channels rose above the noise.
     TooFewChannels,
-    /// The channels that rose are closer than kCurveMinSpan.
+    /// The channels that rose are closer than kCurveMinSpan for a slope;
+    /// proposeLine then gives an offset.
     NarrowSpan,
     /// No channel rose above the noise.
     FlatCurve,
@@ -66,13 +67,25 @@ struct ChannelBest {
 /// The best capacitor of each channel that rose above the noise.
 using CurveBests = FixedList<ChannelBest, kCurveMaxChannels>;
 
+/// What a proposal is made of (Architetto 28/12, Q11i).
+enum class CurveKind : std::uint8_t {
+    /// The least squares line of channels kCurveMinSpan or more apart.
+    Line,
+    /// VARM 0 and VARB the mean of the bests, for channels closer than
+    /// kCurveMinSpan: it holds near the channels measured; far from them
+    /// it is not proven.
+    Offset,
+};
+
 /// A line and the bests it was made from.
-// uses-cert: stamp GOLD 35D3-83F9-A06A-5AF5
+// uses-cert: stamp GOLD E307-3F45-3754-D4BF
 struct CurveFit {
     /// VARM and VARB.
     VaractorCodes codes;
     /// The bests of the channels.
     CurveBests best;
+    /// A line or an offset.
+    CurveKind kind;
 };
 
 }  // namespace radio

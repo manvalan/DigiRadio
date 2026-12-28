@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 95D6-3ABD-8780-2C1B
+// uses-cert: stamp-file GOLD 9030-8C73-4A7F-090A
 /// @file
 /// The curve of the DAB antenna as numbers.
 
@@ -182,6 +182,21 @@ bool fitsAt(VaractorCodes codes, std::size_t channel) noexcept
     return step >= kVaractorMin && step <= kVaractorMax;
 }
 
+/// The line of channels far enough apart, else their offset.
+// uses-cert: stamp GOLD ACA7-BDF3-ABB4-8B6C
+std::expected<CurveFit, CurveError> fitOfKind(const CurveBests& bests) noexcept
+{
+    const auto line = fitLine(bests);
+    if (line || line.error() != CurveError::NarrowSpan) {
+        return line.transform([&](VaractorCodes codes) {
+            return CurveFit{codes, bests, CurveKind::Line};
+        });
+    }
+    return fitOffset(bests).transform([&](VaractorCodes codes) {
+        return CurveFit{codes, bests, CurveKind::Offset};
+    });
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 0886-4D01-A271-885A
@@ -218,6 +233,18 @@ std::expected<VaractorCodes, CurveError> fitLine(
     return leastSquares(bests);
 }
 
+// uses-cert: stamp GOLD 797F-CE41-19E8-2160
+std::expected<VaractorCodes, CurveError> fitOffset(
+    const CurveBests& bests) noexcept
+{
+    if (bests.size() < kCurveMinChannels) {
+        return std::unexpected(CurveError::TooFewChannels);
+    }
+    // The bests are 1 to kAntCapMax, so is their mean: it fits a code.
+    const long mean = std::lround(centreOf(bests).y);
+    return VaractorCodes{0, static_cast<std::int16_t>(mean)};
+}
+
 // uses-cert: stamp GOLD 6E4B-5740-9B6F-0D58
 std::expected<void, CurveError> checkLine(VaractorCodes codes,
                                           const CurveBests& bests) noexcept
@@ -249,7 +276,7 @@ std::int32_t capacitorAt(VaractorCodes codes,
     return static_cast<std::int32_t>(std::lround(exactAt(codes, at)));
 }
 
-// uses-cert: stamp GOLD 67C0-1170-08B5-8721
+// uses-cert: stamp GOLD BFAC-1660-774E-1451
 std::expected<CurveFit, CurveError> proposeLine(
     std::span<const CurvePoint> points) noexcept
 {
@@ -257,11 +284,9 @@ std::expected<CurveFit, CurveError> proposeLine(
     if (bests.size() == 0 && !points.empty()) {
         return std::unexpected(CurveError::FlatCurve);
     }
-    return fitLine(bests).and_then(
-        [&](VaractorCodes codes) -> std::expected<CurveFit, CurveError> {
-            return checkLine(codes, bests).transform([&] {
-                return CurveFit{codes, bests};
-            });
+    return fitOfKind(bests).and_then(
+        [&](const CurveFit& fit) -> std::expected<CurveFit, CurveError> {
+            return checkLine(fit.codes, bests).transform([&] { return fit; });
         });
 }
 

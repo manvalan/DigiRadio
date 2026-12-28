@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 22A4-A845-4584-38BA
+// uses-cert: stamp-file GOLD 7291-BB64-7654-4871
 /// @file
 /// The curve port over a fake queue, the real scan data and a fake record.
 
@@ -182,7 +182,7 @@ TEST(AntennaCurveAdapter, ACurveUnderWayShowsItsPoints)
     EXPECT_FALSE(view->error);
 }
 
-// uses-cert: stamp GOLD 82A0-E5D4-A80D-3778
+// uses-cert: stamp GOLD 0630-B54F-F78C-79A7
 TEST(AntennaCurveAdapter, ACompleteCurveProposesItsLine)
 {
     Rig rig;
@@ -198,7 +198,33 @@ TEST(AntennaCurveAdapter, ACompleteCurveProposesItsLine)
     ASSERT_EQ(view->proposal->best.size(), radio_test::kWideBestCount);
     EXPECT_EQ(view->proposal->best[0].channel, "6D");
     EXPECT_EQ(view->proposal->best[0].antcap, radio_test::kPeakCapacitor);
+    EXPECT_EQ(view->proposal->kind, api::CurveKindView::Line);
     EXPECT_FALSE(view->error);
+}
+
+/// Q11i: 10C, 10D and 12A (Massa) are too close for a slope; their offset
+/// is proposed and applied as a line with VARM 0.
+// uses-cert: stamp GOLD 011A-E801-474C-A75B
+TEST(AntennaCurveAdapter, NearChannelsProposeAndApplyAnOffset)
+{
+    Rig rig;
+    rig.box.begin(curveRequest());
+    rig.measure("10C", radio_test::kFlatTopCurve);
+    rig.measure("10D", radio_test::kFlatTopCurve);
+    rig.measure("12A", radio_test::kFlatTopCurve);
+    rig.box.finish({});
+
+    const auto view = rig.adapter.snapshot();
+    const auto inUse = rig.adapter.apply();
+
+    ASSERT_TRUE(view && view->proposal);
+    EXPECT_EQ(view->proposal->kind, api::CurveKindView::Offset);
+    EXPECT_EQ(view->proposal->codes.varm, 0);
+    EXPECT_EQ(view->proposal->codes.varb, radio_test::kFlatTopIntercept);
+    ASSERT_TRUE(inUse && rig.store.saved);
+    EXPECT_EQ(inUse->origin, api::VaractorOriginView::Nvs);
+    EXPECT_EQ(rig.store.saved->codes(),
+              (radio::VaractorCodes{0, radio_test::kFlatTopIntercept}));
 }
 
 // uses-cert: stamp GOLD 8335-5386-04FE-3E29

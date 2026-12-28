@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7B9-F845-6A0C-C7A2
+// uses-cert: stamp-file GOLD 636B-2D63-D6C9-48CF
 /// @file
 /// The curve of the DAB antenna as the HTTP layer sees it.
 #pragma once
@@ -74,13 +74,20 @@ struct CurveBestView {
     std::uint8_t antcap;
 };
 
+/// What a proposal is: the line of channels at least 20 MHz apart, or the
+/// offset (VARM 0) of nearer ones, which holds near the channels measured
+/// and is not proven far from them.
+enum class CurveKindView : std::uint8_t { Line, Offset };
+
 /// A line the curve proposes, and the bests it was made from.
-// uses-cert: stamp GOLD FBD0-7563-F616-B59D
+// uses-cert: stamp GOLD FA67-6A10-E292-890E
 struct CurveProposalView {
     /// The codes.
     VaractorCodesView codes;
     /// The bests, one for each channel that rose above the noise.
     std::vector<CurveBestView> best;
+    /// A line or an offset.
+    CurveKindView kind;
 };
 
 /// The last curve of this boot and the line in use.

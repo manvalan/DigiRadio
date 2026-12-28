@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 814F-16CB-1ED2-9D6C
+// uses-cert: stamp-file GOLD 24FE-CDDC-73BA-B3D0
 /// @file
 /// The curve of the scan data as the HTTP port answers it.
 
@@ -78,12 +78,21 @@ api::CurvePointView pointViewOf(const radio::CurvePoint& point)
             static_cast<double>(point.rssi.q8) / radio::kFineRssiPerDb};
 }
 
+/// The kind of a proposal as the port gives it.
+// uses-cert: stamp GOLD 968C-EE7F-CD37-B793
+api::CurveKindView kindOf(radio::CurveKind kind) noexcept
+{
+    return kind == radio::CurveKind::Offset ? api::CurveKindView::Offset
+                                            : api::CurveKindView::Line;
+}
+
 /// The proposal of the port.
-// uses-cert: stamp GOLD 5E4F-A1C5-E2C2-A8AD
+// uses-cert: stamp GOLD FD45-7882-77C4-1CEC
 api::CurveProposalView proposalViewOf(const radio::CurveFit& fit)
 {
     api::CurveProposalView proposal{{fit.codes.slope, fit.codes.intercept},
-                                    {}};
+                                    {},
+                                    kindOf(fit.kind)};
     for (std::size_t place = 0; place < fit.best.size(); ++place) {
         const radio::ChannelBest& best = fit.best.at(place);
         proposal.best.push_back(

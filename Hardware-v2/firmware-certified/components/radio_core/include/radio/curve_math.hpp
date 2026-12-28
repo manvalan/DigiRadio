@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4FE-47DE-C0A3-67E6
+// uses-cert: stamp-file GOLD 24BB-D944-5C10-88A2
 /// @file
 /// The curve of the DAB antenna as numbers: best capacitors, the line
 /// through them and its limits. Pure functions: no state, no chip.
@@ -24,6 +24,12 @@ namespace radio {
 [[nodiscard]] std::expected<VaractorCodes, CurveError> fitLine(
     const CurveBests& bests) noexcept;
 
+/// VARM 0 and VARB the mean of the bests, rounded to the nearest step
+/// (a half up): the offset of channels too close for a slope.
+/// TooFewChannels below kCurveMinChannels.
+[[nodiscard]] std::expected<VaractorCodes, CurveError> fitOffset(
+    const CurveBests& bests) noexcept;
+
 /// OutOfLimits unless the line fits the band and every best is within
 /// kCurveResidual of it.
 [[nodiscard]] std::expected<void, CurveError> checkLine(
@@ -36,8 +42,10 @@ namespace radio {
 [[nodiscard]] std::int32_t capacitorAt(
     VaractorCodes codes, core::Frequency<core::kHz> at) noexcept;
 
-/// The checked line of points grouped by channel: FlatCurve when no
-/// channel rose, otherwise as fitLine and checkLine.
+/// The checked proposal of points grouped by channel: FlatCurve when no
+/// channel rose; else the line of fitLine (kind Line) or, when the channels
+/// are closer than kCurveMinSpan, the offset of fitOffset (kind Offset);
+/// either checked by checkLine.
 [[nodiscard]] std::expected<CurveFit, CurveError> proposeLine(
     std::span<const CurvePoint> points) noexcept;
 
