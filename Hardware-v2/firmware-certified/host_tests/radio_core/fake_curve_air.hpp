@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18C8-0BB1-3FA8-175A
+// uses-cert: stamp-file GOLD AEE4-9E2C-492A-7130
 /// @file
 /// The antenna on the air: TEST_GET_RSSI answers the RSSI the test gives
 /// to the channel and the capacitor of the last DAB tune.
@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <optional>
 #include <span>
 #include <utility>
 #include <vector>
@@ -20,7 +21,7 @@ namespace radio_test {
 using CurveTune = std::pair<std::uint8_t, std::uint16_t>;
 
 /// Answers TEST_GET_RSSI and keeps the DAB tunes.
-// uses-cert: stamp GOLD 287F-295D-A3CE-6494
+// uses-cert: stamp GOLD 537D-408B-395D-9959
 class FakeCurveAir {
 public:
     /// RSSI in 1/256 dBuV of a channel tuned with a capacitor.
@@ -28,6 +29,8 @@ public:
         [](std::uint8_t, std::uint16_t) { return std::int16_t{0}; };
     /// The reading refused, counted from 1; none when 0.
     std::size_t refuse = 0;
+    /// The channel whose every reading is refused, if any.
+    std::optional<std::uint8_t> deaf;
     /// The DAB tunes seen, in order.
     std::vector<CurveTune> tunes;
     /// The readings asked.
@@ -50,15 +53,14 @@ public:
     }
 
     /// Writes the reply of TEST_GET_RSSI; whether it was one.
-    // uses-cert: stamp GOLD 99E0-ABD2-BC53-D34A
+    // uses-cert: stamp GOLD 4057-BF38-B6BC-15FC
     bool answer(std::uint8_t last, std::span<std::uint8_t> in) const
     {
         if (last != kCurveRssiOp || in.size() < kCurveStatusEnd) {
             return false;
         }
         std::ranges::fill(in, std::uint8_t{0});
-        in[kCurveStatusAt] =
-            readings == refuse ? kCurveRefused : kCurveReady;
+        in[kCurveStatusAt] = refusesNow() ? kCurveRefused : kCurveReady;
         if (in.size() >= kCurveReplyEnd) {
             const auto bits = static_cast<std::uint16_t>(
                 rssi(tuned_.first, tuned_.second));
@@ -70,6 +72,13 @@ public:
     }
 
 private:
+    /// Whether the reading under way is refused.
+    // uses-cert: stamp GOLD ADFC-1E7C-647F-4913
+    [[nodiscard]] bool refusesNow() const
+    {
+        return readings == refuse || deaf == tuned_.first;
+    }
+
     CurveTune tuned_{};
 };
 

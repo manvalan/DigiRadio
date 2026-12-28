@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBD7-EBBB-5E06-FCB9
+// uses-cert: stamp-file GOLD B89B-6EA6-E34F-2006
 /// @file
 /// What a seek or a scan is asked and how it stands.
 #pragma once
@@ -132,7 +132,7 @@ struct ScanFault {
 };
 
 /// How far a job went.
-// uses-cert: stamp GOLD 7A80-F0A7-50AF-F13A
+// uses-cert: stamp GOLD 4AB7-672B-E1F8-3D47
 struct ScanTally {
     /// Stations or channels examined.
     std::size_t steps{0};
@@ -142,6 +142,9 @@ struct ScanTally {
     std::optional<ScanFault> fault{};
     /// Place in the list of the station a Find stopped on.
     std::optional<std::size_t> match{};
+    /// Channels an antenna curve dropped: the chip refused one of their
+    /// points twice. The curve is whole without them.
+    DabChannelSet dropped{};
 };
 
 /// The end of a job.
