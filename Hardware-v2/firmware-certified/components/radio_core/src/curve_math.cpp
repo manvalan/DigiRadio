@@ -1,0 +1,268 @@
+// uses-cert: stamp-file GOLD 95D6-3ABD-8780-2C1B
+/// @file
+/// The curve of the DAB antenna as numbers.
+
+#include "radio/curve_math.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <limits>
+#include <optional>
+
+namespace radio {
+
+namespace {
+
+/// The run of points that make the top of a curve.
+// uses-cert: stamp GOLD 5C8F-BEC2-5985-A564
+struct Plateau {
+    /// Its first place.
+    std::size_t first;
+    /// Its last place.
+    std::size_t last;
+};
+
+/// Means of the frequencies (MHz) and of the capacitors of the bests.
+// uses-cert: stamp GOLD 4008-8CA7-B640-6752
+struct Centre {
+    /// Frequency.
+    double x;
+    /// Capacitor.
+    double y;
+};
+
+/// A frequency in MHz.
+// uses-cert: stamp GOLD 30A4-69B3-26F0-842C
+double megahertzOf(core::Frequency<core::kHz> at) noexcept
+{
+    return static_cast<double>(at.value()) / kKhzPerMhz;
+}
+
+/// The capacitor the line gives at a frequency.
+// uses-cert: stamp GOLD 8C0F-012B-9D22-861D
+double exactAt(VaractorCodes codes, core::Frequency<core::kHz> at) noexcept
+{
+    return codes.slope / kVaractorSlopeScale * megahertzOf(at) +
+           codes.intercept;
+}
+
+/// A code of the chip, when the value fits one.
+// uses-cert: stamp GOLD 2DAD-D61C-29D3-A7D8
+std::optional<std::int16_t> codeOf(double value) noexcept
+{
+    const long rounded = std::lround(value);
+    if (rounded < std::numeric_limits<std::int16_t>::min() ||
+        rounded > std::numeric_limits<std::int16_t>::max()) {
+        return std::nullopt;
+    }
+    return static_cast<std::int16_t>(rounded);
+}
+
+/// Whether a point is within the plateau of the maximum.
+// uses-cert: stamp GOLD D971-D59D-1EE4-1053
+bool isOnTop(const CurvePoint& point, std::int32_t top) noexcept
+{
+    return top - point.rssi.q8 <= kCurvePlateau;
+}
+
+/// The run on top around the first maximum.
+// uses-cert: stamp GOLD 7745-F3B7-BF94-DE6C
+Plateau plateauAround(std::span<const CurvePoint> points,
+                      std::size_t peak) noexcept
+{
+    const std::int32_t top = points[peak].rssi.q8;
+    Plateau run{peak, peak};
+    while (run.first > 0 && isOnTop(points[run.first - 1], top)) {
+        --run.first;
+    }
+    while (run.last + 1 < points.size() &&
+           isOnTop(points[run.last + 1], top)) {
+        ++run.last;
+    }
+    return run;
+}
+
+/// The end of the points of the channel that starts at from.
+// uses-cert: stamp GOLD CC0C-B171-29D2-8BA0
+std::size_t endOfChannel(std::span<const CurvePoint> points,
+                         std::size_t from) noexcept
+{
+    std::size_t end = from;
+    while (end < points.size() && points[end].channel == points[from].channel) {
+        ++end;
+    }
+    return end;
+}
+
+/// The bests of the channels that rose above the noise.
+// uses-cert: stamp GOLD 3544-6360-56EF-99E7
+CurveBests bestsOf(std::span<const CurvePoint> points) noexcept
+{
+    CurveBests bests;
+    std::size_t from = 0;
+    while (from < points.size()) {
+        const std::size_t end = endOfChannel(points, from);
+        if (const auto best = bestCapacitor(points.subspan(from, end - from))) {
+            static_cast<void>(bests.append({points[from].channel, *best}));
+        }
+        from = end;
+    }
+    return bests;
+}
+
+/// The distance between the lowest and the highest channel.
+// uses-cert: stamp GOLD 8898-0E62-64A1-A6A5
+core::Frequency<core::kHz> spanOf(const CurveBests& bests) noexcept
+{
+    std::int32_t low = std::numeric_limits<std::int32_t>::max();
+    std::int32_t high = std::numeric_limits<std::int32_t>::min();
+    for (std::size_t place = 0; place < bests.size(); ++place) {
+        const std::int32_t khz = bests.at(place).channel.frequency().value();
+        low = std::min(low, khz);
+        high = std::max(high, khz);
+    }
+    return core::Frequency<core::kHz>{high - low};
+}
+
+/// The means of the bests.
+// uses-cert: stamp GOLD 5B48-5C56-CBAB-C4D5
+Centre centreOf(const CurveBests& bests) noexcept
+{
+    Centre sum{0, 0};
+    for (std::size_t place = 0; place < bests.size(); ++place) {
+        sum.x += megahertzOf(bests.at(place).channel.frequency());
+        sum.y += bests.at(place).capacitor.chipValue();
+    }
+    const auto count = static_cast<double>(bests.size());
+    return {sum.x / count, sum.y / count};
+}
+
+/// The slope of the least squares line, in steps per MHz.
+// uses-cert: stamp GOLD 419A-D44E-11F0-19B9
+double slopeOf(const CurveBests& bests, Centre centre) noexcept
+{
+    double xy = 0;
+    double xx = 0;
+    for (std::size_t place = 0; place < bests.size(); ++place) {
+        const double x =
+            megahertzOf(bests.at(place).channel.frequency()) - centre.x;
+        const double y = bests.at(place).capacitor.chipValue() - centre.y;
+        xy += x * y;
+        xx += x * x;
+    }
+    return xy / xx;
+}
+
+/// The codes of the least squares line: VARB keeps the line through the
+/// centre with the slope as it is rounded.
+// uses-cert: stamp GOLD 6814-1B2D-4F37-536C
+std::expected<VaractorCodes, CurveError> leastSquares(
+    const CurveBests& bests) noexcept
+{
+    const Centre centre = centreOf(bests);
+    const auto slope = codeOf(slopeOf(bests, centre) * kVaractorSlopeScale);
+    if (!slope) {
+        return std::unexpected(CurveError::OutOfLimits);
+    }
+    const auto intercept =
+        codeOf(centre.y - *slope / kVaractorSlopeScale * centre.x);
+    if (!intercept) {
+        return std::unexpected(CurveError::OutOfLimits);
+    }
+    return VaractorCodes{*slope, *intercept};
+}
+
+/// Whether the line gives a capacitor of the chip at a channel.
+// uses-cert: stamp GOLD EC1D-6D73-47A0-84B5
+bool fitsAt(VaractorCodes codes, std::size_t channel) noexcept
+{
+    const std::int32_t step =
+        capacitorAt(codes, DabChannel::fromIndex(channel)->frequency());
+    return step >= kVaractorMin && step <= kVaractorMax;
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 0886-4D01-A271-885A
+std::expected<AntennaCapacitor, CurveError> bestCapacitor(
+    std::span<const CurvePoint> points) noexcept
+{
+    const auto byRssi = [](const CurvePoint& point) { return point.rssi.q8; };
+    if (points.empty()) {
+        return std::unexpected(CurveError::FlatCurve);
+    }
+    const auto peak = std::ranges::max_element(points, {}, byRssi);
+    const auto low = std::ranges::min_element(points, {}, byRssi);
+    if (peak->rssi.q8 - low->rssi.q8 < kCurveMinRise) {
+        return std::unexpected(CurveError::FlatCurve);
+    }
+    const Plateau run = plateauAround(
+        points, static_cast<std::size_t>(peak - points.begin()));
+    const auto centre = (points[run.first].capacitor.chipValue() +
+                         points[run.last].capacitor.chipValue()) /
+                        2;
+    return *AntennaCapacitor::make(static_cast<std::uint16_t>(centre));
+}
+
+// uses-cert: stamp GOLD 21D4-BC42-4957-BAC0
+std::expected<VaractorCodes, CurveError> fitLine(
+    const CurveBests& bests) noexcept
+{
+    if (bests.size() < kCurveMinChannels) {
+        return std::unexpected(CurveError::TooFewChannels);
+    }
+    if (spanOf(bests) < kCurveMinSpan) {
+        return std::unexpected(CurveError::NarrowSpan);
+    }
+    return leastSquares(bests);
+}
+
+// uses-cert: stamp GOLD 6E4B-5740-9B6F-0D58
+std::expected<void, CurveError> checkLine(VaractorCodes codes,
+                                          const CurveBests& bests) noexcept
+{
+    if (!fitsTheBand(codes)) {
+        return std::unexpected(CurveError::OutOfLimits);
+    }
+    for (std::size_t place = 0; place < bests.size(); ++place) {
+        const ChannelBest& best = bests.at(place);
+        const double off = exactAt(codes, best.channel.frequency()) -
+                           best.capacitor.chipValue();
+        if (std::abs(off) > kCurveResidual) {
+            return std::unexpected(CurveError::OutOfLimits);
+        }
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD 2175-4ACA-075C-8815
+bool fitsTheBand(VaractorCodes codes) noexcept
+{
+    return fitsAt(codes, 0) && fitsAt(codes, kDabChannelCount - 1);
+}
+
+// uses-cert: stamp GOLD 48CD-3516-4ED1-4B16
+std::int32_t capacitorAt(VaractorCodes codes,
+                         core::Frequency<core::kHz> at) noexcept
+{
+    return static_cast<std::int32_t>(std::lround(exactAt(codes, at)));
+}
+
+// uses-cert: stamp GOLD 67C0-1170-08B5-8721
+std::expected<CurveFit, CurveError> proposeLine(
+    std::span<const CurvePoint> points) noexcept
+{
+    const CurveBests bests = bestsOf(points);
+    if (bests.size() == 0 && !points.empty()) {
+        return std::unexpected(CurveError::FlatCurve);
+    }
+    return fitLine(bests).and_then(
+        [&](VaractorCodes codes) -> std::expected<CurveFit, CurveError> {
+            return checkLine(codes, bests).transform([&] {
+                return CurveFit{codes, bests};
+            });
+        });
+}
+
+}  // namespace radio

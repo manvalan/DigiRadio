@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4328
+      "gold": 4334
     },
     "class": {
-      "gold": 4912
+      "gold": 4919
     },
     "function": {
-      "gold": 19433
+      "gold": 19465
     }
   },
   "failures": {},
@@ -278278,6 +278278,186 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_core/include/radio/curve_constants.hpp",
+      "path": "components/radio_core/include/radio/curve_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        63
+      ],
+      "sha256": "bb3fb0af1686e7537deea0e9c350b95f9d2996115b9cdf96ad1f0aaafbff7057",
+      "metrics": {
+        "length_lines": 62,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "399B-57A2-8A16-FD5F",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/include/radio/curve_math.hpp",
+      "path": "components/radio_core/include/radio/curve_math.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        44
+      ],
+      "sha256": "1f84ea06e2fdbcb80948c26297b885807bc824fe5dffa07c588522a40c83cf48",
+      "metrics": {
+        "length_lines": 43,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B4FE-47DE-C0A3-67E6",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/include/radio/curve_types.hpp",
+      "path": "components/radio_core/include/radio/curve_types.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        78
+      ],
+      "sha256": "3a62c193051dff44584ececad967572b2abb305a53e7e651951fb96f4e8365db",
+      "metrics": {
+        "length_lines": 73,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "BEE3-D11C-129F-1E9E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::CurvePoint",
+          "path": "components/radio_core/include/radio/curve_types.hpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            41
+          ],
+          "sha256": "9e7b5c61adabcaeb80423f028105c8bde6745b7996e0cbafad16d18a1fd38935",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "01AF-4E33-222A-6A9A",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::VaractorCodes",
+          "path": "components/radio_core/include/radio/curve_types.hpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            55
+          ],
+          "sha256": "fd32171c23ac25c03fe2c467a6cf7c7754ad9261527e4e4a5fec2e5fb6f04429",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8035-F92E-FA23-9C56",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::ChannelBest",
+          "path": "components/radio_core/include/radio/curve_types.hpp",
+          "language": "cpp",
+          "lines": [
+            59,
+            64
+          ],
+          "sha256": "343910510e4bd8a0bf9682f5f1c7cdaaef0c9870bcad7590bc97fe0a849e9ee2",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A014-36E6-99BA-B75D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::CurveFit",
+          "path": "components/radio_core/include/radio/curve_types.hpp",
+          "language": "cpp",
+          "lines": [
+            71,
+            76
+          ],
+          "sha256": "d1110c479b189bc37cc16469bdf7ea85bb0da9316f1a3cff8af7e31a60059118",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "35D3-83F9-A06A-5AF5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_core/include/radio/dab_channel.hpp",
       "path": "components/radio_core/include/radio/dab_channel.hpp",
       "language": "cpp",
@@ -292828,8 +293008,8 @@
       "path": "components/radio_core/include/radio/test_rssi.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        38
+        2,
+        40
       ],
       "sha256": "42ae8211504fbda3834ff86119498e0f821f82cf3da4ab9efd48706424406ba0",
       "metrics": {
@@ -292852,8 +293032,8 @@
           "path": "components/radio_core/include/radio/test_rssi.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            24
+            19,
+            26
           ],
           "sha256": "601600aac4b218ea89100fdac663b797024dc3665524755bcb90569e27af4eb1",
           "metrics": {
@@ -300180,6 +300360,714 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/src/curve_math.cpp",
+      "path": "components/radio_core/src/curve_math.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        268
+      ],
+      "sha256": "21b89be2316f896d7d039d6d8abfaec89f6270a4f07dedb6e50891fda23cfd20",
+      "metrics": {
+        "length_lines": 247,
+        "max_line_width": 80,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "95D6-3ABD-8780-2C1B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::Plateau",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            24
+          ],
+          "sha256": "fb547f3243ca710456a9d37290f5537c0c952b668c90905bfbba5d3a9ba9c9ed",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5C8F-BEC2-5985-A564",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::Centre",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            33
+          ],
+          "sha256": "28f875cb85b3418e4326196fdd632576151a55488b61c9749b251e0bc7097b97",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4008-8CA7-B640-6752",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::megahertzOf",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            40
+          ],
+          "sha256": "9d6e28f3808cc97aa23515c94c9fa70a358da422d430d8162223930409c688fe",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "30A4-69B3-26F0-842C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::exactAt",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            48
+          ],
+          "sha256": "72995a19421b8373e4cb939c38abb915916f7249fac036e5ec1b4f1845870bcf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8C0F-012B-9D22-861D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::codeOf",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            60
+          ],
+          "sha256": "7768cc7ab90b9997705c40f7674fdcc404334c113bd132749131b2275d2c5dae",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2DAD-D61C-29D3-A7D8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::isOnTop",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            67
+          ],
+          "sha256": "2ae17ac493ae028e2c92fb228e00fbc1750e2b05135adcc59ae34c45cd97dbe5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D971-D59D-1EE4-1053",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::plateauAround",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            71,
+            84
+          ],
+          "sha256": "d7e0de5c7d69ad687be6dd6fe3722988f6a7bb7e03767aaa0ca6938ac93e8b90",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7745-F3B7-BF94-DE6C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::endOfChannel",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            88,
+            96
+          ],
+          "sha256": "89a03e8758571376da628a1e4ce39ac8af54dfde118d5111091f2a98780e16b5",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 80,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CC0C-B171-29D2-8BA0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::bestsOf",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            112
+          ],
+          "sha256": "84d0fe1092021fa60a67191a1ae04234f4d85e1d81b092b33885f5a7ede5b1aa",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 13,
+            "max_line_width": 80,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3544-6360-56EF-99E7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::spanOf",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            116,
+            126
+          ],
+          "sha256": "f5fde257096de952af3226cb271b30c4c43ca4cbf8822c36693ad848e3c96d2a",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 11,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8898-0E62-64A1-A6A5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::centreOf",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            130,
+            139
+          ],
+          "sha256": "ac18cd6c0e60b7621fcc1a8c99be7d6065675994e9e1dde10c68fd2759ad66e8",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5B48-5C56-CBAB-C4D5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::slopeOf",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            143,
+            155
+          ],
+          "sha256": "a1dac8e1b335eb12a202310c54f8a13cc196669f66d1a773088d1dbd7a18cdb7",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 7,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "419A-D44E-11F0-19B9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::leastSquares",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            160,
+            174
+          ],
+          "sha256": "def1b3d113b3156e67dc8dbdfca193887bf761e1d7b283bc0505e05aecb8ba8d",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 15,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6814-1B2D-4F37-536C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::fitsAt",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            178,
+            183
+          ],
+          "sha256": "5a1781ecd440f0cee7f2b55f1fd0a32ad95d4e16f26f1266b64e2ff2599c51cc",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EC1D-6D73-47A0-84B5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::bestCapacitor",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            188,
+            206
+          ],
+          "sha256": "b4b7d991e0de8b0d10b5fcee47934fc37a2a5ba1689ccdf9863295bbc7a1cf2c",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 19,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 6,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0886-4D01-A271-885A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::fitLine",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            209,
+            219
+          ],
+          "sha256": "25ffce65a05248d7d2209fb08b33f6b1cd6ac9fc1dff552c9e8959f918015665",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 11,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "21D4-BC42-4957-BAC0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::checkLine",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            222,
+            237
+          ],
+          "sha256": "172579e0bc3b26e8d104e132f86c26541f55bdc52620268a0ab3a7572e94a596",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6E4B-5740-9B6F-0D58",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::fitsTheBand",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            240,
+            243
+          ],
+          "sha256": "b70f5ccd654b04dc17765cf3118f5db00da7f627cf08b92a1d26f369ec651f4f",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2175-4ACA-075C-8815",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::capacitorAt",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            246,
+            250
+          ],
+          "sha256": "070d168a641d0902a17bf4cd39de713c8d09b17767bdc7ad56c15605cb5f6bc4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "48CD-3516-4ED1-4B16",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::proposeLine",
+          "path": "components/radio_core/src/curve_math.cpp",
+          "language": "cpp",
+          "lines": [
+            253,
+            266
+          ],
+          "sha256": "7ec9e184b9054c4c0dce1e03afae970141061deedc3f637566bd8dfea8ea9e27",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 14,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "67C0-1170-08B5-8721",
+          "children": []
         }
       ]
     },
@@ -331091,8 +331979,8 @@
       "path": "components/radio_core/src/test_rssi.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        44
+        2,
+        48
       ],
       "sha256": "b48055ec0aa39f810ea0a2580ff642dd6d2cc358f2a826cd98786d5b6aadb33c",
       "metrics": {
@@ -331115,8 +332003,8 @@
           "path": "components/radio_core/src/test_rssi.cpp",
           "language": "cpp",
           "lines": [
-            22,
-            25
+            24,
+            27
           ],
           "sha256": "5907531d2298700363fe4e08c05d292eb893e9496eb999ca16306d30a0170270",
           "metrics": {
@@ -331150,8 +332038,8 @@
           "path": "components/radio_core/src/test_rssi.cpp",
           "language": "cpp",
           "lines": [
-            27,
-            34
+            30,
+            37
           ],
           "sha256": "dfff41c08f2bee15bb2b0d0038aadec8a89744907ee6f2f560f9e521116fdc57",
           "metrics": {
@@ -331185,8 +332073,8 @@
           "path": "components/radio_core/src/test_rssi.cpp",
           "language": "cpp",
           "lines": [
-            36,
-            42
+            40,
+            46
           ],
           "sha256": "777e57f87f63684a9a7e8daf76ecb6128a5168940043633cadc188628140dd62",
           "metrics": {
@@ -763355,6 +764243,586 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_core/curve_math_tests.cpp",
+      "path": "host_tests/radio_core/curve_math_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        194
+      ],
+      "sha256": "c9bd4b697edaebe2524bca4e0d500a6944069964799d2d9f89c66498ee432064",
+      "metrics": {
+        "length_lines": 179,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2E79-AED8-98E6-CD32",
+      "children": [
+        {
+          "kind": "function",
+          "name": "pointsOf",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            33
+          ],
+          "sha256": "c5980131ee70da41f486883d5fa5a43e22dbf5fe58b2f36091bc7db7043016fb",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "81B5-1D4F-ABDE-62AE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "bestsOf",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            47
+          ],
+          "sha256": "9977f28b64dfd022fa377fbd68310b08a723df08a8d9907ae852c1f7a7a7f1ac",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 11,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "36E2-82E3-5796-81F2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "wideBests",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            57
+          ],
+          "sha256": "c09889212710c5f76df038adc24f16c7fcfc871ad6306d643414f1394b109299",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 7,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0906-0373-9C69-2544",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "readBack",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            65
+          ],
+          "sha256": "5d2874148e7f70e39ad47d0af0e4adb3e34d23139237b80c123978ca518f1538",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1CFB-E156-AB44-6C0D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BestCapacitor,TakesTheCentreOfAFlatTop)",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            71,
+            78
+          ],
+          "sha256": "b775cbc674768500d37147046c613f1532710bf452c7a919c3c6f6e44608ab39",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F2BD-91F0-91DC-0083",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BestCapacitor,TakesASinglePeak)",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            82,
+            88
+          ],
+          "sha256": "d2518e64efa8c48fafd0e8969851fbf080c72b4eda00783641b0f2d9fdc5b537",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2982-6BC6-DA3E-A7BD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BestCapacitor,RefusesACurveThatDoesNotRise)",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            92,
+            97
+          ],
+          "sha256": "609fdad268f3404f745a8d43f8ab7b3a0f1e38136cce4770782e5dd3dd2cbf75",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E1CC-9719-C964-AD9D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FitLine,JoinsTwoWideChannels)",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            101,
+            113
+          ],
+          "sha256": "9c9b8253d2d6b13784002d4a9156fe37c57a73687efd7c0a86780295c62ea388",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0039-B496-BA99-B665",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FitLine,RefusesChannelsTooClose)",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            117,
+            124
+          ],
+          "sha256": "e18888ca0460be3311358b7d285fbbcb221602432698b58c8620e211782525e8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AFA7-2E4E-4407-6D8A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FitLine,RefusesASingleChannel)",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            128,
+            134
+          ],
+          "sha256": "24a0219025f8bf531d4db608be5abe72fc67e6443f1a9739db193641429320cc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "544E-2209-5434-C729",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CheckLine,RefusesALineOutOfTheCapacitor)",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            138,
+            149
+          ],
+          "sha256": "69ef136c55670a81a02b984d7d88a4c8f2f372a962aaa2001813a3ca4086d0b3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6969-0EF8-1A51-E338",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CheckLine,RefusesAPointFarFromTheLine)",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            153,
+            167
+          ],
+          "sha256": "2d53a2ec1b255cc2836245b009ddc708414327dcf22fca2e05e9a8a4187a2ee9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9BB1-185C-CBB6-58B8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ProposeLine,GivesTheLineOfTheBestsOfTheCurves)",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            171,
+            184
+          ],
+          "sha256": "eeba51cf0594fd2476bc0e16aca1ffdbe75cf33f452c1e6189aba66bb2f5f706",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5C3D-9B7D-344F-B24D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ProposeLine,TellsNoiseFromNothing)",
+          "path": "host_tests/radio_core/curve_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            188,
+            194
+          ],
+          "sha256": "67d3afcc396754af155e860fa918c82bce1ba5b8eee3a1b936577c565b611716",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "07FD-1F4D-04BA-C94F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_core/curve_test_constants.hpp",
+      "path": "host_tests/radio_core/curve_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        71
+      ],
+      "sha256": "281b6a2e61d0dcd2b931649c4273176495c5c24d11e15577893aa4e07fe37588",
+      "metrics": {
+        "length_lines": 69,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "91BF-67C3-D47D-1C7C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_test::CurveStep",
+          "path": "host_tests/radio_core/curve_test_constants.hpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            25
+          ],
+          "sha256": "1132cf06f1f54576b2f02bb757dfd47cfd8bd82fe44c9f7972d772656ad5f6f4",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 22,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C0FB-3B3C-931A-148C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_core/dab_channel_tests.cpp",
       "path": "host_tests/radio_core/dab_channel_tests.cpp",
       "language": "cpp",
@@ -801780,8 +803248,8 @@
       "path": "host_tests/radio_core/test_rssi_test_constants.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        30
+        2,
+        31
       ],
       "sha256": "49c2ced3ce2ef6da8473a27efff7925458eaefb28f1d89c456008f037816602f",
       "metrics": {
@@ -801805,8 +803273,8 @@
       "path": "host_tests/radio_core/test_rssi_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        67
+        2,
+        74
       ],
       "sha256": "32470a8e94b3263f24a48a476efb08528bf408c2dda958296d98067daf0eb842",
       "metrics": {
@@ -801829,8 +803297,8 @@
           "path": "host_tests/radio_core/test_rssi_tests.cpp",
           "language": "cpp",
           "lines": [
-            16,
-            19
+            18,
+            21
           ],
           "sha256": "fb5aa7ebf0e0e9182445b02dd3b387d66a7d6c7d9c6da8f8ff09b3df31e4d722",
           "metrics": {
@@ -801864,8 +803332,8 @@
           "path": "host_tests/radio_core/test_rssi_tests.cpp",
           "language": "cpp",
           "lines": [
-            24,
-            28
+            27,
+            31
           ],
           "sha256": "5bb08dfbb0ee0f016593d093a3a8ae82890f6585a224445c0f2c03cd6d89f174",
           "metrics": {
@@ -801899,8 +803367,8 @@
           "path": "host_tests/radio_core/test_rssi_tests.cpp",
           "language": "cpp",
           "lines": [
-            31,
-            37
+            35,
+            41
           ],
           "sha256": "447d9444072b7af60d1a25321177d10384599dbe45acee2c58e2d6ba265055f5",
           "metrics": {
@@ -801934,8 +803402,8 @@
           "path": "host_tests/radio_core/test_rssi_tests.cpp",
           "language": "cpp",
           "lines": [
-            40,
-            45
+            45,
+            50
           ],
           "sha256": "0c844568ef31c030efb739618735be175698be8859997483844f31832018c4c9",
           "metrics": {
@@ -801969,8 +803437,8 @@
           "path": "host_tests/radio_core/test_rssi_tests.cpp",
           "language": "cpp",
           "lines": [
-            48,
-            57
+            54,
+            63
           ],
           "sha256": "049bdeae34be0584ead90aa5cf9f1ae64ec25af36a889c8c8e96b25f6bbd926e",
           "metrics": {
@@ -802004,8 +803472,8 @@
           "path": "host_tests/radio_core/test_rssi_tests.cpp",
           "language": "cpp",
           "lines": [
-            60,
-            67
+            67,
+            74
           ],
           "sha256": "5f35a0ca8d7289a71bf8f47cca956e7b6ac95f561e852058c31a11925b52b039",
           "metrics": {
@@ -914715,5 +916183,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "A771-9917-3C4E-C195"
+  "certificate_id": "FEB0-8A43-B9F2-3000"
 }
