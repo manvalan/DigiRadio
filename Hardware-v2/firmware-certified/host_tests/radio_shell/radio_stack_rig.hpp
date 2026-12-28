@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 864E-CD4F-B16D-841E
+// uses-cert: stamp-file GOLD 0EFD-027E-BD7E-D82B
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
@@ -121,16 +121,18 @@ struct RigSystem {
 };
 
 /// Fakes of the settings the radio keeps.
-// uses-cert: stamp GOLD DFB3-FD98-ACF5-BA8B
+// uses-cert: stamp GOLD 1432-764C-34D9-B02F
 struct RigSettings {
     /// Settings of following.
     radio_test::FakeAfStore following;
     /// Antenna capacitors.
     radio_test::FakeAntennaStore antennas;
+    /// The DAB varactor line: the factory row.
+    radio::ConstantVaractor varactor{radio::VaractorLine::factory()};
 };
 
 /// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD 7283-4921-27C1-B2DB
+// uses-cert: stamp GOLD CA09-CB2E-8B8C-ECDB
 struct RadioStackRig {
     /// The board.
     RigBoard board;
@@ -145,7 +147,7 @@ struct RadioStackRig {
     /// What the user listens to.
     radio_test::FakeRadioUse use;
     /// What the stack takes from the board.
-    // uses-cert: stamp GOLD EA9E-B1DB-6845-C472
+    // uses-cert: stamp GOLD 3130-8CEC-9B3B-5579
     [[nodiscard]] radio_shell::RadioBoardSeams boardSeams()
     {
         return {board.analog,
@@ -154,7 +156,10 @@ struct RadioStackRig {
                 board.intb,
                 board.spi.device,
                 {board.flash, board.u3},
-                {{store, legacy}, settings.following, settings.antennas}};
+                {{store, legacy},
+                 settings.following,
+                 settings.antennas,
+                 settings.varactor}};
     }
 
     /// Time and tasks of the stack.

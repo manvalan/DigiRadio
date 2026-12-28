@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD CD68-5C9D-E5EE-E225
+// uses-cert: stamp-file GOLD BB3D-550C-23BA-045F
 /// @file
 /// A RadioService over the fakes.
 #pragma once
 
 #include <vector>
 
+#include "factory_setup.hpp"
 #include "boot_fakes.hpp"
 #include "crystal_values.hpp"
 #include "fake_identity.hpp"
@@ -111,7 +112,7 @@ struct ServiceGates {
 };
 
 /// The lines of the chip, the transport and the STC wait.
-// uses-cert: stamp GOLD 9513-52E9-F72A-6401
+// uses-cert: stamp GOLD FCE1-E776-D937-29C9
 struct ServiceWires {
     /// Wires the chip of a bench.
     // uses-cert: stamp GOLD CACD-C348-4D2A-EF15
@@ -141,7 +142,7 @@ struct ServiceWires {
     /// STC wait.
     radio::StcWaiter stc;
     /// Configuration after BOOT.
-    radio::PostBootConfigurator setup;
+    radio_test::FactorySetup setup;
 };
 
 /// The images of the rig: the synthetic ones of the boot and the choice

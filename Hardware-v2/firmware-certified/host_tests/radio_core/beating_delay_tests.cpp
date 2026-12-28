@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7479-CE3F-E465-5D0E
+// uses-cert: stamp-file GOLD D351-F8B3-11E7-D744
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -6,6 +6,7 @@
 
 #include <gtest/gtest.h>
 
+#include "factory_setup.hpp"
 #include "fm_test_values.hpp"
 #include "crystal_values.hpp"
 #include "beating_delay_test_constants.hpp"
@@ -98,7 +99,7 @@ struct BeatingPause {
 };
 
 /// The lines and the transport, with every wait beating.
-// uses-cert: stamp GOLD 4F5D-8EF5-EA2E-7118
+// uses-cert: stamp GOLD B892-609D-4CD8-04F7
 struct BeatingWires {
     // uses-cert: stamp GOLD F12A-FFD8-1D63-FB5B
     BeatingWires(radio_test::Bench& bench,
@@ -118,7 +119,7 @@ struct BeatingWires {
     radio::CtsWaiter waiter;
     radio::SiTransport transport;
     radio::StcWaiter stc;
-    radio::PostBootConfigurator setup;
+    radio_test::FactorySetup setup;
 };
 
 /// A service whose waits beat, on a chip the test can hold back.

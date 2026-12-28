@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3945-B364-5567-A6C8
+// uses-cert: stamp-file GOLD E24B-F926-B7D6-2DDC
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -18,6 +18,7 @@
 #include "radio/boot_loader.hpp"
 #include "radio/chosen_images.hpp"
 #include "radio/crystal_settings.hpp"
+#include "radio/varactor_line.hpp"
 #include "radio/cts_waiter.hpp"
 #include "radio/af_control_box.hpp"
 #include "radio/dab_following.hpp"
@@ -75,7 +76,7 @@ struct CrystalSeams {
 };
 
 /// The records kept across restarts. All must outlive the stack.
-// uses-cert: stamp GOLD A0F2-6D89-12EF-A9B8
+// uses-cert: stamp GOLD 674A-AA5D-20E3-3ACD
 struct RadioRecords {
     /// Records of the crystal.
     CrystalSeams crystal;
@@ -83,6 +84,8 @@ struct RadioRecords {
     radio::IAfSettingsStore& following;
     /// Default antenna capacitor of each band.
     radio::IAntennaCapStore& antennas;
+    /// The DAB varactor line of every boot.
+    const radio::IVaractorSource& varactor;
 };
 
 /// How the task of the radio is made and stopped. Both must outlive the
@@ -190,7 +193,7 @@ struct RadioPace {
 };
 
 /// The image store and the boot of the chip.
-// uses-cert: stamp GOLD 6604-4BEF-AFF0-20EA
+// uses-cert: stamp GOLD A1F0-61C5-378D-DF58
 struct RadioChip {
     /// Over the gated lines.
     RadioChip(const RadioBoardSeams& board, RadioLines& lines,

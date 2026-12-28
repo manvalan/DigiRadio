@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 71CC-CE67-5FB4-5D15
+// uses-cert: stamp-file GOLD FD1B-FD86-54EE-BA05
 /// @file
 /// Host tests of how the configurator waits and stops.
 
 #include <gtest/gtest.h>
 
+#include "factory_setup.hpp"
 #include "boot_fakes.hpp"
 #include "post_boot_rig.hpp"
 #include "post_boot_test_constants.hpp"
@@ -85,12 +86,12 @@ TEST(PostBootConfigurator, TimeoutMuteAndBusStop)
 }
 
 /// A slow chip passes the boot limit: Timeout and no further frame.
-// uses-cert: stamp GOLD 0285-2015-3466-B273
+// uses-cert: stamp GOLD 0B79-FE80-4FA1-E610
 TEST(PostBootConfigurator, HonoursTheBootLimit)
 {
     radio_test::Bench bench;
     radio_test::Wires wires{bench};
-    radio::PostBootConfigurator setup{wires.transport};
+    radio_test::FactorySetup setup{wires.transport};
     bench.chip.script().writeMs = radio_test::kSlowTransferMs;
     const radio::BootDeadline deadline(bench.time);
     const auto running = radio::RunningApplication::from(

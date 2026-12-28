@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD BF55-1E1E-C863-3749
+// uses-cert: stamp-file GOLD 324D-B3F7-2F93-9538
 /// @file
 /// Properties the running application of each band is given.
 
 #include "radio/post_boot_plan.hpp"
 
 #include <array>
+#include <bit>
 #include <cstddef>
 #include <utility>
 
@@ -100,15 +101,39 @@ constexpr std::array kAudio{
 constexpr auto kFmPlan = assembled(kInterrupts, kFmOnly, kAudio);
 constexpr auto kDabPlan = assembled(kInterrupts, kDabOnly, kAudio);
 
+/// The codes of a line as the front end properties take them.
+// uses-cert: stamp GOLD 589D-0119-408A-F808
+FrontEndCalibration calibrationOf(const VaractorLine& line) noexcept
+{
+    return FrontEndCalibration::of(
+        std::bit_cast<std::uint16_t>(line.codes().slope),
+        std::bit_cast<std::uint16_t>(line.codes().intercept));
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 0688-B9CA-D69C-C9AB
+// uses-cert: stamp GOLD 1095-CCB0-C302-814F
 std::span<const Property> PostBootPlan::forBand(Band band) noexcept
 {
     if (band == Band::Fm) {
         return kFmPlan;
     }
     return kDabPlan;
+}
+
+// uses-cert: stamp GOLD 768A-8FF9-FAF0-8E47
+Property PostBootPlan::sent(Band band, const Property& planned,
+                           const VaractorLine& dab) noexcept
+{
+    const bool frontEnd = planned.id() == PropertyId::FrontEndSlope ||
+                          planned.id() == PropertyId::FrontEndIntercept;
+    if (band != Band::Dab || !frontEnd) {
+        return planned;
+    }
+    const FrontEndCalibration line = calibrationOf(dab);
+    return planned.id() == PropertyId::FrontEndSlope
+               ? FrontEndProperties::slope(line)
+               : FrontEndProperties::intercept(line);
 }
 
 }  // namespace radio

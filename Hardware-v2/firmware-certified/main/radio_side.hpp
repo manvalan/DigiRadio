@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 77EF-C1F4-3F9D-BCCA
+// uses-cert: stamp-file GOLD AD38-5399-36D5-9E3C
 /// @file
 /// The radio side of the services: its IDF seams, its records, the first
 /// copy of its images to U3 and the stack the start builds.
@@ -34,7 +34,7 @@ struct ServicesParts;
 struct ServicesViews;
 
 /// The records the radio keeps across restarts.
-// uses-cert: stamp GOLD 2509-77BF-E680-AAA4
+// uses-cert: stamp GOLD 7158-F7BA-C464-D076
 struct RadioStores {
     /// Builds the records over the NVS seam and the EEPROM U1.
     RadioStores(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
@@ -47,6 +47,8 @@ struct RadioStores {
     radio_shell::NvsAfSettingsStore following;
     /// Antenna capacitors of the stations.
     radio_shell::NvsAntennaCapStore antennas;
+    /// The DAB varactor line of every boot: the factory row.
+    radio::ConstantVaractor varactor{radio::VaractorLine::factory()};
 };
 
 /// What the files of U3 and the power give the images of the radio.

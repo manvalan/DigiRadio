@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EC1-2ED6-D7B7-F6AB
+// uses-cert: stamp-file GOLD ED68-D1A4-F467-3661
 /// @file
 /// A PostBootConfigurator over the scripted SPI device.
 #pragma once
@@ -7,6 +7,7 @@
 #include <span>
 #include <vector>
 
+#include "factory_setup.hpp"
 #include "fake_radio_spi.hpp"
 #include "fake_radio_time.hpp"
 #include "radio/cts_waiter.hpp"
@@ -17,7 +18,7 @@
 namespace radio_test {
 
 /// Configurator with its transport, deadline and recording chip.
-// uses-cert: stamp GOLD 5B8B-39C5-F427-FC32
+// uses-cert: stamp GOLD 0F48-F328-59DD-21BD
 struct ConfiguratorRig {
     /// Fake clock.
     FakeRadioTime time;
@@ -28,7 +29,7 @@ struct ConfiguratorRig {
     /// Commands.
     radio::SiTransport transport{spi, waiter};
     /// The unit under test.
-    radio::PostBootConfigurator setup{transport};
+    radio_test::FactorySetup setup{transport};
 
     /// Configures the application of the band.
     // uses-cert: stamp GOLD 7E3B-D9DE-8A64-38A7

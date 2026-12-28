@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10F4-C6A7-4AEE-A9AE
+// uses-cert: stamp-file GOLD CF60-0E4F-09FD-CCCC
 /// @file
 /// The DAB varactor line the chip is given after each boot (0x1710 and
 /// 0x1711), and where it is kept.
@@ -77,6 +77,31 @@ public:
     erase() noexcept = 0;
 };
 
+/// The DAB varactor line of the next boot.
+// uses-cert: stamp GOLD A8D7-2625-6445-0B19
+class IVaractorSource {
+public:
+    /// Lets the concrete source release its resources.
+    virtual ~IVaractorSource() = default;
+
+    /// The line the chip is given after a DAB boot.
+    [[nodiscard]] virtual VaractorLine dabLine() const = 0;
+};
+
+/// A line that never changes.
+// uses-cert: stamp GOLD EEBC-9F4D-2EA6-DCE1
+class ConstantVaractor final : public IVaractorSource {
+public:
+    /// Always gives this line.
+    explicit ConstantVaractor(const VaractorLine& line) noexcept;
+
+    /// See the interface.
+    [[nodiscard]] VaractorLine dabLine() const override;
+
+private:
+    VaractorLine line_;
+};
+
 /// Where the line in use comes from.
 enum class VaractorOrigin : std::uint8_t {
     /// The NVS record.
@@ -97,15 +122,18 @@ struct ResolvedVaractor {
 };
 
 /// Chooses the line: a valid NVS record, else the factory row. It only
-/// reads.
-// uses-cert: stamp GOLD DFFA-036A-3446-E003
-class VaractorResolver {
+/// reads, at every call.
+// uses-cert: stamp GOLD EE61-3280-CA2B-02F9
+class VaractorResolver final : public IVaractorSource {
 public:
     /// The store must outlive the resolver.
     explicit VaractorResolver(const IVaractorStore& store) noexcept;
 
     /// The line of the next boot.
     [[nodiscard]] ResolvedVaractor resolve() const noexcept;
+
+    /// The line of resolve().
+    [[nodiscard]] VaractorLine dabLine() const override;
 
 private:
     const IVaractorStore& store_;

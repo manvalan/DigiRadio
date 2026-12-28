@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 845A-CCA5-E74C-0972
+// uses-cert: stamp-file GOLD EE81-9223-4702-22B6
 /// @file
 /// Properties of the varactor front end.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// Slope and intercept of the varactor network of one band.
-// uses-cert: stamp GOLD 421C-065E-FC88-7EA3
+// uses-cert: stamp GOLD 0625-491B-A3B0-42E3
 class FrontEndCalibration {
 public:
     /// Codes of the FM row of AN851.
@@ -25,6 +25,14 @@ public:
     [[nodiscard]] static constexpr FrontEndCalibration dab() noexcept
     {
         return {kDabFrontEndSlope, kDabFrontEndIntercept};
+    }
+
+    /// The codes of a line as the chip takes them.
+    // uses-cert: stamp GOLD 9F1B-437D-B695-C39B
+    [[nodiscard]] static constexpr FrontEndCalibration of(
+        std::uint16_t slope, std::uint16_t intercept) noexcept
+    {
+        return {slope, intercept};
     }
 
     /// Slope code.

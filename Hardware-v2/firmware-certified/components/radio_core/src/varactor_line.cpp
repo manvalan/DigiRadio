@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 818B-9BB2-4FCC-7163
+// uses-cert: stamp-file GOLD 8403-745E-8ECE-C4A0
 /// @file
 /// The DAB varactor line, its record and its choice.
 
@@ -66,13 +66,25 @@ VaractorCodes VaractorLine::codes() const noexcept
     return codes_;
 }
 
-// uses-cert: stamp GOLD 822D-0745-FCCC-368E
+// uses-cert: stamp GOLD CF6F-FAB2-2910-494E
+ConstantVaractor::ConstantVaractor(const VaractorLine& line) noexcept
+    : line_(line)
+{
+}
+
+// uses-cert: stamp GOLD 4280-269B-90A6-FFDE
+VaractorLine ConstantVaractor::dabLine() const
+{
+    return line_;
+}
+
+// uses-cert: stamp GOLD DED1-319D-6AF6-CDE1
 VaractorResolver::VaractorResolver(const IVaractorStore& store) noexcept
     : store_(store)
 {
 }
 
-// uses-cert: stamp GOLD AAA8-DC4D-DA26-055E
+// uses-cert: stamp GOLD B69E-5BAB-B969-EF16
 ResolvedVaractor VaractorResolver::resolve() const noexcept
 {
     const VaractorRead nvs = store_.read();
@@ -80,6 +92,12 @@ ResolvedVaractor VaractorResolver::resolve() const noexcept
         return {*nvs.line, VaractorOrigin::Nvs, nvs.state};
     }
     return {VaractorLine::factory(), VaractorOrigin::Factory, nvs.state};
+}
+
+// uses-cert: stamp GOLD B4B4-2B06-E98C-FEBC
+VaractorLine VaractorResolver::dabLine() const
+{
+    return resolve().line;
 }
 
 // uses-cert: stamp GOLD FAD4-144D-9463-4F90
