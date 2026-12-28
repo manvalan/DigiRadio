@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F614-C8EF-14D0-3737
+// uses-cert: stamp-file GOLD E555-4338-FF54-3BBF
 /// @file
 /// The states and decisions of the USB on OTG, as the pure logic sees
 /// them.
@@ -49,6 +49,40 @@ enum class AttachAction : std::uint8_t {
     Connect,
     /// Turn the D+ pull-up off.
     Disconnect,
+};
+
+/// A command line of the serial port.
+enum class LineCommand : std::uint8_t {
+    /// A line that is no command, or longer than the limit.
+    Unknown,
+    /// "hello": who the radio is.
+    Hello,
+    /// "download", or the reset of esptool on DTR and RTS: restart into
+    /// the ROM download.
+    Download,
+};
+
+/// What the last request of the ROM download gave.
+enum class DownloadOutcome : std::uint8_t {
+    /// None was made since the start.
+    None,
+    /// The radio was restarting into the ROM download.
+    Entered,
+    /// Refused: an OTA or a write of the flash was running.
+    RefusedBusy,
+};
+
+/// DTR and RTS as the host set them (SET_CONTROL_LINE_STATE of CDC ACM).
+// uses-cert: stamp GOLD FD26-721F-FD77-7CEA
+struct LineState {
+    /// Data Terminal Ready; IO0 low on an auto-reset circuit.
+    bool dtr;
+    /// Request To Send; EN low on an auto-reset circuit.
+    bool rts;
+
+    /// The same two lines.
+    [[nodiscard]] constexpr bool operator==(
+        const LineState&) const noexcept = default;
 };
 
 }  // namespace usb
