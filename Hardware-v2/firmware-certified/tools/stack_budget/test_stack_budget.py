@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 7A2F-5034-E456-B847
+# uses-cert: stamp-file GOLD E13A-99AA-63DC-3344
 """Tests of the stack budget check on a synthetic disassembly."""
 
 import sys
@@ -53,7 +53,7 @@ def _dynamic(text, name):
     return function.dynamic
 
 
-# uses-cert: stamp GOLD 6349-A3D2-BCF9-F611
+# uses-cert: stamp GOLD 1684-A173-6639-4E9E
 class FrameTest(unittest.TestCase):
     """The frame of a function is read from its prologue."""
 
@@ -87,6 +87,13 @@ class FrameTest(unittest.TestCase):
         """A constant loaded before a call is unknown after it."""
         self.assertEqual(_dynamic(samples.CLOBBERED,
                                   samples.CLOBBERED_NAME), 1)
+
+    # uses-cert: stamp GOLD B93D-F7FB-FEE2-10ED
+    def test_overwritten_register_forgets_the_constant(self):
+        """A constant overwritten by an unknown value (mv) is forgotten:
+        the add of that register to sp is dynamic."""
+        self.assertEqual(_dynamic(samples.OVERWRITTEN,
+                                  samples.OVERWRITTEN_NAME), 1)
 
     # uses-cert: stamp GOLD EC7D-2F36-05DA-6ED3
     def test_add_of_another_register_takes_nothing(self):

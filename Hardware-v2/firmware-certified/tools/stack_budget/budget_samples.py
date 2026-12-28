@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD B0EF-7F67-AFC2-8737
+# uses-cert: stamp-file GOLD BE85-89A3-1099-A7CF
 """A synthetic objdump -d -C text for the stack budget tests, and the
 ways it is damaged. Values only, no function."""
 
@@ -151,6 +151,17 @@ CLOBBERED = """\
    a:\t8082                \tret
 """
 CLOBBERED_NAME = "clobbered"
+
+# A register overwritten by a value the script cannot know (mv, lw) no
+# longer holds the constant loaded before: the add is of unknown size.
+OVERWRITTEN = """\
+00000000 <overwritten>:
+   0:\t72f9                \tlui\tt0,0xffffe
+   2:\t82aa                \tmv\tt0,a0
+   4:\t9116                \tadd\tsp,sp,t0
+   6:\t8082                \tret
+"""
+OVERWRITTEN_NAME = "overwritten"
 
 # An add that writes another register, as the firmware ELF has it, takes
 # nothing from the stack.
