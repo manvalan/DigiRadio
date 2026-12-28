@@ -22,10 +22,10 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4382
+      "gold": 4384
     },
     "class": {
-      "gold": 4975
+      "gold": 4976
     },
     "function": {
       "gold": 19665
@@ -298716,7 +298716,7 @@
       "language": "cpp",
       "lines": [
         2,
-        154
+        159
       ],
       "sha256": "cddef241dfaa95126da1cf1a52b922cdf7957447a38daff8fa1cf9b954bf0a2f",
       "metrics": {
@@ -298775,7 +298775,7 @@
           "language": "cpp",
           "lines": [
             33,
-            152
+            157
           ],
           "sha256": "401e08823e435e3c8cd61bd8ec7ff0e7a9b387083cc3a38771f8123b8c3759a5",
           "metrics": {
@@ -298968,8 +298968,8 @@
               "path": "components/radio_core/src/antenna_curve_job.cpp",
               "language": "cpp",
               "lines": [
-                99,
-                112
+                100,
+                113
               ],
               "sha256": "ea960f6c443c7e1f394d51544cba7b8c93041608f9def28ca3d16298148bc325",
               "metrics": {
@@ -299003,8 +299003,8 @@
               "path": "components/radio_core/src/antenna_curve_job.cpp",
               "language": "cpp",
               "lines": [
-                114,
-                124
+                116,
+                126
               ],
               "sha256": "0f42067c7bb6f921c4cf5112f5e77efcdb55d21a662c9a6b2c2ba4c4ab199925",
               "metrics": {
@@ -299038,8 +299038,8 @@
               "path": "components/radio_core/src/antenna_curve_job.cpp",
               "language": "cpp",
               "lines": [
-                126,
-                135
+                129,
+                138
               ],
               "sha256": "7fb874dbe8ba7a3a3206bbed07bd792de1628317eacf7a09488ef55b1c72d82a",
               "metrics": {
@@ -299073,8 +299073,8 @@
               "path": "components/radio_core/src/antenna_curve_job.cpp",
               "language": "cpp",
               "lines": [
-                137,
-                142
+                141,
+                146
               ],
               "sha256": "5b495c1c1eeb7a1000d4c790036874d541797010ec705711b79edaa5d11d703b",
               "metrics": {
@@ -299108,8 +299108,8 @@
               "path": "components/radio_core/src/antenna_curve_job.cpp",
               "language": "cpp",
               "lines": [
-                144,
-                152
+                149,
+                157
               ],
               "sha256": "05ccc43804eb5d133cbf1b577451a807b70f8f81c2b2dceff7d23cd23f638eb5",
               "metrics": {
@@ -305253,7 +305253,7 @@
       "language": "cpp",
       "lines": [
         2,
-        66
+        67
       ],
       "sha256": "79fa6a14395ef8d28868f07230adf855a33d2faec13ef2de4b66bde91affd69c",
       "metrics": {
@@ -305312,7 +305312,7 @@
           "language": "cpp",
           "lines": [
             23,
-            52
+            53
           ],
           "sha256": "ecf5c8346300b665e94c4f26735505ef0657f90aca6a8099b98d0680f4207765",
           "metrics": {
@@ -305400,8 +305400,8 @@
               "path": "components/radio_core/src/dab_channel_set.cpp",
               "language": "cpp",
               "lines": [
-                34,
-                37
+                35,
+                38
               ],
               "sha256": "33aa6b3f1215d192b413e0c9ef5ff80f8be20e923e449f87cf4febe6f8787d10",
               "metrics": {
@@ -305435,8 +305435,8 @@
               "path": "components/radio_core/src/dab_channel_set.cpp",
               "language": "cpp",
               "lines": [
-                40,
-                52
+                41,
+                53
               ],
               "sha256": "8502cd2d8e8045e83a66974c902469d9a305b3d89685effa404499e4226c7c08",
               "metrics": {
@@ -305472,8 +305472,8 @@
           "path": "components/radio_core/src/dab_channel_set.cpp",
           "language": "cpp",
           "lines": [
-            55,
-            64
+            56,
+            65
           ],
           "sha256": "b713391655faf664bf9626b4521a9e08fc3febe24a517f78461436f6a1c59843",
           "metrics": {
@@ -912498,11 +912498,11 @@
       "language": "cpp",
       "lines": [
         2,
-        146
+        121
       ],
-      "sha256": "28ddaa5f25e45d530b90e64632c44d2c7f7bc93648aba008c480dbe098b3d36a",
+      "sha256": "e4fd678f585cd1a210338877320f58fb0c7958320116eadb5312c91f6861ba87",
       "metrics": {
-        "length_lines": 139,
+        "length_lines": 115,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -912513,42 +912513,16 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "DD2C-8C82-801A-775F",
+      "stamp": "5C9A-0FF0-DFF7-F0AC",
       "children": [
-        {
-          "kind": "class",
-          "name": "firmware::RadioStores",
-          "path": "main/radio_side.hpp",
-          "language": "cpp",
-          "lines": [
-            40,
-            57
-          ],
-          "sha256": "36ca59938b452756a2ea1a4cfc176186bdef7c2c21cdbd67fdb7f8340d7362d6",
-          "metrics": {
-            "field_count": 6,
-            "method_count": 1,
-            "length_lines": 18,
-            "has_docstring": true,
-            "is_public": true,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "B90D-4D0A-DBB9-3BB5",
-          "children": []
-        },
         {
           "kind": "class",
           "name": "firmware::RadioImageSources",
           "path": "main/radio_side.hpp",
           "language": "cpp",
           "lines": [
-            61,
-            66
+            36,
+            41
           ],
           "sha256": "2677574d4a3595e9af8d2badddfb5e19bd76f126a831ec531fd6b2f2eeca7adc",
           "metrics": {
@@ -912573,8 +912547,8 @@
           "path": "main/radio_side.hpp",
           "language": "cpp",
           "lines": [
-            71,
-            85
+            46,
+            60
           ],
           "sha256": "1ddb0feca081c90ac8ba6bb55137f72cd74156bfd1c4084a5cc1a623bcdc3640",
           "metrics": {
@@ -912599,8 +912573,8 @@
           "path": "main/radio_side.hpp",
           "language": "cpp",
           "lines": [
-            89,
-            105
+            64,
+            80
           ],
           "sha256": "a2bcb4d4798c3077bbed2bd52d04d18047bb4d4bbf71f5aaf233fb8f63c53849",
           "metrics": {
@@ -912625,8 +912599,8 @@
           "path": "main/radio_side.hpp",
           "language": "cpp",
           "lines": [
-            110,
-            119
+            85,
+            94
           ],
           "sha256": "d706d2e5ba713211d6de1ae565534085623da1cb9d03a2404bb7b65453656ad8",
           "metrics": {
@@ -912651,8 +912625,8 @@
           "path": "main/radio_side.hpp",
           "language": "cpp",
           "lines": [
-            125,
-            144
+            100,
+            119
           ],
           "sha256": "1ff29fb8382eb70970d2514891f48fb52e3e2a9602820077f51be3a6620fb73c",
           "metrics": {
@@ -912675,16 +912649,150 @@
     },
     {
       "kind": "module",
+      "name": "main/radio_stores.cpp",
+      "path": "main/radio_stores.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        18
+      ],
+      "sha256": "9b4e212f47a82fcb9dbe6e91e2ef6af22938f038f1cccf3c1aa245ffd938e41c",
+      "metrics": {
+        "length_lines": 18,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "034B-0F41-7DB0-C936",
+      "children": [
+        {
+          "kind": "class",
+          "name": "firmware::RadioStores",
+          "path": "main/radio_stores.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            16
+          ],
+          "sha256": "be39954e6629f65a19c7e404ee56567e52c43f1282b8d142b82634bd9754b53d",
+          "metrics": {
+            "length_lines": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E021-E943-87FD-E48A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::RadioStores::RadioStores",
+              "path": "main/radio_stores.cpp",
+              "language": "cpp",
+              "lines": [
+                8,
+                16
+              ],
+              "sha256": "09d82c1f4bb6673e0617e89050c33c8c2965729d1a0695c6ed5edc00a1d8084e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 9,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "64EF-54CB-837E-97FD",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "main/radio_stores.hpp",
+      "path": "main/radio_stores.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        38
+      ],
+      "sha256": "17397025ce28cb4eeb2e398ad8d7107804a97b7af64b6030e9d77988358b3fe4",
+      "metrics": {
+        "length_lines": 38,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "524B-5F53-5043-179C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "firmware::RadioStores",
+          "path": "main/radio_stores.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            36
+          ],
+          "sha256": "cb4027e6d95ef60c7d6e73c25974fcdeba564672c963998a52c4061f7cd3a454",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 1,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4B08-3C1E-86D1-F8E2",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "main/radio_wiring.cpp",
       "path": "main/radio_wiring.cpp",
       "language": "cpp",
       "lines": [
         2,
-        198
+        186
       ],
-      "sha256": "89f9610e1db97bcb5e8794e6b33e25cff0a8ce1ffcbba0ad08d6b4638cb6b0b3",
+      "sha256": "9d8055ac00cf6fc8004bef561809d4ea2b0b94e71ee2b157d040e027b25b798e",
       "metrics": {
-        "length_lines": 183,
+        "length_lines": 172,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -912695,51 +912803,16 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "30E7-58D9-DE60-3708",
+      "stamp": "2717-2B8F-794E-6CC9",
       "children": [
-        {
-          "kind": "function",
-          "name": "firmware::RadioStores::RadioStores",
-          "path": "main/radio_wiring.cpp",
-          "language": "cpp",
-          "lines": [
-            10,
-            18
-          ],
-          "sha256": "2e35322a486dfae648870b78cdaefb7c74b7deeecdf31e8dec89c3457a22497b",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 2,
-            "length_lines": 9,
-            "max_line_width": 53,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 2,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "93C8-25A8-360A-7563",
-          "children": []
-        },
         {
           "kind": "function",
           "name": "firmware::RadioImageParts::RadioImageParts",
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            23,
-            27
+            11,
+            15
           ],
           "sha256": "e6739b29bac37fdf80596ce0bacfe3592e40d79067268f3fd67e12456e0056d1",
           "metrics": {
@@ -912773,8 +912846,8 @@
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            31,
-            36
+            19,
+            24
           ],
           "sha256": "5652fd2ec92f0db0fe4a4e6372abe6826344222fb91b8b06deaeb76cfb36b3b2",
           "metrics": {
@@ -912808,8 +912881,8 @@
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            42,
-            50
+            30,
+            38
           ],
           "sha256": "7d8e86b9d528bb1d7ae80be090dfbfff57e5f097b0157de888e593ef60ddbc08",
           "metrics": {
@@ -912843,8 +912916,8 @@
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            54,
-            62
+            42,
+            50
           ],
           "sha256": "955af8d53dfad13ecd7d257a287f0a827eeee247de7b62cd7b89d1080dbfd4d7",
           "metrics": {
@@ -912878,8 +912951,8 @@
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            66,
-            74
+            54,
+            62
           ],
           "sha256": "f6f310550037905f565d993bb62c7a83487f3b41965bff15c3294bbb76063724",
           "metrics": {
@@ -912913,8 +912986,8 @@
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            81,
-            85
+            69,
+            73
           ],
           "sha256": "d277bbf1bd4986043ad954c132686e7624b56a627945a266de790587b02d0bc1",
           "metrics": {
@@ -912948,8 +913021,8 @@
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            91,
-            101
+            79,
+            89
           ],
           "sha256": "973400ec461e30df2cc3a77a40e5871bcbe5a3e2da366fc583e467a2ebadd1a5",
           "metrics": {
@@ -912983,8 +913056,8 @@
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            105,
-            115
+            93,
+            103
           ],
           "sha256": "3772fff2522b8d072ef75b857c0b2097c67eb1d61855dba64189dcdf6a37d902",
           "metrics": {
@@ -913018,8 +913091,8 @@
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            119,
-            123
+            107,
+            111
           ],
           "sha256": "7072ffb562527ab203433ea334199874ac3764706519177ccc803bfb3dcd3961",
           "metrics": {
@@ -913053,8 +913126,8 @@
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            130,
-            149
+            118,
+            137
           ],
           "sha256": "77a3ed2d97295a39afa35b060f0057bfadb96335eb72bf0b0857cf2f69b985b6",
           "metrics": {
@@ -913088,8 +913161,8 @@
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            153,
-            165
+            141,
+            153
           ],
           "sha256": "7c5984da2e7f16af52ff2f2b71e55596685e750e1b5c4f03891b797d9c2b5191",
           "metrics": {
@@ -913123,8 +913196,8 @@
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            170,
-            184
+            158,
+            172
           ],
           "sha256": "3f853dc059b2bd1d965330077a58a2084d9da09dc52c3555c2816935358f1adf",
           "metrics": {
@@ -913158,8 +913231,8 @@
           "path": "main/radio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            187,
-            196
+            175,
+            184
           ],
           "sha256": "435dd817b059aae986db90cb9a717cdbfef64695ca798d90a355bab3d4a1083a",
           "metrics": {
@@ -925864,5 +925937,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "3283-F7FF-85D1-94C6"
+  "certificate_id": "AB36-B13C-BB45-384E"
 }
