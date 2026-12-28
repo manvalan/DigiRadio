@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B3E-3737-A6AF-B547
+// uses-cert: stamp-file GOLD 4596-7C2B-13AF-D970
 /// @file
 /// What a RadioService is given.
 #pragma once
@@ -19,7 +19,7 @@ namespace radio {
 
 /// What the calibration of the crystal needs. All must outlive the
 /// service.
-// uses-cert: stamp GOLD 7B91-06BE-9D5A-26A0
+// uses-cert: stamp GOLD 7366-1564-BC25-C278
 struct CalibrationParts {
     /// The crystal values in use; the loader boots with them.
     CrystalSettings& settings;
@@ -27,6 +27,9 @@ struct CalibrationParts {
     IXtalStore& store;
     /// Pauses of a measure; they must show the task is alive.
     IDelay& delay;
+    /// The values without the NVS record, read once at the start: those
+    /// in use after the factory.
+    ResolvedCrystal fallback;
 };
 
 /// What the scans need. All must outlive the service.

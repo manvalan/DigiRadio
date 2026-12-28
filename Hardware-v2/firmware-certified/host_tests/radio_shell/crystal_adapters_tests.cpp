@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF4E-DB6F-DCFB-5956
+// uses-cert: stamp-file GOLD E063-BF01-9B24-72F7
 /// @file
 /// Tests of the two crystal records over the NVS and the I2C fakes.
 
@@ -11,7 +11,9 @@
 #include "../radio_core/xtal_record_values.hpp"
 #include "../storage_core/fake_eeprom_bus.hpp"
 #include "boot_shell/esp_values.hpp"
+#include "radio/crystal_factory.hpp"
 #include "radio/crystal_resolver.hpp"
+#include "radio/crystal_settings.hpp"
 #include "radio_shell/eeprom_xtal_record.hpp"
 #include "radio_shell/nvs_xtal_store.hpp"
 #include "radio_shell/unreachable_xtal_record.hpp"
@@ -153,4 +155,45 @@ TEST(CrystalBoot, FallsBackToTheFactoryValuesWithoutABus)
     EXPECT_EQ(chosen.origin, radio::CrystalOrigin::Default);
     EXPECT_EQ(chosen.params, radio::kDefaultPowerUp);
     EXPECT_EQ(chosen.eeprom, radio::RecordState::Unreadable);
+}
+
+/// The factory of the crystal job erases the key xtal only.
+// uses-cert: stamp GOLD A52F-5AD8-9D84-A8AD
+TEST(NvsXtalStore, EraseLeavesNoRecord)
+{
+    NvsRig rig;
+    ASSERT_TRUE(rig.store.save(radio_test::kRecordParams).has_value());
+    ASSERT_TRUE(rig.store.erase().has_value());
+    EXPECT_EQ(rig.store.read().state(), radio::RecordState::Absent);
+    EXPECT_EQ(rig.nvs.state.blobs.values.count(kStored), 0U);
+}
+
+/// An erase that is not durable is told.
+// uses-cert: stamp GOLD B351-883C-69AA-9C96
+TEST(NvsXtalStore, ReportsAFailedErase)
+{
+    NvsRig rig;
+    rig.nvs.state.faults.commit = boot_shell::kEspFail;
+    EXPECT_EQ(rig.store.erase().error(), radio::XtalError::SaveFailed);
+}
+
+/// After the factory the EEPROM record of the start is in use again; the
+/// EEPROM is read at the start only and never written.
+// uses-cert: stamp GOLD 8F2C-41B1-EB72-8B74
+TEST(CrystalBoot, TheFactoryGivesTheEepromRecordBackWithoutWritingIt)
+{
+    NvsRig nvs;
+    EepromRig eeprom;
+    eeprom.write();
+    ASSERT_TRUE(nvs.store.save(radio::kDefaultPowerUp).has_value());
+    const radio::CrystalResolver resolver(nvs.store, eeprom.record);
+    radio::CrystalSettings settings(resolver.resolve());
+    ASSERT_EQ(settings.current().origin, radio::CrystalOrigin::Nvs);
+    radio::CrystalFactory factory(settings, nvs.store, resolver.fallback());
+    const std::size_t calls = eeprom.bus.calls();
+    ASSERT_TRUE(factory.run().has_value());
+    EXPECT_EQ(settings.current().origin, radio::CrystalOrigin::Eeprom);
+    EXPECT_EQ(settings.powerUp(), radio_test::kRecordParams);
+    EXPECT_EQ(eeprom.bus.calls(), calls);
+    EXPECT_TRUE(eeprom.bus.writes().empty());
 }

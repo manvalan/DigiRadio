@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 8DB8-D50F-A604-DC37
+// uses-cert: stamp-file GOLD 051E-3B6C-3B74-B922
 /// @file
-/// The two calibration commands. Both are explicit: the radio never
+/// The three calibration commands. All are explicit: the radio never
 /// calibrates by itself.
 #pragma once
 
@@ -47,8 +47,13 @@ struct ApplyCrystal {
     std::optional<CrystalTrim> trim;
 };
 
-/// One of the two.
-using Calibration = std::variant<MeasureCrystal, ApplyCrystal>;
+/// Erase the NVS record: the values without it are in use from the next
+/// boot of the chip. The EEPROM record is never written.
+// uses-cert: stamp GOLD EF13-59AA-1E13-B75A
+struct ForgetCrystal {};
+
+/// One of the three.
+using Calibration = std::variant<MeasureCrystal, ApplyCrystal, ForgetCrystal>;
 
 }  // namespace command
 }  // namespace radio

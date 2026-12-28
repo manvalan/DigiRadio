@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81E6-A56A-75EF-6883
+// uses-cert: stamp-file GOLD E607-2F59-7468-086B
 /// @file
 /// The two places where a calibration may be kept.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// The record of this firmware, which can be written.
-// uses-cert: stamp GOLD 03D9-DB47-5C53-AFEC
+// uses-cert: stamp GOLD 4644-EE01-871F-46A6
 class IXtalStore {
 public:
     /// Lets the concrete store release its resources.
@@ -24,6 +24,10 @@ public:
     /// Replaces the record. SaveFailed when it could not be made durable.
     [[nodiscard]] virtual std::expected<void, XtalError> save(
         const PowerUpParams& params) noexcept = 0;
+
+    /// Removes the record; a missing one is not a failure. SaveFailed when
+    /// it could not be removed.
+    [[nodiscard]] virtual std::expected<void, XtalError> erase() noexcept = 0;
 };
 
 /// The legacy v2 record of the EEPROM, which is never written.

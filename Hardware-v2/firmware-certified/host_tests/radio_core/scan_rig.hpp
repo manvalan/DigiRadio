@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC1E-FC4E-D02D-1B2A
+// uses-cert: stamp-file GOLD 30D5-1EFF-E565-853B
 /// @file
 /// What the scan tests stand on: a chip behind RadioHardware and the
 /// scan data, without a RadioService in the way.
@@ -12,11 +12,12 @@
 namespace radio_test {
 
 /// The collaborators a rig gives to a RadioService or RadioHardware.
-// uses-cert: stamp GOLD CBA7-27BF-2EAA-13F4
+// uses-cert: stamp GOLD 3051-511A-2FB3-615B
 inline radio::RadioParts partsOf(ServiceRig& base)
 {
     const radio::CalibrationParts calibration{
-        base.seams.crystal, base.seams.store, base.wires.delay};
+        base.seams.crystal, base.seams.store, base.wires.delay,
+        kFallbackResolved};
     const radio::ScanParts scan{base.seams.scans.box, base.bench.time,
                                 base.seams.scans.crystal};
     const radio::OperationParts operations{calibration, scan};

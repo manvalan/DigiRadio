@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 01AF-C111-321B-5F66
+// uses-cert: stamp-file GOLD 1C48-678E-BF30-7EE4
 /// @file
 /// What a calibration command answers.
 #pragma once
@@ -8,6 +8,7 @@
 #include <variant>
 
 #include "core/quantity.hpp"
+#include "radio/crystal_resolver.hpp"
 #include "radio/crystal_types.hpp"
 #include "radio/xtal_error.hpp"
 
@@ -75,6 +76,7 @@ struct ApplyReport {
 
 /// The answer of a calibration command.
 using CalibrationOutcome =
-    std::expected<std::variant<CrystalProposal, ApplyReport>, XtalError>;
+    std::expected<std::variant<CrystalProposal, ApplyReport, ResolvedCrystal>,
+                  XtalError>;
 
 }  // namespace radio

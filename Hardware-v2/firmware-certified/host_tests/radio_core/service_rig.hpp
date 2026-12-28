@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 331B-CC8F-CC50-4050
+// uses-cert: stamp-file GOLD A42D-1DA3-3185-1CDD
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -165,7 +165,7 @@ struct ServiceImages {
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD 9A53-EF94-0F72-5E6B
+// uses-cert: stamp GOLD 8D77-11ED-8342-075A
 struct ServiceRig {
     /// A rig with this store, whose copies are tried in this order.
     // uses-cert: stamp GOLD B16F-0FE0-580F-5A12
@@ -198,7 +198,7 @@ struct ServiceRig {
                                  images.chosen, wires.gates.window,
                                  seams.alive,
                                  {{seams.crystal, seams.store,
-                                   wires.delay},
+                                   wires.delay, kFallbackResolved},
                                   {seams.scans.box, bench.time,
                                    seams.scans.crystal}}}};
 

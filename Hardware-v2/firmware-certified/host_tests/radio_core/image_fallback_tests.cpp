@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 09F5-6E62-D44B-BE88
+// uses-cert: stamp-file GOLD 2B06-A575-EB35-2838
 /// @file
 /// Host tests of the boot from the copy on U3 and of the fall back to the
 /// internal store when that boot fails.
@@ -84,7 +84,7 @@ struct FallbackImages {
 
 /// A service whose file on U3 is mounted once the service is built, and
 /// whose copy on U3 does not boot.
-// uses-cert: stamp GOLD 2887-8CCE-4EB4-5D20
+// uses-cert: stamp GOLD 60BE-8DA2-FF2F-2D31
 struct FallbackRig {
     /// A rig over a store of this kind.
     // uses-cert: stamp GOLD 7338-C417-B496-C7AE
@@ -127,7 +127,7 @@ struct FallbackRig {
                                  images.base.chosen, wires.gates.window,
                                  seams.alive,
                                  {{seams.crystal, seams.store,
-                                   wires.delay},
+                                   wires.delay, radio_test::kFallbackResolved},
                                   {seams.scans.box, bench.time,
                                    seams.scans.crystal}}}};
 };

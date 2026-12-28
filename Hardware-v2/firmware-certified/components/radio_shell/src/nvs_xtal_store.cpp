@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BAF-04F6-35B4-C293
+// uses-cert: stamp-file GOLD BCFD-CBB8-1E51-0BB1
 /// @file
 /// The crystal record in NVS.
 
@@ -13,13 +13,13 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 43A9-1D49-FDEB-5817
+// uses-cert: stamp GOLD 6DBE-B011-9A26-8613
 NvsXtalStore::NvsXtalStore(boot_shell::IEspNvsApi& nvs) noexcept
     : blobs_(nvs, boot_shell::kRadioNamespace)
 {
 }
 
-// uses-cert: stamp GOLD 4AB3-C648-AE3E-F0DB
+// uses-cert: stamp GOLD 691C-FF23-1FBD-24A8
 radio::RecordRead NvsXtalStore::read() const noexcept
 {
     radio::XtalRecordBytes bytes{};
@@ -33,12 +33,21 @@ radio::RecordRead NvsXtalStore::read() const noexcept
     return radio::decodeXtalRecord(std::span(bytes).first(**size));
 }
 
-// uses-cert: stamp GOLD 4B2D-FC63-3201-9FAC
+// uses-cert: stamp GOLD 0C22-DD1A-5862-F971
 std::expected<void, radio::XtalError> NvsXtalStore::save(
     const radio::PowerUpParams& params) noexcept
 {
     const radio::XtalRecordBytes bytes = radio::encodeXtalRecord(params);
     if (!blobs_.write(kXtalKey, bytes)) {
+        return std::unexpected(radio::XtalError::SaveFailed);
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD 9623-0E9C-A7F0-D67E
+std::expected<void, radio::XtalError> NvsXtalStore::erase() noexcept
+{
+    if (!blobs_.erase(kXtalKey)) {
         return std::unexpected(radio::XtalError::SaveFailed);
     }
     return {};

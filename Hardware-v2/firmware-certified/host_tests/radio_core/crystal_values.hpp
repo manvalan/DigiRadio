@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 920A-F08E-5D55-0B31
+// uses-cert: stamp-file GOLD D476-B131-3D7D-DDB6
 /// @file
 /// The typed crystal values that the boot rigs give the loader.
 #pragma once
@@ -21,6 +21,12 @@ constexpr radio::PowerUpParams kBootParams{
 constexpr radio::ResolvedCrystal kBootResolved{
     kBootParams, radio::CrystalOrigin::Default, radio::RecordState::Absent,
     radio::RecordState::Absent};
+
+/// The values without the NVS record that the rigs read at the start: the
+/// boot values, as if an EEPROM record held them.
+constexpr radio::ResolvedCrystal kFallbackResolved{
+    kBootParams, radio::CrystalOrigin::Eeprom, radio::RecordState::Absent,
+    radio::RecordState::Valid};
 
 /// A source the test can change between two boots.
 // uses-cert: stamp GOLD B474-FCA6-7089-0FB3

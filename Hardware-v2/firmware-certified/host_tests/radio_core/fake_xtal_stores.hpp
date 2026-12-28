@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16FB-6D1F-10AD-A29A
+// uses-cert: stamp-file GOLD 39A6-B44C-616C-DDA4
 /// @file
 /// The two crystal records in memory.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio_test {
 
 /// The NVS record.
-// uses-cert: stamp GOLD 1F9F-33FD-BEE8-8E51
+// uses-cert: stamp GOLD F855-BF53-1A6C-A313
 class FakeXtalStore final : public radio::IXtalStore {
 public:
     /// What the next read returns.
@@ -18,8 +18,10 @@ public:
         radio::RecordRead::failed(radio::RecordState::Absent);
     /// The values of the last save.
     std::optional<radio::PowerUpParams> saved;
-    /// The save fails from now on.
+    /// The save and the erase fail from now on.
     std::optional<radio::XtalError> saveError;
+    /// Erases so far.
+    std::size_t erases = 0;
 
     /// See the interface.
     // uses-cert: stamp GOLD 311B-7DED-05E1-36D9
@@ -38,6 +40,19 @@ public:
         }
         saved = params;
         held = radio::RecordRead::valid(params);
+        return {};
+    }
+
+    /// See the interface.
+    // uses-cert: stamp GOLD 4462-AFD9-484A-D1D1
+    [[nodiscard]] std::expected<void, radio::XtalError> erase() noexcept
+        override
+    {
+        if (saveError) {
+            return std::unexpected(*saveError);
+        }
+        ++erases;
+        held = radio::RecordRead::failed(radio::RecordState::Absent);
         return {};
     }
 };
