@@ -1,0 +1,39 @@
+// uses-cert: stamp-file GOLD 138E-9DEC-686E-9F2A
+/// @file
+/// Numbers of the host tests of the USB. Values only.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+namespace usb_test {
+
+/// esptool waits this long with the chip in reset (EN low, IO0 high)
+/// before it lets EN go: enter_boot_delay of ClassicReset, 0.1 s.
+inline constexpr std::int64_t kEnterBootDelayMs = 100;
+
+/// esptool waits this long with IO0 low after EN went high:
+/// DEFAULT_RESET_DELAY, 0.05 s.
+inline constexpr std::int64_t kResetDelayMs = 50;
+
+/// The longer wait of the attempts after the first: DEFAULT_RESET_DELAY
+/// plus 0.5 s.
+inline constexpr std::int64_t kExtraResetDelayMs = 550;
+
+/// A time well past the limit of the sequence.
+inline constexpr std::int64_t kTooSlowMs = 5000;
+
+/// When the terminal of a test closes the port, after it opened it.
+inline constexpr std::int64_t kTerminalCloseMs = 300;
+
+/// Times a test terminal opens and closes the port.
+inline constexpr std::size_t kTerminalRounds = 4;
+
+/// A command line with a byte of junk at its end.
+inline constexpr char kJunkByte = 'x';
+
+/// Bytes that end no line and hold no command: the bytes a terminal sends
+/// for an arrow key.
+inline constexpr char kArrowUp[] = "\x1b[A";
+
+}  // namespace usb_test
