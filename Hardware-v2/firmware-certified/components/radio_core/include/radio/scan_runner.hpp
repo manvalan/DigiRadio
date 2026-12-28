@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AF9-46AC-706F-D24A
+// uses-cert: stamp-file GOLD FA9F-8237-C1D0-A7C5
 /// @file
 /// Runs one long operation at a time.
 #pragma once
@@ -16,7 +16,7 @@ namespace radio {
 /// Starts a job, gives it turns and ends it. Only for the radio task. A
 /// scan is silent; at its end what played comes back, unless a seek or a
 /// Find stopped on what it looked for.
-// uses-cert: stamp GOLD 89C3-44F6-2B9B-DB34
+// uses-cert: stamp GOLD 12FD-F7DB-A821-1F4B
 class ScanRunner {
 public:
     /// Both must outlive the runner.
@@ -52,9 +52,6 @@ private:
     /// Gives back what played, unless the job ended on its station; counts
     /// the station left tuned as a tune of the radio (SelfTunes).
     void giveBack(const ScanOutcome& outcome);
-
-    /// Mutes or unmutes the application that runs.
-    void setMute(AudioMute mute);
 
     ScanContext context_;
     IScanJobFactory& jobs_;

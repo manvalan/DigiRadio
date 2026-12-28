@@ -1,11 +1,10 @@
-// uses-cert: stamp-file GOLD 5841-6A29-6EB8-CD16
+// uses-cert: stamp-file GOLD DEFA-E6B8-3EE7-A79D
 /// @file
 /// The runner of the long operations.
 
 #include "radio/scan_runner.hpp"
 
-#include "radio/audio_properties.hpp"
-#include "radio/si_command.hpp"
+#include "radio/chip_mute.hpp"
 
 namespace radio {
 
@@ -34,7 +33,7 @@ bool staysOnTheMatch(const ScanOutcome& outcome, ScanKind kind) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 82AF-133E-C464-EF3C
+// uses-cert: stamp GOLD 2826-4207-0D9C-7070
 ScanRunner::ScanRunner(const ScanContext& context,
                        IScanJobFactory& jobs) noexcept
     : context_(context),
@@ -43,7 +42,7 @@ ScanRunner::ScanRunner(const ScanContext& context,
 {
 }
 
-// uses-cert: stamp GOLD 52ED-6F62-2699-83A9
+// uses-cert: stamp GOLD B17D-066F-5260-B18E
 RadioStatus ScanRunner::start(const ScanRequest& request)
 {
     if (job_ != nullptr) {
@@ -58,14 +57,14 @@ RadioStatus ScanRunner::start(const ScanRequest& request)
             return std::unexpected(RadioError::BadArgument);
         }
         if (kind_ != ScanKind::Seek) {
-            setMute(AudioMute::Muted);
+            muteChip(context_.radio, AudioMute::Muted);
         }
         context_.box.begin(request);
         return {};
     });
 }
 
-// uses-cert: stamp GOLD 0CF1-7FF0-4BC1-AC94
+// uses-cert: stamp GOLD 32DB-286E-A7A1-D244
 RadioStatus ScanRunner::advance()
 {
     if (job_ == nullptr) {
@@ -78,7 +77,7 @@ RadioStatus ScanRunner::advance()
     return {};
 }
 
-// uses-cert: stamp GOLD 6BB6-3EA8-C668-2251
+// uses-cert: stamp GOLD 1B15-4565-4073-98BB
 void ScanRunner::cancel()
 {
     if (job_ == nullptr) {
@@ -88,19 +87,19 @@ void ScanRunner::cancel()
     conclude(ScanStep::Failed);
 }
 
-// uses-cert: stamp GOLD E092-259C-0D8A-9792
+// uses-cert: stamp GOLD 78CD-9BA7-B2A1-6F51
 void ScanRunner::discard()
 {
     if (job_ == nullptr) {
         return;
     }
     job_->abort();
-    setMute(AudioMute::Unmuted);
+    muteChip(context_.radio, AudioMute::Unmuted);
     before_.reset();
     conclude(ScanStep::Failed);
 }
 
-// uses-cert: stamp GOLD 2527-EDE8-19BC-600F
+// uses-cert: stamp GOLD 1334-F1D4-565B-5440
 void ScanRunner::drop()
 {
     if (job_ != nullptr) {
@@ -109,13 +108,13 @@ void ScanRunner::drop()
     }
 }
 
-// uses-cert: stamp GOLD 621C-666B-6953-E040
+// uses-cert: stamp GOLD 2615-3847-F72E-84D7
 ScanActivity ScanRunner::activity() const noexcept
 {
     return job_ == nullptr ? ScanActivity::Idle : ScanActivity::Running;
 }
 
-// uses-cert: stamp GOLD FFB0-177B-DE16-6D5D
+// uses-cert: stamp GOLD EB56-18E4-AFBB-0E83
 RadioStatus ScanRunner::prepare(const ScanRequest& request)
 {
     if (request.band == Band::Dab) {
@@ -124,7 +123,7 @@ RadioStatus ScanRunner::prepare(const ScanRequest& request)
     return context_.radio.band.ensure(Band::Fm);
 }
 
-// uses-cert: stamp GOLD 3CD2-4A70-497D-1F80
+// uses-cert: stamp GOLD 1373-E221-8B96-EEB3
 void ScanRunner::conclude(ScanStep step)
 {
     const ScanOutcome outcome = outcomeOf(step, job_->tally());
@@ -134,7 +133,7 @@ void ScanRunner::conclude(ScanStep step)
     context_.box.finish(outcome);
 }
 
-// uses-cert: stamp GOLD 0AE8-A59C-04DF-EE7A
+// uses-cert: stamp GOLD FBC6-1C07-5D4E-0E93
 void ScanRunner::giveBack(const ScanOutcome& outcome)
 {
     if (!before_) {
@@ -148,22 +147,8 @@ void ScanRunner::giveBack(const ScanOutcome& outcome)
     }
     before_.reset();
     if (kind_ != ScanKind::Seek) {
-        setMute(AudioMute::Unmuted);
+        muteChip(context_.radio, AudioMute::Unmuted);
     }
-}
-
-// uses-cert: stamp GOLD A22A-13E5-0834-AC18
-void ScanRunner::setMute(AudioMute mute)
-{
-    const RadioBoot chip = context_.radio.band.chip();
-    if (chip.run != ChipRun::Booted) {
-        return;
-    }
-    TunerLink& link = chip.band == Band::Dab ? context_.radio.dabLink
-                                             : context_.radio.fmLink;
-    // A chip that refuses it keeps its sound: the scan goes on.
-    static_cast<void>(
-        link.send(setProperty(DigitalAudioProperties::mute(mute))));
 }
 
 }  // namespace radio

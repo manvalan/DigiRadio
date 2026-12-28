@@ -1620,6 +1620,7 @@ add_library(radio_core
   ../components/radio_core/src/station_turns.cpp
   ../components/radio_core/src/crystal_box.cpp
   ../components/radio_core/src/crystal_job.cpp
+  ../components/radio_core/src/chip_mute.cpp
   ../components/radio_core/src/offset_sampler.cpp
   ../components/radio_core/src/crystal_measurement.cpp
   ../components/radio_core/src/crystal_apply.cpp
