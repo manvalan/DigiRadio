@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DEFD-E113-6E50-5CB2
+// uses-cert: stamp-file GOLD 8853-D666-15F6-F1B9
 /// @file
 /// Which crystal values the radio starts with.
 #pragma once
@@ -36,7 +36,7 @@ struct ResolvedCrystal {
 
 /// Chooses the values: a valid NVS record, else a valid EEPROM record, else
 /// the factory ones. It only reads.
-// uses-cert: stamp GOLD AE12-BF1F-FC8E-ED5C
+// uses-cert: stamp GOLD 681D-7E27-0BBE-22A8
 class CrystalResolver {
 public:
     /// Both must outlive the resolver.
@@ -45,6 +45,10 @@ public:
 
     /// The values to start with.
     [[nodiscard]] ResolvedCrystal resolve() const noexcept;
+
+    /// The values without the NVS record, as after its erase: a valid
+    /// EEPROM record, else the factory ones. The NVS reads Absent.
+    [[nodiscard]] ResolvedCrystal fallback() const noexcept;
 
 private:
     const IXtalStore& store_;

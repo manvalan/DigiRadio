@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B284-62D9-1AB4-41F5
+// uses-cert: stamp-file GOLD 970F-8165-147A-6D0F
 /// @file
 /// Tests of the choice between the records and of the values in use.
 
@@ -99,6 +99,28 @@ TEST(CrystalResolver, KeepsTheStatesWhenNeitherIsUsable)
     EXPECT_EQ(chosen.origin, radio::CrystalOrigin::Default);
     EXPECT_EQ(chosen.nvs, radio::RecordState::Unreadable);
     EXPECT_EQ(chosen.eeprom, radio::RecordState::Corrupt);
+}
+
+/// Without the NVS record the EEPROM record comes back, whatever the NVS
+/// holds: the values after the factory.
+// uses-cert: stamp GOLD E022-49F4-5198-16B1
+TEST(CrystalResolver, TheFallbackLeavesTheNvsOut)
+{
+    Records records;
+    records.nvs.held = radio::RecordRead::valid(radio::kDefaultPowerUp);
+    records.eeprom.held =
+        radio::RecordRead::valid(radio_test::kRecordParams);
+    const auto chosen =
+        radio::CrystalResolver(records.nvs, records.eeprom).fallback();
+    EXPECT_EQ(chosen.params, radio_test::kRecordParams);
+    EXPECT_EQ(chosen.origin, radio::CrystalOrigin::Eeprom);
+    EXPECT_EQ(chosen.nvs, radio::RecordState::Absent);
+    records.eeprom.held =
+        radio::RecordRead::failed(radio::RecordState::Corrupt);
+    const auto factory =
+        radio::CrystalResolver(records.nvs, records.eeprom).fallback();
+    EXPECT_EQ(factory.origin, radio::CrystalOrigin::Default);
+    EXPECT_EQ(factory.params, radio::kDefaultPowerUp);
 }
 
 // uses-cert: stamp GOLD 90B1-B40D-A03F-C1D1
