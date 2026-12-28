@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE92-8E2D-0A9F-1B88
+// uses-cert: stamp-file GOLD 0A01-A419-D264-D882
 /// @file
 /// The crystal job port and its check over a fake queue and the real data.
 
@@ -231,7 +231,7 @@ TEST(CrystalJobAdapter, TheFactoryGoesThroughTheRadioTask)
         std::holds_alternative<radio::command::ForgetCrystal>(*calibration));
 }
 
-// uses-cert: stamp GOLD 522B-2002-E29D-9931
+// uses-cert: stamp GOLD B355-92FE-B944-9E44
 TEST(CrystalJobAdapter, TheRefusalsOfTheFactoryHaveTheirFailures)
 {
     CrystalJobRig rig;
@@ -241,10 +241,14 @@ TEST(CrystalJobAdapter, TheRefusalsOfTheFactoryHaveTheirFailures)
         forgotten(std::unexpected(radio::XtalError::SaveFailed)));
     rig.radio.queue.answers.push_back(
         std::unexpected(radio_api::QueueFailure::Timeout));
+    rig.radio.queue.answers.push_back(
+        forgotten(std::unexpected(radio::XtalError::AnalogOff)));
 
     EXPECT_EQ(rig.adapter.factory().error(), JobFailure::Busy);
     EXPECT_EQ(rig.adapter.factory().error(), JobFailure::StoreFailed);
     EXPECT_EQ(rig.adapter.factory().error(), JobFailure::Timeout);
+    // Verifica 1 on PR 368: with the audio off it says so, not "rejected".
+    EXPECT_EQ(rig.adapter.factory().error(), JobFailure::AnalogOff);
 }
 
 // uses-cert: stamp GOLD 0731-6F94-BD2E-1D99

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2BB-A5B5-BC1D-E815
+// uses-cert: stamp-file GOLD E40B-0453-54C5-4D22
 /// @file
 /// The crystal job port over the queue of the radio task.
 
@@ -23,15 +23,20 @@ bool crystalRuns(const radio::ScanReport& report) noexcept
 }
 
 /// Why the radio task did not erase the record.
-// uses-cert: stamp GOLD 7536-05D8-2E5D-C0EA
+// uses-cert: stamp GOLD 48AE-2FD0-F5AB-33F1
 api::JobFailure forgetFailureOf(radio::XtalError error) noexcept
 {
-    if (error == radio::XtalError::Listening) {
-        return api::JobFailure::Busy;
+    switch (error) {
+        case radio::XtalError::Listening:
+            return api::JobFailure::Busy;
+        case radio::XtalError::SaveFailed:
+            return api::JobFailure::StoreFailed;
+        case radio::XtalError::AnalogOff:
+            // The audio off: the person can act on it (Verifica 1, PR 368).
+            return api::JobFailure::AnalogOff;
+        default:
+            return api::JobFailure::Rejected;
     }
-    return error == radio::XtalError::SaveFailed
-               ? api::JobFailure::StoreFailed
-               : api::JobFailure::Rejected;
 }
 
 /// The failure of a queue that gave no answer.
