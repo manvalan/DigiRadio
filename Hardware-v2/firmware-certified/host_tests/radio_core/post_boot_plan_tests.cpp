@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A567-5EAE-FB5A-70D6
+// uses-cert: stamp-file GOLD CEEC-B191-8FB7-8DCB
 /// @file
 /// Host tests of the exact SET_PROPERTY bytes of each band.
 
@@ -95,4 +95,26 @@ TEST(PostBootPlan, DabSetsThePeriodsOfTheServiceList)
               radio_test::kListPeriod);
     EXPECT_EQ(propertyAfter(radio::Band::Dab, radio_test::kReconfigPeriodId),
               radio_test::kListPeriod);
+}
+
+/// Characterization before the curve (Q11): DAB gets the AN851 row.
+// uses-cert: stamp GOLD 6A76-03DD-4F96-BDDE
+TEST(PostBootPlan, DabGetsTheVaractorRowOfToday)
+{
+    EXPECT_EQ(propertyAfter(radio::Band::Dab, radio_test::kFrontEndSlopeId),
+              radio_test::kDabSlopeToday);
+    EXPECT_EQ(
+        propertyAfter(radio::Band::Dab, radio_test::kFrontEndInterceptId),
+        radio_test::kDabInterceptToday);
+}
+
+/// Characterization before the curve (Q11): FM gets the AN851 row.
+// uses-cert: stamp GOLD BF6B-903E-4D37-FBF5
+TEST(PostBootPlan, FmGetsTheVaractorRowOfToday)
+{
+    EXPECT_EQ(propertyAfter(radio::Band::Fm, radio_test::kFrontEndSlopeId),
+              radio_test::kFmSlopeToday);
+    EXPECT_EQ(
+        propertyAfter(radio::Band::Fm, radio_test::kFrontEndInterceptId),
+        radio_test::kFmInterceptToday);
 }

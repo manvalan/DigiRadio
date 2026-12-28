@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD2B-37B1-E09A-912F
+// uses-cert: stamp-file GOLD 6EFD-07B9-EB43-3857
 /// @file
 /// Host tests of the measure command.
 
@@ -149,4 +149,16 @@ TEST(CrystalMeasure, TellsAChipThatDoesNotBoot)
     rig.bench.chip.script().refused = radio_test::kSeenPowerUp;
     const auto status = rig.run(measure(ListeningPolicy::Keep));
     EXPECT_EQ(errorOf(status), radio::XtalError::BootFailed);
+}
+
+/// Characterization before the crystal job (Q12): a measure proposes only
+/// a new XTAL_FREQ; IBIAS and CTUN stay those of the boot.
+// uses-cert: stamp GOLD C1CF-504D-EEFD-0BC6
+TEST(CrystalMeasure, ProposesOnlyTheFrequencyOfToday)
+{
+    CalibrationRig rig;
+    const auto proposal = proposalOf(rig.run(measure(ListeningPolicy::Keep)));
+    EXPECT_EQ(proposal.proposed.bias, radio_test::kBootParams.bias);
+    EXPECT_EQ(proposal.proposed.trim, radio_test::kBootParams.trim);
+    EXPECT_NE(proposal.proposed.crystal, radio_test::kBootParams.crystal);
 }

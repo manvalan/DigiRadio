@@ -28,7 +28,7 @@
       "gold": 4911
     },
     "function": {
-      "gold": 19421
+      "gold": 19424
     }
   },
   "failures": {},
@@ -761261,12 +761261,12 @@
       "language": "cpp",
       "lines": [
         2,
-        152
+        163
       ],
-      "sha256": "0a5832f1f62632ad27b83a222f4409634a39fc68d251e6016a50f73c01652dd1",
+      "sha256": "6ec63c170d76d7ee9e20c1b3c79c176d63ee65fe808695a58104a234f4aa08de",
       "metrics": {
-        "length_lines": 139,
-        "max_line_width": 75,
+        "length_lines": 150,
+        "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -761276,7 +761276,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CD2B-37B1-E09A-912F",
+      "stamp": "6EFD-07B9-EB43-3857",
       "children": [
         {
           "kind": "function",
@@ -761696,6 +761696,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "1664-E426-F8CB-BE51",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CrystalMeasure,ProposesOnlyTheFrequencyOfToday)",
+          "path": "host_tests/radio_core/crystal_measure_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            156,
+            163
+          ],
+          "sha256": "c5b6c4d19404aa66a4b9c0ee8169f447861d372a45980d9bc0ef37d03f364d40",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C1CF-504D-EEFD-0BC6",
           "children": []
         }
       ]
@@ -776644,12 +776679,12 @@
       "language": "cpp",
       "lines": [
         2,
-        19
+        30
       ],
-      "sha256": "75ece6af910a5865766496313316c79c39fd80435dbbf9bcf3403fc548ec1d35",
+      "sha256": "2669970f95f4346050dc2821d0cb3b73e4c523ef92d9d9c2ec6b771e73292110",
       "metrics": {
-        "length_lines": 18,
-        "max_line_width": 73,
+        "length_lines": 29,
+        "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -776659,7 +776694,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4555-4E80-502C-7F86",
+      "stamp": "CDC3-BEE4-AFD2-9E31",
       "children": []
     },
     {
@@ -780173,11 +780208,11 @@
       "language": "cpp",
       "lines": [
         2,
-        98
+        118
       ],
-      "sha256": "4f248d0ff901f5d14bb3987c992b600da8b547d7e02a9c3a7021a7ce4de79c23",
+      "sha256": "ba20fa107ac8a768985393ae77faf0cc3398a90392e271df0b4d86db600741e4",
       "metrics": {
-        "length_lines": 89,
+        "length_lines": 109,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -780188,7 +780223,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A567-5EAE-FB5A-70D6",
+      "stamp": "CEEC-B191-8FB7-8DCB",
       "children": [
         {
           "kind": "function",
@@ -780468,6 +780503,76 @@
           "level": "gold",
           "certified": true,
           "stamp": "3FF1-F7EC-3CB3-BA77",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PostBootPlan,DabGetsTheVaractorRowOfToday)",
+          "path": "host_tests/radio_core/post_boot_plan_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            101,
+            108
+          ],
+          "sha256": "38300557e39160cc65c80244eddd91e1d67b9ae57d22efa69330d7bfed13bc54",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6A76-03DD-4F96-BDDE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PostBootPlan,FmGetsTheVaractorRowOfToday)",
+          "path": "host_tests/radio_core/post_boot_plan_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            111,
+            118
+          ],
+          "sha256": "7af57a8c02a8b55ab59897fa31100f17d8fc6556047cedfcddb7071220400a63",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BF6B-903E-4D37-FBF5",
           "children": []
         }
       ]
@@ -914166,5 +914271,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "008D-0900-03D0-0754"
+  "certificate_id": "468A-A4A8-1B29-C0C1"
 }
