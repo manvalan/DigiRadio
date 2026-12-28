@@ -2059,6 +2059,7 @@ add_library(net_api
   ../components/net_api/src/spectrum_codec.cpp
   ../components/net_api/src/spectrum_endpoint.cpp
   ../components/net_api/src/calibration_codec.cpp
+  ../components/net_api/src/crystal_json.cpp
   ../components/net_api/src/calibration_endpoints.cpp
   ../components/net_api/src/calibration_failure.cpp
   ../components/net_api/src/job_failure.cpp

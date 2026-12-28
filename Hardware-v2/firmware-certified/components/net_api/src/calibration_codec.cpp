@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2512-7AC2-D074-0F13
+// uses-cert: stamp-file GOLD 5D70-A5BD-3ACB-5CBD
 /// @file
 /// The calibration bodies of the app contract.
 
@@ -13,6 +13,7 @@
 #include "api/json_keys.hpp"
 #include "api/json_reader.hpp"
 #include "band_tokens.hpp"
+#include "crystal_json.hpp"
 #include "json_bounded.hpp"
 
 namespace api {
@@ -72,24 +73,12 @@ std::expected<AntennaCalibration, ApiError> calibrationOf(
 constexpr std::array kRestoreWords{tokens::kRestoreOk, tokens::kRestoreFailed,
                                    tokens::kRestoreNone};
 
-/// A frequency of a station; OutOfRange outside the FM range.
-// uses-cert: stamp GOLD E1FB-A6D4-D20F-9474
-std::expected<core::Frequency<core::kHz>, ApiError> stationOf(
-    const JsonObject& body, std::string_view name)
-{
-    return integerWithin(body, name, kFmKhzRange)
-        .transform([](std::int64_t khz) {
-            return core::Frequency<core::kHz>{
-                static_cast<core::Frequency<core::kHz>::Rep>(khz)};
-        });
-}
-
 /// The request with the second station of the body, when it states one.
-// uses-cert: stamp GOLD 2115-795A-A54C-7351
+// uses-cert: stamp GOLD 6D09-209F-C604-7FCE
 std::expected<CrystalMeasureRequest, ApiError> withSecond(
     const JsonObject& body, CrystalMeasureRequest request)
 {
-    const auto second = stationOf(body, keys::kSecondFrequencyKhz);
+    const auto second = fmStationOf(body, keys::kSecondFrequencyKhz);
     if (second) {
         request.second = *second;
     } else if (second.error() != ApiError::MissingField) {
@@ -114,11 +103,11 @@ std::expected<CrystalMeasureRequest, ApiError> withPolicy(
 }
 
 /// The whole request of a measure.
-// uses-cert: stamp GOLD 9683-C464-814A-FD08
+// uses-cert: stamp GOLD 0932-3A76-C273-03DC
 std::expected<CrystalMeasureRequest, ApiError> measureOf(
     const JsonObject& body)
 {
-    const auto first = stationOf(body, keys::kFrequencyKhz);
+    const auto first = fmStationOf(body, keys::kFrequencyKhz);
     if (!first) {
         return std::unexpected(first.error());
     }
@@ -126,15 +115,6 @@ std::expected<CrystalMeasureRequest, ApiError> measureOf(
         .and_then([&body](const CrystalMeasureRequest& request) {
             return withPolicy(body, request);
         });
-}
-
-/// Adds the three values of a crystal calibration.
-// uses-cert: stamp GOLD 5C37-8353-F350-6A01
-void addChange(JsonBuilder& body, const CrystalChange& change)
-{
-    body.addUnsigned(keys::kIbias, change.bias.value().value());
-    body.addUnsigned(keys::kCtun, change.trim.value().value());
-    body.addSigned(keys::kXtalFreqHz, change.frequency.value().value());
 }
 
 /// The setting of a member; OutOfRange outside what the setting takes.
@@ -195,7 +175,7 @@ std::expected<CrystalMeasureRequest, ApiError> parseCrystalMeasure(
     return JsonReader::parse(body).and_then(measureOf);
 }
 
-// uses-cert: stamp GOLD 9629-AC26-77AE-2A33
+// uses-cert: stamp GOLD 8000-92E3-9CEC-5C15
 std::string serializeCrystalProposal(const CrystalProposalView& proposal)
 {
     JsonBuilder body;
@@ -207,7 +187,7 @@ std::string serializeCrystalProposal(const CrystalProposalView& proposal)
                                             ProposalChange::Unchanged});
     body.addText(keys::kRestore, kRestoreWords.at(static_cast<std::size_t>(
                                      proposal.restore)));
-    addChange(body, proposal.proposed);
+    addCrystalChange(body, proposal.proposed);
     return body.str();
 }
 
@@ -218,12 +198,12 @@ std::expected<CrystalChange, ApiError> parseCrystalChange(
     return JsonReader::parse(body).and_then(changeOf);
 }
 
-// uses-cert: stamp GOLD FEAB-5C51-A2F8-2BE2
+// uses-cert: stamp GOLD 7CE0-B299-A8ED-5739
 std::string serializeCrystalApplied(const CrystalAppliedView& applied)
 {
     JsonBuilder body;
     body.addText(keys::kStatus, tokens::kRecalibrated);
-    addChange(body, applied.applied);
+    addCrystalChange(body, applied.applied);
     body.addBool(keys::kPersisted, JsonBool{applied.persisted ==
                                             PersistOutcome::Persisted});
     return body.str();
