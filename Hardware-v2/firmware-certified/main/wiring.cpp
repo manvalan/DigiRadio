@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF4A-0E33-8B80-0184
+// uses-cert: stamp-file GOLD 2A44-F815-8B37-3596
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -252,17 +252,20 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation,
 
 namespace {
 
-/// The radio ports the playing routes read, over the late ports.
-// uses-cert: stamp GOLD 6E32-FA84-A748-A6D0
-RadioReadPorts readPortsOf(RadioLatePorts& late) noexcept
+/// The radio ports the playing routes read, over the late ports and the
+/// update state that refuses the writes of the curve.
+// uses-cert: stamp GOLD B3DC-4624-0210-FE1C
+RadioReadPorts readPortsOf(RadioLatePorts& late,
+                           const ServicesViews& views) noexcept
 {
-    return RadioReadPorts{late.scan, late.signal};
+    return RadioReadPorts{late.scan, late.signal, late.curve,
+                          views.system.update};
 }
 
 }  // namespace
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 896A-D508-230B-B658
+// uses-cert: stamp GOLD B070-CD96-251F-94FD
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
@@ -281,7 +284,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
       radio(parts, views, loop.fs),
       api(parts, power,
           PlayPorts{audio.ports.listener.tuner, audio.ports.listener.audio,
-                    readPortsOf(radio.late), soundPortsOf(audio),
+                    readPortsOf(radio.late, views), soundPortsOf(audio),
                     stationPortsOf(audio, parts.link.clock),
                     views.bluetooth, loop.listening.controls(loop.sleep.desk)},
           apiStartOf(views, upkeep, loop))

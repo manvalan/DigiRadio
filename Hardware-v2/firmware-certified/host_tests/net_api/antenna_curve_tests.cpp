@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A70D-89E3-1CD1-BAE0
+// uses-cert: stamp-file GOLD CD64-43CB-78DE-4DE2
 /// @file
 /// The routes of the antenna curve: the bodies, the gates and the answers.
 
@@ -24,65 +24,26 @@ using boot::HttpMethod;
 using boot::HttpStatus;
 using commands::CommandId;
 
-/// The job and the commands of the curve over the port.
-// uses-cert: stamp GOLD 1413-12B0-BC10-AE61
-struct CurveJobs {
-    /// Over the port, which outlives them.
-    // uses-cert: stamp GOLD 20FE-558A-822F-B647
-    explicit CurveJobs(api::IAntennaCurve& port)
-        : job(port),
-          cancel(port, api::CurveAction::Cancel),
-          apply(port, api::CurveAction::Apply),
-          factory(port, api::CurveAction::Factory)
-    {
-    }
-
-    api::AntennaCurveJob job;
-    api::CurveCommand cancel;
-    api::CurveCommand apply;
-    api::CurveCommand factory;
-};
-
-/// The four endpoints over the jobs.
-// uses-cert: stamp GOLD C298-29A3-26B1-B5F6
-struct CurveRoutes {
-    /// Over the jobs and the gate and update of the routes.
-    // uses-cert: stamp GOLD 35FD-7FCC-6078-CE1B
-    CurveRoutes(CurveJobs& jobs, const api::JobRouteParts& parts)
-        : curve(jobs.job, parts),
-          cancel(jobs.cancel, parts),
-          apply(jobs.apply, parts),
-          factory(jobs.factory, parts)
-    {
-    }
-
-    api::CalibrationJobEndpoint curve;
-    api::JobCommandEndpoint cancel;
-    api::JobCommandEndpoint apply;
-    api::JobCommandEndpoint factory;
-};
-
 /// The fake port and the four endpoints over it.
-// uses-cert: stamp GOLD 2AA3-EB6E-B4CB-612D
+// uses-cert: stamp GOLD E275-0309-4336-E538
 struct Rig {
     api_test::FakeAntennaCurve port;
     api_test::FakeCommandGate gate;
     roam_test::FakeOta update;
-    CurveJobs jobs{port};
-    CurveRoutes routes{jobs, {gate, update}};
+    api::AntennaCurveEndpoints routes{port, {gate, update}};
 
     /// A GET of the curve.
-    // uses-cert: stamp GOLD 3CF8-75E5-EF9B-CF2E
+    // uses-cert: stamp GOLD F2AF-7803-98FA-0A4F
     boot::HttpResponse get()
     {
-        return routes.curve.handle(requestOf(HttpMethod::Get));
+        return routes.job.handle(requestOf(HttpMethod::Get));
     }
 
     /// A POST of the curve with the body.
-    // uses-cert: stamp GOLD 564B-0ADA-C168-F1ED
+    // uses-cert: stamp GOLD 4430-A734-57DD-AFC2
     boot::HttpResponse post(const std::string& body)
     {
-        return routes.curve.handle(requestOf(HttpMethod::Post, body));
+        return routes.job.handle(requestOf(HttpMethod::Post, body));
     }
 
     /// A POST to a command route.

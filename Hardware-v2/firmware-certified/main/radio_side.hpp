@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 820D-CABA-F2F6-685C
+// uses-cert: stamp-file GOLD DD2C-8C82-801A-775F
 /// @file
 /// The radio side of the services: its IDF seams, its records, the first
 /// copy of its images to U3 and the stack the start builds.
@@ -9,6 +9,7 @@
 #include "boot/analog_view.hpp"
 #include "boot/update_power.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
+#include "composition/late_antenna_curve.hpp"
 #include "composition/late_radio_scan.hpp"
 #include "composition/late_signal_meter.hpp"
 #include "composition/late_tuner_control.hpp"
@@ -105,7 +106,7 @@ struct RadioSeamParts {
 
 /// The ports the routes are built over before the start builds the radio;
 /// each answers Unavailable until the start attaches the stack to it.
-// uses-cert: stamp GOLD 40F3-56C9-436A-D88E
+// uses-cert: stamp GOLD BA3C-DD74-5FDE-534B
 struct RadioLatePorts {
     /// The tuner.
     composition::LateTunerControl tuner;
@@ -113,6 +114,8 @@ struct RadioLatePorts {
     composition::LateRadioScan scan;
     /// The quality of the signal.
     composition::LateSignalMeter signal;
+    /// The curve of the DAB antenna.
+    composition::LateAntennaCurve curve;
 };
 
 /// The radio: its seams, the answers the board gives it, the tuner and scan

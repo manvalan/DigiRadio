@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF59-116D-D71F-2B75
+// uses-cert: stamp-file GOLD 6F32-98DE-6D34-90DE
 /// @file
 /// The curve of the DAB antenna behind the routes of the calibration jobs.
 #pragma once
@@ -7,6 +7,7 @@
 
 #include "api/antenna_curve.hpp"
 #include "api/calibration_job.hpp"
+#include "api/calibration_job_endpoints.hpp"
 
 namespace api {
 
@@ -58,6 +59,57 @@ public:
 private:
     IAntennaCurve& port_;
     CurveAction action_;
+};
+
+/// The job and the three commands of the curve over its port.
+// uses-cert: stamp GOLD BB8D-C442-5D3F-E81E
+struct CurveJobs {
+    /// Over the port, which must outlive them.
+    // uses-cert: stamp GOLD A3EF-CFFA-F4BA-8FAB
+    explicit CurveJobs(IAntennaCurve& port) noexcept
+        : job(port),
+          cancel(port, CurveAction::Cancel),
+          apply(port, CurveAction::Apply),
+          factory(port, CurveAction::Factory)
+    {
+    }
+
+    /// GET and POST of the curve.
+    AntennaCurveJob job;
+    /// The cancel.
+    CurveCommand cancel;
+    /// The apply of the proposal.
+    CurveCommand apply;
+    /// The return to the factory line.
+    CurveCommand factory;
+};
+
+/// The four endpoints of the curve, as the composition builds them.
+// uses-cert: stamp GOLD 0BC6-8619-23C2-068B
+struct AntennaCurveEndpoints {
+    /// Over the port, the gate and the update state, which must outlive
+    /// the endpoints.
+    // uses-cert: stamp GOLD 711B-5A81-C444-39F4
+    AntennaCurveEndpoints(IAntennaCurve& port,
+                          const JobRouteParts& parts) noexcept
+        : jobs(port),
+          job(jobs.job, parts),
+          cancel(jobs.cancel, parts),
+          apply(jobs.apply, parts),
+          factory(jobs.factory, parts)
+    {
+    }
+
+    /// What the endpoints serve.
+    CurveJobs jobs;
+    /// GET and POST /api/tuner/antenna-curve.
+    CalibrationJobEndpoint job;
+    /// POST /api/tuner/antenna-curve/cancel.
+    JobCommandEndpoint cancel;
+    /// POST /api/tuner/antenna-curve/apply.
+    JobCommandEndpoint apply;
+    /// POST /api/tuner/antenna-curve/factory.
+    JobCommandEndpoint factory;
 };
 
 }  // namespace api

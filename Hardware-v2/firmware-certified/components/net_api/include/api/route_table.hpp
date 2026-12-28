@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EC5-15AE-A6BF-4A5B
+// uses-cert: stamp-file GOLD 4E7D-7398-7953-2E71
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -186,6 +186,15 @@ constexpr std::array<ApiRoute, kRadioRouteCount> kRadioRoutes{{
     {kTunerSpectrumPath, boot::HttpMethod::Post,
      commands::CommandId::RadioControl},
     {kTunerAntennaPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioCalibrate},
+    {kTunerCurvePath, boot::HttpMethod::Get, commands::CommandId::RadioRead},
+    {kTunerCurvePath, boot::HttpMethod::Post,
+     commands::CommandId::RadioCalibrate},
+    {kTunerCurveCancelPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioCalibrate},
+    {kTunerCurveApplyPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioCalibrate},
+    {kTunerCurveFactoryPath, boot::HttpMethod::Post,
      commands::CommandId::RadioCalibrate},
 }};
 

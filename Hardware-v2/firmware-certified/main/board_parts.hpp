@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15D0-E8B9-5968-AFEF
+// uses-cert: stamp-file GOLD 6A80-967D-E528-A41D
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -18,6 +18,7 @@
 #include "boot_shell/self_test_runner.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "api/analog_endpoints.hpp"
+#include "api/antenna_curve_routes.hpp"
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
 #include "api/fs_format_endpoint.hpp"
@@ -167,12 +168,16 @@ struct TunerRoutes {
 };
 
 /// The radio ports of the routes besides the tuner.
-// uses-cert: stamp GOLD DECD-28A3-59E2-5115
+// uses-cert: stamp GOLD 35B9-51CC-2672-92CF
 struct RadioReadPorts {
     /// The scans.
     api::IRadioScan& scan;
     /// The quality of the signal.
     const api::ISignalMeter& signal;
+    /// The curve of the DAB antenna.
+    api::IAntennaCurve& curve;
+    /// An update under way, which refuses the writes of the curve.
+    const boot::IOtaState& update;
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
@@ -201,8 +206,8 @@ struct PlayPorts {
     AudioSide& audio, const core::IMonotonicClock& clock) noexcept;
 
 /// The radio routes besides the four of the tuner that are composed: seek,
-/// station search, band scan and signal.
-// uses-cert: stamp GOLD AC0A-0477-064F-C2B2
+/// station search, band scan, signal and the antenna curve.
+// uses-cert: stamp GOLD 131A-B9C0-F40A-17A9
 struct RadioRoutes {
     /// Builds the routes over the ports and the command gate.
     RadioRoutes(const PlayPorts& ports,
@@ -216,6 +221,8 @@ struct RadioRoutes {
     api::BandScanEndpoint bandScan;
     /// GET /api/tuner/signal.
     api::SignalEndpoint signal;
+    /// The routes of the antenna curve.
+    api::AntennaCurveEndpoints curve;
 };
 
 /// What plays: the tuner routes, the long radio routes, the audio profile

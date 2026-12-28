@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DE7-0DB4-2EF4-C80D
+// uses-cert: stamp-file GOLD 30E7-58D9-DE60-3708
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -62,13 +62,14 @@ TunerRoutes::TunerRoutes(api::ITunerControl& tuner,
 }
 
 /// The radio routes go through the command gate of the HTTP channel.
-// uses-cert: stamp GOLD BD78-0023-17A3-E7F6
+// uses-cert: stamp GOLD 4CB1-01C1-6005-F110
 RadioRoutes::RadioRoutes(const PlayPorts& ports,
                          const api::ICommandGate& gate) noexcept
     : seek(ports.tuner, gate),
       stationScan(ports.radio.scan, gate),
       bandScan(ports.radio.scan, gate),
-      signal(ports.radio.signal, gate)
+      signal(ports.radio.signal, gate),
+      curve(ports.radio.curve, {gate, ports.radio.update})
 {
 }
 
@@ -125,7 +126,7 @@ namespace {
 
 /// The lines, the SPI, the flash and the records of the radio. RSTB, SMODE
 /// and INTB are the objects of the analog bank, the ones the gate floats.
-// uses-cert: stamp GOLD D0ED-16EB-7858-1003
+// uses-cert: stamp GOLD 480B-E5B1-A1D4-2B3D
 radio_shell::RadioBoardSeams radioBoardOf(Services& services,
                                           PlatformSide& side)
 {
@@ -143,7 +144,8 @@ radio_shell::RadioBoardSeams radioBoardOf(Services& services,
         .records = {{stores.crystal, stores.legacy},
                     stores.following,
                     stores.antennas,
-                    stores.varactor}};
+                    stores.varactor,
+                    stores.dabLine}};
 }
 
 /// Time, tasks and heartbeat of the radio: the ones of the board.
@@ -164,7 +166,7 @@ radio_shell::RadioSystemSeams radioSystemOf(Board& board)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B59C-8FD0-9AE4-D83A
+// uses-cert: stamp GOLD 49E8-0CA9-78D3-170D
 void startRadio(Board& board)
 {
     RadioSide& radio = board.services.radio;
@@ -172,8 +174,9 @@ void startRadio(Board& board)
                         radioSystemOf(board));
     static_cast<void>(radio.stack->start());
     radio.late.tuner.attach(radio.stack->tuner());
-    radio.late.scan.attach(radio.stack->sweeps());
+    radio.late.scan.attach(radio.stack->sweeps().ports);
     radio.late.signal.attach(radio.stack->readers().signal);
+    radio.late.curve.attach(radio.stack->sweeps().curve);
     radio.seams.images.health.bind(radio.stack->health());
     board.web.members.radio.bridge.bind(radio.seams.images.health);
     board.web.members.radio.extra.bindScan(radio.stack->scans());

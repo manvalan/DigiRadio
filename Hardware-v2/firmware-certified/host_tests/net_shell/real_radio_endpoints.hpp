@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD CFF6-3666-63BE-836B
+// uses-cert: stamp-file GOLD 1C51-7F96-88B4-DF6F
 /// @file
 /// The real radio endpoints of net_api over their fake ports.
 #pragma once
 
 #include "real_endpoint_ports.hpp"
+#include "api/antenna_curve_routes.hpp"
 #include "api/calibration_endpoints.hpp"
 #include "api/follow_endpoints.hpp"
 #include "api/scan_endpoints.hpp"
@@ -13,6 +14,7 @@
 #include "api/station_tune_endpoint.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
+#include "fake_antenna_curve.hpp"
 #include "fake_follow_ports.hpp"
 #include "fake_radio_calibration.hpp"
 #include "fake_radio_scan.hpp"
@@ -98,12 +100,13 @@ struct MeterSide {
 };
 
 /// The real calibration endpoints over their fake port.
-// uses-cert: stamp GOLD FFA0-28A2-BFEB-453A
+// uses-cert: stamp GOLD E41E-58C7-3EC5-EEDF
 struct CalibrationSide {
-    // uses-cert: stamp GOLD 2B9B-EE3C-99B3-6CCA
+    // uses-cert: stamp GOLD 2EE0-347A-FB8F-123E
     explicit CalibrationSide(Ports& ports)
         : antenna(port, ports.gate), measure(port, ports.gate),
-          apply(port, ports.gate, update)
+          apply(port, ports.gate, update),
+          curve(curvePort, {ports.gate, update})
     {
     }
 
@@ -112,6 +115,8 @@ struct CalibrationSide {
     api::CrystalMeasureEndpoint measure;
     roam_test::FakeOta update;
     api::CrystalCalibrationEndpoint apply;
+    api_test::FakeAntennaCurve curvePort;
+    api::AntennaCurveEndpoints curve;
 };
 
 }  // namespace net_shell_test

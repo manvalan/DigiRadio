@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CEA-EB0F-747E-2812
+// uses-cert: stamp-file GOLD D8D5-209E-65F4-B579
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -129,6 +129,13 @@ constexpr char kTunerSlidePath[] = "/api/tuner/slide";
 
 /// Stores the antenna capacitor of a band.
 constexpr char kTunerAntennaPath[] = "/api/tuner/calibrate-antenna";
+
+/// Curve of the DAB antenna: started and read, then cancelled, applied or
+/// put back to the factory line.
+constexpr char kTunerCurvePath[] = "/api/tuner/antenna-curve";
+constexpr char kTunerCurveCancelPath[] = "/api/tuner/antenna-curve/cancel";
+constexpr char kTunerCurveApplyPath[] = "/api/tuner/antenna-curve/apply";
+constexpr char kTunerCurveFactoryPath[] = "/api/tuner/antenna-curve/factory";
 
 /// Measures the crystal against stations.
 constexpr char kTunerXtalMeasurePath[] = "/api/tuner/xtal-measure";
@@ -309,7 +316,7 @@ constexpr std::size_t kTimerRouteCount =
     kSleepAlarmRouteCount + kClockRouteCount;
 
 /// Rows of the extended radio routes answered on the server task.
-constexpr std::size_t kRadioRouteCount = 6;
+constexpr std::size_t kRadioRouteCount = 11;
 
 /// Rows of the audio and DSP routes.
 constexpr std::size_t kDspRouteCount = 22;

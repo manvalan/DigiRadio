@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E24B-F926-B7D6-2DDC
+// uses-cert: stamp-file GOLD 16D0-67D6-02EA-F816
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -49,6 +49,7 @@
 #include "radio/u3_store.hpp"
 #include "radio/xtal_stores.hpp"
 #include "radio_api/af_follow_adapter.hpp"
+#include "radio_api/antenna_curve_adapter.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
 #include "radio_api/radio_scan_adapter.hpp"
 #include "radio_api/signal_meter_adapter.hpp"
@@ -76,7 +77,7 @@ struct CrystalSeams {
 };
 
 /// The records kept across restarts. All must outlive the stack.
-// uses-cert: stamp GOLD 674A-AA5D-20E3-3ACD
+// uses-cert: stamp GOLD DDF4-108B-FED5-29B2
 struct RadioRecords {
     /// Records of the crystal.
     CrystalSeams crystal;
@@ -86,6 +87,8 @@ struct RadioRecords {
     radio::IAntennaCapStore& antennas;
     /// The DAB varactor line of every boot.
     const radio::IVaractorSource& varactor;
+    /// The record of that line, which the curve of the antenna writes.
+    radio::IVaractorStore& dabLine;
 };
 
 /// How the task of the radio is made and stopped. Both must outlive the
@@ -303,16 +306,18 @@ struct RadioProgramme {
 };
 
 /// The scans as the HTTP layer reaches them.
-// uses-cert: stamp GOLD 635E-AB92-62FE-2929
+// uses-cert: stamp GOLD C591-6684-04F7-EB18
 struct RadioScanFront {
-    /// Over the command queue and the scan data.
+    /// Over the command queue, the scan data and the board.
     RadioScanFront(RadioMailbox& mailbox, RadioPace& pace,
-                   const radio::IAnalogState& analog);
+                   const RadioBoardSeams& board);
 
     /// Scans run and awaited.
     radio_api::ScanCall call;
     /// Scan and spectrum ports.
     radio_api::RadioScanAdapter ports;
+    /// Curve of the DAB antenna.
+    radio_api::AntennaCurveAdapter curve;
 };
 
 /// The ports that only read what the radio left.
@@ -352,7 +357,7 @@ struct FrontSeams {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD D3B4-46E4-2DE7-5368
+// uses-cert: stamp GOLD 342C-F1A3-218C-2A76
 struct RadioFront {
     /// Over the service and the seams of the board.
     RadioFront(radio::RadioService& service, RadioPace& pace,

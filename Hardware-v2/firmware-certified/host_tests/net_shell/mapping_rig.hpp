@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1351-813F-E439-ED87
+// uses-cert: stamp-file GOLD B72E-B981-4A10-A906
 /// @file
 /// The server over one fake endpoint per endpoint reference.
 #pragma once
@@ -22,7 +22,7 @@ using boot_shell_test::FakeEspHttpApi;
 using boot_shell_test::FakeHttpExchange;
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 6AA8-8691-6828-CFB2
+// uses-cert: stamp GOLD 6BB1-2405-2EC3-1BFB
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -36,7 +36,9 @@ struct MappingRig {
                 {fakes[kAfFake], fakes[kSignalFake],
                  fakes[kSpectrumFake],
                  {slides, slideGate},
-                 fakes[kAntennaFake]}},
+                 fakes[kAntennaFake],
+                 {fakes[kCurveFake], fakes[kCurveCancelFake],
+                  fakes[kCurveApplyFake], fakes[kCurveFactoryFake]}}},
                {fakes[kProfileFake],
                 {fakes[kStereoFake], fakes[kBassFake], fakes[kBeepFake],
                  fakes[kResetSoundFake]},

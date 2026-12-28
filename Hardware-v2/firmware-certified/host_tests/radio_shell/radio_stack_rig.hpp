@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5E2-3E63-AE03-84AB
+// uses-cert: stamp-file GOLD 6517-5E7C-77A4-7653
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
@@ -135,7 +135,7 @@ struct RigSettings {
 };
 
 /// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD CA09-CB2E-8B8C-ECDB
+// uses-cert: stamp GOLD 3685-84B6-7B8C-52AE
 struct RadioStackRig {
     /// The board.
     RigBoard board;
@@ -150,7 +150,7 @@ struct RadioStackRig {
     /// What the user listens to.
     radio_test::FakeRadioUse use;
     /// What the stack takes from the board.
-    // uses-cert: stamp GOLD 3130-8CEC-9B3B-5579
+    // uses-cert: stamp GOLD EC03-57D6-D245-BD28
     [[nodiscard]] radio_shell::RadioBoardSeams boardSeams()
     {
         return {board.analog,
@@ -162,7 +162,8 @@ struct RadioStackRig {
                 {{store, legacy},
                  settings.following,
                  settings.antennas,
-                 settings.varactor}};
+                 settings.varactor,
+                 settings.dabLine}};
     }
 
     /// Time and tasks of the stack.

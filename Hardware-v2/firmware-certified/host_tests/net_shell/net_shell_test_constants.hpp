@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 30BB-ABF5-BA00-E324
+// uses-cert: stamp-file GOLD 93AE-BE97-3356-CEB0
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -77,6 +77,12 @@ constexpr std::size_t kAfFake = 25;
 constexpr std::size_t kSignalFake = 26;
 constexpr std::size_t kSpectrumFake = 27;
 constexpr std::size_t kAntennaFake = 28;
+
+/// Positions of the endpoints of the antenna curve.
+constexpr std::size_t kCurveFake = 66;
+constexpr std::size_t kCurveCancelFake = 67;
+constexpr std::size_t kCurveApplyFake = 68;
+constexpr std::size_t kCurveFactoryFake = 69;
 
 /// Positions of the enhancement endpoints among the fakes.
 constexpr std::size_t kStereoFake = 29;
@@ -191,7 +197,7 @@ constexpr auto kBtLongOperations = std::to_array<Sent>({
 constexpr std::size_t kBtStateQueries = 3;
 
 /// Rows that share their endpoint with the row before them.
-constexpr std::size_t kSharedRows = 22;
+constexpr std::size_t kSharedRows = 23;
 
 /// Endpoint references of the server: one per row but the shared ones.
 constexpr std::size_t kFakeCount = api::kEndpointRouteCount - kSharedRows;
@@ -204,7 +210,7 @@ constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
     0, 1, 2,  3,  4,  4,  5,  5,  6,
     7, 8, 9, 10, 11, 12, 13, 14, 58, 15, 16, 17,
     18, 18, 19, 20, 56, 57, 59, 65, 21, 21, 22, 23, 24, 24,
-    25, 25, 26, 27, 27, 28, 29, 30, 31, 32,
+    25, 25, 26, 27, 27, 28, 66, 66, 67, 68, 69, 29, 30, 31, 32,
     33, 34, 35, 35, 36, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,
     59, 59, 55, 55, 47, 48, 49, 50,
     51, 52, 53, 50, 50, 54, 49,

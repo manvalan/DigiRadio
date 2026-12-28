@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 26FA-D5DD-5602-4A05
+// uses-cert: stamp-file GOLD 3CDD-6EC9-75BE-7959
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -43,8 +43,21 @@ struct SlideParts {
     const api::ICommandGate& gate;
 };
 
+/// The endpoints of the curve of the DAB antenna.
+// uses-cert: stamp GOLD 1CC8-E773-B2E6-032E
+struct CurveApiEndpoints {
+    /// GET and POST of the curve.
+    boot::IEndpoint& job;
+    /// POST the cancel.
+    boot::IEndpoint& cancel;
+    /// POST the apply of the proposal.
+    boot::IEndpoint& apply;
+    /// POST the return to the factory line.
+    boot::IEndpoint& factory;
+};
+
 /// The endpoints of the extended radio rows.
-// uses-cert: stamp GOLD 193C-CC0E-E669-AAB0
+// uses-cert: stamp GOLD 0BF6-19FA-51B6-8DC0
 struct RadioApiEndpoints {
     /// GET and POST of the alternate frequency following.
     boot::IEndpoint& follow;
@@ -56,6 +69,8 @@ struct RadioApiEndpoints {
     SlideParts slide;
     /// POST the antenna calibration.
     boot::IEndpoint& antenna;
+    /// The curve of the DAB antenna.
+    CurveApiEndpoints curve;
 };
 
 /// The endpoints of the tuner.

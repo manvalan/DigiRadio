@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 154F-51C1-C9EF-6703
+// uses-cert: stamp-file GOLD 1BCB-1C54-C23B-1FB9
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -44,6 +44,26 @@ TEST(RadioStack, ServesSignalAndSlidesWithNothingHeard)
     const auto& readers = rig.stack.readers();
     EXPECT_EQ(readers.signal.quality().error(), api::PortFailure::AnalogOff);
     EXPECT_EQ(readers.slides.current().error(), api::PortFailure::NotFound);
+    EXPECT_TRUE(rig.board.spi.host.frames.empty());
+}
+
+/// The curve port reads the scan data and the record of the board: idle,
+/// with the line saved there in use, and it starts nothing analog off.
+// uses-cert: stamp GOLD 19F0-7EE4-21BD-533E
+TEST(RadioStack, ServesTheCurveOverTheRecordOfTheBoard)
+{
+    RadioStackRig rig;
+    ASSERT_TRUE(rig.settings.dabLine.save(radio::VaractorLine::factory()));
+    api::IAntennaCurve& curve = rig.stack.sweeps().curve;
+
+    const auto view = curve.snapshot();
+
+    ASSERT_TRUE(view.has_value());
+    EXPECT_EQ(view->state, api::CurveJobState::Idle);
+    EXPECT_EQ(view->inUse.origin, api::VaractorOriginView::Nvs);
+    EXPECT_EQ(curve.start({}).error(), api::JobFailure::AnalogOff);
+    ASSERT_TRUE(curve.factory().has_value());
+    EXPECT_FALSE(rig.settings.dabLine.held.line.has_value());
     EXPECT_TRUE(rig.board.spi.host.frames.empty());
 }
 

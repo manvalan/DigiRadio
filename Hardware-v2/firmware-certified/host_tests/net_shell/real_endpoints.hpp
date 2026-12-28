@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F19C-B989-38AA-A160
+// uses-cert: stamp-file GOLD 3637-9DC4-FCFD-95B0
 /// @file
 /// Every real endpoint of net_api over its fake port, as ApiServer tests use.
 #pragma once
@@ -211,7 +211,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 1953-D28C-5922-62AA
+// uses-cert: stamp GOLD B90E-98A0-DE27-71AB
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -232,14 +232,18 @@ struct RealEndpoints {
     }
 
     /// The tuner references the server takes.
-    // uses-cert: stamp GOLD 25CF-391F-1A61-0AC2
+    // uses-cert: stamp GOLD 90E9-E695-EED1-E579
     net_shell::TunerApiEndpoints tunerEndpoints()
     {
         return {tuner.status, tuner.services, tuner.tune, tuner.play,
                 {extended.meters.af, extended.meters.signal,
                  extended.meters.spectrum,
                  {extended.meters.slides, ports.gate},
-                 extended.calibration.antenna}};
+                 extended.calibration.antenna,
+                 {extended.calibration.curve.job,
+                  extended.calibration.curve.cancel,
+                  extended.calibration.curve.apply,
+                  extended.calibration.curve.factory}}};
     }
 
     /// The references the server takes, over the given page sources.
