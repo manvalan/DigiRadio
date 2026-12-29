@@ -784,7 +784,7 @@ sites:
   - radio::AntennaCurveJob::abort()
   - radio::CrystalJob::abort()
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 367/368 (Q11 AntennaCurveJob, Q12 CrystalJob): ScanJobSlot now builds these two IScanJob too; reviewed by hand'
-- caller: radio::ScanRunner::conclude(radio::ScanStep)
+- caller: radio::ScanRunner::conclude(radio::ScanStep, std::optional<radio::ScanFault> const&)
   targets:
   - radio::DabSpectrumJob::tally() const
   - radio::DabSweepJob::tally() const
@@ -795,7 +795,7 @@ sites:
   - radio::SeekJob::tally() const
   - radio::AntennaCurveJob::tally() const
   - radio::CrystalJob::tally() const
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 367/368 (Q11 AntennaCurveJob, Q12 CrystalJob): ScanJobSlot now builds these two IScanJob too; reviewed by hand'
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 367/368 (Q11 AntennaCurveJob, Q12 CrystalJob): ScanJobSlot now builds these two IScanJob too; reviewed by hand; PR 374 (Verifica 1): conclude takes the fault of a band that did not boot, same targets'
 - caller: radio::ScanRunner::discard()
   targets:
   - radio::DabSpectrumJob::abort()
