@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D024-0C9B-05C6-66C1
+// uses-cert: stamp-file GOLD DCB0-4099-9C78-8EBF
 /// @file
 /// Host tests of FM_ACF_STATUS: the command and the reading of its reply.
 
@@ -113,6 +113,24 @@ TEST(FmAcfState, EachBitHasItsFunction)
               function(AcfActivity::Idle, AcfConvergence::Settled));
     EXPECT_EQ(second->softMute,
               function(AcfActivity::Active, AcfConvergence::Settled));
+}
+
+/// HIGHCUT_CONV and SMUTE_CONV, each alone, settle only their function.
+// uses-cert: stamp GOLD F74C-CE23-D41A-2A6B
+TEST(FmAcfState, EachConvergenceBitAlone)
+{
+    const auto highCut = read(radio_test::kAcfHighCutConvReply);
+    const auto softMute = read(radio_test::kAcfMuteConvReply);
+    ASSERT_TRUE(highCut.has_value());
+    ASSERT_TRUE(softMute.has_value());
+    EXPECT_EQ(highCut->highCut,
+              function(AcfActivity::Idle, AcfConvergence::Settled));
+    EXPECT_EQ(highCut->softMute,
+              function(AcfActivity::Idle, AcfConvergence::Settling));
+    EXPECT_EQ(softMute->highCut,
+              function(AcfActivity::Idle, AcfConvergence::Settling));
+    EXPECT_EQ(softMute->softMute,
+              function(AcfActivity::Idle, AcfConvergence::Settled));
 }
 
 /// Without the pilot the separation is still read as the chip says it.

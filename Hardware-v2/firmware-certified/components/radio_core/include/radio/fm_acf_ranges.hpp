@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9C3-0305-5F0E-C60A
+// uses-cert: stamp-file GOLD AA7F-6BF6-F162-69B7
 /// @file
 /// Ranges of the FM soft mute, high cut and blend properties (0x3500 to
 /// 0x370B), and the units they are written in. Source: AN649 Rev. 2.0,
@@ -113,9 +113,11 @@ struct AcfTimeRange<AcfFeature::Blend> {
 };
 
 /// High cut frequencies (CUTOFF_FREQ, 0x3601, 0x3605, 0x3609): YMAX and
-/// YMIN in units of 100 Hz, 0 to 200, that is 0 to 20 kHz.
+/// YMIN in units of 100 Hz. The properties take 0 to 200, but
+/// FM_ACF_STATUS reports only 10 to 200 (AN649 p. 35), so the firmware
+/// writes 1 to 20 kHz: a cutoff it writes is always one it can read back.
 constexpr core::Frequency<core::Hz> kHighCutStep{100};
-constexpr core::Frequency<core::Hz> kHighCutMin{0};
+constexpr core::Frequency<core::Hz> kHighCutMin{1000};
 constexpr core::Frequency<core::Hz> kHighCutMax{20000};
 
 /// Soft mute attenuation (FM_SOFTMUTE_SNR_ATTENUATION, 0x3501, AN649

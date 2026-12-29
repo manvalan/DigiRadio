@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A113-9FB6-0C3D-1923
+// uses-cert: stamp-file GOLD 44DF-1CDE-10C7-66B3
 /// @file
 /// FM_ACF_STATUS replies of the tests and the values they carry, written
 /// by hand from AN649 Rev. 2.0 pp. 33-35 as quoted by the research notes
@@ -47,6 +47,14 @@ constexpr std::array<std::uint8_t, kAcfReplyLength> kAcfBlendSettledReply =
 /// The other bits: HIGHCUT_CONV (D5), SMUTE_CONV (D4), SMUTE_STATE (D0).
 constexpr std::array<std::uint8_t, kAcfReplyLength> kAcfMuteActiveReply =
     {0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x31, 0x00, 0x64, 0x80, 0x00, 0x00};
+
+/// HIGHCUT_CONV (D5) alone.
+constexpr std::array<std::uint8_t, kAcfReplyLength> kAcfHighCutConvReply =
+    {0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x64, 0x80, 0x00, 0x00};
+
+/// SMUTE_CONV (D4) alone.
+constexpr std::array<std::uint8_t, kAcfReplyLength> kAcfMuteConvReply =
+    {0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x64, 0x80, 0x00, 0x00};
 
 /// No pilot, though STBLEND says 100 %; ATTN 31 dB and HIGHCUT 10
 /// (1 kHz), both at the edge of their range.

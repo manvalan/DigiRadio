@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AA5-E203-33FF-7C26
+// uses-cert: stamp-file GOLD BFD2-83C2-5B8C-4BF1
 /// @file
 /// Values the tests of the FM soft mute, high cut and blend settings
 /// expect, written by hand from AN649 Rev. 2.0 pp. 99-111 as quoted by
@@ -49,15 +49,16 @@ constexpr AcfPercent kMultipathTop{255};
 constexpr AcfPercent kMultipathBottom{0};
 constexpr AcfPercent kMultipathAboveTop{256};
 
-/// High cut frequencies: the default 20 kHz / 4 kHz (0xC828), a lowest
-/// pair (100 Hz / 0 Hz, 0x0100), one off the 100 Hz grid and one past
-/// 20 kHz.
+/// High cut frequencies: the default 20 kHz / 4 kHz (0xC828), the lowest
+/// pair the status can report (1.1 kHz / 1 kHz, 0x0B0A), one below 1 kHz,
+/// one off the 100 Hz grid and one past 20 kHz.
 constexpr AcfHz kCutTop{20000};
 constexpr AcfHz kCutLow{4000};
 constexpr std::uint16_t kCutCode = 0xC828;
-constexpr AcfHz kCutStep{100};
-constexpr AcfHz kCutZero{0};
-constexpr std::uint16_t kCutLowestCode = 0x0100;
+constexpr AcfHz kCutLowestTop{1100};
+constexpr AcfHz kCutLowest{1000};
+constexpr std::uint16_t kCutLowestCode = 0x0B0A;
+constexpr AcfHz kCutBelowLowest{900};
 constexpr AcfHz kCutOffGrid{4050};
 constexpr AcfHz kCutAboveTop{20100};
 

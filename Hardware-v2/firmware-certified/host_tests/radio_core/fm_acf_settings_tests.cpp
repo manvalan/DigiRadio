@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BD6-27F8-27B0-7610
+// uses-cert: stamp-file GOLD 279C-3CEF-76F2-B17B
 /// @file
 /// Host tests of the FM soft mute, high cut and blend settings: each one
 /// refuses what the chip cannot take and gives the code of AN649.
@@ -87,14 +87,15 @@ TEST(FmAcfSettings, LimitsKeepXmaxAndXmin)
     EXPECT_EQ(limits->xmin(), kSnrLow);
 }
 
-/// YMAX above YMIN, on the 100 Hz grid, at most 20 kHz.
-// uses-cert: stamp GOLD A943-2159-BEC4-090C
+/// YMAX above YMIN, on the 100 Hz grid, 1 to 20 kHz.
+// uses-cert: stamp GOLD 7212-AEE9-307E-8858
 TEST(FmAcfSettings, HighCutRangeKeepsGridRangeAndOrder)
 {
     using radio::HighCutRange;
     EXPECT_EQ(HighCutRange::make(kCutTop, kCutLow)->code(), kCutCode);
-    EXPECT_EQ(HighCutRange::make(kCutStep, kCutZero)->code(),
+    EXPECT_EQ(HighCutRange::make(kCutLowestTop, kCutLowest)->code(),
               kCutLowestCode);
+    EXPECT_TRUE(isRefused(HighCutRange::make(kCutLow, kCutBelowLowest)));
     EXPECT_TRUE(isRefused(HighCutRange::make(kCutAboveTop, kCutLow)));
     EXPECT_TRUE(isRefused(HighCutRange::make(kCutTop, kCutOffGrid)));
     EXPECT_TRUE(isRefused(HighCutRange::make(kCutLow, kCutTop)));
