@@ -29,6 +29,7 @@
 #include "esp_idf_version.h"
 #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
 // IDF 6 moved this to the network_provisioning component, same calls renamed.
+/// @cond IDF6_PROV_ALIASES
 #include "network_provisioning/manager.h"
 #include "network_provisioning/scheme_ble.h"
 #define wifi_prov_cb_event_t network_prov_cb_event_t
@@ -43,6 +44,7 @@
 #define wifi_prov_mgr_deinit network_prov_mgr_deinit
 #define wifi_prov_mgr_start_provisioning network_prov_mgr_start_provisioning
 #define WIFI_PROV_SECURITY_0 NETWORK_PROV_SECURITY_0
+/// @endcond
 #else
 #include "wifi_provisioning/manager.h"
 #include "wifi_provisioning/scheme_ble.h"

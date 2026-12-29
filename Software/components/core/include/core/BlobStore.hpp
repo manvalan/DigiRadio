@@ -32,6 +32,7 @@ enum class BlobId : std::uint8_t {
     FmImage = 2U,
 };
 
+/** Number of images in the store, one per BlobId. */
 inline constexpr std::size_t kBlobCount = 3U;
 
 /** Flash erase unit; the header owns the first sector, images start aligned. */
@@ -46,6 +47,7 @@ struct BlobEntry {
     std::uint32_t size{0U};   ///< Bytes.
     std::uint32_t crc32{0U};  ///< blobCrc32() of the image.
 
+    /** Field-wise equality. */
     friend bool operator==(const BlobEntry&, const BlobEntry&) = default;
 };
 
@@ -53,6 +55,7 @@ struct BlobEntry {
 struct BlobStoreHeader {
     std::array<BlobEntry, kBlobCount> entries{}; ///< Indexed by BlobId.
 
+    /** Field-wise equality. */
     friend bool operator==(const BlobStoreHeader&,
                            const BlobStoreHeader&) = default;
 };
