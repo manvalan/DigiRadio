@@ -4195,6 +4195,11 @@ target_include_directories(curve_math_tests PRIVATE radio_core)
 target_link_libraries(curve_math_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME curve_math_tests COMMAND curve_math_tests)
 
+add_executable(curve_board1_tests radio_core/curve_board1_tests.cpp)
+target_include_directories(curve_board1_tests PRIVATE radio_core)
+target_link_libraries(curve_board1_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME curve_board1_tests COMMAND curve_board1_tests)
+
 add_executable(test_rssi_tests radio_core/test_rssi_tests.cpp)
 target_include_directories(test_rssi_tests PRIVATE radio_core)
 target_link_libraries(test_rssi_tests PRIVATE radio_core GTest::gtest_main)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C23-8DA0-D3A6-BEE9
+// uses-cert: stamp-file GOLD 482E-9BF4-2ADF-C6C9
 /// @file
 /// Curves of the antenna tests, worked out by hand from AN851 p. 17
 /// (varactor = VARM / 1000 x f[MHz] + VARB) and not taken from the code
@@ -107,28 +107,28 @@ constexpr std::int16_t kHalfIntercept = 8;
 /// Every near channel on the flat top of board 1: VARB 9.
 constexpr std::int16_t kFlatTopIntercept = 9;
 
-/// Board 1 on 29/12 as plan curva-antenna-correzioni reads it (the raw
-/// bodies are still to come): 6D (187.072 MHz) best 41, 10C (213.360),
-/// 10D (215.072) and 12A (223.936) flat from 1 to 29, best 15. The free
-/// line, VARM -783 and VARB 186, gives -1 at 13F (239.200 MHz). Pinned at
-/// (239.200; 1 + 1): VARM round(-2881.0 / 4200.2 x 1000) = -686, VARB
-/// round(2 + 0.686 x 239.2) = 166; it gives 46 at 5A and 2 at 13F, and
-/// the channels stay 3.3, 4.6, 3.5 and 2.6 from it.
-constexpr std::uint16_t kBoard1Best6D = 41;
-constexpr std::uint16_t kBoard1Flat = 15;
-constexpr std::int16_t kBoard1Slope = -686;
-constexpr std::int16_t kBoard1Intercept = 166;
-constexpr std::int32_t kBoard1At5A = 46;
+/// Synthetic, from how plan curva-antenna-correzioni first read board 1
+/// (the real bests of 29/12 are in curve_board1_constants.hpp): 6D
+/// (187.072 MHz) best 41, 10C (213.360), 10D (215.072) and 12A (223.936)
+/// flat from 1 to 29, best 15. The free line, VARM -783 and VARB 186,
+/// gives -1 at 13F (239.200 MHz). Pinned at (239.200; 1 + 1): VARM
+/// round(-2881.0 / 4200.2 x 1000) = -686, VARB round(2 + 0.686 x 239.2) =
+/// 166; it gives 46 at 5A and 2 at 13F, and the channels stay 3.3, 4.6,
+/// 3.5 and 2.6 from it.
+constexpr std::uint16_t kPeakBest6D = 41;
+constexpr std::uint16_t kPlateauBest = 15;
+constexpr std::int16_t kPinnedSlope = -686;
+constexpr std::int16_t kPinnedIntercept = 166;
+constexpr std::int32_t kPinnedAt5A = 46;
 constexpr std::int32_t kPinnedLow = 2;
 constexpr std::size_t kFourChannels = 4;
 
-/// The peak of 6D on board 1, at 41.
-constexpr std::array<CurveStep, 5> kBoard1PeakCurve{{
+/// A peak at 41.
+constexpr std::array<CurveStep, 5> kPeak41Curve{{
     {33, 9216}, {37, 9984}, {41, 10240}, {45, 9984}, {49, 9216}}};
 
-/// The flat top of 10C, 10D and 12A on board 1: within 0.5 dB from 1 to
-/// 29, centre 15.
-constexpr std::array<CurveStep, 11> kBoard1FlatCurve{{
+/// A flat top within 0.5 dB from 1 to 29, centre 15.
+constexpr std::array<CurveStep, 11> kPlateau15Curve{{
     {1, 11059}, {5, 11008}, {9, 11059}, {13, 11008}, {17, 10982},
     {21, 11008}, {25, 11059}, {29, 11008}, {33, 10650}, {65, 9216},
     {125, 8243}}};
