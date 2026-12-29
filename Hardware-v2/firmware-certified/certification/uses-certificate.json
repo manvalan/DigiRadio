@@ -28,7 +28,7 @@
       "gold": 5059
     },
     "function": {
-      "gold": 20057
+      "gold": 20058
     }
   },
   "failures": {},
@@ -813243,12 +813243,12 @@
       "language": "cpp",
       "lines": [
         2,
-        272
+        289
       ],
-      "sha256": "eaeeb38cfa0bffd3d2b0305782d488c088811de845be9f79a791acc13da63322",
+      "sha256": "28bcb539d004c723e520def1a80b1c632904e755c5aa4085eec1640028cba3ae",
       "metrics": {
-        "length_lines": 254,
-        "max_line_width": 77,
+        "length_lines": 271,
+        "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -813258,7 +813258,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6C0A-664B-4EF2-7079",
+      "stamp": "3DC0-B031-8B35-CB2B",
       "children": [
         {
           "kind": "class",
@@ -813639,12 +813639,47 @@
         },
         {
           "kind": "function",
-          "name": "TEST(ScanPrepare,aFailedBandChangeFailsAndGivesBack)",
+          "name": "TEST(ScanPrepare,mutesTheChipOfTheNewBand)",
           "path": "host_tests/radio_core/scan_restore_tests.cpp",
           "language": "cpp",
           "lines": [
             167,
-            178
+            179
+          ],
+          "sha256": "7e08f37a09b979aeda3f646a4e973f4e716b1b63a860ec95ce1dea2a637d8bec",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CF96-EB95-FB81-55A4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ScanPrepare,aFailedBandChangeFailsAndGivesBack)",
+          "path": "host_tests/radio_core/scan_restore_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            184,
+            195
           ],
           "sha256": "3a539a427f9522ea5958b9c225f3f4abe63c63a50c921934fd8d2faa050f55b8",
           "metrics": {
@@ -813678,8 +813713,8 @@
           "path": "host_tests/radio_core/scan_restore_tests.cpp",
           "language": "cpp",
           "lines": [
-            183,
-            196
+            200,
+            213
           ],
           "sha256": "b3f4fb003d7f5d457d8407d3beb6c8e3cd429641eb103985fe2e3cdedd0da7ff",
           "metrics": {
@@ -813713,8 +813748,8 @@
           "path": "host_tests/radio_core/scan_restore_tests.cpp",
           "language": "cpp",
           "lines": [
-            200,
-            216
+            217,
+            233
           ],
           "sha256": "f8352105816f201b6ce3cb925847667347aca3665c53b7347786c43ca75cd0ec",
           "metrics": {
@@ -813748,8 +813783,8 @@
           "path": "host_tests/radio_core/scan_restore_tests.cpp",
           "language": "cpp",
           "lines": [
-            221,
-            237
+            238,
+            254
           ],
           "sha256": "083dab8df654477f2d197d14d2dceca9b27ea7d744d1b742f2054330362a5eaf",
           "metrics": {
@@ -813783,8 +813818,8 @@
           "path": "host_tests/radio_core/scan_restore_tests.cpp",
           "language": "cpp",
           "lines": [
-            241,
-            252
+            258,
+            269
           ],
           "sha256": "17775572e812741b85a2e320dfa2844ae6b875d36a93e0698f26095e57b947e3",
           "metrics": {
@@ -813818,8 +813853,8 @@
           "path": "host_tests/radio_core/scan_restore_tests.cpp",
           "language": "cpp",
           "lines": [
-            257,
-            270
+            274,
+            287
           ],
           "sha256": "79526c0b4db08949cd8f1edd6d3176c427ed4c391ed94c35951b7065ee7efa29",
           "metrics": {
@@ -943527,5 +943562,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "8E1A-46AA-CE2F-0BB9"
+  "certificate_id": "2FEC-8227-259A-25BB"
 }

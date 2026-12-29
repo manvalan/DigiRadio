@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C0A-664B-4EF2-7079
+// uses-cert: stamp-file GOLD 3DC0-B031-8B35-CB2B
 /// @file
 /// Host tests of the silence of a scan and of what comes back after it.
 
@@ -159,6 +159,24 @@ TEST(ScanPrepare, startsBeforeTheBandChanges)
 
     EXPECT_EQ(rig.boots(), before + 1);
     EXPECT_EQ(rig.base.service.health().chip.band, radio::Band::Dab);
+}
+
+/// The mute goes to the chip of the new band, after its boot: a boot
+/// forgets the mute, so one written before it would leave the scan
+/// sounding.
+// uses-cert: stamp GOLD CF96-EB95-FB81-55A4
+TEST(ScanPrepare, mutesTheChipOfTheNewBand)
+{
+    Rig rig;
+    const std::size_t before = rig.boots();
+    ASSERT_TRUE(rig.start(kDabFull));
+    EXPECT_EQ(rig.band.mutes().size(), rig.atBoot);
+
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+
+    EXPECT_EQ(rig.boots(), before + 1);
+    ASSERT_GT(rig.band.mutes().size(), rig.atBoot);
+    EXPECT_EQ(rig.band.mutes().back(), radio_test::kMutedThenUnmuted.front());
 }
 
 /// A band that does not boot ends the job as failed, and what played
