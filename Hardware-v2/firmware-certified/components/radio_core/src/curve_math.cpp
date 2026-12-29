@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A612-90AE-44A2-8DC2
+// uses-cert: stamp-file GOLD 12BF-EFA4-B6C0-BAC1
 /// @file
 /// The curve of the DAB antenna as numbers.
 
@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <cstdlib>
+#include <iterator>
 #include <limits>
 #include <optional>
 
@@ -67,21 +69,31 @@ bool isOnTop(const CurvePoint& point, std::int32_t top) noexcept
     return top - point.rssi.q8 <= kCurvePlateau;
 }
 
+/// The last place on top reached from the peak going by step (1 up, -1
+/// down), across at most kCurvePlateauGap points below in a row.
+// uses-cert: stamp GOLD 097C-FBF4-3570-7CD5
+std::size_t edgeOf(std::span<const CurvePoint> points, std::size_t peak,
+                   std::ptrdiff_t step) noexcept
+{
+    const std::int32_t top = points[peak].rssi.q8;
+    auto edge = static_cast<std::ptrdiff_t>(peak);
+    for (auto at = edge + step;
+         at >= 0 && at < std::ssize(points) &&
+         std::abs(at - edge) <= kCurvePlateauGap + 1;
+         at += step) {
+        if (isOnTop(points[static_cast<std::size_t>(at)], top)) {
+            edge = at;
+        }
+    }
+    return static_cast<std::size_t>(edge);
+}
+
 /// The run on top around the first maximum.
-// uses-cert: stamp GOLD 7745-F3B7-BF94-DE6C
+// uses-cert: stamp GOLD 1621-55AF-085E-2F41
 Plateau plateauAround(std::span<const CurvePoint> points,
                       std::size_t peak) noexcept
 {
-    const std::int32_t top = points[peak].rssi.q8;
-    Plateau run{peak, peak};
-    while (run.first > 0 && isOnTop(points[run.first - 1], top)) {
-        --run.first;
-    }
-    while (run.last + 1 < points.size() &&
-           isOnTop(points[run.last + 1], top)) {
-        ++run.last;
-    }
-    return run;
+    return {edgeOf(points, peak, -1), edgeOf(points, peak, 1)};
 }
 
 /// The end of the points of the channel that starts at from.

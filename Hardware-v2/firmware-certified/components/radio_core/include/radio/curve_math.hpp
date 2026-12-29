@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 502B-DF93-82DA-0F1C
+// uses-cert: stamp-file GOLD C7BA-5E0E-5C97-BF0C
 /// @file
 /// The curve of the DAB antenna as numbers: best capacitors, the line
 /// through them and its limits. Pure functions: no state, no chip.
@@ -13,7 +13,8 @@
 namespace radio {
 
 /// The best capacitor of the points of one channel, ordered by capacitor:
-/// the centre of the run of points within kCurvePlateau of the maximum.
+/// the centre of the run of points within kCurvePlateau of the first
+/// maximum, which holes of up to kCurvePlateauGap points below do not end.
 /// FlatCurve when the curve rises less than kCurveMinRise.
 [[nodiscard]] std::expected<AntennaCapacitor, CurveError> bestCapacitor(
     std::span<const CurvePoint> points) noexcept;

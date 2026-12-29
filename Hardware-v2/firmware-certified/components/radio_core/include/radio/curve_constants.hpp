@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7296-8C00-8A40-B76F
+// uses-cert: stamp-file GOLD 70CC-43FB-1974-43A6
 /// @file
 /// Numbers of the curve of the DAB antenna (plan tarature-v0.14.3, Q11).
 /// Nothing else in the curve code holds one.
@@ -19,6 +19,11 @@ constexpr std::int32_t kFineRssiPerDb = 256;
 
 /// The top of a curve: every point within 0.5 dB of its maximum.
 constexpr std::int32_t kCurvePlateau = kFineRssiPerDb / 2;
+
+/// The top may hold this many points below kCurvePlateau in a row: one is a
+/// dip of the reading (board 1 on 10D, 29/12), two close it, so a second
+/// peak past them does not move the centre (Architetto, 29/12, C5).
+constexpr std::ptrdiff_t kCurvePlateauGap = 1;
 
 /// A channel counts only when its curve rises 3 dB above its lowest point;
 /// below that it is noise.

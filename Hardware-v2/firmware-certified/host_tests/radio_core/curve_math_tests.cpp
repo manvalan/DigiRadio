@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA7E-32D0-B1F7-DF6B
+// uses-cert: stamp-file GOLD 0374-C81F-1E45-A3ED
 /// @file
 /// Host tests of the curve of the antenna: the best capacitor of a
 /// channel, the line of the channels and its limits.
@@ -112,6 +112,28 @@ TEST(BestCapacitor, KeepsAPointAtTheEdgeOfTheTop)
         pointsOf(radio_test::kChannel10C, radio_test::kEdgeTopCurve);
     EXPECT_EQ(radio::bestCapacitor(points)->chipValue(),
               radio_test::kEdgeTopCentre);
+}
+
+/// A single point below the top inside it does not split it (board 1 on
+/// 10D, Architetto 29/12, C5).
+// uses-cert: stamp GOLD AF55-264C-9ABA-53CC
+TEST(BestCapacitor, BridgesAHoleOfOnePointInTheTop)
+{
+    const auto points =
+        pointsOf(radio_test::kChannel10D, radio_test::kHoleTopCurve);
+    EXPECT_EQ(radio::bestCapacitor(points)->chipValue(),
+              radio_test::kHoleTopCentre);
+}
+
+/// Two points below close the top: a second peak past them does not move
+/// the centre into the gap.
+// uses-cert: stamp GOLD 4B57-83C4-89FE-5957
+TEST(BestCapacitor, StaysOnTheTopOfTheMaximumOfTwoPeaks)
+{
+    const auto points =
+        pointsOf(radio_test::kChannel10D, radio_test::kTwoPeaksCurve);
+    EXPECT_EQ(radio::bestCapacitor(points)->chipValue(),
+              radio_test::kTwoPeaksCentre);
 }
 
 /// One clear peak gives the peak.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 482E-9BF4-2ADF-C6C9
+// uses-cert: stamp-file GOLD AFC9-B17E-A3E6-793E
 /// @file
 /// Curves of the antenna tests, worked out by hand from AN851 p. 17
 /// (varactor = VARM / 1000 x f[MHz] + VARB) and not taken from the code
@@ -42,6 +42,23 @@ constexpr std::uint16_t kLeftTopCentre = 5;
 constexpr std::array<CurveStep, 5> kEdgeTopCurve{{
     {1, 9216}, {5, 10240}, {9, 10112}, {13, 9216}, {17, 7168}}};
 constexpr std::uint16_t kEdgeTopCentre = 7;
+
+/// Board 1 on 10D, shortened: flat within 0.5 dB from 1 to 29 but for
+/// 21, 0.51 dB (131) below the maximum at 1. One point below does not
+/// close the top: it is 1 to 29, its centre 15, not 1 to 17.
+constexpr std::array<CurveStep, 11> kHoleTopCurve{{
+    {1, 10240}, {5, 10200}, {9, 10200}, {13, 10200}, {17, 10200},
+    {21, 10109}, {25, 10200}, {29, 10200}, {33, 9600}, {37, 9216},
+    {65, 8192}}};
+constexpr std::uint16_t kHoleTopCentre = 15;
+
+/// Two peaks: the maximum at 5 (5 to 9 on the top), 13 and 17 below it,
+/// then a second top at 21 and 25. Two points below close the first top:
+/// its centre is 7, not 15 between the two peaks.
+constexpr std::array<CurveStep, 9> kTwoPeaksCurve{{
+    {1, 9216}, {5, 10240}, {9, 10190}, {13, 10000}, {17, 9900},
+    {21, 10240}, {25, 10200}, {29, 9216}, {65, 8192}}};
+constexpr std::uint16_t kTwoPeaksCentre = 7;
 
 /// One clear peak at 40, every neighbour 1 dB or more below it.
 constexpr std::array<CurveStep, 5> kPeakCurve{{

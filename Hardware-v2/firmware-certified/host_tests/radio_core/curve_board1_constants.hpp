@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34A2-824B-DD01-8811
+// uses-cert: stamp-file GOLD 32BE-97A2-D728-E26E
 /// @file
 /// The antenna curve of board 1 on 29/12 (v0.14.3+8836178f, 15:16-15:18
 /// UTC, channels 6D, 10C, 10D and 12A, capacitor 1 to 125 every 4): the
@@ -51,19 +51,20 @@ constexpr std::array<CurveStep, 32> k29Dec12A{{
     {97, 4652}, {101, 4608}, {105, 4511}, {109, 4511}, {113, 4413},
     {117, 4326}, {121, 4314}, {125, 4242}}};
 
-/// Bests by the plateau of 0.5 dB: 6D 29-45 (37; the point at 29 is 128
-/// below the top, on the edge, 127 to 129 within the rounding of the body:
-/// 39 off it, and the result is the same), 10C 25 alone, 10D 1-17 (9), 12A
-/// 1-25 (13).
+/// Bests by the plateau of 0.5 dB, across a hole of one point (C5): 6D
+/// 29-45 (37; the point at 29 is 128 below the top, on the edge, 127 to
+/// 129 within the rounding of the body: 39 off it, and the result is the
+/// same), 10C 25 alone, 10D 1-29 (15; 21 is 130 below the top, 0.51 dB, a
+/// hole of one point; 33 and 37 below close it), 12A 1-25 (13).
 constexpr std::uint16_t k29DecBest6D = 37;
 constexpr std::uint16_t k29DecBest10C = 25;
-constexpr std::uint16_t k29DecBest10D = 9;
+constexpr std::uint16_t k29DecBest10D = 15;
 constexpr std::uint16_t k29DecBest12A = 13;
 
-/// Their free least squares line, VARM -695 and VARB 167, fits the band
-/// (45 at 5A, 1 at 13F): it is no line out of the band. 10D stays 8.5
-/// steps from it, past the residual of 8: out_of_limits for that.
-constexpr std::int16_t k29DecSlope = -695;
-constexpr std::int16_t k29DecIntercept = 167;
+/// Their free least squares line, VARM -653 and VARB 160, fits the band
+/// (46 at 5A, 4 at 13F): it is not pinned. The bests stay 0.8, -4.3, 4.6
+/// and 0.8 steps from it, within the residual of 8.
+constexpr std::int16_t k29DecSlope = -653;
+constexpr std::int16_t k29DecIntercept = 160;
 
 }  // namespace radio_test
