@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBD5-5B4A-5F5B-BE4C
+// uses-cert: stamp-file GOLD 509B-D2AB-8448-A1EC
 /// @file
 /// Tests of the pure calculations of the calibration.
 
@@ -16,12 +16,13 @@ namespace {
 using radio_test::kBody;
 
 /// A good reading with that error.
-// uses-cert: stamp GOLD 7D85-7F98-5838-9A76
+// uses-cert: stamp GOLD 82F2-409E-694F-A44A
 radio::FmSignal reading(std::int32_t ppm)
 {
     return radio::FmSignal{.rssi = {radio_test::kGoodRssi},
                            .snr = core::Level<core::dB>{radio_test::kGoodSnr},
-                           .freqOffset = core::Deviation<core::ppm>(ppm),
+                           .carrier = {.offset =
+                                           core::Deviation<core::ppm>(ppm)},
                            .validity = radio::SignalValidity::Valid};
 }
 
@@ -103,11 +104,11 @@ TEST(EstimateOffset, IgnoresReadingsThatCannotBeTrusted)
     EXPECT_EQ(refused(readings), radio::XtalError::WeakSignal);
 }
 
-// uses-cert: stamp GOLD 8C80-7382-6567-DAD0
+// uses-cert: stamp GOLD F73C-45CA-2549-2FAA
 TEST(EstimateOffset, IgnoresTheAfcRailAndTheFullScale)
 {
     auto readings = onlyGood(radio_test::kEnoughGood);
-    readings[0].afcRail = true;
+    readings[0].carrier.afcRail = true;
     EXPECT_EQ(refused(readings), radio::XtalError::WeakSignal);
     readings[0] = reading(radio_test::kFullScale);
     EXPECT_EQ(refused(readings), radio::XtalError::WeakSignal);

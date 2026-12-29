@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C866-8C3F-D96C-827C
+// uses-cert: stamp-file GOLD 727B-AD7A-A5C6-C55E
 /// @file
 /// Signal quality of the tuned FM channel, read from the chip reply.
 #pragma once
@@ -13,8 +13,17 @@
 
 namespace radio {
 
+/// What the AFC says about the carrier of the tuned channel.
+// uses-cert: stamp GOLD 074E-8B27-FFAC-9BC7
+struct FmCarrier {
+    /// Frequency offset of the carrier.
+    core::Deviation<core::ppm> offset{0};
+    /// The AFC is at the end of its range.
+    bool afcRail{false};
+};
+
 /// What FM_RSQ_STATUS says about the tuned channel.
-// uses-cert: stamp GOLD B561-80B2-EA6D-D3C8
+// uses-cert: stamp GOLD C8FE-34F0-28D7-F6FC
 struct FmSignal {
     /// Received signal strength.
     SignalStrength rssi{};
@@ -22,12 +31,10 @@ struct FmSignal {
     core::Level<core::dB> snr{0};
     /// Multipath indicator, when the reply is long enough to carry it.
     std::optional<std::uint8_t> multipath{};
-    /// Frequency offset of the carrier.
-    core::Deviation<core::ppm> freqOffset{0};
+    /// Offset of the carrier and the AFC rail.
+    FmCarrier carrier{};
     /// The chip holds the channel valid by its thresholds.
     SignalValidity validity{SignalValidity::Invalid};
-    /// The AFC is at the end of its range.
-    bool afcRail{false};
     /// Frequency the chip is tuned to, in kHz.
     core::Frequency<core::kHz> frequency{0};
 };

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 823E-9E63-BAC2-A435
+// uses-cert: stamp-file GOLD CF38-F84E-0487-DF8E
 /// @file
 /// Host tests of the FM tuner.
 
@@ -61,7 +61,7 @@ TEST(FmTuner, TuneSendsTheCommandsInOrder)
 }
 
 /// The measure of the tune is what signal() answers.
-// uses-cert: stamp GOLD 0158-9E8F-3ECF-21CF
+// uses-cert: stamp GOLD DD0A-058A-1A7B-E6E0
 TEST(FmTuner, TuneStoresTheSignal)
 {
     Rig rig;
@@ -71,7 +71,7 @@ TEST(FmTuner, TuneStoresTheSignal)
     ASSERT_TRUE(signal.has_value());
     EXPECT_EQ(signal->rssi.dbuv, radio_test::kRsqRssi);
     EXPECT_EQ(signal->snr.value(), radio_test::kRsqSnr);
-    EXPECT_EQ(signal->freqOffset.value(), radio_test::kRsqOffsetPpm);
+    EXPECT_EQ(signal->carrier.offset.value(), radio_test::kRsqOffsetPpm);
     EXPECT_EQ(signal->multipath, radio_test::kRsqMultipath);
     EXPECT_EQ(signal->frequency,
               radio_test::kiloHertz(radio_test::kMidKhz));
