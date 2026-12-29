@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA9F-8237-C1D0-A7C5
+// uses-cert: stamp-file GOLD 35F9-2A1D-54C5-6C3E
 /// @file
 /// Runs one long operation at a time.
 #pragma once
@@ -16,7 +16,7 @@ namespace radio {
 /// Starts a job, gives it turns and ends it. Only for the radio task. A
 /// scan is silent; at its end what played comes back, unless a seek or a
 /// Find stopped on what it looked for.
-// uses-cert: stamp GOLD 12FD-F7DB-A821-1F4B
+// uses-cert: stamp GOLD 9E68-2BE3-1A8B-AC73
 class ScanRunner {
 public:
     /// Both must outlive the runner.
@@ -43,8 +43,9 @@ public:
     [[nodiscard]] ScanActivity activity() const noexcept;
 
 private:
-    /// Boots the band of the request.
-    [[nodiscard]] RadioStatus prepare(const ScanRequest& request);
+    /// Boots the band the job is Preparing for, if any, and leaves
+    /// Preparing.
+    [[nodiscard]] RadioStatus prepare();
 
     /// Publishes how the job ended and forgets it.
     void conclude(ScanStep step);
@@ -59,6 +60,8 @@ private:
     RadioDesk desk_;
     std::optional<Listening> before_{};
     ScanKind kind_{ScanKind::Full};
+    /// The band still to boot: while it is set, the job is Preparing.
+    std::optional<Band> preparing_{};
 };
 
 }  // namespace radio

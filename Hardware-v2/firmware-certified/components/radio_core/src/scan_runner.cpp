@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD DEFA-E6B8-3EE7-A79D
+// uses-cert: stamp-file GOLD C3CA-17B9-98B9-BA82
 /// @file
 /// The runner of the long operations.
 
 #include "radio/scan_runner.hpp"
+
+#include <utility>
 
 #include "radio/chip_mute.hpp"
 
@@ -33,7 +35,7 @@ bool staysOnTheMatch(const ScanOutcome& outcome, ScanKind kind) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2826-4207-0D9C-7070
+// uses-cert: stamp GOLD 681F-D984-03C9-5B3A
 ScanRunner::ScanRunner(const ScanContext& context,
                        IScanJobFactory& jobs) noexcept
     : context_(context),
@@ -42,7 +44,7 @@ ScanRunner::ScanRunner(const ScanContext& context,
 {
 }
 
-// uses-cert: stamp GOLD B17D-066F-5260-B18E
+// uses-cert: stamp GOLD E4C3-738B-FE35-F3DD
 RadioStatus ScanRunner::start(const ScanRequest& request)
 {
     if (job_ != nullptr) {
@@ -50,7 +52,8 @@ RadioStatus ScanRunner::start(const ScanRequest& request)
     }
     before_ = desk_.listening();
     kind_ = request.kind;
-    return prepare(request).and_then([&]() -> RadioStatus {
+    preparing_ = request.band;
+    return prepare().and_then([&]() -> RadioStatus {
         job_ = jobs_.make(request);
         if (job_ == nullptr) {
             static_cast<void>(desk_.restore(*before_));
@@ -64,7 +67,7 @@ RadioStatus ScanRunner::start(const ScanRequest& request)
     });
 }
 
-// uses-cert: stamp GOLD 32DB-286E-A7A1-D244
+// uses-cert: stamp GOLD 0475-BCB5-2644-18D2
 RadioStatus ScanRunner::advance()
 {
     if (job_ == nullptr) {
@@ -77,7 +80,7 @@ RadioStatus ScanRunner::advance()
     return {};
 }
 
-// uses-cert: stamp GOLD 1B15-4565-4073-98BB
+// uses-cert: stamp GOLD 20EC-DD14-CDCA-4BF9
 void ScanRunner::cancel()
 {
     if (job_ == nullptr) {
@@ -87,7 +90,7 @@ void ScanRunner::cancel()
     conclude(ScanStep::Failed);
 }
 
-// uses-cert: stamp GOLD 78CD-9BA7-B2A1-6F51
+// uses-cert: stamp GOLD EB72-6704-5F43-D84D
 void ScanRunner::discard()
 {
     if (job_ == nullptr) {
@@ -99,7 +102,7 @@ void ScanRunner::discard()
     conclude(ScanStep::Failed);
 }
 
-// uses-cert: stamp GOLD 1334-F1D4-565B-5440
+// uses-cert: stamp GOLD 049A-A97D-843E-456A
 void ScanRunner::drop()
 {
     if (job_ != nullptr) {
@@ -108,22 +111,26 @@ void ScanRunner::drop()
     }
 }
 
-// uses-cert: stamp GOLD 2615-3847-F72E-84D7
+// uses-cert: stamp GOLD 66FB-67D8-BA0E-076D
 ScanActivity ScanRunner::activity() const noexcept
 {
     return job_ == nullptr ? ScanActivity::Idle : ScanActivity::Running;
 }
 
-// uses-cert: stamp GOLD EB56-18E4-AFBB-0E83
-RadioStatus ScanRunner::prepare(const ScanRequest& request)
+// uses-cert: stamp GOLD 55F6-912F-D50D-4C7E
+RadioStatus ScanRunner::prepare()
 {
-    if (request.band == Band::Dab) {
+    if (!preparing_) {
+        return {};
+    }
+    const Band band = *std::exchange(preparing_, std::nullopt);
+    if (band == Band::Dab) {
         return context_.radio.band.ensureDabPlan();
     }
     return context_.radio.band.ensure(Band::Fm);
 }
 
-// uses-cert: stamp GOLD 1373-E221-8B96-EEB3
+// uses-cert: stamp GOLD 72DC-AE2C-717B-7486
 void ScanRunner::conclude(ScanStep step)
 {
     const ScanOutcome outcome = outcomeOf(step, job_->tally());
@@ -133,7 +140,7 @@ void ScanRunner::conclude(ScanStep step)
     context_.box.finish(outcome);
 }
 
-// uses-cert: stamp GOLD FBC6-1C07-5D4E-0E93
+// uses-cert: stamp GOLD A422-5349-DB0F-09D4
 void ScanRunner::giveBack(const ScanOutcome& outcome)
 {
     if (!before_) {
