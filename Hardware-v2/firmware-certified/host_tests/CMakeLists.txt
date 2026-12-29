@@ -1874,6 +1874,13 @@ target_link_libraries(property_settings_tests
   PRIVATE radio_core GTest::gtest_main)
 add_test(NAME property_settings_tests COMMAND property_settings_tests)
 
+add_executable(fm_acf_settings_tests
+  radio_core/fm_acf_settings_tests.cpp)
+target_include_directories(fm_acf_settings_tests PRIVATE radio_core)
+target_link_libraries(fm_acf_settings_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_acf_settings_tests COMMAND fm_acf_settings_tests)
+
 add_executable(post_boot_tests
   radio_core/post_boot_plan_tests.cpp
   radio_core/post_boot_varactor_tests.cpp
