@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF60-0E4F-09FD-CCCC
+// uses-cert: stamp-file GOLD 959E-BD44-83B7-9A84
 /// @file
 /// The DAB varactor line the chip is given after each boot (0x1710 and
 /// 0x1711), and where it is kept.
@@ -17,7 +17,7 @@
 namespace radio {
 
 /// VARM and VARB that give a capacitor of the chip on the whole Band III.
-// uses-cert: stamp GOLD 9D0C-7ED9-52A7-B29A
+// uses-cert: stamp GOLD CEF2-BFCA-3E45-D4F2
 class VaractorLine {
 public:
     /// OutOfLimits unless the line gives kVaractorMin to kVaractorMax from
@@ -25,7 +25,7 @@ public:
     [[nodiscard]] static std::expected<VaractorLine, CurveError> make(
         VaractorCodes codes) noexcept;
 
-    /// The DAB row of AN851 (kDabFrontEndSlope, kDabFrontEndIntercept).
+    /// The DAB factory line (kDabFrontEndSlope, kDabFrontEndIntercept).
     [[nodiscard]] static VaractorLine factory() noexcept;
 
     /// The codes.

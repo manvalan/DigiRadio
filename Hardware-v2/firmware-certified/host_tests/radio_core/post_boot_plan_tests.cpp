@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CEEC-B191-8FB7-8DCB
+// uses-cert: stamp-file GOLD B372-14F6-85F3-C80E
 /// @file
 /// Host tests of the exact SET_PROPERTY bytes of each band.
 
@@ -97,9 +97,9 @@ TEST(PostBootPlan, DabSetsThePeriodsOfTheServiceList)
               radio_test::kListPeriod);
 }
 
-/// Characterization before the curve (Q11): DAB gets the AN851 row.
-// uses-cert: stamp GOLD 6A76-03DD-4F96-BDDE
-TEST(PostBootPlan, DabGetsTheVaractorRowOfToday)
+/// Before any curve DAB gets the factory line, board 1 on 29/12 (C5).
+// uses-cert: stamp GOLD 1A96-927F-A222-6749
+TEST(PostBootPlan, DabGetsTheFactoryLine)
 {
     EXPECT_EQ(propertyAfter(radio::Band::Dab, radio_test::kFrontEndSlopeId),
               radio_test::kDabSlopeToday);

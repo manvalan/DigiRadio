@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF2D-709B-6DB2-324D
+// uses-cert: stamp-file GOLD B7D1-BD2A-A6D6-E0A0
 /// @file
 /// Identifiers and values of the Si4684 properties. The values come from
 /// the legacy driver (Si4684Driver.cpp, function configureAfterBoot).
@@ -171,11 +171,19 @@ constexpr std::uint16_t kDabListPeriod = 10;
 constexpr std::array<std::uint16_t, 7> kDabSettingValues = {
     0x0064, 0x0000, 0x0080, kDabListPeriod, kDabListPeriod, 0x0000, 0x0002};
 
-/// Varactor network codes of AN851, FM row and DAB row.
+/// Varactor network codes of AN851, FM row.
 constexpr std::uint16_t kFmFrontEndSlope = 0xEDB5;
 constexpr std::uint16_t kFmFrontEndIntercept = 0x01E3;
-constexpr std::uint16_t kDabFrontEndSlope = 0xF8A9;
-constexpr std::uint16_t kDabFrontEndIntercept = 0x01C6;
+
+/// DAB factory line: VARM -653 (0xFD73), VARB 160 (0x00A0), 46 at 5A and 4
+/// at 13F. It is the curve of board 1 on 29/12/2026 (Architetto, C5),
+/// channels 6D, 10C, 10D and 12A, bests 37, 25, 15 and 13, residuals 0.8,
+/// -4.3, 4.6 and 0.8 steps, the free line: it fits the band. Source:
+/// misure/tarature-29-12/22-antenna-final.json in
+/// /mnt/project-files/firmware-certified. It was the DAB row of AN851,
+/// VARM -1879 (0xF8A9) and VARB 454 (0x01C6), which gave 125 at 5A.
+constexpr std::uint16_t kDabFrontEndSlope = 0xFD73;
+constexpr std::uint16_t kDabFrontEndIntercept = 0x00A0;
 
 /// Bit 0 VHFSW of FM_TUNE_FE_CFG and DAB_TUNE_FE_CFG (0x1712). In the
 /// words of the datasheet: "VHFSW sets the open or closed state for the

@@ -37,12 +37,12 @@ std::int16_t codeAt(std::span<const std::uint8_t> bytes,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8E5F-5CCC-08A0-2B21
+// uses-cert: stamp GOLD 2221-FCE7-B553-C92E
 VaractorLine::VaractorLine(VaractorCodes codes) noexcept : codes_(codes)
 {
 }
 
-// uses-cert: stamp GOLD 8E0A-C9A3-5417-7984
+// uses-cert: stamp GOLD 37BC-0AB9-784D-7F65
 std::expected<VaractorLine, CurveError> VaractorLine::make(
     VaractorCodes codes) noexcept
 {
@@ -52,7 +52,7 @@ std::expected<VaractorLine, CurveError> VaractorLine::make(
     return VaractorLine{codes};
 }
 
-// uses-cert: stamp GOLD D209-9C05-A971-4825
+// uses-cert: stamp GOLD A915-03FE-6A30-96F9
 VaractorLine VaractorLine::factory() noexcept
 {
     return VaractorLine{
@@ -60,7 +60,7 @@ VaractorLine VaractorLine::factory() noexcept
          std::bit_cast<std::int16_t>(kDabFrontEndIntercept)}};
 }
 
-// uses-cert: stamp GOLD 1863-8158-4A8D-4007
+// uses-cert: stamp GOLD 80CD-F403-5A6C-8A1C
 VaractorCodes VaractorLine::codes() const noexcept
 {
     return codes_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A693-DB4E-F2D5-FBB3
+// uses-cert: stamp-file GOLD 086E-70F8-E04E-BE28
 /// @file
 /// Host tests of the antenna curve on what board 1 measured on 29/12
 /// (plan curva-antenna-correzioni: C1, and the plateau of C5).
@@ -14,6 +14,7 @@
 #include "curve_board1_constants.hpp"
 #include "curve_points.hpp"
 #include "radio/curve_math.hpp"
+#include "radio/varactor_line.hpp"
 
 namespace {
 
@@ -79,4 +80,13 @@ TEST(Board1On29December, GivesItsFreeLine)
     ASSERT_TRUE(fit.has_value());
     EXPECT_EQ(fit->codes, line);
     EXPECT_EQ(fit->kind, radio::CurveKind::Line);
+}
+
+/// The factory line is the line of board 1 on 29/12 (C5).
+// uses-cert: stamp GOLD 8491-6B8F-1F9F-6B5E
+TEST(Board1On29December, IsTheFactoryLine)
+{
+    const auto fit = radio::proposeLine(pointsOf29December());
+    ASSERT_TRUE(fit.has_value());
+    EXPECT_EQ(fit->codes, radio::VaractorLine::factory().codes());
 }

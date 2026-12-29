@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B2C-EF44-1A94-275B
+// uses-cert: stamp-file GOLD AE96-2B01-9AEC-D583
 /// @file
 /// Host tests of the DAB varactor line, its record and its choice.
 
@@ -34,9 +34,9 @@ std::array<std::uint8_t, radio_test::kBoardRecord.size()> boardBytes()
 
 }  // namespace
 
-/// The factory line is the DAB row of AN851 and fits the band.
-// uses-cert: stamp GOLD 043E-37D0-2427-391D
-TEST(VaractorLine, FactoryIsTheRowOfAn851)
+/// The factory line is the curve of board 1 on 29/12 and fits the band.
+// uses-cert: stamp GOLD 9151-C0E8-F5E7-D32D
+TEST(VaractorLine, FactoryIsTheLineOfBoard1)
 {
     const radio::VaractorCodes codes = radio::VaractorLine::factory().codes();
     EXPECT_EQ(codes.slope, radio_test::kFactorySlope);

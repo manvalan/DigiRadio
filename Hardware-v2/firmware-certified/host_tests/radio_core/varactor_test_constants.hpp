@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3427-6B77-86B8-C45A
+// uses-cert: stamp-file GOLD B0E3-FDAE-75F5-EEA7
 /// @file
 /// Lines and records of the varactor tests, written by hand from AN851
 /// (Fig. 18, p. 17) and not taken from the code under test.
@@ -9,10 +9,10 @@
 
 namespace radio_test {
 
-/// The DAB row of AN851: VARM -1879 (0xF8A9), VARB 454 (0x01C6). It gives
-/// 125 at 5A and 4 at 13F.
-constexpr std::int16_t kFactorySlope = -1879;
-constexpr std::int16_t kFactoryIntercept = 454;
+/// The DAB factory line, the curve of board 1 on 29/12 (C5): VARM -653
+/// (0xFD73), VARB 160 (0x00A0). It gives 46 at 5A and 4 at 13F.
+constexpr std::int16_t kFactorySlope = -653;
+constexpr std::int16_t kFactoryIntercept = 160;
 
 /// A line of board 1, 12 at 6D and 6 at 12A.
 constexpr std::int16_t kBoardSlope = -163;
