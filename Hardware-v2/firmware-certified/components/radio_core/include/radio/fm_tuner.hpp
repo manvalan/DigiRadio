@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14E0-4EF2-A1A2-F1CB
+// uses-cert: stamp-file GOLD F3B0-FCA9-E018-7D53
 /// @file
 /// Tunes the FM band and keeps the measure of the tuned channel.
 #pragma once
@@ -18,7 +18,7 @@ namespace radio {
 
 /// FM side of the chip. Needs the FM application booted: otherwise every
 /// command fails with NotBooted or WrongBand without using the bus.
-// uses-cert: stamp GOLD 58AA-6E13-1363-1243
+// uses-cert: stamp GOLD DE4A-C015-DAD0-AAC9
 class FmTuner {
 public:
     /// The collaborators must outlive the tuner.
@@ -44,8 +44,12 @@ private:
     [[nodiscard]] RadioStatus startTune(const FmFrequency& frequency,
                                         AntennaCapacitor capacitor);
 
-    /// Reads FM_RSQ_STATUS and keeps what it says.
+    /// Reads FM_RSQ_STATUS, then FM_ACF_STATUS, and keeps what they say.
+    /// Only a failure of the RSQ fails the measure.
     [[nodiscard]] RadioStatus measure(StcAck ack);
+
+    /// Reads FM_ACF_STATUS; empty when the chip or the bus fail.
+    [[nodiscard]] std::optional<FmAcfState> readAcf();
 
     TunerLink link_;
     std::optional<FmSignal> signal_;

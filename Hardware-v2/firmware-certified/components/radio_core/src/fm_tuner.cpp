@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C0CB-8AB4-9121-8BDF
+// uses-cert: stamp-file GOLD 943A-6920-D7DC-DB95
 /// @file
 /// The FM tuner.
 
@@ -10,7 +10,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD D968-7756-51DC-18F6
+// uses-cert: stamp GOLD 5715-D997-E3DE-F17D
 FmTuner::FmTuner(SiTransport& transport,
                  const IBootStatus& boot,
                  StcWaiter& stc) noexcept
@@ -18,7 +18,7 @@ FmTuner::FmTuner(SiTransport& transport,
 {
 }
 
-// uses-cert: stamp GOLD 0A6C-5BFA-0982-05BE
+// uses-cert: stamp GOLD C882-842A-F08B-896C
 RadioStatus FmTuner::tune(const FmFrequency& frequency,
                           AntennaCapacitor capacitor)
 {
@@ -28,7 +28,7 @@ RadioStatus FmTuner::tune(const FmFrequency& frequency,
         .and_then([&] { return measure(StcAck::Clear); });
 }
 
-// uses-cert: stamp GOLD 693D-0CC9-D474-94C0
+// uses-cert: stamp GOLD C3BB-6169-DBBF-EE90
 RadioStatus FmTuner::refresh()
 {
     signal_.reset();
@@ -37,13 +37,13 @@ RadioStatus FmTuner::refresh()
     });
 }
 
-// uses-cert: stamp GOLD 285B-596B-0737-F519
+// uses-cert: stamp GOLD 9ADC-EECD-832E-5E7A
 std::optional<FmSignal> FmTuner::signal() const noexcept
 {
     return signal_;
 }
 
-// uses-cert: stamp GOLD AC00-3FC5-2F45-424C
+// uses-cert: stamp GOLD D3E6-C878-5C01-49E5
 RadioStatus FmTuner::startTune(const FmFrequency& frequency,
                                AntennaCapacitor capacitor)
 {
@@ -52,13 +52,28 @@ RadioStatus FmTuner::startTune(const FmFrequency& frequency,
         .and_then([&] { return link_.waitStc(kFmStcTimeout); });
 }
 
-// uses-cert: stamp GOLD 7CF0-FF6E-D996-7FEE
+// uses-cert: stamp GOLD A7C4-A162-A4C5-ECDB
 RadioStatus FmTuner::measure(StcAck ack)
 {
     std::array<std::uint8_t, kFmRsqReplyBytes> buffer{};
     return link_.query(fmRsqStatus(ack), buffer)
         .and_then(parseFmRsq)
-        .transform([&](const FmSignal& read) { signal_ = read; });
+        .transform([&](FmSignal read) {
+            read.acf = readAcf();
+            signal_ = read;
+        });
+}
+
+// uses-cert: stamp GOLD A95C-8147-098B-E6E3
+std::optional<FmAcfState> FmTuner::readAcf()
+{
+    std::array<std::uint8_t, kFmAcfReplyBytes> buffer{};
+    const auto state =
+        link_.query(fmAcfStatus(), buffer).and_then(parseFmAcf);
+    if (!state) {
+        return std::nullopt;
+    }
+    return *state;
 }
 
 }  // namespace radio

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 757B-0466-729C-6DBE
+// uses-cert: stamp-file GOLD D7FF-58DA-2813-B1FC
 /// @file
 /// Values that the radio service tests expect. Every byte is synthetic.
 #pragma once
@@ -12,6 +12,7 @@ namespace radio_test {
 /// Opcodes of the tuner commands, from AN649.
 constexpr std::uint8_t kSeenFmTune = 0x30;
 constexpr std::uint8_t kSeenFmRsq = 0x32;
+constexpr std::uint8_t kSeenFmAcf = 0x33;
 constexpr std::uint8_t kSeenFmRds = 0x34;
 
 /// FM_RDS_STATUS with one group of PI 0x5204 left to read.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 22C3-0D19-0E9C-3CEE
+// uses-cert: stamp-file GOLD A113-9FB6-0C3D-1923
 /// @file
 /// FM_ACF_STATUS replies of the tests and the values they carry, written
 /// by hand from AN649 Rev. 2.0 pp. 33-35 as quoted by the research notes
@@ -81,5 +81,9 @@ constexpr std::array<std::uint8_t, kAcfReplyLength> kAcfBusyReply = {};
 /// ERR_CMD with CTS.
 constexpr std::array<std::uint8_t, kAcfReplyLength> kAcfRefusedReply = {
     0x00, 0xC0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+
+/// Transfers of a refresh up to the FM_RSQ_STATUS reply: the command,
+/// one CTS poll and the reply. The next one is the FM_ACF_STATUS command.
+constexpr std::size_t kRsqRefreshTransfers = 3;
 
 }  // namespace radio_test

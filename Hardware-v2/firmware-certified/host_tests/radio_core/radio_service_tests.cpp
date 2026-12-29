@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FCB0-7756-5C90-D84E
+// uses-cert: stamp-file GOLD BB1A-0234-ADFA-FAD3
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
@@ -219,7 +219,7 @@ TEST(RadioService, ADamagedPatchBlocksBothBands)
 }
 
 /// From cold, tuning FM boots FM first and then tunes.
-// uses-cert: stamp GOLD 91F6-0971-DA30-83E8
+// uses-cert: stamp GOLD AE52-F140-D838-7176
 TEST(RadioService, TuneFmFromColdBootsThenTunes)
 {
     ServiceRig rig;
@@ -228,7 +228,7 @@ TEST(RadioService, TuneFmFromColdBootsThenTunes)
     EXPECT_EQ(rig.opcodes(),
               then(bootOf(radio::Band::Fm),
                    {radio_test::kSeenFmRsq, radio_test::kSeenFmTune,
-                    radio_test::kSeenFmRsq}));
+                    radio_test::kSeenFmRsq, radio_test::kSeenFmAcf}));
     EXPECT_EQ(status.health.chip.band, radio::Band::Fm);
     ASSERT_TRUE(status.health.fm.has_value());
     EXPECT_EQ(status.health.fm->frequency,
