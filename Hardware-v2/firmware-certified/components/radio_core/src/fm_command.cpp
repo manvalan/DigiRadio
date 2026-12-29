@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D46-4914-AE11-61A4
+// uses-cert: stamp-file GOLD 2F84-4862-F805-A231
 /// @file
 /// Bytes of the FM commands.
 
@@ -44,6 +44,12 @@ SiCommand fmSeekStart(SeekWay way, SeekWrap wrap) noexcept
 SiCommand fmRsqCancel() noexcept
 {
     return withArg1(kOpFmRsqStatus, kFmRsqCancelBit);
+}
+
+// uses-cert: stamp GOLD 39C4-8467-141E-F650
+SiCommand fmAcfStatus() noexcept
+{
+    return withArg1(kOpFmAcfStatus, kNoArgument);
 }
 
 }  // namespace radio

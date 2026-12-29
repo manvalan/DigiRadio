@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAD1-0458-578A-E4B7
+// uses-cert: stamp-file GOLD 063A-5F06-1C73-08C4
 /// @file
 /// Numbers of the FM side of the Si4684 (Silicon Labs AN649).
 #pragma once
@@ -80,5 +80,47 @@ constexpr std::uint8_t kFmRsqBandLimitBit = 0x80;
 
 /// STATUS0 bit that says a tune or seek is complete (STCINT).
 constexpr std::uint8_t kStatusStcInt = 0x01;
+
+/// Opcode of FM_ACF_STATUS (AN649 Rev. 2.0 pp. 33-35). ARG1 stays 0: its
+/// D0 (ACFACK) would clear the ACF interrupts, which the reading leaves.
+constexpr std::uint8_t kOpFmAcfStatus = 0x33;
+
+/// Places of the FM_ACF_STATUS fields in the reply payload, which starts
+/// at RESP4: RESP5 CONV and STATE flags, RESP6 ATTN, RESP7 HIGHCUT, RESP8
+/// PILOT and STBLEND. RESP9 and RESP10 are reserved.
+constexpr std::size_t kFmAcfFlagsAt = 1;
+constexpr std::size_t kFmAcfAttenuationAt = 2;
+constexpr std::size_t kFmAcfHighCutAt = 3;
+constexpr std::size_t kFmAcfStereoAt = 4;
+
+/// Shortest FM_ACF_STATUS payload that can be read: up to STBLEND.
+constexpr std::size_t kFmAcfMinPayload = 5;
+
+/// Bytes of the whole payload, RESP4 to RESP10.
+constexpr std::size_t kFmAcfPayloadBytes = 7;
+
+/// RESP5: the CONV flags (D6-D4) say the function has reached its
+/// target, the STATE flags (D2-D0) that it acts. Each function keeps the
+/// place it has among the interrupts of RESP4 (blend D2, high cut D1,
+/// soft mute D0), three places higher for CONV.
+constexpr std::uint8_t kFmAcfBlendConvBit = 0x40;
+constexpr std::uint8_t kFmAcfHighCutConvBit = 0x20;
+constexpr std::uint8_t kFmAcfSoftMuteConvBit = 0x10;
+constexpr std::uint8_t kFmAcfBlendStateBit = 0x04;
+constexpr std::uint8_t kFmAcfHighCutStateBit = 0x02;
+constexpr std::uint8_t kFmAcfSoftMuteStateBit = 0x01;
+
+/// RESP6 D4:0: ATTN, the soft mute attenuation in dB (0 to 31).
+constexpr std::uint8_t kFmAcfAttenuationMask = 0x1F;
+
+/// RESP7: HIGHCUT in 100 Hz steps (kHighCutStep), 10 to 200, that is
+/// 1 kHz to 20 kHz.
+constexpr std::uint8_t kFmAcfHighCutMinSteps = 10;
+constexpr std::uint8_t kFmAcfHighCutMaxSteps = 200;
+
+/// RESP8: D7 PILOT, D6:0 STBLEND in percent (0 to 100).
+constexpr std::uint8_t kFmAcfPilotBit = 0x80;
+constexpr std::uint8_t kFmAcfSeparationMask = 0x7F;
+constexpr std::uint8_t kFmAcfSeparationMax = 100;
 
 }  // namespace radio
