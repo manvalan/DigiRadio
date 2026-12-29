@@ -1,0 +1,22 @@
+** Drc report for Digiradio.kicad_pcb **
+** Created on 2026-12-29T00:35:13 **
+** Report includes: Errors **
+
+** Found 1 DRC violations **
+[starved_thermal]: Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)
+    Local override; error
+    @(25.0500 mm, 99.9000 mm): Zone 'GNDPLANE' [GND] on F.Cu, B.Cu and 2 more, priority 0
+    @(31.0900 mm, 139.4450 mm): Pad 1 [GND] of C22 on F.Cu
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
