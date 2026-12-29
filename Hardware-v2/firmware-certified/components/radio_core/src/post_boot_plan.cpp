@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 324D-B3F7-2F93-9538
+// uses-cert: stamp-file GOLD 599A-8717-55FC-4747
 /// @file
 /// Properties the running application of each band is given.
 
@@ -7,7 +7,6 @@
 #include <array>
 #include <bit>
 #include <cstddef>
-#include <utility>
 
 #include "radio/audio_properties.hpp"
 #include "radio/dab_properties.hpp"
@@ -15,32 +14,20 @@
 #include "radio/front_end_properties.hpp"
 #include "radio/interrupt_properties.hpp"
 #include "radio/post_boot_constants.hpp"
+#include "radio/property_lists.hpp"
 
 namespace radio {
 
 namespace {
 
-/// The properties of first followed by those of second.
-template <std::size_t A, std::size_t B, std::size_t... I>
-// uses-cert: stamp GOLD BD48-3701-A2DD-286C
-constexpr std::array<Property, A + B> joined(
-    const std::array<Property, A>& first,
-    const std::array<Property, B>& second,
-    std::index_sequence<I...>) noexcept
-{
-    return {(I < A ? first[I] : second[I - A])...};
-}
-
 /// The three parts of the list of a band, in order.
 template <std::size_t A, std::size_t B, std::size_t C>
-// uses-cert: stamp GOLD 03AE-A52A-79F2-C913
+// uses-cert: stamp GOLD EA44-2EA9-B2C7-3CEC
 constexpr auto assembled(const std::array<Property, A>& head,
                          const std::array<Property, B>& band,
                          const std::array<Property, C>& tail) noexcept
 {
-    const auto start =
-        joined(head, band, std::make_index_sequence<A + B>{});
-    return joined(start, tail, std::make_index_sequence<A + B + C>{});
+    return joined(joined(head, band), tail);
 }
 
 /// Sent first for both bands: INTB on the end of a tune.
