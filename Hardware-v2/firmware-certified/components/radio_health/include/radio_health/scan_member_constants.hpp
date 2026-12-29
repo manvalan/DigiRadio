@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD 3499-F4B8-63CA-E520
+// uses-cert: stamp-file GOLD 2DD6-E764-AC70-19BB
 /// @file
 /// Names of the members and values of the "scan" object.
 #pragma once
 
 #include <array>
 #include <string_view>
+#include <utility>
+
+#include "radio/scan_types.hpp"
 
 namespace radio_health {
 
@@ -31,6 +34,10 @@ constexpr auto kScanStateNames = std::to_array<std::string_view>(
 
 /// Names of ScanKind, in order.
 constexpr auto kScanKindNames = std::to_array<std::string_view>(
-    {"seek", "find", "full", "spectrum", "curve"});
+    {"seek", "find", "full", "spectrum", "curve", "crystal"});
+
+static_assert(kScanKindNames.size() ==
+                  std::to_underlying(radio::ScanKind::Crystal) + 1,
+              "every ScanKind needs exactly one name");
 
 }  // namespace radio_health

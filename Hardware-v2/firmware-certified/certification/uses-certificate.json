@@ -28,7 +28,7 @@
       "gold": 5059
     },
     "function": {
-      "gold": 20073
+      "gold": 20074
     }
   },
   "failures": {},
@@ -344194,11 +344194,11 @@
       "language": "cpp",
       "lines": [
         2,
-        36
+        43
       ],
-      "sha256": "3282c671de4585e94b2dc0b3696d5a22fb9ebc4ae9f2f80a21ad8243530a5430",
+      "sha256": "6bc1a023c521cf37ffe8ecb9c4b206c46a03941cac377109ba3982c8cee5bcbb",
       "metrics": {
-        "length_lines": 35,
+        "length_lines": 42,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -344209,7 +344209,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3499-F4B8-63CA-E520",
+      "stamp": "2DD6-E764-AC70-19BB",
       "children": []
     },
     {
@@ -828765,11 +828765,11 @@
       "language": "cpp",
       "lines": [
         2,
-        104
+        115
       ],
-      "sha256": "72aac3095b09d8001c964659a81b0b51efda1a0b58a74799367951000c6e1f00",
+      "sha256": "205bd31822d748a6ecddd82f540a85867755415b17bfe6ed092ebed80276d18d",
       "metrics": {
-        "length_lines": 97,
+        "length_lines": 108,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -828780,7 +828780,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "34DA-EE04-2C42-AC3D",
+      "stamp": "2B92-0A66-9407-D77C",
       "children": [
         {
           "kind": "class",
@@ -828950,12 +828950,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST(ScanHealthSection,namesACrystalJob)",
+          "path": "host_tests/radio_health/scan_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            97
+          ],
+          "sha256": "5292674ccb18d9234bcb4396c5a1741b46dc3317013871a1393429ba955cbfb3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "98CF-BC59-B1B4-68A7",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(ScanHealthSection,theWorstCaseFitsTheQuotaOfASection)",
           "path": "host_tests/radio_health/scan_health_section_tests.cpp",
           "language": "cpp",
           "lines": [
-            91,
-            102
+            102,
+            113
           ],
           "sha256": "1f121e04de6738150593ce26f77632a0ddec5dcd3b89bc23ea83f138d7898b35",
           "metrics": {
@@ -944113,5 +944148,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "462F-76E5-6274-42CE"
+  "certificate_id": "93EF-F95C-76F5-B152"
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34DA-EE04-2C42-AC3D
+// uses-cert: stamp-file GOLD 2B92-0A66-9407-D77C
 /// @file
 /// Host tests of the scan section of the health card.
 
@@ -83,6 +83,18 @@ TEST(ScanHealthSection, namesABandThatDidNotBoot)
     EXPECT_EQ(rig.section.renderValue()->text(),
               R"({"state":"failed","kind":"curve","ms":0,"complete":true,)"
               R"("fault":{"khz":0,"cmd":0,"error":"image_corrupt"}})");
+}
+
+/// A crystal job has its name too: the table of the kinds has one for each.
+// uses-cert: stamp GOLD 98CF-BC59-B1B4-68A7
+TEST(ScanHealthSection, namesACrystalJob)
+{
+    Rig rig;
+    rig.box.begin({.kind = radio::ScanKind::Crystal});
+    rig.box.finish({});
+
+    EXPECT_EQ(rig.section.renderValue()->text(),
+              R"({"state":"done","kind":"crystal","ms":0,"complete":true})");
 }
 
 /// The longest value: the longest names, numbers of the most digits and
