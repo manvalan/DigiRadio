@@ -1,8 +1,8 @@
 # DigiRadio v2: firmware and DSP
 
 The v2 board files (KiCad project, schematic PDF, 3D model, BOM, case)
-moved to [`../Hardware/final/v2/`](../Hardware/final/v2/). The board in
-design is in [`../Hardware/experimental/v2/`](../Hardware/experimental/v2/).
+moved to [`../Hardware/final/v2/`](../Hardware/final/v2/). The v2.1 board in
+design is in [`../Hardware/final/v2/v2.1/`](../Hardware/final/v2/v2.1/).
 
 This folder keeps what the build and the open pull requests still use
 here; it moves in a later step:

@@ -25,7 +25,7 @@
 >
 > | Version | State | Where |
 > |---------|-------|-------|
-> | **v2.1** | Next board revision, KiCad project in design | [`Hardware/experimental/v2/2.1/`](Hardware/experimental/v2/2.1/) |
+> | **v2.1** | Next board revision, KiCad project in design | [`Hardware/final/v2/v2.1/`](Hardware/final/v2/v2.1/) |
 > | **v2** | Boards built and running | [`Hardware/final/v2/`](Hardware/final/v2/) (firmware in [`Hardware-v2/`](Hardware-v2/)) |
 > | **v1** | First board (ESP32-S3, ADAU1701, FSC-BT1035) | [`Hardware/final/v1/`](Hardware/final/v1/), firmware on branch [`v1`](https://github.com/manvalan/DigiRadio/tree/v1) |
 >
@@ -107,9 +107,9 @@ feeds v2.1:
 
 ## Hardware v2.1 (in design)
 
-The next revision is in [`Hardware/experimental/v2/2.1/board/kicad/`](Hardware/experimental/v2/2.1/board/kicad/)
+The next revision is in [`Hardware/final/v2/v2.1/board/kicad/`](Hardware/final/v2/v2.1/board/kicad/)
 (KiCad project; backups taken before each change are in
-[`Hardware/experimental/v2/2.1/board/backup/`](Hardware/experimental/v2/2.1/board/backup/)). It is not ordered yet and
+[`Hardware/final/v2/v2.1/board/backup/`](Hardware/final/v2/v2.1/board/backup/)). It is not ordered yet and
 will change.
 
 What is already in the v2.1 project:
@@ -186,8 +186,8 @@ DigiRadio/
 │   │   ├── doc/           Schematic PDF, images, bring-up notes
 │   │   ├── 3d/            STEP model
 │   │   ├── produzione/bom BOM builder and part equivalents
-│   │   └── case/          3D-printed case (3MF, STL, STEP, photos)
-│   ├── experimental/v2/2.1/board/  v2.1 in design (kicad/, backup/)
+│   │   ├── case/          3D-printed case (3MF, STL, STEP, photos)
+│   │   └── v2.1/board/    v2.1 in design (kicad/, backup/)
 │   └── DATASHEET/         Datasheets
 ├── Hardware-v2/           v2 firmware and DSP (moved in a later step)
 │   ├── dsp/               ADAU1452 SigmaStudio+ project, exports, self-boot image
