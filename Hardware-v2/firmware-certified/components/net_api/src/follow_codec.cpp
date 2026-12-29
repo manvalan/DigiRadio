@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F513-2679-95E1-8DB9
+// uses-cert: stamp-file GOLD 47B2-FED1-084D-88BF
 /// @file
 /// The following and signal bodies of the app contract.
 
@@ -8,6 +8,8 @@
 #include <cstddef>
 
 #include "api/antcap_tokens.hpp"
+#include "api/fm_audio_keys.hpp"
+#include "api/follow_constants.hpp"
 #include "api/json_builder.hpp"
 #include "api/json_keys.hpp"
 #include "api/json_reader.hpp"
@@ -151,6 +153,35 @@ void addTune(JsonBuilder& body, const std::optional<LastTune>& tune)
                      static_cast<std::uint64_t>(tune->since.value()));
 }
 
+/// The members of the FM audio.
+// uses-cert: stamp GOLD CBC9-132A-E1BA-1CBE
+JsonBuilder fmAudioObject(const FmAudioView& audio)
+{
+    const double highCutKhz =
+        static_cast<double>(audio.highCut.value()) / kHertzPerKilohertz;
+    JsonBuilder object;
+    object.addBool(keys::kStereo,
+                   JsonBool{audio.mode == FmAudioMode::Stereo});
+    object.addSigned(keys::kSeparationPct, audio.separation.value());
+    object.addNumber(keys::kHighcutKhz,
+                     FormattedNumber{highCutKhz, NumberStyle::OneDecimal});
+    object.addSigned(keys::kSoftmuteDb, audio.softMute.value());
+    object.addBool(keys::kSettled,
+                   JsonBool{audio.settling == FmAudioSettling::Settled});
+    return object;
+}
+
+/// Adds the FM audio, null when there is none.
+// uses-cert: stamp GOLD FDD2-2BE7-74B0-4D59
+void addFmAudio(JsonBuilder& body, const std::optional<FmAudioView>& audio)
+{
+    if (!audio) {
+        body.addNull(keys::kFmAudio);
+        return;
+    }
+    body.addObject(keys::kFmAudio, fmAudioObject(*audio));
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD E08E-485E-DC38-98A1
@@ -176,7 +207,7 @@ std::string serializeAfStats(const AfStatsView& stats)
     return body.str();
 }
 
-// uses-cert: stamp GOLD 3CA1-46C5-9231-8E86
+// uses-cert: stamp GOLD 9EDA-8EEF-028F-4A67
 std::string serializeSignalQuality(const SignalQualityView& signal)
 {
     JsonBuilder body;
@@ -189,6 +220,7 @@ std::string serializeSignalQuality(const SignalQualityView& signal)
     body.addText(keys::kGrade, kGradeWords.at(static_cast<std::size_t>(
                                    signal.score.grade)));
     addTune(body, signal.tune);
+    addFmAudio(body, signal.fmAudio);
     return body.str();
 }
 

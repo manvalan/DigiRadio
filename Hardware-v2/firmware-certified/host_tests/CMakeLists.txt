@@ -3642,6 +3642,12 @@ target_link_libraries(signal_meter_adapter_tests
   PRIVATE radio_api GTest::gtest_main)
 add_test(NAME signal_meter_adapter_tests
   COMMAND signal_meter_adapter_tests)
+add_executable(fm_audio_adapter_tests
+  radio_api/fm_audio_adapter_tests.cpp)
+target_include_directories(fm_audio_adapter_tests PRIVATE radio_core)
+target_link_libraries(fm_audio_adapter_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME fm_audio_adapter_tests COMMAND fm_audio_adapter_tests)
 add_executable(slide_store_adapter_tests
   radio_api/slide_store_adapter_tests.cpp)
 target_link_libraries(slide_store_adapter_tests

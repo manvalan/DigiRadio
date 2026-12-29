@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DFDE-A53C-92B1-0EB3
+// uses-cert: stamp-file GOLD 51AE-910A-D089-211A
 /// @file
 /// The alternate frequency following and the signal quality as the HTTP
 /// layer sees them.
@@ -126,6 +126,27 @@ struct LastTune {
     core::Delay<core::ms> since{0};
 };
 
+/// Whether the FM audio is played in stereo.
+enum class FmAudioMode : std::uint8_t { Mono, Stereo };
+
+/// Whether soft mute, high cut and blend have reached their targets.
+enum class FmAudioSettling : std::uint8_t { Settling, Settled };
+
+/// What the tuner does to the FM audio of the tuned channel.
+// uses-cert: stamp GOLD 8CE1-8A0C-F4D1-DC31
+struct FmAudioView {
+    /// Stereo or mono.
+    FmAudioMode mode = FmAudioMode::Mono;
+    /// Stereo separation the blend leaves.
+    core::Ratio<core::percent> separation{0};
+    /// Audio cut-off of the high cut.
+    core::Frequency<core::Hz> highCut{0};
+    /// Attenuation of the soft mute.
+    core::Level<core::dB> softMute{0};
+    /// Whether every function has reached its target.
+    FmAudioSettling settling = FmAudioSettling::Settling;
+};
+
 /// The level of a signal and its noise ratio. The app requires both: a
 /// port gives them whenever it knows them.
 // uses-cert: stamp GOLD 9C14-1C71-85F5-157C
@@ -137,7 +158,7 @@ struct SignalLevels {
 };
 
 /// The quality of the signal last measured.
-// uses-cert: stamp GOLD 39AB-B4FE-2973-C8C0
+// uses-cert: stamp GOLD FF00-9924-8AB3-AA5D
 struct SignalQualityView {
     /// Band measured.
     TunerBand band = TunerBand::Fm;
@@ -151,6 +172,8 @@ struct SignalQualityView {
     SignalScore score{};
     /// The last tune; empty before any.
     std::optional<LastTune> tune{};
+    /// The FM audio; empty in DAB and when the tuner could not read it.
+    std::optional<FmAudioView> fmAudio{};
 };
 
 }  // namespace api
