@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D445-E44A-A805-B5A0
+// uses-cert: stamp-file GOLD 125A-D2B2-9763-DF85
 /// @file
 /// The stack the radio task needs for the DAB paths that read a full
 /// ensemble: the full DAB scan, the path of the panic of 27/12 (v0.14.1,
@@ -62,9 +62,26 @@ bool sweepOn(PaintedStack& stack, DabTaskRig& rig)
     return stack.host(sweep);
 }
 
+/// The child of the boot test: the first turn of the scan, the boot of DAB,
+/// runs on the stack, under a ceiling of its own.
+// uses-cert: stamp GOLD 4C6E-1370-3BC0-99A8
+[[noreturn]] void bootOnTheTaskStack()
+{
+    const auto rig = std::make_unique<DabTaskRig>();
+    const bool started = rig->call(
+        radio::command::StartScan{radio_shell_test::kFullDabScan});
+    std::function<void()> boot = [&rig] { rig->task.step(); };
+    PaintedStack stack{kHostRadioStack};
+    const bool ran = started && stack.host(boot) && rig->scanning();
+    if (!ran) {
+        endUnfinished();
+    }
+    endWithin(stack, radio_shell_test::kScanBootStackCeiling);
+}
+
 /// The child of the scan test: the real radio task scans on the stack.
 /// Its first turn, the boot of DAB, runs before: the ceiling is that of
-/// the sweep, and the boot was never measured here (K5 bounds it).
+/// the sweep, and the boot has its own test (bootOnTheTaskStack).
 // uses-cert: stamp GOLD 4D70-D0D0-F7C9-ABCF
 [[noreturn]] void scanOnTheTaskStack()
 {
@@ -147,6 +164,13 @@ protected:
         GTEST_FLAG_SET(death_test_style, "threadsafe");
     }
 };
+
+// uses-cert: stamp GOLD 4F63-9053-249D-DA1D
+TEST_F(RadioTaskStackDeathTest, TheBootOfAScanStaysUnderItsCeiling)
+{
+    EXPECT_EXIT(bootOnTheTaskStack(), testing::ExitedWithCode(EXIT_SUCCESS),
+                "used");
+}
 
 // uses-cert: stamp GOLD 1FD4-4B6A-4450-6543
 TEST_F(RadioTaskStackDeathTest, AFullDabScanStaysUnderItsCeiling)

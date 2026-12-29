@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C852-E521-6F31-CD3E
+// uses-cert: stamp-file GOLD 18DC-2B50-C902-0252
 /// @file
 /// Values of the stack tests of the radio task.
 #pragma once
@@ -34,6 +34,13 @@ constexpr std::size_t kHostRadioStack = 16384;
 /// compiler or level measures other frames: set it again from a
 /// measurement there.
 constexpr std::size_t kScanStackCeiling = 10240;
+
+/// The stack the first turn of a full DAB scan may use on the host thread:
+/// the boot of DAB and the plan that follow the StartScan (PR 374). A host
+/// measure, as above: 10 648 B (Verifica 3, 29/12), about 1 KB deeper than
+/// the sweep, so it has a ceiling of its own; 12 KB is the round size
+/// above it. On the board K5 bounds the boot on the frames of the ELF.
+constexpr std::size_t kScanBootStackCeiling = 12288;
 
 /// The stack the desk of the DAB following may use to play a service of a
 /// full ensemble whose list is loaded, measured as above: 6 600 B with the
