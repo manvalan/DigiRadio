@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2AB-CABD-9E4F-0C68
+// uses-cert: stamp-file GOLD 6C0A-664B-4EF2-7079
 /// @file
 /// Host tests of the silence of a scan and of what comes back after it.
 
@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <span>
 
+#include "boot_test_constants.hpp"
 #include "fake_dab_band.hpp"
 #include "scan_service_rig.hpp"
 
@@ -14,12 +15,15 @@ namespace {
 
 constexpr radio::ScanRequest kFull{.kind = radio::ScanKind::Full};
 constexpr radio::ScanRequest kSeek{.kind = radio::ScanKind::Seek};
+constexpr radio::ScanRequest kDabFull{.kind = radio::ScanKind::Full,
+                                      .band = radio::Band::Dab};
 
 /// A rig that listens to the middle station.
-// uses-cert: stamp GOLD 86E3-763B-5499-B9F2
+// uses-cert: stamp GOLD 2F88-D28A-8A31-A923
 struct Rig : radio_test::ScanServiceRig {
-    // uses-cert: stamp GOLD 7D0C-3858-2183-1102
-    Rig()
+    // uses-cert: stamp GOLD 7663-75E3-1E4D-61E2
+    explicit Rig(radio_test::StoreSetup setup = radio_test::StoreSetup::Good)
+        : ScanServiceRig(setup)
     {
         base.chip.replies().air().dab = &dab;
         band.air(radio_test::kLowStation);
@@ -36,6 +40,14 @@ struct Rig : radio_test::ScanServiceRig {
     bool silencedAndGaveBack() const
     {
         return radio_test::mutedThenUnmuted(band, atBoot);
+    }
+
+    /// The chip boots (POWER_UP) since the rig was made.
+    // uses-cert: stamp GOLD 2422-7033-CABB-A59F
+    std::size_t boots() const
+    {
+        return static_cast<std::size_t>(std::ranges::count(
+            base.opcodes(), radio_test::kSeenPowerUp));
     }
 
     /// Values written by the boot.
@@ -129,6 +141,132 @@ TEST(ScanRestore, staysOnTheStationAFindFinds)
     ASSERT_TRUE(rig.report().tally.match.has_value());
     EXPECT_EQ(rig.band.tuned(), radio_test::kHighStation);
     EXPECT_EQ(rig.base.service.publications().selfTunes, 1U);
+}
+
+/// A scan on the other band answers before the chip changes band: the
+/// first turn boots DAB, not the start (the 409 timeout of the curve).
+// uses-cert: stamp GOLD 6212-6F0A-541B-D39C
+TEST(ScanPrepare, startsBeforeTheBandChanges)
+{
+    Rig rig;
+    const std::size_t before = rig.boots();
+    ASSERT_TRUE(rig.start(kDabFull));
+    EXPECT_EQ(rig.boots(), before);
+    EXPECT_EQ(rig.base.service.health().chip.band, radio::Band::Fm);
+    EXPECT_EQ(rig.base.service.scanActivity(), radio::ScanActivity::Running);
+
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+
+    EXPECT_EQ(rig.boots(), before + 1);
+    EXPECT_EQ(rig.base.service.health().chip.band, radio::Band::Dab);
+}
+
+/// A band that does not boot ends the job as failed, and what played
+/// comes back.
+// uses-cert: stamp GOLD A4F2-0F19-D5A7-EF38
+TEST(ScanPrepare, aFailedBandChangeFailsAndGivesBack)
+{
+    Rig rig{radio_test::StoreSetup::BadDab};
+    ASSERT_TRUE(rig.start(kDabFull));
+
+    rig.runToEnd();
+
+    EXPECT_EQ(rig.report().state, radio::ScanState::Failed);
+    EXPECT_EQ(rig.base.service.health().chip.band, radio::Band::Fm);
+    EXPECT_EQ(rig.band.tuned(), radio_test::kMidStation);
+    EXPECT_EQ(rig.base.service.publications().selfTunes, 1U);
+}
+
+/// A cancel before the first turn ends the job without a band change and
+/// gives back what played.
+// uses-cert: stamp GOLD 73CA-918F-F28A-58A6
+TEST(ScanPrepare, aCancelWhilePreparingGivesBack)
+{
+    Rig rig;
+    const std::size_t before = rig.boots();
+    ASSERT_TRUE(rig.start(kDabFull));
+
+    static_cast<void>(rig.give(radio::command::CancelScan{}));
+    rig.runToEnd();
+
+    EXPECT_EQ(rig.report().state, radio::ScanState::Failed);
+    EXPECT_EQ(rig.boots(), before);
+    EXPECT_EQ(rig.band.tuned(), radio_test::kMidStation);
+    EXPECT_EQ(rig.base.service.publications().selfTunes, 1U);
+}
+
+/// A tune of the user while preparing takes over: no band change after.
+// uses-cert: stamp GOLD 6509-85A0-BF03-15EF
+TEST(ScanPrepare, aTuneWhilePreparingTakesOver)
+{
+    Rig rig;
+    const std::size_t before = rig.boots();
+    ASSERT_TRUE(rig.start(kDabFull));
+    const auto low = radio::FmFrequency::make(
+        core::Frequency<core::kHz>{radio_test::kLowStationKhz});
+
+    ASSERT_TRUE(rig.give(radio::command::TuneFm{
+                             *low, radio::TuneOrigin::Person})
+                    .outcome);
+    rig.runToEnd();
+
+    EXPECT_EQ(rig.report().state, radio::ScanState::Failed);
+    EXPECT_EQ(rig.boots(), before);
+    EXPECT_EQ(rig.band.tuned(), radio_test::kLowStation);
+}
+
+/// The analog side going off while preparing (update, standby,
+/// switch-off) drops the job, and nothing boots DAB when it is back.
+// uses-cert: stamp GOLD 68C9-560B-C7D3-8395
+TEST(ScanPrepare, thePowerGoingOffWhilePreparingDropsIt)
+{
+    Rig rig;
+    const std::size_t before = rig.boots();
+    ASSERT_TRUE(rig.start(kDabFull));
+    rig.base.seams.analog.on = false;
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+    EXPECT_EQ(rig.base.service.scanActivity(), radio::ScanActivity::Idle);
+    EXPECT_EQ(rig.report().state, radio::ScanState::Failed);
+
+    rig.base.seams.analog.on = true;
+    rig.base.seams.analog.cycles = rig.base.seams.analog.cycles.next();
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+
+    EXPECT_EQ(rig.base.service.scanActivity(), radio::ScanActivity::Idle);
+    EXPECT_EQ(rig.boots(), before);
+}
+
+/// A switch-off of the radio while preparing drops the job.
+// uses-cert: stamp GOLD FDB0-80E6-3BC1-D510
+TEST(ScanPrepare, aShutdownWhilePreparingDropsIt)
+{
+    Rig rig;
+    const std::size_t before = rig.boots();
+    ASSERT_TRUE(rig.start(kDabFull));
+
+    static_cast<void>(rig.give(radio::command::Shutdown{}));
+    rig.runToEnd();
+
+    EXPECT_EQ(rig.report().state, radio::ScanState::Failed);
+    EXPECT_EQ(rig.boots(), before);
+}
+
+/// A seek on FM changes no band: its first seek goes out in its first
+/// turn, as before.
+// uses-cert: stamp GOLD 9352-3D93-5DFD-21D4
+TEST(ScanPrepare, aSeekOnFmSeeksInItsFirstTurn)
+{
+    Rig rig;
+    const auto seeks = [&] {
+        return std::ranges::count(rig.base.opcodes(),
+                                  radio_test::kBandSeekOp);
+    };
+    ASSERT_TRUE(rig.start(kSeek));
+    EXPECT_EQ(seeks(), 0);
+
+    static_cast<void>(rig.give(radio::command::AdvanceScan{}));
+
+    EXPECT_EQ(seeks(), 1);
 }
 
 }  // namespace

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3CA-17B9-98B9-BA82
+// uses-cert: stamp-file GOLD 600E-BD38-3E76-B4E3
 /// @file
 /// The runner of the long operations.
 
@@ -35,7 +35,7 @@ bool staysOnTheMatch(const ScanOutcome& outcome, ScanKind kind) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 681F-D984-03C9-5B3A
+// uses-cert: stamp GOLD F0A8-840E-57E1-C915
 ScanRunner::ScanRunner(const ScanContext& context,
                        IScanJobFactory& jobs) noexcept
     : context_(context),
@@ -44,34 +44,30 @@ ScanRunner::ScanRunner(const ScanContext& context,
 {
 }
 
-// uses-cert: stamp GOLD E4C3-738B-FE35-F3DD
+// uses-cert: stamp GOLD BE84-7410-82AB-3A4D
 RadioStatus ScanRunner::start(const ScanRequest& request)
 {
     if (job_ != nullptr) {
         return std::unexpected(RadioError::Busy);
     }
-    before_ = desk_.listening();
-    kind_ = request.kind;
-    preparing_ = request.band;
-    return prepare().and_then([&]() -> RadioStatus {
-        job_ = jobs_.make(request);
-        if (job_ == nullptr) {
-            static_cast<void>(desk_.restore(*before_));
-            return std::unexpected(RadioError::BadArgument);
-        }
-        if (kind_ != ScanKind::Seek) {
-            muteChip(context_.radio, AudioMute::Muted);
-        }
-        context_.box.begin(request);
-        return {};
-    });
+    job_ = jobs_.make(request);
+    if (job_ == nullptr) {
+        return std::unexpected(RadioError::BadArgument);
+    }
+    beginPreparing(request);
+    return {};
 }
 
-// uses-cert: stamp GOLD 0475-BCB5-2644-18D2
+// uses-cert: stamp GOLD 6E8C-0746-EA61-C9CC
 RadioStatus ScanRunner::advance()
 {
     if (job_ == nullptr) {
         return {};
+    }
+    const RadioStatus ready = prepare();
+    if (!ready) {
+        conclude(ScanStep::Failed);
+        return ready;
     }
     const ScanStep step = job_->step();
     if (step != ScanStep::Continue) {
@@ -80,7 +76,7 @@ RadioStatus ScanRunner::advance()
     return {};
 }
 
-// uses-cert: stamp GOLD 20EC-DD14-CDCA-4BF9
+// uses-cert: stamp GOLD 98E7-CC44-6425-9FE6
 void ScanRunner::cancel()
 {
     if (job_ == nullptr) {
@@ -90,7 +86,7 @@ void ScanRunner::cancel()
     conclude(ScanStep::Failed);
 }
 
-// uses-cert: stamp GOLD EB72-6704-5F43-D84D
+// uses-cert: stamp GOLD B8BF-B73F-07FC-3278
 void ScanRunner::discard()
 {
     if (job_ == nullptr) {
@@ -102,7 +98,7 @@ void ScanRunner::discard()
     conclude(ScanStep::Failed);
 }
 
-// uses-cert: stamp GOLD 049A-A97D-843E-456A
+// uses-cert: stamp GOLD 18E0-465C-200E-5C8E
 void ScanRunner::drop()
 {
     if (job_ != nullptr) {
@@ -111,36 +107,52 @@ void ScanRunner::drop()
     }
 }
 
-// uses-cert: stamp GOLD 66FB-67D8-BA0E-076D
+// uses-cert: stamp GOLD 185E-6699-8361-A560
 ScanActivity ScanRunner::activity() const noexcept
 {
     return job_ == nullptr ? ScanActivity::Idle : ScanActivity::Running;
 }
 
-// uses-cert: stamp GOLD 55F6-912F-D50D-4C7E
+// uses-cert: stamp GOLD 7121-59CF-8F02-A87C
+void ScanRunner::beginPreparing(const ScanRequest& request)
+{
+    before_ = desk_.listening();
+    kind_ = request.kind;
+    // The band boots in the first turn: a boot of DAB takes seconds, and
+    // the one who started the job is answered at once.
+    preparing_ = request.band;
+    context_.box.begin(request);
+}
+
+// uses-cert: stamp GOLD 44CB-5513-3B4E-FB4E
 RadioStatus ScanRunner::prepare()
 {
     if (!preparing_) {
         return {};
     }
     const Band band = *std::exchange(preparing_, std::nullopt);
-    if (band == Band::Dab) {
-        return context_.radio.band.ensureDabPlan();
+    const RadioStatus ready = band == Band::Dab
+                                  ? context_.radio.band.ensureDabPlan()
+                                  : context_.radio.band.ensure(Band::Fm);
+    if (ready && kind_ != ScanKind::Seek) {
+        // After the boot: a new chip forgets the mute.
+        muteChip(context_.radio, AudioMute::Muted);
     }
-    return context_.radio.band.ensure(Band::Fm);
+    return ready;
 }
 
-// uses-cert: stamp GOLD 72DC-AE2C-717B-7486
+// uses-cert: stamp GOLD 88D5-9882-67BE-A497
 void ScanRunner::conclude(ScanStep step)
 {
     const ScanOutcome outcome = outcomeOf(step, job_->tally());
     job_ = nullptr;
+    preparing_.reset();
     giveBack(outcome);
     // Published last: who waits for the end finds the radio back.
     context_.box.finish(outcome);
 }
 
-// uses-cert: stamp GOLD A422-5349-DB0F-09D4
+// uses-cert: stamp GOLD AEC1-11D2-99C1-5ECF
 void ScanRunner::giveBack(const ScanOutcome& outcome)
 {
     if (!before_) {

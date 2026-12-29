@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35F9-2A1D-54C5-6C3E
+// uses-cert: stamp-file GOLD 626C-23B2-890A-9678
 /// @file
 /// Runs one long operation at a time.
 #pragma once
@@ -16,18 +16,20 @@ namespace radio {
 /// Starts a job, gives it turns and ends it. Only for the radio task. A
 /// scan is silent; at its end what played comes back, unless a seek or a
 /// Find stopped on what it looked for.
-// uses-cert: stamp GOLD 9E68-2BE3-1A8B-AC73
+// uses-cert: stamp GOLD A100-20F5-3C20-EC2E
 class ScanRunner {
 public:
     /// Both must outlive the runner.
     ScanRunner(const ScanContext& context, IScanJobFactory& jobs) noexcept;
 
-    /// Boots the band and starts the job. Busy while one runs;
-    /// BadArgument when there is no job for the request.
+    /// Starts the job, Preparing: its band boots in the first turn. Busy
+    /// while one runs; BadArgument when there is no job for the request.
     [[nodiscard]] RadioStatus start(const ScanRequest& request);
 
-    /// Gives the job its next turn and ends it when it is over. Ok, with
-    /// nothing done, when none runs.
+    /// Gives the job its next turn and ends it when it is over; the first
+    /// turn boots the band and mutes the chip first. A band that does not
+    /// boot fails the job, gives back what played and answers the error.
+    /// Ok, with nothing done, when none runs.
     [[nodiscard]] RadioStatus advance();
 
     /// Stops the job: the operation failed.
@@ -43,8 +45,12 @@ public:
     [[nodiscard]] ScanActivity activity() const noexcept;
 
 private:
-    /// Boots the band the job is Preparing for, if any, and leaves
-    /// Preparing.
+    /// Notes what plays and the request, and publishes the job as
+    /// running: Preparing.
+    void beginPreparing(const ScanRequest& request);
+
+    /// Boots the band the job is Preparing for, if any, mutes the chip
+    /// unless the job is a seek, and leaves Preparing.
     [[nodiscard]] RadioStatus prepare();
 
     /// Publishes how the job ended and forgets it.

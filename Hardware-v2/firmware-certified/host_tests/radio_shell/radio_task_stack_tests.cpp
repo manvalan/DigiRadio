@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 83FB-0673-A8E8-5116
+// uses-cert: stamp-file GOLD D445-E44A-A805-B5A0
 /// @file
 /// The stack the radio task needs for the DAB paths that read a full
 /// ensemble: the full DAB scan, the path of the panic of 27/12 (v0.14.1,
@@ -63,12 +63,15 @@ bool sweepOn(PaintedStack& stack, DabTaskRig& rig)
 }
 
 /// The child of the scan test: the real radio task scans on the stack.
-// uses-cert: stamp GOLD 396B-6C3D-499A-6146
+/// Its first turn, the boot of DAB, runs before: the ceiling is that of
+/// the sweep, and the boot was never measured here (K5 bounds it).
+// uses-cert: stamp GOLD 4D70-D0D0-F7C9-ABCF
 [[noreturn]] void scanOnTheTaskStack()
 {
     const auto rig = std::make_unique<DabTaskRig>();
     const bool started = rig->call(
         radio::command::StartScan{radio_shell_test::kFullDabScan});
+    rig->task.step();
     PaintedStack stack{kHostRadioStack};
     const bool ran = started && sweepOn(stack, *rig) && !rig->scanning();
     if (!ran) {

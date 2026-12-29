@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 009D-DBC3-6C4E-DAF9
+// uses-cert: stamp-file GOLD 7637-42C9-0482-7E9C
 /// @file
 /// A RadioService over a programmed band, and the turns of a scan.
 #pragma once
@@ -37,11 +37,12 @@ inline bool silencedThenSounding(const FakeBand& band, std::size_t atBoot)
 }
 
 /// The service with its chip on the fake band.
-// uses-cert: stamp GOLD 2F79-85CB-F160-8D4D
+// uses-cert: stamp GOLD 0D1E-5BFF-B581-57AC
 struct ScanServiceRig {
-    /// A rig whose tunes and seeks see the band.
-    // uses-cert: stamp GOLD EB1C-8B0C-2E64-CA3D
-    ScanServiceRig()
+    /// A rig whose tunes and seeks see the band, over this store.
+    // uses-cert: stamp GOLD 2361-65B5-BAEA-0A0B
+    explicit ScanServiceRig(StoreSetup setup = StoreSetup::Good)
+        : base(setup)
     {
         base.chip.replies().air().fm = &band;
         base.chip.replies().air().rds = &names;
