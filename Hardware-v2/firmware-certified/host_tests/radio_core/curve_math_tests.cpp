@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 286A-CD82-4C76-942E
+// uses-cert: stamp-file GOLD C638-8626-72D5-43BC
 /// @file
 /// Host tests of the curve of the antenna: the best capacitor of a
 /// channel, the line of the channels and its limits.
@@ -66,6 +66,20 @@ radio::CurveBests nearBests()
         {radio_test::kChannel10C, radio_test::kNear10C},
         {radio_test::kChannel10D, radio_test::kNear10D},
         {radio_test::kChannel12A, radio_test::kNear12A}}};
+    return bestsOf(picks);
+}
+
+/// The four channels of board 1: 6D at its best, 10C, 10D and 12A all at
+/// the same one.
+// uses-cert: stamp GOLD 2A06-35DD-0E02-F845
+radio::CurveBests boardBests(std::uint16_t best6D, std::uint16_t flat)
+{
+    const std::array<std::pair<std::size_t, std::uint16_t>,
+                     radio_test::kFourChannels>
+        picks{{{radio_test::kChannel6D, best6D},
+               {radio_test::kChannel10C, flat},
+               {radio_test::kChannel10D, flat},
+               {radio_test::kChannel12A, flat}}};
     return bestsOf(picks);
 }
 
@@ -183,18 +197,84 @@ TEST(FitLine, RefusesASingleChannel)
 }
 
 /// A line that leaves 1-128 somewhere in Band III is refused.
-// uses-cert: stamp GOLD 6969-0EF8-1A51-E338
+// uses-cert: stamp GOLD B20F-EB0A-BA53-8B80
 TEST(CheckLine, RefusesALineOutOfTheCapacitor)
 {
     const std::array<std::pair<std::size_t, std::uint16_t>, 2> picks{{
         {radio_test::kChannel6D, radio_test::kSteep6D},
         {radio_test::kChannel12A, radio_test::kSteep12A}}};
-    const auto bests = bestsOf(picks);
-    const auto codes = radio::fitLine(bests);
-    ASSERT_TRUE(codes.has_value());
-    EXPECT_FALSE(radio::fitsTheBand(*codes));
-    EXPECT_EQ(radio::checkLine(*codes, bests).error(),
+    const radio::VaractorCodes codes{radio_test::kSteepSlope,
+                                     radio_test::kSteepIntercept};
+    EXPECT_FALSE(radio::fitsTheBand(codes));
+    EXPECT_EQ(radio::checkLine(codes, bestsOf(picks)).error(),
               CurveError::OutOfLimits);
+}
+
+/// A free line out at both ends of the band has no pin: no line.
+// uses-cert: stamp GOLD CD93-B001-CE40-F718
+TEST(FitLine, RefusesALineOutAtBothEnds)
+{
+    const std::array<std::pair<std::size_t, std::uint16_t>, 2> picks{{
+        {radio_test::kChannel6D, radio_test::kSteep6D},
+        {radio_test::kChannel12A, radio_test::kSteep12A}}};
+    const auto codes = radio::fitLine(bestsOf(picks));
+    ASSERT_FALSE(codes.has_value());
+    EXPECT_EQ(codes.error(), CurveError::OutOfLimits);
+}
+
+/// Board 1: the free line falls under 1 at 13F, so the line is pinned
+/// one step inside, at 2, and the rest of the band still fits.
+// uses-cert: stamp GOLD 059B-4C39-0687-D1DE
+TEST(FitLine, PinsTheTopOfTheBandOverTheFloor)
+{
+    const auto codes = radio::fitLine(
+        boardBests(radio_test::kBoard1Best6D, radio_test::kBoard1Flat));
+    ASSERT_TRUE(codes.has_value());
+    EXPECT_EQ(*codes, (radio::VaractorCodes{radio_test::kBoard1Slope,
+                                            radio_test::kBoard1Intercept}));
+    EXPECT_EQ(readBack(*codes, radio_test::kChannel13F),
+              radio_test::kPinnedLow);
+    EXPECT_EQ(readBack(*codes, radio_test::kChannel5A),
+              radio_test::kBoard1At5A);
+}
+
+/// Past 128 at 13F: pinned at 127.
+// uses-cert: stamp GOLD 9D1A-353E-2463-B256
+TEST(FitLine, PinsTheTopOfTheBandUnderTheCeiling)
+{
+    const auto codes = radio::fitLine(
+        boardBests(radio_test::kTopBest6D, radio_test::kTopFlat));
+    ASSERT_TRUE(codes.has_value());
+    EXPECT_EQ(*codes, (radio::VaractorCodes{radio_test::kTopSlope,
+                                            radio_test::kTopIntercept}));
+    EXPECT_EQ(readBack(*codes, radio_test::kChannel13F),
+              radio_test::kPinnedHigh);
+}
+
+/// Under 1 at 5A: pinned at 2 there.
+// uses-cert: stamp GOLD 76F8-A185-CC62-1668
+TEST(FitLine, PinsTheBottomOfTheBandOverTheFloor)
+{
+    const auto codes = radio::fitLine(
+        boardBests(radio_test::kRiseBest6D, radio_test::kRiseFlat));
+    ASSERT_TRUE(codes.has_value());
+    EXPECT_EQ(*codes, (radio::VaractorCodes{radio_test::kRiseSlope,
+                                            radio_test::kRiseIntercept}));
+    EXPECT_EQ(readBack(*codes, radio_test::kChannel5A),
+              radio_test::kPinnedLow);
+}
+
+/// Past 128 at 5A: pinned at 127 there.
+// uses-cert: stamp GOLD 7546-344D-794F-7BEB
+TEST(FitLine, PinsTheBottomOfTheBandUnderTheCeiling)
+{
+    const auto codes = radio::fitLine(
+        boardBests(radio_test::kFallBest6D, radio_test::kFallFlat));
+    ASSERT_TRUE(codes.has_value());
+    EXPECT_EQ(*codes, (radio::VaractorCodes{radio_test::kFallSlope,
+                                            radio_test::kFallIntercept}));
+    EXPECT_EQ(readBack(*codes, radio_test::kChannel5A),
+              radio_test::kPinnedHigh);
 }
 
 /// A line inside 1-128 at 5A that leaves it at 13F does not fit the band.
@@ -327,4 +407,43 @@ TEST(ProposeLine, GivesNoOffsetForASingleValidChannel)
     points.insert(points.end(), noise.begin(), noise.end());
     EXPECT_EQ(radio::proposeLine(points).error(),
               CurveError::TooFewChannels);
+}
+
+/// Board 1 on 29/12 from its curves: a line pinned at 13F, not
+/// out_of_limits.
+// uses-cert: stamp GOLD 094B-69E0-8B9D-7E67
+TEST(ProposeLine, GivesThePinnedLineOfBoard1)
+{
+    auto points =
+        pointsOf(radio_test::kChannel6D, radio_test::kBoard1PeakCurve);
+    const std::array<std::size_t, radio_test::kThreeChannels> flat{
+        radio_test::kChannel10C, radio_test::kChannel10D,
+        radio_test::kChannel12A};
+    const auto rest = pointsOfAll(flat, radio_test::kBoard1FlatCurve);
+    points.insert(points.end(), rest.begin(), rest.end());
+    const auto fit = radio::proposeLine(points);
+    ASSERT_TRUE(fit.has_value());
+    EXPECT_EQ(fit->kind, radio::CurveKind::Line);
+    EXPECT_EQ(fit->codes, (radio::VaractorCodes{
+                              radio_test::kBoard1Slope,
+                              radio_test::kBoard1Intercept}));
+    EXPECT_EQ(fit->best.size(), radio_test::kFourChannels);
+}
+
+/// The pinned line still answers to the residual: with 6D at 60 it
+/// stays 11 steps from 10C.
+// uses-cert: stamp GOLD 11D1-72A6-1E5B-367E
+TEST(ProposeLine, RefusesAPinnedLineFarFromAChannel)
+{
+    auto points =
+        pointsOf(radio_test::kChannel6D, radio_test::kHighPeakCurve);
+    const std::array<std::size_t, radio_test::kThreeChannels> flat{
+        radio_test::kChannel10C, radio_test::kChannel10D,
+        radio_test::kChannel12A};
+    const auto rest = pointsOfAll(flat, radio_test::kBoard1FlatCurve);
+    points.insert(points.end(), rest.begin(), rest.end());
+    const auto bests =
+        boardBests(radio_test::kHighPeakCapacitor, radio_test::kBoard1Flat);
+    ASSERT_TRUE(radio::fitsTheBand(*radio::fitLine(bests)));
+    EXPECT_EQ(radio::proposeLine(points).error(), CurveError::OutOfLimits);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 82A6-78DD-2972-7F6F
+// uses-cert: stamp-file GOLD A612-90AE-44A2-8DC2
 /// @file
 /// The curve of the DAB antenna as numbers.
 
@@ -174,13 +174,54 @@ std::expected<VaractorCodes, CurveError> lineThrough(const CurveBests& bests,
     return VaractorCodes{*slope, *intercept};
 }
 
-/// Whether the line gives a capacitor of the chip at a channel.
-// uses-cert: stamp GOLD EC1D-6D73-47A0-84B5
-bool fitsAt(VaractorCodes codes, std::size_t channel) noexcept
+/// Where a line out of the capacitor at a channel is pinned: there,
+/// kCurvePinMargin inside the limit it crosses. None while it fits.
+// uses-cert: stamp GOLD 2C5C-28D8-A7FC-F73B
+std::optional<Pivot> pinAt(VaractorCodes codes, std::size_t channel) noexcept
 {
-    const std::int32_t step =
-        capacitorAt(codes, DabChannel::fromIndex(channel)->frequency());
-    return step >= kVaractorMin && step <= kVaractorMax;
+    const auto at = DabChannel::fromIndex(channel)->frequency();
+    const std::int32_t step = capacitorAt(codes, at);
+    if (step < kVaractorMin) {
+        return Pivot{megahertzOf(at), kVaractorMin + kCurvePinMargin};
+    }
+    if (step > kVaractorMax) {
+        return Pivot{megahertzOf(at), kVaractorMax - kCurvePinMargin};
+    }
+    return std::nullopt;
+}
+
+/// The pin of a line out at one end of the band only. None when it is
+/// out at both: no line through one limit reaches the other.
+// uses-cert: stamp GOLD 2152-82AF-98F3-4868
+std::optional<Pivot> pinOf(VaractorCodes codes) noexcept
+{
+    const auto low = pinAt(codes, 0);
+    const auto high = pinAt(codes, kDabChannelCount - 1);
+    if (low && high) {
+        return std::nullopt;
+    }
+    return low ? low : high;
+}
+
+/// The least squares line, or, when it leaves the band at one end, the
+/// least squares line through the pin there: the best line with that
+/// limit active.
+// uses-cert: stamp GOLD 018B-4BF1-9610-0A1E
+std::expected<VaractorCodes, CurveError> boundedLine(
+    const CurveBests& bests) noexcept
+{
+    return lineThrough(bests, centreOf(bests))
+        .and_then([&](VaractorCodes free)
+                      -> std::expected<VaractorCodes, CurveError> {
+            if (fitsTheBand(free)) {
+                return free;
+            }
+            const auto pin = pinOf(free);
+            if (!pin) {
+                return std::unexpected(CurveError::OutOfLimits);
+            }
+            return lineThrough(bests, *pin);
+        });
 }
 
 /// The line of channels far enough apart, else their offset.
@@ -221,7 +262,7 @@ std::expected<AntennaCapacitor, CurveError> bestCapacitor(
     return *AntennaCapacitor::make(static_cast<std::uint16_t>(centre));
 }
 
-// uses-cert: stamp GOLD 0F71-217D-12FC-FB6C
+// uses-cert: stamp GOLD 34E3-20F2-DE89-98F8
 std::expected<VaractorCodes, CurveError> fitLine(
     const CurveBests& bests) noexcept
 {
@@ -231,7 +272,7 @@ std::expected<VaractorCodes, CurveError> fitLine(
     if (spanOf(bests) < kCurveMinSpan) {
         return std::unexpected(CurveError::NarrowSpan);
     }
-    return lineThrough(bests, centreOf(bests));
+    return boundedLine(bests);
 }
 
 // uses-cert: stamp GOLD 797F-CE41-19E8-2160
@@ -264,10 +305,10 @@ std::expected<void, CurveError> checkLine(VaractorCodes codes,
     return {};
 }
 
-// uses-cert: stamp GOLD 2175-4ACA-075C-8815
+// uses-cert: stamp GOLD 8865-4115-18B2-78D4
 bool fitsTheBand(VaractorCodes codes) noexcept
 {
-    return fitsAt(codes, 0) && fitsAt(codes, kDabChannelCount - 1);
+    return !pinAt(codes, 0) && !pinAt(codes, kDabChannelCount - 1);
 }
 
 // uses-cert: stamp GOLD 48CD-3516-4ED1-4B16

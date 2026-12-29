@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DA8-9F86-E576-C46C
+// uses-cert: stamp-file GOLD 7296-8C00-8A40-B76F
 /// @file
 /// Numbers of the curve of the DAB antenna (plan tarature-v0.14.3, Q11).
 /// Nothing else in the curve code holds one.
@@ -35,6 +35,10 @@ constexpr double kCurveResidual = 8.0;
 /// The capacitor steps a line must give on the whole Band III.
 constexpr std::int32_t kVaractorMin = 1;
 constexpr std::int32_t kVaractorMax = kAntCapMax;
+
+/// A free line out of those steps at one end of the band is pinned there
+/// this many steps inside the limit, so its rounded codes still give it.
+constexpr std::int32_t kCurvePinMargin = 1;
 
 /// AN851 p. 17: varactor = VARM / 1000 x f[MHz] + VARB.
 constexpr double kVaractorSlopeScale = 1000.0;

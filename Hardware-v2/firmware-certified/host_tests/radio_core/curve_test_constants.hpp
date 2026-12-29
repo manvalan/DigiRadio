@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA72-A141-CE8B-234E
+// uses-cert: stamp-file GOLD 7C23-8DA0-D3A6-BEE9
 /// @file
 /// Curves of the antenna tests, worked out by hand from AN851 p. 17
 /// (varactor = VARM / 1000 x f[MHz] + VARB) and not taken from the code
@@ -67,9 +67,11 @@ constexpr std::int16_t kWideIntercept = 42;
 constexpr std::int32_t kReadBackTolerance = 1;
 
 /// 6D best at 110 and 12A best at 20: VARM -2441, VARB 567, and at 5A the
-/// line gives 140, past the capacitor.
+/// line gives 140, past the capacitor, at 13F -17, past it too.
 constexpr std::uint16_t kSteep6D = 110;
 constexpr std::uint16_t kSteep12A = 20;
+constexpr std::int16_t kSteepSlope = -2441;
+constexpr std::int16_t kSteepIntercept = 567;
 
 /// VARM 1000 and VARB -100: 1 step per MHz, 75 at 5A (174.928 MHz) but
 /// 139 at 13F (239.200 MHz), past the capacitor at the top of the band
@@ -104,5 +106,60 @@ constexpr std::int16_t kHalfIntercept = 8;
 
 /// Every near channel on the flat top of board 1: VARB 9.
 constexpr std::int16_t kFlatTopIntercept = 9;
+
+/// Board 1 on 29/12 as plan curva-antenna-correzioni reads it (the raw
+/// bodies are still to come): 6D (187.072 MHz) best 41, 10C (213.360),
+/// 10D (215.072) and 12A (223.936) flat from 1 to 29, best 15. The free
+/// line, VARM -783 and VARB 186, gives -1 at 13F (239.200 MHz). Pinned at
+/// (239.200; 1 + 1): VARM round(-2881.0 / 4200.2 x 1000) = -686, VARB
+/// round(2 + 0.686 x 239.2) = 166; it gives 46 at 5A and 2 at 13F, and
+/// the channels stay 3.3, 4.6, 3.5 and 2.6 from it.
+constexpr std::uint16_t kBoard1Best6D = 41;
+constexpr std::uint16_t kBoard1Flat = 15;
+constexpr std::int16_t kBoard1Slope = -686;
+constexpr std::int16_t kBoard1Intercept = 166;
+constexpr std::int32_t kBoard1At5A = 46;
+constexpr std::int32_t kPinnedLow = 2;
+constexpr std::size_t kFourChannels = 4;
+
+/// The peak of 6D on board 1, at 41.
+constexpr std::array<CurveStep, 5> kBoard1PeakCurve{{
+    {33, 9216}, {37, 9984}, {41, 10240}, {45, 9984}, {49, 9216}}};
+
+/// The flat top of 10C, 10D and 12A on board 1: within 0.5 dB from 1 to
+/// 29, centre 15.
+constexpr std::array<CurveStep, 11> kBoard1FlatCurve{{
+    {1, 11059}, {5, 11008}, {9, 11059}, {13, 11008}, {17, 10982},
+    {21, 11008}, {25, 11059}, {29, 11008}, {33, 10650}, {65, 9216},
+    {125, 8243}}};
+
+/// The same shape upside down near the top of the capacitor: 6D best 88,
+/// the others 114. The free line, VARM 783 and VARB -57, gives 130 at 13F.
+/// Pinned at (239.200; 128 - 1): VARM 686, VARB -37, 83 at 5A.
+constexpr std::uint16_t kTopBest6D = 88;
+constexpr std::uint16_t kTopFlat = 114;
+constexpr std::int16_t kTopSlope = 686;
+constexpr std::int16_t kTopIntercept = -37;
+constexpr std::int32_t kPinnedHigh = 127;
+
+/// Rising from 6D best 3 to the others 29: the free line, VARM 783 and
+/// VARB -142, gives -5 at 5A (174.928 MHz). Pinned at (174.928; 2): VARM
+/// 613, VARB -105, 42 at 13F.
+constexpr std::uint16_t kRiseBest6D = 3;
+constexpr std::uint16_t kRiseFlat = 29;
+constexpr std::int16_t kRiseSlope = 613;
+constexpr std::int16_t kRiseIntercept = -105;
+
+/// Falling from 6D best 124 to the others 98: the free line, VARM -783
+/// and VARB 269, gives 132 at 5A. Pinned at (174.928; 127): VARM -663,
+/// VARB 243, 84 at 13F.
+constexpr std::uint16_t kFallBest6D = 124;
+constexpr std::uint16_t kFallFlat = 98;
+constexpr std::int16_t kFallSlope = -663;
+constexpr std::int16_t kFallIntercept = 243;
+
+/// With 6D best 60 (kHighPeakCurve) and the others 15, the line pinned at
+/// 13F (VARM -922, VARB 223) stays 11.3 steps from 10C, past the residual
+/// of 8.
 
 }  // namespace radio_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24BB-D944-5C10-88A2
+// uses-cert: stamp-file GOLD 502B-DF93-82DA-0F1C
 /// @file
 /// The curve of the DAB antenna as numbers: best capacitors, the line
 /// through them and its limits. Pure functions: no state, no chip.
@@ -19,8 +19,11 @@ namespace radio {
     std::span<const CurvePoint> points) noexcept;
 
 /// The least squares line through the bests (the line through two of
-/// them). TooFewChannels below kCurveMinChannels, NarrowSpan when they are
-/// closer than kCurveMinSpan, OutOfLimits when a code does not fit.
+/// them). When it leaves kVaractorMin..kVaractorMax at one end of the band,
+/// the least squares line through that end, kCurvePinMargin inside the
+/// limit. TooFewChannels below kCurveMinChannels, NarrowSpan when they are
+/// closer than kCurveMinSpan, OutOfLimits when a code does not fit or the
+/// line leaves the band at both ends.
 [[nodiscard]] std::expected<VaractorCodes, CurveError> fitLine(
     const CurveBests& bests) noexcept;
 
