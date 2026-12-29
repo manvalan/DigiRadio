@@ -808,10 +808,10 @@ sites:
   - radio::AntennaCurveJob::abort()
   - radio::CrystalJob::abort()
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; PR 367/368 (Q11 AntennaCurveJob, Q12 CrystalJob): ScanJobSlot now builds these two IScanJob too; reviewed by hand'
-- caller: radio::ScanRunner::start(radio::ScanRequest const&)::{lambda()#1}::operator()() const
+- caller: radio::ScanRunner::start(radio::ScanRequest const&)
   targets:
   - radio::ScanJobSlot::make(radio::ScanRequest const&)
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed; plan curva-antenna-correzioni C4: start calls IScanJobFactory::make itself, no longer from its lambda; ScanJobSlot is the only factory; reviewed by hand'
 - caller: radio::SiTransport::writeThenWait(std::span<unsigned char const, 4294967295u>, core::Quantity<core::ms>)
   targets:
   - platform::SharedSpiDevice::transfer(std::span<unsigned char const, 4294967295u>, std::span<unsigned char, 4294967295u>)
