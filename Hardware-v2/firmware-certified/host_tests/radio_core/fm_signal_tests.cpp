@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C0F6-8066-BB86-33A4
+// uses-cert: stamp-file GOLD 86B7-674E-5DC4-2822
 /// @file
 /// Host tests of the reading of the FM signal quality.
 
@@ -27,33 +27,33 @@ radio::RadioResult<radio::FmSignal> read(std::span<const std::uint8_t> raw)
 }  // namespace
 
 /// RSSI, SNR and the frequency offset keep their sign.
-// uses-cert: stamp GOLD EAE9-E98F-2533-6075
+// uses-cert: stamp GOLD 7470-37D0-649F-0505
 TEST(FmSignal, ReadsSignedFields)
 {
     const auto signal = read(radio_test::kRsqReply);
     ASSERT_TRUE(signal.has_value());
     EXPECT_EQ(signal->rssi.dbuv, radio_test::kRsqRssi);
     EXPECT_EQ(signal->snr.value(), radio_test::kRsqSnr);
-    EXPECT_EQ(signal->freqOffset.value(), radio_test::kRsqOffsetPpm);
+    EXPECT_EQ(signal->carrier.offset.value(), radio_test::kRsqOffsetPpm);
     EXPECT_EQ(signal->multipath, radio_test::kRsqMultipath);
     EXPECT_EQ(signal->frequency,
               radio_test::kiloHertz(radio_test::kMidKhz));
     EXPECT_EQ(signal->validity, radio::SignalValidity::Valid);
-    EXPECT_FALSE(signal->afcRail);
+    EXPECT_FALSE(signal->carrier.afcRail);
 }
 
 /// The AFC rail flag is separate from valid; multipath may be absent.
-// uses-cert: stamp GOLD 615A-19BE-FF7D-3235
+// uses-cert: stamp GOLD D69C-5BB7-7E73-4750
 TEST(FmSignal, ReadsFlagsWithoutMultipath)
 {
     const auto signal = read(radio_test::kRsqRailReply);
     ASSERT_TRUE(signal.has_value());
     EXPECT_EQ(signal->validity, radio::SignalValidity::Invalid);
-    EXPECT_TRUE(signal->afcRail);
+    EXPECT_TRUE(signal->carrier.afcRail);
     EXPECT_FALSE(signal->multipath.has_value());
     EXPECT_EQ(signal->rssi.dbuv, radio_test::kRailRssi);
     EXPECT_EQ(signal->snr.value(), radio_test::kRailSnr);
-    EXPECT_EQ(signal->freqOffset.value(), radio_test::kRailOffsetPpm);
+    EXPECT_EQ(signal->carrier.offset.value(), radio_test::kRailOffsetPpm);
     EXPECT_EQ(signal->frequency,
               radio_test::kiloHertz(radio_test::kLowKhz));
 }

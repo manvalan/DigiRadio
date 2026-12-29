@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62A5-DD8E-B348-7D64
+// uses-cert: stamp-file GOLD F185-C35A-322B-C531
 /// @file
 /// Bytes of the FM commands of the Si4684.
 #pragma once
@@ -26,5 +26,9 @@ namespace radio {
 
 /// FM_RSQ_STATUS with CANCEL: stops a seek under way.
 [[nodiscard]] SiCommand fmRsqCancel() noexcept;
+
+/// FM_ACF_STATUS: asks the state of soft mute, high cut and blend. The
+/// ACF interrupts are left as they are.
+[[nodiscard]] SiCommand fmAcfStatus() noexcept;
 
 }  // namespace radio

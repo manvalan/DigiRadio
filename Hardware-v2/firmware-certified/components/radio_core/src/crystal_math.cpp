@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD5E-D00F-64F3-CCB7
+// uses-cert: stamp-file GOLD 34E8-7A7C-DD0D-3332
 /// @file
 /// The calculations of the calibration.
 
@@ -27,26 +27,26 @@ struct Offsets {
 };
 
 /// Whether a reading has a signal and an offset that can be trusted.
-// uses-cert: stamp GOLD 5F69-42DF-8FC0-6180
+// uses-cert: stamp GOLD 2F68-6728-91AB-E9BB
 bool isGood(const FmSignal& reading) noexcept
 {
-    const bool inRange = reading.freqOffset > kOffsetBottom &&
-                         reading.freqOffset < kOffsetTop;
+    const bool inRange = reading.carrier.offset > kOffsetBottom &&
+                         reading.carrier.offset < kOffsetTop;
     const bool valid = reading.validity == SignalValidity::Valid;
-    return valid && !reading.afcRail && inRange &&
+    return valid && !reading.carrier.afcRail && inRange &&
            reading.rssi.dbuv >= kMinRssiDbuv &&
            reading.snr >= core::Level<core::dB>{kMinSnrDb};
 }
 
 /// The errors of the good readings, lowest first.
-// uses-cert: stamp GOLD 1928-75E9-E23A-7F1A
+// uses-cert: stamp GOLD F14B-63DE-A3FD-94C4
 Offsets sortedGood(std::span<const FmSignal> readings) noexcept
 {
     Offsets good;
     for (const FmSignal& each :
          readings.first(std::min(readings.size(), kOffsetSamples))) {
         if (isGood(each)) {
-            good.ppm[good.count++] = each.freqOffset.value();
+            good.ppm[good.count++] = each.carrier.offset.value();
         }
     }
     std::sort(good.ppm.begin(), good.ppm.begin() + good.count);

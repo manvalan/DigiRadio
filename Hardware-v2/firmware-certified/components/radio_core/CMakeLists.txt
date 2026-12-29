@@ -6,6 +6,7 @@ idf_component_register(
          "src/image_store_header.cpp" "src/image_crc32.cpp"
          "src/command_bytes.cpp" "src/reply_bytes.cpp"
          "src/fm_frequency.cpp" "src/fm_command.cpp" "src/fm_signal.cpp"
+         "src/fm_acf_state.cpp"
          "src/dab_channel.cpp" "src/dab_command.cpp" "src/dab_signal.cpp"
          "src/dab_service_list.cpp" "src/dab_events.cpp" "src/dab_linking.cpp"
          "src/dab_link_store.cpp" "src/dab_link_reader.cpp" "src/follow_desk.cpp" "src/hunt_gate.cpp"

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF2D-709B-6DB2-324D
+// uses-cert: stamp-file GOLD 2F44-069D-1DCC-E880
 /// @file
 /// Identifiers and values of the Si4684 properties. The values come from
 /// the legacy driver (Si4684Driver.cpp, function configureAfterBoot).
@@ -44,6 +44,45 @@ enum class PropertyId : std::uint16_t {
     /// FM_VALID_SNR_THRESHOLD, p. 88.
     FmValidRssi = 0x3202,
     FmValidSnr = 0x3204,
+    /// FM_SOFTMUTE_SNR_LIMITS, _ATTENUATION, _ATTACK_TIME and
+    /// _RELEASE_TIME, AN649 pp. 99, 100, 100 and 101.
+    FmSoftMuteSnrLimits = 0x3500,
+    FmSoftMuteSnrAttenuation = 0x3501,
+    FmSoftMuteSnrAttack = 0x3502,
+    FmSoftMuteSnrRelease = 0x3503,
+    /// FM_HIGHCUT_RSSI_LIMITS, _CUTOFF_FREQ, _ATTACK_TIME and
+    /// _RELEASE_TIME, AN649 pp. 101, 102, 102 and 103.
+    FmHighCutRssiLimits = 0x3600,
+    FmHighCutRssiCutoff = 0x3601,
+    FmHighCutRssiAttack = 0x3602,
+    FmHighCutRssiRelease = 0x3603,
+    /// FM_HIGHCUT_SNR_LIMITS, _CUTOFF_FREQ, _ATTACK_TIME and
+    /// _RELEASE_TIME, AN649 pp. 103, 104, 104 and 105.
+    FmHighCutSnrLimits = 0x3604,
+    FmHighCutSnrCutoff = 0x3605,
+    FmHighCutSnrAttack = 0x3606,
+    FmHighCutSnrRelease = 0x3607,
+    /// FM_HIGHCUT_MULTIPATH_LIMITS, _CUTOFF_FREQ, _ATTACK_TIME and
+    /// _RELEASE_TIME, AN649 pp. 105, 106, 106 and 107.
+    FmHighCutMultipathLimits = 0x3608,
+    FmHighCutMultipathCutoff = 0x3609,
+    FmHighCutMultipathAttack = 0x360A,
+    FmHighCutMultipathRelease = 0x360B,
+    /// FM_BLEND_RSSI_LIMITS, _ATTACK_TIME and _RELEASE_TIME, AN649 pp.
+    /// 107, 108 and 108. AN649 Table 4 has no 0x3701, 0x3705 or 0x3709.
+    FmBlendRssiLimits = 0x3700,
+    FmBlendRssiAttack = 0x3702,
+    FmBlendRssiRelease = 0x3703,
+    /// FM_BLEND_SNR_LIMITS, _ATTACK_TIME and _RELEASE_TIME, AN649 pp.
+    /// 109, 109 and 110.
+    FmBlendSnrLimits = 0x3704,
+    FmBlendSnrAttack = 0x3706,
+    FmBlendSnrRelease = 0x3707,
+    /// FM_BLEND_MULTIPATH_LIMITS, _ATTACK_TIME and _RELEASE_TIME, AN649
+    /// pp. 110, 111 and 111.
+    FmBlendMultipathLimits = 0x3708,
+    FmBlendMultipathAttack = 0x370A,
+    FmBlendMultipathRelease = 0x370B,
     /// FM_AUDIO_DE_EMPHASIS, AN649 p. 112.
     FmDeEmphasis = 0x3900,
     /// FM_RDS_INTERRUPT_FIFO_COUNT and FM_RDS_CONFIG: no page quoted.
@@ -72,6 +111,72 @@ enum class PropertyId : std::uint16_t {
     /// DAB_ACF_ENABLE, AN649 pp. 240-241.
     DabAcfEnable = 0xB500,
 };
+
+/// The properties of one metric of the soft mute or of the high cut:
+/// limits, attenuation or cut-off, attack and release.
+// uses-cert: stamp GOLD 9233-88B3-1803-F6B3
+struct AcfShapedIds {
+    /// The *_LIMITS property.
+    PropertyId limits;
+    /// The *_ATTENUATION or *_CUTOFF_FREQ property.
+    PropertyId shape;
+    /// The *_ATTACK_TIME property.
+    PropertyId attack;
+    /// The *_RELEASE_TIME property.
+    PropertyId release;
+};
+
+/// The properties of one metric of the blend: limits, attack, release.
+// uses-cert: stamp GOLD EE23-0C82-C98A-5FEB
+struct AcfBlendIds {
+    /// The *_LIMITS property.
+    PropertyId limits;
+    /// The *_ATTACK_TIME property.
+    PropertyId attack;
+    /// The *_RELEASE_TIME property.
+    PropertyId release;
+};
+
+/// Properties of one metric: four with an attenuation or a cut-off,
+/// three for the blend; three metrics each for high cut and blend.
+constexpr std::size_t kAcfShapedCount = 4;
+constexpr std::size_t kAcfBlendCount = 3;
+constexpr std::size_t kAcfMetricCount = 3;
+constexpr std::size_t kFmHighCutCount = kAcfMetricCount * kAcfShapedCount;
+constexpr std::size_t kFmBlendCount = kAcfMetricCount * kAcfBlendCount;
+
+/// The whole FM ACF group: soft mute, high cut and blend (25).
+constexpr std::size_t kFmAcfCount =
+    kAcfShapedCount + kFmHighCutCount + kFmBlendCount;
+
+/// Soft mute on the SNR.
+constexpr AcfShapedIds kFmSoftMuteIds = {
+    PropertyId::FmSoftMuteSnrLimits, PropertyId::FmSoftMuteSnrAttenuation,
+    PropertyId::FmSoftMuteSnrAttack, PropertyId::FmSoftMuteSnrRelease};
+
+/// High cut on RSSI, SNR and multipath.
+constexpr AcfShapedIds kFmHighCutRssiIds = {
+    PropertyId::FmHighCutRssiLimits, PropertyId::FmHighCutRssiCutoff,
+    PropertyId::FmHighCutRssiAttack, PropertyId::FmHighCutRssiRelease};
+constexpr AcfShapedIds kFmHighCutSnrIds = {
+    PropertyId::FmHighCutSnrLimits, PropertyId::FmHighCutSnrCutoff,
+    PropertyId::FmHighCutSnrAttack, PropertyId::FmHighCutSnrRelease};
+constexpr AcfShapedIds kFmHighCutMultipathIds = {
+    PropertyId::FmHighCutMultipathLimits,
+    PropertyId::FmHighCutMultipathCutoff,
+    PropertyId::FmHighCutMultipathAttack,
+    PropertyId::FmHighCutMultipathRelease};
+
+/// Blend on RSSI, SNR and multipath.
+constexpr AcfBlendIds kFmBlendRssiIds = {PropertyId::FmBlendRssiLimits,
+                                         PropertyId::FmBlendRssiAttack,
+                                         PropertyId::FmBlendRssiRelease};
+constexpr AcfBlendIds kFmBlendSnrIds = {PropertyId::FmBlendSnrLimits,
+                                        PropertyId::FmBlendSnrAttack,
+                                        PropertyId::FmBlendSnrRelease};
+constexpr AcfBlendIds kFmBlendMultipathIds = {
+    PropertyId::FmBlendMultipathLimits, PropertyId::FmBlendMultipathAttack,
+    PropertyId::FmBlendMultipathRelease};
 
 /// Event that raises INTB: its value is the bit in the INT_CTL properties.
 enum class InterruptSource : std::uint16_t {

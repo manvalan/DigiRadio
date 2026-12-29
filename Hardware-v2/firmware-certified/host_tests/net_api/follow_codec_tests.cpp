@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8F1-2E76-555B-6BD0
+// uses-cert: stamp-file GOLD A814-E21A-CD3C-3D10
 /// @file
 /// The requests and answers of the following and of the signal.
 
@@ -7,6 +7,7 @@
 #include <array>
 
 #include "api/follow_codec.hpp"
+#include "fm_audio_test_constants.hpp"
 #include "radio_test_constants.hpp"
 
 namespace {
@@ -96,14 +97,14 @@ TEST(FollowCodec, NoChangeYetMeansNoLastFrequencies)
               R"("on_fm_fallback":false,"dab_returns":0})");
 }
 
-// uses-cert: stamp GOLD C05E-90DF-D2EC-D487
+// uses-cert: stamp GOLD DD3C-1CD6-E2DB-5F27
 TEST(FollowCodec, AnFmSignalIsWrittenWithoutTheDabMeasures)
 {
     const api::SignalQualityView signal{
         api::TunerBand::Fm,
         api::SignalLock::Locked,
-        core::Level<core::dBuV>{api_test::kStationRssi},
-        core::Level<core::dB>{api_test::kStationSnr},
+        {core::Level<core::dBuV>{api_test::kStationRssi},
+         core::Level<core::dB>{api_test::kStationSnr}},
         {},
         {core::Ratio<core::percent>{api_test::kScore},
          api::SignalGrade::Excellent}};
@@ -111,10 +112,10 @@ TEST(FollowCodec, AnFmSignalIsWrittenWithoutTheDabMeasures)
     EXPECT_EQ(api::serializeSignalQuality(signal),
               R"({"band":"fm","locked":true,"level_dbuv":34,"snr_db":21,)"
               R"("quality":80,"grade":"excellent",)"
-              R"("antcap":null,"ms_since_tune":null})");
+              R"("antcap":null,"ms_since_tune":null,"fm_audio":null})");
 }
 
-// uses-cert: stamp GOLD FB7C-D7EF-8D66-4C20
+// uses-cert: stamp GOLD 1583-E059-AD1D-9B0E
 TEST(FollowCodec, ADabSignalCarriesItsErrors)
 {
     api::SignalQualityView signal{.band = api::TunerBand::Dab};
@@ -124,7 +125,8 @@ TEST(FollowCodec, ADabSignalCarriesItsErrors)
     EXPECT_EQ(api::serializeSignalQuality(signal),
               R"({"band":"dab","locked":false,"fic_quality":80,)"
               R"("fib_errors":6,"fic_errors":true,"quality":0,)"
-              R"("grade":"none","antcap":null,"ms_since_tune":null})");
+              R"("grade":"none","antcap":null,"ms_since_tune":null,)"
+              R"("fm_audio":null})");
 }
 
 // uses-cert: stamp GOLD F4D5-325D-80FB-CF32
@@ -142,7 +144,7 @@ TEST(FollowCodec, EveryGradeHasItsLegacyWord)
 }
 
 /// R10: the last tune with the capacitor the chip chose, and its age.
-// uses-cert: stamp GOLD 13D8-2537-C360-7FE6
+// uses-cert: stamp GOLD 1E56-FD74-F3A5-C00D
 TEST(FollowCodec, AnAutomaticTuneIsWrittenAsAuto)
 {
     api::SignalQualityView signal;
@@ -151,11 +153,11 @@ TEST(FollowCodec, AnAutomaticTuneIsWrittenAsAuto)
 
     EXPECT_EQ(api::serializeSignalQuality(signal),
               R"({"band":"fm","locked":false,"quality":0,"grade":"none",)"
-              R"("antcap":"auto","ms_since_tune":4500})");
+              R"("antcap":"auto","ms_since_tune":4500,"fm_audio":null})");
 }
 
 /// R10: a forced capacitor is written as its step.
-// uses-cert: stamp GOLD 6D66-E5F5-97EE-A98B
+// uses-cert: stamp GOLD DB5B-0F9A-920B-7057
 TEST(FollowCodec, AForcedCapacitorIsWrittenAsItsStep)
 {
     api::SignalQualityView signal;
@@ -163,5 +165,41 @@ TEST(FollowCodec, AForcedCapacitorIsWrittenAsItsStep)
 
     EXPECT_EQ(api::serializeSignalQuality(signal),
               R"({"band":"fm","locked":false,"quality":0,"grade":"none",)"
-              R"("antcap":37,"ms_since_tune":0})");
+              R"("antcap":37,"ms_since_tune":0,"fm_audio":null})");
+}
+
+/// The FM audio of a stereo station whose functions still move.
+// uses-cert: stamp GOLD 6FFE-0F46-7601-9D29
+TEST(FollowCodec, TheFmAudioIsAnObject)
+{
+    api::SignalQualityView signal;
+    signal.fmAudio = api::FmAudioView{
+        .mode = api::FmAudioMode::Stereo,
+        .separation = core::Ratio<core::percent>{api_test::kSeparationPct},
+        .highCut = core::Frequency<core::Hz>{api_test::kHighCutHz},
+        .softMute = core::Level<core::dB>{api_test::kSoftMuteDb}};
+
+    EXPECT_EQ(api::serializeSignalQuality(signal),
+              R"({"band":"fm","locked":false,"quality":0,"grade":"none",)"
+              R"("antcap":null,"ms_since_tune":null,"fm_audio":)"
+              R"({"stereo":true,"separation_pct":37,"highcut_khz":12.5,)"
+              R"("softmute_db":8,"settled":false}})");
+}
+
+/// A mono station, settled, with the cut-off at its lowest.
+// uses-cert: stamp GOLD 929A-50B3-2F83-57C8
+TEST(FollowCodec, AMonoSettledFmAudio)
+{
+    api::SignalQualityView signal;
+    signal.fmAudio = api::FmAudioView{
+        .highCut = core::Frequency<core::Hz>{api_test::kLowestHighCutHz},
+        .settling = api::FmAudioSettling::Settled};
+
+    const std::string body = api::serializeSignalQuality(signal);
+
+    EXPECT_NE(body.find(R"("fm_audio":{"stereo":false,"separation_pct":0,)"
+                        R"("highcut_khz":1.0,"softmute_db":0,)"
+                        R"("settled":true})"),
+              std::string::npos)
+        << body;
 }

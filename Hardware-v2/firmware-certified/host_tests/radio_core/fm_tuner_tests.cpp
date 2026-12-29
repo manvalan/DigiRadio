@@ -1,9 +1,14 @@
-// uses-cert: stamp-file GOLD 823E-9E63-BAC2-A435
+// uses-cert: stamp-file GOLD 0A23-D921-C081-E484
 /// @file
 /// Host tests of the FM tuner.
 
+#include <cstdint>
+#include <optional>
+#include <span>
+
 #include <gtest/gtest.h>
 
+#include "fm_acf_state_test_constants.hpp"
 #include "fm_test_values.hpp"
 #include "fm_test_constants.hpp"
 #include "radio/fm_tuner.hpp"
@@ -44,10 +49,29 @@ void scriptGoodTune(radio_test::FakeRadioSpi& spi)
     spi.addReply(radio_test::kRsqReply);
 }
 
+/// Replies of the FM_ACF_STATUS that follows the RSQ: CTS, then reply.
+// uses-cert: stamp GOLD 694A-7202-365D-35FD
+void scriptAcf(radio_test::FakeRadioSpi& spi,
+               std::span<const std::uint8_t> reply)
+{
+    spi.addReply(radio_test::kStcPending);
+    spi.addReply(reply);
+}
+
+/// True when the signal holds the RSQ reply and no ACF state.
+// uses-cert: stamp GOLD 327F-3682-D503-8634
+bool rsqWithoutAcf(const std::optional<radio::FmSignal>& signal)
+{
+    return signal.has_value() && signal->rssi.dbuv == radio_test::kRsqRssi &&
+           signal->snr.value() == radio_test::kRsqSnr &&
+           !signal->acf.has_value();
+}
+
 }  // namespace
 
-/// Clear the old STC, tune, wait, then read and acknowledge.
-// uses-cert: stamp GOLD C477-64FE-4009-500F
+/// Clear the old STC, tune, wait, then read and acknowledge, then read
+/// the ACF state.
+// uses-cert: stamp GOLD DFF5-875F-1EE5-D4BB
 TEST(FmTuner, TuneSendsTheCommandsInOrder)
 {
     Rig rig;
@@ -56,12 +80,13 @@ TEST(FmTuner, TuneSendsTheCommandsInOrder)
     const std::vector<radio_test::Bytes> expected = {
         radio_test::bytesOf(radio_test::kRsqClearBytes),
         radio_test::bytesOf(radio_test::kTuneMidBytes),
-        radio_test::bytesOf(radio_test::kRsqClearBytes)};
+        radio_test::bytesOf(radio_test::kRsqClearBytes),
+        radio_test::bytesOf(radio_test::kAcfStatusBytes)};
     EXPECT_EQ(rig.chip.writes(), expected);
 }
 
 /// The measure of the tune is what signal() answers.
-// uses-cert: stamp GOLD 0158-9E8F-3ECF-21CF
+// uses-cert: stamp GOLD DD0A-058A-1A7B-E6E0
 TEST(FmTuner, TuneStoresTheSignal)
 {
     Rig rig;
@@ -71,7 +96,7 @@ TEST(FmTuner, TuneStoresTheSignal)
     ASSERT_TRUE(signal.has_value());
     EXPECT_EQ(signal->rssi.dbuv, radio_test::kRsqRssi);
     EXPECT_EQ(signal->snr.value(), radio_test::kRsqSnr);
-    EXPECT_EQ(signal->freqOffset.value(), radio_test::kRsqOffsetPpm);
+    EXPECT_EQ(signal->carrier.offset.value(), radio_test::kRsqOffsetPpm);
     EXPECT_EQ(signal->multipath, radio_test::kRsqMultipath);
     EXPECT_EQ(signal->frequency,
               radio_test::kiloHertz(radio_test::kMidKhz));
@@ -142,8 +167,8 @@ TEST(FmTuner, MuteChipIsChipMute)
     EXPECT_EQ(result.error(), radio::RadioError::ChipMute);
 }
 
-/// refresh() reads again without acknowledging or tuning.
-// uses-cert: stamp GOLD EF98-F2D7-B3D0-01F5
+/// refresh() reads again without acknowledging or tuning, RSQ then ACF.
+// uses-cert: stamp GOLD 72A1-2F62-62F4-850D
 TEST(FmTuner, RefreshReadsWithoutTuning)
 {
     Rig rig;
@@ -151,7 +176,8 @@ TEST(FmTuner, RefreshReadsWithoutTuning)
     rig.chip.spi.addReply(radio_test::kRsqReply);
     ASSERT_TRUE(rig.tuner.refresh().has_value());
     const std::vector<radio_test::Bytes> expected = {
-        radio_test::bytesOf(radio_test::kRsqKeepBytes)};
+        radio_test::bytesOf(radio_test::kRsqKeepBytes),
+        radio_test::bytesOf(radio_test::kAcfStatusBytes)};
     EXPECT_EQ(rig.chip.writes(), expected);
     ASSERT_TRUE(rig.tuner.signal().has_value());
     EXPECT_EQ(rig.tuner.signal()->rssi.dbuv, radio_test::kRsqRssi);
@@ -169,4 +195,50 @@ TEST(FmTuner, FailedRefreshInvalidatesTheSignal)
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::Bus);
     EXPECT_FALSE(rig.tuner.signal().has_value());
+}
+
+/// The ACF state read after the RSQ is part of the signal.
+// uses-cert: stamp GOLD E5CE-BC77-9A88-5293
+TEST(FmTuner, TuneReadsTheAcfState)
+{
+    Rig rig;
+    scriptGoodTune(rig.chip.spi);
+    scriptAcf(rig.chip.spi, radio_test::kAcfActiveReply);
+    ASSERT_TRUE(rig.tuner.tune(midChannel()).has_value());
+    const auto signal = rig.tuner.signal();
+    ASSERT_TRUE(signal.has_value());
+    EXPECT_EQ(signal->rssi.dbuv, radio_test::kRsqRssi);
+    ASSERT_TRUE(signal->acf.has_value());
+    EXPECT_EQ(signal->acf->blend.activity, radio::AcfActivity::Active);
+    EXPECT_EQ(signal->acf->pilot, radio::StereoPilot::Present);
+    EXPECT_EQ(signal->acf->separation.value(),
+              radio_test::kActiveSeparationPct);
+}
+
+/// A refused or short FM_ACF_STATUS keeps the RSQ and leaves no ACF.
+// uses-cert: stamp GOLD F19F-A311-040E-E11B
+TEST(FmTuner, BadAcfKeepsTheRsq)
+{
+    Rig refused;
+    Rig cut;
+    scriptGoodTune(refused.chip.spi);
+    scriptAcf(refused.chip.spi, radio_test::kAcfRefusedReply);
+    scriptGoodTune(cut.chip.spi);
+    scriptAcf(cut.chip.spi, radio_test::kAcfShortReply);
+    ASSERT_TRUE(refused.tuner.tune(midChannel()).has_value());
+    ASSERT_TRUE(cut.tuner.tune(midChannel()).has_value());
+    EXPECT_TRUE(rsqWithoutAcf(refused.tuner.signal()));
+    EXPECT_TRUE(rsqWithoutAcf(cut.tuner.signal()));
+}
+
+/// A bus that fails on FM_ACF_STATUS keeps the refresh and the RSQ.
+// uses-cert: stamp GOLD 4E9F-07B6-B12D-D3CB
+TEST(FmTuner, BusFailureOnAcfKeepsTheRsq)
+{
+    Rig rig;
+    rig.chip.spi.addReply(radio_test::kStcPending);
+    rig.chip.spi.addReply(radio_test::kRsqReply);
+    rig.chip.spi.breakBus(radio_test::kRsqRefreshTransfers);
+    ASSERT_TRUE(rig.tuner.refresh().has_value());
+    EXPECT_TRUE(rsqWithoutAcf(rig.tuner.signal()));
 }

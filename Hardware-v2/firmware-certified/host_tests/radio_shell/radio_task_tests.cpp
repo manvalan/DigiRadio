@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9998-2372-7B09-2606
+// uses-cert: stamp-file GOLD F7DD-63C7-4372-205A
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -54,7 +54,7 @@ TEST(RadioTask, RefreshesOncePerPeriod)
     EXPECT_EQ(rig.radio.seams.alive.beats, first + 1);
 }
 
-// uses-cert: stamp GOLD 91ED-48A3-B149-4509
+// uses-cert: stamp GOLD 39D1-1BBA-91F6-AC44
 TEST(RadioTask, RefreshesUnderAStreamOfCommands)
 {
     Rig rig;
@@ -63,7 +63,8 @@ TEST(RadioTask, RefreshesUnderAStreamOfCommands)
     rig.radio.bench.time.wait(kRefreshPeriod);
     rig.radio.bench.journal.clear();
     rig.task.step();
-    const std::vector<std::uint32_t> refresh = {radio_test::kSeenFmRsq};
+    const std::vector<std::uint32_t> refresh = {radio_test::kSeenFmRsq,
+                                                radio_test::kSeenFmAcf};
     EXPECT_EQ(rig.radio.opcodes(), refresh);
 }
 

@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD 2B0D-B94F-3DC3-9FA4
+// uses-cert: stamp-file GOLD 92BB-E56C-1F6F-91EE
 #include "radio_api/signal_meter_adapter.hpp"
 
 #include <algorithm>
+#include <optional>
 
 #include "radio_api/signal_score_constants.hpp"
 
@@ -45,7 +46,45 @@ api::SignalQualityView scoredView(api::SignalQualityView view,
     return view;
 }
 
-// uses-cert: stamp GOLD 4648-7F0B-3706-FE8D
+/// Stereo when the chip hears the pilot and the blend leaves some
+/// separation; a station without pilot is mono whatever STBLEND says.
+// uses-cert: stamp GOLD 7A53-C0C6-D2BA-A421
+api::FmAudioMode modeOf(const radio::FmAcfState& acf) noexcept
+{
+    const bool stereo = acf.pilot == radio::StereoPilot::Present &&
+                        acf.separation.value() > 0;
+    return stereo ? api::FmAudioMode::Stereo : api::FmAudioMode::Mono;
+}
+
+/// Settled only when soft mute, high cut and blend all are.
+// uses-cert: stamp GOLD 424E-EE54-CD3E-DB51
+api::FmAudioSettling settlingOf(const radio::FmAcfState& acf) noexcept
+{
+    const auto settled = [](const radio::AcfFunctionState& function) {
+        return function.convergence == radio::AcfConvergence::Settled;
+    };
+    const bool all = settled(acf.softMute) && settled(acf.highCut) &&
+                     settled(acf.blend);
+    return all ? api::FmAudioSettling::Settled
+               : api::FmAudioSettling::Settling;
+}
+
+/// The FM audio of the ACF state; empty when it was not read.
+// uses-cert: stamp GOLD 5A0C-7166-E8A7-AD36
+std::optional<api::FmAudioView> audioOf(
+    const std::optional<radio::FmAcfState>& acf) noexcept
+{
+    if (!acf) {
+        return std::nullopt;
+    }
+    return api::FmAudioView{.mode = modeOf(*acf),
+                            .separation = acf->separation,
+                            .highCut = acf->highCutFrequency,
+                            .softMute = acf->attenuation,
+                            .settling = settlingOf(*acf)};
+}
+
+// uses-cert: stamp GOLD 6649-BD91-DC97-B4C2
 api::SignalQualityView fmView(const radio::FmSignal& signal) noexcept
 {
     const bool locked = signal.validity == radio::SignalValidity::Valid;
@@ -56,8 +95,9 @@ api::SignalQualityView fmView(const radio::FmSignal& signal) noexcept
     const api::SignalQualityView view{
         .band = api::TunerBand::Fm,
         .lock = locked ? api::SignalLock::Locked : api::SignalLock::Unlocked,
-        .level = core::Level<core::dBuV>{signal.rssi.dbuv},
-        .snr = signal.snr};
+        .strength = {.level = core::Level<core::dBuV>{signal.rssi.dbuv},
+                     .snr = signal.snr},
+        .fmAudio = audioOf(signal.acf)};
     return scoredView(view, locked ? blend : std::min(blend, kUnlockedFmCap));
 }
 
@@ -73,7 +113,7 @@ int dabScore(const radio::DabSignal& signal) noexcept
     return blended(fic, scaled(cnr, kDabCnrRange), kDabFicShare);
 }
 
-// uses-cert: stamp GOLD 6120-3215-382B-EE48
+// uses-cert: stamp GOLD 990A-3CC8-8AB3-F500
 api::SignalQualityView dabView(const radio::DabSignal& signal) noexcept
 {
     const bool locked =
@@ -81,8 +121,9 @@ api::SignalQualityView dabView(const radio::DabSignal& signal) noexcept
     const api::SignalQualityView view{
         .band = api::TunerBand::Dab,
         .lock = locked ? api::SignalLock::Locked : api::SignalLock::Unlocked,
-        .level = core::Level<core::dBuV>{signal.levels.rssi.dbuv},
-        .snr = signal.levels.cnr,
+        .strength = {.level =
+                         core::Level<core::dBuV>{signal.levels.rssi.dbuv},
+                     .snr = signal.levels.cnr},
         .dab = {.ficQuality = signal.fic.quality,
                 .fibErrors = signal.fic.errorCount,
                 .fic = signal.fic.errors ? api::FicState::Unreadable

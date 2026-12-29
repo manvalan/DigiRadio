@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DF5-8655-20E3-13C7
+// uses-cert: stamp-file GOLD 595C-C21B-3D05-B7EE
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
@@ -204,8 +204,8 @@ TEST(RadioServiceRefresh, ReadsTheSignalOfTheBand)
     EXPECT_TRUE(rig.service.publications().services.has_value());
 }
 
-/// The same on FM; the RDS has its own job.
-// uses-cert: stamp GOLD EC78-DBAC-4D38-65A7
+/// The same on FM, RSQ then ACF; the RDS has its own job.
+// uses-cert: stamp GOLD C4B8-6E10-E59C-B18C
 TEST(RadioServiceRefresh, ReadsTheFmSignal)
 {
     ServiceRig rig;
@@ -213,7 +213,8 @@ TEST(RadioServiceRefresh, ReadsTheFmSignal)
                     .outcome.has_value());
     rig.bench.journal.clear();
     const auto status = rig.service.handle(radio::command::Refresh{});
-    const std::vector<std::uint32_t> expected = {radio_test::kSeenFmRsq};
+    const std::vector<std::uint32_t> expected = {radio_test::kSeenFmRsq,
+                                                 radio_test::kSeenFmAcf};
     EXPECT_EQ(rig.opcodes(), expected);
     EXPECT_TRUE(status.health.fm.has_value());
 }

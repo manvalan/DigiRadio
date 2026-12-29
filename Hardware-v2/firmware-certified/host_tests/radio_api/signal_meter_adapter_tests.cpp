@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DBF5-E414-C85B-46C0
+// uses-cert: stamp-file GOLD CB05-C3BC-8A0C-3DAD
 /// @file
 /// Host tests of the signal port over the health of the radio.
 
@@ -66,7 +66,7 @@ TEST(SignalMeterAdapter, ScoresTheEndsOfTheRangesOfFm)
     }
 }
 
-// uses-cert: stamp GOLD 279D-C994-7954-E280
+// uses-cert: stamp GOLD A879-4A20-2415-5DC4
 TEST(SignalMeterAdapter, CapsAnFmStationNotLocked)
 {
     Rig rig;
@@ -78,8 +78,8 @@ TEST(SignalMeterAdapter, CapsAnFmStationNotLocked)
     ASSERT_TRUE(view);
     EXPECT_EQ(view->score.quality.value(), radio_test::kUnlockedScore);
     EXPECT_EQ(view->score.grade, api::SignalGrade::Poor);
-    EXPECT_EQ(view->level->value(), radio_test::kCappedRssi);
-    EXPECT_EQ(view->snr->value(), radio_test::kCappedSnr);
+    EXPECT_EQ(view->strength.level->value(), radio_test::kCappedRssi);
+    EXPECT_EQ(view->strength.snr->value(), radio_test::kCappedSnr);
 }
 
 // uses-cert: stamp GOLD 6FAB-A2E8-0F6E-EF5D

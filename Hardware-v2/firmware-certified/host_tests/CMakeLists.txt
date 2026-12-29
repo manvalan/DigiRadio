@@ -1575,6 +1575,7 @@ add_library(radio_core
   ../components/radio_core/src/fm_frequency.cpp
   ../components/radio_core/src/fm_command.cpp
   ../components/radio_core/src/fm_signal.cpp
+  ../components/radio_core/src/fm_acf_state.cpp
   ../components/radio_core/src/image_verifier.cpp
   ../components/radio_core/src/store_image_source.cpp
   ../components/radio_core/src/image_store_header.cpp
@@ -1752,6 +1753,12 @@ target_include_directories(fm_signal_tests PRIVATE radio_core)
 target_link_libraries(fm_signal_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME fm_signal_tests COMMAND fm_signal_tests)
 
+add_executable(fm_acf_state_tests radio_core/fm_acf_state_tests.cpp)
+target_include_directories(fm_acf_state_tests PRIVATE radio_core)
+target_link_libraries(fm_acf_state_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_acf_state_tests COMMAND fm_acf_state_tests)
+
 add_executable(image_crc32_tests radio_core/image_crc32_tests.cpp)
 target_include_directories(image_crc32_tests PRIVATE radio_core)
 target_link_libraries(image_crc32_tests PRIVATE radio_core GTest::gtest_main)
@@ -1873,6 +1880,20 @@ target_include_directories(property_settings_tests PRIVATE radio_core)
 target_link_libraries(property_settings_tests
   PRIVATE radio_core GTest::gtest_main)
 add_test(NAME property_settings_tests COMMAND property_settings_tests)
+
+add_executable(fm_acf_settings_tests
+  radio_core/fm_acf_settings_tests.cpp)
+target_include_directories(fm_acf_settings_tests PRIVATE radio_core)
+target_link_libraries(fm_acf_settings_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_acf_settings_tests COMMAND fm_acf_settings_tests)
+
+add_executable(fm_acf_properties_tests
+  radio_core/fm_acf_properties_tests.cpp)
+target_include_directories(fm_acf_properties_tests PRIVATE radio_core)
+target_link_libraries(fm_acf_properties_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_acf_properties_tests COMMAND fm_acf_properties_tests)
 
 add_executable(post_boot_tests
   radio_core/post_boot_plan_tests.cpp
@@ -3621,6 +3642,12 @@ target_link_libraries(signal_meter_adapter_tests
   PRIVATE radio_api GTest::gtest_main)
 add_test(NAME signal_meter_adapter_tests
   COMMAND signal_meter_adapter_tests)
+add_executable(fm_audio_adapter_tests
+  radio_api/fm_audio_adapter_tests.cpp)
+target_include_directories(fm_audio_adapter_tests PRIVATE radio_core)
+target_link_libraries(fm_audio_adapter_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME fm_audio_adapter_tests COMMAND fm_audio_adapter_tests)
 add_executable(slide_store_adapter_tests
   radio_api/slide_store_adapter_tests.cpp)
 target_link_libraries(slide_store_adapter_tests

@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD CEEC-B191-8FB7-8DCB
+// uses-cert: stamp-file GOLD 2759-1859-866C-054F
 /// @file
 /// Host tests of the exact SET_PROPERTY bytes of each band.
 
 #include <algorithm>
 #include <cstdint>
 #include <optional>
+#include <utility>
 
 #include <gtest/gtest.h>
 
@@ -12,6 +13,7 @@
 #include "front_end_test_constants.hpp"
 #include "post_boot_rig.hpp"
 #include "post_boot_test_constants.hpp"
+#include "radio/post_boot_plan.hpp"
 
 namespace {
 
@@ -43,6 +45,19 @@ std::optional<std::uint16_t> propertyAfter(radio::Band band,
         chip.note(each);
     }
     return chip.valueOf(id);
+}
+
+/// True when the plan of the band sets no FM soft mute, high cut or
+/// blend property.
+// uses-cert: stamp GOLD A34C-967A-FC20-A611
+bool leavesTheFmAcfGroup(radio::Band band)
+{
+    return std::ranges::none_of(
+        radio::PostBootPlan::forBand(band), [](const radio::Property& each) {
+            const auto id = std::to_underlying(each.id());
+            return id >= radio_test::kFmAcfFirstId &&
+                   id <= radio_test::kFmAcfLastId;
+        });
 }
 
 }  // namespace
@@ -117,4 +132,14 @@ TEST(PostBootPlan, FmGetsTheVaractorRowOfToday)
     EXPECT_EQ(
         propertyAfter(radio::Band::Fm, radio_test::kFrontEndInterceptId),
         radio_test::kFmInterceptToday);
+}
+
+/// Characterization before the ACF group (F0): neither band writes a
+/// property between 0x3500 and 0x37FF, so blend, high cut and soft mute
+/// stay at the chip defaults.
+// uses-cert: stamp GOLD C17E-A69D-F10B-4EE7
+TEST(PostBootPlan, NoBandWritesTheFmAcfGroupToday)
+{
+    EXPECT_TRUE(leavesTheFmAcfGroup(radio::Band::Fm));
+    EXPECT_TRUE(leavesTheFmAcfGroup(radio::Band::Dab));
 }
