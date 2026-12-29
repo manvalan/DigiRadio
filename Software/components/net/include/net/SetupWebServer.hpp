@@ -298,8 +298,11 @@ void setSystemDiagnosticsProvider(SystemDiagnosticsProvider provider) noexcept;
  * @date     2026-11-01
  */
 struct DspStoreApi {
+    /** Stores a SigmaStudio program blob. */
     bool (*saveProgram)(std::span<const std::uint8_t> blob);
+    /** Removes the stored program (bundled one runs). */
     bool (*clearProgram)();
+    /** Stores a self-boot EEPROM image. */
     bool (*saveEepromImage)(std::span<const std::uint8_t> image);
 };
 

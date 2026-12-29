@@ -109,6 +109,7 @@ public:
      */
     [[nodiscard]] std::uint8_t index() const noexcept;
 
+    /** Same preset slot. */
     friend bool operator==(PresetId, PresetId) noexcept = default;
 
 private:

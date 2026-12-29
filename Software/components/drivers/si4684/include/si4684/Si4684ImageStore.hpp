@@ -175,11 +175,14 @@ public:
      */
     [[nodiscard]] const char* stateToken() const noexcept;
 
-    /** @brief romPatch — reader over the stored ROM patch. */
+    /** @brief romPatch — reader over the stored ROM patch.
+     *  @return Reader over the ROM patch image. */
     [[nodiscard]] const core::IFirmwareBlobReader& romPatch() const noexcept;
-    /** @brief dabFirmware — reader over the stored DAB image. */
+    /** @brief dabFirmware — reader over the stored DAB image.
+     *  @return Reader over the DAB firmware image. */
     [[nodiscard]] const core::IFirmwareBlobReader& dabFirmware() const noexcept;
-    /** @brief fmFirmware — reader over the stored FM image. */
+    /** @brief fmFirmware — reader over the stored FM image.
+     *  @return Reader over the FM firmware image. */
     [[nodiscard]] const core::IFirmwareBlobReader& fmFirmware() const noexcept;
 
 private:
