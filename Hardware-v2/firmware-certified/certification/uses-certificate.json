@@ -28,7 +28,7 @@
       "gold": 5059
     },
     "function": {
-      "gold": 20074
+      "gold": 20077
     }
   },
   "failures": {},
@@ -811097,11 +811097,11 @@
       "language": "cpp",
       "lines": [
         2,
-        355
+        371
       ],
-      "sha256": "2faf64a908eb82e37629ec4106dc7171df7db49e2f18c28afadf84b67e5490e8",
+      "sha256": "4993b3724a66c26c8b7acee884feb4310fea2e736a80064d8bab78e863ada61a",
       "metrics": {
-        "length_lines": 332,
+        "length_lines": 347,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -811112,7 +811112,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A733-C0A1-F27B-18C6",
+      "stamp": "52C6-2D7E-CF46-46C8",
       "children": [
         {
           "kind": "class",
@@ -811458,12 +811458,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST(ScanCurve,PreparesInItsFirstTurnOnly)",
+          "path": "host_tests/radio_core/scan_curve_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            175,
+            185
+          ],
+          "sha256": "dc073647471540fa440850da8936037fcd8a1e1ddac9a06ca0f2db194e9ed171",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6391-8CC4-BDC9-42F7",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(ScanCurve,ACancelGivesTheStationBack)",
           "path": "host_tests/radio_core/scan_curve_tests.cpp",
           "language": "cpp",
           "lines": [
-            173,
-            182
+            189,
+            198
           ],
           "sha256": "248ec2202aff6c9f96197afaec90f63c489d230399e23a6ec80eab294ce1cf75",
           "metrics": {
@@ -811497,8 +811532,8 @@
           "path": "host_tests/radio_core/scan_curve_tests.cpp",
           "language": "cpp",
           "lines": [
-            186,
-            198
+            202,
+            214
           ],
           "sha256": "ead603b4750fd8db1c0292d82b5b5dbbd3958c8cf2505a5e5f159ff858fc875c",
           "metrics": {
@@ -811532,8 +811567,8 @@
           "path": "host_tests/radio_core/scan_curve_tests.cpp",
           "language": "cpp",
           "lines": [
-            203,
-            217
+            219,
+            233
           ],
           "sha256": "dbac60f286571c333917e847685adf142cdbfe31065f7cf0bc55cdfe850c9562",
           "metrics": {
@@ -811567,8 +811602,8 @@
           "path": "host_tests/radio_core/scan_curve_tests.cpp",
           "language": "cpp",
           "lines": [
-            222,
-            240
+            238,
+            256
           ],
           "sha256": "a574a421bc1db74fbe6911177f7a3953f882c8c1b33e9210d62a43cd05824ab8",
           "metrics": {
@@ -811602,8 +811637,8 @@
           "path": "host_tests/radio_core/scan_curve_tests.cpp",
           "language": "cpp",
           "lines": [
-            245,
-            257
+            261,
+            273
           ],
           "sha256": "b3ee9bdb3334a6bcace16900f6ef512cb4367399963c379249a0347221a88f8d",
           "metrics": {
@@ -811637,8 +811672,8 @@
           "path": "host_tests/radio_core/scan_curve_tests.cpp",
           "language": "cpp",
           "lines": [
-            262,
-            274
+            278,
+            290
           ],
           "sha256": "b5959d1369cfb1f9079b6324e2dd7015f31e20cd531e0c333f32c7d20d9f3b66",
           "metrics": {
@@ -811672,8 +811707,8 @@
           "path": "host_tests/radio_core/scan_curve_tests.cpp",
           "language": "cpp",
           "lines": [
-            278,
-            289
+            294,
+            305
           ],
           "sha256": "4ace15e7e2b73d6be7543560ef4ca369df47cc8cb94681fff5f08ab0a5212d0e",
           "metrics": {
@@ -811707,8 +811742,8 @@
           "path": "host_tests/radio_core/scan_curve_tests.cpp",
           "language": "cpp",
           "lines": [
-            293,
-            301
+            309,
+            317
           ],
           "sha256": "bf69f5125c2c509f2d699f08044e69dfb6e462196af68329e4591243b89b6e5e",
           "metrics": {
@@ -811742,8 +811777,8 @@
           "path": "host_tests/radio_core/scan_curve_tests.cpp",
           "language": "cpp",
           "lines": [
-            305,
-            312
+            321,
+            328
           ],
           "sha256": "5fafa0d95c9fbd3b93173de31497eb81fc96eb991871e3214a068129b8c23350",
           "metrics": {
@@ -811777,8 +811812,8 @@
           "path": "host_tests/radio_core/scan_curve_tests.cpp",
           "language": "cpp",
           "lines": [
-            317,
-            332
+            333,
+            348
           ],
           "sha256": "55c563be2ffb64d1ab9c4edf7cdbf2aa7bd7b1efa157f0b254bcfef440b17049",
           "metrics": {
@@ -811812,8 +811847,8 @@
           "path": "host_tests/radio_core/scan_curve_tests.cpp",
           "language": "cpp",
           "lines": [
-            336,
-            345
+            352,
+            361
           ],
           "sha256": "4293c5a75bdaf467e920c19db7b7a5f83e39b60774b87eea6ecf4f75c7678296",
           "metrics": {
@@ -811847,8 +811882,8 @@
           "path": "host_tests/radio_core/scan_curve_tests.cpp",
           "language": "cpp",
           "lines": [
-            349,
-            355
+            365,
+            371
           ],
           "sha256": "85504e5f33d4801132967eb8e723813238a5d2751e317602f927a796d6f22147",
           "metrics": {
@@ -813724,11 +813759,11 @@
       "language": "cpp",
       "lines": [
         2,
-        309
+        311
       ],
-      "sha256": "a46aec3773b84cee8b64a82ff76796eec272da22aaab7b3e741e8616bbcebae9",
+      "sha256": "4c4c8a94cfc09c377508a869f387d398d1494d3298db4779b685208486e2a9b9",
       "metrics": {
-        "length_lines": 289,
+        "length_lines": 291,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -813739,7 +813774,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D4C2-9E8C-1088-F03C",
+      "stamp": "B683-541D-C1C5-4C6B",
       "children": [
         {
           "kind": "class",
@@ -814160,14 +814195,14 @@
           "language": "cpp",
           "lines": [
             186,
-            197
+            199
           ],
-          "sha256": "3a539a427f9522ea5958b9c225f3f4abe63c63a50c921934fd8d2faa050f55b8",
+          "sha256": "edf1d11d8822260fbcd6f8f15e1fe2d7f4c460441e7fcddb092b1cc633d69e1e",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 12,
-            "max_line_width": 68,
+            "length_lines": 14,
+            "max_line_width": 74,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -814185,7 +814220,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A4F2-0F19-D5A7-EF38",
+          "stamp": "48FC-F412-F15D-E86A",
           "children": []
         },
         {
@@ -814194,8 +814229,8 @@
           "path": "host_tests/radio_core/scan_restore_tests.cpp",
           "language": "cpp",
           "lines": [
-            203,
-            215
+            205,
+            217
           ],
           "sha256": "9cf7763ef17d60c1b7ef4f786295da0592bb9a959ee0aaac8b32a9f580aabfb1",
           "metrics": {
@@ -814229,8 +814264,8 @@
           "path": "host_tests/radio_core/scan_restore_tests.cpp",
           "language": "cpp",
           "lines": [
-            220,
-            233
+            222,
+            235
           ],
           "sha256": "b3f4fb003d7f5d457d8407d3beb6c8e3cd429641eb103985fe2e3cdedd0da7ff",
           "metrics": {
@@ -814264,8 +814299,8 @@
           "path": "host_tests/radio_core/scan_restore_tests.cpp",
           "language": "cpp",
           "lines": [
-            237,
-            253
+            239,
+            255
           ],
           "sha256": "f8352105816f201b6ce3cb925847667347aca3665c53b7347786c43ca75cd0ec",
           "metrics": {
@@ -814299,8 +814334,8 @@
           "path": "host_tests/radio_core/scan_restore_tests.cpp",
           "language": "cpp",
           "lines": [
-            258,
-            274
+            260,
+            276
           ],
           "sha256": "083dab8df654477f2d197d14d2dceca9b27ea7d744d1b742f2054330362a5eaf",
           "metrics": {
@@ -814334,8 +814369,8 @@
           "path": "host_tests/radio_core/scan_restore_tests.cpp",
           "language": "cpp",
           "lines": [
-            278,
-            289
+            280,
+            291
           ],
           "sha256": "17775572e812741b85a2e320dfa2844ae6b875d36a93e0698f26095e57b947e3",
           "metrics": {
@@ -814369,8 +814404,8 @@
           "path": "host_tests/radio_core/scan_restore_tests.cpp",
           "language": "cpp",
           "lines": [
-            294,
-            307
+            296,
+            309
           ],
           "sha256": "79526c0b4db08949cd8f1edd6d3176c427ed4c391ed94c35951b7065ee7efa29",
           "metrics": {
@@ -816218,11 +816253,11 @@
       "language": "cpp",
       "lines": [
         2,
-        133
+        151
       ],
-      "sha256": "5a9125a1e615be965142d31d3795fe3e15ea3351b98aedf108d57880446d4f7a",
+      "sha256": "be9bf3cead4bf253ffa2fa874f08e8e5c35e69db325f77dd7a540cd1201e8a07",
       "metrics": {
-        "length_lines": 120,
+        "length_lines": 136,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -816233,7 +816268,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7637-42C9-0482-7E9C",
+      "stamp": "6CD6-7B10-2590-1195",
       "children": [
         {
           "kind": "function",
@@ -816241,8 +816276,8 @@
           "path": "host_tests/radio_core/scan_service_rig.hpp",
           "language": "cpp",
           "lines": [
-            21,
-            26
+            22,
+            27
           ],
           "sha256": "1e7859aad24c67ce862d4d8d922133b15c5bfe372ddcdfccd8932c119e04158a",
           "metrics": {
@@ -816276,8 +816311,8 @@
           "path": "host_tests/radio_core/scan_service_rig.hpp",
           "language": "cpp",
           "lines": [
-            31,
-            37
+            32,
+            38
           ],
           "sha256": "86e5885a1829fab085e2c97015f646551379fe6e04b5b32a0f69de9ac15cc708",
           "metrics": {
@@ -816306,13 +816341,83 @@
           "children": []
         },
         {
+          "kind": "function",
+          "name": "radio_test::mutingsSince",
+          "path": "host_tests/radio_core/scan_service_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            47
+          ],
+          "sha256": "cf7beb5794b1a36cec4dc260034e6dbe9164c5b722cba104152fada9a11991c2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0F9D-BDA7-9B93-F663",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_test::plansSent",
+          "path": "host_tests/radio_core/scan_service_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            55
+          ],
+          "sha256": "30cce7898c7338accb73dcd982625ab2647686001e9ab00a5e2a6930e8bacf24",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2D8A-EE2D-5868-068F",
+          "children": []
+        },
+        {
           "kind": "class",
           "name": "radio_test::ScanServiceRig",
           "path": "host_tests/radio_core/scan_service_rig.hpp",
           "language": "cpp",
           "lines": [
-            41,
-            131
+            59,
+            149
           ],
           "sha256": "d484081e47b5a8a2ba6e02acfd6efcbeb019fbc2c4e0c1b3124380a8626e7757",
           "metrics": {
@@ -816336,8 +816441,8 @@
               "path": "host_tests/radio_core/scan_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                44,
-                50
+                62,
+                68
               ],
               "sha256": "4ad69ea8c3cec1e1a80c7be85aac539ba8eba833ebcda54dacbc23dd36a096e7",
               "metrics": {
@@ -816371,8 +816476,8 @@
               "path": "host_tests/radio_core/scan_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                63,
-                66
+                81,
+                84
               ],
               "sha256": "c4be50d73e064ce011a18ec602d51c730eb08d838f0745deba8d719f73f52ced",
               "metrics": {
@@ -816406,8 +816511,8 @@
               "path": "host_tests/radio_core/scan_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                70,
-                76
+                88,
+                94
               ],
               "sha256": "213758623697961d29137cf4de905137c7eedd980bb0fefd925955d1019bd41e",
               "metrics": {
@@ -816441,8 +816546,8 @@
               "path": "host_tests/radio_core/scan_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                80,
-                89
+                98,
+                107
               ],
               "sha256": "be209d4f599b4e8decdda0d6f1c27a19368511b0e6b5071422b38dbc38c44cf5",
               "metrics": {
@@ -816476,8 +816581,8 @@
               "path": "host_tests/radio_core/scan_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                93,
-                96
+                111,
+                114
               ],
               "sha256": "8c476608229337314372a78188ad7e6b889e52b707c4ebf7a855f9a37d49267e",
               "metrics": {
@@ -816511,8 +816616,8 @@
               "path": "host_tests/radio_core/scan_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                100,
-                106
+                118,
+                124
               ],
               "sha256": "8e48af3d0aaea9a10e94004f9d0c8f0705f8a45c7c06e0639278e04a317e52a5",
               "metrics": {
@@ -816546,8 +816651,8 @@
               "path": "host_tests/radio_core/scan_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                110,
-                115
+                128,
+                133
               ],
               "sha256": "474e06015c26b4ac006cbd7e630e14ad6deb33e97a8e4fad55e1d5df457d2c17",
               "metrics": {
@@ -816581,8 +816686,8 @@
               "path": "host_tests/radio_core/scan_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                119,
-                122
+                137,
+                140
               ],
               "sha256": "b577f3d13d61cd7e12526161012611a94e549215bc5b02f003af8996336b4605",
               "metrics": {
@@ -816616,8 +816721,8 @@
               "path": "host_tests/radio_core/scan_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                126,
-                130
+                144,
+                148
               ],
               "sha256": "c1f1508f9291c264983deb631a1c12365e231e6804782c4c4c506a93fc393242",
               "metrics": {
@@ -828765,7 +828870,7 @@
       "language": "cpp",
       "lines": [
         2,
-        115
+        116
       ],
       "sha256": "205bd31822d748a6ecddd82f540a85867755415b17bfe6ed092ebed80276d18d",
       "metrics": {
@@ -828954,8 +829059,8 @@
           "path": "host_tests/radio_health/scan_health_section_tests.cpp",
           "language": "cpp",
           "lines": [
-            89,
-            97
+            90,
+            98
           ],
           "sha256": "5292674ccb18d9234bcb4396c5a1741b46dc3317013871a1393429ba955cbfb3",
           "metrics": {
@@ -828989,8 +829094,8 @@
           "path": "host_tests/radio_health/scan_health_section_tests.cpp",
           "language": "cpp",
           "lines": [
-            102,
-            113
+            103,
+            114
           ],
           "sha256": "1f121e04de6738150593ce26f77632a0ddec5dcd3b89bc23ea83f138d7898b35",
           "metrics": {
@@ -944148,5 +944253,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "93EF-F95C-76F5-B152"
+  "certificate_id": "62CE-C33C-5899-CC23"
 }

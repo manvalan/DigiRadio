@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4C2-9E8C-1088-F03C
+// uses-cert: stamp-file GOLD B683-541D-C1C5-4C6B
 /// @file
 /// Host tests of the silence of a scan and of what comes back after it.
 
@@ -182,7 +182,7 @@ TEST(ScanPrepare, mutesTheChipOfTheNewBand)
 
 /// A band that does not boot ends the job as failed, and what played
 /// comes back.
-// uses-cert: stamp GOLD A4F2-0F19-D5A7-EF38
+// uses-cert: stamp GOLD 48FC-F412-F15D-E86A
 TEST(ScanPrepare, aFailedBandChangeFailsAndGivesBack)
 {
     Rig rig{radio_test::StoreSetup::BadDab};
@@ -194,6 +194,8 @@ TEST(ScanPrepare, aFailedBandChangeFailsAndGivesBack)
     EXPECT_EQ(rig.base.service.health().chip.band, radio::Band::Fm);
     EXPECT_EQ(rig.band.tuned(), radio_test::kMidStation);
     EXPECT_EQ(rig.base.service.publications().selfTunes, 1U);
+    // No mute goes to a chip that did not boot (Verifica 3, PR 374, S06).
+    EXPECT_EQ(radio_test::mutingsSince(rig.band, rig.atBoot), 0U);
 }
 
 /// The band that does not boot is the fault of the job: its error, on no

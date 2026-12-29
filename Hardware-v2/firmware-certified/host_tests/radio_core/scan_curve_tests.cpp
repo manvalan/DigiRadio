@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A733-C0A1-F27B-18C6
+// uses-cert: stamp-file GOLD 52C6-2D7E-CF46-46C8
 /// @file
 /// Host tests of the curve of the DAB antenna on the chip of the rig.
 
@@ -166,6 +166,22 @@ TEST(ScanCurve, GivesBackTheStationAndTheSound)
     EXPECT_EQ(rig.base.service.health().chip.band, radio::Band::Fm);
     EXPECT_EQ(rig.band.tuned(), radio_test::kMidStation);
     EXPECT_TRUE(radio_test::silencedThenSounding(rig.band, rig.atBoot));
+}
+
+/// The band changes in the first turn only: however many turns the curve
+/// takes, the plan of DAB goes to the chip once and the curve is muted
+/// once (Verifica 3, PR 374, mutant S04).
+// uses-cert: stamp GOLD 6391-8CC4-BDC9-42F7
+TEST(ScanCurve, PreparesInItsFirstTurnOnly)
+{
+    Rig rig;
+    const std::size_t plans = radio_test::plansSent(rig.base);
+    ASSERT_TRUE(rig.start(Rig::curveRequest()));
+
+    ASSERT_GT(rig.runToEnd(), 1U);
+
+    EXPECT_EQ(radio_test::plansSent(rig.base), plans + 1);
+    EXPECT_EQ(radio_test::mutingsSince(rig.band, rig.atBoot), 1U);
 }
 
 /// A cancel ends it and gives the station of before back.

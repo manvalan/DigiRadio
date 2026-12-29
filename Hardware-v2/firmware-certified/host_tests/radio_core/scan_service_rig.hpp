@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7637-42C9-0482-7E9C
+// uses-cert: stamp-file GOLD 6CD6-7B10-2590-1195
 /// @file
 /// A RadioService over a programmed band, and the turns of a scan.
 #pragma once
@@ -11,6 +11,7 @@
 #include <string>
 
 #include "fake_band.hpp"
+#include "radio/dab_constants.hpp"
 #include "radio/scan_types.hpp"
 #include "service_rig.hpp"
 
@@ -34,6 +35,23 @@ inline bool silencedThenSounding(const FakeBand& band, std::size_t atBoot)
     const auto after = std::span(written).subspan(atBoot);
     return std::ranges::contains(after, kMutedThenUnmuted.front()) &&
            !after.empty() && after.back() == kMutedThenUnmuted.back();
+}
+
+/// The writes of AUDIO_MUTE that silence the chip, after the first writes.
+// uses-cert: stamp GOLD 0F9D-BDA7-9B93-F663
+inline std::size_t mutingsSince(const FakeBand& band, std::size_t atBoot)
+{
+    const auto after = std::span(band.mutes()).subspan(atBoot);
+    return static_cast<std::size_t>(
+        std::ranges::count(after, kMutedThenUnmuted.front()));
+}
+
+/// The frequency plans of DAB (DAB_SET_FREQ_LIST) the chip was sent.
+// uses-cert: stamp GOLD 2D8A-EE2D-5868-068F
+inline std::size_t plansSent(const ServiceRig& rig)
+{
+    return static_cast<std::size_t>(
+        std::ranges::count(rig.opcodes(), radio::kOpDabSetFreqList));
 }
 
 /// The service with its chip on the fake band.
