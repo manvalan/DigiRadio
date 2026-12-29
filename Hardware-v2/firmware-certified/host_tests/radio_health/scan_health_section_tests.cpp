@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55E0-C5F2-0E6E-DD2E
+// uses-cert: stamp-file GOLD 34DA-EE04-2C42-AC3D
 /// @file
 /// Host tests of the scan section of the health card.
 
@@ -11,6 +11,7 @@
 #include "fake_radio_time.hpp"
 #include "longest_scan.hpp"
 #include "radio/fm_constants.hpp"
+#include "radio/scan_constants.hpp"
 #include "radio/scan_box.hpp"
 #include "radio_health/scan_health_section.hpp"
 
@@ -63,6 +64,25 @@ TEST(ScanHealthSection, namesTheLastCommandTheChipRefused)
     EXPECT_EQ(rig.section.renderValue()->text(),
               R"({"state":"done","kind":"full","ms":0,"complete":false,)"
               R"("fault":{"khz":87500,"cmd":48,"error":"timeout"}})");
+}
+
+/// A band that did not boot: a fault on no channel and with no command of
+/// the chip, the error of the band change.
+// uses-cert: stamp GOLD 76AB-51EF-0421-CE70
+TEST(ScanHealthSection, namesABandThatDidNotBoot)
+{
+    Rig rig;
+    rig.box.begin({.kind = radio::ScanKind::AntennaCurve,
+                   .band = radio::Band::Dab});
+    const radio::ScanFault fault{core::Frequency<core::kHz>{0},
+                                 radio::kBandChangeFaultCommand,
+                                 radio::RadioError::ImageCorrupt};
+    rig.box.finish({.state = radio::ScanState::Failed,
+                    .tally = {.fault = fault}});
+
+    EXPECT_EQ(rig.section.renderValue()->text(),
+              R"({"state":"failed","kind":"curve","ms":0,"complete":true,)"
+              R"("fault":{"khz":0,"cmd":0,"error":"image_corrupt"}})");
 }
 
 /// The longest value: the longest names, numbers of the most digits and

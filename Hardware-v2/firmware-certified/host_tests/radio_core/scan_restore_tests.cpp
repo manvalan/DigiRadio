@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DC0-B031-8B35-CB2B
+// uses-cert: stamp-file GOLD D4C2-9E8C-1088-F03C
 /// @file
 /// Host tests of the silence of a scan and of what comes back after it.
 
@@ -9,6 +9,7 @@
 
 #include "boot_test_constants.hpp"
 #include "fake_dab_band.hpp"
+#include "radio/scan_constants.hpp"
 #include "scan_service_rig.hpp"
 
 namespace {
@@ -193,6 +194,24 @@ TEST(ScanPrepare, aFailedBandChangeFailsAndGivesBack)
     EXPECT_EQ(rig.base.service.health().chip.band, radio::Band::Fm);
     EXPECT_EQ(rig.band.tuned(), radio_test::kMidStation);
     EXPECT_EQ(rig.base.service.publications().selfTunes, 1U);
+}
+
+/// The band that does not boot is the fault of the job: its error, on no
+/// channel and with no command of the chip (Verifica 1, PR 374: without
+/// it the views read a cancel).
+// uses-cert: stamp GOLD 6228-C8FE-F000-22CD
+TEST(ScanPrepare, aFailedBandChangeIsTheFaultOfTheJob)
+{
+    Rig rig{radio_test::StoreSetup::BadDab};
+    ASSERT_TRUE(rig.start(kDabFull));
+
+    rig.runToEnd();
+
+    const auto fault = rig.report().tally.fault;
+    ASSERT_TRUE(fault.has_value());
+    EXPECT_EQ(fault->error, radio::RadioError::ImageCorrupt);
+    EXPECT_EQ(fault->frequency.value(), 0);
+    EXPECT_EQ(fault->command, radio::kBandChangeFaultCommand);
 }
 
 /// A cancel before the first turn ends the job without a band change and

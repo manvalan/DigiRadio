@@ -4239,6 +4239,15 @@ target_link_libraries(crystal_job_adapter_tests
 add_test(NAME crystal_job_adapter_tests
   COMMAND crystal_job_adapter_tests)
 
+add_executable(scan_band_fault_views_tests
+  radio_api/scan_band_fault_views_tests.cpp)
+target_include_directories(scan_band_fault_views_tests
+  PRIVATE radio_api radio_core)
+target_link_libraries(scan_band_fault_views_tests
+  PRIVATE radio_api radio_core GTest::gtest_main)
+add_test(NAME scan_band_fault_views_tests
+  COMMAND scan_band_fault_views_tests)
+
 add_executable(scan_health_tests radio_health/scan_health_section_tests.cpp)
 target_include_directories(scan_health_tests PRIVATE radio_core)
 target_link_libraries(scan_health_tests PRIVATE radio_health

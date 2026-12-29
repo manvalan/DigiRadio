@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 626C-23B2-890A-9678
+// uses-cert: stamp-file GOLD 96F3-E88B-0902-696D
 /// @file
 /// Runs one long operation at a time.
 #pragma once
@@ -16,7 +16,7 @@ namespace radio {
 /// Starts a job, gives it turns and ends it. Only for the radio task. A
 /// scan is silent; at its end what played comes back, unless a seek or a
 /// Find stopped on what it looked for.
-// uses-cert: stamp GOLD A100-20F5-3C20-EC2E
+// uses-cert: stamp GOLD 78A6-B0B4-551E-B5C5
 class ScanRunner {
 public:
     /// Both must outlive the runner.
@@ -53,8 +53,10 @@ private:
     /// unless the job is a seek, and leaves Preparing.
     [[nodiscard]] RadioStatus prepare();
 
-    /// Publishes how the job ended and forgets it.
-    void conclude(ScanStep step);
+    /// Publishes how the job ended, with the fault that ended it if
+    /// given, and forgets it.
+    void conclude(ScanStep step,
+                  const std::optional<ScanFault>& fault = std::nullopt);
 
     /// Gives back what played, unless the job ended on its station; counts
     /// the station left tuned as a tune of the radio (SelfTunes).

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7684-9501-4CFA-137D
+// uses-cert: stamp-file GOLD 9940-A4CA-11DA-E2C3
 /// @file
 /// Numbers of seek and scan. Nothing else in the scan code holds one.
 #pragma once
@@ -35,6 +35,12 @@ constexpr std::int32_t kScanMinFicPercent = 35;
 
 /// Entries closer than this with no other PI are one station.
 constexpr core::Frequency<core::kHz> kSameStationSpan{100};
+
+/// The command of the fault of a job whose band did not boot: no command
+/// of the chip was refused, the band change failed. Its channel is 0 kHz.
+/// 0 is RD_REPLY (AN649), never refused as a command of a scan, so the
+/// health reads a band change in "cmd":0 with "khz":0.
+constexpr std::uint8_t kBandChangeFaultCommand = 0;
 
 /// Step of the FM spectrum.
 constexpr core::Frequency<core::kHz> kSpectrumFmStep{100};

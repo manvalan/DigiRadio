@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAB0-DF35-965E-4BF8
+// uses-cert: stamp-file GOLD 11EC-C18F-21BD-28B5
 /// @file
 /// The crystal job of the scan data and of its box as the port answers it.
 
@@ -30,18 +30,29 @@ std::expected<radio::FmFrequency, api::JobFailure> fmOf(
     return *station;
 }
 
-/// The state of a job that ended without a proposal.
-// uses-cert: stamp GOLD A8AD-A5EF-FE9A-1614
-api::CrystalJobState failedStateOf(const radio::CrystalFindings& findings)
+/// Why a job failed: what it found, or the error of the radio when a fault
+/// ended it before it found anything (a band that did not boot).
+// uses-cert: stamp GOLD B808-2B22-12AD-9282
+std::optional<radio::XtalError> failureOf(
+    const radio::ScanReport& report, const radio::CrystalFindings& findings)
 {
-    const bool cancelled =
-        !findings.error || *findings.error == radio::XtalError::Cancelled;
+    if (findings.error || !report.tally.fault) {
+        return findings.error;
+    }
+    return radio::XtalError::Radio;
+}
+
+/// The state of a job that ended without a proposal.
+// uses-cert: stamp GOLD A65E-5396-97F9-342A
+api::CrystalJobState failedStateOf(std::optional<radio::XtalError> error)
+{
+    const bool cancelled = !error || *error == radio::XtalError::Cancelled;
     return cancelled ? api::CrystalJobState::Cancelled
                      : api::CrystalJobState::Failed;
 }
 
 /// The state of the port.
-// uses-cert: stamp GOLD 7730-FA6A-CBAA-F956
+// uses-cert: stamp GOLD 6E51-2E11-5D3F-5B35
 api::CrystalJobState jobStateOf(const radio::ScanReport& report,
                                 const radio::CrystalFindings& findings)
 {
@@ -54,22 +65,22 @@ api::CrystalJobState jobStateOf(const radio::ScanReport& report,
         case radio::ScanState::Done:
             return api::CrystalJobState::Done;
         case radio::ScanState::Failed:
-            return failedStateOf(findings);
+            return failedStateOf(failureOf(report, findings));
         default:
             return api::CrystalJobState::Idle;
     }
 }
 
 /// Why a job that stopped gives no proposal.
-// uses-cert: stamp GOLD 437B-326C-EC90-BEE6
+// uses-cert: stamp GOLD 5506-8DAA-5085-A0CA
 std::optional<api::CrystalJobError> stopOf(
-    api::CrystalJobState state, const radio::CrystalFindings& findings)
+    api::CrystalJobState state, std::optional<radio::XtalError> failure)
 {
     if (state == api::CrystalJobState::Cancelled) {
         return api::CrystalJobError::Cancelled;
     }
     if (state == api::CrystalJobState::Failed) {
-        return kCrystalJobErrors.at(std::to_underlying(*findings.error));
+        return kCrystalJobErrors.at(std::to_underlying(*failure));
     }
     return std::nullopt;
 }
@@ -127,7 +138,7 @@ std::optional<radio::CrystalProposal> completeProposalOf(
     return endedProposalOf(report, findings);
 }
 
-// uses-cert: stamp GOLD BB5A-5642-A7AC-BBF0
+// uses-cert: stamp GOLD C345-9E34-CB62-099D
 api::CrystalJobView crystalJobViewOf(const radio::ScanReport& report,
                                      const radio::CrystalFindings& findings,
                                      const radio::ResolvedCrystal& inUse)
@@ -141,7 +152,7 @@ api::CrystalJobView crystalJobViewOf(const radio::ScanReport& report,
     for (std::size_t place = 0; place < findings.trims.size(); ++place) {
         view.points.push_back(trimViewOf(findings.trims.at(place)));
     }
-    view.error = stopOf(view.state, findings);
+    view.error = stopOf(view.state, failureOf(report, findings));
     if (view.state == api::CrystalJobState::Done) {
         const auto proposal = endedProposalOf(report, findings);
         if (proposal) {
