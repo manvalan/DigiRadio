@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9030-8C73-4A7F-090A
+// uses-cert: stamp-file GOLD 82A6-78DD-2972-7F6F
 /// @file
 /// The curve of the DAB antenna as numbers.
 
@@ -23,9 +23,10 @@ struct Plateau {
     std::size_t last;
 };
 
-/// Means of the frequencies (MHz) and of the capacitors of the bests.
-// uses-cert: stamp GOLD 4008-8CA7-B640-6752
-struct Centre {
+/// A point a least squares line turns on: frequency in MHz and capacitor
+/// in steps.
+// uses-cert: stamp GOLD AD6F-8F6C-06EB-786A
+struct Pivot {
     /// Frequency.
     double x;
     /// Capacitor.
@@ -125,11 +126,11 @@ core::Frequency<core::kHz> spanOf(const CurveBests& bests) noexcept
     return core::Frequency<core::kHz>{high - low};
 }
 
-/// The means of the bests.
-// uses-cert: stamp GOLD 5B48-5C56-CBAB-C4D5
-Centre centreOf(const CurveBests& bests) noexcept
+/// The means of the bests: the pivot of the free line.
+// uses-cert: stamp GOLD F0C6-8656-D876-B336
+Pivot centreOf(const CurveBests& bests) noexcept
 {
-    Centre sum{0, 0};
+    Pivot sum{0, 0};
     for (std::size_t place = 0; place < bests.size(); ++place) {
         sum.x += megahertzOf(bests.at(place).channel.frequency());
         sum.y += bests.at(place).capacitor.chipValue();
@@ -138,35 +139,35 @@ Centre centreOf(const CurveBests& bests) noexcept
     return {sum.x / count, sum.y / count};
 }
 
-/// The slope of the least squares line, in steps per MHz.
-// uses-cert: stamp GOLD 419A-D44E-11F0-19B9
-double slopeOf(const CurveBests& bests, Centre centre) noexcept
+/// The slope of the least squares line through the pivot, in steps per
+/// MHz: sum((x - x0)(y - y0)) / sum((x - x0)^2).
+// uses-cert: stamp GOLD A19F-A917-6BE4-6072
+double slopeOf(const CurveBests& bests, Pivot pivot) noexcept
 {
     double xy = 0;
     double xx = 0;
     for (std::size_t place = 0; place < bests.size(); ++place) {
         const double x =
-            megahertzOf(bests.at(place).channel.frequency()) - centre.x;
-        const double y = bests.at(place).capacitor.chipValue() - centre.y;
+            megahertzOf(bests.at(place).channel.frequency()) - pivot.x;
+        const double y = bests.at(place).capacitor.chipValue() - pivot.y;
         xy += x * y;
         xx += x * x;
     }
     return xy / xx;
 }
 
-/// The codes of the least squares line: VARB keeps the line through the
-/// centre with the slope as it is rounded.
-// uses-cert: stamp GOLD 6814-1B2D-4F37-536C
-std::expected<VaractorCodes, CurveError> leastSquares(
-    const CurveBests& bests) noexcept
+/// The codes of the least squares line through the pivot: VARB keeps the
+/// line through it with the slope as it is rounded.
+// uses-cert: stamp GOLD 7E7E-51B5-D771-6C32
+std::expected<VaractorCodes, CurveError> lineThrough(const CurveBests& bests,
+                                                     Pivot pivot) noexcept
 {
-    const Centre centre = centreOf(bests);
-    const auto slope = codeOf(slopeOf(bests, centre) * kVaractorSlopeScale);
+    const auto slope = codeOf(slopeOf(bests, pivot) * kVaractorSlopeScale);
     if (!slope) {
         return std::unexpected(CurveError::OutOfLimits);
     }
     const auto intercept =
-        codeOf(centre.y - *slope / kVaractorSlopeScale * centre.x);
+        codeOf(pivot.y - *slope / kVaractorSlopeScale * pivot.x);
     if (!intercept) {
         return std::unexpected(CurveError::OutOfLimits);
     }
@@ -220,7 +221,7 @@ std::expected<AntennaCapacitor, CurveError> bestCapacitor(
     return *AntennaCapacitor::make(static_cast<std::uint16_t>(centre));
 }
 
-// uses-cert: stamp GOLD 21D4-BC42-4957-BAC0
+// uses-cert: stamp GOLD 0F71-217D-12FC-FB6C
 std::expected<VaractorCodes, CurveError> fitLine(
     const CurveBests& bests) noexcept
 {
@@ -230,7 +231,7 @@ std::expected<VaractorCodes, CurveError> fitLine(
     if (spanOf(bests) < kCurveMinSpan) {
         return std::unexpected(CurveError::NarrowSpan);
     }
-    return leastSquares(bests);
+    return lineThrough(bests, centreOf(bests));
 }
 
 // uses-cert: stamp GOLD 797F-CE41-19E8-2160
