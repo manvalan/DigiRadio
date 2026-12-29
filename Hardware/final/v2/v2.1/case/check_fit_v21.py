@@ -2,7 +2,7 @@
 """Clash check of the v2.1 shells. No v2.1 board STEP exists yet, so it uses
 the v2 board STEP with the SMA moved to its v2.1 place (+0.2 x, -16.1 y).
 
-Usage: check_fit_v21.py ../../3d/digiradio-v2.step .
+Usage: check_fit_v21.py ../../v2.0/3d/digiradio-v2.step .
 """
 import sys, cadquery as cq
 step, outdir = sys.argv[1], sys.argv[2]

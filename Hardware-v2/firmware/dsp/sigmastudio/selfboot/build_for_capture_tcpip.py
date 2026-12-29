@@ -42,7 +42,7 @@ IC = 'ADAU1452_0'
 wire('PC_0', 'USB', tc, 'USB')
 wire(tc, 'SPI', BOARD, 'SPI')
 
-# Registri (mappa pin: Hardware/final/v2/board/kicad/audio-dommain.kicad_sch)
+# Registri (mappa pin: Hardware/final/v2/v2.0/board/kicad/audio-dommain.kicad_sch)
 regs = {
     # Radio: SDATA_IN0, il DSP genera i clock sui pin BCLK_IN0/LRCLK_IN0
     'SERIAL_BYTE_0_0_reg_BCLK_SRC': 'BCLK is master', 'SERIAL_BYTE_0_0_reg_LRCLK_SRC': 'LRCLK is master',

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """igiRadio v2.1 two-part snap-fit enclosure, "Hi-Fi" style, for a Bambu Lab X1C (CadQuery).
 
-Derived from the v2 case (Hardware/final/v2/case, with the ON/OFF key and the
+Derived from the v2 case (Hardware/final/v2/v2.0/case, with the ON/OFF key and the
 side labels). The v2.1 board has the same 60 x 80 mm outline and the same
 USB-C, TOSLINK, J3, RESET1, BOOT1 and D3 positions as v2. What changes, from
 v2.1/board/kicad/Digiradio.kicad_pcb:

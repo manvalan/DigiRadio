@@ -7,7 +7,7 @@
  * Copyright 2026 Michele Bigi
  * SPDX-License-Identifier: Apache-2.0
  *
- * From the netlist of Hardware/final/v2/board/kicad/digiradio-batch2.kicad_sch. Rails:
+ * From the netlist of Hardware/final/v2/v2.0/board/kicad/digiradio-batch2.kicad_sch. Rails:
  * 3V3_DIGITAL is always on; 3V3_AUDIO (Si4684 VIO, ADAU1452, BT1058) follows
  * ENABLE_ANALOG, so every pin to that domain stays high impedance while it
  * is off (see board_v2.hpp).

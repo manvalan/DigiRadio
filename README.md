@@ -60,10 +60,10 @@ analogue conversions between the tuner and the Bluetooth or optical link.
 ## Hardware v2
 
 The second board, designed in KiCad: 6 layers, about 60 × 80 mm, USB-C,
-battery powered. KiCad project in [`Hardware/final/v2/board/kicad/`](Hardware/final/v2/board/kicad/),
-schematic PDF [`Hardware/final/v2/doc/DigiRadio-v2.pdf`](Hardware/final/v2/doc/DigiRadio-v2.pdf),
-3D model in [`Hardware/final/v2/3d/`](Hardware/final/v2/3d/), BOM tools in
-[`Hardware/final/v2/produzione/bom/`](Hardware/final/v2/produzione/bom/).
+battery powered. KiCad project in [`Hardware/final/v2/v2.0/board/kicad/`](Hardware/final/v2/v2.0/board/kicad/),
+schematic PDF [`Hardware/final/v2/v2.0/doc/DigiRadio-v2.pdf`](Hardware/final/v2/v2.0/doc/DigiRadio-v2.pdf),
+3D model in [`Hardware/final/v2/v2.0/3d/`](Hardware/final/v2/v2.0/3d/), BOM tools in
+[`Hardware/final/v2/v2.0/produzione/bom/`](Hardware/final/v2/v2.0/produzione/bom/).
 
 | Block | Part | Notes |
 |-------|------|-------|
@@ -88,7 +88,7 @@ ramp and mute, separate Bluetooth and optical outputs, limiters, test tone.
 ![DSP chain](Hardware-v2/dsp/dsp-chain.png)
 
 **Enclosure.** A 3D-printed case (3MF, STL and STEP) is in
-[`Hardware/final/v2/case/`](Hardware/final/v2/case/).
+[`Hardware/final/v2/v2.0/case/`](Hardware/final/v2/v2.0/case/).
 
 ### Lessons from the v2 boards
 
@@ -181,13 +181,13 @@ DigiRadio/
 ├── .github/workflows/     CI and firmware release builds
 ├── Hardware/              Boards, one folder per version
 │   ├── final/v1/          v1 board (EasyEDA, gerber, BOM, schematic PDF)
-│   ├── final/v2/          v2 board as ordered
+│   ├── final/v2/v2.0/     v2 board as ordered
 │   │   ├── board/kicad/   KiCad project
 │   │   ├── doc/           Schematic PDF, images, bring-up notes
 │   │   ├── 3d/            STEP model
 │   │   ├── produzione/bom BOM builder and part equivalents
-│   │   ├── case/          3D-printed case (3MF, STL, STEP, photos)
-│   │   └── v2.1/board/    v2.1 in design (kicad/, backup/)
+│   │   └── case/          3D-printed case (3MF, STL, STEP, photos)
+│   ├── final/v2/v2.1/     v2.1 in design (board/kicad, board/backup, case)
 │   └── DATASHEET/         Datasheets
 ├── Hardware-v2/           v2 firmware and DSP (moved in a later step)
 │   ├── dsp/               ADAU1452 SigmaStudio+ project, exports, self-boot image
