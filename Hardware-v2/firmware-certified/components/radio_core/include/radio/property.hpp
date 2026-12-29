@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBD4-8C1F-000C-394D
+// uses-cert: stamp-file GOLD 567B-E260-6D26-1E06
 /// @file
 /// A setting of the running firmware of the Si4684: identifier and value.
 #pragma once
@@ -15,11 +15,12 @@ class InterruptProperties;
 class DigitalAudioProperties;
 class FrontEndProperties;
 class FmProperties;
+class FmAcfProperties;
 class DabProperties;
 
 /// The 16-bit code of a property, readable only as the two bytes that go
 /// on the bus. Only the property factories can make one.
-// uses-cert: stamp GOLD 82E2-E097-BCD4-980A
+// uses-cert: stamp GOLD 4109-BBB9-222B-941B
 class PropertyValue {
 public:
     /// Low byte, sent first.
@@ -41,6 +42,7 @@ private:
     friend class DigitalAudioProperties;
     friend class FrontEndProperties;
     friend class FmProperties;
+    friend class FmAcfProperties;
     friend class DabProperties;
 
     // uses-cert: stamp GOLD 93FF-9AC9-D40B-91BB
@@ -53,7 +55,7 @@ private:
 };
 
 /// Identifier and value that belong together.
-// uses-cert: stamp GOLD CFD8-6501-F7FB-9F1C
+// uses-cert: stamp GOLD BE57-0CD5-38B0-5C6A
 class Property {
 public:
     /// Which property is set.
@@ -72,6 +74,7 @@ private:
     friend class DigitalAudioProperties;
     friend class FrontEndProperties;
     friend class FmProperties;
+    friend class FmAcfProperties;
     friend class DabProperties;
 
     // uses-cert: stamp GOLD EF53-7D7B-D4C3-0E6A
