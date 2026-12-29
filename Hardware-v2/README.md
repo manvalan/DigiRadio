@@ -1,22 +1,14 @@
-# DigiRadio v2 (batch 2)
+# DigiRadio v2: firmware and DSP
 
-Hardware files for the second DigiRadio board. The first board lives on the
-[`v1`](https://github.com/manvalan/DigiRadio/tree/v1) branch.
+The v2 board files (KiCad project, schematic PDF, 3D model, BOM, case)
+moved to [`../Hardware/final/v2/`](../Hardware/final/v2/). The board in
+design is in [`../Hardware/experimental/v2/`](../Hardware/experimental/v2/).
 
-The v2 board adds an ADAU1452 DSP. The KiCad project is in [`kicad/`](kicad/) and the
-firmware for this board in [`firmware/`](firmware/). The DSP audio chain (SigmaStudio+
-project and its description) is in [`dsp/`](dsp/).
-
-Planned layout, matching `Hardware/`:
+This folder keeps what the build and the open pull requests still use
+here; it moves in a later step:
 
 | Folder | Contents |
 |---|---|
-| `kicad/` | KiCad project (`.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, `.kicad_dru`) |
-| `firmware/` | Firmware for the v2 board |
+| `firmware/` | First v2 firmware port (uses `../../Software`) |
+| `firmware-tools/` | Helper tools for the v2 firmware |
 | `dsp/` | ADAU1452 SigmaStudio+ project and DSP chain description |
-| `schematics/` | Exported schematic PDF, netlist, 3D STEP |
-| `gerber/` | Fabrication outputs |
-| `bom/` | Bill of materials |
-| `pick-and-place/` | Assembly positions |
-| `3D/` | Renders |
-| `DATASHEET/` | Datasheets for parts new to v2 |

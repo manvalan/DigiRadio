@@ -25,9 +25,9 @@
 >
 > | Version | State | Where |
 > |---------|-------|-------|
-> | **v2.1** | Next board revision, KiCad project in design | [`Hardware-v2.1/`](Hardware-v2.1/) |
-> | **v2** | Boards built and running | [`Hardware-v2/`](Hardware-v2/) |
-> | **v1** | First board (ESP32-S3, ADAU1701, FSC-BT1035) | branch [`v1`](https://github.com/manvalan/DigiRadio/tree/v1) |
+> | **v2.1** | Next board revision, KiCad project in design | [`Hardware/experimental/v2/2.1/`](Hardware/experimental/v2/2.1/) |
+> | **v2** | Boards built and running | [`Hardware/final/v2/`](Hardware/final/v2/) (firmware in [`Hardware-v2/`](Hardware-v2/)) |
+> | **v1** | First board (ESP32-S3, ADAU1701, FSC-BT1035) | [`Hardware/final/v1/`](Hardware/final/v1/), firmware on branch [`v1`](https://github.com/manvalan/DigiRadio/tree/v1) |
 >
 > [`Software/`](Software/) stays in `main` because the v2 firmware reuses its
 > shared drivers, services and web server.
@@ -60,10 +60,10 @@ analogue conversions between the tuner and the Bluetooth or optical link.
 ## Hardware v2
 
 The second board, designed in KiCad: 6 layers, about 60 × 80 mm, USB-C,
-battery powered. KiCad project in [`Hardware-v2/kicad/`](Hardware-v2/kicad/),
-schematic PDF [`Hardware-v2/DigiRadio-v2.pdf`](Hardware-v2/DigiRadio-v2.pdf),
-3D model in [`Hardware-v2/3d/`](Hardware-v2/3d/), BOM tools in
-[`Hardware-v2/bom/`](Hardware-v2/bom/).
+battery powered. KiCad project in [`Hardware/final/v2/board/kicad/`](Hardware/final/v2/board/kicad/),
+schematic PDF [`Hardware/final/v2/doc/DigiRadio-v2.pdf`](Hardware/final/v2/doc/DigiRadio-v2.pdf),
+3D model in [`Hardware/final/v2/3d/`](Hardware/final/v2/3d/), BOM tools in
+[`Hardware/final/v2/produzione/bom/`](Hardware/final/v2/produzione/bom/).
 
 | Block | Part | Notes |
 |-------|------|-------|
@@ -88,7 +88,7 @@ ramp and mute, separate Bluetooth and optical outputs, limiters, test tone.
 ![DSP chain](Hardware-v2/dsp/dsp-chain.png)
 
 **Enclosure.** A 3D-printed case (3MF, STL and STEP) is in
-[`Hardware-v2/enclosure/`](Hardware-v2/enclosure/).
+[`Hardware/final/v2/case/`](Hardware/final/v2/case/).
 
 ### Lessons from the v2 boards
 
@@ -107,9 +107,9 @@ feeds v2.1:
 
 ## Hardware v2.1 (in design)
 
-The next revision is in [`Hardware-v2.1/Digiradio/`](Hardware-v2.1/Digiradio/)
+The next revision is in [`Hardware/experimental/v2/2.1/board/kicad/`](Hardware/experimental/v2/2.1/board/kicad/)
 (KiCad project; backups taken before each change are in
-[`Hardware-v2.1/backup/`](Hardware-v2.1/backup/)). It is not ordered yet and
+[`Hardware/experimental/v2/2.1/board/backup/`](Hardware/experimental/v2/2.1/board/backup/)). It is not ordered yet and
 will change.
 
 What is already in the v2.1 project:
@@ -179,18 +179,20 @@ receive an invite.
 ```
 DigiRadio/
 ├── .github/workflows/     CI and firmware release builds
-├── Hardware-v2/           v2 board
-│   ├── kicad/             KiCad project (as ordered)
-│   ├── DigiRadio-v2.pdf   Schematic
-│   ├── 3d/                STEP model
-│   ├── bom/               BOM builder and part equivalents
+├── Hardware/              Boards, one folder per version
+│   ├── final/v1/          v1 board (EasyEDA, gerber, BOM, schematic PDF)
+│   ├── final/v2/          v2 board as ordered
+│   │   ├── board/kicad/   KiCad project
+│   │   ├── doc/           Schematic PDF, images, bring-up notes
+│   │   ├── 3d/            STEP model
+│   │   ├── produzione/bom BOM builder and part equivalents
+│   │   └── case/          3D-printed case (3MF, STL, STEP, photos)
+│   ├── experimental/v2/2.1/board/  v2.1 in design (kicad/, backup/)
+│   └── DATASHEET/         Datasheets
+├── Hardware-v2/           v2 firmware and DSP (moved in a later step)
 │   ├── dsp/               ADAU1452 SigmaStudio+ project, exports, self-boot image
-│   ├── enclosure/         3D-printed case (3MF, STL, STEP, photos)
 │   ├── firmware/          First uncertified v2 firmware port (reference)
 │   └── firmware-tools/    Helper tools for the v2 firmware
-├── Hardware-v2.1/         v2.1 board in design
-│   ├── Digiradio/         KiCad project
-│   └── backup/            Backups taken before each change
 ├── Software/              Firmware shared with v1 (drivers, services, web server)
 ├── docs/                  Images and contest material
 ├── sito-web/              Website source

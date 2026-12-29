@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """igiRadio v2 two-part snap-fit enclosure, "Hi-Fi" style, for a Bambu Lab X1C (CadQuery).
 
-All coordinates are the ones of Hardware-v2/3d/digiradio-v2.step, in mm:
+All coordinates are the ones of Hardware/final/v2/3d/digiradio-v2.step, in mm:
 the board spans x 25..85, y -180..-100, z 0..1.6, with the connectors on the
 y = -100 edge and the SMA on the x = 25 edge.
 

@@ -11,7 +11,7 @@ Risorse usate: 706 parole su 8192 di PM (600 istruzioni), DM0 351 su 20480, DM1 
 - `export/`: Export System Files. Sequenza di caricamento in `*_TxBuffer.dat`, `*_NumBytes.dat` e `*Schematic_0.h`; indirizzi in `*_PARAM.h`.
 - `DigiRadio_ADAU1452/ADAU145xSchematic_0/`: uscita del compilatore (`Program.bin`, `compiler_output.log`, ...).
 
-## Porte seriali (schema: Hardware-v2/kicad/audio-dommain.kicad_sch)
+## Porte seriali (schema: Hardware/final/v2/board/kicad/audio-dommain.kicad_sch)
 48 kHz, I2S, 2 canali, slot da 32 bit, parola da 24 bit, BCLK 64 fs (3,072 MHz). Cristallo 12,288 MHz, PLL a 294,912 MHz.
 
 | Porta | Pin | Periferica | Clock | Canali DSP |

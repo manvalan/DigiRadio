@@ -16,8 +16,8 @@ RELEASES = GITHUB + "/releases"
 ISSUES = GITHUB + "/issues"
 HACKADAY = "https://hackaday.io/project/207209-digiradio"
 HACKSTER = "https://www.hackster.io/mikbigi/digiradio-open-source-dab-fm-receiver-with-aptx-bluetooth-42d2b6"
-HW_V1 = GITHUB + "/tree/main/Hardware"
-HW_V2 = GITHUB + "/tree/main/Hardware-v2"
+HW_V1 = GITHUB + "/tree/main/Hardware/final/v1"
+HW_V2 = GITHUB + "/tree/main/Hardware/final/v2"
 PCBWAY = ("https://www.pcbway.com/project/shareproject/"
           "DigiRadio_Open_Source_Hi_Fi_DAB_FM_Receiver_with_DSP_and_aptX_Adaptive_Blueto_a1952812.html")
 PCBWAY_V2 = "https://www.pcbway.com/project/shareproject/DigiRadio_v2_44bdc08b.html"
@@ -308,7 +308,7 @@ BODY["it", "hardware"] = lambda: f"""
 <p>L'obiettivo è usare lo stesso firmware della v1, adattato ai nuovi pin e al nuovo DSP, e la stessa app <a href="app.html">igiRadio</a> per entrambe le schede. Il lavoro fatto finora è nella pagina <a href="firmware.html">Il firmware della v2</a>.</p>
 
 <h2>Tutto aperto</h2>
-<p>Progetto KiCad, schema e distinta componenti sono nella cartella <a href="{HW_V2}">Hardware-v2</a> su GitHub, con licenza CERN-OHL-S v2. Il <a href="download/digiradio-v2-step.zip">modello 3D STEP della scheda</a> (2,6 MB, zip) si può scaricare per progettare il contenitore.</p>
+<p>Progetto KiCad, schema e distinta componenti sono nella cartella <a href="{HW_V2}">Hardware/final/v2</a> su GitHub, con licenza CERN-OHL-S v2. Il <a href="download/digiradio-v2-step.zip">modello 3D STEP della scheda</a> (2,6 MB, zip) si può scaricare per progettare il contenitore.</p>
 """
 
 BODY["en", "hardware"] = lambda: f"""
@@ -385,7 +385,7 @@ BODY["en", "hardware"] = lambda: f"""
 <p>The goal is to run the same firmware as v1, adapted to the new pins and the new DSP, and the same <a href="app.html">igiRadio</a> app on both boards. What has been done so far is on the <a href="firmware.html">v2 firmware</a> page.</p>
 
 <h2>Fully open</h2>
-<p>The KiCad project, schematic and bill of materials are in the <a href="{HW_V2}">Hardware-v2</a> folder on GitHub, under CERN-OHL-S v2. You can download the <a href="../download/digiradio-v2-step.zip">3D STEP model of the board</a> (2.6 MB, zip), for example to design an enclosure.</p>
+<p>The KiCad project, schematic and bill of materials are in the <a href="{HW_V2}">Hardware/final/v2</a> folder on GitHub, under CERN-OHL-S v2. You can download the <a href="../download/digiradio-v2-step.zip">3D STEP model of the board</a> (2.6 MB, zip), for example to design an enclosure.</p>
 """
 
 
