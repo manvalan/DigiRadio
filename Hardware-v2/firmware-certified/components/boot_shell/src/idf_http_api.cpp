@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C9C-0263-EEB1-7BE5
+// uses-cert: stamp-file GOLD B20A-DC25-03CC-883A
 /// @file
 /// ESP-IDF forwarders of the HTTP server seam: start, register, loopback GET.
 
@@ -16,12 +16,21 @@
 #include "boot_shell/esp_result.hpp"
 #include "boot_shell/esp_values.hpp"
 #include "boot_shell/http_method_map.hpp"
+#include "boot_shell/http_session_budget.hpp"
+#include "boot_shell/http_session_policy.hpp"
 #include "boot_shell/idf_http_exchange.hpp"
 #include "boot_shell/shell_constants.hpp"
 #include "esp_http_client.h"
 #include "esp_http_server.h"
+#include "sdkconfig.h"
 
 namespace boot_shell {
+
+// The sessions, the server's own sockets and the free ones for the clients
+// of the device must fit in lwIP: past it httpd_start refuses the settings,
+// and below it the site download finds no socket.
+static_assert(kHttpSocketBudget <= CONFIG_LWIP_MAX_SOCKETS,
+              "CONFIG_LWIP_MAX_SOCKETS is too small for the HTTP sessions");
 
 namespace {
 
@@ -45,13 +54,14 @@ std::string loopbackUrl(std::uint16_t port, std::string_view path)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 48DB-CEDC-D586-26B6
+// uses-cert: stamp GOLD 9587-563E-EBF7-60C1
 EspResult<void> IdfHttpApi::start(std::uint16_t port)
 {
     httpd_config_t config = HTTPD_DEFAULT_CONFIG();
     config.server_port = port;
     config.stack_size = kHttpServerStackBytes;
     config.max_uri_handlers = kMaxUriHandlers;
+    applySessionPolicy(kHttpSessionPolicy, config);
     return statusOf(httpd_start(&server_, &config));
 }
 

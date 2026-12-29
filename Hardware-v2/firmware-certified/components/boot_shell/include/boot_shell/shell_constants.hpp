@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 393D-67ED-B414-54C0
+// uses-cert: stamp-file GOLD A0CB-034C-C8BB-CBB7
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -97,6 +97,15 @@ constexpr char kBodyUnreadableAnswer[] = "{\"error\":\"body_unreadable\"}";
 /// for the password endpoint, which derives a PBKDF2 key and an SRP verifier
 /// on this task; 16 KB ran the whole scenario in the emulator.
 constexpr std::size_t kHttpServerStackBytes = 16384;
+
+/// Most HTTP sessions open at the same time. The ESP-IDF default of 7 left
+/// no lwIP socket for the clients of the device; 10 let a second app or
+/// phone join while the first one keeps its session open.
+constexpr std::uint16_t kHttpMaxSessions = 10;
+
+/// Most connections that wait to be accepted by the HTTP server, the
+/// ESP-IDF default.
+constexpr std::uint16_t kHttpBacklog = 5;
 
 /// Longest a fetch of the release site takes: the deadline of the confirm
 /// task.

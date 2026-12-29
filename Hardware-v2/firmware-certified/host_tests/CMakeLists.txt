@@ -536,6 +536,12 @@ target_link_libraries(http_method_map_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME http_method_map_tests COMMAND http_method_map_tests)
 
+add_executable(http_session_policy_tests
+  boot_shell/http_session_policy_tests.cpp)
+target_link_libraries(http_session_policy_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME http_session_policy_tests COMMAND http_session_policy_tests)
+
 add_executable(chunked_reply_tests boot_shell/chunked_reply_tests.cpp)
 target_link_libraries(chunked_reply_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)

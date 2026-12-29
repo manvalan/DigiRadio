@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DCB9-B585-86C3-E1AB
+// uses-cert: stamp-file GOLD 2734-B7FE-D000-C616
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -253,5 +253,20 @@ constexpr std::uint32_t kPlanLongMs = 200000;
 
 /// An address of the station.
 constexpr char kPlanAddress[] = "192.168.1.20";
+
+/// HTTP sessions the device server must keep open at the same time.
+constexpr std::uint16_t kExpectedHttpSessions = 10;
+
+/// Connections the device server must let wait to be accepted.
+constexpr std::uint16_t kExpectedHttpBacklog = 5;
+
+/// lwIP sockets sdkconfig.defaults gives the firmware.
+constexpr std::size_t kExpectedLwipSockets = 16;
+
+/// Sockets the ESP-IDF server takes besides its sessions (httpd_main.c).
+constexpr std::size_t kExpectedServerReservedSockets = 3;
+
+/// Sockets left free for the clients of the device.
+constexpr std::size_t kExpectedFreeClientSockets = 3;
 
 }  // namespace boot_shell_test

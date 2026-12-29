@@ -45,3 +45,10 @@ CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL=y
 
 # The interrupt of the BOOT button runs from IRAM and reads its pin.
 CONFIG_GPIO_CTRL_FUNC_IN_IRAM=y
+
+# HTTP sessions (a second app or phone must always join): the server takes
+# its 10 sessions plus 3 sockets of its own, and 3 stay free for the clients
+# of the device (release site download, Sigma TCP listener, loopback GET of
+# the health probe). The default of 10 left none; idf_http_api.cpp checks
+# the total at compile time.
+CONFIG_LWIP_MAX_SOCKETS=16
