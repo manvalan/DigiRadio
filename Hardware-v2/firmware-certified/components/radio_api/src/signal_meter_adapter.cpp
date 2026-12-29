@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B0D-B94F-3DC3-9FA4
+// uses-cert: stamp-file GOLD D06E-4F81-BD37-428F
 #include "radio_api/signal_meter_adapter.hpp"
 
 #include <algorithm>
@@ -45,7 +45,7 @@ api::SignalQualityView scoredView(api::SignalQualityView view,
     return view;
 }
 
-// uses-cert: stamp GOLD 4648-7F0B-3706-FE8D
+// uses-cert: stamp GOLD D9C9-59CA-5113-BEE9
 api::SignalQualityView fmView(const radio::FmSignal& signal) noexcept
 {
     const bool locked = signal.validity == radio::SignalValidity::Valid;
@@ -56,8 +56,8 @@ api::SignalQualityView fmView(const radio::FmSignal& signal) noexcept
     const api::SignalQualityView view{
         .band = api::TunerBand::Fm,
         .lock = locked ? api::SignalLock::Locked : api::SignalLock::Unlocked,
-        .level = core::Level<core::dBuV>{signal.rssi.dbuv},
-        .snr = signal.snr};
+        .strength = {.level = core::Level<core::dBuV>{signal.rssi.dbuv},
+                     .snr = signal.snr}};
     return scoredView(view, locked ? blend : std::min(blend, kUnlockedFmCap));
 }
 
@@ -73,7 +73,7 @@ int dabScore(const radio::DabSignal& signal) noexcept
     return blended(fic, scaled(cnr, kDabCnrRange), kDabFicShare);
 }
 
-// uses-cert: stamp GOLD 6120-3215-382B-EE48
+// uses-cert: stamp GOLD 990A-3CC8-8AB3-F500
 api::SignalQualityView dabView(const radio::DabSignal& signal) noexcept
 {
     const bool locked =
@@ -81,8 +81,9 @@ api::SignalQualityView dabView(const radio::DabSignal& signal) noexcept
     const api::SignalQualityView view{
         .band = api::TunerBand::Dab,
         .lock = locked ? api::SignalLock::Locked : api::SignalLock::Unlocked,
-        .level = core::Level<core::dBuV>{signal.levels.rssi.dbuv},
-        .snr = signal.levels.cnr,
+        .strength = {.level =
+                         core::Level<core::dBuV>{signal.levels.rssi.dbuv},
+                     .snr = signal.levels.cnr},
         .dab = {.ficQuality = signal.fic.quality,
                 .fibErrors = signal.fic.errorCount,
                 .fic = signal.fic.errors ? api::FicState::Unreadable

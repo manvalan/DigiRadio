@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBE2-DF77-746C-C9CC
+// uses-cert: stamp-file GOLD DFDE-A53C-92B1-0EB3
 /// @file
 /// The alternate frequency following and the signal quality as the HTTP
 /// layer sees them.
@@ -126,18 +126,25 @@ struct LastTune {
     core::Delay<core::ms> since{0};
 };
 
-/// The quality of the signal last measured. The app requires the level and
-/// the signal to noise ratio: a port gives them whenever it knows them.
-// uses-cert: stamp GOLD A48C-081B-4EB9-F98D
+/// The level of a signal and its noise ratio. The app requires both: a
+/// port gives them whenever it knows them.
+// uses-cert: stamp GOLD 9C14-1C71-85F5-157C
+struct SignalLevels {
+    /// Signal strength.
+    std::optional<core::Level<core::dBuV>> level{};
+    /// Signal to noise ratio; the carrier to noise ratio in DAB.
+    std::optional<core::Level<core::dB>> snr{};
+};
+
+/// The quality of the signal last measured.
+// uses-cert: stamp GOLD 39AB-B4FE-2973-C8C0
 struct SignalQualityView {
     /// Band measured.
     TunerBand band = TunerBand::Fm;
     /// Locked or not.
     SignalLock lock = SignalLock::Unlocked;
-    /// Signal strength.
-    std::optional<core::Level<core::dBuV>> level{};
-    /// Signal to noise ratio; the carrier to noise ratio in DAB.
-    std::optional<core::Level<core::dB>> snr{};
+    /// Level and noise ratio.
+    SignalLevels strength{};
     /// The DAB measures.
     DabReception dab{};
     /// Score of the signal and its judgement.

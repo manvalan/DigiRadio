@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8F1-2E76-555B-6BD0
+// uses-cert: stamp-file GOLD 3514-3AFC-A22E-219B
 /// @file
 /// The requests and answers of the following and of the signal.
 
@@ -96,14 +96,14 @@ TEST(FollowCodec, NoChangeYetMeansNoLastFrequencies)
               R"("on_fm_fallback":false,"dab_returns":0})");
 }
 
-// uses-cert: stamp GOLD C05E-90DF-D2EC-D487
+// uses-cert: stamp GOLD C994-5F75-67AE-004C
 TEST(FollowCodec, AnFmSignalIsWrittenWithoutTheDabMeasures)
 {
     const api::SignalQualityView signal{
         api::TunerBand::Fm,
         api::SignalLock::Locked,
-        core::Level<core::dBuV>{api_test::kStationRssi},
-        core::Level<core::dB>{api_test::kStationSnr},
+        {core::Level<core::dBuV>{api_test::kStationRssi},
+         core::Level<core::dB>{api_test::kStationSnr}},
         {},
         {core::Ratio<core::percent>{api_test::kScore},
          api::SignalGrade::Excellent}};

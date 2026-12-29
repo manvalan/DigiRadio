@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E171-097F-244F-BD54
+// uses-cert: stamp-file GOLD F513-2679-95E1-8DB9
 /// @file
 /// The following and signal bodies of the app contract.
 
@@ -106,14 +106,14 @@ void addDabSide(JsonBuilder& body, const AfStatsView& stats)
 }
 
 /// Adds the level and the noise ratio that are known.
-// uses-cert: stamp GOLD 43BA-20B9-0C51-C272
-void addStrength(JsonBuilder& body, const SignalQualityView& signal)
+// uses-cert: stamp GOLD 579E-AC8B-AD3D-C262
+void addStrength(JsonBuilder& body, const SignalLevels& strength)
 {
-    if (signal.level) {
-        body.addSigned(keys::kLevelDbuv, signal.level->value());
+    if (strength.level) {
+        body.addSigned(keys::kLevelDbuv, strength.level->value());
     }
-    if (signal.snr) {
-        body.addSigned(keys::kSnrDb, signal.snr->value());
+    if (strength.snr) {
+        body.addSigned(keys::kSnrDb, strength.snr->value());
     }
 }
 
@@ -176,14 +176,14 @@ std::string serializeAfStats(const AfStatsView& stats)
     return body.str();
 }
 
-// uses-cert: stamp GOLD A32E-9918-AB02-260B
+// uses-cert: stamp GOLD 3CA1-46C5-9231-8E86
 std::string serializeSignalQuality(const SignalQualityView& signal)
 {
     JsonBuilder body;
     body.addText(keys::kBand, tokenOfBand(signal.band));
     body.addBool(keys::kLocked,
                  JsonBool{signal.lock == SignalLock::Locked});
-    addStrength(body, signal);
+    addStrength(body, signal.strength);
     addDab(body, signal.dab);
     body.addSigned(keys::kQuality, signal.score.quality.value());
     body.addText(keys::kGrade, kGradeWords.at(static_cast<std::size_t>(
