@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1AF-282C-B64F-2C75
+// uses-cert: stamp-file GOLD BAAB-A643-5CD8-1868
 /// @file
 /// SET_PROPERTY frames of the table "Proprieta dopo il BOOT" of the design,
 /// transcribed from that table, not from the code: opcode, zero, id and
@@ -82,6 +82,12 @@ constexpr std::uint16_t kSeekSnrDb = 10;
 constexpr std::uint16_t kListPeriodId = 0xB301;
 constexpr std::uint16_t kReconfigPeriodId = 0xB302;
 constexpr std::uint16_t kListPeriod = 10;
+
+/// First and last identifier of the FM soft mute, high cut and blend
+/// groups (FM_SOFTMUTE_*, FM_HIGHCUT_*, FM_BLEND_*, AN649 pp. 99-111):
+/// the post-boot plan of v0.14.3 writes none of them.
+constexpr std::uint16_t kFmAcfFirstId = 0x3500;
+constexpr std::uint16_t kFmAcfLastId = 0x37FF;
 
 /// Position of a property in the middle of the FM list.
 constexpr std::size_t kMiddleProperty = 9;
