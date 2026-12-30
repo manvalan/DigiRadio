@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B695-4AAB-776F-0DD1
+// uses-cert: stamp-file GOLD B1F4-8708-86A8-F56A
 /// @file
 /// ESP-IDF forwarders of the Wi-Fi station seam. Each method is a short run
 /// of ESP-IDF calls; no event handler is registered.
@@ -17,7 +17,7 @@
 #include "boot_shell/esp_result.hpp"
 #include "boot_shell/esp_values.hpp"
 #include "boot_shell/esp_wifi_api.hpp"
-#include "boot_shell/idf_power_save.hpp"
+#include "boot_shell/idf_station_power_save.hpp"
 #include "boot_shell/idf_station_pin.hpp"
 #include "boot_shell/station_mode.hpp"
 #include "boot_shell/wifi_config_field.hpp"
@@ -72,21 +72,15 @@ EspResult<void> initDriver()
     return statusOf(esp_wifi_init(&init));
 }
 
-/// Asks the driver for the sleep of the station chosen in kStaJoinSettings
-/// (R2 in elementi/rete-lenta-scheda1.md). Valid only once it has started.
-// uses-cert: stamp GOLD 93F2-2AE8-992F-41DE
-EspResult<void> applyPowerSave()
-{
-    return statusOf(
-        esp_wifi_set_ps(driverPowerSave(boot::kStaJoinSettings.powerSave)));
-}
-
-/// Sets the mode the station needs, starts the radio and asks for its sleep.
-/// The start is asked again on a running driver, because its state cannot be
-/// read. A refused sleep does not stop the station: the radio still works,
-/// only slower, and the health reads from the driver the sleep it holds.
-// uses-cert: stamp GOLD D0D6-BFE3-7A1E-E90A
-EspResult<void> startInMode(RadioMode current)
+/// Sets the mode the station needs, starts the radio and asks for the sleep
+/// kept: the modem sleep until VBUS is read (R2b in
+/// elementi/rete-lenta-scheda1.md). The start is asked again on a running
+/// driver, because its state cannot be read. A refused sleep does not stop
+/// the station: the radio still works, only slower, and the health reads
+/// from the driver the sleep it holds.
+// uses-cert: stamp GOLD 5B69-4146-7ED5-9E6D
+EspResult<void> startInMode(RadioMode current,
+                            const IdfStationPowerSave& sleep)
 {
     const bool both =
         stationModeFor(current) == RadioMode::AccessPointAndStation;
@@ -97,18 +91,19 @@ EspResult<void> startInMode(RadioMode current)
     if (const EspCode code = esp_wifi_start(); code != kEspOk) {
         return std::unexpected(code);
     }
-    static_cast<void>(applyPowerSave());  // refusal shown by health wifi.ps
+    static_cast<void>(sleep.applyKept());  // refusal shown by health wifi.ps
     return {};
 }
 
 /// Starts the station, initialising the driver only when nothing else did.
-// uses-cert: stamp GOLD 3ADB-690F-ED14-B50A
-EspResult<void> startRadio()
+// uses-cert: stamp GOLD 1248-4BC3-44C6-9F92
+EspResult<void> startRadio(const IdfStationPowerSave& sleep)
 {
     if (const auto held = heldMode()) {
-        return startInMode(*held);
+        return startInMode(*held, sleep);
     }
-    return initDriver().and_then([] { return startInMode(RadioMode::None); });
+    return initDriver().and_then(
+        [&sleep] { return startInMode(RadioMode::None, sleep); });
 }
 
 /// Sets how the station looks for a node in a mesh network: every channel,
@@ -140,15 +135,21 @@ static_assert(boot::kReasonHandshakeTimeout ==
 
 }  // namespace
 
-// uses-cert: stamp GOLD 22A8-D760-CA97-18C8
+// uses-cert: stamp GOLD 2D15-5F99-D3BD-1B6A
 EspResult<void> IdfWifiApi::startStation()
 {
     return createStationInterface()
         .and_then([this] { return listen(); })
-        .and_then([] { return startRadio(); });
+        .and_then([this] { return startRadio(sleep_); });
 }
 
-// uses-cert: stamp GOLD A325-ECD1-8BCC-65B2
+// uses-cert: stamp GOLD 479B-0CCC-1CB4-19F1
+boot::IStationPowerSave& IdfWifiApi::powerSave() noexcept
+{
+    return sleep_;
+}
+
+// uses-cert: stamp GOLD 3819-99C8-DD99-F60D
 EspResult<void> IdfWifiApi::listen()
 {
     if (listener_ != nullptr) {
@@ -160,7 +161,7 @@ EspResult<void> IdfWifiApi::listen()
 }
 
 /// Runs on the event loop task.
-// uses-cert: stamp GOLD 6597-F34E-BFAF-4917
+// uses-cert: stamp GOLD FDB8-9FA4-CAB9-3214
 void IdfWifiApi::onDisconnected(void* self, esp_event_base_t /*base*/,
                                 std::int32_t /*event*/, void* data)
 {
@@ -169,19 +170,19 @@ void IdfWifiApi::onDisconnected(void* self, esp_event_base_t /*base*/,
     static_cast<IdfWifiApi*>(self)->failure_.note(ended->reason);
 }
 
-// uses-cert: stamp GOLD 358E-1626-9B86-ED64
+// uses-cert: stamp GOLD 468B-C636-2F00-34B9
 boot::JoinFailureCause IdfWifiApi::joinFailure() const
 {
     return failure_.cause();
 }
 
-// uses-cert: stamp GOLD FDE2-1664-FFC4-A33E
+// uses-cert: stamp GOLD 2B66-9131-37E4-00F9
 EspResult<void> IdfWifiApi::setTxPowerQuarterDbm(std::int8_t quarterDbm)
 {
     return statusOf(esp_wifi_set_max_tx_power(quarterDbm));
 }
 
-// uses-cert: stamp GOLD 7DC4-866D-3B4F-9887
+// uses-cert: stamp GOLD AECF-6BE3-0BBF-E7B5
 EspResult<void> IdfWifiApi::configure(std::string_view ssid,
                                       std::string_view password)
 {
@@ -195,7 +196,7 @@ EspResult<void> IdfWifiApi::configure(std::string_view ssid,
     return statusOf(esp_wifi_set_config(WIFI_IF_STA, &config));
 }
 
-// uses-cert: stamp GOLD A93E-4614-4272-7925
+// uses-cert: stamp GOLD 1263-ACE0-4EF6-2889
 EspResult<void> IdfWifiApi::join()
 {
     if (const auto freed = clearPinnedNode(); !freed) {
@@ -205,7 +206,7 @@ EspResult<void> IdfWifiApi::join()
     return statusOf(esp_wifi_connect());
 }
 
-// uses-cert: stamp GOLD EF46-6B0F-A1F9-E69D
+// uses-cert: stamp GOLD B1BE-1B99-C99F-5D70
 std::string IdfWifiApi::ipAddress() const
 {
     esp_netif_t* netif = esp_netif_get_handle_from_ifkey(

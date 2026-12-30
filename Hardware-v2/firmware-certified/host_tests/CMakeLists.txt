@@ -132,6 +132,7 @@ add_library(boot_core
   ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/power_save_name.cpp
+  ../components/boot_core/src/station_power_save.cpp
   ../components/boot_core/src/health_sections.cpp
   ../components/boot_core/src/section_value.cpp
   ../components/boot_core/src/group_health_section.cpp
@@ -286,6 +287,12 @@ target_include_directories(render_power_save_tests PRIVATE boot_core)
 target_link_libraries(render_power_save_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME render_power_save_tests COMMAND render_power_save_tests)
+
+add_executable(station_power_save_tests
+  boot_core/station_power_save_tests.cpp)
+target_link_libraries(station_power_save_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME station_power_save_tests COMMAND station_power_save_tests)
 
 add_executable(section_types_tests boot_core/section_types_tests.cpp)
 target_link_libraries(section_types_tests PRIVATE boot_core GTest::gtest_main)
@@ -5509,6 +5516,17 @@ target_sources(net_api PRIVATE
   ../components/net_api/src/output_serialize_codec.cpp)
 target_sources(net_api PRIVATE
   ../components/net_api/src/output_parse_codec.cpp)
+# ---- the sleep of the Wi-Fi station follows VBUS (R2b) ----
+target_sources(composition PRIVATE
+  ../components/composition/src/wifi_sleep_keeper.cpp)
+add_executable(wifi_sleep_keeper_tests
+  composition/wifi_sleep_keeper_tests.cpp)
+target_include_directories(wifi_sleep_keeper_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(wifi_sleep_keeper_tests PRIVATE composition power_core
+  GTest::gtest_main)
+add_test(NAME wifi_sleep_keeper_tests COMMAND wifi_sleep_keeper_tests)
+
 # ---- ordered switch-off and idle switch-off (audio completo) ----
 add_executable(idle_listening_tests composition/idle_listening_tests.cpp
   composition/idle_install_tests.cpp)

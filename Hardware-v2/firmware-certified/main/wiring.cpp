@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 26B9-D75C-35B3-C02C
+// uses-cert: stamp-file GOLD D88C-29E4-4389-FF71
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -265,12 +265,12 @@ RadioReadPorts readPortsOf(RadioLatePorts& late,
 }  // namespace
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD B070-CD96-251F-94FD
+// uses-cert: stamp GOLD A63D-C518-9B14-22E4
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work, views.system.update),
-      loop({parts.link, views.system, power.side, audio.loop},
+      loop({parts.link, views.system, power.side, audio.loop, power.wifiSleep},
            listenPartsOf(parts.link.clock, audio, power, views),
            sleepSourcesOf(audio, views.analog)),
       task(parts.link.tasks,
@@ -332,8 +332,17 @@ BleSide::BleSide(const BleSideParts& parts)
 
 namespace {
 
+/// What the power side reads of the groups built before it.
+// uses-cert: stamp GOLD 77CC-1174-4E6A-7CD7
+PowerViews powerViewsOf(Foundations& base, Web& web, RadioSeams& radio)
+{
+    return PowerViews{web.power.cell(), base.persistence.boot.restartPending,
+                      base.bluetooth.cells.speakerListening,
+                      base.roaming.guard.power, radio.wifiDriver.powerSave()};
+}
+
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD AEC6-5381-D140-DF29
+// uses-cert: stamp GOLD 8A42-9992-FCB1-4DA0
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -347,10 +356,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
                                        base.maintenance.start.safeCopy.cell},
                          base.confirmation.gate.site.job,
                          base.bluetooth.speaker.ports(),
-                         {web.power.cell(),
-                          base.persistence.boot.restartPending,
-                          base.bluetooth.cells.speakerListening,
-                          base.roaming.guard.power},
+                         powerViewsOf(base, web, seams.radio),
                          RecoveryViews{base.persistence.table,
                                        base.persistence.boot.control,
                                        base.roaming.guard.claim,
