@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C91-2433-83ED-B23D
+// uses-cert: stamp-file GOLD 6A10-BE06-45F6-60C7
 // The words the radio page shows, in Italian: no code here.
 "use strict";
 {
@@ -120,6 +120,8 @@
     inputs: "Ingressi",
     outputsTitle: "Uscite",
     mute: "Silenzia",
+    toslinkOn: "Accesa",
+    toslinkOff: "Spenta",
     fixed: "livello fisso",
     strips: Object.freeze({
       radio: "Radio",

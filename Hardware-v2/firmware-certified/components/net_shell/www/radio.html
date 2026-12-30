@@ -299,6 +299,7 @@
     stationsTune: "/api/stations/tune",
     profile: "/api/audio/profile",
     mixer: "/api/audio/mixer",
+    toslink: "/api/audio/output/toslink",
     analogOff: "/api/analog/off",
     sleep: "/api/system/sleep",
     btStatus: "/api/bluetooth/status",
@@ -322,6 +323,7 @@
     profile: DR.paths.profile,
     stations: DR.paths.stations,
     mixer: DR.paths.mixer,
+    toslink: DR.paths.toslink,
     sleep: DR.paths.sleep,
     speaker: DR.paths.btStatus,
     savedSpeaker: DR.paths.btSpeaker,
@@ -367,6 +369,8 @@
 
   // The words of the firmware the page acts on.
   DR.radioWords = Object.freeze({
+    on: "on",
+    off: "off",
     notComposed: "not_composed",
     unreachable: "unreachable",
     invalidReply: "invalid_reply",
@@ -542,6 +546,8 @@
     inputs: "Ingressi",
     outputsTitle: "Uscite",
     mute: "Silenzia",
+    toslinkOn: "Accesa",
+    toslinkOff: "Spenta",
     fixed: "livello fisso",
     strips: Object.freeze({
       radio: "Radio",
@@ -1232,13 +1238,15 @@
   // The sources the sheet offers, in its order.
   DR.soundSources = () => Object.keys(TEXT.sources);
 }
-// The Outputs sheet: the mixer of GET /api/audio/mixer (feature "mixer").
-// Pure functions over its JSON.
+// The Outputs sheet: the mixer of GET /api/audio/mixer (feature "mixer"),
+// and the power of the optical output of GET /api/audio/output/toslink
+// (feature "outputs"). Pure functions over their JSON.
 "use strict";
 {
   const DR = globalThis.DR || (globalThis.DR = {});
 
   const TEXT = DR.sheetText;
+  const WORDS = DR.radioWords;
 
   // One strip as the sheet draws it.
   function stripOf(strip, side) {
@@ -1268,6 +1276,24 @@
   DR.mixerChange = (strip, change) => ({
     [strip.side]: [{ id: strip.id, ...change }],
   });
+
+  // The two choices of the optical output, the one it has pressed; none
+  // when its power was not read, so that no switch is drawn.
+  DR.toslinkChoices = (output) => {
+    const power = output && output.power;
+    if (power !== WORDS.on && power !== WORDS.off) {
+      return [];
+    }
+    return [
+      { power: WORDS.on, name: TEXT.toslinkOn, pressed: power === WORDS.on },
+      { power: WORDS.off, name: TEXT.toslinkOff,
+        pressed: power === WORDS.off },
+    ];
+  };
+
+  // The body of PUT /api/audio/output/toslink that switches it: the power
+  // alone, so that correction and delay stay as they are.
+  DR.toslinkPowerBody = (power) => ({ power });
 }
 // The Timer sheet: the sleep timer of GET /api/system/sleep. Pure
 // functions over its JSON.
@@ -1837,6 +1863,17 @@
     return label;
   }
 
+  // The switch of the optical output: one button per choice.
+  function powerSwitch(choices, onPick) {
+    const group = dom.make("div", "", "switch");
+    group.append(...choices.map((choice) => {
+      const button = dom.button(choice.name, () => onPick(choice.power));
+      button.setAttribute("aria-pressed", String(choice.pressed));
+      return button;
+    }));
+    return group;
+  }
+
   // "Radio (-3 dB)": a name with its level.
   const levelName = (name, db) => `${name} (${db} ${TEXT.db})`;
 
@@ -1851,7 +1888,7 @@
     bind() {
       const { state } = this.context;
       state.on(["profile"], () => this.drawSound());
-      state.on(["mixer"], () => this.drawMixer());
+      state.on(["mixer", "toslink"], () => this.drawMixer());
       state.on(["sleep"], () => this.drawTimer());
     }
 
@@ -1887,12 +1924,14 @@
         (db) => put(DR.withBandGain(profile, band.index, db)))));
     }
 
-    // One block per strip: its level, and its mute when it has one.
+    // One block per strip: its level, its mute when it has one, and the
+    // switch of the optical output once its power was read.
     drawMixer() {
       const put = (strip, change) => this.write({ method: "PUT",
         path: PATHS.mixer, body: DR.mixerChange(strip, change),
         status: "outputs-status", read: "mixer" });
       const strips = DR.mixerStrips(this.context.state.get("mixer"));
+      const choices = DR.toslinkChoices(this.context.state.get("toslink"));
       dom.fill(dom.byId("mixer-strips"), strips.map((strip) => {
         const block = dom.make("div", "", "card");
         block.append(strip.adjustable ? slider(levelName(strip.name,
@@ -1900,12 +1939,25 @@
           step: LIMITS.mixerStepDb, value: strip.level, locked: false },
         (db) => put(strip, { level_db: db })) :
           dom.make("p", `${strip.name}: ${TEXT.fixed}`));
+        if (strip.id === "toslink" && choices.length > 0) {
+          block.append(powerSwitch(choices,
+            (power) => this.switchToslink(power)));
+        }
         if (strip.mutable) {
           block.append(dom.button(TEXT.mute, () => put(strip,
             { muted: !strip.muted }), strip.muted ? "on-air" : ""));
         }
         return block;
       }));
+    }
+
+    // Switches the optical output, then reads its power and the mixer,
+    // whose optical strip follows it.
+    async switchToslink(power) {
+      await this.write({ method: "PUT", path: PATHS.toslink,
+        body: DR.toslinkPowerBody(power), status: "outputs-status",
+        read: "toslink" });
+      await this.context.reader.refresh("mixer");
     }
 
     // The time left and one row per length, then cancel.
@@ -2131,7 +2183,7 @@
   // What each sheet reads when it opens.
   const SHEET_READS = Object.freeze({
     sound: ["profile"],
-    outputs: ["mixer"],
+    outputs: ["mixer", "toslink"],
     timer: ["sleep"],
     speaker: ["speaker", "savedSpeaker"],
     diag: ["diag"],
