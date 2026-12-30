@@ -22,7 +22,7 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4451
+      "gold": 4452
     },
     "class": {
       "gold": 5059
@@ -609305,17 +609305,17 @@
     },
     {
       "kind": "module",
-      "name": "host_tests/dsp_core/optical_return_tests.cpp",
-      "path": "host_tests/dsp_core/optical_return_tests.cpp",
+      "name": "host_tests/dsp_core/optical_bench.hpp",
+      "path": "host_tests/dsp_core/optical_bench.hpp",
       "language": "cpp",
       "lines": [
         2,
-        394
+        139
       ],
-      "sha256": "8f895fef39c1219410cb6ae2cffc42bfb8ef9e582863ce13ee0cf1af70f5276e",
+      "sha256": "c1d47b52e43bce221d55c470f27f4bbf543367b8fd359e6caa2753fa4343bbbd",
       "metrics": {
-        "length_lines": 364,
-        "max_line_width": 76,
+        "length_lines": 127,
+        "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -609325,7 +609325,410 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1CF3-DE74-881A-B3FA",
+      "stamp": "4CF7-368D-A73B-2083",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::test::ReturnBench",
+          "path": "host_tests/dsp_core/optical_bench.hpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            137
+          ],
+          "sha256": "1e7c05d4824a062c0ab97c5598847a20c10b2914d1e7f68d9f2d2dbac50626c9",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 10,
+            "length_lines": 94,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 12
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F054-087C-42F2-D3D8",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::test::ReturnBench::ReturnBench",
+              "path": "host_tests/dsp_core/optical_bench.hpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                37
+              ],
+              "sha256": "17a9f538e047cca61f61ded849bcc3b0b8901e3a73c2091400d5a7246b560fd4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7028-271F-0D05-2B10",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::test::ReturnBench::seed",
+              "path": "host_tests/dsp_core/optical_bench.hpp",
+              "language": "cpp",
+              "lines": [
+                41,
+                50
+              ],
+              "sha256": "36525af5238e798e864c2292386ce94a57dbae3a5b40ceb0940c42efd4d77851",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D5EE-6F45-D2AF-0067",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::test::ReturnBench::listen",
+              "path": "host_tests/dsp_core/optical_bench.hpp",
+              "language": "cpp",
+              "lines": [
+                54,
+                58
+              ],
+              "sha256": "97d74bae76e67db2321d03686473c395e898f5ae2186206ef10d521e3f80601e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6BC4-342B-3EF1-1ED1",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::test::ReturnBench::lit",
+              "path": "host_tests/dsp_core/optical_bench.hpp",
+              "language": "cpp",
+              "lines": [
+                62,
+                68
+              ],
+              "sha256": "bbe5c507e70e05aca611ada77aee31d58ca2bcde1ca2ba5c7b403b828e88dad2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 42,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8936-1F80-B106-B046",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::test::ReturnBench::download",
+              "path": "host_tests/dsp_core/optical_bench.hpp",
+              "language": "cpp",
+              "lines": [
+                73,
+                80
+              ],
+              "sha256": "4af1b49bb63351f861a8ee485b04dde21425bcfe03b65f844f4bf18fd168935a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 48,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "95AA-3DC1-C957-06DF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::test::ReturnBench::idle",
+              "path": "host_tests/dsp_core/optical_bench.hpp",
+              "language": "cpp",
+              "lines": [
+                84,
+                89
+              ],
+              "sha256": "abd1aa536b6c555e95ec39faa52e0313399148a4d49ddc2b83267f7c6b9d1ded",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9FC8-D6BF-E1DD-CB15",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::test::ReturnBench::switchedOn",
+              "path": "host_tests/dsp_core/optical_bench.hpp",
+              "language": "cpp",
+              "lines": [
+                93,
+                100
+              ],
+              "sha256": "b3a21fd4314067f44b977d8cb50ae14df014c84a7e481a908b7368faca72c6ee",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5247-B294-4D50-C5FD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::test::ReturnBench::muteWord",
+              "path": "host_tests/dsp_core/optical_bench.hpp",
+              "language": "cpp",
+              "lines": [
+                104,
+                107
+              ],
+              "sha256": "336d7cc522b643127286376d2b5fa255fb8a28f5e392388fb66dfc3033a3cd9e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6358-08DF-0A8B-47BF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::test::ReturnBench::muteOpenedLast",
+              "path": "host_tests/dsp_core/optical_bench.hpp",
+              "language": "cpp",
+              "lines": [
+                111,
+                115
+              ],
+              "sha256": "03ee2b1e3956e75d8a37993f4e94d9698e0b5b80379a3a1f8ca3af02c3276235",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E059-507A-A6BE-CCC3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::test::ReturnBench::edit",
+              "path": "host_tests/dsp_core/optical_bench.hpp",
+              "language": "cpp",
+              "lines": [
+                119,
+                124
+              ],
+              "sha256": "2c7c9bf81aadc8c2ee4347dc436d90b12917e674b4e3deacb6e414902b015b4b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "73A1-1AAE-B9C0-B2B5",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_core/optical_return_tests.cpp",
+      "path": "host_tests/dsp_core/optical_return_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        282
+      ],
+      "sha256": "999877d5d8956af9aab51ee345adf135ab8cf4bc6dbe6c45527e0001d99d5b65",
+      "metrics": {
+        "length_lines": 263,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3F14-A54F-8E9D-46CB",
       "children": [
         {
           "kind": "function",
@@ -609333,8 +609736,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            42,
-            46
+            30,
+            34
           ],
           "sha256": "d785a2473160b1ad582bac0506dbb21c446eb2b34c686355bf7cf24c7b76d155",
           "metrics": {
@@ -609363,390 +609766,13 @@
           "children": []
         },
         {
-          "kind": "class",
-          "name": "ReturnBench",
-          "path": "host_tests/dsp_core/optical_return_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            50,
-            146
-          ],
-          "sha256": "2f9b1a856bd0688ecf10943ff79a5bf4ecd55477a93d43c4d06450dc3e23c421",
-          "metrics": {
-            "field_count": 5,
-            "method_count": 10,
-            "length_lines": 87,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 12
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "D4B0-4754-C2F1-6AB5",
-          "children": [
-            {
-              "kind": "function",
-              "name": "ReturnBench::ReturnBench",
-              "path": "host_tests/dsp_core/optical_return_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                52,
-                52
-              ],
-              "sha256": "17a9f538e047cca61f61ded849bcc3b0b8901e3a73c2091400d5a7246b560fd4",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 1,
-                "max_line_width": 57,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "9E5F-305E-7176-B647",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ReturnBench::seed",
-              "path": "host_tests/dsp_core/optical_return_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                56,
-                65
-              ],
-              "sha256": "6f7eb868f545572f8402aac7d55feb5561adac3cf7b9953c3523a64a5193fe7a",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 10,
-                "max_line_width": 73,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "7950-EAFA-FCBF-AC0F",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ReturnBench::listen",
-              "path": "host_tests/dsp_core/optical_return_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                69,
-                73
-              ],
-              "sha256": "97d74bae76e67db2321d03686473c395e898f5ae2186206ef10d521e3f80601e",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 5,
-                "max_line_width": 74,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "5368-898C-4407-661C",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ReturnBench::lit",
-              "path": "host_tests/dsp_core/optical_return_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                77,
-                83
-              ],
-              "sha256": "87865e88f847367b39584b02a3177c67011d6909d88d4c35e9d9fa9699fc2a8d",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 7,
-                "max_line_width": 35,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "3EF1-CD3D-EBE2-6635",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ReturnBench::download",
-              "path": "host_tests/dsp_core/optical_return_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                88,
-                95
-              ],
-              "sha256": "4af1b49bb63351f861a8ee485b04dde21425bcfe03b65f844f4bf18fd168935a",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 8,
-                "max_line_width": 48,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "A15E-68AC-8F05-C84B",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ReturnBench::idle",
-              "path": "host_tests/dsp_core/optical_return_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                99,
-                104
-              ],
-              "sha256": "abd1aa536b6c555e95ec39faa52e0313399148a4d49ddc2b83267f7c6b9d1ded",
-              "metrics": {
-                "cyclomatic_complexity": 2,
-                "parameter_count": 0,
-                "length_lines": 6,
-                "max_line_width": 60,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 1,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "0EDB-CC86-848C-027D",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ReturnBench::switchedOn",
-              "path": "host_tests/dsp_core/optical_return_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                108,
-                115
-              ],
-              "sha256": "b3a21fd4314067f44b977d8cb50ae14df014c84a7e481a908b7368faca72c6ee",
-              "metrics": {
-                "cyclomatic_complexity": 2,
-                "parameter_count": 0,
-                "length_lines": 8,
-                "max_line_width": 71,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "E126-055E-CE88-7108",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ReturnBench::muteWord",
-              "path": "host_tests/dsp_core/optical_return_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                119,
-                122
-              ],
-              "sha256": "336d7cc522b643127286376d2b5fa255fb8a28f5e392388fb66dfc3033a3cd9e",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 4,
-                "max_line_width": 61,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "6C43-3A22-7BEB-CC89",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ReturnBench::muteOpenedLast",
-              "path": "host_tests/dsp_core/optical_return_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                126,
-                130
-              ],
-              "sha256": "03ee2b1e3956e75d8a37993f4e94d9698e0b5b80379a3a1f8ca3af02c3276235",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 5,
-                "max_line_width": 58,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "AFC4-4A61-EC3B-C44A",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "ReturnBench::edit",
-              "path": "host_tests/dsp_core/optical_return_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                134,
-                138
-              ],
-              "sha256": "f309c68b77099d465697692d454411e47f021c9d9169f3d8bce4438a20a2c9b1",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 5,
-                "max_line_width": 70,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "3E20-570F-9AB0-651A",
-              "children": []
-            }
-          ]
-        },
-        {
           "kind": "function",
           "name": "owedWithDeadCell",
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            151,
-            157
+            39,
+            45
           ],
           "sha256": "4573f7103636690ad017d058b68de06f0783c04f7093a78ddb15c9b50879a66e",
           "metrics": {
@@ -609780,8 +609806,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            162,
-            169
+            50,
+            57
           ],
           "sha256": "7de9f75c1a4c10dc33d0aec0fc57d1324470ea3f005da375c945d47c3647d741",
           "metrics": {
@@ -609815,8 +609841,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            173,
-            177
+            61,
+            65
           ],
           "sha256": "fa13d04ebf4709c6387912761428af654125ce0b8f80bf720371327922a12802",
           "metrics": {
@@ -609850,8 +609876,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            181,
-            195
+            69,
+            83
           ],
           "sha256": "14363c791d05e98f83bf45105fc39f0514bb489232dcbbb750ccdf0aa033211e",
           "metrics": {
@@ -609885,8 +609911,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            202,
-            211
+            90,
+            99
           ],
           "sha256": "06796fecec96898a6320696e6e943cd1bcbb47a2b8a588fb13bc6f2d3c13242d",
           "metrics": {
@@ -609920,8 +609946,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            216,
-            221
+            104,
+            109
           ],
           "sha256": "767d93f752ca07b2da005fd9a79159df55c40e346b8c7b0534bea3e83e147c7c",
           "metrics": {
@@ -609955,8 +609981,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            224,
-            235
+            112,
+            123
           ],
           "sha256": "22110058f761cadc6d88b767bb03c3359e6c0373b0f83ddd9495057d8d432435",
           "metrics": {
@@ -609990,8 +610016,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            239,
-            247
+            127,
+            135
           ],
           "sha256": "e5e1e968a4e850fde11ddcbed9bbd70e138287f66a0156dc12a75d4b8318f2b0",
           "metrics": {
@@ -610025,8 +610051,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            252,
-            267
+            140,
+            155
           ],
           "sha256": "05c979515b4aedd9b3a02e5807c9fbddf8f67cb631bc74ba8277a90dcc2f97b5",
           "metrics": {
@@ -610060,8 +610086,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            271,
-            283
+            159,
+            171
           ],
           "sha256": "cf694265f7a20bd5ab0cc9337419503254819d52ad8d1a57bf6a5bdad3cc4b98",
           "metrics": {
@@ -610095,8 +610121,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            287,
-            297
+            175,
+            185
           ],
           "sha256": "2ebff9b413ac9de1b84b17e395ef7e5f661dbb6379544795bae2d5004e453c29",
           "metrics": {
@@ -610130,8 +610156,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            302,
-            317
+            190,
+            205
           ],
           "sha256": "634eccd769073966109184486e862f5eecc95c9d34a3fccc3d7fe5ed0813ecb8",
           "metrics": {
@@ -610165,8 +610191,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            321,
-            328
+            209,
+            216
           ],
           "sha256": "a15155795c8edfb224d5895d4bcfad0b520394ca9dafb1c030f8984cc3b8a28a",
           "metrics": {
@@ -610200,8 +610226,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            332,
-            340
+            220,
+            228
           ],
           "sha256": "d95f82ead31012381c4b8bc4915d8df472ceaa74c1585c2e262bcf837146fbe8",
           "metrics": {
@@ -610235,8 +610261,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            345,
-            364
+            233,
+            252
           ],
           "sha256": "637944710a4e01522eff29dad6d428f180868aa9fc73eddc1dc5184ae5a6bda2",
           "metrics": {
@@ -610270,8 +610296,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            368,
-            378
+            256,
+            266
           ],
           "sha256": "671b2b16023b4dd8b6a1335068653f41cb84dde490777f505276c8e157b03d8d",
           "metrics": {
@@ -610305,8 +610331,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            382,
-            394
+            270,
+            282
           ],
           "sha256": "f2606eeb6d65d01a6c9414136af9c4966059b5adcb372899e49fd55baf41091f",
           "metrics": {
@@ -944323,5 +944349,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "431B-D8E9-2E02-C85B"
+  "certificate_id": "4D7E-DEAC-FE54-533C"
 }
