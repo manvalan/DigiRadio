@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A70-ED7C-1949-AF5D
+// uses-cert: stamp-file GOLD B695-4AAB-776F-0DD1
 /// @file
 /// ESP-IDF forwarders of the Wi-Fi station seam. Each method is a short run
 /// of ESP-IDF calls; no event handler is registered.
@@ -17,6 +17,7 @@
 #include "boot_shell/esp_result.hpp"
 #include "boot_shell/esp_values.hpp"
 #include "boot_shell/esp_wifi_api.hpp"
+#include "boot_shell/idf_power_save.hpp"
 #include "boot_shell/idf_station_pin.hpp"
 #include "boot_shell/station_mode.hpp"
 #include "boot_shell/wifi_config_field.hpp"
@@ -71,9 +72,20 @@ EspResult<void> initDriver()
     return statusOf(esp_wifi_init(&init));
 }
 
-/// Sets the mode the station needs and starts the radio. The start is asked
-/// again on a running driver, because its state cannot be read.
-// uses-cert: stamp GOLD BD4D-05C0-0098-3964
+/// Asks the driver for the sleep of the station chosen in kStaJoinSettings
+/// (R2 in elementi/rete-lenta-scheda1.md). Valid only once it has started.
+// uses-cert: stamp GOLD 93F2-2AE8-992F-41DE
+EspResult<void> applyPowerSave()
+{
+    return statusOf(
+        esp_wifi_set_ps(driverPowerSave(boot::kStaJoinSettings.powerSave)));
+}
+
+/// Sets the mode the station needs, starts the radio and asks for its sleep.
+/// The start is asked again on a running driver, because its state cannot be
+/// read. A refused sleep does not stop the station: the radio still works,
+/// only slower, and the health reads from the driver the sleep it holds.
+// uses-cert: stamp GOLD D0D6-BFE3-7A1E-E90A
 EspResult<void> startInMode(RadioMode current)
 {
     const bool both =
@@ -82,7 +94,11 @@ EspResult<void> startInMode(RadioMode current)
     if (const EspCode code = esp_wifi_set_mode(mode); code != kEspOk) {
         return std::unexpected(code);
     }
-    return statusOf(esp_wifi_start());
+    if (const EspCode code = esp_wifi_start(); code != kEspOk) {
+        return std::unexpected(code);
+    }
+    static_cast<void>(applyPowerSave());  // refusal shown by health wifi.ps
+    return {};
 }
 
 /// Starts the station, initialising the driver only when nothing else did.

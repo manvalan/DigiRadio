@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2FA-09AB-93E8-9040
+// uses-cert: stamp-file GOLD 635E-E9D0-6107-2863
 /// @file
 /// Limits of the health sections and the names they cannot take.
 #pragma once
@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "boot/json_constants.hpp"
+#include "boot/power_save_json_constants.hpp"
 
 namespace boot {
 
@@ -82,6 +83,7 @@ constexpr auto kReservedHealthNames = std::to_array<std::string_view>({
     kJsonRssiField,
     kJsonBssidField,
     kJsonChannelField,
+    kJsonPowerSaveField,
     kJsonRoamMovesField,
     kJsonRoamErrorField,
     kJsonBleField,

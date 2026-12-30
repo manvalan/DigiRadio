@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 9B10-C79C-A9F9-2F30
+// uses-cert: stamp-file GOLD 79F9-0787-7E3B-6BE3
 /// @file
 /// Host tests of the settings with which the station joins a mesh network.
 
 #include <gtest/gtest.h>
 
+#include "boot/roam_types.hpp"
 #include "boot/wifi_roam_constants.hpp"
 
 /// The station scans every channel and takes the strongest node.
@@ -28,4 +29,12 @@ TEST(StaJoinSettings, TheMeshHelpersAreOn)
     EXPECT_TRUE(boot::kStaJoinSettings.radioMeasurements);
     EXPECT_TRUE(boot::kStaJoinSettings.transitionManagement);
     EXPECT_TRUE(boot::kStaJoinSettings.multiBandOperation);
+}
+
+/// The radio of the station never sleeps: the modem sleep of the driver held
+/// the packets for seconds on a slow mesh (R2, rete-lenta-scheda1.md).
+// uses-cert: stamp GOLD DB1F-B163-D166-2C72
+TEST(StaJoinSettings, TheStationStaysAwake)
+{
+    EXPECT_EQ(boot::kStaJoinSettings.powerSave, boot::StationPowerSave::None);
 }
