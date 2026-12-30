@@ -28,7 +28,7 @@
       "gold": 5067
     },
     "function": {
-      "gold": 20128
+      "gold": 20133
     }
   },
   "failures": {},
@@ -610432,11 +610432,11 @@
       "language": "cpp",
       "lines": [
         2,
-        356
+        428
       ],
-      "sha256": "394f1df655ac2f960d1f17c3916e0c4ba05ce5849d89e513b15e0c3c1204fca8",
+      "sha256": "6f5b192f5df3ee7aa616decdda67552adc4421dda42d228870d8eb3f46479a01",
       "metrics": {
-        "length_lines": 333,
+        "length_lines": 405,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -610447,7 +610447,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0DCB-00D0-7111-F6A7",
+      "stamp": "25D4-BAD3-51AB-C1F6",
       "children": [
         {
           "kind": "function",
@@ -610455,8 +610455,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            31,
-            35
+            33,
+            37
           ],
           "sha256": "d785a2473160b1ad582bac0506dbb21c446eb2b34c686355bf7cf24c7b76d155",
           "metrics": {
@@ -610490,8 +610490,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            40,
-            46
+            42,
+            48
           ],
           "sha256": "4573f7103636690ad017d058b68de06f0783c04f7093a78ddb15c9b50879a66e",
           "metrics": {
@@ -610525,8 +610525,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            51,
-            58
+            53,
+            60
           ],
           "sha256": "7de9f75c1a4c10dc33d0aec0fc57d1324470ea3f005da375c945d47c3647d741",
           "metrics": {
@@ -610560,8 +610560,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            62,
-            66
+            64,
+            68
           ],
           "sha256": "fa13d04ebf4709c6387912761428af654125ce0b8f80bf720371327922a12802",
           "metrics": {
@@ -610595,8 +610595,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            70,
-            84
+            72,
+            86
           ],
           "sha256": "14363c791d05e98f83bf45105fc39f0514bb489232dcbbb750ccdf0aa033211e",
           "metrics": {
@@ -610626,12 +610626,152 @@
         },
         {
           "kind": "function",
+          "name": "opticalOpenings",
+          "path": "host_tests/dsp_core/optical_return_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            97
+          ],
+          "sha256": "d2355047095a9d93c3feaf131709e5e0277fb2ba534c387c91c31154c2865f2d",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6441-B22C-F955-DE7C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "enableLeftOff",
+          "path": "host_tests/dsp_core/optical_return_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            109
+          ],
+          "sha256": "1cdbb771b188455d2c25e60fd87859c71cb315d048b3460908b45ddf00f3745d",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2566-0591-E61C-0E86",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radioWithOpticalOn",
+          "path": "host_tests/dsp_core/optical_return_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            112,
+            120
+          ],
+          "sha256": "273aa821918dc0a9d3c20d9d570292e6ec91b2fd8ba1cdca91d9cd6fbe6a9c73",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 9,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "967B-559E-74F3-80A0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "expectStillClosed",
+          "path": "host_tests/dsp_core/optical_return_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            124,
+            133
+          ],
+          "sha256": "de1d782b2cb4df01b26b5195fd0105181461a15014c4a1605da6b2246e1e0fd9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F209-6FEE-3084-7A9D",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(OpticalReturn,AtPowerOnItComesFromATickAfterTheStartUp)",
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            91,
-            100
+            140,
+            149
           ],
           "sha256": "06796fecec96898a6320696e6e943cd1bcbb47a2b8a588fb13bc6f2d3c13242d",
           "metrics": {
@@ -610665,8 +610805,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            105,
-            110
+            154,
+            159
           ],
           "sha256": "767d93f752ca07b2da005fd9a79159df55c40e346b8c7b0534bea3e83e147c7c",
           "metrics": {
@@ -610700,8 +610840,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            113,
-            124
+            162,
+            173
           ],
           "sha256": "22110058f761cadc6d88b767bb03c3359e6c0373b0f83ddd9495057d8d432435",
           "metrics": {
@@ -610735,8 +610875,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            128,
-            136
+            177,
+            185
           ],
           "sha256": "e5e1e968a4e850fde11ddcbed9bbd70e138287f66a0156dc12a75d4b8318f2b0",
           "metrics": {
@@ -610770,8 +610910,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            141,
-            156
+            190,
+            205
           ],
           "sha256": "05c979515b4aedd9b3a02e5807c9fbddf8f67cb631bc74ba8277a90dcc2f97b5",
           "metrics": {
@@ -610805,8 +610945,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            160,
-            172
+            209,
+            221
           ],
           "sha256": "cf694265f7a20bd5ab0cc9337419503254819d52ad8d1a57bf6a5bdad3cc4b98",
           "metrics": {
@@ -610840,8 +610980,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            176,
-            186
+            225,
+            235
           ],
           "sha256": "2ebff9b413ac9de1b84b17e395ef7e5f661dbb6379544795bae2d5004e453c29",
           "metrics": {
@@ -610875,8 +611015,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            191,
-            206
+            240,
+            255
           ],
           "sha256": "634eccd769073966109184486e862f5eecc95c9d34a3fccc3d7fe5ed0813ecb8",
           "metrics": {
@@ -610910,8 +611050,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            210,
-            217
+            259,
+            266
           ],
           "sha256": "a15155795c8edfb224d5895d4bcfad0b520394ca9dafb1c030f8984cc3b8a28a",
           "metrics": {
@@ -610945,8 +611085,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            221,
-            229
+            270,
+            278
           ],
           "sha256": "d95f82ead31012381c4b8bc4915d8df472ceaa74c1585c2e262bcf837146fbe8",
           "metrics": {
@@ -610980,8 +611120,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            234,
-            253
+            283,
+            302
           ],
           "sha256": "637944710a4e01522eff29dad6d428f180868aa9fc73eddc1dc5184ae5a6bda2",
           "metrics": {
@@ -611015,8 +611155,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            257,
-            267
+            306,
+            316
           ],
           "sha256": "671b2b16023b4dd8b6a1335068653f41cb84dde490777f505276c8e157b03d8d",
           "metrics": {
@@ -611050,8 +611190,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            271,
-            283
+            320,
+            332
           ],
           "sha256": "f2606eeb6d65d01a6c9414136af9c4966059b5adcb372899e49fd55baf41091f",
           "metrics": {
@@ -611085,8 +611225,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            288,
-            303
+            337,
+            352
           ],
           "sha256": "c4cf9b725e18f7aca9c8b7bdb976267fef5935ebb9c15c4a7aeeaa674d493791",
           "metrics": {
@@ -611120,8 +611260,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            307,
-            317
+            356,
+            366
           ],
           "sha256": "a539f730f0b2ba875b3b908e0c470ab23f20946fdc68617a12edd0736cb30450",
           "metrics": {
@@ -611155,8 +611295,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            322,
-            337
+            371,
+            386
           ],
           "sha256": "2cfd8466990bb9e15ecdb092dd2ba782d46bea9d7e88f628a898809818931677",
           "metrics": {
@@ -611190,8 +611330,8 @@
           "path": "host_tests/dsp_core/optical_return_tests.cpp",
           "language": "cpp",
           "lines": [
-            342,
-            356
+            391,
+            405
           ],
           "sha256": "2c9497e6d78ad6d169d049dc4b27581abb31d589f43b24368414724dcfe97815",
           "metrics": {
@@ -611217,6 +611357,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "C824-B7D1-8BFE-1461",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OpticalReturn,WhileOffNeitherAnUnmuteNorASceneOpensIt)",
+          "path": "host_tests/dsp_core/optical_return_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            410,
+            428
+          ],
+          "sha256": "ece86003647e8891f6f011b95c79e71e7f14e8666b41037b960806cd49ccfbe9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 19,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "47C6-8ED7-0D23-7B12",
           "children": []
         }
       ]
@@ -946347,5 +946522,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "F503-7CE0-A3E5-A617"
+  "certificate_id": "A3A8-4A2F-A1BA-44BB"
 }
