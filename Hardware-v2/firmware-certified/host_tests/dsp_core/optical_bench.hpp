@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CF7-368D-A73B-2083
+// uses-cert: stamp-file GOLD 52E8-ADCD-F3D2-0489
 /// @file
 /// The DSP task whose desk switches the real optical output on the fake
 /// chip, shared by the host tests of its return after a start or a download.
@@ -11,13 +11,16 @@
 #include <cstdint>
 #include <expected>
 #include <utility>
+#include <vector>
 
 #include "dsp/chip_toslink_conditions.hpp"
 #include "dsp/factory_presets.hpp"
 #include "dsp/factory_scenes.hpp"
 #include "dsp/ramped_speaker_level.hpp"
+#include "dsp/strip_start_setup.hpp"
 #include "dsp/strip_writer_constants.hpp"
 #include "dsp/toslink_enable_register.hpp"
+#include "dsp/toslink_pin_register.hpp"
 #include "safeload_log.hpp"
 #include "strip_test_constants.hpp"
 #include "task_bench.hpp"
@@ -30,18 +33,31 @@ inline const dsp::StereoCells kOpticalMute =
     dsp::mixer::kOutputMuteCellsV6[1];
 
 /// The task whose desk switches the real transmitter on the fake chip.
-// uses-cert: stamp GOLD F054-087C-42F2-D3D8
+// uses-cert: stamp GOLD 7DAA-A8D1-2B76-4296
 struct ReturnBench : TaskBench {
-    /// Hands the real switch to the desk of the task.
-    // uses-cert: stamp GOLD 7028-271F-0D05-2B10
-    ReturnBench() { sound.mixing.power.real = &toslink; }
+    /// Hands the real switch to the desk of the task, and the start of the
+    /// strips to the service, as the composition of the firmware does.
+    // uses-cert: stamp GOLD BE21-059F-16C6-F774
+    ReturnBench()
+    {
+        sound.mixing.power.real = &toslink;
+        start.chosen = &strips;
+    }
 
     /// The stored sound, before the task starts.
-    // uses-cert: stamp GOLD D5EE-6F45-D2AF-0067
+    // uses-cert: stamp GOLD C9A9-15E4-2F0D-303B
     void seed(dsp::mixer::OutputPower optical)
     {
-        sound.mixing.scenes.seed({dsp::mixer::factoryScene(
-                dsp::mixer::FactoryScene::Radio), std::nullopt,
+        seedScene(dsp::mixer::factoryScene(dsp::mixer::FactoryScene::Radio),
+                  optical);
+    }
+
+    /// The stored sound with that scene, before the task starts.
+    // uses-cert: stamp GOLD C345-0C95-2937-5CA1
+    void seedScene(const dsp::mixer::MixScene& scene,
+                   dsp::mixer::OutputPower optical)
+    {
+        sound.mixing.scenes.seed({scene, std::nullopt,
             dsp::factoryCurve(dsp::FactoryPreset::Neutral), std::nullopt,
             optical, dsp::SourceIndex::Radio,
             {dsp::SpeakerCorrection::flat(dsp::MixerOutput::BtSpeaker),
@@ -99,6 +115,22 @@ struct ReturnBench : TaskBench {
             }));
     }
 
+    /// The words written to POWER_ENABLE1, by the download and by the
+    /// switch, in order.
+    // uses-cert: stamp GOLD EB69-9D82-649C-BF69
+    [[nodiscard]] std::vector<std::uint16_t> powerWords() const
+    {
+        std::vector<std::uint16_t> words;
+        for (const dsp::fakes::BusWrite& write : board.bus.writes()) {
+            if (write.address == kTxPowerAddress) {
+                words.push_back(static_cast<std::uint16_t>(
+                    (write.data.front() << dsp::kByteBits)
+                    | write.data.back()));
+            }
+        }
+        return words;
+    }
+
     /// The last word the optical mute was given.
     // uses-cert: stamp GOLD 6358-08DF-0A8B-47BF
     [[nodiscard]] std::int32_t muteWord() const
@@ -132,8 +164,14 @@ struct ReturnBench : TaskBench {
     dsp::ChipToslinkConditions conditions{board.power, parts.probe, update};
     /// SPDIF_TX_EN on the fake chip.
     dsp::mixer::ToslinkEnableRegister transmitter{parts.registers};
+    /// TX_PWR on the fake chip.
+    dsp::mixer::ToslinkPinRegister pin{parts.registers};
     /// The switch under test.
-    dsp::mixer::ToslinkPower toslink{{transmitter, conditions, outputs}};
+    dsp::mixer::ToslinkPower toslink{
+        {transmitter, pin, conditions, outputs}};
+    /// The strips and the optical output off after each download, then the
+    /// sound of the bench.
+    dsp::StripStartSetup strips{sound.startup, outputs, toslink};
 };
 
 }  // namespace dsp::test

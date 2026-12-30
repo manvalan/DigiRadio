@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F14-A54F-8E9D-46CB
+// uses-cert: stamp-file GOLD 0DCB-00D0-7111-F6A7
 /// @file
 /// Host tests of the stored wish of the optical output, over the DSP task
 /// and the real switch of the transmitter: it comes back only from a tick
@@ -10,6 +10,7 @@
 #include <array>
 #include <vector>
 
+#include "dsp/shipped_strip_constants.hpp"
 #include "optical_bench.hpp"
 
 namespace {
@@ -279,4 +280,77 @@ TEST(OpticalReturn, ASceneRecalledWithoutAWishOwesNothing)
               dsp::mixer::SceneId{dsp::mixer::FactoryScene::Radio});
     downloadAndWait(bench);
     EXPECT_EQ(bench.switchedOn(), 0);
+}
+
+/// Each download powers the transmitter; the switch lets its pin fall again
+/// and leaves the other bits as the program wrote them.
+// uses-cert: stamp GOLD D28E-4B08-22DD-E867
+TEST(OpticalReturn, EveryDownloadLeavesThePinLow)
+{
+    ReturnBench bench;
+    bench.seed(OutputPower::Off);
+    bench.listen();
+    bench.download();
+    bench.idle();
+    const auto words = bench.powerWords();
+    ASSERT_FALSE(words.empty());
+    EXPECT_NE(words.front() & kTxPowerBit, 0);
+    EXPECT_EQ(std::ranges::count_if(words, [](std::uint16_t word) {
+        return (word & kTxPowerBit) != 0;
+    }), 2);
+    EXPECT_EQ(words.back() & kTxPowerBit, 0);
+    EXPECT_EQ(words.back() | kTxPowerBit, words.front());
+}
+
+/// The wish stored brings both registers on, and the mute opens last.
+// uses-cert: stamp GOLD 2E96-A03B-1B28-EF4C
+TEST(OpticalReturn, AWishBringsBackThePinAndTheEnable)
+{
+    ReturnBench bench;
+    bench.seed(OutputPower::On);
+    bench.listen();
+    EXPECT_EQ(bench.powerWords().back() & kTxPowerBit, 0);
+    bench.task.tick();
+    EXPECT_NE(bench.powerWords().back() & kTxPowerBit, 0);
+    EXPECT_EQ(bench.switchedOn(), 1);
+    EXPECT_TRUE(bench.muteOpenedLast());
+}
+
+/// The user's on while the radio plays: both registers on, the output at
+/// the level of the scene and its mute opened last.
+// uses-cert: stamp GOLD 08FE-5ED0-1D87-7B65
+TEST(OpticalReturn, TheUsersOnGivesTheSoundOfTheScene)
+{
+    ReturnBench bench;
+    bench.seed(OutputPower::Off);
+    bench.listen();
+    bench.idle();
+    ASSERT_TRUE(bench.edit(
+        scene::SetOutputPower{MixerOutput::Toslink, OutputPower::On}));
+    EXPECT_NE(bench.powerWords().back() & kTxPowerBit, 0);
+    EXPECT_EQ(bench.switchedOn(), 1);
+    EXPECT_TRUE(bench.muteOpenedLast());
+    const auto level = wordsOf(bench.board.bus,
+        dsp::mixer::kOutputVolumeCells[1].left);
+    ASSERT_FALSE(level.empty());
+    EXPECT_EQ(level.back(), dsp::mixer::kShippedUnityWord);
+}
+
+/// A scene saved with the optical output muted comes back powered and
+/// still silent.
+// uses-cert: stamp GOLD C824-B7D1-8BFE-1461
+TEST(OpticalReturn, ASavedMuteKeepsItSilentWhenItComesBack)
+{
+    ReturnBench bench;
+    const auto radio =
+        dsp::mixer::factoryScene(dsp::mixer::FactoryScene::Radio);
+    auto strip = radio.output(MixerOutput::Toslink);
+    strip.mute = MuteState::Muted;
+    bench.seedScene(radio.withOutput(MixerOutput::Toslink, strip).value(),
+                    OutputPower::On);
+    bench.listen();
+    bench.task.tick();
+    EXPECT_NE(bench.powerWords().back() & kTxPowerBit, 0);
+    EXPECT_EQ(bench.switchedOn(), 1);
+    EXPECT_EQ(bench.muteWord(), kWordMuted);
 }

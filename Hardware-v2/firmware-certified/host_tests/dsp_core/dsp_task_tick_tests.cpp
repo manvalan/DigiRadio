@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B09-3CD1-A0B1-457F
+// uses-cert: stamp-file GOLD C0A4-8AC1-1F96-5730
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -17,6 +17,7 @@
 #include "dsp/ramped_speaker_level.hpp"
 #include "dsp/snapshot_run_state.hpp"
 #include "dsp/toslink_enable_register.hpp"
+#include "dsp/toslink_pin_register.hpp"
 #include "dsp_test_constants.hpp"
 #include "mailbox_test_constants.hpp"
 #include "safeload_log.hpp"
@@ -343,20 +344,21 @@ public:
 };
 
 /// The optical output over the chip of the bench, never commanded.
-// uses-cert: stamp GOLD AAF7-6C46-2AB7-6CBB
+// uses-cert: stamp GOLD B2C0-44B5-A597-285A
 struct Optical {
-    // uses-cert: stamp GOLD B0C6-E876-629C-0373
+    // uses-cert: stamp GOLD E63D-69AA-4C35-47F2
     explicit Optical(TaskBench& bench) : speaker(bench.controls),
         outputs({bench.sound.writers.safeload, bench.board.delay, speaker}),
         conditions(bench.board.power, bench.parts.probe, update),
-        transmitter(bench.parts.registers),
-        toslink({transmitter, conditions, outputs}) {}
+        transmitter(bench.parts.registers), pin(bench.parts.registers),
+        toslink({transmitter, pin, conditions, outputs}) {}
 
     Idle update;
     dsp::RampedSpeakerLevel speaker;
     dsp::mixer::OutputStripWriter outputs;
     dsp::ChipToslinkConditions conditions;
     dsp::mixer::ToslinkEnableRegister transmitter;
+    dsp::mixer::ToslinkPinRegister pin;
     dsp::mixer::ToslinkPower toslink;
 };
 
