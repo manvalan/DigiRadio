@@ -25,10 +25,10 @@
       "gold": 4452
     },
     "class": {
-      "gold": 5059
+      "gold": 5060
     },
     "function": {
-      "gold": 20079
+      "gold": 20080
     }
   },
   "failures": {},
@@ -622657,11 +622657,11 @@
       "language": "cpp",
       "lines": [
         2,
-        217
+        234
       ],
-      "sha256": "e9bac41c773f19a02771aa33be50eac9fc8b8527b195fcaf1688c67f5f85e02f",
+      "sha256": "61417b9e99e93617fe618b14dcbb0dbea155e36139c3c8b0c43c3b941ff31323",
       "metrics": {
-        "length_lines": 198,
+        "length_lines": 215,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -622672,7 +622672,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8855-A94C-7495-1F0E",
+      "stamp": "1941-DA81-AE80-4E13",
       "children": [
         {
           "kind": "function",
@@ -623066,77 +623066,51 @@
         },
         {
           "kind": "class",
-          "name": "dsp::test::OriginBench",
+          "name": "dsp::test::ChosenSetup",
           "path": "host_tests/dsp_core/service_bench.hpp",
           "language": "cpp",
           "lines": [
             160,
-            163
+            169
           ],
-          "sha256": "ebb2b8f0ac8dfc0afc873c21d5d5e3d52b808801345a5500465b304b399c87cd",
+          "sha256": "eecccefcaf8bafaeb63d5dd88e09f93dc73bfe90ca8b975217fde338bddf32b2",
           "metrics": {
             "field_count": 1,
-            "method_count": 0,
-            "length_lines": 4,
+            "method_count": 1,
+            "length_lines": 10,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 0
+            "weighted_complexity": 1
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CAD9-F8DC-B59F-4266",
-          "children": []
-        },
-        {
-          "kind": "class",
-          "name": "dsp::test::Bench",
-          "path": "host_tests/dsp_core/service_bench.hpp",
-          "language": "cpp",
-          "lines": [
-            167,
-            215
-          ],
-          "sha256": "49aa266b07c1e58214afc7387b1251f7f80495babfe5c5852fd2c4cfc0c07eee",
-          "metrics": {
-            "field_count": 7,
-            "method_count": 4,
-            "length_lines": 45,
-            "has_docstring": true,
-            "is_public": true,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 4
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "C28C-E9EE-E935-DB7E",
+          "stamp": "8F18-66AA-BF45-1CDF",
           "children": [
             {
               "kind": "function",
-              "name": "dsp::test::Bench::Bench",
+              "name": "dsp::test::ChosenSetup::apply",
               "path": "host_tests/dsp_core/service_bench.hpp",
               "language": "cpp",
               "lines": [
-                170,
-                178
+                162,
+                165
               ],
-              "sha256": "3097202b6823ce804f56fbfc3a48525638bf7095475da67fd9b081a19f9d54cd",
+              "sha256": "21af37387f8ded87010f535a21be8c4fedbb36563346b0385cfdfea270c84d9c",
               "metrics": {
                 "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 9,
-                "max_line_width": 70,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 55,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 0,
-                "return_count": 0,
+                "return_count": 1,
                 "boolean_parameters": 0,
-                "activated_objects": 3,
+                "activated_objects": 1,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
@@ -623147,7 +623121,95 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "1556-43CF-5FFB-3156",
+              "stamp": "0011-7F85-BB72-A286",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "dsp::test::OriginBench",
+          "path": "host_tests/dsp_core/service_bench.hpp",
+          "language": "cpp",
+          "lines": [
+            174,
+            179
+          ],
+          "sha256": "e26bb4e3080a88ea4ca5b333d4af2820b0dc168efc4cd4c44b7d34a857fbe03c",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "89EA-69E7-82A8-630C",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::test::Bench",
+          "path": "host_tests/dsp_core/service_bench.hpp",
+          "language": "cpp",
+          "lines": [
+            183,
+            232
+          ],
+          "sha256": "1fe91360c8d63122750aaab222d1659f68dd713f4225dc1019881c850ee85744",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 4,
+            "length_lines": 46,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9C21-7239-16C4-5595",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::test::Bench::Bench",
+              "path": "host_tests/dsp_core/service_bench.hpp",
+              "language": "cpp",
+              "lines": [
+                186,
+                195
+              ],
+              "sha256": "3d6b9c842f06caef3abda063240f247b63b719e65b489bc3ac511c08855396ac",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AB0F-952C-FAEA-FC62",
               "children": []
             },
             {
@@ -623156,8 +623218,8 @@
               "path": "host_tests/dsp_core/service_bench.hpp",
               "language": "cpp",
               "lines": [
-                182,
-                182
+                199,
+                199
               ],
               "sha256": "9899520c85ec433ee2d37d6727f3d1c6c0870280c5f143e9e77de0f52331416b",
               "metrics": {
@@ -623191,8 +623253,8 @@
               "path": "host_tests/dsp_core/service_bench.hpp",
               "language": "cpp",
               "lines": [
-                186,
-                190
+                203,
+                207
               ],
               "sha256": "d116d66777cdafe1d12fef97d2fc0f51319453157ac422ac5f2d0348706f567b",
               "metrics": {
@@ -623226,8 +623288,8 @@
               "path": "host_tests/dsp_core/service_bench.hpp",
               "language": "cpp",
               "lines": [
-                194,
-                197
+                211,
+                214
               ],
               "sha256": "df651021fa7ff0fd336bfadd5385bedfdf86115ef06179157ed2149cfe4f942c",
               "metrics": {
@@ -944349,5 +944411,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "4D7E-DEAC-FE54-533C"
+  "certificate_id": "4E25-AC2E-0206-AFE9"
 }
