@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DE6-F2E7-4171-7F9E
+// uses-cert: stamp-file GOLD 3CCC-AF84-71F8-9F6D
 /// @file
 /// Host tests of the cell that hands the Wi-Fi status from the Wi-Fi task to
 /// the tasks that report the health.
@@ -73,13 +73,13 @@ TEST(WifiStatusCell, GivesBackTheOrigin)
 
 /// One thread ticks the service while another reads the cell, as the Wi-Fi
 /// and HTTP tasks do. Run under ThreadSanitizer it must report nothing.
-// uses-cert: stamp GOLD 4EF0-2D73-30D4-A15D
+// uses-cert: stamp GOLD 655C-2549-461D-D589
 TEST(WifiStatusCell, IsReadWhileTheServiceRuns)
 {
     roam_test::StationLog log;
     roam_test::FakeStation station(
         log, boot::LinkInfo{roam_test::kWeak, roam_test::kCurrent,
-                            roam_test::kChannel});
+                            roam_test::kChannel, roam_test::kSleep});
     station.failScans(boot::BootError::ScanFailed);
     const roam_test::FakeOta ota;
     boot::WifiStatusCell status;

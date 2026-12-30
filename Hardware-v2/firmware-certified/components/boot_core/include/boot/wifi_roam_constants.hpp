@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC88-C3FC-BC7E-B49F
+// uses-cert: stamp-file GOLD 4AF7-ADA6-7825-00FB
 /// @file
 /// Limits of the roaming between the nodes of a mesh with one network name.
 #pragma once
@@ -39,9 +39,17 @@ constexpr core::Delay<core::ms> kRoamScanInterval{30000};
 /// every channel takes about three seconds.
 constexpr core::Delay<core::ms> kRoamScanTimeLimit{6000};
 
-/// How the station joins: every channel, strongest node, 802.11k/v and MBO.
-constexpr StaJoinSettings kStaJoinSettings{true, true, kWifiMinJoinRssiDbm,
-                                           true, true, true};
+/// How the station joins: every channel, strongest node, 802.11k/v and MBO,
+/// and a radio that never sleeps. The modem sleep of the driver held the
+/// packets of the node for up to seconds on a slow mesh (R2 in
+/// elementi/rete-lenta-scheda1.md); awake costs about 20-80 mA.
+constexpr StaJoinSettings kStaJoinSettings{true,
+                                           true,
+                                           kWifiMinJoinRssiDbm,
+                                           true,
+                                           true,
+                                           true,
+                                           StationPowerSave::None};
 
 static_assert(kRoamHysteresisDb > core::Level<core::dB>{0},
               "the hysteresis must be positive");

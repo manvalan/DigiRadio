@@ -15,7 +15,7 @@
 namespace boot_shell {
 
 /// Reads the link and scans and moves the station through ESP-IDF.
-// uses-cert: stamp GOLD B7CA-5478-59DC-4F36
+// uses-cert: stamp GOLD C4AF-0CD9-E3A3-F4FF
 class IdfRoamingApi final : public IEspRoamingApi {
 public:
     /// What every user of the radio scan shares must outlive the seam.

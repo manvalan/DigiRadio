@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3865-4682-C62C-F3AF
+// uses-cert: stamp-file GOLD 2037-E03D-AC97-C85A
 /// @file
 /// What the station knows about the nodes of its network.
 #pragma once
@@ -26,8 +26,19 @@ struct ApCandidate {
     std::uint8_t channel;
 };
 
+/// How much the station lets its radio sleep between two beacons, in the
+/// order of the ESP-IDF power save types.
+enum class StationPowerSave : std::uint8_t {
+    /// Always awake: a packet is received as soon as it arrives.
+    None,
+    /// Modem sleep woken at every DTIM: the default of the driver.
+    MinModem,
+    /// Modem sleep woken at the listen interval.
+    MaxModem,
+};
+
 /// How the station looks for the node to join in a mesh network.
-// uses-cert: stamp GOLD 5E61-77E4-BB95-AED3
+// uses-cert: stamp GOLD 1250-B87B-A33B-EA44
 struct StaJoinSettings {
     /// Scan every channel before joining, not only until the first match.
     bool scanAllChannels;
@@ -41,10 +52,12 @@ struct StaJoinSettings {
     bool transitionManagement;
     /// MBO: the station tells the node what it prefers.
     bool multiBandOperation;
+    /// Sleep asked of the radio once the driver has started.
+    StationPowerSave powerSave;
 };
 
 /// The node the station is joined to.
-// uses-cert: stamp GOLD C33E-4A72-725C-D954
+// uses-cert: stamp GOLD E783-76B7-6913-111B
 struct LinkInfo {
     /// Signal of the node.
     core::Level<core::dBm> rssi{0};
@@ -52,6 +65,8 @@ struct LinkInfo {
     Bssid bssid;
     /// Radio channel of the node.
     std::uint8_t channel;
+    /// Sleep the driver holds, as read from it.
+    StationPowerSave powerSave;
 };
 
 /// What the roaming did so far, for the health card.
