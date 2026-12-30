@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F7AE-DE24-27E4-9ECE
+// uses-cert: stamp-file GOLD 9F5E-D39C-83D1-E105
 /// @file
 /// Composition of the filesystem on U3 (filesystem.md 4-bis, W6) and of
 /// the services loop.
@@ -191,8 +191,9 @@ FsDiagEntry::diagnostics() const
 }
 
 /// U3 comes after the power side and the audio: its read never delays
-/// them. The filesystem is not a step: the fs task mounts it.
-// uses-cert: stamp GOLD B603-92EE-2FC0-6016
+/// them. The sleep of the Wi-Fi station reads the round the power side has
+/// just published. The filesystem is not a step: the fs task mounts it.
+// uses-cert: stamp GOLD 512D-8863-B9ED-9F7D
 ServicesLoop::ServicesLoop(const ServicesLoopParts& parts,
                            const ListenSideParts& listen,
                            const SleepSources& timer) noexcept
@@ -204,9 +205,9 @@ ServicesLoop::ServicesLoop(const ServicesLoopParts& parts,
       button({listening.starter, listening.stopper, listen.control,
               listen.idle.update, listening.keeper, listen.idle.standby}),
       sleep(timer, listening, desk),
-      work(stepList({&parts.power, &parts.audio, &button.job,
-                     &listening.starter, &sleep.paced, &listening.quiet,
-                     &listening.keeper, &u3}))
+      work(stepList({&parts.power, &parts.wifiSleep, &parts.audio,
+                     &button.job, &listening.starter, &sleep.paced,
+                     &listening.quiet, &listening.keeper, &u3}))
 {
 }
 

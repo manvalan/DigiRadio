@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A554-B1D0-ACAC-D7E3
+// uses-cert: stamp-file GOLD E5D7-AD61-C6F3-8C0E
 /// @file
 /// The filesystem on U3 over the transport by hand, the fs task that is the
 /// only writer of U3, and the services loop that mounts it.
@@ -269,7 +269,7 @@ private:
 };
 
 /// What the services loop is built over. All of it outlives the loop.
-// uses-cert: stamp GOLD 61C5-9442-2871-176D
+// uses-cert: stamp GOLD F812-8563-90DA-0549
 struct ServicesLoopParts {
     /// Heartbeats, clock and tasks.
     Link& link;
@@ -278,13 +278,15 @@ struct ServicesLoopParts {
     const SystemSources& system;
     /// The power side, the first step, whose battery holds a format.
     composition::PowerSide& power;
-    /// The audio loop, the second step.
+    /// The audio loop, the third step.
     core::IPeriodic& audio;
+    /// The sleep of the Wi-Fi station on VBUS, the step after the power.
+    core::IPeriodic& wifiSleep;
 };
 
 /// What the services task ticks, with U3, one of its steps, and the
 /// filesystem it builds.
-// uses-cert: stamp GOLD AB9F-61B2-58D0-E565
+// uses-cert: stamp GOLD 9EA4-DFE1-5AA9-6EA5
 struct ServicesLoop {
     /// Builds the loop; starts nothing. The parts of the listening and of
     /// the sleep must outlive it.

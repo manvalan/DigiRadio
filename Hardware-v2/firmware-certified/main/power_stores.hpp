@@ -1,12 +1,12 @@
-// uses-cert: stamp-file GOLD C22F-E9E9-8A4B-9E38
+// uses-cert: stamp-file GOLD 6D16-5ACF-7D4E-57E0
 /// @file
 /// The power stores and the power side built over them.
 #pragma once
 
-#include "core/restart_pending.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "composition/power_side.hpp"
+#include "composition/wifi_sleep_keeper.hpp"
 #include "listen_side.hpp"
 #include "platform_side.hpp"
 #include "power/power_status_cell.hpp"
@@ -19,8 +19,9 @@ namespace firmware {
 struct ServicesViews;
 
 /// The power stores and the power side: the declared battery, the stored
-/// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD D54C-921C-C997-7316
+/// preference, the dispatcher of the preset token, the side itself and the
+/// sleep of the Wi-Fi station that follows the supply it reads.
+// uses-cert: stamp GOLD BE89-1374-C124-E698
 struct PowerStores {
     /// Builds the stores over the NVS seam and the side over the platform;
     /// the status cell of the views is the one the health section reads.
@@ -39,9 +40,9 @@ struct PowerStores {
     composition::PowerSide side;
     /// The last report of the monitor, for the battery reading and health.
     power::PowerStatusCell& status;
-    /// Whether the board is about to reboot: what may switch the analog
-    /// domain on asks it first.
-    const core::IRestartPending& restartPending;
+    /// The sleep of the Wi-Fi station on VBUS: a step of the services loop
+    /// right after the side, over the report the side has just published.
+    composition::WifiSleepKeeper wifiSleep;
 };
 
 }  // namespace firmware
