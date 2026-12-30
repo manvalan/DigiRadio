@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 394B-2EAA-DB0D-10EB
+// uses-cert: stamp-file GOLD 9CA0-0291-3A42-2C08
 /// @file
 /// Host tests of the sleep of the Wi-Fi station on the health card.
 
@@ -105,4 +105,21 @@ TEST(RenderPowerSave, EachSleepHasItsName)
               boot::kJsonPowerSaveMinModem);
     EXPECT_EQ(boot::powerSaveName(boot::StationPowerSave::MaxModem),
               boot::kJsonPowerSaveMaxModem);
+}
+
+/// The names on the card are the ones approved with the plan of R2 and read
+/// by the app: written out here, so a renamed constant shows up as a change
+/// of the contract.
+// uses-cert: stamp GOLD D479-67F2-A11E-EE10
+TEST(RenderPowerSave, TheNamesAreTheApprovedOnes)
+{
+    const std::string awake =
+        cardWith(linkHolding(boot::StationPowerSave::None));
+    const std::string light =
+        cardWith(linkHolding(boot::StationPowerSave::MinModem));
+    const std::string deep =
+        cardWith(linkHolding(boot::StationPowerSave::MaxModem));
+    EXPECT_NE(awake.find(R"("ps":"none")"), std::string::npos) << awake;
+    EXPECT_NE(light.find(R"("ps":"min_modem")"), std::string::npos) << light;
+    EXPECT_NE(deep.find(R"("ps":"max_modem")"), std::string::npos) << deep;
 }
