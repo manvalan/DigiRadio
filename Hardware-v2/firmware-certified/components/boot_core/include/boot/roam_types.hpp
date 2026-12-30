@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2037-E03D-AC97-C85A
+// uses-cert: stamp-file GOLD 43CC-D859-951C-7547
 /// @file
 /// What the station knows about the nodes of its network.
 #pragma once
@@ -38,7 +38,7 @@ enum class StationPowerSave : std::uint8_t {
 };
 
 /// How the station looks for the node to join in a mesh network.
-// uses-cert: stamp GOLD 1250-B87B-A33B-EA44
+// uses-cert: stamp GOLD 5E61-77E4-BB95-AED3
 struct StaJoinSettings {
     /// Scan every channel before joining, not only until the first match.
     bool scanAllChannels;
@@ -52,8 +52,6 @@ struct StaJoinSettings {
     bool transitionManagement;
     /// MBO: the station tells the node what it prefers.
     bool multiBandOperation;
-    /// Sleep asked of the radio once the driver has started.
-    StationPowerSave powerSave;
 };
 
 /// The node the station is joined to.
