@@ -132,9 +132,15 @@ def build(args):
 
     report = dict(block=args.block, polys=npoly, vias=len(vias), ports=[],
                   lumped=[])
-    LE = []
+    FX, FY, FZ = [], [], []
+
+    def force(x=None, y=None, z=None):
+        if x is not None: FX.append(round(x, 4))
+        if y is not None: FY.append(round(y, 4))
+        if z is not None: FZ.append(round(z, 4))
 
     def post(x, y, h, w=0.12):
+        force(x, y, ZF + h)
         metal.AddBox([x - w / 2, y - w / 2, ZF], [x + w / 2, y + w / 2, ZF + h],
                      priority=12)
 
@@ -146,12 +152,14 @@ def build(args):
         # element spans post to post (short metal legs vanish on the mesh)
         if d == 0:
             ym = (ya + yb) / 2
+            force(y=ym, z=ZF + h)
             s, e = [min(xa, xb), ym, ZF + h], [max(xa, xb), ym, ZF + h]
             for xp, yp in ((xa, ya), (xb, yb)):
                 if abs(yp - ym) > 1e-3:
                     metal.AddBox([xp, min(yp, ym), ZF + h], [xp, max(yp, ym), ZF + h], priority=12)
         else:
             xm = (xa + xb) / 2
+            force(x=xm, z=ZF + h)
             s, e = [xm, min(ya, yb), ZF + h], [xm, max(ya, yb), ZF + h]
             for xp, yp in ((xa, ya), (xb, yb)):
                 if abs(xp - xm) > 1e-3:
@@ -163,6 +171,7 @@ def build(args):
 
     def vlumped(name, x, y, **kw):
         """element from a F.Cu pad down to In1 GND"""
+        force(x, y)
         le = CSX.AddLumpedElement(name, ny=2, caps=True, **kw)
         le.AddBox([x - 0.05, y - 0.05, ZL['In1.Cu']], [x + 0.05, y + 0.05, ZF],
                   priority=20)
@@ -177,6 +186,7 @@ def build(args):
         for a, b in (('1', '6'), ('3', '4')):
             post(*p[a], hU); post(*p[b], hU)
             (xa, ya), (xb, yb) = p[a], p[b]
+            force(x=xa, z=ZF + hU)
             metal.AddBox([min(xa, xb), min(ya, yb) - 0.04, ZF + hU],
                          [max(xa, xb), max(ya, yb) + 0.04, ZF + hU], priority=12)
         for n in '1346':
@@ -211,11 +221,13 @@ def build(args):
         for x in (sx0, sx1):
             metal.AddBox([x, sy0, ZF + 0.1], [x, sy1, ZF + 3.2], priority=11)
         report['shell'] = [sx0, sy0, sx1, sy1]
+        force(sx0, sy0, ZF + 0.1); force(sx1, sy1, ZF + 3.2)
         # cable ground: bar over the J1 pad row joined to the GND_J1 pads
         g = [q for q in bd.pad('J1', 'A1') + bd.pad('J1', 'A12')]
         gy = g[0]['cy']
         gx = sorted(q['cx'] for q in g)
         hb = 0.4
+        force(y=gy, z=ZF + hb)
         metal.AddBox([gx[0], gy - 0.1, ZF + hb], [gx[-1], gy + 0.1, ZF + hb],
                      priority=12)
         for x in gx:
@@ -225,6 +237,7 @@ def build(args):
         # to the bar (USB-C cable bonds shield and GND at the far end; the
         # resistor stands for that lossy path and damps the shell cavity)
         for x in (sx0 + 0.6, sx1 - 0.6):
+            force(x=x)
             le = CSX.AddLumpedElement('cable_sh_%d' % int(x * 10), ny=1,
                                       caps=True, R=100.0)
             le.AddBox([x, sy1, ZF + hb], [x, gy, ZF + hb], priority=20)
@@ -239,6 +252,7 @@ def build(args):
     ports = []
     for i, (nm, kind, d) in enumerate(P):
         exc = 1 if i == args.exc else 0
+        force(d[0], d[1])
         if kind == 'up':
             x, y = d
             pt = FDTD.AddLumpedPort(i + 1, 50, [x - 0.06, y - 0.06, ZF],
@@ -252,6 +266,7 @@ def build(args):
         else:
             xa, ya, xb, yb = d
             h = 0.3
+            force(xa + 0.5, (ya + yb) / 2); force(xb - 0.5)
             post(xa, ya, h); post(xb, yb, h)
             ym = (ya + yb) / 2
             metal.AddBox([xa, ym, ZF + h], [xa + 0.5, ym, ZF + h], priority=12)
@@ -262,28 +277,43 @@ def build(args):
         ports.append(pt)
         report['ports'].append(dict(n=i + 1, name=nm, kind=kind, at=d))
 
-    # ---- mesh
-    def axis_lines(lo, hi, fines, idx):
+    # ---- mesh: uniform fine grids + forced lines (element/port/post
+    # coordinates); neighbours closer than dmin to a forced line are dropped
+    def clean(L, forced, dmin):
+        forced = sorted(set(forced))
+        L = sorted(set([round(float(v), 4) for v in L] + forced))
+        out = []
+        for v in L:
+            if v in forced:
+                while out and v - out[-1] < dmin and out[-1] not in forced:
+                    out.pop()
+                out.append(v)
+            elif not out or v - out[-1] >= dmin:
+                out.append(v)
+        # drop a non-forced line just before a forced one if too close
+        res = [out[0]]
+        for v in out[1:]:
+            if v - res[-1] < dmin and v not in forced and res[-1] in forced:
+                continue
+            res.append(v)
+        return np.array(res)
+
+    def axis_lines(lo, hi, fines, idx, forced):
         L = [lo - 3.0, hi + 3.0, lo, hi]
         for f in fines:
             a, b, r = f[idx], f[idx + 2], max(f[4], args.res) if f[4] <= 0.05 else f[4]
             L += list(np.arange(a, b + r / 2, r))
-        return clean(SmoothMeshLines(sorted(set(np.round(L, 4))), 0.4, 1.3))
-
-    def clean(L, dmin=0.03):
-        L = sorted(L); out = [L[0]]
-        for v in L[1:]:
-            if v - out[-1] >= dmin:
-                out.append(v)
-        return np.array(out)
-    mx = axis_lines(x0, x1, blk['fine'], 0)
-    my = axis_lines(y0, y1, blk['fine'], 1)
-    zl = sorted(set([0.0, 0.1, 0.1 + 0.535 / 4, 0.1 + 0.535 / 2,
-                     0.1 + 0.535 * 3 / 4, 0.635, 0.735,
-                     0.735 + 0.535 / 4, 0.735 + 0.535 / 2, 0.735 + 0.535 * 3 / 4,
-                     1.27, 1.27 + 0.05, ZF,
-                     ZF + 0.1, ZF + 0.2, ZF + 0.3, ZF + 0.4, ZF + 3.2, -2.5, ZF + 5.0]))
-    mz = clean(SmoothMeshLines(zl, 0.4, 1.3), 0.02)
+        L = clean(np.round(L, 4), forced, 0.04)
+        return clean(SmoothMeshLines(list(L), 0.4, 1.3), forced, 0.04)
+    mx = axis_lines(x0, x1, blk['fine'], 0, [v for v in FX if x0 <= v <= x1])
+    my = axis_lines(y0, y1, blk['fine'], 1, [v for v in FY if y0 <= v <= y1])
+    zl = [0.0, 0.1, 0.1 + 0.535 / 4, 0.1 + 0.535 / 2, 0.1 + 0.535 * 3 / 4,
+          0.635, 0.735, 0.735 + 0.535 / 4, 0.735 + 0.535 / 2,
+          0.735 + 0.535 * 3 / 4, 1.27, 1.32, ZF, ZF + 0.1, ZF + 0.2,
+          ZF + 0.3, ZF + 0.4, ZF + 3.2, -2.5, ZF + 5.0]
+    zf = [round(v, 4) for v in zl[:-2] + FZ]
+    mz = clean(SmoothMeshLines(sorted(set(np.round(zl + FZ, 4))), 0.4, 1.3),
+               zf, 0.02)
     mesh.AddLine('x', mx); mesh.AddLine('y', my); mesh.AddLine('z', mz)
     ncell = len(mx) * len(my) * len(mz)
     report['mesh'] = [len(mx), len(my), len(mz), ncell]
