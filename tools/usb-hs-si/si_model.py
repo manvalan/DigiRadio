@@ -143,20 +143,16 @@ def build(args):
         (xa, ya), (xb, yb) = a, b
         post(xa, ya, h); post(xb, yb, h)
         d = 0 if abs(xb - xa) >= abs(yb - ya) else 1
+        # element spans post to post (short metal legs vanish on the mesh)
         if d == 0:
             ym = (ya + yb) / 2
-            s, e = [min(xa, xb) + 0.06, ym, ZF + h], [max(xa, xb) - 0.06, ym, ZF + h]
-            metal.AddBox([min(xa, xb), ym, ZF + h], [s[0], ym, ZF + h], priority=12)
-            metal.AddBox([e[0], ym, ZF + h], [max(xa, xb), ym, ZF + h], priority=12)
-            # legs to the pad posts if the pads are not aligned in y
+            s, e = [min(xa, xb), ym, ZF + h], [max(xa, xb), ym, ZF + h]
             for xp, yp in ((xa, ya), (xb, yb)):
                 if abs(yp - ym) > 1e-3:
                     metal.AddBox([xp, min(yp, ym), ZF + h], [xp, max(yp, ym), ZF + h], priority=12)
         else:
             xm = (xa + xb) / 2
-            s, e = [xm, min(ya, yb) + 0.06, ZF + h], [xm, max(ya, yb) - 0.06, ZF + h]
-            metal.AddBox([xm, min(ya, yb), ZF + h], [xm, s[1], ZF + h], priority=12)
-            metal.AddBox([xm, e[1], ZF + h], [xm, max(ya, yb), ZF + h], priority=12)
+            s, e = [xm, min(ya, yb), ZF + h], [xm, max(ya, yb), ZF + h]
             for xp, yp in ((xa, ya), (xb, yb)):
                 if abs(xp - xm) > 1e-3:
                     metal.AddBox([min(xp, xm), yp, ZF + h], [max(xp, xm), yp, ZF + h], priority=12)
@@ -225,6 +221,17 @@ def build(args):
         for x in gx:
             post(x, gy, hb, 0.2)
         report['cable_gnd_bar'] = [gx[0], gx[-1], gy, ZF + hb]
+        # cable shield/GND path beyond the plug: 50 ohm from the shell roof
+        # to the bar (USB-C cable bonds shield and GND at the far end; the
+        # resistor stands for that lossy path and damps the shell cavity)
+        for x in (sx0 + 0.6, sx1 - 0.6):
+            le = CSX.AddLumpedElement('cable_sh_%d' % int(x * 10), ny=1,
+                                      caps=True, R=100.0)
+            le.AddBox([x, sy1, ZF + hb], [x, gy, ZF + hb], priority=20)
+            metal.AddBox([x, sy1, ZF + hb], [x, sy1, ZF + 3.2], priority=12)
+            xe = gx[0] if x < gx[0] else (gx[-1] if x > gx[-1] else x)
+            metal.AddBox([x, gy - 0.1, ZF + hb], [xe, gy + 0.1, ZF + hb], priority=12)
+        report['cable_shield_R'] = '2 x 100 ohm shell -> bar'
         P = ports_A(bd) if args.block == 'A' else ports_V2(bd)
     else:
         P = ports_B(bd)
@@ -261,7 +268,14 @@ def build(args):
         for f in fines:
             a, b, r = f[idx], f[idx + 2], max(f[4], args.res) if f[4] <= 0.05 else f[4]
             L += list(np.arange(a, b + r / 2, r))
-        return SmoothMeshLines(sorted(set(np.round(L, 4))), 0.4, 1.3)
+        return clean(SmoothMeshLines(sorted(set(np.round(L, 4))), 0.4, 1.3))
+
+    def clean(L, dmin=0.03):
+        L = sorted(L); out = [L[0]]
+        for v in L[1:]:
+            if v - out[-1] >= dmin:
+                out.append(v)
+        return np.array(out)
     mx = axis_lines(x0, x1, blk['fine'], 0)
     my = axis_lines(y0, y1, blk['fine'], 1)
     zl = sorted(set([0.0, 0.1, 0.1 + 0.535 / 4, 0.1 + 0.535 / 2,
@@ -269,7 +283,7 @@ def build(args):
                      0.735 + 0.535 / 4, 0.735 + 0.535 / 2, 0.735 + 0.535 * 3 / 4,
                      1.27, 1.27 + 0.05, ZF,
                      ZF + 0.1, ZF + 0.2, ZF + 0.3, ZF + 0.4, ZF + 3.2, -2.5, ZF + 5.0]))
-    mz = SmoothMeshLines(zl, 0.4, 1.3)
+    mz = clean(SmoothMeshLines(zl, 0.4, 1.3), 0.02)
     mesh.AddLine('x', mx); mesh.AddLine('y', my); mesh.AddLine('z', mz)
     ncell = len(mx) * len(my) * len(mz)
     report['mesh'] = [len(mx), len(my), len(mz), ncell]
