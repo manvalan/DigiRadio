@@ -92,6 +92,9 @@ def main():
         L9S = ('choke', 'short', 'open')
         for l9 in L9S:
             boards[(l9, 'A')] = board_4port(A, B, L8, l9, 'A')
+        # L8 replaced by 0 ohm links (what L8 costs)
+        boards[('choke-senzaL8', 'A')] = board_4port(A, B, thru_4port(A.frequency), 'choke', 'A')
+        L9S = L9S + ('choke-senzaL8',)
     ref = boards[(L9S[0], 'A')]
     # ---- mixed-mode plots
     fig, ax = plt.subplots(1, 2, figsize=(12, 4.5))

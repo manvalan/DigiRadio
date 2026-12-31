@@ -68,6 +68,13 @@ def l8_model(freq, s4p=None):
     return n, 'circuito equivalente TDK ACM2012-900 (L 3.7 nH + 216 nH, K 0.998, 1 pF)'
 
 
+def thru_4port(freq):
+    """ideal L8 bypass (0 ohm links): ports in-A,out-A,in-B,out-B"""
+    S = np.zeros((len(freq.f), 4, 4), complex)
+    S[:, 0, 1] = S[:, 1, 0] = S[:, 2, 3] = S[:, 3, 2] = 1
+    return rf.Network(frequency=freq, s=S, z0=50)
+
+
 def l9_gnd_z(f, variant):
     w = 2 * np.pi * f
     if variant == 'short':
