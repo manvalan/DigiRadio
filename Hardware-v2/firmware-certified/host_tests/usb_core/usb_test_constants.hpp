@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8441-0D3A-4030-48EE
+// uses-cert: stamp-file GOLD 7B20-F99A-A14A-6E19
 /// @file
 /// Numbers of the host tests of the USB. Values only.
 #pragma once
@@ -22,6 +22,14 @@ inline constexpr std::int64_t kExtraResetDelayMs = 550;
 
 /// A time well past the limit of the sequence.
 inline constexpr std::int64_t kTooSlowMs = 5000;
+
+/// The limit of the sequence as the plan fixes it (usb-otg.md, condition 2):
+/// 1.5 s from the first step to the last, written out so a changed constant
+/// fails.
+inline constexpr std::int64_t kPlannedSequenceLimitMs = 1500;
+
+/// A last step just past the planned limit: 1.6 s after the first.
+inline constexpr std::int64_t kJustPastPlannedLimitMs = 1600;
 
 /// When the terminal of a test closes the port, after it opened it.
 inline constexpr std::int64_t kTerminalCloseMs = 300;

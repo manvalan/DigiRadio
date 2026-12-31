@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11D2-17E5-9116-D747
+// uses-cert: stamp-file GOLD 8557-1FCB-E561-DCDC
 /// @file
 /// Host tests of the recognition of the reset of esptool on DTR and RTS,
 /// and of the terminals that must never trigger it (condition 2 of the
@@ -132,6 +132,19 @@ TEST(ResetSignals, TakesTheLastStepAtTheLimit)
     const auto limit = usb::kResetSequenceLimit.value();
     EXPECT_EQ(downloadsOf(signals,
                           classicReset(0, limit - kEnterBootDelayMs)), 1U);
+}
+
+/// The limit is the one of the plan, 1.5 s, and not only "the constant":
+/// a ClassicReset whose last step comes at 1.6 s is refused.
+// uses-cert: stamp GOLD 2DB5-3AC3-DCD0-5D6F
+TEST(ResetSignals, LimitIsTheOneAndAHalfSecondsOfThePlan)
+{
+    EXPECT_EQ(usb::kResetSequenceLimit.value(),
+              usb_test::kPlannedSequenceLimitMs);
+    usb::ResetSignals signals;
+    const auto late = classicReset(
+        0, usb_test::kJustPastPlannedLimitMs - kEnterBootDelayMs);
+    EXPECT_EQ(downloadsOf(signals, late), 0U);
 }
 
 /// esptool on Linux and macOS tries UnixTightReset first: that one is not
