@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4470-7390-EEE6-A243
+// uses-cert: stamp-file GOLD 0719-A45B-0758-22FE
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -91,6 +91,7 @@
 #include "roaming_side.hpp"
 #include "setup_ap/ap_state_cell.hpp"
 #include "setup_ap_wiring.hpp"
+#include "usb_side.hpp"
 #include "core/monotonic_clock.hpp"
 #include "confirmation_wiring.hpp"
 
@@ -456,8 +457,22 @@ struct BleSide {
     boot_shell::PeriodicTask task;
 };
 
+/// The ways to maintain the radio besides its HTTP server: the BLE and
+/// the USB cable.
+// uses-cert: stamp GOLD FC74-A4A2-AD2F-9F38
+struct MaintenanceAccess {
+    /// Builds both; starts nothing.
+    MaintenanceAccess(const BleSideParts& ble, Foundations& base, Web& web,
+                      const boot::IRunCondition& run);
+
+    /// BLE maintenance access.
+    BleSide ble;
+    /// The USB on OTG.
+    UsbSide usb;
+};
+
 /// The whole board; it lives in the frame of the parking entry point.
-// uses-cert: stamp GOLD 3AF1-3D0C-7ED1-1F41
+// uses-cert: stamp GOLD D89F-85D2-3D1C-5081
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
@@ -474,8 +489,8 @@ struct Board {
     Supervision supervision;
     /// Services task: charge keeper, power monitor and analog preset.
     Services services;
-    /// BLE maintenance access.
-    BleSide ble;
+    /// BLE and USB maintenance access.
+    MaintenanceAccess access;
 };
 
 /// Runs the boot: NVS first (never erased), then the start order, which

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E49-CD28-27F0-E70B
+// uses-cert: stamp-file GOLD 8146-9EDC-78C1-1F1E
 /// @file
 /// The members of the health route that the web side owns.
 #pragma once
@@ -15,6 +15,7 @@
 #include "setup_ap/setup_ap_section.hpp"
 #include "fs_wiring.hpp"
 #include "services_wiring.hpp"
+#include "usb/usb_health.hpp"
 
 namespace firmware {
 
@@ -33,7 +34,7 @@ struct RadioHealthMember {
 };
 
 /// The sections of the health route bound while the board starts.
-// uses-cert: stamp GOLD B43D-3B33-9762-DD27
+// uses-cert: stamp GOLD 2D89-0FC9-ACDA-9004
 struct BoundSections {
     /// "services", bound once the start loaded the services.
     composition::LateHealthPart services{
@@ -42,6 +43,8 @@ struct BoundSections {
     button::ButtonHealth button;
     /// "dsp", bound once the board is built.
     dsp_ports::DspHealthSection dsp;
+    /// "usb", published by the USB task once it runs.
+    usb::UsbHealth usb;
 };
 
 /// Members of the health route that the web side owns: the identity the

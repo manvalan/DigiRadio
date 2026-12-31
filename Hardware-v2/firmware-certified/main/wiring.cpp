@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 26B9-D75C-35B3-C02C
+// uses-cert: stamp-file GOLD 513A-0175-CC32-7AE7
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -361,7 +361,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 }  // namespace
 
 /// Builds the groups in dependency order; then binds what the health reads.
-// uses-cert: stamp GOLD 4668-87A1-6AAD-B605
+// uses-cert: stamp GOLD 80BC-5760-F8C4-C5D4
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -375,8 +375,9 @@ Board::Board()
                              supervision.run, seams.radio.http, diagnostics,
                              web.members.identity.cache},
                servicesViews(base, web, seams)),
-      ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
-                     supervision, base.roaming.guard.busy})
+      access(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
+                          supervision, base.roaming.guard.busy},
+             base, web, supervision.run)
 {
     web.power.bindPreference(services.power.preference);
     web.power.bindListening(services.loop.listening.keeper, base.link.clock);
@@ -463,14 +464,15 @@ void startServices(Board& board)
 }
 
 /// The confirm task, the end of the boot for the analog preset and, from
-/// there on, the BOOT button.
-// uses-cert: stamp GOLD 1C83-DB1D-13BB-5C4D
+/// there on, the BOOT button and the USB.
+// uses-cert: stamp GOLD E0EB-AB06-E4E4-2B23
 void completeBoot(Board& board)
 {
     static_cast<void>(board.supervision.confirm.start());
     static_cast<void>(board.services.power.side.markBootComplete(
         board.base.link.clock.now()));
     board.services.loop.button.job.start(board.base.persistence.button);
+    board.access.usb.start();
 }
 
 }  // namespace
@@ -480,7 +482,7 @@ void completeBoot(Board& board)
 /// tasks. They start only when the boot stays in this image; in minimal mode
 /// there are no checks, no services, so the charge stays off, and no confirm
 /// task.
-// uses-cert: stamp GOLD 6CE9-E436-79E0-9430
+// uses-cert: stamp GOLD 9E43-7C38-5E0D-665E
 void runBoot(Board& board)
 {
     board.diagnostics.analogGate.onBootSafe(
@@ -493,7 +495,7 @@ void runBoot(Board& board)
     if (!outcome || *outcome == boot::StartOutcome::SafeRequested) {
         return;
     }
-    static_cast<void>(board.ble.task.start());
+    static_cast<void>(board.access.ble.task.start());
     static_cast<void>(board.supervision.health.refreshSlotFacts());
     if (*outcome == boot::StartOutcome::MinimalMode) {
         return;
