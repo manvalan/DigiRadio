@@ -98,6 +98,7 @@ def build(args):
     from openEMS import openEMS
     from openEMS.physical_constants import EPS0
 
+    args.out = os.path.abspath(args.out)
     bd = Board(args.pcb)
     blk = BLOCK[args.block]
     x0, y0, x1, y1 = blk['bb']
@@ -184,8 +185,8 @@ def build(args):
                          [max(xa, xb), max(ya, yb) + 0.04, ZF + hU], priority=12)
         for n in '1346':
             vlumped('U15_c' + n, *p[n], C=1.25e-12)
-        lumped('U15_cio16', p['1'], p['3'], hU + 0.15, C=0.6e-12)
-        lumped('U15_cio64', p['6'], p['4'], hU + 0.15, C=0.6e-12)
+        lumped('U15_cio16', p['1'], p['3'], hU + 0.2, C=0.6e-12)
+        lumped('U15_cio64', p['6'], p['4'], hU + 0.2, C=0.6e-12)
         # L9 VBUS winding (pins 1-4): ~1 kohm resistive at HF (coupling to the
         # GND winding neglected: VBUS winding carries ~no HF current)
         lumped('L9_vbus', padc(bd, 'L9', '1')[:2], padc(bd, 'L9', '4')[:2],
@@ -209,10 +210,10 @@ def build(args):
         ys = [q['cy'] for q in sh]
         sx0, sx1 = xs[0] + 0.0, xs[-1] - 0.0
         sy0, sy1 = y0 + 0.5, max(ys)
-        for z in (ZF + 0.15, ZF + 3.2):
+        for z in (ZF + 0.1, ZF + 3.2):
             metal.AddBox([sx0, sy0, z], [sx1, sy1, z], priority=11)
         for x in (sx0, sx1):
-            metal.AddBox([x, sy0, ZF + 0.15], [x, sy1, ZF + 3.2], priority=11)
+            metal.AddBox([x, sy0, ZF + 0.1], [x, sy1, ZF + 3.2], priority=11)
         report['shell'] = [sx0, sy0, sx1, sy1]
         # cable ground: bar over the J1 pad row joined to the GND_J1 pads
         g = [q for q in bd.pad('J1', 'A1') + bd.pad('J1', 'A12')]
@@ -258,17 +259,16 @@ def build(args):
     def axis_lines(lo, hi, fines, idx):
         L = [lo - 3.0, hi + 3.0, lo, hi]
         for f in fines:
-            a, b, r = f[idx], f[idx + 2], f[4]
+            a, b, r = f[idx], f[idx + 2], max(f[4], args.res) if f[4] <= 0.05 else f[4]
             L += list(np.arange(a, b + r / 2, r))
         return SmoothMeshLines(sorted(set(np.round(L, 4))), 0.4, 1.3)
     mx = axis_lines(x0, x1, blk['fine'], 0)
     my = axis_lines(y0, y1, blk['fine'], 1)
-    zl = sorted(set([0.0, 0.05, 0.1, 0.1 + 0.535 / 4, 0.1 + 0.535 / 2,
-                     0.1 + 0.535 * 3 / 4, 0.635, 0.685, 0.735,
+    zl = sorted(set([0.0, 0.1, 0.1 + 0.535 / 4, 0.1 + 0.535 / 2,
+                     0.1 + 0.535 * 3 / 4, 0.635, 0.735,
                      0.735 + 0.535 / 4, 0.735 + 0.535 / 2, 0.735 + 0.535 * 3 / 4,
-                     1.27, 1.27 + 0.1 / 3, 1.27 + 0.2 / 3, ZF,
-                     ZF + 0.05, ZF + 0.1, ZF + 0.15, ZF + 0.2, ZF + 0.3,
-                     ZF + 0.35, ZF + 0.4, ZF + 3.2, -2.5, ZF + 5.0]))
+                     1.27, 1.27 + 0.05, ZF,
+                     ZF + 0.1, ZF + 0.2, ZF + 0.3, ZF + 0.4, ZF + 3.2, -2.5, ZF + 5.0]))
     mz = SmoothMeshLines(zl, 0.4, 1.3)
     mesh.AddLine('x', mx); mesh.AddLine('y', my); mesh.AddLine('z', mz)
     ncell = len(mx) * len(my) * len(mz)
@@ -310,4 +310,5 @@ if __name__ == '__main__':
     ap.add_argument('--steps', type=int, default=200000)
     ap.add_argument('--endc', type=float, default=1e-4)
     ap.add_argument('--dry', action='store_true')
+    ap.add_argument('--res', type=float, default=0.075)
     build(ap.parse_args())
