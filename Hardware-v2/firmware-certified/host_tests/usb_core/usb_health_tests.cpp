@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7000-BC12-1523-A166
+// uses-cert: stamp-file GOLD DCD2-395F-6E37-D97C
 /// @file
 /// Host tests of the section "usb" of the health card.
 
@@ -6,6 +6,7 @@
 
 #include <cstddef>
 #include <limits>
+#include <optional>
 #include <span>
 #include <string>
 #include <string_view>
@@ -85,7 +86,7 @@ TEST(UsbHealth, WritesTheView)
 }
 
 /// The other words of each member.
-// uses-cert: stamp GOLD E76A-F7AC-84A3-CE9F
+// uses-cert: stamp GOLD 956A-23B8-9AD0-FFBC
 TEST(UsbHealth, WritesTheOtherWords)
 {
     EXPECT_EQ(renderedAfter({CableState::Unknown, LinkState::Off,
@@ -99,6 +100,17 @@ TEST(UsbHealth, WritesTheOtherWords)
               R"({"cable":"absent","link":"installed","speed":"full",)"
               R"("chip":"v0.0","download":"busy"})");
     EXPECT_EQ(usb::wordOf(LinkState::Connected), "connected");
+    EXPECT_EQ(usb::wordOf(LinkState::Failed), "failed");
+}
+
+/// The speed is negotiated only while mounted: before that it is null.
+// uses-cert: stamp GOLD ED28-444F-F45C-05D1
+TEST(UsbHealth, SpeedIsNullUntilNegotiated)
+{
+    EXPECT_EQ(renderedAfter({CableState::Present, LinkState::Connected,
+                             std::nullopt, {0, 1}, DownloadOutcome::None}),
+              R"({"cable":"present","link":"connected","speed":null,)"
+              R"("chip":"v0.1","download":"none"})");
 }
 
 /// A later publication replaces the earlier one.

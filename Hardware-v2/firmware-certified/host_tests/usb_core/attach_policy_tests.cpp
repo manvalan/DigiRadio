@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F836-FD2B-BDFA-A1E3
+// uses-cert: stamp-file GOLD 799D-7E26-E053-D9C8
 /// @file
 /// Host tests of the attach policy: every cable state against every link
 /// state.
@@ -23,7 +23,7 @@ struct Transition {
     AttachAction action;
 };
 
-/// The whole table: three cable states by four link states.
+/// The whole table: three cable states by five link states.
 constexpr auto kTransitions = std::to_array<Transition>({
     {CableState::Present, LinkState::Off, AttachAction::Install},
     {CableState::Present, LinkState::Installed, AttachAction::Connect},
@@ -33,10 +33,13 @@ constexpr auto kTransitions = std::to_array<Transition>({
     {CableState::Absent, LinkState::Installed, AttachAction::Keep},
     {CableState::Absent, LinkState::Connected, AttachAction::Disconnect},
     {CableState::Absent, LinkState::Mounted, AttachAction::Disconnect},
-    {CableState::Unknown, LinkState::Off, AttachAction::Keep},
-    {CableState::Unknown, LinkState::Installed, AttachAction::Keep},
+    {CableState::Unknown, LinkState::Off, AttachAction::Install},
+    {CableState::Unknown, LinkState::Installed, AttachAction::Connect},
     {CableState::Unknown, LinkState::Connected, AttachAction::Keep},
     {CableState::Unknown, LinkState::Mounted, AttachAction::Keep},
+    {CableState::Present, LinkState::Failed, AttachAction::Keep},
+    {CableState::Absent, LinkState::Failed, AttachAction::Keep},
+    {CableState::Unknown, LinkState::Failed, AttachAction::Keep},
 });
 
 }  // namespace
@@ -67,14 +70,26 @@ TEST(AttachPolicy, FirstCableInstallsThenConnects)
               AttachAction::Keep);
 }
 
-/// A reading that fails never moves the link: no disconnect on a lost
-/// charger, no install without a cable seen.
-// uses-cert: stamp GOLD 058D-1B9B-7C70-C015
-TEST(AttachPolicy, UnknownCableKeepsTheLink)
+/// A cable that cannot be read is taken as there: without the charger the
+/// radio is powered by the cable (usb-otg.md, 7.2 point 4). It installs
+/// and connects, and never disconnects.
+// uses-cert: stamp GOLD C26C-3C5F-4847-C557
+TEST(AttachPolicy, UnknownCableActsAsACable)
 {
     const usb::AttachPolicy policy;
+    EXPECT_EQ(policy.next(CableState::Unknown, LinkState::Off),
+              AttachAction::Install);
+    EXPECT_EQ(policy.next(CableState::Unknown, LinkState::Installed),
+              AttachAction::Connect);
     EXPECT_EQ(policy.next(CableState::Unknown, LinkState::Mounted),
               AttachAction::Keep);
-    EXPECT_EQ(policy.next(CableState::Unknown, LinkState::Off),
+}
+
+/// An install that failed is not tried again until the next start.
+// uses-cert: stamp GOLD B357-808D-6609-4788
+TEST(AttachPolicy, FailedInstallIsNotTriedAgain)
+{
+    const usb::AttachPolicy policy;
+    EXPECT_EQ(policy.next(CableState::Present, LinkState::Failed),
               AttachAction::Keep);
 }

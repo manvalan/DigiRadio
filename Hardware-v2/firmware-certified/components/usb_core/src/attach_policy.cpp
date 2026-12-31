@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1EE7-6AAF-590F-23C1
+// uses-cert: stamp-file GOLD A761-D932-6C86-39E0
 /// @file
 /// The table of the attach policy.
 #include "usb/attach_policy.hpp"
@@ -7,8 +7,9 @@ namespace usb {
 
 namespace {
 
-/// With a cable: install at the first one, then connect once.
-// uses-cert: stamp GOLD 16D1-472A-0488-FD73
+/// With a cable: install at the first one, then connect once; a failed
+/// install is not tried again.
+// uses-cert: stamp GOLD 61BA-8CFD-CBF7-F311
 AttachAction withCable(LinkState link) noexcept
 {
     switch (link) {
@@ -18,6 +19,7 @@ AttachAction withCable(LinkState link) noexcept
         return AttachAction::Connect;
     case LinkState::Connected:
     case LinkState::Mounted:
+    case LinkState::Failed:
         break;
     }
     return AttachAction::Keep;
@@ -35,19 +37,14 @@ AttachAction withoutCable(LinkState link) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4BF3-037D-72B1-D7C8
+// uses-cert: stamp GOLD 0BC6-6181-7B7C-D73D
 AttachAction AttachPolicy::next(CableState cable,
                                 LinkState link) const noexcept
 {
-    switch (cable) {
-    case CableState::Present:
-        return withCable(link);
-    case CableState::Absent:
-        return withoutCable(link);
-    case CableState::Unknown:
-        break;
-    }
-    return AttachAction::Keep;
+    // Unread is taken as a cable: without the charger the cable powers
+    // the radio.
+    return cable == CableState::Absent ? withoutCable(link)
+                                       : withCable(link);
 }
 
 }  // namespace usb

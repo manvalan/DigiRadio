@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF34-0E1B-99A3-9D31
+// uses-cert: stamp-file GOLD 8441-0D3A-4030-48EE
 /// @file
 /// Numbers of the host tests of the USB. Values only.
 #pragma once
@@ -39,5 +39,12 @@ inline constexpr char kArrowUp[] = "\x1b[A";
 /// The longest value of the section "usb", measured: every word at its
 /// longest and the chip v255.255.
 inline constexpr std::size_t kLongestUsbValueBytes = 92;
+
+/// The wait between the disconnect and the reset, in milliseconds: the
+/// 1.5 s of lesson N6 d.
+inline constexpr std::int64_t kDetachBeforeResetMs = 1500;
+
+/// A version of the firmware, for the answer to "hello".
+inline constexpr char kSomeVersion[] = "v0.14.6";
 
 }  // namespace usb_test

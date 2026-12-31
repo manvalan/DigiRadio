@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 5ADD-744A-F1AB-323E
+// uses-cert: stamp-file GOLD C4F7-0DA7-1949-F7FD
 /// @file
 /// The states and decisions of the USB on OTG, as the pure logic sees
 /// them.
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
 namespace usb {
 
@@ -38,6 +39,8 @@ enum class LinkState : std::uint8_t {
     Connected,
     /// The host configured the device.
     Mounted,
+    /// The install failed: not tried again until the next start.
+    Failed,
 };
 
 /// What the USB side does after a reading of the cable.
@@ -96,14 +99,14 @@ struct ChipRevision {
 };
 
 /// What the health card says of the USB.
-// uses-cert: stamp GOLD CCD5-4CB2-02FD-2C1B
+// uses-cert: stamp GOLD 1700-55F0-A1EC-4F10
 struct UsbHealthView {
     /// The cable as last read.
     CableState cable;
     /// The link as the USB side left it.
     LinkState link;
-    /// Speed of the device.
-    UsbSpeed speed;
+    /// Speed the host negotiated; nothing while the device is not mounted.
+    std::optional<UsbSpeed> speed;
     /// Revision of the chip.
     ChipRevision chip;
     /// What the last request of the ROM download gave.

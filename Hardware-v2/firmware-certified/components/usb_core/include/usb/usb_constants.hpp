@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55F6-A7E2-0B75-3466
+// uses-cert: stamp-file GOLD A46C-6E70-7AF2-5B08
 /// @file
 /// Limits and words of the USB on OTG. This file holds values only, so
 /// that every number has one name.
@@ -82,6 +82,26 @@ constexpr auto kClassicResetSteps = std::to_array<LineState>({
 /// the host. A person toggling the lines from a terminal is slower.
 constexpr core::Delay<core::ms> kResetSequenceLimit{1500};
 
+/// How long the device stays disconnected before the chip resets: the
+/// host must see it leave, or it keeps a ghost device. 60 ms was too
+/// short for the S31 projects that tried it; 1.5 s works (lesson N6 d).
+constexpr core::Delay<core::ms> kUsbDetachBeforeReset{1500};
+
+/// The answer to "download" when the restart into the ROM download comes.
+constexpr std::string_view kDownloadAnswer = "ok download";
+
+/// The answer to "download" during an OTA or a write of the flash.
+constexpr std::string_view kBusyAnswer = "busy";
+
+/// The answer to any other line.
+constexpr std::string_view kUnknownAnswer = "unknown";
+
+/// Member of the answer to "hello": the name of the radio.
+constexpr char kHelloRadioField[] = "radio";
+
+/// Member of the answer to "hello": the version of the firmware.
+constexpr char kHelloVersionField[] = "version";
+
 /// Name of the section of the health card.
 constexpr char kUsbSectionName[] = "usb";
 
@@ -112,7 +132,7 @@ constexpr auto kCableWords = std::to_array<std::string_view>(
 
 /// Words of LinkState, in its order.
 constexpr auto kLinkWords = std::to_array<std::string_view>(
-    {"off", "installed", "connected", "mounted"});
+    {"off", "installed", "connected", "mounted", "failed"});
 
 /// Words of UsbSpeed, in its order.
 constexpr auto kSpeedWords = std::to_array<std::string_view>(

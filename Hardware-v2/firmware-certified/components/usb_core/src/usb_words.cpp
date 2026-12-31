@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 51D0-59D0-C138-DF82
+// uses-cert: stamp-file GOLD 6EFF-E94D-3B34-6BB7
 /// @file
 /// Words of the USB.
 #include "usb/usb_words.hpp"
 
 #include <cstddef>
 
+#include "boot/json_writer.hpp"
 #include "usb/usb_constants.hpp"
 
 namespace usb {
@@ -41,6 +42,16 @@ std::string textOf(ChipRevision chip)
     text += kChipSeparator;
     text += std::to_string(chip.minor);
     return text;
+}
+
+// uses-cert: stamp GOLD 7B77-2827-C163-6794
+std::string helloOf(std::string_view version, ChipRevision chip)
+{
+    boot::JsonObjectBuilder json;
+    json.addText(kHelloRadioField, kUsbDeviceName);
+    json.addText(kHelloVersionField, version);
+    json.addText(kChipField, textOf(chip));
+    return json.str();
 }
 
 }  // namespace usb

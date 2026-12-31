@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06EB-6C1D-BEBB-B7E9
+// uses-cert: stamp-file GOLD 2E86-41CF-A52B-EBB0
 /// @file
 /// The words the health card says for the USB.
 #pragma once
@@ -24,5 +24,10 @@ namespace usb {
 
 /// The revision as the card writes it: "v0.1".
 [[nodiscard]] std::string textOf(ChipRevision chip);
+
+/// The answer to "hello", one JSON line: the radio, the version of the
+/// firmware and the revision of the chip.
+[[nodiscard]] std::string helloOf(std::string_view version,
+                                  ChipRevision chip);
 
 }  // namespace usb
