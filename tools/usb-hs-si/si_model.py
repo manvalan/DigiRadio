@@ -50,9 +50,16 @@ def fracture(poly):
             fracture(poly.intersection(box(x, y0 - 1, x1 + 1, y1 + 1))))
 
 
+Q = 0.05   # element/port anchor grid (keeps forced mesh lines >= Q apart)
+
+
+def qg(v):
+    return round(round(v / Q) * Q, 4)
+
+
 def padc(bd, ref, num):
     p = bd.pad(ref, num)[0]
-    return p['cx'], p['cy'], p
+    return qg(p["cx"]), qg(p["cy"]), p
 
 
 def ports_A(bd):
@@ -211,9 +218,9 @@ def build(args):
                        0.2, C=0.9e-12)
         # J1 shell: metal tube on the shield pads (HRO TYPE-C-31-M-12 ~8.94 x
         # 3.26 mm), mating face at the board edge
-        sh = [q for q in bd.pad('J1', 'SH')]
-        xs = sorted(set(round(q['cx'], 3) for q in sh))
-        ys = [q['cy'] for q in sh]
+        sh = bd.pad('J1', 'SH')
+        xs = sorted(set(qg(p["cx"]) for p in sh))
+        ys = [qg(p["cy"]) for p in sh]
         sx0, sx1 = xs[0] + 0.0, xs[-1] - 0.0
         sy0, sy1 = y0 + 0.5, max(ys)
         for z in (ZF + 0.1, ZF + 3.2):
@@ -223,9 +230,9 @@ def build(args):
         report['shell'] = [sx0, sy0, sx1, sy1]
         force(sx0, sy0, ZF + 0.1); force(sx1, sy1, ZF + 3.2)
         # cable ground: bar over the J1 pad row joined to the GND_J1 pads
-        g = [q for q in bd.pad('J1', 'A1') + bd.pad('J1', 'A12')]
-        gy = g[0]['cy']
-        gx = sorted(q['cx'] for q in g)
+        g = bd.pad('J1', 'A1') + bd.pad('J1', 'A12')
+        gy = qg(g[0]["cy"])
+        gx = sorted(qg(p["cx"]) for p in g)
         hb = 0.4
         force(y=gy, z=ZF + hb)
         metal.AddBox([gx[0], gy - 0.1, ZF + hb], [gx[-1], gy + 0.1, ZF + hb],
