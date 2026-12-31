@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 781A-0466-3875-5322
+// uses-cert: stamp-file GOLD 55F6-A7E2-0B75-3466
 /// @file
 /// Limits and words of the USB on OTG. This file holds values only, so
 /// that every number has one name.
@@ -6,6 +6,7 @@
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <string_view>
 
 #include "boot/health_section_constants.hpp"
@@ -13,6 +14,32 @@
 #include "usb/usb_types.hpp"
 
 namespace usb {
+
+/// The speed the device asks for: high speed (480 Mbit/s) only, never
+/// full speed (usb-otg.md, section 7). esp_tinyusb forces it on the
+/// ESP32-S31; usb_shell checks it at compile time.
+constexpr UsbSpeed kAskedSpeed = UsbSpeed::High;
+
+/// Serial ports (CDC ACM) the device shows: one.
+constexpr std::size_t kCdcPorts = 1;
+
+/// Bytes of a bulk packet at high speed: the endpoint buffer of the
+/// serial port.
+constexpr std::size_t kHighSpeedBulkBytes = 512;
+
+/// Bytes of the receive FIFO and of the transmit FIFO of the serial
+/// port, as in the image that enumerated at 480 Mbit/s on board 2.
+constexpr std::size_t kCdcFifoBytes = 512;
+
+/// Vendor ID of Espressif, with the PID that Espressif gives TinyUSB CDC
+/// devices (303a:4001, as the image of board 2).
+constexpr std::uint16_t kEspressifVid = 0x303A;
+
+/// Manufacturer, product and serial interface, as the host shows them.
+constexpr std::string_view kUsbDeviceName = "DigiRadio";
+
+/// TinyUSB writes no log: the certified firmware has none of its own.
+constexpr int kTinyUsbLogLevel = 0;
 
 /// Longest command line the serial port holds, without its end. The
 /// longest command, "download", takes eight.

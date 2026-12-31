@@ -21,10 +21,12 @@ if(NOT EXISTS "${DIGIRADIO_LITTLEFS}/src/littlefs/lfs.c")
     message(FATAL_ERROR "esp_littlefs missing: run 'git submodule update "
         "--init --recursive Hardware-v2/third_party/esp_littlefs'")
 endif()
-set(DIGIRADIO_TINYUSB "${DIGIRADIO_THIRD_PARTY}/tinyusb_build")
-if(NOT EXISTS "${DIGIRADIO_THIRD_PARTY}/tinyusb/src/tusb.c")
-    message(FATAL_ERROR "tinyusb missing: run "
-        "'git submodule update --init Hardware-v2/third_party/tinyusb'")
+# esp_tinyusb 3.0.1 with its TinyUSB 0.21.0, as Espressif ships them: the
+# stack that enumerated at 480 Mbit/s on board 2 (elementi/usb-otg.md).
+set(DIGIRADIO_TINYUSB "${DIGIRADIO_THIRD_PARTY}/esp-usb/device/esp_tinyusb")
+if(NOT EXISTS "${DIGIRADIO_TINYUSB}/tinyusb/src/tusb.c")
+    message(FATAL_ERROR "esp_tinyusb missing: run 'git submodule update "
+        "--init --recursive Hardware-v2/third_party/esp-usb'")
 endif()
 set(EXTRA_COMPONENT_DIRS "${DIGIRADIO_MDNS}" "${DIGIRADIO_LITTLEFS}"
     "${DIGIRADIO_TINYUSB}")

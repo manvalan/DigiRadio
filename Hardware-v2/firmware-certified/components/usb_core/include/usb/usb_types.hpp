@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B16A-443A-FFD5-3ECA
+// uses-cert: stamp-file GOLD 5ADD-744A-F1AB-323E
 /// @file
 /// The states and decisions of the USB on OTG, as the pure logic sees
 /// them.
@@ -19,11 +19,12 @@ enum class CableState : std::uint8_t {
     Present,
 };
 
-/// Speed of the device on the bus.
+/// Speed of the device on the bus, as the host negotiated it. The device
+/// asks for High only (kAskedSpeed) and never forces Full.
 enum class UsbSpeed : std::uint8_t {
-    /// 12 Mbit/s, forced on the HS PHY: the default.
+    /// 12 Mbit/s: a host or hub that has no high speed chose it.
     Full,
-    /// 480 Mbit/s, only after a measure on the board allows it.
+    /// 480 Mbit/s: the speed the device asks for.
     High,
 };
 
