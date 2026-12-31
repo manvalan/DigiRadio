@@ -349,7 +349,7 @@ def plot_eye(T, Vv, tmpl, title, path):
 
 
 # ------------------------------------------------------------------ TDR
-def tdr_diff(board, tr=200e-12, dt=2e-12):
+def tdr_diff(board, tr=400e-12, dt=2e-12):
     """differential impedance seen from J1 with chip side 45 ohm loads."""
     fq = board.frequency
     zl = np.full(len(fq.f), Z0SE + 0j)

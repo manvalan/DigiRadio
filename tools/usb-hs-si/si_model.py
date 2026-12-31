@@ -187,7 +187,7 @@ def build(args):
     if args.block == 'A':
         # U15 USBLC6-2P6: I/O1 = pins 1,6 (DA-/DC-), I/O2 = 3,4 (DA+/DC+),
         # internal link modelled as a strap (lead frame), C_io-gnd 2.5 pF
-        # (split on both pins), C_io-io 1.2 pF (split on both ends)
+        # (split on both pins); C_io-io is not added (see below)
         p = {n: padc(bd, 'U15', n)[:2] for n in '123456'}
         hU = 0.2
         for a, b in (('1', '6'), ('3', '4')):
@@ -198,8 +198,8 @@ def build(args):
                          [max(xa, xb), max(ya, yb) + 0.04, ZF + hU], priority=12)
         for n in '1346':
             vlumped('U15_c' + n, *p[n], C=1.25e-12)
-        lumped('U15_cio16', p['1'], p['3'], hU + 0.2, C=0.6e-12)
-        lumped('U15_cio64', p['6'], p['4'], hU + 0.2, C=0.6e-12)
+        # C_io-io (1.2 pF) of the datasheet is the series path through the
+        # two C_io-gnd (2.5/2 ~ 1.25 pF): not an extra capacitor
         # L9 VBUS winding (pins 1-4): ~1 kohm resistive at HF (coupling to the
         # GND winding neglected: VBUS winding carries ~no HF current)
         lumped('L9_vbus', padc(bd, 'L9', '1')[:2], padc(bd, 'L9', '4')[:2],

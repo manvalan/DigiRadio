@@ -127,12 +127,12 @@ def main():
         if l9 != L9S[0]:
             continue
         t, Z = tdr_diff(bd)
-        sel = (t > -0.1e-9) & (t < 0.6e-9)
+        sel = (t > -0.2e-9) & (t < 1.0e-9)
         ax.plot(t[sel] * 1e12, Z[sel], label='verso spina ' + o)
         summ['tdr_min_%s' % o] = float(Z[(t > 0) & (t < 0.45e-9)].min())
         summ['tdr_max_%s' % o] = float(Z[(t > 0) & (t < 0.45e-9)].max())
     ax.axhspan(90 * 0.85, 90 * 1.15, color='g', alpha=.1, label='90 ohm +-15 %')
-    ax.set_xlabel('ps (andata e ritorno, salita 100 ps)'); ax.set_ylabel('Zdiff ohm')
+    ax.set_xlabel('ps (andata e ritorno, gradino 400 ps 10-90 %)'); ax.set_ylabel('Zdiff ohm')
     ax.set_title('TDR differenziale da J1 verso il modulo (pad 45 ohm)')
     ax.grid(alpha=.3); ax.legend(fontsize=8)
     fig.tight_layout(); fig.savefig(os.path.join(a.out, 'tdr.png'), dpi=110); plt.close(fig)
