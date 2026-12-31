@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 635E-E9D0-6107-2863
+// uses-cert: stamp-file GOLD E1A4-F7C7-8D73-90E3
 /// @file
 /// Limits of the health sections and the names they cannot take.
 #pragma once
@@ -14,7 +14,7 @@
 namespace boot {
 
 /// Most sections the health card accepts.
-constexpr std::size_t kMaxHealthSections = 14;
+constexpr std::size_t kMaxHealthSections = 15;
 
 /// Longest value of a section, in bytes.
 constexpr std::size_t kMaxHealthSectionBytes = 512;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AAA7-1D6C-F3E4-CD76
+// uses-cert: stamp-file GOLD C11E-C3F1-064C-B038
 /// @file
 /// The list of the sections of the health card.
 
@@ -11,7 +11,7 @@
 
 namespace firmware {
 
-// uses-cert: stamp GOLD 23FD-9421-5531-1D88
+// uses-cert: stamp GOLD 2E20-774B-1C62-3357
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members,
                                     const boot::IHealthSection& power)
@@ -22,7 +22,7 @@ boot::HealthSections healthSections(const Foundations& base,
          &members.fs, &members.apSection, &members.bound.services, &power,
          &base.maintenance.start.safeCopy.section, &members.bound.button,
          &base.maintenance.stores.access, &members.bound.dsp,
-         &members.radio.extra.section});
+         &members.radio.extra.section, &members.bound.usb});
     static_assert(std::tuple_size_v<decltype(list)> <=
                   boot::kMaxHealthSections);
     return boot::HealthSections::create(list).value_or(
