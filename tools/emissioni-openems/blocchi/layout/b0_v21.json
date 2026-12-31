@@ -1,0 +1,18 @@
+{"name": "B0 v2.1 a blocchi (calibrazione)",
+ "cells": [
+  {"name": "Z5_usb", "rect": [36, 100, 55, 116.5]},
+  {"name": "Z4_mcu", "rect": [55, 100, 85, 133]},
+  {"name": "Z4b_opt_flash", "rect": [25, 100, 36, 122]},
+  {"name": "Z1_rf", "rect": [25, 122, 50, 146.5]},
+  {"name": "Z2_dsp", "rect": [50, 133, 85, 162]},
+  {"name": "Z3_bt", "rect": [25, 146.5, 50, 162]},
+  {"name": "Z6_pwr", "rect": [25, 162, 85, 180]}
+ ],
+ "in2": [
+  {"net": "3V3_DIGITAL", "rect": [36, 100.5, 79, 133]},
+  {"net": "3V3_AUDIO", "rect": [25.5, 133.5, 84.5, 146]},
+  {"net": "3V3_BT1058", "rect": [30.8, 146.5, 55.9, 162]}
+ ],
+ "keepouts": [{"layers": ["F.Cu"], "rect": [25, 130.7, 37.7, 139.9]}],
+ "antenna": {"edge": "left"}
+}
