@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4AE-E1FB-402D-2673
+// uses-cert: stamp-file GOLD 8B38-CF55-4A8E-FE8B
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -17,6 +17,7 @@
 #include "boot/health_render.hpp"
 #include "boot/health_report.hpp"
 #include "boot/json_constants.hpp"
+#include "boot/power_save_json_constants.hpp"
 #include "boot/reset_history.hpp"
 #include "boot/roam_types.hpp"
 #include "boot/slot_info.hpp"
@@ -113,11 +114,12 @@ boot::HealthReport healthyReport()
 }
 
 /// The link of the sample node.
-// uses-cert: stamp GOLD 827D-2E1B-C3FF-947E
+// uses-cert: stamp GOLD BB67-E4AB-B1FB-4161
 boot::LinkInfo sampleLink()
 {
     return boot::LinkInfo{roam_test::kSampleRssi, roam_test::kSampleBssid,
-                          roam_test::kSampleChannel};
+                          roam_test::kSampleChannel,
+                          boot::StationPowerSave::None};
 }
 
 /// The roaming of the sample board, ended by the given failure.
@@ -128,12 +130,13 @@ boot::RoamStats sampleRoam(boot::BootError error)
 }
 
 /// Adds the members of a station that is not connected and never moved.
-// uses-cert: stamp GOLD 1C7C-902A-F14F-64DB
+// uses-cert: stamp GOLD B8FB-3177-9B2C-BF82
 void appendIdleRadio(std::vector<std::string>& members)
 {
     members.push_back(member(boot::kJsonRssiField, boot::kJsonNull));
     members.push_back(member(boot::kJsonBssidField, boot::kJsonNull));
     members.push_back(member(boot::kJsonChannelField, boot::kJsonNull));
+    members.push_back(member(boot::kJsonPowerSaveField, boot::kJsonNull));
     members.push_back(member(boot::kJsonRoamMovesField, "0"));
     members.push_back(member(boot::kJsonRoamErrorField, boot::kJsonNull));
     members.push_back(member(boot::kJsonBleField,

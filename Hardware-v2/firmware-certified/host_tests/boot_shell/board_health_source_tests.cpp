@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2443-3A6D-F5EB-F31E
+// uses-cert: stamp-file GOLD 572F-A901-D520-AC1D
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -347,22 +347,24 @@ TEST_F(BoardHealthFixture, FailedCounterWriteIsReportedAsError)
 }
 
 /// The joined node in the report comes from the roaming seam.
-// uses-cert: stamp GOLD 7B12-04BC-3D5E-6659
+// uses-cert: stamp GOLD 1A9A-EA20-5098-5877
 TEST_F(BoardHealthFixture, TheLinkComesFromTheRoamingSeam)
 {
     EXPECT_FALSE(report().radio.link.has_value());
     roaming_.api.state.link = boot::LinkInfo{
-        roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel};
+        roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel,
+        roam_test::kSleep};
     ASSERT_TRUE(report().radio.link.has_value());
     EXPECT_EQ(report().radio.link->bssid, roam_test::kCurrent);
 }
 
 /// With the stack down the driver is not asked for the joined node.
-// uses-cert: stamp GOLD F3A9-CB9A-FF50-216B
+// uses-cert: stamp GOLD F519-BB1F-5771-0E8B
 TEST_F(BoardHealthFixture, TheLinkIsNotReadWithStackDown)
 {
     roaming_.api.state.link = boot::LinkInfo{
-        roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel};
+        roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel,
+        roam_test::kSleep};
     cells_.stack.set(boot::NetworkStackStatus::Retrying);
     EXPECT_FALSE(report().radio.link.has_value());
     cells_.stack.set(boot::NetworkStackStatus::Failed);
@@ -370,11 +372,12 @@ TEST_F(BoardHealthFixture, TheLinkIsNotReadWithStackDown)
 }
 
 /// The failures of the roaming service are in the report.
-// uses-cert: stamp GOLD EF65-390C-852D-145F
+// uses-cert: stamp GOLD 6329-0639-E8B1-F925
 TEST_F(BoardHealthFixture, TheRoamingFailureIsReported)
 {
     roaming_.api.state.link = boot::LinkInfo{
-        roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel};
+        roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel,
+        roam_test::kSleep};
     roaming_.api.state.scanCode = boot_shell::kEspFail;
     roaming_.service.tick(at(roam_test::kStart));
     ASSERT_TRUE(report().radio.roam.lastError.has_value());

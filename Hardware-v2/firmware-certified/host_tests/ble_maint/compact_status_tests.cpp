@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39CE-9C40-99EB-3068
+// uses-cert: stamp-file GOLD 7CA7-37BE-2500-0103
 /// @file
 /// Host tests of the compact BLE status: its members, its bound and the
 /// endpoint the BLE status command reaches.
@@ -26,7 +26,7 @@ using ble_maint::SubsystemStates;
 using ble_maint_test::isFlatJsonObject;
 
 /// A connected board with a confirmed image.
-// uses-cert: stamp GOLD 4329-FED0-C79A-5A0B
+// uses-cert: stamp GOLD 7D71-7E8C-C5ED-8641
 boot::HealthReport exampleReport()
 {
     boot::HealthReport report{};
@@ -37,7 +37,8 @@ boot::HealthReport exampleReport()
     report.slot.index = boot::SlotNumber{1};
     report.confirmed = true;
     report.radio.link =
-        boot::LinkInfo{ble_maint_test::kExampleRssiDbm, {}, 1};
+        boot::LinkInfo{ble_maint_test::kExampleRssiDbm, {}, 1,
+                       boot::StationPowerSave::MinModem};
     report.radio.ble = boot::BleStatus::Running;
     return report;
 }

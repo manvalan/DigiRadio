@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B35C-9162-CC1F-0BC2
+// uses-cert: stamp-file GOLD 98D6-7463-2E00-5749
 /// @file
 /// ESP-IDF forwarders of the roaming seam. Each function is a short run of
 /// ESP-IDF calls; the bounded scan is that of RoamScanner.
@@ -16,13 +16,32 @@
 #include "boot_shell/esp_result.hpp"
 #include "boot_shell/esp_values.hpp"
 #include "boot_shell/idf_node_address.hpp"
+#include "boot_shell/idf_power_save.hpp"
 #include "boot_shell/idf_station_pin.hpp"
 #include "esp_wifi.h"
 
 namespace boot_shell {
 
-// The node the station is joined to, from the record of the join.
-// uses-cert: stamp GOLD 3757-C837-4E86-02FF
+namespace {
+
+/// The sleep the driver holds for the station. When it cannot be read, the
+/// default of the driver, modem sleep: the health then never claims an awake
+/// station it has not seen.
+// uses-cert: stamp GOLD C69A-7327-8CD3-4413
+boot::StationPowerSave heldPowerSave()
+{
+    wifi_ps_type_t type = WIFI_PS_MIN_MODEM;
+    if (esp_wifi_get_ps(&type) != kEspOk) {
+        return boot::StationPowerSave::MinModem;
+    }
+    return stationPowerSave(type);
+}
+
+}  // namespace
+
+// The node the station is joined to, from the record of the join, and the
+// sleep the driver holds.
+// uses-cert: stamp GOLD 9025-7189-91DA-02FE
 std::optional<boot::LinkInfo> IdfRoamingApi::linkInfo() const
 {
     wifi_ap_record_t record{};
@@ -30,7 +49,8 @@ std::optional<boot::LinkInfo> IdfRoamingApi::linkInfo() const
         return std::nullopt;
     }
     return boot::LinkInfo{core::Level<core::dBm>{record.rssi},
-                          addressOf(record.bssid), record.primary};
+                          addressOf(record.bssid), record.primary,
+                          heldPowerSave()};
 }
 
 // uses-cert: stamp GOLD F7EB-3F4D-D63D-F76B

@@ -131,6 +131,7 @@ add_library(boot_core
   ../components/boot_core/src/shown_text.cpp
   ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
+  ../components/boot_core/src/power_save_name.cpp
   ../components/boot_core/src/health_sections.cpp
   ../components/boot_core/src/section_value.cpp
   ../components/boot_core/src/group_health_section.cpp
@@ -279,6 +280,12 @@ add_executable(render_health_tests boot_core/render_health_tests.cpp)
 target_include_directories(render_health_tests PRIVATE boot_core)
 target_link_libraries(render_health_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME render_health_tests COMMAND render_health_tests)
+
+add_executable(render_power_save_tests boot_core/render_power_save_tests.cpp)
+target_include_directories(render_power_save_tests PRIVATE boot_core)
+target_link_libraries(render_power_save_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME render_power_save_tests COMMAND render_power_save_tests)
 
 add_executable(section_types_tests boot_core/section_types_tests.cpp)
 target_link_libraries(section_types_tests PRIVATE boot_core GTest::gtest_main)

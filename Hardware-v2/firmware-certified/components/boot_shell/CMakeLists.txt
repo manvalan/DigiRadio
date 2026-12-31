@@ -43,6 +43,7 @@ idf_component_register(
         "src/gated_wifi_api.cpp"
         "src/esp_wifi_roaming.cpp"
         "src/idf_roaming_api.cpp"
+        "src/idf_power_save.cpp"
         "src/idf_roam_scan_api.cpp"
         "src/roam_scanner.cpp"
         "src/saved_network_scan.cpp"

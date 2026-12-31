@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5EA-6E11-8E56-9797
+// uses-cert: stamp-file GOLD D959-96BB-8AE7-84A7
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -124,13 +124,14 @@ std::string quotes(std::size_t length)
 }
 
 /// The radio facts with the longest texts and numbers.
-// uses-cert: stamp GOLD C713-7893-1ACA-4739
+// uses-cert: stamp GOLD 568D-2E2E-D926-D129
 boot::RadioHealth longestRadio()
 {
     boot::LinkInfo link{};
     link.rssi = core::Level<core::dBm>{
         std::numeric_limits<std::int8_t>::min()};
     link.channel = std::numeric_limits<std::uint8_t>::max();
+    link.powerSave = boot::StationPowerSave::MinModem;
     const boot::RoamStats roam{std::numeric_limits<std::uint32_t>::max(),
                                boot::BootError::ScanFailed};
     return {link, roam, boot::BleStatus::TransportFailed};

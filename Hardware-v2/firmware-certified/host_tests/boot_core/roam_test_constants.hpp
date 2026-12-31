@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B948-A905-9D22-0911
+// uses-cert: stamp-file GOLD E18C-6142-01FF-92D7
 /// @file
 /// Constants used only by the host tests of the roaming policy.
 #pragma once
@@ -44,6 +44,9 @@ constexpr core::Delay<core::ms> kBeforeWrap{4294950000};
 
 /// Radio channel of the sample nodes.
 constexpr std::uint8_t kChannel = 6;
+
+/// Sleep the driver holds by default: modem sleep woken at every DTIM.
+constexpr boot::StationPowerSave kSleep = boot::StationPowerSave::MinModem;
 
 /// Address of the node the station is joined to.
 constexpr boot::Bssid kCurrent{0xAA, 0, 0, 0, 0, 1};

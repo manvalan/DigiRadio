@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD2E-FC06-970A-5E05
+// uses-cert: stamp-file GOLD 635E-E9D0-6107-2863
 /// @file
 /// Limits of the health sections and the names they cannot take.
 #pragma once
@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "boot/json_constants.hpp"
+#include "boot/power_save_json_constants.hpp"
 
 namespace boot {
 
@@ -39,10 +40,10 @@ constexpr std::size_t kMaxHealthFirmwareBytes = 64;
 constexpr std::size_t kMaxHealthImageVersionBytes = 32;
 
 /// Share of the body for the card, with every value at its longest.
-constexpr std::size_t kMaxHealthCardBytes = 672;
+constexpr std::size_t kMaxHealthCardBytes = 704;
 
 /// Share of the body for the members of the app, at their longest.
-constexpr std::size_t kMaxHealthAppBytes = 288;
+constexpr std::size_t kMaxHealthAppBytes = 256;
 
 /// Text around the value of a section counted by the body limit: twice the
 /// longest name, its two quotes, the colon and the comma. No name needs
@@ -82,6 +83,7 @@ constexpr auto kReservedHealthNames = std::to_array<std::string_view>({
     kJsonRssiField,
     kJsonBssidField,
     kJsonChannelField,
+    kJsonPowerSaveField,
     kJsonRoamMovesField,
     kJsonRoamErrorField,
     kJsonBleField,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89D0-587D-5664-25BB
+// uses-cert: stamp-file GOLD 9604-72A1-1BBD-2D2D
 /// @file
 /// Host tests of the rule that moves the station to a stronger node.
 
@@ -27,12 +27,12 @@ ApCandidate node(const boot::Bssid& bssid, core::Level<core::dBm> rssi)
 }
 
 /// The reading of the weak link at the given time with the given nodes.
-// uses-cert: stamp GOLD F00F-7AF1-E468-88F4
+// uses-cert: stamp GOLD AC0C-7789-E5F9-AFC5
 RoamInput weakAt(core::Delay<core::ms> now,
                  const std::vector<ApCandidate>& nodes)
 {
     const boot::LinkInfo link{roam_test::kWeak, roam_test::kCurrent,
-                              roam_test::kChannel};
+                              roam_test::kChannel, roam_test::kSleep};
     return RoamInput{link, nodes, at(now), false};
 }
 
@@ -48,14 +48,14 @@ void feedRequired(boot::RoamPolicy& policy, const std::vector<ApCandidate>& n)
 }  // namespace
 
 /// A strong signal never asks for a move.
-// uses-cert: stamp GOLD D20F-A96A-F6DB-2A4B
+// uses-cert: stamp GOLD D192-5F5E-E9D2-D6B8
 TEST(RoamPolicy, AStrongSignalStays)
 {
     boot::RoamPolicy policy;
     const std::vector<ApCandidate> nodes{node(roam_test::kFirst,
                                               roam_test::kBest)};
     const boot::LinkInfo link{roam_test::kStrong, roam_test::kCurrent,
-                              roam_test::kChannel};
+                              roam_test::kChannel, roam_test::kSleep};
     for (std::uint32_t i = 0; i < boot::kRoamWeakReadingsRequired; ++i) {
         policy.observe(RoamInput{link, nodes, at(roam_test::kStart), false});
     }
@@ -133,7 +133,7 @@ TEST(RoamPolicy, TheCurrentNodeIsNeverATarget)
 }
 
 /// A strong reading in the middle restarts the count of weak readings.
-// uses-cert: stamp GOLD C471-ADAB-8090-3970
+// uses-cert: stamp GOLD 5618-E2DB-C51F-FA9A
 TEST(RoamPolicy, AStrongReadingRestartsTheCount)
 {
     boot::RoamPolicy policy;
@@ -142,7 +142,7 @@ TEST(RoamPolicy, AStrongReadingRestartsTheCount)
     policy.observe(weakAt(roam_test::kStart, nodes));
     policy.observe(weakAt(roam_test::kStart, nodes));
     const boot::LinkInfo strong{roam_test::kStrong, roam_test::kCurrent,
-                                roam_test::kChannel};
+                                roam_test::kChannel, roam_test::kSleep};
     policy.observe(RoamInput{strong, nodes, at(roam_test::kStart), false});
     policy.observe(weakAt(roam_test::kStart, nodes));
     EXPECT_FALSE(policy.decision().has_value());

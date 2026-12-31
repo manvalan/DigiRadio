@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E2D-7607-08F4-28D5
+// uses-cert: stamp-file GOLD 41A1-ECC2-ADB6-11B5
 /// @file
 /// Host tests of the roaming interface over the ESP-IDF seam.
 
@@ -21,12 +21,12 @@ boot::ApCandidate sampleNode()
 }  // namespace
 
 /// The link of the seam is passed on as it is.
-// uses-cert: stamp GOLD 99ED-67BA-6DBD-4133
+// uses-cert: stamp GOLD 9F39-7A3C-F165-BA4B
 TEST(EspWifiRoaming, PassesTheLinkOn)
 {
     boot_shell_test::FakeEspRoamingApi api;
     api.state.link = boot::LinkInfo{roam_test::kWeak, roam_test::kCurrent,
-                                    roam_test::kChannel};
+                                    roam_test::kChannel, roam_test::kSleep};
     boot_shell::ScanTurn turn;
     const boot_shell::EspWifiRoaming roaming(api, turn);
     const auto link = roaming.linkInfo();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8504-693D-2566-5423
+// uses-cert: stamp-file GOLD 6B0B-B1B3-3FB2-1F83
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -15,6 +15,8 @@
 #include "boot/health_section_constants.hpp"
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
+#include "boot/power_save_json_constants.hpp"
+#include "boot/power_save_name.hpp"
 #include "boot/wifi_state.hpp"
 
 namespace boot {
@@ -207,21 +209,23 @@ std::string addressText(const Bssid& bssid)
     return text;
 }
 
-/// Writes the signal, address and channel of the joined node, or null for
-/// each when the station is not connected.
-// uses-cert: stamp GOLD A6E4-00F3-42AF-0974
+/// Writes the signal, address and channel of the joined node and the sleep
+/// the driver holds, or null for each when the station is not connected.
+// uses-cert: stamp GOLD 84F3-BF39-1764-9F00
 void addLink(JsonObjectBuilder& json, const HealthReport& report)
 {
     if (!report.radio.link.has_value()) {
         json.addLiteral(kJsonRssiField, kJsonNull);
         json.addLiteral(kJsonBssidField, kJsonNull);
         json.addLiteral(kJsonChannelField, kJsonNull);
+        json.addLiteral(kJsonPowerSaveField, kJsonNull);
         return;
     }
     const LinkInfo& link = *report.radio.link;
     json.addLiteral(kJsonRssiField, std::to_string(link.rssi.value()));
     json.addText(kJsonBssidField, addressText(link.bssid));
     json.addNumber(kJsonChannelField, link.channel);
+    json.addText(kJsonPowerSaveField, powerSaveName(link.powerSave));
 }
 
 /// Writes the moves made by the roaming and its last failure by name, or
