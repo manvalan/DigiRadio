@@ -25,6 +25,7 @@
 >
 > | Version | State | Where |
 > |---------|-------|-------|
+> | **v2.2** | Board after v2.1 (LDO, snubbers), KiCad project in design | [`Hardware/final/v2/v2.2/`](Hardware/final/v2/v2.2/) |
 > | **v2.1** | Next board revision, KiCad project in design | [`Hardware/final/v2/v2.1/`](Hardware/final/v2/v2.1/) |
 > | **v2** | Boards built and running | [`Hardware/final/v2/`](Hardware/final/v2/) (firmware in [`Hardware-v2/`](Hardware-v2/)) |
 > | **v1** | First board (ESP32-S3, ADAU1701, FSC-BT1035) | [`Hardware/final/v1/`](Hardware/final/v1/), firmware on branch [`v1`](https://github.com/manvalan/DigiRadio/tree/v1) |
@@ -188,6 +189,7 @@ DigiRadio/
 │   │   ├── produzione/bom BOM builder and part equivalents
 │   │   └── case/          3D-printed case (3MF, STL, STEP, photos)
 │   ├── final/v2/v2.1/     v2.1 in design (board/kicad, board/backup, case)
+│   ├── final/v2/v2.2/     v2.2 in design (board/kicad)
 │   └── DATASHEET/         Datasheets
 ├── Hardware-v2/           v2 firmware and DSP (moved in a later step)
 │   ├── dsp/               ADAU1452 SigmaStudio+ project, exports, self-boot image
