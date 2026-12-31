@@ -25,6 +25,10 @@ BLOCK = {
                     (38.9, 101.8, 40.2, 104.2, 0.1),
                     (52.0, 102.8, 53.2, 106.6, 0.1),
                     (42.4, 105.6, 44.6, 106.6, 0.1)]),
+    'V2': dict(bb=(37.5, 98.0, 58.5, 127.5),
+               fine=[(43.6, 103.3, 48.4, 109.6, 0.05),
+                     (44.6, 109.6, 48.0, 118.6, 0.05),
+                     (47.6, 117.6, 56.3, 125.4, 0.05)]),
     'B': dict(bb=(47.0, 109.0, 58.5, 127.0),
               fine=[(48.4, 110.3, 56.3, 125.4, 0.05)]),
 }
@@ -64,6 +68,18 @@ def ports_A(bd):
         P.append((nm, 'down', (x, y)))
     a = padc(bd, 'L9', '2'); b = padc(bd, 'L9', '3')
     P.append(('L9_gnd', 'hor', (a[0], a[1], b[0], b[1])))
+    return P
+
+
+def ports_V2(bd):
+    P = []
+    for nm, num in (('J1_A6_Dp', 'A6'), ('J1_A7_Dm', 'A7'),
+                    ('J1_B6_Dp', 'B6'), ('J1_B7_Dm', 'B7')):
+        x, y, _ = padc(bd, 'J1', num)
+        P.append((nm, 'up', (x, y)))
+    for nm, num in (('U2_40_Dp', '40'), ('U2_41_Dm', '41')):
+        x, y, _ = padc(bd, 'U2', num)
+        P.append((nm, 'down', (x, y)))
     return P
 
 
@@ -180,6 +196,12 @@ def build(args):
         # L10 BLM18HE152 shield ferrite ~1.5 kohm resistive 100 MHz-1 GHz
         lumped('L10', padc(bd, 'L10', '1')[:2], padc(bd, 'L10', '2')[:2],
                0.3, R=1500.0)
+    if args.block in ('A', 'V2'):
+        if args.block == 'V2':
+            # D1/D2 PESD5V0X1BL (v2 ESD), ~0.9 pF each line to GND
+            for ref in ('D1', 'D2'):
+                lumped(ref, padc(bd, ref, '2')[:2], padc(bd, ref, '1')[:2],
+                       0.2, C=0.9e-12)
         # J1 shell: metal tube on the shield pads (HRO TYPE-C-31-M-12 ~8.94 x
         # 3.26 mm), mating face at the board edge
         sh = [q for q in bd.pad('J1', 'SH')]
@@ -202,7 +224,7 @@ def build(args):
         for x in gx:
             post(x, gy, hb, 0.2)
         report['cable_gnd_bar'] = [gx[0], gx[-1], gy, ZF + hb]
-        P = ports_A(bd)
+        P = ports_A(bd) if args.block == 'A' else ports_V2(bd)
     else:
         P = ports_B(bd)
 
