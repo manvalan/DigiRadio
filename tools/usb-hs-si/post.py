@@ -92,7 +92,7 @@ def open_1port(freq):
 def board_4port(A, B, L8, l9var, orient='A'):
     """Return 4-port [J1 D+, J1 D-, chip D+, chip D-] (z0 50)."""
     fq = A.frequency
-    # A ports: 0 A6 D+, 1 A7 D-, 2 B6 D+, 3 B7 D-, 4 L8_2 DC-, 5 L8_3 DC+, 6 L9
+    # A ports: 0 A6 D+, 1 A7 D-, 2 L8_2 DC-, 3 L8_3 DC+, 4 L9 (GND winding)
     # B ports: 0 L8_4 D+, 1 L8_1 D-, 2 U2_40 D+, 3 U2_41 D-
     # L8: winding A = pin2(in) -> pin1(out) = D- ; winding B = pin3 -> pin4 = D+
     pa = rf.circuit.Circuit.Port(fq, 'Jp', z0=50)
@@ -105,15 +105,10 @@ def board_4port(A, B, L8, l9var, orient='A'):
     o1 = open_1port(fq); o1.name = 'o1'
     o2 = open_1port(fq); o2.name = 'o2'
     l9 = load_1port(fq, l9_gnd_z(fq.f, l9var)); l9.name = 'L9'
-    if orient == 'A':
-        jp, jm, sp, sm = 0, 1, 2, 3
-    else:
-        jp, jm, sp, sm = 2, 3, 0, 1
-    cnx = [[(pa, 0), (A, jp)], [(pb, 0), (A, jm)],
-           [(A, sp), (o1, 0)], [(A, sm), (o2, 0)],
-           [(A, 6), (l9, 0)],
-           [(A, 4), (L8, 0)], [(L8, 1), (B, 1)],
-           [(A, 5), (L8, 2)], [(L8, 3), (B, 0)],
+    cnx = [[(pa, 0), (A, 0)], [(pb, 0), (A, 1)],
+           [(A, 4), (l9, 0)],
+           [(A, 2), (L8, 0)], [(L8, 1), (B, 1)],
+           [(A, 3), (L8, 2)], [(L8, 3), (B, 0)],
            [(B, 2), (pc, 0)], [(B, 3), (pd, 0)]]
     return rf.circuit.Circuit(cnx).network
 

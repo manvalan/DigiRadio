@@ -66,8 +66,8 @@ def ports_A(bd):
     """(name, kind, data). kind 'up' = pad -> cable-GND bar above J1,
     'down' = pad -> In1 GND, 'hor' = between two pad posts at ZF+h."""
     P = []
-    for nm, num in (('J1_A6_Dp', 'A6'), ('J1_A7_Dm', 'A7'),
-                    ('J1_B6_Dp', 'B6'), ('J1_B7_Dm', 'B7')):
+    # plug in orientation A (contacts A6/A7); B6/B7 stay as open stubs
+    for nm, num in (('J1_A6_Dp', 'A6'), ('J1_A7_Dm', 'A7')):
         x, y, _ = padc(bd, 'J1', num)
         P.append((nm, 'up', (x, y)))
     for nm, num in (('L8_2_DCm', '2'), ('L8_3_DCp', '3')):
@@ -252,6 +252,17 @@ def build(args):
             xe = gx[0] if x < gx[0] else (gx[-1] if x > gx[-1] else x)
             metal.AddBox([x, gy - 0.1, ZF + hb], [xe, gy + 0.1, ZF + hb], priority=12)
         report['cable_shield_R'] = '2 x 100 ohm shell -> bar'
+        # cable VBUS wire: seen from the plug it is a lossy line to the
+        # host's VBUS capacitors -> 100 ohm from each VBUS contact to the bar
+        if args.block == 'A':
+            for num in ('A4', 'A9'):
+                xv, yv, _ = padc(bd, 'J1', num)
+                force(xv, yv)
+                le = CSX.AddLumpedElement('cable_vbus_' + num, ny=2,
+                                          caps=True, R=100.0)
+                le.AddBox([xv - 0.05, yv - 0.05, ZF], [xv + 0.05, yv + 0.05,
+                          ZF + hb], priority=20)
+            report['cable_vbus_R'] = '2 x 100 ohm VBUS contacts -> bar'
         P = ports_A(bd) if args.block == 'A' else ports_V2(bd)
     else:
         P = ports_B(bd)

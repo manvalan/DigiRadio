@@ -91,8 +91,7 @@ def main():
                     passivity_B=passivity_report(B), cases=[])
         L9S = ('choke', 'short', 'open')
         for l9 in L9S:
-            for o in ('A', 'B'):
-                boards[(l9, o)] = board_4port(A, B, L8, l9, o)
+            boards[(l9, 'A')] = board_4port(A, B, L8, l9, 'A')
     ref = boards[(L9S[0], 'A')]
     # ---- mixed-mode plots
     fig, ax = plt.subplots(1, 2, figsize=(12, 4.5))
@@ -138,7 +137,7 @@ def main():
     cases = []
     for d in ('rx', 'tx'):
         for l9 in L9S:
-            for o in ('A', 'B'):
+            for o in sorted(set(k[1] for k in boards)):
                 cases.append(dict(dir=d, l9=l9, orient=o, cable=1.33, tr=500e-12,
                                   cpad=2e-12, module_mm=10))
     for tr in (300e-12, 800e-12):
