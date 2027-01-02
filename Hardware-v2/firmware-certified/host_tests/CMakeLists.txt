@@ -132,6 +132,7 @@ add_library(boot_core
   ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/power_save_name.cpp
+  ../components/boot_core/src/station_power_save.cpp
   ../components/boot_core/src/health_sections.cpp
   ../components/boot_core/src/section_value.cpp
   ../components/boot_core/src/group_health_section.cpp
@@ -286,6 +287,12 @@ target_include_directories(render_power_save_tests PRIVATE boot_core)
 target_link_libraries(render_power_save_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME render_power_save_tests COMMAND render_power_save_tests)
+
+add_executable(station_power_save_tests
+  boot_core/station_power_save_tests.cpp)
+target_link_libraries(station_power_save_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME station_power_save_tests COMMAND station_power_save_tests)
 
 add_executable(section_types_tests boot_core/section_types_tests.cpp)
 target_link_libraries(section_types_tests PRIVATE boot_core GTest::gtest_main)
@@ -5509,6 +5516,17 @@ target_sources(net_api PRIVATE
   ../components/net_api/src/output_serialize_codec.cpp)
 target_sources(net_api PRIVATE
   ../components/net_api/src/output_parse_codec.cpp)
+# ---- the sleep of the Wi-Fi station follows VBUS (R2b) ----
+target_sources(composition PRIVATE
+  ../components/composition/src/wifi_sleep_keeper.cpp)
+add_executable(wifi_sleep_keeper_tests
+  composition/wifi_sleep_keeper_tests.cpp)
+target_include_directories(wifi_sleep_keeper_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(wifi_sleep_keeper_tests PRIVATE composition power_core
+  GTest::gtest_main)
+add_test(NAME wifi_sleep_keeper_tests COMMAND wifi_sleep_keeper_tests)
+
 # ---- ordered switch-off and idle switch-off (audio completo) ----
 add_executable(idle_listening_tests composition/idle_listening_tests.cpp
   composition/idle_install_tests.cpp)
@@ -5749,3 +5767,32 @@ target_include_directories(stack_down_table_tests PRIVATE
 target_link_libraries(stack_down_table_tests PRIVATE boot_core
   boot_shell_fakes setup_ap_policy ble_shell_logic GTest::gtest_main)
 add_test(NAME stack_down_table_tests COMMAND stack_down_table_tests)
+
+# ---- USB on OTG: the pure logic (elementi/usb-otg.md, U1-U4) ----
+add_library(usb_core
+  ../components/usb_core/src/cable.cpp
+  ../components/usb_core/src/attach_policy.cpp
+  ../components/usb_core/src/line_reader.cpp
+  ../components/usb_core/src/reset_signals.cpp
+  ../components/usb_core/src/download_request.cpp
+  ../components/usb_core/src/usb_words.cpp
+  ../components/usb_core/src/usb_health.cpp
+  ../components/usb_core/src/link_keeper.cpp
+  ../components/usb_core/src/deferred_download.cpp
+  ../components/usb_core/src/quiet_download.cpp
+  ../components/usb_core/src/serial_session.cpp
+  ../components/usb_core/src/usb_upkeep.cpp
+  ../components/usb_core/src/busy_flash_gate.cpp)
+target_include_directories(usb_core PUBLIC ../components/usb_core/include)
+target_link_libraries(usb_core PUBLIC core boot_core power_core)
+
+foreach(usb_test usb_cable attach_policy line_reader reset_signals
+    download_request usb_health usb_config link_keeper serial_session
+    quiet_download usb_upkeep busy_flash_gate)
+  add_executable(${usb_test}_tests usb_core/${usb_test}_tests.cpp)
+  target_link_libraries(${usb_test}_tests PRIVATE usb_core GTest::gtest_main)
+  add_test(NAME ${usb_test}_tests COMMAND ${usb_test}_tests)
+endforeach()
+# The configuration of esp_tinyusb is pinned in the defaults of the build.
+target_compile_definitions(usb_config_tests PRIVATE
+  DIGIRADIO_SDKCONFIG_DEFAULTS="${CMAKE_CURRENT_SOURCE_DIR}/../sdkconfig.defaults")

@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD DAF4-3899-4B59-74A3
+// uses-cert: stamp-file GOLD 3474-794C-61EA-03AA
 /// @file
 /// What the services read of the groups built before them.
 #pragma once
 
 #include "analog_views/analog_gate_view.hpp"
 #include "boot/network_stack_status.hpp"
+#include "boot/station_power_save.hpp"
 #include "boot/update_power.hpp"
 #include "core/restart_pending.hpp"
 #include "bt_speaker_side.hpp"
@@ -17,7 +18,7 @@
 namespace firmware {
 
 /// What the power side takes of the start.
-// uses-cert: stamp GOLD F010-68CD-3928-2B5F
+// uses-cert: stamp GOLD 52C4-3093-4ACB-DAC7
 struct PowerViews {
     /// Where the power monitor publishes.
     power::PowerStatusCell& status;
@@ -28,6 +29,8 @@ struct PowerViews {
     /// Whether the battery lets the board write: the update and the first
     /// copy of the images to U3 read it.
     const boot::IUpdatePower& updatePower;
+    /// The sleep of the Wi-Fi station, which follows VBUS.
+    boot::IStationPowerSave& stationSleep;
 };
 
 /// What the services read of the start: the network stack, the analog gate
