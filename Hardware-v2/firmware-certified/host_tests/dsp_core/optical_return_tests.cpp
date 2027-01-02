@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1CF3-DE74-881A-B3FA
+// uses-cert: stamp-file GOLD 25D4-BAD3-51AB-C1F6
 /// @file
 /// Host tests of the stored wish of the optical output, over the DSP task
 /// and the real switch of the transmitter: it comes back only from a tick
@@ -8,18 +8,12 @@
 
 #include <algorithm>
 #include <array>
+#include <cstddef>
+#include <ranges>
 #include <vector>
 
-#include "dsp/chip_toslink_conditions.hpp"
-#include "dsp/factory_presets.hpp"
-#include "dsp/factory_scenes.hpp"
-#include "dsp/ramped_speaker_level.hpp"
-#include "dsp/strip_writer_constants.hpp"
-#include "dsp/toslink_enable_register.hpp"
-#include "safeload_log.hpp"
-#include "strip_test_constants.hpp"
-#include "task_bench.hpp"
-#include "toslink_test_constants.hpp"
+#include "dsp/shipped_strip_constants.hpp"
+#include "optical_bench.hpp"
 
 namespace {
 
@@ -34,9 +28,6 @@ namespace scene = dsp::mixer::scene;
 constexpr std::array kGivenHolds{HoldReason::Stopping,
     HoldReason::SleepFade, HoldReason::Restart, HoldReason::Standby};
 
-/// The cells of the optical mute.
-const dsp::StereoCells kOpticalMute = dsp::mixer::kOutputMuteCellsV6[1];
-
 /// The volume cell of that input.
 // uses-cert: stamp GOLD 6E3A-EBC0-0DC5-8A66
 std::uint16_t volumeCell(dsp::MixerInput input)
@@ -44,106 +35,6 @@ std::uint16_t volumeCell(dsp::MixerInput input)
     return dsp::mixer::kInputVolumeCells[static_cast<std::size_t>(input)]
         .left;
 }
-
-/// The task whose desk switches the real transmitter on the fake chip.
-// uses-cert: stamp GOLD D4B0-4754-C2F1-6AB5
-struct ReturnBench : TaskBench {
-    // uses-cert: stamp GOLD 9E5F-305E-7176-B647
-    ReturnBench() { sound.mixing.power.real = &toslink; }
-
-    /// The stored sound, before the task starts.
-    // uses-cert: stamp GOLD 7950-EAFA-FCBF-AC0F
-    void seed(OutputPower optical)
-    {
-        sound.mixing.scenes.seed({dsp::mixer::factoryScene(
-                dsp::mixer::FactoryScene::Radio), std::nullopt,
-            dsp::factoryCurve(dsp::FactoryPreset::Neutral), std::nullopt,
-            optical, dsp::SourceIndex::Radio,
-            {dsp::SpeakerCorrection::flat(MixerOutput::BtSpeaker),
-             dsp::SpeakerCorrection::flat(MixerOutput::Toslink),
-             dsp::SpeakerCorrection::flat(MixerOutput::Esp32)}});
-    }
-
-    /// Starts the program and listens the radio.
-    // uses-cert: stamp GOLD 5368-898C-4407-661C
-    void listen()
-    {
-        task.tick();
-        ASSERT_TRUE(served(dsp::SetSourceIndex{dsp::SourceIndex::Radio}));
-    }
-
-    /// A wished output that is on.
-    // uses-cert: stamp GOLD 3EF1-CD3D-EBE2-6635
-    void lit()
-    {
-        seed(OutputPower::On);
-        listen();
-        task.tick();
-        ASSERT_EQ(switchedOn(), 1);
-    }
-
-    /// Downloads the program again, the supply staying on; the reset
-    /// leaves the transmitter off.
-    // uses-cert: stamp GOLD A15E-68AC-8F05-C84B
-    void download()
-    {
-        ASSERT_TRUE(service.beginMaintenance());
-        task.tick();
-        service.endMaintenance();
-        preload(kTxEnableAddress, 0);
-        task.tick();
-    }
-
-    /// Ticks while nothing is to happen.
-    // uses-cert: stamp GOLD 0EDB-CC86-848C-027D
-    void idle()
-    {
-        for (std::size_t at = 0; at < kTxQuietTicks; ++at) {
-            task.tick();
-        }
-    }
-
-    /// Writes that switched the transmitter on.
-    // uses-cert: stamp GOLD E126-055E-CE88-7108
-    [[nodiscard]] std::size_t switchedOn() const
-    {
-        return static_cast<std::size_t>(std::ranges::count_if(
-            board.bus.writes(), [](const dsp::fakes::BusWrite& write) {
-                return write.address == kTxEnableAddress
-                    && std::ranges::equal(write.data, kTxEnabledBytes);
-            }));
-    }
-
-    /// The last word the optical mute was given.
-    // uses-cert: stamp GOLD 6C43-3A22-7BEB-CC89
-    [[nodiscard]] std::int32_t muteWord() const
-    {
-        return wordsOf(board.bus, kOpticalMute.right).back();
-    }
-
-    /// Whether the last cell loaded opened the optical mute.
-    // uses-cert: stamp GOLD AFC4-4A61-EC3B-C44A
-    [[nodiscard]] bool muteOpenedLast() const
-    {
-        return loadedCells(board.bus).back()
-            == Loaded{kOpticalMute.right, dsp::kMuteOpen};
-    }
-
-    /// The user's change of one thing of the optical output.
-    // uses-cert: stamp GOLD 3E20-570F-9AB0-651A
-    std::expected<void, dsp::DspError> edit(scene::SceneChange change)
-    {
-        return served(dsp::mixer::MixCommand{
-            dsp::mixer::EditScene{{std::move(change)}}});
-    }
-
-    dsp::RampedSpeakerLevel speaker{controls};
-    dsp::mixer::OutputStripWriter outputs{
-        {sound.writers.safeload, board.delay, speaker}};
-    dsp::ChipToslinkConditions conditions{board.power, parts.probe, update};
-    dsp::mixer::ToslinkEnableRegister transmitter{parts.registers};
-    dsp::mixer::ToslinkPower toslink{{transmitter, conditions, outputs}};
-};
 
 /// The wish stored, the radio listened and the try owed to the next tick;
 /// then that volume cell refuses every load.
@@ -192,6 +83,57 @@ void expectWaitsFor(HoldReason reason)
     bench.task.tick();
     EXPECT_EQ(bench.switchedOn(), 2);
     EXPECT_TRUE(bench.muteOpenedLast());
+}
+
+/// How many times a cell of the optical mute was loaded open.
+// uses-cert: stamp GOLD 6441-B22C-F955-DE7C
+std::size_t opticalOpenings(const ReturnBench& bench)
+{
+    return static_cast<std::size_t>(std::ranges::count_if(
+        loadedCells(bench.board.bus), [](const Loaded& loaded) {
+            return loaded.word == dsp::kMuteOpen
+                && (loaded.cell == kOpticalMute.left
+                    || loaded.cell == kOpticalMute.right);
+        }));
+}
+
+/// Whether the last word written to SPDIF_TX_EN switched it off.
+// uses-cert: stamp GOLD 2566-0591-E61C-0E86
+bool enableLeftOff(const ReturnBench& bench)
+{
+    const auto& writes = bench.board.bus.writes();
+    const auto last = std::ranges::find_if(writes | std::views::reverse,
+        [](const dsp::fakes::BusWrite& write) {
+            return write.address == kTxEnableAddress;
+        });
+    return last != (writes | std::views::reverse).end()
+        && std::ranges::equal(last->data, kTxDisabledBytes);
+}
+
+/// The radio scene with the optical output on and heard.
+// uses-cert: stamp GOLD 967B-559E-74F3-80A0
+dsp::mixer::MixScene radioWithOpticalOn()
+{
+    const auto radio =
+        dsp::mixer::factoryScene(dsp::mixer::FactoryScene::Radio);
+    auto strip = radio.output(MixerOutput::Toslink);
+    strip.power = OutputPower::On;
+    strip.mute = MuteState::Passing;
+    return radio.withOutput(MixerOutput::Toslink, strip).value();
+}
+
+/// Both registers off and the two cells of the mute closed, opened no
+/// more than `openings` times.
+// uses-cert: stamp GOLD F209-6FEE-3084-7A9D
+void expectStillClosed(const ReturnBench& bench, std::size_t openings)
+{
+    EXPECT_EQ(bench.switchedOn(), 1);
+    EXPECT_TRUE(enableLeftOff(bench));
+    EXPECT_EQ(bench.powerWords().back() & kTxPowerBit, 0);
+    EXPECT_EQ(wordsOf(bench.board.bus, kOpticalMute.left).back(),
+              kWordMuted);
+    EXPECT_EQ(bench.muteWord(), kWordMuted);
+    EXPECT_EQ(opticalOpenings(bench), openings);
 }
 
 }  // namespace
@@ -391,4 +333,101 @@ TEST(OpticalReturn, ASceneRecalledWithoutAWishOwesNothing)
               dsp::mixer::SceneId{dsp::mixer::FactoryScene::Radio});
     downloadAndWait(bench);
     EXPECT_EQ(bench.switchedOn(), 0);
+}
+
+/// Each download powers the transmitter; the switch lets its pin fall again
+/// and leaves the other bits as the program wrote them.
+// uses-cert: stamp GOLD D28E-4B08-22DD-E867
+TEST(OpticalReturn, EveryDownloadLeavesThePinLow)
+{
+    ReturnBench bench;
+    bench.seed(OutputPower::Off);
+    bench.listen();
+    bench.download();
+    bench.idle();
+    const auto words = bench.powerWords();
+    ASSERT_FALSE(words.empty());
+    EXPECT_NE(words.front() & kTxPowerBit, 0);
+    EXPECT_EQ(std::ranges::count_if(words, [](std::uint16_t word) {
+        return (word & kTxPowerBit) != 0;
+    }), 2);
+    EXPECT_EQ(words.back() & kTxPowerBit, 0);
+    EXPECT_EQ(words.back() | kTxPowerBit, words.front());
+}
+
+/// The wish stored brings both registers on, and the mute opens last.
+// uses-cert: stamp GOLD 2E96-A03B-1B28-EF4C
+TEST(OpticalReturn, AWishBringsBackThePinAndTheEnable)
+{
+    ReturnBench bench;
+    bench.seed(OutputPower::On);
+    bench.listen();
+    EXPECT_EQ(bench.powerWords().back() & kTxPowerBit, 0);
+    bench.task.tick();
+    EXPECT_NE(bench.powerWords().back() & kTxPowerBit, 0);
+    EXPECT_EQ(bench.switchedOn(), 1);
+    EXPECT_TRUE(bench.muteOpenedLast());
+}
+
+/// The user's on while the radio plays: both registers on, the output at
+/// the level of the scene and its mute opened last.
+// uses-cert: stamp GOLD 08FE-5ED0-1D87-7B65
+TEST(OpticalReturn, TheUsersOnGivesTheSoundOfTheScene)
+{
+    ReturnBench bench;
+    bench.seed(OutputPower::Off);
+    bench.listen();
+    bench.idle();
+    ASSERT_TRUE(bench.edit(
+        scene::SetOutputPower{MixerOutput::Toslink, OutputPower::On}));
+    EXPECT_NE(bench.powerWords().back() & kTxPowerBit, 0);
+    EXPECT_EQ(bench.switchedOn(), 1);
+    EXPECT_TRUE(bench.muteOpenedLast());
+    const auto level = wordsOf(bench.board.bus,
+        dsp::mixer::kOutputVolumeCells[1].left);
+    ASSERT_FALSE(level.empty());
+    EXPECT_EQ(level.back(), dsp::mixer::kShippedUnityWord);
+}
+
+/// A scene saved with the optical output muted comes back powered and
+/// still silent.
+// uses-cert: stamp GOLD C824-B7D1-8BFE-1461
+TEST(OpticalReturn, ASavedMuteKeepsItSilentWhenItComesBack)
+{
+    ReturnBench bench;
+    const auto radio =
+        dsp::mixer::factoryScene(dsp::mixer::FactoryScene::Radio);
+    auto strip = radio.output(MixerOutput::Toslink);
+    strip.mute = MuteState::Muted;
+    bench.seedScene(radio.withOutput(MixerOutput::Toslink, strip).value(),
+                    OutputPower::On);
+    bench.listen();
+    bench.task.tick();
+    EXPECT_NE(bench.powerWords().back() & kTxPowerBit, 0);
+    EXPECT_EQ(bench.switchedOn(), 1);
+    EXPECT_EQ(bench.muteWord(), kWordMuted);
+}
+
+/// Switched off by the user, the optical output stays shut: a mute taken
+/// off its strip and a scene that wishes it heard and on reach neither the
+/// registers nor the cells of its mute.
+// uses-cert: stamp GOLD 47C6-8ED7-0D23-7B12
+TEST(OpticalReturn, WhileOffNeitherAnUnmuteNorASceneOpensIt)
+{
+    ReturnBench bench;
+    bench.lit();
+    ASSERT_TRUE(bench.edit(
+        scene::SetOutputPower{MixerOutput::Toslink, OutputPower::Off}));
+    const std::size_t openings = opticalOpenings(bench);
+    expectStillClosed(bench, openings);
+    ASSERT_TRUE(bench.edit(
+        scene::SetOutputMute{MixerOutput::Toslink, MuteState::Muted}));
+    ASSERT_TRUE(bench.edit(
+        scene::SetOutputMute{MixerOutput::Toslink, MuteState::Passing}));
+    expectStillClosed(bench, openings);
+    ASSERT_TRUE(bench.served(dsp::mixer::MixCommand{
+        dsp::mixer::RecallScene{dsp::mixer::FactoryScene::Radio,
+                                radioWithOpticalOn()}}));
+    bench.idle();
+    expectStillClosed(bench, openings);
 }

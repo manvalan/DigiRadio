@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D9EA-A138-1BB5-0194
+// uses-cert: stamp-file GOLD F644-734D-2DA7-D770
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -88,7 +88,7 @@ DspMixParts::DspMixParts(DspChip& chip, dsp::SafeloadWriter& safeload,
 }
 
 /// The speaker volume is the master volume of the program.
-// uses-cert: stamp GOLD 3C72-9B92-D25E-998A
+// uses-cert: stamp GOLD AC45-F4B3-8AB8-5AFB
 DspStripParts::DspStripParts(const DspStripPorts& ports) noexcept
     : controls(dsp::AudioPorts{ports.chip.bus, ports.chip.delay,
                                ports.probe}),
@@ -97,7 +97,7 @@ DspStripParts::DspStripParts(const DspStripPorts& ports) noexcept
       updates(ports.update),
       conditions(ports.power, ports.probe, updates),
       transmitter(ports.registers),
-      toslink({transmitter, conditions, outputs})
+      toslink({transmitter.enable, transmitter.pin, conditions, outputs})
 {
 }
 

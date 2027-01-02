@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB09-17C0-5C52-914D
+// uses-cert: stamp-file GOLD 50AD-C8DF-1253-305B
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -42,6 +42,7 @@
 #include "dsp/spi_adau_bus.hpp"
 #include "dsp/strip_start_setup.hpp"
 #include "dsp/toslink_enable_register.hpp"
+#include "dsp/toslink_pin_register.hpp"
 #include "dsp/toslink_power.hpp"
 #include "dsp_ports/selectable_inputs.hpp"
 #include "dsp_ports/sound_hold_adapter.hpp"
@@ -154,8 +155,22 @@ struct DspStripPorts {
     const boot::IOtaState& update;
 };
 
+/// The two registers of the optical transmitter, only for ToslinkPower.
+// uses-cert: stamp GOLD 8135-5255-7A0B-6B90
+struct DspToslinkRegisters {
+    /// Both over the registers of the chip, which must outlive them.
+    // uses-cert: stamp GOLD ECBB-0B63-A15B-4618
+    explicit DspToslinkRegisters(dsp::AdauRegisters& registers) noexcept
+        : enable(registers), pin(registers) {}
+
+    /// SPDIF_TX_EN.
+    dsp::mixer::ToslinkEnableRegister enable;
+    /// TX_PWR, bit 2 of POWER_ENABLE1.
+    dsp::mixer::ToslinkPinRegister pin;
+};
+
 /// The output strips and the power of the optical output.
-// uses-cert: stamp GOLD 1D0E-49BB-904D-31CA
+// uses-cert: stamp GOLD 5695-B989-0706-8F4A
 struct DspStripParts {
     /// Builds the writers over the chip.
     explicit DspStripParts(const DspStripPorts& ports) noexcept;
@@ -170,8 +185,8 @@ struct DspStripParts {
     dsp_ports::OtaUpdateActivity updates;
     /// When the optical transmitter may be touched.
     dsp::ChipToslinkConditions conditions;
-    /// SPDIF_TX_EN, only for ToslinkPower.
-    dsp::mixer::ToslinkEnableRegister transmitter;
+    /// SPDIF_TX_EN and TX_PWR, only for ToslinkPower.
+    DspToslinkRegisters transmitter;
     /// The optical output.
     dsp::mixer::ToslinkPower toslink;
 };

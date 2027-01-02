@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C153-C16E-A870-A355
+// uses-cert: stamp-file GOLD 9E46-F441-A6A3-EA80
 /// @file
 /// Host tests of the strips at the start-up, and of the speaker volume and
 /// the conditions of the optical output the composition gives them.
@@ -32,9 +32,10 @@ using dsp::mixer::OpticalState;
 using dsp::mixer::OutputPower;
 using dsp::mixer::ToslinkRefusal;
 
-/// The transmitter enable, which can refuse to answer.
-// uses-cert: stamp GOLD 12BD-04AE-E728-FFBF
-class Transmitter final : public dsp::mixer::IToslinkEnableRegister {
+/// A register of the transmitter, which can refuse to answer.
+// uses-cert: stamp GOLD 5886-0B3B-D59D-9C71
+template <typename Port>
+class Transmitter final : public Port {
 public:
     // uses-cert: stamp GOLD EBB6-931B-FE4D-8AD0
     std::expected<OutputPower, DspError> read() override { return held; }
@@ -85,14 +86,16 @@ struct Outputs {
 };
 
 /// The optical output over them.
-// uses-cert: stamp GOLD 3DF9-3CA3-0EA7-1370
+// uses-cert: stamp GOLD 46AF-1509-38ED-C526
 struct Optical : Outputs {
     Supply supply;
     dsp::fakes::FakeCoreProbe probe;
     Update update;
     dsp::ChipToslinkConditions conditions{supply, probe, update};
-    Transmitter transmitter;
-    dsp::mixer::ToslinkPower toslink{{transmitter, conditions, outputs}};
+    Transmitter<dsp::mixer::IToslinkEnableRegister> transmitter;
+    Transmitter<dsp::mixer::IToslinkPinRegister> pin;
+    dsp::mixer::ToslinkPower toslink{
+        {transmitter, pin, conditions, outputs}};
 };
 
 /// The setup under test.
@@ -105,12 +108,13 @@ struct StartBench : Optical {
 }  // namespace
 
 /// The optical output is muted and its transmitter off before what follows.
-// uses-cert: stamp GOLD 8BD4-E728-0C53-26EB
+// uses-cert: stamp GOLD 5DA7-8D71-B60C-FADF
 TEST(StripStartSetup, LeavesTheOpticalOutputOffAndGoesOn)
 {
     StartBench bench;
     ASSERT_TRUE(bench.setup.apply());
     EXPECT_EQ(bench.transmitter.held, OutputPower::Off);
+    EXPECT_EQ(bench.pin.held, OutputPower::Off);
     EXPECT_EQ(bench.toslink.state(), OpticalState::Off);
     EXPECT_FALSE(bench.chip.loaded().empty());
     EXPECT_EQ(bench.next.runs, 1);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0961-18B6-37D9-16DD
+// uses-cert: stamp-file GOLD 3534-70FA-B3E7-0049
 /// @file
 /// Host tests of the power of the optical output.
 
@@ -22,28 +22,37 @@ using dsp::mixer::OpticalState;
 using dsp::mixer::OutputPower;
 using dsp::mixer::ToslinkRefusal;
 
-/// A transmitter enable that logs into the chip's log.
-// uses-cert: stamp GOLD 3D6E-CEC9-DB16-70D1
-class FakeTxRegister : public dsp::mixer::IToslinkEnableRegister {
-public:
-    // uses-cert: stamp GOLD 38B1-E2BC-F68D-4499
-    explicit FakeTxRegister(dsp::fakes::CallLog& log) : log_(log) {}
+/// What a fake register writes in the chip's log.
+// uses-cert: stamp GOLD DEBB-A90A-311B-FAC2
+struct LoggedNames {
+    const char* read;
+    const char* on;
+    const char* off;
+};
 
-    // uses-cert: stamp GOLD 6055-BBB5-7191-9B1C
+/// A register of the transmitter that logs into the chip's log.
+// uses-cert: stamp GOLD 69B8-408E-F689-6670
+template <typename Port>
+class FakeSwitch : public Port {
+public:
+    // uses-cert: stamp GOLD 415E-7C93-AEC6-5D45
+    FakeSwitch(dsp::fakes::CallLog& log, LoggedNames names)
+        : log_(log), names_(names) {}
+
+    // uses-cert: stamp GOLD C10D-ECFB-18A0-0DC9
     std::expected<OutputPower, DspError> read() override
     {
-        log_.emplace_back(kLoggedTxRead);
+        log_.emplace_back(names_.read);
         if (failRead) {
             return std::unexpected(DspError::Spi);
         }
         return held;
     }
 
-    // uses-cert: stamp GOLD 7FE3-DBA2-DA64-E258
+    // uses-cert: stamp GOLD F002-989F-9A79-8C3E
     std::expected<void, DspError> write(OutputPower power) override
     {
-        log_.emplace_back(
-            power == OutputPower::On ? kLoggedTxOn : kLoggedTxOff);
+        log_.emplace_back(power == OutputPower::On ? names_.on : names_.off);
         if (failWrite) {
             return std::unexpected(DspError::Spi);
         }
@@ -63,7 +72,11 @@ public:
 
 private:
     dsp::fakes::CallLog& log_;
+    LoggedNames names_;
 };
+
+using FakeTxRegister = FakeSwitch<dsp::mixer::IToslinkEnableRegister>;
+using FakePinRegister = FakeSwitch<dsp::mixer::IToslinkPinRegister>;
 
 /// Conditions that answer what the test set.
 // uses-cert: stamp GOLD 394E-7935-F234-7922
@@ -79,22 +92,25 @@ public:
 };
 
 /// ToslinkPower over the fakes.
-// uses-cert: stamp GOLD 5009-42BC-C1B0-C212
+// uses-cert: stamp GOLD C7A0-3AB6-A3E3-6781
 struct OpticalBench {
     StripChip chip;
     FakeSpeakerLevel speaker;
-    FakeTxRegister tx{chip.log};
+    FakeTxRegister tx{chip.log, {kLoggedTxRead, kLoggedTxOn, kLoggedTxOff}};
+    FakePinRegister pin{chip.log,
+                        {kLoggedPwrRead, kLoggedPwrOn, kLoggedPwrOff}};
     FakeConditions conditions;
     dsp::mixer::OutputStripWriter outputs{
         {chip.safeload, chip.delay, speaker}};
-    dsp::mixer::ToslinkPower power{{tx, conditions, outputs}};
+    dsp::mixer::ToslinkPower power{{tx, pin, conditions, outputs}};
 };
 
-// uses-cert: stamp GOLD 1B96-4298-984F-6195
+// uses-cert: stamp GOLD E45A-A47F-8AD9-0E04
 class Optical : public ::testing::Test {
 protected:
     OpticalBench bench_;
     FakeTxRegister& tx_ = bench_.tx;
+    FakePinRegister& pin_ = bench_.pin;
     dsp::mixer::ToslinkPower& power_ = bench_.power;
     const dsp::StereoCells mute_ = dsp::mixer::kOutputMuteCellsV6[1];
 
@@ -104,13 +120,22 @@ protected:
         return power_.set(MixerOutput::Toslink, wanted);
     }
 
-    /// The register and the mute in the order they were touched.
-    // uses-cert: stamp GOLD BBF1-79FB-A653-1493
+    /// Both registers held as asked.
+    // uses-cert: stamp GOLD 4C74-56E4-D2C6-645B
+    void hold(OutputPower power)
+    {
+        tx_.held = power;
+        pin_.held = power;
+    }
+
+    /// The registers and the mute in the order they were touched.
+    // uses-cert: stamp GOLD 45F2-BF33-3D5D-D7BD
     std::vector<std::string> touches()
     {
         std::vector<std::string> seen;
         for (const std::string& entry : bench_.chip.log) {
-            if (entry.starts_with("txen.") || entry == kLoggedMuteWait) {
+            if (entry.starts_with("txen.") || entry.starts_with("txpwr.")
+                || entry == kLoggedMuteWait) {
                 seen.push_back(entry);
             }
         }
@@ -126,52 +151,80 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD E879-87CE-E7E8-08D8
-TEST_F(Optical, OnIsReadMuteWriteReadBackAndTheMuteStaysClosed)
+/// On powers the pin, then enables the transmitter; the mute stays closed
+/// for the scene to open.
+// uses-cert: stamp GOLD 4AE3-2F7C-96CB-2C85
+TEST_F(Optical, OnPowersThePinThenEnablesAndTheMuteStaysClosed)
 {
     ASSERT_TRUE(set(OutputPower::On));
-    EXPECT_EQ(touches(), (std::vector<std::string>{kLoggedTxRead,
-        kLoggedMuteWait, kLoggedTxOn, kLoggedTxRead}));
+    EXPECT_EQ(touches(), (std::vector<std::string>{kLoggedPwrRead,
+        kLoggedTxRead, kLoggedMuteWait, kLoggedPwrOn, kLoggedPwrRead,
+        kLoggedTxOn, kLoggedTxRead}));
     EXPECT_TRUE(onlyMuteClosed());
     EXPECT_EQ(power_.state(), OpticalState::On);
 }
 
-// uses-cert: stamp GOLD 11E7-6E3C-A251-2A19
-TEST_F(Optical, OffClosesTheMuteBeforeTheRegister)
+/// Off mutes, disables the transmitter, then lets its pin fall.
+// uses-cert: stamp GOLD 5F55-9F9C-5AAD-6BA8
+TEST_F(Optical, OffMutesThenDisablesThenUnpowers)
 {
-    tx_.held = OutputPower::On;
+    hold(OutputPower::On);
     ASSERT_TRUE(set(OutputPower::Off));
     EXPECT_EQ(touches(), (std::vector<std::string>{kLoggedMuteWait,
-        kLoggedTxRead, kLoggedTxOff, kLoggedTxRead}));
+        kLoggedPwrRead, kLoggedTxRead, kLoggedTxOff, kLoggedTxRead,
+        kLoggedPwrOff, kLoggedPwrRead}));
     EXPECT_TRUE(onlyMuteClosed());
     EXPECT_EQ(power_.state(), OpticalState::Off);
 }
 
-// uses-cert: stamp GOLD D7AB-3D2E-BD0D-13A5
+// uses-cert: stamp GOLD 21B4-7EE6-0B96-D73D
 TEST_F(Optical, AnOutputAlreadyOnIsOnlyRead)
 {
-    tx_.held = OutputPower::On;
+    hold(OutputPower::On);
     ASSERT_TRUE(set(OutputPower::On));
     EXPECT_EQ(bench_.chip.log,
-              (dsp::fakes::CallLog{kLoggedTxRead}));
+              (dsp::fakes::CallLog{kLoggedPwrRead, kLoggedTxRead}));
     EXPECT_EQ(power_.state(), OpticalState::On);
 }
 
-// uses-cert: stamp GOLD 6F62-87C7-DE03-FF8D
+// uses-cert: stamp GOLD E006-C34C-EA53-71F6
 TEST_F(Optical, AnOutputAlreadyOffIsMutedAndNotWritten)
 {
     ASSERT_TRUE(set(OutputPower::Off));
     EXPECT_EQ(touches(), (std::vector<std::string>{kLoggedMuteWait,
-        kLoggedTxRead}));
+        kLoggedPwrRead, kLoggedTxRead}));
     EXPECT_EQ(power_.state(), OpticalState::Off);
 }
 
-// uses-cert: stamp GOLD 1E6D-93F6-723B-79C8
+/// Enabled but unpowered, as the old off left it: on powers it.
+// uses-cert: stamp GOLD DB62-BBC7-D153-B20C
+TEST_F(Optical, AnEnabledButUnpoweredOutputIsSwitchedOn)
+{
+    tx_.held = OutputPower::On;
+    ASSERT_TRUE(set(OutputPower::On));
+    EXPECT_EQ(pin_.held, OutputPower::On);
+    EXPECT_EQ(bench_.chip.logged(kLoggedPwrOn), 1);
+    EXPECT_EQ(power_.state(), OpticalState::On);
+}
+
+/// Powered but disabled, as a download leaves it: off unpowers it.
+// uses-cert: stamp GOLD 3D9F-DF52-75FD-446E
+TEST_F(Optical, APoweredButDisabledOutputIsSwitchedOff)
+{
+    pin_.held = OutputPower::On;
+    ASSERT_TRUE(set(OutputPower::Off));
+    EXPECT_EQ(pin_.held, OutputPower::Off);
+    EXPECT_EQ(power_.state(), OpticalState::Off);
+}
+
+// uses-cert: stamp GOLD 1A44-D0BE-1451-7D35
 TEST_F(Optical, AWriteThatDoesNotTakeIsTriedOnceMore)
 {
     tx_.ignored = 1;
+    pin_.ignored = 1;
     ASSERT_TRUE(set(OutputPower::On));
     EXPECT_EQ(bench_.chip.logged(kLoggedTxOn), kTxAttempts);
+    EXPECT_EQ(bench_.chip.logged(kLoggedPwrOn), kTxAttempts);
     EXPECT_EQ(power_.state(), OpticalState::On);
 }
 
@@ -183,6 +236,39 @@ TEST_F(Optical, TwoReadbacksThatDisagreeLeaveItUnknownAndMuted)
     EXPECT_EQ(bench_.chip.logged(kLoggedTxOn), kTxAttempts);
     EXPECT_EQ(power_.state(), OpticalState::Unknown);
     EXPECT_TRUE(onlyMuteClosed());
+}
+
+/// A pin that does not confirm is never followed by the enable.
+// uses-cert: stamp GOLD 9365-CEF3-34E8-812C
+TEST_F(Optical, APinThatDoesNotConfirmIsUnknownAndNeverEnabled)
+{
+    pin_.ignored = kTxAttempts;
+    EXPECT_EQ(set(OutputPower::On).error(), DspError::ReadbackMismatch);
+    EXPECT_EQ(bench_.chip.logged(kLoggedPwrOn), kTxAttempts);
+    EXPECT_EQ(bench_.chip.logged(kLoggedTxOn), 0);
+    EXPECT_EQ(power_.state(), OpticalState::Unknown);
+    EXPECT_TRUE(onlyMuteClosed());
+}
+
+// uses-cert: stamp GOLD 2429-DAFC-51D0-321F
+TEST_F(Optical, APinThatStaysPoweredLeavesItUnknown)
+{
+    hold(OutputPower::On);
+    pin_.ignored = kTxAttempts;
+    EXPECT_EQ(set(OutputPower::Off).error(), DspError::ReadbackMismatch);
+    EXPECT_EQ(tx_.held, OutputPower::Off);
+    EXPECT_EQ(power_.state(), OpticalState::Unknown);
+}
+
+/// Off still lets the pin fall when the enable cannot be written.
+// uses-cert: stamp GOLD E5EC-2CD5-0E63-6654
+TEST_F(Optical, OffUnpowersEvenWhenTheEnableFails)
+{
+    hold(OutputPower::On);
+    tx_.failWrite = true;
+    EXPECT_EQ(set(OutputPower::Off).error(), DspError::Spi);
+    EXPECT_EQ(pin_.held, OutputPower::Off);
+    EXPECT_EQ(power_.state(), OpticalState::Unknown);
 }
 
 // uses-cert: stamp GOLD 1CCB-BFC7-4562-9CF6
@@ -216,49 +302,65 @@ TEST_F(Optical, TheOtherOutputsHaveNoPowerToSwitch)
     EXPECT_TRUE(bench_.chip.log.empty());
 }
 
-// uses-cert: stamp GOLD 3B4D-28DA-D4FD-5C38
-TEST_F(Optical, AfterADownloadOffIsWrittenEvenIfItReadsOff)
+/// The download powers the transmitter: both registers are written off.
+// uses-cert: stamp GOLD CA3B-5B7B-463B-6E39
+TEST_F(Optical, AfterADownloadBothAreWrittenOffEvenIfTheyReadOff)
 {
     bench_.conditions.why = ToslinkRefusal::Download;
     ASSERT_TRUE(power_.afterDownload());
     EXPECT_EQ(touches(), (std::vector<std::string>{kLoggedMuteWait,
-        kLoggedTxOff, kLoggedTxRead}));
+        kLoggedTxOff, kLoggedTxRead, kLoggedPwrOff, kLoggedPwrRead}));
     EXPECT_TRUE(onlyMuteClosed());
     EXPECT_EQ(power_.state(), OpticalState::Off);
 }
 
-// uses-cert: stamp GOLD 9D77-08C1-663C-631A
+// uses-cert: stamp GOLD 09FD-E01E-86DE-960B
 TEST_F(Optical, AfterADownloadADeafRegisterIsUnknownAndMuted)
 {
-    tx_.held = OutputPower::On;
+    hold(OutputPower::On);
     tx_.ignored = kTxAttempts;
     EXPECT_EQ(power_.afterDownload().error(), DspError::ReadbackMismatch);
+    EXPECT_EQ(pin_.held, OutputPower::Off);
     EXPECT_EQ(power_.state(), OpticalState::Unknown);
     EXPECT_TRUE(onlyMuteClosed());
 }
 
-// uses-cert: stamp GOLD 003B-B04F-BF4D-2897
+// uses-cert: stamp GOLD A185-097C-882A-2336
+TEST_F(Optical, AfterADownloadADeafPinIsUnknownAndMuted)
+{
+    hold(OutputPower::On);
+    pin_.ignored = kTxAttempts;
+    EXPECT_EQ(power_.afterDownload().error(), DspError::ReadbackMismatch);
+    EXPECT_EQ(tx_.held, OutputPower::Off);
+    EXPECT_EQ(power_.state(), OpticalState::Unknown);
+    EXPECT_TRUE(onlyMuteClosed());
+}
+
+// uses-cert: stamp GOLD A4C2-C251-659A-468C
 TEST_F(Optical, AfterADownloadAFailedMuteStillDisables)
 {
-    tx_.held = OutputPower::On;
+    hold(OutputPower::On);
     bench_.chip.bus.failOnCall(1);
     EXPECT_EQ(power_.afterDownload().error(), DspError::Spi);
     EXPECT_EQ(tx_.held, OutputPower::Off);
+    EXPECT_EQ(pin_.held, OutputPower::Off);
     EXPECT_EQ(power_.state(), OpticalState::Off);
 }
 
-// uses-cert: stamp GOLD F5F3-66BB-9BD4-5A2B
-TEST_F(Optical, AMuteThatFailsKeepsTheRegisterAsItWas)
+// uses-cert: stamp GOLD D1A9-DC5A-9032-7538
+TEST_F(Optical, AMuteThatFailsKeepsTheRegistersAsTheyWere)
 {
     bench_.chip.bus.failOnCall(1);
     EXPECT_EQ(set(OutputPower::On).error(), DspError::Spi);
     EXPECT_EQ(bench_.chip.logged(kLoggedTxOn), 0);
+    EXPECT_EQ(bench_.chip.logged(kLoggedPwrOn), 0);
     bench_.chip.bus.failOnCall(kTxMuteWrites);
     EXPECT_FALSE(set(OutputPower::Off));
     EXPECT_EQ(bench_.chip.logged(kLoggedTxOff), 0);
+    EXPECT_EQ(bench_.chip.logged(kLoggedPwrOff), 0);
 }
 
-// uses-cert: stamp GOLD F240-ECD3-9DAC-E557
+// uses-cert: stamp GOLD ED1E-C118-FBC2-6AF2
 TEST_F(Optical, ARegisterThatCannotBeReadOrWrittenIsUnknown)
 {
     tx_.failWrite = true;
@@ -269,9 +371,13 @@ TEST_F(Optical, ARegisterThatCannotBeReadOrWrittenIsUnknown)
     tx_.failRead = true;
     EXPECT_EQ(set(OutputPower::Off).error(), DspError::Spi);
     EXPECT_EQ(power_.state(), OpticalState::Unknown);
+    tx_.failRead = false;
+    pin_.failRead = true;
+    EXPECT_EQ(set(OutputPower::On).error(), DspError::Spi);
+    EXPECT_EQ(power_.state(), OpticalState::Unknown);
 }
 
-// uses-cert: stamp GOLD 56E7-33FB-2F95-0845
+// uses-cert: stamp GOLD B8A9-0280-C004-E173
 TEST_F(Optical, TheStepsOfASceneOpenTheMuteLast)
 {
     dsp::mixer::InputStripWriter inputs{
@@ -285,6 +391,7 @@ TEST_F(Optical, TheStepsOfASceneOpenTheMuteLast)
     const auto on = off.withOutput(MixerOutput::Toslink, strip).value();
     ASSERT_TRUE(player.play(off, flatSteps(off, on)));
     EXPECT_EQ(tx_.held, OutputPower::On);
+    EXPECT_EQ(pin_.held, OutputPower::On);
     EXPECT_EQ(bench_.chip.loaded().back(),
               (Loaded{mute_.right, kWordPassing}));
 }
