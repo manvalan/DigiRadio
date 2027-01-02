@@ -5744,6 +5744,124 @@ sites:
   targets:
   - non-virtual thunk to radio::ScanBox::report() const
   note: 'PR 368 (Q12, CrystalJobProposal): sources_.scans is a radio::IScanSource, whose only implementation is radio::ScanBox (through its thunk); the findings and the settings are concrete classes; reviewed by hand'
+- caller: usb_shell::UsbTask::entry(void*)
+  targets:
+  - boot_shell::IdfTaskApi::suspendCurrent()
+  note: 'the task seam of the USB task: base.link.tasks, the IdfTaskApi of the board'
+- caller: usb_shell::UsbTask::run()
+  targets:
+  - boot_shell::PermanentRun::keepRunning() const
+  - usb::UsbUpkeep::tick(core::Point<core::ms, core::BootOrigin>)
+  - boot_shell::ClockAdapter::now() const
+  - boot_shell::DelayAdapter::wait(core::Quantity<core::ms>)
+  note: 'UsbTaskParts of UsbSide: the upkeep, the clock and the delay of the link, supervision.run'
+- caller: tud_mount_cb
+  targets: []
+  note: 'esp_tinyusb event_cb: none, TinyUsbLink installs with no event callback (configOf)'
+- caller: tud_umount_cb
+  targets: []
+  note: 'esp_tinyusb event_cb: none, TinyUsbLink installs with no event callback (configOf)'
+- caller: tud_suspend_cb
+  targets: []
+  note: 'esp_tinyusb event_cb: none, TinyUsbLink installs with no event callback (configOf)'
+- caller: tud_resume_cb
+  targets: []
+  note: 'esp_tinyusb event_cb: none, TinyUsbLink installs with no event callback (configOf)'
+- caller: tud_rhport_init
+  targets:
+  - cdcd_init
+  note: 'TinyUSB class drivers: only CDC is built (CFG_TUD_CDC 1, the other classes 0); usbd_app_driver_get_cb is the weak one, no application driver'
+- caller: configuration_reset
+  targets:
+  - cdcd_reset
+  note: 'TinyUSB class drivers: only CDC is built'
+- caller: process_set_config
+  targets:
+  - cdcd_open
+  note: 'TinyUSB class drivers: only CDC is built'
+- caller: invoke_class_control
+  targets:
+  - cdcd_control_xfer_cb
+  note: 'TinyUSB class drivers: only CDC is built'
+- caller: usbd_control_xfer_cb
+  targets:
+  - cdcd_control_xfer_cb
+  - tud_vendor_control_xfer_cb
+  note: 'ctrl_xfer.complete_cb of usbd.c: the control callback of the CDC driver or the weak vendor one (process_test_mode_cb is not in the ELF: no test mode)'
+- caller: tud_task_ext
+  targets:
+  - cdcd_xfer_cb
+  - dma_setup_recover
+  note: 'driver->xfer_cb of the only class driver (CDC); func_call: usbd_defer_func is called only by dcd_dwc2.c with dma_setup_recover (msc and nrf5x not built)'
+- caller: usb::UsbUpkeep::tick(core::Point<core::ms, core::BootOrigin>)
+  targets:
+  - usb::QuietDownload::enter()
+  note: 'DownloadParts::exit of UsbSide: the quiet sequence of the download'
+- caller: usb::LinkKeeper::apply(usb::AttachAction)
+  targets:
+  - usb_shell::TinyUsbLink::install()
+  - usb_shell::TinyUsbLink::connect()
+  - usb_shell::TinyUsbLink::disconnect()
+  note: 'the only IUsbLink of the firmware: TinyUsbLink'
+- caller: usb::LinkKeeper::speed() const
+  targets:
+  - usb_shell::TinyUsbLink::speed() const
+  note: 'the only IUsbLink of the firmware: TinyUsbLink'
+- caller: usb::LinkKeeper::stateHeld() const
+  targets:
+  - usb_shell::TinyUsbLink::mounted() const
+  note: 'the only IUsbLink of the firmware: TinyUsbLink'
+- caller: usb::LinkKeeper::leave()
+  targets:
+  - usb_shell::TinyUsbLink::disconnect()
+  - usb_shell::TinyUsbLink::uninstall()
+  - boot_shell::DelayAdapter::wait(core::Quantity<core::ms>)
+  note: TinyUsbLink and the delay of the link (UsbLinkSide)
+- caller: tud_cdc_rx_cb
+  targets:
+  - usb_shell::CdcCallbacks::onReceive(int, cdcacm_event_t*)
+  note: callback_rx of the only CDC port, set by TinyUsbLink (serialOf)
+- caller: tud_cdc_line_state_cb
+  targets:
+  - usb_shell::CdcCallbacks::onLines(int, cdcacm_event_t*)
+  note: callback_line_state_changed of the only CDC port, set by TinyUsbLink (serialOf)
+- caller: tud_cdc_rx_wanted_cb
+  targets: []
+  note: 'callback_rx_wanted_char: none set (serialOf)'
+- caller: tud_cdc_line_coding_cb
+  targets: []
+  note: 'callback_line_coding_changed: none set (serialOf)'
+- caller: usb::QuietDownload::enter()
+  targets:
+  - composition::LateRestartQuiet::mute()
+  - composition::LateRestartQuiet::analogOff()
+  - usb_shell::RomDownloadReboot::enter()
+  note: 'QuietDownloadParts of UsbSide: the quiet of the restarts (confirmation.gate.fallback.quiet) and the ROM download'
+- caller: tud_deinit
+  targets:
+  - cdcd_deinit
+  note: 'TinyUSB class drivers: only CDC is built'
+- caller: usb::SerialSession::answer(usb::LineCommand)
+  targets:
+  - usb_shell::CdcSerialOut::writeLine(std::basic_string_view<char, std::char_traits<char> >)
+  note: 'SerialParts::out of UsbSide: the CDC port'
+- caller: usb::DownloadRequest::request()
+  targets:
+  - usb::BusyFlashGate::mayEnter() const
+  - usb::DeferredDownload::enter()
+  note: 'the only DownloadRequest of the firmware, in the SerialSession of UsbSide: the busy flash gate and the deferred download'
+- caller: usb_shell::CdcCallbacks::onLines(int, cdcacm_event_t*)
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  note: 'CdcBinding::clock of UsbSide: the clock of the link'
+- caller: composition::LateRestartQuiet::mute()
+  targets:
+  - dsp_ports::MuteAdapter::mute()
+  note: 'the mute attached by startServices: services.audio.dsp.exchange.sources.mute'
+- caller: usb::BusyFlashGate::mayEnter() const
+  targets:
+  - recovery_shell::FlashBusyState::inProgress() const
+  note: 'the busy state of UsbSide: base.roaming.guard.busy'
 task_sites:
   console_log:
   - caller: _write_r
@@ -5813,6 +5931,11 @@ task_sites:
     - svc::SleepRunner::tick(core::Point<core::ms, core::BootOrigin>)
     - composition::MdnsPeriodic::tick(core::Point<core::ms, core::BootOrigin>)
     - recovery_shell::RecoveryPeriodic::tick(core::Point<core::ms, core::BootOrigin>)
+  TinyUSB:
+  - caller: __d_vfprintf
+    targets:
+    - __file_str_put
+    note: 'the TinyUSB task prints only with snprintf (the serial number of the descriptors): a string stream; its logs go through vprintf, measured as console_log'
 cuts:
 - callee: esp_log
   caller: esp_cache_get_alignment

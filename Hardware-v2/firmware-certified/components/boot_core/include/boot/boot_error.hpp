@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB66-5132-E9BE-4614
+// uses-cert: stamp-file GOLD BA22-9D15-4A6A-D3FC
 /// @file
 /// Reasons why a command of the boot path fails.
 #pragma once
@@ -23,7 +23,9 @@ enum class BootError {
     RoamFailed,
     NetworkStackFailed,
     /// The installer is rewriting the safe slot: it cannot be chosen now.
-    SafeSlotBusy
+    SafeSlotBusy,
+    /// The radio refused the sleep asked of the station.
+    PowerSaveFailed
 };
 
 }  // namespace boot

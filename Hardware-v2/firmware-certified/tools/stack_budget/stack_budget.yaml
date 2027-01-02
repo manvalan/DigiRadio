@@ -56,6 +56,22 @@ tasks:
       file: components/dsp_shell/include/dsp_shell/dsp_task_constants.hpp
       constant: kDspTaskStack
 
+  # The USB on OTG (elementi/usb-otg.md): our round of the cable, the
+  # health card and the ROM download, and the TinyUSB task of esp_tinyusb,
+  # on which our serial callbacks run (its stack is our constant).
+  - name: usb
+    roots:
+      - "usb_shell::UsbTask::entry(void*)"
+    stack:
+      file: components/usb_shell/include/usb_shell/usb_shell_constants.hpp
+      constant: kUsbTaskStackBytes
+  - name: TinyUSB
+    roots:
+      - "tinyusb_device_task"
+    stack:
+      file: components/usb_shell/include/usb_shell/usb_shell_constants.hpp
+      constant: kTinyUsbTaskStackBytes
+
 # Summaries are measured first, each with its own entries under
 # task_sites, and their depth becomes the declared size of their root for
 # the tasks. console_log: a log line goes to stdout, a bufio over the

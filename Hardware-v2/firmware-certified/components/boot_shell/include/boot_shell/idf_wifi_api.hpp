@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E435-B7EF-6608-733C
+// uses-cert: stamp-file GOLD 231E-F676-0780-B629
 /// @file
 /// ESP-IDF implementation of the Wi-Fi station seam. Compiled for the target
 /// only.
@@ -8,14 +8,16 @@
 #include <string>
 #include <string_view>
 
+#include "boot/station_power_save.hpp"
 #include "boot_shell/esp_wifi_api.hpp"
+#include "boot_shell/idf_station_power_save.hpp"
 #include "esp_event.h"
 
 namespace boot_shell {
 
 /// Drives the ESP-IDF Wi-Fi station. The link is read by the caller, through
 /// the address; one event handler keeps why a link ended.
-// uses-cert: stamp GOLD 4C77-40D4-8243-E97A
+// uses-cert: stamp GOLD AA8E-7106-F55F-68F8
 class IdfWifiApi final : public IEspWifiApi {
 public:
     /// Creates the station interface and starts the station mode, keeping
@@ -39,6 +41,9 @@ public:
     /// Dotted IPv4 address of the station; empty when it has none.
     [[nodiscard]] std::string ipAddress() const override;
 
+    /// The sleep of the station, asked now and kept for its start.
+    [[nodiscard]] boot::IStationPowerSave& powerSave() noexcept;
+
 private:
     /// Registers the handler once.
     [[nodiscard]] EspResult<void> listen();
@@ -48,6 +53,7 @@ private:
 
     boot::JoinFailureLatch failure_;
     esp_event_handler_instance_t listener_{nullptr};
+    IdfStationPowerSave sleep_;
 };
 
 }  // namespace boot_shell
