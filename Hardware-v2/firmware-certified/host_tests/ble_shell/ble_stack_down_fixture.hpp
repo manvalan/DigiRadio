@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F9E-B925-C4C4-D333
+// uses-cert: stamp-file GOLD BD68-A04D-3C1C-ECD7
 /// @file
 /// The maintenance service over the real link, router and endpoints, with the
 /// network stack being retried.
@@ -12,6 +12,7 @@
 #include "../instant_at.hpp"
 #include "ble_maint/ble_constants.hpp"
 #include "ble_maint/ble_service.hpp"
+#include "ble_maint/sampled_ble_window.hpp"
 #include "ble_maint/compact_status_endpoint.hpp"
 #include "ble_maint/wifi_set_endpoint.hpp"
 #include "ble_shell/protocomm_link.hpp"
@@ -140,18 +141,31 @@ struct Seam {
 };
 
 /// What the service works with besides the store and the link.
-// uses-cert: stamp GOLD 5BC3-E2B2-85F5-4E9F
+// uses-cert: stamp GOLD C1B7-CE4C-FD09-F321
 struct ServiceSurroundings {
+    /// The window reads the sessions of the gate, which must outlive it; the
+    /// boot is at zero.
+    // uses-cert: stamp GOLD 791C-9E96-698B-385D
+    explicit ServiceSurroundings(const ble_maint::SessionGate& gate)
+        : window(ble_maint::BleWindowSources{wifi, gate, cell},
+                 test_time::at(core::Delay<core::ms>{0}))
+    {
+    }
+
     /// The Wi-Fi link, down.
     ble_maint_test::FakeLink wifi;
     /// State published for health.
     boot::BleStatusCell status;
     /// Health member of the record.
     ble_maint::RecordHealthSection record;
+    /// The window as published.
+    ble_maint::BleWindowCell cell;
+    /// The window of the service, over the link.
+    ble_maint::SampledBleWindow window;
 };
 
 /// Fixture: service, link, router and endpoints with a password stored.
-// uses-cert: stamp GOLD 4462-3D87-249F-7114
+// uses-cert: stamp GOLD 8632-60CF-2AB4-569A
 class StackDownFixture : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 917E-EFCB-8DC1-56EF
@@ -187,9 +201,9 @@ protected:
     Seam seam_;
     ble_maint::SessionGate gate_{rig_.guard, rig_.time.clock};
     ble_shell::ProtocommLink link_{seam_.api, board_.router, gate_};
-    ServiceSurroundings around_;
+    ServiceSurroundings around_{gate_};
     ble_maint::BleService service_{ble_maint::BleServiceParts{
-        rig_.store, link_, around_.wifi, gate_, around_.status,
+        rig_.store, link_, around_.window, gate_, around_.status,
         around_.record}};
 };
 

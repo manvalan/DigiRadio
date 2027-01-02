@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E589-80D5-2144-B739
+// uses-cert: stamp-file GOLD ED7B-C3A8-6438-58A1
 /// @file
 /// protocomm and NimBLE behind the seam: the endpoint handler, the session
 /// events and the configuration of the BLE side.
@@ -75,14 +75,16 @@ esp_err_t runCommand(
 }
 
 /// Called on the event loop when a secure session ends its setup: a wrong
-/// password counts as a failure, a good one clears the failures.
-// uses-cert: stamp GOLD 28A7-DF24-18A0-1D53
+/// password counts as a failure, a good one clears the failures and starts
+/// the session. A connection that begins or ends has no session yet.
+// uses-cert: stamp GOLD 030B-9DD6-26CA-5D85
 void onSessionEvent(void* arg, esp_event_base_t base, int32_t id, void* data)
 {
-    static_cast<void>(base);
     static_cast<void>(data);
     auto* gate = static_cast<ble_maint::SessionGate*>(arg);
-    if (id == PROTOCOMM_SECURITY_SESSION_CREDENTIALS_MISMATCH) {
+    if (base == PROTOCOMM_TRANSPORT_BLE_EVENT) {
+        gate->connectionChanged();
+    } else if (id == PROTOCOMM_SECURITY_SESSION_CREDENTIALS_MISMATCH) {
         gate->failed();
     } else if (id == PROTOCOMM_SECURITY_SESSION_SETUP_OK) {
         gate->succeeded();
@@ -176,20 +178,35 @@ StepResult IdfProtocommApi::addEndpoint(const char* name,
     return stepOf(protocomm_add_endpoint(pc_, name, runCommand, &binding));
 }
 
-// uses-cert: stamp GOLD FE11-3EAD-6E9C-3A65
+// uses-cert: stamp GOLD BE04-7B12-94D6-813A
 StepResult IdfProtocommApi::registerSessionHandler(
     ble_maint::SessionGate& gate)
 {
-    return stepOf(esp_event_handler_register(PROTOCOMM_SECURITY_SESSION_EVENT,
-                                             ESP_EVENT_ANY_ID, onSessionEvent,
-                                             &gate));
+    const StepResult session = stepOf(
+        esp_event_handler_register(PROTOCOMM_SECURITY_SESSION_EVENT,
+                                   ESP_EVENT_ANY_ID, onSessionEvent, &gate));
+    if (session != StepResult::Done) {
+        return session;
+    }
+    const StepResult transport = stepOf(
+        esp_event_handler_register(PROTOCOMM_TRANSPORT_BLE_EVENT,
+                                   ESP_EVENT_ANY_ID, onSessionEvent, &gate));
+    if (transport != StepResult::Done) {
+        static_cast<void>(esp_event_handler_unregister(
+            PROTOCOMM_SECURITY_SESSION_EVENT, ESP_EVENT_ANY_ID,
+            onSessionEvent));
+    }
+    return transport;
 }
 
-// uses-cert: stamp GOLD DF1B-B0E0-4916-ED24
+// uses-cert: stamp GOLD 5CEA-4160-8ADB-AC52
 StepResult IdfProtocommApi::unregisterSessionHandler()
 {
-    return stepOf(esp_event_handler_unregister(
+    const StepResult transport = stepOf(esp_event_handler_unregister(
+        PROTOCOMM_TRANSPORT_BLE_EVENT, ESP_EVENT_ANY_ID, onSessionEvent));
+    const StepResult session = stepOf(esp_event_handler_unregister(
         PROTOCOMM_SECURITY_SESSION_EVENT, ESP_EVENT_ANY_ID, onSessionEvent));
+    return transport == StepResult::Done ? session : transport;
 }
 
 // uses-cert: stamp GOLD 3D57-C135-AB6C-4465

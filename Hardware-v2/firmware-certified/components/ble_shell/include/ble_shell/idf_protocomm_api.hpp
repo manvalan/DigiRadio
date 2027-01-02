@@ -14,7 +14,7 @@
 namespace ble_shell {
 
 /// Translates each call of the seam into the one of ESP-IDF.
-// uses-cert: stamp GOLD C9A6-1985-DC5C-F764
+// uses-cert: stamp GOLD B36A-62AC-A910-3CCD
 class IdfProtocommApi final : public IProtocommApi {
 public:
     /// Has no instance yet.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3315-462E-7A85-B1B0
+// uses-cert: stamp-file GOLD A8F4-0482-AC97-18C5
 /// @file
 /// Host tests of the session gate: failed sessions make the next ones wait.
 
@@ -63,4 +63,43 @@ TEST_F(GateFixture, ASuccessfulSessionClearsTheFailures)
     gate_.succeeded();
 
     EXPECT_EQ(gate_.admit(), SessionVerdict::Admit);
+}
+
+/// No session runs before a password is accepted.
+// uses-cert: stamp GOLD 91B4-A0B6-EDA9-F872
+TEST_F(GateFixture, NoSessionRunsAtFirst)
+{
+    EXPECT_EQ(gate_.session(), ble_maint::SessionState::None);
+}
+
+/// An accepted password starts a session; the end of its connection ends it.
+// uses-cert: stamp GOLD DB20-31E6-B5D4-8A67
+TEST_F(GateFixture, AGoodPasswordStartsASessionUntilTheConnectionEnds)
+{
+    gate_.succeeded();
+    EXPECT_EQ(gate_.session(), ble_maint::SessionState::Active);
+
+    gate_.connectionChanged();
+    EXPECT_EQ(gate_.session(), ble_maint::SessionState::None);
+}
+
+/// A wrong password ends the session: only a proved password keeps one.
+// uses-cert: stamp GOLD 9B99-613A-0516-8E36
+TEST_F(GateFixture, AWrongPasswordEndsTheSession)
+{
+    gate_.succeeded();
+    gate_.failed();
+
+    EXPECT_EQ(gate_.session(), ble_maint::SessionState::None);
+}
+
+/// A connection that never proves the password is never a session, however
+/// many times it connects.
+// uses-cert: stamp GOLD 1E27-3C09-D618-268B
+TEST_F(GateFixture, AConnectionWithoutThePasswordIsNoSession)
+{
+    gate_.connectionChanged();
+    gate_.connectionChanged();
+
+    EXPECT_EQ(gate_.session(), ble_maint::SessionState::None);
 }

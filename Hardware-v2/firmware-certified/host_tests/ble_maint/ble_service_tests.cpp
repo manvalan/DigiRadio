@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD 60CE-7919-8E5B-EC74
+// uses-cert: stamp-file GOLD 25B0-3D56-E3E6-C767
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
-/// stored password, the advertising follows the Wi-Fi link, and failed
+/// stored password, the advertising follows the window, and failed
 /// sessions make the next ones wait.
 
 #include <cstddef>
@@ -9,6 +9,7 @@
 
 #include <gtest/gtest.h>
 
+#include "ble_maint/ble_window_constants.hpp"
 #include "ble_service_fixture.hpp"
 #include "password_test_constants.hpp"
 
@@ -39,13 +40,13 @@ TEST_F(ServiceFixture, BadRecordsKeepTheBleOffWithTheirReason)
     EXPECT_EQ(transportLog_.starts, 0U);
 }
 
-/// With a password, the transport starts once and advertises slowly while
-/// the Wi-Fi link is up.
-// uses-cert: stamp GOLD 02AB-3939-601D-1760
-TEST_F(ServiceFixture, PasswordStartsTheTransportSlowWhileWifiIsUp)
+/// With a password, the transport starts once and advertises fast in the
+/// window after the boot, even with the Wi-Fi link up.
+// uses-cert: stamp GOLD AB73-6DFC-8680-B115
+TEST_F(ServiceFixture, PasswordStartsTheTransportFastAfterTheBoot)
 {
     rig_.installPassword(kPassword);
-    link_.bringUp();
+    windows_.link.bringUp();
 
     service_.tick(at(Delay{0}));
     service_.tick(at(Delay{1}));
@@ -53,26 +54,8 @@ TEST_F(ServiceFixture, PasswordStartsTheTransportSlowWhileWifiIsUp)
     EXPECT_EQ(service_.state(), BleState::Running);
     EXPECT_EQ(transportLog_.starts, 1U);
     ASSERT_EQ(transportLog_.advertised.size(), 1U);
-    EXPECT_EQ(transportLog_.advertised.front().mode, AdvertisingMode::Slow);
+    EXPECT_EQ(transportLog_.advertised.front().mode, AdvertisingMode::Fast);
     EXPECT_EQ(transportLog_.advertised.front().interval,
-              ble_maint::kAdvSlowInterval);
-}
-
-/// When the Wi-Fi link goes down the advertising becomes fast, and it is
-/// asked only when the mode changes.
-// uses-cert: stamp GOLD 7E99-524B-130B-9E67
-TEST_F(ServiceFixture, TheAdvertisingFollowsTheWifiLink)
-{
-    rig_.installPassword(kPassword);
-    link_.bringUp();
-    service_.tick(at(Delay{0}));
-    link_.takeDown();
-    service_.tick(at(Delay{1}));
-    service_.tick(at(Delay{2}));
-
-    ASSERT_EQ(transportLog_.advertised.size(), 2U);
-    EXPECT_EQ(transportLog_.advertised.back().mode, AdvertisingMode::Fast);
-    EXPECT_EQ(transportLog_.advertised.back().interval,
               ble_maint::kAdvFastInterval);
 }
 
@@ -137,11 +120,11 @@ TEST_F(ServiceFixture, ChangingThePasswordRestartsTheTransport)
 
 /// While a wait is running the advertising is switched off, so that no new
 /// session can be started; it comes back when the wait is over.
-// uses-cert: stamp GOLD 5FCC-24F1-50BE-424C
+// uses-cert: stamp GOLD B7E1-6EFC-FDC8-8746
 TEST_F(ServiceFixture, TheAdvertisingStopsWhileAWaitRuns)
 {
     rig_.installPassword(kPassword);
-    link_.bringUp();
+    windows_.link.bringUp();
     service_.tick(at(Delay{0}));
     for (std::size_t index = 0; index < ble_maint::kBleFailuresBeforeWait;
          ++index) {
@@ -154,7 +137,7 @@ TEST_F(ServiceFixture, TheAdvertisingStopsWhileAWaitRuns)
     rig_.time.clock.setUptime(ble_maint::kBleBaseWait);
     service_.tick(at(Delay{2}));
 
-    EXPECT_EQ(transportLog_.advertised.back().mode, AdvertisingMode::Slow);
+    EXPECT_EQ(transportLog_.advertised.back().mode, AdvertisingMode::Fast);
     EXPECT_EQ(observed_.status.get(), boot::BleStatus::Running);
 }
 
@@ -410,12 +393,12 @@ TEST_F(ServiceFixture, RepeatedAdvertiseFailuresWaitLongerToo)
 }
 
 /// Once the BLE advertises again, the next failure waits the first wait.
-// uses-cert: stamp GOLD E49E-6783-AA25-2A00
+// uses-cert: stamp GOLD CDBF-B3FD-3A00-F311
 TEST_F(ServiceFixture, ARecoveredBleStartsFromTheFirstWaitAgain)
 {
     const Delay first = ble_maint_test::kApprovedRetryWaits.front();
     rig_.installPassword(kPassword);
-    link_.bringUp();
+    windows_.link.bringUp();
     transport_.failToAdvertise();
     service_.tick(at(Delay{0}));
     expectAttemptAfter(Delay{0}, first);
@@ -425,9 +408,11 @@ TEST_F(ServiceFixture, ARecoveredBleStartsFromTheFirstWaitAgain)
     ASSERT_EQ(service_.state(), BleState::Running);
     EXPECT_EQ(observed_.status.stackFailuresInARow(), 0U);
     transport_.failToAdvertise();
-    link_.takeDown();
-    const Delay lost = first * 2 * 2;
-
+    service_.tick(at(ble_maint::kBleBootWindow));
+    windows_.link.takeDown();
+    service_.tick(at(ble_maint::kBleBootWindow + Delay{1}));
+    const Delay lost =
+        ble_maint::kBleBootWindow + Delay{1} + ble_maint::kBleOpenAfterDown;
     service_.tick(at(lost));
 
     ASSERT_EQ(service_.state(), BleState::TransportFailed);
@@ -488,11 +473,11 @@ TEST_F(ServiceFixture, TheNewsOfANewerRecordLastsUntilTheRecordIsRead)
 
 /// A network that stays out of reach for a quarter of an hour leaves the BLE
 /// advertising, fast, and never stops it.
-// uses-cert: stamp GOLD 1C79-F989-545D-ABF0
+// uses-cert: stamp GOLD C23D-9450-2450-BD8D
 TEST_F(ServiceFixture, TheBleStaysAdvertisedWhileThereIsNoNetwork)
 {
     rig_.installPassword(kPassword);
-    link_.takeDown();
+    windows_.link.takeDown();
     for (Delay now{0}; now <= ble_maint_test::kQuarterOfAnHour;
          now = now + ble_maint::kBleRecheck) {
         service_.tick(at(now));

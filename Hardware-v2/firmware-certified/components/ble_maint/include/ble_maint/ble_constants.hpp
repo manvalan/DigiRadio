@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD51-3126-C09D-0911
+// uses-cert: stamp-file GOLD DB60-4056-8389-19C9
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
@@ -149,11 +149,7 @@ constexpr std::uint32_t kBleMissesBeforeClose = 2;
 /// Advertising interval when the channel is off: it does not advertise.
 constexpr core::Delay<core::ms> kAdvOffInterval{0};
 
-/// Advertising interval while Wi-Fi is up. The value is to be confirmed in
-/// Verifica for the radio coexistence with Wi-Fi.
-constexpr core::Delay<core::ms> kAdvSlowInterval{1000};
-
-/// Advertising interval while Wi-Fi is down, so that a phone finds the
+/// Advertising interval while the window is open, so that a phone finds the
 /// device quickly. The value is to be confirmed in Verifica for the radio
 /// coexistence with Wi-Fi.
 constexpr core::Delay<core::ms> kAdvFastInterval{100};
