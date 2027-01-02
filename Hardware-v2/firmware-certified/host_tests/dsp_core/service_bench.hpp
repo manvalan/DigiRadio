@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8855-A94C-7495-1F0E
+// uses-cert: stamp-file GOLD 1941-DA81-AE80-4E13
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -155,18 +155,36 @@ struct SoundBench {
     dsp::SoundRestoringSetup startup{compressor, features, mixing.scenes};
 };
 
-/// The origin of the program on the chip, which outlives the service.
-// uses-cert: stamp GOLD CAD9-F8DC-B59F-4266
+/// The setup the service runs after a download: the one of the sound bench
+/// unless a test puts the whole start of the firmware in front of it.
+// uses-cert: stamp GOLD 8F18-66AA-BF45-1CDF
+struct ChosenSetup final : dsp::IProgramSetup {
+    /// Runs the chosen setup.
+    // uses-cert: stamp GOLD 0011-7F85-BB72-A286
+    std::expected<void, dsp::DspError> apply() override
+    {
+        return chosen->apply();
+    }
+
+    /// The setup that runs, set before the first download.
+    dsp::IProgramSetup* chosen{nullptr};
+};
+
+/// The origin of the program on the chip and the setup run after each
+/// download, which outlive the service.
+// uses-cert: stamp GOLD 89EA-69E7-82A8-630C
 struct OriginBench {
     /// Told by each finished download, or by a test that plays the bridge.
     dsp::ProgramOriginTracker origin;
+    /// What the service runs after a download.
+    ChosenSetup start;
 };
 
 /// The service with the real boot and loader, over an image.
-// uses-cert: stamp GOLD C28C-E9EE-E935-DB7E
+// uses-cert: stamp GOLD 9C21-7239-16C4-5595
 struct Bench : OriginBench {
     /// A chip that answers as a healthy one.
-    // uses-cert: stamp GOLD 1556-43CF-5FFB-3156
+    // uses-cert: stamp GOLD AB0F-952C-FAEA-FC62
     explicit Bench(Buffer source = committedImage())
         : bytes(std::move(source))
     {
@@ -175,6 +193,7 @@ struct Bench : OriginBench {
         serve(dsp::test::kSerialByte50Address,
               dsp::test::kExportSerialByte);
         board.delay.watch(service);
+        start.chosen = &sound.startup;
     }
 
     /// One step of the service at the time of the clock.
@@ -211,7 +230,7 @@ struct Bench : OriginBench {
     /// The service under test.
     dsp::DspService service{{board.power, parts.boot, parts.loader, image,
                              options, parts.registers, parts.pins},
-                            parts.probe, {origin, sound.startup}};
+                            parts.probe, {origin, start}};
 };
 
 }  // namespace dsp::test

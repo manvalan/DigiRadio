@@ -17,6 +17,10 @@
 # notes say why the targets are the complete set. Regenerate the candidate
 # ELF and run the check after any change to interfaces or callbacks.
 sites:
+- caller: auto std::expected<unsigned short, dsp::DspError>::and_then<std::expected<unsigned short, dsp::DspError> (&)(unsigned short)>(std::expected<unsigned short, dsp::DspError> (&)(unsigned short)) &&
+  targets:
+  - dsp::mixer::(anonymous namespace)::realWord(unsigned short)
+  note: 'reviewed by hand: the only callers are ToslinkPinRegister::read and write, which pass realWord'
 - caller: analog_views::AnalogGateView::analogOn() const
   targets:
   - boot_shell::ClockAdapter::now() const
@@ -1387,21 +1391,33 @@ sites:
   - dsp::SoundRestoringSetup::apply()
   - dsp::StripStartSetup::apply()
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: dsp::mixer::ToslinkPower::put(dsp::mixer::OutputPower)
+- caller: std::expected<void, dsp::DspError> dsp::mixer::(anonymous namespace)::confirmed<dsp::mixer::IToslinkEnableRegister>(dsp::mixer::IToslinkEnableRegister&, dsp::mixer::OutputPower)
   targets:
   - dsp::mixer::ToslinkEnableRegister::write(dsp::mixer::OutputPower)
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+  note: 'reviewed by hand: the only implementation of the port in the firmware (main/audio_wiring.hpp composes it for ToslinkPower)'
+- caller: std::__invoke_result<dsp::mixer::(anonymous namespace)::confirmed<dsp::mixer::IToslinkEnableRegister>(dsp::mixer::IToslinkEnableRegister&, dsp::mixer::OutputPower)::{lambda()#1}>::type std::__invoke<dsp::mixer::(anonymous namespace)::confirmed<dsp::mixer::IToslinkEnableRegister>(dsp::mixer::IToslinkEnableRegister&, dsp::mixer::OutputPower)::{lambda()#1}>(dsp::mixer::IToslinkEnableRegister&&)
+  targets:
+  - dsp::mixer::ToslinkEnableRegister::read()
+  note: 'reviewed by hand: the only implementation of the port in the firmware (main/audio_wiring.hpp composes it for ToslinkPower)'
+- caller: std::expected<void, dsp::DspError> dsp::mixer::(anonymous namespace)::confirmed<dsp::mixer::IToslinkPinRegister>(dsp::mixer::IToslinkPinRegister&, dsp::mixer::OutputPower)
+  targets:
+  - dsp::mixer::ToslinkPinRegister::write(dsp::mixer::OutputPower)
+  note: 'reviewed by hand: the only implementation of the port in the firmware (main/audio_wiring.hpp composes it for ToslinkPower)'
+- caller: std::__invoke_result<dsp::mixer::(anonymous namespace)::confirmed<dsp::mixer::IToslinkPinRegister>(dsp::mixer::IToslinkPinRegister&, dsp::mixer::OutputPower)::{lambda()#1}>::type std::__invoke<dsp::mixer::(anonymous namespace)::confirmed<dsp::mixer::IToslinkPinRegister>(dsp::mixer::IToslinkPinRegister&, dsp::mixer::OutputPower)::{lambda()#1}>(dsp::mixer::IToslinkPinRegister&&)
+  targets:
+  - dsp::mixer::ToslinkPinRegister::read()
+  note: 'reviewed by hand: the only implementation of the port in the firmware (main/audio_wiring.hpp composes it for ToslinkPower)'
+- caller: dsp::mixer::(anonymous namespace)::bothRead(dsp::mixer::ToslinkPorts const&, dsp::mixer::OutputPower)
+  targets:
+  - dsp::mixer::ToslinkPinRegister::read()
+  note: 'reviewed by hand: the only implementation of the port in the firmware (main/audio_wiring.hpp composes it for ToslinkPower)'
+- caller: dsp::mixer::(anonymous namespace)::bothRead(dsp::mixer::ToslinkPorts const&, dsp::mixer::OutputPower)::{lambda(dsp::mixer::OutputPower)#1}::operator()(dsp::mixer::OutputPower) const
+  targets:
+  - dsp::mixer::ToslinkEnableRegister::read()
+  note: 'reviewed by hand: the only implementation of the port in the firmware (main/audio_wiring.hpp composes it for ToslinkPower)'
 - caller: dsp::mixer::ToslinkPower::set(dsp::MixerOutput, dsp::mixer::OutputPower)
   targets:
   - dsp::ChipToslinkConditions::refusal() const
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: dsp::mixer::ToslinkPower::switchOff()::{lambda()#1}::operator()() const
-  targets:
-  - dsp::mixer::ToslinkEnableRegister::read()
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: dsp::mixer::ToslinkPower::switchOn()
-  targets:
-  - dsp::mixer::ToslinkEnableRegister::read()
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: dsp_ports::OtaUpdateActivity::inProgress() const
   targets:
@@ -1946,10 +1962,6 @@ sites:
 - caller: std::__invoke_result<radio_shell::ImageMirror::copy(storage::IFileWriter&, storage::FileName const&, core::Quantity<core::bytes>) const::{lambda()#2}>::type std::__invoke<radio_shell::ImageMirror::copy(storage::IFileWriter&, storage::FileName const&, core::Quantity<core::bytes>) const::{lambda()#2}>(radio_shell::ImageMirror::copy(storage::IFileWriter&, storage::FileName const&, core::Quantity<core::bytes>) const::{lambda()#2}&&)
   targets:
   - storage::FsFileWriter::commit()
-  note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
-- caller: std::expected<dsp::mixer::OutputPower, dsp::DspError> std::__invoke_impl<std::expected<dsp::mixer::OutputPower, dsp::DspError>, dsp::mixer::ToslinkPower::put(dsp::mixer::OutputPower)::{lambda()#1}>(std::__invoke_other, dsp::mixer::ToslinkPower::put(dsp::mixer::OutputPower)::{lambda()#1}&&)
-  targets:
-  - dsp::mixer::ToslinkEnableRegister::read()
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: std::expected<void, dsp::DspError> std::__invoke_impl<std::expected<void, dsp::DspError>, dsp::GatedDspPins::holdReset()::{lambda()#1}>(std::__invoke_other, dsp::GatedDspPins::holdReset()::{lambda()#1}&&)
   targets:
@@ -6067,10 +6079,10 @@ cuts:
 bounded:
 - bytes: 4096
   function: protocomm_ble_start
-  note: 'BLE task: NimBLE host and controller start (nimble_port_init, esp_bt_controller_*, PHY calibration). The controller and the PHY are closed libraries and ROM: their function pointers cannot be followed. Declared: the visible frames measure 3216 B on the ELF of PR 381 (K5 with this root, the calls into the blob as leaves), 880 B kept for the blob; to be measured on the ROM ELF and on the board'
+  note: 'BLE task: NimBLE host and controller start (nimble_port_init, esp_bt_controller_*, PHY calibration). The controller and the PHY are closed libraries and ROM: their function pointers cannot be followed. Declared: the visible frames measure 3216 B on the ELF of PR 381 (K5 with this root, the calls into the blob as leaves), 880 B kept for the blob. Measured by Verifica 3 on the emulator (verbale-pr381.md, 0xa5 from the bottom of the ble task after start, stop, restart and stop): at most 2568 B used, about 1750 B of them under protocomm_ble_start, against the 4096 declared. Radio and PHY are modelled in the emulator: to be read on the board with uxTaskGetStackHighWaterMark'
 - bytes: 4096
   function: protocomm_ble_stop
-  note: 'BLE task: NimBLE host and controller stop (nimble_port_stop, nimble_port_deinit, esp_bt_controller_*). Closed controller and PHY, as for protocomm_ble_start. Declared: the visible frames measure 2976 B on the ELF of PR 381, the rest kept for the blob; to be measured on the ROM ELF and on the board'
+  note: 'BLE task: NimBLE host and controller stop (nimble_port_stop, nimble_port_deinit, esp_bt_controller_*). Closed controller and PHY, as for protocomm_ble_start. Declared: the visible frames measure 2976 B on the ELF of PR 381, the rest kept for the blob. The emulator run of Verifica 3 (verbale-pr381.md) used at most 2568 B of the whole ble task across start and stop; to be read on the board with uxTaskGetStackHighWaterMark'
 - bytes: 128
   function: memchr
   note: 'libc string and number routines in ROM: leaf routines, size declared'

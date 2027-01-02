@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F42-301D-B5AE-59BE
+// uses-cert: stamp-file GOLD D5FA-F814-6CF0-7C6B
 /// @file
 /// Switches the optical output on and off, mute and transmitter in order.
 #pragma once
@@ -11,6 +11,7 @@
 #include "dsp/optical_state.hpp"
 #include "dsp/output_power_port.hpp"
 #include "dsp/output_strip_writer.hpp"
+#include "dsp/toslink_pin_port.hpp"
 #include "dsp/toslink_register_port.hpp"
 
 namespace dsp::mixer {
@@ -36,21 +37,25 @@ public:
 };
 
 /// What ToslinkPower uses. All must outlive it.
-// uses-cert: stamp GOLD FD7A-8074-7D51-CBCC
+// uses-cert: stamp GOLD A739-0EBD-99C8-466C
 struct ToslinkPorts {
     /// SPDIF_TX_EN.
     IToslinkEnableRegister& enable;
+    /// TX_PWR: off, the pin is low and the TOSLINK LED dark.
+    IToslinkPinRegister& pin;
     /// When a command is refused.
     const IToslinkConditions& conditions;
     /// Writer of the mute of the output.
     OutputStripWriter& outputs;
 };
 
-/// The only writer of SPDIF_TX_EN. It closes the mute of the optical output
-/// before it touches the transmitter and never opens it: level, routing and
-/// the opening of the mute are the following steps of a scene. Not for use
-/// from two tasks.
-// uses-cert: stamp GOLD A26C-260B-1057-9B8F
+/// The only writer of SPDIF_TX_EN and TX_PWR. It closes the mute of the
+/// optical output before it touches the transmitter and never opens it:
+/// level, routing and the opening of the mute are the following steps of a
+/// scene. On is TX_PWR then SPDIF_TX_EN; off is SPDIF_TX_EN then TX_PWR. The
+/// output is On only when both read back on, Off only when both read back
+/// off. Not for use from two tasks.
+// uses-cert: stamp GOLD 2A3D-17EA-4F33-FC70
 class ToslinkPower final : public IOutputPowerSwitch {
 public:
     /// Uses the ports.
@@ -61,13 +66,15 @@ public:
     /// touches nothing: Busy during a download or an update, NotPowered with
     /// the analog off, CoreNotRunning. Switching on an output already on
     /// writes nothing. A readback that disagrees twice is ReadbackMismatch:
-    /// the state is Unknown and the mute stays closed.
+    /// the state is Unknown and the mute stays closed. Off writes both
+    /// registers even when the first one fails.
     [[nodiscard]] std::expected<void, DspError> set(
         MixerOutput output, OutputPower power) override;
 
-    /// Part of each download: mutes the output and writes the transmitter
-    /// off, whatever it reads. An error leaves the optical output to be
-    /// reported; the caller must not fail the start of the radio for it.
+    /// Part of each download, which powers the transmitter: mutes the output
+    /// and writes both registers off, whatever they read. An error leaves
+    /// the optical output to be reported; the caller must not fail the
+    /// start of the radio for it.
     [[nodiscard]] std::expected<void, DspError> afterDownload();
 
     /// What the output is known to be.
@@ -78,7 +85,7 @@ private:
     std::expected<void, DspError> switchOn();
     std::expected<void, DspError> switchOff();
     std::expected<void, DspError> closeMute();
-    void doubtUnlessRead(const std::expected<OutputPower, DspError>& read);
+    void doubtUnlessRead(const std::expected<bool, DspError>& read);
     std::expected<void, DspError> put(OutputPower wanted);
 
     ToslinkPorts ports_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5118-567B-8691-6B7F
+// uses-cert: stamp-file GOLD DDD5-4C0F-564A-CEAC
 /// @file
 /// The commands on the sound that plays.
 
@@ -110,15 +110,14 @@ void followInputs(const SceneDeskPorts& ports)
     ports.features.room(ports.desk.scene().openInputs());
 }
 
-/// `scene` with the optical output as said; a closed one is also muted.
-// uses-cert: stamp GOLD F8D8-ED78-483A-C6C2
+/// `scene` with the optical output as said. A closed one keeps the mute of
+/// its scene, which it gets back when it is switched on; the steps that
+/// close it write the cells muted, and nothing opens an output that is off.
+// uses-cert: stamp GOLD 5081-9B6A-01EB-0FB2
 MixScene withOptical(const MixScene& scene, OutputPower power)
 {
     OutputStrip strip = scene.output(MixerOutput::Toslink);
     strip.power = power;
-    if (power == OutputPower::Off) {
-        strip.mute = MuteState::Muted;
-    }
     return *scene.withOutput(MixerOutput::Toslink, strip);
 }
 
@@ -326,15 +325,17 @@ PlayingSound SceneDesk::playing() const
             origin_.withheld};
 }
 
-// uses-cert: stamp GOLD 2459-9C1E-4D3F-AAF4
+// uses-cert: stamp GOLD 6D6F-4C2B-A6CB-81D4
 void SceneDesk::seed(const SoundSeed& sound)
 {
     const Start start = startOf(ports_, sound);
     ports_.desk.adopt(start.strips);
     ports_.features.seed(sound.curve, sound.preset);
     origin_.withheld = start.withheld;
-    // With an input closed the strips are no longer those of the name.
-    if (sound.named && !start.withheld) {
+    // With an input closed the strips are no longer those of any name.
+    if (start.withheld) {
+        origin_.named.reset();
+    } else if (sound.named) {
         origin_.named = Named{*sound.named, start.strips};
     }
     optical_.wanted = sound.optical;

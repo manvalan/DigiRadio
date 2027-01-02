@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3269-95B9-304E-0603
+// uses-cert: stamp-file GOLD 5A63-A92E-937C-EBE1
 // The pure parts of the radio page: what each screen shows and sends,
 // from JSON shaped as the firmware's codecs write it.
 "use strict";
@@ -193,7 +193,24 @@ test("the mixer sheet draws each strip and changes only one", () => {
   assert.deepStrictEqual(DR.mixerStrips(null), []);
 });
 
-// uses-cert: stamp GOLD 7E53-6854-6DBB-A7E7
+// uses-cert: stamp GOLD 3A45-8FA6-6E94-1450
+test("the optical switch shows the power read and sends it alone", () => {
+  const factory = { id: "toslink", power: "off", stages: 4, delay_ms: 0 };
+  assert.deepStrictEqual(DR.toslinkChoices(factory), [
+    { power: "on", name: "Accesa", pressed: false },
+    { power: "off", name: "Spenta", pressed: true },
+  ]);
+  assert.deepStrictEqual(DR.toslinkChoices({ power: "on" })
+    // uses-cert: stamp GOLD 37A4-2E28-9557-BEB7
+    .map((choice) => choice.pressed), [true, false]);
+  assert.deepStrictEqual(DR.toslinkChoices(null), []);
+  assert.deepStrictEqual(DR.toslinkChoices({ power: "unknown" }), []);
+  assert.deepStrictEqual(DR.toslinkPowerBody("on"), { power: "on" });
+  assert.deepStrictEqual(DR.toslinkPowerBody("off"), { power: "off" });
+  assert.strictEqual(DR.readPaths.toslink, "/api/audio/output/toslink");
+});
+
+// uses-cert: stamp GOLD 4D71-134B-37C5-AB13
 test("the timer sheet says the minutes left and sends 0 to cancel", () => {
   assert.strictEqual(DR.sleepText({ active: true, seconds_left: 25,
     minutes: 30 }), "Si spegne tra 1 min");
@@ -203,7 +220,7 @@ test("the timer sheet says the minutes left and sends 0 to cancel", () => {
   assert.deepStrictEqual(DR.sleepCancelBody(), { minutes: 0 });
 });
 
-// uses-cert: stamp GOLD D7EE-6B8E-4F45-A716
+// uses-cert: stamp GOLD 4B4F-8D1D-F0E5-EF05
 test("the speaker part reads status, saved speaker and a scan", () => {
   assert.strictEqual(DR.speakerState({ booted: true, a2dp: "streaming",
     device_name: "Bose" }), "Collegata, suona: Bose");
@@ -216,7 +233,7 @@ test("the speaker part reads status, saved speaker and a scan", () => {
   assert.deepStrictEqual(DR.scannedSpeakers({ devices: [
     { mac: "aa:bb:cc:dd:ee:01", name: "A", rssi_dbm: -80 },
     { mac: "bad", name: "B", rssi_dbm: -10 },
-    // uses-cert: stamp GOLD AD61-444B-2609-1A83
+    // uses-cert: stamp GOLD 2784-F2AE-EB8C-9669
     { mac: "AABBCCDDEE02", name: "", rssi_dbm: -40 }] }).map((device) =>
     [device.name, device.mac]), [["AABBCCDDEE02", "AABBCCDDEE02"],
     ["A", "AABBCCDDEE01"]]);
@@ -226,7 +243,7 @@ test("the speaker part reads status, saved speaker and a scan", () => {
 });
 
 test("Wi-Fi keeps the strongest of each name and checks the password",
-  // uses-cert: stamp GOLD 2179-AC8C-9C0A-DE8F
+  // uses-cert: stamp GOLD 998C-A97C-F140-89D9
   () => {
     assert.deepStrictEqual(DR.scannedNetworks({ networks: [
       { ssid: "Casa", rssi_dbm: -70 }, { ssid: "Casa", rssi_dbm: -50 },

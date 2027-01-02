@@ -974,6 +974,7 @@ add_library(dsp_core
   ../components/dsp_core/src/stage_load.cpp
   ../components/dsp_core/src/output_record.cpp
   ../components/dsp_core/src/toslink_enable_register.cpp
+  ../components/dsp_core/src/toslink_pin_register.cpp
   ../components/dsp_core/src/toslink_power.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
@@ -1096,6 +1097,7 @@ add_executable(dsp_core_tests
   dsp_core/listening_desk_tests.cpp
   dsp_core/eq_bank_switch_tests.cpp
   dsp_core/toslink_enable_register_tests.cpp
+  dsp_core/toslink_pin_register_tests.cpp
   dsp_core/toslink_power_tests.cpp
   dsp_core/scene_input_tests.cpp
   dsp_core/scene_output_tests.cpp
@@ -2878,10 +2880,21 @@ add_test(NAME no_whole_erase_tests COMMAND no_whole_erase_tests)
 add_test(NAME command_authority_callers COMMAND ${CMAKE_COMMAND}
   -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
   -P ${CMAKE_CURRENT_SOURCE_DIR}/check_command_callers.cmake)
-# SPDIF_TX_EN has one user; no other control register write appears.
+# SPDIF_TX_EN and TX_PWR have one user; no other control register write
+# appears.
 add_test(NAME toslink_register_users COMMAND ${CMAKE_COMMAND}
   -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
   -P ${CMAKE_CURRENT_SOURCE_DIR}/check_toslink_register_users.cmake)
+# The check refuses a second writer of TX_PWR (toslink_check_fixture).
+foreach(refusal IN ITEMS "names TX_PWR" "writes a control register")
+  string(REPLACE " " "_" refusal_name "${refusal}")
+  add_test(NAME toslink_register_refuses_${refusal_name}
+    COMMAND ${CMAKE_COMMAND}
+    -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/toslink_check_fixture
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/check_toslink_register_users.cmake)
+  set_tests_properties(toslink_register_refuses_${refusal_name} PROPERTIES
+    PASS_REGULAR_EXPRESSION "second_pin_writer.cpp ${refusal}")
+endforeach()
 target_sources(bt1058 PRIVATE
   ../components/bt1058/src/bt_command_channel.cpp)
 
@@ -3305,6 +3318,7 @@ add_executable(dsp_ports_tests
   dsp_ports/active_sound_store_tests.cpp
   dsp_ports/start_withheld_tests.cpp
   dsp_ports/stored_sound_tests.cpp
+  dsp_ports/optical_restart_tests.cpp
   dsp_ports/eq_preset_store_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp

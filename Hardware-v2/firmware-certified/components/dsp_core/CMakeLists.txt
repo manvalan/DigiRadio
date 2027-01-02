@@ -39,6 +39,7 @@ idf_component_register(SRCS
     "src/stage_load.cpp"
     "src/output_record.cpp"
     "src/toslink_enable_register.cpp"
+    "src/toslink_pin_register.cpp"
     "src/toslink_power.cpp"
     "src/compressor.cpp"
     "src/compressor_setup.cpp"

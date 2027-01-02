@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3DB-E1A0-8010-5F3D
+// uses-cert: stamp-file GOLD 2476-EB7F-4E91-36C8
 // Every path, time, limit and number of the radio page: no code here.
 "use strict";
 {
@@ -22,6 +22,7 @@
     stationsTune: "/api/stations/tune",
     profile: "/api/audio/profile",
     mixer: "/api/audio/mixer",
+    toslink: "/api/audio/output/toslink",
     analogOff: "/api/analog/off",
     sleep: "/api/system/sleep",
     btStatus: "/api/bluetooth/status",
@@ -45,6 +46,7 @@
     profile: DR.paths.profile,
     stations: DR.paths.stations,
     mixer: DR.paths.mixer,
+    toslink: DR.paths.toslink,
     sleep: DR.paths.sleep,
     speaker: DR.paths.btStatus,
     savedSpeaker: DR.paths.btSpeaker,
@@ -90,6 +92,8 @@
 
   // The words of the firmware the page acts on.
   DR.radioWords = Object.freeze({
+    on: "on",
+    off: "off",
     notComposed: "not_composed",
     unreachable: "unreachable",
     invalidReply: "invalid_reply",

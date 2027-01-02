@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C91-1B03-8BF1-5232
+// uses-cert: stamp-file GOLD 0687-E8AA-CBFC-BB79
 // The page of the radio at its own address. On loading it only reads:
 // nothing is switched on until the person taps (Michele's rule).
 "use strict";
@@ -11,7 +11,7 @@
   // What each sheet reads when it opens.
   const SHEET_READS = Object.freeze({
     sound: ["profile"],
-    outputs: ["mixer"],
+    outputs: ["mixer", "toslink"],
     timer: ["sleep"],
     speaker: ["speaker", "savedSpeaker"],
     diag: ["diag"],
