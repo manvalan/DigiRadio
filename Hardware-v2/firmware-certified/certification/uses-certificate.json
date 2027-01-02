@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4529
+      "gold": 4534
     },
     "class": {
-      "gold": 5143
+      "gold": 5150
     },
     "function": {
-      "gold": 20326
+      "gold": 20341
     }
   },
   "failures": {},
@@ -17602,6 +17602,84 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_core/include/boot/kept_power_save.hpp",
+      "path": "components/boot_core/include/boot/kept_power_save.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        52
+      ],
+      "sha256": "115141b2174dd0333230309fd05abe595135a546ec22a2ac8a89fdcbfc580c2d",
+      "metrics": {
+        "length_lines": 52,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FD00-B293-E34A-1B8C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::IDriverSleep",
+          "path": "components/boot_core/include/boot/kept_power_save.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            26
+          ],
+          "sha256": "3fc18f6409e64e6acc5a8f92969718383def7532536e4048b9534d46aa60652e",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7289-8119-125C-F99D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot::KeptPowerSave",
+          "path": "components/boot_core/include/boot/kept_power_save.hpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            50
+          ],
+          "sha256": "c4c8d62c1858e948fc5ded64b464c973426898d3ab2eb5fa61f6f812a32e0f11",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D2FE-3E4D-84B9-573F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_core/include/boot/linked_network.hpp",
       "path": "components/boot_core/include/boot/linked_network.hpp",
       "language": "cpp",
@@ -19008,6 +19086,31 @@
       "level": "gold",
       "certified": true,
       "stamp": "7369-5421-9B6A-346B",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/include/boot/power_save_constants.hpp",
+      "path": "components/boot_core/include/boot/power_save_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        15
+      ],
+      "sha256": "db62dc7d05cfe5a22124c642e16debcd3ad5369662a32c7f85ecc7aec8511bed",
+      "metrics": {
+        "length_lines": 15,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B4B7-0EC7-66B3-1EFF",
       "children": []
     },
     {
@@ -31598,6 +31701,158 @@
           "certified": true,
           "stamp": "1F5C-D1EE-7396-C4BF",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/src/kept_power_save.cpp",
+      "path": "components/boot_core/src/kept_power_save.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        40
+      ],
+      "sha256": "4755e60b8aa94763ab0474a5e8be0af899a41a5da31e493df780a94b40a7d50c",
+      "metrics": {
+        "length_lines": 40,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "131C-7924-3C73-8353",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::KeptPowerSave",
+          "path": "components/boot_core/src/kept_power_save.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            38
+          ],
+          "sha256": "f79a2ff127760ee764433cc3bb29114d04265893dab1df896a1be049bb16198e",
+          "metrics": {
+            "length_lines": 27
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A921-65F0-AC42-9728",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot::KeptPowerSave::KeptPowerSave",
+              "path": "components/boot_core/src/kept_power_save.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                15
+              ],
+              "sha256": "b889a6d4d6317d1754ba72065b58a8c350728f39ca5f4bdb9960c79cd3d5f421",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A574-03DF-FBE6-0C3F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::KeptPowerSave::apply",
+              "path": "components/boot_core/src/kept_power_save.cpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                21
+              ],
+              "sha256": "6110bef54f9f52bb9b9f4f15f8cadbfa7627dbaf7e8b365f137e7557dcb8840b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C2D4-AB9C-911C-59B1",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::KeptPowerSave::applyKept",
+              "path": "components/boot_core/src/kept_power_save.cpp",
+              "language": "cpp",
+              "lines": [
+                23,
+                38
+              ],
+              "sha256": "e121f13f3b90826745dacec8b7cc7f37bfbfd904b99e8561385895b806b1ab63",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 0,
+                "length_lines": 16,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A9EA-570A-3E04-5289",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -47639,12 +47894,12 @@
       "path": "components/boot_shell/include/boot_shell/idf_station_power_save.hpp",
       "language": "cpp",
       "lines": [
-        2,
-        36
+        1,
+        43
       ],
-      "sha256": "e147d646c99b571c85bdb6c6b845e35fa360ea7409b067f99bd1947ef3b6b0e6",
+      "sha256": "8d808d2db0f588940100002442aac9888fdb59f17c11d5d337a25fb4e875dad1",
       "metrics": {
-        "length_lines": 34,
+        "length_lines": 43,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -47655,32 +47910,58 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "66F7-9203-DF39-C106",
+      "stamp": "FB28-86A0-F3FF-8D7F",
       "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::IdfDriverSleep",
+          "path": "components/boot_shell/include/boot_shell/idf_station_power_save.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            24
+          ],
+          "sha256": "f9fd1388c5e37c674e56440fae1b0ca1daa385179e8f1e8495999f0f8942b165",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8BA6-3AF0-A66A-B9C8",
+          "children": []
+        },
         {
           "kind": "class",
           "name": "boot_shell::IdfStationPowerSave",
           "path": "components/boot_shell/include/boot_shell/idf_station_power_save.hpp",
           "language": "cpp",
           "lines": [
-            22,
-            34
+            29,
+            41
           ],
-          "sha256": "82d7882e1ad1e1531315e6e823973b6b08c837788e87ceae525c284159ce5a16",
+          "sha256": "60981dae748a67dd95f55a00a46a9d95d2bcad9b01c1e4bef3b842b2cd95fb5b",
           "metrics": {
-            "field_count": 1,
+            "field_count": 2,
             "method_count": 2,
             "length_lines": 13,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 4
+            "weighted_complexity": 3
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E087-F688-DC49-D58D",
+          "stamp": "C492-8D25-0F77-BCA8",
           "children": []
         }
       ]
@@ -59506,13 +59787,13 @@
       "path": "components/boot_shell/src/idf_station_power_save.cpp",
       "language": "cpp",
       "lines": [
-        2,
-        31
+        1,
+        36
       ],
-      "sha256": "ceb3ab3795eea13e5ef448a62f164025215c5e18c4712c4c43a9dce243c6a092",
+      "sha256": "9e53b858ea880b247923778ab47c9166d9a47411334b062c667f3ba4ef98403e",
       "metrics": {
-        "length_lines": 28,
-        "max_line_width": 68,
+        "length_lines": 36,
+        "max_line_width": 64,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -59522,41 +59803,41 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1A3F-21BF-0DE2-E725",
+      "stamp": "295E-84A0-A2E8-5526",
       "children": [
         {
           "kind": "class",
-          "name": "boot_shell::IdfStationPowerSave",
+          "name": "boot_shell::IdfDriverSleep",
           "path": "components/boot_shell/src/idf_station_power_save.cpp",
           "language": "cpp",
           "lines": [
-            14,
-            29
+            12,
+            20
           ],
-          "sha256": "0b9e9709267fe522c609a398cdaf4a1a0623a08a57ddc4044d86b9863a9102de",
+          "sha256": "8c59e91d7953eeaa2c64db8737e6823a56a46b009afbdfc77508493283473f0c",
           "metrics": {
-            "length_lines": 15
+            "length_lines": 9
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "67F4-93E6-25AC-8086",
+          "stamp": "43FB-891D-74BA-866E",
           "children": [
             {
               "kind": "function",
-              "name": "boot_shell::IdfStationPowerSave::apply",
+              "name": "boot_shell::IdfDriverSleep::set",
               "path": "components/boot_shell/src/idf_station_power_save.cpp",
               "language": "cpp",
               "lines": [
-                14,
-                23
+                12,
+                20
               ],
-              "sha256": "43e27ac3199979c18a2af6a90735053485a74da67de3bdbbf945fded2cb45519",
+              "sha256": "f2b7eebaffd50873254f974522094a58463d1abb582c7a21ed95e95fa7f9f326",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
-                "length_lines": 10,
+                "length_lines": 9,
                 "max_line_width": 64,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -59564,7 +59845,7 @@
                 "max_nesting": 1,
                 "return_count": 2,
                 "boolean_parameters": 0,
-                "activated_objects": 3,
+                "activated_objects": 2,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -59575,7 +59856,63 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "35C0-4F08-10AC-E24F",
+              "stamp": "5F01-6392-3412-D44B",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "boot_shell::IdfStationPowerSave",
+          "path": "components/boot_shell/src/idf_station_power_save.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            34
+          ],
+          "sha256": "9e13255de3386214c076a8064070e577477f5dc74071ab57f44b4e075702cbcb",
+          "metrics": {
+            "length_lines": 13
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2221-3A53-AD47-42F9",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot_shell::IdfStationPowerSave::apply",
+              "path": "components/boot_shell/src/idf_station_power_save.cpp",
+              "language": "cpp",
+              "lines": [
+                22,
+                26
+              ],
+              "sha256": "a938448e7ba01ff93b60e0af72ba9c0ee63df65670d65081699c773aece7f2df",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "49E7-AA5A-FA70-F8DC",
               "children": []
             },
             {
@@ -59584,20 +59921,20 @@
               "path": "components/boot_shell/src/idf_station_power_save.cpp",
               "language": "cpp",
               "lines": [
-                26,
-                29
+                28,
+                34
               ],
-              "sha256": "7413b235c0e415248868eb658a45628ae4d80b16eed4e2ba149bae56ba4f83d9",
+              "sha256": "80776e0e0568ed04433aceb5947dec8fed41c3a76d77060254cfb02f5229b70b",
               "metrics": {
-                "cyclomatic_complexity": 1,
+                "cyclomatic_complexity": 2,
                 "parameter_count": 0,
-                "length_lines": 4,
-                "max_line_width": 68,
+                "length_lines": 7,
+                "max_line_width": 54,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
+                "max_nesting": 1,
+                "return_count": 2,
                 "boolean_parameters": 0,
                 "activated_objects": 1,
                 "global_statements": 0,
@@ -59610,7 +59947,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3558-DD32-B14C-5DA5",
+              "stamp": "F10F-CFA4-8845-9604",
               "children": []
             }
           ]
@@ -462354,6 +462691,129 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_core/fake_driver_sleep.hpp",
+      "path": "host_tests/boot_core/fake_driver_sleep.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        63
+      ],
+      "sha256": "5e3d8011f9777d38d49392da28b50f8bcc5554bfbe18e1ae6369212e4c46b61e",
+      "metrics": {
+        "length_lines": 63,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2979-919E-37BB-70B3",
+      "children": [
+        {
+          "kind": "class",
+          "name": "power_save_test::FakeDriverSleep",
+          "path": "host_tests/boot_core/fake_driver_sleep.hpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            61
+          ],
+          "sha256": "f529b8bdcab204f02610a15f09372ea5c8338144f297a022a387c38ff8c71e7a",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 2,
+            "length_lines": 39,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E2E9-0EFA-68B6-6BA7",
+          "children": [
+            {
+              "kind": "function",
+              "name": "power_save_test::FakeDriverSleep::set",
+              "path": "host_tests/boot_core/fake_driver_sleep.hpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                37
+              ],
+              "sha256": "28791a671d6fc43ec4b65879932798bc41776feae7f80efb9350e3194abc3d30",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 13,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FE4E-FDE0-FF1E-4394",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power_save_test::FakeDriverSleep::applyNextPending",
+              "path": "host_tests/boot_core/fake_driver_sleep.hpp",
+              "language": "cpp",
+              "lines": [
+                41,
+                49
+              ],
+              "sha256": "16f77d5b2dbaef8ffdcfd216d89c93e5593170386d57d0a1348fa7b27ea53aea",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "44AF-F133-CF09-1B45",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_core/fake_health_section.hpp",
       "path": "host_tests/boot_core/fake_health_section.hpp",
       "language": "cpp",
@@ -472472,6 +472932,374 @@
           "level": "gold",
           "certified": true,
           "stamp": "5816-F589-EBC7-AECC",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/boot_core/kept_power_save_tests.cpp",
+      "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        119
+      ],
+      "sha256": "88b91255c6a48498020ce3b3fb53e490cba641be5d998d5d44cf5387a6383710",
+      "metrics": {
+        "length_lines": 119,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "515D-14E6-0959-A7BE",
+      "children": [
+        {
+          "kind": "class",
+          "name": "KeeperRig",
+          "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            32
+          ],
+          "sha256": "c28819f7390b34fbcfeaac002c07d26a684439b543ff006ea93476940ed240b9",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F4F3-265B-3C7C-0E36",
+          "children": [
+            {
+              "kind": "function",
+              "name": "KeeperRig::KeeperRig",
+              "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                26
+              ],
+              "sha256": "e2102b5043b59b8f928fc139e6f6defcaf9e801cfc6556d00cd5d37fc9a9c5c4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9AD7-B050-458C-6014",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "queueChanges",
+          "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            44
+          ],
+          "sha256": "411a19b34e8146613a453f8987a12ffbb643db4e5d9b2c2da6bf7740b4de6376",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "916B-DA9C-B3B8-2371",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(KeptPowerSave,AnIntertwinedApplyLeavesTheDriverOnTheNewSleep)",
+          "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            59
+          ],
+          "sha256": "c57d47bd296e84ca32c90a23c41d9f2c58dbfb18b935d4cf71475d122bbabb9d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C86A-5FB8-64BC-1CB0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(KeptPowerSave,WithoutAChangeTheStartGivesTheSleepOnce)",
+          "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            62,
+            67
+          ],
+          "sha256": "98ebea9a116b51c0a689ccd725a03250f64f667e7389b15bc1c6b74e1437e7bf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "15BE-B3D0-5AE6-42BD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(KeptPowerSave,ASleepAskedBeforeTheStartIsGivenAtTheStart)",
+          "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            71,
+            78
+          ],
+          "sha256": "e3f9a1be549c5c4cc77134164e357d4c04afdf8c69e2ff5ebb17aa30fb3b6789",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B040-C2D7-E4D1-D69F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(KeptPowerSave,ASleepThatNeverHoldsStillFailsAfterTheLimit)",
+          "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            82,
+            89
+          ],
+          "sha256": "6c0a0411368038279d1729ce6bb66c776c7efcbe29a329a4d0cfead0e38b81bf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4058-BD6A-5A60-3713",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(KeptPowerSave,ASleepThatHoldsStillInTheLastRoundIsGiven)",
+          "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            92,
+            98
+          ],
+          "sha256": "1d1a7b91a97382cdd814cac92ac946e232ee43220af4a92cde5b3147faf3a925",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C357-F814-2E24-2E27",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(KeptPowerSave,ARefusedApplyIsPowerSaveFailed)",
+          "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            101,
+            108
+          ],
+          "sha256": "3a08610aefda08690f35669b2014fd7fd5001fbfd31ddd779115d47d48c5cb58",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CEB3-E571-1817-41D8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(KeptPowerSave,ARefusedStartIsPowerSaveFailedAndNotRepeated)",
+          "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            111,
+            119
+          ],
+          "sha256": "105042bd8c64e7b2835a5330da31d75f6a72a60fbf4bf8f7a1108f293f6198f3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "361C-BF7A-F959-89AD",
           "children": []
         }
       ]
@@ -957102,5 +957930,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "C824-D301-BFF3-ADF8"
+  "certificate_id": "F2DE-1ED6-7465-F584"
 }
