@@ -1,5 +1,10 @@
+# Built only in the BLE trial image (cmake/TrialBle.cmake).
+set(main_trial_srcs)
+if(DIGIRADIO_TRIAL_BLE)
+    list(APPEND main_trial_srcs "trial_ble_side.cpp")
+endif()
 idf_component_register(
-    SRCS
+    SRCS ${main_trial_srcs}
         "app_main.cpp"
         "wiring.cpp" "health_wiring.cpp"
         "roaming_side.cpp"

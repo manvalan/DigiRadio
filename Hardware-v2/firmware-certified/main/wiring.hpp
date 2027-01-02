@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0719-A45B-0758-22FE
+// uses-cert: stamp-file GOLD 1539-1A09-79B3-25B1
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -94,6 +94,11 @@
 #include "usb_side.hpp"
 #include "core/monotonic_clock.hpp"
 #include "confirmation_wiring.hpp"
+#ifdef DIGIRADIO_TRIAL_BLE
+#include <optional>
+
+#include "trial_ble_side.hpp"
+#endif
 
 namespace firmware {
 
@@ -307,7 +312,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD CB25-0FFE-D6A4-7421
+// uses-cert: stamp GOLD 45D8-5323-B075-0921
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -328,6 +333,11 @@ struct Web {
     boot::OtaEndpoint upload;
     /// HTTP server with the boot routes.
     boot_shell::HttpServer server;
+#ifdef DIGIRADIO_TRIAL_BLE
+    /// Trial image only: the BLE switch, served after the boot routes. Built
+    /// in the body of the constructor, once the server exists.
+    std::optional<TrialBleSide> trial;
+#endif
 };
 
 /// Groups the decisions of the boot are built over, passed as one object.
@@ -436,7 +446,7 @@ struct BleSideParts {
 };
 
 /// BLE maintenance: its endpoints, router, service and task.
-// uses-cert: stamp GOLD 8BA7-BAB8-2AB4-F5C9
+// uses-cert: stamp GOLD 067B-7571-F21F-1F44
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);

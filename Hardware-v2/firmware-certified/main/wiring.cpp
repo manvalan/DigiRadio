@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 2323-4753-F34A-7EBA
+// uses-cert: stamp-file GOLD 1734-1C17-F499-0F87
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
 #include "wiring.hpp"
+#include "trial_choice.hpp"
 
 #include "composition/idf_running_image.hpp"
 
@@ -60,13 +61,13 @@ boot_shell::RecordSources recordSources(
 
 /// Collaborators of the network start: the stack, the stored credentials,
 /// the station and the server.
-// uses-cert: stamp GOLD 5D11-B530-E14D-4042
+// uses-cert: stamp GOLD E085-6C63-F35B-27E6
 boot::NetworkServices networkServices(const SupervisionParts& parts,
                                       boot::INetworkUpStart& wifiTask)
 {
     return boot::NetworkServices{
         parts.link.network, parts.maintenance.stores.credentials,
-        parts.link.station, parts.web.server,
+        parts.link.station, bootListenerOf(parts.web),
         parts.maintenance.start.wifiPresence,
         parts.maintenance.start.stackStatus, wifiTask};
 }
@@ -183,7 +184,7 @@ HealthMembers::HealthMembers(const Foundations& base)
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 340F-3158-1EB8-F07F
+// uses-cert: stamp GOLD 2C8D-C46F-0D61-AFFC
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
@@ -203,6 +204,10 @@ Web::Web(Foundations& base, RadioSeams& radio)
                  {&base.bluetooth.views.statusEndpoint,
                   &base.bluetooth.views.pairEndpoint}})
 {
+#ifdef DIGIRADIO_TRIAL_BLE
+    trial.emplace(TrialBleParts{base.maintenance, base.link.clock, radio.http,
+                                server});
+#endif
 }
 
 /// The self-test reads the same storage, link and state as the boot does;
@@ -308,7 +313,7 @@ Foundations::Foundations(Seams& seams)
 /// The BLE status reads the health source of the web side; the safe restart is
 /// its recovery endpoint; new credentials are stored for production and
 /// announced to the Wi-Fi task.
-// uses-cert: stamp GOLD B0EE-EB3A-184B-B4A4
+// uses-cert: stamp GOLD 84F1-4857-58CC-D3CD
 BleSide::BleSide(const BleSideParts& parts)
     : wifiSet(parts.maintenance.stores.sink, parts.busy),
       status(parts.web.bridge, boot::BuildInfo{kFirmwareName},
@@ -319,8 +324,8 @@ BleSide::BleSide(const BleSideParts& parts)
            parts.maintenance.guarding.clock),
       transport(router, gate),
       service(ble_maint::BleServiceParts{
-          parts.maintenance.stores.password.records, transport,
-          parts.link.station, gate, parts.maintenance.bleStatus,
+          bleStoreOf(parts), transport, parts.link.station, gate,
+          parts.maintenance.bleStatus,
           parts.web.members.record}),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{service, parts.link.monitor,

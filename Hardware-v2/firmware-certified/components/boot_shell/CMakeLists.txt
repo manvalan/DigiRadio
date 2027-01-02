@@ -1,5 +1,10 @@
+# Built only in the BLE trial image (cmake/TrialBle.cmake).
+set(shell_trial_srcs)
+if(DIGIRADIO_TRIAL_BLE)
+    list(APPEND shell_trial_srcs "src/trial_route_listener.cpp")
+endif()
 idf_component_register(
-    SRCS
+    SRCS ${shell_trial_srcs}
         "src/ota_subtypes.cpp"
         "src/reset_cause.cpp"
         "src/idf_slot_table.cpp"

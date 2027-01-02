@@ -24,7 +24,7 @@ SiteReading::SiteReading(const core::IMonotonicClock& clock,
 
 /// The consent is in RAM and starts Withheld at every boot; the route and
 /// the release site give it, the health member reads it.
-// uses-cert: stamp GOLD 8100-3121-5ED6-1A06
+// uses-cert: stamp GOLD A77B-6380-8AA0-FF77
 Confirmation::Confirmation(StorageSeams& storage,
                            const core::IMonotonicClock& clock,
                            platform::AnalogGate& analogGate)
