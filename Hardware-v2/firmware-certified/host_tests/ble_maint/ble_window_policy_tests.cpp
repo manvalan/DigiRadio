@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 80B5-06D9-A0A2-EB8E
+// uses-cert: stamp-file GOLD 7660-E0D2-2333-69D9
 /// @file
 /// Host tests of the window of the maintenance BLE: it opens without an
 /// address, with an unstable network, after the boot and for an app session,
@@ -305,4 +305,60 @@ TEST(BleWindowConstants, AreTheApprovedOnes)
     EXPECT_EQ(kBleUnstableHold, kApprovedUnstableHold);
     EXPECT_EQ(kBleBootWindow, kApprovedBootWindow);
     EXPECT_EQ(kBleAfterSessionGrace, kApprovedSessionGrace);
+}
+
+/// A session outranks an absent address.
+// uses-cert: stamp GOLD C81A-B204-0A0B-5B1C
+TEST_F(WindowFixture, ASessionOutranksAnAbsentAddress)
+{
+    link(LinkState::Down, Delay{0});
+    feed(LinkState::Down, SessionState::Active, kBleOpenAfterDown);
+    EXPECT_EQ(policy_.decision().why, BleWindowReason::Session);
+}
+
+/// An address gone for 15 s outranks an unstable network.
+// uses-cert: stamp GOLD 4EEA-C91C-E967-3C07
+TEST_F(WindowFixture, AnAbsentAddressOutranksAnUnstableNetwork)
+{
+    closeAfterBoot();
+    const Delay third = ble_window_test::kLateFall +
+                        ble_window_test::kDropSpacing * 2;
+    blip(ble_window_test::kLateFall);
+    blip(ble_window_test::kLateFall + ble_window_test::kDropSpacing);
+    link(LinkState::Down, third);
+    ASSERT_EQ(policy_.decision().why, BleWindowReason::Unstable);
+    link(LinkState::Down, third + kBleOpenAfterDown);
+    EXPECT_EQ(policy_.decision().why, BleWindowReason::NoAddress);
+}
+
+/// An address gone for 15 s outranks the boot window.
+// uses-cert: stamp GOLD 872A-0265-ADF1-DB58
+TEST_F(WindowFixture, AnAbsentAddressOutranksTheBootWindow)
+{
+    link(LinkState::Down, Delay{0});
+    ASSERT_EQ(policy_.decision().why, BleWindowReason::AfterBoot);
+    link(LinkState::Down, kBleOpenAfterDown);
+    EXPECT_EQ(policy_.decision().why, BleWindowReason::NoAddress);
+}
+
+/// An unstable network outranks the boot window.
+// uses-cert: stamp GOLD 9E79-C7FB-5356-6935
+TEST_F(WindowFixture, AnUnstableNetworkOutranksTheBootWindow)
+{
+    const Delay step = ble_window_test::kBounce;
+    link(LinkState::Up, Delay{0});
+    blip(step);
+    blip(step * 2);
+    link(LinkState::Down, step * 2 + step);
+    EXPECT_EQ(policy_.decision().why, BleWindowReason::Unstable);
+}
+
+/// The boot window outranks the grace after a session.
+// uses-cert: stamp GOLD 9B11-E108-C531-7EDE
+TEST_F(WindowFixture, TheBootWindowOutranksTheGrace)
+{
+    link(LinkState::Up, Delay{0});
+    feed(LinkState::Up, SessionState::Active, ble_window_test::kBounce);
+    link(LinkState::Up, ble_window_test::kBounce * 2);
+    EXPECT_EQ(policy_.decision().why, BleWindowReason::AfterBoot);
 }

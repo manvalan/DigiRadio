@@ -5825,3 +5825,11 @@ target_include_directories(ble_service_window_tests PRIVATE ble_maint)
 target_link_libraries(ble_service_window_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME ble_service_window_tests COMMAND ble_service_window_tests)
+
+add_executable(ble_service_closed_start_tests
+  ble_maint/ble_service_closed_start_tests.cpp)
+target_include_directories(ble_service_closed_start_tests PRIVATE ble_maint)
+target_link_libraries(ble_service_closed_start_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME ble_service_closed_start_tests
+  COMMAND ble_service_closed_start_tests)

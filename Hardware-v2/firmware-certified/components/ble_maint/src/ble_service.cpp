@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5ECF-F088-6DDC-D020
+// uses-cert: stamp-file GOLD 70E4-C86C-57BD-AE88
 /// @file
 /// Maintenance service: record, transport and advertising.
 
@@ -18,6 +18,15 @@ BleState stateAfterLoadFailure(StoreError error) noexcept
                                         : BleState::StoreUnreadable;
 }
 
+/// A record that waits, Locked, for the window starts as soon as the window
+/// opens, not at the next check.
+// uses-cert: stamp GOLD 7792-4BA1-E072-065D
+bool waitsForTheWindow(BleState state, const IBleWindow& window)
+{
+    return state == BleState::Locked &&
+           window.decision().state == WindowState::Open;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 4CB1-D68A-16BB-E850
@@ -33,14 +42,15 @@ void BleService::setState(BleState state)
     parts_.status.set(state);
 }
 
-// uses-cert: stamp GOLD F4D9-71A3-1FFC-5154
+// uses-cert: stamp GOLD 6075-EB8F-2409-DEC5
 void BleService::tick(core::Instant<core::ms> now)
 {
     if (state_ == BleState::Stopped) {
         return;
     }
     parts_.window.sample(now);
-    if (schedule_.isDue(state_, now)) {
+    if (schedule_.isDue(state_, now) ||
+        waitsForTheWindow(state_, parts_.window)) {
         checkRecord(now);
     }
     if (state_ == BleState::Running) {
@@ -79,10 +89,20 @@ void BleService::checkRecord(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 7B07-179F-1804-E950
+/// With the window closed the stack does not start: the record waits,
+/// Locked, for the window to open. What a failed start may have left up is
+/// stopped.
+// uses-cert: stamp GOLD F3C8-AD11-38E9-2C60
 void BleService::startTransport(const PasswordRecord& record,
                                 core::Instant<core::ms> now)
 {
+    if (parts_.window.decision().state == WindowState::Closed) {
+        if (state_ == BleState::TransportFailed) {
+            parts_.transport.stop();
+        }
+        setState(BleState::Locked);
+        return;
+    }
     const auto started = parts_.transport.start(record);
     if (!started) {
         failStack(started.error(), now);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B75-3BBF-F80B-83DF
+// uses-cert: stamp-file GOLD E018-7989-29B6-D43E
 /// @file
 /// When the window of the maintenance BLE opens and closes.
 #pragma once
@@ -18,6 +18,11 @@ namespace ble_maint {
 /// An open window closes only once none of these holds and the address has
 /// been there for kBleCloseAfterStable: a short bounce neither opens a closed
 /// window nor closes an open one.
+///
+/// When several reasons hold at once, the one shown is the first of: a
+/// running session, no address, an unstable network, the boot window, the
+/// grace after a session. The state is open in every case; the order only
+/// says why, from the reason that lasts longest or matters most for access.
 // uses-cert: stamp GOLD 4B4D-FC97-447C-83E0
 class BleWindowPolicy {
 public:

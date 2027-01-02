@@ -55,6 +55,15 @@ tasks:
     stack:
       file: components/dsp_shell/include/dsp_shell/dsp_task_constants.hpp
       constant: kDspTaskStack
+  # The BLE maintenance (elementi/ble-manutenzione-solo-senza-wifi.md): the
+  # window, the record check and the start and stop of NimBLE through
+  # protocomm, which run on this task.
+  - name: ble
+    roots:
+      - "boot_shell::PeriodicTask::entry(void*)"
+    stack:
+      file: components/boot_shell/include/boot_shell/task_constants.hpp
+      constant: kBleTaskStackWords
 
   # The USB on OTG (elementi/usb-otg.md): our round of the cable, the
   # health card and the ROM download, and the TinyUSB task of esp_tinyusb,

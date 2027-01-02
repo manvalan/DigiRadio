@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD59-DD9A-548B-52A6
+// uses-cert: stamp-file GOLD A2CC-C681-79A7-3901
 /// @file
 /// Service of the maintenance BLE: starts the link when a password is stored
 /// and runs it only while its window is open.
@@ -46,7 +46,9 @@ using BleState = boot::BleStatus;
 /// over Wi-Fi opens it without a restart; while it runs, the same check
 /// restarts the transport when the record has changed. The window is sampled
 /// at every tick; the advertising, and with it the stack, is off while the
-/// window is closed or the session gate makes the clients wait. A stack that
+/// window is closed or the session gate makes the clients wait. With the
+/// window closed the stack is never started: a first, changed or retried
+/// record waits, Locked, and starts when the window opens. A stack that
 /// fails to start or to advertise is published as TransportFailed, stopped,
 /// and tried again
 /// after a growing wait; one without the event loop is published as
@@ -54,7 +56,7 @@ using BleState = boot::BleStatus;
 /// asked again at the next tick. The failures in a row are counted in the
 /// status cell,
 /// until the stack advertises again.
-// uses-cert: stamp GOLD 1B9A-CCE5-AFC8-50DA
+// uses-cert: stamp GOLD A4E1-79AD-E8BD-7A20
 class BleService final : public core::IPeriodic {
 public:
     /// Works with the given parts.
