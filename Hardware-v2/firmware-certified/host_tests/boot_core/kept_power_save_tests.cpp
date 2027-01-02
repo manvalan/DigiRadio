@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 515D-14E6-0959-A7BE
+// uses-cert: stamp-file GOLD C98D-FEED-20B5-5851
 /// @file
 /// Host tests of the sleep kept of the Wi-Fi station, given to the driver
 /// by the services task and by the start of the station (§15 in
@@ -14,6 +14,7 @@
 #include "boot/roam_types.hpp"
 
 #include "fake_driver_sleep.hpp"
+#include "power_save_test_constants.hpp"
 
 namespace {
 
@@ -61,6 +62,29 @@ TEST(KeptPowerSave, AnIntertwinedApplyLeavesTheDriverOnTheNewSleep)
     EXPECT_EQ(rig.driver.taken,
               (Taken{StationPowerSave::None, StationPowerSave::MinModem,
                      StationPowerSave::None}));
+}
+
+/// The services task gives the driver the awake sleep; before its set
+/// returns, the station starts and gives the sleep kept. The last sleep the
+/// driver takes is the awake one the services task kept: it is kept before
+/// it is given, so the start reads it.
+// uses-cert: stamp GOLD 9C9C-2218-09AA-8233
+TEST(KeptPowerSave, AStartInsideAnApplyLeavesTheDriverOnTheKeptSleep)
+{
+    KeeperRig rig;
+    rig.driver.starter = &rig.keeper;
+    EXPECT_TRUE(rig.keeper.apply(StationPowerSave::None));
+    EXPECT_EQ(rig.driver.taken,
+              (Taken{StationPowerSave::None, StationPowerSave::None}));
+}
+
+/// The start gives the sleep at most three times: each change needs a new
+/// reading of VBUS, and those come seconds apart.
+// uses-cert: stamp GOLD 0761-7865-B4BB-8EB1
+TEST(KeptPowerSave, TheStartGivesTheSleepAtMostThreeTimes)
+{
+    EXPECT_EQ(boot::kPowerSaveReapplyLimit,
+              power_save_test::kExpectedReapplyLimit);
 }
 
 /// With nothing in between, the start gives the sleep kept once.

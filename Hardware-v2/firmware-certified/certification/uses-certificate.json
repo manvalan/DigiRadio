@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 4541
+      "gold": 4542
     },
     "class": {
       "gold": 5158
     },
     "function": {
-      "gold": 20395
+      "gold": 20398
     }
   },
   "failures": {},
@@ -463344,13 +463344,13 @@
       "path": "host_tests/boot_core/fake_driver_sleep.hpp",
       "language": "cpp",
       "lines": [
-        2,
-        67
+        1,
+        79
       ],
-      "sha256": "5e3d8011f9777d38d49392da28b50f8bcc5554bfbe18e1ae6369212e4c46b61e",
+      "sha256": "85f8cf643d7a3de7e7df64602d296abf73fe3acfe11de1f0d89164a2cd40f159",
       "metrics": {
-        "length_lines": 63,
-        "max_line_width": 75,
+        "length_lines": 79,
+        "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -463360,7 +463360,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2979-919E-37BB-70B3",
+      "stamp": "88D9-F0B7-5721-1C47",
       "children": [
         {
           "kind": "class",
@@ -463369,23 +463369,23 @@
           "language": "cpp",
           "lines": [
             25,
-            65
+            77
           ],
-          "sha256": "f529b8bdcab204f02610a15f09372ea5c8338144f297a022a387c38ff8c71e7a",
+          "sha256": "ffd5a3a3a0914f677a58787b1242967e6979eacb045e0f6587cf4bee11b07cff",
           "metrics": {
-            "field_count": 5,
-            "method_count": 2,
-            "length_lines": 39,
+            "field_count": 6,
+            "method_count": 3,
+            "length_lines": 53,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 5
+            "weighted_complexity": 7
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E2E9-0EFA-68B6-6BA7",
+          "stamp": "CCD4-6A5C-5F8A-5E23",
           "children": [
             {
               "kind": "function",
@@ -463394,13 +463394,13 @@
               "language": "cpp",
               "lines": [
                 28,
-                40
+                43
               ],
-              "sha256": "28791a671d6fc43ec4b65879932798bc41776feae7f80efb9350e3194abc3d30",
+              "sha256": "903eedf52364e9a7b9d0dc857aed54911419fb99b8e4a3c8be417229bdaf90c5",
               "metrics": {
-                "cyclomatic_complexity": 4,
+                "cyclomatic_complexity": 5,
                 "parameter_count": 1,
-                "length_lines": 13,
+                "length_lines": 16,
                 "max_line_width": 69,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -463408,7 +463408,7 @@
                 "max_nesting": 1,
                 "return_count": 2,
                 "boolean_parameters": 0,
-                "activated_objects": 6,
+                "activated_objects": 7,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
@@ -463419,7 +463419,42 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "FE4E-FDE0-FF1E-4394",
+              "stamp": "3464-7A81-5469-19B0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power_save_test::FakeDriverSleep::startOnce",
+              "path": "host_tests/boot_core/fake_driver_sleep.hpp",
+              "language": "cpp",
+              "lines": [
+                46,
+                51
+              ],
+              "sha256": "acc452bbeacfffa409be3dbd31e20138ade5208f8d8bcbfd883d0aed27648a4e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A928-C90B-353A-4387",
               "children": []
             },
             {
@@ -463428,8 +463463,8 @@
               "path": "host_tests/boot_core/fake_driver_sleep.hpp",
               "language": "cpp",
               "lines": [
-                45,
-                53
+                55,
+                63
               ],
               "sha256": "16f77d5b2dbaef8ffdcfd216d89c93e5593170386d57d0a1348fa7b27ea53aea",
               "metrics": {
@@ -473591,13 +473626,13 @@
       "path": "host_tests/boot_core/kept_power_save_tests.cpp",
       "language": "cpp",
       "lines": [
-        2,
-        130
+        1,
+        141
       ],
-      "sha256": "88b91255c6a48498020ce3b3fb53e490cba641be5d998d5d44cf5387a6383710",
+      "sha256": "29ee9cd823d73c391b826e4a605c2dadbdb198b157f2e07a10d107ce9b6a6d18",
       "metrics": {
-        "length_lines": 119,
-        "max_line_width": 75,
+        "length_lines": 141,
+        "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -473607,7 +473642,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "515D-14E6-0959-A7BE",
+      "stamp": "C98D-FEED-20B5-5851",
       "children": [
         {
           "kind": "class",
@@ -473615,8 +473650,8 @@
           "path": "host_tests/boot_core/kept_power_save_tests.cpp",
           "language": "cpp",
           "lines": [
-            26,
-            35
+            25,
+            33
           ],
           "sha256": "c28819f7390b34fbcfeaac002c07d26a684439b543ff006ea93476940ed240b9",
           "metrics": {
@@ -473640,8 +473675,8 @@
               "path": "host_tests/boot_core/kept_power_save_tests.cpp",
               "language": "cpp",
               "lines": [
-                29,
-                29
+                27,
+                27
               ],
               "sha256": "e2102b5043b59b8f928fc139e6f6defcaf9e801cfc6556d00cd5d37fc9a9c5c4",
               "metrics": {
@@ -473677,8 +473712,8 @@
           "path": "host_tests/boot_core/kept_power_save_tests.cpp",
           "language": "cpp",
           "lines": [
-            41,
-            48
+            38,
+            45
           ],
           "sha256": "411a19b34e8146613a453f8987a12ffbb643db4e5d9b2c2da6bf7740b4de6376",
           "metrics": {
@@ -473712,8 +473747,8 @@
           "path": "host_tests/boot_core/kept_power_save_tests.cpp",
           "language": "cpp",
           "lines": [
-            56,
-            64
+            52,
+            60
           ],
           "sha256": "c57d47bd296e84ca32c90a23c41d9f2c58dbfb18b935d4cf71475d122bbabb9d",
           "metrics": {
@@ -473743,12 +473778,82 @@
         },
         {
           "kind": "function",
+          "name": "TEST(KeptPowerSave,AStartInsideAnApplyLeavesTheDriverOnTheKeptSleep)",
+          "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            66,
+            73
+          ],
+          "sha256": "a1a7e7edb000041866cc3361412fd8bf14e763f65870eb0e50118ecd1436d944",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9C9C-2218-09AA-8233",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(KeptPowerSave,TheStartGivesTheSleepAtMostThreeTimes)",
+          "path": "host_tests/boot_core/kept_power_save_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            77,
+            81
+          ],
+          "sha256": "43378e27748a36ca81f426b26833f228dc2c30ad84d1a8c1b9caf0e373ce773b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0761-7865-B4BB-8EB1",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(KeptPowerSave,WithoutAChangeTheStartGivesTheSleepOnce)",
           "path": "host_tests/boot_core/kept_power_save_tests.cpp",
           "language": "cpp",
           "lines": [
-            68,
-            73
+            84,
+            89
           ],
           "sha256": "98ebea9a116b51c0a689ccd725a03250f64f667e7389b15bc1c6b74e1437e7bf",
           "metrics": {
@@ -473782,8 +473887,8 @@
           "path": "host_tests/boot_core/kept_power_save_tests.cpp",
           "language": "cpp",
           "lines": [
-            78,
-            85
+            93,
+            100
           ],
           "sha256": "e3f9a1be549c5c4cc77134164e357d4c04afdf8c69e2ff5ebb17aa30fb3b6789",
           "metrics": {
@@ -473817,8 +473922,8 @@
           "path": "host_tests/boot_core/kept_power_save_tests.cpp",
           "language": "cpp",
           "lines": [
-            90,
-            97
+            104,
+            111
           ],
           "sha256": "6c0a0411368038279d1729ce6bb66c776c7efcbe29a329a4d0cfead0e38b81bf",
           "metrics": {
@@ -473852,8 +473957,8 @@
           "path": "host_tests/boot_core/kept_power_save_tests.cpp",
           "language": "cpp",
           "lines": [
-            101,
-            107
+            114,
+            120
           ],
           "sha256": "1d1a7b91a97382cdd814cac92ac946e232ee43220af4a92cde5b3147faf3a925",
           "metrics": {
@@ -473887,8 +473992,8 @@
           "path": "host_tests/boot_core/kept_power_save_tests.cpp",
           "language": "cpp",
           "lines": [
-            111,
-            118
+            123,
+            130
           ],
           "sha256": "3a08610aefda08690f35669b2014fd7fd5001fbfd31ddd779115d47d48c5cb58",
           "metrics": {
@@ -473922,8 +474027,8 @@
           "path": "host_tests/boot_core/kept_power_save_tests.cpp",
           "language": "cpp",
           "lines": [
-            122,
-            130
+            133,
+            141
           ],
           "sha256": "105042bd8c64e7b2835a5330da31d75f6a72a60fbf4bf8f7a1108f293f6198f3",
           "metrics": {
@@ -479697,6 +479802,31 @@
           "children": []
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/boot_core/power_save_test_constants.hpp",
+      "path": "host_tests/boot_core/power_save_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        13
+      ],
+      "sha256": "51e9be2cc86aedc9ee964e2b195472b80a4e9563c8ba91c8ad8b6f6765d3aa8e",
+      "metrics": {
+        "length_lines": 13,
+        "max_line_width": 67,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3F61-6C06-D44F-0E33",
+      "children": []
     },
     {
       "kind": "module",
@@ -960129,5 +960259,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "2F21-1351-57CD-85A0"
+  "certificate_id": "E462-65CD-E9C6-29FD"
 }
