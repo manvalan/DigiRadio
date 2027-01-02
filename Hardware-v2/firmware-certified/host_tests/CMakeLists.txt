@@ -150,6 +150,7 @@ add_library(boot_core
   ../components/boot_core/src/confirm_consent.cpp
   ../components/boot_core/src/consent_endpoint.cpp
   ../components/boot_core/src/ram_confirm_consent.cpp
+  ../components/boot_core/src/withheld_confirm_consent.cpp
   ../components/boot_core/src/confirm_progress.cpp
   ../components/boot_core/src/trial_snapshot.cpp
   ../components/boot_core/src/confirm_section.cpp
@@ -396,6 +397,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/text_body.cpp
   ../components/boot_shell/src/deferred_exchange.cpp
   ../components/boot_shell/src/http_server.cpp
+  ../components/boot_shell/src/trial_route_listener.cpp
   ../components/boot_shell/src/resuming_http_api.cpp
   ../components/boot_shell/src/health_probe.cpp
   ../components/boot_shell/src/http_answer.cpp
@@ -620,6 +622,12 @@ target_link_libraries(health_bridge_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME health_bridge_tests COMMAND health_bridge_tests)
 
+add_executable(trial_route_listener_tests
+  boot_shell/trial_route_listener_tests.cpp)
+target_link_libraries(trial_route_listener_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME trial_route_listener_tests COMMAND trial_route_listener_tests)
+
 add_executable(deferred_restart_tests boot_shell/deferred_restart_tests.cpp)
 target_link_libraries(deferred_restart_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
@@ -657,7 +665,12 @@ add_library(ble_maint
   ../components/ble_maint/src/device_name.cpp
   ../components/ble_maint/src/board_password_writer.cpp
   ../components/ble_maint/src/stored_ways_in.cpp
-  ../components/ble_maint/src/access_health_section.cpp)
+  ../components/ble_maint/src/access_health_section.cpp
+  ../components/ble_maint/src/ble_trial_mode.cpp
+  ../components/ble_maint/src/ble_trial_switch.cpp
+  ../components/ble_maint/src/ephemeral_record.cpp
+  ../components/ble_maint/src/trial_password_store.cpp
+  ../components/ble_maint/src/ble_trial_endpoint.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
 
@@ -711,6 +724,15 @@ target_include_directories(board_password_tests PRIVATE ble_maint)
 target_link_libraries(board_password_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME board_password_tests COMMAND board_password_tests)
+
+# The BLE switch of the trial image (DIGIRADIO_TRIAL_BLE).
+foreach(name ble_trial_switch_tests ephemeral_record_tests
+        trial_password_store_tests ble_trial_endpoint_tests)
+  add_executable(${name} ble_maint/${name}.cpp)
+  target_include_directories(${name} PRIVATE ble_maint)
+  target_link_libraries(${name} PRIVATE ble_maint GTest::gtest_main)
+  add_test(NAME ${name} COMMAND ${name})
+endforeach()
 
 add_executable(stored_ways_in_tests
   ble_maint/stored_ways_in_tests.cpp)
@@ -4358,6 +4380,12 @@ target_link_libraries(confirm_race_tests
   PRIVATE boot_core GTest::gtest_main Threads::Threads)
 add_test(NAME confirm_race_tests COMMAND confirm_race_tests)
 
+add_executable(withheld_confirm_consent_tests
+  boot_core/withheld_confirm_consent_tests.cpp)
+target_link_libraries(withheld_confirm_consent_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME withheld_confirm_consent_tests
+  COMMAND withheld_confirm_consent_tests)
 add_executable(ram_confirm_consent_tests boot_core/ram_confirm_consent_tests.cpp)
 target_link_libraries(ram_confirm_consent_tests
   PRIVATE boot_core GTest::gtest_main)
@@ -4745,6 +4773,18 @@ foreach(case "none;;OFF" "test;https://t.example/m.json;ON"
 endforeach()
 set_tests_properties(test_site_release test_site_http
     PROPERTIES WILL_FAIL TRUE)
+
+# The BLE trial image is refused outside a test build.
+set(trial_ble ${CMAKE_CURRENT_SOURCE_DIR}/../cmake/TrialBle.cmake)
+foreach(case "none;OFF;OFF" "test;ON;ON" "release;ON;OFF")
+    list(GET case 0 name)
+    list(GET case 1 trial)
+    list(GET case 2 build)
+    add_test(NAME trial_ble_${name}
+        COMMAND ${CMAKE_COMMAND} "-DTRIAL=${trial}" "-DTEST_BUILD=${build}"
+            -P ${trial_ble})
+endforeach()
+set_tests_properties(trial_ble_release PROPERTIES WILL_FAIL TRUE)
 
 # Setup access point, the logic (AP-N1 to AP-N5). Block of its own: the web
 # part (AP-N8, AP-N9) has another.

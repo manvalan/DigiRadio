@@ -32,6 +32,16 @@ set(EXTRA_COMPONENT_DIRS "${DIGIRADIO_MDNS}" "${DIGIRADIO_LITTLEFS}"
     "${DIGIRADIO_TINYUSB}")
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+
+# The BLE trial image, never released: see cmake/TrialBle.cmake.
+option(DIGIRADIO_TRIAL_BLE "BLE trial image, never released" OFF)
+include(cmake/TrialBle.cmake)
+digiradio_check_trial_ble("${DIGIRADIO_TRIAL_BLE}" "${DIGIRADIO_TEST_BUILD}")
+if(DIGIRADIO_TRIAL_BLE)
+    digiradio_trial_version("${CMAKE_CURRENT_LIST_DIR}/version.txt"
+        PROJECT_VER)
+    idf_build_set_property(COMPILE_DEFINITIONS "DIGIRADIO_TRIAL_BLE" APPEND)
+endif()
 project(digiradio_certified)
 include(cmake/ToolchainGuard.cmake)
 digiradio_require_idf_version()

@@ -3057,6 +3057,26 @@ sites:
   targets:
   - composition::ListenStarter::listened(commands::Channel)
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
+# The route of the BLE switch of the trial image (DIGIRADIO_TRIAL_BLE): its
+# callers exist only in that ELF, so the release check never reaches them.
+# The consent targets above are *ConfirmConsent: RamConfirmConsent in a
+# release, WithheldConfirmConsent in the trial image.
+- caller: ble_maint::BleTrialEndpoint::change(std::basic_string_view<char, std::char_traits<char> >)
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  note: 'trial image: the clock of the board, the only interface it calls; reviewed'
+- caller: ble_maint::BleTrialEndpoint::state() const
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  note: 'trial image: the clock of the board, the only interface it calls; reviewed'
+- caller: ble_maint::(anonymous namespace)::randomPassword(ble_maint::IRandomSource&)
+  targets:
+  - ble_shell::IdfRandomSource::fill(std::span<unsigned char, 4294967295u>)
+  note: 'trial image: the random password of On, drawn on the httpd task; reviewed'
+- caller: ble_maint::BleTrialEndpoint::passwordName() const
+  targets:
+  - ble_shell::NvsPasswordStore::load() const
+  note: 'trial image: the real store of the board, never the trial one; reviewed'
 - caller: ble_maint::BlePasswordEndpoint::change(ble_maint::PasswordRequest const&)
   targets:
   - ble_shell::NvsPasswordStore::load() const
@@ -3145,9 +3165,9 @@ sites:
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: boot::ConsentEndpoint::apply(boot::ConfirmConsent)
   targets:
-  - boot::RamConfirmConsent::consent() const
-  - boot::RamConfirmConsent::grant()
-  - boot::RamConfirmConsent::withdraw()
+  - boot::*ConfirmConsent::consent() const
+  - boot::*ConfirmConsent::grant()
+  - boot::*ConfirmConsent::withdraw()
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: boot::HealthEndpoint::card[abi:cxx11]() const
   targets:
@@ -3375,7 +3395,7 @@ sites:
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: boot::(anonymous namespace)::addTrialState(boot::JsonObjectBuilder&, boot::ConfirmReadings const&, core::Point<core::ms, core::BootOrigin>)
   targets:
-  - boot::RamConfirmConsent::scope() const
+  - boot::*ConfirmConsent::scope() const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: boot::AnnouncingCredentialSink::save(boot::WifiCredentials const&)
   targets:
@@ -3389,8 +3409,8 @@ sites:
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: boot::ConfirmSection::renderValue() const
   targets:
-  - boot::RamConfirmConsent::consent() const
-  - boot::RamConfirmConsent::source() const
+  - boot::*ConfirmConsent::consent() const
+  - boot::*ConfirmConsent::source() const
   - boot_shell::ClockAdapter::now() const
   note: 'generated: virtual slot or function pointer resolved from the sources (class hierarchy, arity, receiver type); reviewed'
 - caller: boot::MarkingCredentialSink::save(boot::WifiCredentials const&)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6034-7B6F-D4F1-4B08
+// uses-cert: stamp-file GOLD 8D9B-BD75-8F74-F143
 /// @file
 /// Composition of the confirmation of the running image: its gate, the
 /// analog evidence, the site consent and the trial progress.
@@ -10,6 +10,9 @@
 #include "boot/confirm_section.hpp"
 #include "boot/consent_endpoint.hpp"
 #include "boot/ram_confirm_consent.hpp"
+#ifdef DIGIRADIO_TRIAL_BLE
+#include "boot/withheld_confirm_consent.hpp"
+#endif
 #include "boot/reject_restart.hpp"
 #include "boot/site_consent_hook.hpp"
 #include "boot/stability_record.hpp"
@@ -61,15 +64,20 @@ struct ConsentGate {
 /// What the confirmation of the image waits for, and how it is shown and
 /// given: the analog-on window, the consent, its route, the site, the health
 /// member and the trial progress of the version route.
-// uses-cert: stamp GOLD B6DF-41F1-E652-164D
+// uses-cert: stamp GOLD 0A05-38DD-5B78-A60A
 struct Confirmation {
     /// Builds the confirmation over the storage seams, the board clock and
     /// the analog gate.
     Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock,
                  platform::AnalogGate& analogGate);
 
+#ifdef DIGIRADIO_TRIAL_BLE
+    /// Trial image: a consent never given, so the image never confirms.
+    boot::WithheldConfirmConsent consent;
+#else
     /// Consent of this boot, kept in RAM only.
     boot::RamConfirmConsent consent;
+#endif
     /// Analog view of the gate: on only while the analog pins may be used.
     analog_views::AnalogGateView analog;
     /// Image state and progress of the confirmation.
