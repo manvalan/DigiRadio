@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC79-7535-EDC7-8069
+// uses-cert: stamp-file GOLD ECB7-96BD-E257-A36C
 /// @file
 /// The maintenance link over the protocomm seam: the order in which the
 /// stack is set up and taken down.
@@ -25,7 +25,8 @@ namespace ble_shell {
 /// The session handler is registered before the BLE starts: without the
 /// event loop the BLE is not started. A started stack is never stopped before
 /// the host has synchronised, which panics: the stop is left to a later call.
-// uses-cert: stamp GOLD BF3E-6D27-979F-24FD
+/// A stopped stack ends any session on it, and the gate is told so.
+// uses-cert: stamp GOLD 7461-05A3-E1B7-1763
 class ProtocommLink final : public ble_maint::IBleTransport {
 public:
     /// Runs commands through the router and reports sessions to the gate;

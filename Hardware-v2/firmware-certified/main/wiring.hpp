@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0719-A45B-0758-22FE
+// uses-cert: stamp-file GOLD E79D-7A93-F2E6-1E6A
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -16,6 +16,7 @@
 #include "ble_maint/compact_status_endpoint.hpp"
 #include "ble_maint/hash_password_check.hpp"
 #include "ble_maint/password_record_factory.hpp"
+#include "ble_maint/sampled_ble_window.hpp"
 #include "ble_maint/physical_presence.hpp"
 #include "ble_maint/session_gate.hpp"
 #include "ble_maint/wifi_set_endpoint.hpp"
@@ -435,8 +436,22 @@ struct BleSideParts {
     const boot::IOtaState& busy;
 };
 
+/// The sessions of the BLE and the window they keep open.
+// uses-cert: stamp GOLD 1B3D-5735-0E30-219B
+struct BleSessions {
+    /// The gate over the guard of the maintenance, the window over the
+    /// station and the gate; the boot window counts from the boot.
+    BleSessions(Maintenance& maintenance, const boot::IWifi& station);
+
+    /// Admits new sessions according to the failed ones, and tells whether
+    /// one runs.
+    ble_maint::SessionGate gate;
+    /// Whether the BLE may run, published for the health card.
+    ble_maint::SampledBleWindow window;
+};
+
 /// BLE maintenance: its endpoints, router, service and task.
-// uses-cert: stamp GOLD 8BA7-BAB8-2AB4-F5C9
+// uses-cert: stamp GOLD 0406-4C2D-951A-D3F6
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);
@@ -447,8 +462,8 @@ struct BleSide {
     ble_maint::CompactStatusEndpoint status;
     /// Runs the four admitted commands and refuses the rest.
     ble_maint::BleCommandRouter router;
-    /// Admits new sessions according to the failed ones.
-    ble_maint::SessionGate gate;
+    /// The session gate and the window of the BLE.
+    BleSessions sessions;
     /// NimBLE and protocomm.
     ble_shell::IdfBleTransport transport;
     /// Decides whether the BLE runs, and how it advertises.

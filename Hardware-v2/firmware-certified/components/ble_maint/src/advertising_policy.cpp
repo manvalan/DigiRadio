@@ -1,31 +1,27 @@
-// uses-cert: stamp-file GOLD 9235-D94B-7091-DC09
+// uses-cert: stamp-file GOLD C211-8A6A-8672-37F0
 /// @file
-/// Advertising policy implementation: a closed channel without a password.
+/// Advertising policy implementation: a closed channel without a password or
+/// with a closed window.
 #include "ble_maint/advertising_policy.hpp"
 
 #include "ble_maint/ble_constants.hpp"
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD 385D-CCF4-C319-7616
+// uses-cert: stamp GOLD 4A29-E3B9-71FC-0762
 AdvertisingMode AdvertisingPolicy::modeFor(PasswordState password,
-                                           LinkState link) const
+                                           WindowState window) const
 {
-    if (password == PasswordState::Absent) {
+    if (password == PasswordState::Absent || window == WindowState::Closed) {
         return AdvertisingMode::Off;
-    }
-    if (link == LinkState::Up) {
-        return AdvertisingMode::Slow;
     }
     return AdvertisingMode::Fast;
 }
 
-// uses-cert: stamp GOLD AEC5-2062-3F5F-021C
+// uses-cert: stamp GOLD C295-5B39-3BAF-E5D2
 core::Delay<core::ms> AdvertisingPolicy::interval(AdvertisingMode mode) const
 {
     switch (mode) {
-    case AdvertisingMode::Slow:
-        return kAdvSlowInterval;
     case AdvertisingMode::Fast:
         return kAdvFastInterval;
     case AdvertisingMode::Off:

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2323-4753-F34A-7EBA
+// uses-cert: stamp-file GOLD FFEF-8F96-760B-60F7
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -305,22 +305,31 @@ Foundations::Foundations(Seams& seams)
     seams.radio.wifi.watch(maintenance.start.stackStatus);
 }
 
+/// The uptime clock starts at the boot: the boot window counts from zero.
+// uses-cert: stamp GOLD C4F2-6CE2-3E0A-6921
+BleSessions::BleSessions(Maintenance& maintenance, const boot::IWifi& station)
+    : gate(maintenance.guarding.guard, maintenance.guarding.clock),
+      window(ble_maint::BleWindowSources{station, gate,
+                                         maintenance.stores.bleWindow},
+             core::Instant<core::ms>{core::Delay<core::ms>{0}})
+{
+}
+
 /// The BLE status reads the health source of the web side; the safe restart is
 /// its recovery endpoint; new credentials are stored for production and
 /// announced to the Wi-Fi task.
-// uses-cert: stamp GOLD B0EE-EB3A-184B-B4A4
+// uses-cert: stamp GOLD C0B6-E0FF-455D-CE67
 BleSide::BleSide(const BleSideParts& parts)
     : wifiSet(parts.maintenance.stores.sink, parts.busy),
       status(parts.web.bridge, boot::BuildInfo{kFirmwareName},
              parts.bluetooth.status, parts.maintenance.start.safeReturn),
       router(ble_maint::BleEndpoints{status, wifiSet,
                                      parts.web.recoveryEndpoint}),
-      gate(parts.maintenance.guarding.guard,
-           parts.maintenance.guarding.clock),
-      transport(router, gate),
+      sessions(parts.maintenance, parts.link.station),
+      transport(router, sessions.gate),
       service(ble_maint::BleServiceParts{
           parts.maintenance.stores.password.records, transport,
-          parts.link.station, gate, parts.maintenance.bleStatus,
+          sessions.window, sessions.gate, parts.maintenance.bleStatus,
           parts.web.members.record}),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{service, parts.link.monitor,

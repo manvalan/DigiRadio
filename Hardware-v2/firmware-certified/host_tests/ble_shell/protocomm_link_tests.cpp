@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39ED-7794-6FA1-A50E
+// uses-cert: stamp-file GOLD 6E30-768C-C509-0276
 /// @file
 /// Host tests of the order in which the maintenance link is set up and taken
 /// down.
@@ -197,4 +197,30 @@ TEST_F(LinkFixture, OffRightAfterTheStartWaitsForTheHost)
     log_.synced = true;
     EXPECT_TRUE(advertise(AdvertisingMode::Off).has_value());
     EXPECT_EQ(log_.countOf("stopBle"), 1);
+}
+
+/// A stopped stack ends the session that ran on it: the window does not stay
+/// open for a session that can no longer exist.
+// uses-cert: stamp GOLD 17F6-2533-29F0-BEE1
+TEST_F(LinkFixture, AStoppedStackEndsTheSession)
+{
+    ASSERT_TRUE(link_.start(record()).has_value());
+    gate_.succeeded();
+    log_.synced = true;
+
+    ASSERT_TRUE(advertise(AdvertisingMode::Off).has_value());
+
+    EXPECT_EQ(gate_.session(), ble_maint::SessionState::None);
+}
+
+/// A stack that cannot be stopped yet keeps its session.
+// uses-cert: stamp GOLD 9288-F426-7A9C-0C1E
+TEST_F(LinkFixture, AStackNotStoppedKeepsTheSession)
+{
+    ASSERT_TRUE(link_.start(record()).has_value());
+    gate_.succeeded();
+
+    static_cast<void>(advertise(AdvertisingMode::Off));
+
+    EXPECT_EQ(gate_.session(), ble_maint::SessionState::Active);
 }

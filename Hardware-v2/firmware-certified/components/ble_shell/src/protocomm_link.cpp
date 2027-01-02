@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FF2-3283-BF11-A83A
+// uses-cert: stamp-file GOLD E587-CD3E-A40A-4C68
 /// @file
 /// Order of the calls that set up and take down the maintenance link.
 
@@ -125,13 +125,14 @@ bool ProtocommLink::addCommandEndpoints()
     return true;
 }
 
-// uses-cert: stamp GOLD C951-BD80-3E43-B8A6
+// uses-cert: stamp GOLD 7E57-22BF-8241-01C7
 void ProtocommLink::stopStack()
 {
     const StepResult unregistered = api_.unregisterSessionHandler();
     const StepResult stopped = api_.stopBle();
     api_.destroy();
     stage_ = Stage::Down;
+    gate_.connectionChanged();
     lastStopClean_ =
         unregistered == StepResult::Done && stopped == StepResult::Done;
 }

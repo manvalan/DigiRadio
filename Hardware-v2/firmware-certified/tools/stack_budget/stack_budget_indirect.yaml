@@ -5862,6 +5862,109 @@ sites:
   targets:
   - recovery_shell::FlashBusyState::inProgress() const
   note: 'the busy state of UsbSide: base.roaming.guard.busy'
+- caller: ble_maint::BleService::tick(core::Point<core::ms, core::BootOrigin>)
+  targets:
+  - ble_maint::SampledBleWindow::sample(core::Point<core::ms, core::BootOrigin>)
+  - ble_maint::SampledBleWindow::decision() const
+  note: 'BLE task: the window of the service is the one SampledBleWindow (main/wiring.cpp BleSessions); reviewed'
+- caller: ble_maint::BleService::refreshAdvertising(core::Point<core::ms, core::BootOrigin>)
+  targets:
+  - ble_shell::IdfBleTransport::advertise(ble_maint::AdvertisingMode, core::Quantity<core::ms>)
+  - ble_shell::IdfBleTransport::stop()
+  note: 'BLE task: the transport of the service is the one IdfBleTransport (main/wiring.cpp BleSide); reviewed'
+- caller: ble_maint::BleService::wantedMode() const
+  targets:
+  - ble_maint::SampledBleWindow::decision() const
+  note: 'BLE task: the one window of the service; reviewed'
+- caller: ble_maint::SessionGate::admit() const
+  targets:
+  - boot_shell::ClockAdapter::now() const
+  note: the gate reads the board clock of the maintenance guard (MaintenanceGuard::clock = Link::clock); reviewed
+- caller: ble_maint::BleService::checkRecord(core::Point<core::ms, core::BootOrigin>)
+  targets:
+  - ble_shell::NvsPasswordStore::load() const
+  - ble_shell::IdfBleTransport::stop()
+  - ble_maint::SampledBleWindow::decision() const
+  - ble_shell::IdfBleTransport::start(ble_maint::PasswordRecord const&)
+  note: 'BLE task: the store is the NVS password store, the transport the IdfBleTransport, the window the SampledBleWindow; reviewed'
+- caller: ble_maint::BleService::startTransport(ble_maint::PasswordRecord const&, core::Point<core::ms, core::BootOrigin>)
+  targets:
+  - ble_shell::IdfBleTransport::start(ble_maint::PasswordRecord const&)
+  note: 'BLE task: the one transport of the service; reviewed'
+- caller: ble_maint::BleService::followRecord(std::expected<std::optional<ble_maint::PasswordRecord>, ble_maint::StoreError> const&, core::Point<core::ms, core::BootOrigin>)
+  targets:
+  - ble_shell::IdfBleTransport::stop()
+  - ble_shell::IdfBleTransport::start(ble_maint::PasswordRecord const&)
+  - ble_maint::SampledBleWindow::decision() const
+  note: 'BLE task: the one transport and window of the service; reviewed'
+- caller: ble_maint::BleService::noteMiss(boot::BleStatus)
+  targets:
+  - ble_shell::IdfBleTransport::stop()
+  note: 'BLE task: the one transport of the service; reviewed'
+- caller: ble_maint::SampledBleWindow::sample(core::Point<core::ms, core::BootOrigin>)
+  targets:
+  - boot_shell::WifiStation::isConnected() const
+  note: 'BLE task: the station of the window is the board WifiStation (BleSideParts::link.station); reviewed'
+- caller: ble_shell::ProtocommLink::release()
+  targets:
+  - ble_shell::IdfProtocommApi::hostSynced() const
+  - ble_shell::IdfProtocommApi::unregisterSessionHandler()
+  - ble_shell::IdfProtocommApi::stopBle()
+  - ble_shell::IdfProtocommApi::destroy()
+  note: the seam of the link is the one IdfProtocommApi of IdfBleTransport; stopStack may be inlined here; reviewed
+- caller: ble_shell::ProtocommLink::stopStack()
+  targets:
+  - ble_shell::IdfProtocommApi::unregisterSessionHandler()
+  - ble_shell::IdfProtocommApi::stopBle()
+  - ble_shell::IdfProtocommApi::destroy()
+  note: the one IdfProtocommApi of IdfBleTransport; reviewed
+- caller: ble_shell::ProtocommLink::startStack()
+  targets:
+  - ble_shell::IdfProtocommApi::create()
+  - ble_shell::IdfProtocommApi::created() const
+  - ble_shell::IdfProtocommApi::registerSessionHandler(ble_maint::SessionGate&)
+  - ble_shell::IdfProtocommApi::destroy()
+  - ble_shell::IdfProtocommApi::startBle()
+  - ble_shell::IdfProtocommApi::unregisterSessionHandler()
+  - ble_shell::IdfProtocommApi::setVersion()
+  - ble_shell::IdfProtocommApi::setSecurity(ble_shell::SrpKeys const&)
+  - ble_shell::IdfProtocommApi::addEndpoint(char const*, ble_shell::EndpointBinding&)
+  note: the one IdfProtocommApi of IdfBleTransport; abandon and configureStack may be inlined here; reviewed
+- caller: ble_shell::ProtocommLink::configureStack()
+  targets:
+  - ble_shell::IdfProtocommApi::setVersion()
+  - ble_shell::IdfProtocommApi::setSecurity(ble_shell::SrpKeys const&)
+  - ble_shell::IdfProtocommApi::addEndpoint(char const*, ble_shell::EndpointBinding&)
+  note: the one IdfProtocommApi of IdfBleTransport; reviewed
+- caller: ble_shell::ProtocommLink::addCommandEndpoints()
+  targets:
+  - ble_shell::IdfProtocommApi::addEndpoint(char const*, ble_shell::EndpointBinding&)
+  note: the one IdfProtocommApi of IdfBleTransport; reviewed
+- caller: ble_shell::ProtocommLink::abandon()
+  targets:
+  - ble_shell::IdfProtocommApi::unregisterSessionHandler()
+  - ble_shell::IdfProtocommApi::destroy()
+  note: the one IdfProtocommApi of IdfBleTransport; reviewed
+- caller: ble_maint::(anonymous namespace)::waitsForTheWindow(boot::BleStatus, ble_maint::IBleWindow const&)
+  targets:
+  - ble_maint::SampledBleWindow::decision() const
+  note: 'BLE task: the one window of the service (main/wiring.cpp BleSessions); reviewed'
+- caller: protocomm_delete
+  targets:
+  - sec2_cleanup
+  note: 'pc->sec->cleanup: the maintenance link sets only protocomm_security2 (IdfProtocommApi::setSecurity); reviewed'
+- caller: protocomm_set_security
+  targets:
+  - sec2_init
+  note: 'sec->init: only protocomm_security2 is set (IdfProtocommApi::setSecurity); reviewed'
+- caller: protocomm_add_endpoint_internal
+  targets:
+  - protocomm_ble_add_endpoint
+  note: 'pc->add_endpoint: the one transport is protocomm_ble (protocomm_nimble.c sets protocomm_ble_add_endpoint); reviewed'
+- caller: protocomm_remove_endpoint
+  targets:
+  - protocomm_ble_remove_endpoint
+  note: 'pc->remove_endpoint: the one transport is protocomm_ble (protocomm_nimble.c sets protocomm_ble_remove_endpoint); reviewed'
 task_sites:
   console_log:
   - caller: _write_r
@@ -5889,6 +5992,33 @@ task_sites:
     targets:
     - dsp_shell::DspPeriodic::tick(core::Point<core::ms, core::BootOrigin>)
     - boot_shell::ClockAdapter::now() const
+  ble:
+  - caller: boot_shell::PeriodicTask::tick()
+    targets:
+    - ble_maint::BleService::tick(core::Point<core::ms, core::BootOrigin>)
+    - boot_shell::ClockAdapter::now() const
+  - caller: __d_vfprintf
+    targets:
+    - __bufio_put
+    - __file_str_put
+    note: 'the BLE task prints with snprintf (a string stream) and to the console; its logs go through vprintf, measured as console_log'
+  - caller: _write_r
+    targets:
+    - console_write
+    - uart_write
+    - usb_serial_jtag_write
+  - caller: _read_r
+    targets:
+    - console_read
+    - uart_read
+    - usb_serial_jtag_read
+  - caller: _lseek_r
+    targets: []
+  - caller: _fstat_r
+    targets:
+    - console_fstat
+    - uart_fstat
+    - usb_serial_jtag_fstat
   fs:
   - caller: boot_shell::PeriodicTask::tick()
     targets:
@@ -5947,6 +6077,12 @@ cuts:
   caller: ieee80211_ioctl
   note: the request runs inline only in the wifi task (current_task_is_wifi_task); every other task posts it with pp_post, and no checked task is the wifi task
 bounded:
+- bytes: 4096
+  function: protocomm_ble_start
+  note: 'BLE task: NimBLE host and controller start (nimble_port_init, esp_bt_controller_*, PHY calibration). The controller and the PHY are closed libraries and ROM: their function pointers cannot be followed. Declared: the visible frames measure 3216 B on the ELF of PR 381 (K5 with this root, the calls into the blob as leaves), 880 B kept for the blob. Measured by Verifica 3 on the emulator (verbale-pr381.md, 0xa5 from the bottom of the ble task after start, stop, restart and stop): at most 2568 B used, about 1750 B of them under protocomm_ble_start, against the 4096 declared. Radio and PHY are modelled in the emulator: to be read on the board with uxTaskGetStackHighWaterMark'
+- bytes: 4096
+  function: protocomm_ble_stop
+  note: 'BLE task: NimBLE host and controller stop (nimble_port_stop, nimble_port_deinit, esp_bt_controller_*). Closed controller and PHY, as for protocomm_ble_start. Declared: the visible frames measure 2976 B on the ELF of PR 381, the rest kept for the blob. The emulator run of Verifica 3 (verbale-pr381.md) used at most 2568 B of the whole ble task across start and stop; to be read on the board with uxTaskGetStackHighWaterMark'
 - bytes: 128
   function: memchr
   note: 'libc string and number routines in ROM: leaf routines, size declared'

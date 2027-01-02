@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4095-67E0-FF5D-375C
+// uses-cert: stamp-file GOLD D51C-037C-D1F7-6052
 /// @file
 /// Fixture of the host tests of the maintenance service: the service over
 /// fakes, and what the tests watch.
@@ -13,6 +13,7 @@
 
 #include "ble_maint/ble_constants.hpp"
 #include "ble_maint/ble_service.hpp"
+#include "ble_maint/sampled_ble_window.hpp"
 #include "boot/health_render.hpp"
 #include "boot/health_sections.hpp"
 #include "fake_ble_transport.hpp"
@@ -51,20 +52,38 @@ struct Observed {
     ble_maint::RecordHealthSection record;
 };
 
+/// The window of the service over a fake link, the boot at zero.
+// uses-cert: stamp GOLD 4EED-D4FB-3242-D2BA
+struct WindowRig {
+    /// Reads the sessions of the gate, which must outlive the rig.
+    // uses-cert: stamp GOLD 336C-4ECB-00B3-DF78
+    explicit WindowRig(const ble_maint::SessionGate& gate)
+        : window(ble_maint::BleWindowSources{link, gate, cell}, at(Delay{0}))
+    {
+    }
+
+    /// The station, set by the test.
+    ble_maint_test::FakeLink link;
+    /// The window as published at each tick.
+    ble_maint::BleWindowCell cell;
+    /// The window the service reads.
+    ble_maint::SampledBleWindow window;
+};
+
 /// Fixture: a service over a store that the test fills, a fake transport and
-/// a fake link.
-// uses-cert: stamp GOLD 99AB-0CD4-1328-0AD6
+/// a window over a fake link, the boot at zero.
+// uses-cert: stamp GOLD 7F58-BF3A-72B6-B050
 class ServiceFixture : public ::testing::Test {
 protected:
     PasswordRig rig_;
     ble_maint_test::TransportLog transportLog_;
     ble_maint_test::FakeTransport transport_{transportLog_};
-    ble_maint_test::FakeLink link_;
     ble_maint::SessionGate gate_{rig_.guard, rig_.time.clock};
-    ble_maint::BleService service_{ble_maint::BleServiceParts{
-        rig_.store, transport_, link_, gate_, observed_.status,
-        observed_.record}};
     Observed observed_;
+    WindowRig windows_{gate_};
+    ble_maint::BleService service_{ble_maint::BleServiceParts{
+        rig_.store, transport_, windows_.window, gate_, observed_.status,
+        observed_.record}};
 
     /// Ticks at the time of the next check of the record.
     // uses-cert: stamp GOLD AE8A-A633-A1E9-AB38

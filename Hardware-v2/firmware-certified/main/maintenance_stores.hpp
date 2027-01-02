@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD E0A9-56FF-FF5D-68A8
+// uses-cert: stamp-file GOLD 0F20-D468-DE27-9FF1
 /// @file
 /// The NVS stores of the maintenance: board password and Wi-Fi credentials.
 #pragma once
 
 #include "ble_maint/access_health_section.hpp"
+#include "ble_maint/ble_window_cell.hpp"
 #include "board_password_stores.hpp"
 #include "boot/announcing_credential_sink.hpp"
 #include "boot/credential_revision_cell.hpp"
@@ -33,7 +34,7 @@ struct ProductionWifi {
 };
 
 /// The password of the board and the Wi-Fi credentials, kept in NVS.
-// uses-cert: stamp GOLD CECF-00B2-031A-91E7
+// uses-cert: stamp GOLD 88D9-F003-D270-52E6
 struct MaintenanceStores {
     /// Builds the stores over the NVS seam; the safe credentials are the
     /// fallback of the production ones.
@@ -51,7 +52,10 @@ struct MaintenanceStores {
     /// The saved networks; the boot joins the production one, else the
     /// safe one.
     boot::SavedNetworks credentials;
-    /// The "access" health member: which records the board holds.
+    /// The window of the BLE: written by its task, read by the health card.
+    ble_maint::BleWindowCell bleWindow;
+    /// The "access" health member: which records the board holds, and the
+    /// window of the BLE.
     ble_maint::AccessHealthSection access;
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A6D-40FE-684B-0C0B
+// uses-cert: stamp-file GOLD 5094-DC9D-E713-8EE6
 /// @file
 /// Seam over protocomm, the BLE host and the session events: what the
 /// maintenance link asks of ESP-IDF, so that its order is tested on the host.
@@ -42,7 +42,7 @@ enum class StepResult : std::uint8_t {
 
 /// protocomm over NimBLE, one instance at a time. The adapter owns the
 /// instance, and it is compiled for the target only.
-// uses-cert: stamp GOLD 4423-D2DB-1A01-897B
+// uses-cert: stamp GOLD F811-95E1-5239-CCA2
 class IProtocommApi {
 public:
     /// Lets the concrete adapter release its resources.
@@ -67,8 +67,9 @@ public:
     [[nodiscard]] virtual StepResult addEndpoint(const char* name,
                                                  EndpointBinding& binding) = 0;
 
-    /// Reports the ends of the session setups to the gate. It needs the
-    /// default event loop, not the instance.
+    /// Reports the ends of the session setups, and the connections that
+    /// begin or end, to the gate. It needs the default event loop, not the
+    /// instance.
     [[nodiscard]] virtual StepResult registerSessionHandler(
         ble_maint::SessionGate& gate) = 0;
 

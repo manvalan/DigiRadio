@@ -1,6 +1,7 @@
-// uses-cert: stamp-file GOLD 0A91-078A-55B2-E1FF
+// uses-cert: stamp-file GOLD 19A7-60B7-2D40-DF4B
 /// @file
-/// Host tests of the advertising policy: when the maintenance BLE advertises.
+/// Host tests of the advertising policy: the maintenance BLE advertises only
+/// with a password and an open window.
 
 #include <gtest/gtest.h>
 
@@ -13,50 +14,48 @@ using ble_maint::AdvertisingMode;
 using ble_maint::AdvertisingPolicy;
 using ble_maint::kAdvFastInterval;
 using ble_maint::kAdvOffInterval;
-using ble_maint::kAdvSlowInterval;
-using ble_maint::LinkState;
 using ble_maint::PasswordState;
+using ble_maint::WindowState;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7192-4F75-7FC4-7A6F
-TEST(AdvertisingPolicy, AbsentPasswordNeverAdvertisesWhateverTheLink)
+// uses-cert: stamp GOLD D23A-0A01-A69A-20BA
+TEST(AdvertisingPolicy, AbsentPasswordNeverAdvertisesWhateverTheWindow)
 {
     const AdvertisingPolicy policy;
-    EXPECT_EQ(policy.modeFor(PasswordState::Absent, LinkState::Down),
+    EXPECT_EQ(policy.modeFor(PasswordState::Absent, WindowState::Closed),
               AdvertisingMode::Off);
-    EXPECT_EQ(policy.modeFor(PasswordState::Absent, LinkState::Up),
+    EXPECT_EQ(policy.modeFor(PasswordState::Absent, WindowState::Open),
               AdvertisingMode::Off);
 }
 
-// uses-cert: stamp GOLD 71C4-2DDB-526A-B755
-TEST(AdvertisingPolicy, PresentPasswordWithWifiUpAdvertisesSlowly)
+// uses-cert: stamp GOLD 7DF5-B615-E2E0-3EDF
+TEST(AdvertisingPolicy, AClosedWindowDoesNotAdvertise)
 {
     const AdvertisingPolicy policy;
-    EXPECT_EQ(policy.modeFor(PasswordState::Present, LinkState::Up),
-              AdvertisingMode::Slow);
+    EXPECT_EQ(policy.modeFor(PasswordState::Present, WindowState::Closed),
+              AdvertisingMode::Off);
 }
 
-// uses-cert: stamp GOLD E774-7AEA-19D0-1B9A
-TEST(AdvertisingPolicy, PresentPasswordWithWifiDownAdvertisesFast)
+// uses-cert: stamp GOLD BF9C-1B33-FB62-6CC8
+TEST(AdvertisingPolicy, AnOpenWindowAdvertisesFast)
 {
     const AdvertisingPolicy policy;
-    EXPECT_EQ(policy.modeFor(PasswordState::Present, LinkState::Down),
+    EXPECT_EQ(policy.modeFor(PasswordState::Present, WindowState::Open),
               AdvertisingMode::Fast);
 }
 
-// uses-cert: stamp GOLD 2BBE-ACD0-286F-61F0
+// uses-cert: stamp GOLD 45E6-4E69-0F3C-ECB7
 TEST(AdvertisingPolicy, EachModeHasItsInterval)
 {
     const AdvertisingPolicy policy;
     EXPECT_EQ(policy.interval(AdvertisingMode::Off), kAdvOffInterval);
-    EXPECT_EQ(policy.interval(AdvertisingMode::Slow), kAdvSlowInterval);
     EXPECT_EQ(policy.interval(AdvertisingMode::Fast), kAdvFastInterval);
 }
 
-// uses-cert: stamp GOLD 33AC-CDF9-E5D3-D180
-TEST(AdvertisingPolicy, OffIsSilentAndFastIsFasterThanSlow)
+// uses-cert: stamp GOLD 3D33-4F06-670C-CDC1
+TEST(AdvertisingPolicy, OffIsSilentAndFastSpeaks)
 {
     EXPECT_EQ(kAdvOffInterval, core::Delay<core::ms>{0});
-    EXPECT_LT(kAdvFastInterval, kAdvSlowInterval);
+    EXPECT_GT(kAdvFastInterval, kAdvOffInterval);
 }

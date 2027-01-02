@@ -326,6 +326,11 @@ add_executable(confirm_cycle_tests boot_core/confirm_cycle_tests.cpp)
 target_link_libraries(confirm_cycle_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME confirm_cycle_tests COMMAND confirm_cycle_tests)
 
+add_executable(confirm_ble_closed_tests boot_core/confirm_ble_closed_tests.cpp)
+target_link_libraries(confirm_ble_closed_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME confirm_ble_closed_tests COMMAND confirm_ble_closed_tests)
+
 add_executable(confirm_valid_image_tests
   boot_core/confirm_valid_image_tests.cpp)
 target_link_libraries(confirm_valid_image_tests
@@ -657,7 +662,12 @@ add_library(ble_maint
   ../components/ble_maint/src/device_name.cpp
   ../components/ble_maint/src/board_password_writer.cpp
   ../components/ble_maint/src/stored_ways_in.cpp
-  ../components/ble_maint/src/access_health_section.cpp)
+  ../components/ble_maint/src/access_health_section.cpp
+  ../components/ble_maint/src/drop_history.cpp
+  ../components/ble_maint/src/link_stability.cpp
+  ../components/ble_maint/src/ble_window_policy.cpp
+  ../components/ble_maint/src/ble_window_cell.cpp
+  ../components/ble_maint/src/sampled_ble_window.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
 
@@ -5810,3 +5820,30 @@ endforeach()
 # The configuration of esp_tinyusb is pinned in the defaults of the build.
 target_compile_definitions(usb_config_tests PRIVATE
   DIGIRADIO_SDKCONFIG_DEFAULTS="${CMAKE_CURRENT_SOURCE_DIR}/../sdkconfig.defaults")
+
+add_executable(ble_window_policy_tests ble_maint/ble_window_policy_tests.cpp)
+target_include_directories(ble_window_policy_tests PRIVATE ble_maint)
+target_link_libraries(ble_window_policy_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME ble_window_policy_tests COMMAND ble_window_policy_tests)
+
+add_executable(sampled_ble_window_tests ble_maint/sampled_ble_window_tests.cpp)
+target_include_directories(sampled_ble_window_tests PRIVATE ble_maint)
+target_link_libraries(sampled_ble_window_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME sampled_ble_window_tests COMMAND sampled_ble_window_tests)
+
+add_executable(ble_service_window_tests
+  ble_maint/ble_service_window_tests.cpp)
+target_include_directories(ble_service_window_tests PRIVATE ble_maint)
+target_link_libraries(ble_service_window_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME ble_service_window_tests COMMAND ble_service_window_tests)
+
+add_executable(ble_service_closed_start_tests
+  ble_maint/ble_service_closed_start_tests.cpp)
+target_include_directories(ble_service_closed_start_tests PRIVATE ble_maint)
+target_link_libraries(ble_service_closed_start_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME ble_service_closed_start_tests
+  COMMAND ble_service_closed_start_tests)

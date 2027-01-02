@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD8A-4B70-8118-7CCC
+// uses-cert: stamp-file GOLD 3508-B9DF-17D6-622A
 /// @file
 /// A board, confirmed or on trial, built over the real network stack,
 /// starter, BLE service and link, with the pieces of a row failing.
@@ -97,7 +97,7 @@ private:
 };
 
 /// The BLE of the board over the fake seam.
-// uses-cert: stamp GOLD 098F-0C80-0F7F-4855
+// uses-cert: stamp GOLD 24CF-3045-FEAF-1CCA
 struct RowBle {
     /// Holds a password.
     // uses-cert: stamp GOLD D650-F50A-4B7E-E11E
@@ -117,11 +117,11 @@ struct RowBle {
     /// The real link.
     ble_shell::ProtocommLink link{seam.api, router, gate};
     /// Wi-Fi link and published state.
-    ble_shell_test::ServiceSurroundings around;
+    ble_shell_test::ServiceSurroundings around{gate};
 };
 
 /// The board of one row.
-// uses-cert: stamp GOLD 539A-E651-522B-97C3
+// uses-cert: stamp GOLD CAB1-65F7-F29B-D1BA
 class StackDownTableTest : public ApplicationTest,
                            public testing::WithParamInterface<Row> {
 protected:
@@ -174,7 +174,7 @@ protected:
     RowBle ble_;
     /// The real service.
     ble_maint::BleService service_{ble_maint::BleServiceParts{
-        ble_.rig.store, ble_.link, ble_.around.wifi, ble_.gate,
+        ble_.rig.store, ble_.link, ble_.around.window, ble_.gate,
         ble_.around.status, ble_.around.record}};
     /// The application over all of it.
     boot::Application app_{boot::Services{
